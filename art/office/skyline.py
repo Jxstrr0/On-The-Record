@@ -613,7 +613,9 @@ def render(out: Path, size: int, samples: int) -> None:
     scene.collection.objects.link(cam)
     scene.camera = cam
     scene.render.resolution_x = size
-    scene.render.resolution_y = round(size * (LAT[1] - LAT[0]) / SPAN)
+    # A multiple of four: phones and the KTX2 textures the pack step makes
+    # store pictures in 4x4 blocks, and a picture that doesn't fit draws black.
+    scene.render.resolution_y = 4 * round(size * (LAT[1] - LAT[0]) / SPAN / 4)
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_depth = "8"
