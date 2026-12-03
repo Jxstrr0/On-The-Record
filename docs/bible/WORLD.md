@@ -66,6 +66,7 @@ Provincial Police.
 | **Bluffside Watch** | Calder Heights neighbourhood group chat; Bianca Teske is its administrator. | d2-03 |
 | **BSR Contracting** | Brock Sandvik's new renovation company; "twenty years, no complaints, fully bonded" (it isn't). | c2-03 |
 | **Ferryman Credit Union** | Credit union on Ferry Street; Dominic Fyfe does its small-business lending. | c2-03 |
+| **Bearing Tags** | Maker of small GPS trackers; accounts tied to an email and a card. | c2-04 |
 
 ## The justice system (simplified on purpose)
 

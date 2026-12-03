@@ -21,6 +21,7 @@ import c2_02 from '../cases/c2-02-mouthwash/case.json';
 import d2_03 from '../cases/d2-03-group-chat/case.json';
 import c2_03 from '../cases/c2-03-new-name/case.json';
 import d2_04 from '../cases/d2-04-last-shift/case.json';
+import c2_04 from '../cases/c2-04-tracker/case.json';
 import stages from '../cases/career/stages.json';
 import { progress, type Review, type StagePlan } from './rules/promotion.ts';
 import type { CaseFile } from './rules/types.ts';
@@ -45,7 +46,7 @@ const STAGE_CASES: Record<CareerPath, { stage: number; planned: number; cases: C
   ],
   crown: [
     { stage: 1, planned: 6, cases: [crown1, crown2, crown3, crown4, crown5, crown6] as unknown as CaseFile[] },
-    { stage: 2, planned: 10, cases: [c2_01, c2_02, c2_03] as unknown as CaseFile[] },
+    { stage: 2, planned: 10, cases: [c2_01, c2_02, c2_03, c2_04] as unknown as CaseFile[] },
   ],
 };
 /** Second-chance files after being passed over at the end of a stage, played from either path's chair. */

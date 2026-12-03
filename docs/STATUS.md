@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 4 of 10 (d2-01 to d2-04). Crown: 3 of 10 (c2-01 to c2-03). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 4 of 10 (d2-01 to d2-04). Crown: 4 of 10 (c2-01 to c2-04). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -35,6 +35,19 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.25.0.0.** Crown stage 2, case 4: *R. v. Fisk*
+  (`cases/c2-04-tracker/`, Judge Bergeron, Feist, difficulty 3). Criminal
+  harassment: a GPS tag in an ex-girlfriend's wheel well. Prove what he did,
+  her fear, and that he knew. A "prepare the witness" lead lets the Crown
+  raise the dog text and the counselling in direct first, which closes those
+  lines to Feist (shared `group`s); her labmate is the other way to protect
+  her fear. The tag account (activated two weeks after she left, forty looks
+  a day) and Reyes's warning at the door ("She's being dramatic"). Recall
+  scenes for Crake (by Haugen), Reyes (after Vantassel), Bergeron and Feist.
+  131 lines. Bots: planned prep 79% expert / 71% average; prepared, warning
+  and texts 82%; labmate instead of preparation 97%; tag account and warning
+  without either 0%; no prep 0%.
 
 - **3 December 2026, 0.24.0.0.** Defence stage 2, case 4: *Bly v. Ashdown
   Hardware* (`cases/d2-04-last-shift/`, Judge Okafor, Strand, difficulty 3).
