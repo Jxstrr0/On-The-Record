@@ -1,0 +1,2335 @@
+{
+  "id": "s4-03a-the-takeover",
+  "title": "R. v. Castellane",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Insider trading",
+    "summary": "Jasper Castellane, 46, runs a flooring company in Calder Heights. His wife's brother, Lars Ekholm, is vice-president of exploration at Larkspur Nickel. Over the Labour Day long weekend the family was at the cabin on Kinsella Lake, and on the Sunday evening Jasper and Lars talked on the dock. On Tuesday morning Jasper bought 40,000 Larkspur shares at $1.10, $44,000 on his business line of credit, the biggest trade of his life. On Saturday, Ironstone Mining announced a takeover of Larkspur at $2.05 a share. Jasper made $38,000 in four days. Lars has told the Crown that on the dock he said things were \"about to get interesting at work\", and he has been promised he won't be charged. The Crown says Jasper traded on a tip. Jasper says he'd decided to buy before anyone got in a boat.",
+    "client": "jasper",
+    "prepDays": 7,
+    "lines": [
+      "s4-03a.intake.player.01",
+      "s4-03a.intake.jasper.01",
+      "s4-03a.intake.player.02",
+      "s4-03a.intake.jasper.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Crown, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "jasper",
+      "name": "Jasper Castellane",
+      "role": "your client, 46, owner of a flooring company"
+    },
+    {
+      "id": "ekholm",
+      "name": "Lars Ekholm",
+      "role": "vice-president of exploration, Larkspur Nickel; Jasper's brother-in-law"
+    },
+    {
+      "id": "sokol",
+      "name": "Dagny Sokol",
+      "role": "investigator, Northmark Securities Commission"
+    },
+    {
+      "id": "isla",
+      "name": "Isla Ekholm",
+      "role": "Lars's daughter, 17"
+    },
+    {
+      "id": "pryor",
+      "name": "Hamish Pryor",
+      "role": "Jasper's investment adviser, Sallow Securities"
+    },
+    {
+      "id": "oduro",
+      "name": "Dr. Verity Oduro",
+      "role": "professor of finance, your expert on the market"
+    },
+    {
+      "id": "maeve",
+      "name": "Maeve Castellane",
+      "role": "Jasper's wife; Lars's sister"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [],
+    "themes": [
+      {
+        "id": "four-days",
+        "label": "Four days",
+        "issues": [
+          "traded"
+        ],
+        "lines": [
+          "s4-03a.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "the-dock",
+        "label": "The dock",
+        "issues": [
+          "told"
+        ],
+        "lines": [
+          "s4-03a.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "six-people",
+        "label": "Six people knew",
+        "issues": [
+          "secret"
+        ],
+        "lines": [
+          "s4-03a.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "told",
+      "name": "He was told",
+      "question": "Did Lars pass Jasper the news of the takeover, in words or a hint he understood?",
+      "start": 61
+    },
+    {
+      "id": "traded",
+      "name": "Traded on it",
+      "question": "Did Jasper buy knowing of the takeover, and not on a plan he'd already made or on public news?",
+      "start": 84
+    },
+    {
+      "id": "secret",
+      "name": "Still a secret",
+      "question": "Was the takeover undisclosed, material information when he bought?",
+      "start": 86
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-jasper",
+        "label": "Meet Jasper at his flooring shop",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He keeps a stock app open beside the tile catalogue.",
+        "summary": "Jasper has followed Larkspur on a public stock forum since April. On the Thursday before the long weekend he put in an order to buy 10,000 shares if the price fell to $1.10. At supper on the Saturday he told Lars about the order, and Lars went quiet. On the dock on Sunday, Lars said work was about to get interesting and to keep his money where it was. On Tuesday morning Larkspur published drill results, the best in its history; Jasper read them over coffee and raised his order to 40,000.",
+        "reveals": [
+          "fact:supper",
+          "fact:order"
+        ],
+        "lines": [
+          "s4-03a.lead.jasper.01"
+        ]
+      },
+      {
+        "id": "order",
+        "label": "Get the order history from Sallow Securities",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:order"
+        ],
+        "teaser": "When did he decide?",
+        "summary": "Thursday, August 29, 3:40 p.m.: buy 10,000 Larkspur Nickel at $1.10 or better, good until cancelled; the stock was at $1.24. Tuesday, September 3, 8:02 a.m.: amended to 40,000 shares. Filled at $1.10 at 9:41 a.m.",
+        "reveals": [
+          "ev:order"
+        ],
+        "lines": [
+          "s4-03a.lead.player.01"
+        ]
+      },
+      {
+        "id": "news",
+        "label": "Pull Larkspur's public news releases",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What could anyone read on Tuesday morning?",
+        "summary": "Tuesday, September 3, 7:30 a.m., before the market opened: Larkspur reports 2.1 per cent nickel over 40 metres at its Fennimore property, \"the strongest intercept in the company's history\". The stock rose 14 per cent that day.",
+        "reveals": [
+          "ev:news"
+        ],
+        "lines": [
+          "s4-03a.lead.player.02"
+        ]
+      },
+      {
+        "id": "texts",
+        "label": "Read Jasper's texts with Lars",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Six minutes on Monday night.",
+        "summary": "Monday, 9:31 p.m., Lars: \"u still got my hitch? need it sat\". Jasper: \"call me\". Then the six-minute call at 9:40. 9:47 p.m., Jasper: \"ya ill drop it thurs. tell maeve the pie dish is in my truck\".",
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "s4-03a.lead.player.03"
+        ]
+      },
+      {
+        "id": "immunity",
+        "label": "Get the Crown's agreement with Lars",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What was he promised?",
+        "summary": "A letter from the Crown to Lars's lawyer, dated in November: no charge of tipping against Lars, so long as he gives a full statement and testifies \"consistent with that statement\". The statement came after the letter was signed.",
+        "reveals": [
+          "ev:immunity"
+        ],
+        "lines": [
+          "s4-03a.lead.player.04"
+        ]
+      },
+      {
+        "id": "notes",
+        "label": "Get the adviser's full call notes",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown quotes four words.",
+        "summary": "The Crown's disclosure quotes Hamish Pryor's note as \"V. confident. 'Family knows the company.'\" The whole entry, Tuesday 8:02 a.m.: \"Client increasing LKN to 40k. V. confident. 'Family knows the company, bro-in-law's a geologist there, careful people. And the drill results this morning are the best they've had.'\"",
+        "reveals": [
+          "ev:notes"
+        ],
+        "lines": [
+          "s4-03a.lead.player.05"
+        ]
+      },
+      {
+        "id": "forum",
+        "label": "Print Jasper's stock forum history",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He posts as FloorGuy_Carrow.",
+        "summary": "Since April, twenty-three posts about Larkspur's drill program as FloorGuy_Carrow. On the Monday night of the long weekend, someone else posted: \"Buddy at the Greyhorn airstrip says a chopper with Ironstone colours flew into Larkspur's camp twice last week. Something's cooking.\" Forty replies by morning.",
+        "reveals": [
+          "ev:forum"
+        ],
+        "lines": [
+          "s4-03a.lead.player.06"
+        ]
+      },
+      {
+        "id": "volume",
+        "label": "Ask for the commission's trading data",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Who else was buying?",
+        "summary": "In the commission's own spreadsheet: fourteen accounts bought large blocks of Larkspur in the eight trading days before the announcement. Three are under separate investigation, one of them linked to an employee of Ironstone's bank. None is connected to Jasper.",
+        "reveals": [
+          "ev:volume"
+        ],
+        "lines": [
+          "s4-03a.lead.player.07"
+        ]
+      },
+      {
+        "id": "summons",
+        "label": "Read the commission's interview file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Did he have to answer?",
+        "summary": "The commission's letter \"requested\" Jasper's attendance and warned that it \"may issue a summons\" if he didn't come. The transcript opens with the investigator: \"You are required to answer my questions truthfully.\" Twenty minutes in: \"I might have heard something at the lake. I don't know.\"",
+        "reveals": [
+          "ev:summons"
+        ],
+        "lines": [
+          "s4-03a.lead.player.08"
+        ]
+      },
+      {
+        "id": "oduro",
+        "label": "Retain a finance professor",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "What moves a junior miner?",
+        "summary": "Dr. Verity Oduro teaches finance at the university. Junior miners move on drill results; Tuesday's release alone explains a big buy, and retail investors add after good news all the time. The helicopter rumour and the fourteen buyers say the market smelled something. She'll testify, and she'll admit a forum rumour isn't public disclosure.",
+        "reveals": [],
+        "lines": [
+          "s4-03a.lead.oduro.01"
+        ]
+      },
+      {
+        "id": "maeve",
+        "label": "Talk to Maeve Castellane",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "It's her brother's word against her husband's.",
+        "summary": "Maeve has heard about Larkspur's drill program at supper since spring. At supper that Saturday, when Jasper mentioned his order, Lars put his fork down and changed the subject. On Sunday she brought beer down to the dock and heard Lars say \"keep your money where it is\"; Jasper rolled his eyes. She'll testify against her brother's version.",
+        "reveals": [],
+        "lines": [
+          "s4-03a.lead.maeve.01"
+        ]
+      },
+      {
+        "id": "ironstone",
+        "label": "Ask Ironstone Mining about its deal team",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who knew on their side?",
+        "summary": "Ironstone's general counsel answers in one paragraph: the company is co-operating with the commission and won't discuss its deal team with anyone else.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-03a.lead.player.09"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-compelled",
+      "label": "Keep out his answers to the commission",
+      "argument": "Mr. Castellane went to the commission's interview because its letter told him a summons would follow if he didn't, and the investigator began by telling him he was required to answer. A person compelled by law to speak can't have those words used to incriminate him at his own criminal trial. \"I might have heard something at the lake\" was taken under compulsion, and it must be kept from the jury.",
+      "requires": [
+        "ev:summons"
+      ],
+      "grantedLines": [
+        "s4-03a.motion.rao.01",
+        "s4-03a.motion.achterberg.01"
+      ],
+      "deniedLines": [
+        "s4-03a.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead guilty for a sentence at home",
+    "terms": "Jasper pleads guilty to insider trading. The Crown and defence jointly ask for a conditional sentence of two years less a day, served at home, and he pays back the $38,000.",
+    "pressure": {
+      "ids": [
+        "ev:order",
+        "ev:news",
+        "ev:texts",
+        "ev:immunity",
+        "ev:notes"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-03a.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "his-own-order",
+      "label": "His own order",
+      "summary": "Jasper decided to buy Larkspur on the Thursday, before the weekend, and raised his order after the best public drill results in the company's history.",
+      "requires": [
+        "ev:order"
+      ],
+      "shift": {
+        "traded": -2
+      },
+      "themes": [
+        {
+          "id": "thursday",
+          "label": "Thursday",
+          "issues": [
+            "traded"
+          ],
+          "lines": [
+            "s4-03a.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-drill",
+          "label": "The drill results",
+          "issues": [
+            "traded"
+          ],
+          "lines": [
+            "s4-03a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-it",
+      "label": "Keep your money where it is",
+      "summary": "Lars never said \"takeover\", \"Ironstone\" or a price. What he said was a warning not to buy, and Jasper ignored it.",
+      "shift": {
+        "told": -1
+      },
+      "themes": [
+        {
+          "id": "a-warning",
+          "label": "A warning",
+          "issues": [
+            "told"
+          ],
+          "lines": [
+            "s4-03a.opening.player.03"
+          ]
+        },
+        {
+          "id": "a-mood",
+          "label": "A mood",
+          "issues": [
+            "told"
+          ],
+          "lines": [
+            "s4-03a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-market",
+      "label": "The market smelled it",
+      "summary": "By that Monday night strangers on the internet were talking about Ironstone's helicopter, and fourteen other accounts were buying. Jasper was one buyer among many, on public news.",
+      "requires": [
+        "ev:forum"
+      ],
+      "shift": {
+        "traded": -1,
+        "secret": -1
+      },
+      "themes": [
+        {
+          "id": "helicopter",
+          "label": "The helicopter",
+          "issues": [
+            "secret"
+          ],
+          "lines": [
+            "s4-03a.opening.player.05"
+          ]
+        },
+        {
+          "id": "since-april",
+          "label": "Since April",
+          "issues": [
+            "traded"
+          ],
+          "lines": [
+            "s4-03a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ekholm",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ek-deal",
+          "topic": "The offer",
+          "lines": [
+            "s4-03a.direct.achterberg.01",
+            "s4-03a.direct.ekholm.01"
+          ],
+          "effects": {
+            "secret": 4
+          }
+        },
+        {
+          "id": "ek-dock",
+          "topic": "On the dock",
+          "lines": [
+            "s4-03a.direct.achterberg.02",
+            "s4-03a.direct.ekholm.02"
+          ],
+          "effects": {
+            "told": 5
+          }
+        },
+        {
+          "id": "ek-meant",
+          "topic": "What he understood",
+          "objection": "speculation",
+          "lines": [
+            "s4-03a.direct.achterberg.03",
+            "s4-03a.direct.ekholm.03"
+          ],
+          "effects": {
+            "told": 5
+          }
+        },
+        {
+          "id": "ek-call",
+          "topic": "Monday night",
+          "lines": [
+            "s4-03a.direct.achterberg.04",
+            "s4-03a.direct.ekholm.04"
+          ],
+          "effects": {
+            "told": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ek-x-deal",
+          "kind": "question",
+          "topic": "The promise",
+          "requires": [
+            "ev:immunity"
+          ],
+          "lines": [
+            "s4-03a.cross.player.01",
+            "s4-03a.cross.ekholm.01"
+          ],
+          "effects": {
+            "told": -5
+          }
+        },
+        {
+          "id": "ek-x-words",
+          "kind": "question",
+          "topic": "The words",
+          "lines": [
+            "s4-03a.cross.player.02",
+            "s4-03a.cross.ekholm.02"
+          ],
+          "effects": {
+            "told": -3
+          }
+        },
+        {
+          "id": "ek-x-keep",
+          "kind": "question",
+          "topic": "Keep it where it is",
+          "requires": [
+            "fact:supper"
+          ],
+          "lines": [
+            "s4-03a.cross.player.03",
+            "s4-03a.cross.ekholm.03"
+          ],
+          "effects": {
+            "told": -2,
+            "traded": -3
+          }
+        },
+        {
+          "id": "ek-x-hitch",
+          "kind": "impeach",
+          "topic": "The hitch",
+          "requires": [
+            "ev:texts"
+          ],
+          "after": "said:ek-call",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-03a.cross.player.04",
+            "s4-03a.cross.ekholm.04"
+          ],
+          "effects": {
+            "told": -4
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-03a.broken.ekholm.01"
+        ],
+        "effects": {
+          "told": -3
+        }
+      }
+    },
+    {
+      "id": "sokol",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "so-timing",
+          "topic": "The timing",
+          "lines": [
+            "s4-03a.direct.achterberg.05",
+            "s4-03a.direct.sokol.01"
+          ],
+          "effects": {
+            "traded": 5,
+            "told": 2
+          }
+        },
+        {
+          "id": "so-profit",
+          "topic": "The profit",
+          "lines": [
+            "s4-03a.direct.achterberg.06",
+            "s4-03a.direct.sokol.02"
+          ],
+          "effects": {
+            "traded": 3
+          }
+        },
+        {
+          "id": "so-interview",
+          "topic": "The interview",
+          "excludedBy": "exclude-compelled",
+          "lines": [
+            "s4-03a.direct.achterberg.07",
+            "s4-03a.direct.sokol.03"
+          ],
+          "effects": {
+            "told": 6,
+            "traded": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "so-x-order",
+          "kind": "question",
+          "topic": "Thursday",
+          "requires": [
+            "ev:order"
+          ],
+          "lines": [
+            "s4-03a.cross.player.05",
+            "s4-03a.cross.sokol.01"
+          ],
+          "effects": {
+            "traded": -4
+          }
+        },
+        {
+          "id": "so-x-news",
+          "kind": "question",
+          "topic": "Tuesday at 7:30",
+          "requires": [
+            "ev:news"
+          ],
+          "lines": [
+            "s4-03a.cross.player.06",
+            "s4-03a.cross.sokol.02"
+          ],
+          "effects": {
+            "traded": -2
+          }
+        },
+        {
+          "id": "so-x-others",
+          "kind": "question",
+          "topic": "Fourteen buyers",
+          "requires": [
+            "ev:volume"
+          ],
+          "lines": [
+            "s4-03a.cross.player.07",
+            "s4-03a.cross.sokol.03"
+          ],
+          "effects": {
+            "secret": -3,
+            "traded": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "isla",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "is-heard",
+          "topic": "What she heard",
+          "lines": [
+            "s4-03a.direct.achterberg.08",
+            "s4-03a.direct.isla.01"
+          ],
+          "effects": {
+            "told": 5,
+            "traded": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "is-x-board",
+          "kind": "question",
+          "topic": "The paddleboard",
+          "lines": [
+            "s4-03a.cross.player.08",
+            "s4-03a.cross.isla.01"
+          ],
+          "effects": {
+            "told": -3
+          }
+        },
+        {
+          "id": "is-x-more",
+          "kind": "question",
+          "topic": "\"More\"",
+          "requires": [
+            "fact:supper"
+          ],
+          "lines": [
+            "s4-03a.cross.player.09",
+            "s4-03a.cross.isla.02"
+          ],
+          "effects": {
+            "traded": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "pryor",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "pr-call",
+          "topic": "Tuesday morning",
+          "lines": [
+            "s4-03a.direct.achterberg.09",
+            "s4-03a.direct.pryor.01"
+          ],
+          "effects": {
+            "told": 4,
+            "traded": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pr-x-full",
+          "kind": "impeach",
+          "topic": "The whole note",
+          "requires": [
+            "ev:notes"
+          ],
+          "after": "said:pr-call",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-03a.cross.player.10",
+            "s4-03a.cross.pryor.01"
+          ],
+          "effects": {
+            "traded": -4
+          }
+        },
+        {
+          "id": "pr-x-book",
+          "kind": "question",
+          "topic": "Your other clients",
+          "lines": [
+            "s4-03a.cross.player.11",
+            "s4-03a.cross.pryor.02"
+          ],
+          "effects": {
+            "traded": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "oduro",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:oduro"
+      ],
+      "direct": [
+        {
+          "id": "od-news",
+          "topic": "Drill results",
+          "lines": [
+            "s4-03a.direct.player.01",
+            "s4-03a.direct.oduro.01"
+          ],
+          "effects": {
+            "traded": -2
+          }
+        },
+        {
+          "id": "od-smell",
+          "topic": "The market",
+          "lines": [
+            "s4-03a.direct.player.02",
+            "s4-03a.direct.oduro.02"
+          ],
+          "effects": {
+            "secret": -4
+          }
+        },
+        {
+          "id": "od-order",
+          "topic": "Adding after good news",
+          "requires": [
+            "ev:order"
+          ],
+          "lines": [
+            "s4-03a.direct.player.03",
+            "s4-03a.direct.oduro.03"
+          ],
+          "effects": {
+            "traded": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "od-x-rumour",
+          "kind": "question",
+          "topic": "A rumour",
+          "lines": [
+            "s4-03a.cross.achterberg.01",
+            "s4-03a.cross.oduro.01"
+          ],
+          "effects": {
+            "secret": 4
+          }
+        },
+        {
+          "id": "od-x-forty",
+          "kind": "question",
+          "topic": "Four times",
+          "lines": [
+            "s4-03a.cross.achterberg.02",
+            "s4-03a.cross.oduro.02"
+          ],
+          "effects": {
+            "traded": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "maeve",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:maeve"
+      ],
+      "direct": [
+        {
+          "id": "mv-spring",
+          "topic": "Since April",
+          "lines": [
+            "s4-03a.direct.player.04",
+            "s4-03a.direct.maeve.01"
+          ],
+          "effects": {
+            "traded": -2
+          }
+        },
+        {
+          "id": "mv-supper",
+          "topic": "Saturday supper",
+          "lines": [
+            "s4-03a.direct.player.05",
+            "s4-03a.direct.maeve.02"
+          ],
+          "effects": {
+            "traded": -2
+          }
+        },
+        {
+          "id": "mv-dock",
+          "topic": "The dock",
+          "lines": [
+            "s4-03a.direct.player.06",
+            "s4-03a.direct.maeve.03"
+          ],
+          "effects": {
+            "told": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mv-x-husband",
+          "kind": "question",
+          "topic": "Her husband",
+          "lines": [
+            "s4-03a.cross.achterberg.03",
+            "s4-03a.cross.maeve.01"
+          ],
+          "effects": {
+            "told": 1
+          }
+        },
+        {
+          "id": "mv-x-after",
+          "kind": "question",
+          "topic": "After the dock",
+          "lines": [
+            "s4-03a.cross.achterberg.04",
+            "s4-03a.cross.maeve.02"
+          ],
+          "effects": {
+            "told": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "jasper",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ja-order",
+          "topic": "Thursday",
+          "requires": [
+            "ev:order"
+          ],
+          "lines": [
+            "s4-03a.direct.player.07",
+            "s4-03a.direct.jasper.01"
+          ],
+          "effects": {
+            "traded": -3
+          }
+        },
+        {
+          "id": "ja-tuesday",
+          "topic": "Tuesday morning",
+          "requires": [
+            "ev:news"
+          ],
+          "lines": [
+            "s4-03a.direct.player.08",
+            "s4-03a.direct.jasper.02"
+          ],
+          "effects": {
+            "traded": -3
+          }
+        },
+        {
+          "id": "ja-dock",
+          "topic": "The dock",
+          "lines": [
+            "s4-03a.direct.player.09",
+            "s4-03a.direct.jasper.03"
+          ],
+          "effects": {
+            "told": -3
+          }
+        },
+        {
+          "id": "ja-hitch",
+          "topic": "Monday night",
+          "requires": [
+            "ev:texts"
+          ],
+          "lines": [
+            "s4-03a.direct.player.10",
+            "s4-03a.direct.jasper.04"
+          ],
+          "effects": {
+            "told": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ja-x-biggest",
+          "kind": "question",
+          "topic": "The biggest trade",
+          "lines": [
+            "s4-03a.cross.achterberg.05",
+            "s4-03a.cross.jasper.01"
+          ],
+          "effects": {
+            "traded": 2
+          }
+        },
+        {
+          "id": "ja-x-more",
+          "kind": "question",
+          "topic": "\"Should I buy more?\"",
+          "lines": [
+            "s4-03a.cross.achterberg.06",
+            "s4-03a.cross.jasper.02"
+          ],
+          "effects": {
+            "told": 3
+          }
+        },
+        {
+          "id": "ja-x-press",
+          "kind": "press",
+          "topic": "He told you",
+          "composure": 30,
+          "holdLines": [
+            "s4-03a.cross.jasper.03"
+          ],
+          "lines": [
+            "s4-03a.cross.achterberg.07",
+            "s4-03a.cross.jasper.04"
+          ],
+          "effects": {
+            "told": 2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-03a.broken.jasper.01"
+        ],
+        "effects": {
+          "told": 4,
+          "traded": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "trade-ex",
+      "name": "the trade confirmation",
+      "description": "Sallow Securities, Tuesday, September 3, 9:41 a.m.: bought 40,000 Larkspur Nickel at $1.10. Paid from the Castellane Flooring line of credit.",
+      "side": "claim",
+      "through": [
+        "sokol",
+        "pryor",
+        "jasper"
+      ],
+      "effects": {
+        "traded": 3
+      },
+      "lines": [
+        "s4-03a.exhibit.achterberg.01"
+      ]
+    },
+    {
+      "id": "calls-ex",
+      "name": "the phone records",
+      "description": "Monday, September 2, 9:40 p.m.: a six-minute call from Lars Ekholm to Jasper Castellane.",
+      "side": "claim",
+      "through": [
+        "sokol",
+        "ekholm",
+        "jasper"
+      ],
+      "effects": {
+        "told": 3
+      },
+      "lines": [
+        "s4-03a.exhibit.achterberg.02"
+      ]
+    },
+    {
+      "id": "offer-ex",
+      "name": "Ironstone's offer letter",
+      "description": "Ironstone Mining to Larkspur's board, Thursday, August 29, \"strictly confidential\": an offer for all shares at $2.05.",
+      "side": "claim",
+      "through": [
+        "ekholm",
+        "sokol"
+      ],
+      "effects": {
+        "secret": 4
+      },
+      "lines": [
+        "s4-03a.exhibit.achterberg.03"
+      ]
+    },
+    {
+      "id": "note-ex",
+      "name": "the adviser's note, as quoted",
+      "description": "From the Crown's disclosure: \"Client increasing LKN to 40k. V. confident. 'Family knows the company.'\"",
+      "side": "claim",
+      "through": [
+        "pryor",
+        "jasper",
+        "sokol"
+      ],
+      "effects": {
+        "told": 3
+      },
+      "lines": [
+        "s4-03a.exhibit.achterberg.04"
+      ]
+    },
+    {
+      "id": "order-ex",
+      "name": "the order history",
+      "description": "Thursday, August 29, 3:40 p.m.: buy 10,000 Larkspur Nickel at $1.10, good until cancelled. Amended Tuesday 8:02 a.m. to 40,000.",
+      "side": "defence",
+      "through": [
+        "sokol",
+        "jasper",
+        "pryor",
+        "oduro"
+      ],
+      "effects": {
+        "traded": -4
+      },
+      "requires": [
+        "ev:order"
+      ],
+      "lines": [
+        "s4-03a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "news-ex",
+      "name": "Larkspur's drill release",
+      "description": "Tuesday, September 3, 7:30 a.m.: \"Larkspur reports 2.1% nickel over 40 metres at Fennimore, the strongest intercept in the company's history.\"",
+      "side": "defence",
+      "through": [
+        "oduro",
+        "pryor",
+        "sokol",
+        "jasper"
+      ],
+      "effects": {
+        "traded": -3
+      },
+      "requires": [
+        "ev:news"
+      ],
+      "lines": [
+        "s4-03a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "the hitch texts",
+      "description": "Monday, 9:31 p.m., Lars: \"u still got my hitch? need it sat\". 9:47 p.m., Jasper: \"ya ill drop it thurs. tell maeve the pie dish is in my truck\".",
+      "side": "defence",
+      "through": [
+        "ekholm",
+        "jasper",
+        "sokol"
+      ],
+      "effects": {
+        "told": -3
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "s4-03a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "fullnote-ex",
+      "name": "the adviser's whole note",
+      "description": "\"Client increasing LKN to 40k. V. confident. 'Family knows the company, bro-in-law's a geologist there, careful people. And the drill results this morning are the best they've had.'\"",
+      "side": "defence",
+      "through": [
+        "pryor",
+        "jasper"
+      ],
+      "effects": {
+        "traded": -2
+      },
+      "requires": [
+        "ev:notes"
+      ],
+      "lines": [
+        "s4-03a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "forum-ex",
+      "name": "the forum history",
+      "description": "FloorGuy_Carrow: twenty-three posts on Larkspur since April. Monday night, another user: \"a chopper with Ironstone colours flew into Larkspur's camp twice last week. Something's cooking.\"",
+      "side": "defence",
+      "through": [
+        "jasper",
+        "oduro",
+        "maeve"
+      ],
+      "effects": {
+        "secret": -2,
+        "traded": -2
+      },
+      "requires": [
+        "ev:forum"
+      ],
+      "lines": [
+        "s4-03a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "immunity-ex",
+      "name": "the Crown's letter to Lars's lawyer",
+      "description": "No charge of tipping against Lars Ekholm, provided he testifies \"consistent with that statement\".",
+      "side": "defence",
+      "through": [
+        "ekholm",
+        "sokol"
+      ],
+      "effects": {
+        "told": -3
+      },
+      "requires": [
+        "ev:immunity"
+      ],
+      "lines": [
+        "s4-03a.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "volume-ex",
+      "name": "the commission's trading data",
+      "description": "Fourteen accounts bought large blocks of Larkspur in the eight trading days before the announcement; three under separate investigation; none connected to the accused.",
+      "side": "defence",
+      "through": [
+        "sokol",
+        "oduro"
+      ],
+      "effects": {
+        "secret": -2,
+        "traded": -1
+      },
+      "requires": [
+        "ev:volume"
+      ],
+      "lines": [
+        "s4-03a.exhibit.player.07"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-thursday",
+      "party": "defence",
+      "label": "Thursday",
+      "issue": "traded",
+      "delta": -3,
+      "needs": [
+        "exhibit:order-ex"
+      ],
+      "lines": [
+        "s4-03a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-drill",
+      "party": "defence",
+      "label": "Seven-thirty",
+      "issue": "traded",
+      "delta": -3,
+      "needs": [
+        "exhibit:news-ex"
+      ],
+      "lines": [
+        "s4-03a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-hitch",
+      "party": "defence",
+      "label": "A hitch and a pie dish",
+      "issue": "told",
+      "delta": -3,
+      "needs": [
+        "impeached:ek-x-hitch"
+      ],
+      "lines": [
+        "s4-03a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-deal",
+      "party": "defence",
+      "label": "His promise",
+      "issue": "told",
+      "delta": -3,
+      "needs": [
+        "said:ek-x-deal"
+      ],
+      "lines": [
+        "s4-03a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-note",
+      "party": "defence",
+      "label": "The rest of the note",
+      "issue": "traded",
+      "delta": -3,
+      "needs": [
+        "impeached:pr-x-full"
+      ],
+      "lines": [
+        "s4-03a.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-warning",
+      "party": "defence",
+      "label": "A warning",
+      "issue": "told",
+      "delta": -2,
+      "needs": [
+        "said:ek-x-keep"
+      ],
+      "lines": [
+        "s4-03a.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-dock",
+      "party": "claim",
+      "label": "The dock",
+      "issue": "told",
+      "delta": 5,
+      "needs": [
+        "said:ek-dock"
+      ],
+      "lines": [
+        "s4-03a.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "c-more",
+      "party": "claim",
+      "label": "\"Should I buy more?\"",
+      "issue": "told",
+      "delta": 4,
+      "needs": [
+        "said:is-heard"
+      ],
+      "lines": [
+        "s4-03a.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "c-forty",
+      "party": "claim",
+      "label": "Forty thousand",
+      "issue": "traded",
+      "delta": 5,
+      "needs": [
+        "said:so-timing"
+      ],
+      "lines": [
+        "s4-03a.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "c-family",
+      "party": "claim",
+      "label": "Family knows",
+      "issue": "told",
+      "delta": 3,
+      "needs": [
+        "said:pr-call"
+      ],
+      "lines": [
+        "s4-03a.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "c-secret",
+      "party": "claim",
+      "label": "Strictly confidential",
+      "issue": "secret",
+      "delta": 4,
+      "needs": [
+        "exhibit:offer-ex"
+      ],
+      "lines": [
+        "s4-03a.closing.achterberg.05"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-03a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-03a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-03a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-03a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-03a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-03a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "s4-03a.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:met"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "s4-03a.recall.achterberg.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "s4-03a.recall.achterberg.03"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-03a.outcome.rao.01",
+      "s4-03a.outcome.jasper.01",
+      "s4-03a.outcome.achterberg.01"
+    ],
+    "partial": [
+      "s4-03a.outcome.rao.02",
+      "s4-03a.outcome.jasper.02",
+      "s4-03a.outcome.achterberg.02"
+    ],
+    "loss": [
+      "s4-03a.outcome.rao.03",
+      "s4-03a.outcome.jasper.03",
+      "s4-03a.outcome.achterberg.03"
+    ]
+  },
+  "jury": {
+    "blocs": [
+      {
+        "id": "apps",
+        "label": "the three with trading apps on their phones",
+        "size": 3,
+        "lean": -1,
+        "attention": 65,
+        "listens": [
+          "traded"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've all bought something on good news and lost money on it. They know what a drill result does."
+      },
+      {
+        "id": "families",
+        "label": "the four from big families",
+        "size": 4,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "told"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They know exactly what gets said on a dock after three beers, and who it gets said to."
+      },
+      {
+        "id": "careful",
+        "label": "the three who read the fine print",
+        "size": 3,
+        "lean": 0,
+        "attention": 75,
+        "listens": [
+          "secret",
+          "traded"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A bookkeeper, a pharmacist and a retired bank manager. They want the timeline down to the minute."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest",
+        "size": 2,
+        "lean": 1,
+        "attention": 45,
+        "listens": [
+          "told"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They assume everybody with money trades on a tip. They want to see the tip."
+      }
+    ]
+  },
+  "memento": {
+    "id": "spoon-lure",
+    "name": "A red-and-white fishing spoon",
+    "description": "A battered spoon lure from the tackle box on the Kinsella Lake dock, with a luggage tag tied to the split ring in Jasper's block capitals: \"KEEP YOUR MONEY WHERE IT IS.\""
+  },
+  "lines": [
+    {
+      "id": "s4-03a.intake.player.01",
+      "speaker": "player",
+      "text": "Insider trading. The Crown needs a secret, a tip and a trade made on it. It has the trade."
+    },
+    {
+      "id": "s4-03a.intake.jasper.01",
+      "speaker": "jasper",
+      "text": "I lay floors. I read a stock forum on my lunch break. Now I'm a financial criminal because my brother-in-law said a word on a dock.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-03a.intake.player.02",
+      "speaker": "player",
+      "text": "The Crown has to prove he bought knowing about the takeover. Buying on public news, or on a plan he'd already made, isn't a crime."
+    },
+    {
+      "id": "s4-03a.intake.jasper.02",
+      "speaker": "jasper",
+      "text": "Maeve hasn't spoken to Lars since October. Thanksgiving was two separate turkeys.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03a.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Forty-four thousand dollars, members of the jury. The largest trade of the accused's life, placed four days before a takeover that almost doubled the price."
+    },
+    {
+      "id": "s4-03a.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "On the Sunday evening, on a dock at Kinsella Lake, a man who knew the secret talked to a man who didn't. By Tuesday morning, the second man was buying."
+    },
+    {
+      "id": "s4-03a.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Six people at Larkspur Nickel knew that Ironstone had made an offer. One of them was the accused's brother-in-law."
+    },
+    {
+      "id": "s4-03a.lead.jasper.01",
+      "speaker": "jasper",
+      "text": "He said keep your money where it is. I figured he meant don't buy his company, so he wouldn't look bad. I thought he was being a worrier. He's always been a worrier."
+    },
+    {
+      "id": "s4-03a.lead.player.01",
+      "speaker": "player",
+      "text": "Thursday the 29th, 3:40 in the afternoon. The order was in before anyone drove to the lake."
+    },
+    {
+      "id": "s4-03a.lead.player.02",
+      "speaker": "player",
+      "text": "Seven-thirty Tuesday morning, for anyone with a phone: the best drill results Larkspur ever published. Jasper's call to his broker was at 8:02."
+    },
+    {
+      "id": "s4-03a.lead.player.03",
+      "speaker": "player",
+      "text": "The Crown's six-minute call about the takeover, bracketed by a trailer hitch and a pie dish."
+    },
+    {
+      "id": "s4-03a.lead.player.04",
+      "speaker": "player",
+      "text": "No charge for Lars, as long as he testifies \"consistent with that statement\". He keeps his freedom by keeping his story."
+    },
+    {
+      "id": "s4-03a.lead.player.05",
+      "speaker": "player",
+      "text": "\"And the drill results this morning are the best they've had.\" The Crown cut the note off right before the reason."
+    },
+    {
+      "id": "s4-03a.lead.player.06",
+      "speaker": "player",
+      "text": "Twenty-three posts since April. And on Monday night, a helicopter rumour forty strangers were already talking about."
+    },
+    {
+      "id": "s4-03a.lead.player.07",
+      "speaker": "player",
+      "text": "Fourteen buyers, three under investigation, one tied to Ironstone's own bankers. Somebody was leaking. The data doesn't say it was Lars."
+    },
+    {
+      "id": "s4-03a.lead.player.08",
+      "speaker": "player",
+      "text": "\"You are required to answer my questions.\" Then the Crown wants to use his answers to convict him."
+    },
+    {
+      "id": "s4-03a.lead.oduro.01",
+      "speaker": "oduro",
+      "text": "A junior miner lives and dies by its drill results. If you'd shown me Tuesday's release blind, I'd have told you people would buy."
+    },
+    {
+      "id": "s4-03a.lead.maeve.01",
+      "speaker": "maeve",
+      "text": "Lars is my little brother. I taught him to swim off that dock. And I'm going to sit in a witness box and say he's wrong.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03a.lead.player.09",
+      "speaker": "player",
+      "text": "One paragraph from Ironstone's lawyers, and it says nothing at all."
+    },
+    {
+      "id": "s4-03a.motion.rao.01",
+      "speaker": "rao",
+      "text": "The letter threatened a summons and the investigator told him he was required to answer. That is compulsion in everything but name. His answers can't be used against him here. Excluded."
+    },
+    {
+      "id": "s4-03a.motion.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Noted, My Lady. The Crown's case doesn't rest on the interview."
+    },
+    {
+      "id": "s4-03a.motion.rao.02",
+      "speaker": "rao",
+      "text": "The letter asked; it didn't summon, and he came without a lawyer and could have left. The investigator's opening words trouble me, and the jury will hear them too. The statement is admitted."
+    },
+    {
+      "id": "s4-03a.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Two years less a day, served at home, and he repays the profit. After trial the starting point is penitentiary. Page four of my brief has the cases, Counsel. I've tabbed them for you."
+    },
+    {
+      "id": "s4-03a.opening.player.01",
+      "speaker": "player",
+      "text": "Jasper put in his order for Larkspur on the Thursday afternoon, before anyone got in a car to drive to the lake."
+    },
+    {
+      "id": "s4-03a.opening.player.02",
+      "speaker": "player",
+      "text": "On Tuesday morning, Larkspur told the whole world it had the best drill results in its history. Jasper read them, like anyone could, and bought more."
+    },
+    {
+      "id": "s4-03a.opening.player.03",
+      "speaker": "player",
+      "text": "\"Keep your money where it is.\" That isn't a tip, members of the jury. That's the opposite of a tip."
+    },
+    {
+      "id": "s4-03a.opening.player.04",
+      "speaker": "player",
+      "text": "The Crown needs a secret passed on that dock. What it has is a mood, described by a man who was promised he'd never be charged."
+    },
+    {
+      "id": "s4-03a.opening.player.05",
+      "speaker": "player",
+      "text": "By Monday night, forty strangers on a stock forum were talking about a helicopter in Ironstone colours landing at Larkspur's camp."
+    },
+    {
+      "id": "s4-03a.opening.player.06",
+      "speaker": "player",
+      "text": "Jasper had been writing about Larkspur's drill program since April. He was the last person on that forum who needed a tip."
+    },
+    {
+      "id": "s4-03a.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mr. Ekholm, what did you know on the long weekend?"
+    },
+    {
+      "id": "s4-03a.direct.ekholm.01",
+      "speaker": "ekholm",
+      "text": "That Ironstone had made a confidential offer for Larkspur on the Thursday. Six of us at the company knew."
+    },
+    {
+      "id": "s4-03a.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did you say to the accused on the dock on Sunday evening?"
+    },
+    {
+      "id": "s4-03a.direct.ekholm.02",
+      "speaker": "ekholm",
+      "text": "That things were about to get interesting at work, and to keep his money where it was for a couple of weeks."
+    },
+    {
+      "id": "s4-03a.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "What did the accused understand you to mean?"
+    },
+    {
+      "id": "s4-03a.direct.ekholm.03",
+      "speaker": "ekholm",
+      "text": "Jasper isn't stupid. He understood."
+    },
+    {
+      "id": "s4-03a.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Why did you call him on the Monday night?"
+    },
+    {
+      "id": "s4-03a.direct.ekholm.04",
+      "speaker": "ekholm",
+      "text": "About my trailer hitch. And he asked about work again. I said I couldn't talk about work."
+    },
+    {
+      "id": "s4-03a.cross.player.01",
+      "speaker": "player",
+      "text": "The Crown has promised you won't be charged with tipping, so long as you testify consistently with your statement. Correct?"
+    },
+    {
+      "id": "s4-03a.cross.ekholm.01",
+      "speaker": "ekholm",
+      "text": "I was promised I won't be charged if I tell the truth.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-03a.cross.player.02",
+      "speaker": "player",
+      "text": "On that dock you never said \"takeover\", \"Ironstone\" or a price, did you?"
+    },
+    {
+      "id": "s4-03a.cross.ekholm.02",
+      "speaker": "ekholm",
+      "text": "No. I'm not an idiot."
+    },
+    {
+      "id": "s4-03a.cross.player.03",
+      "speaker": "player",
+      "text": "At supper the night before, he told you he had an order in on Larkspur. So \"keep your money where it is\" meant: don't buy. Didn't it?"
+    },
+    {
+      "id": "s4-03a.cross.ekholm.03",
+      "speaker": "ekholm",
+      "text": "I suppose. I wanted him not to. I didn't want my name anywhere near it."
+    },
+    {
+      "id": "s4-03a.cross.player.04",
+      "speaker": "player",
+      "text": "\"U still got my hitch? Need it Saturday.\" Six minutes later: \"I'll drop it Thursday. Tell Maeve the pie dish is in my truck.\" That's the call, isn't it?"
+    },
+    {
+      "id": "s4-03a.cross.ekholm.04",
+      "speaker": "ekholm",
+      "text": "Mostly the hitch. Mostly.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-03a.broken.ekholm.01",
+      "speaker": "ekholm",
+      "text": "I was scared. The commission had my phone. My lawyer said the deal was the deal: tell them what I said on the dock. So I told them. What Jasper did with it, I honestly don't know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03a.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Ms. Sokol, what did your trading analysis show?"
+    },
+    {
+      "id": "s4-03a.direct.sokol.01",
+      "speaker": "sokol",
+      "text": "The largest trade of his life, four days before the announcement. He raised his order from ten thousand shares to forty thousand the morning after a six-minute call from an insider."
+    },
+    {
+      "id": "s4-03a.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "What did he make?"
+    },
+    {
+      "id": "s4-03a.direct.sokol.02",
+      "speaker": "sokol",
+      "text": "Thirty-eight thousand dollars in four days."
+    },
+    {
+      "id": "s4-03a.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "What did the accused tell you when you interviewed him?"
+    },
+    {
+      "id": "s4-03a.direct.sokol.03",
+      "speaker": "sokol",
+      "text": "That he \"might have heard something at the lake\"."
+    },
+    {
+      "id": "s4-03a.cross.player.05",
+      "speaker": "player",
+      "text": "When was his order for Larkspur first entered?"
+    },
+    {
+      "id": "s4-03a.cross.sokol.01",
+      "speaker": "sokol",
+      "text": "Thursday, August 29, at 3:40 p.m. Good until cancelled, at $1.10."
+    },
+    {
+      "id": "s4-03a.cross.player.06",
+      "speaker": "player",
+      "text": "What did Larkspur publish at 7:30 that Tuesday morning, half an hour before his call?"
+    },
+    {
+      "id": "s4-03a.cross.sokol.02",
+      "speaker": "sokol",
+      "text": "Drill results. Very good ones. The best they'd had."
+    },
+    {
+      "id": "s4-03a.cross.player.07",
+      "speaker": "player",
+      "text": "How many other accounts bought large blocks of Larkspur that week?"
+    },
+    {
+      "id": "s4-03a.cross.sokol.03",
+      "speaker": "sokol",
+      "text": "Fourteen. Three are under separate investigation. None is connected to the accused."
+    },
+    {
+      "id": "s4-03a.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "Isla, what did you hear on the dock that Sunday?"
+    },
+    {
+      "id": "s4-03a.direct.isla.01",
+      "speaker": "isla",
+      "text": "Uncle Jasper said, \"So should I buy more?\" And Dad said, \"I didn't say anything,\" and laughed."
+    },
+    {
+      "id": "s4-03a.cross.player.08",
+      "speaker": "player",
+      "text": "Where were you when you heard that?"
+    },
+    {
+      "id": "s4-03a.cross.isla.01",
+      "speaker": "isla",
+      "text": "On my paddleboard. Maybe thirty metres out. I had one earbud in."
+    },
+    {
+      "id": "s4-03a.cross.player.09",
+      "speaker": "player",
+      "text": "\"Buy more.\" Had your uncle already said he'd bought, or ordered, some?"
+    },
+    {
+      "id": "s4-03a.cross.isla.02",
+      "speaker": "isla",
+      "text": "At supper on Saturday he said he'd put an order in on Dad's company. Dad got weird about it and changed the subject."
+    },
+    {
+      "id": "s4-03a.direct.achterberg.09",
+      "speaker": "achterberg",
+      "text": "Mr. Pryor, what did the accused say when he called you on the Tuesday morning?"
+    },
+    {
+      "id": "s4-03a.direct.pryor.01",
+      "speaker": "pryor",
+      "text": "He wanted to go from ten thousand shares to forty. He was very confident. He said, \"Family knows the company.\""
+    },
+    {
+      "id": "s4-03a.cross.player.10",
+      "speaker": "player",
+      "text": "Read us your whole note, please. After \"family knows the company\"."
+    },
+    {
+      "id": "s4-03a.cross.pryor.01",
+      "speaker": "pryor",
+      "text": "\"Bro-in-law's a geologist there, careful people. And the drill results this morning are the best they've had.\" That's the whole entry."
+    },
+    {
+      "id": "s4-03a.cross.player.11",
+      "speaker": "player",
+      "text": "How many of your other clients bought Larkspur that Tuesday?"
+    },
+    {
+      "id": "s4-03a.cross.pryor.02",
+      "speaker": "pryor",
+      "text": "A fair number. It was the best release they'd ever put out. My phone didn't stop."
+    },
+    {
+      "id": "s4-03a.direct.player.01",
+      "speaker": "player",
+      "text": "Dr. Oduro, what moves the price of a junior mining company?"
+    },
+    {
+      "id": "s4-03a.direct.oduro.01",
+      "speaker": "oduro",
+      "text": "Drill results, more than anything. Tuesday's release was the kind that makes a stock jump on its own. It rose fourteen per cent that day with no takeover in the news."
+    },
+    {
+      "id": "s4-03a.direct.player.02",
+      "speaker": "player",
+      "text": "Did the market know something was coming?"
+    },
+    {
+      "id": "s4-03a.direct.oduro.02",
+      "speaker": "oduro",
+      "text": "It smelled something. A helicopter rumour on the forums, heavy buying from more than a dozen accounts. Somebody was leaking. The data can't tell you who."
+    },
+    {
+      "id": "s4-03a.direct.player.03",
+      "speaker": "player",
+      "text": "Is it unusual for someone with a standing order to raise it after good news?"
+    },
+    {
+      "id": "s4-03a.direct.oduro.03",
+      "speaker": "oduro",
+      "text": "It's the most ordinary thing a retail investor does. Good news, buy more."
+    },
+    {
+      "id": "s4-03a.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A rumour on a stock forum is not public disclosure, is it, Doctor?"
+    },
+    {
+      "id": "s4-03a.cross.oduro.01",
+      "speaker": "oduro",
+      "text": "Legally, no. It isn't."
+    },
+    {
+      "id": "s4-03a.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Ordinary investors add after good news. Do they quadruple, on borrowed money?"
+    },
+    {
+      "id": "s4-03a.cross.oduro.02",
+      "speaker": "oduro",
+      "text": "Some do. It's not wise. It isn't rare."
+    },
+    {
+      "id": "s4-03a.direct.player.04",
+      "speaker": "player",
+      "text": "How long had Jasper been interested in Larkspur?"
+    },
+    {
+      "id": "s4-03a.direct.maeve.01",
+      "speaker": "maeve",
+      "text": "Since April. He talked about their drill program at supper until I banned it from the table."
+    },
+    {
+      "id": "s4-03a.direct.player.05",
+      "speaker": "player",
+      "text": "What happened at supper on the Saturday?"
+    },
+    {
+      "id": "s4-03a.direct.maeve.02",
+      "speaker": "maeve",
+      "text": "Jasper said he'd put an order in on Larkspur. Lars put his fork down and changed the subject. That's what Lars does."
+    },
+    {
+      "id": "s4-03a.direct.player.06",
+      "speaker": "player",
+      "text": "Were you at the dock on Sunday?"
+    },
+    {
+      "id": "s4-03a.direct.maeve.03",
+      "speaker": "maeve",
+      "text": "I brought the beer down. Lars was saying \"keep your money where it is\", and Jasper rolled his eyes at him. That was it."
+    },
+    {
+      "id": "s4-03a.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You'd say whatever keeps your husband out of jail, wouldn't you?"
+    },
+    {
+      "id": "s4-03a.cross.maeve.01",
+      "speaker": "maeve",
+      "text": "I'm calling my little brother wrong under oath. Ask yourself what that costs me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03a.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "You didn't hear what was said before you came down with the beer, did you?"
+    },
+    {
+      "id": "s4-03a.cross.maeve.02",
+      "speaker": "maeve",
+      "text": "No. I heard the end."
+    },
+    {
+      "id": "s4-03a.direct.player.07",
+      "speaker": "player",
+      "text": "When did you decide to buy Larkspur?"
+    },
+    {
+      "id": "s4-03a.direct.jasper.01",
+      "speaker": "jasper",
+      "text": "The Thursday before the long weekend. I put in an order at a dollar ten and went home to pack the truck."
+    },
+    {
+      "id": "s4-03a.direct.player.08",
+      "speaker": "player",
+      "text": "Why raise it to forty thousand?"
+    },
+    {
+      "id": "s4-03a.direct.jasper.02",
+      "speaker": "jasper",
+      "text": "I read the drill results at seven-thirty with my coffee. Best they'd ever had. I called Hamish at eight."
+    },
+    {
+      "id": "s4-03a.direct.player.09",
+      "speaker": "player",
+      "text": "What did Lars say to you on the dock?"
+    },
+    {
+      "id": "s4-03a.direct.jasper.03",
+      "speaker": "jasper",
+      "text": "\"Keep your money where it is.\" I figured he meant don't buy his company, so he wouldn't look bad. He's been a worrier since he was twelve."
+    },
+    {
+      "id": "s4-03a.direct.player.10",
+      "speaker": "player",
+      "text": "What was the Monday night call about?"
+    },
+    {
+      "id": "s4-03a.direct.jasper.04",
+      "speaker": "jasper",
+      "text": "His trailer hitch. I still have it, actually. And a pie dish."
+    },
+    {
+      "id": "s4-03a.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Forty-four thousand dollars, borrowed. The biggest trade of your life, four days before a takeover."
+    },
+    {
+      "id": "s4-03a.cross.jasper.01",
+      "speaker": "jasper",
+      "text": "And the best drill results of their life, the same morning."
+    },
+    {
+      "id": "s4-03a.cross.achterberg.06",
+      "speaker": "achterberg",
+      "text": "On the dock you asked, \"So should I buy more?\" Didn't you?"
+    },
+    {
+      "id": "s4-03a.cross.jasper.02",
+      "speaker": "jasper",
+      "text": "As a joke. Because he'd gone all quiet at supper. He didn't laugh at first."
+    },
+    {
+      "id": "s4-03a.cross.jasper.03",
+      "speaker": "jasper",
+      "text": "He told me to keep my money where it was. I didn't listen. That's on me, not on him.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-03a.cross.achterberg.07",
+      "speaker": "achterberg",
+      "text": "He told you, and you bought. That's the whole of it, isn't it?"
+    },
+    {
+      "id": "s4-03a.cross.jasper.04",
+      "speaker": "jasper",
+      "text": "He told me nothing! That's what's so stupid about all of this!",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-03a.broken.jasper.01",
+      "speaker": "jasper",
+      "text": "Fine. When he said \"interesting\", I thought, something's up at Larkspur. Maybe that's why I went to forty instead of twenty. I don't know anymore. I honestly don't.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03a.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Forty thousand shares. Borrowed money. Tuesday morning."
+    },
+    {
+      "id": "s4-03a.exhibit.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Six minutes, on the night before the trade."
+    },
+    {
+      "id": "s4-03a.exhibit.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Strictly confidential, members of the jury. Six people knew."
+    },
+    {
+      "id": "s4-03a.exhibit.achterberg.04",
+      "speaker": "achterberg",
+      "text": "\"Family knows the company.\" His words."
+    },
+    {
+      "id": "s4-03a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Entered on the Thursday, before the lake, before the dock."
+    },
+    {
+      "id": "s4-03a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Public, at seven-thirty, for anyone with a phone."
+    },
+    {
+      "id": "s4-03a.exhibit.player.03",
+      "speaker": "player",
+      "text": "A trailer hitch and a pie dish, on either side of the Crown's six minutes."
+    },
+    {
+      "id": "s4-03a.exhibit.player.04",
+      "speaker": "player",
+      "text": "The rest of the sentence the Crown left out."
+    },
+    {
+      "id": "s4-03a.exhibit.player.05",
+      "speaker": "player",
+      "text": "Since April, in public, under his own forum name."
+    },
+    {
+      "id": "s4-03a.exhibit.player.06",
+      "speaker": "player",
+      "text": "His freedom, members of the jury, on condition he tells it the same way."
+    },
+    {
+      "id": "s4-03a.exhibit.player.07",
+      "speaker": "player",
+      "text": "Fourteen buyers. The Crown charged the one with a brother-in-law."
+    },
+    {
+      "id": "s4-03a.closing.player.01",
+      "speaker": "player",
+      "text": "Jasper's order went in on Thursday afternoon. Whatever was said on Sunday, he'd already decided."
+    },
+    {
+      "id": "s4-03a.closing.player.02",
+      "speaker": "player",
+      "text": "At seven-thirty Tuesday morning, Larkspur told the world its best news ever. At eight, Jasper bought more. So did half of Mr. Pryor's clients."
+    },
+    {
+      "id": "s4-03a.closing.player.03",
+      "speaker": "player",
+      "text": "The six-minute call was about a trailer hitch. Lars admitted it, once he saw his own texts."
+    },
+    {
+      "id": "s4-03a.closing.player.04",
+      "speaker": "player",
+      "text": "Lars Ekholm keeps his freedom by telling that dock story the Crown's way. Weigh every word of it with that in mind."
+    },
+    {
+      "id": "s4-03a.closing.player.05",
+      "speaker": "player",
+      "text": "\"And the drill results this morning are the best they've had.\" That's what Jasper said he was buying on. It was in the note all along."
+    },
+    {
+      "id": "s4-03a.closing.player.06",
+      "speaker": "player",
+      "text": "Lars told you himself: he meant don't buy. A warning isn't a tip because it was ignored."
+    },
+    {
+      "id": "s4-03a.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "\"Things are about to get interesting at work.\" From the one man in the family who knew the secret, two days before the trade."
+    },
+    {
+      "id": "s4-03a.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "A seventeen-year-old on a paddleboard heard him ask, \"So should I buy more?\" Nobody asks that about a mood."
+    },
+    {
+      "id": "s4-03a.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Ten thousand became forty thousand, on borrowed money, the morning after the insider's call."
+    },
+    {
+      "id": "s4-03a.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "\"Family knows the company.\" He told his own adviser where his confidence came from."
+    },
+    {
+      "id": "s4-03a.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "A rumour about a helicopter is not a takeover offer. The offer was strictly confidential, and six people knew it."
+    },
+    {
+      "id": "s4-03a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Brokerages keep every order, every change, to the second. Find out when he first decided, not just when he bought."
+    },
+    {
+      "id": "s4-03a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "If he was made to answer the commission's questions, those answers can't be used to convict him. Read how the interview started."
+    },
+    {
+      "id": "s4-03a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Insider trading puts juries to sleep. Give them the dock, the hitch and the pie dish. They'll stay awake for a family fight."
+    },
+    {
+      "id": "s4-03a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "When the Crown gives a witness immunity, there's a letter. Ask for it, and read what he has to say to keep it."
+    },
+    {
+      "id": "s4-03a.recall.brady.01",
+      "speaker": "brady",
+      "text": "A quote in disclosure is a quote someone chose. Get the whole document behind it."
+    },
+    {
+      "id": "s4-03a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Achterberg tabs his brief by page and line. If you can't give him a page number, he'll make the jury notice."
+    },
+    {
+      "id": "s4-03a.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I've reread the transcript of the last time you beat me. Twice. Page forty-one, mostly."
+    },
+    {
+      "id": "s4-03a.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. A firm of your own. I hope you've hired someone to keep your page references straight."
+    },
+    {
+      "id": "s4-03a.recall.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You used to borrow my tab dividers. I've brought my own today, and I'll be keeping them."
+    },
+    {
+      "id": "s4-03a.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Mr. Castellane, the jury has found you not guilty. You are free to go."
+    },
+    {
+      "id": "s4-03a.outcome.jasper.01",
+      "speaker": "jasper",
+      "text": "I'm going to sell every share I own and buy floor tile. Tile never got anyone arrested.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03a.outcome.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. The order history. I should have asked for it before you did. Noted for next time."
+    },
+    {
+      "id": "s4-03a.outcome.rao.02",
+      "speaker": "rao",
+      "text": "The jury cannot agree, and I won't keep them any longer. I declare a mistrial. Mr. Achterberg, the Crown will tell me within thirty days whether it means to try Mr. Castellane again."
+    },
+    {
+      "id": "s4-03a.outcome.jasper.02",
+      "speaker": "jasper",
+      "text": "So we all go back to the lake next summer and pretend nothing happened? Great. Great.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03a.outcome.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Half the jury believed the pie dish. I'll be thinking about the pie dish."
+    },
+    {
+      "id": "s4-03a.outcome.rao.03",
+      "speaker": "rao",
+      "text": "Guilty of insider trading. Mr. Castellane, I'll hear sentencing submissions in four weeks. The Crown will be seeking the profit back as well."
+    },
+    {
+      "id": "s4-03a.outcome.jasper.03",
+      "speaker": "jasper",
+      "text": "Tell Maeve she can call her brother now. One of us should still have family.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03a.outcome.achterberg.03",
+      "speaker": "achterberg",
+      "text": "The dock and the forty thousand, Counsel. In the end the jury put them side by side."
+    }
+  ]
+}
