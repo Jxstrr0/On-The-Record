@@ -82,6 +82,144 @@ word timings are here, in `public/voice/timings.json`.
 | Line | Voice | Made | Notes |
 | --- | --- | --- | --- |
 | d1-01.cross.haddad.03 (Amira Haddad) | ElevenLabs stock voice "Hope", eleven_multilingual_v2 | 3 December 2026, 59 credits | Test line for lip-sync; audio and timings unchanged |
+| d1-01.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 118 credits | |
+| d1-01.intake.player.01.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 22 credits | |
+| d1-01.intake.player.01.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 22 credits | |
+| d1-01.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 107 credits | |
+| d1-01.intake.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 96 credits | |
+| d1-01.lead.dupuis.01 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 83 credits | |
+| d1-01.lead.player.01.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 43 credits | |
+| d1-01.lead.player.01.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 43 credits | |
+| d1-01.lead.dupuis.02 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 113 credits | |
+| d1-01.lead.dupuis.03 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 102 credits | |
+| d1-01.lead.haddad.01 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 124 credits | |
+| d1-01.lead.haddad.02 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 89 credits | |
+| d1-01.lead.becker.01 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 112 credits | |
+| d1-01.lead.becker.02 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 130 credits | |
+| d1-01.lead.player.02.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 82 credits | |
+| d1-01.lead.player.02.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 82 credits | |
+| d1-01.lead.becker.03 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 115 credits | |
+| d1-01.lead.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 122 credits | |
+| d1-01.lead.reyes.02 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 107 credits | |
+| d1-01.lead.player.03.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 112 credits | |
+| d1-01.lead.player.03.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 112 credits | |
+| d1-01.lead.player.04.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 79 credits | |
+| d1-01.lead.player.04.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 79 credits | |
+| d1-01.lead.szabo.01 (szabo) | ElevenLabs voice "T Buzwah", eleven_v4 | 3 December 2026, 114 credits | |
+| d1-01.lead.szabo.02 (szabo) | ElevenLabs voice "T Buzwah", eleven_v4 | 3 December 2026, 95 credits | |
+| d1-01.motion.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 96 credits | |
+| d1-01.offer.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 151 credits | |
+| d1-01.direct.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 60 credits | |
+| d1-01.direct.becker.01 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 97 credits | |
+| d1-01.direct.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 21 credits | |
+| d1-01.direct.becker.02 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 26 credits | |
+| d1-01.direct.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 23 credits | |
+| d1-01.direct.becker.03 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 65 credits | |
+| d1-01.direct.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 47 credits | |
+| d1-01.direct.becker.04 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 56 credits | |
+| d1-01.direct.crake.05 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 42 credits | |
+| d1-01.direct.becker.05 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 49 credits | |
+| d1-01.direct.crake.06 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 35 credits | |
+| d1-01.direct.becker.06 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 46 credits | |
+| d1-01.motion.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 225 credits | |
+| d1-01.cross.player.01.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 51 credits | |
+| d1-01.cross.player.01.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 51 credits | |
+| d1-01.cross.becker.01 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 66 credits | |
+| d1-01.cross.player.02.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 43 credits | |
+| d1-01.cross.player.02.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 43 credits | |
+| d1-01.cross.becker.02 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 56 credits | |
+| d1-01.cross.player.03.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 46 credits | |
+| d1-01.cross.player.03.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 46 credits | |
+| d1-01.cross.becker.03 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 68 credits | |
+| d1-01.cross.player.04.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 76 credits | |
+| d1-01.cross.player.04.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 76 credits | |
+| d1-01.cross.becker.04 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 71 credits | |
+| d1-01.cross.becker.05 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 56 credits | |
+| d1-01.cross.player.05.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 121 credits | |
+| d1-01.cross.player.05.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 121 credits | |
+| d1-01.cross.becker.06 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 86 credits | |
+| d1-01.cross.player.06.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 60 credits | |
+| d1-01.cross.player.06.p2 (player) | ElevenLabs voice "Simon - Clear, Engaging", eleven_v4 | 3 December 2026, 60 credits | |
+| d1-01.cross.becker.07 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 68 credits | |
+| d1-01.cross.player.07.p1 (player) | ElevenLabs voice "Megan - Expressive & Playful", eleven_v4 | 3 December 2026, 49 credits | |
+| d1-01.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 85 credits | |
+| stock.crake.object.relevance (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.crake.object.leading (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.crake.object.speculation (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.crake.noFurther (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.crake.rest.crown (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 46 credits | |
+| stock.crake.call.becker (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 24 credits | |
+| stock.crake.call.reyes (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 31 credits | |
+| stock.okafor.sustained (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.okafor.overruled (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.okafor.recess (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.okafor.cutOff (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.becker.hold (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.reyes.hold (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.haddad.hold (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.dupuis.hold (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 27 credits | |
+| d1-01.broken.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 102 credits | |
+| d1-01.direct.haddad.01 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 70 credits | |
+| d1-01.direct.haddad.02 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 86 credits | |
+| d1-01.direct.haddad.03 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 7 credits | |
+| d1-01.direct.haddad.04 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 59 credits | |
+| d1-01.direct.haddad.05 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 91 credits | |
+| d1-01.cross.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 92 credits | |
+| d1-01.cross.haddad.01 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 22 credits | |
+| d1-01.cross.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 72 credits | |
+| d1-01.cross.haddad.02 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 40 credits | |
+| d1-01.direct.dupuis.01 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 109 credits | |
+| d1-01.direct.dupuis.02 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 55 credits | |
+| d1-01.direct.dupuis.03 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 3 credits | |
+| d1-01.direct.dupuis.04 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 42 credits | |
+| d1-01.direct.dupuis.05 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 109 credits | |
+| d1-01.cross.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 54 credits | |
+| d1-01.cross.dupuis.01 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 52 credits | |
+| d1-01.cross.dupuis.02 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 50 credits | |
+| d1-01.cross.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 101 credits | |
+| d1-01.cross.dupuis.03 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 23 credits | |
+| d1-01.cross.becker.08 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 68 credits | |
+| d1-01.cross.becker.09 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 60 credits | |
+| d1-01.broken.becker.01 (becker) | ElevenLabs voice "Nana Margaret - Little Old Lady, Clear", eleven_v4 | 3 December 2026, 109 credits | |
+| d1-01.direct.crake.07 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 42 credits | |
+| d1-01.direct.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 90 credits | |
+| d1-01.direct.crake.08 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 32 credits | |
+| d1-01.direct.reyes.02 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 107 credits | |
+| d1-01.direct.crake.09 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 30 credits | |
+| d1-01.direct.reyes.03 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 51 credits | |
+| d1-01.direct.crake.10 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 28 credits | |
+| d1-01.direct.reyes.04 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 74 credits | |
+| d1-01.direct.crake.11 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 60 credits | |
+| d1-01.direct.reyes.05 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 70 credits | |
+| d1-01.cross.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 23 credits | |
+| d1-01.cross.reyes.02 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 54 credits | |
+| d1-01.cross.reyes.03 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 49 credits | |
+| d1-01.cross.reyes.04 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 37 credits | |
+| d1-01.cross.reyes.05 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 79 credits | |
+| d1-01.cross.reyes.06 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 43 credits | |
+| d1-01.cross.reyes.07 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 42 credits | |
+| d1-01.cross.crake.05 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 46 credits | |
+| d1-01.cross.dupuis.04 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 47 credits | |
+| d1-01.broken.dupuis.01 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 71 credits | |
+| d1-01.exhibit.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 61 credits | |
+| d1-01.exhibit.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 26 credits | |
+| d1-01.exhibit.haddad.01 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 3 December 2026, 33 credits | |
+| d1-01.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 109 credits | |
+| d1-01.opening.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 64 credits | |
+| d1-01.opening.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 81 credits | |
+| d1-01.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 68 credits | |
+| d1-01.closing.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 59 credits | |
+| d1-01.closing.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 64 credits | |
+| d1-01.closing.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 73 credits | |
+| d1-01.closing.crake.05 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 72 credits | |
+| d1-01.outcome.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 68 credits | |
+| d1-01.outcome.dupuis.01 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 49 credits | |
+| d1-01.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 93 credits | |
+| d1-01.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 68 credits | |
+| d1-01.outcome.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 93 credits | |
+| d1-01.outcome.dupuis.02 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 28 credits | |
+| stock.crake.object.hearsay (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 33 credits | |
+| d1-01.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 117 credits | |
 
 ## Code
 

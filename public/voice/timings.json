@@ -1,6 +1,529 @@
 {
   "about": "Word timings for recorded voice lines, by line ID, from ElevenLabs' timestamps. The audio itself lives outside this repo (docs/HANDOFF.md section 9). Times are seconds from the start of the file.",
   "lines": {
+    "d1-01.broken.becker.01": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "I didn't see his face. I saw a red coat by the police car and I was so sure. I wanted to be sure.",
+      "duration": 8.16,
+      "words": [
+        { "word": "I", "start": 0.24, "end": 0.4 },
+        { "word": "didn't", "start": 0.48, "end": 0.72 },
+        { "word": "see", "start": 0.8, "end": 0.88 },
+        { "word": "his", "start": 0.96, "end": 1.2 },
+        { "word": "face.", "start": 1.28, "end": 2.16 },
+        { "word": "I", "start": 2.24, "end": 2.32 },
+        { "word": "saw", "start": 2.4, "end": 2.56 },
+        { "word": "a", "start": 2.64, "end": 2.8 },
+        { "word": "red", "start": 2.96, "end": 3.12 },
+        { "word": "coat", "start": 3.24, "end": 3.36 },
+        { "word": "by", "start": 3.44, "end": 3.52 },
+        { "word": "the", "start": 3.6, "end": 3.68 },
+        { "word": "police", "start": 3.76, "end": 4.08 },
+        { "word": "car", "start": 4.16, "end": 4.32 },
+        { "word": "and", "start": 4.4, "end": 4.56 },
+        { "word": "I", "start": 4.64, "end": 4.72 },
+        { "word": "was", "start": 4.88, "end": 5.04 },
+        { "word": "so", "start": 5.2, "end": 5.36 },
+        { "word": "sure.", "start": 5.52, "end": 6.48 },
+        { "word": "I", "start": 6.6, "end": 6.72 },
+        { "word": "wanted", "start": 6.92, "end": 7.12 },
+        { "word": "to", "start": 7.16, "end": 7.2 },
+        { "word": "be", "start": 7.28, "end": 7.44 },
+        { "word": "sure.", "start": 7.52, "end": 8.24 }
+      ]
+    },
+    "d1-01.broken.dupuis.01": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "Fine, I can't stand him! But I didn't break his stupid truck!",
+      "duration": 4.56,
+      "words": [
+        { "word": "Fine,", "start": 0.16, "end": 0.8 },
+        { "word": "I", "start": 0.88, "end": 0.96 },
+        { "word": "can't", "start": 1.04, "end": 1.28 },
+        { "word": "stand", "start": 1.36, "end": 1.68 },
+        { "word": "him!", "start": 1.76, "end": 2.08 },
+        { "word": "But", "start": 2.4, "end": 2.48 },
+        { "word": "I", "start": 2.56, "end": 2.64 },
+        { "word": "didn't", "start": 2.72, "end": 2.96 },
+        { "word": "break", "start": 3.08, "end": 3.2 },
+        { "word": "his", "start": 3.32, "end": 3.44 },
+        { "word": "stupid", "start": 3.52, "end": 3.92 },
+        { "word": "truck!", "start": 4.12, "end": 4.64 }
+      ]
+    },
+    "d1-01.broken.reyes.01": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "Look, he matched, it was forty below and I wanted everybody inside. Maybe I closed it fast.",
+      "duration": 6.8,
+      "words": [
+        { "word": "Look,", "start": 0.16, "end": 0.6 },
+        { "word": "he", "start": 0.72, "end": 0.88 },
+        { "word": "matched,", "start": 0.96, "end": 1.76 },
+        { "word": "it", "start": 1.8, "end": 1.84 },
+        { "word": "was", "start": 1.96, "end": 2.08 },
+        { "word": "forty", "start": 2.16, "end": 2.4 },
+        { "word": "below", "start": 2.48, "end": 2.72 },
+        { "word": "and", "start": 2.8, "end": 2.88 },
+        { "word": "I", "start": 3.04, "end": 3.147 },
+        { "word": "wanted", "start": 3.253, "end": 3.36 },
+        { "word": "everybody", "start": 3.44, "end": 3.92 },
+        { "word": "inside.", "start": 4.24, "end": 5.04 },
+        { "word": "Maybe", "start": 5.16, "end": 5.28 },
+        { "word": "I", "start": 5.44, "end": 5.547 },
+        { "word": "closed", "start": 5.653, "end": 5.76 },
+        { "word": "it", "start": 5.84, "end": 5.92 },
+        { "word": "fast.", "start": 6, "end": 6.8 }
+      ]
+    },
+    "d1-01.closing.crake.01": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Mrs. Becker has known this young man his whole life. She knew him.",
+      "duration": 4.96,
+      "words": [
+        { "word": "Mrs.", "start": 0, "end": 0.32 },
+        { "word": "Becker", "start": 0.4, "end": 0.8 },
+        { "word": "has", "start": 0.88, "end": 1.04 },
+        { "word": "known", "start": 1.12, "end": 1.36 },
+        { "word": "this", "start": 1.48, "end": 1.6 },
+        { "word": "young", "start": 1.72, "end": 1.84 },
+        { "word": "man", "start": 1.92, "end": 2.16 },
+        { "word": "his", "start": 2.28, "end": 2.4 },
+        { "word": "whole", "start": 2.56, "end": 2.8 },
+        { "word": "life.", "start": 2.88, "end": 3.6 },
+        { "word": "She", "start": 3.84, "end": 4 },
+        { "word": "knew", "start": 4.16, "end": 4.32 },
+        { "word": "him.", "start": 4.4, "end": 5.04 }
+      ]
+    },
+    "d1-01.closing.crake.02": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "She described the red jacket. The police found him in it.",
+      "duration": 3.84,
+      "words": [
+        { "word": "She", "start": 0, "end": 0.24 },
+        { "word": "described", "start": 0.36, "end": 0.8 },
+        { "word": "the", "start": 0.88, "end": 0.96 },
+        { "word": "red", "start": 1.04, "end": 1.2 },
+        { "word": "jacket.", "start": 1.36, "end": 1.92 },
+        { "word": "The", "start": 2.32, "end": 2.4 },
+        { "word": "police", "start": 2.48, "end": 2.8 },
+        { "word": "found", "start": 2.88, "end": 3.12 },
+        { "word": "him", "start": 3.2, "end": 3.28 },
+        { "word": "in", "start": 3.32, "end": 3.36 },
+        { "word": "it.", "start": 3.44, "end": 3.92 }
+      ]
+    },
+    "d1-01.closing.crake.03": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "He was found three blocks from the truck, forty minutes later.",
+      "duration": 3.84,
+      "words": [
+        { "word": "He", "start": 0, "end": 0.16 },
+        { "word": "was", "start": 0.24, "end": 0.32 },
+        { "word": "found", "start": 0.4, "end": 0.72 },
+        { "word": "three", "start": 0.8, "end": 1.04 },
+        { "word": "blocks", "start": 1.12, "end": 1.44 },
+        { "word": "from", "start": 1.52, "end": 1.6 },
+        { "word": "the", "start": 1.68, "end": 1.76 },
+        { "word": "truck,", "start": 1.84, "end": 2.48 },
+        { "word": "forty", "start": 2.56, "end": 2.84 },
+        { "word": "minutes", "start": 2.88, "end": 3.2 },
+        { "word": "later.", "start": 3.28, "end": 3.92 }
+      ]
+    },
+    "d1-01.closing.crake.04": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "He told Mr. Szabo he would regret it. A week later, he made sure of it.",
+      "duration": 5.44,
+      "words": [
+        { "word": "He", "start": 0, "end": 0.16 },
+        { "word": "told", "start": 0.2, "end": 0.4 },
+        { "word": "Mr.", "start": 0.48, "end": 0.72 },
+        { "word": "Szabo", "start": 0.88, "end": 1.28 },
+        { "word": "he", "start": 1.36, "end": 1.44 },
+        { "word": "would", "start": 1.52, "end": 1.68 },
+        { "word": "regret", "start": 1.8, "end": 2.08 },
+        { "word": "it.", "start": 2.16, "end": 2.48 },
+        { "word": "A", "start": 2.96, "end": 3.04 },
+        { "word": "week", "start": 3.12, "end": 3.28 },
+        { "word": "later,", "start": 3.36, "end": 4.08 },
+        { "word": "he", "start": 4.16, "end": 4.24 },
+        { "word": "made", "start": 4.32, "end": 4.48 },
+        { "word": "sure", "start": 4.64, "end": 4.8 },
+        { "word": "of", "start": 4.88, "end": 4.96 },
+        { "word": "it.", "start": 5.04, "end": 5.52 }
+      ]
+    },
+    "d1-01.closing.crake.05": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "The officer saw the impact point. Windshields do not break themselves.",
+      "duration": 5.12,
+      "words": [
+        { "word": "The", "start": 0, "end": 0.16 },
+        { "word": "officer", "start": 0.24, "end": 0.64 },
+        { "word": "saw", "start": 0.8, "end": 1.04 },
+        { "word": "the", "start": 1.12, "end": 1.2 },
+        { "word": "impact", "start": 1.28, "end": 1.68 },
+        { "word": "point.", "start": 1.76, "end": 2.4 },
+        { "word": "Windshields", "start": 2.64, "end": 3.28 },
+        { "word": "do", "start": 3.36, "end": 3.52 },
+        { "word": "not", "start": 3.6, "end": 3.84 },
+        { "word": "break", "start": 3.92, "end": 4.16 },
+        { "word": "themselves.", "start": 4.2, "end": 5.2 }
+      ]
+    },
+    "d1-01.cross.becker.01": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "Across the street. Forty metres, I suppose. I've never measured.",
+      "duration": 5.12,
+      "words": [
+        { "word": "Across", "start": 0, "end": 0.48 },
+        { "word": "the", "start": 0.52, "end": 0.56 },
+        { "word": "street.", "start": 0.72, "end": 1.2 },
+        { "word": "Forty", "start": 1.76, "end": 2.08 },
+        { "word": "metres,", "start": 2.16, "end": 2.64 },
+        { "word": "I", "start": 2.68, "end": 2.72 },
+        { "word": "suppose.", "start": 2.8, "end": 3.44 },
+        { "word": "I've", "start": 3.84, "end": 4.08 },
+        { "word": "never", "start": 4.16, "end": 4.32 },
+        { "word": "measured.", "start": 4.4, "end": 5.2 }
+      ]
+    },
+    "d1-01.cross.becker.02": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "No. It's been out since Christmas. I keep telling Ray.",
+      "duration": 4.72,
+      "words": [
+        { "word": "No.", "start": 0, "end": 0.68 },
+        { "word": "It's", "start": 0.88, "end": 1.12 },
+        { "word": "been", "start": 1.2, "end": 1.28 },
+        { "word": "out", "start": 1.4, "end": 1.52 },
+        { "word": "since", "start": 1.64, "end": 1.76 },
+        { "word": "Christmas.", "start": 1.92, "end": 2.88 },
+        { "word": "I", "start": 3, "end": 3.12 },
+        { "word": "keep", "start": 3.2, "end": 3.44 },
+        { "word": "telling", "start": 3.52, "end": 3.92 },
+        { "word": "Ray.", "start": 4, "end": 4.8 }
+      ]
+    },
+    "d1-01.cross.becker.03": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "I saw him swing. Then I heard the crack. Well, it was all at once.",
+      "duration": 6.08,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "saw", "start": 0.24, "end": 0.4 },
+        { "word": "him", "start": 0.48, "end": 0.64 },
+        { "word": "swing.", "start": 0.8, "end": 1.36 },
+        { "word": "Then", "start": 1.92, "end": 2.24 },
+        { "word": "I", "start": 2.4, "end": 2.48 },
+        { "word": "heard", "start": 2.56, "end": 2.72 },
+        { "word": "the", "start": 2.8, "end": 2.88 },
+        { "word": "crack.", "start": 2.96, "end": 3.52 },
+        { "word": "Well,", "start": 4.08, "end": 4.64 },
+        { "word": "it", "start": 4.72, "end": 4.8 },
+        { "word": "was", "start": 4.88, "end": 4.96 },
+        { "word": "all", "start": 5.04, "end": 5.12 },
+        { "word": "at", "start": 5.2, "end": 5.28 },
+        { "word": "once.", "start": 5.36, "end": 6.16 }
+      ]
+    },
+    "d1-01.cross.becker.04": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "I... I take them off for the hockey. But I know what I saw.",
+      "duration": 5.12,
+      "words": [
+        { "word": "I...", "start": 0.16, "end": 0.88 },
+        { "word": "I", "start": 0.96, "end": 1.04 },
+        { "word": "take", "start": 1.12, "end": 1.28 },
+        { "word": "them", "start": 1.36, "end": 1.52 },
+        { "word": "off", "start": 1.64, "end": 1.76 },
+        { "word": "for", "start": 1.84, "end": 1.92 },
+        { "word": "the", "start": 2, "end": 2.08 },
+        { "word": "hockey.", "start": 2.12, "end": 3.12 },
+        { "word": "But", "start": 3.24, "end": 3.36 },
+        { "word": "I", "start": 3.6, "end": 3.64 },
+        { "word": "know", "start": 3.68, "end": 3.92 },
+        { "word": "what", "start": 4, "end": 4.08 },
+        { "word": "I", "start": 4.24, "end": 4.28 },
+        { "word": "saw.", "start": 4.32, "end": 5.12 }
+      ]
+    },
+    "d1-01.cross.becker.05": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "I had them on. I always have them on at night.",
+      "duration": 3.76,
+      "words": [
+        { "word": "I", "start": 0.24, "end": 0.4 },
+        { "word": "had", "start": 0.52, "end": 0.64 },
+        { "word": "them", "start": 0.72, "end": 0.96 },
+        { "word": "on.", "start": 1.04, "end": 1.68 },
+        { "word": "I", "start": 1.76, "end": 2 },
+        { "word": "always", "start": 2.08, "end": 2.48 },
+        { "word": "have", "start": 2.56, "end": 2.64 },
+        { "word": "them", "start": 2.72, "end": 2.88 },
+        { "word": "on", "start": 2.96, "end": 3.04 },
+        { "word": "at", "start": 3.12, "end": 3.2 },
+        { "word": "night.", "start": 3.28, "end": 3.84 }
+      ]
+    },
+    "d1-01.cross.becker.06": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "The street light makes everything look dark. But I knew. I knew it was him.",
+      "duration": 5.52,
+      "words": [
+        { "word": "The", "start": 0.137, "end": 0.16 },
+        { "word": "street", "start": 0.24, "end": 0.56 },
+        { "word": "light", "start": 0.64, "end": 0.8 },
+        { "word": "makes", "start": 0.88, "end": 1.12 },
+        { "word": "everything", "start": 1.2, "end": 1.6 },
+        { "word": "look", "start": 1.68, "end": 1.92 },
+        { "word": "dark.", "start": 2, "end": 2.48 },
+        { "word": "But", "start": 3.04, "end": 3.12 },
+        { "word": "I", "start": 3.24, "end": 3.36 },
+        { "word": "knew.", "start": 3.44, "end": 4.08 },
+        { "word": "I", "start": 4.24, "end": 4.4 },
+        { "word": "knew", "start": 4.453, "end": 4.56 },
+        { "word": "it", "start": 4.64, "end": 4.72 },
+        { "word": "was", "start": 4.8, "end": 4.96 },
+        { "word": "him.", "start": 5.12, "end": 5.6 }
+      ]
+    },
+    "d1-01.cross.becker.07": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "Beside the police car. In handcuffs. I thought, well, there he is.",
+      "duration": 6.16,
+      "words": [
+        { "word": "Beside", "start": 0, "end": 0.48 },
+        { "word": "the", "start": 0.56, "end": 0.64 },
+        { "word": "police", "start": 0.72, "end": 1.04 },
+        { "word": "car.", "start": 1.12, "end": 1.52 },
+        { "word": "In", "start": 2.08, "end": 2.16 },
+        { "word": "handcuffs.", "start": 2.32, "end": 3.2 },
+        { "word": "I", "start": 3.68, "end": 3.76 },
+        { "word": "thought,", "start": 3.84, "end": 4.48 },
+        { "word": "well,", "start": 4.56, "end": 5.12 },
+        { "word": "there", "start": 5.2, "end": 5.36 },
+        { "word": "he", "start": 5.44, "end": 5.52 },
+        { "word": "is.", "start": 5.6, "end": 6.24 }
+      ]
+    },
+    "d1-01.cross.becker.08": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "That's not fair. I bring that boy shortbread at Christmas.",
+      "duration": 4.48,
+      "words": [
+        { "word": "That's", "start": 0.206, "end": 0.32 },
+        { "word": "not", "start": 0.44, "end": 0.56 },
+        { "word": "fair.", "start": 0.8, "end": 1.36 },
+        { "word": "I", "start": 1.68, "end": 1.84 },
+        { "word": "bring", "start": 1.92, "end": 2.08 },
+        { "word": "that", "start": 2.16, "end": 2.32 },
+        { "word": "boy", "start": 2.44, "end": 2.56 },
+        { "word": "shortbread", "start": 2.64, "end": 3.2 },
+        { "word": "at", "start": 3.28, "end": 3.36 },
+        { "word": "Christmas.", "start": 3.44, "end": 4.48 }
+      ]
+    },
+    "d1-01.cross.becker.09": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "I've known that family twenty years. Shame on you.",
+      "duration": 3.6,
+      "words": [
+        { "word": "I've", "start": 0.08, "end": 0.32 },
+        { "word": "known", "start": 0.44, "end": 0.56 },
+        { "word": "that", "start": 0.68, "end": 0.8 },
+        { "word": "family", "start": 0.88, "end": 1.28 },
+        { "word": "twenty", "start": 1.48, "end": 1.68 },
+        { "word": "years.", "start": 1.84, "end": 2.56 },
+        { "word": "Shame", "start": 2.64, "end": 2.88 },
+        { "word": "on", "start": 2.96, "end": 3.12 },
+        { "word": "you.", "start": 3.2, "end": 3.68 }
+      ]
+    },
+    "d1-01.cross.crake.01": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Your log pings every three minutes. Between 11:41 and 11:47, you don't know where he was?",
+      "duration": 8,
+      "words": [
+        { "word": "Your", "start": 0, "end": 0.24 },
+        { "word": "log", "start": 0.4, "end": 0.56 },
+        { "word": "pings", "start": 0.64, "end": 1.04 },
+        { "word": "every", "start": 1.24, "end": 1.44 },
+        { "word": "three", "start": 1.52, "end": 1.76 },
+        { "word": "minutes.", "start": 1.92, "end": 2.72 },
+        { "word": "Between", "start": 2.92, "end": 3.12 },
+        { "word": "11:41", "start": 3.2, "end": 3.52 },
+        { "word": "and", "start": 3.68, "end": 4.64 },
+        { "word": "11:47,", "start": 4.72, "end": 6.16 },
+        { "word": "you", "start": 6.24, "end": 6.48 },
+        { "word": "don't", "start": 6.56, "end": 6.72 },
+        { "word": "know", "start": 6.8, "end": 6.88 },
+        { "word": "where", "start": 6.96, "end": 7.04 },
+        { "word": "he", "start": 7.12, "end": 7.28 },
+        { "word": "was?", "start": 7.52, "end": 8.08 }
+      ]
+    },
+    "d1-01.cross.crake.02": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "The app shows where his phone was. Not where he was. Isn't that right?",
+      "duration": 5.12,
+      "words": [
+        { "word": "The", "start": 0, "end": 0.16 },
+        { "word": "app", "start": 0.24, "end": 0.48 },
+        { "word": "shows", "start": 0.56, "end": 0.8 },
+        { "word": "where", "start": 0.88, "end": 1.12 },
+        { "word": "his", "start": 1.2, "end": 1.36 },
+        { "word": "phone", "start": 1.44, "end": 1.68 },
+        { "word": "was.", "start": 1.76, "end": 2.36 },
+        { "word": "Not", "start": 2.56, "end": 2.72 },
+        { "word": "where", "start": 2.8, "end": 2.96 },
+        { "word": "he", "start": 3.12, "end": 3.28 },
+        { "word": "was.", "start": 3.36, "end": 3.96 },
+        { "word": "Isn't", "start": 4.16, "end": 4.4 },
+        { "word": "that", "start": 4.48, "end": 4.56 },
+        { "word": "right?", "start": 4.72, "end": 5.2 }
+      ]
+    },
+    "d1-01.cross.crake.03": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "You told Mr. Szabo he would 'regret it'. Your words?",
+      "duration": 4.24,
+      "words": [
+        { "word": "You", "start": 0, "end": 0.24 },
+        { "word": "told", "start": 0.28, "end": 0.48 },
+        { "word": "Mr.", "start": 0.56, "end": 0.8 },
+        { "word": "Szabo", "start": 0.88, "end": 1.36 },
+        { "word": "he", "start": 1.44, "end": 1.6 },
+        { "word": "would", "start": 1.68, "end": 1.84 },
+        { "word": "'regret", "start": 2, "end": 2.48 },
+        { "word": "it'.", "start": 2.56, "end": 3.28 },
+        { "word": "Your", "start": 3.36, "end": 3.52 },
+        { "word": "words?", "start": 3.6, "end": 4.32 }
+      ]
+    },
+    "d1-01.cross.crake.04": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Your car wouldn't start. So you were on foot, a few blocks from Gault Street, at twenty to twelve?",
+      "duration": 6.64,
+      "words": [
+        { "word": "Your", "start": 0, "end": 0.24 },
+        { "word": "car", "start": 0.32, "end": 0.56 },
+        { "word": "wouldn't", "start": 0.64, "end": 0.88 },
+        { "word": "start.", "start": 1.04, "end": 1.72 },
+        { "word": "So", "start": 2, "end": 2.24 },
+        { "word": "you", "start": 2.4, "end": 2.48 },
+        { "word": "were", "start": 2.56, "end": 2.64 },
+        { "word": "on", "start": 2.72, "end": 2.8 },
+        { "word": "foot,", "start": 2.96, "end": 3.52 },
+        { "word": "a", "start": 3.6, "end": 3.68 },
+        { "word": "few", "start": 3.76, "end": 3.84 },
+        { "word": "blocks", "start": 3.92, "end": 4.24 },
+        { "word": "from", "start": 4.32, "end": 4.4 },
+        { "word": "Gault", "start": 4.48, "end": 4.72 },
+        { "word": "Street,", "start": 4.8, "end": 5.28 },
+        { "word": "at", "start": 5.4, "end": 5.52 },
+        { "word": "twenty", "start": 5.6, "end": 5.84 },
+        { "word": "to", "start": 5.92, "end": 6 },
+        { "word": "twelve?", "start": 6.08, "end": 6.72 }
+      ]
+    },
+    "d1-01.cross.crake.05": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Nobody was with you between 11:41 and 12:20?",
+      "duration": 4.08,
+      "words": [
+        { "word": "Nobody", "start": 0, "end": 0.48 },
+        { "word": "was", "start": 0.6, "end": 0.72 },
+        { "word": "with", "start": 0.84, "end": 0.96 },
+        { "word": "you", "start": 1.04, "end": 1.12 },
+        { "word": "between", "start": 1.2, "end": 1.6 },
+        { "word": "11:41", "start": 1.68, "end": 2 },
+        { "word": "and", "start": 2.16, "end": 3.12 },
+        { "word": "12:20?", "start": 3.2, "end": 4.16 }
+      ]
+    },
+    "d1-01.cross.dupuis.01": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "I was angry. I didn't mean anything by it.",
+      "duration": 3.44,
+      "words": [
+        { "word": "I", "start": 0.16, "end": 0.32 },
+        { "word": "was", "start": 0.48, "end": 0.64 },
+        { "word": "angry.", "start": 0.72, "end": 1.48 },
+        { "word": "I", "start": 1.68, "end": 1.76 },
+        { "word": "didn't", "start": 1.84, "end": 2.08 },
+        { "word": "mean", "start": 2.2, "end": 2.32 },
+        { "word": "anything", "start": 2.52, "end": 2.72 },
+        { "word": "by", "start": 2.8, "end": 2.96 },
+        { "word": "it.", "start": 3.04, "end": 3.52 }
+      ]
+    },
+    "d1-01.cross.dupuis.02": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "People say things. I didn't do anything.",
+      "duration": 3.12,
+      "words": [
+        { "word": "People", "start": 0.08, "end": 0.32 },
+        { "word": "say", "start": 0.56, "end": 0.72 },
+        { "word": "things.", "start": 0.88, "end": 1.44 },
+        { "word": "I", "start": 1.6, "end": 1.76 },
+        { "word": "didn't", "start": 1.84, "end": 2.08 },
+        { "word": "do", "start": 2.2, "end": 2.32 },
+        { "word": "anything.", "start": 2.64, "end": 3.2 }
+      ]
+    },
+    "d1-01.cross.dupuis.03": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "Near Ferry. Not Gault.",
+      "duration": 2.24,
+      "words": [
+        { "word": "Near", "start": 0, "end": 0.32 },
+        { "word": "Ferry.", "start": 0.48, "end": 1.16 },
+        { "word": "Not", "start": 1.36, "end": 1.52 },
+        { "word": "Gault.", "start": 1.6, "end": 2.32 }
+      ]
+    },
+    "d1-01.cross.dupuis.04": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "No. I was just walking. Trying not to freeze.",
+      "duration": 3.6,
+      "words": [
+        { "word": "No.", "start": 0, "end": 0.48 },
+        { "word": "I", "start": 0.8, "end": 0.88 },
+        { "word": "was", "start": 0.96, "end": 1.04 },
+        { "word": "just", "start": 1.12, "end": 1.2 },
+        { "word": "walking.", "start": 1.36, "end": 1.84 },
+        { "word": "Trying", "start": 2.24, "end": 2.48 },
+        { "word": "not", "start": 2.56, "end": 2.64 },
+        { "word": "to", "start": 2.72, "end": 2.8 },
+        { "word": "freeze.", "start": 2.88, "end": 3.68 }
+      ]
+    },
+    "d1-01.cross.haddad.01": {
+      "voice": "Hope - Conversational Agent",
+      "text": "Not to the metre, no.",
+      "duration": 1.92,
+      "words": [
+        { "word": "Not", "start": 0, "end": 0.24 },
+        { "word": "to", "start": 0.32, "end": 0.4 },
+        { "word": "the", "start": 0.44, "end": 0.48 },
+        { "word": "metre,", "start": 0.56, "end": 1.28 },
+        { "word": "no.", "start": 1.36, "end": 2 }
+      ]
+    },
+    "d1-01.cross.haddad.02": {
+      "voice": "Hope - Conversational Agent",
+      "text": "That's true of anybody's phone.",
+      "duration": 2.24,
+      "words": [
+        { "word": "That's", "start": 0.16, "end": 0.48 },
+        { "word": "true", "start": 0.6, "end": 0.72 },
+        { "word": "of", "start": 0.88, "end": 1.04 },
+        { "word": "anybody's", "start": 1.2, "end": 1.68 },
+        { "word": "phone.", "start": 1.76, "end": 2.32 }
+      ]
+    },
     "d1-01.cross.haddad.03": {
       "voice": "Hope",
       "text": "Drivers don't leave their phones. It's how they get paid.",
@@ -16,6 +539,2049 @@
         { "word": "they", "start": 1.683, "end": 1.811 },
         { "word": "get", "start": 1.892, "end": 2.02 },
         { "word": "paid.", "start": 2.067, "end": 2.74 }
+      ]
+    },
+    "d1-01.cross.player.01.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "How far is your window from Mr. Szabo's driveway?",
+      "duration": 3.12,
+      "words": [
+        { "word": "How", "start": 0, "end": 0.24 },
+        { "word": "far", "start": 0.32, "end": 0.48 },
+        { "word": "is", "start": 0.56, "end": 0.64 },
+        { "word": "your", "start": 0.72, "end": 0.8 },
+        { "word": "window", "start": 0.88, "end": 1.28 },
+        { "word": "from", "start": 1.36, "end": 1.52 },
+        { "word": "Mr.", "start": 1.56, "end": 1.76 },
+        { "word": "Szabo's", "start": 1.92, "end": 2.32 },
+        { "word": "driveway?", "start": 2.36, "end": 3.2 }
+      ]
+    },
+    "d1-01.cross.player.01.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "How far is your window from Mr. Szabo's driveway?",
+      "duration": 3.28,
+      "words": [
+        { "word": "How", "start": 0, "end": 0.24 },
+        { "word": "far", "start": 0.32, "end": 0.48 },
+        { "word": "is", "start": 0.56, "end": 0.64 },
+        { "word": "your", "start": 0.72, "end": 0.8 },
+        { "word": "window", "start": 0.88, "end": 1.36 },
+        { "word": "from", "start": 1.44, "end": 1.6 },
+        { "word": "Mr.", "start": 1.64, "end": 1.92 },
+        { "word": "Szabo's", "start": 2, "end": 2.48 },
+        { "word": "driveway?", "start": 2.56, "end": 3.36 }
+      ]
+    },
+    "d1-01.cross.player.02.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "Was the porch light on at the Szabo house?",
+      "duration": 2.48,
+      "words": [
+        { "word": "Was", "start": 0, "end": 0.24 },
+        { "word": "the", "start": 0.28, "end": 0.32 },
+        { "word": "porch", "start": 0.4, "end": 0.64 },
+        { "word": "light", "start": 0.76, "end": 0.88 },
+        { "word": "on", "start": 0.96, "end": 1.2 },
+        { "word": "at", "start": 1.28, "end": 1.36 },
+        { "word": "the", "start": 1.4, "end": 1.44 },
+        { "word": "Szabo", "start": 1.48, "end": 1.76 },
+        { "word": "house?", "start": 1.84, "end": 2.56 }
+      ]
+    },
+    "d1-01.cross.player.02.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "Was the porch light on at the Szabo house?",
+      "duration": 2.56,
+      "words": [
+        { "word": "Was", "start": 0, "end": 0.24 },
+        { "word": "the", "start": 0.32, "end": 0.4 },
+        { "word": "porch", "start": 0.48, "end": 0.72 },
+        { "word": "light", "start": 0.84, "end": 0.96 },
+        { "word": "on", "start": 1.04, "end": 1.28 },
+        { "word": "at", "start": 1.36, "end": 1.44 },
+        { "word": "the", "start": 1.48, "end": 1.52 },
+        { "word": "Szabo", "start": 1.6, "end": 1.92 },
+        { "word": "house?", "start": 2, "end": 2.64 }
+      ]
+    },
+    "d1-01.cross.player.03.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "Did you see his hand actually hit the glass?",
+      "duration": 2.96,
+      "words": [
+        { "word": "Did", "start": 0, "end": 0.16 },
+        { "word": "you", "start": 0.24, "end": 0.32 },
+        { "word": "see", "start": 0.4, "end": 0.48 },
+        { "word": "his", "start": 0.6, "end": 0.72 },
+        { "word": "hand", "start": 0.8, "end": 1.12 },
+        { "word": "actually", "start": 1.2, "end": 1.6 },
+        { "word": "hit", "start": 1.76, "end": 1.92 },
+        { "word": "the", "start": 1.96, "end": 2 },
+        { "word": "glass?", "start": 2.08, "end": 2.96 }
+      ]
+    },
+    "d1-01.cross.player.03.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "Did you see his hand actually hit the glass?",
+      "duration": 2.88,
+      "words": [
+        { "word": "Did", "start": 0, "end": 0.16 },
+        { "word": "you", "start": 0.24, "end": 0.32 },
+        { "word": "see", "start": 0.4, "end": 0.48 },
+        { "word": "his", "start": 0.56, "end": 0.72 },
+        { "word": "hand", "start": 0.8, "end": 1.12 },
+        { "word": "actually", "start": 1.28, "end": 1.76 },
+        { "word": "hit", "start": 1.84, "end": 2 },
+        { "word": "the", "start": 2.04, "end": 2.08 },
+        { "word": "glass?", "start": 2.16, "end": 2.96 }
+      ]
+    },
+    "d1-01.cross.player.04.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "You'd taken your glasses off for the television, hadn't you, Mrs. Becker?",
+      "duration": 4.48,
+      "words": [
+        { "word": "You'd", "start": 0, "end": 0.24 },
+        { "word": "taken", "start": 0.4, "end": 0.56 },
+        { "word": "your", "start": 0.64, "end": 0.72 },
+        { "word": "glasses", "start": 0.76, "end": 1.2 },
+        { "word": "off", "start": 1.28, "end": 1.36 },
+        { "word": "for", "start": 1.4, "end": 1.44 },
+        { "word": "the", "start": 1.52, "end": 1.68 },
+        { "word": "television,", "start": 1.76, "end": 2.72 },
+        { "word": "hadn't", "start": 2.8, "end": 3.12 },
+        { "word": "you,", "start": 3.2, "end": 3.44 },
+        { "word": "Mrs.", "start": 3.52, "end": 3.68 },
+        { "word": "Becker?", "start": 3.76, "end": 4.48 }
+      ]
+    },
+    "d1-01.cross.player.04.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "You'd taken your glasses off for the television, hadn't you, Mrs. Becker?",
+      "duration": 4.24,
+      "words": [
+        { "word": "You'd", "start": 0, "end": 0.24 },
+        { "word": "taken", "start": 0.4, "end": 0.56 },
+        { "word": "your", "start": 0.64, "end": 0.72 },
+        { "word": "glasses", "start": 0.76, "end": 1.2 },
+        { "word": "off", "start": 1.28, "end": 1.36 },
+        { "word": "for", "start": 1.44, "end": 1.52 },
+        { "word": "the", "start": 1.6, "end": 1.68 },
+        { "word": "television,", "start": 1.76, "end": 2.64 },
+        { "word": "hadn't", "start": 2.72, "end": 3.04 },
+        { "word": "you,", "start": 3.12, "end": 3.28 },
+        { "word": "Mrs.", "start": 3.4, "end": 3.6 },
+        { "word": "Becker?", "start": 3.68, "end": 4.32 }
+      ]
+    },
+    "d1-01.cross.player.05.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "On your 911 call you said, 'a kid in a dark coat, I couldn't see his face.' Dark. Not red. You couldn't see his face.",
+      "duration": 9.6,
+      "words": [
+        { "word": "On", "start": 0, "end": 0.16 },
+        { "word": "your", "start": 0.24, "end": 0.32 },
+        { "word": "911", "start": 0.44, "end": 0.96 },
+        { "word": "call", "start": 1.08, "end": 1.2 },
+        { "word": "you", "start": 1.28, "end": 1.44 },
+        { "word": "said,", "start": 1.56, "end": 1.76 },
+        { "word": "'a", "start": 2.16, "end": 2.32 },
+        { "word": "kid", "start": 2.4, "end": 2.64 },
+        { "word": "in", "start": 2.68, "end": 2.72 },
+        { "word": "a", "start": 2.8, "end": 2.88 },
+        { "word": "dark", "start": 2.96, "end": 3.2 },
+        { "word": "coat,", "start": 3.28, "end": 3.92 },
+        { "word": "I", "start": 4, "end": 4.08 },
+        { "word": "couldn't", "start": 4.16, "end": 4.32 },
+        { "word": "see", "start": 4.4, "end": 4.48 },
+        { "word": "his", "start": 4.56, "end": 4.64 },
+        { "word": "face.'", "start": 4.72, "end": 5.6 },
+        { "word": "Dark.", "start": 6.08, "end": 6.56 },
+        { "word": "Not", "start": 6.8, "end": 6.96 },
+        { "word": "red.", "start": 7.28, "end": 7.76 },
+        { "word": "You", "start": 7.92, "end": 8 },
+        { "word": "couldn't", "start": 8.16, "end": 8.4 },
+        { "word": "see", "start": 8.56, "end": 8.68 },
+        { "word": "his", "start": 8.8, "end": 8.88 },
+        { "word": "face.", "start": 9.36, "end": 9.68 }
+      ]
+    },
+    "d1-01.cross.player.05.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "On your 911 call you said, 'a kid in a dark coat, I couldn't see his face.' Dark. Not red. You couldn't see his face.",
+      "duration": 10.08,
+      "words": [
+        { "word": "On", "start": 0, "end": 0.24 },
+        { "word": "your", "start": 0.32, "end": 0.4 },
+        { "word": "911", "start": 0.52, "end": 1.12 },
+        { "word": "call", "start": 1.24, "end": 1.36 },
+        { "word": "you", "start": 1.44, "end": 1.6 },
+        { "word": "said,", "start": 1.72, "end": 1.92 },
+        { "word": "'a", "start": 2.32, "end": 2.48 },
+        { "word": "kid", "start": 2.56, "end": 2.8 },
+        { "word": "in", "start": 2.88, "end": 2.96 },
+        { "word": "a", "start": 3.04, "end": 3.12 },
+        { "word": "dark", "start": 3.2, "end": 3.52 },
+        { "word": "coat,", "start": 3.72, "end": 4.16 },
+        { "word": "I", "start": 4.24, "end": 4.32 },
+        { "word": "couldn't", "start": 4.4, "end": 4.64 },
+        { "word": "see", "start": 4.68, "end": 4.72 },
+        { "word": "his", "start": 4.84, "end": 4.96 },
+        { "word": "face.'", "start": 5.04, "end": 5.76 },
+        { "word": "Dark.", "start": 6.08, "end": 6.72 },
+        { "word": "Not", "start": 6.96, "end": 7.2 },
+        { "word": "red.", "start": 7.36, "end": 8.08 },
+        { "word": "You", "start": 8.2, "end": 8.32 },
+        { "word": "couldn't", "start": 8.4, "end": 8.8 },
+        { "word": "see", "start": 8.92, "end": 9.04 },
+        { "word": "his", "start": 9.16, "end": 9.28 },
+        { "word": "face.", "start": 9.44, "end": 10.16 }
+      ]
+    },
+    "d1-01.cross.player.06.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "When the officer drove you past, where was Tyler standing?",
+      "duration": 3.6,
+      "words": [
+        { "word": "When", "start": 0, "end": 0.16 },
+        { "word": "the", "start": 0.2, "end": 0.24 },
+        { "word": "officer", "start": 0.32, "end": 0.64 },
+        { "word": "drove", "start": 0.72, "end": 0.96 },
+        { "word": "you", "start": 1.04, "end": 1.12 },
+        { "word": "past,", "start": 1.4, "end": 2 },
+        { "word": "where", "start": 2.08, "end": 2.24 },
+        { "word": "was", "start": 2.32, "end": 2.4 },
+        { "word": "Tyler", "start": 2.48, "end": 2.8 },
+        { "word": "standing?", "start": 2.88, "end": 3.68 }
+      ]
+    },
+    "d1-01.cross.player.06.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "When the officer drove you past, where was Tyler standing?",
+      "duration": 3.84,
+      "words": [
+        { "word": "When", "start": 0, "end": 0.16 },
+        { "word": "the", "start": 0.2, "end": 0.24 },
+        { "word": "officer", "start": 0.32, "end": 0.72 },
+        { "word": "drove", "start": 0.8, "end": 1.04 },
+        { "word": "you", "start": 1.12, "end": 1.28 },
+        { "word": "past,", "start": 1.56, "end": 2.16 },
+        { "word": "where", "start": 2.24, "end": 2.4 },
+        { "word": "was", "start": 2.48, "end": 2.64 },
+        { "word": "Tyler", "start": 2.72, "end": 3.04 },
+        { "word": "standing?", "start": 3.12, "end": 3.92 }
+      ]
+    },
+    "d1-01.cross.player.07.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "You've never liked the Dupuis family, have you?",
+      "duration": 3.04,
+      "words": [
+        { "word": "You've", "start": 0, "end": 0.32 },
+        { "word": "never", "start": 0.48, "end": 0.72 },
+        { "word": "liked", "start": 0.8, "end": 1.04 },
+        { "word": "the", "start": 1.08, "end": 1.12 },
+        { "word": "Dupuis", "start": 1.24, "end": 1.52 },
+        { "word": "family,", "start": 1.6, "end": 2.32 },
+        { "word": "have", "start": 2.4, "end": 2.56 },
+        { "word": "you?", "start": 2.64, "end": 3.12 }
+      ]
+    },
+    "d1-01.cross.reyes.01": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "No. Nothing like that.",
+      "duration": 2,
+      "words": [
+        { "word": "No.", "start": 0, "end": 0 },
+        { "word": "Nothing", "start": 0.2, "end": 1.2 },
+        { "word": "like", "start": 1.28, "end": 1.44 },
+        { "word": "that.", "start": 1.6, "end": 2.08 }
+      ]
+    },
+    "d1-01.cross.reyes.02": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "Dispatch said dark coat. Red can look dark at night.",
+      "duration": 4,
+      "words": [
+        { "word": "Dispatch", "start": 0, "end": 0.56 },
+        { "word": "said", "start": 0.64, "end": 0.88 },
+        { "word": "dark", "start": 1.04, "end": 1.28 },
+        { "word": "coat.", "start": 1.36, "end": 2 },
+        { "word": "Red", "start": 2.24, "end": 2.48 },
+        { "word": "can", "start": 2.56, "end": 2.72 },
+        { "word": "look", "start": 2.8, "end": 2.96 },
+        { "word": "dark", "start": 3.04, "end": 3.28 },
+        { "word": "at", "start": 3.32, "end": 3.36 },
+        { "word": "night.", "start": 3.44, "end": 4.08 }
+      ]
+    },
+    "d1-01.cross.reyes.03": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "Minus thirty-eight. Cold enough to crack teeth.",
+      "duration": 3.84,
+      "words": [
+        { "word": "Minus", "start": 0, "end": 0.48 },
+        { "word": "thirty-eight.", "start": 0.72, "end": 1.44 },
+        { "word": "Cold", "start": 1.92, "end": 2.16 },
+        { "word": "enough", "start": 2.24, "end": 2.48 },
+        { "word": "to", "start": 2.52, "end": 2.56 },
+        { "word": "crack", "start": 2.72, "end": 3.04 },
+        { "word": "teeth.", "start": 3.12, "end": 3.92 }
+      ]
+    },
+    "d1-01.cross.reyes.04": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "He did say that. I didn't follow up.",
+      "duration": 2.8,
+      "words": [
+        { "word": "He", "start": 0, "end": 0.24 },
+        { "word": "did", "start": 0.36, "end": 0.48 },
+        { "word": "say", "start": 0.56, "end": 0.8 },
+        { "word": "that.", "start": 0.96, "end": 1.2 },
+        { "word": "I", "start": 1.6, "end": 1.76 },
+        { "word": "didn't", "start": 1.84, "end": 2 },
+        { "word": "follow", "start": 2.08, "end": 2.32 },
+        { "word": "up.", "start": 2.4, "end": 2.88 }
+      ]
+    },
+    "d1-01.cross.reyes.05": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "It's how we do it in the field. Sergeant Hask trained us that way.",
+      "duration": 4.32,
+      "words": [
+        { "word": "It's", "start": 0.208, "end": 0.28 },
+        { "word": "how", "start": 0.32, "end": 0.48 },
+        { "word": "we", "start": 0.56, "end": 0.72 },
+        { "word": "do", "start": 0.8, "end": 0.88 },
+        { "word": "it", "start": 0.92, "end": 0.96 },
+        { "word": "in", "start": 1, "end": 1.04 },
+        { "word": "the", "start": 1.12, "end": 1.28 },
+        { "word": "field.", "start": 1.48, "end": 2.08 },
+        { "word": "Sergeant", "start": 2.16, "end": 2.48 },
+        { "word": "Hask", "start": 2.56, "end": 2.88 },
+        { "word": "trained", "start": 2.96, "end": 3.28 },
+        { "word": "us", "start": 3.36, "end": 3.44 },
+        { "word": "that", "start": 3.56, "end": 3.68 },
+        { "word": "way.", "start": 3.8, "end": 4.32 }
+      ]
+    },
+    "d1-01.cross.reyes.06": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "It was done properly. By the book.",
+      "duration": 2.88,
+      "words": [
+        { "word": "It", "start": 0.08, "end": 0.16 },
+        { "word": "was", "start": 0.28, "end": 0.4 },
+        { "word": "done", "start": 0.48, "end": 0.72 },
+        { "word": "properly.", "start": 0.88, "end": 1.84 },
+        { "word": "By", "start": 1.92, "end": 2.08 },
+        { "word": "the", "start": 2.16, "end": 2.24 },
+        { "word": "book.", "start": 2.4, "end": 2.96 }
+      ]
+    },
+    "d1-01.cross.reyes.07": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "No. I wasn't aware of any chip.",
+      "duration": 3.36,
+      "words": [
+        { "word": "No.", "start": 0.32, "end": 1.04 },
+        { "word": "I", "start": 1.36, "end": 1.52 },
+        { "word": "wasn't", "start": 1.6, "end": 1.84 },
+        { "word": "aware", "start": 1.92, "end": 2.16 },
+        { "word": "of", "start": 2.24, "end": 2.32 },
+        { "word": "any", "start": 2.4, "end": 2.56 },
+        { "word": "chip.", "start": 2.64, "end": 3.36 }
+      ]
+    },
+    "d1-01.direct.becker.01": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "A young man at Ray's truck, swinging his arm at the windshield. Then a crack, loud as a rifle.",
+      "duration": 7.6,
+      "words": [
+        { "word": "A", "start": 0, "end": 0.16 },
+        { "word": "young", "start": 0.24, "end": 0.4 },
+        { "word": "man", "start": 0.48, "end": 0.72 },
+        { "word": "at", "start": 0.8, "end": 0.88 },
+        { "word": "Ray's", "start": 0.96, "end": 1.28 },
+        { "word": "truck,", "start": 1.36, "end": 2 },
+        { "word": "swinging", "start": 2.08, "end": 2.56 },
+        { "word": "his", "start": 2.68, "end": 2.8 },
+        { "word": "arm", "start": 2.88, "end": 3.12 },
+        { "word": "at", "start": 3.2, "end": 3.28 },
+        { "word": "the", "start": 3.36, "end": 3.4 },
+        { "word": "windshield.", "start": 3.44, "end": 4.16 },
+        { "word": "Then", "start": 4.64, "end": 4.96 },
+        { "word": "a", "start": 5.12, "end": 5.2 },
+        { "word": "crack,", "start": 5.28, "end": 6.08 },
+        { "word": "loud", "start": 6.24, "end": 6.48 },
+        { "word": "as", "start": 6.56, "end": 6.64 },
+        { "word": "a", "start": 6.68, "end": 6.72 },
+        { "word": "rifle.", "start": 6.88, "end": 7.68 }
+      ]
+    },
+    "d1-01.direct.becker.02": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "A red jacket. Bright red.",
+      "duration": 2.8,
+      "words": [
+        { "word": "A", "start": 0, "end": 0.16 },
+        { "word": "red", "start": 0.24, "end": 0.48 },
+        { "word": "jacket.", "start": 0.64, "end": 1.2 },
+        { "word": "Bright", "start": 1.68, "end": 2.08 },
+        { "word": "red.", "start": 2.16, "end": 2.88 }
+      ]
+    },
+    "d1-01.direct.becker.03": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "It was the Dupuis boy. I've watched him grow up on that street.",
+      "duration": 4.16,
+      "words": [
+        { "word": "It", "start": 0, "end": 0.16 },
+        { "word": "was", "start": 0.24, "end": 0.32 },
+        { "word": "the", "start": 0.36, "end": 0.4 },
+        { "word": "Dupuis", "start": 0.48, "end": 0.96 },
+        { "word": "boy.", "start": 1.16, "end": 1.76 },
+        { "word": "I've", "start": 1.8, "end": 2 },
+        { "word": "watched", "start": 2.08, "end": 2.32 },
+        { "word": "him", "start": 2.44, "end": 2.56 },
+        { "word": "grow", "start": 2.68, "end": 2.8 },
+        { "word": "up", "start": 2.88, "end": 3.04 },
+        { "word": "on", "start": 3.12, "end": 3.2 },
+        { "word": "that", "start": 3.28, "end": 3.44 },
+        { "word": "street.", "start": 3.52, "end": 4.24 }
+      ]
+    },
+    "d1-01.direct.becker.04": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "Ray said the boy had threatened him. Over the parking.",
+      "duration": 3.92,
+      "words": [
+        { "word": "Ray", "start": 0, "end": 0.32 },
+        { "word": "said", "start": 0.4, "end": 0.56 },
+        { "word": "the", "start": 0.64, "end": 0.72 },
+        { "word": "boy", "start": 0.8, "end": 1.04 },
+        { "word": "had", "start": 1.12, "end": 1.28 },
+        { "word": "threatened", "start": 1.36, "end": 1.84 },
+        { "word": "him.", "start": 2, "end": 2.4 },
+        { "word": "Over", "start": 2.64, "end": 2.88 },
+        { "word": "the", "start": 2.96, "end": 3.04 },
+        { "word": "parking.", "start": 3.12, "end": 4 }
+      ]
+    },
+    "d1-01.direct.becker.05": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "That's him. Same as when the officer showed me.",
+      "duration": 3.12,
+      "words": [
+        { "word": "That's", "start": 0, "end": 0.32 },
+        { "word": "him.", "start": 0.48, "end": 0.72 },
+        { "word": "Same", "start": 1.2, "end": 1.44 },
+        { "word": "as", "start": 1.52, "end": 1.6 },
+        { "word": "when", "start": 1.68, "end": 1.76 },
+        { "word": "the", "start": 1.8, "end": 1.84 },
+        { "word": "officer", "start": 1.92, "end": 2.32 },
+        { "word": "showed", "start": 2.4, "end": 2.64 },
+        { "word": "me.", "start": 2.72, "end": 3.2 }
+      ]
+    },
+    "d1-01.direct.becker.06": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "Spite, I expect. Over that parking business.",
+      "duration": 3.84,
+      "words": [
+        { "word": "Spite,", "start": 0, "end": 0.8 },
+        { "word": "I", "start": 0.88, "end": 0.96 },
+        { "word": "expect.", "start": 1.04, "end": 1.68 },
+        { "word": "Over", "start": 2.08, "end": 2.32 },
+        { "word": "that", "start": 2.44, "end": 2.56 },
+        { "word": "parking", "start": 2.64, "end": 3.04 },
+        { "word": "business.", "start": 3.12, "end": 3.92 }
+      ]
+    },
+    "d1-01.direct.crake.01": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Mrs. Becker, what did you see from your window that night?",
+      "duration": 3.6,
+      "words": [
+        { "word": "Mrs.", "start": 0, "end": 0.32 },
+        { "word": "Becker,", "start": 0.4, "end": 1.2 },
+        { "word": "what", "start": 1.28, "end": 1.44 },
+        { "word": "did", "start": 1.52, "end": 1.6 },
+        { "word": "you", "start": 1.68, "end": 1.84 },
+        { "word": "see", "start": 1.96, "end": 2.08 },
+        { "word": "from", "start": 2.16, "end": 2.24 },
+        { "word": "your", "start": 2.32, "end": 2.4 },
+        { "word": "window", "start": 2.48, "end": 2.8 },
+        { "word": "that", "start": 2.92, "end": 3.04 },
+        { "word": "night?", "start": 3.12, "end": 3.68 }
+      ]
+    },
+    "d1-01.direct.crake.02": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "What was he wearing?",
+      "duration": 1.36,
+      "words": [
+        { "word": "What", "start": 0, "end": 0.24 },
+        { "word": "was", "start": 0.32, "end": 0.4 },
+        { "word": "he", "start": 0.48, "end": 0.56 },
+        { "word": "wearing?", "start": 0.64, "end": 1.44 }
+      ]
+    },
+    "d1-01.direct.crake.03": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Did you recognise him?",
+      "duration": 1.52,
+      "words": [
+        { "word": "Did", "start": 0, "end": 0.24 },
+        { "word": "you", "start": 0.28, "end": 0.32 },
+        { "word": "recognise", "start": 0.48, "end": 0.96 },
+        { "word": "him?", "start": 1.04, "end": 1.6 }
+      ]
+    },
+    "d1-01.direct.crake.04": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "What did Mr. Szabo tell you the next morning?",
+      "duration": 2.88,
+      "words": [
+        { "word": "What", "start": 0, "end": 0.24 },
+        { "word": "did", "start": 0.32, "end": 0.4 },
+        { "word": "Mr.", "start": 0.48, "end": 0.72 },
+        { "word": "Szabo", "start": 0.88, "end": 1.28 },
+        { "word": "tell", "start": 1.36, "end": 1.6 },
+        { "word": "you", "start": 1.68, "end": 1.76 },
+        { "word": "the", "start": 1.84, "end": 1.92 },
+        { "word": "next", "start": 2, "end": 2.16 },
+        { "word": "morning?", "start": 2.24, "end": 2.96 }
+      ]
+    },
+    "d1-01.direct.crake.05": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Do you see that young man in court today?",
+      "duration": 2.48,
+      "words": [
+        { "word": "Do", "start": 0, "end": 0.16 },
+        { "word": "you", "start": 0.24, "end": 0.32 },
+        { "word": "see", "start": 0.48, "end": 0.64 },
+        { "word": "that", "start": 0.76, "end": 0.88 },
+        { "word": "young", "start": 0.96, "end": 1.12 },
+        { "word": "man", "start": 1.2, "end": 1.36 },
+        { "word": "in", "start": 1.44, "end": 1.52 },
+        { "word": "court", "start": 1.6, "end": 1.84 },
+        { "word": "today?", "start": 1.92, "end": 2.56 }
+      ]
+    },
+    "d1-01.direct.crake.06": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Why do you think he would do that?",
+      "duration": 2,
+      "words": [
+        { "word": "Why", "start": 0, "end": 0.32 },
+        { "word": "do", "start": 0.36, "end": 0.4 },
+        { "word": "you", "start": 0.48, "end": 0.56 },
+        { "word": "think", "start": 0.64, "end": 0.8 },
+        { "word": "he", "start": 0.88, "end": 0.96 },
+        { "word": "would", "start": 1.08, "end": 1.2 },
+        { "word": "do", "start": 1.32, "end": 1.44 },
+        { "word": "that?", "start": 1.64, "end": 2.08 }
+      ]
+    },
+    "d1-01.direct.crake.07": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Constable, tell the court about the call.",
+      "duration": 2.56,
+      "words": [
+        { "word": "Constable,", "start": 0, "end": 0.88 },
+        { "word": "tell", "start": 1, "end": 1.12 },
+        { "word": "the", "start": 1.16, "end": 1.2 },
+        { "word": "court", "start": 1.28, "end": 1.52 },
+        { "word": "about", "start": 1.6, "end": 1.84 },
+        { "word": "the", "start": 1.88, "end": 1.92 },
+        { "word": "call.", "start": 2, "end": 2.64 }
+      ]
+    },
+    "d1-01.direct.crake.08": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Where did you find the accused?",
+      "duration": 2.08,
+      "words": [
+        { "word": "Where", "start": 0, "end": 0.24 },
+        { "word": "did", "start": 0.32, "end": 0.4 },
+        { "word": "you", "start": 0.48, "end": 0.64 },
+        { "word": "find", "start": 0.8, "end": 0.96 },
+        { "word": "the", "start": 1.04, "end": 1.12 },
+        { "word": "accused?", "start": 1.28, "end": 2.08 }
+      ]
+    },
+    "d1-01.direct.crake.09": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Did the witness identify him?",
+      "duration": 2,
+      "words": [
+        { "word": "Did", "start": 0, "end": 0.24 },
+        { "word": "the", "start": 0.28, "end": 0.32 },
+        { "word": "witness", "start": 0.4, "end": 0.8 },
+        { "word": "identify", "start": 0.88, "end": 1.44 },
+        { "word": "him?", "start": 1.52, "end": 2.08 }
+      ]
+    },
+    "d1-01.direct.crake.10": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Did you examine the damage?",
+      "duration": 1.92,
+      "words": [
+        { "word": "Did", "start": 0, "end": 0.24 },
+        { "word": "you", "start": 0.32, "end": 0.4 },
+        { "word": "examine", "start": 0.48, "end": 0.96 },
+        { "word": "the", "start": 1.04, "end": 1.12 },
+        { "word": "damage?", "start": 1.4, "end": 2 }
+      ]
+    },
+    "d1-01.direct.crake.11": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Did Mr. Szabo tell you about any history with the accused?",
+      "duration": 3.92,
+      "words": [
+        { "word": "Did", "start": 0, "end": 0.16 },
+        { "word": "Mr.", "start": 0.24, "end": 0.48 },
+        { "word": "Szabo", "start": 0.64, "end": 1.04 },
+        { "word": "tell", "start": 1.12, "end": 1.28 },
+        { "word": "you", "start": 1.36, "end": 1.44 },
+        { "word": "about", "start": 1.52, "end": 1.84 },
+        { "word": "any", "start": 1.96, "end": 2.08 },
+        { "word": "history", "start": 2.24, "end": 2.72 },
+        { "word": "with", "start": 2.8, "end": 2.96 },
+        { "word": "the", "start": 3, "end": 3.04 },
+        { "word": "accused?", "start": 3.16, "end": 4 }
+      ]
+    },
+    "d1-01.direct.dupuis.01": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "Delivering. Pho, to Ferry Street. Then walking back to my car, because it wouldn't start, it was so cold.",
+      "duration": 7.2,
+      "words": [
+        { "word": "Delivering.", "start": 0, "end": 0.96 },
+        { "word": "Pho,", "start": 1.2, "end": 1.52 },
+        { "word": "to", "start": 1.76, "end": 1.84 },
+        { "word": "Ferry", "start": 1.92, "end": 2.16 },
+        { "word": "Street.", "start": 2.24, "end": 2.64 },
+        { "word": "Then", "start": 3.04, "end": 3.2 },
+        { "word": "walking", "start": 3.28, "end": 3.52 },
+        { "word": "back", "start": 3.6, "end": 3.76 },
+        { "word": "to", "start": 3.8, "end": 3.84 },
+        { "word": "my", "start": 3.92, "end": 4.08 },
+        { "word": "car,", "start": 4.24, "end": 4.56 },
+        { "word": "because", "start": 4.68, "end": 4.8 },
+        { "word": "it", "start": 4.88, "end": 4.96 },
+        { "word": "wouldn't", "start": 5.04, "end": 5.2 },
+        { "word": "start,", "start": 5.36, "end": 5.76 },
+        { "word": "it", "start": 5.8, "end": 5.84 },
+        { "word": "was", "start": 5.96, "end": 6.08 },
+        { "word": "so", "start": 6.16, "end": 6.4 },
+        { "word": "cold.", "start": 6.56, "end": 7.28 }
+      ]
+    },
+    "d1-01.direct.dupuis.02": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "It's the work jacket. Every Swiftbite driver has one.",
+      "duration": 3.44,
+      "words": [
+        { "word": "It's", "start": 0, "end": 0.24 },
+        { "word": "the", "start": 0.28, "end": 0.32 },
+        { "word": "work", "start": 0.4, "end": 0.64 },
+        { "word": "jacket.", "start": 0.68, "end": 1.44 },
+        { "word": "Every", "start": 1.6, "end": 1.76 },
+        { "word": "Swiftbite", "start": 1.84, "end": 2.32 },
+        { "word": "driver", "start": 2.4, "end": 2.72 },
+        { "word": "has", "start": 2.84, "end": 2.96 },
+        { "word": "one.", "start": 3.04, "end": 3.52 }
+      ]
+    },
+    "d1-01.direct.dupuis.03": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "No.",
+      "duration": 0.72,
+      "words": [
+        { "word": "No.", "start": 0, "end": 0.8 }
+      ]
+    },
+    "d1-01.direct.dupuis.04": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "No. I was on Ferry Street the whole time.",
+      "duration": 3.12,
+      "words": [
+        { "word": "No.", "start": 0, "end": 0.64 },
+        { "word": "I", "start": 0.88, "end": 0.96 },
+        { "word": "was", "start": 1.04, "end": 1.12 },
+        { "word": "on", "start": 1.2, "end": 1.28 },
+        { "word": "Ferry", "start": 1.44, "end": 1.68 },
+        { "word": "Street", "start": 1.76, "end": 2 },
+        { "word": "the", "start": 2.08, "end": 2.16 },
+        { "word": "whole", "start": 2.24, "end": 2.4 },
+        { "word": "time.", "start": 2.48, "end": 3.2 }
+      ]
+    },
+    "d1-01.direct.dupuis.05": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "He parks across our driveway. I lost my temper once and said he'd regret it. That's all it was.",
+      "duration": 6.32,
+      "words": [
+        { "word": "He", "start": 0.08, "end": 0.32 },
+        { "word": "parks", "start": 0.36, "end": 0.64 },
+        { "word": "across", "start": 0.72, "end": 0.96 },
+        { "word": "our", "start": 1.04, "end": 1.2 },
+        { "word": "driveway.", "start": 1.28, "end": 2.12 },
+        { "word": "I", "start": 2.4, "end": 2.56 },
+        { "word": "lost", "start": 2.68, "end": 2.8 },
+        { "word": "my", "start": 2.88, "end": 2.96 },
+        { "word": "temper", "start": 3.08, "end": 3.36 },
+        { "word": "once", "start": 3.48, "end": 3.6 },
+        { "word": "and", "start": 3.68, "end": 3.76 },
+        { "word": "said", "start": 3.84, "end": 3.92 },
+        { "word": "he'd", "start": 3.96, "end": 4.16 },
+        { "word": "regret", "start": 4.28, "end": 4.56 },
+        { "word": "it.", "start": 4.64, "end": 5.04 },
+        { "word": "That's", "start": 5.28, "end": 5.44 },
+        { "word": "all", "start": 5.48, "end": 5.52 },
+        { "word": "it", "start": 5.6, "end": 5.68 },
+        { "word": "was.", "start": 5.76, "end": 6.4 }
+      ]
+    },
+    "d1-01.direct.haddad.01": {
+      "voice": "Hope - Conversational Agent",
+      "text": "Night dispatcher at Swiftbite Delivery. I keep track of our drivers.",
+      "duration": 4.16,
+      "words": [
+        { "word": "Night", "start": 0, "end": 0.24 },
+        { "word": "dispatcher", "start": 0.32, "end": 0.88 },
+        { "word": "at", "start": 0.96, "end": 1.04 },
+        { "word": "Swiftbite", "start": 1.12, "end": 1.6 },
+        { "word": "Delivery.", "start": 1.68, "end": 2.36 },
+        { "word": "I", "start": 2.56, "end": 2.64 },
+        { "word": "keep", "start": 2.72, "end": 2.88 },
+        { "word": "track", "start": 3, "end": 3.12 },
+        { "word": "of", "start": 3.16, "end": 3.2 },
+        { "word": "our", "start": 3.28, "end": 3.36 },
+        { "word": "drivers.", "start": 3.64, "end": 4.24 }
+      ]
+    },
+    "d1-01.direct.haddad.02": {
+      "voice": "Hope - Conversational Agent",
+      "text": "Drop-off confirmed at 1170 Ferry Street, 11:38. Next ping at 11:41, still on Ferry.",
+      "duration": 8.16,
+      "words": [
+        { "word": "Drop-off", "start": 0, "end": 0.4 },
+        { "word": "confirmed", "start": 0.48, "end": 1.04 },
+        { "word": "at", "start": 1.12, "end": 1.28 },
+        { "word": "1170", "start": 1.44, "end": 1.92 },
+        { "word": "Ferry", "start": 2.08, "end": 2.72 },
+        { "word": "Street,", "start": 2.8, "end": 3.36 },
+        { "word": "11:38.", "start": 3.44, "end": 4.8 },
+        { "word": "Next", "start": 4.88, "end": 5.12 },
+        { "word": "ping", "start": 5.2, "end": 5.52 },
+        { "word": "at", "start": 5.6, "end": 5.76 },
+        { "word": "11:41,", "start": 5.84, "end": 7.12 },
+        { "word": "still", "start": 7.2, "end": 7.44 },
+        { "word": "on", "start": 7.48, "end": 7.52 },
+        { "word": "Ferry.", "start": 7.6, "end": 8.24 }
+      ]
+    },
+    "d1-01.direct.haddad.03": {
+      "voice": "Hope - Conversational Agent",
+      "text": "No way.",
+      "duration": 1.2,
+      "words": [
+        { "word": "No", "start": 0, "end": 0.32 },
+        { "word": "way.", "start": 0.48, "end": 1.28 }
+      ]
+    },
+    "d1-01.direct.haddad.04": {
+      "voice": "Hope - Conversational Agent",
+      "text": "Six, seven minutes driving. On foot in that cold, twenty.",
+      "duration": 4.96,
+      "words": [
+        { "word": "Six,", "start": 0, "end": 0.8 },
+        { "word": "seven", "start": 0.96, "end": 1.2 },
+        { "word": "minutes", "start": 1.28, "end": 1.52 },
+        { "word": "driving.", "start": 1.6, "end": 2.28 },
+        { "word": "On", "start": 2.48, "end": 2.64 },
+        { "word": "foot", "start": 2.8, "end": 3.04 },
+        { "word": "in", "start": 3.12, "end": 3.2 },
+        { "word": "that", "start": 3.28, "end": 3.44 },
+        { "word": "cold,", "start": 3.52, "end": 4.24 },
+        { "word": "twenty.", "start": 4.32, "end": 5.04 }
+      ]
+    },
+    "d1-01.direct.haddad.05": {
+      "voice": "Hope - Conversational Agent",
+      "text": "The Swiftbite jacket. Red, with the logo. We've got about two hundred drivers in Carrow.",
+      "duration": 6.16,
+      "words": [
+        { "word": "The", "start": 0, "end": 0.16 },
+        { "word": "Swiftbite", "start": 0.24, "end": 0.8 },
+        { "word": "jacket.", "start": 0.88, "end": 1.36 },
+        { "word": "Red,", "start": 1.76, "end": 2.2 },
+        { "word": "with", "start": 2.32, "end": 2.48 },
+        { "word": "the", "start": 2.52, "end": 2.56 },
+        { "word": "logo.", "start": 2.64, "end": 3.28 },
+        { "word": "We've", "start": 3.52, "end": 3.68 },
+        { "word": "got", "start": 3.76, "end": 3.84 },
+        { "word": "about", "start": 3.92, "end": 4.16 },
+        { "word": "two", "start": 4.4, "end": 4.56 },
+        { "word": "hundred", "start": 4.64, "end": 4.88 },
+        { "word": "drivers", "start": 4.96, "end": 5.36 },
+        { "word": "in", "start": 5.4, "end": 5.44 },
+        { "word": "Carrow.", "start": 5.52, "end": 6.24 }
+      ]
+    },
+    "d1-01.direct.reyes.01": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "Dispatched at 11:44 p.m. to a mischief in progress, four hundred block of Gault Street.",
+      "duration": 6.16,
+      "words": [
+        { "word": "Dispatched", "start": 0, "end": 0.56 },
+        { "word": "at", "start": 0.64, "end": 0.72 },
+        { "word": "11:44", "start": 0.84, "end": 1.04 },
+        { "word": "p.m.", "start": 1.2, "end": 2.24 },
+        { "word": "to", "start": 2.4, "end": 2.48 },
+        { "word": "a", "start": 2.56, "end": 2.6 },
+        { "word": "mischief", "start": 2.64, "end": 3.04 },
+        { "word": "in", "start": 3.12, "end": 3.2 },
+        { "word": "progress,", "start": 3.28, "end": 4.24 },
+        { "word": "four", "start": 4.32, "end": 4.48 },
+        { "word": "hundred", "start": 4.56, "end": 4.72 },
+        { "word": "block", "start": 4.8, "end": 5.12 },
+        { "word": "of", "start": 5.16, "end": 5.2 },
+        { "word": "Gault", "start": 5.36, "end": 5.6 },
+        { "word": "Street.", "start": 5.68, "end": 6.24 }
+      ]
+    },
+    "d1-01.direct.reyes.02": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "Walking north on Ferry Street, three blocks away, at about 12:20. Red jacket, matching the description.",
+      "duration": 7.04,
+      "words": [
+        { "word": "Walking", "start": 0, "end": 0.4 },
+        { "word": "north", "start": 0.48, "end": 0.72 },
+        { "word": "on", "start": 0.76, "end": 0.8 },
+        { "word": "Ferry", "start": 0.96, "end": 1.2 },
+        { "word": "Street,", "start": 1.28, "end": 1.92 },
+        { "word": "three", "start": 2, "end": 2.08 },
+        { "word": "blocks", "start": 2.16, "end": 2.4 },
+        { "word": "away,", "start": 2.48, "end": 2.96 },
+        { "word": "at", "start": 3, "end": 3.04 },
+        { "word": "about", "start": 3.12, "end": 3.36 },
+        { "word": "12:20.", "start": 3.44, "end": 4.8 },
+        { "word": "Red", "start": 4.88, "end": 5.04 },
+        { "word": "jacket,", "start": 5.12, "end": 5.84 },
+        { "word": "matching", "start": 6, "end": 6.16 },
+        { "word": "the", "start": 6.24, "end": 6.28 },
+        { "word": "description.", "start": 6.32, "end": 7.12 }
+      ]
+    },
+    "d1-01.direct.reyes.03": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "I drove Mrs. Becker past. She said, 'That's him.'",
+      "duration": 3.76,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.08 },
+        { "word": "drove", "start": 0.16, "end": 0.4 },
+        { "word": "Mrs.", "start": 0.48, "end": 0.72 },
+        { "word": "Becker", "start": 0.8, "end": 1.12 },
+        { "word": "past.", "start": 1.36, "end": 1.92 },
+        { "word": "She", "start": 2, "end": 2.08 },
+        { "word": "said,", "start": 2.16, "end": 2.6 },
+        { "word": "'That's", "start": 2.8, "end": 3.12 },
+        { "word": "him.'", "start": 3.24, "end": 3.76 }
+      ]
+    },
+    "d1-01.direct.reyes.04": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "Windshield cracked right across. Impact point lower left, driver's side.",
+      "duration": 5.12,
+      "words": [
+        { "word": "Windshield", "start": 0, "end": 0.48 },
+        { "word": "cracked", "start": 0.56, "end": 0.88 },
+        { "word": "right", "start": 1.12, "end": 1.28 },
+        { "word": "across.", "start": 1.36, "end": 2.12 },
+        { "word": "Impact", "start": 2.32, "end": 2.72 },
+        { "word": "point", "start": 2.8, "end": 3.12 },
+        { "word": "lower", "start": 3.28, "end": 3.52 },
+        { "word": "left,", "start": 3.6, "end": 4.16 },
+        { "word": "driver's", "start": 4.32, "end": 4.56 },
+        { "word": "side.", "start": 4.64, "end": 5.2 }
+      ]
+    },
+    "d1-01.direct.reyes.05": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "He said the accused had threatened him over parking the week before.",
+      "duration": 3.76,
+      "words": [
+        { "word": "He", "start": 0, "end": 0.16 },
+        { "word": "said", "start": 0.28, "end": 0.4 },
+        { "word": "the", "start": 0.44, "end": 0.48 },
+        { "word": "accused", "start": 0.64, "end": 1.04 },
+        { "word": "had", "start": 1.16, "end": 1.28 },
+        { "word": "threatened", "start": 1.36, "end": 1.68 },
+        { "word": "him", "start": 1.76, "end": 1.92 },
+        { "word": "over", "start": 2.08, "end": 2.24 },
+        { "word": "parking", "start": 2.4, "end": 2.64 },
+        { "word": "the", "start": 2.72, "end": 2.8 },
+        { "word": "week", "start": 2.92, "end": 3.04 },
+        { "word": "before.", "start": 3.28, "end": 3.84 }
+      ]
+    },
+    "d1-01.exhibit.crake.01": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Constable, are these the photographs you took at the scene?",
+      "duration": 3.44,
+      "words": [
+        { "word": "Constable,", "start": 0, "end": 0.88 },
+        { "word": "are", "start": 0.96, "end": 1.12 },
+        { "word": "these", "start": 1.2, "end": 1.44 },
+        { "word": "the", "start": 1.52, "end": 1.6 },
+        { "word": "photographs", "start": 1.68, "end": 2.16 },
+        { "word": "you", "start": 2.24, "end": 2.4 },
+        { "word": "took", "start": 2.48, "end": 2.56 },
+        { "word": "at", "start": 2.6, "end": 2.64 },
+        { "word": "the", "start": 2.72, "end": 2.8 },
+        { "word": "scene?", "start": 2.88, "end": 3.52 }
+      ]
+    },
+    "d1-01.exhibit.haddad.01": {
+      "voice": "Hope - Conversational Agent",
+      "text": "Yes. Every ping, with the times.",
+      "duration": 2.88,
+      "words": [
+        { "word": "Yes.", "start": 0, "end": 0.8 },
+        { "word": "Every", "start": 0.96, "end": 1.12 },
+        { "word": "ping,", "start": 1.28, "end": 1.92 },
+        { "word": "with", "start": 2, "end": 2.08 },
+        { "word": "the", "start": 2.12, "end": 2.16 },
+        { "word": "times.", "start": 2.24, "end": 2.96 }
+      ]
+    },
+    "d1-01.exhibit.reyes.01": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "They are. Taken at 12:05.",
+      "duration": 2.64,
+      "words": [
+        { "word": "They", "start": 0, "end": 0.24 },
+        { "word": "are.", "start": 0.4, "end": 0.76 },
+        { "word": "Taken", "start": 0.96, "end": 1.28 },
+        { "word": "at", "start": 1.36, "end": 1.52 },
+        { "word": "12:05.", "start": 1.6, "end": 2.72 }
+      ]
+    },
+    "d1-01.intake.amadi.01": {
+      "voice": "Abby - Conversational, Warm, Funny",
+      "text": "Legal aid file. Mischief under five thousand. Somebody put a windshield in on Gault Street at twenty to midnight.",
+      "duration": 7.81,
+      "words": [
+        { "word": "Legal", "start": 0, "end": 0.32 },
+        { "word": "aid", "start": 0.48, "end": 0.64 },
+        { "word": "file.", "start": 0.72, "end": 1.32 },
+        { "word": "Mischief", "start": 1.52, "end": 2 },
+        { "word": "under", "start": 2.08, "end": 2.32 },
+        { "word": "five", "start": 2.48, "end": 2.72 },
+        { "word": "thousand.", "start": 2.8, "end": 3.6 },
+        { "word": "Somebody", "start": 3.84, "end": 4.16 },
+        { "word": "put", "start": 4.24, "end": 4.32 },
+        { "word": "a", "start": 4.36, "end": 4.4 },
+        { "word": "windshield", "start": 4.56, "end": 5.12 },
+        { "word": "in", "start": 5.2, "end": 5.28 },
+        { "word": "on", "start": 5.36, "end": 5.52 },
+        { "word": "Gault", "start": 5.6, "end": 5.92 },
+        { "word": "Street", "start": 6, "end": 6.32 },
+        { "word": "at", "start": 6.4, "end": 6.48 },
+        { "word": "twenty", "start": 6.56, "end": 6.8 },
+        { "word": "to", "start": 6.88, "end": 7.04 },
+        { "word": "midnight.", "start": 7.16, "end": 7.84 }
+      ]
+    },
+    "d1-01.intake.amadi.02": {
+      "voice": "Abby - Conversational, Warm, Funny",
+      "text": "The Crown says it was our client. A neighbour saw him, the police picked him up three blocks away in a red jacket.",
+      "duration": 6.72,
+      "words": [
+        { "word": "The", "start": 0, "end": 0.16 },
+        { "word": "Crown", "start": 0.2, "end": 0.48 },
+        { "word": "says", "start": 0.56, "end": 0.8 },
+        { "word": "it", "start": 0.88, "end": 0.96 },
+        { "word": "was", "start": 1.04, "end": 1.12 },
+        { "word": "our", "start": 1.2, "end": 1.28 },
+        { "word": "client.", "start": 1.36, "end": 2.16 },
+        { "word": "A", "start": 2.24, "end": 2.32 },
+        { "word": "neighbour", "start": 2.36, "end": 2.64 },
+        { "word": "saw", "start": 2.72, "end": 2.88 },
+        { "word": "him,", "start": 2.96, "end": 3.44 },
+        { "word": "the", "start": 3.52, "end": 3.6 },
+        { "word": "police", "start": 3.68, "end": 4 },
+        { "word": "picked", "start": 4.08, "end": 4.16 },
+        { "word": "him", "start": 4.24, "end": 4.32 },
+        { "word": "up", "start": 4.44, "end": 4.56 },
+        { "word": "three", "start": 4.68, "end": 4.8 },
+        { "word": "blocks", "start": 4.88, "end": 5.12 },
+        { "word": "away", "start": 5.2, "end": 5.52 },
+        { "word": "in", "start": 5.6, "end": 5.68 },
+        { "word": "a", "start": 5.72, "end": 5.76 },
+        { "word": "red", "start": 5.84, "end": 6 },
+        { "word": "jacket.", "start": 6.08, "end": 6.8 }
+      ]
+    },
+    "d1-01.intake.amadi.03": {
+      "voice": "Abby - Conversational, Warm, Funny",
+      "text": "He says he was delivering noodles. They all say something. Your job is to find out if it's true.",
+      "duration": 6.72,
+      "words": [
+        { "word": "He", "start": 0.08, "end": 0.24 },
+        { "word": "says", "start": 0.32, "end": 0.56 },
+        { "word": "he", "start": 0.64, "end": 0.72 },
+        { "word": "was", "start": 0.8, "end": 0.88 },
+        { "word": "delivering", "start": 0.96, "end": 1.44 },
+        { "word": "noodles.", "start": 1.52, "end": 2.4 },
+        { "word": "They", "start": 2.64, "end": 2.88 },
+        { "word": "all", "start": 2.96, "end": 3.2 },
+        { "word": "say", "start": 3.28, "end": 3.44 },
+        { "word": "something.", "start": 3.52, "end": 4.2 },
+        { "word": "Your", "start": 4.4, "end": 4.64 },
+        { "word": "job", "start": 4.72, "end": 5.04 },
+        { "word": "is", "start": 5.12, "end": 5.2 },
+        { "word": "to", "start": 5.28, "end": 5.36 },
+        { "word": "find", "start": 5.48, "end": 5.6 },
+        { "word": "out", "start": 5.68, "end": 5.76 },
+        { "word": "if", "start": 5.8, "end": 5.84 },
+        { "word": "it's", "start": 5.92, "end": 6.16 },
+        { "word": "true.", "start": 6.36, "end": 6.8 }
+      ]
+    },
+    "d1-01.intake.amadi.04": {
+      "voice": "Abby - Conversational, Warm, Funny",
+      "text": "Trial's Thursday, in front of Judge Okafor. Crake is prosecuting. Four days. Spend them well.",
+      "duration": 6.96,
+      "words": [
+        { "word": "Trial's", "start": 0, "end": 0.4 },
+        { "word": "Thursday,", "start": 0.48, "end": 1.36 },
+        { "word": "in", "start": 1.44, "end": 1.52 },
+        { "word": "front", "start": 1.6, "end": 1.76 },
+        { "word": "of", "start": 1.8, "end": 1.84 },
+        { "word": "Judge", "start": 1.92, "end": 2.08 },
+        { "word": "Okafor.", "start": 2.16, "end": 2.8 },
+        { "word": "Crake", "start": 3.2, "end": 3.52 },
+        { "word": "is", "start": 3.56, "end": 3.6 },
+        { "word": "prosecuting.", "start": 3.68, "end": 4.64 },
+        { "word": "Four", "start": 4.88, "end": 5.04 },
+        { "word": "days.", "start": 5.12, "end": 5.8 },
+        { "word": "Spend", "start": 6, "end": 6.24 },
+        { "word": "them", "start": 6.32, "end": 6.4 },
+        { "word": "well.", "start": 6.48, "end": 7.04 }
+      ]
+    },
+    "d1-01.intake.player.01.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "And what does he say?",
+      "duration": 1.36,
+      "words": [
+        { "word": "And", "start": 0, "end": 0.16 },
+        { "word": "what", "start": 0.24, "end": 0.32 },
+        { "word": "does", "start": 0.4, "end": 0.48 },
+        { "word": "he", "start": 0.56, "end": 0.64 },
+        { "word": "say?", "start": 0.72, "end": 1.36 }
+      ]
+    },
+    "d1-01.intake.player.01.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "And what does he say?",
+      "duration": 1.36,
+      "words": [
+        { "word": "And", "start": 0, "end": 0.16 },
+        { "word": "what", "start": 0.24, "end": 0.4 },
+        { "word": "does", "start": 0.48, "end": 0.56 },
+        { "word": "he", "start": 0.64, "end": 0.72 },
+        { "word": "say?", "start": 0.8, "end": 1.36 }
+      ]
+    },
+    "d1-01.lead.becker.01": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "Come in, come in, you'll freeze. I was watching the hockey highlights. Glasses off, I can't stand the glare.",
+      "duration": 7.76,
+      "words": [
+        { "word": "Come", "start": 0, "end": 0.24 },
+        { "word": "in,", "start": 0.32, "end": 0.64 },
+        { "word": "come", "start": 0.76, "end": 0.88 },
+        { "word": "in,", "start": 0.96, "end": 1.16 },
+        { "word": "you'll", "start": 1.2, "end": 1.44 },
+        { "word": "freeze.", "start": 1.52, "end": 2.48 },
+        { "word": "I", "start": 2.52, "end": 2.56 },
+        { "word": "was", "start": 2.64, "end": 2.8 },
+        { "word": "watching", "start": 2.92, "end": 3.12 },
+        { "word": "the", "start": 3.2, "end": 3.28 },
+        { "word": "hockey", "start": 3.36, "end": 3.68 },
+        { "word": "highlights.", "start": 3.76, "end": 4.64 },
+        { "word": "Glasses", "start": 4.88, "end": 5.36 },
+        { "word": "off,", "start": 5.52, "end": 6 },
+        { "word": "I", "start": 6.08, "end": 6.16 },
+        { "word": "can't", "start": 6.24, "end": 6.48 },
+        { "word": "stand", "start": 6.56, "end": 6.88 },
+        { "word": "the", "start": 6.92, "end": 6.96 },
+        { "word": "glare.", "start": 7.04, "end": 7.84 }
+      ]
+    },
+    "d1-01.lead.becker.02": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "Then this crack, like a rifle, and there's the Dupuis boy at Ray's truck. Well. Someone in a coat. It was him, I'm sure of it.",
+      "duration": 10.08,
+      "words": [
+        { "word": "Then", "start": 0, "end": 0.24 },
+        { "word": "this", "start": 0.36, "end": 0.48 },
+        { "word": "crack,", "start": 0.64, "end": 1.28 },
+        { "word": "like", "start": 1.36, "end": 1.44 },
+        { "word": "a", "start": 1.52, "end": 1.6 },
+        { "word": "rifle,", "start": 1.68, "end": 2.64 },
+        { "word": "and", "start": 2.72, "end": 2.8 },
+        { "word": "there's", "start": 2.88, "end": 3.04 },
+        { "word": "the", "start": 3.12, "end": 3.16 },
+        { "word": "Dupuis", "start": 3.2, "end": 3.6 },
+        { "word": "boy", "start": 3.68, "end": 3.84 },
+        { "word": "at", "start": 3.92, "end": 4 },
+        { "word": "Ray's", "start": 4.12, "end": 4.32 },
+        { "word": "truck.", "start": 4.4, "end": 5.12 },
+        { "word": "Well.", "start": 5.44, "end": 5.92 },
+        { "word": "Someone", "start": 6.56, "end": 6.88 },
+        { "word": "in", "start": 6.92, "end": 6.96 },
+        { "word": "a", "start": 7.04, "end": 7.12 },
+        { "word": "coat.", "start": 7.2, "end": 7.6 },
+        { "word": "It", "start": 8.08, "end": 8.16 },
+        { "word": "was", "start": 8.24, "end": 8.32 },
+        { "word": "him,", "start": 8.4, "end": 8.88 },
+        { "word": "I'm", "start": 8.92, "end": 9.04 },
+        { "word": "sure", "start": 9.2, "end": 9.44 },
+        { "word": "of", "start": 9.52, "end": 9.6 },
+        { "word": "it.", "start": 9.72, "end": 10.16 }
+      ]
+    },
+    "d1-01.lead.becker.03": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "Somebody's at Ray's truck, a kid in a dark coat, I couldn't see his face. Please hurry, it's so cold.",
+      "duration": 8,
+      "words": [
+        { "word": "Somebody's", "start": 0.32, "end": 0.8 },
+        { "word": "at", "start": 0.88, "end": 0.96 },
+        { "word": "Ray's", "start": 1.04, "end": 1.36 },
+        { "word": "truck,", "start": 1.6, "end": 2.08 },
+        { "word": "a", "start": 2.32, "end": 2.48 },
+        { "word": "kid", "start": 2.6, "end": 2.72 },
+        { "word": "in", "start": 2.8, "end": 2.88 },
+        { "word": "a", "start": 2.96, "end": 3.04 },
+        { "word": "dark", "start": 3.2, "end": 3.36 },
+        { "word": "coat,", "start": 3.56, "end": 3.88 },
+        { "word": "I", "start": 4, "end": 4.16 },
+        { "word": "couldn't", "start": 4.24, "end": 4.48 },
+        { "word": "see", "start": 4.52, "end": 4.56 },
+        { "word": "his", "start": 4.68, "end": 4.8 },
+        { "word": "face.", "start": 5, "end": 5.68 },
+        { "word": "Please", "start": 5.88, "end": 6.08 },
+        { "word": "hurry,", "start": 6.16, "end": 6.56 },
+        { "word": "it's", "start": 6.64, "end": 6.88 },
+        { "word": "so", "start": 7.04, "end": 7.2 },
+        { "word": "cold.", "start": 7.28, "end": 8.08 }
+      ]
+    },
+    "d1-01.lead.dupuis.01": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "I didn't touch his truck. I was on a delivery, pho for some guy on Ferry Street.",
+      "duration": 5.2,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "didn't", "start": 0.24, "end": 0.48 },
+        { "word": "touch", "start": 0.64, "end": 0.8 },
+        { "word": "his", "start": 0.88, "end": 0.96 },
+        { "word": "truck.", "start": 1.04, "end": 1.52 },
+        { "word": "I", "start": 1.76, "end": 1.84 },
+        { "word": "was", "start": 1.92, "end": 2 },
+        { "word": "on", "start": 2.04, "end": 2.08 },
+        { "word": "a", "start": 2.16, "end": 2.2 },
+        { "word": "delivery,", "start": 2.24, "end": 3.04 },
+        { "word": "pho", "start": 3.12, "end": 3.44 },
+        { "word": "for", "start": 3.6, "end": 3.68 },
+        { "word": "some", "start": 3.76, "end": 3.92 },
+        { "word": "guy", "start": 4, "end": 4.16 },
+        { "word": "on", "start": 4.2, "end": 4.24 },
+        { "word": "Ferry", "start": 4.4, "end": 4.64 },
+        { "word": "Street.", "start": 4.72, "end": 5.28 }
+      ]
+    },
+    "d1-01.lead.dupuis.02": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "He parks across our driveway every night. I told him he'd regret it. I was mad. That was last week.",
+      "duration": 7.28,
+      "words": [
+        { "word": "He", "start": 0.16, "end": 0.32 },
+        { "word": "parks", "start": 0.4, "end": 0.64 },
+        { "word": "across", "start": 0.72, "end": 1.04 },
+        { "word": "our", "start": 1.12, "end": 1.2 },
+        { "word": "driveway", "start": 1.24, "end": 1.76 },
+        { "word": "every", "start": 1.84, "end": 2.16 },
+        { "word": "night.", "start": 2.24, "end": 3.04 },
+        { "word": "I", "start": 3.2, "end": 3.227 },
+        { "word": "told", "start": 3.253, "end": 3.44 },
+        { "word": "him", "start": 3.52, "end": 3.6 },
+        { "word": "he'd", "start": 3.64, "end": 3.76 },
+        { "word": "regret", "start": 3.88, "end": 4.16 },
+        { "word": "it.", "start": 4.24, "end": 4.76 },
+        { "word": "I", "start": 4.8, "end": 4.907 },
+        { "word": "was", "start": 5.013, "end": 5.12 },
+        { "word": "mad.", "start": 5.52, "end": 5.96 },
+        { "word": "That", "start": 6, "end": 6.08 },
+        { "word": "was", "start": 6.16, "end": 6.24 },
+        { "word": "last", "start": 6.4, "end": 6.56 },
+        { "word": "week.", "start": 6.64, "end": 7.28 }
+      ]
+    },
+    "d1-01.lead.dupuis.03": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "The jacket's the work jacket. Every Swiftbite driver gets one. Red, with the little lightning fork.",
+      "duration": 5.92,
+      "words": [
+        { "word": "The", "start": 0, "end": 0.08 },
+        { "word": "jacket's", "start": 0.16, "end": 0.56 },
+        { "word": "the", "start": 0.6, "end": 0.64 },
+        { "word": "work", "start": 0.72, "end": 0.96 },
+        { "word": "jacket.", "start": 1.04, "end": 1.6 },
+        { "word": "Every", "start": 1.76, "end": 2 },
+        { "word": "Swiftbite", "start": 2.08, "end": 2.48 },
+        { "word": "driver", "start": 2.56, "end": 2.8 },
+        { "word": "gets", "start": 2.88, "end": 3.12 },
+        { "word": "one.", "start": 3.2, "end": 3.44 },
+        { "word": "Red,", "start": 3.84, "end": 4.28 },
+        { "word": "with", "start": 4.4, "end": 4.56 },
+        { "word": "the", "start": 4.64, "end": 4.72 },
+        { "word": "little", "start": 4.8, "end": 4.96 },
+        { "word": "lightning", "start": 5.04, "end": 5.36 },
+        { "word": "fork.", "start": 5.44, "end": 6 }
+      ]
+    },
+    "d1-01.lead.haddad.01": {
+      "voice": "Hope - Conversational Agent",
+      "text": "Every driver's phone pings us every three minutes. I can pull his night. It'll take me an hour to find the right screen.",
+      "duration": 6.72,
+      "words": [
+        { "word": "Every", "start": 0, "end": 0.32 },
+        { "word": "driver's", "start": 0.48, "end": 0.72 },
+        { "word": "phone", "start": 0.8, "end": 1.04 },
+        { "word": "pings", "start": 1.12, "end": 1.36 },
+        { "word": "us", "start": 1.48, "end": 1.6 },
+        { "word": "every", "start": 1.68, "end": 2 },
+        { "word": "three", "start": 2.08, "end": 2.32 },
+        { "word": "minutes.", "start": 2.4, "end": 3.04 },
+        { "word": "I", "start": 3.2, "end": 3.28 },
+        { "word": "can", "start": 3.36, "end": 3.44 },
+        { "word": "pull", "start": 3.52, "end": 3.6 },
+        { "word": "his", "start": 3.68, "end": 3.76 },
+        { "word": "night.", "start": 3.92, "end": 4.4 },
+        { "word": "It'll", "start": 4.44, "end": 4.64 },
+        { "word": "take", "start": 4.72, "end": 4.8 },
+        { "word": "me", "start": 4.84, "end": 4.88 },
+        { "word": "an", "start": 4.96, "end": 5.12 },
+        { "word": "hour", "start": 5.2, "end": 5.44 },
+        { "word": "to", "start": 5.52, "end": 5.6 },
+        { "word": "find", "start": 5.68, "end": 5.76 },
+        { "word": "the", "start": 5.8, "end": 5.84 },
+        { "word": "right", "start": 5.96, "end": 6.08 },
+        { "word": "screen.", "start": 6.28, "end": 6.8 }
+      ]
+    },
+    "d1-01.lead.haddad.02": {
+      "voice": "Hope - Conversational Agent",
+      "text": "Here. Drop-off confirmed at 1170 Ferry Street, 11:38. Next ping 11:41, still on Ferry.",
+      "duration": 9.04,
+      "words": [
+        { "word": "Here.", "start": 0, "end": 0.72 },
+        { "word": "Drop-off", "start": 0.8, "end": 1.2 },
+        { "word": "confirmed", "start": 1.28, "end": 1.76 },
+        { "word": "at", "start": 1.84, "end": 2 },
+        { "word": "1170", "start": 2.16, "end": 2.64 },
+        { "word": "Ferry", "start": 2.72, "end": 3.52 },
+        { "word": "Street,", "start": 3.68, "end": 4.16 },
+        { "word": "11:38.", "start": 4.24, "end": 5.6 },
+        { "word": "Next", "start": 5.76, "end": 5.92 },
+        { "word": "ping", "start": 6, "end": 6.32 },
+        { "word": "11:41,", "start": 6.56, "end": 7.92 },
+        { "word": "still", "start": 8, "end": 8.24 },
+        { "word": "on", "start": 8.32, "end": 8.4 },
+        { "word": "Ferry.", "start": 8.48, "end": 9.12 }
+      ]
+    },
+    "d1-01.lead.player.01.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "Did you and Mr. Szabo ever have a problem?",
+      "duration": 2.88,
+      "words": [
+        { "word": "Did", "start": 0, "end": 0.24 },
+        { "word": "you", "start": 0.32, "end": 0.4 },
+        { "word": "and", "start": 0.44, "end": 0.48 },
+        { "word": "Mr.", "start": 0.56, "end": 0.8 },
+        { "word": "Szabo", "start": 0.96, "end": 1.44 },
+        { "word": "ever", "start": 1.6, "end": 1.84 },
+        { "word": "have", "start": 1.92, "end": 2 },
+        { "word": "a", "start": 2.04, "end": 2.08 },
+        { "word": "problem?", "start": 2.16, "end": 2.96 }
+      ]
+    },
+    "d1-01.lead.player.01.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "Did you and Mr. Szabo ever have a problem?",
+      "duration": 3.04,
+      "words": [
+        { "word": "Did", "start": 0, "end": 0.24 },
+        { "word": "you", "start": 0.32, "end": 0.48 },
+        { "word": "and", "start": 0.56, "end": 0.64 },
+        { "word": "Mr.", "start": 0.68, "end": 0.96 },
+        { "word": "Szabo", "start": 1.04, "end": 1.6 },
+        { "word": "ever", "start": 1.76, "end": 2 },
+        { "word": "have", "start": 2.08, "end": 2.16 },
+        { "word": "a", "start": 2.24, "end": 2.32 },
+        { "word": "problem?", "start": 2.4, "end": 3.12 }
+      ]
+    },
+    "d1-01.lead.player.02.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "Forty metres across the road. Storm windows. And the Szabo porch light is dead.",
+      "duration": 5.52,
+      "words": [
+        { "word": "Forty", "start": 0, "end": 0.32 },
+        { "word": "metres", "start": 0.4, "end": 0.72 },
+        { "word": "across", "start": 0.8, "end": 1.12 },
+        { "word": "the", "start": 1.2, "end": 1.24 },
+        { "word": "road.", "start": 1.28, "end": 1.88 },
+        { "word": "Storm", "start": 2.16, "end": 2.48 },
+        { "word": "windows.", "start": 2.72, "end": 3.2 },
+        { "word": "And", "start": 3.44, "end": 3.6 },
+        { "word": "the", "start": 3.64, "end": 3.68 },
+        { "word": "Szabo", "start": 3.76, "end": 4.08 },
+        { "word": "porch", "start": 4.16, "end": 4.48 },
+        { "word": "light", "start": 4.6, "end": 4.72 },
+        { "word": "is", "start": 4.84, "end": 4.96 },
+        { "word": "dead.", "start": 5.12, "end": 5.6 }
+      ]
+    },
+    "d1-01.lead.player.02.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "Forty metres across the road. Storm windows. And the Szabo porch light is dead.",
+      "duration": 5.76,
+      "words": [
+        { "word": "Forty", "start": 0, "end": 0.4 },
+        { "word": "metres", "start": 0.48, "end": 0.8 },
+        { "word": "across", "start": 0.88, "end": 1.28 },
+        { "word": "the", "start": 1.32, "end": 1.36 },
+        { "word": "road.", "start": 1.44, "end": 1.84 },
+        { "word": "Storm", "start": 2.32, "end": 2.64 },
+        { "word": "windows.", "start": 2.72, "end": 3.28 },
+        { "word": "And", "start": 3.68, "end": 3.76 },
+        { "word": "the", "start": 3.84, "end": 3.88 },
+        { "word": "Szabo", "start": 3.92, "end": 4.32 },
+        { "word": "porch", "start": 4.4, "end": 4.72 },
+        { "word": "light", "start": 4.84, "end": 4.96 },
+        { "word": "is", "start": 5.04, "end": 5.12 },
+        { "word": "dead.", "start": 5.28, "end": 5.84 }
+      ]
+    },
+    "d1-01.lead.player.03.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "Northmark Mutual. Claim on Mr. Szabo's truck, November: stone chip, windshield, lower left. Deferred repair.",
+      "duration": 8.24,
+      "words": [
+        { "word": "Northmark", "start": 0, "end": 0.56 },
+        { "word": "Mutual.", "start": 0.68, "end": 1.12 },
+        { "word": "Claim", "start": 1.6, "end": 1.84 },
+        { "word": "on", "start": 1.92, "end": 2 },
+        { "word": "Mr.", "start": 2.04, "end": 2.24 },
+        { "word": "Szabo's", "start": 2.32, "end": 2.72 },
+        { "word": "truck,", "start": 2.8, "end": 3.36 },
+        { "word": "November:", "start": 3.44, "end": 4.4 },
+        { "word": "stone", "start": 4.48, "end": 4.72 },
+        { "word": "chip,", "start": 4.8, "end": 5.36 },
+        { "word": "windshield,", "start": 5.48, "end": 6.16 },
+        { "word": "lower", "start": 6.28, "end": 6.4 },
+        { "word": "left.", "start": 6.48, "end": 7.2 },
+        { "word": "Deferred", "start": 7.28, "end": 7.6 },
+        { "word": "repair.", "start": 7.68, "end": 8.32 }
+      ]
+    },
+    "d1-01.lead.player.03.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "Northmark Mutual. Claim on Mr. Szabo's truck, November: stone chip, windshield, lower left. Deferred repair.",
+      "duration": 8.88,
+      "words": [
+        { "word": "Northmark", "start": 0, "end": 0.64 },
+        { "word": "Mutual.", "start": 0.72, "end": 1.48 },
+        { "word": "Claim", "start": 1.76, "end": 2 },
+        { "word": "on", "start": 2.08, "end": 2.16 },
+        { "word": "Mr.", "start": 2.2, "end": 2.4 },
+        { "word": "Szabo's", "start": 2.56, "end": 2.96 },
+        { "word": "truck,", "start": 3.04, "end": 3.6 },
+        { "word": "November:", "start": 3.68, "end": 4.64 },
+        { "word": "stone", "start": 4.72, "end": 4.96 },
+        { "word": "chip,", "start": 5.12, "end": 5.68 },
+        { "word": "windshield,", "start": 5.84, "end": 6.56 },
+        { "word": "lower", "start": 6.64, "end": 6.88 },
+        { "word": "left.", "start": 6.96, "end": 7.76 },
+        { "word": "Deferred", "start": 7.96, "end": 8.16 },
+        { "word": "repair.", "start": 8.24, "end": 8.96 }
+      ]
+    },
+    "d1-01.lead.player.04.p1": {
+      "voice": "Megan - Expressive & Playful",
+      "text": "One doorbell camera on the block. It faces the alley. Forty minutes of snow.",
+      "duration": 5.6,
+      "words": [
+        { "word": "One", "start": 0, "end": 0.24 },
+        { "word": "doorbell", "start": 0.32, "end": 0.72 },
+        { "word": "camera", "start": 0.8, "end": 1.12 },
+        { "word": "on", "start": 1.2, "end": 1.28 },
+        { "word": "the", "start": 1.32, "end": 1.36 },
+        { "word": "block.", "start": 1.56, "end": 2 },
+        { "word": "It", "start": 2.24, "end": 2.4 },
+        { "word": "faces", "start": 2.56, "end": 2.72 },
+        { "word": "the", "start": 2.8, "end": 2.88 },
+        { "word": "alley.", "start": 3.08, "end": 3.6 },
+        { "word": "Forty", "start": 3.92, "end": 4.24 },
+        { "word": "minutes", "start": 4.4, "end": 4.72 },
+        { "word": "of", "start": 4.8, "end": 4.88 },
+        { "word": "snow.", "start": 4.96, "end": 5.68 }
+      ]
+    },
+    "d1-01.lead.player.04.p2": {
+      "voice": "Simon - Clear, Engaging",
+      "text": "One doorbell camera on the block. It faces the alley. Forty minutes of snow.",
+      "duration": 5.84,
+      "words": [
+        { "word": "One", "start": 0, "end": 0.32 },
+        { "word": "doorbell", "start": 0.48, "end": 0.88 },
+        { "word": "camera", "start": 0.96, "end": 1.28 },
+        { "word": "on", "start": 1.36, "end": 1.44 },
+        { "word": "the", "start": 1.52, "end": 1.56 },
+        { "word": "block.", "start": 1.6, "end": 2.28 },
+        { "word": "It", "start": 2.48, "end": 2.56 },
+        { "word": "faces", "start": 2.64, "end": 2.96 },
+        { "word": "the", "start": 3.04, "end": 3.12 },
+        { "word": "alley.", "start": 3.2, "end": 3.68 },
+        { "word": "Forty", "start": 4.16, "end": 4.48 },
+        { "word": "minutes", "start": 4.64, "end": 4.96 },
+        { "word": "of", "start": 5.04, "end": 5.12 },
+        { "word": "snow.", "start": 5.2, "end": 5.92 }
+      ]
+    },
+    "d1-01.lead.reyes.01": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "Show-up's standard in the field. Sergeant Hask always said, close it on the street, don't drag it back to the station.",
+      "duration": 6.96,
+      "words": [
+        { "word": "Show-up's", "start": 0, "end": 0.56 },
+        { "word": "standard", "start": 0.8, "end": 1.04 },
+        { "word": "in", "start": 1.08, "end": 1.12 },
+        { "word": "the", "start": 1.16, "end": 1.2 },
+        { "word": "field.", "start": 1.28, "end": 1.92 },
+        { "word": "Sergeant", "start": 2.16, "end": 2.48 },
+        { "word": "Hask", "start": 2.56, "end": 2.88 },
+        { "word": "always", "start": 3.04, "end": 3.2 },
+        { "word": "said,", "start": 3.32, "end": 3.52 },
+        { "word": "close", "start": 3.92, "end": 4.16 },
+        { "word": "it", "start": 4.24, "end": 4.32 },
+        { "word": "on", "start": 4.36, "end": 4.4 },
+        { "word": "the", "start": 4.48, "end": 4.52 },
+        { "word": "street,", "start": 4.56, "end": 5.2 },
+        { "word": "don't", "start": 5.28, "end": 5.52 },
+        { "word": "drag", "start": 5.64, "end": 5.76 },
+        { "word": "it", "start": 5.8, "end": 5.84 },
+        { "word": "back", "start": 5.92, "end": 6.08 },
+        { "word": "to", "start": 6.12, "end": 6.16 },
+        { "word": "the", "start": 6.24, "end": 6.32 },
+        { "word": "station.", "start": 6.4, "end": 7.04 }
+      ]
+    },
+    "d1-01.lead.reyes.02": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "He was standing by my cruiser. Cuffed, sure, for safety. I drove her past slow and she said that's him.",
+      "duration": 7.52,
+      "words": [
+        { "word": "He", "start": 0, "end": 0.16 },
+        { "word": "was", "start": 0.24, "end": 0.32 },
+        { "word": "standing", "start": 0.52, "end": 0.72 },
+        { "word": "by", "start": 0.8, "end": 0.88 },
+        { "word": "my", "start": 0.96, "end": 1.04 },
+        { "word": "cruiser.", "start": 1.12, "end": 1.8 },
+        { "word": "Cuffed,", "start": 2, "end": 2.56 },
+        { "word": "sure,", "start": 2.64, "end": 3.12 },
+        { "word": "for", "start": 3.2, "end": 3.28 },
+        { "word": "safety.", "start": 3.36, "end": 4.12 },
+        { "word": "I", "start": 4.4, "end": 4.48 },
+        { "word": "drove", "start": 4.56, "end": 4.72 },
+        { "word": "her", "start": 4.8, "end": 4.88 },
+        { "word": "past", "start": 5.04, "end": 5.2 },
+        { "word": "slow", "start": 5.28, "end": 5.68 },
+        { "word": "and", "start": 5.84, "end": 6 },
+        { "word": "she", "start": 6.08, "end": 6.16 },
+        { "word": "said", "start": 6.24, "end": 6.48 },
+        { "word": "that's", "start": 6.8, "end": 7.04 },
+        { "word": "him.", "start": 7.16, "end": 7.6 }
+      ]
+    },
+    "d1-01.lead.szabo.01": {
+      "voice": "T Buzwah",
+      "text": "I heard it go. Loud crack, I thought a tree split. Minus thirty-eight that night, the truck wasn't plugged in.",
+      "duration": 7.52,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "heard", "start": 0.24, "end": 0.32 },
+        { "word": "it", "start": 0.4, "end": 0.48 },
+        { "word": "go.", "start": 0.56, "end": 1.2 },
+        { "word": "Loud", "start": 1.44, "end": 1.76 },
+        { "word": "crack,", "start": 1.92, "end": 2.56 },
+        { "word": "I", "start": 2.64, "end": 2.72 },
+        { "word": "thought", "start": 2.8, "end": 2.88 },
+        { "word": "a", "start": 2.96, "end": 3.04 },
+        { "word": "tree", "start": 3.2, "end": 3.36 },
+        { "word": "split.", "start": 3.44, "end": 4.32 },
+        { "word": "Minus", "start": 4.4, "end": 4.64 },
+        { "word": "thirty-eight", "start": 4.8, "end": 5.2 },
+        { "word": "that", "start": 5.32, "end": 5.44 },
+        { "word": "night,", "start": 5.6, "end": 6 },
+        { "word": "the", "start": 6.08, "end": 6.16 },
+        { "word": "truck", "start": 6.28, "end": 6.4 },
+        { "word": "wasn't", "start": 6.48, "end": 6.72 },
+        { "word": "plugged", "start": 6.76, "end": 6.96 },
+        { "word": "in.", "start": 7.04, "end": 7.6 }
+      ]
+    },
+    "d1-01.lead.szabo.02": {
+      "voice": "T Buzwah",
+      "text": "Then Lorraine's on the phone saying the Dupuis kid smashed it. Who else would it be?",
+      "duration": 4.72,
+      "words": [
+        { "word": "Then", "start": 0.08, "end": 0.24 },
+        { "word": "Lorraine's", "start": 0.28, "end": 0.72 },
+        { "word": "on", "start": 0.76, "end": 0.8 },
+        { "word": "the", "start": 0.88, "end": 0.96 },
+        { "word": "phone", "start": 1.04, "end": 1.28 },
+        { "word": "saying", "start": 1.36, "end": 1.52 },
+        { "word": "the", "start": 1.6, "end": 1.64 },
+        { "word": "Dupuis", "start": 1.68, "end": 2.08 },
+        { "word": "kid", "start": 2.16, "end": 2.32 },
+        { "word": "smashed", "start": 2.4, "end": 2.88 },
+        { "word": "it.", "start": 2.96, "end": 3.12 },
+        { "word": "Who", "start": 3.44, "end": 3.52 },
+        { "word": "else", "start": 3.6, "end": 3.76 },
+        { "word": "would", "start": 3.84, "end": 3.92 },
+        { "word": "it", "start": 4, "end": 4.08 },
+        { "word": "be?", "start": 4.2, "end": 4.72 }
+      ]
+    },
+    "d1-01.motion.okafor.01": {
+      "voice": "Cheryl - Older & Polished",
+      "text": "A nineteen-year-old in handcuffs beside a police car is not a line-up, Ms. Crake. The show-up identification is excluded. Mrs. Becker may tell us what she saw that night, and nothing about what she saw at the cruiser.",
+      "duration": 14,
+      "words": [
+        { "word": "A", "start": 0, "end": 0.16 },
+        { "word": "nineteen-year-old", "start": 0.24, "end": 1.12 },
+        { "word": "in", "start": 1.2, "end": 1.28 },
+        { "word": "handcuffs", "start": 1.36, "end": 2 },
+        { "word": "beside", "start": 2.12, "end": 2.4 },
+        { "word": "a", "start": 2.44, "end": 2.48 },
+        { "word": "police", "start": 2.56, "end": 2.88 },
+        { "word": "car", "start": 2.96, "end": 3.28 },
+        { "word": "is", "start": 3.36, "end": 3.6 },
+        { "word": "not", "start": 3.68, "end": 3.92 },
+        { "word": "a", "start": 4, "end": 4.08 },
+        { "word": "line-up,", "start": 4.16, "end": 4.64 },
+        { "word": "Ms.", "start": 4.72, "end": 4.88 },
+        { "word": "Crake.", "start": 4.92, "end": 5.76 },
+        { "word": "The", "start": 5.8, "end": 5.84 },
+        { "word": "show-up", "start": 5.92, "end": 6.32 },
+        { "word": "identification", "start": 6.4, "end": 7.2 },
+        { "word": "is", "start": 7.36, "end": 7.44 },
+        { "word": "excluded.", "start": 7.52, "end": 8.24 },
+        { "word": "Mrs.", "start": 8.72, "end": 9 },
+        { "word": "Becker", "start": 9.04, "end": 9.28 },
+        { "word": "may", "start": 9.36, "end": 9.52 },
+        { "word": "tell", "start": 9.6, "end": 9.68 },
+        { "word": "us", "start": 9.76, "end": 9.84 },
+        { "word": "what", "start": 9.92, "end": 10 },
+        { "word": "she", "start": 10.12, "end": 10.24 },
+        { "word": "saw", "start": 10.32, "end": 10.48 },
+        { "word": "that", "start": 10.6, "end": 10.72 },
+        { "word": "night,", "start": 10.8, "end": 11.36 },
+        { "word": "and", "start": 11.48, "end": 11.6 },
+        { "word": "nothing", "start": 11.68, "end": 12.08 },
+        { "word": "about", "start": 12.2, "end": 12.32 },
+        { "word": "what", "start": 12.4, "end": 12.48 },
+        { "word": "she", "start": 12.56, "end": 12.72 },
+        { "word": "saw", "start": 12.8, "end": 12.96 },
+        { "word": "at", "start": 13.04, "end": 13.12 },
+        { "word": "the", "start": 13.16, "end": 13.2 },
+        { "word": "cruiser.", "start": 13.28, "end": 14.08 }
+      ]
+    },
+    "d1-01.motion.okafor.02": {
+      "voice": "Cheryl - Older & Polished",
+      "text": "I have nothing in front of me about how this identification was done, Counsel. Motion denied.",
+      "duration": 6,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "have", "start": 0.28, "end": 0.4 },
+        { "word": "nothing", "start": 0.48, "end": 0.8 },
+        { "word": "in", "start": 0.88, "end": 0.96 },
+        { "word": "front", "start": 1.12, "end": 1.28 },
+        { "word": "of", "start": 1.36, "end": 1.44 },
+        { "word": "me", "start": 1.52, "end": 1.6 },
+        { "word": "about", "start": 1.76, "end": 1.92 },
+        { "word": "how", "start": 2, "end": 2.24 },
+        { "word": "this", "start": 2.32, "end": 2.48 },
+        { "word": "identification", "start": 2.92, "end": 3.36 },
+        { "word": "was", "start": 3.48, "end": 3.6 },
+        { "word": "done,", "start": 3.68, "end": 4 },
+        { "word": "Counsel.", "start": 4.04, "end": 4.56 },
+        { "word": "Motion", "start": 4.96, "end": 5.28 },
+        { "word": "denied.", "start": 5.4, "end": 6.08 }
+      ]
+    },
+    "d1-01.offer.crake.01": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Your client enters a peace bond, stays away from Mr. Szabo for a year, and I withdraw the mischief charge. No record. Offer's good until Thursday.",
+      "duration": 9.36,
+      "words": [
+        { "word": "Your", "start": 0, "end": 0.16 },
+        { "word": "client", "start": 0.24, "end": 0.56 },
+        { "word": "enters", "start": 0.64, "end": 0.88 },
+        { "word": "a", "start": 0.96, "end": 1.04 },
+        { "word": "peace", "start": 1.16, "end": 1.28 },
+        { "word": "bond,", "start": 1.36, "end": 2 },
+        { "word": "stays", "start": 2.08, "end": 2.32 },
+        { "word": "away", "start": 2.44, "end": 2.56 },
+        { "word": "from", "start": 2.64, "end": 2.72 },
+        { "word": "Mr.", "start": 2.76, "end": 2.96 },
+        { "word": "Szabo", "start": 3.04, "end": 3.44 },
+        { "word": "for", "start": 3.52, "end": 3.6 },
+        { "word": "a", "start": 3.68, "end": 3.76 },
+        { "word": "year,", "start": 3.84, "end": 4.4 },
+        { "word": "and", "start": 4.6, "end": 4.8 },
+        { "word": "I", "start": 5.04, "end": 5.12 },
+        { "word": "withdraw", "start": 5.32, "end": 5.52 },
+        { "word": "the", "start": 5.56, "end": 5.6 },
+        { "word": "mischief", "start": 5.64, "end": 6 },
+        { "word": "charge.", "start": 6.2, "end": 6.48 },
+        { "word": "No", "start": 6.88, "end": 6.96 },
+        { "word": "record.", "start": 7.04, "end": 7.52 },
+        { "word": "Offer's", "start": 7.92, "end": 8.24 },
+        { "word": "good", "start": 8.32, "end": 8.4 },
+        { "word": "until", "start": 8.52, "end": 8.64 },
+        { "word": "Thursday.", "start": 8.72, "end": 9.44 }
+      ]
+    },
+    "d1-01.opening.crake.01": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Your Honour, Mrs. Becker has known the accused since he was a child. She knew him the moment she saw him.",
+      "duration": 7.12,
+      "words": [
+        { "word": "Your", "start": 0, "end": 0.16 },
+        { "word": "Honour,", "start": 0.24, "end": 0.88 },
+        { "word": "Mrs.", "start": 0.96, "end": 1.2 },
+        { "word": "Becker", "start": 1.36, "end": 1.68 },
+        { "word": "has", "start": 1.8, "end": 1.92 },
+        { "word": "known", "start": 2, "end": 2.24 },
+        { "word": "the", "start": 2.28, "end": 2.32 },
+        { "word": "accused", "start": 2.4, "end": 2.96 },
+        { "word": "since", "start": 3.04, "end": 3.28 },
+        { "word": "he", "start": 3.32, "end": 3.36 },
+        { "word": "was", "start": 3.44, "end": 3.52 },
+        { "word": "a", "start": 3.6, "end": 3.68 },
+        { "word": "child.", "start": 3.76, "end": 4.72 },
+        { "word": "She", "start": 4.84, "end": 4.96 },
+        { "word": "knew", "start": 5.04, "end": 5.2 },
+        { "word": "him", "start": 5.28, "end": 5.52 },
+        { "word": "the", "start": 5.64, "end": 5.76 },
+        { "word": "moment", "start": 5.84, "end": 6.16 },
+        { "word": "she", "start": 6.28, "end": 6.4 },
+        { "word": "saw", "start": 6.44, "end": 6.64 },
+        { "word": "him.", "start": 6.76, "end": 7.2 }
+      ]
+    },
+    "d1-01.opening.crake.02": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "This was not random. The accused had a grudge, and he said so.",
+      "duration": 4.88,
+      "words": [
+        { "word": "This", "start": 0, "end": 0.24 },
+        { "word": "was", "start": 0.32, "end": 0.48 },
+        { "word": "not", "start": 0.64, "end": 0.88 },
+        { "word": "random.", "start": 0.96, "end": 1.52 },
+        { "word": "The", "start": 1.92, "end": 2 },
+        { "word": "accused", "start": 2.12, "end": 2.56 },
+        { "word": "had", "start": 2.64, "end": 2.72 },
+        { "word": "a", "start": 2.8, "end": 2.88 },
+        { "word": "grudge,", "start": 2.96, "end": 3.76 },
+        { "word": "and", "start": 3.8, "end": 3.84 },
+        { "word": "he", "start": 3.92, "end": 4.08 },
+        { "word": "said", "start": 4.2, "end": 4.32 },
+        { "word": "so.", "start": 4.4, "end": 4.96 }
+      ]
+    },
+    "d1-01.opening.crake.03": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Forty minutes later he was three blocks away, in the red jacket she described.",
+      "duration": 5.28,
+      "words": [
+        { "word": "Forty", "start": 0, "end": 0.36 },
+        { "word": "minutes", "start": 0.4, "end": 0.72 },
+        { "word": "later", "start": 0.8, "end": 1.12 },
+        { "word": "he", "start": 1.28, "end": 1.44 },
+        { "word": "was", "start": 1.56, "end": 1.68 },
+        { "word": "three", "start": 1.76, "end": 2 },
+        { "word": "blocks", "start": 2.08, "end": 2.4 },
+        { "word": "away,", "start": 2.48, "end": 3.12 },
+        { "word": "in", "start": 3.2, "end": 3.28 },
+        { "word": "the", "start": 3.36, "end": 3.44 },
+        { "word": "red", "start": 3.52, "end": 3.68 },
+        { "word": "jacket", "start": 3.76, "end": 4.16 },
+        { "word": "she", "start": 4.24, "end": 4.32 },
+        { "word": "described.", "start": 4.4, "end": 5.28 }
+      ]
+    },
+    "d1-01.outcome.amadi.01": {
+      "voice": "Abby - Conversational, Warm, Funny",
+      "text": "That'll do. Go home, it's minus thirty. Tomorrow there's another file on your desk.",
+      "duration": 5.84,
+      "words": [
+        { "word": "That'll", "start": 0.16, "end": 0.48 },
+        { "word": "do.", "start": 0.64, "end": 1 },
+        { "word": "Go", "start": 1.2, "end": 1.28 },
+        { "word": "home,", "start": 1.36, "end": 1.92 },
+        { "word": "it's", "start": 2, "end": 2.16 },
+        { "word": "minus", "start": 2.32, "end": 2.48 },
+        { "word": "thirty.", "start": 2.64, "end": 3.44 },
+        { "word": "Tomorrow", "start": 3.68, "end": 3.92 },
+        { "word": "there's", "start": 4.08, "end": 4.24 },
+        { "word": "another", "start": 4.32, "end": 4.64 },
+        { "word": "file", "start": 4.72, "end": 4.96 },
+        { "word": "on", "start": 5.04, "end": 5.12 },
+        { "word": "your", "start": 5.2, "end": 5.28 },
+        { "word": "desk.", "start": 5.48, "end": 5.92 }
+      ]
+    },
+    "d1-01.outcome.amadi.02": {
+      "voice": "Abby - Conversational, Warm, Funny",
+      "text": "No record for a nineteen-year-old. Some days that's the whole job.",
+      "duration": 4.48,
+      "words": [
+        { "word": "No", "start": 0, "end": 0.24 },
+        { "word": "record", "start": 0.32, "end": 0.72 },
+        { "word": "for", "start": 0.8, "end": 0.88 },
+        { "word": "a", "start": 0.92, "end": 0.96 },
+        { "word": "nineteen-year-old.", "start": 1.04, "end": 2.32 },
+        { "word": "Some", "start": 2.4, "end": 2.56 },
+        { "word": "days", "start": 2.64, "end": 2.96 },
+        { "word": "that's", "start": 3.2, "end": 3.44 },
+        { "word": "the", "start": 3.48, "end": 3.52 },
+        { "word": "whole", "start": 3.6, "end": 3.76 },
+        { "word": "job.", "start": 3.84, "end": 4.56 }
+      ]
+    },
+    "d1-01.outcome.amadi.03": {
+      "voice": "Abby - Conversational, Warm, Funny",
+      "text": "We'll look at an appeal. And you'll look at what you missed. Both of those matter.",
+      "duration": 5.12,
+      "words": [
+        { "word": "We'll", "start": 0, "end": 0.24 },
+        { "word": "look", "start": 0.32, "end": 0.48 },
+        { "word": "at", "start": 0.52, "end": 0.56 },
+        { "word": "an", "start": 0.64, "end": 0.72 },
+        { "word": "appeal.", "start": 0.88, "end": 1.44 },
+        { "word": "And", "start": 1.6, "end": 1.84 },
+        { "word": "you'll", "start": 1.92, "end": 2.16 },
+        { "word": "look", "start": 2.24, "end": 2.4 },
+        { "word": "at", "start": 2.48, "end": 2.56 },
+        { "word": "what", "start": 2.64, "end": 2.72 },
+        { "word": "you", "start": 2.8, "end": 2.88 },
+        { "word": "missed.", "start": 2.96, "end": 3.64 },
+        { "word": "Both", "start": 3.84, "end": 4.08 },
+        { "word": "of", "start": 4.16, "end": 4.24 },
+        { "word": "those", "start": 4.36, "end": 4.48 },
+        { "word": "matter.", "start": 4.56, "end": 5.2 }
+      ]
+    },
+    "d1-01.outcome.dupuis.01": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "That's it? I can go to work tomorrow?",
+      "duration": 2.96,
+      "words": [
+        { "word": "That's", "start": 0.16, "end": 0.4 },
+        { "word": "it?", "start": 0.48, "end": 0.8 },
+        { "word": "I", "start": 1.28, "end": 1.36 },
+        { "word": "can", "start": 1.44, "end": 1.6 },
+        { "word": "go", "start": 1.64, "end": 1.68 },
+        { "word": "to", "start": 1.76, "end": 1.84 },
+        { "word": "work", "start": 1.96, "end": 2.08 },
+        { "word": "tomorrow?", "start": 2.16, "end": 2.96 }
+      ]
+    },
+    "d1-01.outcome.dupuis.02": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "But I didn't do it.",
+      "duration": 1.92,
+      "words": [
+        { "word": "But", "start": 0.08, "end": 0.24 },
+        { "word": "I", "start": 0.32, "end": 0.48 },
+        { "word": "didn't", "start": 0.56, "end": 0.96 },
+        { "word": "do", "start": 1.08, "end": 1.2 },
+        { "word": "it.", "start": 1.36, "end": 1.92 }
+      ]
+    },
+    "d1-01.outcome.okafor.01": {
+      "voice": "Cheryl - Older & Polished",
+      "text": "I am left with a reasonable doubt. Mr. Dupuis, you are free to go.",
+      "duration": 5.04,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "am", "start": 0.24, "end": 0.32 },
+        { "word": "left", "start": 0.4, "end": 0.64 },
+        { "word": "with", "start": 0.72, "end": 0.88 },
+        { "word": "a", "start": 0.92, "end": 0.96 },
+        { "word": "reasonable", "start": 1.12, "end": 1.6 },
+        { "word": "doubt.", "start": 1.68, "end": 2.24 },
+        { "word": "Mr.", "start": 2.72, "end": 2.88 },
+        { "word": "Dupuis,", "start": 2.96, "end": 3.84 },
+        { "word": "you", "start": 3.92, "end": 4 },
+        { "word": "are", "start": 4.08, "end": 4.16 },
+        { "word": "free", "start": 4.28, "end": 4.4 },
+        { "word": "to", "start": 4.44, "end": 4.48 },
+        { "word": "go.", "start": 4.56, "end": 5.12 }
+      ]
+    },
+    "d1-01.outcome.okafor.02": {
+      "voice": "Cheryl - Older & Polished",
+      "text": "I find the Crown has proved its case. Mr. Dupuis, we'll set a date for sentencing.",
+      "duration": 5.76,
+      "words": [
+        { "word": "I", "start": 0.24, "end": 0.28 },
+        { "word": "find", "start": 0.32, "end": 0.56 },
+        { "word": "the", "start": 0.64, "end": 0.72 },
+        { "word": "Crown", "start": 0.76, "end": 1.12 },
+        { "word": "has", "start": 1.2, "end": 1.44 },
+        { "word": "proved", "start": 1.6, "end": 1.76 },
+        { "word": "its", "start": 1.84, "end": 2 },
+        { "word": "case.", "start": 2.08, "end": 2.88 },
+        { "word": "Mr.", "start": 2.96, "end": 3.12 },
+        { "word": "Dupuis,", "start": 3.2, "end": 3.92 },
+        { "word": "we'll", "start": 4, "end": 4.16 },
+        { "word": "set", "start": 4.24, "end": 4.32 },
+        { "word": "a", "start": 4.4, "end": 4.48 },
+        { "word": "date", "start": 4.6, "end": 4.72 },
+        { "word": "for", "start": 4.8, "end": 4.88 },
+        { "word": "sentencing.", "start": 4.96, "end": 5.84 }
+      ]
+    },
+    "stock.becker.hold": {
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "text": "I've told you what I know.",
+      "duration": 1.92,
+      "words": [
+        { "word": "I've", "start": 0, "end": 0.32 },
+        { "word": "told", "start": 0.36, "end": 0.64 },
+        { "word": "you", "start": 0.72, "end": 0.8 },
+        { "word": "what", "start": 0.88, "end": 0.96 },
+        { "word": "I", "start": 1.04, "end": 1.2 },
+        { "word": "know.", "start": 1.36, "end": 1.92 }
+      ]
+    },
+    "stock.crake.call.becker": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "I call Lorraine Becker.",
+      "duration": 1.68,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.24 },
+        { "word": "call", "start": 0.36, "end": 0.48 },
+        { "word": "Lorraine", "start": 0.56, "end": 0.96 },
+        { "word": "Becker.", "start": 1.04, "end": 1.76 }
+      ]
+    },
+    "stock.crake.call.reyes": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "I call Constable Jordan Reyes.",
+      "duration": 2.24,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Constable", "start": 0.48, "end": 0.96 },
+        { "word": "Jordan", "start": 1.12, "end": 1.44 },
+        { "word": "Reyes.", "start": 1.52, "end": 2.32 }
+      ]
+    },
+    "stock.crake.noFurther": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Nothing further for this witness.",
+      "duration": 2,
+      "words": [
+        { "word": "Nothing", "start": 0, "end": 0.4 },
+        { "word": "further", "start": 0.48, "end": 0.8 },
+        { "word": "for", "start": 0.88, "end": 0.96 },
+        { "word": "this", "start": 1.04, "end": 1.2 },
+        { "word": "witness.", "start": 1.28, "end": 2.08 }
+      ]
+    },
+    "stock.crake.object.hearsay": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Objection, Your Honour. Hearsay.",
+      "duration": 2.48,
+      "words": [
+        { "word": "Objection,", "start": 0, "end": 0.68 },
+        { "word": "Your", "start": 0.72, "end": 0.8 },
+        { "word": "Honour.", "start": 0.88, "end": 1.44 },
+        { "word": "Hearsay.", "start": 1.68, "end": 2.56 }
+      ]
+    },
+    "stock.crake.object.leading": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Objection, Your Honour. Leading.",
+      "duration": 2.72,
+      "words": [
+        { "word": "Objection,", "start": 0, "end": 0.72 },
+        { "word": "Your", "start": 0.8, "end": 0.88 },
+        { "word": "Honour.", "start": 0.96, "end": 1.36 },
+        { "word": "Leading.", "start": 2, "end": 2.8 }
+      ]
+    },
+    "stock.crake.object.relevance": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Objection, Your Honour. Relevance.",
+      "duration": 2.56,
+      "words": [
+        { "word": "Objection,", "start": 0, "end": 0.68 },
+        { "word": "Your", "start": 0.72, "end": 0.8 },
+        { "word": "Honour.", "start": 0.88, "end": 1.44 },
+        { "word": "Relevance.", "start": 1.68, "end": 2.64 }
+      ]
+    },
+    "stock.crake.object.speculation": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "Objection, Your Honour. Speculation.",
+      "duration": 2.72,
+      "words": [
+        { "word": "Objection,", "start": 0, "end": 0.68 },
+        { "word": "Your", "start": 0.72, "end": 0.8 },
+        { "word": "Honour.", "start": 0.88, "end": 1.4 },
+        { "word": "Speculation.", "start": 1.6, "end": 2.8 }
+      ]
+    },
+    "stock.crake.rest.crown": {
+      "voice": "Claire - Crisp & Unhurried",
+      "text": "The Crown has nothing further at this stage.",
+      "duration": 2.72,
+      "words": [
+        { "word": "The", "start": 0, "end": 0.16 },
+        { "word": "Crown", "start": 0.2, "end": 0.48 },
+        { "word": "has", "start": 0.56, "end": 0.8 },
+        { "word": "nothing", "start": 0.88, "end": 1.2 },
+        { "word": "further", "start": 1.28, "end": 1.6 },
+        { "word": "at", "start": 1.68, "end": 1.76 },
+        { "word": "this", "start": 1.84, "end": 1.92 },
+        { "word": "stage.", "start": 2, "end": 2.8 }
+      ]
+    },
+    "stock.dupuis.hold": {
+      "voice": "Lip - Sincere, Clear & Warm",
+      "text": "I've told you what I know.",
+      "duration": 1.52,
+      "words": [
+        { "word": "I've", "start": 0, "end": 0.24 },
+        { "word": "told", "start": 0.28, "end": 0.48 },
+        { "word": "you", "start": 0.56, "end": 0.72 },
+        { "word": "what", "start": 0.76, "end": 0.8 },
+        { "word": "I", "start": 0.88, "end": 0.96 },
+        { "word": "know.", "start": 1.04, "end": 1.6 }
+      ]
+    },
+    "stock.haddad.hold": {
+      "voice": "Hope - Conversational Agent",
+      "text": "I've told you what I know.",
+      "duration": 1.52,
+      "words": [
+        { "word": "I've", "start": 0, "end": 0.24 },
+        { "word": "told", "start": 0.28, "end": 0.48 },
+        { "word": "you", "start": 0.56, "end": 0.64 },
+        { "word": "what", "start": 0.72, "end": 0.8 },
+        { "word": "I", "start": 0.88, "end": 0.96 },
+        { "word": "know.", "start": 1.12, "end": 1.6 }
+      ]
+    },
+    "stock.okafor.cutOff": {
+      "voice": "Cheryl - Older & Polished",
+      "text": "Counsel, I've heard enough on that. Move along.",
+      "duration": 3.12,
+      "words": [
+        { "word": "Counsel,", "start": 0.08, "end": 0.6 },
+        { "word": "I've", "start": 0.72, "end": 0.88 },
+        { "word": "heard", "start": 0.96, "end": 1.04 },
+        { "word": "enough", "start": 1.12, "end": 1.52 },
+        { "word": "on", "start": 1.6, "end": 1.76 },
+        { "word": "that.", "start": 1.88, "end": 2.16 },
+        { "word": "Move", "start": 2.32, "end": 2.48 },
+        { "word": "along.", "start": 2.72, "end": 3.2 }
+      ]
+    },
+    "stock.okafor.overruled": {
+      "voice": "Cheryl - Older & Polished",
+      "text": "Overruled. The witness may answer.",
+      "duration": 2.8,
+      "words": [
+        { "word": "Overruled.", "start": 0, "end": 1.04 },
+        { "word": "The", "start": 1.2, "end": 1.28 },
+        { "word": "witness", "start": 1.36, "end": 1.76 },
+        { "word": "may", "start": 1.84, "end": 2 },
+        { "word": "answer.", "start": 2.08, "end": 2.88 }
+      ]
+    },
+    "stock.okafor.recess": {
+      "voice": "Cheryl - Older & Polished",
+      "text": "We will take fifteen minutes. The witness may step down.",
+      "duration": 4,
+      "words": [
+        { "word": "We", "start": 0, "end": 0.16 },
+        { "word": "will", "start": 0.24, "end": 0.32 },
+        { "word": "take", "start": 0.4, "end": 0.64 },
+        { "word": "fifteen", "start": 0.72, "end": 1.28 },
+        { "word": "minutes.", "start": 1.36, "end": 2.12 },
+        { "word": "The", "start": 2.32, "end": 2.36 },
+        { "word": "witness", "start": 2.4, "end": 2.8 },
+        { "word": "may", "start": 2.88, "end": 2.96 },
+        { "word": "step", "start": 3.04, "end": 3.28 },
+        { "word": "down.", "start": 3.36, "end": 4.08 }
+      ]
+    },
+    "stock.okafor.sustained": {
+      "voice": "Cheryl - Older & Polished",
+      "text": "Sustained. The witness will not answer that.",
+      "duration": 3.6,
+      "words": [
+        { "word": "Sustained.", "start": 0.16, "end": 1.04 },
+        { "word": "The", "start": 1.36, "end": 1.44 },
+        { "word": "witness", "start": 1.52, "end": 1.92 },
+        { "word": "will", "start": 2.04, "end": 2.16 },
+        { "word": "not", "start": 2.32, "end": 2.56 },
+        { "word": "answer", "start": 2.72, "end": 3.04 },
+        { "word": "that.", "start": 3.12, "end": 3.68 }
+      ]
+    },
+    "stock.reyes.hold": {
+      "voice": "Matthew - Calm Canadian",
+      "text": "I've told you what I know.",
+      "duration": 1.68,
+      "words": [
+        { "word": "I've", "start": 0, "end": 0.24 },
+        { "word": "told", "start": 0.28, "end": 0.48 },
+        { "word": "you", "start": 0.56, "end": 0.64 },
+        { "word": "what", "start": 0.72, "end": 0.8 },
+        { "word": "I", "start": 0.88, "end": 0.96 },
+        { "word": "know.", "start": 1.04, "end": 1.68 }
       ]
     }
   }

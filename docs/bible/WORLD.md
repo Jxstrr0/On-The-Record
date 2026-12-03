@@ -40,7 +40,7 @@ Provincial Police.
 
 | Name | What | First case |
 | --- | --- | --- |
-| **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork. | d1-01 |
+| **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork (managers wear navy fleeces). Carrow office on Gault Street; drivers' tips are pooled by a script only an administrator can change (d2-06). | d1-01 |
 | **Northmark Mutual** | Car and home insurer. | d1-01 |
 | **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
 | **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule is "no police unless somebody's bleeding". | d1-03 |
@@ -67,6 +67,10 @@ Provincial Police.
 | **BSR Contracting** | Brock Sandvik's new renovation company; "twenty years, no complaints, fully bonded" (it isn't). | c2-03 |
 | **Ferryman Credit Union** | Credit union on Ferry Street; Dominic Fyfe does its small-business lending. | c2-03 |
 | **Bearing Tags** | Maker of small GPS trackers; accounts tied to an email and a card. | c2-04 |
+| **Carrow Transit** | The city buses. The night 9 runs from Westbank General past the care homes on the west side; operators sit behind a safety screen. | d2-05 |
+| **Holloway Yard & Snow** | Gordon Holloway's landscaping and snow-clearing business; the crew wear dark parkas with reflective stripes. | c2-05 |
+| **Northline Grain Terminal** | Grain terminal in Ironbridge; fleet fuel cards kept in a locked box in the scale house; a yard fuel book since September. | c2-06 |
+| **Ironbridge Cardlock** | Commercial fuel station in Ironbridge; forty trucking companies; a pump camera since December. | c2-06 |
 
 ## The justice system (simplified on purpose)
 
@@ -80,6 +84,7 @@ recognisably Canadian, never a law lesson.
 | **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
+| **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05). |
 | **Northmark Provincial Police** | Rural policing. |
 | **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). |
 | **Legal Aid Northmark** | Where many first clients come from. |

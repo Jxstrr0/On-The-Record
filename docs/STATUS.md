@@ -25,8 +25,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 4 of 10 (d2-01 to d2-04). Crown: 4 of 10 (c2-01 to c2-04). Plan: `docs/bible/STAGE2.md` |
-| Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
+| Stage 2 cases (10 per path) | Defence: 6 of 10 (d2-01 to d2-06). Crown: 6 of 10 (c2-01 to c2-06). Plan: `docs/bible/STAGE2.md` |
+| Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
 
@@ -36,6 +36,63 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.30.0.0.** Crown stage 2, case 6: R. v. Brennan
+  (`c2-06-fuel-cards`, Judge Okafor, Marr, difficulty 4). Theft over $5,000:
+  two parked grain-terminal trucks bought $11,800 of diesel on their fuel
+  cards over a winter. Marr's ground is a loose yard, a key on a nail and
+  fills no camera saw; the Crown has to be exact. The trail runs from the
+  pump camera to the foreman's own pickup to a neighbour who bought the
+  diesel at sixty cents a litre; the yard fuel book he helped write answers
+  "everybody did". A Crown motion keeps out a retired manager's words unless
+  he's called. Bots: no prep loses; planned prep wins 100% (expert) and 97%
+  (average); without tying the pickup to Brennan, the case usually fails.
+
+- **3 December 2026, 0.29.0.0.** Stage 2, defence case 6: R. v. Haddad
+  (`d2-06-tip-jar`, Judge Lisle, Achterberg, difficulty 4). Amira Haddad,
+  the Swiftbite dispatcher from d1-01, is charged with taking $4,100 of
+  drivers' tips through an account in her name. The records say otherwise:
+  the account was opened with the copy of her licence from her own personnel
+  file, the tip rule was changed under the manager's login, his fob is in
+  the building every night, and she is the one who reported the shortfall.
+  Tyler Dupuis returns as a witness. A defence motion keeps out the payroll
+  analyst's login summary. Bots: no prep loses; planned prep wins 100%; the
+  developer's reading of the change log is the strongest single route;
+  Amira's word and her email alone are not enough.
+
+- **3 December 2026, 0.28.1.0.** Case 1 is voiced. 138 lines of *R. v.
+  Dupuis* recorded on ElevenLabs eleven_v4, one take each, about 9,000
+  credits: every line by Amadi, Crake, Okafor, Reyes, Dupuis, Becker, Szabo
+  and Haddad, the stock lines (objections, rulings, "I call ..."), and the
+  first 23 player files. The rest of the player's lines are on hold: Kelbo
+  chose a silent player and "key moments only" for the whole game (voiced
+  big beats, the rest as text). The player's voices stay cast in
+  `cases/voices.json`, so their lines can be recorded later without rework.
+  Audio is in `Jxstrr0/longlight-assets` `files/ontherecord/voice/`; word
+  timings in `public/voice/timings.json`; a credit row per file in
+  `CREDITS.md`.
+
+- **3 December 2026, 0.28.0.0.** Crown stage 2, case 5: R. v. Holloway
+  (`c2-05-garage-fire`, Judge Lisle, Haldane, difficulty 3). Arson to
+  defraud an insurer: a garage on Gault Street burns, the owner had nearly
+  tripled his insurance and claimed a snowmobile that was in his brother-in-
+  law's shed. The defence's block heater cord is real and already disclosed;
+  the Crown has to meet it honestly (the investigator's "undetermined" first
+  note is disclosed too), and the theory that puts the cord first is the
+  strongest. A Crown motion admits the accused's recorded statement to the
+  insurer. Bots: no prep loses; planned prep wins 99% (expert) and 97%
+  (average); without the scene walk or without the padlock, most routes
+  lose.
+
+- **3 December 2026, 0.27.0.0.** Stage 2, defence case 5: R. v. Pahl
+  (`d2-05-night-nine`). A 67-year-old type 1 diabetic shoved a bus driver at
+  a blood sugar of 2.1 and doesn't remember it. The act is on video; the
+  trial is about whether his mind was driving his body, and Crake's answer
+  is the pump alarm he never saw. The driver is hurt and sympathetic, and
+  pressing her backfires. Owen Fairbairn (d1-04) returns as the ER nurse.
+  Bots: no prep loses every time; planned prep wins 100% (expert) and 94%
+  (average). The run sheet and video alone lose; adding the pump log, the
+  endocrinologist or the nurse wins.
 
 - **3 December 2026, 0.26.0.0.** The vertical slice's first pass in 3D.
   - **The Provincial Court** (`art/court/provincial.py`): the bench on a
