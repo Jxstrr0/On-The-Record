@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 7 of 10 (d2-01 to d2-07). Crown: 7 of 10 (c2-01 to c2-07). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 8 of 10 (d2-01 to d2-08). Crown: 7 of 10 (c2-01 to c2-07). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -37,9 +37,25 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.33.1.0.** The 3D courtroom picks one of the
+- **3 December 2026, 0.34.1.0.** The 3D courtroom picks one of the
   recorded takes for objections and rulings (`.t2`, `.t3`), the way the text
   view's play buttons do, so they don't repeat word for word.
+
+- **3 December 2026, 0.34.0.0.** Defence stage 2, case 8: Pruitt v. Kostash
+  (d2-08-door-staff), a civil claim in front of Bergeron with Strand for the
+  plaintiff, difficulty 4. Shane Pruitt, banned since the Thibodeau fight,
+  got into the Ballast Room's kitchen by the staff door; Teo Marangoni
+  walked him out by the elbow and Pruitt broke his wrist on the back steps.
+  He sues the owner, Nadia Kostash, for $14,500. Three issues: the force,
+  the fall and the damages. The bar has changed since stage 1: Teo called
+  911 first ("I'll be gentle"), and the steps have a salt log. Grace
+  Abernathy saw Pruitt wrench free and swing; the front door audio has him
+  promising to "come in the back like last time"; his employer's letter
+  shows he was laid off two weeks before the fall and went back on his
+  recall date. A defence motion keeps out the old fight. Balance (bots, 300
+  runs): no prep loses; planned prep wins outright 86% (expert) and 60%
+  (average), the rest partial; without Grace the defence usually wins only
+  in part.
 
 - **3 December 2026, 0.33.0.0.** Crown stage 2, case 7: R. v. Okoro
   (c2-07-second-man), in front of Lisle with Haldane defending, difficulty

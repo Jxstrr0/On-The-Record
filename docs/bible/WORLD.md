@@ -43,7 +43,7 @@ Provincial Police.
 | **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork (managers wear navy fleeces). Carrow office on Gault Street; drivers' tips are pooled by a script only an administrator can change (d2-06). | d1-01 |
 | **Northmark Mutual** | Car and home insurer. | d1-01 |
 | **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
-| **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule is "no police unless somebody's bleeding". | d1-03 |
+| **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule was "no police unless somebody's bleeding" until the Thibodeau trial; now staff call the police for anyone who won't leave, and the back steps have a salt log. | d1-03, d2-08 |
 | **Midnight Perogy** | Food truck, Fridays till three. | d1-03 |
 | **Rennick Holdings** | Carl Rennick's rental company; a fourplex on Ferry Street in the Flats, and the old bakery building on Ferry Street with a basement commissary of rented walk-in coolers (d2-02). | d1-04 |
 | **Strand Property Law** | Pamela Strand's firm; landlords and small businesses. | d1-04 |
