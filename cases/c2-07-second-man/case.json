@@ -1,0 +1,1992 @@
+{
+  "id": "c2-07-second-man",
+  "title": "R. v. Okoro",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Robbery (a liquor store)",
+    "summary": "At 10:51 p.m. on a Saturday in January, two men in bandanas robbed Old Market Liquor. One went over the counter for the till; the other stood at the door with a tire iron. Twenty minutes later Detective Sergeant Wendell Hask stopped Isaac Okoro's grey hatchback with Cody Lauzon, 22, at the wheel and $1,340 in the console. After a talk in the cruiser, Lauzon named Okoro, 24, as the man at the door. Lauzon will testify. Okoro says he lent Lauzon his car and was home all night.",
+    "client": "okoro",
+    "prepDays": 5,
+    "lines": [
+      "c2-07.intake.crake.01",
+      "c2-07.intake.player.01",
+      "c2-07.intake.crake.02",
+      "c2-07.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-07.outcome.lisle.01",
+      "c2-07.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-07.outcome.lisle.02",
+      "c2-07.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-07.outcome.lisle.03",
+      "c2-07.outcome.okoro.01",
+      "c2-07.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-07.outcome.lisle.04",
+      "c2-07.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "okoro",
+      "name": "Isaac Okoro",
+      "role": "the accused, 24"
+    },
+    {
+      "id": "lauzon",
+      "name": "Cody Lauzon",
+      "role": "the second man, 22, now a Crown witness"
+    },
+    {
+      "id": "morrow",
+      "name": "Kezia Morrow",
+      "role": "clerk, Old Market Liquor"
+    },
+    {
+      "id": "hask",
+      "name": "Detective Sergeant Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    },
+    {
+      "id": "brightwater",
+      "name": "Detective Constable Hana Brightwater",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    },
+    {
+      "id": "quill",
+      "name": "Tasha Quill",
+      "role": "the accused's girlfriend"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "fact:the-deal",
+      "fact:jail-talk",
+      "fact:lent-car",
+      "fact:cousin"
+    ],
+    "themes": [
+      {
+        "id": "bought",
+        "label": "Bought and paid for",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c2-07.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "lent-car",
+        "label": "He lent his car",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c2-07.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "the-cousin",
+        "label": "A cousin of the same build",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c2-07.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "taking",
+      "name": "The robbery",
+      "question": "Was the store robbed?",
+      "start": 96
+    },
+    {
+      "id": "threat",
+      "name": "The tire iron",
+      "question": "Did the man at the door threaten violence?",
+      "start": 72
+    },
+    {
+      "id": "identity",
+      "name": "Isaac Okoro",
+      "question": "Was Isaac Okoro the man at the door?",
+      "start": 56
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:lauzon-statement"
+    ],
+    "leads": [
+      {
+        "id": "hask",
+        "label": "Ask Hask what was said in the cruiser",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Crake said to write it down.",
+        "summary": "Wendell Hask, warm and unhurried: Lauzon was scared and young, so Hask told him he'd \"see what he could do\" about the robbery charge if Lauzon helped himself. \"That's not a deal, it's manners. Crowns make deals.\" There's nothing about it in his notes. It goes to the defence.",
+        "reveals": [
+          "fact:hask-chat"
+        ],
+        "lines": [
+          "c2-07.lead.hask.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:the-deal"
+          ],
+          "note": "Det. Sgt. Hask told Lauzon in the cruiser he would \"see what he could do\" about the robbery charge if Lauzon helped; nothing written."
+        }
+      },
+      {
+        "id": "write-it",
+        "label": "Meet Lauzon's lawyer and write the deal down",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "What does Lauzon think he was promised?",
+        "summary": "Lauzon's legal aid lawyer says his client expects the robbery charge to become theft under, \"because the sergeant promised\". You put what the Crown will and won't do in a letter: nothing is promised for his evidence, and his own charge will be dealt with on its merits. The letter goes to the defence.",
+        "requires": [
+          "fact:hask-chat"
+        ],
+        "reveals": [
+          "ev:deal-letter"
+        ],
+        "lines": [
+          "c2-07.lead.player.01"
+        ]
+      },
+      {
+        "id": "lineup",
+        "label": "Read Brightwater's lineup file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Brightwater ran a lineup for the clerk.",
+        "summary": "Double-blind: an officer who didn't know the suspect showed Kezia Morrow eight photos, one at a time. She stopped at number four, Isaac Okoro: \"The scar through his left eyebrow. When the bandana slipped. Seventy percent.\" Her exact words, written down and signed.",
+        "reveals": [
+          "ev:lineup"
+        ],
+        "lines": [
+          "c2-07.lead.brightwater.01"
+        ]
+      },
+      {
+        "id": "store-video",
+        "label": "Get the store's camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What does the man at the door look like?",
+        "summary": "The man at the door holds a tire iron up at shoulder height and says something to Kezia Morrow. He wears a black hinged knee brace over his jeans on his left leg. At 10:51:40 his bandana slips for about a second.",
+        "reveals": [
+          "ev:store-video",
+          "fact:knee-brace"
+        ],
+        "lines": [
+          "c2-07.lead.player.02"
+        ]
+      },
+      {
+        "id": "booking",
+        "label": "Pull Okoro's booking photos",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He was arrested the next morning.",
+        "summary": "Isaac Okoro's booking photos, 9:20 the next morning: a black hinged knee brace on his left knee, under track pants. His medical file shows knee surgery on December 12th. Lauzon's cousin has no injury on record.",
+        "requires": [
+          "fact:knee-brace"
+        ],
+        "reveals": [
+          "ev:booking"
+        ],
+        "lines": [
+          "c2-07.lead.player.03"
+        ]
+      },
+      {
+        "id": "toque",
+        "label": "Send the dropped toque for DNA",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A navy toque was found at the door.",
+        "summary": "The lab finds one DNA profile on the navy toque from the doorway, and it's Isaac Okoro's. It was lying inside the store, under the door mat's edge, where the man at the door stood.",
+        "reveals": [
+          "ev:toque"
+        ],
+        "lines": [
+          "c2-07.lead.player.04"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Get Okoro's phone records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "His girlfriend says he was on his phone all night.",
+        "summary": "Okoro's phone dropped off the network at 10:24 p.m. and came back at 11:38. It's the only gap longer than ten minutes in the whole month.",
+        "reveals": [
+          "ev:phone-gap"
+        ],
+        "lines": [
+          "c2-07.lead.player.05"
+        ]
+      },
+      {
+        "id": "drains",
+        "label": "Search the storm drains for the tire iron",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A tire iron went somewhere.",
+        "summary": "Three blocks of storm drains, a lot of hockey pucks, and no tire iron.",
+        "reveals": [],
+        "lines": [
+          "c2-07.lead.player.06"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-lineup",
+      "label": "Admit the clerk's words from the lineup",
+      "argument": "Kezia Morrow picked Okoro in a double-blind lineup and her words were written down on the spot. A year later, her memory won't be as good as that page. The court should hear what she said then.",
+      "requires": [
+        "ev:lineup"
+      ],
+      "grantedLines": [
+        "c2-07.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c2-07.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to theft under $5,000",
+    "terms": "Okoro pleads guilty to theft under $5,000. The robbery count is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:lineup",
+        "ev:booking",
+        "ev:toque",
+        "ev:phone-gap"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-07.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "lauzons-word",
+      "label": "The second man's word",
+      "summary": "Cody Lauzon was there, and he says the man at the door was Isaac Okoro, in Okoro's own car.",
+      "themes": [
+        {
+          "id": "his-car",
+          "label": "His car",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-07.opening.player.01"
+          ]
+        },
+        {
+          "id": "he-was-there",
+          "label": "He was there",
+          "issues": [
+            "identity",
+            "threat"
+          ],
+          "lines": [
+            "c2-07.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brightwater",
+      "label": "Brightwater's file",
+      "requires": [
+        "ev:lineup"
+      ],
+      "shift": {
+        "identity": 3
+      },
+      "summary": "A double-blind lineup, the knee brace, the toque: clean evidence that doesn't need the second man at all.",
+      "themes": [
+        {
+          "id": "seventy",
+          "label": "An honest seventy",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-07.opening.player.03"
+          ]
+        },
+        {
+          "id": "the-brace",
+          "label": "The brace",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-07.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-letter",
+      "label": "The deal, in writing",
+      "requires": [
+        "ev:deal-letter"
+      ],
+      "shift": {
+        "identity": 4
+      },
+      "summary": "Tell the judge exactly what Lauzon was and wasn't promised, before Haldane can, then show what doesn't depend on him.",
+      "themes": [
+        {
+          "id": "in-writing",
+          "label": "In writing",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-07.opening.player.05"
+          ]
+        },
+        {
+          "id": "doesnt-need-him",
+          "label": "We don't need him",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-07.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "morrow",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "mor-iron",
+          "topic": "The tire iron",
+          "lines": [
+            "c2-07.direct.player.01",
+            "c2-07.direct.morrow.01"
+          ],
+          "effects": {
+            "threat": 9
+          }
+        },
+        {
+          "id": "mor-slip",
+          "topic": "The bandana",
+          "lines": [
+            "c2-07.direct.player.02",
+            "c2-07.direct.morrow.02"
+          ],
+          "effects": {
+            "identity": 6
+          }
+        },
+        {
+          "id": "mor-limp",
+          "topic": "How he moved",
+          "lines": [
+            "c2-07.direct.player.03",
+            "c2-07.direct.morrow.03"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mor-x-second",
+          "kind": "question",
+          "topic": "One second",
+          "lines": [
+            "c2-07.cross.haldane.01",
+            "c2-07.cross.morrow.01"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "mor-x-seventy",
+          "kind": "question",
+          "topic": "Seventy percent",
+          "lines": [
+            "c2-07.cross.haldane.02",
+            "c2-07.cross.morrow.02"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "mor-x-press",
+          "kind": "press",
+          "topic": "You wanted it over",
+          "lines": [
+            "c2-07.cross.haldane.03",
+            "c2-07.cross.morrow.03"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-07.cross.morrow.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-07.broken.morrow.01"
+        ],
+        "effects": {
+          "identity": -6
+        }
+      }
+    },
+    {
+      "id": "lauzon",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 40,
+      "direct": [
+        {
+          "id": "lau-door",
+          "topic": "Who was at the door",
+          "lines": [
+            "c2-07.direct.player.04",
+            "c2-07.direct.lauzon.01"
+          ],
+          "effects": {
+            "identity": 8,
+            "threat": 4
+          }
+        },
+        {
+          "id": "lau-deal",
+          "topic": "What he was told",
+          "lines": [
+            "c2-07.direct.player.05",
+            "c2-07.direct.lauzon.02"
+          ],
+          "effects": {
+            "identity": 2
+          },
+          "group": "lau-deal",
+          "requires": [
+            "ev:deal-letter"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "lau-x-deal",
+          "kind": "impeach",
+          "topic": "\"Because the sergeant promised\"",
+          "lines": [
+            "c2-07.cross.haldane.04",
+            "c2-07.cross.lauzon.01"
+          ],
+          "effects": {
+            "identity": -12
+          },
+          "credibility": 15,
+          "group": "lau-deal",
+          "requires": [
+            "fact:the-deal"
+          ],
+          "after": "said:lau-door"
+        },
+        {
+          "id": "lau-x-jail",
+          "kind": "question",
+          "topic": "Talk in remand",
+          "lines": [
+            "c2-07.cross.haldane.05",
+            "c2-07.cross.lauzon.02"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:jail-talk"
+          ]
+        },
+        {
+          "id": "lau-x-cousin",
+          "kind": "question",
+          "topic": "His cousin",
+          "lines": [
+            "c2-07.cross.haldane.06",
+            "c2-07.cross.lauzon.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:cousin"
+          ]
+        },
+        {
+          "id": "lau-x-press",
+          "kind": "press",
+          "topic": "Liar",
+          "lines": [
+            "c2-07.cross.haldane.07",
+            "c2-07.cross.lauzon.04"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "composure": 30,
+          "holdLines": [
+            "c2-07.cross.lauzon.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-07.broken.lauzon.01"
+        ],
+        "effects": {
+          "identity": -10
+        }
+      }
+    },
+    {
+      "id": "hask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 90,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "has-stop",
+          "topic": "The stop",
+          "lines": [
+            "c2-07.direct.player.06",
+            "c2-07.direct.hask.01"
+          ],
+          "effects": {
+            "identity": 4,
+            "taking": 3
+          }
+        },
+        {
+          "id": "has-cruiser",
+          "topic": "The cruiser",
+          "lines": [
+            "c2-07.direct.player.07",
+            "c2-07.direct.hask.02"
+          ],
+          "effects": {
+            "identity": 1
+          },
+          "group": "has-deal",
+          "requires": [
+            "fact:hask-chat"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "has-x-deal",
+          "kind": "impeach",
+          "topic": "Nothing in the notes",
+          "lines": [
+            "c2-07.cross.haldane.08",
+            "c2-07.cross.hask.01"
+          ],
+          "effects": {
+            "identity": -8
+          },
+          "credibility": 55,
+          "group": "has-deal",
+          "requires": [
+            "fact:the-deal"
+          ],
+          "after": "said:has-stop"
+        },
+        {
+          "id": "has-x-cousin",
+          "kind": "question",
+          "topic": "Never looked",
+          "lines": [
+            "c2-07.cross.haldane.09",
+            "c2-07.cross.hask.02"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:cousin"
+          ]
+        },
+        {
+          "id": "has-x-press",
+          "kind": "press",
+          "topic": "Closed it in the cruiser",
+          "lines": [
+            "c2-07.cross.haldane.10",
+            "c2-07.cross.hask.03"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "composure": 20,
+          "holdLines": [
+            "c2-07.cross.hask.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brightwater",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 90,
+      "direct": [
+        {
+          "id": "bri-lineup",
+          "topic": "The lineup",
+          "lines": [
+            "c2-07.direct.player.08",
+            "c2-07.direct.brightwater.01"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "requires": [
+            "ev:lineup"
+          ]
+        },
+        {
+          "id": "bri-words",
+          "topic": "Her words",
+          "lines": [
+            "c2-07.direct.player.09",
+            "c2-07.direct.brightwater.02"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "requires": [
+            "granted:admit-lineup"
+          ]
+        },
+        {
+          "id": "bri-toque",
+          "topic": "The toque",
+          "lines": [
+            "c2-07.direct.player.10",
+            "c2-07.direct.brightwater.03"
+          ],
+          "effects": {
+            "identity": 8
+          },
+          "requires": [
+            "ev:toque"
+          ]
+        },
+        {
+          "id": "bri-brace",
+          "topic": "The brace",
+          "lines": [
+            "c2-07.direct.player.11",
+            "c2-07.direct.brightwater.04"
+          ],
+          "effects": {
+            "identity": 8
+          },
+          "requires": [
+            "ev:booking"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "bri-x-car",
+          "kind": "question",
+          "topic": "From the car",
+          "lines": [
+            "c2-07.cross.haldane.11",
+            "c2-07.cross.brightwater.01"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "requires": [
+            "fact:lent-car"
+          ]
+        },
+        {
+          "id": "bri-x-braces",
+          "kind": "question",
+          "topic": "Lots of braces",
+          "lines": [
+            "c2-07.cross.haldane.12",
+            "c2-07.cross.brightwater.02"
+          ],
+          "effects": {
+            "identity": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "okoro",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "oko-lent",
+          "topic": "He lent the car",
+          "lines": [
+            "c2-07.direct.haldane.01",
+            "c2-07.direct.okoro.01"
+          ],
+          "effects": {
+            "identity": -6
+          }
+        },
+        {
+          "id": "oko-home",
+          "topic": "Home all night",
+          "lines": [
+            "c2-07.direct.haldane.02",
+            "c2-07.direct.okoro.02"
+          ],
+          "effects": {
+            "identity": -6
+          }
+        },
+        {
+          "id": "oko-scar",
+          "topic": "The scar",
+          "lines": [
+            "c2-07.direct.haldane.03",
+            "c2-07.direct.okoro.03"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "oko-x-phone",
+          "kind": "impeach",
+          "topic": "Off the network",
+          "lines": [
+            "c2-07.cross.player.01",
+            "c2-07.cross.okoro.01"
+          ],
+          "effects": {
+            "identity": 8
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:phone-gap"
+          ],
+          "after": "said:oko-home"
+        },
+        {
+          "id": "oko-x-toque",
+          "kind": "impeach",
+          "topic": "Your toque",
+          "lines": [
+            "c2-07.cross.player.02",
+            "c2-07.cross.okoro.02"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:toque"
+          ],
+          "after": "said:oko-lent"
+        },
+        {
+          "id": "oko-x-brace",
+          "kind": "question",
+          "topic": "The brace",
+          "lines": [
+            "c2-07.cross.player.03",
+            "c2-07.cross.okoro.03"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "ev:booking"
+          ]
+        },
+        {
+          "id": "oko-x-press",
+          "kind": "press",
+          "topic": "Two men",
+          "lines": [
+            "c2-07.cross.player.04",
+            "c2-07.cross.okoro.04"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-07.cross.okoro.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-07.broken.okoro.01"
+        ],
+        "effects": {
+          "identity": 12,
+          "threat": 6
+        }
+      }
+    },
+    {
+      "id": "quill",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "qui-home",
+          "topic": "Home",
+          "lines": [
+            "c2-07.direct.haldane.04",
+            "c2-07.direct.quill.01"
+          ],
+          "effects": {
+            "identity": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "qui-x-phone",
+          "kind": "question",
+          "topic": "His phone",
+          "lines": [
+            "c2-07.cross.player.05",
+            "c2-07.cross.quill.01"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "ev:phone-gap"
+          ]
+        },
+        {
+          "id": "qui-x-love",
+          "kind": "question",
+          "topic": "You love him",
+          "lines": [
+            "c2-07.cross.player.06",
+            "c2-07.cross.quill.02"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cash-ex",
+      "name": "the cash and bank bag",
+      "description": "$1,340 in an Old Market Liquor bank bag, from the console of the grey hatchback registered to Isaac Okoro.",
+      "side": "claim",
+      "through": [
+        "hask",
+        "lauzon"
+      ],
+      "effects": {
+        "taking": 4,
+        "identity": 3
+      },
+      "requires": [
+        "fact:lauzon-statement"
+      ],
+      "lines": [
+        "c2-07.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "video-ex",
+      "name": "the store's video",
+      "description": "The man at the door raises a tire iron; a black hinged knee brace on his left leg; the bandana slips at 10:51:40.",
+      "side": "claim",
+      "through": [
+        "morrow",
+        "brightwater",
+        "okoro"
+      ],
+      "effects": {
+        "threat": 6,
+        "identity": 3
+      },
+      "requires": [
+        "ev:store-video"
+      ],
+      "lines": [
+        "c2-07.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "booking-ex",
+      "name": "the booking photos",
+      "description": "Isaac Okoro, 9:20 a.m. the next day: a black hinged knee brace on his left knee.",
+      "side": "claim",
+      "through": [
+        "brightwater",
+        "okoro"
+      ],
+      "effects": {
+        "identity": 6
+      },
+      "requires": [
+        "ev:booking"
+      ],
+      "lines": [
+        "c2-07.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "toque-ex",
+      "name": "the navy toque",
+      "description": "Found inside the door; one DNA profile, Isaac Okoro's.",
+      "side": "claim",
+      "through": [
+        "brightwater",
+        "okoro"
+      ],
+      "effects": {
+        "identity": 6
+      },
+      "requires": [
+        "ev:toque"
+      ],
+      "lines": [
+        "c2-07.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "letter-ex",
+      "name": "the Crown's letter to Lauzon's lawyer",
+      "description": "Nothing is promised for Cody Lauzon's evidence; his own charge will be dealt with on its merits.",
+      "side": "claim",
+      "through": [
+        "lauzon",
+        "hask"
+      ],
+      "effects": {
+        "identity": 2
+      },
+      "requires": [
+        "ev:deal-letter"
+      ],
+      "lines": [
+        "c2-07.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-lineup",
+      "party": "claim",
+      "label": "An honest seventy",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:bri-words"
+      ],
+      "lines": [
+        "c2-07.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-toque",
+      "party": "claim",
+      "label": "His toque, in the store",
+      "issue": "identity",
+      "delta": 7,
+      "needs": [
+        "impeached:oko-x-toque"
+      ],
+      "lines": [
+        "c2-07.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-brace",
+      "party": "claim",
+      "label": "The brace",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "exhibit:booking-ex"
+      ],
+      "lines": [
+        "c2-07.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-phone",
+      "party": "claim",
+      "label": "Off the network",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "impeached:oko-x-phone"
+      ],
+      "lines": [
+        "c2-07.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-iron",
+      "party": "claim",
+      "label": "The tire iron",
+      "issue": "threat",
+      "delta": 7,
+      "needs": [
+        "said:mor-iron"
+      ],
+      "lines": [
+        "c2-07.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-letter",
+      "party": "claim",
+      "label": "In writing",
+      "issue": "identity",
+      "delta": 3,
+      "needs": [
+        "exhibit:letter-ex"
+      ],
+      "lines": [
+        "c2-07.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-bought",
+      "party": "defence",
+      "label": "Bought and paid for",
+      "issue": "identity",
+      "delta": -8,
+      "needs": [
+        "impeached:lau-x-deal"
+      ],
+      "lines": [
+        "c2-07.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-notebook",
+      "party": "defence",
+      "label": "Not in the notebook",
+      "issue": "identity",
+      "delta": -6,
+      "needs": [
+        "impeached:has-x-deal"
+      ],
+      "lines": [
+        "c2-07.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-cousin",
+      "party": "defence",
+      "label": "Nobody looked",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:has-x-cousin"
+      ],
+      "lines": [
+        "c2-07.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-seventy",
+      "party": "defence",
+      "label": "Seventy percent",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:mor-x-seventy"
+      ],
+      "lines": [
+        "c2-07.closing.haldane.04"
+      ]
+    },
+    {
+      "id": "d-couch",
+      "party": "defence",
+      "label": "On the couch",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:qui-home"
+      ],
+      "lines": [
+        "c2-07.closing.haldane.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-07.intake.crake.01",
+      "speaker": "crake",
+      "text": "A liquor store robbery in Old Market. Two men. The one at the till was caught with the cash, and he's named the one at the door: Isaac Okoro."
+    },
+    {
+      "id": "c2-07.intake.player.01",
+      "speaker": "player",
+      "text": "Who made the arrest?"
+    },
+    {
+      "id": "c2-07.intake.crake.02",
+      "speaker": "crake",
+      "text": "Wendell Hask. And after a chat in the back of his cruiser, Cody Lauzon became our witness. Ask Hask what was said in that cruiser, and write it down."
+    },
+    {
+      "id": "c2-07.intake.crake.03",
+      "speaker": "crake",
+      "text": "Ines Haldane is defending, in front of Lisle. If there was a deal and she finds it before you disclose it, you'll lose more than the case. Hana Brightwater worked the file too. Her work is clean. Start there."
+    },
+    {
+      "id": "c2-07.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "I've put Mr. Lauzon's evidence almost entirely to one side, as the Crown invited me to. I don't need it. The lineup, the knee brace and the toque are enough. Guilty."
+    },
+    {
+      "id": "c2-07.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You told the judge about the deal before Haldane could, and then didn't need the man who made it. That's the job."
+    },
+    {
+      "id": "c2-07.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On Mr. Okoro's plea, guilty of theft under five thousand dollars. The robbery count is withdrawn."
+    },
+    {
+      "id": "c2-07.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A tire iron at a clerk, pleaded down to theft. Haldane got that because of Hask's cruiser. Don't let it happen twice."
+    },
+    {
+      "id": "c2-07.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "The Crown's case rests on a man who was promised something nobody wrote down. I can't rely on him, and without him I'm left with a doubt. Not guilty."
+    },
+    {
+      "id": "c2-07.outcome.okoro.01",
+      "speaker": "okoro",
+      "text": "I lent him my car. That's all I did. I lent a guy my car.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-07.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Brightwater's work was in the file the whole time. Next time, build on her and not on him."
+    },
+    {
+      "id": "c2-07.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c2-07.outcome.crake.04",
+      "speaker": "crake",
+      "text": "If the deal poisoned it and nothing else held, withdrawing was right. Write down what Hask said, so nobody has to find out the hard way again."
+    },
+    {
+      "id": "c2-07.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "The Crown's case is a confessed robber, caught with the money, who discovered in the back of a police car that he'd rather blame his friend. Ask yourself what he was offered, Your Honour."
+    },
+    {
+      "id": "c2-07.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Isaac Okoro lent Cody Lauzon his car. That's the whole of his involvement."
+    },
+    {
+      "id": "c2-07.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "And Mr. Lauzon has a cousin, Your Honour, six foot two, who nobody ever bothered to look for."
+    },
+    {
+      "id": "c2-07.lead.hask.01",
+      "speaker": "hask",
+      "text": "I told the young man I'd see what I could do. That's all. I don't make deals. You do. I'd have thought you'd be pleased he's helping."
+    },
+    {
+      "id": "c2-07.lead.player.01",
+      "speaker": "player",
+      "text": "He thinks he was promised theft under. Now there's a letter saying he wasn't, and Haldane gets a copy."
+    },
+    {
+      "id": "c2-07.lead.brightwater.01",
+      "speaker": "brightwater",
+      "text": "Double-blind, sequential, her words written down before anyone said anything to her. Seventy percent. I'd rather have an honest seventy than a coached hundred."
+    },
+    {
+      "id": "c2-07.lead.player.02",
+      "speaker": "player",
+      "text": "A tire iron at shoulder height. A black knee brace over his jeans, left leg. And the bandana slips for a second."
+    },
+    {
+      "id": "c2-07.lead.player.03",
+      "speaker": "player",
+      "text": "The same brace, left knee, the next morning. Surgery in December."
+    },
+    {
+      "id": "c2-07.lead.player.04",
+      "speaker": "player",
+      "text": "One profile. Okoro's. Inside the store, where the man at the door stood."
+    },
+    {
+      "id": "c2-07.lead.player.05",
+      "speaker": "player",
+      "text": "Off the network from 10:24 to 11:38. The only gap all month."
+    },
+    {
+      "id": "c2-07.lead.player.06",
+      "speaker": "player",
+      "text": "Hockey pucks. No tire iron."
+    },
+    {
+      "id": "c2-07.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Granted. A double-blind lineup with the witness's words taken down at the time is exactly the kind of thing I want to hear. Detective Constable Brightwater may read them."
+    },
+    {
+      "id": "c2-07.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Denied. Ms. Morrow can tell me herself what she remembers.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Theft under. My client admits he should never have lent his car to a man like Cody Lauzon, and he'll say so. You get a conviction without having to put Sergeant Hask's little chat in front of Theodore Lisle. You're welcome."
+    },
+    {
+      "id": "c2-07.opening.player.01",
+      "speaker": "player",
+      "text": "Twenty minutes after the robbery, the money was in Isaac Okoro's car."
+    },
+    {
+      "id": "c2-07.opening.player.02",
+      "speaker": "player",
+      "text": "Cody Lauzon was the man at the till. He'll tell you who stood at the door with the tire iron."
+    },
+    {
+      "id": "c2-07.opening.player.03",
+      "speaker": "player",
+      "text": "The clerk picked Isaac Okoro out of eight photos in a lineup run by an officer who didn't know which one he was. Her words were written down on the spot."
+    },
+    {
+      "id": "c2-07.opening.player.04",
+      "speaker": "player",
+      "text": "The man at the door wore a black hinged knee brace on his left leg. The next morning, so did Isaac Okoro."
+    },
+    {
+      "id": "c2-07.opening.player.05",
+      "speaker": "player",
+      "text": "You'll hear that a sergeant told Cody Lauzon he'd \"see what he could do\". The Crown has written down exactly what that does and doesn't mean, and the defence has had it for weeks."
+    },
+    {
+      "id": "c2-07.opening.player.06",
+      "speaker": "player",
+      "text": "Then you'll hear the evidence that doesn't need Cody Lauzon at all."
+    },
+    {
+      "id": "c2-07.direct.player.01",
+      "speaker": "player",
+      "text": "What did the man at the door do?"
+    },
+    {
+      "id": "c2-07.direct.morrow.01",
+      "speaker": "morrow",
+      "text": "Held a tire iron up like this and said \"don't even think about the phone\". I didn't.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07.direct.player.02",
+      "speaker": "player",
+      "text": "Did you see his face?"
+    },
+    {
+      "id": "c2-07.direct.morrow.02",
+      "speaker": "morrow",
+      "text": "For a second. His bandana slipped. A scar right through his left eyebrow."
+    },
+    {
+      "id": "c2-07.direct.player.03",
+      "speaker": "player",
+      "text": "How did he move?"
+    },
+    {
+      "id": "c2-07.direct.morrow.03",
+      "speaker": "morrow",
+      "text": "Stiff. Like one leg didn't bend right."
+    },
+    {
+      "id": "c2-07.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "One second. At night. With a tire iron in your face. That's what you saw?"
+    },
+    {
+      "id": "c2-07.cross.morrow.01",
+      "speaker": "morrow",
+      "text": "One second. I know what I saw."
+    },
+    {
+      "id": "c2-07.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "Seventy percent sure. So three chances in ten you picked the wrong man."
+    },
+    {
+      "id": "c2-07.cross.morrow.02",
+      "speaker": "morrow",
+      "text": "I said seventy because I wanted to be honest."
+    },
+    {
+      "id": "c2-07.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "You picked number four because you wanted it to be over, didn't you, Ms. Morrow? Any face would have done!"
+    },
+    {
+      "id": "c2-07.cross.morrow.03",
+      "speaker": "morrow",
+      "text": "I... I don't know. I just... please stop.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-07.cross.morrow.04",
+      "speaker": "morrow",
+      "text": "I stopped at four because of the eyebrow. Not because I was tired.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07.broken.morrow.01",
+      "speaker": "morrow",
+      "text": "Maybe it was the eyebrow. Maybe I wanted it to be.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-07.direct.player.04",
+      "speaker": "player",
+      "text": "Who was at the door with the tire iron?"
+    },
+    {
+      "id": "c2-07.direct.lauzon.01",
+      "speaker": "lauzon",
+      "text": "Isaac. It was his idea. His car, his tire iron."
+    },
+    {
+      "id": "c2-07.direct.player.05",
+      "speaker": "player",
+      "text": "Has anyone promised you anything for your evidence?"
+    },
+    {
+      "id": "c2-07.direct.lauzon.02",
+      "speaker": "lauzon",
+      "text": "The sergeant said he'd see what he could do. Then I got a letter saying nobody's promising anything. So I guess nothing.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "You told two men in remand you'd get theft under \"because the sergeant promised\". You named Isaac Okoro in the back of that cruiser to save yourself, didn't you?"
+    },
+    {
+      "id": "c2-07.cross.lauzon.01",
+      "speaker": "lauzon",
+      "text": "I... the sergeant said he'd help.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "In remand you told two men you'd \"made a deal with a cop\"."
+    },
+    {
+      "id": "c2-07.cross.lauzon.02",
+      "speaker": "lauzon",
+      "text": "People say stuff in remand."
+    },
+    {
+      "id": "c2-07.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "Your cousin Jace is six foot two and you spent that Saturday with him."
+    },
+    {
+      "id": "c2-07.cross.lauzon.03",
+      "speaker": "lauzon",
+      "text": "Jace was at work. Ask him."
+    },
+    {
+      "id": "c2-07.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "You're a robber and a liar, Mr. Lauzon, and you'll say whatever keeps you out of a cell!"
+    },
+    {
+      "id": "c2-07.cross.lauzon.04",
+      "speaker": "lauzon",
+      "text": "Fine! Maybe! I don't know what you want me to say!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-07.cross.lauzon.05",
+      "speaker": "lauzon",
+      "text": "I'm a robber. I'm not lying about Isaac.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07.broken.lauzon.01",
+      "speaker": "lauzon",
+      "text": "I don't know. I said Isaac because it was his car and the sergeant liked that answer.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-07.direct.player.06",
+      "speaker": "player",
+      "text": "What did you find when you stopped the hatchback?"
+    },
+    {
+      "id": "c2-07.direct.hask.01",
+      "speaker": "hask",
+      "text": "Mr. Lauzon at the wheel, $1,340 in the console, still in the store's bank bag. The car is registered to Isaac Okoro."
+    },
+    {
+      "id": "c2-07.direct.player.07",
+      "speaker": "player",
+      "text": "Did you say anything to Mr. Lauzon about his own charge?"
+    },
+    {
+      "id": "c2-07.direct.hask.02",
+      "speaker": "hask",
+      "text": "I told him I'd see what I could do. It's what you say to a frightened young man. Crowns make the deals, not sergeants."
+    },
+    {
+      "id": "c2-07.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "\"See what I could do.\" Twenty-six years, Sergeant. You know exactly what that sentence buys. And there's not a word of it in your notebook."
+    },
+    {
+      "id": "c2-07.cross.hask.01",
+      "speaker": "hask",
+      "text": "My notebook is for evidence, Counsel. Not for manners. But I take your point."
+    },
+    {
+      "id": "c2-07.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "Did you ever look for Jace Lauzon?"
+    },
+    {
+      "id": "c2-07.cross.hask.02",
+      "speaker": "hask",
+      "text": "No. I had the second man's word. That's usually enough."
+    },
+    {
+      "id": "c2-07.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "You closed this case in the back of a police car, Sergeant, the way you've closed a hundred others!"
+    },
+    {
+      "id": "c2-07.cross.hask.03",
+      "speaker": "hask",
+      "text": "I closed it with the evidence I had. You're welcome to the rest."
+    },
+    {
+      "id": "c2-07.cross.hask.04",
+      "speaker": "hask",
+      "text": "Counsel, I've heard that said about me before. It wasn't true then either."
+    },
+    {
+      "id": "c2-07.direct.player.08",
+      "speaker": "player",
+      "text": "How did you run the lineup?"
+    },
+    {
+      "id": "c2-07.direct.brightwater.01",
+      "speaker": "brightwater",
+      "text": "Double-blind. The officer showing the photos didn't know the suspect. Eight photos, one at a time. I wrote her words down before anyone said anything to her."
+    },
+    {
+      "id": "c2-07.direct.player.09",
+      "speaker": "player",
+      "text": "What were her words?"
+    },
+    {
+      "id": "c2-07.direct.brightwater.02",
+      "speaker": "brightwater",
+      "text": "\"Number four. The scar through his left eyebrow, when the bandana slipped. Seventy percent.\" Number four is Isaac Okoro."
+    },
+    {
+      "id": "c2-07.direct.player.10",
+      "speaker": "player",
+      "text": "What did the lab find on the toque from the door?"
+    },
+    {
+      "id": "c2-07.direct.brightwater.03",
+      "speaker": "brightwater",
+      "text": "One DNA profile: Isaac Okoro's. Inside the store, where the man at the door stood."
+    },
+    {
+      "id": "c2-07.direct.player.11",
+      "speaker": "player",
+      "text": "Compare the store video with the booking photos."
+    },
+    {
+      "id": "c2-07.direct.brightwater.04",
+      "speaker": "brightwater",
+      "text": "A black hinged knee brace on the left leg in both. He'd had surgery on that knee in December."
+    },
+    {
+      "id": "c2-07.cross.haldane.11",
+      "speaker": "haldane",
+      "text": "Mr. Okoro's toque could have been in his car, which Mr. Lauzon was driving. Lauzon could have worn it."
+    },
+    {
+      "id": "c2-07.cross.brightwater.01",
+      "speaker": "brightwater",
+      "text": "Then I'd expect Mr. Lauzon's DNA on it as well. There isn't any."
+    },
+    {
+      "id": "c2-07.cross.haldane.12",
+      "speaker": "haldane",
+      "text": "Knee braces are common, Detective. Half the hockey players in Carrow wear one."
+    },
+    {
+      "id": "c2-07.cross.brightwater.02",
+      "speaker": "brightwater",
+      "text": "Left knee, hinged, black, over the jeans. And a fresh surgery. Not half."
+    },
+    {
+      "id": "c2-07.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Where was your car that night?"
+    },
+    {
+      "id": "c2-07.direct.okoro.01",
+      "speaker": "okoro",
+      "text": "Cody borrowed it at eight. Said he had a thing. I didn't ask what thing."
+    },
+    {
+      "id": "c2-07.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "And where were you?"
+    },
+    {
+      "id": "c2-07.direct.okoro.02",
+      "speaker": "okoro",
+      "text": "Home with Tasha, watching the game on my phone. My knee was killing me."
+    },
+    {
+      "id": "c2-07.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "The eyebrow scar."
+    },
+    {
+      "id": "c2-07.direct.okoro.03",
+      "speaker": "okoro",
+      "text": "Hockey stick, when I was twelve. Jace has one too. Half the guys we played with do."
+    },
+    {
+      "id": "c2-07.cross.player.01",
+      "speaker": "player",
+      "text": "Watching the game on your phone. Your phone was off the network from 10:24 to 11:38 that night, the only gap that long all month. What were you watching it on?"
+    },
+    {
+      "id": "c2-07.cross.okoro.01",
+      "speaker": "okoro",
+      "text": "Maybe it died. I don't know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07.cross.player.02",
+      "speaker": "player",
+      "text": "Your toque, with only your DNA on it, was on the floor of that store, where the man at the door stood. Not in the car. In the store."
+    },
+    {
+      "id": "c2-07.cross.okoro.02",
+      "speaker": "okoro",
+      "text": "Cody must have taken it from the car.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07.cross.player.03",
+      "speaker": "player",
+      "text": "The man at the door wore a black hinged knee brace on his left leg. You had knee surgery on December 12th."
+    },
+    {
+      "id": "c2-07.cross.okoro.03",
+      "speaker": "okoro",
+      "text": "Lots of people have knee braces."
+    },
+    {
+      "id": "c2-07.cross.player.04",
+      "speaker": "player",
+      "text": "Two men robbed that store, Mr. Okoro. One was caught in your car with the money. The other had your toque, your brace and your scar. Who was he?"
+    },
+    {
+      "id": "c2-07.cross.okoro.04",
+      "speaker": "okoro",
+      "text": "I don't... it was Jace! Probably! I don't know!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-07.cross.okoro.05",
+      "speaker": "okoro",
+      "text": "I lent a guy my car. That's what I did.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07.broken.okoro.01",
+      "speaker": "okoro",
+      "text": "Cody said nobody gets hurt. I just stood there. I just stood at the door.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-07.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Where was Isaac on Saturday night?"
+    },
+    {
+      "id": "c2-07.direct.quill.01",
+      "speaker": "quill",
+      "text": "Home with me. On the couch, on his phone, with his leg up on a pillow."
+    },
+    {
+      "id": "c2-07.cross.player.05",
+      "speaker": "player",
+      "text": "His phone was off the network from 10:24 until 11:38."
+    },
+    {
+      "id": "c2-07.cross.quill.01",
+      "speaker": "quill",
+      "text": "I... I fell asleep around ten. I don't know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07.cross.player.06",
+      "speaker": "player",
+      "text": "You love him, and you don't want him in jail."
+    },
+    {
+      "id": "c2-07.cross.quill.02",
+      "speaker": "quill",
+      "text": "Of course I don't."
+    },
+    {
+      "id": "c2-07.exhibit.player.01",
+      "speaker": "player",
+      "text": "The store's bank bag, from the console of the accused's car."
+    },
+    {
+      "id": "c2-07.exhibit.player.02",
+      "speaker": "player",
+      "text": "The store's camera. Watch the man at the door."
+    },
+    {
+      "id": "c2-07.exhibit.player.03",
+      "speaker": "player",
+      "text": "Mr. Okoro's booking photos, the next morning."
+    },
+    {
+      "id": "c2-07.exhibit.player.04",
+      "speaker": "player",
+      "text": "The toque from inside the door, and the lab's report."
+    },
+    {
+      "id": "c2-07.exhibit.player.05",
+      "speaker": "player",
+      "text": "The Crown's letter, Your Honour. Disclosed to the defence the day it was written."
+    },
+    {
+      "id": "c2-07.closing.player.01",
+      "speaker": "player",
+      "text": "A double-blind lineup, and her words written down on the spot."
+    },
+    {
+      "id": "c2-07.closing.player.02",
+      "speaker": "player",
+      "text": "His toque, with only his DNA on it, inside the store."
+    },
+    {
+      "id": "c2-07.closing.player.03",
+      "speaker": "player",
+      "text": "The man at the door's brace, on his knee the next morning."
+    },
+    {
+      "id": "c2-07.closing.player.04",
+      "speaker": "player",
+      "text": "His phone went dark for the only time that month, for exactly the robbery."
+    },
+    {
+      "id": "c2-07.closing.player.05",
+      "speaker": "player",
+      "text": "A tire iron, raised, and \"don't even think about the phone\". That's a robbery."
+    },
+    {
+      "id": "c2-07.closing.player.06",
+      "speaker": "player",
+      "text": "The Crown told the defence about the sergeant's words the day it learned of them."
+    },
+    {
+      "id": "c2-07.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "\"Because the sergeant promised.\" That's the Crown's star witness."
+    },
+    {
+      "id": "c2-07.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "A deal that a sergeant of twenty-six years kept out of his notebook."
+    },
+    {
+      "id": "c2-07.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "And a cousin of the same build that nobody ever looked for."
+    },
+    {
+      "id": "c2-07.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "Seventy percent, from one second. Three chances in ten."
+    },
+    {
+      "id": "c2-07.closing.haldane.05",
+      "speaker": "haldane",
+      "text": "He was home on the couch with his leg on a pillow."
+    },
+    {
+      "id": "c2-07.recall.crake.01",
+      "speaker": "crake",
+      "text": "Brightwater ran your lineup on the Vantassel file. \"Not in my unit.\" She hasn't changed."
+    },
+    {
+      "id": "c2-07.recall.brightwater.01",
+      "speaker": "brightwater",
+      "text": "Counsel. Last time you read my lineup file properly. People usually don't. Thank you."
+    },
+    {
+      "id": "c2-07.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Crown, I remember a witness being badgered. Ms. Morrow had a tire iron raised at her. Take care.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Crown. You were brisk last time. A witness deal is not a brisk subject. Be brisk anyway."
+    },
+    {
+      "id": "c2-07.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Crown, my notes from your last trial say \"wandered\". There's a sergeant's chat in a cruiser in this one. Don't wander into it unprepared.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "You again. Twice is a habit. I've decided I find you very annoying.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-07.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Ah. I've been looking forward to this. Haven't you?",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-07.recall.haldane.03",
+      "speaker": "haldane",
+      "text": "You've taken my deals before. You'll like this one."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-06-night-clerk"
+      ],
+      "lines": [
+        "c2-07.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-06-night-clerk:win"
+      ],
+      "lines": [
+        "c2-07.recall.brightwater.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-07.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-07.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-07.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-07.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-07.recall.haldane.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:deal"
+      ],
+      "unless": [
+        "memory:haldane:beaten",
+        "memory:haldane:lost"
+      ],
+      "lines": [
+        "c2-07.recall.haldane.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "plain-envelope",
+    "name": "A plain envelope, the deal written down at last",
+    "description": "Your own letter to Cody Lauzon's lawyer, returned by Crake in a plain envelope with a sticky note: \"Frame this. Then make every sergeant in the building read it.\""
+  }
+}
