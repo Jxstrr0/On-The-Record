@@ -2592,6 +2592,76 @@
       "status": "cast",
       "voice": "Roaming Parks - Expressive Narrator",
       "voice_id": "Hi6oWB3tMcfAzi309iAU"
+    },
+    "rautio": {
+      "name": "Ike Rautio",
+      "direction": "Roving station operator, 58, burned in the unit 2 fire. Plain, low, slow; a man who does not look at his hands much now. Fond of Silas despite everything.",
+      "status": "cast",
+      "voice": "Dan",
+      "voice_id": "NmWWSgYYgaEMRaJ4Zp0i"
+    },
+    "sood": {
+      "name": "Priyanka Sood",
+      "direction": "Area supervisor, Prairieline. Competent and guilty: she had the list and did not finish it. Quick, precise, worried.",
+      "status": "cast",
+      "voice": "Sri's Voice",
+      "voice_id": "Nnxlhkwt7L1cYF8crHSV"
+    },
+    "brisebois": {
+      "name": "Noel Brisebois",
+      "direction": "Instrument technician who replaced Silas. Easygoing, honest, uncomfortable testifying against a friend.",
+      "status": "cast",
+      "voice": "Brian Passero",
+      "voice_id": "aZhgemhLHEcv7NhGZ9M8"
+    },
+    "kusch": {
+      "name": "Marta Kusch",
+      "direction": "Fire and explosion investigator. Exact, unhurried, a little dry; counts turns on a handwheel.",
+      "status": "cast",
+      "voice": "Monika Warm European Voice",
+      "voice_id": "snl4RHEZMZ3TmkimqSR1"
+    },
+    "tanis": {
+      "name": "Tanis Corvan",
+      "direction": "Silas Corvan's wife. Loyal, tired, frightened; sleeps hard and knows it.",
+      "status": "cast",
+      "voice": "Gina R",
+      "voice_id": "gJFt7zrGgrfoyPkPWZFy"
+    },
+    "corvan": {
+      "name": "Silas Corvan",
+      "direction": "Accused, 44, laid-off instrument technician. Proud, bitter, wounded; quick to anger about the layoff, quiet about Ike.",
+      "status": "cast",
+      "voice": "Paul Meyers",
+      "voice_id": "VH1BH390vLleq7eM09Ms"
+    },
+    "hartle": {
+      "name": "Joan Hartle",
+      "direction": "Retired club member and widow who recorded the 2022 seminar for her husband in hospital. Gentle, dry, steady until she talks about him.",
+      "status": "cast",
+      "voice": "1stSandyVoice",
+      "voice_id": "xtD8kz4biDGy4pHifOPU"
+    },
+    "pruett": {
+      "name": "Margery Pruett",
+      "direction": "Managing partner, Pruett & Hale. Crisp, professional, quietly furious that her late father's signature was used.",
+      "status": "cast",
+      "voice": "Delmecia 1",
+      "voice_id": "zARxM4O2BK7OKMuYBV5T"
+    },
+    "dunsmore": {
+      "name": "Ivo Dunsmore",
+      "direction": "Mortgage broker, defence witness. Smooth, salesman-friendly, careful to say he warned everyone in writing.",
+      "status": "cast",
+      "voice": "Mike W- confident, smooth, charismatic",
+      "voice_id": "PeBp0Rr6ERdGp7q7ZHZI"
+    },
+    "ellery": {
+      "name": "Clive Ellery",
+      "direction": "Accused, 61, treasurer of the Fairway Income Club. A practised seminar voice, warm and reassuring, that frays into a tired, cornered man.",
+      "status": "cast",
+      "voice": "JP's Voice-Professional Steady Confident",
+      "voice_id": "V8xfa4oJ6gPSz4yfnJns"
     }
   }
 }
