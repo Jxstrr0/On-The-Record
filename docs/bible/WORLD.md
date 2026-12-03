@@ -53,6 +53,7 @@ Provincial Police.
 | **Ostby Roofing** | Bev Ostby's roofing company in Ironbridge. | d1-06 |
 | **Ironbridge rink** | City of Carrow Recreation arena; early-morning ice. | d1-06 |
 | **Voltaro** | E-bike maker; a blue Voltaro costs about $3,400. | c1-01 |
+| **Ironbridge Railers** | Minor hockey club at the Ironbridge rink; the city streams every game from the rafters. | c1-02 |
 
 ## The justice system (simplified on purpose)
 

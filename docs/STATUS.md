@@ -20,7 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 1 of 6 (c1-01) |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 2 of 6 (c1-01, c1-02) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 
 ## Environment (checked 3 December 2026)
@@ -31,6 +31,20 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.11.0.0.** Crown case 2, *R. v. Kostiuk* (assault,
+  difficulty 2): a hockey dad came through the bench gate at the Ironbridge
+  rink and put a sixteen-year-old referee on his back; he says he slipped on
+  a wet mat. Ines Haldane (showman) defends in front of Judge Lisle. The
+  disclosure trade-off bites: meeting the referee and the close-up phone
+  video both help, and both hand Haldane something (he first called it a
+  "bump"; he pointed near the father's face). Prepared Crown questions take
+  the sting out. The coach ("I'll sort that kid out myself") and the ice
+  attendant (dry mats) prove it was on purpose. Disclosed knowledge is now
+  known to the Crown too, so its own lines can prepare for it. 116 lines.
+  Bots (400 runs): no prep wins 16%; cheapest-first prep 81% expert, 80%
+  average; coach and attendant route 84% and 79%; meeting the referee
+  without the phone video 21% and 15%.
 
 - **3 December 2026, 0.10.0.0.** The Crown path opens. A new career now
   picks its path on the title (Defence or Crown) and can switch until the

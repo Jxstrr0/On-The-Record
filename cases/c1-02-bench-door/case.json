@@ -1,0 +1,1735 @@
+{
+  "id": "c1-02-bench-door",
+  "title": "R. v. Kostiuk",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Assault (a minor hockey referee)",
+    "summary": "At his son's game at the Ironbridge rink, Wade Kostiuk, 44, came through the bench gate onto the ice and put the referee, Mateo Oduya, 16, on his back. He says he slipped on a wet mat and grabbed the boy to stay up, and that the referee was jabbing a finger in his face.",
+    "client": "kostiuk",
+    "prepDays": 3,
+    "lines": [
+      "c1-02.intake.crake.01",
+      "c1-02.intake.crake.02",
+      "c1-02.intake.player.01",
+      "c1-02.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-02.outcome.lisle.01",
+      "c1-02.outcome.oduya.01",
+      "c1-02.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-02.outcome.lisle.02",
+      "c1-02.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-02.outcome.lisle.03",
+      "c1-02.outcome.oduya.02",
+      "c1-02.outcome.crake.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "kostiuk",
+      "name": "Wade Kostiuk",
+      "role": "the accused, 44, hockey parent"
+    },
+    {
+      "id": "oduya",
+      "name": "Mateo Oduya",
+      "role": "the referee, 16"
+    },
+    {
+      "id": "dhaliwal",
+      "name": "Ravi Dhaliwal",
+      "role": "coach, Ironbridge Railers"
+    },
+    {
+      "id": "brandvold",
+      "name": "Jesse Brandvold",
+      "role": "ice attendant, the Ironbridge rink"
+    },
+    {
+      "id": "dana",
+      "name": "Dana Kostiuk",
+      "role": "the accused's wife"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [],
+    "themes": [
+      {
+        "id": "slipped",
+        "label": "He slipped",
+        "issues": [
+          "meant"
+        ],
+        "lines": [
+          "c1-02.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "in-his-face",
+        "label": "A finger in his face",
+        "issues": [
+          "threat"
+        ],
+        "lines": [
+          "c1-02.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "good-dad",
+        "label": "A hockey dad, not a brute",
+        "issues": [
+          "push"
+        ],
+        "lines": [
+          "c1-02.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "push",
+      "name": "The push",
+      "question": "Did Wade Kostiuk push the referee?",
+      "start": 73
+    },
+    {
+      "id": "meant",
+      "name": "On purpose",
+      "question": "Did he mean to, or did he slip?",
+      "start": 68
+    },
+    {
+      "id": "threat",
+      "name": "No threat to him",
+      "question": "Was the referee no threat to him?",
+      "start": 76
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-mateo",
+        "label": "Meet the referee, Mateo Oduya",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Sixteen. His mother will be there. He hasn't refereed since.",
+        "summary": "Mateo had told Kostiuk to leave the bench area for swearing at him. Kostiuk unlatched the gate and came onto the ice instead. That night, shaken, Mateo told his referee supervisor \"he bumped me\"; he says now it was a two-handed shove. That goes to the defence.",
+        "reveals": [
+          "fact:ejected"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:bumped-first"
+          ],
+          "note": "Mateo's statement: that night he first told his supervisor \"he bumped me\"."
+        },
+        "lines": [
+          "c1-02.lead.oduya.01",
+          "c1-02.lead.oduya.02"
+        ]
+      },
+      {
+        "id": "talk-coach",
+        "label": "Talk to the team's coach, Ravi Dhaliwal",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Coaches Kostiuk's son. Stands right beside the gate.",
+        "summary": "Dhaliwal heard Kostiuk say \"I'll sort that kid out myself\" before he went through the gate. He doesn't want to testify against a team parent. He also says Kostiuk has been collecting character letters from the other parents.",
+        "reveals": [
+          "fact:sort-him-out",
+          "fact:letters"
+        ],
+        "lines": [
+          "c1-02.lead.dhaliwal.01",
+          "c1-02.lead.dhaliwal.02"
+        ]
+      },
+      {
+        "id": "parent-video",
+        "label": "Get a parent's phone video from the stands",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody in the stands films every shift. Find out who.",
+        "summary": "A clear, close video: Kostiuk unlatches the gate, steps onto the ice and shoves Mateo with both hands; Mateo falls. Seconds before, Mateo points at the door, his finger a foot from Kostiuk's face. The whole video goes to the defence.",
+        "reveals": [
+          "ev:phone-video"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:pointed"
+          ],
+          "note": "The phone video, which shows Mateo pointing close to Kostiuk's face first."
+        },
+        "lines": [
+          "c1-02.lead.player.01"
+        ]
+      },
+      {
+        "id": "rinkcast",
+        "label": "Pull the arena's streaming camera footage",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The city streams every minor hockey game from the rafters.",
+        "summary": "From high in the rafters: Kostiuk unlatches the gate and steps through, steady on his feet, then a push and the referee goes down. Too far away to see hands or faces in detail.",
+        "reveals": [
+          "ev:rinkcast"
+        ],
+        "lines": [
+          "c1-02.lead.player.02"
+        ]
+      },
+      {
+        "id": "ask-attendant",
+        "label": "Ask the ice attendant about the mats",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The kid who drives the resurfacer squeegees the bench doors.",
+        "summary": "Jesse Brandvold squeegeed the bench gate threshold and laid dry mats at the start of the third period. From the resurfacer bay he saw Kostiuk step through and push.",
+        "reveals": [
+          "fact:dry-mat"
+        ],
+        "lines": [
+          "c1-02.lead.brandvold.01"
+        ]
+      },
+      {
+        "id": "association",
+        "label": "Get the minor hockey association's discipline file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Rumour says this isn't his first run-in with a referee.",
+        "summary": "Two earlier suspensions for abusing referees. None of it is usable: what he did before isn't proof of what he did this time, and Lisle would say so before you finished the sentence.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-02.lead.player.03"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-letters",
+      "label": "Keep out the character letters",
+      "argument": "The defence wants to file a stack of letters from other parents saying Kostiuk is a gentle man. The writers won't come to court to be questioned, so the letters are hearsay. Needs to know the letters exist.",
+      "requires": [
+        "fact:letters"
+      ],
+      "grantedLines": [
+        "c1-02.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c1-02.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a peace bond instead",
+    "terms": "The assault charge is withdrawn. Kostiuk enters a one-year peace bond: no contact with Mateo Oduya and no attending minor hockey games where Mateo referees.",
+    "pressure": {
+      "ids": [
+        "ev:phone-video",
+        "ev:rinkcast",
+        "fact:sort-him-out",
+        "fact:dry-mat"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-02.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "through-the-gate",
+      "label": "Thrown out, he came through the gate",
+      "summary": "Told to leave the bench area, Kostiuk unlatched the gate, came onto the ice and shoved a sixteen-year-old referee to the ice.",
+      "themes": [
+        {
+          "id": "sixteen",
+          "label": "Sixteen years old",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "c1-02.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-gate",
+          "label": "He unlatched the gate",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-02.opening.player.02"
+          ]
+        },
+        {
+          "id": "on-his-back",
+          "label": "On his back on the ice",
+          "issues": [
+            "push"
+          ],
+          "lines": [
+            "c1-02.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-video",
+      "label": "It is on video",
+      "requires": [
+        "ev:phone-video"
+      ],
+      "shift": {
+        "push": 3
+      },
+      "summary": "A parent's phone filmed it from a few metres away: the gate, the two-handed shove, the fall.",
+      "themes": [
+        {
+          "id": "two-hands",
+          "label": "Two hands",
+          "issues": [
+            "push"
+          ],
+          "lines": [
+            "c1-02.opening.player.04"
+          ]
+        },
+        {
+          "id": "steady",
+          "label": "Steady on his feet",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-02.opening.player.05"
+          ]
+        },
+        {
+          "id": "a-finger",
+          "label": "A finger is not a threat",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "c1-02.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort-him-out",
+      "label": "\"I'll sort that kid out myself\"",
+      "requires": [
+        "fact:sort-him-out"
+      ],
+      "shift": {
+        "meant": 3
+      },
+      "summary": "His own son's coach heard him say it, right before he went through the gate.",
+      "themes": [
+        {
+          "id": "said-it",
+          "label": "He said what he meant to do",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-02.opening.player.07"
+          ]
+        },
+        {
+          "id": "dry-mats",
+          "label": "Dry mats",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-02.opening.player.08"
+          ]
+        },
+        {
+          "id": "grown-man",
+          "label": "A grown man and a boy",
+          "issues": [
+            "threat",
+            "push"
+          ],
+          "lines": [
+            "c1-02.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "oduya",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "odu-eject",
+          "topic": "Sending him out of the bench area",
+          "effects": {
+            "meant": 4
+          },
+          "lines": [
+            "c1-02.direct.player.01",
+            "c1-02.direct.oduya.01"
+          ]
+        },
+        {
+          "id": "odu-push",
+          "topic": "The push",
+          "effects": {
+            "push": 6
+          },
+          "lines": [
+            "c1-02.direct.player.02",
+            "c1-02.direct.oduya.02"
+          ]
+        },
+        {
+          "id": "odu-why-point",
+          "topic": "Why he pointed",
+          "effects": {
+            "threat": 5
+          },
+          "requires": [
+            "fact:pointed"
+          ],
+          "lines": [
+            "c1-02.direct.player.03",
+            "c1-02.direct.oduya.03"
+          ]
+        },
+        {
+          "id": "odu-why-bump",
+          "topic": "Why he first said \"bumped\"",
+          "effects": {
+            "push": 5
+          },
+          "requires": [
+            "fact:bumped-first"
+          ],
+          "lines": [
+            "c1-02.direct.player.04",
+            "c1-02.direct.oduya.04"
+          ]
+        },
+        {
+          "id": "odu-hurt",
+          "topic": "How he was hurt",
+          "effects": {
+            "push": 3
+          },
+          "lines": [
+            "c1-02.direct.player.05",
+            "c1-02.direct.oduya.05"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "odu-point",
+          "kind": "question",
+          "topic": "Pointing in his face",
+          "effects": {
+            "threat": -5
+          },
+          "requires": [
+            "fact:pointed"
+          ],
+          "lines": [
+            "c1-02.cross.haldane.01",
+            "c1-02.cross.oduya.01"
+          ]
+        },
+        {
+          "id": "odu-bumped",
+          "kind": "impeach",
+          "topic": "\"He bumped me\"",
+          "effects": {
+            "push": -5
+          },
+          "credibility": 20,
+          "after": "said:odu-push",
+          "requires": [
+            "fact:bumped-first"
+          ],
+          "lines": [
+            "c1-02.cross.haldane.02",
+            "c1-02.cross.oduya.02"
+          ]
+        },
+        {
+          "id": "odu-panic",
+          "kind": "press",
+          "topic": "Whether he panicked",
+          "effects": {
+            "meant": -4
+          },
+          "composure": 40,
+          "lines": [
+            "c1-02.cross.haldane.03",
+            "c1-02.cross.oduya.03"
+          ],
+          "holdLines": [
+            "c1-02.cross.oduya.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "push": -5
+        },
+        "lines": [
+          "c1-02.broken.oduya.01"
+        ]
+      }
+    },
+    {
+      "id": "dhaliwal",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 80,
+      "requires": [
+        "lead:talk-coach"
+      ],
+      "direct": [
+        {
+          "id": "dha-sort",
+          "topic": "What Kostiuk said at the gate",
+          "effects": {
+            "meant": 7
+          },
+          "lines": [
+            "c1-02.direct.player.06",
+            "c1-02.direct.dhaliwal.01"
+          ]
+        },
+        {
+          "id": "dha-saw",
+          "topic": "What he saw",
+          "effects": {
+            "push": 4
+          },
+          "lines": [
+            "c1-02.direct.player.07",
+            "c1-02.direct.dhaliwal.02"
+          ]
+        },
+        {
+          "id": "dha-gate",
+          "topic": "How the gate works",
+          "effects": {
+            "meant": 3
+          },
+          "lines": [
+            "c1-02.direct.player.08",
+            "c1-02.direct.dhaliwal.03"
+          ]
+        },
+        {
+          "id": "dha-think",
+          "topic": "Whether he meant it",
+          "effects": {
+            "meant": 3
+          },
+          "objection": "speculation",
+          "lines": [
+            "c1-02.direct.player.09",
+            "c1-02.direct.dhaliwal.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dha-friend",
+          "kind": "question",
+          "topic": "Whether he likes Kostiuk",
+          "effects": {
+            "meant": -2
+          },
+          "lines": [
+            "c1-02.cross.haldane.04",
+            "c1-02.cross.dhaliwal.01"
+          ]
+        },
+        {
+          "id": "dha-loud",
+          "kind": "question",
+          "topic": "How loud the rink was",
+          "effects": {
+            "meant": -3
+          },
+          "lines": [
+            "c1-02.cross.haldane.05",
+            "c1-02.cross.dhaliwal.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brandvold",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 80,
+      "requires": [
+        "lead:ask-attendant"
+      ],
+      "direct": [
+        {
+          "id": "jes-dry",
+          "topic": "The mats at the gate",
+          "effects": {
+            "meant": 6
+          },
+          "lines": [
+            "c1-02.direct.player.10",
+            "c1-02.direct.brandvold.01"
+          ]
+        },
+        {
+          "id": "jes-saw",
+          "topic": "What he saw from the bay",
+          "effects": {
+            "push": 3
+          },
+          "lines": [
+            "c1-02.direct.player.11",
+            "c1-02.direct.brandvold.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "jes-far",
+          "kind": "question",
+          "topic": "How far away he was",
+          "effects": {
+            "push": -3
+          },
+          "lines": [
+            "c1-02.cross.haldane.06",
+            "c1-02.cross.brandvold.01"
+          ]
+        },
+        {
+          "id": "jes-snow",
+          "kind": "press",
+          "topic": "Snow from skates on the mats",
+          "effects": {
+            "meant": -4
+          },
+          "composure": 40,
+          "lines": [
+            "c1-02.cross.haldane.07",
+            "c1-02.cross.brandvold.02"
+          ],
+          "holdLines": [
+            "c1-02.cross.brandvold.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kostiuk",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "kos-slip",
+          "topic": "What happened at the gate",
+          "effects": {
+            "meant": -6
+          },
+          "lines": [
+            "c1-02.direct.haldane.01",
+            "c1-02.direct.kostiuk.01"
+          ]
+        },
+        {
+          "id": "kos-face",
+          "topic": "The finger in his face",
+          "effects": {
+            "threat": -5
+          },
+          "lines": [
+            "c1-02.direct.haldane.02",
+            "c1-02.direct.kostiuk.02"
+          ]
+        },
+        {
+          "id": "kos-dad",
+          "topic": "His years in minor hockey",
+          "effects": {
+            "push": -2
+          },
+          "lines": [
+            "c1-02.direct.haldane.03",
+            "c1-02.direct.kostiuk.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kos-latch",
+          "kind": "question",
+          "topic": "Unlatching the gate",
+          "effects": {
+            "meant": 4
+          },
+          "lines": [
+            "c1-02.cross.player.01",
+            "c1-02.cross.kostiuk.01"
+          ]
+        },
+        {
+          "id": "kos-told",
+          "kind": "question",
+          "topic": "Already told to leave",
+          "effects": {
+            "meant": 3
+          },
+          "requires": [
+            "fact:ejected"
+          ],
+          "lines": [
+            "c1-02.cross.player.02",
+            "c1-02.cross.kostiuk.02"
+          ]
+        },
+        {
+          "id": "kos-said",
+          "kind": "impeach",
+          "topic": "\"I'll sort that kid out myself\"",
+          "effects": {
+            "meant": 8
+          },
+          "credibility": 30,
+          "after": "said:kos-slip",
+          "requires": [
+            "fact:sort-him-out"
+          ],
+          "lines": [
+            "c1-02.cross.player.03",
+            "c1-02.cross.kostiuk.03"
+          ]
+        },
+        {
+          "id": "kos-mats",
+          "kind": "impeach",
+          "topic": "The mats were dry",
+          "effects": {
+            "meant": 6
+          },
+          "credibility": 25,
+          "after": "said:kos-slip",
+          "requires": [
+            "fact:dry-mat"
+          ],
+          "lines": [
+            "c1-02.cross.player.04",
+            "c1-02.cross.kostiuk.04"
+          ]
+        },
+        {
+          "id": "kos-size",
+          "kind": "press",
+          "topic": "A finger against a grown man",
+          "effects": {
+            "threat": 5
+          },
+          "composure": 35,
+          "lines": [
+            "c1-02.cross.player.05",
+            "c1-02.cross.kostiuk.05"
+          ],
+          "holdLines": [
+            "c1-02.cross.kostiuk.06"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "meant": 6
+        },
+        "lines": [
+          "c1-02.broken.kostiuk.01"
+        ]
+      }
+    },
+    {
+      "id": "dana",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "dan-slip",
+          "topic": "What she saw",
+          "effects": {
+            "meant": -4
+          },
+          "lines": [
+            "c1-02.direct.haldane.04",
+            "c1-02.direct.dana.01"
+          ]
+        },
+        {
+          "id": "dan-face",
+          "topic": "The referee",
+          "effects": {
+            "threat": -3
+          },
+          "lines": [
+            "c1-02.direct.haldane.05",
+            "c1-02.direct.dana.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dan-seat",
+          "kind": "question",
+          "topic": "Where she was sitting",
+          "effects": {
+            "meant": 3
+          },
+          "lines": [
+            "c1-02.cross.player.06",
+            "c1-02.cross.dana.01"
+          ]
+        },
+        {
+          "id": "dan-stream",
+          "kind": "impeach",
+          "topic": "The arena's stream shows his feet",
+          "effects": {
+            "meant": 6
+          },
+          "credibility": 30,
+          "after": "said:dan-slip",
+          "requires": [
+            "ev:rinkcast"
+          ],
+          "lines": [
+            "c1-02.cross.player.07",
+            "c1-02.cross.dana.02"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "phone-video",
+      "name": "the parent's phone video",
+      "description": "From the stands: the gate, a two-handed shove, the fall. Mateo points at the door seconds before.",
+      "side": "claim",
+      "through": [
+        "oduya",
+        "dhaliwal"
+      ],
+      "effects": {
+        "push": 8,
+        "meant": 3
+      },
+      "requires": [
+        "ev:phone-video"
+      ],
+      "lines": [
+        "c1-02.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "stream-clip",
+      "name": "the arena's stream",
+      "description": "From the rafters: Kostiuk steps through the gate steadily; a push; the referee falls.",
+      "side": "claim",
+      "through": [
+        "dhaliwal",
+        "brandvold"
+      ],
+      "effects": {
+        "meant": 6,
+        "push": 3
+      },
+      "requires": [
+        "ev:rinkcast"
+      ],
+      "lines": [
+        "c1-02.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "incident-report",
+      "name": "the referee's incident report",
+      "description": "Written that night: \"He bumped me.\"",
+      "side": "defence",
+      "through": [
+        "oduya"
+      ],
+      "effects": {
+        "push": -2
+      },
+      "requires": [
+        "fact:bumped-first"
+      ],
+      "lines": [
+        "c1-02.exhibit.haldane.01"
+      ]
+    },
+    {
+      "id": "letters",
+      "name": "the character letters",
+      "description": "Fourteen letters from hockey parents: a gentle man.",
+      "side": "defence",
+      "through": [
+        "kostiuk",
+        "dana"
+      ],
+      "effects": {
+        "push": -3,
+        "meant": -2
+      },
+      "excludedBy": "exclude-letters",
+      "lines": [
+        "c1-02.exhibit.haldane.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-push",
+      "party": "claim",
+      "label": "Two hands, flat on his back",
+      "issue": "push",
+      "delta": 4,
+      "needs": [
+        "said:odu-push"
+      ],
+      "lines": [
+        "c1-02.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-video",
+      "party": "claim",
+      "label": "The phone video",
+      "issue": "push",
+      "delta": 5,
+      "needs": [
+        "exhibit:phone-video"
+      ],
+      "lines": [
+        "c1-02.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-sort",
+      "party": "claim",
+      "label": "\"Sort that kid out\"",
+      "issue": "meant",
+      "delta": 6,
+      "needs": [
+        "said:dha-sort"
+      ],
+      "lines": [
+        "c1-02.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-latch",
+      "party": "claim",
+      "label": "He lifted the latch",
+      "issue": "meant",
+      "delta": 3,
+      "needs": [
+        "said:kos-latch"
+      ],
+      "lines": [
+        "c1-02.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-said",
+      "party": "claim",
+      "label": "No answer for his own words",
+      "issue": "meant",
+      "delta": 5,
+      "needs": [
+        "impeached:kos-said"
+      ],
+      "lines": [
+        "c1-02.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-dry",
+      "party": "claim",
+      "label": "There was no wet mat",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "said:jes-dry"
+      ],
+      "lines": [
+        "c1-02.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-stream",
+      "party": "claim",
+      "label": "Watch his feet",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "exhibit:stream-clip"
+      ],
+      "lines": [
+        "c1-02.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-finger",
+      "party": "claim",
+      "label": "A finger is not a threat",
+      "issue": "threat",
+      "delta": 4,
+      "needs": [
+        "said:kos-size"
+      ],
+      "lines": [
+        "c1-02.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-point",
+      "party": "defence",
+      "label": "A finger in his face",
+      "issue": "threat",
+      "delta": -4,
+      "needs": [
+        "said:odu-point"
+      ],
+      "lines": [
+        "c1-02.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-bumped",
+      "party": "defence",
+      "label": "\"He bumped me\"",
+      "issue": "push",
+      "delta": -4,
+      "needs": [
+        "impeached:odu-bumped"
+      ],
+      "lines": [
+        "c1-02.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-slip",
+      "party": "defence",
+      "label": "His wife saw him slip",
+      "issue": "meant",
+      "delta": -3,
+      "needs": [
+        "said:dan-slip"
+      ],
+      "lines": [
+        "c1-02.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-report",
+      "party": "defence",
+      "label": "The incident report",
+      "issue": "push",
+      "delta": -3,
+      "needs": [
+        "exhibit:incident-report"
+      ],
+      "lines": [
+        "c1-02.closing.haldane.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-02.intake.crake.01",
+      "speaker": "crake",
+      "text": "Assault. Wade Kostiuk, forty-four, a hockey dad. At his son's game at the Ironbridge rink he came through the bench gate and put a sixteen-year-old referee on his back."
+    },
+    {
+      "id": "c1-02.intake.crake.02",
+      "speaker": "crake",
+      "text": "He says he slipped on a wet mat and grabbed the kid to stay up. His wife says the same. The referee says shove."
+    },
+    {
+      "id": "c1-02.intake.player.01",
+      "speaker": "player",
+      "text": "And a sixteen-year-old has to say it in court."
+    },
+    {
+      "id": "c1-02.intake.crake.03",
+      "speaker": "crake",
+      "text": "Gently. Ines Haldane is defending. She wins on cross, and she isn't shy about how. Judge Lisle hates theatre, which helps you, if you don't give her any.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.lead.oduya.01",
+      "speaker": "oduya",
+      "text": "I told him to leave the bench area. He was swearing at me the whole period. He opened the gate and came onto the ice instead."
+    },
+    {
+      "id": "c1-02.lead.oduya.02",
+      "speaker": "oduya",
+      "text": "That night I told my supervisor he bumped me. I didn't want it to be a big thing. It was a shove. Two hands.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.lead.dhaliwal.01",
+      "speaker": "dhaliwal",
+      "text": "He said, I'll sort that kid out myself. Then he was through the gate before I could grab his jacket."
+    },
+    {
+      "id": "c1-02.lead.dhaliwal.02",
+      "speaker": "dhaliwal",
+      "text": "I've got to coach his boy all season, you understand? And he's been going round the stands getting letters signed.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.lead.player.01",
+      "speaker": "player",
+      "text": "Gate, ice, two hands, down. Clear as anything. And just before: the kid's finger, a foot from his face. Feist would love this. Haldane will."
+    },
+    {
+      "id": "c1-02.lead.player.02",
+      "speaker": "player",
+      "text": "Wide shot from the rafters. He walks through the gate like a man crossing a kitchen. No slip. Too far to see much else."
+    },
+    {
+      "id": "c1-02.lead.brandvold.01",
+      "speaker": "brandvold",
+      "text": "Start of every period I squeegee the gates and flip the mats. Dry as a bone. He didn't slip. He walked."
+    },
+    {
+      "id": "c1-02.lead.player.03",
+      "speaker": "player",
+      "text": "Two suspensions, both for shouting at referees. Useless in court: what he did before doesn't prove what he did this time. A day gone."
+    },
+    {
+      "id": "c1-02.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Letters from people I can't question are not evidence, Ms. Haldane, however nicely they're written. Excluded. Call your client if you want me to hear about him."
+    },
+    {
+      "id": "c1-02.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "What letters, Counsel? I haven't seen any. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "A peace bond, Counsel. He stays away from the boy, the boy never has to sit in that witness box. Isn't that the kind thing? Think of the child."
+    },
+    {
+      "id": "c1-02.opening.player.01",
+      "speaker": "player",
+      "text": "Mateo Oduya is sixteen. He weighs about as much as the accused's hockey bag."
+    },
+    {
+      "id": "c1-02.opening.player.02",
+      "speaker": "player",
+      "text": "To reach the referee, the accused had to unlatch a gate in the boards and step onto the ice. Nobody does that by accident."
+    },
+    {
+      "id": "c1-02.opening.player.03",
+      "speaker": "player",
+      "text": "Seconds later, the referee was on his back on the ice."
+    },
+    {
+      "id": "c1-02.opening.player.04",
+      "speaker": "player",
+      "text": "You'll see it on a parent's phone: both of the accused's hands on the referee's chest."
+    },
+    {
+      "id": "c1-02.opening.player.05",
+      "speaker": "player",
+      "text": "Watch his feet. They never leave the ice until the referee's do."
+    },
+    {
+      "id": "c1-02.opening.player.06",
+      "speaker": "player",
+      "text": "A teenager pointed at a door. That is a referee's job, not a threat."
+    },
+    {
+      "id": "c1-02.opening.player.07",
+      "speaker": "player",
+      "text": "Before he went through the gate, the accused told his son's coach exactly what he meant to do: I'll sort that kid out myself."
+    },
+    {
+      "id": "c1-02.opening.player.08",
+      "speaker": "player",
+      "text": "There was no wet mat. The attendant laid dry ones at the start of the period."
+    },
+    {
+      "id": "c1-02.opening.player.09",
+      "speaker": "player",
+      "text": "A grown man, a boy in a striped shirt, and the man's hands on the boy."
+    },
+    {
+      "id": "c1-02.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Wet mats, Your Honour. Every rink in Carrow has them. Wade slipped, and he grabbed what was in front of him."
+    },
+    {
+      "id": "c1-02.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "The referee jabbed a finger in his face. Wade put up his hands. Any of us would."
+    },
+    {
+      "id": "c1-02.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "This is a dad who drives to six a.m. practices, not a brute."
+    },
+    {
+      "id": "c1-02.direct.player.01",
+      "speaker": "player",
+      "text": "Mateo, what happened before the push?"
+    },
+    {
+      "id": "c1-02.direct.oduya.01",
+      "speaker": "oduya",
+      "text": "He'd been swearing at me all period. I told him he had to leave the bench area. He opened the gate and came onto the ice instead."
+    },
+    {
+      "id": "c1-02.direct.player.02",
+      "speaker": "player",
+      "text": "What did he do when he reached you?"
+    },
+    {
+      "id": "c1-02.direct.oduya.02",
+      "speaker": "oduya",
+      "text": "He shoved me. Both hands. I went down on my back.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.direct.player.03",
+      "speaker": "player",
+      "text": "On the video you point toward Mr. Kostiuk. Why?"
+    },
+    {
+      "id": "c1-02.direct.oduya.03",
+      "speaker": "oduya",
+      "text": "We're trained to point to the exit. Point at the door, never touch anybody. That's what I did."
+    },
+    {
+      "id": "c1-02.direct.player.04",
+      "speaker": "player",
+      "text": "That night you told your supervisor \"he bumped me\". Why that word?"
+    },
+    {
+      "id": "c1-02.direct.oduya.04",
+      "speaker": "oduya",
+      "text": "I didn't want to get a parent in trouble. My mom made me tell it properly the next day.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.direct.player.05",
+      "speaker": "player",
+      "text": "Were you hurt?"
+    },
+    {
+      "id": "c1-02.direct.oduya.05",
+      "speaker": "oduya",
+      "text": "Bruised my tailbone. I haven't reffed since."
+    },
+    {
+      "id": "c1-02.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "You jabbed your finger right in Mr. Kostiuk's face first, didn't you, young man?"
+    },
+    {
+      "id": "c1-02.cross.oduya.01",
+      "speaker": "oduya",
+      "text": "I pointed. At the door. Maybe close to his face.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "That night you told your supervisor, quote, \"he bumped me\". Bumped, Mateo. Which is it?"
+    },
+    {
+      "id": "c1-02.cross.oduya.02",
+      "speaker": "oduya",
+      "text": "I said bumped. I was scared. It was a shove.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-02.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "You're sixteen. You lost control of a game, you panicked, and you threw out a parent for nothing. Isn't that right?"
+    },
+    {
+      "id": "c1-02.cross.oduya.03",
+      "speaker": "oduya",
+      "text": "He was swearing at me!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-02.cross.oduya.04",
+      "speaker": "oduya",
+      "text": "I followed the rulebook, ma'am.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.broken.oduya.01",
+      "speaker": "oduya",
+      "text": "I don't know. It was so fast. Maybe he slipped. I don't know anymore.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-02.direct.player.06",
+      "speaker": "player",
+      "text": "Mr. Dhaliwal, did the accused say anything before he went onto the ice?"
+    },
+    {
+      "id": "c1-02.direct.dhaliwal.01",
+      "speaker": "dhaliwal",
+      "text": "He said, I'll sort that kid out myself.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.direct.player.07",
+      "speaker": "player",
+      "text": "What did you see after he went through?"
+    },
+    {
+      "id": "c1-02.direct.dhaliwal.02",
+      "speaker": "dhaliwal",
+      "text": "Both his hands went out, into the kid's chest. The kid went down hard."
+    },
+    {
+      "id": "c1-02.direct.player.08",
+      "speaker": "player",
+      "text": "How does the bench gate open?"
+    },
+    {
+      "id": "c1-02.direct.dhaliwal.03",
+      "speaker": "dhaliwal",
+      "text": "There's a latch on the inside. You have to lift it and push."
+    },
+    {
+      "id": "c1-02.direct.player.09",
+      "speaker": "player",
+      "text": "Do you think he meant to push the referee?"
+    },
+    {
+      "id": "c1-02.direct.dhaliwal.04",
+      "speaker": "dhaliwal",
+      "text": "I think he went out there angry."
+    },
+    {
+      "id": "c1-02.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "You've coached Wade's son for three seasons. Wade's a decent man, isn't he?"
+    },
+    {
+      "id": "c1-02.cross.dhaliwal.01",
+      "speaker": "dhaliwal",
+      "text": "Most days. Yes."
+    },
+    {
+      "id": "c1-02.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "A rink in the third period is deafening. You could have misheard him."
+    },
+    {
+      "id": "c1-02.cross.dhaliwal.02",
+      "speaker": "dhaliwal",
+      "text": "Could have. Didn't."
+    },
+    {
+      "id": "c1-02.direct.player.10",
+      "speaker": "player",
+      "text": "Mr. Brandvold, what state were the mats at the bench gate in?"
+    },
+    {
+      "id": "c1-02.direct.brandvold.01",
+      "speaker": "brandvold",
+      "text": "Dry. I squeegee the gates and flip the mats at the start of every period."
+    },
+    {
+      "id": "c1-02.direct.player.11",
+      "speaker": "player",
+      "text": "Did you see what happened?"
+    },
+    {
+      "id": "c1-02.direct.brandvold.02",
+      "speaker": "brandvold",
+      "text": "He walked through the gate and pushed the ref. He walked. He didn't slip."
+    },
+    {
+      "id": "c1-02.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "The resurfacer bay is forty metres from that gate."
+    },
+    {
+      "id": "c1-02.cross.brandvold.01",
+      "speaker": "brandvold",
+      "text": "About. I've got good eyes."
+    },
+    {
+      "id": "c1-02.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Every line change, skates drag snow onto those mats. By the third period they were wet, weren't they?"
+    },
+    {
+      "id": "c1-02.cross.brandvold.02",
+      "speaker": "brandvold",
+      "text": "Maybe a little. Not slippery.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.cross.brandvold.03",
+      "speaker": "brandvold",
+      "text": "I check them every period. They were dry.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Wade, tell the court what happened at that gate."
+    },
+    {
+      "id": "c1-02.direct.kostiuk.01",
+      "speaker": "kostiuk",
+      "text": "I stepped out to talk to him and my boot went on the wet mat. I grabbed him so I wouldn't go down."
+    },
+    {
+      "id": "c1-02.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "And what was the referee doing?"
+    },
+    {
+      "id": "c1-02.direct.kostiuk.02",
+      "speaker": "kostiuk",
+      "text": "Jabbing his finger in my face. I put my hands up."
+    },
+    {
+      "id": "c1-02.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "How long have you been a hockey parent?"
+    },
+    {
+      "id": "c1-02.direct.kostiuk.03",
+      "speaker": "kostiuk",
+      "text": "Nine years. Two boys. I never laid a hand on anybody."
+    },
+    {
+      "id": "c1-02.cross.player.01",
+      "speaker": "player",
+      "text": "To step out, you had to lift the latch and push the gate open."
+    },
+    {
+      "id": "c1-02.cross.kostiuk.01",
+      "speaker": "kostiuk",
+      "text": "Yes."
+    },
+    {
+      "id": "c1-02.cross.player.02",
+      "speaker": "player",
+      "text": "The referee had already told you to leave the bench area, hadn't he?"
+    },
+    {
+      "id": "c1-02.cross.kostiuk.02",
+      "speaker": "kostiuk",
+      "text": "He was out of line telling me that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.cross.player.03",
+      "speaker": "player",
+      "text": "Your son's coach heard you say, I'll sort that kid out myself. Was that before or after you slipped?"
+    },
+    {
+      "id": "c1-02.cross.kostiuk.03",
+      "speaker": "kostiuk",
+      "text": "I... People say things at hockey.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.cross.player.04",
+      "speaker": "player",
+      "text": "The attendant laid dry mats at the start of the period. What did you slip on?"
+    },
+    {
+      "id": "c1-02.cross.kostiuk.04",
+      "speaker": "kostiuk",
+      "text": "It felt wet.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.cross.player.05",
+      "speaker": "player",
+      "text": "You're forty-four and two hundred and twenty pounds. He's sixteen. How was a finger a threat to you?"
+    },
+    {
+      "id": "c1-02.cross.kostiuk.05",
+      "speaker": "kostiuk",
+      "text": "He got in my face! In front of my kid!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-02.cross.kostiuk.06",
+      "speaker": "kostiuk",
+      "text": "It's not about size. It's respect.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.broken.kostiuk.01",
+      "speaker": "kostiuk",
+      "text": "Fine. I was sick of him. I wanted him to know how it felt to get pushed around.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-02.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Mrs. Kostiuk, what did you see?"
+    },
+    {
+      "id": "c1-02.direct.dana.01",
+      "speaker": "dana",
+      "text": "Wade's foot went out from under him. He grabbed the boy to stay up."
+    },
+    {
+      "id": "c1-02.direct.haldane.05",
+      "speaker": "haldane",
+      "text": "And the referee?"
+    },
+    {
+      "id": "c1-02.direct.dana.02",
+      "speaker": "dana",
+      "text": "Right up in his face, pointing."
+    },
+    {
+      "id": "c1-02.cross.player.06",
+      "speaker": "player",
+      "text": "Where were you sitting?"
+    },
+    {
+      "id": "c1-02.cross.dana.01",
+      "speaker": "dana",
+      "text": "Top row. The far end."
+    },
+    {
+      "id": "c1-02.cross.player.07",
+      "speaker": "player",
+      "text": "The arena's own stream shows your husband's feet the whole way through the gate. Where is the slip?"
+    },
+    {
+      "id": "c1-02.cross.dana.02",
+      "speaker": "dana",
+      "text": "I saw what I saw.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.exhibit.player.01",
+      "speaker": "player",
+      "text": "A video filmed by a parent in the stands, Your Honour. Thirty-one seconds."
+    },
+    {
+      "id": "c1-02.exhibit.player.02",
+      "speaker": "player",
+      "text": "The city's own stream of the game, from the rafters. Please watch his feet."
+    },
+    {
+      "id": "c1-02.exhibit.haldane.01",
+      "speaker": "haldane",
+      "text": "The referee's own incident report, Your Honour. Three words. He bumped me."
+    },
+    {
+      "id": "c1-02.exhibit.haldane.02",
+      "speaker": "haldane",
+      "text": "Fourteen letters, Your Honour, from the parents who know Wade best."
+    },
+    {
+      "id": "c1-02.closing.player.01",
+      "speaker": "player",
+      "text": "Two hands on his chest, and a sixteen-year-old flat on his back."
+    },
+    {
+      "id": "c1-02.closing.player.02",
+      "speaker": "player",
+      "text": "You've watched it. It is a shove."
+    },
+    {
+      "id": "c1-02.closing.player.03",
+      "speaker": "player",
+      "text": "He said what he was going to do, then he did it."
+    },
+    {
+      "id": "c1-02.closing.player.04",
+      "speaker": "player",
+      "text": "Nobody lifts a latch by accident."
+    },
+    {
+      "id": "c1-02.closing.player.05",
+      "speaker": "player",
+      "text": "Asked about his own words, he had no answer but \"people say things\"."
+    },
+    {
+      "id": "c1-02.closing.player.06",
+      "speaker": "player",
+      "text": "The mats were dry. There was nothing to slip on."
+    },
+    {
+      "id": "c1-02.closing.player.07",
+      "speaker": "player",
+      "text": "The arena's camera shows his feet the whole way. No slip."
+    },
+    {
+      "id": "c1-02.closing.player.08",
+      "speaker": "player",
+      "text": "A pointed finger from a sixteen-year-old threatened no one."
+    },
+    {
+      "id": "c1-02.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "The referee admits he jabbed a finger in Wade's face."
+    },
+    {
+      "id": "c1-02.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "That night, the referee called it a bump. The shove came later."
+    },
+    {
+      "id": "c1-02.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "His wife saw his foot go out from under him."
+    },
+    {
+      "id": "c1-02.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "His own report says bumped."
+    },
+    {
+      "id": "c1-02.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "He lifted a latch, walked onto the ice and put a sixteen-year-old on his back. Guilty. Mr. Kostiuk, minor hockey will get along without you for a while."
+    },
+    {
+      "id": "c1-02.outcome.oduya.01",
+      "speaker": "oduya",
+      "text": "So I can ref again? And he can't come?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Good. You kept that boy steady and you never once tried to hide the video. Haldane hates losing to a junior. Expect a call.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-02.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "Very well. The court notes the Crown's position. Mr. Kostiuk, stay away from that rink when this young man is working."
+    },
+    {
+      "id": "c1-02.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A peace bond protects the boy. That's a real result. Make sure you chose it for him and not for you."
+    },
+    {
+      "id": "c1-02.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "A slip, a finger in his face, a frightened man's hands: somewhere in there I'm left with a reasonable doubt. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02.outcome.oduya.02",
+      "speaker": "oduya",
+      "text": "So I just go back out there? With him in the stands?",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-02.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Read the cross of that boy again. Then read what you gave her to cross him with, and ask whether you prepared him for it."
+    }
+  ],
+  "memento": {
+    "id": "railers-program",
+    "name": "A Railers game program",
+    "description": "Mateo mailed it to the Crown office: a bantam game program with \"Referee: M. Oduya\" circled in blue pen."
+  }
+}
