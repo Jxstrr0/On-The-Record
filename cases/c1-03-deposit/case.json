@@ -1,0 +1,1788 @@
+{
+  "id": "c1-03-deposit",
+  "title": "R. v. Sandvik",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud under $5,000 (a renovation deposit)",
+    "summary": "Brock Sandvik, 51, took a $4,200 deposit from Hilda Varga, 68, to redo her bathroom in Calder Heights, promised three start dates, and never did any work or repaid her. His lawyer says the business simply failed: a civil dispute, not a crime.",
+    "client": "sandvik",
+    "prepDays": 3,
+    "lines": [
+      "c1-03.intake.crake.01",
+      "c1-03.intake.crake.02",
+      "c1-03.intake.player.01",
+      "c1-03.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-03.outcome.okafor.01",
+      "c1-03.outcome.varga.01",
+      "c1-03.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-03.outcome.okafor.02",
+      "c1-03.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-03.outcome.okafor.03",
+      "c1-03.outcome.varga.02",
+      "c1-03.outcome.crake.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, a big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "sandvik",
+      "name": "Brock Sandvik",
+      "role": "the accused, 51, renovation contractor"
+    },
+    {
+      "id": "varga",
+      "name": "Hilda Varga",
+      "role": "the complainant, 68, retired teacher"
+    },
+    {
+      "id": "purcell",
+      "name": "Detective Constable Leanne Purcell",
+      "role": "property crimes, Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "sutter",
+      "name": "Nora Sutter",
+      "role": "yard manager, Tamarack Lumber"
+    },
+    {
+      "id": "pelchat",
+      "name": "Gwen Pelchat",
+      "role": "another customer"
+    },
+    {
+      "id": "lund",
+      "name": "Faye Lund",
+      "role": "a customer whose deck he built"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [],
+    "themes": [
+      {
+        "id": "business-failed",
+        "label": "A business failed",
+        "issues": [
+          "meant"
+        ],
+        "lines": [
+          "c1-03.opening.marr.01"
+        ]
+      },
+      {
+        "id": "estimates",
+        "label": "\"Estimates only\"",
+        "issues": [
+          "meant"
+        ],
+        "lines": [
+          "c1-03.opening.marr.02"
+        ]
+      },
+      {
+        "id": "will-repay",
+        "label": "He means to repay",
+        "issues": [
+          "loss"
+        ],
+        "lines": [
+          "c1-03.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "deposit",
+      "name": "The deposit",
+      "question": "Did Sandvik take Hilda Varga's deposit for work he promised?",
+      "start": 78
+    },
+    {
+      "id": "meant",
+      "name": "Dishonest from the start",
+      "question": "When he took it, did he know the work would never be done?",
+      "start": 60
+    },
+    {
+      "id": "loss",
+      "name": "Her loss",
+      "question": "Did she lose her money?",
+      "start": 72
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-hilda",
+        "label": "Meet Hilda Varga at her house",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Calder Heights. The bathroom is exactly as it was.",
+        "summary": "Hilda kept every text: \"Starting Monday,\" three Mondays running, then nothing. Her contract also says start dates are \"estimates only\", which goes to the defence.",
+        "reveals": [
+          "ev:texts"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:estimates-only"
+          ],
+          "note": "Her contract, which says start dates are \"estimates only\"."
+        },
+        "lines": [
+          "c1-03.lead.varga.01",
+          "c1-03.lead.varga.02"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Get the company's bank records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Purcell can get a production order. Follow the cheque.",
+        "summary": "Hilda's cheque went in on the 3rd. The same afternoon $4,000 went out to pay a court judgment owed to an old supplier. The next week: $600 at Tamarack Lumber, which the defence will call \"materials for her job\".",
+        "reveals": [
+          "ev:bank"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:lumber-order"
+          ],
+          "note": "The bank records, which also show a $600 order at Tamarack Lumber the next week."
+        },
+        "lines": [
+          "c1-03.lead.player.01"
+        ]
+      },
+      {
+        "id": "supplier",
+        "label": "Talk to the yard manager at Tamarack Lumber",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Contractors live on credit at the lumber yard.",
+        "summary": "Nora Sutter froze Sandvik's account for non-payment a month before he took Hilda's deposit. The $600 order was paid cash and returned for a refund two days later. Tamarack never sent him any back-order emails: \"we phone people.\"",
+        "reveals": [
+          "fact:frozen",
+          "fact:returned",
+          "fact:no-backorder"
+        ],
+        "lines": [
+          "c1-03.lead.sutter.01",
+          "c1-03.lead.sutter.02"
+        ]
+      },
+      {
+        "id": "other-customers",
+        "label": "Find his other customers from that month",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Hilda wasn't his only deposit in September.",
+        "summary": "Four customers paid deposits that month. Gwen Pelchat paid $3,000 for a kitchen backsplash that never came. One, Faye Lund, did get her deck built; that goes to the defence.",
+        "reveals": [
+          "fact:pattern"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:one-got-work"
+          ],
+          "note": "One of the four, Faye Lund, did get her deck built."
+        },
+        "lines": [
+          "c1-03.lead.pelchat.01",
+          "c1-03.lead.player.02"
+        ]
+      },
+      {
+        "id": "registry",
+        "label": "Search the corporate registry",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What company was Hilda actually paying?",
+        "summary": "Sandvik Home Renovations was struck off the register in July for not filing. Hilda's contract is with the struck-off company. A week after her start dates passed, he registered a new one, BSR Contracting.",
+        "reveals": [
+          "fact:struck-off"
+        ],
+        "lines": [
+          "c1-03.lead.player.03"
+        ]
+      },
+      {
+        "id": "site-visit",
+        "label": "Look at the bathroom",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "See for yourself what was done.",
+        "summary": "Nothing was done, which everyone agrees on. Pink tile from 1979 and a very clean tub. A day gone.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-03.lead.player.04"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-emails",
+      "label": "Keep out the \"back-order\" emails",
+      "argument": "The defence has printed emails, supposedly from a supplier, saying tiles were back-ordered. No one from any supplier is coming to say they sent them. Ask the court to keep them out. Needs a reason to doubt them.",
+      "requires": [
+        "fact:no-backorder"
+      ],
+      "grantedLines": [
+        "c1-03.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "c1-03.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take restitution and drop the fraud",
+    "terms": "Sandvik repays Hilda Varga's $4,200 in full within ninety days and the fraud charge is withdrawn. No conviction.",
+    "pressure": {
+      "ids": [
+        "ev:bank",
+        "fact:frozen",
+        "fact:pattern",
+        "fact:struck-off"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-03.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "promised",
+      "label": "Promises he never meant to keep",
+      "summary": "He took a retired teacher's money with a promise of Monday, and kept promising Monday after he'd spent it.",
+      "themes": [
+        {
+          "id": "three-mondays",
+          "label": "Three Mondays",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-03.opening.player.01"
+          ]
+        },
+        {
+          "id": "her-cheque",
+          "label": "He took her cheque",
+          "issues": [
+            "deposit"
+          ],
+          "lines": [
+            "c1-03.opening.player.02"
+          ]
+        },
+        {
+          "id": "never-back",
+          "label": "Not a dollar back",
+          "issues": [
+            "loss"
+          ],
+          "lines": [
+            "c1-03.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paid-his-debts",
+      "label": "Her deposit paid his debts",
+      "requires": [
+        "ev:bank"
+      ],
+      "shift": {
+        "meant": 2
+      },
+      "summary": "The same afternoon her cheque cleared, $4,000 went out to pay a court judgment he owed. Her money was gone before the first Monday.",
+      "themes": [
+        {
+          "id": "same-afternoon",
+          "label": "The same afternoon",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-03.opening.player.04"
+          ]
+        },
+        {
+          "id": "no-credit",
+          "label": "No credit at the lumber yard",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-03.opening.player.05"
+          ]
+        },
+        {
+          "id": "refunded",
+          "label": "The lumber went back",
+          "issues": [
+            "loss",
+            "meant"
+          ],
+          "lines": [
+            "c1-03.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-deposits",
+      "label": "Four deposits from a dead company",
+      "requires": [
+        "fact:pattern",
+        "fact:struck-off"
+      ],
+      "shift": {
+        "meant": 3
+      },
+      "summary": "His company was struck off in July. In September it took four deposits. Three customers got nothing, and a new company appeared the week the promises ran out.",
+      "themes": [
+        {
+          "id": "struck-off",
+          "label": "Struck off in July",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-03.opening.player.07"
+          ]
+        },
+        {
+          "id": "four-cheques",
+          "label": "Four cheques in September",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-03.opening.player.08"
+          ]
+        },
+        {
+          "id": "new-name",
+          "label": "A new company, a new name",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c1-03.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "varga",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "hil-cheque",
+          "topic": "The deposit",
+          "effects": {
+            "deposit": 6
+          },
+          "lines": [
+            "c1-03.direct.player.01",
+            "c1-03.direct.varga.01"
+          ]
+        },
+        {
+          "id": "hil-mondays",
+          "topic": "The start dates",
+          "effects": {
+            "meant": 4
+          },
+          "lines": [
+            "c1-03.direct.player.02",
+            "c1-03.direct.varga.02"
+          ]
+        },
+        {
+          "id": "hil-nothing",
+          "topic": "What was done",
+          "effects": {
+            "loss": 5
+          },
+          "lines": [
+            "c1-03.direct.player.03",
+            "c1-03.direct.varga.03"
+          ]
+        },
+        {
+          "id": "hil-estimates",
+          "topic": "The \"estimates only\" clause",
+          "effects": {
+            "meant": 4
+          },
+          "requires": [
+            "fact:estimates-only"
+          ],
+          "lines": [
+            "c1-03.direct.player.04",
+            "c1-03.direct.varga.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "hil-read",
+          "kind": "question",
+          "topic": "Whether she read the contract",
+          "effects": {
+            "meant": -4
+          },
+          "requires": [
+            "fact:estimates-only"
+          ],
+          "lines": [
+            "c1-03.cross.marr.01",
+            "c1-03.cross.varga.01"
+          ]
+        },
+        {
+          "id": "hil-apology",
+          "kind": "question",
+          "topic": "Whether he apologised",
+          "effects": {
+            "meant": -2
+          },
+          "lines": [
+            "c1-03.cross.marr.02",
+            "c1-03.cross.varga.02"
+          ]
+        },
+        {
+          "id": "hil-press",
+          "kind": "press",
+          "topic": "Whether she wants revenge",
+          "effects": {
+            "meant": -3
+          },
+          "composure": 40,
+          "lines": [
+            "c1-03.cross.marr.03",
+            "c1-03.cross.varga.03"
+          ],
+          "holdLines": [
+            "c1-03.cross.varga.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "pur-statement",
+          "topic": "The accused's statement",
+          "effects": {
+            "meant": 3
+          },
+          "lines": [
+            "c1-03.direct.player.05",
+            "c1-03.direct.purcell.01"
+          ]
+        },
+        {
+          "id": "pur-money",
+          "topic": "Where the deposit went",
+          "effects": {
+            "meant": 5
+          },
+          "requires": [
+            "ev:bank"
+          ],
+          "lines": [
+            "c1-03.direct.player.06",
+            "c1-03.direct.purcell.02"
+          ]
+        },
+        {
+          "id": "pur-lumber",
+          "topic": "The lumber order",
+          "effects": {
+            "meant": 3
+          },
+          "requires": [
+            "fact:lumber-order",
+            "fact:returned"
+          ],
+          "lines": [
+            "c1-03.direct.player.07",
+            "c1-03.direct.purcell.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-lumber-x",
+          "kind": "question",
+          "topic": "The lumber order",
+          "effects": {
+            "meant": -5
+          },
+          "requires": [
+            "fact:lumber-order"
+          ],
+          "lines": [
+            "c1-03.cross.marr.04",
+            "c1-03.cross.purcell.01"
+          ]
+        },
+        {
+          "id": "pur-civil",
+          "kind": "question",
+          "topic": "Whether this is a civil matter",
+          "effects": {
+            "meant": -3
+          },
+          "lines": [
+            "c1-03.cross.marr.05",
+            "c1-03.cross.purcell.02"
+          ]
+        },
+        {
+          "id": "pur-files",
+          "kind": "press",
+          "topic": "How much time she spent",
+          "effects": {
+            "meant": -3
+          },
+          "composure": 40,
+          "lines": [
+            "c1-03.cross.marr.06",
+            "c1-03.cross.purcell.03"
+          ],
+          "holdLines": [
+            "c1-03.cross.purcell.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutter",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "lead:supplier"
+      ],
+      "direct": [
+        {
+          "id": "nor-frozen",
+          "topic": "His account at the yard",
+          "effects": {
+            "meant": 4
+          },
+          "lines": [
+            "c1-03.direct.player.08",
+            "c1-03.direct.sutter.01"
+          ]
+        },
+        {
+          "id": "nor-return",
+          "topic": "The $600 order",
+          "effects": {
+            "meant": 3,
+            "loss": 2
+          },
+          "lines": [
+            "c1-03.direct.player.09",
+            "c1-03.direct.sutter.02"
+          ]
+        },
+        {
+          "id": "nor-email",
+          "topic": "Back-order emails",
+          "effects": {
+            "meant": 3
+          },
+          "lines": [
+            "c1-03.direct.player.10",
+            "c1-03.direct.sutter.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "nor-grudge",
+          "kind": "question",
+          "topic": "The money he owes the yard",
+          "effects": {
+            "meant": -3
+          },
+          "lines": [
+            "c1-03.cross.marr.07",
+            "c1-03.cross.sutter.01"
+          ]
+        },
+        {
+          "id": "nor-others",
+          "kind": "question",
+          "topic": "Other suppliers",
+          "effects": {
+            "meant": -2
+          },
+          "lines": [
+            "c1-03.cross.marr.08",
+            "c1-03.cross.sutter.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelchat",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 80,
+      "requires": [
+        "lead:other-customers"
+      ],
+      "direct": [
+        {
+          "id": "gwe-deposit",
+          "topic": "Her own deposit",
+          "effects": {
+            "meant": 3
+          },
+          "lines": [
+            "c1-03.direct.player.11",
+            "c1-03.direct.pelchat.01"
+          ]
+        },
+        {
+          "id": "gwe-pitch",
+          "topic": "What he told her",
+          "effects": {
+            "meant": 3
+          },
+          "lines": [
+            "c1-03.direct.player.12",
+            "c1-03.direct.pelchat.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "gwe-small",
+          "kind": "question",
+          "topic": "Whether she sued",
+          "effects": {
+            "meant": -2
+          },
+          "lines": [
+            "c1-03.cross.marr.09",
+            "c1-03.cross.pelchat.01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sandvik",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "san-meant",
+          "topic": "Whether he meant to do the job",
+          "effects": {
+            "meant": -6
+          },
+          "lines": [
+            "c1-03.direct.marr.01",
+            "c1-03.direct.sandvik.01"
+          ]
+        },
+        {
+          "id": "san-delay",
+          "topic": "The tile delays",
+          "effects": {
+            "meant": -4
+          },
+          "excludedBy": "exclude-emails",
+          "lines": [
+            "c1-03.direct.marr.02",
+            "c1-03.direct.sandvik.02"
+          ]
+        },
+        {
+          "id": "san-repay",
+          "topic": "Repaying her",
+          "effects": {
+            "loss": -4
+          },
+          "lines": [
+            "c1-03.direct.marr.03",
+            "c1-03.direct.sandvik.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "san-judgment",
+          "kind": "impeach",
+          "topic": "The deposit paid a judgment that afternoon",
+          "effects": {
+            "meant": 6
+          },
+          "credibility": 30,
+          "after": "said:san-meant",
+          "requires": [
+            "ev:bank"
+          ],
+          "lines": [
+            "c1-03.cross.player.01",
+            "c1-03.cross.sandvik.01"
+          ]
+        },
+        {
+          "id": "san-frozen",
+          "kind": "impeach",
+          "topic": "No credit at the yard",
+          "effects": {
+            "meant": 4
+          },
+          "credibility": 25,
+          "after": "said:san-meant",
+          "requires": [
+            "fact:frozen"
+          ],
+          "lines": [
+            "c1-03.cross.player.02",
+            "c1-03.cross.sandvik.02"
+          ]
+        },
+        {
+          "id": "san-company",
+          "kind": "question",
+          "topic": "The struck-off company",
+          "effects": {
+            "meant": 3
+          },
+          "requires": [
+            "fact:struck-off"
+          ],
+          "lines": [
+            "c1-03.cross.player.03",
+            "c1-03.cross.sandvik.03"
+          ]
+        },
+        {
+          "id": "san-mondays",
+          "kind": "press",
+          "topic": "Why he kept promising Monday",
+          "effects": {
+            "meant": 4
+          },
+          "composure": 35,
+          "lines": [
+            "c1-03.cross.player.04",
+            "c1-03.cross.sandvik.04"
+          ],
+          "holdLines": [
+            "c1-03.cross.sandvik.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "meant": 6
+        },
+        "lines": [
+          "c1-03.broken.sandvik.01"
+        ]
+      }
+    },
+    {
+      "id": "lund",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "fact:one-got-work"
+      ],
+      "direct": [
+        {
+          "id": "fay-deck",
+          "topic": "Her deck",
+          "effects": {
+            "meant": -6
+          },
+          "lines": [
+            "c1-03.direct.marr.04",
+            "c1-03.direct.lund.01"
+          ]
+        },
+        {
+          "id": "fay-honest",
+          "topic": "Her opinion of him",
+          "effects": {
+            "meant": -2
+          },
+          "lines": [
+            "c1-03.direct.marr.05",
+            "c1-03.direct.lund.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "fay-when",
+          "kind": "question",
+          "topic": "When she paid",
+          "effects": {
+            "meant": 4
+          },
+          "lines": [
+            "c1-03.cross.player.05",
+            "c1-03.cross.lund.01"
+          ]
+        },
+        {
+          "id": "fay-others",
+          "kind": "question",
+          "topic": "Whether she knows the other customers",
+          "effects": {
+            "meant": 2
+          },
+          "lines": [
+            "c1-03.cross.player.06",
+            "c1-03.cross.lund.02"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "texts",
+      "name": "Hilda's texts",
+      "description": "\"Starting Monday\" three times, three weeks running.",
+      "side": "claim",
+      "through": [
+        "varga",
+        "purcell"
+      ],
+      "effects": {
+        "meant": 4,
+        "deposit": 2
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "c1-03.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "bank-records",
+      "name": "the bank records",
+      "description": "Deposit in on the 3rd; $4,000 out the same afternoon to a judgment creditor.",
+      "side": "claim",
+      "through": [
+        "purcell"
+      ],
+      "effects": {
+        "meant": 4
+      },
+      "requires": [
+        "ev:bank"
+      ],
+      "lines": [
+        "c1-03.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "contract",
+      "name": "the contract",
+      "description": "Sandvik Home Renovations; start dates \"estimates only\".",
+      "side": "defence",
+      "through": [
+        "varga",
+        "sandvik"
+      ],
+      "effects": {
+        "meant": -3
+      },
+      "requires": [
+        "fact:estimates-only"
+      ],
+      "lines": [
+        "c1-03.exhibit.marr.01"
+      ]
+    },
+    {
+      "id": "emails",
+      "name": "the back-order emails",
+      "description": "Printed emails saying tile was back-ordered.",
+      "side": "defence",
+      "through": [
+        "sandvik"
+      ],
+      "effects": {
+        "meant": -4
+      },
+      "excludedBy": "exclude-emails",
+      "lines": [
+        "c1-03.exhibit.marr.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-cheque",
+      "party": "claim",
+      "label": "He took her cheque",
+      "issue": "deposit",
+      "delta": 4,
+      "needs": [
+        "said:hil-cheque"
+      ],
+      "lines": [
+        "c1-03.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-nothing",
+      "party": "claim",
+      "label": "Nothing done, nothing back",
+      "issue": "loss",
+      "delta": 5,
+      "needs": [
+        "said:hil-nothing"
+      ],
+      "lines": [
+        "c1-03.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-afternoon",
+      "party": "claim",
+      "label": "Gone the same afternoon",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "said:pur-money"
+      ],
+      "lines": [
+        "c1-03.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-judgment",
+      "party": "claim",
+      "label": "\"One pot\"",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "impeached:san-judgment"
+      ],
+      "lines": [
+        "c1-03.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-frozen",
+      "party": "claim",
+      "label": "No credit to buy tile",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "said:nor-frozen"
+      ],
+      "lines": [
+        "c1-03.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-returned",
+      "party": "claim",
+      "label": "The lumber went back",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "said:nor-return"
+      ],
+      "lines": [
+        "c1-03.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-gwen",
+      "party": "claim",
+      "label": "Not the only one",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "said:gwe-deposit"
+      ],
+      "lines": [
+        "c1-03.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-mondays",
+      "party": "claim",
+      "label": "A third Monday",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "said:san-mondays"
+      ],
+      "lines": [
+        "c1-03.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-estimates",
+      "party": "defence",
+      "label": "Estimates only",
+      "issue": "meant",
+      "delta": -4,
+      "needs": [
+        "exhibit:contract"
+      ],
+      "lines": [
+        "c1-03.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-lumber",
+      "party": "defence",
+      "label": "He bought materials",
+      "issue": "meant",
+      "delta": -4,
+      "needs": [
+        "said:pur-lumber-x"
+      ],
+      "lines": [
+        "c1-03.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-deck",
+      "party": "defence",
+      "label": "He built a deck that month",
+      "issue": "meant",
+      "delta": -5,
+      "needs": [
+        "said:fay-deck"
+      ],
+      "lines": [
+        "c1-03.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-repay",
+      "party": "defence",
+      "label": "He will repay",
+      "issue": "loss",
+      "delta": -3,
+      "needs": [
+        "said:san-repay"
+      ],
+      "lines": [
+        "c1-03.closing.marr.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-03.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fraud under five thousand. Brock Sandvik, a contractor, took a forty-two-hundred-dollar deposit from Hilda Varga, sixty-eight, to redo her bathroom. Three start dates came and went. Nothing was ever done."
+    },
+    {
+      "id": "c1-03.intake.crake.02",
+      "speaker": "crake",
+      "text": "His lawyer says it's a business that failed, which is a civil matter, not a crime. Sometimes that's true. You have to prove he knew, the day he took her cheque, that the work was never coming."
+    },
+    {
+      "id": "c1-03.intake.player.01",
+      "speaker": "player",
+      "text": "Who is his lawyer?"
+    },
+    {
+      "id": "c1-03.intake.crake.03",
+      "speaker": "crake",
+      "text": "Gideon Marr. Big firm, six-minute billing, objections in three. Judge Okafor, who has no patience for lawyers who waste hers. Be exact.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03.lead.varga.01",
+      "speaker": "varga",
+      "text": "Monday, he said. Then next Monday. Then the Monday after. I bought new towels. Isn't that silly?",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03.lead.varga.02",
+      "speaker": "varga",
+      "text": "I signed his paper. I didn't read the small print. Who does?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03.lead.player.01",
+      "speaker": "player",
+      "text": "In on the third, out the same afternoon to pay an old judgment. Her bathroom paid his debts. And a six-hundred-dollar lumber order a week later."
+    },
+    {
+      "id": "c1-03.lead.sutter.01",
+      "speaker": "sutter",
+      "text": "Froze his account in August. He owed us eleven grand. The six hundred in September was cash, and he brought it all back two days later for a refund."
+    },
+    {
+      "id": "c1-03.lead.sutter.02",
+      "speaker": "sutter",
+      "text": "Back-order emails? We don't send emails. We phone people. Ask anybody."
+    },
+    {
+      "id": "c1-03.lead.pelchat.01",
+      "speaker": "pelchat",
+      "text": "Three thousand for a backsplash. He took my cheque at the kitchen table and complimented my coffee."
+    },
+    {
+      "id": "c1-03.lead.player.02",
+      "speaker": "player",
+      "text": "Four deposits in September. Three did nothing. One got a deck. Marr will find her."
+    },
+    {
+      "id": "c1-03.lead.player.03",
+      "speaker": "player",
+      "text": "Struck off in July. She signed with a company that didn't exist anymore. And a week after the last Monday, a brand-new one."
+    },
+    {
+      "id": "c1-03.lead.player.04",
+      "speaker": "player",
+      "text": "Pink tile, nineteen seventy-nine. Untouched. Nobody disputes that. A day gone."
+    },
+    {
+      "id": "c1-03.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Emails nobody will vouch for, from a yard that says it doesn't send emails. Hearsay, Mr. Marr, and not even good hearsay. Excluded."
+    },
+    {
+      "id": "c1-03.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "You've given me no reason to doubt them, Counsel. Denied. You may cross on them.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03.offer.marr.01",
+      "speaker": "marr",
+      "text": "Full restitution, Counsel. Mrs. Varga gets every dollar back, which is more than a conviction will do for her. I'd take it before Mr. Sandvik changes his mind."
+    },
+    {
+      "id": "c1-03.opening.player.01",
+      "speaker": "player",
+      "text": "Starting Monday, he texted her. Three Mondays in a row. On none of them did he come."
+    },
+    {
+      "id": "c1-03.opening.player.02",
+      "speaker": "player",
+      "text": "Mrs. Varga gave the accused a cheque for forty-two hundred dollars to redo her bathroom."
+    },
+    {
+      "id": "c1-03.opening.player.03",
+      "speaker": "player",
+      "text": "She has not seen a tile, a plumber or a dollar of it since."
+    },
+    {
+      "id": "c1-03.opening.player.04",
+      "speaker": "player",
+      "text": "Her cheque cleared on the third. That afternoon, four thousand dollars of it paid off an old court judgment against him."
+    },
+    {
+      "id": "c1-03.opening.player.05",
+      "speaker": "player",
+      "text": "His lumber yard had cut off his credit a month before. He couldn't have bought her tile if he'd wanted to."
+    },
+    {
+      "id": "c1-03.opening.player.06",
+      "speaker": "player",
+      "text": "The one order he made, he returned two days later for cash."
+    },
+    {
+      "id": "c1-03.opening.player.07",
+      "speaker": "player",
+      "text": "The company named on Mrs. Varga's contract was struck off the register two months before she signed it."
+    },
+    {
+      "id": "c1-03.opening.player.08",
+      "speaker": "player",
+      "text": "That September it took four deposits. Three of those customers are still waiting."
+    },
+    {
+      "id": "c1-03.opening.player.09",
+      "speaker": "player",
+      "text": "And the week the promises ran out, he registered a new company under a new name."
+    },
+    {
+      "id": "c1-03.opening.marr.01",
+      "speaker": "marr",
+      "text": "This is a small business that ran out of money, Your Honour. That is a matter for the civil courts, not a crime."
+    },
+    {
+      "id": "c1-03.opening.marr.02",
+      "speaker": "marr",
+      "text": "The contract Mrs. Varga signed says the start dates were estimates. Estimates are not lies."
+    },
+    {
+      "id": "c1-03.opening.marr.03",
+      "speaker": "marr",
+      "text": "Mr. Sandvik has always said he will repay her. He still says so."
+    },
+    {
+      "id": "c1-03.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Varga, what did you pay the accused?"
+    },
+    {
+      "id": "c1-03.direct.varga.01",
+      "speaker": "varga",
+      "text": "Forty-two hundred dollars, by cheque, at my kitchen table. For the bathroom."
+    },
+    {
+      "id": "c1-03.direct.player.02",
+      "speaker": "player",
+      "text": "When was the work to start?"
+    },
+    {
+      "id": "c1-03.direct.varga.02",
+      "speaker": "varga",
+      "text": "Monday. He texted me Monday three times. I have them all."
+    },
+    {
+      "id": "c1-03.direct.player.03",
+      "speaker": "player",
+      "text": "What work was done, and what money came back?"
+    },
+    {
+      "id": "c1-03.direct.varga.03",
+      "speaker": "varga",
+      "text": "Nothing, and nothing. Not a tile.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03.direct.player.04",
+      "speaker": "player",
+      "text": "Your contract says start dates are estimates. What did he tell you about that?"
+    },
+    {
+      "id": "c1-03.direct.varga.04",
+      "speaker": "varga",
+      "text": "He said, oh, that's just for weather, Hilda. Bathrooms don't have weather."
+    },
+    {
+      "id": "c1-03.cross.marr.01",
+      "speaker": "marr",
+      "text": "You signed a contract saying the start dates were estimates only, Mrs. Varga?"
+    },
+    {
+      "id": "c1-03.cross.varga.01",
+      "speaker": "varga",
+      "text": "I signed it. I didn't read the small print.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03.cross.marr.02",
+      "speaker": "marr",
+      "text": "He apologised to you, more than once?"
+    },
+    {
+      "id": "c1-03.cross.varga.02",
+      "speaker": "varga",
+      "text": "Every Monday."
+    },
+    {
+      "id": "c1-03.cross.marr.03",
+      "speaker": "marr",
+      "text": "You're angry, and you want to see him punished more than you want your money. Isn't that so?"
+    },
+    {
+      "id": "c1-03.cross.varga.03",
+      "speaker": "varga",
+      "text": "I want my bathroom! I'm sixty-eight!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03.cross.varga.04",
+      "speaker": "varga",
+      "text": "I want what I paid for, Mr. Marr. That's all.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03.direct.player.05",
+      "speaker": "player",
+      "text": "Detective, what did the accused tell you?"
+    },
+    {
+      "id": "c1-03.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "That he'd had a cash flow problem and fully intended to do the job."
+    },
+    {
+      "id": "c1-03.direct.player.06",
+      "speaker": "player",
+      "text": "Where did Mrs. Varga's deposit go?"
+    },
+    {
+      "id": "c1-03.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "Into the company account on the third. Four thousand dollars out the same afternoon, to pay a court judgment against him."
+    },
+    {
+      "id": "c1-03.direct.player.07",
+      "speaker": "player",
+      "text": "And the six hundred dollars at Tamarack Lumber?"
+    },
+    {
+      "id": "c1-03.direct.purcell.03",
+      "speaker": "purcell",
+      "text": "Returned two days later, for cash. Nothing was ever delivered to Mrs. Varga."
+    },
+    {
+      "id": "c1-03.cross.marr.04",
+      "speaker": "marr",
+      "text": "The records show he spent six hundred dollars at a lumber yard the next week. Materials, for the job?"
+    },
+    {
+      "id": "c1-03.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "That's what the record shows."
+    },
+    {
+      "id": "c1-03.cross.marr.05",
+      "speaker": "marr",
+      "text": "You've seen a hundred contractor disputes, Detective. Most go to small claims, don't they?"
+    },
+    {
+      "id": "c1-03.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "Most. Not all."
+    },
+    {
+      "id": "c1-03.cross.marr.06",
+      "speaker": "marr",
+      "text": "Forty files on your desk. You spent, what, a morning on this one?"
+    },
+    {
+      "id": "c1-03.cross.purcell.03",
+      "speaker": "purcell",
+      "text": "I spent what it needed."
+    },
+    {
+      "id": "c1-03.cross.purcell.04",
+      "speaker": "purcell",
+      "text": "I got the bank records, Counsel. That took more than a morning.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03.direct.player.08",
+      "speaker": "player",
+      "text": "Ms. Sutter, what was the state of the accused's account in September?"
+    },
+    {
+      "id": "c1-03.direct.sutter.01",
+      "speaker": "sutter",
+      "text": "Frozen since August. He owed us eleven thousand dollars. Cash only."
+    },
+    {
+      "id": "c1-03.direct.player.09",
+      "speaker": "player",
+      "text": "What happened to the six-hundred-dollar order?"
+    },
+    {
+      "id": "c1-03.direct.sutter.02",
+      "speaker": "sutter",
+      "text": "He brought every piece back two days later and asked for the cash."
+    },
+    {
+      "id": "c1-03.direct.player.10",
+      "speaker": "player",
+      "text": "Does Tamarack send back-order notices by email?"
+    },
+    {
+      "id": "c1-03.direct.sutter.03",
+      "speaker": "sutter",
+      "text": "Never. We phone people."
+    },
+    {
+      "id": "c1-03.cross.marr.07",
+      "speaker": "marr",
+      "text": "He owes your yard eleven thousand dollars. You'd like to see him in trouble."
+    },
+    {
+      "id": "c1-03.cross.sutter.01",
+      "speaker": "sutter",
+      "text": "I'd like to see him pay. Different thing."
+    },
+    {
+      "id": "c1-03.cross.marr.08",
+      "speaker": "marr",
+      "text": "There are other lumber yards in Carrow."
+    },
+    {
+      "id": "c1-03.cross.sutter.02",
+      "speaker": "sutter",
+      "text": "Sure. He owes most of them."
+    },
+    {
+      "id": "c1-03.direct.player.11",
+      "speaker": "player",
+      "text": "Ms. Pelchat, did you hire the accused?"
+    },
+    {
+      "id": "c1-03.direct.pelchat.01",
+      "speaker": "pelchat",
+      "text": "In September. Three thousand dollars for a kitchen backsplash. He never came."
+    },
+    {
+      "id": "c1-03.direct.player.12",
+      "speaker": "player",
+      "text": "What did he tell you when he took the cheque?"
+    },
+    {
+      "id": "c1-03.direct.pelchat.02",
+      "speaker": "pelchat",
+      "text": "\"Booked solid till Christmas, but for you I'll start Monday.\""
+    },
+    {
+      "id": "c1-03.cross.marr.09",
+      "speaker": "marr",
+      "text": "You filed in small claims court, not with the police?"
+    },
+    {
+      "id": "c1-03.cross.pelchat.01",
+      "speaker": "pelchat",
+      "text": "First, yes. Then the detective called me."
+    },
+    {
+      "id": "c1-03.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Sandvik, when you took Mrs. Varga's deposit, did you intend to do the job?"
+    },
+    {
+      "id": "c1-03.direct.sandvik.01",
+      "speaker": "sandvik",
+      "text": "Absolutely. Twenty-two years in this trade. I got squeezed, that's all."
+    },
+    {
+      "id": "c1-03.direct.marr.02",
+      "speaker": "marr",
+      "text": "Why were the start dates missed?"
+    },
+    {
+      "id": "c1-03.direct.sandvik.02",
+      "speaker": "sandvik",
+      "text": "Tile was back-ordered. I have the emails from the supplier."
+    },
+    {
+      "id": "c1-03.direct.marr.03",
+      "speaker": "marr",
+      "text": "Will you repay Mrs. Varga?"
+    },
+    {
+      "id": "c1-03.direct.sandvik.03",
+      "speaker": "sandvik",
+      "text": "Every dollar. I told her so. I meant it then and I mean it now."
+    },
+    {
+      "id": "c1-03.cross.player.01",
+      "speaker": "player",
+      "text": "Her cheque cleared on the third. That afternoon you used four thousand dollars of it to pay a court judgment. Which part of that was her bathroom?"
+    },
+    {
+      "id": "c1-03.cross.sandvik.01",
+      "speaker": "sandvik",
+      "text": "I was going to... It all comes out of one pot. That's business.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03.cross.player.02",
+      "speaker": "player",
+      "text": "Tamarack froze your account in August. How were you going to buy her tile?"
+    },
+    {
+      "id": "c1-03.cross.sandvik.02",
+      "speaker": "sandvik",
+      "text": "Other yards. Cash. I'd have figured it out.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03.cross.player.03",
+      "speaker": "player",
+      "text": "The company on her contract was struck off in July. Did you tell her that?"
+    },
+    {
+      "id": "c1-03.cross.sandvik.03",
+      "speaker": "sandvik",
+      "text": "It was paperwork. I was going to fix it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03.cross.player.04",
+      "speaker": "player",
+      "text": "By the second Monday her money was gone. Why promise her a third?"
+    },
+    {
+      "id": "c1-03.cross.sandvik.04",
+      "speaker": "sandvik",
+      "text": "Because I didn't want to tell her! All right?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-03.cross.sandvik.05",
+      "speaker": "sandvik",
+      "text": "I was hopeful. That's not a crime.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03.broken.sandvik.01",
+      "speaker": "sandvik",
+      "text": "I knew in September I wasn't doing any bathrooms. I needed the deposits to keep the wolves off. I figured I'd catch up.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03.direct.marr.04",
+      "speaker": "marr",
+      "text": "Mrs. Lund, did Mr. Sandvik do work for you in September?"
+    },
+    {
+      "id": "c1-03.direct.lund.01",
+      "speaker": "lund",
+      "text": "He built my deck. Good work, on time, for the price."
+    },
+    {
+      "id": "c1-03.direct.marr.05",
+      "speaker": "marr",
+      "text": "What kind of contractor is he?"
+    },
+    {
+      "id": "c1-03.direct.lund.02",
+      "speaker": "lund",
+      "text": "An honest one, as far as I could see."
+    },
+    {
+      "id": "c1-03.cross.player.05",
+      "speaker": "player",
+      "text": "You paid in full when the deck was finished, not a deposit up front?"
+    },
+    {
+      "id": "c1-03.cross.lund.01",
+      "speaker": "lund",
+      "text": "That's right. On the last day."
+    },
+    {
+      "id": "c1-03.cross.player.06",
+      "speaker": "player",
+      "text": "You don't know what happened to his other customers that month."
+    },
+    {
+      "id": "c1-03.cross.lund.02",
+      "speaker": "lund",
+      "text": "No. Just my deck."
+    },
+    {
+      "id": "c1-03.exhibit.player.01",
+      "speaker": "player",
+      "text": "Mrs. Varga's text messages from the accused, Your Honour. Three of them say Monday."
+    },
+    {
+      "id": "c1-03.exhibit.player.02",
+      "speaker": "player",
+      "text": "The company's bank records under the production order. Page two, the third of September."
+    },
+    {
+      "id": "c1-03.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "The contract, Your Honour. Clause nine. Estimates only."
+    },
+    {
+      "id": "c1-03.exhibit.marr.02",
+      "speaker": "marr",
+      "text": "The supplier's emails, Your Honour. Tile back-ordered, twice."
+    },
+    {
+      "id": "c1-03.closing.player.01",
+      "speaker": "player",
+      "text": "He took forty-two hundred dollars from her at her kitchen table."
+    },
+    {
+      "id": "c1-03.closing.player.02",
+      "speaker": "player",
+      "text": "Not a tile, not a dollar."
+    },
+    {
+      "id": "c1-03.closing.player.03",
+      "speaker": "player",
+      "text": "Her money paid his debts the afternoon it arrived."
+    },
+    {
+      "id": "c1-03.closing.player.04",
+      "speaker": "player",
+      "text": "Asked where her money went, he said it all comes out of one pot. It went out of hers."
+    },
+    {
+      "id": "c1-03.closing.player.05",
+      "speaker": "player",
+      "text": "He had no credit to buy her tile on the day he took her cheque."
+    },
+    {
+      "id": "c1-03.closing.player.06",
+      "speaker": "player",
+      "text": "His one order went back for cash in two days."
+    },
+    {
+      "id": "c1-03.closing.player.07",
+      "speaker": "player",
+      "text": "Mrs. Varga wasn't the only one waiting for Monday."
+    },
+    {
+      "id": "c1-03.closing.player.08",
+      "speaker": "player",
+      "text": "He promised a third Monday because he didn't want to tell her the truth."
+    },
+    {
+      "id": "c1-03.closing.marr.01",
+      "speaker": "marr",
+      "text": "The contract says estimates. A missed estimate is not a fraud."
+    },
+    {
+      "id": "c1-03.closing.marr.02",
+      "speaker": "marr",
+      "text": "He spent six hundred dollars at a lumber yard. People planning a fraud don't buy lumber."
+    },
+    {
+      "id": "c1-03.closing.marr.03",
+      "speaker": "marr",
+      "text": "The same month, he built Mrs. Lund a deck, on time. That is a contractor, not a con man."
+    },
+    {
+      "id": "c1-03.closing.marr.04",
+      "speaker": "marr",
+      "text": "He has promised to repay her every dollar."
+    },
+    {
+      "id": "c1-03.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "He kept promising Mondays he knew weren't coming. I'm satisfied he knew it the day he took her cheque. Guilty. I'll want restitution in any sentence, Mr. Marr."
+    },
+    {
+      "id": "c1-03.outcome.varga.01",
+      "speaker": "varga",
+      "text": "Does this mean I get my money back? Or just that he did it?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Marr billed eleven hours to lose to you. Don't let it go to your head. Do let it go on your record.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-03.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "Very well. Mr. Sandvik, ninety days. If Mrs. Varga is not repaid, I expect to see you again."
+    },
+    {
+      "id": "c1-03.outcome.crake.02",
+      "speaker": "crake",
+      "text": "She gets her money back. Sometimes that's the whole point. Make sure the file would have held if he hadn't blinked."
+    },
+    {
+      "id": "c1-03.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Careless, unlicensed, and very bad at business. But I can't say beyond a reasonable doubt that he meant to cheat her on the day he took her cheque. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03.outcome.varga.02",
+      "speaker": "varga",
+      "text": "So it's not a crime to take a pensioner's money and spend it?",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03.outcome.crake.03",
+      "speaker": "crake",
+      "text": "The line between a bad business and a fraud is the day he took the cheque. Find where you didn't hold him to that day."
+    }
+  ],
+  "memento": {
+    "id": "pink-tile",
+    "name": "A pink bathroom tile",
+    "description": "Hilda finally redid the bathroom and saved one tile from 1979 for the Crown office. On the back, in teacher's cursive: \"For the junior who read the small print.\""
+  }
+}

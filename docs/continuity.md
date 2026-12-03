@@ -69,3 +69,11 @@ people, met from the other chair. Rows here are what changes on that path.
 | Mateo Oduya | Referee, 16 | c1-02 | Called it a "bump" that night, a shove the next day. | If bullied by the defence, the judge remembers; mails a game program (memento). |
 | Ravi Dhaliwal | Coach, Ironbridge Railers | c1-02 | Heard "I'll sort that kid out myself". Reluctant to testify against a team parent. | Uneasy. |
 | Dana Kostiuk | The accused's wife | c1-02 | Says she saw him slip, from the top row at the far end. | Loyal to Wade. |
+| Gideon Marr | Defence counsel, big downtown firm (technician) | c1-03 | Offered full restitution for a withdrawal (c1-03). Bills by the six minutes. | Cool. Respects exactness; punishes vagueness. |
+| Judge Miriam Okafor | Provincial Court | c1-03 | Rules on unsworn "back-order" emails (c1-03). | Starts at 60 patience. |
+| Det. Cst. Leanne Purcell | Carrow Police Service, property crimes; the Crown's investigator | c1-03 | Got the production order for Sandvik's bank records. | Overworked, decent. On the defence path she showed one photo (d1-06). |
+| Brock Sandvik | Accused, 51, renovation contractor | c1-03 | Owes most lumber yards in Carrow. | Hostile; a new company under a new name. |
+| Hilda Varga | Complainant, 68, retired teacher, Calder Heights | c1-03 | Kept every "Monday" text. Leaves a pink 1979 tile (memento). | Warm to a careful Crown. |
+| Nora Sutter | Yard manager, Tamarack Lumber | c1-03 | Froze Sandvik's account in August. | Blunt, reliable. |
+| Gwen Pelchat | Another Sandvik customer | c1-03 | Paid $3,000 for a backsplash that never came. | Friendly. |
+| Faye Lund | A customer whose deck Sandvik built | c1-03 | Paid in full on the last day, no deposit. | Neutral; testifies for the defence. |
