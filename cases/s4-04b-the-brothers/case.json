@@ -1,0 +1,2147 @@
+{
+  "id": "s4-04b-the-brothers",
+  "title": "Aucoin v. Aucoin",
+  "kind": "civil",
+  "area": "corporate",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: shareholder oppression, two brothers and the family trucking company",
+    "summary": "Hervé Aucoin started Aucoin Transport in 1979 with one truck; it now runs 38 tractors out of a yard in Ironbridge. In 2016 he froze his estate: his sons took the company's new common shares, equal in value, but only Gaétan's carry the vote. Hervé died in April of last year. Six weeks after the funeral Gaétan, 52, removed his brother Rémi, 47, as a director, fired him as vice-president of operations over a safety audit, and stopped the dividends. Then the fourteen newest trucks were sold to a leasing company and leased back. Rémi still owns half the company's value and has no say and no income from it. He asks the court to find the conduct oppressive and order his shares bought at their full value, and has to prove it on the balance of probabilities.",
+    "client": "remi",
+    "prepDays": 7,
+    "lines": [
+      "s4-04b.intake.player.01",
+      "s4-04b.intake.remi.01",
+      "s4-04b.intake.player.02",
+      "s4-04b.intake.remi.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "counsel for Gaétan Aucoin and Aucoin Transport",
+      "recurring": true
+    },
+    {
+      "id": "remi",
+      "name": "Rémi Aucoin",
+      "role": "your client, 47, former vice-president of operations, Aucoin Transport"
+    },
+    {
+      "id": "belisle",
+      "name": "Normand Belisle",
+      "role": "shop foreman, Aucoin Transport, for 31 years"
+    },
+    {
+      "id": "lakhani",
+      "name": "Ravinder Lakhani",
+      "role": "chartered business valuator, your expert"
+    },
+    {
+      "id": "gaetan",
+      "name": "Gaétan Aucoin",
+      "role": "president of Aucoin Transport, Rémi's older brother"
+    },
+    {
+      "id": "thibert",
+      "name": "Huguette Thibert",
+      "role": "controller, Aucoin Transport"
+    },
+    {
+      "id": "thorburn",
+      "name": "Ellis Thorburn",
+      "role": "chartered business valuator, Gaétan's expert"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [],
+    "themes": [
+      {
+        "id": "no-vote",
+        "label": "No vote",
+        "issues": [
+          "expectation"
+        ],
+        "lines": [
+          "s4-04b.opening.strand.01"
+        ]
+      },
+      {
+        "id": "the-audit",
+        "label": "The audit",
+        "issues": [
+          "conduct"
+        ],
+        "lines": [
+          "s4-04b.opening.strand.02"
+        ]
+      },
+      {
+        "id": "what-its-worth",
+        "label": "What it's worth",
+        "issues": [
+          "value"
+        ],
+        "lines": [
+          "s4-04b.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "expectation",
+      "name": "What he was promised",
+      "question": "Did Rémi reasonably expect to share equally in running the company and in its profits?",
+      "start": 45
+    },
+    {
+      "id": "conduct",
+      "name": "Frozen out",
+      "question": "Was Gaétan's conduct oppressive or unfairly prejudicial to Rémi, rather than an honest business judgment?",
+      "start": 44
+    },
+    {
+      "id": "value",
+      "name": "A fair price",
+      "question": "Should Rémi be bought out at the full value of half the company, with no discount for his lack of a vote?",
+      "start": 51
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-remi",
+        "label": "Meet Rémi at the coffee shop across from the yard",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He sits where he can see the gate.",
+        "summary": "Rémi and Gaétan drew the same salary and the same dividend, $90,000 each, every year from 2017 to 2024. Rémi ran dispatch, drivers and the shop; Gaétan ran the money and the bank. At their father's seventieth birthday in the shop, Hervé made a speech, and Normand filmed it. In September, desperate, Rémi wrote to Gaétan offering to sell for $1.6 million; his old lawyer marked the letter \"without prejudice\".",
+        "reveals": [
+          "fact:party",
+          "fact:letter"
+        ],
+        "lines": [
+          "s4-04b.lead.remi.01"
+        ]
+      },
+      {
+        "id": "minutes",
+        "label": "Get the company's minute book",
+        "kind": "records",
+        "days": 1,
+        "teaser": "How was he removed?",
+        "summary": "A written resolution of the voting shareholder, dated May 28, signed by Gaétan alone: Rémi removed as a director. A letter of June 1: Rémi's employment as vice-president of operations ended \"for the company's failure of its carrier safety audit under your management\". No meeting, no notice.",
+        "reveals": [
+          "ev:minutes"
+        ],
+        "lines": [
+          "s4-04b.lead.player.01"
+        ]
+      },
+      {
+        "id": "audit",
+        "label": "Get Northmark Transport's audit file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the audit actually say?",
+        "summary": "March: a \"conditional\" rating, for gaps in drivers' hours records during the switch to electronic logging devices. April 30, a follow-up letter: \"All deficiencies corrected. Rating restored to satisfactory.\" The follow-up names Rémi as the company's contact. Gaétan fired him over it a month later.",
+        "reveals": [
+          "ev:audit"
+        ],
+        "lines": [
+          "s4-04b.lead.player.02"
+        ]
+      },
+      {
+        "id": "freeze",
+        "label": "Find the accountant's file on the 2016 estate freeze",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Why did only one son get the vote?",
+        "summary": "Albert Fong, the company's accountant for thirty years, kept a memo of his meeting with Hervé in 2016: \"Voting shares to Gaétan for convenience: bank signing authority. Equal economic interest intended. Rémi to remain a director and VP operations. H.A.: 'The boys share it. I don't want one of them working for the other.'\"",
+        "reveals": [
+          "ev:freeze"
+        ],
+        "lines": [
+          "s4-04b.lead.player.03"
+        ]
+      },
+      {
+        "id": "belisle",
+        "label": "Talk to the shop foreman",
+        "kind": "interview",
+        "days": 1,
+        "requires": [
+          "fact:party"
+        ],
+        "teaser": "He has the video.",
+        "summary": "Normand Belisle has worked in the Aucoin shop for 31 years. He has the video of Hervé's speech on his phone. He watched fourteen of the newest tractors get new plates in June: \"Lacombe Leasing\" on the paperwork, the same trucks back in the yard the next morning. He'll testify, though he's worried about his job.",
+        "reveals": [
+          "ev:video",
+          "fact:trucks"
+        ],
+        "lines": [
+          "s4-04b.lead.belisle.01"
+        ]
+      },
+      {
+        "id": "ledger",
+        "label": "Demand the company's general ledger",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Where did the money go?",
+        "summary": "Dividends stop in May. From June, \"management fees\" of $35,000 a month to GA Holdings, Gaétan's personal company: $420,000 in the year. Gaétan's salary unchanged. Rémi's stopped June 1.",
+        "reveals": [
+          "ev:fees"
+        ],
+        "lines": [
+          "s4-04b.lead.player.04"
+        ]
+      },
+      {
+        "id": "lease",
+        "label": "Search the registry for Lacombe Leasing",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:trucks"
+        ],
+        "teaser": "Who owns the trucks now?",
+        "summary": "Lacombe Leasing Ltd. was incorporated June 2. Its sole director is Danielle Lacombe, Gaétan's wife. On June 15 it bought fourteen tractors from Aucoin Transport at book value, $1.1 million, and leased them back at $3,950 a month each.",
+        "reveals": [
+          "ev:lease"
+        ],
+        "lines": [
+          "s4-04b.lead.player.05"
+        ]
+      },
+      {
+        "id": "rates",
+        "label": "Get lease quotes from two other companies",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What does a tractor lease really cost?",
+        "summary": "Two commercial lessors quote the same model and year: $2,700 and $2,850 a month. Lacombe charges $3,950: about $190,000 a year more for the fourteen trucks.",
+        "reveals": [
+          "ev:rates"
+        ],
+        "lines": [
+          "s4-04b.lead.player.06"
+        ]
+      },
+      {
+        "id": "email",
+        "label": "Demand Gaétan's emails with the controller",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "ev:fees"
+        ],
+        "teaser": "Somebody wrote the plan down.",
+        "summary": "June 3, Gaétan to Huguette Thibert: \"No dividends till Rémi signs. When the cheques stop he'll sell for what I offer. Run the fees through GA.\" Her reply: \"Understood. I'd like that in writing from the board.\" He answers: \"I am the board.\"",
+        "reveals": [
+          "ev:email"
+        ],
+        "lines": [
+          "s4-04b.lead.player.07"
+        ]
+      },
+      {
+        "id": "lakhani",
+        "label": "Retain a business valuator",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "What is half the company worth?",
+        "summary": "Ravinder Lakhani values Aucoin Transport at $6.6 million, after adding back the excess lease payments and the management fees as money taken out of the company. Rémi's half: $3.3 million. No discount for his lack of a vote: in an oppression buyout, the shareholder who was pushed out shouldn't pay for being pushed. He'll testify.",
+        "reveals": [
+          "ev:valuation"
+        ],
+        "lines": [
+          "s4-04b.lead.lakhani.01"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Ask the company's bank about the line of credit",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Did the bank ask for anything?",
+        "summary": "The bank's account manager won't discuss a client's affairs without a court order and refers you to Gaétan.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-04b.lead.player.08"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-letter",
+      "label": "Keep out Rémi's \"without prejudice\" letter",
+      "argument": "In September Mr. Aucoin wrote to his brother offering to sell his shares for $1.6 million, to settle their dispute. The letter is marked \"without prejudice\". Communications made to settle a dispute are privileged, so that people can try to settle without fear that their offers will be used against them. The defence valuator relies on it as a measure of value. The letter, and every reference to it, should be kept out.",
+      "requires": [
+        "fact:letter"
+      ],
+      "grantedLines": [
+        "s4-04b.motion.rao.01",
+        "s4-04b.motion.strand.01"
+      ],
+      "deniedLines": [
+        "s4-04b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Sell his shares for $1.5 million",
+    "terms": "Gaétan's company buys Rémi's shares for $1.5 million over five years. Rémi signs a release and agrees not to work for another carrier in the province for five years.",
+    "pressure": {
+      "ids": [
+        "ev:freeze",
+        "ev:audit",
+        "ev:lease",
+        "ev:email",
+        "ev:valuation"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-04b.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "third-brother",
+      "label": "The third brother",
+      "summary": "Hervé built the company for both his sons, equally. They ran it together for eight years: same salary, same dividend, one on the money and one on the trucks.",
+      "shift": {
+        "expectation": 1
+      },
+      "themes": [
+        {
+          "id": "same-cheque",
+          "label": "The same cheque",
+          "issues": [
+            "expectation"
+          ],
+          "lines": [
+            "s4-04b.opening.player.01"
+          ]
+        },
+        {
+          "id": "money-and-trucks",
+          "label": "Money and trucks",
+          "issues": [
+            "expectation"
+          ],
+          "lines": [
+            "s4-04b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out-the-back",
+      "label": "Out the back door",
+      "summary": "After Rémi was pushed out, the company's money went out the back door: fees to Gaétan's company, and the best trucks to his wife's.",
+      "requires": [
+        "ev:lease"
+      ],
+      "shift": {
+        "conduct": 2
+      },
+      "themes": [
+        {
+          "id": "fourteen-trucks",
+          "label": "Fourteen trucks",
+          "issues": [
+            "conduct"
+          ],
+          "lines": [
+            "s4-04b.opening.player.03"
+          ]
+        },
+        {
+          "id": "the-day-after",
+          "label": "The day after",
+          "issues": [
+            "conduct"
+          ],
+          "lines": [
+            "s4-04b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "put-it-back",
+      "label": "Put it back, then value it",
+      "summary": "Value the company with the money that was taken out put back in, and pay Rémi his half without a discount for being pushed out.",
+      "requires": [
+        "ev:valuation"
+      ],
+      "shift": {
+        "value": 2
+      },
+      "themes": [
+        {
+          "id": "half",
+          "label": "Half",
+          "issues": [
+            "value"
+          ],
+          "lines": [
+            "s4-04b.opening.player.05"
+          ]
+        },
+        {
+          "id": "no-discount",
+          "label": "No discount",
+          "issues": [
+            "value"
+          ],
+          "lines": [
+            "s4-04b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "remi",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "re-equal",
+          "topic": "Equal",
+          "lines": [
+            "s4-04b.direct.player.01",
+            "s4-04b.direct.remi.01"
+          ],
+          "effects": {
+            "expectation": 4
+          }
+        },
+        {
+          "id": "re-ran",
+          "topic": "What he ran",
+          "lines": [
+            "s4-04b.direct.player.02",
+            "s4-04b.direct.remi.02"
+          ],
+          "effects": {
+            "expectation": 3
+          }
+        },
+        {
+          "id": "re-june",
+          "topic": "June",
+          "lines": [
+            "s4-04b.direct.player.03",
+            "s4-04b.direct.remi.03"
+          ],
+          "effects": {
+            "conduct": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "re-x-march",
+          "kind": "question",
+          "topic": "March",
+          "lines": [
+            "s4-04b.cross.strand.01",
+            "s4-04b.cross.remi.01"
+          ],
+          "effects": {
+            "conduct": -2
+          }
+        },
+        {
+          "id": "re-x-vote",
+          "kind": "question",
+          "topic": "No vote",
+          "lines": [
+            "s4-04b.cross.strand.02",
+            "s4-04b.cross.remi.02"
+          ],
+          "effects": {
+            "expectation": -3
+          }
+        },
+        {
+          "id": "re-x-press",
+          "kind": "press",
+          "topic": "A grudge",
+          "composure": 30,
+          "holdLines": [
+            "s4-04b.cross.remi.03"
+          ],
+          "lines": [
+            "s4-04b.cross.strand.03",
+            "s4-04b.cross.remi.04"
+          ],
+          "effects": {
+            "conduct": -2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-04b.broken.remi.01"
+        ],
+        "effects": {
+          "conduct": -4
+        }
+      }
+    },
+    {
+      "id": "belisle",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "requires": [
+        "lead:belisle"
+      ],
+      "direct": [
+        {
+          "id": "be-speech",
+          "topic": "The speech",
+          "lines": [
+            "s4-04b.direct.player.04",
+            "s4-04b.direct.belisle.01"
+          ],
+          "effects": {
+            "expectation": 4
+          }
+        },
+        {
+          "id": "be-trucks",
+          "topic": "New plates",
+          "lines": [
+            "s4-04b.direct.player.05",
+            "s4-04b.direct.belisle.02"
+          ],
+          "effects": {
+            "conduct": 4
+          }
+        },
+        {
+          "id": "be-work",
+          "topic": "In the shop",
+          "lines": [
+            "s4-04b.direct.player.06",
+            "s4-04b.direct.belisle.03"
+          ],
+          "effects": {
+            "conduct": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "be-x-friend",
+          "kind": "question",
+          "topic": "Friends",
+          "lines": [
+            "s4-04b.cross.strand.04",
+            "s4-04b.cross.belisle.01"
+          ],
+          "effects": {
+            "expectation": -1
+          }
+        },
+        {
+          "id": "be-x-speech",
+          "kind": "question",
+          "topic": "A party",
+          "lines": [
+            "s4-04b.cross.strand.05",
+            "s4-04b.cross.belisle.02"
+          ],
+          "effects": {
+            "expectation": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lakhani",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:lakhani"
+      ],
+      "direct": [
+        {
+          "id": "la-value",
+          "topic": "The value",
+          "lines": [
+            "s4-04b.direct.player.07",
+            "s4-04b.direct.lakhani.01"
+          ],
+          "effects": {
+            "value": 5
+          }
+        },
+        {
+          "id": "la-addback",
+          "topic": "Put it back",
+          "lines": [
+            "s4-04b.direct.player.08",
+            "s4-04b.direct.lakhani.02"
+          ],
+          "effects": {
+            "value": 4,
+            "conduct": 2
+          }
+        },
+        {
+          "id": "la-discount",
+          "topic": "No discount",
+          "lines": [
+            "s4-04b.direct.player.09",
+            "s4-04b.direct.lakhani.03"
+          ],
+          "effects": {
+            "value": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "la-x-paid",
+          "kind": "question",
+          "topic": "Hired",
+          "lines": [
+            "s4-04b.cross.strand.06",
+            "s4-04b.cross.lakhani.01"
+          ],
+          "effects": {
+            "value": -1
+          }
+        },
+        {
+          "id": "la-x-fair",
+          "kind": "question",
+          "topic": "Fair market",
+          "lines": [
+            "s4-04b.cross.strand.07",
+            "s4-04b.cross.lakhani.02"
+          ],
+          "effects": {
+            "value": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaetan",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ga-audit",
+          "topic": "Why he went",
+          "lines": [
+            "s4-04b.direct.strand.01",
+            "s4-04b.direct.gaetan.01"
+          ],
+          "effects": {
+            "conduct": -5
+          }
+        },
+        {
+          "id": "ga-cash",
+          "topic": "Dividends",
+          "lines": [
+            "s4-04b.direct.strand.02",
+            "s4-04b.direct.gaetan.02"
+          ],
+          "effects": {
+            "conduct": -4
+          }
+        },
+        {
+          "id": "ga-letter",
+          "topic": "His price",
+          "excludedBy": "exclude-letter",
+          "lines": [
+            "s4-04b.direct.strand.03",
+            "s4-04b.direct.gaetan.03"
+          ],
+          "effects": {
+            "value": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ga-x-audit",
+          "kind": "impeach",
+          "topic": "Fixed by April",
+          "requires": [
+            "ev:audit"
+          ],
+          "after": "said:ga-audit",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-04b.cross.player.01",
+            "s4-04b.cross.gaetan.01"
+          ],
+          "effects": {
+            "conduct": 6
+          }
+        },
+        {
+          "id": "ga-x-email",
+          "kind": "impeach",
+          "topic": "\"I am the board\"",
+          "requires": [
+            "ev:email"
+          ],
+          "after": "said:ga-cash",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-04b.cross.player.02",
+            "s4-04b.cross.gaetan.02"
+          ],
+          "effects": {
+            "conduct": 6
+          }
+        },
+        {
+          "id": "ga-x-wife",
+          "kind": "question",
+          "topic": "Lacombe Leasing",
+          "requires": [
+            "ev:lease"
+          ],
+          "lines": [
+            "s4-04b.cross.player.03",
+            "s4-04b.cross.gaetan.03"
+          ],
+          "effects": {
+            "conduct": 4
+          }
+        },
+        {
+          "id": "ga-x-press",
+          "kind": "press",
+          "topic": "Working for you",
+          "composure": 25,
+          "holdLines": [
+            "s4-04b.cross.gaetan.04"
+          ],
+          "lines": [
+            "s4-04b.cross.player.04",
+            "s4-04b.cross.gaetan.05"
+          ],
+          "effects": {
+            "expectation": 3
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-04b.broken.gaetan.01"
+        ],
+        "effects": {
+          "conduct": 6,
+          "expectation": 3
+        }
+      }
+    },
+    {
+      "id": "thibert",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "hu-lease",
+          "topic": "The lease",
+          "lines": [
+            "s4-04b.direct.strand.04",
+            "s4-04b.direct.thibert.01"
+          ],
+          "effects": {
+            "conduct": -4
+          }
+        },
+        {
+          "id": "hu-fees",
+          "topic": "Management fees",
+          "lines": [
+            "s4-04b.direct.strand.05",
+            "s4-04b.direct.thibert.02"
+          ],
+          "effects": {
+            "conduct": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hu-x-rates",
+          "kind": "impeach",
+          "topic": "The market",
+          "requires": [
+            "ev:rates"
+          ],
+          "after": "said:hu-lease",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-04b.cross.player.05",
+            "s4-04b.cross.thibert.01"
+          ],
+          "effects": {
+            "conduct": 5,
+            "value": 2
+          }
+        },
+        {
+          "id": "hu-x-board",
+          "kind": "question",
+          "topic": "In writing",
+          "requires": [
+            "ev:email"
+          ],
+          "lines": [
+            "s4-04b.cross.player.06",
+            "s4-04b.cross.thibert.02"
+          ],
+          "effects": {
+            "conduct": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "thorburn",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "th-value",
+          "topic": "His value",
+          "lines": [
+            "s4-04b.direct.strand.06",
+            "s4-04b.direct.thorburn.01"
+          ],
+          "effects": {
+            "value": -4
+          }
+        },
+        {
+          "id": "th-discount",
+          "topic": "The discount",
+          "lines": [
+            "s4-04b.direct.strand.07",
+            "s4-04b.direct.thorburn.02"
+          ],
+          "effects": {
+            "value": -4
+          }
+        },
+        {
+          "id": "th-letter",
+          "topic": "His own offer",
+          "excludedBy": "exclude-letter",
+          "lines": [
+            "s4-04b.direct.strand.08",
+            "s4-04b.direct.thorburn.03"
+          ],
+          "effects": {
+            "value": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "th-x-current",
+          "kind": "question",
+          "topic": "Current earnings",
+          "requires": [
+            "ev:lease"
+          ],
+          "lines": [
+            "s4-04b.cross.player.07",
+            "s4-04b.cross.thorburn.01"
+          ],
+          "effects": {
+            "value": 4,
+            "conduct": 2
+          }
+        },
+        {
+          "id": "th-x-asked",
+          "kind": "question",
+          "topic": "As it is",
+          "lines": [
+            "s4-04b.cross.player.08",
+            "s4-04b.cross.thorburn.02"
+          ],
+          "effects": {
+            "value": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "freeze-ex",
+      "name": "the accountant's memo",
+      "description": "Albert Fong, 2016: \"Voting shares to Gaétan for convenience: bank signing authority. Equal economic interest intended. Rémi to remain a director and VP operations. H.A.: 'The boys share it. I don't want one of them working for the other.'\"",
+      "side": "claim",
+      "through": [
+        "remi",
+        "gaetan",
+        "thibert"
+      ],
+      "effects": {
+        "expectation": 6
+      },
+      "requires": [
+        "ev:freeze"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "video-ex",
+      "name": "the birthday video",
+      "description": "Hervé Aucoin, on a pallet in the shop, at seventy: \"Gaétan does the money, Rémi does the trucks, and you share it all, fifty-fifty, like your mother and me.\"",
+      "side": "claim",
+      "through": [
+        "belisle",
+        "remi",
+        "gaetan"
+      ],
+      "effects": {
+        "expectation": 3
+      },
+      "requires": [
+        "ev:video"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "minutes-ex",
+      "name": "the written resolution",
+      "description": "May 28, signed by Gaétan Aucoin as sole voting shareholder: Rémi Aucoin removed as a director. June 1 letter: employment ended over the carrier safety audit.",
+      "side": "claim",
+      "through": [
+        "remi",
+        "gaetan",
+        "thibert"
+      ],
+      "effects": {
+        "conduct": 2
+      },
+      "requires": [
+        "ev:minutes"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "audit-ex",
+      "name": "the audit follow-up",
+      "description": "Northmark Transport, April 30: \"All deficiencies corrected. Rating restored to satisfactory.\" Company contact: R. Aucoin.",
+      "side": "claim",
+      "through": [
+        "remi",
+        "gaetan",
+        "belisle"
+      ],
+      "effects": {
+        "conduct": 3
+      },
+      "requires": [
+        "ev:audit"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "fees-ex",
+      "name": "the general ledger",
+      "description": "Dividends stop in May. From June, management fees of $35,000 a month to GA Holdings: $420,000 in the year. Rémi's salary stops June 1.",
+      "side": "claim",
+      "through": [
+        "thibert",
+        "gaetan",
+        "lakhani",
+        "thorburn"
+      ],
+      "effects": {
+        "conduct": 3
+      },
+      "requires": [
+        "ev:fees"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "lease-ex",
+      "name": "the sale and lease-back",
+      "description": "Lacombe Leasing Ltd., incorporated June 2; sole director Danielle Lacombe. June 15: fourteen tractors bought at book value, $1.1 million, leased back at $3,950 a month each.",
+      "side": "claim",
+      "through": [
+        "gaetan",
+        "thibert",
+        "belisle",
+        "lakhani",
+        "thorburn"
+      ],
+      "effects": {
+        "conduct": 4,
+        "value": 1
+      },
+      "requires": [
+        "ev:lease"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "rates-ex",
+      "name": "two lease quotes",
+      "description": "The same tractor model and year: $2,700 and $2,850 a month.",
+      "side": "claim",
+      "through": [
+        "thibert",
+        "lakhani",
+        "thorburn"
+      ],
+      "effects": {
+        "conduct": 2,
+        "value": 2
+      },
+      "requires": [
+        "ev:rates"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.07"
+      ]
+    },
+    {
+      "id": "email-ex",
+      "name": "Gaétan's email",
+      "description": "June 3, Gaétan to Huguette Thibert: \"No dividends till Rémi signs. When the cheques stop he'll sell for what I offer. Run the fees through GA.\" Her reply asks for it in writing from the board; his answer: \"I am the board.\"",
+      "side": "claim",
+      "through": [
+        "gaetan",
+        "thibert"
+      ],
+      "effects": {
+        "conduct": 5
+      },
+      "requires": [
+        "ev:email"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.08"
+      ]
+    },
+    {
+      "id": "valuation-ex",
+      "name": "Mr. Lakhani's report",
+      "description": "Aucoin Transport: $6.6 million with excess lease payments and management fees added back. Rémi Aucoin's half: $3.3 million, no minority discount.",
+      "side": "claim",
+      "through": [
+        "lakhani",
+        "thorburn"
+      ],
+      "effects": {
+        "value": 4
+      },
+      "requires": [
+        "ev:valuation"
+      ],
+      "lines": [
+        "s4-04b.exhibit.player.09"
+      ]
+    },
+    {
+      "id": "articles-ex",
+      "name": "the share terms",
+      "description": "Aucoin Transport's articles, 2016: Class A common, voting (Gaétan Aucoin, 100 shares); Class B common, non-voting (Rémi Aucoin, 100 shares); equal rights to dividends and on a sale.",
+      "side": "defence",
+      "through": [
+        "remi",
+        "gaetan",
+        "thorburn"
+      ],
+      "effects": {
+        "expectation": -3
+      },
+      "lines": [
+        "s4-04b.exhibit.strand.01"
+      ]
+    },
+    {
+      "id": "march-ex",
+      "name": "the March audit",
+      "description": "Northmark Transport, March: carrier safety rating \"conditional\", for gaps in drivers' hours records.",
+      "side": "defence",
+      "through": [
+        "remi",
+        "gaetan",
+        "belisle"
+      ],
+      "effects": {
+        "conduct": -3
+      },
+      "lines": [
+        "s4-04b.exhibit.strand.02"
+      ]
+    },
+    {
+      "id": "thorburn-ex",
+      "name": "Mr. Thorburn's report",
+      "description": "Aucoin Transport: $4.2 million on current earnings. Rémi Aucoin's shares: half, less a 35 per cent discount for non-voting minority shares, about $1.37 million.",
+      "side": "defence",
+      "through": [
+        "thorburn",
+        "lakhani"
+      ],
+      "effects": {
+        "value": -2
+      },
+      "lines": [
+        "s4-04b.exhibit.strand.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-freeze",
+      "party": "claim",
+      "label": "For the bank",
+      "issue": "expectation",
+      "delta": 4,
+      "needs": [
+        "exhibit:freeze-ex"
+      ],
+      "lines": [
+        "s4-04b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-video",
+      "party": "claim",
+      "label": "Fifty-fifty",
+      "issue": "expectation",
+      "delta": 3,
+      "needs": [
+        "exhibit:video-ex"
+      ],
+      "lines": [
+        "s4-04b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-pretext",
+      "party": "claim",
+      "label": "Already fixed",
+      "issue": "conduct",
+      "delta": 4,
+      "needs": [
+        "impeached:ga-x-audit"
+      ],
+      "lines": [
+        "s4-04b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-cheques",
+      "party": "claim",
+      "label": "\"When the cheques stop\"",
+      "issue": "conduct",
+      "delta": 4,
+      "needs": [
+        "impeached:ga-x-email"
+      ],
+      "lines": [
+        "s4-04b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-trucks",
+      "party": "claim",
+      "label": "Out the back door",
+      "issue": "conduct",
+      "delta": 3,
+      "needs": [
+        "exhibit:lease-ex"
+      ],
+      "lines": [
+        "s4-04b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-value",
+      "party": "claim",
+      "label": "Put it back",
+      "issue": "value",
+      "delta": 4,
+      "needs": [
+        "said:la-addback"
+      ],
+      "lines": [
+        "s4-04b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-shares",
+      "party": "defence",
+      "label": "Class B",
+      "issue": "expectation",
+      "delta": -4,
+      "needs": [
+        "exhibit:articles-ex"
+      ],
+      "lines": [
+        "s4-04b.closing.strand.01"
+      ]
+    },
+    {
+      "id": "d-audit",
+      "party": "defence",
+      "label": "The rating",
+      "issue": "conduct",
+      "delta": -4,
+      "needs": [
+        "said:ga-audit"
+      ],
+      "lines": [
+        "s4-04b.closing.strand.02"
+      ]
+    },
+    {
+      "id": "d-lease",
+      "party": "defence",
+      "label": "Cash",
+      "issue": "conduct",
+      "delta": -3,
+      "needs": [
+        "said:hu-lease"
+      ],
+      "lines": [
+        "s4-04b.closing.strand.03"
+      ]
+    },
+    {
+      "id": "d-discount",
+      "party": "defence",
+      "label": "What a buyer pays",
+      "issue": "value",
+      "delta": -3,
+      "needs": [
+        "said:th-discount"
+      ],
+      "lines": [
+        "s4-04b.closing.strand.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-04b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-04b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-04b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-04b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-04b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-04b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "s4-04b.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:met"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "s4-04b.recall.strand.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-01-porch-light"
+      ],
+      "lines": [
+        "s4-04b.recall.strand.03"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-04b.outcome.rao.01",
+      "s4-04b.outcome.remi.01",
+      "s4-04b.outcome.strand.01"
+    ],
+    "partial": [
+      "s4-04b.outcome.rao.02",
+      "s4-04b.outcome.remi.02",
+      "s4-04b.outcome.strand.02"
+    ],
+    "loss": [
+      "s4-04b.outcome.rao.03",
+      "s4-04b.outcome.remi.03",
+      "s4-04b.outcome.strand.03"
+    ]
+  },
+  "memento": {
+    "id": "shop-microphone",
+    "name": "A dented Legion microphone",
+    "description": "The old microphone from the Legion hall that Hervé used for his speech on the pallet, its grille dented from a fall at the shop Christmas party. Rémi's note: \"Dad's last speech went through this. Yours did the rest.\""
+  },
+  "lines": [
+    {
+      "id": "s4-04b.intake.player.01",
+      "speaker": "player",
+      "text": "Half the value, none of the votes, and no cheques. The question is what Rémi was entitled to expect, and whether his brother trampled it."
+    },
+    {
+      "id": "s4-04b.intake.remi.01",
+      "speaker": "remi",
+      "text": "Dad used to say the business was the third brother. Gaétan's decided to be an only child.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-04b.intake.player.02",
+      "speaker": "player",
+      "text": "Three things: what Rémi could reasonably expect, whether Gaétan's conduct was oppressive or unfairly prejudicial, and what his shares are really worth."
+    },
+    {
+      "id": "s4-04b.intake.remi.02",
+      "speaker": "remi",
+      "text": "I haven't been in the yard since June. The guys still text me when a truck breaks down. Out of habit.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04b.opening.strand.01",
+      "speaker": "strand",
+      "text": "Hervé Aucoin gave one son the vote and the other son none, My Lady. He was a careful man. He meant it."
+    },
+    {
+      "id": "s4-04b.opening.strand.02",
+      "speaker": "strand",
+      "text": "Under Rémi Aucoin, Aucoin Transport came within a whisker of losing its safety rating. A company that hauls on public highways can't keep a man like that in charge of its trucks."
+    },
+    {
+      "id": "s4-04b.opening.strand.03",
+      "speaker": "strand",
+      "text": "Non-voting shares in a family company are worth what someone will pay for them. Nobody pays full price for a seat with no steering wheel."
+    },
+    {
+      "id": "s4-04b.lead.remi.01",
+      "speaker": "remi",
+      "text": "Dad stood on a pallet in the shop with a microphone from the Legion. Normand had his phone up the whole time. Normand films everything."
+    },
+    {
+      "id": "s4-04b.lead.player.01",
+      "speaker": "player",
+      "text": "Six weeks after the funeral, one signature on one page, and fourteen years as a director are gone."
+    },
+    {
+      "id": "s4-04b.lead.player.02",
+      "speaker": "player",
+      "text": "Fixed by April 30, with Rémi's name on the letter. Fired over it on June 1."
+    },
+    {
+      "id": "s4-04b.lead.player.03",
+      "speaker": "player",
+      "text": "\"I don't want one of them working for the other.\" The vote went to Gaétan for the bank's paperwork."
+    },
+    {
+      "id": "s4-04b.lead.belisle.01",
+      "speaker": "belisle",
+      "text": "Same trucks, same drivers, same parking spots. Different name on the registration. I've seen a lot of things in thirty-one years. Not that."
+    },
+    {
+      "id": "s4-04b.lead.player.04",
+      "speaker": "player",
+      "text": "No dividends for anyone, and $420,000 in \"management fees\" for one of them."
+    },
+    {
+      "id": "s4-04b.lead.player.05",
+      "speaker": "player",
+      "text": "His wife's company, incorporated the day after Rémi was fired, buying the best trucks at book value and renting them back."
+    },
+    {
+      "id": "s4-04b.lead.player.06",
+      "speaker": "player",
+      "text": "Eleven hundred dollars a month too much, times fourteen trucks, times twelve months. Every month, into his wife's company."
+    },
+    {
+      "id": "s4-04b.lead.player.07",
+      "speaker": "player",
+      "text": "\"When the cheques stop he'll sell for what I offer.\" And: \"I am the board.\""
+    },
+    {
+      "id": "s4-04b.lead.lakhani.01",
+      "speaker": "lakhani",
+      "text": "You don't value a company after somebody's been quietly emptying it. You put the money back first, then you value it."
+    },
+    {
+      "id": "s4-04b.lead.player.08",
+      "speaker": "player",
+      "text": "A polite voice, a privacy policy, and a referral to the man we're suing."
+    },
+    {
+      "id": "s4-04b.motion.rao.01",
+      "speaker": "rao",
+      "text": "It's a settlement offer, made to end this very dispute, and it's privileged. Mr. Thorburn's reliance on it goes, and so does any mention of it. Ms. Strand, your valuator will have to stand on his own numbers."
+    },
+    {
+      "id": "s4-04b.motion.strand.01",
+      "speaker": "strand",
+      "text": "He has plenty of numbers, My Lady. He'll manage."
+    },
+    {
+      "id": "s4-04b.motion.rao.02",
+      "speaker": "rao",
+      "text": "The letter was sent before any claim existed and it says very little about settling anything. I'll admit it, for what it's worth. On value, I suspect it's worth not much: a man without income will take less than his shares are worth."
+    },
+    {
+      "id": "s4-04b.offer.strand.01",
+      "speaker": "strand",
+      "text": "One and a half million, Counsel, which is a bargain for shares with no vote. Paid over five years, and he stays out of trucking. A man can do a great deal with a million and a half. Golf, for instance."
+    },
+    {
+      "id": "s4-04b.opening.player.01",
+      "speaker": "player",
+      "text": "For eight years, My Lady, the Aucoin brothers drew the same salary and the same dividend, to the dollar."
+    },
+    {
+      "id": "s4-04b.opening.player.02",
+      "speaker": "player",
+      "text": "Gaétan ran the money. Rémi ran the trucks. That's how their father set it up, and how it ran until the day he died."
+    },
+    {
+      "id": "s4-04b.opening.player.03",
+      "speaker": "player",
+      "text": "Fourteen trucks left the company on paper in June. They were back in the yard the next morning, rented from Gaétan's wife."
+    },
+    {
+      "id": "s4-04b.opening.player.04",
+      "speaker": "player",
+      "text": "Lacombe Leasing was incorporated the day after Rémi was fired. Hold on to that date."
+    },
+    {
+      "id": "s4-04b.opening.player.05",
+      "speaker": "player",
+      "text": "Rémi owns half the value of Aucoin Transport. Not a quarter, not a third. Half."
+    },
+    {
+      "id": "s4-04b.opening.player.06",
+      "speaker": "player",
+      "text": "Gaétan took away his brother's say and now wants a discount because his brother has no say."
+    },
+    {
+      "id": "s4-04b.direct.player.01",
+      "speaker": "player",
+      "text": "How were you and your brother paid, from 2017 until your father died?"
+    },
+    {
+      "id": "s4-04b.direct.remi.01",
+      "speaker": "remi",
+      "text": "The same. Same salary, same dividend, ninety thousand each, every year. Dad wouldn't have it any other way."
+    },
+    {
+      "id": "s4-04b.direct.player.02",
+      "speaker": "player",
+      "text": "What was your job?"
+    },
+    {
+      "id": "s4-04b.direct.remi.02",
+      "speaker": "remi",
+      "text": "Dispatch, drivers, the shop. Thirty-eight trucks on the road. I knew every driver's kids' names."
+    },
+    {
+      "id": "s4-04b.direct.player.03",
+      "speaker": "player",
+      "text": "What happened after the funeral?"
+    },
+    {
+      "id": "s4-04b.direct.remi.03",
+      "speaker": "remi",
+      "text": "Six weeks later a letter. Not a director. Then fired. Then the dividend didn't come. My brother didn't call me once.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04b.cross.strand.01",
+      "speaker": "strand",
+      "text": "You missed eleven days of work in March, Mr. Aucoin. The month of the audit."
+    },
+    {
+      "id": "s4-04b.cross.remi.01",
+      "speaker": "remi",
+      "text": "My father was dying in the palliative ward at Westbank. I was there."
+    },
+    {
+      "id": "s4-04b.cross.strand.02",
+      "speaker": "strand",
+      "text": "You signed for your non-voting shares in 2016. You knew what non-voting meant."
+    },
+    {
+      "id": "s4-04b.cross.remi.02",
+      "speaker": "remi",
+      "text": "I knew Dad said it was for the bank. I trusted my father. I trusted my brother."
+    },
+    {
+      "id": "s4-04b.cross.remi.03",
+      "speaker": "remi",
+      "text": "I don't want his company. I want my half of my father's.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-04b.cross.strand.03",
+      "speaker": "strand",
+      "text": "This is about who Daddy loved more, isn't it, Mr. Aucoin?"
+    },
+    {
+      "id": "s4-04b.cross.remi.04",
+      "speaker": "remi",
+      "text": "Don't you talk about my father like that. Don't you dare.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-04b.broken.remi.01",
+      "speaker": "remi",
+      "text": "Fine. Yes. Maybe I wasn't at my best last spring. Maybe I drank more than I should have. He still had no right.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04b.direct.player.04",
+      "speaker": "player",
+      "text": "What did Hervé say at his seventieth birthday?"
+    },
+    {
+      "id": "s4-04b.direct.belisle.01",
+      "speaker": "belisle",
+      "text": "\"Gaétan does the money, Rémi does the trucks, and you share it all, fifty-fifty, like your mother and me.\" Everybody clapped. Gaétan too."
+    },
+    {
+      "id": "s4-04b.direct.player.05",
+      "speaker": "player",
+      "text": "What happened to the newest trucks in June?"
+    },
+    {
+      "id": "s4-04b.direct.belisle.02",
+      "speaker": "belisle",
+      "text": "Fourteen of them got new registrations. Lacombe Leasing. Back in the yard the next morning, same drivers, same spots."
+    },
+    {
+      "id": "s4-04b.direct.player.06",
+      "speaker": "player",
+      "text": "How did Rémi do his job?"
+    },
+    {
+      "id": "s4-04b.direct.belisle.03",
+      "speaker": "belisle",
+      "text": "He was in the shop at five. He knew every truck by its noise. The audit was the new logbook gadgets, not him."
+    },
+    {
+      "id": "s4-04b.cross.strand.04",
+      "speaker": "strand",
+      "text": "You and Rémi go hunting together every November, don't you?"
+    },
+    {
+      "id": "s4-04b.cross.belisle.01",
+      "speaker": "belisle",
+      "text": "Every November for twenty years. I also went with his father."
+    },
+    {
+      "id": "s4-04b.cross.strand.05",
+      "speaker": "strand",
+      "text": "A seventieth birthday speech after a few drinks isn't a share agreement, is it?"
+    },
+    {
+      "id": "s4-04b.cross.belisle.02",
+      "speaker": "belisle",
+      "text": "No. It's what he wanted. He said it sober, too, plenty of times."
+    },
+    {
+      "id": "s4-04b.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Lakhani, what is Aucoin Transport worth?"
+    },
+    {
+      "id": "s4-04b.direct.lakhani.01",
+      "speaker": "lakhani",
+      "text": "Six point six million dollars, once you add back the excess lease payments and the management fees. Rémi's half is three point three million."
+    },
+    {
+      "id": "s4-04b.direct.player.08",
+      "speaker": "player",
+      "text": "Why add those back?"
+    },
+    {
+      "id": "s4-04b.direct.lakhani.02",
+      "speaker": "lakhani",
+      "text": "Because they're money taken out of the company since the dispute began. Value it after it's been emptied, and you reward the emptying."
+    },
+    {
+      "id": "s4-04b.direct.player.09",
+      "speaker": "player",
+      "text": "Should there be a discount because Rémi's shares have no vote?"
+    },
+    {
+      "id": "s4-04b.direct.lakhani.03",
+      "speaker": "lakhani",
+      "text": "Not in a forced buyout of a shareholder who was pushed out. He didn't choose to sell. He's being made whole."
+    },
+    {
+      "id": "s4-04b.cross.strand.06",
+      "speaker": "strand",
+      "text": "You were hired by Mr. Aucoin's lawyer, after he'd decided to sue."
+    },
+    {
+      "id": "s4-04b.cross.lakhani.01",
+      "speaker": "lakhani",
+      "text": "So was Mr. Thorburn, by yours. My numbers are in the report. Check them."
+    },
+    {
+      "id": "s4-04b.cross.strand.07",
+      "speaker": "strand",
+      "text": "On the open market, no buyer would pay full value for non-voting shares."
+    },
+    {
+      "id": "s4-04b.cross.lakhani.02",
+      "speaker": "lakhani",
+      "text": "On the open market, no. This isn't the open market. It's a court remedy."
+    },
+    {
+      "id": "s4-04b.direct.strand.01",
+      "speaker": "strand",
+      "text": "Why did you remove your brother?"
+    },
+    {
+      "id": "s4-04b.direct.gaetan.01",
+      "speaker": "gaetan",
+      "text": "The company nearly lost its safety rating under him. In trucking, that's the end. I had thirty-eight trucks and ninety families to think about."
+    },
+    {
+      "id": "s4-04b.direct.strand.02",
+      "speaker": "strand",
+      "text": "Why did the dividends stop?"
+    },
+    {
+      "id": "s4-04b.direct.gaetan.02",
+      "speaker": "gaetan",
+      "text": "We needed the cash for the fleet. Fuel was up, rates were down. Dad would have done the same."
+    },
+    {
+      "id": "s4-04b.direct.strand.03",
+      "speaker": "strand",
+      "text": "What did your brother think his shares were worth?"
+    },
+    {
+      "id": "s4-04b.direct.gaetan.03",
+      "speaker": "gaetan",
+      "text": "He wrote and told me. A million six. Now he wants three point three."
+    },
+    {
+      "id": "s4-04b.cross.player.01",
+      "speaker": "player",
+      "text": "Northmark Transport's letter of April 30: \"All deficiencies corrected. Rating restored to satisfactory.\" Rémi's name is on it. You fired him a month later, for a problem he'd already fixed."
+    },
+    {
+      "id": "s4-04b.cross.gaetan.01",
+      "speaker": "gaetan",
+      "text": "The letter came. I still had concerns.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-04b.cross.player.02",
+      "speaker": "player",
+      "text": "Your email of June 3: \"No dividends till Rémi signs. When the cheques stop he'll sell for what I offer.\" That's why the dividends stopped, isn't it?"
+    },
+    {
+      "id": "s4-04b.cross.gaetan.02",
+      "speaker": "gaetan",
+      "text": "That was written in a bad week. My father had just died.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-04b.cross.player.03",
+      "speaker": "player",
+      "text": "Who owns Lacombe Leasing?"
+    },
+    {
+      "id": "s4-04b.cross.gaetan.03",
+      "speaker": "gaetan",
+      "text": "My wife. It's a separate business. She's entitled to have one."
+    },
+    {
+      "id": "s4-04b.cross.gaetan.04",
+      "speaker": "gaetan",
+      "text": "I run a trucking company, Counsel, not a family therapy group.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-04b.cross.player.04",
+      "speaker": "player",
+      "text": "Your father said he didn't want one of his sons working for the other. Isn't that exactly what you wanted?"
+    },
+    {
+      "id": "s4-04b.cross.gaetan.05",
+      "speaker": "gaetan",
+      "text": "Somebody had to be in charge! Dad never made a decision without asking both of us, and nothing got done!",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-04b.broken.gaetan.01",
+      "speaker": "gaetan",
+      "text": "I carried the bank, the lawyers, the payroll for twenty years, and Dad still introduced him as \"the one who knows the trucks\". I wanted it to be mine. Just once.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04b.direct.strand.04",
+      "speaker": "strand",
+      "text": "Ms. Thibert, why lease the fourteen trucks back?"
+    },
+    {
+      "id": "s4-04b.direct.thibert.01",
+      "speaker": "thibert",
+      "text": "To free up cash. The lease rate was in line with the market."
+    },
+    {
+      "id": "s4-04b.direct.strand.05",
+      "speaker": "strand",
+      "text": "What are the management fees for?"
+    },
+    {
+      "id": "s4-04b.direct.thibert.02",
+      "speaker": "thibert",
+      "text": "Mr. Gaétan Aucoin took on all of operations as well as finance. The fees compensate him for that."
+    },
+    {
+      "id": "s4-04b.cross.player.05",
+      "speaker": "player",
+      "text": "Two lessors quote the same truck at $2,700 and $2,850. Lacombe charges $3,950. That isn't in line with the market, is it?"
+    },
+    {
+      "id": "s4-04b.cross.thibert.01",
+      "speaker": "thibert",
+      "text": "No. It isn't. I raised that at the time.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-04b.cross.player.06",
+      "speaker": "player",
+      "text": "You asked for the fees in writing from the board. What did he answer?"
+    },
+    {
+      "id": "s4-04b.cross.thibert.02",
+      "speaker": "thibert",
+      "text": "\"I am the board.\""
+    },
+    {
+      "id": "s4-04b.direct.strand.06",
+      "speaker": "strand",
+      "text": "Mr. Thorburn, what is the company worth?"
+    },
+    {
+      "id": "s4-04b.direct.thorburn.01",
+      "speaker": "thorburn",
+      "text": "Four point two million, on its current earnings."
+    },
+    {
+      "id": "s4-04b.direct.strand.07",
+      "speaker": "strand",
+      "text": "And Rémi Aucoin's shares?"
+    },
+    {
+      "id": "s4-04b.direct.thorburn.02",
+      "speaker": "thorburn",
+      "text": "Half of that, less thirty-five per cent for non-voting minority shares. About one point three seven million."
+    },
+    {
+      "id": "s4-04b.direct.strand.08",
+      "speaker": "strand",
+      "text": "Is there anything else that supports your figure?"
+    },
+    {
+      "id": "s4-04b.direct.thorburn.03",
+      "speaker": "thorburn",
+      "text": "Mr. Rémi Aucoin himself offered to sell for one point six million in September."
+    },
+    {
+      "id": "s4-04b.cross.player.07",
+      "speaker": "player",
+      "text": "Your current earnings include $190,000 a year in excess lease payments to Mr. Aucoin's wife and $420,000 in fees to his company. Did you add those back?"
+    },
+    {
+      "id": "s4-04b.cross.thorburn.01",
+      "speaker": "thorburn",
+      "text": "No. I was asked to value the company as it is."
+    },
+    {
+      "id": "s4-04b.cross.player.08",
+      "speaker": "player",
+      "text": "Who asked you to value it \"as it is\"?"
+    },
+    {
+      "id": "s4-04b.cross.thorburn.02",
+      "speaker": "thorburn",
+      "text": "My instructions came from Ms. Strand's office."
+    },
+    {
+      "id": "s4-04b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Their father's own words, written down the day he made the shares."
+    },
+    {
+      "id": "s4-04b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Forty seconds of video, My Lady. Watch Gaétan clap."
+    },
+    {
+      "id": "s4-04b.exhibit.player.03",
+      "speaker": "player",
+      "text": "One page, one signature, six weeks after the funeral."
+    },
+    {
+      "id": "s4-04b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Fixed, a month before he was fired for it."
+    },
+    {
+      "id": "s4-04b.exhibit.player.05",
+      "speaker": "player",
+      "text": "No dividends for anyone, and $35,000 a month for one brother's company."
+    },
+    {
+      "id": "s4-04b.exhibit.player.06",
+      "speaker": "player",
+      "text": "Incorporated the day after Rémi was fired."
+    },
+    {
+      "id": "s4-04b.exhibit.player.07",
+      "speaker": "player",
+      "text": "What the trucks would cost anyone who wasn't married to the lessor."
+    },
+    {
+      "id": "s4-04b.exhibit.player.08",
+      "speaker": "player",
+      "text": "The plan, in his own words."
+    },
+    {
+      "id": "s4-04b.exhibit.player.09",
+      "speaker": "player",
+      "text": "Put the money back, then value it."
+    },
+    {
+      "id": "s4-04b.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "Class B. Non-voting. Signed by Rémi Aucoin himself."
+    },
+    {
+      "id": "s4-04b.exhibit.strand.02",
+      "speaker": "strand",
+      "text": "Conditional, My Lady. One step from losing the right to haul."
+    },
+    {
+      "id": "s4-04b.exhibit.strand.03",
+      "speaker": "strand",
+      "text": "What a buyer would actually pay."
+    },
+    {
+      "id": "s4-04b.closing.player.01",
+      "speaker": "player",
+      "text": "The vote went to Gaétan for the bank's paperwork. Their father wrote down why: \"I don't want one of them working for the other.\""
+    },
+    {
+      "id": "s4-04b.closing.player.02",
+      "speaker": "player",
+      "text": "Fifty-fifty, like your mother and me. Gaétan clapped. Then, six weeks after the funeral, he took it all."
+    },
+    {
+      "id": "s4-04b.closing.player.03",
+      "speaker": "player",
+      "text": "Rémi was fired for an audit problem he'd already fixed, with his own name on the letter that said so."
+    },
+    {
+      "id": "s4-04b.closing.player.04",
+      "speaker": "player",
+      "text": "The dividends didn't stop for fuel or rates. They stopped so that Rémi would sell cheap. Gaétan wrote it down."
+    },
+    {
+      "id": "s4-04b.closing.player.05",
+      "speaker": "player",
+      "text": "The best fourteen trucks went to his wife's company and came back at eleven hundred dollars a month too much. That is money taken from Rémi's half."
+    },
+    {
+      "id": "s4-04b.closing.player.06",
+      "speaker": "player",
+      "text": "Put back what was taken out, then value it. Half of that is Rémi's. No discount for being pushed out of his own father's company."
+    },
+    {
+      "id": "s4-04b.closing.strand.01",
+      "speaker": "strand",
+      "text": "Rémi Aucoin signed for non-voting shares. Whatever was said at a birthday party, the articles say who decides."
+    },
+    {
+      "id": "s4-04b.closing.strand.02",
+      "speaker": "strand",
+      "text": "A trucking company that nearly loses its safety rating changes its operations manager. That isn't oppression. That's management."
+    },
+    {
+      "id": "s4-04b.closing.strand.03",
+      "speaker": "strand",
+      "text": "Fuel up, rates down. The company needed cash, so it leased trucks. Every carrier in the province does it."
+    },
+    {
+      "id": "s4-04b.closing.strand.04",
+      "speaker": "strand",
+      "text": "Non-voting minority shares sell at a discount. That's not unfair. That's arithmetic."
+    },
+    {
+      "id": "s4-04b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Family companies always have an accountant who's been there thirty years. Find his file from the day the shares were made."
+    },
+    {
+      "id": "s4-04b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Oppression turns on reasonable expectations: what the shareholder could fairly expect, from the way the family actually ran things. Then whether the conduct trampled them."
+    },
+    {
+      "id": "s4-04b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Rao likes a clean exhibit book. One tab per month, from the funeral to the lawsuit. Let her see the shape of it."
+    },
+    {
+      "id": "s4-04b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "When money goes missing in a family business, it goes to a company nobody's heard of. Search the registry for anything new with a family name on it."
+    },
+    {
+      "id": "s4-04b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Their valuator will take a minority discount. Ask him who told him to value the company after it was emptied."
+    },
+    {
+      "id": "s4-04b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Strand will make it about the brothers' childhood. Keep it about the ledger."
+    },
+    {
+      "id": "s4-04b.recall.strand.01",
+      "speaker": "strand",
+      "text": "Counsel. I've raised my rates since you last beat me. Purely so it hurts my clients less when you do it again. I'm joking. Mostly."
+    },
+    {
+      "id": "s4-04b.recall.strand.02",
+      "speaker": "strand",
+      "text": "Counsel. A family company and a family fight. My favourite kind of file. Everybody cries and somebody pays."
+    },
+    {
+      "id": "s4-04b.recall.strand.03",
+      "speaker": "strand",
+      "text": "You started out at Ostrander Bell, across the aisle from my landlords. They still talk about you, Counsel. Not fondly."
+    },
+    {
+      "id": "s4-04b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Judgment for Rémi Aucoin. Gaétan Aucoin's conduct was oppressive and unfairly prejudicial. The company will buy Rémi's shares at fair value, three point three million dollars, with no minority discount, and the lease with Lacombe Leasing is set aside."
+    },
+    {
+      "id": "s4-04b.outcome.remi.01",
+      "speaker": "remi",
+      "text": "I'd give it all back to have him call me. He won't. So I'll take the money.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04b.outcome.strand.01",
+      "speaker": "strand",
+      "text": "Counsel. Your client will be paid. Mine will be insufferable at Christmas. Some of us lose twice."
+    },
+    {
+      "id": "s4-04b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "Judgment for Rémi Aucoin, in part. I've found for him on some of what he claims, but not all of it, and the remedy reflects that."
+    },
+    {
+      "id": "s4-04b.outcome.remi.02",
+      "speaker": "remi",
+      "text": "In part. Dad would have said that's about right for the two of us.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-04b.outcome.strand.02",
+      "speaker": "strand",
+      "text": "A split decision, Counsel. In a family company, that's practically a reconciliation."
+    },
+    {
+      "id": "s4-04b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The application is dismissed. The applicant hasn't proved on the balance of probabilities that the conduct complained of was oppressive or unfairly prejudicial."
+    },
+    {
+      "id": "s4-04b.outcome.remi.03",
+      "speaker": "remi",
+      "text": "So I own half a company I can't walk into. That's what the law says. Good to know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04b.outcome.strand.03",
+      "speaker": "strand",
+      "text": "My costs letter goes out in the morning, Counsel. Tell your client I'm sorry about his father. I am."
+    }
+  ]
+}

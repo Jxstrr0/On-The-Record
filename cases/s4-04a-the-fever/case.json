@@ -1,0 +1,2222 @@
+{
+  "id": "s4-04a-the-fever",
+  "title": "R. v. Ellwood",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Manslaughter (by failing to provide the necessaries of life)",
+    "summary": "Saskia Ellwood, 28, lives on an acreage outside Greyhorn with her son Finn, 22 months. Her husband Len works two weeks on, two off at a mine camp up north. Last February Finn ran a fever on a Saturday. On Sunday Saskia called the Nurse Line; on Monday a walk-in doctor in Greyhorn found an ear infection and prescribed amoxicillin. On Tuesday Finn was sleepy and had spots on his tummy. Saskia's mother-in-law said heat rash and brought elderflower tea and garlic for his socks. At 5:40 on Wednesday morning Saskia found Finn limp and grey and called 911. He died that evening at Westbank General of pneumococcal meningitis. The Crown says any reasonable parent would have taken him to hospital on Tuesday, and that the delay cost him his life. Saskia says she did what she had been told to do.",
+    "client": "saskia",
+    "prepDays": 7,
+    "lines": [
+      "s4-04a.intake.player.01",
+      "s4-04a.intake.saskia.01",
+      "s4-04a.intake.player.02",
+      "s4-04a.intake.saskia.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "saskia",
+      "name": "Saskia Ellwood",
+      "role": "your client, 28, Finn's mother"
+    },
+    {
+      "id": "rezaei",
+      "name": "Dr. Kamran Rezaei",
+      "role": "family doctor, Greyhorn Medical Clinic (walk-in)"
+    },
+    {
+      "id": "ostrowski",
+      "name": "Bogdan Ostrowski",
+      "role": "paramedic, Greyhorn EMS"
+    },
+    {
+      "id": "len",
+      "name": "Len Ellwood",
+      "role": "Saskia's husband, Finn's father; a mine camp electrician"
+    },
+    {
+      "id": "mabry",
+      "name": "Dr. Celestine Mabry",
+      "role": "pediatric emergency physician, Westbank General; the Crown's expert"
+    },
+    {
+      "id": "nyquist",
+      "name": "Dr. Halvard Nyquist",
+      "role": "pediatric infectious disease specialist, your expert"
+    },
+    {
+      "id": "opal",
+      "name": "Opal Ellwood",
+      "role": "Len's mother, who farms down the road"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [],
+    "themes": [
+      {
+        "id": "garlic",
+        "label": "Garlic in his socks",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "s4-04a.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "the-sheet",
+        "label": "The sheet on the fridge",
+        "issues": [
+          "signs"
+        ],
+        "lines": [
+          "s4-04a.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "nine-in-ten",
+        "label": "Nine in ten",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "s4-04a.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "signs",
+      "name": "What she could see",
+      "question": "By Tuesday, were there signs that a reasonable parent would have seen as an emergency?",
+      "start": 82
+    },
+    {
+      "id": "departure",
+      "name": "A marked departure",
+      "question": "Was keeping Finn home on Tuesday night a marked departure from what a reasonable parent in Saskia's place would have done?",
+      "start": 81
+    },
+    {
+      "id": "cause",
+      "name": "Would it have saved him",
+      "question": "Did the delay contribute significantly to Finn's death?",
+      "start": 82
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-saskia",
+        "label": "Sit down with Saskia at Opal's kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She has the calendar with her.",
+        "summary": "Saskia wrote every dose of amoxicillin on the kitchen calendar, on time. On Tuesday night she looked up meningitis on her phone, watched a video about the glass test, pressed a drinking glass on Finn's spots, and they faded. Len had said they'd go in the morning if he wasn't better. Fourteen months ago Finn broke his arm falling off the couch, and the Greyhorn emergency room called child protection; a caseworker came three times and closed the file as unfounded. \"I wasn't going back there at midnight with spots.\"",
+        "reveals": [
+          "fact:glass",
+          "fact:file"
+        ],
+        "lines": [
+          "s4-04a.lead.saskia.01"
+        ]
+      },
+      {
+        "id": "nurse",
+        "label": "Get the Nurse Line log for Sunday",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every call is logged.",
+        "summary": "Northmark Nurse Line, Sunday 10:14 a.m., eleven minutes: \"Fever 2 days, drinking, wet diapers, playing between doses. Advised fever medicine and fluids; see a doctor if fever lasts more than 72 hours; call 911 for a rash that doesn't fade, a stiff neck, or if hard to wake.\"",
+        "reveals": [
+          "ev:nurse"
+        ],
+        "lines": [
+          "s4-04a.lead.player.01"
+        ]
+      },
+      {
+        "id": "chart",
+        "label": "Get the clinic's whole chart for Monday",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown has a summary. Walk-in doctors write in the margins.",
+        "summary": "Greyhorn Medical Clinic, Monday 2:20 p.m., Dr. K. Rezaei: \"R ear drum red, bulging. Neck supple. No rash. Alert, playful. Amoxicillin. Advised re possible amoxicillin rash, usually harmless. Return if worse or not improving in 48 h.\" The visit took nine minutes.",
+        "reveals": [
+          "ev:chart"
+        ],
+        "lines": [
+          "s4-04a.lead.player.02"
+        ]
+      },
+      {
+        "id": "photo",
+        "label": "Get the original 4:12 photo from Opal's phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The police report has it as a thumbnail.",
+        "summary": "The police phone report shows the 4:12 p.m. photo as a thumbnail and the officer's summary calls it \"a red rash on the torso\". The original, full size: pink, blotchy, slightly raised patches across Finn's tummy and back, with pale skin between them. No pinpoint spots, no purple.",
+        "reveals": [
+          "ev:photo"
+        ],
+        "lines": [
+          "s4-04a.lead.player.03"
+        ]
+      },
+      {
+        "id": "search",
+        "label": "Ask for the full extraction of Saskia's phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown quotes one search.",
+        "summary": "The Crown's summary quotes one search: Tuesday 9:52 p.m., \"meningitis rash glass test\". The full extraction: 9:54, a two-minute video, \"How to do the glass test\"; 9:58, \"amoxicillin rash toddler\"; 10:03, \"how long does amoxicillin rash last\"; 1:07 a.m., \"ibuprofen dose 12 kg\".",
+        "reveals": [
+          "ev:search"
+        ],
+        "lines": [
+          "s4-04a.lead.player.04"
+        ]
+      },
+      {
+        "id": "texts",
+        "label": "Get Len's texts from Tuesday night",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown disclosed the call log only.",
+        "summary": "After their call on Tuesday night, Len texted at 8:41 p.m.: \"if hes not better by morning we take him in. flying out at 5 home by 10. love u both\". Saskia: \"ok. hes sleeping. ill check him every couple hrs\".",
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "s4-04a.lead.player.05"
+        ]
+      },
+      {
+        "id": "autopsy",
+        "label": "Read the whole autopsy report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown summary is one line.",
+        "summary": "Cause of death: pneumococcal meningitis with brain swelling. Page 6: \"The inflammatory changes in the meninges are consistent with a duration of 48 to 72 hours or more.\" Seventy-two hours before his death was Sunday evening, before the clinic visit.",
+        "reveals": [
+          "ev:autopsy"
+        ],
+        "lines": [
+          "s4-04a.lead.player.06"
+        ]
+      },
+      {
+        "id": "nyquist",
+        "label": "Retain a pediatric infectious disease specialist",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Someone who knows what antibiotics hide.",
+        "summary": "Dr. Halvard Nyquist: amoxicillin by mouth can partly treat meningitis and blunt its signs for a day or more, which is why Monday looked like an ear infection and Tuesday morning looked better. The 4:12 rash looks like an amoxicillin rash. By Tuesday evening the brain swelling was probably under way, and he can't say treatment then would probably have saved Finn. He'll testify.",
+        "reveals": [
+          "ev:expert"
+        ],
+        "lines": [
+          "s4-04a.lead.nyquist.01"
+        ]
+      },
+      {
+        "id": "opal",
+        "label": "Talk to Opal at the farm",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She brought the garlic.",
+        "summary": "Opal raised five children on the farm down the road. She looked at the 4:12 photo and texted back \"thats heat rash or the pills. cool bath. ill bring elderflower and garlic for his socks\". She came over at six and left at eight; Finn was asleep and \"not as hot\". She says it was her idea and nobody else's. She'll testify.",
+        "reveals": [],
+        "lines": [
+          "s4-04a.lead.opal.01"
+        ]
+      },
+      {
+        "id": "neighbour",
+        "label": "Ask the nearest neighbour what she saw",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Half a mile down the grid road.",
+        "summary": "The nearest neighbour saw Opal's truck come and go on Tuesday evening and the ambulance on Wednesday morning. Nothing else.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-04a.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-file",
+      "label": "Keep out the old child protection file",
+      "argument": "Fourteen months before Finn died, a caseworker looked into a broken arm and closed the file as unfounded. The Crown wants the jury to hear about it to explain why Ms. Ellwood stayed away from the hospital. Whatever small value that has is swamped by its prejudice: the jury will hear \"child protection\" and think \"bad mother\". The file, and every reference to it, should be kept out.",
+      "requires": [
+        "fact:file"
+      ],
+      "grantedLines": [
+        "s4-04a.motion.fairweather.01",
+        "s4-04a.motion.duquette.01"
+      ],
+      "deniedLines": [
+        "s4-04a.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to failing to provide the necessaries",
+    "terms": "Saskia pleads guilty to failing to provide the necessaries of life, and the manslaughter charge is withdrawn. The Crown and defence jointly ask for two years less a day, served in the community, and three years' probation.",
+    "pressure": {
+      "ids": [
+        "ev:chart",
+        "ev:photo",
+        "ev:search",
+        "ev:texts",
+        "ev:autopsy"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-04a.offer.duquette.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "any-parent",
+      "label": "What any parent would do",
+      "summary": "A feverish toddler, a call to the nurse, a doctor's visit, antibiotics on time and a rash she'd been warned about. Saskia did what parents do, and what she was told to do.",
+      "shift": {
+        "departure": -1
+      },
+      "themes": [
+        {
+          "id": "the-calendar",
+          "label": "The calendar",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "s4-04a.opening.player.01"
+          ]
+        },
+        {
+          "id": "every-winter",
+          "label": "Every winter",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "s4-04a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-doctor-said",
+      "label": "The doctor said",
+      "summary": "A doctor examined Finn on Monday, found an ear infection, and told Saskia the antibiotic might cause a rash. When a rash came, she checked it the way she'd learned to.",
+      "requires": [
+        "ev:chart"
+      ],
+      "shift": {
+        "departure": -1,
+        "signs": -1
+      },
+      "themes": [
+        {
+          "id": "ear-infection",
+          "label": "An ear infection",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "s4-04a.opening.player.03"
+          ]
+        },
+        {
+          "id": "expect-a-rash",
+          "label": "Expect a rash",
+          "issues": [
+            "signs"
+          ],
+          "lines": [
+            "s4-04a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "already-there",
+      "label": "It was already there",
+      "summary": "The meningitis had been in Finn for two or three days, hidden by the antibiotic, before anyone could have seen it. Nobody can say that going in on Tuesday night would have saved him.",
+      "requires": [
+        "ev:autopsy"
+      ],
+      "shift": {
+        "cause": -2
+      },
+      "themes": [
+        {
+          "id": "sunday-night",
+          "label": "Since Sunday night",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "s4-04a.opening.player.05"
+          ]
+        },
+        {
+          "id": "hidden",
+          "label": "Hidden",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "s4-04a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "rezaei",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "rz-back",
+          "topic": "Come back if worse",
+          "lines": [
+            "s4-04a.direct.duquette.01",
+            "s4-04a.direct.rezaei.01"
+          ],
+          "effects": {
+            "departure": 4
+          }
+        },
+        {
+          "id": "rz-sheet",
+          "topic": "The sheet",
+          "lines": [
+            "s4-04a.direct.duquette.02",
+            "s4-04a.direct.rezaei.02"
+          ],
+          "effects": {
+            "signs": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rz-x-monday",
+          "kind": "question",
+          "topic": "Monday",
+          "lines": [
+            "s4-04a.cross.player.01",
+            "s4-04a.cross.rezaei.01"
+          ],
+          "effects": {
+            "signs": -2
+          }
+        },
+        {
+          "id": "rz-x-rash",
+          "kind": "question",
+          "topic": "Expect a rash",
+          "requires": [
+            "ev:chart"
+          ],
+          "lines": [
+            "s4-04a.cross.player.02",
+            "s4-04a.cross.rezaei.02"
+          ],
+          "effects": {
+            "signs": -4,
+            "departure": -2
+          }
+        },
+        {
+          "id": "rz-x-press",
+          "kind": "press",
+          "topic": "Already there",
+          "composure": 30,
+          "holdLines": [
+            "s4-04a.cross.rezaei.03"
+          ],
+          "lines": [
+            "s4-04a.cross.player.03",
+            "s4-04a.cross.rezaei.04"
+          ],
+          "effects": {
+            "cause": -4,
+            "signs": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "ostrowski",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "os-arrival",
+          "topic": "On arrival",
+          "lines": [
+            "s4-04a.direct.duquette.03",
+            "s4-04a.direct.ostrowski.01"
+          ],
+          "effects": {
+            "signs": 3
+          }
+        },
+        {
+          "id": "os-socks",
+          "topic": "His socks",
+          "lines": [
+            "s4-04a.direct.duquette.04",
+            "s4-04a.direct.ostrowski.02"
+          ],
+          "effects": {
+            "departure": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "os-x-glass",
+          "kind": "question",
+          "topic": "What she told you",
+          "lines": [
+            "s4-04a.cross.player.04",
+            "s4-04a.cross.ostrowski.01"
+          ],
+          "effects": {
+            "signs": -3
+          }
+        },
+        {
+          "id": "os-x-hours",
+          "kind": "question",
+          "topic": "Hours",
+          "lines": [
+            "s4-04a.cross.player.05",
+            "s4-04a.cross.ostrowski.02"
+          ],
+          "effects": {
+            "signs": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "len",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "le-take",
+          "topic": "Take him in",
+          "lines": [
+            "s4-04a.direct.duquette.05",
+            "s4-04a.direct.len.01"
+          ],
+          "effects": {
+            "departure": 5
+          }
+        },
+        {
+          "id": "le-file",
+          "topic": "Her answer",
+          "excludedBy": "exclude-file",
+          "lines": [
+            "s4-04a.direct.duquette.06",
+            "s4-04a.direct.len.02"
+          ],
+          "effects": {
+            "departure": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "le-x-text",
+          "kind": "impeach",
+          "topic": "Your text",
+          "requires": [
+            "ev:texts"
+          ],
+          "after": "said:le-take",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-04a.cross.player.06",
+            "s4-04a.cross.len.01"
+          ],
+          "effects": {
+            "departure": -5
+          }
+        },
+        {
+          "id": "le-x-dying",
+          "kind": "question",
+          "topic": "Dying",
+          "lines": [
+            "s4-04a.cross.player.07",
+            "s4-04a.cross.len.02"
+          ],
+          "effects": {
+            "signs": -3
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-04a.broken.len.01"
+        ],
+        "effects": {
+          "departure": -4
+        }
+      }
+    },
+    {
+      "id": "mabry",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "mb-signs",
+          "topic": "Tuesday afternoon",
+          "lines": [
+            "s4-04a.direct.duquette.07",
+            "s4-04a.direct.mabry.01"
+          ],
+          "effects": {
+            "signs": 4
+          }
+        },
+        {
+          "id": "mb-nine",
+          "topic": "Nine in ten",
+          "lines": [
+            "s4-04a.direct.duquette.08",
+            "s4-04a.direct.mabry.02"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        },
+        {
+          "id": "mb-emergency",
+          "topic": "Until proved otherwise",
+          "lines": [
+            "s4-04a.direct.duquette.09",
+            "s4-04a.direct.mabry.03"
+          ],
+          "effects": {
+            "departure": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mb-x-photo",
+          "kind": "question",
+          "topic": "The 4:12 photo",
+          "requires": [
+            "ev:photo"
+          ],
+          "lines": [
+            "s4-04a.cross.player.08",
+            "s4-04a.cross.mabry.01"
+          ],
+          "effects": {
+            "signs": -5
+          }
+        },
+        {
+          "id": "mb-x-autopsy",
+          "kind": "question",
+          "topic": "How long",
+          "requires": [
+            "ev:autopsy"
+          ],
+          "lines": [
+            "s4-04a.cross.player.09",
+            "s4-04a.cross.mabry.02"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        },
+        {
+          "id": "mb-x-certain",
+          "kind": "question",
+          "topic": "Nine in ten",
+          "lines": [
+            "s4-04a.cross.player.10",
+            "s4-04a.cross.mabry.03"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyquist",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "requires": [
+        "lead:nyquist"
+      ],
+      "direct": [
+        {
+          "id": "ny-masked",
+          "topic": "A disguise",
+          "lines": [
+            "s4-04a.direct.player.01",
+            "s4-04a.direct.nyquist.01"
+          ],
+          "effects": {
+            "signs": -5
+          }
+        },
+        {
+          "id": "ny-tuesday",
+          "topic": "Tuesday night",
+          "lines": [
+            "s4-04a.direct.player.02",
+            "s4-04a.direct.nyquist.02"
+          ],
+          "effects": {
+            "cause": -6
+          }
+        },
+        {
+          "id": "ny-blanch",
+          "topic": "The glass test",
+          "requires": [
+            "ev:photo"
+          ],
+          "lines": [
+            "s4-04a.direct.player.03",
+            "s4-04a.direct.nyquist.03"
+          ],
+          "effects": {
+            "signs": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ny-x-defence",
+          "kind": "question",
+          "topic": "For the defence",
+          "lines": [
+            "s4-04a.cross.duquette.01",
+            "s4-04a.cross.nyquist.01"
+          ],
+          "effects": {
+            "cause": 2
+          }
+        },
+        {
+          "id": "ny-x-own",
+          "kind": "question",
+          "topic": "Your own child",
+          "lines": [
+            "s4-04a.cross.duquette.02",
+            "s4-04a.cross.nyquist.02"
+          ],
+          "effects": {
+            "departure": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "opal",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 60,
+      "requires": [
+        "lead:opal"
+      ],
+      "direct": [
+        {
+          "id": "op-heat",
+          "topic": "Heat rash",
+          "lines": [
+            "s4-04a.direct.player.04",
+            "s4-04a.direct.opal.01"
+          ],
+          "effects": {
+            "signs": -3,
+            "departure": -2
+          }
+        },
+        {
+          "id": "op-mine",
+          "topic": "Her idea",
+          "lines": [
+            "s4-04a.direct.player.05",
+            "s4-04a.direct.opal.02"
+          ],
+          "effects": {
+            "departure": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "op-x-garlic",
+          "kind": "question",
+          "topic": "Garlic",
+          "lines": [
+            "s4-04a.cross.duquette.03",
+            "s4-04a.cross.opal.01"
+          ],
+          "effects": {
+            "departure": 3
+          }
+        },
+        {
+          "id": "op-x-welfare",
+          "kind": "question",
+          "topic": "The hospital",
+          "excludedBy": "exclude-file",
+          "lines": [
+            "s4-04a.cross.duquette.04",
+            "s4-04a.cross.opal.02"
+          ],
+          "effects": {
+            "departure": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "saskia",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "sa-doctor",
+          "topic": "The doctor",
+          "lines": [
+            "s4-04a.direct.player.06",
+            "s4-04a.direct.saskia.01"
+          ],
+          "effects": {
+            "departure": -3
+          }
+        },
+        {
+          "id": "sa-glass",
+          "topic": "The glass",
+          "requires": [
+            "fact:glass"
+          ],
+          "lines": [
+            "s4-04a.direct.player.07",
+            "s4-04a.direct.saskia.02"
+          ],
+          "effects": {
+            "signs": -5
+          }
+        },
+        {
+          "id": "sa-morning",
+          "topic": "The plan",
+          "lines": [
+            "s4-04a.direct.player.08",
+            "s4-04a.direct.saskia.03"
+          ],
+          "effects": {
+            "departure": -3
+          }
+        },
+        {
+          "id": "sa-arm",
+          "topic": "The last time",
+          "excludedBy": "exclude-file",
+          "lines": [
+            "s4-04a.direct.player.09",
+            "s4-04a.direct.saskia.04"
+          ],
+          "effects": {
+            "departure": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sa-x-sheet",
+          "kind": "question",
+          "topic": "The sheet",
+          "lines": [
+            "s4-04a.cross.duquette.05",
+            "s4-04a.cross.saskia.01"
+          ],
+          "effects": {
+            "signs": 3
+          }
+        },
+        {
+          "id": "sa-x-search",
+          "kind": "question",
+          "topic": "You searched",
+          "lines": [
+            "s4-04a.cross.duquette.06",
+            "s4-04a.cross.saskia.02"
+          ],
+          "effects": {
+            "signs": 2
+          }
+        },
+        {
+          "id": "sa-x-press",
+          "kind": "press",
+          "topic": "Garlic",
+          "composure": 30,
+          "holdLines": [
+            "s4-04a.cross.saskia.03"
+          ],
+          "lines": [
+            "s4-04a.cross.duquette.07",
+            "s4-04a.cross.saskia.04"
+          ],
+          "effects": {
+            "departure": 2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-04a.broken.saskia.01"
+        ],
+        "effects": {
+          "signs": 5
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "sheet-ex",
+      "name": "the fever sheet",
+      "description": "Greyhorn Medical Clinic, \"Fever in young children\": go to emergency for a rash that does not fade when pressed, a stiff neck, or a child who is very sleepy or hard to wake.",
+      "side": "claim",
+      "through": [
+        "rezaei",
+        "saskia",
+        "mabry"
+      ],
+      "effects": {
+        "signs": 3
+      },
+      "lines": [
+        "s4-04a.exhibit.duquette.01"
+      ]
+    },
+    {
+      "id": "search-ex",
+      "name": "the Crown's phone summary",
+      "description": "Saskia Ellwood's phone, Tuesday 9:52 p.m.: search, \"meningitis rash glass test\".",
+      "side": "claim",
+      "through": [
+        "saskia",
+        "mabry"
+      ],
+      "effects": {
+        "signs": 4
+      },
+      "lines": [
+        "s4-04a.exhibit.duquette.02"
+      ]
+    },
+    {
+      "id": "pcr-ex",
+      "name": "the paramedic report",
+      "description": "Greyhorn EMS, 6:05 a.m.: \"Pt mottled, barely responsive. Non-blanching purple rash, trunk and legs. Garlic cloves in socks. Mother states 'thought it was heat rash, did glass test last night.'\"",
+      "side": "claim",
+      "through": [
+        "ostrowski",
+        "saskia",
+        "mabry"
+      ],
+      "effects": {
+        "signs": 2,
+        "departure": 2
+      },
+      "lines": [
+        "s4-04a.exhibit.duquette.03"
+      ]
+    },
+    {
+      "id": "chart-ex",
+      "name": "the clinic's chart",
+      "description": "Monday 2:20 p.m.: \"R ear drum red, bulging. Neck supple. No rash. Alert, playful. Amoxicillin. Advised re possible amoxicillin rash, usually harmless. Return if worse or not improving in 48 h.\"",
+      "side": "defence",
+      "through": [
+        "rezaei",
+        "mabry",
+        "nyquist",
+        "saskia"
+      ],
+      "effects": {
+        "signs": -2,
+        "departure": -3
+      },
+      "requires": [
+        "ev:chart"
+      ],
+      "lines": [
+        "s4-04a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "nurse-ex",
+      "name": "the Nurse Line log",
+      "description": "Sunday 10:14 a.m., eleven minutes: fever two days, drinking, wet diapers, playing between doses. Fever medicine and fluids; a doctor if fever lasts over 72 hours.",
+      "side": "defence",
+      "through": [
+        "saskia",
+        "mabry"
+      ],
+      "effects": {
+        "departure": -2
+      },
+      "requires": [
+        "ev:nurse"
+      ],
+      "lines": [
+        "s4-04a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "photo-ex",
+      "name": "the 4:12 photo",
+      "description": "Full size: pink, blotchy, slightly raised patches on Finn's tummy and back, with pale skin between. No pinpoint spots, no purple.",
+      "side": "defence",
+      "through": [
+        "mabry",
+        "nyquist",
+        "saskia",
+        "opal"
+      ],
+      "effects": {
+        "signs": -4
+      },
+      "requires": [
+        "ev:photo"
+      ],
+      "lines": [
+        "s4-04a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "fullsearch-ex",
+      "name": "the full phone extraction",
+      "description": "9:52 p.m., \"meningitis rash glass test\"; 9:54, a two-minute video, \"How to do the glass test\"; 9:58, \"amoxicillin rash toddler\"; 10:03, \"how long does amoxicillin rash last\"; 1:07 a.m., \"ibuprofen dose 12 kg\".",
+      "side": "defence",
+      "through": [
+        "saskia",
+        "mabry",
+        "nyquist"
+      ],
+      "effects": {
+        "signs": -3
+      },
+      "requires": [
+        "ev:search"
+      ],
+      "lines": [
+        "s4-04a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "Len's text",
+      "description": "Tuesday 8:41 p.m., Len: \"if hes not better by morning we take him in. flying out at 5 home by 10. love u both\". Saskia: \"ok. hes sleeping. ill check him every couple hrs\".",
+      "side": "defence",
+      "through": [
+        "len",
+        "saskia"
+      ],
+      "effects": {
+        "departure": -3
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "s4-04a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "autopsy-ex",
+      "name": "the autopsy report, page 6",
+      "description": "\"The inflammatory changes in the meninges are consistent with a duration of 48 to 72 hours or more.\"",
+      "side": "defence",
+      "through": [
+        "mabry",
+        "nyquist"
+      ],
+      "effects": {
+        "cause": -4
+      },
+      "requires": [
+        "ev:autopsy"
+      ],
+      "lines": [
+        "s4-04a.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "c-doctor",
+      "party": "defence",
+      "label": "The doctor said",
+      "issue": "departure",
+      "delta": -4,
+      "needs": [
+        "exhibit:chart-ex"
+      ],
+      "lines": [
+        "s4-04a.closing.player.01"
+      ]
+    },
+    {
+      "id": "c-glass",
+      "party": "defence",
+      "label": "The glass",
+      "issue": "signs",
+      "delta": -4,
+      "needs": [
+        "exhibit:fullsearch-ex"
+      ],
+      "lines": [
+        "s4-04a.closing.player.02"
+      ]
+    },
+    {
+      "id": "c-plan",
+      "party": "defence",
+      "label": "By morning",
+      "issue": "departure",
+      "delta": -3,
+      "needs": [
+        "impeached:le-x-text"
+      ],
+      "lines": [
+        "s4-04a.closing.player.03"
+      ]
+    },
+    {
+      "id": "c-photo",
+      "party": "defence",
+      "label": "Pink, not purple",
+      "issue": "signs",
+      "delta": -3,
+      "needs": [
+        "exhibit:photo-ex"
+      ],
+      "lines": [
+        "s4-04a.closing.player.04"
+      ]
+    },
+    {
+      "id": "c-sunday",
+      "party": "defence",
+      "label": "Since Sunday",
+      "issue": "cause",
+      "delta": -4,
+      "needs": [
+        "exhibit:autopsy-ex"
+      ],
+      "lines": [
+        "s4-04a.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-probably",
+      "party": "defence",
+      "label": "\"Not with certainty\"",
+      "issue": "cause",
+      "delta": -3,
+      "needs": [
+        "said:mb-x-certain"
+      ],
+      "lines": [
+        "s4-04a.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-sheet",
+      "party": "claim",
+      "label": "The sheet",
+      "issue": "signs",
+      "delta": 4,
+      "needs": [
+        "said:rz-sheet"
+      ],
+      "lines": [
+        "s4-04a.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "k-socks",
+      "party": "claim",
+      "label": "Garlic",
+      "issue": "departure",
+      "delta": 4,
+      "needs": [
+        "said:os-socks"
+      ],
+      "lines": [
+        "s4-04a.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "k-nine",
+      "party": "claim",
+      "label": "Nine in ten",
+      "issue": "cause",
+      "delta": 4,
+      "needs": [
+        "said:mb-nine"
+      ],
+      "lines": [
+        "s4-04a.closing.duquette.03"
+      ]
+    },
+    {
+      "id": "k-file",
+      "party": "claim",
+      "label": "A file",
+      "issue": "departure",
+      "delta": 3,
+      "needs": [
+        "said:le-file"
+      ],
+      "lines": [
+        "s4-04a.closing.duquette.04"
+      ]
+    },
+    {
+      "id": "k-searched",
+      "party": "claim",
+      "label": "She typed it",
+      "issue": "signs",
+      "delta": 3,
+      "needs": [
+        "exhibit:search-ex"
+      ],
+      "lines": [
+        "s4-04a.closing.duquette.05"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "signs",
+      "departure"
+    ],
+    "label": "Failing to provide the necessaries of life"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-04a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-04a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-04a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-04a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-04a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-04a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "s4-04a.recall.duquette.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:met"
+      ],
+      "unless": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "s4-04a.recall.duquette.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "s4-04a.recall.duquette.03"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-04a.outcome.fairweather.01",
+      "s4-04a.outcome.saskia.01",
+      "s4-04a.outcome.duquette.01"
+    ],
+    "partial": [
+      "s4-04a.outcome.fairweather.02",
+      "s4-04a.outcome.saskia.02",
+      "s4-04a.outcome.duquette.02"
+    ],
+    "hung": [
+      "s4-04a.outcome.fairweather.03",
+      "s4-04a.outcome.saskia.03",
+      "s4-04a.outcome.duquette.03"
+    ],
+    "loss": [
+      "s4-04a.outcome.fairweather.04",
+      "s4-04a.outcome.saskia.04",
+      "s4-04a.outcome.duquette.04"
+    ]
+  },
+  "jury": {
+    "blocs": [
+      {
+        "id": "parents",
+        "label": "the four parents of small children",
+        "size": 4,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "departure"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Every one of them has sat up with a feverish toddler and a bottle of pink medicine. They are asking themselves what they would have done."
+      },
+      {
+        "id": "health",
+        "label": "the two nurses and the pharmacist",
+        "size": 3,
+        "lean": -1,
+        "attention": 75,
+        "listens": [
+          "signs",
+          "cause"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They know the glass test and the fever sheet by heart. They want to know exactly what the rash looked like, and when."
+      },
+      {
+        "id": "farms",
+        "label": "the three from farms and small towns",
+        "size": 3,
+        "lean": 1,
+        "attention": 55,
+        "listens": [
+          "departure"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They grew up with garlic in their socks and a mother who said to sleep it off. They also know how far the hospital is at night."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest",
+        "size": 2,
+        "lean": -1,
+        "attention": 45,
+        "listens": [
+          "signs"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They'd have looked it up and gone in. They want to know why she didn't."
+      }
+    ]
+  },
+  "memento": {
+    "id": "tractor-magnet",
+    "name": "A rubber tractor magnet",
+    "description": "A red rubber tractor from the Ellwoods' fridge, its wheels chewed soft. Saskia's note with it: \"He called every tractor a Finn truck. It held up the calendar. Thank you for reading every line of it.\""
+  },
+  "lines": [
+    {
+      "id": "s4-04a.intake.player.01",
+      "speaker": "player",
+      "text": "Manslaughter by failing to provide the necessaries of life. The Crown has to prove a marked departure from what a reasonable parent would do, and that it helped cause his death."
+    },
+    {
+      "id": "s4-04a.intake.saskia.01",
+      "speaker": "saskia",
+      "text": "Everyone keeps saying \"meningitis\" to me like I should have known the word. The doctor said ear infection. I wrote it on the calendar.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.intake.player.02",
+      "speaker": "player",
+      "text": "If the jury doubts the delay caused his death, they can still convict her of failing to provide the necessaries. Two fights, then: what she should have done, and whether it would have mattered."
+    },
+    {
+      "id": "s4-04a.intake.saskia.02",
+      "speaker": "saskia",
+      "text": "Len sleeps in Finn's room now. On the floor. I don't say anything.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "When the paramedic lifted Finn Ellwood off his bed, members of the jury, there were cloves of garlic in his socks. That was the treatment."
+    },
+    {
+      "id": "s4-04a.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "The doctor gave her a sheet. A rash that won't fade. Very sleepy. Hard to wake. She stuck it on the fridge. Then she watched it happen."
+    },
+    {
+      "id": "s4-04a.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "Children with meningitis who reach a hospital in time live. Nine in ten of them. Finn didn't get the chance."
+    },
+    {
+      "id": "s4-04a.lead.saskia.01",
+      "speaker": "saskia",
+      "text": "I pressed the glass on him like the video said. They went white. I sat on the bathroom floor and cried because I was so relieved.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.lead.player.01",
+      "speaker": "player",
+      "text": "Sunday morning, eleven minutes with a nurse, and a doctor the next afternoon. That's a mother asking for help."
+    },
+    {
+      "id": "s4-04a.lead.player.02",
+      "speaker": "player",
+      "text": "\"Advised re possible amoxicillin rash, usually harmless.\" The doctor told her to expect a rash."
+    },
+    {
+      "id": "s4-04a.lead.player.03",
+      "speaker": "player",
+      "text": "Full size, it's pink and blotchy, with clear skin between. That's not the rash on the paramedic's report."
+    },
+    {
+      "id": "s4-04a.lead.player.04",
+      "speaker": "player",
+      "text": "She searched for meningitis, did the test, and then searched for the rash the doctor had warned her about. In that order."
+    },
+    {
+      "id": "s4-04a.lead.player.05",
+      "speaker": "player",
+      "text": "\"If he's not better by morning, we take him in.\" Both parents made that plan."
+    },
+    {
+      "id": "s4-04a.lead.player.06",
+      "speaker": "player",
+      "text": "Forty-eight to seventy-two hours or more. The meningitis was there when the doctor looked in his ear on Monday."
+    },
+    {
+      "id": "s4-04a.lead.nyquist.01",
+      "speaker": "nyquist",
+      "text": "Oral antibiotics are a good disguise. They knock the fever back just enough that everyone, including the doctor, relaxes."
+    },
+    {
+      "id": "s4-04a.lead.opal.01",
+      "speaker": "opal",
+      "text": "My mother put garlic in our socks and we all lived. I'm not saying it does anything. I'm saying it doesn't hurt. I'm saying I said it, not her.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.lead.player.07",
+      "speaker": "player",
+      "text": "A truck at six, an ambulance at dawn. She saw what everyone already knows."
+    },
+    {
+      "id": "s4-04a.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "A closed, unfounded file is not evidence of anything except that someone made a call. The jury won't hear about it from either side. Mr. Duquette, make sure your witnesses know that."
+    },
+    {
+      "id": "s4-04a.motion.duquette.01",
+      "speaker": "duquette",
+      "text": "They'll know, My Lord. The Crown doesn't need it."
+    },
+    {
+      "id": "s4-04a.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "It goes to what was in her mind on the Tuesday night, and that's the heart of this case. It's admitted. I'll tell the jury plainly that the file was closed as unfounded and that it's no evidence she was a bad mother."
+    },
+    {
+      "id": "s4-04a.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "She pleads to failing to provide, I drop the manslaughter, and she goes home tonight to serve it there. I don't want to put that woman in a cell, Counsel. Don't make me ask a jury to."
+    },
+    {
+      "id": "s4-04a.opening.player.01",
+      "speaker": "player",
+      "text": "Every dose of Finn's antibiotic is written on the Ellwoods' kitchen calendar, in Saskia's handwriting, on time."
+    },
+    {
+      "id": "s4-04a.opening.player.02",
+      "speaker": "player",
+      "text": "Every parent in this room has had a week like this: a fever, a clinic, a prescription, a rash, a long night. Saskia had it too."
+    },
+    {
+      "id": "s4-04a.opening.player.03",
+      "speaker": "player",
+      "text": "On Monday afternoon a doctor looked in Finn's ears, felt his neck and wrote: \"Alert, playful. Ear infection.\""
+    },
+    {
+      "id": "s4-04a.opening.player.04",
+      "speaker": "player",
+      "text": "The same doctor told her the antibiotic could bring out a rash. On Tuesday afternoon, it did."
+    },
+    {
+      "id": "s4-04a.opening.player.05",
+      "speaker": "player",
+      "text": "The pathologist dates the infection back two to three days or more. That's Sunday night. That's before the doctor saw him."
+    },
+    {
+      "id": "s4-04a.opening.player.06",
+      "speaker": "player",
+      "text": "The antibiotic didn't cure Finn's meningitis. It hid it, from his mother and from his doctor, until it was too late for either of them."
+    },
+    {
+      "id": "s4-04a.direct.duquette.01",
+      "speaker": "duquette",
+      "text": "Dr. Rezaei, what did you tell Ms. Ellwood when she left on Monday?"
+    },
+    {
+      "id": "s4-04a.direct.rezaei.01",
+      "speaker": "rezaei",
+      "text": "To come back if he got worse, or wasn't better in forty-eight hours. I say it to every parent."
+    },
+    {
+      "id": "s4-04a.direct.duquette.02",
+      "speaker": "duquette",
+      "text": "Did you give her anything in writing?"
+    },
+    {
+      "id": "s4-04a.direct.rezaei.02",
+      "speaker": "rezaei",
+      "text": "Our sheet for fevers in small children. A rash that doesn't fade. A stiff neck. Very sleepy or hard to wake. Go to emergency."
+    },
+    {
+      "id": "s4-04a.cross.player.01",
+      "speaker": "player",
+      "text": "On Monday, you felt Finn's neck and looked at his skin. What did you write?"
+    },
+    {
+      "id": "s4-04a.cross.rezaei.01",
+      "speaker": "rezaei",
+      "text": "Neck supple. No rash. Alert, playful. A red, bulging ear drum."
+    },
+    {
+      "id": "s4-04a.cross.player.02",
+      "speaker": "player",
+      "text": "Your own chart: \"Advised re possible amoxicillin rash, usually harmless.\" You told her to expect a rash."
+    },
+    {
+      "id": "s4-04a.cross.rezaei.02",
+      "speaker": "rezaei",
+      "text": "I told her it might happen. It's common in toddlers."
+    },
+    {
+      "id": "s4-04a.cross.rezaei.03",
+      "speaker": "rezaei",
+      "text": "I examined the child in front of me. He had an ear infection."
+    },
+    {
+      "id": "s4-04a.cross.player.03",
+      "speaker": "player",
+      "text": "Looking back, Doctor, did Finn already have meningitis when he was sitting on your table on Monday?"
+    },
+    {
+      "id": "s4-04a.cross.rezaei.04",
+      "speaker": "rezaei",
+      "text": "He may have. Antibiotics by mouth can hide it. I've thought about that every day since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.direct.duquette.03",
+      "speaker": "duquette",
+      "text": "What did you find when you reached Finn at 6:05 that morning?"
+    },
+    {
+      "id": "s4-04a.direct.ostrowski.01",
+      "speaker": "ostrowski",
+      "text": "Mottled, cold hands and feet, barely responsive. A purple rash on his trunk and legs that didn't fade when I pressed it."
+    },
+    {
+      "id": "s4-04a.direct.duquette.04",
+      "speaker": "duquette",
+      "text": "What did you find when you took off his socks?"
+    },
+    {
+      "id": "s4-04a.direct.ostrowski.02",
+      "speaker": "ostrowski",
+      "text": "Garlic. Cloves of garlic, against the soles of his feet. And a cold mug of some kind of tea on the night table."
+    },
+    {
+      "id": "s4-04a.cross.player.04",
+      "speaker": "player",
+      "text": "What did Ms. Ellwood tell you in the ambulance about the rash?"
+    },
+    {
+      "id": "s4-04a.cross.ostrowski.01",
+      "speaker": "ostrowski",
+      "text": "That she'd done the glass test the night before and it faded then. She kept saying it."
+    },
+    {
+      "id": "s4-04a.cross.player.05",
+      "speaker": "player",
+      "text": "In your experience, how fast can a rash like that come on?"
+    },
+    {
+      "id": "s4-04a.cross.ostrowski.02",
+      "speaker": "ostrowski",
+      "text": "Hours. I've seen it spread while I was in the room."
+    },
+    {
+      "id": "s4-04a.direct.duquette.05",
+      "speaker": "duquette",
+      "text": "Mr. Ellwood, what did you tell your wife on the phone on Tuesday night?"
+    },
+    {
+      "id": "s4-04a.direct.len.01",
+      "speaker": "len",
+      "text": "I told her to take him in.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.direct.duquette.06",
+      "speaker": "duquette",
+      "text": "What did she say?"
+    },
+    {
+      "id": "s4-04a.direct.len.02",
+      "speaker": "len",
+      "text": "That if she took him in at night with spots, they'd open a file on us again."
+    },
+    {
+      "id": "s4-04a.cross.player.06",
+      "speaker": "player",
+      "text": "Eleven minutes after that call you texted her: \"If he's not better by morning, we take him in. Flying out at five, home by ten.\" That was the plan you made together, wasn't it?"
+    },
+    {
+      "id": "s4-04a.cross.len.01",
+      "speaker": "len",
+      "text": "Yes. That was the plan. I said take him in, and then we decided morning. Both of us.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.cross.player.07",
+      "speaker": "player",
+      "text": "On Tuesday night, did either of you think Finn was dying?"
+    },
+    {
+      "id": "s4-04a.cross.len.02",
+      "speaker": "len",
+      "text": "No. God, no. We thought he had an ear infection."
+    },
+    {
+      "id": "s4-04a.broken.len.01",
+      "speaker": "len",
+      "text": "I was eight hundred kilometres away in a bunkhouse. It's easy to say \"take him in\" from a bunkhouse. She was the one awake with him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.direct.duquette.07",
+      "speaker": "duquette",
+      "text": "Dr. Mabry, what does it mean when a feverish toddler is very sleepy and screams when he's picked up?"
+    },
+    {
+      "id": "s4-04a.direct.mabry.01",
+      "speaker": "mabry",
+      "text": "It's a classic sign of meningitis. Being moved hurts. With a rash on top, I'd want that child in emergency within the hour."
+    },
+    {
+      "id": "s4-04a.direct.duquette.08",
+      "speaker": "duquette",
+      "text": "If Finn had reached a hospital on Tuesday evening, what would his chances have been?"
+    },
+    {
+      "id": "s4-04a.direct.mabry.02",
+      "speaker": "mabry",
+      "text": "Good. With treatment, about nine children in ten survive pneumococcal meningitis. Without it, almost none."
+    },
+    {
+      "id": "s4-04a.direct.duquette.09",
+      "speaker": "duquette",
+      "text": "How should a parent treat a rash in a feverish child?"
+    },
+    {
+      "id": "s4-04a.direct.mabry.03",
+      "speaker": "mabry",
+      "text": "As an emergency until a doctor says otherwise. Every pediatric nurse in the province says so."
+    },
+    {
+      "id": "s4-04a.cross.player.08",
+      "speaker": "player",
+      "text": "Here is the 4:12 photo at full size. Pink, blotchy, raised, with clear skin between. Is that the rash of meningitis?"
+    },
+    {
+      "id": "s4-04a.cross.mabry.01",
+      "speaker": "mabry",
+      "text": "No. That looks like an amoxicillin rash, or a viral one. The rash the paramedic saw came later."
+    },
+    {
+      "id": "s4-04a.cross.player.09",
+      "speaker": "player",
+      "text": "The pathologist puts the inflammation at forty-eight to seventy-two hours or more. When did Finn's meningitis start?"
+    },
+    {
+      "id": "s4-04a.cross.mabry.02",
+      "speaker": "mabry",
+      "text": "Probably by Sunday night or Monday. Before the clinic visit, yes."
+    },
+    {
+      "id": "s4-04a.cross.player.10",
+      "speaker": "player",
+      "text": "Your nine in ten is for children who arrive before the brain swells. Can you tell this jury Finn would have lived?"
+    },
+    {
+      "id": "s4-04a.cross.mabry.03",
+      "speaker": "mabry",
+      "text": "Not with certainty. I think it's more likely than not."
+    },
+    {
+      "id": "s4-04a.direct.player.01",
+      "speaker": "player",
+      "text": "Dr. Nyquist, what does amoxicillin by mouth do to meningitis?"
+    },
+    {
+      "id": "s4-04a.direct.nyquist.01",
+      "speaker": "nyquist",
+      "text": "It can partly treat it and blunt the signs for a day or more. That's why Monday looked like an ear infection and Tuesday morning looked better."
+    },
+    {
+      "id": "s4-04a.direct.player.02",
+      "speaker": "player",
+      "text": "Would treatment on Tuesday evening probably have saved Finn?"
+    },
+    {
+      "id": "s4-04a.direct.nyquist.02",
+      "speaker": "nyquist",
+      "text": "I can't say that. By then the brain swelling was probably under way. Some of those children live. Many don't."
+    },
+    {
+      "id": "s4-04a.direct.player.03",
+      "speaker": "player",
+      "text": "What do you see in the 4:12 photo?"
+    },
+    {
+      "id": "s4-04a.direct.nyquist.03",
+      "speaker": "nyquist",
+      "text": "A blotchy, raised rash with normal skin between: typical of amoxicillin in a toddler. A meningitis rash is pinpoint and purple, and it doesn't fade under glass."
+    },
+    {
+      "id": "s4-04a.cross.duquette.01",
+      "speaker": "duquette",
+      "text": "You've testified for the defence in eleven of your last twelve cases, Doctor."
+    },
+    {
+      "id": "s4-04a.cross.nyquist.01",
+      "speaker": "nyquist",
+      "text": "Defence lawyers call me. Crowns usually call the hospital where the child died."
+    },
+    {
+      "id": "s4-04a.cross.duquette.02",
+      "speaker": "duquette",
+      "text": "A fever five days long, a sleepy toddler and a rash. You'd have your own child seen that night, wouldn't you?"
+    },
+    {
+      "id": "s4-04a.cross.nyquist.02",
+      "speaker": "nyquist",
+      "text": "I'm a pediatrician. Yes. I'd also have known what I was looking at."
+    },
+    {
+      "id": "s4-04a.direct.player.04",
+      "speaker": "player",
+      "text": "Mrs. Ellwood, what did you say when Saskia sent you the photo?"
+    },
+    {
+      "id": "s4-04a.direct.opal.01",
+      "speaker": "opal",
+      "text": "That it was heat rash or the pills, and to give him a cool bath. I raised five. I've seen a hundred rashes."
+    },
+    {
+      "id": "s4-04a.direct.player.05",
+      "speaker": "player",
+      "text": "Whose idea were the garlic and the tea?"
+    },
+    {
+      "id": "s4-04a.direct.opal.02",
+      "speaker": "opal",
+      "text": "Mine. Saskia gave him his medicine on time, every time. The garlic was me being an old woman."
+    },
+    {
+      "id": "s4-04a.cross.duquette.03",
+      "speaker": "duquette",
+      "text": "You sent garlic and elderflower tea for a little boy with meningitis."
+    },
+    {
+      "id": "s4-04a.cross.opal.01",
+      "speaker": "opal",
+      "text": "I didn't know it was meningitis. Nobody did."
+    },
+    {
+      "id": "s4-04a.cross.duquette.04",
+      "speaker": "duquette",
+      "text": "You told her the hospital would just call the welfare again, didn't you?"
+    },
+    {
+      "id": "s4-04a.cross.opal.02",
+      "speaker": "opal",
+      "text": "I said they did it once. I said it because it was true."
+    },
+    {
+      "id": "s4-04a.direct.player.06",
+      "speaker": "player",
+      "text": "What did the doctor tell you on Monday?"
+    },
+    {
+      "id": "s4-04a.direct.saskia.01",
+      "speaker": "saskia",
+      "text": "Ear infection. Ten days of pink medicine. He said it might give him a rash and not to panic if it did."
+    },
+    {
+      "id": "s4-04a.direct.player.07",
+      "speaker": "player",
+      "text": "What did you do on Tuesday night when you saw the spots?"
+    },
+    {
+      "id": "s4-04a.direct.saskia.02",
+      "speaker": "saskia",
+      "text": "I looked up meningitis. I watched the video and pressed a glass on his tummy. The spots went white. I thought, thank God."
+    },
+    {
+      "id": "s4-04a.direct.player.08",
+      "speaker": "player",
+      "text": "Why didn't you go in that night?"
+    },
+    {
+      "id": "s4-04a.direct.saskia.03",
+      "speaker": "saskia",
+      "text": "Len and I decided. If he wasn't better by morning, we'd go. I checked him every two hours. At one he was asleep and cooler.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.direct.player.09",
+      "speaker": "player",
+      "text": "What happened the last time you took Finn to emergency?"
+    },
+    {
+      "id": "s4-04a.direct.saskia.04",
+      "speaker": "saskia",
+      "text": "He broke his arm falling off the couch. They called child protection. A woman came to my house three times and looked in my fridge.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.cross.duquette.05",
+      "speaker": "duquette",
+      "text": "The sheet on your fridge said \"very sleepy\". Finn slept all of Tuesday afternoon."
+    },
+    {
+      "id": "s4-04a.cross.saskia.01",
+      "speaker": "saskia",
+      "text": "He'd been sick for four days. He was tired. I was tired."
+    },
+    {
+      "id": "s4-04a.cross.duquette.06",
+      "speaker": "duquette",
+      "text": "You typed the word \"meningitis\" into your phone at 9:52. You knew."
+    },
+    {
+      "id": "s4-04a.cross.saskia.02",
+      "speaker": "saskia",
+      "text": "I typed it so I could stop being scared of it. The test said it wasn't that."
+    },
+    {
+      "id": "s4-04a.cross.saskia.03",
+      "speaker": "saskia",
+      "text": "Opal brought those. I didn't think they'd hurt him. I gave him his medicine on time, every time.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.cross.duquette.07",
+      "speaker": "duquette",
+      "text": "Your son was dying in the next room, and you put garlic in his socks."
+    },
+    {
+      "id": "s4-04a.cross.saskia.04",
+      "speaker": "saskia",
+      "text": "I didn't know! Don't you think I'd have carried him there in my arms if I'd known?",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-04a.broken.saskia.01",
+      "speaker": "saskia",
+      "text": "I knew something was wrong. I just wanted it to be the pills so badly. I wanted it to be the pills.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.exhibit.duquette.01",
+      "speaker": "duquette",
+      "text": "The sheet from the fridge, members of the jury. Read the bottom line."
+    },
+    {
+      "id": "s4-04a.exhibit.duquette.02",
+      "speaker": "duquette",
+      "text": "Nine fifty-two. The word was in her own hand."
+    },
+    {
+      "id": "s4-04a.exhibit.duquette.03",
+      "speaker": "duquette",
+      "text": "Garlic in his socks. It's in the report."
+    },
+    {
+      "id": "s4-04a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Alert, playful, an ear infection, and a warning about a rash."
+    },
+    {
+      "id": "s4-04a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Sunday morning, she called a nurse."
+    },
+    {
+      "id": "s4-04a.exhibit.player.03",
+      "speaker": "player",
+      "text": "This is the rash Saskia saw on Tuesday afternoon. Look at it full size."
+    },
+    {
+      "id": "s4-04a.exhibit.player.04",
+      "speaker": "player",
+      "text": "The search, the test, and then the rash the doctor warned her about."
+    },
+    {
+      "id": "s4-04a.exhibit.player.05",
+      "speaker": "player",
+      "text": "Two parents, one plan."
+    },
+    {
+      "id": "s4-04a.exhibit.player.06",
+      "speaker": "player",
+      "text": "Page six. Two to three days, or more."
+    },
+    {
+      "id": "s4-04a.closing.player.01",
+      "speaker": "player",
+      "text": "A doctor examined Finn on Monday and wrote \"alert, playful, ear infection\". Saskia believed him. So would you."
+    },
+    {
+      "id": "s4-04a.closing.player.02",
+      "speaker": "player",
+      "text": "She searched for the worst thing, did the test the video showed her, and the spots faded. Then she looked up the rash the doctor had warned her about."
+    },
+    {
+      "id": "s4-04a.closing.player.03",
+      "speaker": "player",
+      "text": "\"If he's not better by morning, we take him in.\" Finn's father wrote that. The Crown's own witness made the same choice she did."
+    },
+    {
+      "id": "s4-04a.closing.player.04",
+      "speaker": "player",
+      "text": "At 4:12 the rash was pink and blotchy. The purple rash came in the night, in hours, while she slept beside him."
+    },
+    {
+      "id": "s4-04a.closing.player.05",
+      "speaker": "player",
+      "text": "The meningitis had been in Finn since Sunday night. The antibiotic hid it from everyone. Nobody can tell you Tuesday night would have been in time."
+    },
+    {
+      "id": "s4-04a.closing.player.06",
+      "speaker": "player",
+      "text": "The Crown's own doctor couldn't tell you he would have lived. \"More likely than not\" is not proof beyond a reasonable doubt."
+    },
+    {
+      "id": "s4-04a.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "The sheet said very sleepy, a rash. Finn was very sleepy, with a rash. It was on her fridge."
+    },
+    {
+      "id": "s4-04a.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "A sheet from a doctor on the fridge, and garlic in his socks. That is the choice that was made that night."
+    },
+    {
+      "id": "s4-04a.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "Nine children in ten live when they get to a hospital. Finn never got to be one of the nine."
+    },
+    {
+      "id": "s4-04a.closing.duquette.04",
+      "speaker": "duquette",
+      "text": "She told her husband why she wouldn't go: she was afraid of a file. She put a file ahead of her son."
+    },
+    {
+      "id": "s4-04a.closing.duquette.05",
+      "speaker": "duquette",
+      "text": "At 9:52 she typed the word \"meningitis\". She knew what she was afraid of. She stayed home anyway."
+    },
+    {
+      "id": "s4-04a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Get the clinic's whole chart, not the Crown's summary. Walk-in doctors write more in the margins than you'd think."
+    },
+    {
+      "id": "s4-04a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Manslaughter needs the marked departure and a delay that helped cause the death. If causation fails, she can still be convicted of failing to provide. Plan for both."
+    },
+    {
+      "id": "s4-04a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Fairweather has grandchildren. He'll watch the mother more than the experts. So will the jury."
+    },
+    {
+      "id": "s4-04a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "When I prosecuted, the photos in the phone report were always thumbnails. Get the originals. Colours change at full size."
+    },
+    {
+      "id": "s4-04a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Pathologists date inflammation. Read the whole autopsy report, not just the cause-of-death line on the front."
+    },
+    {
+      "id": "s4-04a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Duquette will make the jury see that garlic. Give them something else to see: the calendar, every dose, on time."
+    },
+    {
+      "id": "s4-04a.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. My living room again. I'll try to be a better host this time."
+    },
+    {
+      "id": "s4-04a.recall.duquette.02",
+      "speaker": "duquette",
+      "text": "Counsel. I don't enjoy this kind of case. I'm going to try it as hard as any other."
+    },
+    {
+      "id": "s4-04a.recall.duquette.03",
+      "speaker": "duquette",
+      "text": "You sat in on my child death files when you were a junior Crown. You know where I'll go, Counsel. I'd rather you didn't know."
+    },
+    {
+      "id": "s4-04a.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Ms. Ellwood, the jury has found you not guilty. You are free to go. Members of the jury, thank you. This was a hard week to ask of anyone."
+    },
+    {
+      "id": "s4-04a.outcome.saskia.01",
+      "speaker": "saskia",
+      "text": "Not guilty. I still have to go home and walk past his room.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.outcome.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. I hope she has people around her. She's going to need them more now than before."
+    },
+    {
+      "id": "s4-04a.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The jury has found you not guilty of manslaughter, Ms. Ellwood, and guilty of failing to provide the necessaries of life. I'll hear from counsel on sentence next month."
+    },
+    {
+      "id": "s4-04a.outcome.saskia.02",
+      "speaker": "saskia",
+      "text": "So I didn't kill him. I only failed him. I could have told them that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.outcome.duquette.02",
+      "speaker": "duquette",
+      "text": "They split it down the middle, Counsel. In this case, I can't say they were wrong."
+    },
+    {
+      "id": "s4-04a.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The jury cannot agree, and I won't keep them any longer. I declare a mistrial. The Crown will tell me within thirty days whether it means to try Ms. Ellwood again."
+    },
+    {
+      "id": "s4-04a.outcome.saskia.03",
+      "speaker": "saskia",
+      "text": "So Len has to say it all again. In front of me. In front of everyone.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.outcome.duquette.03",
+      "speaker": "duquette",
+      "text": "I'll decide about a new trial, Counsel. Not tonight."
+    },
+    {
+      "id": "s4-04a.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Guilty of manslaughter. Ms. Ellwood, you'll be held in custody until sentencing."
+    },
+    {
+      "id": "s4-04a.outcome.saskia.04",
+      "speaker": "saskia",
+      "text": "Tell Len to keep his room the way it is. Please. Just tell him that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-04a.outcome.duquette.04",
+      "speaker": "duquette",
+      "text": "Nobody wins these, Counsel. I mean that."
+    }
+  ]
+}
