@@ -1,0 +1,2221 @@
+{
+  "id": "s4-02b-the-terminal",
+  "title": "Lockhart v. Prairie Gate Grain",
+  "kind": "civil",
+  "area": "corporate",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: wrongful dismissal, a safety manager fired after a dust report",
+    "summary": "Vaughn Lockhart, 54, was the safety manager at Prairie Gate Grain's terminal in Ironbridge for fourteen years. Last September, in the middle of harvest, he warned the plant manager in writing that grain dust in the gallery above the bins was far past the company's own limit, and that a spark could set off an explosion. The answer was no. He called Northmark Occupational Safety, and an inspector shut the gallery belt for three days. Three days after that, Prairie Gate fired him for cause, with no notice and no severance, for \"falsifying a safety record\": his initials on a lockout sheet from a day he was out of town. He sues for eighteen months' pay, about $170,000, and for damages for the way he was fired, and has to prove it on the balance of probabilities.",
+    "client": "lockhart",
+    "prepDays": 7,
+    "lines": [
+      "s4-02b.intake.player.01",
+      "s4-02b.intake.lockhart.01",
+      "s4-02b.intake.player.02",
+      "s4-02b.intake.lockhart.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "counsel for Prairie Gate Grain",
+      "recurring": true
+    },
+    {
+      "id": "lockhart",
+      "name": "Vaughn Lockhart",
+      "role": "your client, 54, a grain terminal safety manager"
+    },
+    {
+      "id": "fenske",
+      "name": "Soren Fenske",
+      "role": "millwright, Prairie Gate Grain"
+    },
+    {
+      "id": "thorvaldson",
+      "name": "Gail Thorvaldson",
+      "role": "inspector, Northmark Occupational Safety"
+    },
+    {
+      "id": "okerlund",
+      "name": "Piers Okerlund",
+      "role": "plant manager, Prairie Gate Grain's Ironbridge terminal"
+    },
+    {
+      "id": "petley",
+      "name": "Noemi Petley",
+      "role": "human resources director, Prairie Gate Grain"
+    },
+    {
+      "id": "vasko",
+      "name": "Quentin Vasko",
+      "role": "recruiter, Prairie Gate's expert on the job market"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [],
+    "themes": [
+      {
+        "id": "the-record",
+        "label": "A lockout record",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "s4-02b.opening.strand.01"
+        ]
+      },
+      {
+        "id": "over-the-head",
+        "label": "Over their heads",
+        "issues": [
+          "reprisal"
+        ],
+        "lines": [
+          "s4-02b.opening.strand.02"
+        ]
+      },
+      {
+        "id": "in-demand",
+        "label": "In demand",
+        "issues": [
+          "mitigate"
+        ],
+        "lines": [
+          "s4-02b.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "cause",
+      "name": "No cause",
+      "question": "Did Prairie Gate fire him without just cause?",
+      "start": 55
+    },
+    {
+      "id": "reprisal",
+      "name": "Fired for speaking up",
+      "question": "Was his safety report the real reason, and was he fired in bad faith, so that damages are owed for the way it was done?",
+      "start": 38
+    },
+    {
+      "id": "mitigate",
+      "name": "He kept looking",
+      "question": "Did he make reasonable efforts to find new work, so that the full notice period is owed?",
+      "start": 52
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-vaughn",
+        "label": "Sit down with Vaughn at his kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has brought a binder.",
+        "summary": "Tuesday, September 19: his warning to the plant manager. Thursday the 21st: his call to Northmark Occupational Safety. Monday the 25th: the inspector's stop-use order. Thursday the 28th, at four o'clock: fired. On August 14 he was at a training course in Greyhorn. He initials every lockout sheet the next morning, in the \"Reviewed\" column, with the date. He has never seen the copy they fired him over.",
+        "reveals": [
+          "fact:timeline",
+          "fact:review"
+        ],
+        "lines": [
+          "s4-02b.lead.lockhart.01"
+        ]
+      },
+      {
+        "id": "report",
+        "label": "Get the dust warning and the reply",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did he actually write?",
+        "summary": "September 19, 8:12 a.m., to the plant manager, copied to head office: \"Gallery dust is well past our own one-eighth-inch housekeeping limit, 6 to 10 mm on the floor and the beams (photos attached). A hot bearing or a spark at a head pulley could set off a dust explosion, and the dust on the beams would carry it the length of the gallery. I recommend we stop the gallery belt until it's cleaned and the dust collector is running.\" The photos show a steel ruler standing in grey dust. The reply, 8:53 a.m.: \"We're not stopping the gallery in the middle of harvest. Get a crew up there Saturday.\"",
+        "reveals": [
+          "ev:report"
+        ],
+        "lines": [
+          "s4-02b.lead.player.01"
+        ]
+      },
+      {
+        "id": "original",
+        "label": "Ask for the original lockout binder",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:review"
+        ],
+        "teaser": "What does the whole page say?",
+        "summary": "The binder in the millwright shop. The August 14 sheet for bucket elevator 3 has columns: Isolated by (S. Fenske, 9:05), Verified by (M. Rudd, shift supervisor, 9:20) and, at the right edge, Reviewed, safety (V.L., 15/08). The copy in Prairie Gate's trial binder was photocopied at an angle: the headings and the right-hand date are cut off, so \"V.L.\" sits alone at the end of the row.",
+        "reveals": [
+          "ev:original"
+        ],
+        "lines": [
+          "s4-02b.lead.player.02"
+        ]
+      },
+      {
+        "id": "fenske",
+        "label": "Find the millwright who did the lockout",
+        "kind": "interview",
+        "days": 1,
+        "requires": [
+          "fact:review"
+        ],
+        "teaser": "Who was at the machine?",
+        "summary": "Soren Fenske locked out bucket elevator 3 on August 14 and watched the shift supervisor, Magnus Rudd, verify it. Vaughn was in Greyhorn; he went over the sheet the next morning, the way he always did. Fenske still works at Prairie Gate. He'll testify anyway.",
+        "reveals": [],
+        "lines": [
+          "s4-02b.lead.fenske.01"
+        ]
+      },
+      {
+        "id": "inspector",
+        "label": "Talk to the safety inspector",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Northmark Occupational Safety keeps a file.",
+        "summary": "Gail Thorvaldson inspected the gallery on September 25: dust 6 to 10 mm deep on the floor and the beams, the dust collector not running, a stop-use order on the gallery belt. When she heard on October 2 that the man who called her had been fired, she opened a reprisal file. She'll testify.",
+        "reveals": [
+          "ev:order"
+        ],
+        "lines": [
+          "s4-02b.lead.thorvaldson.01"
+        ]
+      },
+      {
+        "id": "pull-file",
+        "label": "Demand the plant manager's emails for that week",
+        "kind": "records",
+        "days": 2,
+        "teaser": "When did they start looking?",
+        "summary": "On a production order: Tuesday, September 26, 7:02 a.m., the plant manager to the HR director: \"Pull Vaughn's file. Every log he's signed since the summer. I want it Thursday.\" The day after the inspector's order. The firing was Thursday.",
+        "reveals": [
+          "ev:pull-file"
+        ],
+        "lines": [
+          "s4-02b.lead.player.03"
+        ]
+      },
+      {
+        "id": "affidavit",
+        "label": "Compare Prairie Gate's list of documents with its trial binder",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What turned up late?",
+        "summary": "Prairie Gate's sworn list of documents, served in the spring, lists no complaints about Vaughn. Its trial binder, served nine days before trial, has a tab of three unsigned \"staff complaints\" about his temper. The file properties: all three created October 2, four days after he was fired.",
+        "reveals": [
+          "ev:affidavit"
+        ],
+        "lines": [
+          "s4-02b.lead.player.04"
+        ]
+      },
+      {
+        "id": "search-log",
+        "label": "Gather Vaughn's job search records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where did he apply?",
+        "summary": "A spreadsheet and a folder of printouts: forty-six applications in nine months, eleven interviews, every terminal and mine within three hours of Carrow. A contract at Northbrook Potash in Pellam since July, at half his old pay.",
+        "reveals": [
+          "ev:search-log"
+        ],
+        "lines": [
+          "s4-02b.lead.player.05"
+        ]
+      },
+      {
+        "id": "northline",
+        "label": "Call Northline Grain Terminal about the job offer",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Why isn't he working there?",
+        "summary": "Northline's HR manager, Fleur Sorlie, offered Vaughn its safety coordinator job in December. A week later she withdrew it. Her email: \"After speaking with your former employer, we have decided not to proceed.\" She took a call from Prairie Gate's vice-president of operations, Ansel Croft, the day before.",
+        "reveals": [
+          "ev:withdrawn"
+        ],
+        "lines": [
+          "s4-02b.lead.player.06"
+        ]
+      },
+      {
+        "id": "postings",
+        "label": "Check the recruiter's twelve postings",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Twelve jobs he never applied for.",
+        "summary": "Of the twelve postings in the recruiter's report: eight are in other provinces, three are coordinator jobs at about half his old pay, and one is Prairie Gate's own posting for a safety manager, Ironbridge terminal, a week after he was fired.",
+        "reveals": [
+          "ev:postings"
+        ],
+        "lines": [
+          "s4-02b.lead.player.07"
+        ]
+      },
+      {
+        "id": "rail",
+        "label": "Get the rail company's invoice for the shutdown",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the three days cost?",
+        "summary": "Northline Rail's invoice to Prairie Gate for September 25 to 27: fourteen grain cars past their loading window, $186,000 in late fees. Head office forwarded it to the plant manager with one line: \"Explain.\"",
+        "reveals": [
+          "ev:rail"
+        ],
+        "lines": [
+          "s4-02b.lead.player.08"
+        ]
+      },
+      {
+        "id": "rudd",
+        "label": "Track down the shift supervisor",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Magnus Rudd signed the sheet.",
+        "summary": "Magnus Rudd left Prairie Gate in October for a mine up north. His old number is out of service, and the mine won't pass on a message.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-02b.lead.player.09"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-complaints",
+      "label": "Keep out the late \"staff complaints\"",
+      "argument": "A party must list every relevant document it has, under oath, long before trial. Prairie Gate's list has no complaints in it. Nine days before trial, three appear: unsigned, undated on their face, and created four days after Mr. Lockhart was fired. They can't be tested, their authors can't be cross-examined, and they were held back until it was too late to answer them. Prairie Gate shouldn't be allowed to rely on them.",
+      "requires": [
+        "ev:affidavit"
+      ],
+      "grantedLines": [
+        "s4-02b.motion.fairweather.01",
+        "s4-02b.motion.strand.01"
+      ],
+      "deniedLines": [
+        "s4-02b.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take $140,000 and sign a release",
+    "terms": "Prairie Gate pays Vaughn $140,000 with no admission of anything. He signs a release and a confidentiality clause: he may never speak about the gallery, the inspection or Prairie Gate again.",
+    "pressure": {
+      "ids": [
+        "ev:original",
+        "ev:pull-file",
+        "ev:withdrawn",
+        "ev:postings",
+        "ev:affidavit"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-02b.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "whole-page",
+      "label": "Read the whole page",
+      "summary": "Vaughn's initials were in the column for the safety manager's review, the next morning, dated. Prairie Gate fired him over a crooked photocopy.",
+      "requires": [
+        "ev:original"
+      ],
+      "shift": {
+        "cause": 2
+      },
+      "themes": [
+        {
+          "id": "crooked-copy",
+          "label": "A crooked copy",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "s4-02b.opening.player.01"
+          ]
+        },
+        {
+          "id": "nobody-asked",
+          "label": "Nobody asked",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "s4-02b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-days",
+      "label": "Nine days",
+      "summary": "Nine days from his written warning to his firing, and three from the inspector's order. The lockout sheet was the excuse; the report was the reason.",
+      "shift": {
+        "reprisal": 1
+      },
+      "themes": [
+        {
+          "id": "the-dates",
+          "label": "The dates",
+          "issues": [
+            "reprisal"
+          ],
+          "lines": [
+            "s4-02b.opening.player.03"
+          ]
+        },
+        {
+          "id": "one-eighth",
+          "label": "One-eighth of an inch",
+          "issues": [
+            "reprisal"
+          ],
+          "lines": [
+            "s4-02b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kept-looking",
+      "label": "He kept looking",
+      "summary": "Vaughn applied everywhere a man with his skills could work, and took half pay when nothing else came. He didn't fail to find work; he was kept from it.",
+      "requires": [
+        "ev:search-log"
+      ],
+      "shift": {
+        "mitigate": 2
+      },
+      "themes": [
+        {
+          "id": "forty-six",
+          "label": "Forty-six applications",
+          "issues": [
+            "mitigate"
+          ],
+          "lines": [
+            "s4-02b.opening.player.05"
+          ]
+        },
+        {
+          "id": "every-door",
+          "label": "Every door",
+          "issues": [
+            "mitigate"
+          ],
+          "lines": [
+            "s4-02b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "lockhart",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "lo-warning",
+          "topic": "The warning",
+          "lines": [
+            "s4-02b.direct.player.01",
+            "s4-02b.direct.lockhart.01"
+          ],
+          "effects": {
+            "reprisal": 4
+          }
+        },
+        {
+          "id": "lo-review",
+          "topic": "His initials",
+          "requires": [
+            "fact:review"
+          ],
+          "lines": [
+            "s4-02b.direct.player.02",
+            "s4-02b.direct.lockhart.02"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        },
+        {
+          "id": "lo-search",
+          "topic": "Looking for work",
+          "requires": [
+            "ev:search-log"
+          ],
+          "lines": [
+            "s4-02b.direct.player.03",
+            "s4-02b.direct.lockhart.03"
+          ],
+          "effects": {
+            "mitigate": 5
+          }
+        },
+        {
+          "id": "lo-northline",
+          "topic": "Northline",
+          "requires": [
+            "ev:withdrawn"
+          ],
+          "lines": [
+            "s4-02b.direct.player.04",
+            "s4-02b.direct.lockhart.04"
+          ],
+          "effects": {
+            "mitigate": 4,
+            "reprisal": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lo-x-reckless",
+          "kind": "question",
+          "topic": "Reckless",
+          "lines": [
+            "s4-02b.cross.strand.01",
+            "s4-02b.cross.lockhart.01"
+          ],
+          "effects": {
+            "reprisal": -3
+          }
+        },
+        {
+          "id": "lo-x-two-days",
+          "kind": "question",
+          "topic": "Two days",
+          "lines": [
+            "s4-02b.cross.strand.02",
+            "s4-02b.cross.lockhart.02"
+          ],
+          "effects": {
+            "reprisal": -2
+          }
+        },
+        {
+          "id": "lo-x-press",
+          "kind": "press",
+          "topic": "Never saw it",
+          "composure": 30,
+          "holdLines": [
+            "s4-02b.cross.lockhart.03"
+          ],
+          "lines": [
+            "s4-02b.cross.strand.03",
+            "s4-02b.cross.lockhart.04"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-02b.broken.lockhart.01"
+        ],
+        "effects": {
+          "reprisal": -3
+        }
+      }
+    },
+    {
+      "id": "fenske",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:fenske"
+      ],
+      "direct": [
+        {
+          "id": "fe-lockout",
+          "topic": "August 14",
+          "lines": [
+            "s4-02b.direct.player.05",
+            "s4-02b.direct.fenske.01"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        },
+        {
+          "id": "fe-dust",
+          "topic": "The gallery",
+          "lines": [
+            "s4-02b.direct.player.06",
+            "s4-02b.direct.fenske.02"
+          ],
+          "effects": {
+            "reprisal": 3
+          }
+        },
+        {
+          "id": "fe-why",
+          "topic": "Why they fired him",
+          "objection": "speculation",
+          "lines": [
+            "s4-02b.direct.player.07",
+            "s4-02b.direct.fenske.03"
+          ],
+          "effects": {
+            "reprisal": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fe-x-friend",
+          "kind": "question",
+          "topic": "Thursday curling",
+          "lines": [
+            "s4-02b.cross.strand.04",
+            "s4-02b.cross.fenske.01"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        },
+        {
+          "id": "fe-x-copy",
+          "kind": "question",
+          "topic": "The company's copy",
+          "lines": [
+            "s4-02b.cross.strand.05",
+            "s4-02b.cross.fenske.02"
+          ],
+          "effects": {
+            "cause": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "thorvaldson",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:inspector"
+      ],
+      "direct": [
+        {
+          "id": "th-order",
+          "topic": "The inspection",
+          "lines": [
+            "s4-02b.direct.player.08",
+            "s4-02b.direct.thorvaldson.01"
+          ],
+          "effects": {
+            "reprisal": 4
+          }
+        },
+        {
+          "id": "th-file",
+          "topic": "The reprisal file",
+          "lines": [
+            "s4-02b.direct.player.09",
+            "s4-02b.direct.thorvaldson.02"
+          ],
+          "effects": {
+            "reprisal": 4
+          }
+        },
+        {
+          "id": "th-opinion",
+          "topic": "Was it reprisal?",
+          "objection": "speculation",
+          "lines": [
+            "s4-02b.direct.player.10",
+            "s4-02b.direct.thorvaldson.03"
+          ],
+          "effects": {
+            "reprisal": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "th-x-lockout",
+          "kind": "question",
+          "topic": "Lockout records",
+          "lines": [
+            "s4-02b.cross.strand.06",
+            "s4-02b.cross.thorvaldson.01"
+          ],
+          "effects": {
+            "cause": -1
+          }
+        },
+        {
+          "id": "th-x-cleaned",
+          "kind": "question",
+          "topic": "Three days",
+          "lines": [
+            "s4-02b.cross.strand.07",
+            "s4-02b.cross.thorvaldson.02"
+          ],
+          "effects": {
+            "reprisal": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "okerlund",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ok-harvest",
+          "topic": "Harvest",
+          "lines": [
+            "s4-02b.direct.strand.01",
+            "s4-02b.direct.okerlund.01"
+          ],
+          "effects": {
+            "reprisal": -3
+          }
+        },
+        {
+          "id": "ok-record",
+          "topic": "Why he was let go",
+          "lines": [
+            "s4-02b.direct.strand.02",
+            "s4-02b.direct.okerlund.02"
+          ],
+          "effects": {
+            "cause": -5
+          }
+        },
+        {
+          "id": "ok-not-report",
+          "topic": "The inspector",
+          "lines": [
+            "s4-02b.direct.strand.03",
+            "s4-02b.direct.okerlund.03"
+          ],
+          "effects": {
+            "reprisal": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ok-x-email",
+          "kind": "impeach",
+          "topic": "Pull his file",
+          "requires": [
+            "ev:pull-file"
+          ],
+          "after": "said:ok-not-report",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-02b.cross.player.01",
+            "s4-02b.cross.okerlund.01"
+          ],
+          "effects": {
+            "reprisal": 6
+          }
+        },
+        {
+          "id": "ok-x-reply",
+          "kind": "question",
+          "topic": "Forty-one minutes",
+          "requires": [
+            "ev:report"
+          ],
+          "lines": [
+            "s4-02b.cross.player.02",
+            "s4-02b.cross.okerlund.02"
+          ],
+          "effects": {
+            "reprisal": 3
+          }
+        },
+        {
+          "id": "ok-x-rail",
+          "kind": "question",
+          "topic": "Explain",
+          "requires": [
+            "ev:rail"
+          ],
+          "lines": [
+            "s4-02b.cross.player.03",
+            "s4-02b.cross.okerlund.03"
+          ],
+          "effects": {
+            "reprisal": 3
+          }
+        },
+        {
+          "id": "ok-x-press",
+          "kind": "press",
+          "topic": "Who called",
+          "composure": 25,
+          "holdLines": [
+            "s4-02b.cross.okerlund.04"
+          ],
+          "lines": [
+            "s4-02b.cross.player.04",
+            "s4-02b.cross.okerlund.05"
+          ],
+          "effects": {
+            "reprisal": 1
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-02b.broken.okerlund.01"
+        ],
+        "effects": {
+          "reprisal": 6,
+          "cause": 3
+        }
+      }
+    },
+    {
+      "id": "petley",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "pe-investigation",
+          "topic": "The investigation",
+          "lines": [
+            "s4-02b.direct.strand.04",
+            "s4-02b.direct.petley.01"
+          ],
+          "effects": {
+            "cause": -5
+          }
+        },
+        {
+          "id": "pe-complaints",
+          "topic": "Other concerns",
+          "excludedBy": "exclude-complaints",
+          "lines": [
+            "s4-02b.direct.strand.05",
+            "s4-02b.direct.petley.02"
+          ],
+          "effects": {
+            "cause": -3,
+            "reprisal": -3
+          }
+        },
+        {
+          "id": "pe-policy",
+          "topic": "The policy",
+          "lines": [
+            "s4-02b.direct.strand.06",
+            "s4-02b.direct.petley.03"
+          ],
+          "effects": {
+            "cause": -1
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pe-x-copy",
+          "kind": "impeach",
+          "topic": "The original",
+          "requires": [
+            "ev:original"
+          ],
+          "after": "said:pe-investigation",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-02b.cross.player.05",
+            "s4-02b.cross.petley.01"
+          ],
+          "effects": {
+            "cause": 6
+          }
+        },
+        {
+          "id": "pe-x-ask",
+          "kind": "question",
+          "topic": "His side",
+          "lines": [
+            "s4-02b.cross.player.06",
+            "s4-02b.cross.petley.02"
+          ],
+          "effects": {
+            "cause": 3,
+            "reprisal": 2
+          }
+        },
+        {
+          "id": "pe-x-when",
+          "kind": "question",
+          "topic": "When it started",
+          "requires": [
+            "ev:pull-file"
+          ],
+          "lines": [
+            "s4-02b.cross.player.07",
+            "s4-02b.cross.petley.03"
+          ],
+          "effects": {
+            "reprisal": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "vasko",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "va-market",
+          "topic": "Six months",
+          "lines": [
+            "s4-02b.direct.strand.07",
+            "s4-02b.direct.vasko.01"
+          ],
+          "effects": {
+            "mitigate": -5
+          }
+        },
+        {
+          "id": "va-postings",
+          "topic": "Twelve postings",
+          "lines": [
+            "s4-02b.direct.strand.08",
+            "s4-02b.direct.vasko.02"
+          ],
+          "effects": {
+            "mitigate": -4
+          }
+        },
+        {
+          "id": "va-northline",
+          "topic": "Northline",
+          "lines": [
+            "s4-02b.direct.strand.09",
+            "s4-02b.direct.vasko.03"
+          ],
+          "effects": {
+            "mitigate": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "va-x-twelve",
+          "kind": "impeach",
+          "topic": "Number twelve",
+          "requires": [
+            "ev:postings"
+          ],
+          "after": "said:va-postings",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-02b.cross.player.08",
+            "s4-02b.cross.vasko.01"
+          ],
+          "effects": {
+            "mitigate": 6
+          }
+        },
+        {
+          "id": "va-x-paid",
+          "kind": "question",
+          "topic": "Who pays",
+          "lines": [
+            "s4-02b.cross.player.09",
+            "s4-02b.cross.vasko.02"
+          ],
+          "effects": {
+            "mitigate": 2
+          }
+        },
+        {
+          "id": "va-x-withdrawn",
+          "kind": "question",
+          "topic": "Withdrawn",
+          "requires": [
+            "ev:withdrawn"
+          ],
+          "lines": [
+            "s4-02b.cross.player.10",
+            "s4-02b.cross.vasko.03"
+          ],
+          "effects": {
+            "mitigate": 4,
+            "reprisal": 3
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "report-ex",
+      "name": "the dust warning",
+      "description": "September 19, 8:12 a.m.: \"Gallery dust is well past our own one-eighth-inch limit... I recommend we stop the gallery belt.\" Photos of a steel ruler standing in the dust. Reply, 8:53 a.m.: \"We're not stopping the gallery in the middle of harvest.\"",
+      "side": "claim",
+      "through": [
+        "lockhart",
+        "okerlund",
+        "thorvaldson",
+        "fenske"
+      ],
+      "effects": {
+        "reprisal": 3
+      },
+      "requires": [
+        "ev:report"
+      ],
+      "lines": [
+        "s4-02b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "original-ex",
+      "name": "the original lockout sheet",
+      "description": "August 14, bucket elevator 3. Isolated by: S. Fenske, 9:05. Verified by: M. Rudd, 9:20. Reviewed, safety: V.L., 15/08.",
+      "side": "claim",
+      "through": [
+        "lockhart",
+        "fenske",
+        "petley",
+        "okerlund"
+      ],
+      "effects": {
+        "cause": 4
+      },
+      "requires": [
+        "ev:original"
+      ],
+      "lines": [
+        "s4-02b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "order-ex",
+      "name": "the stop-use order",
+      "description": "Northmark Occupational Safety, September 25: dust accumulation in the gallery, dust collector out of service; the gallery belt not to run until cleaned.",
+      "side": "claim",
+      "through": [
+        "thorvaldson",
+        "okerlund",
+        "lockhart"
+      ],
+      "effects": {
+        "reprisal": 3
+      },
+      "requires": [
+        "ev:order"
+      ],
+      "lines": [
+        "s4-02b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "pull-ex",
+      "name": "the plant manager's email",
+      "description": "September 26, 7:02 a.m., to the HR director: \"Pull Vaughn's file. Every log he's signed since the summer. I want it Thursday.\"",
+      "side": "claim",
+      "through": [
+        "okerlund",
+        "petley"
+      ],
+      "effects": {
+        "reprisal": 4
+      },
+      "requires": [
+        "ev:pull-file"
+      ],
+      "lines": [
+        "s4-02b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "rail-ex",
+      "name": "the rail invoice",
+      "description": "Northline Rail, September 25 to 27: fourteen cars past their loading window, $186,000. Forwarded from head office: \"Explain.\"",
+      "side": "claim",
+      "through": [
+        "okerlund",
+        "petley"
+      ],
+      "effects": {
+        "reprisal": 2
+      },
+      "requires": [
+        "ev:rail"
+      ],
+      "lines": [
+        "s4-02b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "log-ex",
+      "name": "the job search log",
+      "description": "Forty-six applications over nine months, eleven interviews, and a contract at Northbrook Potash from July at about half his old pay.",
+      "side": "claim",
+      "through": [
+        "lockhart",
+        "vasko"
+      ],
+      "effects": {
+        "mitigate": 4
+      },
+      "requires": [
+        "ev:search-log"
+      ],
+      "lines": [
+        "s4-02b.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "sorlie-ex",
+      "name": "Northline's email",
+      "description": "Fleur Sorlie, Northline Grain Terminal, December: \"After speaking with your former employer, we have decided not to proceed with our offer.\"",
+      "side": "claim",
+      "through": [
+        "lockhart",
+        "vasko"
+      ],
+      "effects": {
+        "mitigate": 3,
+        "reprisal": 2
+      },
+      "requires": [
+        "ev:withdrawn"
+      ],
+      "lines": [
+        "s4-02b.exhibit.player.07"
+      ]
+    },
+    {
+      "id": "copy-ex",
+      "name": "the company's copy of the lockout sheet",
+      "description": "A photocopy of the August 14 sheet, cut off at the top and the right edge: \"S. Fenske 9:05 ... M. Rudd 9:20 ... V.L.\"",
+      "side": "defence",
+      "through": [
+        "petley",
+        "okerlund",
+        "lockhart"
+      ],
+      "effects": {
+        "cause": -3
+      },
+      "lines": [
+        "s4-02b.exhibit.strand.01"
+      ]
+    },
+    {
+      "id": "access-ex",
+      "name": "the card access log",
+      "description": "Prairie Gate badge records, August 14: no entry for V. Lockhart at the Ironbridge terminal all day.",
+      "side": "defence",
+      "through": [
+        "petley",
+        "lockhart"
+      ],
+      "effects": {
+        "cause": -2
+      },
+      "lines": [
+        "s4-02b.exhibit.strand.02"
+      ]
+    },
+    {
+      "id": "vasko-ex",
+      "name": "the recruiter's report",
+      "description": "Quentin Vasko: an experienced safety manager should be re-employed within six months; twelve suitable postings with no application from Mr. Lockhart.",
+      "side": "defence",
+      "through": [
+        "vasko",
+        "lockhart"
+      ],
+      "effects": {
+        "mitigate": -3
+      },
+      "lines": [
+        "s4-02b.exhibit.strand.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-page",
+      "party": "claim",
+      "label": "The whole page",
+      "issue": "cause",
+      "delta": 3,
+      "needs": [
+        "exhibit:original-ex"
+      ],
+      "lines": [
+        "s4-02b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-never-looked",
+      "party": "claim",
+      "label": "Nobody looked",
+      "issue": "cause",
+      "delta": 3,
+      "needs": [
+        "impeached:pe-x-copy"
+      ],
+      "lines": [
+        "s4-02b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-thursday",
+      "party": "claim",
+      "label": "\"I want it Thursday\"",
+      "issue": "reprisal",
+      "delta": 4,
+      "needs": [
+        "impeached:ok-x-email"
+      ],
+      "lines": [
+        "s4-02b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-order",
+      "party": "claim",
+      "label": "He was right",
+      "issue": "reprisal",
+      "delta": 3,
+      "needs": [
+        "exhibit:order-ex"
+      ],
+      "lines": [
+        "s4-02b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-search",
+      "party": "claim",
+      "label": "Forty-six",
+      "issue": "mitigate",
+      "delta": 3,
+      "needs": [
+        "exhibit:log-ex"
+      ],
+      "lines": [
+        "s4-02b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-phone",
+      "party": "claim",
+      "label": "The phone call",
+      "issue": "mitigate",
+      "delta": 3,
+      "needs": [
+        "exhibit:sorlie-ex"
+      ],
+      "lines": [
+        "s4-02b.closing.player.06"
+      ]
+    },
+    {
+      "id": "p-own-job",
+      "party": "claim",
+      "label": "Number twelve",
+      "issue": "mitigate",
+      "delta": 2,
+      "needs": [
+        "impeached:va-x-twelve"
+      ],
+      "lines": [
+        "s4-02b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-record",
+      "party": "defence",
+      "label": "A lockout record",
+      "issue": "cause",
+      "delta": -4,
+      "needs": [
+        "said:ok-record"
+      ],
+      "lines": [
+        "s4-02b.closing.strand.01"
+      ]
+    },
+    {
+      "id": "d-card",
+      "party": "defence",
+      "label": "No swipe",
+      "issue": "cause",
+      "delta": -3,
+      "needs": [
+        "exhibit:access-ex"
+      ],
+      "lines": [
+        "s4-02b.closing.strand.02"
+      ]
+    },
+    {
+      "id": "d-harvest",
+      "party": "defence",
+      "label": "Harvest",
+      "issue": "reprisal",
+      "delta": -3,
+      "needs": [
+        "said:ok-harvest"
+      ],
+      "lines": [
+        "s4-02b.closing.strand.03"
+      ]
+    },
+    {
+      "id": "d-six",
+      "party": "defence",
+      "label": "Six months",
+      "issue": "mitigate",
+      "delta": -4,
+      "needs": [
+        "said:va-market"
+      ],
+      "lines": [
+        "s4-02b.closing.strand.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-02b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-02b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-02b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-02b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-02b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-02b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "s4-02b.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:met"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "s4-02b.recall.strand.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "s4-02b.recall.strand.03"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-02b.outcome.fairweather.01",
+      "s4-02b.outcome.lockhart.01",
+      "s4-02b.outcome.strand.01"
+    ],
+    "partial": [
+      "s4-02b.outcome.fairweather.02",
+      "s4-02b.outcome.lockhart.02",
+      "s4-02b.outcome.strand.02"
+    ],
+    "loss": [
+      "s4-02b.outcome.fairweather.03",
+      "s4-02b.outcome.lockhart.03",
+      "s4-02b.outcome.strand.03"
+    ]
+  },
+  "memento": {
+    "id": "dust-ruler",
+    "name": "A steel ruler with grey dust in its numbers",
+    "description": "The ruler Vaughn stood up in the gallery dust for his photos, the one-eighth-inch mark worn shiny. Engraved on the back, in his own careful hand with an etching pen: \"Measured. Reported. Right.\""
+  },
+  "lines": [
+    {
+      "id": "s4-02b.intake.player.01",
+      "speaker": "player",
+      "text": "Fourteen years, a warning in writing, an inspector, and then fired for cause. The order of things matters."
+    },
+    {
+      "id": "s4-02b.intake.lockhart.01",
+      "speaker": "lockhart",
+      "text": "I've kept men from losing their hands for fourteen years. And they say I faked a lockout. Of all the things to say.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-02b.intake.player.02",
+      "speaker": "player",
+      "text": "They have to prove cause, and it has to be serious. If they can't, they owe notice. If they fired him for the report, they owe more."
+    },
+    {
+      "id": "s4-02b.intake.lockhart.02",
+      "speaker": "lockhart",
+      "text": "Nine months of applications. I'm fifty-four, and the last company I worked for says I fake safety records. Who hires that?",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02b.opening.strand.01",
+      "speaker": "strand",
+      "text": "In a grain terminal, My Lord, a lockout record is the difference between a man going home and a man going home without his arm. Mr. Lockhart put his initials on one for a lockout he never saw."
+    },
+    {
+      "id": "s4-02b.opening.strand.02",
+      "speaker": "strand",
+      "text": "Two days. That's how long he gave his employer before he went over its head to the government. Prairie Gate didn't fire a whistle-blower. It fired a man with a grudge and a pen."
+    },
+    {
+      "id": "s4-02b.opening.strand.03",
+      "speaker": "strand",
+      "text": "Safety managers are in demand in this province. Mr. Lockhart had an offer at Northline Grain, and he isn't working there. That's not Prairie Gate's bill to pay."
+    },
+    {
+      "id": "s4-02b.lead.lockhart.01",
+      "speaker": "lockhart",
+      "text": "Reviewed. I review them. I've initialled every lockout sheet at that terminal the morning after for fourteen years. Verifying is the supervisor's job, at the machine."
+    },
+    {
+      "id": "s4-02b.lead.player.01",
+      "speaker": "player",
+      "text": "Forty-one minutes from \"it could explode\" to \"we're not stopping\". And a ruler standing up in the dust."
+    },
+    {
+      "id": "s4-02b.lead.player.02",
+      "speaker": "player",
+      "text": "\"Reviewed, safety. V.L., fifteenth of August.\" On the original. On their copy, the column heading and the date are gone."
+    },
+    {
+      "id": "s4-02b.lead.fenske.01",
+      "speaker": "fenske",
+      "text": "Magnus tried the start button with my lock on it, like you're supposed to. Vaughn wasn't within a hundred kilometres. Everybody on that floor knows it."
+    },
+    {
+      "id": "s4-02b.lead.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "I opened a reprisal file the day I heard he'd been fired. Three days after my order. In my experience, three days is not a coincidence. It is a decision."
+    },
+    {
+      "id": "s4-02b.lead.player.03",
+      "speaker": "player",
+      "text": "\"Every log he's signed since the summer. I want it Thursday.\" Sent the morning after the inspector shut the belt."
+    },
+    {
+      "id": "s4-02b.lead.player.04",
+      "speaker": "player",
+      "text": "Three complaints nobody signed, nobody listed, all written four days after he was fired."
+    },
+    {
+      "id": "s4-02b.lead.player.05",
+      "speaker": "player",
+      "text": "Forty-six applications, eleven interviews. And a contract at half pay he took because it was the only one that called back."
+    },
+    {
+      "id": "s4-02b.lead.player.06",
+      "speaker": "player",
+      "text": "\"After speaking with your former employer.\" He didn't turn Northline down. Prairie Gate picked up the phone."
+    },
+    {
+      "id": "s4-02b.lead.player.07",
+      "speaker": "player",
+      "text": "Number twelve on the list of jobs he should have applied for is his own job."
+    },
+    {
+      "id": "s4-02b.lead.player.08",
+      "speaker": "player",
+      "text": "A hundred and eighty-six thousand dollars, and a one-word email from head office. \"Explain.\""
+    },
+    {
+      "id": "s4-02b.lead.player.09",
+      "speaker": "player",
+      "text": "A mine up north, a dead phone number and a switchboard that won't take a message."
+    },
+    {
+      "id": "s4-02b.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "A document a party never listed is a document it doesn't get to use. Three unsigned complaints, written four days after the firing and served nine days before trial: they're out. Ms. Strand, I'd have a word with whoever put that tab together."
+    },
+    {
+      "id": "s4-02b.motion.strand.01",
+      "speaker": "strand",
+      "text": "Understood, My Lord. Prairie Gate stands on the lockout record."
+    },
+    {
+      "id": "s4-02b.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "I'll let them in, but don't mistake that for liking them. Unsigned, late and written after the fact. Counsel can tell me what that's worth, and I suspect I'll agree."
+    },
+    {
+      "id": "s4-02b.offer.strand.01",
+      "speaker": "strand",
+      "text": "A hundred and forty thousand, Counsel, which is generous for a man who faked a lockout. One small condition: he never talks about the gallery again. Not to the papers, not to the union, not to his curling club."
+    },
+    {
+      "id": "s4-02b.opening.player.01",
+      "speaker": "player",
+      "text": "Prairie Gate fired a fourteen-year safety manager over a photocopy with the edges cut off."
+    },
+    {
+      "id": "s4-02b.opening.player.02",
+      "speaker": "player",
+      "text": "Nobody asked Vaughn what his initials meant. Not once, before they fired him."
+    },
+    {
+      "id": "s4-02b.opening.player.03",
+      "speaker": "player",
+      "text": "Nine days from Vaughn's warning to his firing. Three days from the inspector's order. Hold on to those dates, My Lord. Everything else hangs from them."
+    },
+    {
+      "id": "s4-02b.opening.player.04",
+      "speaker": "player",
+      "text": "Prairie Gate's own rule says one-eighth of an inch of dust. Vaughn stood a ruler in nearly a centimetre of it and asked them to stop."
+    },
+    {
+      "id": "s4-02b.opening.player.05",
+      "speaker": "player",
+      "text": "Forty-six applications in nine months. Eleven interviews. A contract at half pay, because it was the one that called back."
+    },
+    {
+      "id": "s4-02b.opening.player.06",
+      "speaker": "player",
+      "text": "Every door Vaughn knocked on, he knocked on in writing, and he kept the paper."
+    },
+    {
+      "id": "s4-02b.direct.player.01",
+      "speaker": "player",
+      "text": "Why did you write the September 19 email?"
+    },
+    {
+      "id": "s4-02b.direct.lockhart.01",
+      "speaker": "lockhart",
+      "text": "Because the gallery was a bomb. Grain dust burns like flour. One explosion shakes the dust off every beam, and the second one takes the building."
+    },
+    {
+      "id": "s4-02b.direct.player.02",
+      "speaker": "player",
+      "text": "What do your initials on the August 14 lockout sheet mean?"
+    },
+    {
+      "id": "s4-02b.direct.lockhart.02",
+      "speaker": "lockhart",
+      "text": "Reviewed. I was in Greyhorn on the fourteenth. I went over the sheet the next morning and initialled the review column, with the date, like every sheet for fourteen years."
+    },
+    {
+      "id": "s4-02b.direct.player.03",
+      "speaker": "player",
+      "text": "What did you do to find work?"
+    },
+    {
+      "id": "s4-02b.direct.lockhart.03",
+      "speaker": "lockhart",
+      "text": "Forty-six applications. Every terminal, every mine, every plant within three hours. Eleven interviews. I took a contract at half pay in July because it was the only one that called back."
+    },
+    {
+      "id": "s4-02b.direct.player.04",
+      "speaker": "player",
+      "text": "What happened with the Northline offer?"
+    },
+    {
+      "id": "s4-02b.direct.lockhart.04",
+      "speaker": "lockhart",
+      "text": "They offered me the coordinator job in December. I said yes the same day. A week later they took it back, \"after speaking with your former employer\"."
+    },
+    {
+      "id": "s4-02b.cross.strand.01",
+      "speaker": "strand",
+      "text": "You called the plant manager \"reckless\" in front of his crew, didn't you?"
+    },
+    {
+      "id": "s4-02b.cross.lockhart.01",
+      "speaker": "lockhart",
+      "text": "I did. He was being reckless, and the crew were the ones who'd be standing in the gallery."
+    },
+    {
+      "id": "s4-02b.cross.strand.02",
+      "speaker": "strand",
+      "text": "You gave your employer two days before you went to the government."
+    },
+    {
+      "id": "s4-02b.cross.lockhart.02",
+      "speaker": "lockhart",
+      "text": "Two days, and a Saturday crew that never got scheduled. In two days a bearing can catch."
+    },
+    {
+      "id": "s4-02b.cross.lockhart.03",
+      "speaker": "lockhart",
+      "text": "I reviewed it. Reviewed. It says so on the original, if anybody had bothered to look.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-02b.cross.strand.03",
+      "speaker": "strand",
+      "text": "You put your initials on a safety record for a lockout you never saw. Yes or no, Mr. Lockhart?"
+    },
+    {
+      "id": "s4-02b.cross.lockhart.04",
+      "speaker": "lockhart",
+      "text": "That's not what those initials mean and you know it!",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-02b.broken.lockhart.01",
+      "speaker": "lockhart",
+      "text": "Fine. I'd been fighting Piers about that gallery for two years. Maybe I wanted the inspector up there to prove I was right. That doesn't mean I faked anything.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02b.direct.player.05",
+      "speaker": "player",
+      "text": "Who verified the lockout on bucket elevator 3 on August 14?"
+    },
+    {
+      "id": "s4-02b.direct.fenske.01",
+      "speaker": "fenske",
+      "text": "Magnus Rudd, the shift supervisor. I put my lock on, he tried the start button. Vaughn was in Greyhorn. He initialled the sheet next morning, like always."
+    },
+    {
+      "id": "s4-02b.direct.player.06",
+      "speaker": "player",
+      "text": "What was the gallery like in September?"
+    },
+    {
+      "id": "s4-02b.direct.fenske.02",
+      "speaker": "fenske",
+      "text": "You could write your name on the beams. I did, once. Then I went down and washed my hands, because I didn't want to think about it."
+    },
+    {
+      "id": "s4-02b.direct.player.07",
+      "speaker": "player",
+      "text": "Why do you think he was fired?"
+    },
+    {
+      "id": "s4-02b.direct.fenske.03",
+      "speaker": "fenske",
+      "text": "Because he called the inspector. Everyone at the terminal knows that."
+    },
+    {
+      "id": "s4-02b.cross.strand.04",
+      "speaker": "strand",
+      "text": "You and Mr. Lockhart curl together every Thursday, don't you?"
+    },
+    {
+      "id": "s4-02b.cross.fenske.01",
+      "speaker": "fenske",
+      "text": "Thursdays, yes. He's a terrible skip. Doesn't change what I saw at the machine."
+    },
+    {
+      "id": "s4-02b.cross.strand.05",
+      "speaker": "strand",
+      "text": "The company's copy shows his initials at the end of the verification row."
+    },
+    {
+      "id": "s4-02b.cross.fenske.02",
+      "speaker": "fenske",
+      "text": "Then somebody copied it crooked. I watched Magnus sign it."
+    },
+    {
+      "id": "s4-02b.direct.player.08",
+      "speaker": "player",
+      "text": "Inspector, what did you find in the gallery on September 25?"
+    },
+    {
+      "id": "s4-02b.direct.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "Dust six to ten millimetres deep on the floor and the beams, against an industry practice of about three. The dust collector was not running. I issued a stop-use order on the gallery belt."
+    },
+    {
+      "id": "s4-02b.direct.player.09",
+      "speaker": "player",
+      "text": "What did you do when you learned he'd been fired?"
+    },
+    {
+      "id": "s4-02b.direct.thorvaldson.02",
+      "speaker": "thorvaldson",
+      "text": "I opened a reprisal file the day I heard. He was fired three days after my order. An employer may not punish a worker for calling us."
+    },
+    {
+      "id": "s4-02b.direct.player.10",
+      "speaker": "player",
+      "text": "Was this a reprisal?"
+    },
+    {
+      "id": "s4-02b.direct.thorvaldson.03",
+      "speaker": "thorvaldson",
+      "text": "In twenty years I have rarely seen a clearer timeline."
+    },
+    {
+      "id": "s4-02b.cross.strand.06",
+      "speaker": "strand",
+      "text": "You know nothing about Mr. Lockhart's lockout records, do you?"
+    },
+    {
+      "id": "s4-02b.cross.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "No. That is not what I inspected."
+    },
+    {
+      "id": "s4-02b.cross.strand.07",
+      "speaker": "strand",
+      "text": "Prairie Gate cleaned the gallery and your order was lifted in three days."
+    },
+    {
+      "id": "s4-02b.cross.thorvaldson.02",
+      "speaker": "thorvaldson",
+      "text": "Yes. They did the work once they were ordered to."
+    },
+    {
+      "id": "s4-02b.direct.strand.01",
+      "speaker": "strand",
+      "text": "Why didn't you stop the gallery belt when Mr. Lockhart asked?"
+    },
+    {
+      "id": "s4-02b.direct.okerlund.01",
+      "speaker": "okerlund",
+      "text": "Harvest. Trains booked weeks ahead and farmers' trucks lined up to the road. I scheduled a cleaning crew for the Saturday. That's how a terminal runs."
+    },
+    {
+      "id": "s4-02b.direct.strand.02",
+      "speaker": "strand",
+      "text": "Why was Mr. Lockhart dismissed?"
+    },
+    {
+      "id": "s4-02b.direct.okerlund.02",
+      "speaker": "okerlund",
+      "text": "His initials on a lockout he never saw. In a grain terminal that sheet is what keeps a man from losing an arm in an elevator. My safety manager, of all people."
+    },
+    {
+      "id": "s4-02b.direct.strand.03",
+      "speaker": "strand",
+      "text": "Did the inspector's visit play any part in it?"
+    },
+    {
+      "id": "s4-02b.direct.okerlund.03",
+      "speaker": "okerlund",
+      "text": "None. I didn't even know who called her."
+    },
+    {
+      "id": "s4-02b.cross.player.01",
+      "speaker": "player",
+      "text": "The morning after the inspector shut your belt, you wrote: \"Pull Vaughn's file. Every log he's signed since the summer. I want it Thursday.\" Why his file, and why that morning?"
+    },
+    {
+      "id": "s4-02b.cross.okerlund.01",
+      "speaker": "okerlund",
+      "text": "I wanted to know whether I could trust his paperwork.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02b.cross.player.02",
+      "speaker": "player",
+      "text": "He warned you the gallery could explode. You answered in forty-one minutes: \"We're not stopping the gallery in the middle of harvest.\""
+    },
+    {
+      "id": "s4-02b.cross.okerlund.02",
+      "speaker": "okerlund",
+      "text": "We weren't. We had a crew booked."
+    },
+    {
+      "id": "s4-02b.cross.player.03",
+      "speaker": "player",
+      "text": "What did the three-day stop cost, and what did head office write to you about it?"
+    },
+    {
+      "id": "s4-02b.cross.okerlund.03",
+      "speaker": "okerlund",
+      "text": "A hundred and eighty-six thousand in rail fees. They wrote \"Explain.\" That isn't why he was let go."
+    },
+    {
+      "id": "s4-02b.cross.okerlund.04",
+      "speaker": "okerlund",
+      "text": "I run a grain terminal, Counsel, not a guessing game."
+    },
+    {
+      "id": "s4-02b.cross.player.04",
+      "speaker": "player",
+      "text": "You knew exactly who called the inspector, didn't you?"
+    },
+    {
+      "id": "s4-02b.cross.okerlund.05",
+      "speaker": "okerlund",
+      "text": "Everybody had an opinion. I had a terminal to run.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-02b.broken.okerlund.01",
+      "speaker": "okerlund",
+      "text": "Of course I knew it was Vaughn. Everybody knew. A hundred and eighty-six thousand dollars in the middle of harvest and head office on the phone every hour. I wanted him gone, and I told Noemi to find me a reason.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-02b.direct.strand.04",
+      "speaker": "strand",
+      "text": "How did you investigate?"
+    },
+    {
+      "id": "s4-02b.direct.petley.01",
+      "speaker": "petley",
+      "text": "I compared the lockout sheet with the card access records. His initials on August 14; his card nowhere on site that day. Falsifying a safety record is cause under our policy."
+    },
+    {
+      "id": "s4-02b.direct.strand.05",
+      "speaker": "strand",
+      "text": "Were there other concerns about Mr. Lockhart?"
+    },
+    {
+      "id": "s4-02b.direct.petley.02",
+      "speaker": "petley",
+      "text": "Three written complaints from staff about his temper on the floor."
+    },
+    {
+      "id": "s4-02b.direct.strand.06",
+      "speaker": "strand",
+      "text": "Was he treated any differently from anyone else?"
+    },
+    {
+      "id": "s4-02b.direct.petley.03",
+      "speaker": "petley",
+      "text": "No. Anyone who falsifies a safety record is gone. The policy is the policy."
+    },
+    {
+      "id": "s4-02b.cross.player.05",
+      "speaker": "player",
+      "text": "Your copy is crooked. The original has a Verified column, signed by the shift supervisor, and a Reviewed column, with Mr. Lockhart's initials dated the fifteenth. Did you ever look at the original?"
+    },
+    {
+      "id": "s4-02b.cross.petley.01",
+      "speaker": "petley",
+      "text": "I worked from the copy the plant manager gave me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02b.cross.player.06",
+      "speaker": "player",
+      "text": "Before he was fired, did anyone ask Mr. Lockhart what his initials meant?"
+    },
+    {
+      "id": "s4-02b.cross.petley.02",
+      "speaker": "petley",
+      "text": "He was told the reason at the meeting."
+    },
+    {
+      "id": "s4-02b.cross.player.07",
+      "speaker": "player",
+      "text": "When did the plant manager ask you for Mr. Lockhart's file?"
+    },
+    {
+      "id": "s4-02b.cross.petley.03",
+      "speaker": "petley",
+      "text": "Tuesday the 26th. Seven in the morning. He wanted it by Thursday."
+    },
+    {
+      "id": "s4-02b.direct.strand.07",
+      "speaker": "strand",
+      "text": "How long should a man with Mr. Lockhart's background need to find a new job?"
+    },
+    {
+      "id": "s4-02b.direct.vasko.01",
+      "speaker": "vasko",
+      "text": "Six months, at most. Experienced safety managers are in demand across the province."
+    },
+    {
+      "id": "s4-02b.direct.strand.08",
+      "speaker": "strand",
+      "text": "Did he apply for everything he could have?"
+    },
+    {
+      "id": "s4-02b.direct.vasko.02",
+      "speaker": "vasko",
+      "text": "No. I found twelve postings he never applied for."
+    },
+    {
+      "id": "s4-02b.direct.strand.09",
+      "speaker": "strand",
+      "text": "And Northline Grain?"
+    },
+    {
+      "id": "s4-02b.direct.vasko.03",
+      "speaker": "vasko",
+      "text": "He had an offer at Northline and isn't working there. That was his choice."
+    },
+    {
+      "id": "s4-02b.cross.player.08",
+      "speaker": "player",
+      "text": "Eight of your twelve are in other provinces. Three pay half what he earned. And number twelve is Prairie Gate's own ad for his job, a week after it fired him."
+    },
+    {
+      "id": "s4-02b.cross.vasko.01",
+      "speaker": "vasko",
+      "text": "I didn't check the employer on that one.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02b.cross.player.09",
+      "speaker": "player",
+      "text": "Who pays you, Mr. Vasko?"
+    },
+    {
+      "id": "s4-02b.cross.vasko.02",
+      "speaker": "vasko",
+      "text": "Prairie Gate's lawyers, for this report. And Prairie Gate, for its recruiting, the last four years."
+    },
+    {
+      "id": "s4-02b.cross.player.10",
+      "speaker": "player",
+      "text": "Northline withdrew its offer \"after speaking with your former employer\". Did you know that?"
+    },
+    {
+      "id": "s4-02b.cross.vasko.03",
+      "speaker": "vasko",
+      "text": "No. I wasn't told that."
+    },
+    {
+      "id": "s4-02b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The warning, the ruler and the answer, forty-one minutes apart."
+    },
+    {
+      "id": "s4-02b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The whole page, My Lord, with its headings and its dates."
+    },
+    {
+      "id": "s4-02b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Everything Vaughn warned them about, in an inspector's handwriting."
+    },
+    {
+      "id": "s4-02b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The morning after the inspector. \"I want it Thursday.\" He was fired Thursday."
+    },
+    {
+      "id": "s4-02b.exhibit.player.05",
+      "speaker": "player",
+      "text": "A hundred and eighty-six thousand reasons, and one word from head office."
+    },
+    {
+      "id": "s4-02b.exhibit.player.06",
+      "speaker": "player",
+      "text": "Forty-six applications, each one with a date and a printout."
+    },
+    {
+      "id": "s4-02b.exhibit.player.07",
+      "speaker": "player",
+      "text": "He said yes to Northline. Northline said no, after a phone call."
+    },
+    {
+      "id": "s4-02b.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "His initials, My Lord, on a lockout from a day he wasn't there."
+    },
+    {
+      "id": "s4-02b.exhibit.strand.02",
+      "speaker": "strand",
+      "text": "Not a single swipe of his card on August 14."
+    },
+    {
+      "id": "s4-02b.exhibit.strand.03",
+      "speaker": "strand",
+      "text": "Twelve jobs, My Lord, and not one application."
+    },
+    {
+      "id": "s4-02b.closing.player.01",
+      "speaker": "player",
+      "text": "Read the whole page. \"Reviewed, safety. V.L., the fifteenth.\" That isn't falsifying a record. It's doing his job."
+    },
+    {
+      "id": "s4-02b.closing.player.02",
+      "speaker": "player",
+      "text": "The HR director never looked at the original. Prairie Gate fired fourteen years on a crooked photocopy."
+    },
+    {
+      "id": "s4-02b.closing.player.03",
+      "speaker": "player",
+      "text": "The morning after the inspector shut the belt, the plant manager asked for every log Vaughn had signed, by Thursday. On Thursday they fired him."
+    },
+    {
+      "id": "s4-02b.closing.player.04",
+      "speaker": "player",
+      "text": "The inspector found exactly what Vaughn warned them about. He was fired for being right in writing."
+    },
+    {
+      "id": "s4-02b.closing.player.05",
+      "speaker": "player",
+      "text": "Forty-six applications and a contract at half pay. That is a man who looked for work."
+    },
+    {
+      "id": "s4-02b.closing.player.06",
+      "speaker": "player",
+      "text": "Prairie Gate says he should have taken the Northline job. He did. Prairie Gate made a phone call, and the job went away."
+    },
+    {
+      "id": "s4-02b.closing.player.07",
+      "speaker": "player",
+      "text": "Their expert says he should have applied for twelve jobs. One of them was his own."
+    },
+    {
+      "id": "s4-02b.closing.strand.01",
+      "speaker": "strand",
+      "text": "A lockout sheet is the one piece of paper in a grain terminal that has to be true. His initials were on one from a day he wasn't there."
+    },
+    {
+      "id": "s4-02b.closing.strand.02",
+      "speaker": "strand",
+      "text": "His card never touched a reader on August 14. Whatever those initials mean, he didn't see that lockout."
+    },
+    {
+      "id": "s4-02b.closing.strand.03",
+      "speaker": "strand",
+      "text": "Prairie Gate didn't ignore the dust. It booked a crew. Running a terminal in harvest isn't bad faith, My Lord. It's a Tuesday."
+    },
+    {
+      "id": "s4-02b.closing.strand.04",
+      "speaker": "strand",
+      "text": "A safety manager in this province finds work in six months. If Mr. Lockhart hasn't, that's not Prairie Gate's bill."
+    },
+    {
+      "id": "s4-02b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Ask for the original of whatever they fired him over. Companies photocopy things crooked when they're in a hurry to fire someone."
+    },
+    {
+      "id": "s4-02b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Cause is theirs to prove, and it has to be serious. And if they fired him in bad faith, that's damages on top of the notice."
+    },
+    {
+      "id": "s4-02b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Fairweather loves a timeline. Put every date on one page and hand it up first thing."
+    },
+    {
+      "id": "s4-02b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "When we prosecuted safety cases, the inspector's file always had a page for reprisals. Ask whether she opened one."
+    },
+    {
+      "id": "s4-02b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Their recruiter will have a list of jobs he didn't apply for. Check every single one. They never do."
+    },
+    {
+      "id": "s4-02b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Fairweather is the strictest judge in the building on disclosure. If they held something back, show him the date it turned up."
+    },
+    {
+      "id": "s4-02b.recall.strand.01",
+      "speaker": "strand",
+      "text": "Counsel. I've changed my letterhead since you last beat me. It's much more expensive now, and so am I."
+    },
+    {
+      "id": "s4-02b.recall.strand.02",
+      "speaker": "strand",
+      "text": "Counsel. Your own firm now. Mine has a grain company on retainer. Let's compare."
+    },
+    {
+      "id": "s4-02b.recall.strand.03",
+      "speaker": "strand",
+      "text": "A former Crown, suing my client for money. How novel. I've never lost to a prosecutor, Counsel. I've never had to."
+    },
+    {
+      "id": "s4-02b.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Judgment for Mr. Lockhart. Prairie Gate had no cause: it fired him over a copy of a record it never troubled to read whole. Eighteen months' notice. And because the firing was a reprisal for a safety report, carried out in bad faith, damages for the manner of it and punitive damages on top."
+    },
+    {
+      "id": "s4-02b.outcome.lockhart.01",
+      "speaker": "lockhart",
+      "text": "I don't care about the punitive part. I want somebody at Northline to read that judgment.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02b.outcome.strand.01",
+      "speaker": "strand",
+      "text": "Counsel. My client will be cleaning its gallery every Saturday from now on. You may tell yours I said so."
+    },
+    {
+      "id": "s4-02b.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "Judgment for Mr. Lockhart, in part. I've found for him on some of what he claims, but not all of it, and the damages reflect that."
+    },
+    {
+      "id": "s4-02b.outcome.lockhart.02",
+      "speaker": "lockhart",
+      "text": "So they owe me something. Do they have to say I didn't fake it? That's the part I need.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02b.outcome.strand.02",
+      "speaker": "strand",
+      "text": "Half a loaf, Counsel. My client will call it a win. I suspect yours will too, eventually."
+    },
+    {
+      "id": "s4-02b.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The claim is dismissed. The plaintiff hasn't proved his case on the balance of probabilities."
+    },
+    {
+      "id": "s4-02b.outcome.lockhart.03",
+      "speaker": "lockhart",
+      "text": "Fourteen years. And the judgment says I faked a lockout. That's what comes up when you search my name now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02b.outcome.strand.03",
+      "speaker": "strand",
+      "text": "I'll send the costs letter in the morning, Counsel. I always do."
+    }
+  ]
+}

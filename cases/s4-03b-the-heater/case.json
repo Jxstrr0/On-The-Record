@@ -1,0 +1,2228 @@
+{
+  "id": "s4-03b-the-heater",
+  "title": "Roebuck v. Hearthline Appliances",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: product liability, a space heater fire and a burned child",
+    "summary": "Last January, on a minus thirty-four night, the furnace in Greer Roebuck's basement suite on Willow Street couldn't keep up, so she ran a Hearthline Snug 1500 space heater in the bedroom of her daughter Ellie, 7. At 3:10 a.m. the smoke alarm went. Greer found the heater on its side against the bed and the bedding on fire. Ellie has third-degree burns to her left leg, hip and right hand, and will need surgery each time she grows. The heater has a tip-over switch that is supposed to cut the power if it falls. Hearthline says the switch works and a blanket fell on the upright heater, and that Greer put it too close to the bed. Greer sues on Ellie's behalf, as her litigation guardian, for about $2.4 million, and has to prove it on the balance of probabilities.",
+    "client": "greer",
+    "prepDays": 7,
+    "lines": [
+      "s4-03b.intake.player.01",
+      "s4-03b.intake.greer.01",
+      "s4-03b.intake.player.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "counsel for Hearthline Appliances",
+      "recurring": true
+    },
+    {
+      "id": "greer",
+      "name": "Greer Roebuck",
+      "role": "your client, 32, Ellie's mother, a care aide"
+    },
+    {
+      "id": "sorensen",
+      "name": "Lieutenant Margit Sorensen",
+      "role": "fire investigator, Carrow Fire Department"
+    },
+    {
+      "id": "rusk",
+      "name": "Fintan Rusk",
+      "role": "former quality technician, Hearthline Appliances"
+    },
+    {
+      "id": "wojcik",
+      "name": "Dr. Kasimir Wojcik",
+      "role": "electrical engineer, your expert on the switch"
+    },
+    {
+      "id": "quenneville",
+      "name": "Dr. Merritt Quenneville",
+      "role": "engineer, Hearthline's expert"
+    },
+    {
+      "id": "klassen",
+      "name": "Dorothea Klassen",
+      "role": "vice-president of product safety, Hearthline Appliances"
+    },
+    {
+      "id": "voth",
+      "name": "Capt. Emrys Voth",
+      "role": "Carrow Fire Department, captain of the first crew in"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [],
+    "themes": [
+      {
+        "id": "the-blanket",
+        "label": "The blanket",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "s4-03b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "it-works",
+        "label": "It works",
+        "issues": [
+          "defect"
+        ],
+        "lines": [
+          "s4-03b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "three-feet",
+        "label": "Three feet",
+        "issues": [
+          "family"
+        ],
+        "lines": [
+          "s4-03b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "defect",
+      "name": "A switch that sticks",
+      "question": "Was the tip-over switch faulty, so that the heater could keep running on its side?",
+      "start": 49
+    },
+    {
+      "id": "cause",
+      "name": "On its side",
+      "question": "Did the heater tip over and set the bed alight, rather than a blanket falling on it standing up?",
+      "start": 49
+    },
+    {
+      "id": "family",
+      "name": "Used as a family would",
+      "question": "Did Greer use the heater the way Hearthline should have expected a family to, rather than ignoring a clear warning?",
+      "start": 50
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-greer",
+        "label": "Sit down with Greer at the burn unit family room",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She brings the dog. The nurses let her.",
+        "summary": "Greer bought the Snug 1500 at Ashdown Hardware two winters ago. She set it on the carpet about two feet from Ellie's bed, where the picture on the box showed it. Pickle, their young Labrador, sleeps on Ellie's bed. Just after three she heard a thump, like Pickle jumping down, and then the smoke alarm. She has never read the manual past the first page.",
+        "reveals": [
+          "fact:thump",
+          "fact:placement"
+        ],
+        "lines": [
+          "s4-03b.lead.greer.01"
+        ]
+      },
+      {
+        "id": "fire-report",
+        "label": "Get the fire investigator's report and photos",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the fire leave behind?",
+        "summary": "Lt. Margit Sorensen's report: origin low on the left side of the bed, at the bed skirt, at the height of the heater's grille. Photo 9: the heater lying on its side, and when it was lifted, a clean, unburned patch of carpet underneath in the shape of the heater on its side. Cause: \"heater, contact with combustibles\".",
+        "reveals": [
+          "ev:protected"
+        ],
+        "lines": [
+          "s4-03b.lead.player.01"
+        ]
+      },
+      {
+        "id": "sorensen",
+        "label": "Talk to Lieutenant Sorensen",
+        "kind": "interview",
+        "days": 1,
+        "requires": [
+          "ev:protected"
+        ],
+        "teaser": "She reads what didn't burn.",
+        "summary": "Lt. Sorensen is sure of one thing: the heater was on its side before the carpet around it burned. A heater knocked over afterwards would sit on scorched carpet. She can't say anything about the switch. She'll testify.",
+        "reveals": [],
+        "lines": [
+          "s4-03b.lead.sorensen.01"
+        ]
+      },
+      {
+        "id": "box",
+        "label": "Find the heater's box and manual",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Greer kept the box for the warranty.",
+        "summary": "The box's main photo: the Snug 1500 on a carpet beside a little girl's bed, a teddy bear on the pillow, about two feet away. The warning to keep it three feet from bedding is on page 9 of the manual, in grey type, and on a small label on the back of the heater.",
+        "reveals": [
+          "ev:box"
+        ],
+        "lines": [
+          "s4-03b.lead.player.02"
+        ]
+      },
+      {
+        "id": "parts",
+        "label": "Search Hearthline's parts catalogue",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Did anything change?",
+        "summary": "Hearthline's service parts list for the Snug 1500: \"Plunger, tip-over switch, rev A\", superseded in 2023 by \"rev B, glass-filled nylon\". No recall notice, no service bulletin. Greer's heater was built in 2022.",
+        "reveals": [
+          "ev:revb"
+        ],
+        "lines": [
+          "s4-03b.lead.player.03"
+        ]
+      },
+      {
+        "id": "rusk",
+        "label": "Find the quality technician who left",
+        "kind": "interview",
+        "days": 1,
+        "requires": [
+          "ev:revb"
+        ],
+        "teaser": "Somebody tested rev A.",
+        "summary": "Fintan Rusk ran Hearthline's test bench for six years. He found the rev A plunger could stick when the heater was warm and lying on carpet at an angle; three units in twenty kept heating on their sides. Hearthline changed the part for new production and didn't recall the ones already sold. He was let go six months later. He'll testify.",
+        "reveals": [
+          "fact:rusk"
+        ],
+        "lines": [
+          "s4-03b.lead.rusk.01"
+        ]
+      },
+      {
+        "id": "memo",
+        "label": "Demand Hearthline's engineering file on the switch",
+        "kind": "records",
+        "days": 2,
+        "requires": [
+          "fact:rusk"
+        ],
+        "teaser": "There is always a memo.",
+        "summary": "On a production order: an engineering memo, March 2023. \"Rev A plunger can stick at temperature when the unit rests on soft surfaces (carpet). 3/20 units failed to cut power. Recommend running change to rev B. Field action not recommended (cost).\" Signed off by the vice-president of product safety.",
+        "reveals": [
+          "ev:memo"
+        ],
+        "lines": [
+          "s4-03b.lead.player.04"
+        ]
+      },
+      {
+        "id": "wojcik",
+        "label": "Retain an engineer to test the same model",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Twenty heaters and a square of carpet.",
+        "summary": "Dr. Kasimir Wojcik bought twenty Snug 1500s with rev A plungers and twenty with rev B. Warmed up and tipped onto bedroom carpet: three of the rev A heaters kept running. None of the rev B. On its side, two feet from a bed skirt, a running Snug lights it in under four minutes. He'll testify.",
+        "reveals": [
+          "ev:exemplar"
+        ],
+        "lines": [
+          "s4-03b.lead.wojcik.01"
+        ]
+      },
+      {
+        "id": "teardown",
+        "label": "Read the evidence log for the heater",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where is the heater now?",
+        "summary": "Carrow Fire released the heater to Hearthline's insurer in February. Hearthline's lab took the tip-over switch apart on March 4. The letter inviting the family's lawyer to attend a joint examination is dated March 26. The switch is now in pieces in a bag.",
+        "reveals": [
+          "ev:teardown"
+        ],
+        "lines": [
+          "s4-03b.lead.player.05"
+        ]
+      },
+      {
+        "id": "run-report",
+        "label": "Get the first crew's run report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the firefighters see?",
+        "summary": "Carrow Fire run report, Capt. E. Voth, 3:17 a.m.: \"Bedroom fire, bed and bedding involved. Space heater on its side by bed, unplugged by crew. Child out with mother on arrival.\"",
+        "reveals": [
+          "ev:runreport"
+        ],
+        "lines": [
+          "s4-03b.lead.player.06"
+        ]
+      },
+      {
+        "id": "ashdown",
+        "label": "Ask Ashdown Hardware about returns",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Did anyone else bring one back?",
+        "summary": "Ashdown's returns desk keeps records for ninety days and doesn't note reasons. Nobody remembers a heater coming back for anything.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-03b.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-teardown",
+      "label": "Keep out Hearthline's test of the switch",
+      "argument": "The tip-over switch from the Roebuck heater was the single most important piece of evidence in this case. Hearthline's lab took it apart on March 4 and invited the plaintiff to a joint examination on March 26, when there was nothing left to examine. Hearthline can't destroy the evidence and then tell the court what it showed. Its expert's opinion that the switch worked should be excluded.",
+      "requires": [
+        "ev:teardown"
+      ],
+      "grantedLines": [
+        "s4-03b.motion.venn.01",
+        "s4-03b.motion.marr.01"
+      ],
+      "deniedLines": [
+        "s4-03b.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take $900,000 for Ellie",
+    "terms": "Hearthline's insurer pays $900,000 into a trust for Ellie, with no admission of liability and a confidentiality clause covering the switch. Like any settlement for a child, it needs the court's approval.",
+    "pressure": {
+      "ids": [
+        "ev:protected",
+        "ev:memo",
+        "ev:exemplar",
+        "ev:teardown",
+        "ev:box"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-03b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "what-didnt-burn",
+      "label": "What didn't burn",
+      "summary": "The clean carpet under the heater proves it was on its side while the room burned. A working switch would have shut it off.",
+      "requires": [
+        "ev:protected"
+      ],
+      "shift": {
+        "cause": 2
+      },
+      "themes": [
+        {
+          "id": "clean-carpet",
+          "label": "The clean carpet",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "s4-03b.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-thump",
+          "label": "The thump",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "s4-03b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seventeen",
+      "label": "Seventeen in twenty",
+      "summary": "Hearthline knew its tip-over switch failed three times in twenty on carpet, changed the part for new heaters, and left the old ones in children's bedrooms.",
+      "shift": {
+        "defect": 1
+      },
+      "themes": [
+        {
+          "id": "three-in-twenty",
+          "label": "Three in twenty",
+          "issues": [
+            "defect"
+          ],
+          "lines": [
+            "s4-03b.opening.player.03"
+          ]
+        },
+        {
+          "id": "running-change",
+          "label": "A quiet change",
+          "issues": [
+            "defect"
+          ],
+          "lines": [
+            "s4-03b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-box",
+      "label": "Where the box put it",
+      "summary": "Greer put the heater exactly where Hearthline's own box showed it: on the carpet, beside a child's bed.",
+      "requires": [
+        "ev:box"
+      ],
+      "shift": {
+        "family": 2
+      },
+      "themes": [
+        {
+          "id": "the-picture",
+          "label": "The picture",
+          "issues": [
+            "family"
+          ],
+          "lines": [
+            "s4-03b.opening.player.05"
+          ]
+        },
+        {
+          "id": "page-nine",
+          "label": "Page nine",
+          "issues": [
+            "family"
+          ],
+          "lines": [
+            "s4-03b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "greer",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "gr-thump",
+          "topic": "The thump",
+          "requires": [
+            "fact:thump"
+          ],
+          "lines": [
+            "s4-03b.direct.player.01",
+            "s4-03b.direct.greer.01"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        },
+        {
+          "id": "gr-found",
+          "topic": "What she found",
+          "lines": [
+            "s4-03b.direct.player.02",
+            "s4-03b.direct.greer.02"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        },
+        {
+          "id": "gr-box",
+          "topic": "Why there",
+          "requires": [
+            "ev:box"
+          ],
+          "lines": [
+            "s4-03b.direct.player.03",
+            "s4-03b.direct.greer.03"
+          ],
+          "effects": {
+            "family": 5
+          }
+        },
+        {
+          "id": "gr-ellie",
+          "topic": "Ellie now",
+          "lines": [
+            "s4-03b.direct.player.04",
+            "s4-03b.direct.greer.04"
+          ],
+          "effects": {
+            "family": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "gr-x-feet",
+          "kind": "question",
+          "topic": "Three feet",
+          "lines": [
+            "s4-03b.cross.marr.01",
+            "s4-03b.cross.greer.01"
+          ],
+          "effects": {
+            "family": -3
+          }
+        },
+        {
+          "id": "gr-x-dog",
+          "kind": "question",
+          "topic": "The dog",
+          "lines": [
+            "s4-03b.cross.marr.02",
+            "s4-03b.cross.greer.02"
+          ],
+          "effects": {
+            "family": -2
+          }
+        },
+        {
+          "id": "gr-x-blankets",
+          "kind": "question",
+          "topic": "Blankets",
+          "lines": [
+            "s4-03b.cross.marr.03",
+            "s4-03b.cross.greer.03"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        },
+        {
+          "id": "gr-x-press",
+          "kind": "press",
+          "topic": "Two feet",
+          "composure": 30,
+          "holdLines": [
+            "s4-03b.cross.greer.04"
+          ],
+          "lines": [
+            "s4-03b.cross.marr.04",
+            "s4-03b.cross.greer.05"
+          ],
+          "effects": {
+            "family": -2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-03b.broken.greer.01"
+        ],
+        "effects": {
+          "family": -4
+        }
+      }
+    },
+    {
+      "id": "sorensen",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:sorensen"
+      ],
+      "direct": [
+        {
+          "id": "so-origin",
+          "topic": "Origin",
+          "lines": [
+            "s4-03b.direct.player.05",
+            "s4-03b.direct.sorensen.01"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        },
+        {
+          "id": "so-protected",
+          "topic": "Under the heater",
+          "lines": [
+            "s4-03b.direct.player.06",
+            "s4-03b.direct.sorensen.02"
+          ],
+          "effects": {
+            "cause": 6
+          }
+        },
+        {
+          "id": "so-upright",
+          "topic": "Standing up",
+          "lines": [
+            "s4-03b.direct.player.07",
+            "s4-03b.direct.sorensen.03"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "so-x-switch",
+          "kind": "question",
+          "topic": "The switch",
+          "lines": [
+            "s4-03b.cross.marr.05",
+            "s4-03b.cross.sorensen.01"
+          ],
+          "effects": {
+            "defect": -1
+          }
+        },
+        {
+          "id": "so-x-cause",
+          "kind": "question",
+          "topic": "Your cause",
+          "lines": [
+            "s4-03b.cross.marr.06",
+            "s4-03b.cross.sorensen.02"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rusk",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "requires": [
+        "lead:rusk"
+      ],
+      "direct": [
+        {
+          "id": "ru-tests",
+          "topic": "The bench tests",
+          "lines": [
+            "s4-03b.direct.player.08",
+            "s4-03b.direct.rusk.01"
+          ],
+          "effects": {
+            "defect": 6
+          }
+        },
+        {
+          "id": "ru-change",
+          "topic": "What Hearthline did",
+          "lines": [
+            "s4-03b.direct.player.09",
+            "s4-03b.direct.rusk.02"
+          ],
+          "effects": {
+            "defect": 4
+          }
+        },
+        {
+          "id": "ru-fired",
+          "topic": "What happened to him",
+          "objection": "relevance",
+          "lines": [
+            "s4-03b.direct.player.10",
+            "s4-03b.direct.rusk.03"
+          ],
+          "effects": {
+            "defect": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ru-x-grudge",
+          "kind": "question",
+          "topic": "A grudge",
+          "lines": [
+            "s4-03b.cross.marr.07",
+            "s4-03b.cross.rusk.01"
+          ],
+          "effects": {
+            "defect": -2
+          }
+        },
+        {
+          "id": "ru-x-lab",
+          "kind": "question",
+          "topic": "A lab",
+          "lines": [
+            "s4-03b.cross.marr.08",
+            "s4-03b.cross.rusk.02"
+          ],
+          "effects": {
+            "defect": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wojcik",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:wojcik"
+      ],
+      "direct": [
+        {
+          "id": "wo-exemplar",
+          "topic": "Forty heaters",
+          "lines": [
+            "s4-03b.direct.player.11",
+            "s4-03b.direct.wojcik.01"
+          ],
+          "effects": {
+            "defect": 6
+          }
+        },
+        {
+          "id": "wo-ignite",
+          "topic": "How fast",
+          "lines": [
+            "s4-03b.direct.player.12",
+            "s4-03b.direct.wojcik.02"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        },
+        {
+          "id": "wo-actual",
+          "topic": "The real switch",
+          "requires": [
+            "ev:teardown"
+          ],
+          "lines": [
+            "s4-03b.direct.player.13",
+            "s4-03b.direct.wojcik.03"
+          ],
+          "effects": {
+            "defect": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "wo-x-seventeen",
+          "kind": "question",
+          "topic": "Seventeen worked",
+          "lines": [
+            "s4-03b.cross.marr.09",
+            "s4-03b.cross.wojcik.01"
+          ],
+          "effects": {
+            "defect": -1
+          }
+        },
+        {
+          "id": "wo-x-never",
+          "kind": "question",
+          "topic": "Not that heater",
+          "lines": [
+            "s4-03b.cross.marr.10",
+            "s4-03b.cross.wojcik.02"
+          ],
+          "effects": {
+            "defect": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "quenneville",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "qu-worked",
+          "topic": "The Roebuck switch",
+          "excludedBy": "exclude-teardown",
+          "lines": [
+            "s4-03b.direct.marr.01",
+            "s4-03b.direct.quenneville.01"
+          ],
+          "effects": {
+            "defect": -6
+          }
+        },
+        {
+          "id": "qu-blanket",
+          "topic": "A blanket",
+          "lines": [
+            "s4-03b.direct.marr.02",
+            "s4-03b.direct.quenneville.02"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        },
+        {
+          "id": "qu-standard",
+          "topic": "The standard",
+          "lines": [
+            "s4-03b.direct.marr.03",
+            "s4-03b.direct.quenneville.03"
+          ],
+          "effects": {
+            "defect": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "qu-x-bench",
+          "kind": "question",
+          "topic": "A steel bench",
+          "lines": [
+            "s4-03b.cross.player.01",
+            "s4-03b.cross.quenneville.01"
+          ],
+          "effects": {
+            "defect": 3
+          }
+        },
+        {
+          "id": "qu-x-memo",
+          "kind": "impeach",
+          "topic": "Hearthline's memo",
+          "requires": [
+            "ev:memo"
+          ],
+          "after": "said:qu-standard",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-03b.cross.player.02",
+            "s4-03b.cross.quenneville.02"
+          ],
+          "effects": {
+            "defect": 6
+          }
+        },
+        {
+          "id": "qu-x-exemplar",
+          "kind": "question",
+          "topic": "Forty heaters",
+          "requires": [
+            "ev:exemplar"
+          ],
+          "lines": [
+            "s4-03b.cross.player.03",
+            "s4-03b.cross.quenneville.03"
+          ],
+          "effects": {
+            "defect": 3
+          }
+        },
+        {
+          "id": "qu-x-carpet",
+          "kind": "question",
+          "topic": "The clean carpet",
+          "requires": [
+            "ev:protected"
+          ],
+          "lines": [
+            "s4-03b.cross.player.04",
+            "s4-03b.cross.quenneville.04"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "klassen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "kl-change",
+          "topic": "The change",
+          "lines": [
+            "s4-03b.direct.marr.04",
+            "s4-03b.direct.klassen.01"
+          ],
+          "effects": {
+            "defect": -4
+          }
+        },
+        {
+          "id": "kl-warning",
+          "topic": "The warning",
+          "lines": [
+            "s4-03b.direct.marr.05",
+            "s4-03b.direct.klassen.02"
+          ],
+          "effects": {
+            "family": -3
+          }
+        },
+        {
+          "id": "kl-complaints",
+          "topic": "Complaints",
+          "lines": [
+            "s4-03b.direct.marr.06",
+            "s4-03b.direct.klassen.03"
+          ],
+          "effects": {
+            "defect": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kl-x-memo",
+          "kind": "impeach",
+          "topic": "Cost",
+          "requires": [
+            "ev:memo"
+          ],
+          "after": "said:kl-change",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-03b.cross.player.05",
+            "s4-03b.cross.klassen.01"
+          ],
+          "effects": {
+            "defect": 6
+          }
+        },
+        {
+          "id": "kl-x-box",
+          "kind": "question",
+          "topic": "The box",
+          "requires": [
+            "ev:box"
+          ],
+          "lines": [
+            "s4-03b.cross.player.06",
+            "s4-03b.cross.klassen.02"
+          ],
+          "effects": {
+            "family": 5
+          }
+        },
+        {
+          "id": "kl-x-ninety",
+          "kind": "question",
+          "topic": "Ninety thousand",
+          "lines": [
+            "s4-03b.cross.player.07",
+            "s4-03b.cross.klassen.03"
+          ],
+          "effects": {
+            "defect": 2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-03b.broken.klassen.01"
+        ],
+        "effects": {
+          "defect": 6
+        }
+      }
+    },
+    {
+      "id": "voth",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "vo-kicked",
+          "topic": "Going in",
+          "lines": [
+            "s4-03b.direct.marr.07",
+            "s4-03b.direct.voth.01"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        },
+        {
+          "id": "vo-bedding",
+          "topic": "The bed",
+          "lines": [
+            "s4-03b.direct.marr.08",
+            "s4-03b.direct.voth.02"
+          ],
+          "effects": {
+            "cause": -1
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "vo-x-report",
+          "kind": "impeach",
+          "topic": "Your run report",
+          "requires": [
+            "ev:runreport"
+          ],
+          "after": "said:vo-kicked",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-03b.cross.player.08",
+            "s4-03b.cross.voth.01"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "protected-ex",
+      "name": "photo 9",
+      "description": "Carrow Fire photo 9: the heater lifted from the floor, and beneath it a clean, unburned patch of carpet in the shape of the heater lying on its side.",
+      "side": "claim",
+      "through": [
+        "sorensen",
+        "quenneville",
+        "voth"
+      ],
+      "effects": {
+        "cause": 4
+      },
+      "requires": [
+        "ev:protected"
+      ],
+      "lines": [
+        "s4-03b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "runreport-ex",
+      "name": "the run report",
+      "description": "Carrow Fire, Capt. E. Voth, 3:17 a.m.: \"Space heater on its side by bed, unplugged by crew.\"",
+      "side": "claim",
+      "through": [
+        "voth",
+        "sorensen"
+      ],
+      "effects": {
+        "cause": 3
+      },
+      "requires": [
+        "ev:runreport"
+      ],
+      "lines": [
+        "s4-03b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "box-ex",
+      "name": "the box",
+      "description": "The Snug 1500's box: the heater on a carpet about two feet from a little girl's bed, a teddy bear on the pillow.",
+      "side": "claim",
+      "through": [
+        "greer",
+        "klassen"
+      ],
+      "effects": {
+        "family": 4
+      },
+      "requires": [
+        "ev:box"
+      ],
+      "lines": [
+        "s4-03b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "memo-ex",
+      "name": "the engineering memo",
+      "description": "Hearthline, March 2023: \"Rev A plunger can stick at temperature when the unit rests on soft surfaces (carpet). 3/20 units failed to cut power. Recommend running change to rev B. Field action not recommended (cost).\"",
+      "side": "claim",
+      "through": [
+        "rusk",
+        "klassen",
+        "quenneville"
+      ],
+      "effects": {
+        "defect": 5
+      },
+      "requires": [
+        "ev:memo"
+      ],
+      "lines": [
+        "s4-03b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "parts-ex",
+      "name": "the parts catalogue",
+      "description": "\"Plunger, tip-over switch, rev A\", superseded in 2023 by \"rev B, glass-filled nylon\". No recall, no service bulletin.",
+      "side": "claim",
+      "through": [
+        "rusk",
+        "klassen",
+        "wojcik"
+      ],
+      "effects": {
+        "defect": 2
+      },
+      "requires": [
+        "ev:revb"
+      ],
+      "lines": [
+        "s4-03b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "tests-ex",
+      "name": "Dr. Wojcik's test results",
+      "description": "Rev A, warmed and tipped onto bedroom carpet: 3 of 20 kept heating. Rev B: 0 of 20. Time to ignite a bed skirt at two feet: under four minutes.",
+      "side": "claim",
+      "through": [
+        "wojcik",
+        "quenneville"
+      ],
+      "effects": {
+        "defect": 5
+      },
+      "requires": [
+        "ev:exemplar"
+      ],
+      "lines": [
+        "s4-03b.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "log-ex",
+      "name": "the evidence log",
+      "description": "Switch disassembled at Hearthline's lab, March 4. Letter inviting the plaintiff to a joint examination, March 26.",
+      "side": "claim",
+      "through": [
+        "quenneville",
+        "wojcik"
+      ],
+      "effects": {
+        "defect": 3
+      },
+      "requires": [
+        "ev:teardown"
+      ],
+      "lines": [
+        "s4-03b.exhibit.player.07"
+      ]
+    },
+    {
+      "id": "manual-ex",
+      "name": "the manual, page 9",
+      "description": "\"WARNING: Keep heater at least 3 feet (90 cm) from beds, bedding, furniture and curtains.\"",
+      "side": "defence",
+      "through": [
+        "greer",
+        "klassen"
+      ],
+      "effects": {
+        "family": -3
+      },
+      "lines": [
+        "s4-03b.exhibit.marr.01"
+      ]
+    },
+    {
+      "id": "label-ex",
+      "name": "the rear label",
+      "description": "A label on the back of the heater: \"Keep 3 ft (90 cm) from combustibles.\"",
+      "side": "defence",
+      "through": [
+        "greer",
+        "klassen",
+        "quenneville"
+      ],
+      "effects": {
+        "family": -2
+      },
+      "lines": [
+        "s4-03b.exhibit.marr.02"
+      ]
+    },
+    {
+      "id": "cert-ex",
+      "name": "the certification",
+      "description": "Certification report for the Snug 1500, including the standard tip-over test on a hard, level surface: pass.",
+      "side": "defence",
+      "through": [
+        "quenneville",
+        "klassen"
+      ],
+      "effects": {
+        "defect": -3
+      },
+      "lines": [
+        "s4-03b.exhibit.marr.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-carpet",
+      "party": "claim",
+      "label": "What didn't burn",
+      "issue": "cause",
+      "delta": 4,
+      "needs": [
+        "exhibit:protected-ex"
+      ],
+      "lines": [
+        "s4-03b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-report",
+      "party": "claim",
+      "label": "Written that night",
+      "issue": "cause",
+      "delta": 3,
+      "needs": [
+        "impeached:vo-x-report"
+      ],
+      "lines": [
+        "s4-03b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-memo",
+      "party": "claim",
+      "label": "Three in twenty",
+      "issue": "defect",
+      "delta": 4,
+      "needs": [
+        "exhibit:memo-ex"
+      ],
+      "lines": [
+        "s4-03b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-cost",
+      "party": "claim",
+      "label": "\"Cost\"",
+      "issue": "defect",
+      "delta": 3,
+      "needs": [
+        "impeached:kl-x-memo"
+      ],
+      "lines": [
+        "s4-03b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-tests",
+      "party": "claim",
+      "label": "Seventeen of twenty",
+      "issue": "defect",
+      "delta": 3,
+      "needs": [
+        "said:wo-exemplar"
+      ],
+      "lines": [
+        "s4-03b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-box",
+      "party": "claim",
+      "label": "The box",
+      "issue": "family",
+      "delta": 4,
+      "needs": [
+        "exhibit:box-ex"
+      ],
+      "lines": [
+        "s4-03b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-blanket",
+      "party": "defence",
+      "label": "The blanket",
+      "issue": "cause",
+      "delta": -4,
+      "needs": [
+        "said:qu-blanket"
+      ],
+      "lines": [
+        "s4-03b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-feet",
+      "party": "defence",
+      "label": "Three feet",
+      "issue": "family",
+      "delta": -4,
+      "needs": [
+        "said:gr-x-feet"
+      ],
+      "lines": [
+        "s4-03b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-standard",
+      "party": "defence",
+      "label": "Certified",
+      "issue": "defect",
+      "delta": -3,
+      "needs": [
+        "said:qu-standard"
+      ],
+      "lines": [
+        "s4-03b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-worked",
+      "party": "defence",
+      "label": "It worked",
+      "issue": "defect",
+      "delta": -5,
+      "needs": [
+        "said:qu-worked"
+      ],
+      "lines": [
+        "s4-03b.closing.marr.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-03b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-03b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-03b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-03b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-03b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-03b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "s4-03b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:met"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "s4-03b.recall.marr.02"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-03b.outcome.venn.01",
+      "s4-03b.outcome.greer.01",
+      "s4-03b.outcome.marr.01"
+    ],
+    "partial": [
+      "s4-03b.outcome.venn.02",
+      "s4-03b.outcome.greer.02",
+      "s4-03b.outcome.marr.02"
+    ],
+    "loss": [
+      "s4-03b.outcome.venn.03",
+      "s4-03b.outcome.greer.03",
+      "s4-03b.outcome.marr.03"
+    ]
+  },
+  "memento": {
+    "id": "helmet-drawing",
+    "name": "A crayon drawing of a dog in a fire helmet",
+    "description": "Ellie's drawing of Pickle wearing a red fire helmet, standing guard beside a bed with no heater in the room. Signed in purple, with the E backwards, and \"FOR YOUR WALL\" across the top."
+  },
+  "lines": [
+    {
+      "id": "s4-03b.intake.player.01",
+      "speaker": "player",
+      "text": "A tip-over switch that's supposed to cut the power, and a heater found on its side. Either it failed, or it never tipped."
+    },
+    {
+      "id": "s4-03b.intake.greer.01",
+      "speaker": "greer",
+      "text": "She asks me if the fire's going to come back when she's asleep. I don't run anything in her room now. We wear sweaters to bed.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.intake.player.02",
+      "speaker": "player",
+      "text": "Three things to prove: the switch was faulty, the fault caused the fire, and Greer used the heater the way Hearthline should have expected a family to. If the judge decides she ignored a clear warning, Ellie's case shrinks."
+    },
+    {
+      "id": "s4-03b.opening.marr.01",
+      "speaker": "marr",
+      "text": "The commonest space heater fire there is, My Lord: a blanket slides off a bed onto a heater standing upright. No switch in the world can prevent that."
+    },
+    {
+      "id": "s4-03b.opening.marr.02",
+      "speaker": "marr",
+      "text": "The Snug 1500 meets every safety standard in this country. Its tip-over switch was tested, and it works."
+    },
+    {
+      "id": "s4-03b.opening.marr.03",
+      "speaker": "marr",
+      "text": "Three feet from bedding. It's in the manual and on the back of the heater. Ms. Roebuck put it two feet from her daughter's bed, beside a thirty-kilo dog."
+    },
+    {
+      "id": "s4-03b.lead.greer.01",
+      "speaker": "greer",
+      "text": "A thump. Like Pickle jumping off her bed, the way he does when he wants water. Then the alarm. I keep hearing the thump.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.lead.player.01",
+      "speaker": "player",
+      "text": "A clean patch of carpet the shape of a heater lying on its side. It was on its side while the room burned."
+    },
+    {
+      "id": "s4-03b.lead.sorensen.01",
+      "speaker": "sorensen",
+      "text": "Fire doesn't burn what's lying on top of it. That carpet tells you the heater was on its side the whole time. That's what the word protected means."
+    },
+    {
+      "id": "s4-03b.lead.player.02",
+      "speaker": "player",
+      "text": "On the box: the heater beside a child's bed, two feet from the blankets. On page 9, in grey: three feet."
+    },
+    {
+      "id": "s4-03b.lead.player.03",
+      "speaker": "player",
+      "text": "They changed the plunger in the tip-over switch in 2023. Quietly. Greer's heater has the old one."
+    },
+    {
+      "id": "s4-03b.lead.rusk.01",
+      "speaker": "rusk",
+      "text": "Three in twenty. I put it in writing. They thanked me, changed the part for the new ones, and left ninety thousand of the old ones in people's bedrooms."
+    },
+    {
+      "id": "s4-03b.lead.player.04",
+      "speaker": "player",
+      "text": "\"Field action not recommended. Cost.\" Signed by the vice-president of product safety."
+    },
+    {
+      "id": "s4-03b.lead.wojcik.01",
+      "speaker": "wojcik",
+      "text": "Seventeen out of twenty switches worked. Would you buy a smoke alarm that works seventeen times out of twenty?"
+    },
+    {
+      "id": "s4-03b.lead.player.05",
+      "speaker": "player",
+      "text": "They took the switch apart on March 4 and invited us to look at it on March 26. Nobody can test it now."
+    },
+    {
+      "id": "s4-03b.lead.player.06",
+      "speaker": "player",
+      "text": "\"Space heater on its side by bed, unplugged by crew.\" On its side when they walked in."
+    },
+    {
+      "id": "s4-03b.lead.player.07",
+      "speaker": "player",
+      "text": "Ninety days of returns, no reasons written down, nobody remembers a thing."
+    },
+    {
+      "id": "s4-03b.motion.venn.01",
+      "speaker": "venn",
+      "text": "A party that takes apart the one piece of evidence that matters, before the other side can see it, does not then get to tell me what it showed. Dr. Quenneville's opinion on how that switch performed is excluded. His other evidence stands."
+    },
+    {
+      "id": "s4-03b.motion.marr.01",
+      "speaker": "marr",
+      "text": "My Lord. Hearthline will rely on the standard, then."
+    },
+    {
+      "id": "s4-03b.motion.venn.02",
+      "speaker": "venn",
+      "text": "It was careless, and I will say so in my reasons. But I'm not persuaded it was deliberate, and I'd rather hear the evidence and weigh it. The opinion is admitted, and I'll bear in mind that nobody else could check it."
+    },
+    {
+      "id": "s4-03b.offer.marr.01",
+      "speaker": "marr",
+      "text": "Nine hundred thousand, Counsel, in trust for the child. No admission, and the engineering file stays confidential. I've billed three tenths of an hour drafting this. I'd rather not bill the rest."
+    },
+    {
+      "id": "s4-03b.opening.player.01",
+      "speaker": "player",
+      "text": "Under that heater, My Lord, is a patch of carpet that never burned, in the shape of a heater lying on its side."
+    },
+    {
+      "id": "s4-03b.opening.player.02",
+      "speaker": "player",
+      "text": "Just after three, Greer heard a thump, a dog jumping off a bed. Then the smoke alarm. The thump was the heater going over."
+    },
+    {
+      "id": "s4-03b.opening.player.03",
+      "speaker": "player",
+      "text": "A tip-over switch has one job. Hearthline's own tests showed it failing three times in twenty on carpet, which is where heaters live."
+    },
+    {
+      "id": "s4-03b.opening.player.04",
+      "speaker": "player",
+      "text": "Hearthline fixed the switch for the heaters it hadn't sold yet. For the ninety thousand it had, it did nothing."
+    },
+    {
+      "id": "s4-03b.opening.player.05",
+      "speaker": "player",
+      "text": "Look at the box, My Lord. A heater on a carpet, two feet from a little girl's bed, and a teddy bear on the pillow."
+    },
+    {
+      "id": "s4-03b.opening.player.06",
+      "speaker": "player",
+      "text": "The picture is on the front of the box. The warning is on page nine, in grey."
+    },
+    {
+      "id": "s4-03b.direct.player.01",
+      "speaker": "player",
+      "text": "What did you hear that night?"
+    },
+    {
+      "id": "s4-03b.direct.greer.01",
+      "speaker": "greer",
+      "text": "A thump, just after three, like Pickle jumping off Ellie's bed. Then the smoke alarm. I keep hearing the thump.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.direct.player.02",
+      "speaker": "player",
+      "text": "What did you find when you got to Ellie's room?"
+    },
+    {
+      "id": "s4-03b.direct.greer.02",
+      "speaker": "greer",
+      "text": "The heater on its side against the bed, glowing, and the blankets on fire with Ellie in them. I pulled her out by her arms."
+    },
+    {
+      "id": "s4-03b.direct.player.03",
+      "speaker": "player",
+      "text": "Why did you put the heater where you did?"
+    },
+    {
+      "id": "s4-03b.direct.greer.03",
+      "speaker": "greer",
+      "text": "Because that's where the box showed it. Beside a little girl's bed. I put it exactly there."
+    },
+    {
+      "id": "s4-03b.direct.player.04",
+      "speaker": "player",
+      "text": "How is Ellie now?"
+    },
+    {
+      "id": "s4-03b.direct.greer.04",
+      "speaker": "greer",
+      "text": "Four surgeries so far. She wears a pressure garment under her clothes. She asks if she has to have the operations every time she grows. She does.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.cross.marr.01",
+      "speaker": "marr",
+      "text": "The manual says three feet from bedding. How far was the heater from Ellie's bed?"
+    },
+    {
+      "id": "s4-03b.cross.greer.01",
+      "speaker": "greer",
+      "text": "Two feet. Maybe. I didn't read page nine."
+    },
+    {
+      "id": "s4-03b.cross.marr.02",
+      "speaker": "marr",
+      "text": "You let a thirty-kilo dog sleep in a room with a running heater."
+    },
+    {
+      "id": "s4-03b.cross.greer.02",
+      "speaker": "greer",
+      "text": "He's slept on her bed since he was a puppy."
+    },
+    {
+      "id": "s4-03b.cross.marr.03",
+      "speaker": "marr",
+      "text": "Ellie kicks her blankets off in her sleep, doesn't she?"
+    },
+    {
+      "id": "s4-03b.cross.greer.03",
+      "speaker": "greer",
+      "text": "Every night. Every kid does."
+    },
+    {
+      "id": "s4-03b.cross.greer.04",
+      "speaker": "greer",
+      "text": "I put it where the box showed me. Where else would I put it?",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.cross.marr.04",
+      "speaker": "marr",
+      "text": "You put a heater two feet from your daughter's bed, with a dog on it, and went to sleep. Didn't you?"
+    },
+    {
+      "id": "s4-03b.cross.greer.05",
+      "speaker": "greer",
+      "text": "Yes! Yes, I did! Do you think I don't know that?",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-03b.broken.greer.01",
+      "speaker": "greer",
+      "text": "I should have read the whole manual. I should have kept Pickle out. I think about it every single time I change her dressings.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.direct.player.05",
+      "speaker": "player",
+      "text": "Lieutenant, where did the fire start?"
+    },
+    {
+      "id": "s4-03b.direct.sorensen.01",
+      "speaker": "sorensen",
+      "text": "Low on the left side of the bed, at the bed skirt, at the height of the heater's grille."
+    },
+    {
+      "id": "s4-03b.direct.player.06",
+      "speaker": "player",
+      "text": "What did you find under the heater?"
+    },
+    {
+      "id": "s4-03b.direct.sorensen.02",
+      "speaker": "sorensen",
+      "text": "Clean carpet, in the shape of the heater lying on its side. It was on its side while the room burned. A heater knocked over afterwards sits on scorched carpet."
+    },
+    {
+      "id": "s4-03b.direct.player.07",
+      "speaker": "player",
+      "text": "What would you expect if a blanket had fallen on the heater standing upright?"
+    },
+    {
+      "id": "s4-03b.direct.sorensen.03",
+      "speaker": "sorensen",
+      "text": "Heavy burning on top, and a clean rectangle the size of its base, standing. That isn't what I found."
+    },
+    {
+      "id": "s4-03b.cross.marr.05",
+      "speaker": "marr",
+      "text": "You can tell us nothing about the switch, can you, Lieutenant?"
+    },
+    {
+      "id": "s4-03b.cross.sorensen.01",
+      "speaker": "sorensen",
+      "text": "No. I'm not an engineer."
+    },
+    {
+      "id": "s4-03b.cross.marr.06",
+      "speaker": "marr",
+      "text": "Your report gives the cause as \"heater, contact with combustibles\". A blanket on a heater is contact with combustibles, too."
+    },
+    {
+      "id": "s4-03b.cross.sorensen.02",
+      "speaker": "sorensen",
+      "text": "It covers both. The carpet decides which."
+    },
+    {
+      "id": "s4-03b.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Rusk, what did your testing of the rev A switch find?"
+    },
+    {
+      "id": "s4-03b.direct.rusk.01",
+      "speaker": "rusk",
+      "text": "The plunger can stick when the heater's warm and lying on carpet at an angle. Three units in twenty kept heating on their sides."
+    },
+    {
+      "id": "s4-03b.direct.player.09",
+      "speaker": "player",
+      "text": "What did Hearthline do about it?"
+    },
+    {
+      "id": "s4-03b.direct.rusk.02",
+      "speaker": "rusk",
+      "text": "Switched to rev B for new production in 2023. Left the ones already sold where they were. About ninety thousand of them."
+    },
+    {
+      "id": "s4-03b.direct.player.10",
+      "speaker": "player",
+      "text": "What happened to you after that?"
+    },
+    {
+      "id": "s4-03b.direct.rusk.03",
+      "speaker": "rusk",
+      "text": "Let go six months later. \"Restructuring.\" I was the only one restructured."
+    },
+    {
+      "id": "s4-03b.cross.marr.07",
+      "speaker": "marr",
+      "text": "You were let go, Mr. Rusk, and now here you are."
+    },
+    {
+      "id": "s4-03b.cross.rusk.01",
+      "speaker": "rusk",
+      "text": "I was let go, and those heaters are still in people's bedrooms. Both things are true."
+    },
+    {
+      "id": "s4-03b.cross.marr.08",
+      "speaker": "marr",
+      "text": "Your tests were on a square of carpet on a lab bench, at an angle you chose."
+    },
+    {
+      "id": "s4-03b.cross.rusk.02",
+      "speaker": "rusk",
+      "text": "Yes. Bedrooms have carpet. I chose the angle a heater lands at."
+    },
+    {
+      "id": "s4-03b.direct.player.11",
+      "speaker": "player",
+      "text": "Dr. Wojcik, what did your tests show?"
+    },
+    {
+      "id": "s4-03b.direct.wojcik.01",
+      "speaker": "wojcik",
+      "text": "Twenty Snug 1500s with the rev A plunger, warmed up and tipped onto bedroom carpet: three kept running. Twenty with rev B: none."
+    },
+    {
+      "id": "s4-03b.direct.player.12",
+      "speaker": "player",
+      "text": "Could a running heater on its side light that bed?"
+    },
+    {
+      "id": "s4-03b.direct.wojcik.02",
+      "speaker": "wojcik",
+      "text": "Grille facing the bed skirt at two feet: under four minutes, every time I tried it."
+    },
+    {
+      "id": "s4-03b.direct.player.13",
+      "speaker": "player",
+      "text": "Could you test the switch from the Roebuck heater?"
+    },
+    {
+      "id": "s4-03b.direct.wojcik.03",
+      "speaker": "wojcik",
+      "text": "No. Hearthline's lab had taken it apart before anyone asked me."
+    },
+    {
+      "id": "s4-03b.cross.marr.09",
+      "speaker": "marr",
+      "text": "Seventeen of your twenty rev A heaters switched off exactly as designed."
+    },
+    {
+      "id": "s4-03b.cross.wojcik.01",
+      "speaker": "wojcik",
+      "text": "Seventeen of twenty. You wouldn't sell a smoke alarm that works seventeen times in twenty."
+    },
+    {
+      "id": "s4-03b.cross.marr.10",
+      "speaker": "marr",
+      "text": "You never tested the heater that was in that room."
+    },
+    {
+      "id": "s4-03b.cross.wojcik.02",
+      "speaker": "wojcik",
+      "text": "I wasn't given the chance."
+    },
+    {
+      "id": "s4-03b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Dr. Quenneville, did the switch from the Roebuck heater work?"
+    },
+    {
+      "id": "s4-03b.direct.quenneville.01",
+      "speaker": "quenneville",
+      "text": "Yes. In our lab it cut the power at thirty degrees of tilt, every time, before I took it apart to examine the contacts."
+    },
+    {
+      "id": "s4-03b.direct.marr.02",
+      "speaker": "marr",
+      "text": "In your opinion, how did this fire start?"
+    },
+    {
+      "id": "s4-03b.direct.quenneville.02",
+      "speaker": "quenneville",
+      "text": "A blanket draped over the heater while it stood upright. It is the commonest space heater fire there is."
+    },
+    {
+      "id": "s4-03b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Does the Snug 1500 meet the safety standard?"
+    },
+    {
+      "id": "s4-03b.direct.quenneville.03",
+      "speaker": "quenneville",
+      "text": "Every certification standard in the country, including the tip-over test."
+    },
+    {
+      "id": "s4-03b.cross.player.01",
+      "speaker": "player",
+      "text": "The standard's tip-over test is on a hard surface. Did you test on carpet?"
+    },
+    {
+      "id": "s4-03b.cross.quenneville.01",
+      "speaker": "quenneville",
+      "text": "No. The standard calls for a hard, level surface."
+    },
+    {
+      "id": "s4-03b.cross.player.02",
+      "speaker": "player",
+      "text": "Your client's own memo: \"Rev A plunger can stick at temperature when the unit rests on soft surfaces. Three in twenty failed to cut power.\" Were you shown it?"
+    },
+    {
+      "id": "s4-03b.cross.quenneville.02",
+      "speaker": "quenneville",
+      "text": "I was not shown that memo. I'd want to read it before I said anything more.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-03b.cross.player.03",
+      "speaker": "player",
+      "text": "Dr. Wojcik tipped twenty rev A heaters onto carpet and three kept running. Twenty rev B, and none did. Can you explain the difference?"
+    },
+    {
+      "id": "s4-03b.cross.quenneville.03",
+      "speaker": "quenneville",
+      "text": "I haven't repeated his tests. I can't comment on them."
+    },
+    {
+      "id": "s4-03b.cross.player.04",
+      "speaker": "player",
+      "text": "How does a blanket on an upright heater leave clean carpet in the shape of the heater lying on its side?"
+    },
+    {
+      "id": "s4-03b.cross.quenneville.04",
+      "speaker": "quenneville",
+      "text": "It could have been knocked over early in the fire."
+    },
+    {
+      "id": "s4-03b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Ms. Klassen, why did Hearthline change the plunger?"
+    },
+    {
+      "id": "s4-03b.direct.klassen.01",
+      "speaker": "klassen",
+      "text": "Cost and supply. A routine running change. It had nothing to do with safety."
+    },
+    {
+      "id": "s4-03b.direct.marr.05",
+      "speaker": "marr",
+      "text": "What do Hearthline's instructions say about bedding?"
+    },
+    {
+      "id": "s4-03b.direct.klassen.02",
+      "speaker": "klassen",
+      "text": "Keep the heater three feet away. It's in the manual and on a label on the back of the unit."
+    },
+    {
+      "id": "s4-03b.direct.marr.06",
+      "speaker": "marr",
+      "text": "Has Hearthline had complaints like this one?"
+    },
+    {
+      "id": "s4-03b.direct.klassen.03",
+      "speaker": "klassen",
+      "text": "None that we've been able to confirm."
+    },
+    {
+      "id": "s4-03b.cross.player.05",
+      "speaker": "player",
+      "text": "\"Field action not recommended. Cost.\" Your signature is on that memo. That was a safety decision, wasn't it?"
+    },
+    {
+      "id": "s4-03b.cross.klassen.01",
+      "speaker": "klassen",
+      "text": "The memo speaks for itself.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-03b.cross.player.06",
+      "speaker": "player",
+      "text": "Your box shows the heater beside a child's bed. How far from the blankets?"
+    },
+    {
+      "id": "s4-03b.cross.klassen.02",
+      "speaker": "klassen",
+      "text": "That was the photographer's choice. Perhaps two feet."
+    },
+    {
+      "id": "s4-03b.cross.player.07",
+      "speaker": "player",
+      "text": "How many heaters with the rev A plunger are still in people's homes?"
+    },
+    {
+      "id": "s4-03b.cross.klassen.03",
+      "speaker": "klassen",
+      "text": "About ninety thousand, by our estimate."
+    },
+    {
+      "id": "s4-03b.broken.klassen.01",
+      "speaker": "klassen",
+      "text": "We knew rev A could stick on carpet. Engineering asked for a recall. Finance asked for a running change. I signed the running change.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-03b.direct.marr.07",
+      "speaker": "marr",
+      "text": "Captain, could your crew have knocked the heater over?"
+    },
+    {
+      "id": "s4-03b.direct.voth.01",
+      "speaker": "voth",
+      "text": "We came in fast, low, with a hose line, in smoke you can't see through. Things get kicked."
+    },
+    {
+      "id": "s4-03b.direct.marr.08",
+      "speaker": "marr",
+      "text": "What did you see on the bed?"
+    },
+    {
+      "id": "s4-03b.direct.voth.02",
+      "speaker": "voth",
+      "text": "Bedding everywhere, burning. Blankets on the floor, on the bed, over the end of it."
+    },
+    {
+      "id": "s4-03b.cross.player.08",
+      "speaker": "player",
+      "text": "Your run report, written that night: \"Space heater on its side by bed, unplugged by crew.\" On its side when you saw it."
+    },
+    {
+      "id": "s4-03b.cross.voth.01",
+      "speaker": "voth",
+      "text": "That's what I wrote that night. I'd go with what I wrote that night."
+    },
+    {
+      "id": "s4-03b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The carpet the fire couldn't reach, because the heater was lying on it."
+    },
+    {
+      "id": "s4-03b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Written that night, before anyone had sued anyone."
+    },
+    {
+      "id": "s4-03b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Hearthline's own picture of where its heater belongs."
+    },
+    {
+      "id": "s4-03b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Three in twenty, and the word \"cost\"."
+    },
+    {
+      "id": "s4-03b.exhibit.player.05",
+      "speaker": "player",
+      "text": "A new plunger for new heaters. Nothing for the old ones."
+    },
+    {
+      "id": "s4-03b.exhibit.player.06",
+      "speaker": "player",
+      "text": "Forty heaters, one square of carpet, and a clear answer."
+    },
+    {
+      "id": "s4-03b.exhibit.player.07",
+      "speaker": "player",
+      "text": "Taken apart first. Invited us second."
+    },
+    {
+      "id": "s4-03b.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "Three feet, My Lord. In capital letters."
+    },
+    {
+      "id": "s4-03b.exhibit.marr.02",
+      "speaker": "marr",
+      "text": "On the heater itself, too."
+    },
+    {
+      "id": "s4-03b.exhibit.marr.03",
+      "speaker": "marr",
+      "text": "Tested and certified to the national standard."
+    },
+    {
+      "id": "s4-03b.closing.player.01",
+      "speaker": "player",
+      "text": "Clean carpet in the shape of a heater on its side. The heater was down before the fire, and it kept running."
+    },
+    {
+      "id": "s4-03b.closing.player.02",
+      "speaker": "player",
+      "text": "The captain wrote it that night: on its side by the bed. Hearthline's \"kicked over\" came later, from a lawyer's question."
+    },
+    {
+      "id": "s4-03b.closing.player.03",
+      "speaker": "player",
+      "text": "Hearthline's own engineers found the switch failing three times in twenty on carpet. That's a defect by its own measure."
+    },
+    {
+      "id": "s4-03b.closing.player.04",
+      "speaker": "player",
+      "text": "Its vice-president of product safety signed \"field action not recommended, cost\". The ninety thousand old heaters stayed where they were. Ellie's was one of them."
+    },
+    {
+      "id": "s4-03b.closing.player.05",
+      "speaker": "player",
+      "text": "Seventeen switches in twenty worked. Ellie's heater didn't need the other seventeen."
+    },
+    {
+      "id": "s4-03b.closing.player.06",
+      "speaker": "player",
+      "text": "Greer put the heater exactly where Hearthline's box showed it. A family that follows the picture isn't careless."
+    },
+    {
+      "id": "s4-03b.closing.marr.01",
+      "speaker": "marr",
+      "text": "A child who kicks her blankets off every night, a heater two feet from the bed. It's the fire every fire hall warns about each winter."
+    },
+    {
+      "id": "s4-03b.closing.marr.02",
+      "speaker": "marr",
+      "text": "Ms. Roebuck told you herself: two feet, and she never read page nine. However sympathetic, a clear warning that went unread is not Hearthline's fault."
+    },
+    {
+      "id": "s4-03b.closing.marr.03",
+      "speaker": "marr",
+      "text": "The Snug 1500 passed every test the national standard requires. A product that meets the standard is not defective because a lawyer found a carpet."
+    },
+    {
+      "id": "s4-03b.closing.marr.04",
+      "speaker": "marr",
+      "text": "The switch from this very heater was tested and it worked. Every time."
+    },
+    {
+      "id": "s4-03b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Fire investigators read what didn't burn. Ask what was under the heater when they lifted it."
+    },
+    {
+      "id": "s4-03b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "A maker has to warn clearly about the dangers it can foresee, and it's judged by what it should have expected families to do. The picture on the box tells you what it expected."
+    },
+    {
+      "id": "s4-03b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Venn reads every exhibit twice, slowly. Give him few, and make them clean."
+    },
+    {
+      "id": "s4-03b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "On the Crown side I always read the fire crew's run report first. They write what they saw before anyone sues anybody."
+    },
+    {
+      "id": "s4-03b.recall.brady.01",
+      "speaker": "brady",
+      "text": "When a manufacturer quietly changes a part, there's a memo. There's always a memo."
+    },
+    {
+      "id": "s4-03b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Marr will make the mother cry on cross and then apologize to her for it. Prepare her for both."
+    },
+    {
+      "id": "s4-03b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I bill in six-minute units. You've cost my clients a great many of them."
+    },
+    {
+      "id": "s4-03b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. Your own firm now. I hope you bill in six-minute units. It concentrates the mind wonderfully."
+    },
+    {
+      "id": "s4-03b.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Judgment for the plaintiff. The tip-over switch was defective, Hearthline knew it, and the heater fell and kept running. Ms. Roebuck used it as the box showed her. Damages in full, held in trust for Ellie."
+    },
+    {
+      "id": "s4-03b.outcome.greer.01",
+      "speaker": "greer",
+      "text": "She wants to know if Pickle can come to the next surgery. I said I'd ask you. I'll ask anyone now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.outcome.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I'll be advising my client that ninety thousand is a number it should do something about."
+    },
+    {
+      "id": "s4-03b.outcome.venn.02",
+      "speaker": "venn",
+      "text": "Judgment for the plaintiff, in part. I've found for Ellie on some of what was alleged, but not all of it, and the damages reflect that."
+    },
+    {
+      "id": "s4-03b.outcome.greer.02",
+      "speaker": "greer",
+      "text": "In part. Is it enough for her surgeries? That's the only part I care about.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.outcome.marr.02",
+      "speaker": "marr",
+      "text": "A divided result, Counsel. They usually are, with children and carpet."
+    },
+    {
+      "id": "s4-03b.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The claim is dismissed. The plaintiff has not proved on the balance of probabilities that a defect in the heater caused this fire. The court's sympathy for Ellie is not in doubt, and it is not enough."
+    },
+    {
+      "id": "s4-03b.outcome.greer.03",
+      "speaker": "greer",
+      "text": "So it was the blanket. So it was me. That's what this says.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-03b.outcome.marr.03",
+      "speaker": "marr",
+      "text": "I'm sorry, Counsel. I mean that, for whatever an apology from me is worth today."
+    }
+  ]
+}

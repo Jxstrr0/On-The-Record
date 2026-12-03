@@ -60,7 +60,7 @@ describe('courtSeats', () => {
   it("gives every King's Bench judge and counsel a 3D person with a gown", async () => {
     const cast = (await import('../art/people/cast.json')).default as { people: { id: string; robe?: boolean }[] };
     const robed = new Set(cast.people.filter((p) => p.robe).map((p) => p.id));
-    const kb = readdirSync('cases').filter((d) => d.startsWith('d3-') || d.startsWith('c3-'));
+    const kb = readdirSync('cases').filter((d) => /^(d3|c3|s4)-/.test(d));
     expect(kb.length).toBeGreaterThan(0);
     for (const dir of kb) {
       const c = (await import(`../cases/${dir}/case.json`)).default as unknown as CaseFile;

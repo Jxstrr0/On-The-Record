@@ -2760,6 +2760,265 @@
       "status": "cast",
       "voice": "David Baker confident calm mature male",
       "voice_id": "fxnZk29PIJ3WKEC9MDEo"
+    },
+    "marit": {
+      "name": "Marit Arneson",
+      "direction": "48, dental hygienist on trial for her husband's murder. Worn out, guilty about the den, flashes of anger; never theatrical.",
+      "status": "cast",
+      "voice": "Sarah - Mature, Reassuring, Confident",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL"
+    },
+    "pasternak": {
+      "name": "Irene Pasternak",
+      "direction": "71, the neighbour. Sharp, proud of her eyes and her garden, a faint Ukrainian lilt from her parents' kitchen.",
+      "status": "cast",
+      "voice": "Natasha - Russian Accent",
+      "voice_id": "rl5Q2u6U81iTG1BKztyX"
+    },
+    "paskal": {
+      "name": "Dr. Lydia Paskal",
+      "direction": "Forensic toxicologist. Precise, calm, honest when cornered.",
+      "status": "cast",
+      "voice": "Alice",
+      "voice_id": "8O5vViJCUYRgsvPMOyYD"
+    },
+    "brecken": {
+      "name": "Det. Sgt. Warren Brecken",
+      "direction": "Major Crimes, mid-fifties. Solid, a little defensive, sure of himself until he isn't.",
+      "status": "cast",
+      "voice": "Brian - Deep, Resonant and Comforting",
+      "voice_id": "nPczCjzI2devNBz1zQrb"
+    },
+    "imrie": {
+      "name": "Garth Imrie",
+      "direction": "Small-town insurance agent. Genial, chatty, careful with numbers.",
+      "status": "cast",
+      "voice": "Gerard",
+      "voice_id": "tu4E71HisVMyRN07YcMz"
+    },
+    "nyambura": {
+      "name": "Priscilla Nyambura",
+      "direction": "Emergency triage nurse, nineteen years in. Calm, exact, unhurried.",
+      "status": "cast",
+      "voice": "Sunshine",
+      "voice_id": "ILOi7c78ZjOMihNakIBb"
+    },
+    "sabourin": {
+      "name": "Manon Sabourin",
+      "direction": "41, school bus driver after a stroke. Speech a little slow and careful; warm, stubborn, tired.",
+      "status": "cast",
+      "voice": "Nina's voice",
+      "voice_id": "LNVXn1lnKVIQThBEHgdF"
+    },
+    "denis": {
+      "name": "Denis Sabourin",
+      "direction": "Manon's husband, an electrician. Plain-spoken, protective, angry under it.",
+      "status": "cast",
+      "voice": "Ford",
+      "voice_id": "My3hwbR7YfcS0UqtIcVX"
+    },
+    "rahimi": {
+      "name": "Dr. Farida Rahimi",
+      "direction": "Emergency physician, twenty years in. Brisk, clear, a little dry.",
+      "status": "cast",
+      "voice": "Romana",
+      "voice_id": "XKIjyhlygHsohdlVo1S2"
+    },
+    "boateng": {
+      "name": "Dr. Ama Boateng",
+      "direction": "Stroke neurologist. Calm, exact, kind.",
+      "status": "cast",
+      "voice": "funmi caim and friendly",
+      "voice_id": "kRUG5Aq4biseM3kDMqeR"
+    },
+    "ebbels": {
+      "name": "Tracy Ebbels",
+      "direction": "Triage nurse. Overworked, defensive, honest when pinned.",
+      "status": "cast",
+      "voice": "Callah- Calm & Social Media Friendly",
+      "voice_id": "aGPsz2volAoUhZwZKFw5"
+    },
+    "thackeray": {
+      "name": "Dr. Owain Thackeray",
+      "direction": "Emergency physician, forties. Exhausted, decent, defensive until he isn't.",
+      "status": "cast",
+      "voice": "David - Podcast Host",
+      "voice_id": "TEqcoTRXckhMX663aPpQ"
+    },
+    "thursby": {
+      "name": "Dr. Malcolm Thursby",
+      "direction": "Chief of neurology, sixties. Assured, courteous, used to being right.",
+      "status": "cast",
+      "voice": "Sheldon - Authoritative & Confident",
+      "voice_id": "dOjZhQQ7H59oEb9vGqKm"
+    },
+    "tessa": {
+      "name": "Tessa Quillan",
+      "direction": "Accused, 31, a pastry cook. Earnest, frightened, plain-spoken; gets up at four and sounds it.",
+      "status": "cast",
+      "voice": "Nichole - Warm, Bright, Relaxed",
+      "voice_id": "Rtit1qOlHUemzHmoiyRF"
+    },
+    "kyla": {
+      "name": "Kyla Bouchard",
+      "direction": "Tessa's oldest friend, a hotel front desk clerk. Loyal, quick, a little defiant on the stand.",
+      "status": "cast",
+      "voice": "Elodie - Bubbly & Upbeat Social Media",
+      "voice_id": "WwCnx4CdUkpmrh5ic6qJ"
+    },
+    "mattila": {
+      "name": "Officer Leona Mattila",
+      "direction": "Border services officer. Brisk, procedural, sure of herself until the timeline comes out.",
+      "status": "cast",
+      "voice": "Veda Sky – Fast Warm Customer Care Agent",
+      "voice_id": "NyWgWmqfYUKW3o1odamM"
+    },
+    "bello": {
+      "name": "Det. Cst. Ifeoma Bello",
+      "direction": "Carrow Police airport detail. Calm, exact, unbothered by Crown counsel.",
+      "status": "cast",
+      "voice": "Mama Adunni - Warm Nigerian Storyteller",
+      "voice_id": "QZLbid8N3SmCTwflu4O4"
+    },
+    "iskander": {
+      "name": "Dr. Pavel Iskander",
+      "direction": "Forensic chemist. Precise, unhurried, concedes only what the numbers concede.",
+      "status": "cast",
+      "voice": "Bryan - Calm, Warm Tech Explainer",
+      "voice_id": "PpKVq6pKXrcM69Jgv1YK"
+    },
+    "delahunt": {
+      "name": "Det. Sgt. Cormac Delahunt",
+      "direction": "Carrow Police drug unit, twenty years. Blunt, certain, a little contemptuous of defence counsel.",
+      "status": "cast",
+      "voice": "Manny - Mature New Yorker",
+      "voice_id": "dM8aLfJETZltg0HtnkXb"
+    },
+    "lockhart": {
+      "name": "Vaughn Lockhart",
+      "direction": "Plaintiff, 54, a grain terminal safety manager. Gruff, exact, proud; anger close to the surface.",
+      "status": "cast",
+      "voice": "Max",
+      "voice_id": "xu1K7sdDhneihKUKk36A"
+    },
+    "fenske": {
+      "name": "Soren Fenske",
+      "direction": "Millwright. Plain-spoken, dry, steady.",
+      "status": "cast",
+      "voice": "Cainin voice",
+      "voice_id": "nrVEOerftmygE1LiYZ9q"
+    },
+    "okerlund": {
+      "name": "Piers Okerlund",
+      "direction": "Plant manager. Firm, impatient, used to being obeyed.",
+      "status": "cast",
+      "voice": "Adam - Dominant, Firm",
+      "voice_id": "pNInz6obpgDQGcFmaJgB"
+    },
+    "petley": {
+      "name": "Noemi Petley",
+      "direction": "Human resources director. Calm, polished, policy-first.",
+      "status": "cast",
+      "voice": "Vikky - Meditative",
+      "voice_id": "bxqISA8KBL6yz8t5fgHA"
+    },
+    "vasko": {
+      "name": "Quentin Vasko",
+      "direction": "Recruiter, the company's expert. Smooth, salesy, deflates when caught.",
+      "status": "cast",
+      "voice": "Ted X - Crisp, Modern Commercial & Ad",
+      "voice_id": "zmoKyttV2mYY9o24linz"
+    },
+    "jasper": {
+      "name": "Jasper Castellane",
+      "direction": "46, runs a flooring company. Blunt, plain-spoken, a little sheepish; exasperated rather than angry. Prairie working man.",
+      "status": "cast",
+      "voice": "Michael Bruce Currie",
+      "voice_id": "mycxnd6Gvc2p91rd00BI"
+    },
+    "ekholm": {
+      "name": "Lars Ekholm",
+      "direction": "40s, mining geologist and executive. Careful, nervous, guilty; chooses words slowly and hedges.",
+      "status": "cast",
+      "voice": "Aaron - Educational",
+      "voice_id": "D7u5tN2bpWtEVjAD7c1M"
+    },
+    "pryor": {
+      "name": "Hamish Pryor",
+      "direction": "30s investment adviser. Breezy, salesy, a little too casual for court.",
+      "status": "cast",
+      "voice": "Dovvy west coast Canada/USA",
+      "voice_id": "19RpI2OM42MzPGEGlFzN"
+    },
+    "sokol": {
+      "name": "Dagny Sokol",
+      "direction": "Securities commission investigator. Precise, even, numbers-first; never raises her voice.",
+      "status": "cast",
+      "voice": "Founder lisa",
+      "voice_id": "iOI1VnXusP7XCIaXVIgU"
+    },
+    "isla": {
+      "name": "Isla Ekholm",
+      "direction": "17. Nervous, honest, a bit mumbly; does not want to be there.",
+      "status": "cast",
+      "voice": "Sweet Ivy",
+      "voice_id": "EapfDLltFBB0FczFoInh"
+    },
+    "oduro": {
+      "name": "Dr. Verity Oduro",
+      "direction": "Finance professor. Warm, lucid, a born explainer; concedes points cleanly.",
+      "status": "cast",
+      "voice": "AmaraUg - Calm and Educative",
+      "voice_id": "haNz8LA7av3gVYwpvWKM"
+    },
+    "maeve": {
+      "name": "Maeve Castellane",
+      "direction": "40s, Jasper's wife and Lars's sister. Dry, loyal, hurt; steady under pressure.",
+      "status": "cast",
+      "voice": "Katie - Expressive Audiobook Storyteller",
+      "voice_id": "IJxm2BPzAbIAYPy6kY6Q"
+    },
+    "greer": {
+      "name": "Greer Roebuck",
+      "direction": "32, care aide and single mother. Exhausted, raw, fierce about her daughter; close to tears but never performs them.",
+      "status": "cast",
+      "voice": "Maryanne",
+      "voice_id": "wGkDFmrqhadewOUJsHKq"
+    },
+    "rusk": {
+      "name": "Fintan Rusk",
+      "direction": "50s former quality technician. Plain, a little bitter, very sure of his numbers.",
+      "status": "cast",
+      "voice": "Russell Brooks Thriller Author",
+      "voice_id": "2HZvcbm9kkULApl6zrY5"
+    },
+    "wojcik": {
+      "name": "Dr. Kasimir Wojcik",
+      "direction": "Electrical engineer, plaintiff expert. Methodical, quietly pointed; likes a clean analogy.",
+      "status": "cast",
+      "voice": "Brett - Clear Articulate Intelligent",
+      "voice_id": "TY47BljSFObJQm1lZS1E"
+    },
+    "quenneville": {
+      "name": "Dr. Merritt Quenneville",
+      "direction": "Hearthline engineering expert. Polished, confident, careful to stay inside his report.",
+      "status": "cast",
+      "voice": "Owen - Calm, Trustworthy Narrator",
+      "voice_id": "83MXTnoLsr3jX4Sl4gL4"
+    },
+    "klassen": {
+      "name": "Dorothea Klassen",
+      "direction": "Vice-president of product safety. Corporate, controlled, clipped; cracks only when cornered.",
+      "status": "cast",
+      "voice": "Carri Wohlwend",
+      "voice_id": "qlNCLpOu84haTheeDPY3"
+    },
+    "voth": {
+      "name": "Capt. Emrys Voth",
+      "direction": "Fire captain, 50s. Gruff, honest, practical; sticks to what he saw.",
+      "status": "cast",
+      "voice": "Johnny B - Mature Male Calm Confident",
+      "voice_id": "iAQ8JnVyb6JWIhvcjWww"
     }
   }
 }

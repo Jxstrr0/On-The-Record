@@ -1,0 +1,2247 @@
+{
+  "id": "s4-01a-the-antifreeze",
+  "title": "R. v. Arneson",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "First-degree murder",
+    "summary": "Last February, Tor Arneson, 53, a parts manager at a farm equipment dealer, came in from his Calder Heights garage on a Friday night slurring after what he swore were two beers. By Sunday night he was breathing fast and his wife Marit drove him to Westbank General. He died on Tuesday of kidney failure: ethylene glycol, the poison in antifreeze. Sixteen days earlier Marit had bought a jug of antifreeze on her own card. Last June his life insurance went from $250,000 to $750,000, with Marit as the beneficiary. The provincial toxicologist says he was poisoned over at least two days. The Crown says Marit planned it. Marit, 48, a dental hygienist, says she let him sleep it off in the den because she thought he was drunk, and she has never forgiven herself for that.",
+    "client": "marit",
+    "prepDays": 7,
+    "lines": [
+      "s4-01a.intake.player.01",
+      "s4-01a.intake.marit.01",
+      "s4-01a.intake.player.02",
+      "s4-01a.intake.marit.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "marit",
+      "name": "Marit Arneson",
+      "role": "your client, 48, a dental hygienist"
+    },
+    {
+      "id": "pasternak",
+      "name": "Irene Pasternak",
+      "role": "the Arnesons' neighbour, 71"
+    },
+    {
+      "id": "paskal",
+      "name": "Dr. Lydia Paskal",
+      "role": "forensic toxicologist, Northmark Forensic Laboratory"
+    },
+    {
+      "id": "brecken",
+      "name": "Det. Sgt. Warren Brecken",
+      "role": "Carrow Police Service, Major Crimes"
+    },
+    {
+      "id": "imrie",
+      "name": "Garth Imrie",
+      "role": "insurance agent, Lodestar Life"
+    },
+    {
+      "id": "nyambura",
+      "name": "Priscilla Nyambura",
+      "role": "emergency triage nurse, Westbank General"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [],
+    "themes": [
+      {
+        "id": "the-money",
+        "label": "Seven hundred and fifty thousand",
+        "issues": [
+          "planned",
+          "meant"
+        ],
+        "lines": [
+          "s4-01a.opening.crake.01"
+        ]
+      },
+      {
+        "id": "she-bought-it",
+        "label": "She bought it",
+        "issues": [
+          "gave"
+        ],
+        "lines": [
+          "s4-01a.opening.crake.02"
+        ]
+      },
+      {
+        "id": "three-days",
+        "label": "Three days",
+        "issues": [
+          "meant",
+          "planned"
+        ],
+        "lines": [
+          "s4-01a.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "gave",
+      "name": "She gave it to him",
+      "question": "Did Marit give Tor the antifreeze, and not an accident in the garage?",
+      "start": 85
+    },
+    {
+      "id": "meant",
+      "name": "Meant him to die",
+      "question": "Did she mean to kill him, or to cause him harm she knew was likely to kill him?",
+      "start": 72
+    },
+    {
+      "id": "planned",
+      "name": "Planned",
+      "question": "Was it planned and deliberate: thought out in advance, not done on impulse?",
+      "start": 68
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-marit",
+        "label": "Meet Marit at the Westbank Remand Centre",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She asks about the dog first.",
+        "summary": "Tor spent every winter weekend in the garage restoring a 1979 snowmobile, and mixed his own coolant \"in whatever bottle was handy\". On the Friday he came in at eight, slurring, after \"two beers\"; she made him a bed in the den and went to sleep angry. Saturday he vomited, said it was flu and wouldn't see a doctor; she called the nurse line. Sunday night his breathing went fast and she drove him in. She bought the antifreeze because he asked. He told her about the bigger policy in July, after the fact.",
+        "reveals": [
+          "fact:weekend",
+          "fact:sled"
+        ],
+        "lines": [
+          "s4-01a.lead.marit.01"
+        ]
+      },
+      {
+        "id": "nurse-line",
+        "label": "Get the nurse line's call record",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:weekend"
+        ],
+        "teaser": "Who else heard about Saturday?",
+        "summary": "Northmark Nurse Line, Saturday 11:14 a.m., nine minutes. The caller says her husband is vomiting and \"confused, says it's flu, won't come to the phone\". The nurse advises fluids, and emergency if his breathing changes or the confusion gets worse.",
+        "reveals": [
+          "ev:healthline"
+        ],
+        "lines": [
+          "s4-01a.lead.player.01"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Read Tor's phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who asked for the jug?",
+        "summary": "January 28, 4:31 p.m., Tor to Marit: \"can u grab coolant at ashdown on ur way home. the green one. sleds running hot\". Marit, 4:33: \"fine. you owe me supper\". The receipt is from 5:52 the same evening.",
+        "reveals": [
+          "ev:text"
+        ],
+        "lines": [
+          "s4-01a.lead.player.02"
+        ]
+      },
+      {
+        "id": "laptop",
+        "label": "Have the laptop image examined",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Four searches. Whose?",
+        "summary": "The family laptop has two user profiles. All four searches the police chart calls \"re: antifreeze\" are on Tor's: \"coolant mix ratio 1979 sled\", \"two stroke sled overheating at idle\", \"premix coolant 60 40 for minus 40\" and \"how much coolant does an old sled hold\". Marit's profile, in the same weeks: recipes, a dental supply order and the weather.",
+        "reveals": [
+          "ev:history"
+        ],
+        "lines": [
+          "s4-01a.lead.player.03"
+        ]
+      },
+      {
+        "id": "property",
+        "label": "Go through the garage photos and property log",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:sled"
+        ],
+        "teaser": "What was on his workbench?",
+        "summary": "Photo 14 of the search: Tor's workbench, the sled's cowling off beside it. Two identical blue sports drink bottles stand side by side. Item 30, the Ashdown jug, about a third used. Item 31, one of the blue bottles, nearly empty, the dregs faintly green. Property log: \"drink bottle, held, not submitted\".",
+        "reveals": [
+          "ev:bottle-photo"
+        ],
+        "lines": [
+          "s4-01a.lead.player.04"
+        ]
+      },
+      {
+        "id": "lab",
+        "label": "Get item 31 tested",
+        "kind": "expert",
+        "days": 2,
+        "requires": [
+          "ev:bottle-photo"
+        ],
+        "teaser": "Nobody tests a drink bottle.",
+        "summary": "An independent lab, on a defence application: 61 per cent ethylene glycol in water, green dye matching the Ashdown concentrate, and traces of a citrus sports drink. A sixty-forty coolant premix, the kind a man mixes for minus forty, in a sports drink bottle.",
+        "reveals": [
+          "ev:bottle-test"
+        ],
+        "lines": [
+          "s4-01a.lead.player.05"
+        ]
+      },
+      {
+        "id": "hospital",
+        "label": "Get the whole Westbank General chart",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did he say when he came in?",
+        "summary": "The police asked for the physician's summary. The full chart has the triage note, Sunday 9:52 p.m.: \"Pt confused, oriented x2. States 'drank from the wrong bottle in the garage' Fri? Wife reports flu since Sat.\" Triage nurse: P. Nyambura.",
+        "reveals": [
+          "ev:triage"
+        ],
+        "lines": [
+          "s4-01a.lead.player.06"
+        ]
+      },
+      {
+        "id": "nurse",
+        "label": "Find the triage nurse",
+        "kind": "interview",
+        "days": 1,
+        "requires": [
+          "ev:triage"
+        ],
+        "teaser": "She wrote a question mark.",
+        "summary": "Priscilla Nyambura has triaged at Westbank General for nineteen years. She remembers him: grey, breathing fast, polite. The question mark was for the day; the bottle he said twice. Nobody from the police ever called her. She'll testify.",
+        "reveals": [],
+        "lines": [
+          "s4-01a.lead.nyambura.01"
+        ]
+      },
+      {
+        "id": "tox-file",
+        "label": "Ask for Dr. Paskal's working file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "\"Repeated\", says who?",
+        "summary": "Dr. Paskal's report says the findings fit \"repeated ingestion over at least 48 hours\". Her working file shows where the history came from: an email from Det. Sgt. Brecken, \"Symptoms Thursday to Sunday; spouse served drinks each evening.\" Marit's statement says the symptoms began Friday night and that she gave him ginger ale on Saturday and Sunday.",
+        "reveals": [
+          "ev:tox-file"
+        ],
+        "lines": [
+          "s4-01a.lead.player.07"
+        ]
+      },
+      {
+        "id": "imrie",
+        "label": "Talk to the insurance agent",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who walked into his office?",
+        "summary": "Garth Imrie of Lodestar Life sold the Arnesons their policies twelve years ago. Last June Tor came in alone, the week after his brother's funeral, and asked to triple his cover. Marit signed nothing; Imrie doesn't think he's ever met her.",
+        "reveals": [
+          "fact:brother"
+        ],
+        "lines": [
+          "s4-01a.lead.imrie.01"
+        ]
+      },
+      {
+        "id": "clerk",
+        "label": "Ask at the Ashdown till",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Does anyone remember her?",
+        "summary": "The cashier on the receipt is nineteen and sells forty jugs of coolant a week in January. She doesn't remember Marit, or anyone.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-01a.lead.player.08"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-repeat",
+      "label": "Keep out the \"repeated doses\" opinion",
+      "argument": "An expert's opinion is only as good as the facts under it. Dr. Paskal's \"repeated ingestion\" rests on one email: symptoms from Thursday, drinks served every evening. No witness will say either, and Mrs. Arneson's own statement says Friday night and ginger ale. Dr. Paskal can tell the jury what killed Mr. Arneson. Telling them how many times it was served, on a foundation nobody will prove, is the one piece of evidence that turns this into first-degree, and its prejudice far outweighs its worth.",
+      "requires": [
+        "ev:tox-file",
+        "fact:weekend"
+      ],
+      "grantedLines": [
+        "s4-01a.motion.fairweather.01",
+        "s4-01a.motion.crake.01"
+      ],
+      "deniedLines": [
+        "s4-01a.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to manslaughter",
+    "terms": "Marit pleads guilty to manslaughter. The Crown and defence jointly ask for eight years, less her time on remand.",
+    "pressure": {
+      "ids": [
+        "ev:bottle-test",
+        "ev:triage",
+        "ev:text",
+        "ev:history",
+        "ev:tox-file"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-01a.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "wrong-bottle",
+      "label": "The wrong bottle",
+      "summary": "Tor mixed his coolant in a sports drink bottle and set it beside his drink on the workbench. He drank from the wrong one.",
+      "requires": [
+        "ev:bottle-photo"
+      ],
+      "shift": {
+        "gave": -2
+      },
+      "themes": [
+        {
+          "id": "two-bottles",
+          "label": "Two bottles",
+          "issues": [
+            "gave"
+          ],
+          "lines": [
+            "s4-01a.opening.player.01"
+          ]
+        },
+        {
+          "id": "he-asked",
+          "label": "He asked for it",
+          "issues": [
+            "gave"
+          ],
+          "lines": [
+            "s4-01a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-swallow",
+      "label": "Once, on Friday",
+      "summary": "Whatever happened, it happened once, on a Friday night, and Marit spent the weekend trying to get him help.",
+      "requires": [
+        "fact:weekend"
+      ],
+      "shift": {
+        "planned": -2
+      },
+      "themes": [
+        {
+          "id": "friday",
+          "label": "Friday night",
+          "issues": [
+            "planned"
+          ],
+          "lines": [
+            "s4-01a.opening.player.03"
+          ]
+        },
+        {
+          "id": "called",
+          "label": "She called for help",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "s4-01a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nothing-hidden",
+      "label": "Nothing hidden",
+      "summary": "She bought it in daylight on her own card, and drove him to emergency herself. Nobody plans a murder like that.",
+      "shift": {
+        "gave": -1
+      },
+      "themes": [
+        {
+          "id": "own-card",
+          "label": "Her own card",
+          "issues": [
+            "gave"
+          ],
+          "lines": [
+            "s4-01a.opening.player.05"
+          ]
+        },
+        {
+          "id": "drove-him",
+          "label": "She drove him in",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "s4-01a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "pasternak",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "pas-fence",
+          "topic": "Over the fence",
+          "lines": [
+            "s4-01a.direct.crake.01",
+            "s4-01a.direct.pasternak.01"
+          ],
+          "effects": {
+            "meant": 4,
+            "planned": 2
+          }
+        },
+        {
+          "id": "pas-jug",
+          "topic": "The green jug",
+          "lines": [
+            "s4-01a.direct.crake.02",
+            "s4-01a.direct.pasternak.02"
+          ],
+          "effects": {
+            "gave": 4
+          }
+        },
+        {
+          "id": "pas-tor",
+          "topic": "What Tor said",
+          "objection": "hearsay",
+          "lines": [
+            "s4-01a.direct.crake.03",
+            "s4-01a.direct.pasternak.03"
+          ],
+          "effects": {
+            "meant": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pas-x-tomatoes",
+          "kind": "question",
+          "topic": "The tomatoes",
+          "lines": [
+            "s4-01a.cross.player.01",
+            "s4-01a.cross.pasternak.01"
+          ],
+          "effects": {
+            "meant": -3,
+            "planned": -2
+          }
+        },
+        {
+          "id": "pas-x-garage",
+          "kind": "question",
+          "topic": "Every weekend",
+          "lines": [
+            "s4-01a.cross.player.02",
+            "s4-01a.cross.pasternak.02"
+          ],
+          "effects": {
+            "gave": -2
+          }
+        },
+        {
+          "id": "pas-x-age",
+          "kind": "question",
+          "topic": "Her eyes",
+          "objection": "relevance",
+          "lines": [
+            "s4-01a.cross.player.03",
+            "s4-01a.cross.pasternak.03"
+          ],
+          "effects": {
+            "gave": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "paskal",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "pk-cause",
+          "topic": "The cause of death",
+          "lines": [
+            "s4-01a.direct.crake.04",
+            "s4-01a.direct.paskal.01"
+          ],
+          "effects": {
+            "meant": 3
+          }
+        },
+        {
+          "id": "pk-taste",
+          "topic": "In a drink",
+          "lines": [
+            "s4-01a.direct.crake.05",
+            "s4-01a.direct.paskal.02"
+          ],
+          "effects": {
+            "gave": 3,
+            "planned": 2
+          }
+        },
+        {
+          "id": "pk-repeat",
+          "topic": "Repeated doses",
+          "excludedBy": "exclude-repeat",
+          "lines": [
+            "s4-01a.direct.crake.06",
+            "s4-01a.direct.paskal.03"
+          ],
+          "effects": {
+            "planned": 9,
+            "meant": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pk-x-one",
+          "kind": "question",
+          "topic": "One swallow",
+          "lines": [
+            "s4-01a.cross.player.04",
+            "s4-01a.cross.paskal.01"
+          ],
+          "effects": {
+            "planned": -5
+          }
+        },
+        {
+          "id": "pk-x-email",
+          "kind": "impeach",
+          "topic": "Thursday",
+          "requires": [
+            "ev:tox-file"
+          ],
+          "after": "said:pk-repeat",
+          "composure": 20,
+          "credibility": 35,
+          "lines": [
+            "s4-01a.cross.player.05",
+            "s4-01a.cross.paskal.02"
+          ],
+          "effects": {
+            "planned": -5
+          }
+        },
+        {
+          "id": "pk-x-sweet",
+          "kind": "question",
+          "topic": "Sweet",
+          "requires": [
+            "ev:bottle-test"
+          ],
+          "lines": [
+            "s4-01a.cross.player.06",
+            "s4-01a.cross.paskal.03"
+          ],
+          "effects": {
+            "gave": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "brecken",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "br-receipt",
+          "topic": "The receipt",
+          "lines": [
+            "s4-01a.direct.crake.07",
+            "s4-01a.direct.brecken.01"
+          ],
+          "effects": {
+            "gave": 5
+          }
+        },
+        {
+          "id": "br-searches",
+          "topic": "The laptop",
+          "lines": [
+            "s4-01a.direct.crake.08",
+            "s4-01a.direct.brecken.02"
+          ],
+          "effects": {
+            "planned": 6,
+            "gave": 2
+          }
+        },
+        {
+          "id": "br-statement",
+          "topic": "Her statement",
+          "lines": [
+            "s4-01a.direct.crake.09",
+            "s4-01a.direct.brecken.03"
+          ],
+          "effects": {
+            "meant": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "br-x-history",
+          "kind": "impeach",
+          "topic": "Whose searches",
+          "requires": [
+            "ev:history"
+          ],
+          "after": "said:br-searches",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-01a.cross.player.07",
+            "s4-01a.cross.brecken.01"
+          ],
+          "effects": {
+            "planned": -6,
+            "gave": -2
+          }
+        },
+        {
+          "id": "br-x-bottle",
+          "kind": "question",
+          "topic": "Item 31",
+          "requires": [
+            "ev:bottle-photo"
+          ],
+          "lines": [
+            "s4-01a.cross.player.08",
+            "s4-01a.cross.brecken.02"
+          ],
+          "effects": {
+            "gave": -3
+          }
+        },
+        {
+          "id": "br-x-text",
+          "kind": "question",
+          "topic": "Who asked",
+          "requires": [
+            "ev:text"
+          ],
+          "lines": [
+            "s4-01a.cross.player.09",
+            "s4-01a.cross.brecken.03"
+          ],
+          "effects": {
+            "gave": -2
+          }
+        },
+        {
+          "id": "br-x-press",
+          "kind": "press",
+          "topic": "Day one",
+          "composure": 25,
+          "holdLines": [
+            "s4-01a.cross.brecken.04"
+          ],
+          "lines": [
+            "s4-01a.cross.player.10",
+            "s4-01a.cross.brecken.05"
+          ],
+          "effects": {
+            "gave": -1
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-01a.broken.brecken.01"
+        ],
+        "effects": {
+          "gave": -4,
+          "planned": -2
+        }
+      }
+    },
+    {
+      "id": "imrie",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "im-policy",
+          "topic": "The policy",
+          "lines": [
+            "s4-01a.direct.crake.10",
+            "s4-01a.direct.imrie.01"
+          ],
+          "effects": {
+            "planned": 5,
+            "meant": 3
+          }
+        },
+        {
+          "id": "im-whose",
+          "topic": "Whose idea",
+          "objection": "speculation",
+          "lines": [
+            "s4-01a.direct.crake.11",
+            "s4-01a.direct.imrie.02"
+          ],
+          "effects": {
+            "planned": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "im-x-alone",
+          "kind": "question",
+          "topic": "Who came in",
+          "requires": [
+            "fact:brother"
+          ],
+          "lines": [
+            "s4-01a.cross.player.11",
+            "s4-01a.cross.imrie.01"
+          ],
+          "effects": {
+            "planned": -5,
+            "meant": -3
+          }
+        },
+        {
+          "id": "im-x-sign",
+          "kind": "question",
+          "topic": "Her signature",
+          "lines": [
+            "s4-01a.cross.player.12",
+            "s4-01a.cross.imrie.02"
+          ],
+          "effects": {
+            "planned": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "nyambura",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:nurse"
+      ],
+      "direct": [
+        {
+          "id": "ny-told",
+          "topic": "What he told her",
+          "lines": [
+            "s4-01a.direct.player.01",
+            "s4-01a.direct.nyambura.01"
+          ],
+          "effects": {
+            "gave": -5
+          }
+        },
+        {
+          "id": "ny-guess",
+          "topic": "An accident?",
+          "objection": "speculation",
+          "group": "ny-why",
+          "lines": [
+            "s4-01a.direct.player.02",
+            "s4-01a.direct.nyambura.02"
+          ],
+          "effects": {
+            "gave": -6
+          }
+        },
+        {
+          "id": "ny-often",
+          "topic": "How often",
+          "group": "ny-why",
+          "lines": [
+            "s4-01a.direct.player.03",
+            "s4-01a.direct.nyambura.03"
+          ],
+          "effects": {
+            "gave": -3
+          }
+        },
+        {
+          "id": "ny-wife",
+          "topic": "His wife",
+          "lines": [
+            "s4-01a.direct.player.04",
+            "s4-01a.direct.nyambura.04"
+          ],
+          "effects": {
+            "meant": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ny-x-day",
+          "kind": "question",
+          "topic": "Oriented times two",
+          "lines": [
+            "s4-01a.cross.crake.01",
+            "s4-01a.cross.nyambura.01"
+          ],
+          "effects": {
+            "gave": 3
+          }
+        },
+        {
+          "id": "ny-x-room",
+          "kind": "question",
+          "topic": "In the room",
+          "lines": [
+            "s4-01a.cross.crake.02",
+            "s4-01a.cross.nyambura.02"
+          ],
+          "effects": {
+            "gave": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "marit",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ma-friday",
+          "topic": "Friday night",
+          "requires": [
+            "fact:weekend"
+          ],
+          "lines": [
+            "s4-01a.direct.player.05",
+            "s4-01a.direct.marit.01"
+          ],
+          "effects": {
+            "planned": -3
+          }
+        },
+        {
+          "id": "ma-call",
+          "topic": "Saturday morning",
+          "requires": [
+            "ev:healthline"
+          ],
+          "lines": [
+            "s4-01a.direct.player.06",
+            "s4-01a.direct.marit.02"
+          ],
+          "effects": {
+            "meant": -3,
+            "planned": -3
+          }
+        },
+        {
+          "id": "ma-jug",
+          "topic": "The jug",
+          "requires": [
+            "ev:text"
+          ],
+          "lines": [
+            "s4-01a.direct.player.07",
+            "s4-01a.direct.marit.03"
+          ],
+          "effects": {
+            "gave": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ma-x-money",
+          "kind": "question",
+          "topic": "Tripled",
+          "lines": [
+            "s4-01a.cross.crake.03",
+            "s4-01a.cross.marit.01"
+          ],
+          "effects": {
+            "planned": 3,
+            "meant": 2
+          }
+        },
+        {
+          "id": "ma-x-den",
+          "kind": "question",
+          "topic": "The den",
+          "lines": [
+            "s4-01a.cross.crake.04",
+            "s4-01a.cross.marit.02"
+          ],
+          "effects": {
+            "meant": 3
+          }
+        },
+        {
+          "id": "ma-x-press",
+          "kind": "press",
+          "topic": "Two days",
+          "composure": 30,
+          "holdLines": [
+            "s4-01a.cross.marit.03"
+          ],
+          "lines": [
+            "s4-01a.cross.crake.05",
+            "s4-01a.cross.marit.04"
+          ],
+          "effects": {
+            "meant": 2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-01a.broken.marit.01"
+        ],
+        "effects": {
+          "meant": 4,
+          "gave": 2
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "receipt-ex",
+      "name": "the Ashdown receipt",
+      "description": "January 28, 5:52 p.m.: one 3.78-litre jug of green antifreeze concentrate, paid with Marit Arneson's debit card.",
+      "side": "claim",
+      "through": [
+        "brecken",
+        "marit",
+        "pasternak"
+      ],
+      "effects": {
+        "gave": 4
+      },
+      "lines": [
+        "s4-01a.exhibit.crake.01"
+      ]
+    },
+    {
+      "id": "policy-ex",
+      "name": "the Lodestar Life policy",
+      "description": "Tor Arneson's life, raised from $250,000 to $750,000 last June. Beneficiary: Marit Arneson.",
+      "side": "claim",
+      "through": [
+        "imrie",
+        "brecken",
+        "marit"
+      ],
+      "effects": {
+        "planned": 4,
+        "meant": 2
+      },
+      "lines": [
+        "s4-01a.exhibit.crake.02"
+      ]
+    },
+    {
+      "id": "tox-ex",
+      "name": "the toxicology report",
+      "description": "Ethylene glycol and glycolic acid in his blood; calcium oxalate crystals throughout both kidneys.",
+      "side": "claim",
+      "through": [
+        "paskal",
+        "brecken"
+      ],
+      "effects": {
+        "meant": 3
+      },
+      "lines": [
+        "s4-01a.exhibit.crake.03"
+      ]
+    },
+    {
+      "id": "chart-ex",
+      "name": "the detective's search chart",
+      "description": "\"Family laptop: 4 searches re: antifreeze in the 14 days before symptoms.\"",
+      "side": "claim",
+      "through": [
+        "brecken",
+        "marit"
+      ],
+      "effects": {
+        "planned": 4
+      },
+      "lines": [
+        "s4-01a.exhibit.crake.04"
+      ]
+    },
+    {
+      "id": "text-ex",
+      "name": "Tor's text",
+      "description": "January 28, 4:31 p.m., Tor to Marit: \"can u grab coolant at ashdown on ur way home. the green one. sleds running hot\"",
+      "side": "defence",
+      "through": [
+        "brecken",
+        "marit",
+        "pasternak"
+      ],
+      "effects": {
+        "gave": -3
+      },
+      "requires": [
+        "ev:text"
+      ],
+      "lines": [
+        "s4-01a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "history-ex",
+      "name": "the full browser history",
+      "description": "Profile \"tor\": \"coolant mix ratio 1979 sled\", \"two stroke sled overheating at idle\", \"premix coolant 60 40 for minus 40\", \"how much coolant does an old sled hold\".",
+      "side": "defence",
+      "through": [
+        "brecken",
+        "marit",
+        "paskal"
+      ],
+      "effects": {
+        "planned": -4
+      },
+      "requires": [
+        "ev:history"
+      ],
+      "lines": [
+        "s4-01a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "photo-ex",
+      "name": "the workbench photo",
+      "description": "Police photo 14: the garage workbench, the sled's cowling beside it, two identical blue sports drink bottles side by side. Item 31, nearly empty, with green dregs.",
+      "side": "defence",
+      "through": [
+        "brecken",
+        "marit",
+        "paskal"
+      ],
+      "effects": {
+        "gave": -3
+      },
+      "requires": [
+        "ev:bottle-photo"
+      ],
+      "lines": [
+        "s4-01a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "lab-ex",
+      "name": "the lab result on item 31",
+      "description": "Independent lab: 61 per cent ethylene glycol in water, green dye matching the Ashdown concentrate, traces of a citrus sports drink.",
+      "side": "defence",
+      "through": [
+        "paskal",
+        "brecken"
+      ],
+      "effects": {
+        "gave": -4
+      },
+      "requires": [
+        "ev:bottle-test"
+      ],
+      "lines": [
+        "s4-01a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "triage-ex",
+      "name": "the triage note",
+      "description": "Westbank General, Sunday 9:52 p.m.: \"Pt confused, oriented x2. States 'drank from the wrong bottle in the garage' Fri? Wife reports flu since Sat.\"",
+      "side": "defence",
+      "through": [
+        "nyambura",
+        "paskal",
+        "brecken"
+      ],
+      "effects": {
+        "gave": -3
+      },
+      "requires": [
+        "ev:triage"
+      ],
+      "lines": [
+        "s4-01a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "call-ex",
+      "name": "the nurse line record",
+      "description": "Northmark Nurse Line, Saturday 11:14 a.m., nine minutes: caller reports husband vomiting, \"confused, says it's flu, won't come to the phone\". Advice: fluids; emergency if breathing changes.",
+      "side": "defence",
+      "through": [
+        "marit",
+        "nyambura",
+        "brecken"
+      ],
+      "effects": {
+        "meant": -3,
+        "planned": -2
+      },
+      "requires": [
+        "ev:healthline"
+      ],
+      "lines": [
+        "s4-01a.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-bottle",
+      "party": "defence",
+      "label": "The wrong bottle",
+      "issue": "gave",
+      "delta": -3,
+      "needs": [
+        "exhibit:lab-ex"
+      ],
+      "lines": [
+        "s4-01a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-told",
+      "party": "defence",
+      "label": "He told the nurse",
+      "issue": "gave",
+      "delta": -2,
+      "needs": [
+        "said:ny-told"
+      ],
+      "lines": [
+        "s4-01a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-his",
+      "party": "defence",
+      "label": "His searches",
+      "issue": "planned",
+      "delta": -3,
+      "needs": [
+        "exhibit:history-ex"
+      ],
+      "lines": [
+        "s4-01a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-called",
+      "party": "defence",
+      "label": "She called for help",
+      "issue": "meant",
+      "delta": -3,
+      "needs": [
+        "exhibit:call-ex"
+      ],
+      "lines": [
+        "s4-01a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-once",
+      "party": "defence",
+      "label": "Once, on Friday",
+      "issue": "planned",
+      "delta": -3,
+      "needs": [
+        "said:pk-x-one"
+      ],
+      "lines": [
+        "s4-01a.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-alone",
+      "party": "defence",
+      "label": "He came in alone",
+      "issue": "planned",
+      "delta": -2,
+      "needs": [
+        "said:im-x-alone"
+      ],
+      "lines": [
+        "s4-01a.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-money",
+      "party": "claim",
+      "label": "Seven hundred and fifty thousand",
+      "issue": "planned",
+      "delta": 5,
+      "needs": [
+        "exhibit:policy-ex"
+      ],
+      "lines": [
+        "s4-01a.closing.crake.01"
+      ]
+    },
+    {
+      "id": "c-bought",
+      "party": "claim",
+      "label": "She bought it",
+      "issue": "gave",
+      "delta": 5,
+      "needs": [
+        "exhibit:receipt-ex"
+      ],
+      "lines": [
+        "s4-01a.closing.crake.02"
+      ]
+    },
+    {
+      "id": "c-doses",
+      "party": "claim",
+      "label": "Dose after dose",
+      "issue": "planned",
+      "delta": 5,
+      "needs": [
+        "said:pk-repeat"
+      ],
+      "lines": [
+        "s4-01a.closing.crake.03"
+      ]
+    },
+    {
+      "id": "c-den",
+      "party": "claim",
+      "label": "She let him sleep",
+      "issue": "meant",
+      "delta": 4,
+      "needs": [
+        "said:ma-x-den"
+      ],
+      "lines": [
+        "s4-01a.closing.crake.04"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "gave",
+      "meant"
+    ],
+    "label": "Second-degree murder"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-01a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-01a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-01a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-01a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-01a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-01a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-01-porch-light"
+      ],
+      "lines": [
+        "s4-01a.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "s4-01a.recall.crake.02"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-01a.outcome.fairweather.01",
+      "s4-01a.outcome.marit.01",
+      "s4-01a.outcome.crake.01"
+    ],
+    "partial": [
+      "s4-01a.outcome.fairweather.02",
+      "s4-01a.outcome.marit.02",
+      "s4-01a.outcome.crake.02"
+    ],
+    "hung": [
+      "s4-01a.outcome.fairweather.03",
+      "s4-01a.outcome.marit.03",
+      "s4-01a.outcome.crake.03"
+    ],
+    "loss": [
+      "s4-01a.outcome.fairweather.04",
+      "s4-01a.outcome.marit.04",
+      "s4-01a.outcome.crake.04"
+    ]
+  },
+  "jury": {
+    "blocs": [
+      {
+        "id": "garage",
+        "label": "the three who keep a workshop in the garage",
+        "size": 3,
+        "lean": -1,
+        "attention": 60,
+        "listens": [
+          "gave"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "Every one of them has poured something into an old bottle and meant to label it."
+      },
+      {
+        "id": "married",
+        "label": "the four long-married ones",
+        "size": 4,
+        "lean": 2,
+        "attention": 65,
+        "listens": [
+          "meant",
+          "planned"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They're doing the arithmetic on seven hundred and fifty thousand dollars."
+      },
+      {
+        "id": "care",
+        "label": "the three from the hospital and the care homes",
+        "size": 3,
+        "lean": 0,
+        "attention": 75,
+        "listens": [
+          "planned",
+          "meant"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They've seen a lot of weekend flus. They want to know what the chart said."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest",
+        "size": 2,
+        "lean": 1,
+        "attention": 45,
+        "listens": [
+          "gave"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They've heard the true-crime podcasts. They know what antifreeze wives do."
+      }
+    ]
+  },
+  "memento": {
+    "id": "sled-key",
+    "name": "A snowmobile key on a foam float",
+    "description": "The key to Tor's 1979 snowmobile, on an orange foam float so it won't sink through the ice. Marit's sister brought it to your office: \"Marit says Tor would want it with somebody who listened to her.\""
+  },
+  "lines": [
+    {
+      "id": "s4-01a.intake.player.01",
+      "speaker": "player",
+      "text": "First-degree murder. The Crown says she planned it."
+    },
+    {
+      "id": "s4-01a.intake.marit.01",
+      "speaker": "marit",
+      "text": "I bought the antifreeze. I knew about the insurance. And I let him sleep in the den while he was dying, because I thought he was drunk. They'll say all three. All three are true.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.intake.player.02",
+      "speaker": "player",
+      "text": "First-degree means planned and deliberate, and proven. Being angry at a man on a Friday night isn't a plan."
+    },
+    {
+      "id": "s4-01a.intake.marit.02",
+      "speaker": "marit",
+      "text": "Who's feeding the dog? Nobody will tell me who's feeding the dog.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-01a.opening.crake.01",
+      "speaker": "crake",
+      "text": "Seven hundred and fifty thousand dollars. That is what Tor Arneson's life was insured for, and every cent of it goes to the accused."
+    },
+    {
+      "id": "s4-01a.opening.crake.02",
+      "speaker": "crake",
+      "text": "Sixteen days before he fell ill, she bought a jug of antifreeze. On her own card."
+    },
+    {
+      "id": "s4-01a.opening.crake.03",
+      "speaker": "crake",
+      "text": "For three days she watched him get sicker, and told everyone it was the flu."
+    },
+    {
+      "id": "s4-01a.lead.marit.01",
+      "speaker": "marit",
+      "text": "He mixed his coolant in old drink bottles. I used to yell at him about the dog getting into it. I never once thought about him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.lead.player.01",
+      "speaker": "player",
+      "text": "Saturday, 11:14 in the morning. The woman the Crown says was waiting for him to die was on the phone to a nurse."
+    },
+    {
+      "id": "s4-01a.lead.player.02",
+      "speaker": "player",
+      "text": "\"The green one. Sled's running hot.\" He sent her to buy it."
+    },
+    {
+      "id": "s4-01a.lead.player.03",
+      "speaker": "player",
+      "text": "Four \"antifreeze searches\". Every one on Tor's profile, and every one about a 1979 snowmobile."
+    },
+    {
+      "id": "s4-01a.lead.player.04",
+      "speaker": "player",
+      "text": "Two blue bottles on the workbench. Item 31 is nearly empty and the wrong colour. Nobody sent it anywhere."
+    },
+    {
+      "id": "s4-01a.lead.player.05",
+      "speaker": "player",
+      "text": "Sixty-one per cent ethylene glycol in a sports drink bottle, on the bench where he worked. His coolant mix."
+    },
+    {
+      "id": "s4-01a.lead.player.06",
+      "speaker": "player",
+      "text": "\"Drank from the wrong bottle in the garage.\" His own words at triage, and the police never read them."
+    },
+    {
+      "id": "s4-01a.lead.nyambura.01",
+      "speaker": "nyambura",
+      "text": "The question mark is because he wasn't sure it was Friday. He was sure about the bottle. He said it twice."
+    },
+    {
+      "id": "s4-01a.lead.player.07",
+      "speaker": "player",
+      "text": "\"Thursday to Sunday, spouse served drinks each evening.\" Marit never said Thursday. She never said drinks. That's an email, not a history."
+    },
+    {
+      "id": "s4-01a.lead.imrie.01",
+      "speaker": "imrie",
+      "text": "He sat in that chair in his work jacket and said, \"My brother left his wife a mortgage and a casserole dish. I'm not doing that to Marit.\""
+    },
+    {
+      "id": "s4-01a.lead.player.08",
+      "speaker": "player",
+      "text": "Forty jugs a week in January. Nobody remembers anybody."
+    },
+    {
+      "id": "s4-01a.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Dr. Paskal may tell the jury what killed Mr. Arneson. She may not tell them how often it was served, because the only foundation for that is an email nobody will swear to. That part of her opinion is excluded."
+    },
+    {
+      "id": "s4-01a.motion.crake.01",
+      "speaker": "crake",
+      "text": "Understood, My Lord. The Crown will call what it can prove."
+    },
+    {
+      "id": "s4-01a.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The foundation is as thin as March ice, but that goes to weight. Counsel may cross-examine on it, and I'll tell the jury that an opinion is only as good as the facts it stands on."
+    },
+    {
+      "id": "s4-01a.offer.crake.01",
+      "speaker": "crake",
+      "text": "Manslaughter, eight years, less remand. If the jury hears the money and the receipt, it's first-degree and twenty-five years before she can ask for parole. I'll hold it until the jury's sworn."
+    },
+    {
+      "id": "s4-01a.opening.player.01",
+      "speaker": "player",
+      "text": "On Tor's workbench stood two blue sports drink bottles. One held his drink. One held his coolant."
+    },
+    {
+      "id": "s4-01a.opening.player.02",
+      "speaker": "player",
+      "text": "Marit bought that antifreeze because Tor texted her to. \"The green one. Sled's running hot.\""
+    },
+    {
+      "id": "s4-01a.opening.player.03",
+      "speaker": "player",
+      "text": "Everything about how Tor died fits one terrible swallow on a Friday night."
+    },
+    {
+      "id": "s4-01a.opening.player.04",
+      "speaker": "player",
+      "text": "On Saturday morning the woman the Crown says was waiting for him to die was on the phone to a nurse."
+    },
+    {
+      "id": "s4-01a.opening.player.05",
+      "speaker": "player",
+      "text": "She bought it at the hardware store down the road, on her own card. That isn't how anyone plans a murder."
+    },
+    {
+      "id": "s4-01a.opening.player.06",
+      "speaker": "player",
+      "text": "On Sunday night she drove him to emergency herself, and she stayed until he died."
+    },
+    {
+      "id": "s4-01a.direct.crake.01",
+      "speaker": "crake",
+      "text": "Mrs. Pasternak, what did the accused say to you last July?"
+    },
+    {
+      "id": "s4-01a.direct.pasternak.01",
+      "speaker": "pasternak",
+      "text": "She said, \"Some days I could kill him.\" She was looking at the garage when she said it."
+    },
+    {
+      "id": "s4-01a.direct.crake.02",
+      "speaker": "crake",
+      "text": "What did you see on the twenty-eighth of January?"
+    },
+    {
+      "id": "s4-01a.direct.pasternak.02",
+      "speaker": "pasternak",
+      "text": "Marit carrying a big green jug from her car into the garage. Both hands. It was heavy."
+    },
+    {
+      "id": "s4-01a.direct.crake.03",
+      "speaker": "crake",
+      "text": "What did Tor tell you about the marriage?"
+    },
+    {
+      "id": "s4-01a.direct.pasternak.03",
+      "speaker": "pasternak",
+      "text": "That she'd gone cold on him since the spring, and some nights he slept in the den."
+    },
+    {
+      "id": "s4-01a.cross.player.01",
+      "speaker": "player",
+      "text": "What had happened to your garden the night before she said it?"
+    },
+    {
+      "id": "s4-01a.cross.pasternak.01",
+      "speaker": "pasternak",
+      "text": "Tor left his sprinkler on all night and drowned my tomatoes. She came over to apologize. We both laughed, I suppose."
+    },
+    {
+      "id": "s4-01a.cross.player.02",
+      "speaker": "player",
+      "text": "Where did Tor spend his weekends this winter?"
+    },
+    {
+      "id": "s4-01a.cross.pasternak.02",
+      "speaker": "pasternak",
+      "text": "In that garage with the old snowmobile, the radio going and the door up a foot for the fumes. Marit used to bang on the wall at ten."
+    },
+    {
+      "id": "s4-01a.cross.player.03",
+      "speaker": "player",
+      "text": "Mrs. Pasternak, how old are you, exactly?"
+    },
+    {
+      "id": "s4-01a.cross.pasternak.03",
+      "speaker": "pasternak",
+      "text": "Seventy-one, and I can still see a jug.",
+      "emotion": "stern"
+    },
+    {
+      "id": "s4-01a.direct.crake.04",
+      "speaker": "crake",
+      "text": "Dr. Paskal, what killed Tor Arneson?"
+    },
+    {
+      "id": "s4-01a.direct.paskal.01",
+      "speaker": "paskal",
+      "text": "Ethylene glycol, the main ingredient in antifreeze. The body turns it into acids and crystals. His kidneys were full of calcium oxalate crystals, and they failed."
+    },
+    {
+      "id": "s4-01a.direct.crake.05",
+      "speaker": "crake",
+      "text": "Would he have tasted it?"
+    },
+    {
+      "id": "s4-01a.direct.paskal.02",
+      "speaker": "paskal",
+      "text": "It's sweet. In a strong drink with ice, most people wouldn't notice two or three ounces."
+    },
+    {
+      "id": "s4-01a.direct.crake.06",
+      "speaker": "crake",
+      "text": "Could you tell how many times he took it?"
+    },
+    {
+      "id": "s4-01a.direct.paskal.03",
+      "speaker": "paskal",
+      "text": "The findings fit repeated ingestion over at least forty-eight hours, not a single exposure."
+    },
+    {
+      "id": "s4-01a.cross.player.04",
+      "speaker": "player",
+      "text": "If he drank a cup of sixty per cent coolant on Friday evening and had no treatment until Sunday night, what would his blood show on Monday?"
+    },
+    {
+      "id": "s4-01a.cross.paskal.01",
+      "speaker": "paskal",
+      "text": "Much like this, honestly. The acids keep building while the body works through it. Without a history, I couldn't tell one dose from three."
+    },
+    {
+      "id": "s4-01a.cross.player.05",
+      "speaker": "player",
+      "text": "Your file says \"repeated\" rests on \"symptoms Thursday to Sunday, spouse served drinks each evening\". Who told you that?"
+    },
+    {
+      "id": "s4-01a.cross.paskal.02",
+      "speaker": "paskal",
+      "text": "An email from Detective Sergeant Brecken. I took it as the history. I never saw a statement.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-01a.cross.player.06",
+      "speaker": "player",
+      "text": "Would a thirsty man who thought a sports drink bottle held his drink notice sixty per cent coolant before he'd had a lot?"
+    },
+    {
+      "id": "s4-01a.cross.paskal.03",
+      "speaker": "paskal",
+      "text": "He'd notice it was sweet. Sports drinks are sweet. He wouldn't necessarily notice it was wrong."
+    },
+    {
+      "id": "s4-01a.direct.crake.07",
+      "speaker": "crake",
+      "text": "Sergeant, what did you find on the accused's bank card?"
+    },
+    {
+      "id": "s4-01a.direct.brecken.01",
+      "speaker": "brecken",
+      "text": "A jug of antifreeze from Ashdown Hardware, sixteen days before he fell ill. Her card, 5:52 in the evening."
+    },
+    {
+      "id": "s4-01a.direct.crake.08",
+      "speaker": "crake",
+      "text": "And on the family laptop?"
+    },
+    {
+      "id": "s4-01a.direct.brecken.02",
+      "speaker": "brecken",
+      "text": "Four searches about antifreeze in the two weeks before he got sick."
+    },
+    {
+      "id": "s4-01a.direct.crake.09",
+      "speaker": "crake",
+      "text": "What did she tell you about that weekend?"
+    },
+    {
+      "id": "s4-01a.direct.brecken.03",
+      "speaker": "brecken",
+      "text": "That he had the flu and too much to drink, and she didn't think it was serious until Sunday night."
+    },
+    {
+      "id": "s4-01a.cross.player.07",
+      "speaker": "player",
+      "text": "The laptop has two user profiles. Whose profile were those four searches on, and what did they say?"
+    },
+    {
+      "id": "s4-01a.cross.brecken.01",
+      "speaker": "brecken",
+      "text": "Mr. Arneson's. \"Coolant mix ratio, 1979 sled.\" That kind of thing. I summarized them as antifreeze searches."
+    },
+    {
+      "id": "s4-01a.cross.player.08",
+      "speaker": "player",
+      "text": "Item 31, a blue sports drink bottle from the workbench, nearly empty. Did you send it to the lab?"
+    },
+    {
+      "id": "s4-01a.cross.brecken.02",
+      "speaker": "brecken",
+      "text": "No. It was a drink bottle. We had the jug."
+    },
+    {
+      "id": "s4-01a.cross.player.09",
+      "speaker": "player",
+      "text": "Did you read Mr. Arneson's text asking her to buy the coolant?"
+    },
+    {
+      "id": "s4-01a.cross.brecken.03",
+      "speaker": "brecken",
+      "text": "I read it. A man can ask for coolant and still be poisoned with it."
+    },
+    {
+      "id": "s4-01a.cross.brecken.04",
+      "speaker": "brecken",
+      "text": "I go where the evidence goes, counsel."
+    },
+    {
+      "id": "s4-01a.cross.player.10",
+      "speaker": "player",
+      "text": "You'd decided it was the wife before you ever opened that garage, hadn't you?"
+    },
+    {
+      "id": "s4-01a.cross.brecken.05",
+      "speaker": "brecken",
+      "text": "A sick husband, a big policy, a wife who waited. You tell me where you'd have started.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-01a.broken.brecken.01",
+      "speaker": "brecken",
+      "text": "Fine. The bottle sat in property. Nobody thinks to test a drink bottle. I should have. I had the jug and the policy and I stopped looking.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-01a.direct.crake.10",
+      "speaker": "crake",
+      "text": "Mr. Imrie, what changed on Tor Arneson's life insurance last June?"
+    },
+    {
+      "id": "s4-01a.direct.imrie.01",
+      "speaker": "imrie",
+      "text": "It went from two hundred and fifty thousand to seven hundred and fifty. Mrs. Arneson is the beneficiary."
+    },
+    {
+      "id": "s4-01a.direct.crake.11",
+      "speaker": "crake",
+      "text": "Whose idea do you think the increase really was?"
+    },
+    {
+      "id": "s4-01a.direct.imrie.02",
+      "speaker": "imrie",
+      "text": "Well, in my experience it's usually the wife who pushes these."
+    },
+    {
+      "id": "s4-01a.cross.player.11",
+      "speaker": "player",
+      "text": "Who came into your office to ask for the increase?"
+    },
+    {
+      "id": "s4-01a.cross.imrie.01",
+      "speaker": "imrie",
+      "text": "Tor did. Alone, the week after his brother's funeral. He said his brother left his wife a mortgage and nothing else, and he wasn't doing that to Marit."
+    },
+    {
+      "id": "s4-01a.cross.player.12",
+      "speaker": "player",
+      "text": "Did Mrs. Arneson sign anything for that increase?"
+    },
+    {
+      "id": "s4-01a.cross.imrie.02",
+      "speaker": "imrie",
+      "text": "No. She didn't need to. I'm not sure I've ever met her."
+    },
+    {
+      "id": "s4-01a.direct.player.01",
+      "speaker": "player",
+      "text": "What did Mr. Arneson tell you at triage?"
+    },
+    {
+      "id": "s4-01a.direct.nyambura.01",
+      "speaker": "nyambura",
+      "text": "That he'd \"drunk from the wrong bottle in the garage\" on Friday. I wrote it word for word, with a question mark, because he wasn't sure of the day."
+    },
+    {
+      "id": "s4-01a.direct.player.02",
+      "speaker": "player",
+      "text": "In your view, was this an accident?"
+    },
+    {
+      "id": "s4-01a.direct.nyambura.02",
+      "speaker": "nyambura",
+      "text": "It sounded like one. People drink coolant by mistake more often than you'd think."
+    },
+    {
+      "id": "s4-01a.direct.player.03",
+      "speaker": "player",
+      "text": "How often do you see coolant poisonings in emergency?"
+    },
+    {
+      "id": "s4-01a.direct.nyambura.03",
+      "speaker": "nyambura",
+      "text": "A few a year. Nearly always it's in a bottle that used to hold a drink."
+    },
+    {
+      "id": "s4-01a.direct.player.04",
+      "speaker": "player",
+      "text": "How did Mrs. Arneson seem that night?"
+    },
+    {
+      "id": "s4-01a.direct.nyambura.04",
+      "speaker": "nyambura",
+      "text": "Frightened. She kept saying she should have brought him in on Saturday."
+    },
+    {
+      "id": "s4-01a.cross.crake.01",
+      "speaker": "crake",
+      "text": "You charted him as confused. Did he know what day it was?"
+    },
+    {
+      "id": "s4-01a.cross.nyambura.01",
+      "speaker": "nyambura",
+      "text": "No. He thought it was Thursday."
+    },
+    {
+      "id": "s4-01a.cross.crake.02",
+      "speaker": "crake",
+      "text": "Was his wife beside him when he said \"the wrong bottle\"?"
+    },
+    {
+      "id": "s4-01a.cross.nyambura.02",
+      "speaker": "nyambura",
+      "text": "She was in the room, yes."
+    },
+    {
+      "id": "s4-01a.direct.player.05",
+      "speaker": "player",
+      "text": "Tell the jury about that Friday night."
+    },
+    {
+      "id": "s4-01a.direct.marit.01",
+      "speaker": "marit",
+      "text": "He came in from the garage at eight, slurring, after what he swore was two beers. I was so angry. I put a pillow in the den and told him to sleep it off.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.direct.player.06",
+      "speaker": "player",
+      "text": "What did you do on Saturday morning?"
+    },
+    {
+      "id": "s4-01a.direct.marit.02",
+      "speaker": "marit",
+      "text": "I called the nurse line. He wouldn't come to the phone. She said fluids, and bring him in if his breathing changed. On Sunday night it did."
+    },
+    {
+      "id": "s4-01a.direct.player.07",
+      "speaker": "player",
+      "text": "Why did you buy antifreeze that day?"
+    },
+    {
+      "id": "s4-01a.direct.marit.03",
+      "speaker": "marit",
+      "text": "Because he texted me to. \"The green one, sled's running hot.\" I had to ask the kid at the till which green."
+    },
+    {
+      "id": "s4-01a.cross.crake.03",
+      "speaker": "crake",
+      "text": "You knew his insurance had tripled, didn't you?"
+    },
+    {
+      "id": "s4-01a.cross.marit.01",
+      "speaker": "marit",
+      "text": "He told me in July, after he'd done it. I said it was morbid."
+    },
+    {
+      "id": "s4-01a.cross.crake.04",
+      "speaker": "crake",
+      "text": "You didn't check on him once that Friday night, did you?"
+    },
+    {
+      "id": "s4-01a.cross.marit.02",
+      "speaker": "marit",
+      "text": "No. I was angry. I've thought about that every night since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.cross.marit.03",
+      "speaker": "marit",
+      "text": "He told me it was the flu. I believed him. I'd believed him for twenty-two years.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.cross.crake.05",
+      "speaker": "crake",
+      "text": "Your husband was vomiting and confused for two days, and you waited, didn't you?"
+    },
+    {
+      "id": "s4-01a.cross.marit.04",
+      "speaker": "marit",
+      "text": "He said it was the flu! He said he'd be fine!",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-01a.broken.marit.01",
+      "speaker": "marit",
+      "text": "I was angry at him all weekend for being drunk. I made him a bed in the den and I let him sleep. If I'd looked at him, really looked at him...",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "Sixteen days before he fell ill. Her card."
+    },
+    {
+      "id": "s4-01a.exhibit.crake.02",
+      "speaker": "crake",
+      "text": "Three quarters of a million dollars, members of the jury. Read the last line."
+    },
+    {
+      "id": "s4-01a.exhibit.crake.03",
+      "speaker": "crake",
+      "text": "What antifreeze does to a man's kidneys."
+    },
+    {
+      "id": "s4-01a.exhibit.crake.04",
+      "speaker": "crake",
+      "text": "Four searches. In the two weeks before."
+    },
+    {
+      "id": "s4-01a.exhibit.player.01",
+      "speaker": "player",
+      "text": "An hour and twenty minutes before the receipt. In his words."
+    },
+    {
+      "id": "s4-01a.exhibit.player.02",
+      "speaker": "player",
+      "text": "The four searches, word for word. Every one is about a snowmobile."
+    },
+    {
+      "id": "s4-01a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Two bottles. Tell me which one you'd reach for."
+    },
+    {
+      "id": "s4-01a.exhibit.player.04",
+      "speaker": "player",
+      "text": "Item 31. His coolant mix, in his drink bottle, on his bench."
+    },
+    {
+      "id": "s4-01a.exhibit.player.05",
+      "speaker": "player",
+      "text": "\"Drank from the wrong bottle in the garage.\" Tor's own words, the night he came in."
+    },
+    {
+      "id": "s4-01a.exhibit.player.06",
+      "speaker": "player",
+      "text": "Saturday morning, eleven fourteen. Nine minutes on the phone, asking for help."
+    },
+    {
+      "id": "s4-01a.closing.player.01",
+      "speaker": "player",
+      "text": "Item 31 held his coolant mix, in a bottle exactly like his drink, on the bench where he worked. That is how Tor Arneson was poisoned."
+    },
+    {
+      "id": "s4-01a.closing.player.02",
+      "speaker": "player",
+      "text": "Tor told a nurse what happened, in his own words, twice. Nobody asked him again."
+    },
+    {
+      "id": "s4-01a.closing.player.03",
+      "speaker": "player",
+      "text": "The Crown's \"plan\" is four searches about a snowmobile, typed by the man who owned it."
+    },
+    {
+      "id": "s4-01a.closing.player.04",
+      "speaker": "player",
+      "text": "A woman waiting for her husband to die doesn't spend nine minutes on the phone to a nurse."
+    },
+    {
+      "id": "s4-01a.closing.player.05",
+      "speaker": "player",
+      "text": "Dr. Paskal told you herself: one swallow on Friday looks just like this. One swallow isn't a plan."
+    },
+    {
+      "id": "s4-01a.closing.player.06",
+      "speaker": "player",
+      "text": "Tor raised that policy himself, alone, the week he buried his brother. It was a gift to his wife, not her motive."
+    },
+    {
+      "id": "s4-01a.closing.crake.01",
+      "speaker": "crake",
+      "text": "Seven hundred and fifty thousand dollars, and she knew. That's a reason to plan."
+    },
+    {
+      "id": "s4-01a.closing.crake.02",
+      "speaker": "crake",
+      "text": "She bought the poison that killed him. Whatever the reason she gives, she brought it into that house."
+    },
+    {
+      "id": "s4-01a.closing.crake.03",
+      "speaker": "crake",
+      "text": "Not once. Again and again, over two days. That is planning, members of the jury, and it is deliberate."
+    },
+    {
+      "id": "s4-01a.closing.crake.04",
+      "speaker": "crake",
+      "text": "She put him in the den, shut the door and didn't look in once. She told you so herself."
+    },
+    {
+      "id": "s4-01a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Westbank General files the triage note apart from the doctor's summary. The police asked for the summary. Ask for the whole chart."
+    },
+    {
+      "id": "s4-01a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "First-degree needs planning and deliberation, proven like everything else. Take away the plan and the most they get is second-degree. Find out where their plan comes from."
+    },
+    {
+      "id": "s4-01a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "The jury hears \"antifreeze\", \"wife\" and \"seven hundred and fifty thousand\" in the first minute. Give them something else they can picture."
+    },
+    {
+      "id": "s4-01a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "On the Crown side we read the property log before anything. Every item they bagged and never sent to a lab is in it."
+    },
+    {
+      "id": "s4-01a.recall.brady.01",
+      "speaker": "brady",
+      "text": "A toxicologist never watches anyone drink. When she says \"repeated\", she's relying on a history somebody gave her. Find out who."
+    },
+    {
+      "id": "s4-01a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "I've watched Crake pick juries. She'll want the long-married ones. They do the arithmetic on the insurance."
+    },
+    {
+      "id": "s4-01a.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. Your first trial was against me, over a porch light. Now your name's on a door. I still prepare the same way."
+    },
+    {
+      "id": "s4-01a.recall.crake.02",
+      "speaker": "crake",
+      "text": "I trained you to read the whole file, Counsel. I'm about to find out whether I trained you too well."
+    },
+    {
+      "id": "s4-01a.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Mrs. Arneson, the jury has found you not guilty. You are free to go. Members of the jury, thank you."
+    },
+    {
+      "id": "s4-01a.outcome.marit.01",
+      "speaker": "marit",
+      "text": "I have to go home and open that garage. I don't know how I'm going to do that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. The Crown called what it had. You found what it didn't have."
+    },
+    {
+      "id": "s4-01a.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The jury has found you guilty of second-degree murder, Mrs. Arneson, not first. The sentence is life; I'll decide at sentencing when you may apply for parole, between ten and twenty-five years."
+    },
+    {
+      "id": "s4-01a.outcome.marit.02",
+      "speaker": "marit",
+      "text": "Not planned. So they believe I didn't plan to kill him. They just believe I killed him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "They didn't buy the plan. By the end, I'm not sure I did either."
+    },
+    {
+      "id": "s4-01a.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The jury cannot agree, and I won't keep them any longer. I declare a mistrial. The Crown will tell me within thirty days whether it means to try Mrs. Arneson again."
+    },
+    {
+      "id": "s4-01a.outcome.marit.03",
+      "speaker": "marit",
+      "text": "So I do all of it again. All of it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "I'll be honest with you, Counsel. I don't know yet if I want to."
+    },
+    {
+      "id": "s4-01a.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Guilty of first-degree murder. Mrs. Arneson, the law leaves me no choice. Life imprisonment, with no eligibility for parole for twenty-five years."
+    },
+    {
+      "id": "s4-01a.outcome.marit.04",
+      "speaker": "marit",
+      "text": "Somebody feed the dog. Please. Somebody has to feed the dog.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Counsel. It doesn't feel like winning from this side either."
+    }
+  ]
+}

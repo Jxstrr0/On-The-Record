@@ -24,11 +24,23 @@ const FIRM = read<FirmData>('cases/career/firm.json');
 describe('the shipped catalogue', () => {
   const cat = new Catalog(caseFiles, DOCKET, [], FIRM);
 
-  it('names only cases that exist, each once', () => {
+  it('names only cases that exist, each once (a stage 4 file once on each path)', () => {
     const listed: string[] = [];
+    const both = new Set<string>();
     for (const path of ['defence', 'crown'] as CareerPath[]) {
-      for (const s of DOCKET.paths[path]) for (const e of s.cases) listed.push(...(typeof e === 'string' ? [e] : e));
+      for (const s of DOCKET.paths[path]) {
+        for (const e of s.cases) {
+          for (const id of typeof e === 'string' ? [e] : e) {
+            if (s.stage >= 4) both.add(id);
+            else listed.push(id);
+          }
+        }
+      }
     }
+    listed.push(...both);
+    // Every stage 4 file is on both paths, in the same slot.
+    const stage4 = (path: CareerPath) => JSON.stringify(DOCKET.paths[path].find((s) => s.stage === 4)?.cases ?? []);
+    expect(stage4('defence')).toBe(stage4('crown'));
     for (const list of Object.values(DOCKET.secondChance)) listed.push(...list);
     expect(new Set(listed).size).toBe(listed.length);
     for (const id of listed) expect(cat.get(id, 'defence'), id).toBeDefined();
@@ -48,7 +60,8 @@ describe('the shipped catalogue', () => {
         for (const e of s.cases) {
           for (const id of typeof e === 'string' ? [e] : e) {
             const c = cat.get(id, path)!;
-            expect(c.path, id).toBe(path);
+            // Stage 4 files are shared: one file, played on both paths from the defence or plaintiff's side.
+            expect(c.path, id).toBe(s.stage >= 4 ? 'shared' : path);
             expect(c.stage, id).toBe(s.stage);
           }
         }

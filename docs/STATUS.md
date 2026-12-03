@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.69.0.0). Next: stage 3 witnesses and accused, the Court of Appeal room, the stage 4 office |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.71.1.0). Next: stage 3 witnesses and accused, the Court of Appeal room, the stage 4 office |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -29,7 +29,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
 | Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
-| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Next: the stage 4 cases, slot by slot. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
+| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: slots 1 to 3 of 8 written (0.71.0.0). Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
+| Stage 4 cases (8 slots of two shared files: 16, play 8) | Slots 1 to 3 of 8 (`s4-01a`, `s4-01b`, `s4-02a`, `s4-02b`, `s4-03a`, `s4-03b`) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -42,7 +43,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.69.0.0.** The 3D rooms for stages 2 and 3. Stage 2
+- **3 December 2026, 0.71.1.0.** The 3D rooms for stages 2 and 3. Stage 2
   gets its own office ("office2", `art/office/stage2.py`): a small glass-fronted
   office off the open floor, a walnut desk, a bookcase for the mementos and the
   record wall on linen; the Crown's version ("office2c") is in government beige
@@ -59,6 +60,52 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   and Rafael Duquette; Feist and Haldane get gowns, and Haldane moves to a
   suited avatar. Build 3D now bakes each room on its own runner at the same
   time, so a full rebuild takes one to two hours instead of five.
+- **3 December 2026, 0.71.0.0.** Stage 4, slot 3. *R. v. Castellane*
+  (`s4-03a-the-takeover`): a flooring contractor buys $44,000 of his
+  brother-in-law's mining company four days before a takeover. The order he
+  placed before the long weekend, the drill results published that Tuesday
+  morning, a six-minute call about a trailer hitch, an immunity letter and
+  the rest of the adviser's note; a motion can keep out his words at a
+  securities commission interview he was told he was "required" to give.
+  Justice Rao, a jury, Achterberg for the Crown. *Roebuck v. Hearthline
+  Appliances* (`s4-03b-the-heater`): a space heater fire burns a
+  seven-year-old. Clean carpet under the heater, the fire captain's run
+  report, a quietly changed switch part, a memo that says "cost", and a
+  switch the maker took apart before inviting the family; a motion can keep
+  out the maker's opinion on it. Justice Venn, Gideon Marr for the company.
+  Lieutenant Sorensen returns from c2-05. New characters cast from free
+  library voices.
+
+- **3 December 2026, 0.70.0.0.** Stage 4, slot 2. *R. v. Quillan*
+  (`s4-02a-the-lining`): a pastry cook flies home from a beach holiday and
+  four kilos of cocaine turn up in her suitcase lining. The airline's
+  check-in weight, an orange dot on the handle and a ramp crew charged two
+  months later point to bags loaded after check-in; a motion can keep out
+  her words at the table, taken before she was told of her right to a
+  lawyer. Justice Venn, a jury, Duquette for the Crown. *Lockhart v. Prairie
+  Gate Grain* (`s4-02b-the-terminal`, a corporate file): a grain terminal's
+  safety manager is fired for "falsifying" a lockout sheet nine days after
+  warning about gallery dust; the original page, the plant manager's
+  email and a withdrawn job offer. Justice Fairweather, Pamela Strand for
+  the company. New characters cast from free library voices; Gail
+  Thorvaldson returns as the inspector. "Apologize" spelled the house way
+  in `s4-01a`.
+
+- **3 December 2026, 0.69.0.0.** Stage 4, slot 1: the founder's first
+  pair of clients. *R. v. Arneson* (`s4-01a-the-antifreeze`): a woman
+  charged with first-degree murder after her husband dies of antifreeze
+  poisoning; the toxicologist, the timeline of his symptoms and a raised
+  life policy, before Justice Fairweather and a jury, Crake for the Crown
+  (second-degree murder as the lesser verdict; a plea offer to
+  manslaughter). *Sabourin v. Westbank General* (`s4-01b-the-waiting-room`):
+  a school bus driver sent home from emergency with "anxiety" has a stroke
+  the next morning; the player sues the hospital and the doctor before
+  Justice Rao, Gideon Marr for the defence. Both are shared files, played
+  from your own chair on both paths, with recall scenes for each path and
+  for the juniors you mentored. All new characters cast from free library
+  voices. Bibles: the Court of Appeal judges in `CAST.md` now match
+  `STAGE4.md`, and the firm's staff are listed.
+
 - **3 December 2026, 0.68.0.0.** Your own firm, stage 4's firm phase
   (`game/rules/practice.ts`, rules in `docs/TRIAL-RULES.md` "Your own
   firm"). The docket gets a "Your firm" card: firm health out of 100 with
