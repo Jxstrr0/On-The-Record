@@ -22,6 +22,7 @@ list in `game/main.ts`.
 | `d2-01-swallow` | Defence, 2 | R. v. Lusk | Fraud under $5,000 (two forged cheques) |
 | `c2-01-bike-shop` | Crown, 2 | R. v. Pruden | Break and enter (a bike shop) |
 | `d2-02-cold-room` | Defence, 2 | Abernathy v. Rennick Holdings | Small claim: $4,400 for a dead cooler |
+| `c2-02-mouthwash` | Crown, 2 | R. v. Ashby | Driving over 80 (breath) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice

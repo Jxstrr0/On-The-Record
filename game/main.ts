@@ -17,6 +17,7 @@ import crown6 from '../cases/c1-06-night-clerk/case.json';
 import d2_01 from '../cases/d2-01-swallow/case.json';
 import c2_01 from '../cases/c2-01-bike-shop/case.json';
 import d2_02 from '../cases/d2-02-cold-room/case.json';
+import c2_02 from '../cases/c2-02-mouthwash/case.json';
 import stages from '../cases/career/stages.json';
 import { progress, type Review, type StagePlan } from './rules/promotion.ts';
 import type { CaseFile } from './rules/types.ts';
@@ -41,7 +42,7 @@ const STAGE_CASES: Record<CareerPath, { stage: number; planned: number; cases: C
   ],
   crown: [
     { stage: 1, planned: 6, cases: [crown1, crown2, crown3, crown4, crown5, crown6] as unknown as CaseFile[] },
-    { stage: 2, planned: 10, cases: [c2_01] as unknown as CaseFile[] },
+    { stage: 2, planned: 10, cases: [c2_01, c2_02] as unknown as CaseFile[] },
   ],
 };
 /** Second-chance files after being passed over at the end of a stage, played from either path's chair. */

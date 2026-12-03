@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 2 of 10 (d2-01, d2-02). Crown: 1 of 10 (c2-01). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 2 of 10 (d2-01, d2-02). Crown: 2 of 10 (c2-01, c2-02). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -35,6 +35,19 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.21.0.0.** Crown stage 2, case 2: *R. v. Ashby*
+  (`cases/c2-02-mouthwash/`, Judge Lisle, Haldane, difficulty 2). A Calder
+  Heights dentist blows 120 and 110 after a school fundraiser; Haldane
+  argues mouthwash, a whitening tray and Natarajan's impaired sheet (ticked
+  before she saw her walk). The breath room video shows Amundsen watched for
+  nine minutes, not fifteen, but the second test came half an hour in. The
+  tow inventory finds the mouthwash still sealed. Leaning on the impaired
+  sheet is the trap; clean procedure wins. Recall scenes for Crake (by how
+  Strom ended), Natarajan (after Haugen), Lisle and Haldane. 125 lines.
+  Bots: planned prep 100% expert / 87% average; video, toxicologist and tow
+  sheet 97%; video, Amundsen, tow sheet and dash camera 6% (the sheet trap);
+  no prep 0%.
 
 - **3 December 2026, 0.20.0.0.** Defence stage 2, case 2: *Abernathy v.
   Rennick Holdings* (`cases/d2-02-cold-room/`, Judge Bergeron, Strand,
