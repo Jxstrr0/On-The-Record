@@ -57,12 +57,14 @@ built in code (`art/court/corner.py`).
 ## Voice
 
 Generated with ElevenLabs on Kelbo's account, one line at a time after his
-yes (docs/HANDOFF.md section 9). The audio lives outside this repo; only the
+yes (docs/HANDOFF.md section 9). The audio lives outside this repo, in
+`Jxstrr0/longlight-assets` under `files/ontherecord/voice/`, served from
+`https://assets.longlight.games/ontherecord/voice/<line ID>.mp3`. Only the
 word timings are here, in `public/voice/timings.json`.
 
 | Line | Voice | Made | Notes |
 | --- | --- | --- | --- |
-| d1-01.cross.haddad.03 (Amira Haddad) | ElevenLabs stock voice "Hope", eleven_multilingual_v2 | 3 December 2026, 59 credits | Test line for lip-sync; timings unchanged |
+| d1-01.cross.haddad.03 (Amira Haddad) | ElevenLabs stock voice "Hope", eleven_multilingual_v2 | 3 December 2026, 59 credits | Test line for lip-sync; audio and timings unchanged |
 
 ## Code
 

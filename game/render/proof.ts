@@ -8,8 +8,9 @@
 // surface texture × the Cycles lighting), like Lombard's shop. The witness
 // is lit live by a sky light, the low winter sun and a soft environment, so
 // she can move. Mouth shapes come from the text. A line that has been
-// recorded uses the recording's word timings (public/voice/timings.json);
-// the rest use guessed timing.
+// recorded plays its audio from the studio's asset host and the mouth
+// follows the recording's word timings (public/voice/timings.json), clocked
+// by the audio itself so they never drift; the rest use guessed timing.
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -50,6 +51,10 @@ const HADDAD_LINES = [
   "Drivers don't leave their phones. It's how they get paid.",
 ];
 
+/** Recorded lines live on the studio's asset host, named by line ID
+ *  (Kelbo OK'd loading voice from there on 3 December 2026). */
+const VOICE_HOST = 'https://assets.longlight.games/ontherecord/voice/';
+
 const CAMERA_LABELS: Record<string, string> = { counsel: 'From counsel table', close: 'Close-up', wide: 'Wide' };
 
 export async function startProof(root: HTMLElement): Promise<void> {
@@ -63,7 +68,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
   const camBar = el('div', { class: 'proof__cams', role: 'group', 'aria-label': 'Camera' });
   const fps = el('span', { class: 'proof__fps' });
   const GUESSED_NOTE = 'Pipeline test. No voice yet: the mouth follows the words with placeholder timing.';
-  const TIMED_NOTE = 'Pipeline test. This line is recorded: the mouth follows the real voice timing (sound to come).';
+  const TIMED_NOTE = 'Pipeline test. This line is recorded: turn your sound on. The mouth follows the real voice.';
   const note = el('p', { class: 'proof__note' }, GUESSED_NOTE);
   root.replaceChildren(
     el(
@@ -120,12 +125,12 @@ export async function startProof(root: HTMLElement): Promise<void> {
   }
   // Recorded lines' word timings, matched by their text. Optional: without
   // the file every line just uses guessed timing.
-  const timed = new Map<string, WordTiming[]>();
+  const timed = new Map<string, { id: string; words: WordTiming[] }>();
   try {
     const t = (await fetch(`${base}voice/timings.json`).then((r) => r.json())) as {
       lines: Record<string, { text: string; words: WordTiming[] }>;
     };
-    for (const line of Object.values(t.lines)) timed.set(line.text, line.words);
+    for (const [id, line] of Object.entries(t.lines)) timed.set(line.text, { id, words: line.words });
   } catch {
     // No timings: fine.
   }
@@ -270,6 +275,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
     lines = id === 'haddad' ? HADDAD_LINES : [entry.line];
     lineIndex = 0;
     speech = null;
+    stopVoice();
     subtitle.textContent = '';
     speaker.textContent = `${entry.name} · ${entry.role}`;
     status.textContent = '';
@@ -332,14 +338,35 @@ export async function startProof(root: HTMLElement): Promise<void> {
   let lineIndex = 0;
   let speech: ReturnType<typeof visemeTrack> | null = null;
   let speechStart = 0;
+  // The recorded line now playing, if any. While it plays, its own clock
+  // drives the mouth; if it can't play (offline, blocked), the mouth
+  // carries on with the page clock, silently.
+  let voice: HTMLAudioElement | null = null;
+  function stopVoice(): void {
+    voice?.pause();
+    voice = null;
+  }
   playBtn.addEventListener('click', () => {
     const text = lines[lineIndex % lines.length] ?? '';
     lineIndex++;
     subtitle.textContent = text;
-    const words = timed.get(text);
-    note.textContent = words ? TIMED_NOTE : GUESSED_NOTE;
-    speech = visemeTrack(text, words);
+    const rec = timed.get(text);
+    note.textContent = rec ? TIMED_NOTE : GUESSED_NOTE;
+    speech = visemeTrack(text, rec?.words);
     speechStart = timer.getElapsed();
+    stopVoice();
+    if (rec) {
+      const audio = new Audio(`${VOICE_HOST}${rec.id}.mp3`);
+      voice = audio;
+      // If it can't play, drop it and start the silent mouth from now.
+      const giveUp = () => {
+        if (voice !== audio) return;
+        voice = null;
+        speechStart = timer.getElapsed();
+      };
+      audio.addEventListener('error', giveUp);
+      audio.play().catch(giveUp);
+    }
     fadeTo('talk');
   });
 
@@ -388,7 +415,11 @@ export async function startProof(root: HTMLElement): Promise<void> {
       const inf = face.morphTargetInfluences;
       for (const i of Object.values(visemeIndex)) if (i >= 0) inf[i] = 0;
       if (speech) {
-        const weights = speech.at(t - speechStart);
+        // A recorded line follows the audio's own clock: mouth at rest while
+        // it loads, closed once it ends. Without audio, the page clock.
+        let at = t - speechStart;
+        if (voice) at = voice.ended ? Infinity : voice.currentTime > 0 ? voice.currentTime : -1;
+        const weights = at < 0 ? {} : speech.at(at);
         if (weights) {
           for (const [k, v] of Object.entries(weights)) {
             const i = visemeIndex[k as VisemeKey];
