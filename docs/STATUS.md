@@ -37,6 +37,10 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.34.1.0.** The 3D courtroom picks one of the
+  recorded takes for objections and rulings (`.t2`, `.t3`), the way the text
+  view's play buttons do, so they don't repeat word for word.
+
 - **3 December 2026, 0.34.0.0.** Defence stage 2, case 8: Pruitt v. Kostash
   (d2-08-door-staff), a civil claim in front of Bergeron with Strand for the
   plaintiff, difficulty 4. Shane Pruitt, banned since the Thibodeau fight,
