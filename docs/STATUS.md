@@ -20,7 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 3 of 6 (c1-01 to c1-03) |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 4 of 6 (c1-01 to c1-04) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 
 ## Environment (checked 3 December 2026)
@@ -31,6 +31,19 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.13.0.0.** Crown case 4, *R. v. Haugen* (uttering
+  threats, difficulty 3): after a winter of snow blown onto his driveway, a
+  63-year-old shouted at his neighbour, "I'll b— your garage, Bellamy!"
+  Burn, says the neighbour; bury, as in snow, says Haugen. The doorbell clip
+  loses the word in the wind. A forensic audio examiner (two of the four
+  prep days) hears an "r" and a final "n": probable, not certain, and the
+  defence gets that word too. Constable Natarajan's notes were written up
+  the next morning from the complaint (the Hask habit, now on the Crown's
+  side), and a phone app's "bury" captions can be kept out by motion. Lorna
+  Feist again, Judge Bergeron. 122 lines. Bots (400 runs): no prep loses
+  every time; cheapest-first prep (no examiner) wins 54% expert, 47%
+  average; the examiner route wins every time; random prep 80% and 69%.
 
 - **3 December 2026, 0.12.0.0.** Crown case 3, *R. v. Sandvik* (fraud
   under $5,000, difficulty 2): a contractor took a retired teacher's $4,200

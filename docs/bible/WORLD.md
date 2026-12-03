@@ -26,7 +26,7 @@ delivery apps are part of every case.
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. The Sallow Grand Hotel (lobby locked to non-guests after midnight; an unheated parkade). |
 | **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street. |
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. |
-| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School. |
+| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
 | **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre. |
 | **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. |
 
@@ -114,6 +114,7 @@ a villain in stage 1.
 | "The impaired sheet": a pre-printed checklist ticked at the scene | d1-05 (Natarajan) |
 | "Show them the face": one photo instead of a lineup | d1-06 (Purcell) |
 | A show-up at the corner, on the Crown's side of the file | c1-01 (Reyes) |
+| Notes written up next morning from the complaint, on the Crown's side | c1-04 (Natarajan) |
 
 ## Out of scope
 

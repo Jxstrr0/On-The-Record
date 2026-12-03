@@ -77,3 +77,10 @@ people, met from the other chair. Rows here are what changes on that path.
 | Nora Sutter | Yard manager, Tamarack Lumber | c1-03 | Froze Sandvik's account in August. | Blunt, reliable. |
 | Gwen Pelchat | Another Sandvik customer | c1-03 | Paid $3,000 for a backsplash that never came. | Friendly. |
 | Faye Lund | A customer whose deck Sandvik built | c1-03 | Paid in full on the last day, no deposit. | Neutral; testifies for the defence. |
+| Lorna Feist | Defence counsel (grinder) | c1-01, c1-04 | Offered a peace bond for Haugen (c1-04). | Her second case against the player. |
+| Cst. Meera Natarajan | Carrow Police Service patrol, the player's witness | c1-04 | Wrote "burn" into her notes the next morning, from the complaint ("write it up once it's settled"). | Rattled if impeached. A Hask habit the Crown inherits. |
+| Leonard Haugen | Accused, 63, retired, Bluffside Crescent | c1-04 | Three police calls about snow; "I'll deal with it myself". | Hostile; cries at curling, says his wife. |
+| Curtis Bellamy | Complainant, Haugen's neighbour | c1-04 | Blows his snow onto Haugen's drive; texted "senile old crank". | Prickly. |
+| Anjali Bellamy | Curtis's wife | c1-04 | Heard "burn" from the kitchen sink. | Frightened; sympathetic. |
+| Dr. Ilse Varnum | Forensic audio examiner | c1-04 | Rates findings "probable", never "certain", with wind. | An expert the Crown can call again. |
+| Joyce Haugen | The accused's wife | c1-04 | Heard "bury" from the step behind him. | Loyal, funny. |
