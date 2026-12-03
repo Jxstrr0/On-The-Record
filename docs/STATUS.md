@@ -20,6 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
+| Home screen, settings, credits, app icon | Done (0.45.0.0): live courtroom backdrop, Continue / new career / load / settings / credits / case packs, installable with its own icon |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
@@ -39,6 +40,29 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.45.0.0.** A proper home screen and an app icon.
+  The game now opens on the empty Provincial Court seen from the gallery
+  (a still picture at once, then the live 3D room drifting slowly; a mouse
+  leans it a little), with the title "On the Record" and a clay
+  recording light. The menu: **Continue** (the case in progress, or the
+  docket) or **Start your career** for a new player, **Your desk**, **Your
+  record**, and the smaller doors: **New career** (choose Defence or Crown,
+  with a warning and a copy-your-code button when a career exists), **Load
+  a career** (save code or backup file), **Settings**, **Credits** and
+  **Case packs** (read from the pack catalogue). Phones put the title at the
+  top, the arms of Northmark in the middle and the menu at the bottom; wide
+  screens put the menu in a column on the left. Settings (`game/settings.ts`):
+  voices on or off, voice volume with a sample line, text size (three
+  steps), and 3D scenes on or off (the same switch as the trial's "Text
+  only"; off also skips the office and the home screen's live room). The
+  credits are read from CREDITS.md (`game/ui/credits-data.ts`), voices
+  folded to one row each. The old title card's case list is now **Your
+  docket** (`game/ui/docket.ts`), with a back button to home; finished cases
+  return there. App icon: the arms of Northmark on a slate and purple tile
+  (`art/icon/make.py`, `tools/icons.cjs`), as the favicon, the iOS home
+  screen icon and the Android install icons (with a maskable version), plus
+  a web manifest so "Add to Home Screen" opens the game full screen.
 
 - **3 December 2026, 0.44.0.0.** Stage 3 systems. **Juries** at King's
   Bench: twelve jurors in three or four blocs, each hearing the trial through

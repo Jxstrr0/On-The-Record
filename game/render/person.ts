@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import type { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { visemeTrack, type VisemeKey, type WordTiming } from './visemes.ts';
 import type { Emotion } from '../rules/types.ts';
+import { voiceVolume } from '../settings.ts';
 
 export interface PersonManifest {
   glb: string;
@@ -135,6 +136,7 @@ export class Person {
     this.speechStart = this.clock;
     if (audioUrl) {
       const audio = new Audio(audioUrl);
+      audio.volume = voiceVolume();
       this.voice = audio;
       // If it can't play, drop it and run the silent mouth from now.
       const giveUp = () => {

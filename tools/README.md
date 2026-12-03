@@ -8,6 +8,9 @@
 - `shots.cjs`: screenshot tour of the text prototype (needs Playwright).
 - `pack.mjs`: compresses the Blender exports in `art/out/tmp/raw/` into `public/proof/` (see `art/README.md`).
 - `proof-shots.cjs`: screenshots of the 3D test (`?proof=1`) at phone and desktop sizes.
+- `icons.cjs`: the app icons. `python3 art/icon/make.py && node tools/icons.cjs`
+  draws the arms of Northmark and writes `public/favicon.svg` and
+  `public/icons/*.png` (needs Playwright).
 
 The case validator lives in `game/rules/validate.ts` and runs in the tests.
 - `voice-sheet.ts`: a case's voice script sheet and credit estimate.
