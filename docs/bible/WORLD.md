@@ -76,6 +76,7 @@ recognisably Canadian, never a law lesson.
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
 | **Northmark Provincial Police** | Rural policing. |
+| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). |
 | **Legal Aid Northmark** | Where many first clients come from. |
 | **Law Society of Northmark** | Licensing; the articling year. |
 

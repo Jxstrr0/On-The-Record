@@ -1,0 +1,1930 @@
+{
+  "id": "c2-02-mouthwash",
+  "title": "R. v. Ashby",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Driving over 80 (breath)",
+    "summary": "Leaving the Bluffside School fundraiser at 11:40 p.m., Dr. Philippa Ashby, 52, a Calder Heights dentist, was stopped at a check stop on Tamblyn Road. Constable Natarajan failed her on the roadside device; at the station Constable Amundsen's instrument read 120 and then 110. The legal limit is 80. Her lawyer says mouthwash.",
+    "client": "ashby",
+    "prepDays": 4,
+    "lines": [
+      "c2-02.intake.crake.01",
+      "c2-02.intake.player.01",
+      "c2-02.intake.crake.02",
+      "c2-02.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-02.outcome.lisle.01",
+      "c2-02.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-02.outcome.lisle.02",
+      "c2-02.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-02.outcome.lisle.03",
+      "c2-02.outcome.ashby.01",
+      "c2-02.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-02.outcome.lisle.04",
+      "c2-02.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "ashby",
+      "name": "Dr. Philippa Ashby",
+      "role": "the accused, 52, dentist"
+    },
+    {
+      "id": "natarajan",
+      "name": "Constable Meera Natarajan",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "amundsen",
+      "name": "Constable Felix Amundsen",
+      "role": "qualified breath technician, Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "tolland",
+      "name": "Dr. Imogen Tolland",
+      "role": "toxicologist, Northmark Forensic Laboratory"
+    },
+    {
+      "id": "okonjo",
+      "name": "Remy Okonjo",
+      "role": "bartender at the Bluffside School fundraiser"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "fact:sheet-early",
+      "fact:mouthwash"
+    ],
+    "themes": [
+      {
+        "id": "rinse",
+        "label": "A rinse and a tray",
+        "issues": [
+          "readings"
+        ],
+        "lines": [
+          "c2-02.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "the-sheet",
+        "label": "Ticked in advance",
+        "issues": [
+          "procedure",
+          "readings"
+        ],
+        "lines": [
+          "c2-02.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "the-clock",
+        "label": "Fifteen minutes",
+        "issues": [
+          "procedure"
+        ],
+        "lines": [
+          "c2-02.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "driving",
+      "name": "Driving",
+      "question": "Was Dr. Ashby driving the car?",
+      "start": 94
+    },
+    {
+      "id": "readings",
+      "name": "Over 80",
+      "question": "Was her blood alcohol over 80 within two hours of driving?",
+      "start": 72
+    },
+    {
+      "id": "procedure",
+      "name": "The breath tests",
+      "question": "Were the breath tests taken properly?",
+      "start": 74
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:certificate",
+      "ev:impaired-sheet",
+      "fact:mouthwash"
+    ],
+    "leads": [
+      {
+        "id": "breath-video",
+        "label": "Watch the breath room video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Crake says check the clock first.",
+        "summary": "Ashby is walked into the breath room at 12:22. Amundsen's first test is at 12:31: nine minutes of watching, not fifteen. He counted from when Natarajan radioed ahead. The second test is at 12:52, half an hour after she came in. The defence gets the video.",
+        "reveals": [
+          "ev:breath-video",
+          "fact:second-test"
+        ],
+        "lines": [
+          "c2-02.lead.player.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:nine-minutes"
+          ],
+          "note": "The breath room video: nine minutes of observation before the first test, not fifteen."
+        }
+      },
+      {
+        "id": "amundsen",
+        "label": "Talk to Constable Amundsen",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He ran the instrument.",
+        "summary": "Felix Amundsen counts the fifteen minutes \"from the call-ahead\", as he was taught. But before each test he asked her whether she had anything in her mouth, gum, a tray, anything, and wrote her answer down: \"No.\"",
+        "requires": [
+          "ev:breath-video"
+        ],
+        "reveals": [
+          "fact:asked-mouth"
+        ],
+        "lines": [
+          "c2-02.lead.amundsen.01"
+        ]
+      },
+      {
+        "id": "tow-sheet",
+        "label": "Read the tow inventory",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Everything in her car was listed when it was towed.",
+        "summary": "Console: one bottle of mint mouthwash, 500 mL, \"seal intact\". Glovebox: a dental tray in its case, dry.",
+        "reveals": [
+          "ev:sealed-bottle"
+        ],
+        "lines": [
+          "c2-02.lead.player.02"
+        ]
+      },
+      {
+        "id": "gala",
+        "label": "Talk to the fundraiser bartender",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody poured her drinks.",
+        "summary": "Remy Okonjo poured at the Bluffside School fundraiser: Dr. Ashby had four large glasses of red between eight and eleven, and bought a bottle for her table at the auction. The bar tab is in her name.",
+        "reveals": [
+          "ev:bar-tab"
+        ],
+        "lines": [
+          "c2-02.lead.okonjo.01"
+        ]
+      },
+      {
+        "id": "dashcam",
+        "label": "Pull the cruiser's dash camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did Natarajan see before she ticked anything?",
+        "summary": "Ashby's car rolls up to the check stop normally. At 11:46 she steps out and walks to the cruiser in a straight line. Natarajan's impaired sheet is timed 11:41, five minutes before, every box ticked, \"unsteady on feet\" included. The defence already has the sheet; now they get the video.",
+        "reveals": [
+          "ev:dashcam"
+        ],
+        "lines": [
+          "c2-02.lead.player.03"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:steady-walk"
+          ],
+          "note": "The dash camera: Dr. Ashby walking steadily at 11:46, after the sheet was timed."
+        }
+      },
+      {
+        "id": "toxicologist",
+        "label": "Ask the lab for a toxicologist",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Can mouthwash explain a hundred and ten?",
+        "summary": "Dr. Imogen Tolland: mouth alcohol from a rinse is gone within fifteen to twenty minutes; the second test, half an hour in, can't be mouthwash, and 120 falling to 110 is ordinary elimination. Her report goes to the defence, including the caveat that a dental tray could hold alcohol longer, which nobody has tested.",
+        "reveals": [
+          "ev:tox-report"
+        ],
+        "lines": [
+          "c2-02.lead.tolland.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:tray"
+          ],
+          "note": "The toxicologist's caveat: a dental tray might hold alcohol longer; untested."
+        }
+      },
+      {
+        "id": "calibration",
+        "label": "Check the instrument's maintenance records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Was the machine working?",
+        "summary": "Calibrated the week before, within tolerance, every check passed. Nothing wrong with the machine.",
+        "reveals": [],
+        "lines": [
+          "c2-02.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-article",
+      "label": "Keep out the defence's dental-tray article",
+      "argument": "Haldane plans to read from an online article about dental trays and breath tests. Its writer isn't here to be cross-examined, and the Crown's toxicologist is.",
+      "requires": [
+        "ev:tox-report"
+      ],
+      "grantedLines": [
+        "c2-02.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c2-02.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to careless driving",
+    "terms": "Dr. Ashby pleads guilty to careless driving under the Traffic Safety Act and pays the fine. The over 80 charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:breath-video",
+        "ev:sealed-bottle",
+        "ev:tox-report",
+        "ev:bar-tab"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-02.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "over-80",
+      "label": "Two readings over 80",
+      "summary": "Two breath tests, 120 and 110, by a qualified technician on a working instrument.",
+      "themes": [
+        {
+          "id": "two-tests",
+          "label": "Two tests",
+          "issues": [
+            "readings"
+          ],
+          "lines": [
+            "c2-02.opening.player.01"
+          ]
+        },
+        {
+          "id": "working",
+          "label": "A working instrument",
+          "issues": [
+            "procedure"
+          ],
+          "lines": [
+            "c2-02.opening.player.02"
+          ]
+        },
+        {
+          "id": "her-car",
+          "label": "Her car",
+          "issues": [
+            "driving"
+          ],
+          "lines": [
+            "c2-02.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-test",
+      "label": "The second test alone",
+      "requires": [
+        "ev:breath-video"
+      ],
+      "shift": {
+        "procedure": 3
+      },
+      "summary": "Even putting the first test aside, the second came half an hour after she walked in, long after any rinse.",
+      "themes": [
+        {
+          "id": "half-hour",
+          "label": "Half an hour in",
+          "issues": [
+            "readings",
+            "procedure"
+          ],
+          "lines": [
+            "c2-02.opening.player.04"
+          ]
+        },
+        {
+          "id": "anything-in-mouth",
+          "label": "\"Anything in your mouth?\"",
+          "issues": [
+            "procedure"
+          ],
+          "lines": [
+            "c2-02.opening.player.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sealed",
+      "label": "A sealed bottle",
+      "requires": [
+        "ev:sealed-bottle"
+      ],
+      "shift": {
+        "readings": 3
+      },
+      "summary": "The mouthwash in her car had never been opened, and the bar tab shows what she drank.",
+      "themes": [
+        {
+          "id": "seal-intact",
+          "label": "Seal intact",
+          "issues": [
+            "readings"
+          ],
+          "lines": [
+            "c2-02.opening.player.06"
+          ]
+        },
+        {
+          "id": "four-reds",
+          "label": "Four large reds",
+          "issues": [
+            "readings"
+          ],
+          "lines": [
+            "c2-02.opening.player.07"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "natarajan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "nat-stop",
+          "topic": "The check stop",
+          "lines": [
+            "c2-02.direct.player.01",
+            "c2-02.direct.natarajan.01"
+          ],
+          "effects": {
+            "driving": 3,
+            "readings": 4
+          }
+        },
+        {
+          "id": "nat-breath",
+          "topic": "Her breath",
+          "lines": [
+            "c2-02.direct.player.02",
+            "c2-02.direct.natarajan.02"
+          ],
+          "effects": {
+            "readings": 4
+          }
+        },
+        {
+          "id": "nat-sheet",
+          "topic": "The impaired sheet",
+          "lines": [
+            "c2-02.direct.player.03",
+            "c2-02.direct.natarajan.03"
+          ],
+          "effects": {
+            "readings": 4
+          }
+        },
+        {
+          "id": "nat-guests",
+          "topic": "What other guests said",
+          "lines": [
+            "c2-02.direct.player.04",
+            "c2-02.direct.natarajan.04"
+          ],
+          "effects": {
+            "readings": 4
+          },
+          "objection": "hearsay"
+        }
+      ],
+      "cross": [
+        {
+          "id": "nat-x-early",
+          "kind": "impeach",
+          "topic": "Ticked before she walked",
+          "lines": [
+            "c2-02.cross.haldane.01",
+            "c2-02.cross.natarajan.01"
+          ],
+          "effects": {
+            "readings": -4,
+            "procedure": -2
+          },
+          "credibility": 35,
+          "requires": [
+            "fact:sheet-early"
+          ],
+          "after": "said:nat-sheet"
+        },
+        {
+          "id": "nat-x-steady",
+          "kind": "question",
+          "topic": "Straight as a ruler",
+          "lines": [
+            "c2-02.cross.haldane.02",
+            "c2-02.cross.natarajan.02"
+          ],
+          "effects": {
+            "readings": -3
+          },
+          "requires": [
+            "fact:steady-walk"
+          ]
+        },
+        {
+          "id": "nat-x-press",
+          "kind": "press",
+          "topic": "Hask's sheet",
+          "lines": [
+            "c2-02.cross.haldane.03",
+            "c2-02.cross.natarajan.03"
+          ],
+          "effects": {
+            "readings": -5,
+            "procedure": -3
+          },
+          "composure": 35,
+          "holdLines": [
+            "c2-02.cross.natarajan.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-02.broken.natarajan.01"
+        ],
+        "effects": {
+          "readings": -6,
+          "procedure": -4
+        }
+      }
+    },
+    {
+      "id": "amundsen",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "amu-results",
+          "topic": "The results",
+          "lines": [
+            "c2-02.direct.player.05",
+            "c2-02.direct.amundsen.01"
+          ],
+          "effects": {
+            "readings": 7
+          }
+        },
+        {
+          "id": "amu-instrument",
+          "topic": "The instrument",
+          "lines": [
+            "c2-02.direct.player.06",
+            "c2-02.direct.amundsen.02"
+          ],
+          "effects": {
+            "procedure": 5
+          }
+        },
+        {
+          "id": "amu-asked",
+          "topic": "\"Anything in your mouth?\"",
+          "lines": [
+            "c2-02.direct.player.07",
+            "c2-02.direct.amundsen.03"
+          ],
+          "effects": {
+            "procedure": 6,
+            "readings": 3
+          },
+          "requires": [
+            "fact:asked-mouth"
+          ]
+        },
+        {
+          "id": "amu-second",
+          "topic": "Half an hour in",
+          "lines": [
+            "c2-02.direct.player.08",
+            "c2-02.direct.amundsen.04"
+          ],
+          "effects": {
+            "procedure": 7,
+            "readings": 4
+          },
+          "requires": [
+            "fact:second-test"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "amu-x-nine",
+          "kind": "impeach",
+          "topic": "Nine minutes",
+          "lines": [
+            "c2-02.cross.haldane.04",
+            "c2-02.cross.amundsen.01"
+          ],
+          "effects": {
+            "procedure": -5,
+            "readings": -3
+          },
+          "credibility": 30,
+          "requires": [
+            "fact:nine-minutes"
+          ],
+          "after": "said:amu-results"
+        },
+        {
+          "id": "amu-x-tray",
+          "kind": "question",
+          "topic": "The tray",
+          "lines": [
+            "c2-02.cross.haldane.05",
+            "c2-02.cross.amundsen.02"
+          ],
+          "effects": {
+            "procedure": -3
+          }
+        },
+        {
+          "id": "amu-x-press",
+          "kind": "press",
+          "topic": "Whose clock",
+          "lines": [
+            "c2-02.cross.haldane.06",
+            "c2-02.cross.amundsen.03"
+          ],
+          "effects": {
+            "procedure": -5
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-02.cross.amundsen.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-02.broken.amundsen.01"
+        ],
+        "effects": {
+          "procedure": -6
+        }
+      }
+    },
+    {
+      "id": "tolland",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "lead:toxicologist"
+      ],
+      "direct": [
+        {
+          "id": "tol-gone",
+          "topic": "Gone in twenty",
+          "lines": [
+            "c2-02.direct.player.09",
+            "c2-02.direct.tolland.01"
+          ],
+          "effects": {
+            "readings": 8,
+            "procedure": 4
+          }
+        },
+        {
+          "id": "tol-fall",
+          "topic": "A hundred and twenty to a hundred and ten",
+          "lines": [
+            "c2-02.direct.player.10",
+            "c2-02.direct.tolland.02"
+          ],
+          "effects": {
+            "readings": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tol-x-tray",
+          "kind": "question",
+          "topic": "A dental tray",
+          "lines": [
+            "c2-02.cross.haldane.07",
+            "c2-02.cross.tolland.01"
+          ],
+          "effects": {
+            "readings": -4
+          },
+          "requires": [
+            "fact:tray"
+          ]
+        },
+        {
+          "id": "tol-x-press",
+          "kind": "press",
+          "topic": "Never tested",
+          "lines": [
+            "c2-02.cross.haldane.08",
+            "c2-02.cross.tolland.02"
+          ],
+          "effects": {
+            "readings": -2
+          },
+          "composure": 20,
+          "holdLines": [
+            "c2-02.cross.tolland.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "okonjo",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:gala"
+      ],
+      "direct": [
+        {
+          "id": "oko-reds",
+          "topic": "Four large reds",
+          "lines": [
+            "c2-02.direct.player.11",
+            "c2-02.direct.okonjo.01"
+          ],
+          "effects": {
+            "readings": 4
+          }
+        },
+        {
+          "id": "oko-tab",
+          "topic": "The tab",
+          "lines": [
+            "c2-02.direct.player.12",
+            "c2-02.direct.okonjo.02"
+          ],
+          "effects": {
+            "readings": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "oko-x-shared",
+          "kind": "question",
+          "topic": "A table bottle",
+          "lines": [
+            "c2-02.cross.haldane.09",
+            "c2-02.cross.okonjo.01"
+          ],
+          "effects": {
+            "readings": -3
+          }
+        },
+        {
+          "id": "oko-x-busy",
+          "kind": "question",
+          "topic": "A busy bar",
+          "lines": [
+            "c2-02.cross.haldane.10",
+            "c2-02.cross.okonjo.02"
+          ],
+          "effects": {
+            "readings": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "ashby",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ash-rinse",
+          "topic": "The rinse",
+          "lines": [
+            "c2-02.direct.haldane.01",
+            "c2-02.direct.ashby.01"
+          ],
+          "effects": {
+            "readings": -7
+          }
+        },
+        {
+          "id": "ash-tray",
+          "topic": "The tray",
+          "lines": [
+            "c2-02.direct.haldane.02",
+            "c2-02.direct.ashby.02"
+          ],
+          "effects": {
+            "readings": -5,
+            "procedure": -3
+          }
+        },
+        {
+          "id": "ash-two",
+          "topic": "Two glasses",
+          "lines": [
+            "c2-02.direct.haldane.03",
+            "c2-02.direct.ashby.03"
+          ],
+          "effects": {
+            "readings": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ash-x-seal",
+          "kind": "impeach",
+          "topic": "Seal intact",
+          "lines": [
+            "c2-02.cross.player.01",
+            "c2-02.cross.ashby.01"
+          ],
+          "effects": {
+            "readings": 6
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:sealed-bottle"
+          ],
+          "after": "said:ash-rinse"
+        },
+        {
+          "id": "ash-x-tab",
+          "kind": "impeach",
+          "topic": "Four large reds",
+          "lines": [
+            "c2-02.cross.player.02",
+            "c2-02.cross.ashby.02"
+          ],
+          "effects": {
+            "readings": 6
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:bar-tab"
+          ],
+          "after": "said:ash-two"
+        },
+        {
+          "id": "ash-x-asked",
+          "kind": "question",
+          "topic": "\"Anything in your mouth?\"",
+          "lines": [
+            "c2-02.cross.player.03",
+            "c2-02.cross.ashby.03"
+          ],
+          "effects": {
+            "procedure": 4,
+            "readings": 3
+          },
+          "requires": [
+            "fact:asked-mouth"
+          ]
+        },
+        {
+          "id": "ash-x-press",
+          "kind": "press",
+          "topic": "Almost sure",
+          "lines": [
+            "c2-02.cross.player.04",
+            "c2-02.cross.ashby.04"
+          ],
+          "effects": {
+            "readings": 4
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-02.cross.ashby.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-02.broken.ashby.01"
+        ],
+        "effects": {
+          "readings": 8,
+          "procedure": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "certificate-ex",
+      "name": "the breath test certificate",
+      "description": "120 mg at 12:31 a.m. and 110 mg at 12:52 a.m., signed by Constable Amundsen.",
+      "side": "claim",
+      "through": [
+        "amundsen"
+      ],
+      "effects": {
+        "readings": 6
+      },
+      "requires": [
+        "ev:certificate"
+      ],
+      "lines": [
+        "c2-02.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "video-ex",
+      "name": "the breath room video",
+      "description": "Dr. Ashby enters at 12:22; first test 12:31; second test 12:52, observed throughout.",
+      "side": "claim",
+      "through": [
+        "amundsen"
+      ],
+      "effects": {
+        "procedure": 5,
+        "readings": 2
+      },
+      "requires": [
+        "ev:breath-video"
+      ],
+      "lines": [
+        "c2-02.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "bottle-ex",
+      "name": "the mouthwash bottle",
+      "description": "Mint mouthwash, 500 mL, from the console. Seal intact.",
+      "side": "claim",
+      "through": [
+        "natarajan",
+        "ashby"
+      ],
+      "effects": {
+        "readings": 6
+      },
+      "requires": [
+        "ev:sealed-bottle"
+      ],
+      "lines": [
+        "c2-02.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "tab-ex",
+      "name": "the bar tab",
+      "description": "Four large glasses of red wine and one auction bottle, on Dr. Ashby's tab.",
+      "side": "claim",
+      "through": [
+        "okonjo",
+        "ashby"
+      ],
+      "effects": {
+        "readings": 4
+      },
+      "requires": [
+        "ev:bar-tab"
+      ],
+      "lines": [
+        "c2-02.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "dashcam-ex",
+      "name": "the dash camera video",
+      "description": "Dr. Ashby alone at the wheel, rolling up to the check stop on Tamblyn Road at 11:40 p.m.",
+      "side": "claim",
+      "through": [
+        "natarajan"
+      ],
+      "effects": {
+        "driving": 3
+      },
+      "requires": [
+        "ev:dashcam"
+      ],
+      "lines": [
+        "c2-02.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "sheet-ex",
+      "name": "the impaired sheet",
+      "description": "Constable Natarajan's checklist, every box ticked, timed 11:41 p.m.",
+      "side": "defence",
+      "through": [
+        "natarajan"
+      ],
+      "effects": {
+        "readings": -3,
+        "procedure": -3
+      },
+      "requires": [
+        "fact:sheet-early"
+      ],
+      "lines": [
+        "c2-02.exhibit.haldane.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-numbers",
+      "party": "claim",
+      "label": "Two readings",
+      "issue": "readings",
+      "delta": 5,
+      "needs": [
+        "exhibit:certificate-ex"
+      ],
+      "lines": [
+        "c2-02.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-half-hour",
+      "party": "claim",
+      "label": "Half an hour in",
+      "issue": "procedure",
+      "delta": 6,
+      "needs": [
+        "said:amu-second"
+      ],
+      "lines": [
+        "c2-02.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-seal",
+      "party": "claim",
+      "label": "Seal intact",
+      "issue": "readings",
+      "delta": 6,
+      "needs": [
+        "exhibit:bottle-ex"
+      ],
+      "lines": [
+        "c2-02.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-wine",
+      "party": "claim",
+      "label": "That's wine",
+      "issue": "readings",
+      "delta": 6,
+      "needs": [
+        "said:tol-fall"
+      ],
+      "lines": [
+        "c2-02.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-reds",
+      "party": "claim",
+      "label": "Four large reds",
+      "issue": "readings",
+      "delta": 4,
+      "needs": [
+        "exhibit:tab-ex"
+      ],
+      "lines": [
+        "c2-02.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-asked",
+      "party": "claim",
+      "label": "\"Anything in your mouth?\"",
+      "issue": "procedure",
+      "delta": 4,
+      "needs": [
+        "said:amu-asked"
+      ],
+      "lines": [
+        "c2-02.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-nine",
+      "party": "defence",
+      "label": "Nine minutes",
+      "issue": "procedure",
+      "delta": -5,
+      "needs": [
+        "impeached:amu-x-nine"
+      ],
+      "lines": [
+        "c2-02.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-sheet",
+      "party": "defence",
+      "label": "Ticked in advance",
+      "issue": "readings",
+      "delta": -4,
+      "needs": [
+        "impeached:nat-x-early"
+      ],
+      "lines": [
+        "c2-02.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-rinse",
+      "party": "defence",
+      "label": "A rinse",
+      "issue": "readings",
+      "delta": -5,
+      "needs": [
+        "said:ash-rinse"
+      ],
+      "lines": [
+        "c2-02.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-tray",
+      "party": "defence",
+      "label": "Never tested",
+      "issue": "readings",
+      "delta": -4,
+      "needs": [
+        "said:tol-x-tray"
+      ],
+      "lines": [
+        "c2-02.closing.haldane.04"
+      ]
+    },
+    {
+      "id": "d-look",
+      "party": "defence",
+      "label": "Nobody looked",
+      "issue": "procedure",
+      "delta": -3,
+      "needs": [
+        "said:amu-x-tray"
+      ],
+      "lines": [
+        "c2-02.closing.haldane.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-02.intake.crake.01",
+      "speaker": "crake",
+      "text": "Over 80. A dentist from Calder Heights, a hundred and twenty and a hundred and ten. Ines Haldane is defending, in front of Judge Lisle."
+    },
+    {
+      "id": "c2-02.intake.player.01",
+      "speaker": "player",
+      "text": "Two readings that high. What's the defence?"
+    },
+    {
+      "id": "c2-02.intake.crake.02",
+      "speaker": "crake",
+      "text": "Mouthwash. And a dental tray, and Natarajan's impaired sheet, and anything else Haldane can wave about."
+    },
+    {
+      "id": "c2-02.intake.crake.03",
+      "speaker": "crake",
+      "text": "Breath cases are won on procedure, not on how drunk anybody looked. Check the clock in the breath room before you check anything else."
+    },
+    {
+      "id": "c2-02.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "The second test alone was well clear of any mouth alcohol, and it was a hundred and ten. Guilty. We're done before lunch."
+    },
+    {
+      "id": "c2-02.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Clean. You didn't need the sheet, and you didn't use it. Keep doing that."
+    },
+    {
+      "id": "c2-02.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the defence's plea, guilty of careless driving under the Traffic Safety Act. The over 80 charge is withdrawn."
+    },
+    {
+      "id": "c2-02.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A ticket and a fine for a hundred and ten. Sometimes that's the honest result. Be sure this was one of those times."
+    },
+    {
+      "id": "c2-02.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "I'm left with a doubt about what was in Dr. Ashby's mouth when she blew. Not guilty."
+    },
+    {
+      "id": "c2-02.outcome.ashby.01",
+      "speaker": "ashby",
+      "text": "Thank you, Your Honour. I'll be taking cabs. I'll be taking a great many cabs.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Find the minute where it went. It's always a minute in a breath case."
+    },
+    {
+      "id": "c2-02.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Dr. Ashby, you're free to go."
+    },
+    {
+      "id": "c2-02.outcome.crake.04",
+      "speaker": "crake",
+      "text": "If the clock was wrong, it was wrong. Better you say so than Lisle does."
+    },
+    {
+      "id": "c2-02.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Dr. Ashby is a dentist, Your Honour. She rinses. She wears a tray. Her mouth is a small laboratory, and the Crown's machine read the laboratory."
+    },
+    {
+      "id": "c2-02.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "And the officer's famous checklist. Ticked, I'll show you, before she ever saw my client walk."
+    },
+    {
+      "id": "c2-02.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "The technician must watch for fifteen minutes. We'll see whose fifteen minutes he counted."
+    },
+    {
+      "id": "c2-02.lead.player.01",
+      "speaker": "player",
+      "text": "In the room at twelve twenty-two, first test at twelve thirty-one. Nine minutes. The second test, though, is a half hour after she walked in."
+    },
+    {
+      "id": "c2-02.lead.amundsen.01",
+      "speaker": "amundsen",
+      "text": "I count from the call-ahead. Always have. But I asked her, both times, anything in your mouth. She said no. It's on the form."
+    },
+    {
+      "id": "c2-02.lead.player.02",
+      "speaker": "player",
+      "text": "One bottle of mouthwash, seal intact. And the tray in its case, dry. Nobody rinsed with that bottle."
+    },
+    {
+      "id": "c2-02.lead.okonjo.01",
+      "speaker": "okonjo",
+      "text": "Four big reds, I remember because she tipped in toonies. And she bought a bottle at the auction for her table."
+    },
+    {
+      "id": "c2-02.lead.player.03",
+      "speaker": "player",
+      "text": "She walks straight as a ruler. And the sheet that says \"unsteady\" is timed five minutes before she got out."
+    },
+    {
+      "id": "c2-02.lead.tolland.01",
+      "speaker": "tolland",
+      "text": "A rinse is gone in fifteen, twenty minutes. Your second test was at thirty. That's not mouthwash. That's wine."
+    },
+    {
+      "id": "c2-02.lead.player.04",
+      "speaker": "player",
+      "text": "The instrument's perfect. A day to learn what nobody was arguing."
+    },
+    {
+      "id": "c2-02.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Granted. If Ms. Haldane wants science, she can bring a scientist. The internet stays in the hallway."
+    },
+    {
+      "id": "c2-02.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Denied. I'll give it what weight it deserves, which I suspect is very little.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Let's be civilized about it. Careless driving, a fine, and no criminal record for a woman who fixes children's teeth. Judge Lisle will thank us both for the morning."
+    },
+    {
+      "id": "c2-02.opening.player.01",
+      "speaker": "player",
+      "text": "Two breath tests, twenty-one minutes apart. A hundred and twenty, and a hundred and ten. The limit is eighty."
+    },
+    {
+      "id": "c2-02.opening.player.02",
+      "speaker": "player",
+      "text": "A qualified technician, on an instrument that passed every check."
+    },
+    {
+      "id": "c2-02.opening.player.03",
+      "speaker": "player",
+      "text": "And she was driving. Nobody says otherwise."
+    },
+    {
+      "id": "c2-02.opening.player.04",
+      "speaker": "player",
+      "text": "Put the first test to one side if you like. The second came half an hour after Dr. Ashby walked into that room. It read a hundred and ten."
+    },
+    {
+      "id": "c2-02.opening.player.05",
+      "speaker": "player",
+      "text": "And before each test she was asked if she had anything in her mouth. She said no."
+    },
+    {
+      "id": "c2-02.opening.player.06",
+      "speaker": "player",
+      "text": "The mouthwash in Dr. Ashby's car still had its seal on it."
+    },
+    {
+      "id": "c2-02.opening.player.07",
+      "speaker": "player",
+      "text": "What she did have was four large glasses of red wine, and a bottle from the auction."
+    },
+    {
+      "id": "c2-02.direct.player.01",
+      "speaker": "player",
+      "text": "Who was driving the car you stopped?"
+    },
+    {
+      "id": "c2-02.direct.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Dr. Ashby. Alone, behind the wheel. The roadside device registered a fail."
+    },
+    {
+      "id": "c2-02.direct.player.02",
+      "speaker": "player",
+      "text": "What did you notice at the window?"
+    },
+    {
+      "id": "c2-02.direct.natarajan.02",
+      "speaker": "natarajan",
+      "text": "A strong smell of alcohol on her breath. She said two glasses of wine."
+    },
+    {
+      "id": "c2-02.direct.player.03",
+      "speaker": "player",
+      "text": "Walk us through your impaired sheet."
+    },
+    {
+      "id": "c2-02.direct.natarajan.03",
+      "speaker": "natarajan",
+      "text": "Odour, flushed face, unsteady on her feet. Every box. Sergeant Hask's sheet; we all use it."
+    },
+    {
+      "id": "c2-02.direct.player.04",
+      "speaker": "player",
+      "text": "What were people at the fundraiser saying about her?"
+    },
+    {
+      "id": "c2-02.direct.natarajan.04",
+      "speaker": "natarajan",
+      "text": "One of the parents in the line-up said she'd been at the bar all night."
+    },
+    {
+      "id": "c2-02.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Your sheet is timed eleven forty-one. Dr. Ashby stepped out of her car at eleven forty-six. You ticked \"unsteady on feet\" before you saw her feet."
+    },
+    {
+      "id": "c2-02.cross.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I... I fill in the top half at the window. The rest I...",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "On your own dash camera she walks in a perfectly straight line."
+    },
+    {
+      "id": "c2-02.cross.natarajan.02",
+      "speaker": "natarajan",
+      "text": "She does. Yes."
+    },
+    {
+      "id": "c2-02.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "Sergeant Hask's sheet. Sergeant Hask's habits. Do you ever write down what you actually see, Constable?"
+    },
+    {
+      "id": "c2-02.cross.natarajan.03",
+      "speaker": "natarajan",
+      "text": "I write down... I write what the sheet asks for!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-02.cross.natarajan.04",
+      "speaker": "natarajan",
+      "text": "I write down what I see, Counsel. The device failed her. That I saw.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02.broken.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I ticked it at the window. All of it. That's how we were shown.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-02.direct.player.05",
+      "speaker": "player",
+      "text": "What were the results of the breath tests?"
+    },
+    {
+      "id": "c2-02.direct.amundsen.01",
+      "speaker": "amundsen",
+      "text": "A hundred and twenty at twelve thirty-one. A hundred and ten at twelve fifty-two."
+    },
+    {
+      "id": "c2-02.direct.player.06",
+      "speaker": "player",
+      "text": "Was the instrument working properly?"
+    },
+    {
+      "id": "c2-02.direct.amundsen.02",
+      "speaker": "amundsen",
+      "text": "Calibrated the week before. Every self-check passed, both tests."
+    },
+    {
+      "id": "c2-02.direct.player.07",
+      "speaker": "player",
+      "text": "Did you ask her about her mouth before testing?"
+    },
+    {
+      "id": "c2-02.direct.amundsen.03",
+      "speaker": "amundsen",
+      "text": "Before each test. Gum, a tray, anything at all. She said no, both times. I wrote it down."
+    },
+    {
+      "id": "c2-02.direct.player.08",
+      "speaker": "player",
+      "text": "How long had she been in the breath room by the second test?"
+    },
+    {
+      "id": "c2-02.direct.amundsen.04",
+      "speaker": "amundsen",
+      "text": "Thirty minutes. Watched the whole time."
+    },
+    {
+      "id": "c2-02.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "She walked into your room at twelve twenty-two. Your first test was at twelve thirty-one. That's nine minutes, Constable, not fifteen."
+    },
+    {
+      "id": "c2-02.cross.amundsen.01",
+      "speaker": "amundsen",
+      "text": "I count from the call-ahead. I always have.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Did you look in her mouth? Physically look?"
+    },
+    {
+      "id": "c2-02.cross.amundsen.02",
+      "speaker": "amundsen",
+      "text": "No. I asked."
+    },
+    {
+      "id": "c2-02.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "The call-ahead. So the clock starts when another officer, miles away, picks up her radio? Is that what your training manual says?"
+    },
+    {
+      "id": "c2-02.cross.amundsen.03",
+      "speaker": "amundsen",
+      "text": "It's... it's how it's done here. It's how Hask...",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02.cross.amundsen.04",
+      "speaker": "amundsen",
+      "text": "I watched her for thirty minutes before the second test, Counsel. Count that one.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02.broken.amundsen.01",
+      "speaker": "amundsen",
+      "text": "The manual says from when I can see them. I know it does. Nobody does it that way.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-02.direct.player.09",
+      "speaker": "player",
+      "text": "How long does alcohol from a mouthwash rinse affect a breath test?"
+    },
+    {
+      "id": "c2-02.direct.tolland.01",
+      "speaker": "tolland",
+      "text": "Fifteen to twenty minutes at the outside. After that, it's gone."
+    },
+    {
+      "id": "c2-02.direct.player.10",
+      "speaker": "player",
+      "text": "What does the drop from 120 to 110 tell you?"
+    },
+    {
+      "id": "c2-02.direct.tolland.02",
+      "speaker": "tolland",
+      "text": "Ordinary elimination. Mouth alcohol would drop off a cliff. This drifted down like wine does."
+    },
+    {
+      "id": "c2-02.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "A dental tray could hold alcohol against the gums for longer, couldn't it?"
+    },
+    {
+      "id": "c2-02.cross.tolland.01",
+      "speaker": "tolland",
+      "text": "It might. Nobody's tested it properly. I said so in my report."
+    },
+    {
+      "id": "c2-02.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "Never tested! So you simply don't know, do you, Doctor?"
+    },
+    {
+      "id": "c2-02.cross.tolland.02",
+      "speaker": "tolland",
+      "text": "I know the tray was dry in its case in the glovebox. Ask yourself where she was wearing it."
+    },
+    {
+      "id": "c2-02.cross.tolland.03",
+      "speaker": "tolland",
+      "text": "I know what I've measured, Counsel. I've told the court.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02.direct.player.11",
+      "speaker": "player",
+      "text": "What did Dr. Ashby drink?"
+    },
+    {
+      "id": "c2-02.direct.okonjo.01",
+      "speaker": "okonjo",
+      "text": "Four big glasses of red between eight and eleven. Then she bought a bottle at the auction for her table."
+    },
+    {
+      "id": "c2-02.direct.player.12",
+      "speaker": "player",
+      "text": "How do you know it was her?"
+    },
+    {
+      "id": "c2-02.direct.okonjo.02",
+      "speaker": "okonjo",
+      "text": "Her tab, her name. And she tipped in toonies, which you remember."
+    },
+    {
+      "id": "c2-02.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "The bottle was for her table. Eight people at that table."
+    },
+    {
+      "id": "c2-02.cross.okonjo.01",
+      "speaker": "okonjo",
+      "text": "I suppose so. I didn't watch who poured."
+    },
+    {
+      "id": "c2-02.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "You served three hundred people that night. You're sure about one dentist's glasses?"
+    },
+    {
+      "id": "c2-02.cross.okonjo.02",
+      "speaker": "okonjo",
+      "text": "Toonies. I'm sure."
+    },
+    {
+      "id": "c2-02.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "What did you do when you got in your car?"
+    },
+    {
+      "id": "c2-02.direct.ashby.01",
+      "speaker": "ashby",
+      "text": "Rinsed with mouthwash. I always do, after wine. Professional habit."
+    },
+    {
+      "id": "c2-02.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "And the tray?"
+    },
+    {
+      "id": "c2-02.direct.ashby.02",
+      "speaker": "ashby",
+      "text": "I wear a whitening tray in the evenings. It was in when I blew, I'm almost sure."
+    },
+    {
+      "id": "c2-02.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "How much did you drink?"
+    },
+    {
+      "id": "c2-02.direct.ashby.03",
+      "speaker": "ashby",
+      "text": "Two glasses of red. Over three hours. With dinner."
+    },
+    {
+      "id": "c2-02.cross.player.01",
+      "speaker": "player",
+      "text": "The mouthwash in your console still had its seal on, Doctor. What did you rinse with?"
+    },
+    {
+      "id": "c2-02.cross.ashby.01",
+      "speaker": "ashby",
+      "text": "I... there must have been another bottle.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02.cross.player.02",
+      "speaker": "player",
+      "text": "The bar tab in your name shows four large glasses of red, and a bottle at the auction. Two glasses?"
+    },
+    {
+      "id": "c2-02.cross.ashby.02",
+      "speaker": "ashby",
+      "text": "The bottle was for the table!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-02.cross.player.03",
+      "speaker": "player",
+      "text": "The technician asked you twice whether you had anything in your mouth. You said no."
+    },
+    {
+      "id": "c2-02.cross.ashby.03",
+      "speaker": "ashby",
+      "text": "I didn't think a tray counted."
+    },
+    {
+      "id": "c2-02.cross.player.04",
+      "speaker": "player",
+      "text": "Almost sure? You're a dentist. You'd know if you had a tray in, wouldn't you, Doctor?"
+    },
+    {
+      "id": "c2-02.cross.ashby.04",
+      "speaker": "ashby",
+      "text": "I don't... it's a habit, I don't think about it!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-02.cross.ashby.05",
+      "speaker": "ashby",
+      "text": "I wear it every evening, Counsel. I'd have had it in.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02.broken.ashby.01",
+      "speaker": "ashby",
+      "text": "It was in the glovebox. I'd had four, maybe five. I thought the rinse would help. I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-02.exhibit.player.01",
+      "speaker": "player",
+      "text": "The certificate, Your Honour. A hundred and twenty and a hundred and ten."
+    },
+    {
+      "id": "c2-02.exhibit.player.02",
+      "speaker": "player",
+      "text": "The breath room video. Note the time of the second test."
+    },
+    {
+      "id": "c2-02.exhibit.player.03",
+      "speaker": "player",
+      "text": "The bottle from her console. The seal has never been broken."
+    },
+    {
+      "id": "c2-02.exhibit.player.04",
+      "speaker": "player",
+      "text": "The bar tab from the fundraiser, in her name."
+    },
+    {
+      "id": "c2-02.exhibit.player.05",
+      "speaker": "player",
+      "text": "The cruiser's dash camera. Dr. Ashby, alone, at the wheel."
+    },
+    {
+      "id": "c2-02.exhibit.haldane.01",
+      "speaker": "haldane",
+      "text": "The officer's checklist, Your Honour. Note the time in the corner."
+    },
+    {
+      "id": "c2-02.closing.player.01",
+      "speaker": "player",
+      "text": "A hundred and twenty and a hundred and ten. The limit is eighty."
+    },
+    {
+      "id": "c2-02.closing.player.02",
+      "speaker": "player",
+      "text": "The second test came half an hour after she walked in. Any rinse was long gone."
+    },
+    {
+      "id": "c2-02.closing.player.03",
+      "speaker": "player",
+      "text": "And the mouthwash was never opened."
+    },
+    {
+      "id": "c2-02.closing.player.04",
+      "speaker": "player",
+      "text": "It drifted down the way wine does. Because it was wine."
+    },
+    {
+      "id": "c2-02.closing.player.05",
+      "speaker": "player",
+      "text": "Four large glasses and a bottle, on her own tab."
+    },
+    {
+      "id": "c2-02.closing.player.06",
+      "speaker": "player",
+      "text": "She was asked twice about her mouth, and twice she said no."
+    },
+    {
+      "id": "c2-02.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "Nine minutes. The law says fifteen. The Crown's own video says nine."
+    },
+    {
+      "id": "c2-02.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "\"Unsteady on her feet\", ticked before anyone saw her feet."
+    },
+    {
+      "id": "c2-02.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "She rinsed. Dentists rinse."
+    },
+    {
+      "id": "c2-02.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "And a tray that nobody, not even the Crown's expert, has ever tested."
+    },
+    {
+      "id": "c2-02.closing.haldane.05",
+      "speaker": "haldane",
+      "text": "Nobody even looked in her mouth."
+    },
+    {
+      "id": "c2-02.recall.crake.01",
+      "speaker": "crake",
+      "text": "You beat Haldane on the Strom cannabis file. She'll have reread every word of it, so don't do anything the same way twice."
+    },
+    {
+      "id": "c2-02.recall.crake.02",
+      "speaker": "crake",
+      "text": "Haldane beat you on the Strom file. She'll expect you to overcorrect. Don't."
+    },
+    {
+      "id": "c2-02.recall.crake.03",
+      "speaker": "crake",
+      "text": "You took Haldane's careless driving on Strom. She'll offer it again. Decide now what would make you say yes."
+    },
+    {
+      "id": "c2-02.recall.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I'm writing at the scene now, after the Haugen file. Mostly. The impaired sheet's still the impaired sheet, though."
+    },
+    {
+      "id": "c2-02.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Crown, I remember a witness being badgered in this room. Not again, by anybody.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Crown. Congratulations. Last time you were brisk. Be brisk again."
+    },
+    {
+      "id": "c2-02.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Crown. My notes from your last trial here say \"wandered\". Don't.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "The junior who beat me. Crown prosecutor now, I hear. Well. I called you afterwards, if you remember. I meant every word.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-02.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Crown prosecutor! They do promote quickly over there.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-02.recall.haldane.03",
+      "speaker": "haldane",
+      "text": "You took my deal last time. I've brought another one. It's lovely."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-05-bus-shelter:win"
+      ],
+      "lines": [
+        "c2-02.recall.crake.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-05-bus-shelter:loss"
+      ],
+      "lines": [
+        "c2-02.recall.crake.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-05-bus-shelter:partial"
+      ],
+      "lines": [
+        "c2-02.recall.crake.03"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-04-snowbank"
+      ],
+      "lines": [
+        "c2-02.recall.natarajan.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-02.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-02.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-02.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-02.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-02.recall.haldane.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:deal"
+      ],
+      "unless": [
+        "memory:haldane:beaten",
+        "memory:haldane:lost"
+      ],
+      "lines": [
+        "c2-02.recall.haldane.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "mouthpiece",
+    "name": "A breath test mouthpiece, still sealed",
+    "description": "From Constable Amundsen, with a sticky note in block capitals: \"FROM WHEN I CAN SEE THEM. NOTED.\""
+  }
+}
