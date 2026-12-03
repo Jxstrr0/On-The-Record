@@ -1,0 +1,1708 @@
+{
+  "id": "d3-09a-the-shelter",
+  "title": "R. v. Wiebe",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Manslaughter",
+    "summary": "At 2:14 on a February morning, Terrence Kolba, 44, high on methamphetamine, swung a fire extinguisher at a sleeping 72-year-old in the dormitory of Lantern House, a men's shelter in the Flats. Curtis Wiebe, the night support worker, took him to the floor and held him face down, a knee across his back, until police arrived six minutes later. Somewhere in those six minutes Terrence stopped breathing. He died at Westbank General. The Crown says Curtis kept the hold on long after the danger was over. Curtis says he'd seen Terrence go still once before, and the last worker who let go got bitten.",
+    "client": "wiebe",
+    "prepDays": 6,
+    "lines": [
+      "d3-09a.intake.amadi.01",
+      "d3-09a.intake.player.01",
+      "d3-09a.intake.amadi.02",
+      "d3-09a.intake.wiebe.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-09a.outcome.fairweather.01",
+      "d3-09a.outcome.wiebe.01",
+      "d3-09a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-09a.outcome.fairweather.02",
+      "d3-09a.outcome.wiebe.02",
+      "d3-09a.outcome.amadi.02"
+    ],
+    "hung": [
+      "d3-09a.outcome.fairweather.03",
+      "d3-09a.outcome.wiebe.03",
+      "d3-09a.outcome.amadi.03"
+    ],
+    "loss": [
+      "d3-09a.outcome.fairweather.04",
+      "d3-09a.outcome.wiebe.04",
+      "d3-09a.outcome.amadi.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "wiebe",
+      "name": "Curtis Wiebe",
+      "role": "your client, 29, night support worker at Lantern House"
+    },
+    {
+      "id": "fenwick",
+      "name": "Walt Fenwick",
+      "role": "resident of Lantern House, 72"
+    },
+    {
+      "id": "sandhu",
+      "name": "Priya Sandhu",
+      "role": "support worker at Lantern House"
+    },
+    {
+      "id": "kincaid",
+      "name": "Ruth Kincaid",
+      "role": "executive director, Lantern House"
+    },
+    {
+      "id": "benedek",
+      "name": "Dr. Anneliese Benedek",
+      "role": "forensic pathologist"
+    },
+    {
+      "id": "vukovic",
+      "name": "Mile Vukovic",
+      "role": "use-of-force instructor, retired"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [
+      "fact:bite"
+    ],
+    "themes": [
+      {
+        "id": "face-down",
+        "label": "Face down",
+        "issues": [
+          "force"
+        ],
+        "lines": [
+          "d3-09a.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "not-moving",
+        "label": "\"He's not moving\"",
+        "issues": [
+          "force"
+        ],
+        "lines": [
+          "d3-09a.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "terrence",
+        "label": "Terrence",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "d3-09a.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "force",
+      "name": "More than reasonable",
+      "question": "Was the hold more force than was reasonable to protect Walt and himself, in all the circumstances?",
+      "start": 86
+    },
+    {
+      "id": "foresee",
+      "name": "A risk anyone could see",
+      "question": "Would a reasonable person see that the hold risked bodily harm that's more than brief or trivial?",
+      "start": 90
+    },
+    {
+      "id": "cause",
+      "name": "The cause",
+      "question": "Was the hold a significant contributing cause of Terrence's death?",
+      "start": 92
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-curtis",
+        "label": "Meet Curtis at his apartment",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's on unpaid leave.",
+        "summary": "Curtis was the only worker on the floor; the second overnight shift had been cut in October. Priya Sandhu was on her break in the office and came running. In 2025, when Terrence was last at Lantern House, he went limp during a hold, and when the worker eased off, he bit him through the forearm. Curtis read it in the log and heard it from the worker. He also mentions, before you ask, that he was written up in 2024 for \"unnecessary force\" walking a drunk resident out the front door.",
+        "reveals": [
+          "fact:bite",
+          "fact:alone",
+          "fact:writeup"
+        ],
+        "lines": [
+          "d3-09a.lead.wiebe.01"
+        ]
+      },
+      {
+        "id": "log",
+        "label": "Read the shelter's incident log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Kwan was right.",
+        "summary": "October 2025, 3:40 a.m.: \"T. Kolba combative in dorm. Restrained by D. Oakes. Kolba appeared unresponsive approx. 1 min; on release, bit Oakes on left forearm. Police attended. Kolba barred 90 days.\" Every overnight worker signs the log at shift change. Curtis countersigned the page at eleven shift changes while the entry was on it.",
+        "reveals": [
+          "ev:bitelog"
+        ],
+        "lines": [
+          "d3-09a.lead.player.01"
+        ]
+      },
+      {
+        "id": "training",
+        "label": "Get Curtis's training records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What was he taught?",
+        "summary": "Curtis's two-day crisis course, run in-house in 2023 from a slide deck written in 2014. Slide 41: \"PRONE CONTROL. Maintain until police arrive. Do not release a combative client.\" The shelter's written policy was changed in 2024 to forbid prone holds. The training never was. Curtis was never retrained.",
+        "reveals": [
+          "ev:training"
+        ],
+        "lines": [
+          "d3-09a.lead.player.02"
+        ]
+      },
+      {
+        "id": "roster",
+        "label": "Read the staffing roster",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who else was on?",
+        "summary": "Lantern House sleeps 64. Its own policy says two support workers on the floor overnight. In October, after a funding cut, the board approved one worker plus \"the office\". On the night Terrence died, Priya Sandhu was in the office doing intake paperwork and Curtis was alone on the floor.",
+        "reveals": [
+          "ev:roster"
+        ],
+        "lines": [
+          "d3-09a.lead.player.03"
+        ]
+      },
+      {
+        "id": "expert",
+        "label": "Retain a use-of-force instructor",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Was it reasonable?",
+        "summary": "Mile Vukovic taught use of force at the provincial police college for nineteen years. Prone restraint was standard in Canadian training well into the 2010s; the warnings about positional asphyxia spread slowly, and many private and non-profit programs still taught it in 2023. A lone worker, a man on stimulants who'd just used a weapon, and a documented history of feigning: in his opinion, the hold was within what a reasonably trained worker would do. He'll also say, if asked, that the best practice was to roll Terrence onto his side as soon as he stopped resisting.",
+        "reveals": [
+          "ev:expert"
+        ],
+        "lines": [
+          "d3-09a.lead.vukovic.01"
+        ]
+      },
+      {
+        "id": "walt",
+        "label": "Visit Walt Fenwick",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The man Curtis protected.",
+        "summary": "Walt is at his daughter's now. He woke to Terrence standing over him with the extinguisher raised. The first swing hit the bed frame by his head; the dent is still in it. \"That boy saved my life,\" he says, \"and they want to put him in jail for it.\"",
+        "reveals": [
+          "fact:swing"
+        ],
+        "lines": [
+          "d3-09a.lead.fenwick.01"
+        ]
+      },
+      {
+        "id": "residents",
+        "label": "Ask the other residents",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Did anyone else see?",
+        "summary": "Sixty-two men who were asleep, or say they were, or have their own reasons not to talk to a lawyer in a suit.",
+        "reveals": [],
+        "lines": [
+          "d3-09a.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-writeup",
+      "label": "Keep out the 2024 write-up",
+      "argument": "The Crown wants to put Curtis's 2024 write-up for \"unnecessary force\", walking a drunk resident out the door, in front of the jury. Curtis hasn't put his character in issue. The only use for it is to say he's the kind of man who uses too much force, so he probably did here. That's exactly the reasoning the law forbids, and its prejudice far outweighs whatever it proves.",
+      "requires": [
+        "fact:writeup"
+      ],
+      "grantedLines": [
+        "d3-09a.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "d3-09a.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to assault",
+    "terms": "Curtis pleads guilty to assault. The Crown withdraws manslaughter and asks for a suspended sentence, two years' probation, and no work in security or shelters while it runs.",
+    "pressure": {
+      "ids": [
+        "ev:bitelog",
+        "ev:training",
+        "ev:roster",
+        "ev:expert"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-09a.offer.duquette.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "played-dead",
+      "label": "He'd done it before",
+      "summary": "Terrence had gone still in a hold once before and bitten the worker who let go. Curtis knew it. Holding on wasn't cruelty; it was the shelter's own lesson.",
+      "requires": [
+        "ev:bitelog"
+      ],
+      "shift": {
+        "force": -2
+      },
+      "themes": [
+        {
+          "id": "the-log",
+          "label": "The log",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d3-09a.opening.player.01"
+          ]
+        },
+        {
+          "id": "danny",
+          "label": "Twelve stitches",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d3-09a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-41",
+      "label": "Slide 41",
+      "summary": "Curtis did what Lantern House trained him to do, alone, on a night the shelter had decided one worker was enough.",
+      "requires": [
+        "ev:training"
+      ],
+      "shift": {
+        "force": -2
+      },
+      "themes": [
+        {
+          "id": "trained",
+          "label": "What he was taught",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d3-09a.opening.player.03"
+          ]
+        },
+        {
+          "id": "alone",
+          "label": "One man on the floor",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d3-09a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saved-walt",
+      "label": "He saved Walt",
+      "summary": "A man swung a fire extinguisher at a sleeping 72-year-old. Curtis stopped him. Everything after that happened in the dark, alone, in minutes.",
+      "shift": {
+        "force": -1
+      },
+      "themes": [
+        {
+          "id": "extinguisher",
+          "label": "The extinguisher",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d3-09a.opening.player.05"
+          ]
+        },
+        {
+          "id": "alone-dark",
+          "label": "In the dark",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d3-09a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sandhu",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "san-call",
+          "topic": "The call",
+          "lines": [
+            "d3-09a.direct.duquette.01",
+            "d3-09a.direct.sandhu.01"
+          ],
+          "effects": {
+            "force": 6
+          }
+        },
+        {
+          "id": "san-told",
+          "topic": "She told him",
+          "lines": [
+            "d3-09a.direct.duquette.02",
+            "d3-09a.direct.sandhu.02"
+          ],
+          "effects": {
+            "force": 6,
+            "foresee": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "san-x-office",
+          "kind": "question",
+          "topic": "In the office",
+          "lines": [
+            "d3-09a.cross.player.01",
+            "d3-09a.cross.sandhu.01"
+          ],
+          "effects": {
+            "force": -2
+          },
+          "requires": [
+            "ev:roster"
+          ]
+        },
+        {
+          "id": "san-x-danny",
+          "kind": "question",
+          "topic": "Danny",
+          "lines": [
+            "d3-09a.cross.player.02",
+            "d3-09a.cross.sandhu.02"
+          ],
+          "effects": {
+            "force": -3
+          },
+          "requires": [
+            "ev:bitelog"
+          ]
+        },
+        {
+          "id": "san-x-press",
+          "kind": "press",
+          "topic": "You saw his face",
+          "lines": [
+            "d3-09a.cross.player.03",
+            "d3-09a.cross.sandhu.03"
+          ],
+          "effects": {
+            "force": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-09a.cross.sandhu.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-09a.broken.sandhu.01"
+        ],
+        "effects": {
+          "force": -5
+        }
+      }
+    },
+    {
+      "id": "fenwick",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "fen-woke",
+          "topic": "He woke",
+          "lines": [
+            "d3-09a.direct.duquette.03",
+            "d3-09a.direct.fenwick.01"
+          ],
+          "effects": {
+            "force": -2
+          }
+        },
+        {
+          "id": "fen-floor",
+          "topic": "On the floor",
+          "lines": [
+            "d3-09a.direct.duquette.04",
+            "d3-09a.direct.fenwick.02"
+          ],
+          "effects": {
+            "force": 5,
+            "cause": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fen-x-swing",
+          "kind": "question",
+          "topic": "The swing",
+          "lines": [
+            "d3-09a.cross.player.04",
+            "d3-09a.cross.fenwick.01"
+          ],
+          "effects": {
+            "force": -5
+          },
+          "requires": [
+            "fact:swing"
+          ]
+        },
+        {
+          "id": "fen-x-saved",
+          "kind": "question",
+          "topic": "What Curtis did",
+          "lines": [
+            "d3-09a.cross.player.05",
+            "d3-09a.cross.fenwick.02"
+          ],
+          "effects": {
+            "force": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kincaid",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "kin-policy",
+          "topic": "The policy",
+          "lines": [
+            "d3-09a.direct.duquette.05",
+            "d3-09a.direct.kincaid.01"
+          ],
+          "effects": {
+            "force": 7
+          }
+        },
+        {
+          "id": "kin-trained",
+          "topic": "Trained",
+          "lines": [
+            "d3-09a.direct.duquette.06",
+            "d3-09a.direct.kincaid.02"
+          ],
+          "effects": {
+            "force": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kin-x-slide",
+          "kind": "impeach",
+          "topic": "Slide 41",
+          "lines": [
+            "d3-09a.cross.player.06",
+            "d3-09a.cross.kincaid.01"
+          ],
+          "effects": {
+            "force": -6
+          },
+          "composure": 30,
+          "credibility": 35,
+          "requires": [
+            "ev:training"
+          ],
+          "after": "said:kin-policy"
+        },
+        {
+          "id": "kin-x-roster",
+          "kind": "question",
+          "topic": "One on the floor",
+          "lines": [
+            "d3-09a.cross.player.07",
+            "d3-09a.cross.kincaid.02"
+          ],
+          "effects": {
+            "force": -3
+          },
+          "requires": [
+            "ev:roster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benedek",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "ben-cause",
+          "topic": "Cause of death",
+          "lines": [
+            "d3-09a.direct.duquette.07",
+            "d3-09a.direct.benedek.01"
+          ],
+          "effects": {
+            "cause": 6,
+            "foresee": 3
+          }
+        },
+        {
+          "id": "ben-knee",
+          "topic": "The knee",
+          "lines": [
+            "d3-09a.direct.duquette.08",
+            "d3-09a.direct.benedek.02"
+          ],
+          "effects": {
+            "foresee": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ben-x-meth",
+          "kind": "question",
+          "topic": "The methamphetamine",
+          "lines": [
+            "d3-09a.cross.player.08",
+            "d3-09a.cross.benedek.01"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        },
+        {
+          "id": "ben-x-dark",
+          "kind": "question",
+          "topic": "From above",
+          "lines": [
+            "d3-09a.cross.player.09",
+            "d3-09a.cross.benedek.02"
+          ],
+          "effects": {
+            "force": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "vukovic",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 80,
+      "requires": [
+        "lead:expert"
+      ],
+      "direct": [
+        {
+          "id": "vuk-taught",
+          "topic": "How it was taught",
+          "lines": [
+            "d3-09a.direct.player.01",
+            "d3-09a.direct.vukovic.01"
+          ],
+          "effects": {
+            "force": -5
+          }
+        },
+        {
+          "id": "vuk-alone",
+          "topic": "Alone",
+          "lines": [
+            "d3-09a.direct.player.02",
+            "d3-09a.direct.vukovic.02"
+          ],
+          "effects": {
+            "force": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "vuk-x-roll",
+          "kind": "question",
+          "topic": "Roll him over",
+          "lines": [
+            "d3-09a.cross.duquette.01",
+            "d3-09a.cross.vukovic.01"
+          ],
+          "effects": {
+            "force": 4
+          }
+        },
+        {
+          "id": "vuk-x-paid",
+          "kind": "question",
+          "topic": "Retained",
+          "lines": [
+            "d3-09a.cross.duquette.02",
+            "d3-09a.cross.vukovic.02"
+          ],
+          "effects": {
+            "force": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "wiebe",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "wie-walt",
+          "topic": "Walt",
+          "lines": [
+            "d3-09a.direct.player.03",
+            "d3-09a.direct.wiebe.01"
+          ],
+          "effects": {
+            "force": -3
+          }
+        },
+        {
+          "id": "wie-danny",
+          "topic": "Danny",
+          "lines": [
+            "d3-09a.direct.player.04",
+            "d3-09a.direct.wiebe.02"
+          ],
+          "effects": {
+            "force": -5
+          },
+          "requires": [
+            "fact:bite"
+          ]
+        },
+        {
+          "id": "wie-slide",
+          "topic": "What he was taught",
+          "lines": [
+            "d3-09a.direct.player.05",
+            "d3-09a.direct.wiebe.03"
+          ],
+          "effects": {
+            "force": -2
+          },
+          "requires": [
+            "ev:training"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "wie-x-twice",
+          "kind": "question",
+          "topic": "Twice",
+          "lines": [
+            "d3-09a.cross.duquette.03",
+            "d3-09a.cross.wiebe.01"
+          ],
+          "effects": {
+            "force": 4
+          }
+        },
+        {
+          "id": "wie-x-press",
+          "kind": "press",
+          "topic": "Your arm",
+          "lines": [
+            "d3-09a.cross.duquette.04",
+            "d3-09a.cross.wiebe.02"
+          ],
+          "effects": {
+            "force": 5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-09a.cross.wiebe.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-09a.broken.wiebe.01"
+        ],
+        "effects": {
+          "force": 8
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "call-ex",
+      "name": "the 911 recording",
+      "description": "2:15:02 call connects. 2:17:40 Sandhu: \"He's not moving, Curtis.\" 2:18:15 Sandhu: \"Curtis, he's not moving.\" Wiebe: \"He did this last time.\" 2:19:05 Sandhu: \"He's not breathing!\" Wiebe: \"Okay, okay, rolling him.\" 2:20:11 police at the door.",
+      "side": "claim",
+      "through": [
+        "sandhu",
+        "wiebe",
+        "vukovic"
+      ],
+      "effects": {
+        "force": 6,
+        "foresee": 3
+      },
+      "lines": [
+        "d3-09a.exhibit.duquette.01"
+      ]
+    },
+    {
+      "id": "writeup-ex",
+      "name": "the 2024 write-up",
+      "description": "\"C. Wiebe used unnecessary force escorting an intoxicated resident from the building. Reminded of de-escalation training.\"",
+      "side": "claim",
+      "through": [
+        "kincaid",
+        "wiebe"
+      ],
+      "effects": {
+        "force": 6
+      },
+      "lines": [
+        "d3-09a.exhibit.duquette.02"
+      ],
+      "excludedBy": "exclude-writeup"
+    },
+    {
+      "id": "log-ex",
+      "name": "the October 2025 log entry",
+      "description": "\"Kolba appeared unresponsive approx. 1 min; on release, bit Oakes on left forearm.\" Countersigned at eleven later shift changes by C. Wiebe.",
+      "side": "defence",
+      "through": [
+        "sandhu",
+        "kincaid",
+        "wiebe"
+      ],
+      "effects": {
+        "force": -5
+      },
+      "requires": [
+        "ev:bitelog"
+      ],
+      "lines": [
+        "d3-09a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "slide-ex",
+      "name": "slide 41 of the training deck",
+      "description": "\"PRONE CONTROL. Maintain until police arrive. Do not release a combative client.\" Lantern House crisis course, delivered 2023.",
+      "side": "defence",
+      "through": [
+        "kincaid",
+        "vukovic",
+        "wiebe"
+      ],
+      "effects": {
+        "force": -5
+      },
+      "requires": [
+        "ev:training"
+      ],
+      "lines": [
+        "d3-09a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "roster-ex",
+      "name": "the October staffing minute",
+      "description": "Board minute: \"Overnight staffing reduced to one floor worker plus office, effective Oct. 15, pending funding.\"",
+      "side": "defence",
+      "through": [
+        "kincaid",
+        "sandhu"
+      ],
+      "effects": {
+        "force": -2
+      },
+      "requires": [
+        "ev:roster"
+      ],
+      "lines": [
+        "d3-09a.exhibit.player.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-log",
+      "party": "defence",
+      "label": "He did this last time",
+      "issue": "force",
+      "delta": -5,
+      "needs": [
+        "exhibit:log-ex"
+      ],
+      "lines": [
+        "d3-09a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-slide",
+      "party": "defence",
+      "label": "Slide 41",
+      "issue": "force",
+      "delta": -3,
+      "needs": [
+        "exhibit:slide-ex"
+      ],
+      "lines": [
+        "d3-09a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-walt",
+      "party": "defence",
+      "label": "An inch from his ear",
+      "issue": "force",
+      "delta": -2,
+      "needs": [
+        "said:fen-x-swing"
+      ],
+      "lines": [
+        "d3-09a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-alone",
+      "party": "defence",
+      "label": "Nobody behind him",
+      "issue": "force",
+      "delta": -2,
+      "needs": [
+        "said:vuk-alone"
+      ],
+      "lines": [
+        "d3-09a.closing.player.04"
+      ]
+    },
+    {
+      "id": "c-twice",
+      "party": "claim",
+      "label": "Twice",
+      "issue": "force",
+      "delta": 6,
+      "needs": [
+        "said:san-told"
+      ],
+      "lines": [
+        "d3-09a.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "c-policy",
+      "party": "claim",
+      "label": "Never face down",
+      "issue": "force",
+      "delta": 5,
+      "needs": [
+        "said:kin-policy"
+      ],
+      "lines": [
+        "d3-09a.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "c-thirty",
+      "party": "claim",
+      "label": "Thirty years",
+      "issue": "foresee",
+      "delta": 4,
+      "needs": [
+        "said:ben-knee"
+      ],
+      "lines": [
+        "d3-09a.closing.duquette.03"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "force"
+    ],
+    "label": "Assault"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-09a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-09a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-09a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-09a.recall.duquette.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:lost"
+      ],
+      "unless": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-09a.recall.duquette.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "helpers",
+        "label": "the nurse, the teacher and the social worker",
+        "size": 3,
+        "lean": 1,
+        "attention": 70,
+        "listens": [
+          "force"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They've all worked a night shift with too few people. They'll feel for both men."
+      },
+      {
+        "id": "trades",
+        "label": "the four tradespeople",
+        "size": 4,
+        "lean": -1,
+        "attention": 60,
+        "listens": [
+          "force"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've been in fights at the rink and on job sites. They want to know what he was supposed to do instead."
+      },
+      {
+        "id": "office",
+        "label": "the three office workers",
+        "size": 3,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "force",
+          "foresee"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They'll want the 911 call played again in the jury room."
+      },
+      {
+        "id": "retirees",
+        "label": "the two retirees",
+        "size": 2,
+        "lean": -1,
+        "attention": 55,
+        "listens": [
+          "force"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They're Walt's age. They're thinking about the extinguisher."
+      }
+    ]
+  },
+  "memento": {
+    "id": "lanyard",
+    "name": "A shelter lanyard",
+    "description": "A green Lantern House lanyard with a key card and a whistle on it. \"I don't need it,\" Curtis said. \"Somebody should remember there was only one.\""
+  },
+  "lines": [
+    {
+      "id": "d3-09a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Nobody's arguing he shouldn't have stopped the extinguisher. The argument is about minute four, and minute five."
+    },
+    {
+      "id": "d3-09a.intake.player.01",
+      "speaker": "player",
+      "text": "Self-defence, or defence of the old man."
+    },
+    {
+      "id": "d3-09a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Self-defence, of himself and of Walt. The force has to be reasonable in all the circumstances, and once there's an air of reality to it, Duquette has to disprove it. Find out what Curtis knew, what he'd been taught, and who else was on shift."
+    },
+    {
+      "id": "d3-09a.intake.wiebe.01",
+      "speaker": "wiebe",
+      "text": "I work nights at a shelter for nineteen dollars an hour because my brother stayed in one. I was holding him down so he wouldn't kill Walt. Then I was holding him down so he wouldn't bite me. Then he was dead.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Shelters keep an incident log, every shift, every name. If Terrence has been there before, it'll be in there."
+    },
+    {
+      "id": "d3-09a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "The self-defence rules list what the jury weighs: the threat, other options, the weapon, size, and the history between them. The history's the part the Crown will skip."
+    },
+    {
+      "id": "d3-09a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "The 911 call will be the Crown's whole case. Juries listen to a dispatcher's recording three times in the jury room. Learn every second of it."
+    },
+    {
+      "id": "d3-09a.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. You'll make them feel sorry for him. I'll play them the call."
+    },
+    {
+      "id": "d3-09a.recall.duquette.02",
+      "speaker": "duquette",
+      "text": "Counsel. A man died face down on a shelter floor. I don't need much more than that."
+    },
+    {
+      "id": "d3-09a.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "Members of the jury, Terrence Kolba died face down on a linoleum floor with a man's knee across his back."
+    },
+    {
+      "id": "d3-09a.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "You'll hear his co-worker on the 911 call: \"He's not moving, Curtis.\" And you'll hear the knee stay where it was."
+    },
+    {
+      "id": "d3-09a.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "Terrence Kolba was sick, and he was high, and he was a person. He came to that shelter to sleep."
+    },
+    {
+      "id": "d3-09a.lead.wiebe.01",
+      "speaker": "wiebe",
+      "text": "Danny Oakes. Twelve stitches. He showed me the scar my first week. \"If Kolba goes quiet, he's thinking.\" That's what he told me."
+    },
+    {
+      "id": "d3-09a.lead.player.01",
+      "speaker": "player",
+      "text": "\"Appeared unresponsive. On release, bit.\" Curtis didn't invent the idea that Terrence played dead. The shelter wrote it down."
+    },
+    {
+      "id": "d3-09a.lead.player.02",
+      "speaker": "player",
+      "text": "The policy changed on paper. The training didn't change at all. Slide 41 is still in the deck."
+    },
+    {
+      "id": "d3-09a.lead.player.03",
+      "speaker": "player",
+      "text": "Sixty-four beds and one man on the floor. The board signed off on it in October."
+    },
+    {
+      "id": "d3-09a.lead.vukovic.01",
+      "speaker": "vukovic",
+      "text": "I taught that hold for ten years. Then I taught people not to. The trouble is that a lot of people learned it from me in between."
+    },
+    {
+      "id": "d3-09a.lead.fenwick.01",
+      "speaker": "fenwick",
+      "text": "I'm seventy-two. I've had one hip done and the other's waiting. If that thing had come down on my head, you'd be here about me."
+    },
+    {
+      "id": "d3-09a.lead.player.04",
+      "speaker": "player",
+      "text": "Everyone was asleep. Everyone always is."
+    },
+    {
+      "id": "d3-09a.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "The write-up has nothing to do with this night except to suggest Mr. Wiebe is the rough type. That's propensity, and it's not allowed. It stays out."
+    },
+    {
+      "id": "d3-09a.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The Crown says the write-up shows the shelter warned Mr. Wiebe about how he used force. That's a fair use, beyond character. I'll admit it, with a caution to the jury about how they may use it."
+    },
+    {
+      "id": "d3-09a.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "Assault, probation, and he finds another line of work. Nobody goes to jail and the family hears someone say it was wrong. That's a better ending than most of mine."
+    },
+    {
+      "id": "d3-09a.opening.player.01",
+      "speaker": "player",
+      "text": "You'll read the shelter's own log from 2025: \"appeared unresponsive; on release, bit.\" Curtis signed under that entry eleven times."
+    },
+    {
+      "id": "d3-09a.opening.player.02",
+      "speaker": "player",
+      "text": "The last worker who let Terrence Kolba up when he went quiet needed twelve stitches."
+    },
+    {
+      "id": "d3-09a.opening.player.03",
+      "speaker": "player",
+      "text": "Slide 41 of his training: \"Maintain until police arrive. Do not release a combative client.\" He did exactly that."
+    },
+    {
+      "id": "d3-09a.opening.player.04",
+      "speaker": "player",
+      "text": "Sixty-four beds. One worker on the floor. The shelter's own policy said two."
+    },
+    {
+      "id": "d3-09a.opening.player.05",
+      "speaker": "player",
+      "text": "Members of the jury, this started with a fire extinguisher swung at a sleeping old man's head."
+    },
+    {
+      "id": "d3-09a.opening.player.06",
+      "speaker": "player",
+      "text": "Curtis had seconds to decide, and nobody to help him decide."
+    },
+    {
+      "id": "d3-09a.direct.duquette.01",
+      "speaker": "duquette",
+      "text": "Ms. Sandhu, what did you see when you came out of the office?"
+    },
+    {
+      "id": "d3-09a.direct.sandhu.01",
+      "speaker": "sandhu",
+      "text": "Curtis on the floor with his knee on Terrence's back. I called 911. I could see Terrence's face. He'd stopped fighting."
+    },
+    {
+      "id": "d3-09a.direct.duquette.02",
+      "speaker": "duquette",
+      "text": "Did you say anything to the accused?"
+    },
+    {
+      "id": "d3-09a.direct.sandhu.02",
+      "speaker": "sandhu",
+      "text": "I said, \"He's not moving, Curtis.\" Twice. The second time he said, \"He did this last time.\""
+    },
+    {
+      "id": "d3-09a.cross.player.01",
+      "speaker": "player",
+      "text": "Ms. Sandhu, where were you when Terrence swung the extinguisher?"
+    },
+    {
+      "id": "d3-09a.cross.sandhu.01",
+      "speaker": "sandhu",
+      "text": "In the office. We're only one on the floor since October. I ran when I heard Walt."
+    },
+    {
+      "id": "d3-09a.cross.player.02",
+      "speaker": "player",
+      "text": "You worked with Danny Oakes. Do you know what happened to his arm in 2025?"
+    },
+    {
+      "id": "d3-09a.cross.sandhu.02",
+      "speaker": "sandhu",
+      "text": "Terrence bit him. When Danny let him up. Everyone on nights knows that story."
+    },
+    {
+      "id": "d3-09a.cross.player.03",
+      "speaker": "player",
+      "text": "You were at the doorway, ten metres away, in a dark dorm. You couldn't tell faking from not breathing any better than Curtis could."
+    },
+    {
+      "id": "d3-09a.cross.sandhu.03",
+      "speaker": "sandhu",
+      "text": "I could see enough. I'm the one who has to live with saying it only twice.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09a.cross.sandhu.04",
+      "speaker": "sandhu",
+      "text": "I said he wasn't moving. He wasn't."
+    },
+    {
+      "id": "d3-09a.broken.sandhu.01",
+      "speaker": "sandhu",
+      "text": "I didn't know. All right? I didn't know he wasn't breathing. I said \"not moving\" because I was scared, and I'd been scared of Terrence since Danny. I don't know what I'd have done on the floor.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09a.direct.duquette.03",
+      "speaker": "duquette",
+      "text": "Mr. Fenwick, what woke you?"
+    },
+    {
+      "id": "d3-09a.direct.fenwick.01",
+      "speaker": "fenwick",
+      "text": "Terrence. Standing over me, muttering. He had the extinguisher off the wall."
+    },
+    {
+      "id": "d3-09a.direct.duquette.04",
+      "speaker": "duquette",
+      "text": "After Mr. Wiebe took him down, what did you see?"
+    },
+    {
+      "id": "d3-09a.direct.fenwick.02",
+      "speaker": "fenwick",
+      "text": "Curtis on top of him a long time. Terrence was making a noise, and then he wasn't.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09a.cross.player.04",
+      "speaker": "player",
+      "text": "Mr. Fenwick, did Terrence swing the extinguisher at you?"
+    },
+    {
+      "id": "d3-09a.cross.fenwick.01",
+      "speaker": "fenwick",
+      "text": "Once. It hit the bed frame an inch from my ear. The dent's still there. He was lifting it again when Curtis hit him."
+    },
+    {
+      "id": "d3-09a.cross.player.05",
+      "speaker": "player",
+      "text": "What do you think Curtis did that night?"
+    },
+    {
+      "id": "d3-09a.cross.fenwick.02",
+      "speaker": "fenwick",
+      "text": "He saved my life. I'll say it to anybody."
+    },
+    {
+      "id": "d3-09a.direct.duquette.05",
+      "speaker": "duquette",
+      "text": "Ms. Kincaid, what does Lantern House policy say about holding a resident face down?"
+    },
+    {
+      "id": "d3-09a.direct.kincaid.01",
+      "speaker": "kincaid",
+      "text": "Never. Our policy since 2024 forbids prone holds. Staff disengage, protect others, and call police."
+    },
+    {
+      "id": "d3-09a.direct.duquette.06",
+      "speaker": "duquette",
+      "text": "Was the accused trained on that policy?"
+    },
+    {
+      "id": "d3-09a.direct.kincaid.02",
+      "speaker": "kincaid",
+      "text": "Every worker has the policy manual. He signed for it."
+    },
+    {
+      "id": "d3-09a.cross.player.06",
+      "speaker": "player",
+      "text": "Ms. Kincaid, Curtis's training was your in-house course in 2023. Slide 41 reads, \"Prone control. Maintain until police arrive.\" Was it ever updated?"
+    },
+    {
+      "id": "d3-09a.cross.kincaid.01",
+      "speaker": "kincaid",
+      "text": "The policy was. The course... we didn't have the budget to rerun the course.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-09a.cross.player.07",
+      "speaker": "player",
+      "text": "Your policy also says two workers on the floor overnight. How many were on that night?"
+    },
+    {
+      "id": "d3-09a.cross.kincaid.02",
+      "speaker": "kincaid",
+      "text": "One. The board approved it in October. It was that or close forty beds in February."
+    },
+    {
+      "id": "d3-09a.direct.duquette.07",
+      "speaker": "duquette",
+      "text": "Dr. Benedek, what caused Terrence Kolba's death?"
+    },
+    {
+      "id": "d3-09a.direct.benedek.01",
+      "speaker": "benedek",
+      "text": "Cardiac arrest during prone restraint, with methamphetamine toxicity and an enlarged heart contributing. The restraint was a significant part of it."
+    },
+    {
+      "id": "d3-09a.direct.duquette.08",
+      "speaker": "duquette",
+      "text": "What does weight on the back of a man lying face down do?"
+    },
+    {
+      "id": "d3-09a.direct.benedek.02",
+      "speaker": "benedek",
+      "text": "It makes breathing work harder at the very moment a man on stimulants needs more air. It's been in the literature for thirty years."
+    },
+    {
+      "id": "d3-09a.cross.player.08",
+      "speaker": "player",
+      "text": "Doctor, could the methamphetamine and his heart have killed him that night without any hold at all?"
+    },
+    {
+      "id": "d3-09a.cross.benedek.01",
+      "speaker": "benedek",
+      "text": "It's possible. I can't say it would have. I can say the hold didn't help."
+    },
+    {
+      "id": "d3-09a.cross.player.09",
+      "speaker": "player",
+      "text": "Can a man kneeling on someone's back, in a dark room, tell the difference between a man who's resting and a man who's stopped breathing?"
+    },
+    {
+      "id": "d3-09a.cross.benedek.02",
+      "speaker": "benedek",
+      "text": "Not easily. Not in the first minute or two. That's part of why the hold is dangerous."
+    },
+    {
+      "id": "d3-09a.exhibit.duquette.01",
+      "speaker": "duquette",
+      "text": "The 911 call, members of the jury. Listen for the gap between \"not moving\" and \"rolling him\"."
+    },
+    {
+      "id": "d3-09a.exhibit.duquette.02",
+      "speaker": "duquette",
+      "text": "A warning, members of the jury, in writing, a year before."
+    },
+    {
+      "id": "d3-09a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The shelter's own log. \"Appeared unresponsive. On release, bit.\""
+    },
+    {
+      "id": "d3-09a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Slide 41. Read it with me."
+    },
+    {
+      "id": "d3-09a.exhibit.player.03",
+      "speaker": "player",
+      "text": "One worker on the floor, pending funding."
+    },
+    {
+      "id": "d3-09a.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Vukovic, was a prone hold until police arrive an accepted technique?"
+    },
+    {
+      "id": "d3-09a.direct.vukovic.01",
+      "speaker": "vukovic",
+      "text": "For most of my career, yes. Many programs still taught it in 2023. I taught it myself until 2012."
+    },
+    {
+      "id": "d3-09a.direct.player.02",
+      "speaker": "player",
+      "text": "What does it mean to be the only worker on the floor?"
+    },
+    {
+      "id": "d3-09a.direct.vukovic.02",
+      "speaker": "vukovic",
+      "text": "It means if you let go and you're wrong, there's nobody behind you. That changes what's reasonable."
+    },
+    {
+      "id": "d3-09a.cross.duquette.01",
+      "speaker": "duquette",
+      "text": "Best practice, Mr. Vukovic, when a man stops resisting?"
+    },
+    {
+      "id": "d3-09a.cross.vukovic.01",
+      "speaker": "vukovic",
+      "text": "Roll him onto his side and watch him. That's what I teach now."
+    },
+    {
+      "id": "d3-09a.cross.duquette.02",
+      "speaker": "duquette",
+      "text": "You've testified for the defence in eleven use-of-force cases."
+    },
+    {
+      "id": "d3-09a.cross.vukovic.02",
+      "speaker": "vukovic",
+      "text": "And for the Crown in nine. I say the same thing to both."
+    },
+    {
+      "id": "d3-09a.direct.player.03",
+      "speaker": "player",
+      "text": "What did you see when you came into the dorm?"
+    },
+    {
+      "id": "d3-09a.direct.wiebe.01",
+      "speaker": "wiebe",
+      "text": "Terrence over Walt's bed with the extinguisher up. It had already come down once. I just went."
+    },
+    {
+      "id": "d3-09a.direct.player.04",
+      "speaker": "player",
+      "text": "Why didn't you let go when Priya said he wasn't moving?"
+    },
+    {
+      "id": "d3-09a.direct.wiebe.02",
+      "speaker": "wiebe",
+      "text": "Because the last time Terrence stopped moving, Danny let go and got twelve stitches. I thought he was waiting for me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09a.direct.player.05",
+      "speaker": "player",
+      "text": "What were you taught to do?"
+    },
+    {
+      "id": "d3-09a.direct.wiebe.03",
+      "speaker": "wiebe",
+      "text": "Hold him until police arrive. Don't let a combative client up. That's what the course said."
+    },
+    {
+      "id": "d3-09a.cross.duquette.03",
+      "speaker": "duquette",
+      "text": "Ms. Sandhu told you twice, Mr. Wiebe. You kept your knee where it was."
+    },
+    {
+      "id": "d3-09a.cross.wiebe.01",
+      "speaker": "wiebe",
+      "text": "Yes. Until she said he wasn't breathing. Then I rolled him."
+    },
+    {
+      "id": "d3-09a.cross.duquette.04",
+      "speaker": "duquette",
+      "text": "You were protecting Walt for the first minute. After that you were protecting your arm."
+    },
+    {
+      "id": "d3-09a.cross.wiebe.02",
+      "speaker": "wiebe",
+      "text": "I was protecting everybody! I was the only one there!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-09a.cross.wiebe.03",
+      "speaker": "wiebe",
+      "text": "I was doing what I was taught, alone, in the dark."
+    },
+    {
+      "id": "d3-09a.broken.wiebe.01",
+      "speaker": "wiebe",
+      "text": "I heard the noise he was making stop. I noticed it. I thought, if I let up and he gets my arm, I'm Danny. So I stayed. I picked my arm. I didn't know that's what I was picking, but I picked it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09a.closing.player.01",
+      "speaker": "player",
+      "text": "\"Appeared unresponsive. On release, bit.\" The shelter wrote that sentence. Curtis believed it."
+    },
+    {
+      "id": "d3-09a.closing.player.02",
+      "speaker": "player",
+      "text": "He did what slide 41 told him to do. If that's a crime, Lantern House wrote half of it."
+    },
+    {
+      "id": "d3-09a.closing.player.03",
+      "speaker": "player",
+      "text": "An inch from a sleeping man's ear. That's where this started."
+    },
+    {
+      "id": "d3-09a.closing.player.04",
+      "speaker": "player",
+      "text": "If he let go and he was wrong, there was nobody behind him."
+    },
+    {
+      "id": "d3-09a.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "\"He's not moving, Curtis.\" Twice. And the knee stayed."
+    },
+    {
+      "id": "d3-09a.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "The shelter's own policy said never face down. Never."
+    },
+    {
+      "id": "d3-09a.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "Thirty years of warnings about weight on a man's back. Anyone could see the risk."
+    },
+    {
+      "id": "d3-09a.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Not guilty. Mr. Wiebe, you're free to go. Members of the jury, thank you for carrying a hard one."
+    },
+    {
+      "id": "d3-09a.outcome.wiebe.01",
+      "speaker": "wiebe",
+      "text": "I'm not going back to nights. I don't think I'm going back at all. Walt called me. That helped.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Kincaid's board met this afternoon. Two on the floor, and the course is being rewritten. It shouldn't take a trial, but it took one."
+    },
+    {
+      "id": "d3-09a.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The jury finds Mr. Wiebe not guilty of manslaughter, and guilty of assault. I'll hear sentencing submissions next month."
+    },
+    {
+      "id": "d3-09a.outcome.wiebe.02",
+      "speaker": "wiebe",
+      "text": "Assault. I'll take it. I did hurt him. I know that.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-09a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "That's the jury saying the first minute was right and the last one wasn't. It's about where I'd have landed. Ask for a discharge; the board minute does most of the work."
+    },
+    {
+      "id": "d3-09a.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The jury can't agree. I declare a mistrial. Mr. Duquette, the Crown will advise."
+    },
+    {
+      "id": "d3-09a.outcome.wiebe.03",
+      "speaker": "wiebe",
+      "text": "So we do it all again. Walt too.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-09a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Duquette's offer was assault and probation. After a hung jury, it'll be the same offer with less pride in it. Think about it with Curtis."
+    },
+    {
+      "id": "d3-09a.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Guilty of manslaughter. Mr. Wiebe, you'll be remanded for a pre-sentence report."
+    },
+    {
+      "id": "d3-09a.outcome.wiebe.04",
+      "speaker": "wiebe",
+      "text": "I was the only one there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09a.outcome.amadi.04",
+      "speaker": "amadi",
+      "text": "The jury heard \"not moving\" twice and stopped listening. Appeal on the jury charge: the history with Terrence was the whole self-defence case, and it barely made the instructions.",
+      "emotion": "stern"
+    }
+  ]
+}
