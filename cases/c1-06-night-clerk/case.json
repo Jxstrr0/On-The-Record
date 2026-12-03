@@ -1,0 +1,1939 @@
+{
+  "id": "c1-06-night-clerk",
+  "title": "R. v. Vantassel",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Robbery",
+    "summary": "At 11 p.m. a hooded man held something up to the night clerk at the Ferry Street Market, in the Flats, and took $340 from the till. Twenty minutes later and six blocks east, Constable Reyes stopped Brett Vantassel, 29, in a jacket with a torn reflective strip, with twenties and a roll of loonies in his pockets.",
+    "client": "vantassel",
+    "prepDays": 5,
+    "lines": [
+      "c1-06.intake.crake.01",
+      "c1-06.intake.crake.02",
+      "c1-06.intake.player.01",
+      "c1-06.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-06.outcome.okafor.01",
+      "c1-06.outcome.wierzba.01",
+      "c1-06.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-06.outcome.okafor.02",
+      "c1-06.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-06.outcome.okafor.03",
+      "c1-06.outcome.wierzba.02",
+      "c1-06.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-06.outcome.okafor.04",
+      "c1-06.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, a big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "vantassel",
+      "name": "Brett Vantassel",
+      "role": "the accused, 29, tire shop worker"
+    },
+    {
+      "id": "wierzba",
+      "name": "Tomasz Wierzba",
+      "role": "night clerk, the Ferry Street Market"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "brightwater",
+      "name": "Detective Constable Hana Brightwater",
+      "role": "Carrow Police Service, major crimes"
+    },
+    {
+      "id": "ramsaran",
+      "name": "Neha Ramsaran",
+      "role": "crime analyst, Carrow Police Service"
+    },
+    {
+      "id": "gauthier",
+      "name": "Lexi Gauthier",
+      "role": "the accused's girlfriend"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:no-caution"
+    ],
+    "themes": [
+      {
+        "id": "street",
+        "label": "Closed on the street",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c1-06.opening.marr.01"
+        ]
+      },
+      {
+        "id": "common-jacket",
+        "label": "A common jacket",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c1-06.opening.marr.02"
+        ]
+      },
+      {
+        "id": "or-something",
+        "label": "\"A knife or something\"",
+        "issues": [
+          "knife"
+        ],
+        "lines": [
+          "c1-06.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "identity",
+      "name": "Who",
+      "question": "Was Brett Vantassel the robber?",
+      "start": 67
+    },
+    {
+      "id": "knife",
+      "name": "The knife",
+      "question": "Did he threaten the clerk with a knife?",
+      "start": 74
+    },
+    {
+      "id": "taking",
+      "name": "The taking",
+      "question": "Did he take the money by that threat?",
+      "start": 76
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file",
+      "fact:no-caution"
+    ],
+    "leads": [
+      {
+        "id": "clerk",
+        "label": "Interview the night clerk",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A second-year student who works nights for tuition.",
+        "summary": "Tomasz Wierzba saw a silver blade, curved at the tip, held low. The man said \"Till. Now.\" and nothing else. On his 911 call, crouched behind the counter, he said \"a knife or something\". The call goes to the defence.",
+        "reveals": [
+          "fact:blade"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:or-something"
+          ],
+          "note": "Tomasz's 911 call: \"a knife or something\"."
+        },
+        "lines": [
+          "c1-06.lead.wierzba.01",
+          "c1-06.lead.wierzba.02"
+        ]
+      },
+      {
+        "id": "cctv",
+        "label": "Pull the store's camera footage",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Two cameras: the till and the door.",
+        "summary": "A hooded man, face down. A dark work jacket with the reflective strip on the left sleeve torn and hanging. His right hand stays low, out of frame. He takes the twenties and a roll of loonies.",
+        "reveals": [
+          "ev:cctv",
+          "fact:loonies"
+        ],
+        "lines": [
+          "c1-06.lead.player.01"
+        ]
+      },
+      {
+        "id": "arrest-report",
+        "label": "Read Constable Reyes's arrest report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The stop, twenty minutes after, six blocks east.",
+        "summary": "Reyes stopped Vantassel on the radio description of a torn reflective strip. He seized the jacket (left strip torn) and found $310 in twenties and a roll of loonies. The report also says, in one line, that the caution came after \"a brief exchange about the weapon\". The defence has this report already.",
+        "reveals": [
+          "ev:jacket",
+          "fact:pocket"
+        ],
+        "lines": [
+          "c1-06.lead.player.02"
+        ]
+      },
+      {
+        "id": "reyes-car",
+        "label": "Ask Reyes what was said in the car",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "\"A brief exchange about the weapon.\"",
+        "requires": [
+          "fact:pocket"
+        ],
+        "summary": "Before any caution, Reyes asked \"Where's the knife?\" and Vantassel said \"I tossed it\". It's in Reyes's notebook word for word. It would fill the hole in the knife, and it was taken before he was told he could call a lawyer.",
+        "reveals": [
+          "fact:tossed-it"
+        ],
+        "lines": [
+          "c1-06.lead.reyes.01",
+          "c1-06.lead.reyes.02"
+        ]
+      },
+      {
+        "id": "lineup",
+        "label": "Ask Det. Cst. Brightwater about the photo lineup",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Major crimes ran a proper lineup the next morning.",
+        "requires": [
+          "fact:blade"
+        ],
+        "summary": "Before the photos, Tomasz drew the blade: a folding knife, the tip curved like a hook. Then ten photos, shown one at a time by an officer who didn't know the suspect. Tomasz stopped at number six, Vantassel, and said \"Seventy percent. The eyes.\" Brightwater wrote his words exactly. The defence gets the seventy percent.",
+        "reveals": [
+          "ev:lineup"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:seventy"
+          ],
+          "note": "The lineup record: \"Seventy percent\"."
+        },
+        "lines": [
+          "c1-06.lead.brightwater.01"
+        ]
+      },
+      {
+        "id": "drain",
+        "label": "Search the storm drains along the route",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "If he tossed it, it went somewhere between the store and the stop.",
+        "requires": [
+          "fact:tossed-it"
+        ],
+        "summary": "In a storm drain on Ferry Street, two blocks from the store: a folding knife with a curved, hooked tip. Water took any prints. The search log shows the drain was searched after Vantassel's \"I tossed it\", and the defence gets the log.",
+        "reveals": [
+          "ev:knife"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:after-statement"
+          ],
+          "note": "The search log: the drain was searched after \"I tossed it\"."
+        },
+        "lines": [
+          "c1-06.lead.player.03"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Get a production order for his phone's location",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Slow paperwork, and a crime analyst to read it.",
+        "summary": "Crime analyst Neha Ramsaran: at 10:58 his phone was on the tower sector facing the store's side of Ferry Street, then moved east along the route to where Reyes stopped him. But he lives two blocks from the store, so his phone is on that sector most nights. The defence gets that too.",
+        "reveals": [
+          "ev:towers"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:lives-near"
+          ],
+          "note": "The analyst's report: he lives two blocks away, so his phone is on that sector most nights."
+        },
+        "lines": [
+          "c1-06.lead.ramsaran.01"
+        ]
+      },
+      {
+        "id": "prints",
+        "label": "Send the counter for fingerprints",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "He leaned on the counter, maybe.",
+        "summary": "Smudges. A late-night store counter holds a hundred hands a day. Nothing usable.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-06.lead.player.04"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-video",
+      "label": "Keep out the alibi video's timestamp",
+      "argument": "The defence has a phone video of Vantassel on his couch, said to be from 10:55. The file was re-uploaded through a messaging app, which resets the date, and the person who filmed it isn't the one who sent it. The location data contradicts it. Needs the phone records.",
+      "requires": [
+        "ev:towers"
+      ],
+      "grantedLines": [
+        "c1-06.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "c1-06.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to theft under $5,000",
+    "terms": "The robbery charge is withdrawn. Vantassel pleads guilty to theft under $5,000, repays the store, and gets a conditional sentence. No finding about a knife.",
+    "pressure": {
+      "ids": [
+        "ev:jacket",
+        "ev:lineup",
+        "ev:towers",
+        "ev:knife"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-06.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "his-jacket",
+      "label": "His jacket, his pockets",
+      "summary": "Twenty minutes after the robbery, six blocks away, a man in the robber's jacket with the robber's twenties and loonies.",
+      "themes": [
+        {
+          "id": "jacket",
+          "label": "The torn strip",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-06.opening.player.01"
+          ]
+        },
+        {
+          "id": "pockets",
+          "label": "Twenties and loonies",
+          "issues": [
+            "taking"
+          ],
+          "lines": [
+            "c1-06.opening.player.02"
+          ]
+        },
+        {
+          "id": "held-low",
+          "label": "Held low, by the hip",
+          "issues": [
+            "knife"
+          ],
+          "lines": [
+            "c1-06.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "by-the-book",
+      "label": "Done by the book",
+      "requires": [
+        "ev:lineup",
+        "ev:towers"
+      ],
+      "shift": {
+        "identity": 3
+      },
+      "summary": "A double-blind lineup and the phone's own path: proof that doesn't lean on anything said in the back of a police car.",
+      "themes": [
+        {
+          "id": "lineup",
+          "label": "A fair lineup",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-06.opening.player.04"
+          ]
+        },
+        {
+          "id": "path",
+          "label": "The phone's path",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-06.opening.player.05"
+          ]
+        },
+        {
+          "id": "not-the-car",
+          "label": "Nothing from the car",
+          "issues": [
+            "knife"
+          ],
+          "lines": [
+            "c1-06.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-blade",
+      "label": "The hooked blade",
+      "requires": [
+        "ev:knife",
+        "fact:blade"
+      ],
+      "shift": {
+        "knife": 3
+      },
+      "summary": "The clerk described a silver blade with a hooked tip. A knife exactly like it was in a drain on the route.",
+      "themes": [
+        {
+          "id": "hook",
+          "label": "Curved like a hook",
+          "issues": [
+            "knife"
+          ],
+          "lines": [
+            "c1-06.opening.player.07"
+          ]
+        },
+        {
+          "id": "drain",
+          "label": "In the drain on the route",
+          "issues": [
+            "knife"
+          ],
+          "lines": [
+            "c1-06.opening.player.08"
+          ]
+        },
+        {
+          "id": "till-now",
+          "label": "\"Till. Now.\"",
+          "issues": [
+            "taking"
+          ],
+          "lines": [
+            "c1-06.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "wierzba",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 80,
+      "requires": [
+        "lead:clerk"
+      ],
+      "direct": [
+        {
+          "id": "tom-till",
+          "topic": "\"Till. Now.\"",
+          "effects": {
+            "taking": 6,
+            "knife": 2
+          },
+          "lines": [
+            "c1-06.direct.player.01",
+            "c1-06.direct.wierzba.01"
+          ]
+        },
+        {
+          "id": "tom-blade",
+          "topic": "What he held",
+          "effects": {
+            "knife": 7
+          },
+          "lines": [
+            "c1-06.direct.player.02",
+            "c1-06.direct.wierzba.02"
+          ]
+        },
+        {
+          "id": "tom-call",
+          "topic": "\"A knife or something\"",
+          "effects": {
+            "knife": 3
+          },
+          "requires": [
+            "fact:or-something"
+          ],
+          "lines": [
+            "c1-06.direct.player.03",
+            "c1-06.direct.wierzba.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "tom-x-call",
+          "kind": "impeach",
+          "topic": "\"A knife or something\"",
+          "effects": {
+            "knife": -5
+          },
+          "credibility": 20,
+          "after": "said:tom-blade",
+          "requires": [
+            "fact:or-something"
+          ],
+          "lines": [
+            "c1-06.cross.marr.01",
+            "c1-06.cross.wierzba.01"
+          ]
+        },
+        {
+          "id": "tom-x-seventy",
+          "kind": "question",
+          "topic": "Seventy percent",
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:seventy"
+          ],
+          "lines": [
+            "c1-06.cross.marr.02",
+            "c1-06.cross.wierzba.02"
+          ]
+        },
+        {
+          "id": "tom-x-hood",
+          "kind": "press",
+          "topic": "A hood, eyes down",
+          "effects": {
+            "identity": -4
+          },
+          "composure": 35,
+          "lines": [
+            "c1-06.cross.marr.03",
+            "c1-06.cross.wierzba.03"
+          ],
+          "holdLines": [
+            "c1-06.cross.wierzba.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": -6,
+          "knife": -4
+        },
+        "lines": [
+          "c1-06.broken.wierzba.01"
+        ]
+      }
+    },
+    {
+      "id": "brightwater",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 90,
+      "requires": [
+        "lead:lineup"
+      ],
+      "direct": [
+        {
+          "id": "bri-lineup",
+          "topic": "How the lineup was run",
+          "effects": {
+            "identity": 7
+          },
+          "lines": [
+            "c1-06.direct.player.08",
+            "c1-06.direct.brightwater.01"
+          ]
+        },
+        {
+          "id": "bri-sketch",
+          "topic": "The sketch of the blade",
+          "effects": {
+            "knife": 5
+          },
+          "lines": [
+            "c1-06.direct.player.09",
+            "c1-06.direct.brightwater.02"
+          ]
+        },
+        {
+          "id": "bri-seventy",
+          "topic": "Seventy percent",
+          "effects": {
+            "identity": 3
+          },
+          "requires": [
+            "fact:seventy"
+          ],
+          "lines": [
+            "c1-06.direct.player.10",
+            "c1-06.direct.brightwater.03"
+          ]
+        },
+        {
+          "id": "bri-drain",
+          "topic": "Whether the drain would have been searched",
+          "effects": {
+            "knife": 3
+          },
+          "requires": [
+            "fact:after-statement"
+          ],
+          "lines": [
+            "c1-06.direct.player.11",
+            "c1-06.direct.brightwater.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "bri-x-jacket",
+          "kind": "question",
+          "topic": "Ashdown sells hundreds",
+          "effects": {
+            "identity": -4
+          },
+          "lines": [
+            "c1-06.cross.marr.08",
+            "c1-06.cross.brightwater.01"
+          ]
+        },
+        {
+          "id": "bri-x-plan",
+          "kind": "press",
+          "topic": "The search plan's timing",
+          "effects": {
+            "knife": -3
+          },
+          "composure": 40,
+          "lines": [
+            "c1-06.cross.marr.09",
+            "c1-06.cross.brightwater.02"
+          ],
+          "holdLines": [
+            "c1-06.cross.brightwater.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ramsaran",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "lead:phone"
+      ],
+      "direct": [
+        {
+          "id": "neh-path",
+          "topic": "The path east",
+          "effects": {
+            "identity": 7
+          },
+          "lines": [
+            "c1-06.direct.player.12",
+            "c1-06.direct.ramsaran.01"
+          ]
+        },
+        {
+          "id": "neh-home",
+          "topic": "Not the way home",
+          "effects": {
+            "identity": 4
+          },
+          "requires": [
+            "fact:lives-near"
+          ],
+          "lines": [
+            "c1-06.direct.player.13",
+            "c1-06.direct.ramsaran.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "neh-x-home",
+          "kind": "question",
+          "topic": "Two blocks from home",
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:lives-near"
+          ],
+          "lines": [
+            "c1-06.cross.marr.10",
+            "c1-06.cross.ramsaran.01"
+          ]
+        },
+        {
+          "id": "neh-x-sector",
+          "kind": "press",
+          "topic": "A sector, not a spot",
+          "effects": {
+            "identity": -3
+          },
+          "composure": 40,
+          "lines": [
+            "c1-06.cross.marr.11",
+            "c1-06.cross.ramsaran.02"
+          ],
+          "holdLines": [
+            "c1-06.cross.ramsaran.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "rey-jacket",
+          "topic": "The jacket",
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "ev:jacket"
+          ],
+          "lines": [
+            "c1-06.direct.player.04",
+            "c1-06.direct.reyes.01"
+          ]
+        },
+        {
+          "id": "rey-pocket",
+          "topic": "His pockets",
+          "effects": {
+            "taking": 5,
+            "identity": 2
+          },
+          "requires": [
+            "fact:pocket"
+          ],
+          "lines": [
+            "c1-06.direct.player.05",
+            "c1-06.direct.reyes.02"
+          ]
+        },
+        {
+          "id": "rey-tossed",
+          "topic": "What he said in the car, before the caution",
+          "effects": {
+            "knife": 8,
+            "identity": 4
+          },
+          "requires": [
+            "fact:tossed-it"
+          ],
+          "lines": [
+            "c1-06.direct.player.06",
+            "c1-06.direct.reyes.03"
+          ]
+        },
+        {
+          "id": "rey-own",
+          "topic": "The caution, owned",
+          "effects": {
+            "identity": 2
+          },
+          "requires": [
+            "fact:no-caution"
+          ],
+          "lines": [
+            "c1-06.direct.player.07",
+            "c1-06.direct.reyes.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-x-caution",
+          "kind": "impeach",
+          "topic": "Before the caution",
+          "effects": {
+            "identity": -6,
+            "knife": -6
+          },
+          "credibility": 35,
+          "after": "said:rey-tossed",
+          "requires": [
+            "fact:no-caution"
+          ],
+          "lines": [
+            "c1-06.cross.marr.04",
+            "c1-06.cross.reyes.01"
+          ]
+        },
+        {
+          "id": "rey-x-drain",
+          "kind": "question",
+          "topic": "Found because of the car",
+          "effects": {
+            "knife": -4
+          },
+          "requires": [
+            "fact:after-statement"
+          ],
+          "lines": [
+            "c1-06.cross.marr.05",
+            "c1-06.cross.reyes.02"
+          ]
+        },
+        {
+          "id": "rey-x-cash",
+          "kind": "question",
+          "topic": "Payday",
+          "effects": {
+            "taking": -3,
+            "identity": -2
+          },
+          "lines": [
+            "c1-06.cross.marr.06",
+            "c1-06.cross.reyes.03"
+          ]
+        },
+        {
+          "id": "rey-x-press",
+          "kind": "press",
+          "topic": "Closing it on the street",
+          "effects": {
+            "identity": -5
+          },
+          "composure": 35,
+          "lines": [
+            "c1-06.cross.marr.07",
+            "c1-06.cross.reyes.04"
+          ],
+          "holdLines": [
+            "c1-06.cross.reyes.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": -6
+        },
+        "lines": [
+          "c1-06.broken.reyes.01"
+        ]
+      }
+    },
+    {
+      "id": "gauthier",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "lex-couch",
+          "topic": "The couch",
+          "effects": {
+            "identity": -7
+          },
+          "lines": [
+            "c1-06.direct.marr.01",
+            "c1-06.direct.gauthier.01"
+          ]
+        },
+        {
+          "id": "lex-jacket",
+          "topic": "The jacket",
+          "effects": {
+            "identity": -3
+          },
+          "lines": [
+            "c1-06.direct.marr.02",
+            "c1-06.direct.gauthier.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "lex-x-path",
+          "kind": "impeach",
+          "topic": "His phone walked east",
+          "effects": {
+            "identity": 6
+          },
+          "credibility": 30,
+          "after": "said:lex-couch",
+          "requires": [
+            "ev:towers"
+          ],
+          "lines": [
+            "c1-06.cross.player.01",
+            "c1-06.cross.gauthier.01"
+          ]
+        },
+        {
+          "id": "lex-x-loonies",
+          "kind": "question",
+          "topic": "The roll of loonies",
+          "effects": {
+            "identity": 4
+          },
+          "requires": [
+            "fact:loonies",
+            "fact:pocket"
+          ],
+          "lines": [
+            "c1-06.cross.player.02",
+            "c1-06.cross.gauthier.02"
+          ]
+        },
+        {
+          "id": "lex-x-smokes",
+          "kind": "question",
+          "topic": "Out for smokes",
+          "effects": {
+            "identity": 3
+          },
+          "lines": [
+            "c1-06.cross.player.03",
+            "c1-06.cross.gauthier.03"
+          ]
+        },
+        {
+          "id": "lex-x-press",
+          "kind": "press",
+          "topic": "The video",
+          "effects": {
+            "identity": 4
+          },
+          "composure": 35,
+          "lines": [
+            "c1-06.cross.player.04",
+            "c1-06.cross.gauthier.04"
+          ],
+          "holdLines": [
+            "c1-06.cross.gauthier.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": 7
+        },
+        "lines": [
+          "c1-06.broken.gauthier.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cctv-still",
+      "name": "the store camera stills",
+      "description": "A hooded man; a dark work jacket, the left reflective strip torn and hanging.",
+      "side": "claim",
+      "through": [
+        "wierzba",
+        "reyes"
+      ],
+      "effects": {
+        "identity": 4,
+        "taking": 3
+      },
+      "requires": [
+        "ev:cctv"
+      ],
+      "lines": [
+        "c1-06.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "jacket-ex",
+      "name": "the accused's jacket",
+      "description": "Seized at the arrest. The left reflective strip is torn in the same place.",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "brightwater"
+      ],
+      "effects": {
+        "identity": 5
+      },
+      "requires": [
+        "ev:jacket"
+      ],
+      "lines": [
+        "c1-06.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "knife-ex",
+      "name": "the folding knife",
+      "description": "From the Ferry Street storm drain. A curved, hooked tip.",
+      "side": "claim",
+      "through": [
+        "brightwater",
+        "wierzba"
+      ],
+      "effects": {
+        "knife": 6
+      },
+      "requires": [
+        "ev:knife"
+      ],
+      "lines": [
+        "c1-06.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "tower-map",
+      "name": "the analyst's tower map",
+      "description": "The phone's path, 10:58 to 11:20.",
+      "side": "claim",
+      "through": [
+        "ramsaran"
+      ],
+      "effects": {
+        "identity": 4
+      },
+      "requires": [
+        "ev:towers"
+      ],
+      "lines": [
+        "c1-06.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "couch-video",
+      "name": "the couch video",
+      "description": "A phone video of Vantassel on a couch, dated 10:55 by a messaging app.",
+      "side": "defence",
+      "through": [
+        "gauthier"
+      ],
+      "effects": {
+        "identity": -6
+      },
+      "excludedBy": "exclude-video",
+      "lines": [
+        "c1-06.exhibit.marr.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-strip",
+      "party": "claim",
+      "label": "The torn strip",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "exhibit:jacket-ex"
+      ],
+      "lines": [
+        "c1-06.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-lineup",
+      "party": "claim",
+      "label": "A fair lineup",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "said:bri-lineup"
+      ],
+      "lines": [
+        "c1-06.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-path",
+      "party": "claim",
+      "label": "Walking east",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "said:neh-path"
+      ],
+      "lines": [
+        "c1-06.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-couch",
+      "party": "claim",
+      "label": "Not on the couch",
+      "issue": "identity",
+      "delta": 4,
+      "needs": [
+        "impeached:lex-x-path"
+      ],
+      "lines": [
+        "c1-06.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-hook",
+      "party": "claim",
+      "label": "Curved like a hook",
+      "issue": "knife",
+      "delta": 6,
+      "needs": [
+        "said:tom-blade"
+      ],
+      "lines": [
+        "c1-06.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-sketch",
+      "party": "claim",
+      "label": "Drawn the next morning",
+      "issue": "knife",
+      "delta": 4,
+      "needs": [
+        "said:bri-sketch"
+      ],
+      "lines": [
+        "c1-06.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-drain",
+      "party": "claim",
+      "label": "In the drain",
+      "issue": "knife",
+      "delta": 4,
+      "needs": [
+        "exhibit:knife-ex"
+      ],
+      "lines": [
+        "c1-06.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-till",
+      "party": "claim",
+      "label": "\"Till. Now.\"",
+      "issue": "taking",
+      "delta": 5,
+      "needs": [
+        "said:tom-till"
+      ],
+      "lines": [
+        "c1-06.closing.player.08"
+      ]
+    },
+    {
+      "id": "k-loonies",
+      "party": "claim",
+      "label": "The roll of loonies",
+      "issue": "taking",
+      "delta": 4,
+      "needs": [
+        "said:rey-pocket"
+      ],
+      "lines": [
+        "c1-06.closing.player.09"
+      ]
+    },
+    {
+      "id": "d-caution",
+      "party": "defence",
+      "label": "Before the caution",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "impeached:rey-x-caution"
+      ],
+      "lines": [
+        "c1-06.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-seventy",
+      "party": "defence",
+      "label": "Seventy percent",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:tom-x-seventy"
+      ],
+      "lines": [
+        "c1-06.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-something",
+      "party": "defence",
+      "label": "\"Or something\"",
+      "issue": "knife",
+      "delta": -5,
+      "needs": [
+        "impeached:tom-x-call"
+      ],
+      "lines": [
+        "c1-06.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-home",
+      "party": "defence",
+      "label": "Two blocks from home",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:neh-x-home"
+      ],
+      "lines": [
+        "c1-06.closing.marr.04"
+      ]
+    },
+    {
+      "id": "d-couch",
+      "party": "defence",
+      "label": "On the couch",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:lex-couch"
+      ],
+      "lines": [
+        "c1-06.closing.marr.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-06.intake.crake.01",
+      "speaker": "crake",
+      "text": "Robbery. Eleven p.m., the Ferry Street Market. A man in a hood holds something up to the night clerk, takes three hundred and forty dollars from the till and walks out. Twenty minutes later Constable Reyes stops Brett Vantassel six blocks east."
+    },
+    {
+      "id": "c1-06.intake.crake.02",
+      "speaker": "crake",
+      "text": "Gideon Marr is defending, and Judge Okafor. This is the last file of your first year, and the one the office will remember. I won't help you with it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.intake.player.01",
+      "speaker": "player",
+      "text": "What does Reyes have?"
+    },
+    {
+      "id": "c1-06.intake.crake.03",
+      "speaker": "crake",
+      "text": "A jacket, some cash, and something Vantassel said in the back of the car. Read Reyes's report slowly. Then decide what kind of Crown you are."
+    },
+    {
+      "id": "c1-06.lead.wierzba.01",
+      "speaker": "wierzba",
+      "text": "Silver. Curved at the end, like a hook. He held it low, by his hip, so the camera wouldn't see."
+    },
+    {
+      "id": "c1-06.lead.wierzba.02",
+      "speaker": "wierzba",
+      "text": "On the phone I said a knife or something. I was on the floor behind the lottery machine.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-06.lead.player.01",
+      "speaker": "player",
+      "text": "Face hidden. But the sleeve: the reflective strip is torn and flapping. And he took the roll of loonies too."
+    },
+    {
+      "id": "c1-06.lead.player.02",
+      "speaker": "player",
+      "text": "Torn strip, twenties, loonies. Then one line: cautioned \"after a brief exchange about the weapon\". What exchange?"
+    },
+    {
+      "id": "c1-06.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "Sergeant Hask always said, get the knife before the lawyer. Somebody could find it. A kid. So I asked."
+    },
+    {
+      "id": "c1-06.lead.reyes.02",
+      "speaker": "reyes",
+      "text": "He said \"I tossed it.\" Then I cautioned him. It's all in my notebook. I didn't hide anything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-06.lead.brightwater.01",
+      "speaker": "brightwater",
+      "text": "Double-blind, one at a time, his own words written down. No show-ups, no one photo. Not in my unit."
+    },
+    {
+      "id": "c1-06.lead.player.03",
+      "speaker": "player",
+      "text": "A folding knife, the tip curved like a hook. Exactly what Tomasz described. And found because of what Vantassel said in that car."
+    },
+    {
+      "id": "c1-06.lead.ramsaran.01",
+      "speaker": "ramsaran",
+      "text": "Ten fifty-eight on the store's sector. Then east, a tower at a time, toward the stop. The catch: he lives right there."
+    },
+    {
+      "id": "c1-06.lead.player.04",
+      "speaker": "player",
+      "text": "A hundred hands a day on that counter. Nothing usable. A day gone."
+    },
+    {
+      "id": "c1-06.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "A video whose only date is the day a messaging app copied it. The witness can tell me where he was, Mr. Marr. The timestamp stays out."
+    },
+    {
+      "id": "c1-06.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "On what evidence, Counsel? You have nothing to set against it. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.offer.marr.01",
+      "speaker": "marr",
+      "text": "Theft, Counsel. He repays the store, nobody argues about a knife or a conversation in the back of a police car. I'd take it, if I were sitting where you are. I'd take it quickly."
+    },
+    {
+      "id": "c1-06.opening.player.01",
+      "speaker": "player",
+      "text": "The robber's jacket had a torn reflective strip on the left sleeve. So did the accused's, twenty minutes later."
+    },
+    {
+      "id": "c1-06.opening.player.02",
+      "speaker": "player",
+      "text": "The till lost twenties and a roll of loonies. His pockets had twenties and a roll of loonies."
+    },
+    {
+      "id": "c1-06.opening.player.03",
+      "speaker": "player",
+      "text": "And the clerk saw a blade, held low, where the camera couldn't see it."
+    },
+    {
+      "id": "c1-06.opening.player.04",
+      "speaker": "player",
+      "text": "Ten photos, one at a time, shown by an officer who didn't know the suspect. The clerk stopped at the accused."
+    },
+    {
+      "id": "c1-06.opening.player.05",
+      "speaker": "player",
+      "text": "At 10:58 his phone was outside that store. Then it walked east, tower by tower, to where he was stopped."
+    },
+    {
+      "id": "c1-06.opening.player.06",
+      "speaker": "player",
+      "text": "The Crown doesn't need anything said in the back of a police car, and won't use it."
+    },
+    {
+      "id": "c1-06.opening.player.07",
+      "speaker": "player",
+      "text": "The clerk saw a silver blade, curved at the tip like a hook."
+    },
+    {
+      "id": "c1-06.opening.player.08",
+      "speaker": "player",
+      "text": "Two blocks away, in a storm drain on the robber's route, police found that knife."
+    },
+    {
+      "id": "c1-06.opening.player.09",
+      "speaker": "player",
+      "text": "Two words, a blade, and three hundred and forty dollars. That is a robbery."
+    },
+    {
+      "id": "c1-06.opening.marr.01",
+      "speaker": "marr",
+      "text": "Your Honour, the arresting officer was trained to close a case on the street. You will hear exactly how he did that here."
+    },
+    {
+      "id": "c1-06.opening.marr.02",
+      "speaker": "marr",
+      "text": "Ashdown Hardware sells that work jacket by the hundred. Reflective strips tear."
+    },
+    {
+      "id": "c1-06.opening.marr.03",
+      "speaker": "marr",
+      "text": "And the only witness to any weapon told the 911 operator it was \"a knife or something\". Something is not a knife."
+    },
+    {
+      "id": "c1-06.direct.player.01",
+      "speaker": "player",
+      "text": "What did the man say?"
+    },
+    {
+      "id": "c1-06.direct.wierzba.01",
+      "speaker": "wierzba",
+      "text": "\"Till. Now.\" That's all. I opened it and he took the twenties and the loonies."
+    },
+    {
+      "id": "c1-06.direct.player.02",
+      "speaker": "player",
+      "text": "What was in his hand?"
+    },
+    {
+      "id": "c1-06.direct.wierzba.02",
+      "speaker": "wierzba",
+      "text": "A knife. Silver, curved at the end like a hook. He held it low by his hip.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-06.direct.player.03",
+      "speaker": "player",
+      "text": "On your 911 call you said \"a knife or something\". Why \"or something\"?"
+    },
+    {
+      "id": "c1-06.direct.wierzba.03",
+      "speaker": "wierzba",
+      "text": "I was on the floor behind the lottery machine, whispering. I knew it was a knife. I just didn't want to be wrong on a recording.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.cross.marr.01",
+      "speaker": "marr",
+      "text": "Ninety seconds after he left, you told the 911 operator \"a knife or something\". Today it's curved like a hook. When did the hook arrive?"
+    },
+    {
+      "id": "c1-06.cross.wierzba.01",
+      "speaker": "wierzba",
+      "text": "I saw it. I just... I said it badly.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.cross.marr.02",
+      "speaker": "marr",
+      "text": "At the lineup you said \"seventy percent\". Thirty percent of you thinks it was someone else."
+    },
+    {
+      "id": "c1-06.cross.wierzba.02",
+      "speaker": "wierzba",
+      "text": "It was the eyes. Seventy percent is what I said."
+    },
+    {
+      "id": "c1-06.cross.marr.03",
+      "speaker": "marr",
+      "text": "A hood, his face down, a weapon you were staring at. How long did you see his eyes? A second?"
+    },
+    {
+      "id": "c1-06.cross.wierzba.03",
+      "speaker": "wierzba",
+      "text": "Maybe two! I don't know! He was robbing me!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.cross.wierzba.04",
+      "speaker": "wierzba",
+      "text": "Long enough. He looked up when the till opened. I won't forget it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.broken.wierzba.01",
+      "speaker": "wierzba",
+      "text": "I don't know. I keep seeing him in everyone now. On the bus. In class. I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.direct.player.04",
+      "speaker": "player",
+      "text": "What was he wearing when you stopped him?"
+    },
+    {
+      "id": "c1-06.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "A dark work jacket. The reflective strip on the left sleeve was torn and hanging."
+    },
+    {
+      "id": "c1-06.direct.player.05",
+      "speaker": "player",
+      "text": "What was in his pockets?"
+    },
+    {
+      "id": "c1-06.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "Three hundred and ten dollars in twenties, and a roll of loonies."
+    },
+    {
+      "id": "c1-06.direct.player.06",
+      "speaker": "player",
+      "text": "Did the accused say anything about a knife?"
+    },
+    {
+      "id": "c1-06.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "I asked him where the knife was. He said, \"I tossed it.\""
+    },
+    {
+      "id": "c1-06.direct.player.07",
+      "speaker": "player",
+      "text": "Constable, when did you caution him?"
+    },
+    {
+      "id": "c1-06.direct.reyes.04",
+      "speaker": "reyes",
+      "text": "After I asked about the knife. I should have done it first. That's how I was trained, and it was wrong.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-06.cross.marr.04",
+      "speaker": "marr",
+      "text": "\"I tossed it\" came after \"Where's the knife?\" and before any caution, any right to a lawyer. Sergeant Hask's method, Constable?"
+    },
+    {
+      "id": "c1-06.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "Get the knife before the lawyer. Yes. That's what he taught us.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.cross.marr.05",
+      "speaker": "marr",
+      "text": "The drain was searched after that conversation, because of that conversation. Yes?"
+    },
+    {
+      "id": "c1-06.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "It was searched after. Yes."
+    },
+    {
+      "id": "c1-06.cross.marr.06",
+      "speaker": "marr",
+      "text": "It was a Friday. A man who works at a tire shop might have twenties on a Friday."
+    },
+    {
+      "id": "c1-06.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "He might."
+    },
+    {
+      "id": "c1-06.cross.marr.07",
+      "speaker": "marr",
+      "text": "You saw a dark jacket six blocks away and decided. Everything after that was filling in the form, wasn't it?"
+    },
+    {
+      "id": "c1-06.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "No! I had the strip, the cash, the time!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.cross.reyes.05",
+      "speaker": "reyes",
+      "text": "I stopped him for the torn strip. That was on the radio call before I ever saw him.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.broken.reyes.01",
+      "speaker": "reyes",
+      "text": "Maybe I did decide in the car. Maybe I always do. I don't know anymore.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.direct.player.08",
+      "speaker": "player",
+      "text": "How was the lineup run?"
+    },
+    {
+      "id": "c1-06.direct.brightwater.01",
+      "speaker": "brightwater",
+      "text": "Ten photos, one at a time, shown by an officer who didn't know the suspect. The witness stopped at number six: the accused."
+    },
+    {
+      "id": "c1-06.direct.player.09",
+      "speaker": "player",
+      "text": "Did the clerk describe the weapon at the lineup?"
+    },
+    {
+      "id": "c1-06.direct.brightwater.02",
+      "speaker": "brightwater",
+      "text": "He drew it, before he saw any photos. A folding blade with the tip curved like a hook. The sketch is dated and signed, the morning after."
+    },
+    {
+      "id": "c1-06.direct.player.10",
+      "speaker": "player",
+      "text": "He said \"seventy percent\". Is that weak?"
+    },
+    {
+      "id": "c1-06.direct.brightwater.03",
+      "speaker": "brightwater",
+      "text": "It's honest. I write the words down exactly so nobody can round them up later. The ones who say a hundred worry me more."
+    },
+    {
+      "id": "c1-06.direct.player.11",
+      "speaker": "player",
+      "text": "Would that drain have been searched anyway?"
+    },
+    {
+      "id": "c1-06.direct.brightwater.04",
+      "speaker": "brightwater",
+      "text": "Yes. The canine track ran right over it, and it was on our search plan at 11:40. The statement only moved it up the list."
+    },
+    {
+      "id": "c1-06.cross.marr.08",
+      "speaker": "marr",
+      "text": "Ashdown Hardware sold four hundred of those jackets in Carrow last year. Did you check any of the other three hundred and ninety-nine?"
+    },
+    {
+      "id": "c1-06.cross.brightwater.01",
+      "speaker": "brightwater",
+      "text": "With that tear, on that sleeve, within six blocks? No."
+    },
+    {
+      "id": "c1-06.cross.marr.09",
+      "speaker": "marr",
+      "text": "This search plan. Written before or after you knew what he said in the car?"
+    },
+    {
+      "id": "c1-06.cross.brightwater.02",
+      "speaker": "brightwater",
+      "text": "Before. It's timestamped.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.cross.brightwater.03",
+      "speaker": "brightwater",
+      "text": "Eleven-forty, Counsel. Page two of the log. You have it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.direct.player.12",
+      "speaker": "player",
+      "text": "Where was the accused's phone between 10:58 and 11:20?"
+    },
+    {
+      "id": "c1-06.direct.ramsaran.01",
+      "speaker": "ramsaran",
+      "text": "On the sector facing the store at 10:58, then east, tower by tower, to the corner where he was stopped. A walking pace."
+    },
+    {
+      "id": "c1-06.direct.player.13",
+      "speaker": "player",
+      "text": "He lives two blocks away. Does that explain it?"
+    },
+    {
+      "id": "c1-06.direct.ramsaran.02",
+      "speaker": "ramsaran",
+      "text": "It explains 10:58. It doesn't explain walking east, away from home, at that pace, right after."
+    },
+    {
+      "id": "c1-06.cross.marr.10",
+      "speaker": "marr",
+      "text": "His apartment is on that same sector. His phone sits there most nights of the year."
+    },
+    {
+      "id": "c1-06.cross.ramsaran.01",
+      "speaker": "ramsaran",
+      "text": "Most nights, yes."
+    },
+    {
+      "id": "c1-06.cross.marr.11",
+      "speaker": "marr",
+      "text": "A sector covers a few hundred metres. You cannot put him inside that store."
+    },
+    {
+      "id": "c1-06.cross.ramsaran.02",
+      "speaker": "ramsaran",
+      "text": "Not inside. On that block."
+    },
+    {
+      "id": "c1-06.cross.ramsaran.03",
+      "speaker": "ramsaran",
+      "text": "I don't put people in stores, Counsel. I put phones on roads.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.direct.marr.01",
+      "speaker": "marr",
+      "text": "Where was Brett at eleven?"
+    },
+    {
+      "id": "c1-06.direct.gauthier.01",
+      "speaker": "gauthier",
+      "text": "On my couch, watching the hockey. He went out for smokes after."
+    },
+    {
+      "id": "c1-06.direct.marr.02",
+      "speaker": "marr",
+      "text": "How did his jacket tear?"
+    },
+    {
+      "id": "c1-06.direct.gauthier.02",
+      "speaker": "gauthier",
+      "text": "On the fence behind the tire shop, weeks ago. I told him to tape it."
+    },
+    {
+      "id": "c1-06.cross.player.01",
+      "speaker": "player",
+      "text": "At 10:58 his phone was outside the store, then moving east, away from your couch. Did he leave his phone with someone?"
+    },
+    {
+      "id": "c1-06.cross.gauthier.01",
+      "speaker": "gauthier",
+      "text": "He... he went for smokes. I said that.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-06.cross.player.02",
+      "speaker": "player",
+      "text": "When he came home from the tire shop that day, did he have a roll of loonies?"
+    },
+    {
+      "id": "c1-06.cross.gauthier.02",
+      "speaker": "gauthier",
+      "text": "I... I don't know what he had in his pockets.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-06.cross.player.03",
+      "speaker": "player",
+      "text": "What time did he go out for smokes?"
+    },
+    {
+      "id": "c1-06.cross.gauthier.03",
+      "speaker": "gauthier",
+      "text": "I don't know. During the game. Before eleven, maybe.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-06.cross.player.04",
+      "speaker": "player",
+      "text": "You didn't film that couch video. Your sister did, and sent it to you a week later. You don't know when it was taken."
+    },
+    {
+      "id": "c1-06.cross.gauthier.04",
+      "speaker": "gauthier",
+      "text": "It was that night! I think it was that night.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.cross.gauthier.05",
+      "speaker": "gauthier",
+      "text": "I know what night we lost seven to one.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.broken.gauthier.01",
+      "speaker": "gauthier",
+      "text": "He went out at quarter to. He came back after midnight, with a cop. I don't know where he went.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.exhibit.player.01",
+      "speaker": "player",
+      "text": "The store's camera stills, Your Honour. Note the left sleeve."
+    },
+    {
+      "id": "c1-06.exhibit.player.02",
+      "speaker": "player",
+      "text": "The jacket seized from the accused at 11:20."
+    },
+    {
+      "id": "c1-06.exhibit.player.03",
+      "speaker": "player",
+      "text": "The knife recovered from the storm drain, two blocks from the store."
+    },
+    {
+      "id": "c1-06.exhibit.player.04",
+      "speaker": "player",
+      "text": "Ms. Ramsaran's map of the phone's path."
+    },
+    {
+      "id": "c1-06.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "A video of Mr. Vantassel on Ms. Gauthier's couch, Your Honour, at 10:55."
+    },
+    {
+      "id": "c1-06.closing.player.01",
+      "speaker": "player",
+      "text": "The same jacket, torn in the same place, twenty minutes later."
+    },
+    {
+      "id": "c1-06.closing.player.02",
+      "speaker": "player",
+      "text": "A lineup run the way they should all be run, and the clerk stopped at him."
+    },
+    {
+      "id": "c1-06.closing.player.03",
+      "speaker": "player",
+      "text": "His phone walked away from that store, and away from home, at 10:58."
+    },
+    {
+      "id": "c1-06.closing.player.04",
+      "speaker": "player",
+      "text": "He wasn't on the couch. His own phone says so."
+    },
+    {
+      "id": "c1-06.closing.player.05",
+      "speaker": "player",
+      "text": "The clerk saw a blade, curved like a hook."
+    },
+    {
+      "id": "c1-06.closing.player.06",
+      "speaker": "player",
+      "text": "He drew that hooked blade the next morning. Not \"or something\". A knife."
+    },
+    {
+      "id": "c1-06.closing.player.07",
+      "speaker": "player",
+      "text": "And that knife was in the drain on his route."
+    },
+    {
+      "id": "c1-06.closing.player.08",
+      "speaker": "player",
+      "text": "Till, now, and three hundred and forty dollars gone."
+    },
+    {
+      "id": "c1-06.closing.player.09",
+      "speaker": "player",
+      "text": "Nobody gets paid in a roll of loonies."
+    },
+    {
+      "id": "c1-06.closing.marr.01",
+      "speaker": "marr",
+      "text": "The Crown built its case on a question asked before a caution. Sergeant Hask's method. Throw out what it touched."
+    },
+    {
+      "id": "c1-06.closing.marr.02",
+      "speaker": "marr",
+      "text": "Seventy percent is not beyond a reasonable doubt."
+    },
+    {
+      "id": "c1-06.closing.marr.03",
+      "speaker": "marr",
+      "text": "\"A knife or something.\" Something is not a knife."
+    },
+    {
+      "id": "c1-06.closing.marr.04",
+      "speaker": "marr",
+      "text": "His phone was near his own home. As it is every night."
+    },
+    {
+      "id": "c1-06.closing.marr.05",
+      "speaker": "marr",
+      "text": "Ms. Gauthier says he was on her couch."
+    },
+    {
+      "id": "c1-06.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "Guilty of robbery. Mr. Vantassel, a knife in a corner store at eleven at night frightens a whole street, not just one clerk. Sentencing in three weeks."
+    },
+    {
+      "id": "c1-06.outcome.wierzba.01",
+      "speaker": "wierzba",
+      "text": "I switched to day shifts. I'm going to finish my degree. Thank you for believing the hook.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-06.outcome.crake.01",
+      "speaker": "crake",
+      "text": "First year, done. Marr will send you a bottle at Christmas. Don't drink it in front of the Chief Crown.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-06.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "Very well. Guilty of theft, on the plea. Mr. Vantassel, you'll repay the Ferry Street Market every dollar."
+    },
+    {
+      "id": "c1-06.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A conviction is a conviction. But the year ends on a deal, and they'll ask why. Know the answer."
+    },
+    {
+      "id": "c1-06.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "The Crown hasn't proved this robbery beyond a reasonable doubt, as the law requires. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.outcome.wierzba.02",
+      "speaker": "wierzba",
+      "text": "So I just go back to work? On nights?",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-06.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Your first year ends on a loss. It happens to good Crowns. Go back over it: what you relied on, and what Marr turned against you."
+    },
+    {
+      "id": "c1-06.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "The robbery charge is withdrawn. Mr. Vantassel, you may go."
+    },
+    {
+      "id": "c1-06.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Withdrawing your last file of the year takes nerve. Make sure it was judgment and not fear. The office will ask which."
+    }
+  ],
+  "memento": {
+    "id": "name-tag",
+    "name": "A Ferry Street Market name tag",
+    "description": "TOMASZ, in label-maker letters. He mailed it to the Crown's office the week he switched to days. On the back: \"No more nights.\""
+  }
+}

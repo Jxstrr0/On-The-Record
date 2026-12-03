@@ -92,7 +92,7 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
       el('div', { class: 'stack' }, resume, restart),
       pathPicker,
       el('h2', { class: 'title__docket' }, `Your docket: ${PATH_INFO[opts.path].name}, stage 1`),
-      el('div', { class: 'stack' }, ...caseButtons, next || saved ? null : el('p', { class: 'muted' }, `That is every stage 1 case on the ${PATH_INFO[opts.path].path} so far. More are being written.`), career),
+      el('div', { class: 'stack' }, ...caseButtons, next || saved ? null : el('p', { class: 'muted' }, `That is every stage 1 case on the ${PATH_INFO[opts.path].path}. Stage 2 is being written.`), career),
       el('p', { class: 'title__extra' }, el('a', { href: '?proof=1' }, 'See the 3D courtroom test')),
       el(
         'footer',
