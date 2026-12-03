@@ -5,7 +5,7 @@ import { playTrial } from '../game/rules/bots.ts';
 import { hear, initJury, juryVerdict, react, vote } from '../game/rules/jury.ts';
 import { Trial } from '../game/rules/trial.ts';
 import { validateCase } from '../game/rules/validate.ts';
-import { decideVerdict, outcomeScene } from '../game/rules/verdict.ts';
+import { decideVerdict, lesserVerdict, outcomeScene } from '../game/rules/verdict.ts';
 import { FULL_PREP, MINI, MINI_JURY } from './fixtures/mini-case.ts';
 
 const board = { identity: 70, intent: 72 };
@@ -106,5 +106,11 @@ describe('juries', () => {
     expect(outcomeScene(c, 'partial', 'withdrawn', false)).toEqual(['x']);
     const noHung = { ...c, outcomes: { partial: ['p'] } };
     expect(outcomeScene(noHung, 'partial', 'trial', true)).toEqual(['p']);
+  });
+
+  it('words a lesser verdict as a sentence', () => {
+    expect(lesserVerdict('Manslaughter')).toBe('not guilty as charged, but guilty of manslaughter');
+    expect(lesserVerdict('Guilty of being unlawfully in a dwelling-house')).toBe('guilty of being unlawfully in a dwelling-house');
+    expect(lesserVerdict()).toBe('guilty of a lesser offence');
   });
 });

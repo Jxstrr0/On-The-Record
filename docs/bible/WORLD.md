@@ -105,6 +105,9 @@ Provincial Police, which has a marine unit on the lake.
 | **Kinsella Lake** | A fishing lake four hours north of Carrow up Highway 9; cabins reached by boat in summer. The provincial police marine unit patrols it. | c3-08b |
 | **Sallow Creek compressor station** | Prairieline Gas Transmission's station in a field thirty kilometres east of Carrow; runs itself at night with one roving operator. Unit 2 building: local panel by the east door, fuel gas bypass forty metres away (handwheel, fourteen turns, padlocked). Side gate on a technicians' keypad code. | c3-09a |
 | **Sallow River Casino** | Carrow's casino, with a high-limit room and player cards that log every visit. Clive Ellery lost $1.6 million there. | c3-09b |
+| **Kerrigan's rooming house** | Nine rooms on Willow Street in the Flats; a shared kitchen; an office by the front door with the rent book, a cash box and a brass doorstop. Stair light out since Christmas. | c3-10a |
+| **Larch Avenue** | A street in the Flats with a signalled crosswalk; a snow route, so no parking from midnight to six. The Larch Avenue Bakery's overnight baker takes the trash out the back at two. | c3-10b |
+| **Northmark Police Review Office** | The province's civilian office that investigates serious incidents involving police; seizes notebooks and cruiser data. | c3-10b |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |

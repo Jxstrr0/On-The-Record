@@ -2662,6 +2662,76 @@
       "status": "cast",
       "voice": "JP's Voice-Professional Steady Confident",
       "voice_id": "V8xfa4oJ6gPSz4yfnJns"
+    },
+    "vesey": {
+      "name": "Ottilie Vesey",
+      "direction": "Tenant across the hall, 70. Precise about what she heard and honest about what she did not; fond of the landlord and not sentimental about him.",
+      "status": "cast",
+      "voice": "Cathy- Relaxed and motherly",
+      "voice_id": "oCPWCqvWZNZ2Enj4auIw"
+    },
+    "marlowe": {
+      "name": "Fenella Marlowe",
+      "direction": "Gerrit Quist's girlfriend. Loyal, frightened, done covering for him; flat and quiet when she tells the truth.",
+      "status": "cast",
+      "voice": "Jenn - Warm, Relaxing & Clear",
+      "voice_id": "B1EOMeBEnOu1tAALeWgv"
+    },
+    "corliss": {
+      "name": "Dr. Ingeborg Corliss",
+      "direction": "Forensic biologist at the provincial lab. Exact and fair; says what the stain can and cannot tell you.",
+      "status": "cast",
+      "voice": "Crystal Erickson",
+      "voice_id": "0SPbwsQMh0YMtHHFcLu7"
+    },
+    "thibault": {
+      "name": "Cosmo Thibault",
+      "direction": "Second-floor tenant and defence witness. Friendly, beery, sure of himself until the details come up.",
+      "status": "cast",
+      "voice": "Big E",
+      "voice_id": "HQGPWHDpDHVQkuYefgzx"
+    },
+    "quist": {
+      "name": "Gerrit Quist",
+      "direction": "Accused, 31, roofer on probation. Quick-tempered and scared; swings from sullen to shouting.",
+      "status": "cast",
+      "voice": "TheRealAtlas",
+      "voice_id": "xJO9fExbibUJlTefqOy7"
+    },
+    "lumley": {
+      "name": "Hester Lumley",
+      "direction": "Overnight baker at Daybreak Donuts, 58. Plain-spoken, grieving, angry at herself for signing.",
+      "status": "cast",
+      "voice": "Maly",
+      "voice_id": "jIcFMvTDcWn32x1PVfi0"
+    },
+    "haverty": {
+      "name": "Wren Haverty",
+      "direction": "Investigator, Northmark Police Review Office. Dry, careful, trusts machines and notebooks over memories.",
+      "status": "cast",
+      "voice": "Nicola",
+      "voice_id": "z5qaXwSY3kxWLk1ziZOr"
+    },
+    "yarrow": {
+      "name": "Cst. Tegan Yarrow",
+      "direction": "Constable, 26, who drove the cruiser. Devastated and determined not to lie about anything else.",
+      "status": "cast",
+      "voice": "Rachel - Young Energetic American Female",
+      "voice_id": "Ob4ZnSpxG4ZUg3rhlUCa"
+    },
+    "stroud": {
+      "name": "S/Sgt. Garvin Stroud",
+      "direction": "Retired staff sergeant, defence witness. Old-school, loyal, honest when asked straight.",
+      "status": "cast",
+      "voice": "Charles - Entertaining Podcast Teacher",
+      "voice_id": "W8PNteB6IWqKXhrbt1CY"
+    },
+    "merriman": {
+      "name": "Sgt. Glenn Merriman",
+      "direction": "Accused, 52, night shift patrol sergeant. Calm, paternal command voice that cracks into self-pity.",
+      "status": "cast",
+      "voice": "James A. Spillane - Narrator",
+      "voice_id": "JYS55IxaZjstFRi7f2Uv"
     }
   }
 }

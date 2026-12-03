@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 18 of 20 (slots 1 to 9) |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -40,6 +40,38 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.65.0.0.** Stage 3, Crown slot 10, the make-or-break,
+  both juries, difficulty 5, with the Chief Crown, Margot Vance, in the
+  gallery. The Crown path now has all 20 stage 3 files. *R. v. Quist* (the
+  other suspect, Venn, Haldane): an evicted roofer is charged with
+  second-degree murder after his landlord is beaten to death with a brass
+  doorstop. Hask's tidy brief leaves out a Crime Stoppers tip naming another
+  man, marked "NFA". The player finds it only by asking for the whole
+  occurrence file, which also holds the $640 in twenties, so disclosing it
+  is the price of the case. Haldane gets "the man in the tip". The Crown
+  can answer it by having Purcell follow the tip up: the loan was repaid in
+  July. The motion is a voluntariness voir dire on Quist's lie, which was
+  told before Hask's "I can talk to the Crown". Issues: who, caused,
+  intent; lesser offence manslaughter. Planned expert bots win 86%,
+  average 69% (500 runs), the hardest file in the stage on purpose.
+  *R. v. Merriman* (the sergeant, Rao, Marr): a police cruiser with no
+  lights kills a young man walking home on Larch Avenue. The patrol
+  sergeant who sent it ("I don't care how") types the only civilian
+  witness's words at 4:40, changes them at 4:52, and has her sign without
+  her glasses. Obstructing justice: changed, meant, and mattered. The
+  Crown discloses the witness's 2022 complaint and the driver's plea
+  deal. The motion admits her 911 call as a spontaneous statement.
+  Planned expert bots win 100%, average 93% (500 runs); without the call,
+  about four in five. Ten new voices cast from the free list, voice
+  sheets for both. Also: a jury's lesser verdict now reads "not guilty as
+  charged, but guilty of manslaughter" (it read "finds the accused
+  manslaughter"). *R. v. Ellery*'s plea scene now fits a guilty plea.
+  Stage 3 review scenes for both paths (`cases/career/stages.json`):
+  the defence table votes the player equity partner and Amadi asks whose
+  name they want on the door; on the Crown side Vance offers the deputy's
+  chair, expecting a no, and Crake sends the player across the aisle.
+  Stage 4's title on both paths is Founder.
 
 - **3 December 2026, 0.64.0.0.** Stage 3, Crown slot 9, both juries,
   difficulty 5. *R. v. Corvan* (the valve, Rao, Feist): a laid-off

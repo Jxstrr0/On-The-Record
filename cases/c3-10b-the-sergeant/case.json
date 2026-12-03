@@ -1,0 +1,1911 @@
+{
+  "id": "c3-10b-the-sergeant",
+  "title": "R. v. Merriman",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Obstructing justice",
+    "summary": "At 1:50 on a Sunday morning in April a Carrow police cruiser hit Rafi Ottaway, 23, a line cook walking home from his shift, as he crossed Larch Avenue in the Flats on the walk signal. He died at Westbank General. The driver, Cst. Tegan Yarrow, has pleaded guilty to dangerous driving causing death. The only civilian witness was Hester Lumley, the overnight baker at the Larch Avenue Bakery, taking out the trash. Her signed statement says she didn't see whether the cruiser's emergency lights were on, and that the man \"ran out from between parked cars\". She says she never said either thing. The sergeant who took her statement and typed it up, Glenn Merriman, 52, twenty-six years on the job, is charged with obstructing justice.",
+    "client": "lumley",
+    "prepDays": 9,
+    "lines": [
+      "c3-10b.intake.crake.01",
+      "c3-10b.intake.vance.01",
+      "c3-10b.intake.player.01",
+      "c3-10b.intake.lumley.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-10b.outcome.rao.01",
+      "c3-10b.outcome.lumley.01",
+      "c3-10b.outcome.vance.01",
+      "c3-10b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-10b.outcome.rao.02",
+      "c3-10b.outcome.lumley.02",
+      "c3-10b.outcome.vance.02"
+    ],
+    "withdrawn": [
+      "c3-10b.outcome.rao.03",
+      "c3-10b.outcome.lumley.03",
+      "c3-10b.outcome.vance.03"
+    ],
+    "hung": [
+      "c3-10b.outcome.rao.04",
+      "c3-10b.outcome.lumley.04",
+      "c3-10b.outcome.vance.04",
+      "c3-10b.outcome.crake.02"
+    ],
+    "loss": [
+      "c3-10b.outcome.rao.05",
+      "c3-10b.outcome.lumley.05",
+      "c3-10b.outcome.vance.05",
+      "c3-10b.outcome.crake.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "vance",
+      "name": "Margot Vance",
+      "role": "Chief Crown Prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "lumley",
+      "name": "Hester Lumley",
+      "role": "overnight baker, Larch Avenue Bakery"
+    },
+    {
+      "id": "haverty",
+      "name": "Wren Haverty",
+      "role": "investigator, Northmark Police Review Office"
+    },
+    {
+      "id": "reyes",
+      "name": "Cst. Jordan Reyes",
+      "role": "Carrow Police Service patrol",
+      "recurring": true
+    },
+    {
+      "id": "yarrow",
+      "name": "Cst. Tegan Yarrow",
+      "role": "Carrow Police Service, suspended"
+    },
+    {
+      "id": "stroud",
+      "name": "S/Sgt. Garvin Stroud",
+      "role": "Carrow Police Service, retired, for the defence"
+    },
+    {
+      "id": "merriman",
+      "name": "Sgt. Glenn Merriman",
+      "role": "the accused, 52, night shift patrol sergeant"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "ev:report",
+      "fact:complaint",
+      "fact:yarrow-deal"
+    ],
+    "themes": [
+      {
+        "id": "she-signed",
+        "label": "She read it and signed it",
+        "issues": [
+          "changed"
+        ],
+        "lines": [
+          "c3-10b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "her-grudge",
+        "label": "A witness with a grievance",
+        "issues": [
+          "changed"
+        ],
+        "lines": [
+          "c3-10b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "nothing-to-hide",
+        "label": "Nothing to hide",
+        "issues": [
+          "meant"
+        ],
+        "lines": [
+          "c3-10b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "changed",
+      "name": "He changed her words",
+      "question": "Did he put words in her statement that she didn't say, and leave out what she did?",
+      "start": 50
+    },
+    {
+      "id": "meant",
+      "name": "To steer the case",
+      "question": "Did he do it on purpose, to steer the investigation away from the cruiser and his own order?",
+      "start": 45
+    },
+    {
+      "id": "mattered",
+      "name": "It could mislead",
+      "question": "Was the statement something the investigation and the courts would rely on?",
+      "start": 74
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:report"
+    ],
+    "leads": [
+      {
+        "id": "notebook",
+        "label": "Get his notebook from the Review Office",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He took her account at the scene.",
+        "summary": "Wren Haverty of the Northmark Police Review Office seized Sgt. Merriman's notebook the next day. 02:20, in his handwriting: \"Wit LUMLEY H. (baker, Larch Ave) — saw cruiser W/B on Larch — 'no lights, no siren' — 'it was flying' — ped in crosswalk, walk signal.\" Nothing about parked cars.",
+        "reveals": [
+          "ev:notebook"
+        ],
+        "lines": [
+          "c3-10b.lead.player.01"
+        ]
+      },
+      {
+        "id": "typed",
+        "label": "Pull the typed statement and its history",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who typed it, and when?",
+        "summary": "The statement was typed under Sgt. Merriman's login, starting at 4:40 a.m., changed at 4:52, printed at 5:05, signed by Hester Lumley at 5:10. The 4:40 version says \"No lights, no siren.\" At 4:52 that line becomes \"I didn't see whether the emergency lights were on\", and \"The man ran out from between parked cars\" is added.",
+        "reveals": [
+          "ev:typed"
+        ],
+        "lines": [
+          "c3-10b.lead.player.02"
+        ]
+      },
+      {
+        "id": "radio",
+        "label": "Pull the radio recording",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Why was the cruiser on Larch?",
+        "summary": "1:47 a.m., a welfare check on an elderly man who hadn't answered his phone, not an emergency. Yarrow: \"Unit 14, en route, no rush call?\" Merriman: \"Get over there now. I don't care how.\" Three minutes later, Yarrow again: \"Fourteen. I've hit somebody. I've hit a pedestrian.\"",
+        "reveals": [
+          "ev:radio"
+        ],
+        "lines": [
+          "c3-10b.lead.player.03"
+        ]
+      },
+      {
+        "id": "telemetry",
+        "label": "Read the cruiser's data",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Police cars record everything.",
+        "summary": "The cruiser's event recorder: 92 km/h in a 50 zone, four seconds before impact. Emergency light circuit: off. Siren: off. Brakes at 1.1 seconds. Haverty's reconstruction puts Rafi Ottaway in the crosswalk, on the walk signal, from the moment he left the curb. There are no parked cars on that block between midnight and six; it's a snow route.",
+        "reveals": [
+          "ev:telemetry"
+        ],
+        "lines": [
+          "c3-10b.lead.haverty.01"
+        ]
+      },
+      {
+        "id": "911",
+        "label": "Get her 911 call",
+        "kind": "records",
+        "days": 1,
+        "teaser": "She called it in.",
+        "summary": "1:51 a.m., Hester Lumley to 911, shouting over the traffic: \"A police car just hit a man on Larch! It had no lights on! No siren! It was flying!\" The call lasts four minutes. Most of it is her telling Rafi Ottaway to stay with her.",
+        "reveals": [
+          "ev:911"
+        ],
+        "lines": [
+          "c3-10b.lead.player.04"
+        ]
+      },
+      {
+        "id": "lumley",
+        "label": "Talk to Hester Lumley",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The witness.",
+        "summary": "Hester Lumley, 58. She told the sergeant at the scene no lights and no siren, and that the boy was in the crosswalk. At 5:10 she signed where he pointed, without her glasses. She read the typed statement for the first time in June, when the Review Office showed it to her. The Review Office file also shows she complained in 2022 after her son was arrested by Merriman's night shift and held overnight without charge; the complaint was dismissed.",
+        "reveals": [
+          "ev:lumley"
+        ],
+        "lines": [
+          "c3-10b.lead.lumley.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:complaint"
+          ],
+          "note": "From the Review Office file: in 2022 Hester Lumley complained about Carrow police after her son was arrested by Sgt. Merriman's night shift and held overnight without charge; the complaint was dismissed."
+        }
+      },
+      {
+        "id": "reyes",
+        "label": "Find out where Reyes was",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He was on that night shift.",
+        "summary": "Cst. Jordan Reyes was writing his own reports in the patrol room at 4:40 a.m. Merriman sat at the next terminal, and Reyes heard him say, to nobody in particular, \"We'll write it up so it reads right.\" Reyes didn't think about it until the Review Office interviewed him in June. He told them then.",
+        "reveals": [
+          "ev:reyes"
+        ],
+        "lines": [
+          "c3-10b.lead.reyes.01"
+        ]
+      },
+      {
+        "id": "yarrow",
+        "label": "Talk to Cst. Yarrow, through her lawyer",
+        "kind": "interview",
+        "days": 2,
+        "teaser": "She was driving.",
+        "summary": "Cst. Tegan Yarrow pleaded guilty to dangerous driving causing death. The joint submission is two years less a day and a five-year driving prohibition, and the Crown has agreed she'll be called at Merriman's trial; nothing was promised about what she'd say. She says that at the scene, Merriman put his hand on her shoulder and told her: \"Say nothing till the association lawyer gets here. I'll handle the witness.\"",
+        "reveals": [
+          "ev:yarrow"
+        ],
+        "lines": [
+          "c3-10b.lead.yarrow.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:yarrow-deal"
+          ],
+          "note": "Cst. Tegan Yarrow's plea agreement: guilty to dangerous driving causing death, joint submission of two years less a day and a five-year driving prohibition, and the Crown will call her at Sgt. Merriman's trial; no promise as to her evidence."
+        }
+      },
+      {
+        "id": "association",
+        "label": "Ask the association rep what he saw",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He arrived at 3 a.m.",
+        "summary": "The police association's representative arrived at the scene at three, spoke to Yarrow, and left with her. He politely declines to discuss anything he heard, citing her right to counsel, and says he never met the witness.",
+        "reveals": [],
+        "lines": [
+          "c3-10b.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-911",
+      "label": "Admit Hester Lumley's 911 call",
+      "argument": "The Crown applies to play Hester Lumley's 911 call to the jury. It was made within a minute of the collision, under the stress of it, before she spoke to any officer: a spontaneous statement. And the defence says her account changed after a grievance; the call shows what she said before anyone could have changed anything.",
+      "requires": [
+        "ev:911"
+      ],
+      "grantedLines": [
+        "c3-10b.motion.rao.01"
+      ],
+      "deniedLines": [
+        "c3-10b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to a breach of the Police Act",
+    "terms": "Merriman pleads guilty to a discipline charge under the Police Act, resigns, and makes a public apology to Hester Lumley. The criminal charge is withdrawn. He keeps his pension.",
+    "pressure": {
+      "ids": [
+        "ev:notebook",
+        "ev:typed"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-10b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "her-words",
+      "label": "Her words, then his",
+      "summary": "At 2:20 he wrote down exactly what she told him: no lights, no siren. At 4:40 he typed it. At 4:52 he changed it, and at 5:10 he put the pen in her hand.",
+      "shift": {
+        "changed": 3
+      },
+      "themes": [
+        {
+          "id": "notebook",
+          "label": "His own notebook",
+          "issues": [
+            "changed"
+          ],
+          "lines": [
+            "c3-10b.opening.player.01"
+          ]
+        },
+        {
+          "id": "twelve-minutes",
+          "label": "Twelve minutes",
+          "issues": [
+            "changed",
+            "meant"
+          ],
+          "lines": [
+            "c3-10b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "his-order",
+      "label": "I don't care how",
+      "summary": "The cruiser was speeding without lights on a call that wasn't urgent, because Sergeant Merriman told Constable Yarrow he didn't care how she got there. The statement he rewrote was about his own order.",
+      "requires": [
+        "ev:radio"
+      ],
+      "shift": {
+        "meant": 4
+      },
+      "themes": [
+        {
+          "id": "dont-care",
+          "label": "I don't care how",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c3-10b.opening.player.03"
+          ]
+        },
+        {
+          "id": "handle-witness",
+          "label": "I'll handle the witness",
+          "issues": [
+            "meant",
+            "changed"
+          ],
+          "lines": [
+            "c3-10b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-car",
+      "label": "The car remembers",
+      "summary": "The cruiser's own recorder says what Hester Lumley said: 92 in a 50, no lights, no siren. The only account that ever disagreed was the one Sergeant Merriman typed.",
+      "requires": [
+        "ev:telemetry"
+      ],
+      "shift": {
+        "changed": 3,
+        "mattered": 2
+      },
+      "themes": [
+        {
+          "id": "ninety-two",
+          "label": "Ninety-two, dark",
+          "issues": [
+            "changed"
+          ],
+          "lines": [
+            "c3-10b.opening.player.05"
+          ]
+        },
+        {
+          "id": "crosswalk",
+          "label": "In the crosswalk",
+          "issues": [
+            "changed",
+            "mattered"
+          ],
+          "lines": [
+            "c3-10b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "lumley",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "lum-saw",
+          "topic": "What she saw",
+          "lines": [
+            "c3-10b.direct.player.01",
+            "c3-10b.direct.lumley.01"
+          ],
+          "effects": {
+            "changed": 6,
+            "mattered": 3
+          }
+        },
+        {
+          "id": "lum-told",
+          "topic": "What she told him",
+          "lines": [
+            "c3-10b.direct.player.02",
+            "c3-10b.direct.lumley.02"
+          ],
+          "effects": {
+            "changed": 6
+          }
+        },
+        {
+          "id": "lum-signed",
+          "topic": "Sign here",
+          "lines": [
+            "c3-10b.direct.player.03",
+            "c3-10b.direct.lumley.03"
+          ],
+          "effects": {
+            "changed": 5,
+            "meant": 3
+          },
+          "requires": [
+            "ev:lumley"
+          ]
+        },
+        {
+          "id": "lum-911",
+          "topic": "The call",
+          "lines": [
+            "c3-10b.direct.player.04",
+            "c3-10b.direct.lumley.04"
+          ],
+          "effects": {
+            "changed": 3,
+            "meant": 4
+          },
+          "requires": [
+            "granted:admit-911"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "lum-x-complaint",
+          "kind": "impeach",
+          "topic": "A grievance",
+          "lines": [
+            "c3-10b.cross.marr.01",
+            "c3-10b.cross.lumley.01"
+          ],
+          "effects": {
+            "changed": -7
+          },
+          "composure": 15,
+          "credibility": 15,
+          "requires": [
+            "fact:complaint"
+          ],
+          "after": "said:lum-told"
+        },
+        {
+          "id": "lum-x-read",
+          "kind": "question",
+          "topic": "You could have read it",
+          "lines": [
+            "c3-10b.cross.marr.02",
+            "c3-10b.cross.lumley.02"
+          ],
+          "effects": {
+            "changed": -2
+          }
+        },
+        {
+          "id": "lum-x-dark",
+          "kind": "question",
+          "topic": "Two in the morning",
+          "lines": [
+            "c3-10b.cross.marr.03",
+            "c3-10b.cross.lumley.03"
+          ],
+          "effects": {
+            "changed": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "haverty",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:notebook"
+      ],
+      "direct": [
+        {
+          "id": "hav-notebook",
+          "topic": "The notebook",
+          "lines": [
+            "c3-10b.direct.player.05",
+            "c3-10b.direct.haverty.01"
+          ],
+          "effects": {
+            "changed": 9
+          }
+        },
+        {
+          "id": "hav-versions",
+          "topic": "Two versions",
+          "lines": [
+            "c3-10b.direct.player.06",
+            "c3-10b.direct.haverty.02"
+          ],
+          "effects": {
+            "changed": 8,
+            "meant": 5
+          },
+          "requires": [
+            "ev:typed"
+          ]
+        },
+        {
+          "id": "hav-car",
+          "topic": "The car",
+          "lines": [
+            "c3-10b.direct.player.07",
+            "c3-10b.direct.haverty.03"
+          ],
+          "effects": {
+            "changed": 5,
+            "mattered": 5
+          },
+          "requires": [
+            "ev:telemetry"
+          ]
+        },
+        {
+          "id": "hav-relied",
+          "topic": "What it was for",
+          "lines": [
+            "c3-10b.direct.player.08",
+            "c3-10b.direct.haverty.04"
+          ],
+          "effects": {
+            "mattered": 8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hav-x-summary",
+          "kind": "question",
+          "topic": "Officers summarize",
+          "lines": [
+            "c3-10b.cross.marr.04",
+            "c3-10b.cross.haverty.01"
+          ],
+          "effects": {
+            "changed": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:reyes"
+      ],
+      "direct": [
+        {
+          "id": "rey-reads",
+          "topic": "Reads right",
+          "lines": [
+            "c3-10b.direct.player.09",
+            "c3-10b.direct.reyes.01"
+          ],
+          "effects": {
+            "meant": 7,
+            "changed": 3
+          }
+        },
+        {
+          "id": "rey-why",
+          "topic": "Why now",
+          "lines": [
+            "c3-10b.direct.player.10",
+            "c3-10b.direct.reyes.02"
+          ],
+          "effects": {
+            "meant": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-x-meaning",
+          "kind": "question",
+          "topic": "Reads right",
+          "lines": [
+            "c3-10b.cross.marr.05",
+            "c3-10b.cross.reyes.01"
+          ],
+          "effects": {
+            "meant": -3
+          }
+        },
+        {
+          "id": "rey-x-kell",
+          "kind": "question",
+          "topic": "Your own partner",
+          "lines": [
+            "c3-10b.cross.marr.06",
+            "c3-10b.cross.reyes.02"
+          ],
+          "effects": {
+            "meant": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "yarrow",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 55,
+      "requires": [
+        "lead:yarrow"
+      ],
+      "direct": [
+        {
+          "id": "yar-order",
+          "topic": "I don't care how",
+          "lines": [
+            "c3-10b.direct.player.11",
+            "c3-10b.direct.yarrow.01"
+          ],
+          "effects": {
+            "meant": 7,
+            "mattered": 2
+          }
+        },
+        {
+          "id": "yar-handle",
+          "topic": "I'll handle the witness",
+          "lines": [
+            "c3-10b.direct.player.12",
+            "c3-10b.direct.yarrow.02"
+          ],
+          "effects": {
+            "meant": 8,
+            "changed": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "yar-x-deal",
+          "kind": "impeach",
+          "topic": "Your deal",
+          "lines": [
+            "c3-10b.cross.marr.07",
+            "c3-10b.cross.yarrow.01"
+          ],
+          "effects": {
+            "meant": -7
+          },
+          "composure": 10,
+          "credibility": 15,
+          "requires": [
+            "fact:yarrow-deal"
+          ],
+          "after": "said:yar-handle"
+        }
+      ]
+    },
+    {
+      "id": "stroud",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "str-practice",
+          "topic": "How it is done",
+          "lines": [
+            "c3-10b.direct.marr.01",
+            "c3-10b.direct.stroud.01"
+          ],
+          "effects": {
+            "changed": -6
+          }
+        },
+        {
+          "id": "str-record",
+          "topic": "Twenty-six years",
+          "lines": [
+            "c3-10b.direct.marr.02",
+            "c3-10b.direct.stroud.02"
+          ],
+          "effects": {
+            "meant": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "str-x-read",
+          "kind": "question",
+          "topic": "Reads it to them",
+          "lines": [
+            "c3-10b.cross.player.01",
+            "c3-10b.cross.stroud.01"
+          ],
+          "effects": {
+            "changed": 4,
+            "meant": 2
+          }
+        },
+        {
+          "id": "str-x-clarify",
+          "kind": "question",
+          "topic": "Clarify with whom",
+          "lines": [
+            "c3-10b.cross.player.02",
+            "c3-10b.cross.stroud.02"
+          ],
+          "effects": {
+            "changed": 5,
+            "meant": 3
+          },
+          "requires": [
+            "ev:typed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "merriman",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "mer-clarified",
+          "topic": "Clarified",
+          "lines": [
+            "c3-10b.direct.marr.03",
+            "c3-10b.direct.merriman.01"
+          ],
+          "effects": {
+            "changed": -8
+          }
+        },
+        {
+          "id": "mer-order",
+          "topic": "The order",
+          "lines": [
+            "c3-10b.direct.marr.04",
+            "c3-10b.direct.merriman.02"
+          ],
+          "effects": {
+            "meant": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mer-x-room",
+          "kind": "impeach",
+          "topic": "She was not in the room",
+          "lines": [
+            "c3-10b.cross.player.03",
+            "c3-10b.cross.merriman.01"
+          ],
+          "effects": {
+            "changed": 9,
+            "meant": 5
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:typed"
+          ],
+          "after": "said:mer-clarified"
+        },
+        {
+          "id": "mer-x-quotes",
+          "kind": "impeach",
+          "topic": "In quotation marks",
+          "lines": [
+            "c3-10b.cross.player.04",
+            "c3-10b.cross.merriman.02"
+          ],
+          "effects": {
+            "changed": 7
+          },
+          "composure": 15,
+          "credibility": 25,
+          "requires": [
+            "ev:notebook"
+          ],
+          "after": "said:mer-clarified"
+        },
+        {
+          "id": "mer-x-handle",
+          "kind": "question",
+          "topic": "I'll handle the witness",
+          "lines": [
+            "c3-10b.cross.player.05",
+            "c3-10b.cross.merriman.03"
+          ],
+          "effects": {
+            "meant": 6
+          },
+          "requires": [
+            "ev:yarrow"
+          ]
+        },
+        {
+          "id": "mer-x-press",
+          "kind": "press",
+          "topic": "Your order",
+          "lines": [
+            "c3-10b.cross.player.06",
+            "c3-10b.cross.merriman.04"
+          ],
+          "effects": {
+            "meant": 7,
+            "changed": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-10b.cross.merriman.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-10b.broken.merriman.01"
+        ],
+        "effects": {
+          "changed": 8,
+          "meant": 9
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "notebook-ex",
+      "name": "Sgt. Merriman's notebook",
+      "description": "Notebook, Sgt. G. Merriman, p. 41. 02:20 Wit LUMLEY H. (baker, Larch Ave). Saw cruiser W/B Larch. \"no lights, no siren\". \"it was flying\". Ped in crosswalk, walk signal.",
+      "side": "claim",
+      "through": [
+        "haverty",
+        "merriman",
+        "lumley"
+      ],
+      "effects": {
+        "changed": 8
+      },
+      "requires": [
+        "ev:notebook"
+      ],
+      "lines": [
+        "c3-10b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "typed-ex",
+      "name": "The two versions",
+      "description": "Statement, H. Lumley. Version 04:40 (user GMERRIMAN): \"No lights, no siren. It was flying. He was in the crosswalk.\" Version 04:52 (user GMERRIMAN): \"I didn't see whether the emergency lights were on. The man ran out from between parked cars.\" Printed 05:05. Signed 05:10.",
+      "side": "claim",
+      "through": [
+        "haverty",
+        "merriman"
+      ],
+      "effects": {
+        "changed": 8,
+        "meant": 5
+      },
+      "requires": [
+        "ev:typed"
+      ],
+      "lines": [
+        "c3-10b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "radio-ex",
+      "name": "The radio recording",
+      "description": "01:47 Dispatch: welfare check, 300 block Larch, non-emergency. Unit 14 (Yarrow): \"En route. No rush call?\" Sgt. Merriman: \"Get over there now. I don't care how.\" 01:50 Unit 14: \"I've hit somebody. I've hit a pedestrian.\"",
+      "side": "claim",
+      "through": [
+        "yarrow",
+        "merriman",
+        "haverty"
+      ],
+      "effects": {
+        "meant": 7
+      },
+      "requires": [
+        "ev:radio"
+      ],
+      "lines": [
+        "c3-10b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "car-ex",
+      "name": "The cruiser's event recorder",
+      "description": "Unit 14, 01:50:02 to 01:50:06. Speed 92 km/h (posted 50). Emergency lights: OFF. Siren: OFF. Brake application -1.1 s. Reconstruction: pedestrian in marked crosswalk, walk signal. Snow route: no parking 00:00 to 06:00.",
+      "side": "claim",
+      "through": [
+        "haverty",
+        "merriman"
+      ],
+      "effects": {
+        "changed": 6,
+        "mattered": 3
+      },
+      "requires": [
+        "ev:telemetry"
+      ],
+      "lines": [
+        "c3-10b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "call-ex",
+      "name": "Hester Lumley's 911 call",
+      "description": "01:51. \"A police car just hit a man on Larch! It had no lights on! No siren! It was flying!\"",
+      "side": "claim",
+      "through": [
+        "lumley",
+        "merriman"
+      ],
+      "effects": {
+        "changed": 5,
+        "meant": 5
+      },
+      "requires": [
+        "granted:admit-911"
+      ],
+      "lines": [
+        "c3-10b.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-quotes",
+      "party": "claim",
+      "label": "Her words, his hand",
+      "issue": "changed",
+      "delta": 9,
+      "needs": [
+        "exhibit:notebook-ex"
+      ],
+      "lines": [
+        "c3-10b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-twelve",
+      "party": "claim",
+      "label": "Twelve minutes",
+      "issue": "changed",
+      "delta": 8,
+      "needs": [
+        "exhibit:typed-ex"
+      ],
+      "lines": [
+        "c3-10b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-order",
+      "party": "claim",
+      "label": "Whose order",
+      "issue": "meant",
+      "delta": 9,
+      "needs": [
+        "exhibit:radio-ex"
+      ],
+      "lines": [
+        "c3-10b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-car",
+      "party": "claim",
+      "label": "The car remembers",
+      "issue": "changed",
+      "delta": 6,
+      "needs": [
+        "exhibit:car-ex"
+      ],
+      "lines": [
+        "c3-10b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-relied",
+      "party": "claim",
+      "label": "The only witness",
+      "issue": "mattered",
+      "delta": 7,
+      "needs": [
+        "said:hav-relied"
+      ],
+      "lines": [
+        "c3-10b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-grudge",
+      "party": "defence",
+      "label": "A witness with a grievance",
+      "issue": "changed",
+      "delta": -8,
+      "needs": [
+        "impeached:lum-x-complaint"
+      ],
+      "lines": [
+        "c3-10b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-deal",
+      "party": "defence",
+      "label": "A constable's deal",
+      "issue": "meant",
+      "delta": -6,
+      "needs": [
+        "impeached:yar-x-deal"
+      ],
+      "lines": [
+        "c3-10b.closing.marr.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-10b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-10b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-10b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-10-bodycam"
+      ],
+      "lines": [
+        "c3-10b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-10b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-10b.recall.marr.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "trades",
+        "label": "the practical four",
+        "size": 4,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "changed"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "A plumber, a dental hygienist, a farm equipment dealer and a school bus driver. They have all signed things they didn't read, and they don't like being reminded."
+      },
+      {
+        "id": "backers",
+        "label": "the ones who back the police",
+        "size": 3,
+        "lean": -1,
+        "attention": 60,
+        "listens": [
+          "meant"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "A retired corrections officer, a security guard and a woman whose son is a constable in Greyhorn. They see a tired sergeant at the end of a long shift."
+      },
+      {
+        "id": "careful",
+        "label": "the careful three",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "changed",
+          "meant"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A paralegal, a pharmacist and a data analyst. They want the two versions side by side."
+      },
+      {
+        "id": "young",
+        "label": "the youngest two",
+        "size": 2,
+        "lean": 0,
+        "attention": 55,
+        "listens": [
+          "mattered",
+          "meant"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A cook and a student. One of them walks home from a late kitchen shift most nights."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-loyalty-card",
+    "name": "The loyalty card",
+    "description": "A Larch Avenue Bakery punch card, all ten holes punched at once, mailed by Hester Lumley with a bag of day-old cinnamon buns. On the back, in a careful hand: \"On the house, any time, forever. You read every word before you asked me to sign anything. — Hester, nights at the bakery\""
+  },
+  "lines": [
+    {
+      "id": "c3-10b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Obstructing justice. He wilfully tried to obstruct or pervert the course of justice. A fatal collision investigation is the course of justice, from the first minute. The fight is whether he changed what she said, and whether he meant to steer the investigation when he did."
+    },
+    {
+      "id": "c3-10b.intake.vance.01",
+      "speaker": "vance",
+      "text": "This is the one I'll be watching, Counsel. Rao's gallery. Gideon Marr acts for the police association, and the association is paying for every minute. A sergeant, a dead young man, and a statement. Our office has to be seen to do this properly, or not at all.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10b.intake.player.01",
+      "speaker": "player",
+      "text": "Last time Marr defended a constable, and the body camera was never switched on. This time it's paper."
+    },
+    {
+      "id": "c3-10b.intake.lumley.01",
+      "speaker": "lumley",
+      "text": "I can't read without my glasses. They were on the shelf by the ovens. He said, it's just what you told me, sign here. So I signed.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Statements get typed from notes. Get his notebook. Whatever he wrote at the scene, he wrote before he knew what it would cost."
+    },
+    {
+      "id": "c3-10b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Obstruction needs the intent to obstruct, not just a bad summary. You need a reason he'd want it changed. Look at who sent that cruiser, and how."
+    },
+    {
+      "id": "c3-10b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Juries like police sergeants. Don't make it about the badge. Make it about one sentence, and whose it is."
+    },
+    {
+      "id": "c3-10b.recall.player.01",
+      "speaker": "player",
+      "text": "Last time I prosecuted a police officer it was a constable's knee, and Reyes was his partner. Reyes told the truth when I let him. Find out where Reyes was that night."
+    },
+    {
+      "id": "c3-10b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. You've beaten me more than once. I've asked the association for a bigger budget. They said yes."
+    },
+    {
+      "id": "c3-10b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. Twenty-six years of service, and one tired witness. Shall we?"
+    },
+    {
+      "id": "c3-10b.opening.marr.01",
+      "speaker": "marr",
+      "text": "Members of the jury, Sergeant Merriman typed up what a frightened witness told him at two in the morning, and she signed every page. Summarizing is not a crime. It's paperwork."
+    },
+    {
+      "id": "c3-10b.opening.marr.02",
+      "speaker": "marr",
+      "text": "You'll learn Ms. Lumley complained about Carrow police two years ago, about this very shift. Her memory of that night has improved a great deal since."
+    },
+    {
+      "id": "c3-10b.opening.marr.03",
+      "speaker": "marr",
+      "text": "Constable Yarrow has admitted what she did. Sergeant Merriman never hid it. Twenty-six years without a single complaint upheld. What exactly was he protecting?"
+    },
+    {
+      "id": "c3-10b.lead.player.01",
+      "speaker": "player",
+      "text": "No lights, no siren. In quotation marks. In his own hand, at 2:20."
+    },
+    {
+      "id": "c3-10b.lead.player.02",
+      "speaker": "player",
+      "text": "He typed her words first. Twelve minutes later, he typed different ones."
+    },
+    {
+      "id": "c3-10b.lead.player.03",
+      "speaker": "player",
+      "text": "She asked if it was urgent. He told her he didn't care how. That's what he was writing around."
+    },
+    {
+      "id": "c3-10b.lead.haverty.01",
+      "speaker": "haverty",
+      "text": "The car doesn't remember anything differently at 4:52 in the morning. That's what I like about it."
+    },
+    {
+      "id": "c3-10b.lead.player.04",
+      "speaker": "player",
+      "text": "Forty seconds after it happened, before she'd spoken to a single police officer."
+    },
+    {
+      "id": "c3-10b.lead.lumley.01",
+      "speaker": "lumley",
+      "text": "My son. Yes. I complained, and they said everything was by the book. You think that's why I'd lie about a dead boy?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-10b.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "I've been the guy who wrote it the way it reads right. A long time ago. I know what it sounds like from the next desk.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10b.lead.yarrow.01",
+      "speaker": "yarrow",
+      "text": "I killed him. I asked if it was a rush and he said he didn't care how, and I killed a boy walking home. I'm not going to lie about the rest of it too.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.lead.player.05",
+      "speaker": "player",
+      "text": "Privileged, polite, and never met her. Nothing here."
+    },
+    {
+      "id": "c3-10b.motion.rao.01",
+      "speaker": "rao",
+      "text": "Made in the moment, under the stress of what she'd just seen, before anyone in uniform had spoken to her. And Mr. Marr's theme is that her account has grown since. The jury may hear the call. Granted."
+    },
+    {
+      "id": "c3-10b.motion.rao.02",
+      "speaker": "rao",
+      "text": "Ms. Lumley will testify, and Mr. Marr can cross-examine her. Four minutes of a dying young man on a 911 line would add more grief than proof. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10b.offer.marr.01",
+      "speaker": "marr",
+      "text": "He'll resign, plead to discipline, and apologize to Ms. Lumley in writing. No trial, no association money spent on either side, and the office avoids a jury deciding whether a sergeant is a criminal. Your Chief Crown would sleep better, I suspect."
+    },
+    {
+      "id": "c3-10b.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, you'll see Sergeant Merriman's notebook. At 2:20 he wrote what Hester Lumley told him: no lights, no siren. In quotation marks."
+    },
+    {
+      "id": "c3-10b.opening.player.02",
+      "speaker": "player",
+      "text": "At 4:40 he typed her words. At 4:52 he typed different ones."
+    },
+    {
+      "id": "c3-10b.opening.player.03",
+      "speaker": "player",
+      "text": "Constable Yarrow asked if it was a rush call. Her sergeant said, I don't care how. Three minutes later Rafi Ottaway was dead."
+    },
+    {
+      "id": "c3-10b.opening.player.04",
+      "speaker": "player",
+      "text": "At the scene he told her to say nothing, and that he'd handle the witness. He did."
+    },
+    {
+      "id": "c3-10b.opening.player.05",
+      "speaker": "player",
+      "text": "The car recorded 92 kilometres an hour, emergency lights off, siren off. It doesn't get tired at two in the morning."
+    },
+    {
+      "id": "c3-10b.opening.player.06",
+      "speaker": "player",
+      "text": "Rafi Ottaway was in the crosswalk, on the walk signal. Not running out between parked cars. The statement said otherwise, and investigators were meant to rely on it."
+    },
+    {
+      "id": "c3-10b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Lumley, what did you see on Larch Avenue?"
+    },
+    {
+      "id": "c3-10b.direct.lumley.01",
+      "speaker": "lumley",
+      "text": "A police car, westbound, so fast. No lights, no siren, nothing. The young man was in the crosswalk with his backpack. He had the walk signal. I could see the little white man lit up. I was holding a bag of trash and I just dropped it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.direct.player.02",
+      "speaker": "player",
+      "text": "What did you tell the sergeant at the scene?"
+    },
+    {
+      "id": "c3-10b.direct.lumley.02",
+      "speaker": "lumley",
+      "text": "Exactly that. No lights, no siren, it was flying, he was in the crosswalk. He wrote it down. He said, thank you, ma'am, that's very clear."
+    },
+    {
+      "id": "c3-10b.direct.player.03",
+      "speaker": "player",
+      "text": "How did you come to sign the typed statement?"
+    },
+    {
+      "id": "c3-10b.direct.lumley.03",
+      "speaker": "lumley",
+      "text": "At ten past five, in a room at the station. My glasses were at the bakery. He said, it's just what you told me, sign at the bottom of each page. I'd been up since eleven and a boy had died in front of me. I signed."
+    },
+    {
+      "id": "c3-10b.direct.player.04",
+      "speaker": "player",
+      "text": "Ms. Lumley, we've heard your 911 call. Did anyone talk to you before you made it?"
+    },
+    {
+      "id": "c3-10b.direct.lumley.04",
+      "speaker": "lumley",
+      "text": "Nobody. I made it while I was running to him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.cross.marr.01",
+      "speaker": "marr",
+      "text": "Ms. Lumley, in 2022 you complained about Carrow police after Sergeant Merriman's shift held your son overnight. The complaint was dismissed. You've had a grievance against this sergeant's shift for two years."
+    },
+    {
+      "id": "c3-10b.cross.lumley.01",
+      "speaker": "lumley",
+      "text": "I complained because my son sat in a cell all night for nothing. Yes. And I'd never seen that sergeant's face until the night he wrote down what I said.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-10b.cross.marr.02",
+      "speaker": "marr",
+      "text": "Nobody stopped you reading it. You could have asked for your glasses, or taken it home."
+    },
+    {
+      "id": "c3-10b.cross.lumley.02",
+      "speaker": "lumley",
+      "text": "I could have. I trusted him. That was my mistake. Was it a crime?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-10b.cross.marr.03",
+      "speaker": "marr",
+      "text": "It was dark, it was over in a second, and you were holding a bag of garbage. You can't be certain a light bar wasn't flashing."
+    },
+    {
+      "id": "c3-10b.cross.lumley.03",
+      "speaker": "lumley",
+      "text": "It was dark. That's how I know. Those lights make the whole street go red and blue. The street stayed dark."
+    },
+    {
+      "id": "c3-10b.direct.player.05",
+      "speaker": "player",
+      "text": "Ms. Haverty, what does Sergeant Merriman's notebook say?"
+    },
+    {
+      "id": "c3-10b.direct.haverty.01",
+      "speaker": "haverty",
+      "text": "At 2:20, in his hand: witness Lumley, \"no lights, no siren\", \"it was flying\", pedestrian in crosswalk, walk signal. In quotation marks. Nothing about parked cars anywhere in the book."
+    },
+    {
+      "id": "c3-10b.direct.player.06",
+      "speaker": "player",
+      "text": "And the typed statement?"
+    },
+    {
+      "id": "c3-10b.direct.haverty.02",
+      "speaker": "haverty",
+      "text": "Typed under his login from 4:40. The 4:40 version matches his notebook. At 4:52 \"no lights, no siren\" became \"I didn't see whether the emergency lights were on\", and the sentence about parked cars was added. Printed at 5:05, signed at 5:10."
+    },
+    {
+      "id": "c3-10b.direct.player.07",
+      "speaker": "player",
+      "text": "What did the cruiser record?"
+    },
+    {
+      "id": "c3-10b.direct.haverty.03",
+      "speaker": "haverty",
+      "text": "92 kilometres an hour in a 50, four seconds before impact. Emergency lights off. Siren off. Mr. Ottaway was in the crosswalk, on the walk signal, from the moment he left the curb. And that block is a snow route: no parked cars after midnight."
+    },
+    {
+      "id": "c3-10b.direct.player.08",
+      "speaker": "player",
+      "text": "What was the signed statement used for?"
+    },
+    {
+      "id": "c3-10b.direct.haverty.04",
+      "speaker": "haverty",
+      "text": "It was the only civilian account in the file. It went to the collision reconstructionist, to the coroner and to my office. Until we found the notebook, it was the account we'd have relied on."
+    },
+    {
+      "id": "c3-10b.cross.marr.04",
+      "speaker": "marr",
+      "text": "Ms. Haverty, officers summarize witnesses' words in typed statements every day. Notes are shorthand."
+    },
+    {
+      "id": "c3-10b.cross.haverty.01",
+      "speaker": "haverty",
+      "text": "They summarize. They don't usually turn \"no lights\" into \"I didn't see the lights\" twelve minutes after typing \"no lights\"."
+    },
+    {
+      "id": "c3-10b.direct.player.09",
+      "speaker": "player",
+      "text": "Constable Reyes, where were you at 4:40 that morning?"
+    },
+    {
+      "id": "c3-10b.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "Patrol room, at my terminal. The sergeant sat down at the one beside me with a coffee and said, \"We'll write it up so it reads right.\" Then he typed for a while."
+    },
+    {
+      "id": "c3-10b.direct.player.10",
+      "speaker": "player",
+      "text": "Why did you come forward?"
+    },
+    {
+      "id": "c3-10b.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "The Review Office asked me. I could have said I didn't remember. I've done that before, about a partner. I didn't like who I was afterwards.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10b.cross.marr.05",
+      "speaker": "marr",
+      "text": "Constable, \"so it reads right\" is what every officer says about every report. Spelling, grammar, times in order."
+    },
+    {
+      "id": "c3-10b.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "Sometimes. That's not how it sounded at 4:40 that morning.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10b.cross.marr.06",
+      "speaker": "marr",
+      "text": "You've testified against a fellow officer before, Constable. Your own partner. Some would say you've made a habit of it."
+    },
+    {
+      "id": "c3-10b.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "I testified to what I saw then too. Eventually.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10b.direct.player.11",
+      "speaker": "player",
+      "text": "Constable Yarrow, why were you driving at 92 without lights?"
+    },
+    {
+      "id": "c3-10b.direct.yarrow.01",
+      "speaker": "yarrow",
+      "text": "I asked the sergeant if it was a rush call. He said, get over there now, I don't care how. I took it as an order. It was my foot on the pedal. I know that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.direct.player.12",
+      "speaker": "player",
+      "text": "What did he say to you at the scene?"
+    },
+    {
+      "id": "c3-10b.direct.yarrow.02",
+      "speaker": "yarrow",
+      "text": "He put his hand on my shoulder and said, \"Say nothing till the association lawyer gets here. I'll handle the witness.\"",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.cross.marr.07",
+      "speaker": "marr",
+      "text": "Constable, you killed a young man, and the Crown agreed to ask for two years less a day. Part of that deal is that you're here today, testifying against your sergeant."
+    },
+    {
+      "id": "c3-10b.cross.yarrow.01",
+      "speaker": "yarrow",
+      "text": "Part of my deal is that I'm here. Nobody told me what to say. I asked. They said, the truth, and that's all.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.exhibit.player.01",
+      "speaker": "player",
+      "text": "In quotation marks. His own hand."
+    },
+    {
+      "id": "c3-10b.exhibit.player.02",
+      "speaker": "player",
+      "text": "4:40, her words. 4:52, his."
+    },
+    {
+      "id": "c3-10b.exhibit.player.03",
+      "speaker": "player",
+      "text": "No rush call? I don't care how."
+    },
+    {
+      "id": "c3-10b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Lights off. Siren off."
+    },
+    {
+      "id": "c3-10b.exhibit.player.05",
+      "speaker": "player",
+      "text": "Forty seconds after. Before anyone in uniform spoke to her."
+    },
+    {
+      "id": "c3-10b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Staff Sergeant Stroud, how are witness statements usually taken at a fatal collision?"
+    },
+    {
+      "id": "c3-10b.direct.stroud.01",
+      "speaker": "stroud",
+      "text": "Notes at the scene, shorthand. Then an officer types a clean statement from the notes and the conversation, reads it to the witness or lets them read it, and they sign. You clarify. People say things at the scene they aren't sure of later."
+    },
+    {
+      "id": "c3-10b.direct.marr.02",
+      "speaker": "marr",
+      "text": "You supervised Sergeant Merriman?"
+    },
+    {
+      "id": "c3-10b.direct.stroud.02",
+      "speaker": "stroud",
+      "text": "For nine years. Careful, fair, never a complaint against him upheld. The last man I'd expect to cut a corner."
+    },
+    {
+      "id": "c3-10b.cross.player.01",
+      "speaker": "player",
+      "text": "You said the officer reads it to the witness or lets them read it. Ms. Lumley had no glasses. Should Sergeant Merriman have read it to her?"
+    },
+    {
+      "id": "c3-10b.cross.stroud.01",
+      "speaker": "stroud",
+      "text": "He should have. Yes."
+    },
+    {
+      "id": "c3-10b.cross.player.02",
+      "speaker": "player",
+      "text": "When an officer clarifies, he clarifies with the witness. Did anyone ask Ms. Lumley whether she was unsure about the lights, between 4:40 and 4:52?"
+    },
+    {
+      "id": "c3-10b.cross.stroud.02",
+      "speaker": "stroud",
+      "text": "She wasn't in the room then. I wouldn't know."
+    },
+    {
+      "id": "c3-10b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Sergeant, why did you change the line about the lights?"
+    },
+    {
+      "id": "c3-10b.direct.merriman.01",
+      "speaker": "merriman",
+      "text": "When I took her statement she was in shock. Later, at the station, she said she wasn't sure about the lights, she'd only seen it for a second. I typed what she was sure of. She signed it."
+    },
+    {
+      "id": "c3-10b.direct.marr.04",
+      "speaker": "marr",
+      "text": "\"I don't care how.\" What did you mean?"
+    },
+    {
+      "id": "c3-10b.direct.merriman.02",
+      "speaker": "merriman",
+      "text": "Get there quickly and safely. Every officer knows what that means. I'd never tell a constable to drive like that. Never."
+    },
+    {
+      "id": "c3-10b.cross.player.03",
+      "speaker": "player",
+      "text": "Sergeant, Ms. Lumley was in an interview room down the hall from 4:30 until 5:05. You were in the patrol room, at your terminal, from 4:40. When exactly did she tell you she wasn't sure?"
+    },
+    {
+      "id": "c3-10b.cross.merriman.01",
+      "speaker": "merriman",
+      "text": "Earlier. At the scene, maybe. Later on. It was a long night.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10b.cross.player.04",
+      "speaker": "player",
+      "text": "At 2:20 you put \"no lights, no siren\" in quotation marks in your notebook. Officers use quotation marks for a witness's exact words. Why?"
+    },
+    {
+      "id": "c3-10b.cross.merriman.02",
+      "speaker": "merriman",
+      "text": "Habit. It's how I write.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10b.cross.player.05",
+      "speaker": "player",
+      "text": "\"Say nothing till the association lawyer gets here. I'll handle the witness.\" You said that to Constable Yarrow with your hand on her shoulder."
+    },
+    {
+      "id": "c3-10b.cross.merriman.03",
+      "speaker": "merriman",
+      "text": "I meant I'd take the statement. That's my job."
+    },
+    {
+      "id": "c3-10b.cross.player.06",
+      "speaker": "player",
+      "text": "She asked if it was a rush call and you said you didn't care how. Rafi Ottaway died because of how. And that statement was the one thing in the file that could make it his fault and not yours."
+    },
+    {
+      "id": "c3-10b.cross.merriman.04",
+      "speaker": "merriman",
+      "text": "Twenty-six years! One sentence on a radio at the end of a twelve-hour shift, and I'm supposed to let it end me!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-10b.cross.merriman.05",
+      "speaker": "merriman",
+      "text": "I typed what she was sure of."
+    },
+    {
+      "id": "c3-10b.broken.merriman.01",
+      "speaker": "merriman",
+      "text": "I read it back at 4:40 and I could hear how it would sound. No lights. No siren. And my voice on the radio, I don't care how. Tegan's twenty-six. I thought, the lights could go either way, nobody can prove the lights, and the kid's gone whatever I type. So I typed it. And then I handed that woman the pen.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.closing.player.01",
+      "speaker": "player",
+      "text": "At 2:20 Sergeant Merriman wrote Hester Lumley's words in quotation marks. No lights, no siren. Two and a half hours later he typed the opposite, and handed her the pen."
+    },
+    {
+      "id": "c3-10b.closing.player.02",
+      "speaker": "player",
+      "text": "4:40, her words. 4:52, his. She wasn't in the room. Nobody clarified anything with anyone."
+    },
+    {
+      "id": "c3-10b.closing.player.03",
+      "speaker": "player",
+      "text": "Why would a sergeant with twenty-six good years change one sentence? Because the sentence was about his own order. No rush call? I don't care how."
+    },
+    {
+      "id": "c3-10b.closing.player.04",
+      "speaker": "player",
+      "text": "The cruiser recorded lights off, siren off. Hester Lumley said lights off, siren off. Only one account ever disagreed, and he typed it."
+    },
+    {
+      "id": "c3-10b.closing.player.05",
+      "speaker": "player",
+      "text": "It was the only civilian account of how Rafi Ottaway died. It went to the coroner, to the reconstructionist and to the investigators. That is the course of justice."
+    },
+    {
+      "id": "c3-10b.closing.marr.01",
+      "speaker": "marr",
+      "text": "Ms. Lumley signed every page. Two years earlier she complained about this sergeant's shift. Her account has only grown since. You cannot be sure which version of her is the true one."
+    },
+    {
+      "id": "c3-10b.closing.marr.02",
+      "speaker": "marr",
+      "text": "Constable Yarrow got a joint submission of two years less a day for killing a young man, and part of that arrangement was this trial. \"I'll handle the witness\" means I'll take the statement. It is a sergeant's job."
+    },
+    {
+      "id": "c3-10b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Members of the jury, on the charge of obstructing justice, how do you find the accused? Guilty. Thank you. Sergeant Merriman, I'll hear submissions on sentence. I will want to hear from Mr. Ottaway's family."
+    },
+    {
+      "id": "c3-10b.outcome.lumley.01",
+      "speaker": "lumley",
+      "text": "I'm going to go and see Rafi's mother. I couldn't, before. I couldn't tell her I'd signed it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.outcome.vance.01",
+      "speaker": "vance",
+      "text": "You prosecuted a sergeant without once making it about the police. One sentence, and whose it was. I've watched you do this for three years, Counsel. Come and see me tomorrow. We should talk about what you do next."
+    },
+    {
+      "id": "c3-10b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Reyes sat in the back row in uniform. He stood up when the jury came in. I'd never seen him do that."
+    },
+    {
+      "id": "c3-10b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "On the Crown's application, the charge is withdrawn, on the terms filed. Sergeant Merriman has resigned."
+    },
+    {
+      "id": "c3-10b.outcome.lumley.02",
+      "speaker": "lumley",
+      "text": "He wrote me a letter. I read it with my glasses on. It's three lines.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.outcome.vance.02",
+      "speaker": "vance",
+      "text": "A resignation and a letter. The association will call it a quiet ending. Be sure you could explain to Ms. Lumley, and to Rafi Ottaway's mother, why it was the right one."
+    },
+    {
+      "id": "c3-10b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-10b.outcome.lumley.03",
+      "speaker": "lumley",
+      "text": "So I'm the one who signed it, and nobody did anything.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-10b.outcome.vance.03",
+      "speaker": "vance",
+      "text": "If you couldn't prove it, withdrawing was honest. But you'll explain it to Ms. Lumley yourself, and then to me, in that order.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10b.outcome.rao.04",
+      "speaker": "rao",
+      "text": "Members of the jury, you tell me you are unable to agree, and that further time won't help. I declare a mistrial. Thank you for your service."
+    },
+    {
+      "id": "c3-10b.outcome.lumley.04",
+      "speaker": "lumley",
+      "text": "Some of them looked at him like he was their dad. I know that look. I gave it to him too, at two in the morning.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.outcome.vance.04",
+      "speaker": "vance",
+      "text": "Marr found three jurors who'd never convict a sergeant on paper. If we retry it, the two versions go up side by side on the first morning, and stay up."
+    },
+    {
+      "id": "c3-10b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Hung on a cop is still a jury that took it seriously. That's not nothing."
+    },
+    {
+      "id": "c3-10b.outcome.rao.05",
+      "speaker": "rao",
+      "text": "Not guilty. Sergeant Merriman, you're free to go."
+    },
+    {
+      "id": "c3-10b.outcome.lumley.05",
+      "speaker": "lumley",
+      "text": "So I signed a lie, and it's my fault for not having my glasses.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10b.outcome.vance.05",
+      "speaker": "vance",
+      "text": "Marr made it about Ms. Lumley's complaint and a sergeant's long shift. You needed it to be one sentence typed twice, twelve minutes apart.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Rafi Ottaway's mother was in the second row. Go and talk to her before she leaves the building."
+    }
+  ]
+}

@@ -1,0 +1,2029 @@
+{
+  "id": "c3-10a-other-suspect",
+  "title": "R. v. Quist",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Second-degree murder",
+    "summary": "Thaddeus Kerrigan, 63, owned a rooming house on Willow Street in the Flats: nine rooms, a shared kitchen, an office by the front door where he kept the rent book and a cash box. On a Thursday in February he was found on his office floor, beaten to death with the brass doorstop he used to prop the door open. That afternoon he had evicted Gerrit Quist, 31, a roofer on probation, for $2,400 in unpaid rent, and the whole house heard them shouting. Det. Sgt. Wendell Hask's Major Crimes unit arrested Quist the next morning. Quist says he was at his girlfriend's all night. Hask's brief is forty pages long and very tidy.",
+    "client": "vesey",
+    "prepDays": 9,
+    "lines": [
+      "c3-10a.intake.crake.01",
+      "c3-10a.intake.vance.01",
+      "c3-10a.intake.player.01",
+      "c3-10a.intake.crake.02"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-10a.outcome.venn.01",
+      "c3-10a.outcome.vesey.01",
+      "c3-10a.outcome.vance.01",
+      "c3-10a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-10a.outcome.venn.02",
+      "c3-10a.outcome.vesey.02",
+      "c3-10a.outcome.vance.02",
+      "c3-10a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-10a.outcome.venn.03",
+      "c3-10a.outcome.vesey.03",
+      "c3-10a.outcome.vance.03"
+    ],
+    "hung": [
+      "c3-10a.outcome.venn.04",
+      "c3-10a.outcome.vesey.04",
+      "c3-10a.outcome.vance.04",
+      "c3-10a.outcome.crake.03"
+    ],
+    "loss": [
+      "c3-10a.outcome.venn.05",
+      "c3-10a.outcome.vesey.05",
+      "c3-10a.outcome.vance.05",
+      "c3-10a.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "vance",
+      "name": "Margot Vance",
+      "role": "Chief Crown Prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "vesey",
+      "name": "Ottilie Vesey",
+      "role": "tenant across the hall, 70"
+    },
+    {
+      "id": "marlowe",
+      "name": "Fenella Marlowe",
+      "role": "Gerrit Quist's girlfriend"
+    },
+    {
+      "id": "benedek",
+      "name": "Dr. Anneliese Benedek",
+      "role": "forensic pathologist",
+      "recurring": true
+    },
+    {
+      "id": "corliss",
+      "name": "Dr. Ingeborg Corliss",
+      "role": "forensic biologist, provincial lab"
+    },
+    {
+      "id": "hask",
+      "name": "Det. Sgt. Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    },
+    {
+      "id": "purcell",
+      "name": "Det. Cst. Leanne Purcell",
+      "role": "Carrow Police Service, the Crown's investigator",
+      "recurring": true
+    },
+    {
+      "id": "thibault",
+      "name": "Cosmo Thibault",
+      "role": "tenant on the second floor"
+    },
+    {
+      "id": "quist",
+      "name": "Gerrit Quist",
+      "role": "the accused, 31, roofer"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "ev:report",
+      "fact:tip"
+    ],
+    "themes": [
+      {
+        "id": "the-other-man",
+        "label": "The man in the tip",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-10a.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "he-found-him",
+        "label": "He found him",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-10a.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "a-fight",
+        "label": "If anything, a fight",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "c3-10a.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "who",
+      "name": "It was him",
+      "question": "Was it Gerrit Quist who killed Thaddeus Kerrigan?",
+      "start": 42
+    },
+    {
+      "id": "caused",
+      "name": "It killed him",
+      "question": "Did the blows cause Thaddeus Kerrigan's death?",
+      "start": 70
+    },
+    {
+      "id": "intent",
+      "name": "He meant it",
+      "question": "Did he mean to kill, or mean to cause harm he knew was likely to kill and not care whether it did?",
+      "start": 61
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:report"
+    ],
+    "leads": [
+      {
+        "id": "benedek",
+        "label": "Read the autopsy",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "Nine blows.",
+        "summary": "Dr. Anneliese Benedek: nine blows to the head with the brass doorstop, at least four of them after Mr. Kerrigan was on the floor; defensive bruising on both forearms. Time of death between 10:30 p.m. and 12:30 a.m.",
+        "reveals": [
+          "ev:autopsy"
+        ],
+        "lines": [
+          "c3-10a.lead.benedek.01"
+        ]
+      },
+      {
+        "id": "vesey",
+        "label": "Talk to the tenant across the hall",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Ottilie Vesey hears everything.",
+        "summary": "Ottilie Vesey, 70, room 2, across the hall from the office. At about four she heard Kerrigan tell Quist he had till Saturday, and Quist shout, \"You'll be sorry you did this, old man.\" At about a quarter past eleven she heard the front door, footsteps to the office, a man's voice she thinks was Quist's, then a bang \"like a dropped sack of potatoes\" and the front door again. She didn't look. She doesn't open her door after dark.",
+        "reveals": [
+          "ev:argument"
+        ],
+        "lines": [
+          "c3-10a.lead.vesey.01"
+        ]
+      },
+      {
+        "id": "marlowe",
+        "label": "Talk to Quist's girlfriend",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He says he was at her place all night.",
+        "summary": "Fenella Marlowe says Gerrit came to her apartment after the eviction, drank, and left at about eleven, \"wound right up\", saying he was going to get his damage deposit back \"one way or another\". He came back around midnight with wet boots and went straight to the shower. Hask's brief says she \"confirms he was at her residence\". She says Hask never asked her what time he left.",
+        "reveals": [
+          "ev:left"
+        ],
+        "lines": [
+          "c3-10a.lead.marlowe.01"
+        ]
+      },
+      {
+        "id": "fullfile",
+        "label": "Ask for the whole occurrence file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Not the brief. Everything that came in.",
+        "summary": "The full occurrence file is 212 pages. Most of it is the brief's raw material. Two things are not in the brief. The property sheet: Quist had $640 in twenties in his pocket when he was arrested, after telling his probation officer that week he was broke; Kerrigan's rent book shows $1,100 collected that Thursday, and the cash box was empty. And a Crime Stoppers tip, two days after the killing: \"Perry Saul did Kerrigan. Kerrigan owed money to the people Saul collects for.\" Hask's handwriting beside it: \"Quist in custody. NFA.\"",
+        "reveals": [
+          "ev:cash"
+        ],
+        "lines": [
+          "c3-10a.lead.player.01",
+          "c3-10a.lead.crake.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:tip"
+          ],
+          "note": "From the occurrence file, left out of the brief: an anonymous Crime Stoppers tip two days after the killing naming Perry Saul, a debt collector, and saying Kerrigan owed money to the people Saul collects for; Det. Sgt. Hask's note: \"Quist in custody. NFA.\""
+        }
+      },
+      {
+        "id": "lab",
+        "label": "Read the lab report on the boots",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Quist's boots were seized at his girlfriend's.",
+        "summary": "Dr. Ingeborg Corliss, provincial lab: Thaddeus Kerrigan's blood in the tread of Quist's left work boot and a smear on the cuff of his parka, both partly washed. The pattern on the boot is transfer from stepping in blood, not spatter. The doorstop was wiped; no usable prints or DNA on it.",
+        "reveals": [
+          "ev:boot"
+        ],
+        "lines": [
+          "c3-10a.lead.player.02"
+        ]
+      },
+      {
+        "id": "interview",
+        "label": "Watch the whole interview",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Six hours with Hask.",
+        "summary": "Six hours and ten minutes. For the first hour Quist says, again and again, \"I was at Fenella's all night.\" At 3:40 in, Hask leans in: \"It'll go a lot easier on you if you just tell me what happened, Gerrit. I can talk to the Crown.\" Quist says nothing more about where he was for the rest of the interview. He never says he found a body.",
+        "reveals": [
+          "ev:interview"
+        ],
+        "lines": [
+          "c3-10a.lead.player.03"
+        ]
+      },
+      {
+        "id": "saul",
+        "label": "Have the tip followed up properly",
+        "kind": "interview",
+        "days": 2,
+        "teaser": "Det. Cst. Purcell can run it.",
+        "summary": "Det. Cst. Leanne Purcell, eleven months late. Kerrigan did borrow $15,000 in March from a private lender Perry Saul collects for, and Saul visited the rooming house twice in May. But Kerrigan paid it off in full in July, out of a second mortgage; the lender's ledger and the bank both show it. Saul's phone sat at his apartment in Westbank from 8 p.m. to 7 a.m. that night, and his partner says he was home. Nobody ever compared Saul to anything, because there was nothing on the doorstop to compare.",
+        "requires": [
+          "lead:fullfile"
+        ],
+        "reveals": [
+          "ev:saul"
+        ],
+        "lines": [
+          "c3-10a.lead.purcell.01"
+        ]
+      },
+      {
+        "id": "canvass",
+        "label": "Recanvass the street",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Someone may have seen something.",
+        "summary": "Purcell knocks on every door on Willow Street. Nobody remembers that night. The Ferry Street Market's cameras face the other way, and the house two doors down had its doorbell camera unplugged for the winter.",
+        "reveals": [],
+        "lines": [
+          "c3-10a.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-statement",
+      "label": "Prove the statement was voluntary",
+      "argument": "The Crown applies to put Gerrit Quist's statement to Det. Sgt. Hask before the jury, and must prove it was voluntary. The recording shows he said \"I was at Fenella's all night\" more than twenty times in the first hour, two and a half hours before the sergeant said anything about going easier or talking to the Crown. Nothing he said after that is relied on.",
+      "requires": [
+        "ev:interview"
+      ],
+      "grantedLines": [
+        "c3-10a.motion.venn.01"
+      ],
+      "deniedLines": [
+        "c3-10a.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to manslaughter",
+    "terms": "Quist pleads guilty to manslaughter. A joint submission: nine years, less time served, and a weapons prohibition for life. The tip, the interview and Sergeant Hask never come out in a courtroom.",
+    "pressure": {
+      "ids": [
+        "ev:autopsy",
+        "ev:boot"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-10a.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-deposit",
+      "label": "One way or another",
+      "summary": "Evicted at four, drinking by seven, out the door at eleven saying he'd get his deposit back one way or another. He went back to the office, and Thaddeus Kerrigan said no.",
+      "shift": {
+        "who": 3
+      },
+      "themes": [
+        {
+          "id": "evicted",
+          "label": "Evicted at four",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-10a.opening.player.01"
+          ]
+        },
+        {
+          "id": "one-way",
+          "label": "One way or another",
+          "issues": [
+            "who",
+            "intent"
+          ],
+          "lines": [
+            "c3-10a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nine-blows",
+      "label": "Nine blows, four on the floor",
+      "summary": "A fight is one blow, two. Nine blows with a brass doorstop, four of them to a man already lying on the floor, is a man who meant it.",
+      "requires": [
+        "ev:autopsy"
+      ],
+      "shift": {
+        "intent": 4
+      },
+      "themes": [
+        {
+          "id": "on-the-floor",
+          "label": "Four on the floor",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "c3-10a.opening.player.03"
+          ]
+        },
+        {
+          "id": "his-boot",
+          "label": "His boot in the blood",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-10a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "we-checked",
+      "label": "We checked",
+      "summary": "The defence will tell you the police ignored another man. They did. The Crown didn't. We followed that tip to the end, and it ends in Westbank, at home, with a loan paid off in July.",
+      "requires": [
+        "ev:saul"
+      ],
+      "shift": {
+        "who": 4
+      },
+      "themes": [
+        {
+          "id": "paid-off",
+          "label": "Paid off in July",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-10a.opening.player.05"
+          ]
+        },
+        {
+          "id": "twenties",
+          "label": "Twenties",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-10a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "vesey",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "ves-sorry",
+          "topic": "You'll be sorry",
+          "lines": [
+            "c3-10a.direct.player.01",
+            "c3-10a.direct.vesey.01"
+          ],
+          "effects": {
+            "who": 5,
+            "intent": 3
+          }
+        },
+        {
+          "id": "ves-night",
+          "topic": "Eleven fifteen",
+          "lines": [
+            "c3-10a.direct.player.02",
+            "c3-10a.direct.vesey.02"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "requires": [
+            "ev:argument"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ves-x-voice",
+          "kind": "question",
+          "topic": "You thought",
+          "lines": [
+            "c3-10a.cross.haldane.01",
+            "c3-10a.cross.vesey.01"
+          ],
+          "effects": {
+            "who": -3
+          }
+        },
+        {
+          "id": "ves-x-may",
+          "kind": "question",
+          "topic": "Other visitors",
+          "lines": [
+            "c3-10a.cross.haldane.02",
+            "c3-10a.cross.vesey.02"
+          ],
+          "effects": {
+            "who": -2
+          },
+          "requires": [
+            "fact:tip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marlowe",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 60,
+      "requires": [
+        "lead:marlowe"
+      ],
+      "direct": [
+        {
+          "id": "mar-left",
+          "topic": "He left at eleven",
+          "lines": [
+            "c3-10a.direct.player.03",
+            "c3-10a.direct.marlowe.01"
+          ],
+          "effects": {
+            "who": 7,
+            "intent": 3
+          }
+        },
+        {
+          "id": "mar-shower",
+          "topic": "Wet boots",
+          "lines": [
+            "c3-10a.direct.player.04",
+            "c3-10a.direct.marlowe.02"
+          ],
+          "effects": {
+            "who": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mar-x-asked",
+          "kind": "question",
+          "topic": "Nobody asked",
+          "lines": [
+            "c3-10a.cross.haldane.03",
+            "c3-10a.cross.marlowe.01"
+          ],
+          "effects": {
+            "who": -2
+          }
+        },
+        {
+          "id": "mar-x-gentle",
+          "kind": "question",
+          "topic": "Ever hit you",
+          "lines": [
+            "c3-10a.cross.haldane.04",
+            "c3-10a.cross.marlowe.02"
+          ],
+          "effects": {
+            "intent": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "benedek",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:benedek"
+      ],
+      "direct": [
+        {
+          "id": "ben-blows",
+          "topic": "Nine blows",
+          "lines": [
+            "c3-10a.direct.player.05",
+            "c3-10a.direct.benedek.01"
+          ],
+          "effects": {
+            "intent": 6,
+            "caused": 10
+          }
+        },
+        {
+          "id": "ben-floor",
+          "topic": "Four on the floor",
+          "lines": [
+            "c3-10a.direct.player.06",
+            "c3-10a.direct.benedek.02"
+          ],
+          "effects": {
+            "intent": 9
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ben-x-who",
+          "kind": "question",
+          "topic": "Not who",
+          "lines": [
+            "c3-10a.cross.haldane.05",
+            "c3-10a.cross.benedek.01"
+          ],
+          "effects": {
+            "who": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "corliss",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:lab"
+      ],
+      "direct": [
+        {
+          "id": "cor-boot",
+          "topic": "The boot",
+          "lines": [
+            "c3-10a.direct.player.07",
+            "c3-10a.direct.corliss.01"
+          ],
+          "effects": {
+            "who": 8
+          }
+        },
+        {
+          "id": "cor-wash",
+          "topic": "Washed",
+          "lines": [
+            "c3-10a.direct.player.08",
+            "c3-10a.direct.corliss.02"
+          ],
+          "effects": {
+            "who": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "cor-x-transfer",
+          "kind": "question",
+          "topic": "Stepping in it",
+          "lines": [
+            "c3-10a.cross.haldane.06",
+            "c3-10a.cross.corliss.01"
+          ],
+          "effects": {
+            "who": -5
+          }
+        },
+        {
+          "id": "cor-x-doorstop",
+          "kind": "question",
+          "topic": "The doorstop",
+          "lines": [
+            "c3-10a.cross.haldane.07",
+            "c3-10a.cross.corliss.02"
+          ],
+          "effects": {
+            "who": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "has-arrest",
+          "topic": "The arrest",
+          "lines": [
+            "c3-10a.direct.player.09",
+            "c3-10a.direct.hask.01"
+          ],
+          "effects": {
+            "who": 4
+          }
+        },
+        {
+          "id": "has-lie",
+          "topic": "At Fenella's all night",
+          "lines": [
+            "c3-10a.direct.player.10",
+            "c3-10a.direct.hask.02"
+          ],
+          "effects": {
+            "who": 7
+          },
+          "requires": [
+            "granted:admit-statement"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "has-x-nfa",
+          "kind": "impeach",
+          "topic": "No further action",
+          "lines": [
+            "c3-10a.cross.haldane.08",
+            "c3-10a.cross.hask.01"
+          ],
+          "effects": {
+            "who": -8
+          },
+          "composure": 5,
+          "credibility": 20,
+          "requires": [
+            "fact:tip"
+          ],
+          "after": "said:has-arrest"
+        },
+        {
+          "id": "has-x-easier",
+          "kind": "impeach",
+          "topic": "Go easier",
+          "lines": [
+            "c3-10a.cross.haldane.09",
+            "c3-10a.cross.hask.02"
+          ],
+          "effects": {
+            "who": -2
+          },
+          "composure": 5,
+          "credibility": 10,
+          "requires": [
+            "granted:admit-statement"
+          ],
+          "after": "said:has-lie"
+        },
+        {
+          "id": "has-x-marlowe",
+          "kind": "question",
+          "topic": "When he left",
+          "lines": [
+            "c3-10a.cross.haldane.10",
+            "c3-10a.cross.hask.03"
+          ],
+          "effects": {
+            "who": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:saul"
+      ],
+      "direct": [
+        {
+          "id": "pur-loan",
+          "topic": "The loan",
+          "lines": [
+            "c3-10a.direct.player.11",
+            "c3-10a.direct.purcell.01"
+          ],
+          "effects": {
+            "who": 7
+          }
+        },
+        {
+          "id": "pur-phone",
+          "topic": "Westbank",
+          "lines": [
+            "c3-10a.direct.player.12",
+            "c3-10a.direct.purcell.02"
+          ],
+          "effects": {
+            "who": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-x-late",
+          "kind": "question",
+          "topic": "Eleven months",
+          "lines": [
+            "c3-10a.cross.haldane.11",
+            "c3-10a.cross.purcell.01"
+          ],
+          "effects": {
+            "who": -3
+          }
+        },
+        {
+          "id": "pur-x-phone",
+          "kind": "question",
+          "topic": "A phone at home",
+          "lines": [
+            "c3-10a.cross.haldane.12",
+            "c3-10a.cross.purcell.02"
+          ],
+          "effects": {
+            "who": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "thibault",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "thi-bald",
+          "topic": "A big bald man",
+          "lines": [
+            "c3-10a.direct.haldane.01",
+            "c3-10a.direct.thibault.01"
+          ],
+          "effects": {
+            "who": -8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "thi-x-told",
+          "kind": "question",
+          "topic": "Eleven months",
+          "lines": [
+            "c3-10a.cross.player.01",
+            "c3-10a.cross.thibault.01"
+          ],
+          "effects": {
+            "who": 3
+          }
+        },
+        {
+          "id": "thi-x-beers",
+          "kind": "question",
+          "topic": "The stair light",
+          "lines": [
+            "c3-10a.cross.player.02",
+            "c3-10a.cross.thibault.02"
+          ],
+          "effects": {
+            "who": 4
+          }
+        },
+        {
+          "id": "thi-x-hood",
+          "kind": "question",
+          "topic": "A parka",
+          "lines": [
+            "c3-10a.cross.player.03",
+            "c3-10a.cross.thibault.03"
+          ],
+          "effects": {
+            "who": 4
+          },
+          "requires": [
+            "ev:boot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quist",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 45,
+      "direct": [
+        {
+          "id": "qui-found",
+          "topic": "He found him",
+          "lines": [
+            "c3-10a.direct.haldane.02",
+            "c3-10a.direct.quist.01"
+          ],
+          "effects": {
+            "who": -9
+          }
+        },
+        {
+          "id": "qui-sorry",
+          "topic": "You'll be sorry",
+          "lines": [
+            "c3-10a.direct.haldane.03",
+            "c3-10a.direct.quist.02"
+          ],
+          "effects": {
+            "who": -3,
+            "intent": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "qui-x-lie",
+          "kind": "impeach",
+          "topic": "At Fenella's all night",
+          "lines": [
+            "c3-10a.cross.player.04",
+            "c3-10a.cross.quist.01"
+          ],
+          "effects": {
+            "who": 9
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "granted:admit-statement"
+          ],
+          "after": "said:qui-found"
+        },
+        {
+          "id": "qui-x-twenties",
+          "kind": "impeach",
+          "topic": "Thirty-two twenties",
+          "lines": [
+            "c3-10a.cross.player.05",
+            "c3-10a.cross.quist.02"
+          ],
+          "effects": {
+            "who": 8
+          },
+          "composure": 15,
+          "credibility": 30,
+          "requires": [
+            "ev:cash"
+          ],
+          "after": "said:qui-found"
+        },
+        {
+          "id": "qui-x-scrub",
+          "kind": "question",
+          "topic": "Scrubbed",
+          "lines": [
+            "c3-10a.cross.player.06",
+            "c3-10a.cross.quist.03"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "requires": [
+            "ev:boot"
+          ]
+        },
+        {
+          "id": "qui-x-press",
+          "kind": "press",
+          "topic": "He said no",
+          "lines": [
+            "c3-10a.cross.player.07",
+            "c3-10a.cross.quist.04"
+          ],
+          "effects": {
+            "who": 7,
+            "intent": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-10a.cross.quist.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-10a.broken.quist.01"
+        ],
+        "effects": {
+          "who": 14,
+          "intent": 8
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "autopsy-ex",
+      "name": "Dr. Benedek's autopsy diagram",
+      "description": "T. Kerrigan, 63. Nine impact injuries to the head (heavy rounded object; brass doorstop consistent). At least four with counter-pressure injuries consistent with the head against the floor. Defensive bruising, both forearms. Time of death 22:30 to 00:30.",
+      "side": "claim",
+      "through": [
+        "benedek",
+        "quist"
+      ],
+      "effects": {
+        "intent": 7,
+        "caused": 6
+      },
+      "requires": [
+        "ev:autopsy"
+      ],
+      "lines": [
+        "c3-10a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "boot-ex",
+      "name": "The boot and the parka",
+      "description": "Left work boot, size 11, seized from F. Marlowe's apartment: blood (T. Kerrigan) in the tread, transfer pattern, abraded. Parka, right cuff: blood smear (T. Kerrigan), laundered.",
+      "side": "claim",
+      "through": [
+        "corliss",
+        "quist",
+        "marlowe"
+      ],
+      "effects": {
+        "who": 7
+      },
+      "requires": [
+        "ev:boot"
+      ],
+      "lines": [
+        "c3-10a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "cash-ex",
+      "name": "The property sheet and the rent book",
+      "description": "Property on arrest, G. Quist: $640 cash (32 x $20). Kerrigan rent book, Thursday: $1,100 received, cash. Cash box, office: empty. Probation officer's note, Monday: \"Client reports no funds for transit.\"",
+      "side": "claim",
+      "through": [
+        "hask",
+        "quist",
+        "purcell"
+      ],
+      "effects": {
+        "who": 6
+      },
+      "requires": [
+        "ev:cash"
+      ],
+      "lines": [
+        "c3-10a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "loan-ex",
+      "name": "The lender's ledger",
+      "description": "Private lender ledger: T. Kerrigan, $15,000 advanced March; repaid in full July (bank draft, second mortgage proceeds). Balance: nil.",
+      "side": "claim",
+      "through": [
+        "purcell"
+      ],
+      "effects": {
+        "who": 5
+      },
+      "requires": [
+        "ev:saul"
+      ],
+      "lines": [
+        "c3-10a.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-boot",
+      "party": "claim",
+      "label": "Scrubbed",
+      "issue": "who",
+      "delta": 8,
+      "needs": [
+        "exhibit:boot-ex"
+      ],
+      "lines": [
+        "c3-10a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-twenties",
+      "party": "claim",
+      "label": "Thirty-two twenties",
+      "issue": "who",
+      "delta": 7,
+      "needs": [
+        "exhibit:cash-ex"
+      ],
+      "lines": [
+        "c3-10a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-floor",
+      "party": "claim",
+      "label": "Four on the floor",
+      "issue": "intent",
+      "delta": 9,
+      "needs": [
+        "exhibit:autopsy-ex"
+      ],
+      "lines": [
+        "c3-10a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-checked",
+      "party": "claim",
+      "label": "We checked",
+      "issue": "who",
+      "delta": 8,
+      "needs": [
+        "exhibit:loan-ex"
+      ],
+      "lines": [
+        "c3-10a.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-left",
+      "party": "claim",
+      "label": "One way or another",
+      "issue": "who",
+      "delta": 6,
+      "needs": [
+        "said:mar-left"
+      ],
+      "lines": [
+        "c3-10a.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-nfa",
+      "party": "defence",
+      "label": "No further action",
+      "issue": "who",
+      "delta": -9,
+      "needs": [
+        "impeached:has-x-nfa"
+      ],
+      "lines": [
+        "c3-10a.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-fight",
+      "party": "defence",
+      "label": "A fight, if anything",
+      "issue": "intent",
+      "delta": -6,
+      "needs": [
+        "said:mar-x-gentle"
+      ],
+      "lines": [
+        "c3-10a.closing.haldane.02"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "who",
+      "caused"
+    ],
+    "label": "Manslaughter"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-10a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-10a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-10a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c3-06b-the-informant"
+      ],
+      "lines": [
+        "c3-10a.recall.player.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c3-07a-mr-big"
+      ],
+      "lines": [
+        "c3-10a.recall.player.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-10a.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-10a.recall.haldane.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "workers",
+        "label": "the shift workers",
+        "size": 4,
+        "lean": 0,
+        "attention": 60,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "A welder, a nurse's aide, a bus mechanic and a grocery night manager. They know what $640 in twenties means to a man who can't afford the bus."
+      },
+      {
+        "id": "sceptics",
+        "label": "the ones who distrust police",
+        "size": 3,
+        "lean": -1,
+        "attention": 60,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "Three jurors who have each had a bad night with a police officer. They wrote down \"NFA\" in their notebooks."
+      },
+      {
+        "id": "careful",
+        "label": "the careful three",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "intent",
+          "who"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A school vice-principal, a claims adjuster and a land surveyor. They want to know how many blows, and when."
+      },
+      {
+        "id": "young",
+        "label": "the youngest two",
+        "size": 2,
+        "lean": 0,
+        "attention": 55,
+        "listens": [
+          "intent"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A server and a student who rents a room in a house like Kerrigan's."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-rent-book",
+    "name": "The rent book",
+    "description": "Thaddeus Kerrigan's green ledger rent book, released from evidence and delivered by Ottilie Vesey, wrapped in a tea towel. Eleven years of rooms and dates and amounts in a cramped hand. Tucked in at February, a note on lined paper: \"He wrote down every dollar. He'd want someone careful to have it. — O. Vesey, room 2\""
+  },
+  "lines": [
+    {
+      "id": "c3-10a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Second-degree murder. Two questions for the jury: was it him, and did he mean to kill, or mean to do harm he knew was likely to kill and not care. If they're sure it was him and not sure of the rest, it's manslaughter."
+    },
+    {
+      "id": "c3-10a.intake.vance.01",
+      "speaker": "vance",
+      "text": "This is the one I'll be watching, Counsel. I'll be in Justice Venn's gallery. It's a murder, it's Hask's file, and it's Ines Haldane. Read every page of it. Then ask for the pages that aren't in it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10a.intake.player.01",
+      "speaker": "player",
+      "text": "Forty tidy pages. Hask's files are always tidy."
+    },
+    {
+      "id": "c3-10a.intake.crake.02",
+      "speaker": "crake",
+      "text": "That's what worries me. Ask for the whole occurrence file. Not the brief. The file.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "A brief is what the police think matters. The occurrence file is everything that came in. Tips, calls, the dead ends. Ask for all of it, in writing."
+    },
+    {
+      "id": "c3-10a.recall.brady.01",
+      "speaker": "brady",
+      "text": "If you rely on his statement, you have to prove it was voluntary, beyond a reasonable doubt, before the jury hears a word of it. With a six-hour interview, watch every minute first."
+    },
+    {
+      "id": "c3-10a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Nine blows. The jury will want to know how many of them were after he was down. That's the difference between murder and a fight."
+    },
+    {
+      "id": "c3-10a.recall.player.01",
+      "speaker": "player",
+      "text": "Last time Hask's brief said $500 a buy, and his source file said more. Ask for the source file first this time."
+    },
+    {
+      "id": "c3-10a.recall.player.02",
+      "speaker": "player",
+      "text": "Eight months and $14,000 on Lisowski, and a note on the script. Hask builds a case toward a man. Find out who else he looked at. If anyone."
+    },
+    {
+      "id": "c3-10a.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "Counsel. You've beaten me before, so I'll pay you a compliment: you're honest. I'm counting on it."
+    },
+    {
+      "id": "c3-10a.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Counsel. Sergeant Hask's file. I've been looking forward to this one for years."
+    },
+    {
+      "id": "c3-10a.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Members of the jury, two days after this killing someone named another man to the police. The police wrote three letters on that tip: N, F, A. No further action. They already had a roofer with a record."
+    },
+    {
+      "id": "c3-10a.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Gerrit went back for his damage deposit. He found Mr. Kerrigan on the floor, and he ran, because he's on probation and he knew exactly who the police would blame. He was right."
+    },
+    {
+      "id": "c3-10a.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "And if you think Gerrit was there at all, this was a shouting match that went wrong in a small room. Not a plan."
+    },
+    {
+      "id": "c3-10a.lead.benedek.01",
+      "speaker": "benedek",
+      "text": "Four of the nine were struck at a man already lying down. Whoever did this kept going."
+    },
+    {
+      "id": "c3-10a.lead.vesey.01",
+      "speaker": "vesey",
+      "text": "I've lived across from that office eleven years. Thaddeus was a cheapskate and he was kind to me. Both.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.lead.marlowe.01",
+      "speaker": "marlowe",
+      "text": "Nobody asked me when he left. They asked me if he was there. He was. And then he wasn't.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.lead.player.01",
+      "speaker": "player",
+      "text": "No further action. The defence gets this today, and Haldane is going to read those three letters to the jury very slowly."
+    },
+    {
+      "id": "c3-10a.lead.crake.01",
+      "speaker": "crake",
+      "text": "It's not ours to keep. It never was. Send it, then go and find out if it's true.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10a.lead.player.02",
+      "speaker": "player",
+      "text": "His boot was in the blood. Haldane will say that's exactly what finding a body looks like."
+    },
+    {
+      "id": "c3-10a.lead.player.03",
+      "speaker": "player",
+      "text": "\"I can talk to the Crown.\" If I want the lie in front of the jury, I have to prove that sentence didn't buy it. It came before the promise. That's my answer."
+    },
+    {
+      "id": "c3-10a.lead.purcell.01",
+      "speaker": "purcell",
+      "text": "I'd have liked to do this eleven months ago. I'd have liked to be asked.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10a.lead.player.04",
+      "speaker": "player",
+      "text": "Eleven months. Nobody remembers a Thursday in February."
+    },
+    {
+      "id": "c3-10a.motion.venn.01",
+      "speaker": "venn",
+      "text": "The sergeant's remark at three hours forty was an inducement, and if the Crown were relying on anything said after it, we'd be having a different conversation. But the denial was made, freely and repeatedly, long before it. I'm satisfied beyond a reasonable doubt the first hour was voluntary. It's admissible, and I'll tell the jury how a lie may and may not be used."
+    },
+    {
+      "id": "c3-10a.motion.venn.02",
+      "speaker": "venn",
+      "text": "Six hours, a man on probation, and a sergeant offering to talk to the Crown. I'm not satisfied beyond a reasonable doubt this statement, taken as a whole, was voluntary. It's excluded.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10a.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Manslaughter and nine years. You keep Sergeant Hask off the stand, Ms. Vance doesn't have to watch me read his file to a jury, and my client takes responsibility for a fight. Everyone goes home a little embarrassed. It's a good deal for your office, counsel."
+    },
+    {
+      "id": "c3-10a.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, at four o'clock Thaddeus Kerrigan told Gerrit Quist he had till Saturday. Gerrit Quist told him he'd be sorry."
+    },
+    {
+      "id": "c3-10a.opening.player.02",
+      "speaker": "player",
+      "text": "At eleven he left his girlfriend's apartment to get his money back, in his words, one way or another."
+    },
+    {
+      "id": "c3-10a.opening.player.03",
+      "speaker": "player",
+      "text": "Four of those blows were struck at a sixty-three-year-old man lying on his own office floor."
+    },
+    {
+      "id": "c3-10a.opening.player.04",
+      "speaker": "player",
+      "text": "His boot was in Mr. Kerrigan's blood, and he washed it."
+    },
+    {
+      "id": "c3-10a.opening.player.05",
+      "speaker": "player",
+      "text": "You will hear about a tip that named another man. You'll hear the police did nothing with it. And you'll hear what happened when we did."
+    },
+    {
+      "id": "c3-10a.opening.player.06",
+      "speaker": "player",
+      "text": "On Thursday he was broke. On Friday morning he had $640 in twenties. The cash box was empty."
+    },
+    {
+      "id": "c3-10a.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Vesey, what did you hear that afternoon?"
+    },
+    {
+      "id": "c3-10a.direct.vesey.01",
+      "speaker": "vesey",
+      "text": "Thaddeus said, \"Saturday, Gerrit, and that's generous.\" And Gerrit shouted, \"You'll be sorry you did this, old man.\" Loud. The whole house heard it."
+    },
+    {
+      "id": "c3-10a.direct.player.02",
+      "speaker": "player",
+      "text": "And that night?"
+    },
+    {
+      "id": "c3-10a.direct.vesey.02",
+      "speaker": "vesey",
+      "text": "About a quarter past eleven, the front door. Footsteps to the office. A man's voice, and I thought, that's Gerrit again. Then a bang like somebody dropped a sack of potatoes. Then the front door. I didn't look. I don't open my door after dark.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Mrs. Vesey, you thought it was Gerrit's voice. Through a closed door, with your television on."
+    },
+    {
+      "id": "c3-10a.cross.vesey.01",
+      "speaker": "vesey",
+      "text": "I thought so. I can't swear to it. I never said I could.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "Last May, a big bald man came to see Mr. Kerrigan, twice. He shouted too, didn't he?"
+    },
+    {
+      "id": "c3-10a.cross.vesey.02",
+      "speaker": "vesey",
+      "text": "He did. In May. Thaddeus told me it was about a loan, and that it was sorted."
+    },
+    {
+      "id": "c3-10a.direct.player.03",
+      "speaker": "player",
+      "text": "Ms. Marlowe, when did Gerrit leave your apartment?"
+    },
+    {
+      "id": "c3-10a.direct.marlowe.01",
+      "speaker": "marlowe",
+      "text": "About eleven. He'd been drinking since seven and he was wound right up. He said he was going to get his damage deposit back, one way or another.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.direct.player.04",
+      "speaker": "player",
+      "text": "When did he come back?"
+    },
+    {
+      "id": "c3-10a.direct.marlowe.02",
+      "speaker": "marlowe",
+      "text": "Around midnight. His boots were wet. He went straight into the shower and stayed there a long time. He didn't say anything. He always says something.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "Ms. Marlowe, when Sergeant Hask took your statement, did he ask when Gerrit left?"
+    },
+    {
+      "id": "c3-10a.cross.marlowe.01",
+      "speaker": "marlowe",
+      "text": "No. He asked if Gerrit was at my place that night. I said yes. He wrote it down and left."
+    },
+    {
+      "id": "c3-10a.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "In two years, has Gerrit ever raised a hand to you, or to anyone?"
+    },
+    {
+      "id": "c3-10a.cross.marlowe.02",
+      "speaker": "marlowe",
+      "text": "No. He yells. He's never hit anybody."
+    },
+    {
+      "id": "c3-10a.direct.player.05",
+      "speaker": "player",
+      "text": "Dr. Benedek, how did Mr. Kerrigan die?"
+    },
+    {
+      "id": "c3-10a.direct.benedek.01",
+      "speaker": "benedek",
+      "text": "Nine blows to the head with a heavy, rounded object, consistent with the brass doorstop. Bruising on both forearms where he tried to protect himself. The blows caused bleeding inside the skull, and that killed him."
+    },
+    {
+      "id": "c3-10a.direct.player.06",
+      "speaker": "player",
+      "text": "Where was he when the blows were struck?"
+    },
+    {
+      "id": "c3-10a.direct.benedek.02",
+      "speaker": "benedek",
+      "text": "The first ones standing. At least four of the nine were to the back and side of the head while it was against the floor. You can tell from the pattern on the other side, where the floor pushed back."
+    },
+    {
+      "id": "c3-10a.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Doctor, nothing in your autopsy tells this jury who held that doorstop."
+    },
+    {
+      "id": "c3-10a.cross.benedek.01",
+      "speaker": "benedek",
+      "text": "No. It tells them what was done with it."
+    },
+    {
+      "id": "c3-10a.direct.player.07",
+      "speaker": "player",
+      "text": "Dr. Corliss, what did you find on Mr. Quist's clothing?"
+    },
+    {
+      "id": "c3-10a.direct.corliss.01",
+      "speaker": "corliss",
+      "text": "Mr. Kerrigan's blood in the tread of the left work boot, and a smear on the cuff of the parka. Both had been washed, not well enough."
+    },
+    {
+      "id": "c3-10a.direct.player.08",
+      "speaker": "player",
+      "text": "Washed how?"
+    },
+    {
+      "id": "c3-10a.direct.corliss.02",
+      "speaker": "corliss",
+      "text": "Scrubbed, with something abrasive. The tread had been worked at. People don't usually scrub a boot that's just muddy."
+    },
+    {
+      "id": "c3-10a.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "Dr. Corliss, the blood on the boot is transfer. From stepping in blood that was already on the floor. Exactly what you'd expect from a man who walked in and found a body."
+    },
+    {
+      "id": "c3-10a.cross.corliss.01",
+      "speaker": "corliss",
+      "text": "It is transfer. It's consistent with stepping in blood. It's also consistent with standing in it while it was being shed. I can't tell you which."
+    },
+    {
+      "id": "c3-10a.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "And nothing of Gerrit's on the doorstop. No prints, no DNA."
+    },
+    {
+      "id": "c3-10a.cross.corliss.02",
+      "speaker": "corliss",
+      "text": "Nothing of anyone's. It was wiped."
+    },
+    {
+      "id": "c3-10a.direct.player.09",
+      "speaker": "player",
+      "text": "Sergeant Hask, why did you arrest Mr. Quist?"
+    },
+    {
+      "id": "c3-10a.direct.hask.01",
+      "speaker": "hask",
+      "text": "Evicted that afternoon, a threat in front of witnesses, a record, and the victim's blood on his boot. You arrest that man, counsel. Anyone would."
+    },
+    {
+      "id": "c3-10a.direct.player.10",
+      "speaker": "player",
+      "text": "What did Mr. Quist tell you about where he was?"
+    },
+    {
+      "id": "c3-10a.direct.hask.02",
+      "speaker": "hask",
+      "text": "\"I was at Fenella's all night.\" Twenty-some times, in the first hour. He never once said he'd been to the house, or found anybody."
+    },
+    {
+      "id": "c3-10a.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "Sergeant, two days after the killing your unit got a tip naming Perry Saul. You wrote \"Quist in custody. NFA.\" No further action. You never spoke to Saul, never checked his phone, never told the Crown."
+    },
+    {
+      "id": "c3-10a.cross.hask.01",
+      "speaker": "hask",
+      "text": "I had my man. I'd have looked at Saul if there'd been a reason to. A phone call with no name isn't a reason, counsel. I listen. That's all."
+    },
+    {
+      "id": "c3-10a.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "\"It'll go a lot easier on you if you just tell me what happened. I can talk to the Crown.\" Your words, Sergeant. To a man on probation, three hours and forty minutes in."
+    },
+    {
+      "id": "c3-10a.cross.hask.02",
+      "speaker": "hask",
+      "text": "Crowns make the deals. Not sergeants. He knew that."
+    },
+    {
+      "id": "c3-10a.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "You told the Crown Ms. Marlowe confirmed Gerrit was at her place. You never asked her when he left."
+    },
+    {
+      "id": "c3-10a.cross.hask.03",
+      "speaker": "hask",
+      "text": "She confirmed he was there. That's what I wrote."
+    },
+    {
+      "id": "c3-10a.direct.player.11",
+      "speaker": "player",
+      "text": "Detective Constable Purcell, did Mr. Kerrigan owe Perry Saul's employer money?"
+    },
+    {
+      "id": "c3-10a.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "He borrowed $15,000 in March. He paid every cent of it back in July, out of a second mortgage. The lender's ledger and the bank both show it. By February there was nothing for anybody to collect."
+    },
+    {
+      "id": "c3-10a.direct.player.12",
+      "speaker": "player",
+      "text": "And Mr. Saul, that night?"
+    },
+    {
+      "id": "c3-10a.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "His phone sat at his apartment in Westbank from eight at night until seven in the morning. His partner says he was home. Westbank is across the river, twenty minutes by car."
+    },
+    {
+      "id": "c3-10a.cross.haldane.11",
+      "speaker": "haldane",
+      "text": "Detective, you did all of this eleven months after the killing, because the defence was about to find out about the tip."
+    },
+    {
+      "id": "c3-10a.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "I did it eleven months late because nobody asked me sooner. That's on us. It doesn't change what the bank says.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10a.cross.haldane.12",
+      "speaker": "haldane",
+      "text": "A phone at home tells you where the phone was, Detective."
+    },
+    {
+      "id": "c3-10a.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "It does. Same as Mr. Quist's."
+    },
+    {
+      "id": "c3-10a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Nine. Four on the floor."
+    },
+    {
+      "id": "c3-10a.exhibit.player.02",
+      "speaker": "player",
+      "text": "His boot. Scrubbed."
+    },
+    {
+      "id": "c3-10a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Broke on Monday. Thirty-two twenties on Friday."
+    },
+    {
+      "id": "c3-10a.exhibit.player.04",
+      "speaker": "player",
+      "text": "Paid in July. Nothing left to collect."
+    },
+    {
+      "id": "c3-10a.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Thibault, what did you see that night?"
+    },
+    {
+      "id": "c3-10a.direct.thibault.01",
+      "speaker": "thibault",
+      "text": "Around quarter to eleven I went down for a smoke. There was a big bald guy on the front stairs, coming down fast. Not Gerrit. Gerrit's skinny, and he's got all that hair."
+    },
+    {
+      "id": "c3-10a.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Thibault, you lived in that house when the police came. You didn't tell them about a big bald man."
+    },
+    {
+      "id": "c3-10a.cross.thibault.01",
+      "speaker": "thibault",
+      "text": "Nobody knocked on my door. I figured they had the guy.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.cross.player.02",
+      "speaker": "player",
+      "text": "How many beers had you had by quarter to eleven, and was the stair light working?"
+    },
+    {
+      "id": "c3-10a.cross.thibault.02",
+      "speaker": "thibault",
+      "text": "Six, seven. The light's been out since Christmas. But he was big. I'm telling you he was big.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.cross.player.03",
+      "speaker": "player",
+      "text": "Gerrit Quist owns a big puffy parka with a fur hood. In the dark, on the stairs, with the hood up, could you see his hair?"
+    },
+    {
+      "id": "c3-10a.cross.thibault.03",
+      "speaker": "thibault",
+      "text": "I... the hood. Maybe not the hair. I don't know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Gerrit, what happened when you went back that night?"
+    },
+    {
+      "id": "c3-10a.direct.quist.01",
+      "speaker": "quist",
+      "text": "I went to ask for my deposit. The office door was open. He was on the floor, and there was so much blood. I stepped in it before I saw it. I ran. I'm on probation. I knew exactly what it'd look like.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Why did you tell him he'd be sorry?"
+    },
+    {
+      "id": "c3-10a.direct.quist.02",
+      "speaker": "quist",
+      "text": "Because I was angry and I'm an idiot. I meant I'd report him to the rental board. He never fixed the heat."
+    },
+    {
+      "id": "c3-10a.cross.player.04",
+      "speaker": "player",
+      "text": "Mr. Quist, you told Sergeant Hask more than twenty times you were at Fenella's all night. You never said, I found him and I ran."
+    },
+    {
+      "id": "c3-10a.cross.quist.01",
+      "speaker": "quist",
+      "text": "I was scared! I'd just seen him like that!",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.cross.player.05",
+      "speaker": "player",
+      "text": "On Monday you told your probation officer you couldn't afford the bus. On Friday morning you had $640 in twenties, and the rent money was gone from the cash box."
+    },
+    {
+      "id": "c3-10a.cross.quist.02",
+      "speaker": "quist",
+      "text": "It was... I had some put away. For the deposit on a new place.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.cross.player.06",
+      "speaker": "player",
+      "text": "You went home, and you scrubbed the tread of your boot with something abrasive. A man who stepped in it by accident takes his boots off. You scrubbed."
+    },
+    {
+      "id": "c3-10a.cross.quist.03",
+      "speaker": "quist",
+      "text": "I didn't want it in Fenella's place.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-10a.cross.player.07",
+      "speaker": "player",
+      "text": "You asked for your deposit, and Thaddeus Kerrigan said no, the way he'd said no all afternoon. And you picked up the doorstop."
+    },
+    {
+      "id": "c3-10a.cross.quist.04",
+      "speaker": "quist",
+      "text": "He laughed at me! He sat there and laughed and said I could take it up with the board!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-10a.cross.quist.05",
+      "speaker": "quist",
+      "text": "He was on the floor when I got there."
+    },
+    {
+      "id": "c3-10a.broken.quist.01",
+      "speaker": "quist",
+      "text": "He laughed. I picked it up off the floor just to... to make him stop laughing. He put his arms up. And then he was down and I couldn't stop. I don't know how many. I took the money because it was right there and it was mine. It was my deposit. It was mine.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.closing.player.01",
+      "speaker": "player",
+      "text": "A man who steps in blood by accident calls 911. Gerrit Quist went home, scrubbed his boot, and told the police he'd never left his girlfriend's apartment."
+    },
+    {
+      "id": "c3-10a.closing.player.02",
+      "speaker": "player",
+      "text": "Broke on Monday. On Friday, thirty-two twenties, and an empty cash box."
+    },
+    {
+      "id": "c3-10a.closing.player.03",
+      "speaker": "player",
+      "text": "If you're sure it was him, look at what was done. Nine blows. Four to a man already lying on the floor. That isn't a fight that went wrong. That's a man who meant it."
+    },
+    {
+      "id": "c3-10a.closing.player.04",
+      "speaker": "player",
+      "text": "The police wrote NFA on that tip, and they were wrong to. So we checked. The loan was paid in July. There was nothing to collect, and nobody in that office but Gerrit Quist with a reason to be angry."
+    },
+    {
+      "id": "c3-10a.closing.player.05",
+      "speaker": "player",
+      "text": "He left at eleven to get his money back one way or another. Ottilie Vesey heard the door at a quarter past."
+    },
+    {
+      "id": "c3-10a.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "Three letters. N, F, A. A name came in, and the police didn't want it, because they had a roofer with a record. You can't be sure of a man when the people who built the case never looked anywhere else."
+    },
+    {
+      "id": "c3-10a.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "Gerrit yells. He has never hit anyone. If you think he was in that office at all, it was a shouting match in a small room, and it went wrong."
+    },
+    {
+      "id": "c3-10a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Members of the jury, on the charge of second-degree murder, how do you find the accused? Guilty. Thank you. Mr. Quist, the sentence for murder is life. I'll hear submissions on when you may apply for parole."
+    },
+    {
+      "id": "c3-10a.outcome.vesey.01",
+      "speaker": "vesey",
+      "text": "I'll keep his office door shut now. I can't look at it open.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.outcome.vance.01",
+      "speaker": "vance",
+      "text": "You handed Ines Haldane the best thing in that file, on the first day, and then you went and found out what it was worth. That's the job, Counsel. Most people in this building never learn it. Come and see me when the sentencing's done."
+    },
+    {
+      "id": "c3-10a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Hask sat in the back row the whole time. He left before the verdict. Write that down somewhere, too."
+    },
+    {
+      "id": "c3-10a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "On the charge of second-degree murder, Mr. Quist stands convicted of manslaughter. I'll hear submissions on sentence."
+    },
+    {
+      "id": "c3-10a.outcome.vesey.02",
+      "speaker": "vesey",
+      "text": "Manslaughter. So they think he didn't mean it. Nine times.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.outcome.vance.02",
+      "speaker": "vance",
+      "text": "Manslaughter. Gerrit Quist is held to account for killing him, and that's not small. But go back over the four blows on the floor and ask yourself whether anyone ever really looked at them."
+    },
+    {
+      "id": "c3-10a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Manslaughter after a full disclosure fight is still a man held to account. Don't let anybody tell you it's a loss."
+    },
+    {
+      "id": "c3-10a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-10a.outcome.vesey.03",
+      "speaker": "vesey",
+      "text": "So nobody did it. Thaddeus just fell down nine times.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-10a.outcome.vance.03",
+      "speaker": "vance",
+      "text": "If the file couldn't carry a murder, withdrawing was honest. Write me two pages on why, and what the police should have done in February. Hask's name goes in it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10a.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Members of the jury, you tell me you are unable to agree, and that further time won't help. I declare a mistrial. Thank you for your service."
+    },
+    {
+      "id": "c3-10a.outcome.vesey.04",
+      "speaker": "vesey",
+      "text": "Some of them believed the man with the cigarette. He can't see his own feet on those stairs.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.outcome.vance.04",
+      "speaker": "vance",
+      "text": "The sceptics heard NFA and stopped listening. That's Hask's doing, not yours. If we retry it, the Crown's follow-up goes in front of them before he does."
+    },
+    {
+      "id": "c3-10a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "The tip cost you this. Disclosing it was still right. Both of those are true."
+    },
+    {
+      "id": "c3-10a.outcome.venn.05",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Quist, you're free to go."
+    },
+    {
+      "id": "c3-10a.outcome.vesey.05",
+      "speaker": "vesey",
+      "text": "He'll get a new room somewhere. Thaddeus gets a headstone.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-10a.outcome.vance.05",
+      "speaker": "vance",
+      "text": "Haldane put Wendell Hask on trial instead of Gerrit Quist, and the jury convicted him. You needed them looking at the boot and the twenties, and they were looking at three letters.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-10a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "You disclosed it. You were right to. Sometimes the right thing costs the case, and you do it anyway. That's the whole job."
+    }
+  ]
+}

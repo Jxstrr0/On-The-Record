@@ -36,7 +36,7 @@ export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?:
       : j.result === 'claim'
         ? 'The jury finds the accused guilty as charged.'
         : j.result === 'partial'
-          ? `The jury finds the accused ${lowerFirst(c.lesser?.label ?? 'guilty of a lesser offence')}.`
+          ? `The jury finds the accused ${lesserVerdict(c.lesser?.label)}.`
           : 'The jury finds the accused not guilty.';
     const outcome = outcomeFor(c.playerParty, j.result);
     return { proved: j.proved, result: j.result, outcome, label, points: recordPoints(c.difficulty, outcome), jury: { votes: j.votes, hung: j.hung } };
@@ -87,6 +87,17 @@ export function recordPoints(difficulty: number, outcome: Outcome | 'appealWin')
 
 function lowerFirst(s: string): string {
   return s.charAt(0).toLowerCase() + s.slice(1);
+}
+
+/**
+ * The jury's words for a lesser verdict. Most lesser labels are an offence
+ * name ("Manslaughter"), which reads as "not guilty as charged, but guilty of
+ * manslaughter"; a label that already starts with "guilty" is used as it is.
+ */
+export function lesserVerdict(label?: string): string {
+  if (!label) return 'guilty of a lesser offence';
+  const l = lowerFirst(label);
+  return l.startsWith('guilty') ? l : `not guilty as charged, but guilty of ${l}`;
 }
 
 /**
