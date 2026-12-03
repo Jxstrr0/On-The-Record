@@ -36,7 +36,8 @@ start the pull request's checks by themselves; the next push does.
 | --- | --- |
 | `lib/kit.py` | Shared helpers: box-built geometry, materials, Poly Haven fetch, lightmap unwrap, Cycles bake, denoise, previews, glTF export |
 | `court/corner.py` | The pipeline-proof courtroom corner: glb, lightmap and manifest, plus Cycles previews in `out/court/` |
-| `people/build.py` | One talking character from a Rocketbox avatar: a glb plus a manifest of face shapes and clips |
+| `people/build.py` | Talking characters from Rocketbox avatars: a glb plus a manifest of face shapes and clips each. `--all` builds everyone in `people/cast.json`, `--id <id>` one person |
+| `people/cast.json` | The 3D cast: who uses which Rocketbox avatar, which clip set (f or m), and a line to try in the 3D test |
 | `../tools/pack.mjs` | Compresses the raw exports into `public/proof/` |
 
 ## How the light works

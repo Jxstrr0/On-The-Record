@@ -1,4 +1,6 @@
-// Pipeline proof: the baked courtroom corner and one talking witness.
+// Pipeline proof: the baked courtroom corner and one talking witness, who
+// can be anyone in the recurring cast (people/cast.json, built from
+// art/people/cast.json; ?who=<id> picks one).
 // Opened with ?proof=1 (or the link on the title card). It loads only when
 // asked for, so the text game never downloads three.js.
 //
@@ -24,6 +26,13 @@ interface CornerManifest {
   cameras: { name: string; position: [number, number, number]; target: [number, number, number]; fov: number }[];
 }
 
+interface CastEntry {
+  id: string;
+  name: string;
+  role: string;
+  line: string;
+}
+
 interface PersonManifest {
   glb: string;
   morphs: string[];
@@ -32,7 +41,8 @@ interface PersonManifest {
 }
 
 // Lines from case 1 (Amira Haddad, the night dispatcher, on the stand).
-const LINES = [
+// Everyone else says the one line in the cast list.
+const HADDAD_LINES = [
   'Night dispatcher at Swiftbite Delivery. I keep track of our drivers.',
   'Drop-off confirmed at 1170 Ferry Street, 11:38. Next ping at 11:41, still on Ferry.',
   'Six, seven minutes driving. On foot in that cold, twenty.',
@@ -46,7 +56,8 @@ export async function startProof(root: HTMLElement): Promise<void> {
   const canvas = el('canvas', { class: 'proof__canvas' }) as HTMLCanvasElement;
   const status = el('p', { class: 'proof__status', role: 'status' }, 'Loading the courtroom…');
   const subtitle = el('p', { class: 'proof__subtitle', 'aria-live': 'polite' });
-  const speaker = el('p', { class: 'proof__speaker' }, 'Amira Haddad · night dispatcher');
+  const speaker = el('p', { class: 'proof__speaker' }, '');
+  const picker = el('select', { class: 'proof__who', 'aria-label': 'Who is on the stand' }) as HTMLSelectElement;
   const playBtn = el('button', { class: 'btn btn--primary', type: 'button', disabled: '' }, 'Play a line');
   const camBar = el('div', { class: 'proof__cams', role: 'group', 'aria-label': 'Camera' });
   const fps = el('span', { class: 'proof__fps' });
@@ -60,6 +71,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
         'div',
         { class: 'proof__sheet' },
         camBar,
+        el('label', { class: 'proof__pick' }, 'On the stand ', picker),
         el('div', { class: 'proof__line' }, speaker, subtitle),
         playBtn,
         el('p', { class: 'proof__note' }, 'Pipeline test. No voice yet: the mouth follows the words with placeholder timing.'),
@@ -90,21 +102,29 @@ export async function startProof(root: HTMLElement): Promise<void> {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
   const dir = `${base}proof/`;
   let manifest: CornerManifest;
-  let person: PersonManifest;
+  let cast: CastEntry[];
   try {
-    [manifest, person] = await Promise.all([
+    [manifest, cast] = await Promise.all([
       fetch(`${dir}court/corner.json`).then((r) => r.json() as Promise<CornerManifest>),
-      fetch(`${dir}people/haddad.json`).then((r) => r.json() as Promise<PersonManifest>),
+      fetch(`${dir}people/cast.json`)
+        .then((r) => r.json() as Promise<{ people: CastEntry[] }>)
+        .then((c) => c.people),
     ]);
   } catch {
     status.textContent = 'Could not load the test files. Check the connection and reload.';
     return;
   }
+  const asked = new URLSearchParams(location.search).get('who');
+  const firstId = cast.some((c) => c.id === asked) ? (asked as string) : (cast.find((c) => c.id === 'haddad') ?? cast[0])?.id;
+  for (const c of cast) {
+    const o = el('option', { value: c.id }, c.name) as HTMLOptionElement;
+    o.selected = c.id === firstId;
+    picker.append(o);
+  }
 
-  const [room, lightmap, witness] = await Promise.all([
+  const [room, lightmap] = await Promise.all([
     loader.loadAsync(`${dir}court/${manifest.files.glb}`),
     manifest.baked ? ktx2.loadAsync(`${dir}court/${manifest.files.lightmap}`) : Promise.resolve(null),
-    loader.loadAsync(`${dir}people/${person.glb}`),
   ]);
 
   // --- the room -----------------------------------------------------------
@@ -149,43 +169,14 @@ export async function startProof(root: HTMLElement): Promise<void> {
   scene.add(fill, fill.target);
 
   // --- the witness ----------------------------------------------------------
-  const body = witness.scene;
-  body.position.copy(w);
-  scene.add(body);
+  // Everything below that depends on who is on the stand; setPerson swaps it.
+  let body = new THREE.Group() as THREE.Object3D;
   let face: THREE.Mesh | null = null;
-  body.traverse((o) => {
-    const mesh = o as THREE.SkinnedMesh;
-    if (!mesh.isMesh) return;
-    mesh.frustumCulled = false;
-    if (mesh.morphTargetDictionary && Object.keys(mesh.morphTargetDictionary).length) face = mesh;
-    const m = mesh.material as THREE.MeshStandardMaterial;
-    const kind = (m.userData as { kind?: string }).kind;
-    if (kind === 'cutout') {
-      // Hair cards and lashes: alpha-tested so they sort correctly.
-      m.transparent = false;
-      m.alphaTest = 0.4;
-      m.alphaToCoverage = true;
-      m.side = THREE.DoubleSide;
-      m.depthWrite = true;
-    }
-    m.roughness = kind === 'skin' ? 0.55 : 0.75;
-    m.metalness = 0;
-  });
-  const bones = {
-    head: body.getObjectByName(boneNode(person.bones.head)) ?? null,
-    leftEye: body.getObjectByName(boneNode(person.bones.leftEye)) ?? null,
-    rightEye: body.getObjectByName(boneNode(person.bones.rightEye)) ?? null,
-  };
-
-  const mixer = new THREE.AnimationMixer(body);
-  const clip = (name: string) => witness.animations.find((a) => a.name === name);
-  const actions: Record<string, THREE.AnimationAction> = {};
-  for (const name of person.clips) {
-    const c = clip(name);
-    if (c) actions[name] = mixer.clipAction(c);
-  }
-  let current = actions.listen ?? actions.idle;
-  current?.play();
+  let bones: { head: THREE.Object3D | null; leftEye: THREE.Object3D | null; rightEye: THREE.Object3D | null } = { head: null, leftEye: null, rightEye: null };
+  let mixer = new THREE.AnimationMixer(body);
+  let actions: Record<string, THREE.AnimationAction> = {};
+  let current: THREE.AnimationAction | undefined;
+  let lines: string[] = [];
   const fadeTo = (name: string) => {
     const next = actions[name];
     if (!next || next === current) return;
@@ -193,6 +184,87 @@ export async function startProof(root: HTMLElement): Promise<void> {
     if (current) next.crossFadeFrom(current, 0.6, false);
     current = next;
   };
+
+  async function setPerson(id: string): Promise<void> {
+    const entry = cast.find((c) => c.id === id);
+    if (!entry) return;
+    playBtn.setAttribute('disabled', '');
+    status.hidden = false;
+    status.textContent = `Bringing in ${entry.name}…`;
+    let person: PersonManifest;
+    let gltf: Awaited<ReturnType<typeof loader.loadAsync>>;
+    try {
+      person = (await fetch(`${dir}people/${id}.json`).then((r) => r.json())) as PersonManifest;
+      gltf = await loader.loadAsync(`${dir}people/${person.glb}`);
+    } catch {
+      status.textContent = `Could not load ${entry.name}. Check the connection and try again.`;
+      return;
+    }
+    // Out with the last witness: free their GPU memory.
+    mixer.stopAllAction();
+    scene.remove(body);
+    body.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry.dispose();
+      const m = mesh.material as THREE.MeshStandardMaterial;
+      for (const t of [m.map, m.normalMap]) t?.dispose();
+      m.dispose();
+    });
+
+    body = gltf.scene;
+    body.position.copy(w);
+    scene.add(body);
+    face = null;
+    body.traverse((o) => {
+      const mesh = o as THREE.SkinnedMesh;
+      if (!mesh.isMesh) return;
+      mesh.frustumCulled = false;
+      if (mesh.morphTargetDictionary && Object.keys(mesh.morphTargetDictionary).length) face = mesh;
+      const m = mesh.material as THREE.MeshStandardMaterial;
+      const kind = (m.userData as { kind?: string }).kind;
+      if (kind === 'cutout') {
+        // Hair cards and lashes: alpha-tested so they sort correctly.
+        m.transparent = false;
+        m.alphaTest = 0.4;
+        m.alphaToCoverage = true;
+        m.side = THREE.DoubleSide;
+        m.depthWrite = true;
+      }
+      m.roughness = kind === 'skin' ? 0.55 : 0.75;
+      m.metalness = 0;
+    });
+    bones = {
+      head: body.getObjectByName(boneNode(person.bones.head)) ?? null,
+      leftEye: body.getObjectByName(boneNode(person.bones.leftEye)) ?? null,
+      rightEye: body.getObjectByName(boneNode(person.bones.rightEye)) ?? null,
+    };
+    mixer = new THREE.AnimationMixer(body);
+    actions = {};
+    for (const name of person.clips) {
+      const c = gltf.animations.find((a) => a.name === name);
+      if (c) actions[name] = mixer.clipAction(c);
+    }
+    current = actions.listen ?? actions.idle;
+    current?.play();
+    // Face the witness towards counsel table (the first camera).
+    const first = manifest.cameras[0];
+    if (first) body.lookAt(first.position[0], body.position.y, first.position[2]);
+
+    readFace();
+    lines = id === 'haddad' ? HADDAD_LINES : [entry.line];
+    lineIndex = 0;
+    speech = null;
+    subtitle.textContent = '';
+    speaker.textContent = `${entry.name} · ${entry.role}`;
+    status.textContent = '';
+    status.hidden = true;
+    playBtn.removeAttribute('disabled');
+    const url = new URL(location.href);
+    url.searchParams.set('who', id);
+    history.replaceState(null, '', url);
+  }
+  picker.addEventListener('change', () => void setPerson(picker.value));
 
   // --- cameras ----------------------------------------------------------------
   const camButtons = manifest.cameras.map((c, i) => {
@@ -212,9 +284,6 @@ export async function startProof(root: HTMLElement): Promise<void> {
     camButtons.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
   }
   setCamera(0);
-  // Face the witness towards counsel table (the first camera).
-  const first = manifest.cameras[0];
-  if (first) body.lookAt(first.position[0], body.position.y, first.position[2]);
 
   function resize(): void {
     const width = canvas.clientWidth;
@@ -228,22 +297,28 @@ export async function startProof(root: HTMLElement): Promise<void> {
 
   // --- speech, blinks, gaze -------------------------------------------------------
   const morph = (name: string): number => (face?.morphTargetDictionary?.[name] ?? -1);
-  const visemeIndex: Record<VisemeKey, number> = {
+  let visemeIndex: Record<VisemeKey, number> = {} as Record<VisemeKey, number>;
+  let blinkL = -1;
+  let blinkR = -1;
+  let browUp = -1;
+  /** Look up the face shapes on the current witness's mesh. */
+  function readFace(): void {
+    visemeIndex = {
     sil: morph('AA_VI_00_Sil'), PP: morph('AA_VI_01_PP'), FF: morph('AA_VI_02_FF'), TH: morph('AA_VI_03_TH'),
     DD: morph('AA_VI_04_DD'), kk: morph('AA_VI_05_KK'), CH: morph('AA_VI_06_CH'), SS: morph('AA_VI_07_SS'),
     nn: morph('AA_VI_08_nn'), RR: morph('AA_VI_09_RR'), aa: morph('AA_VI_10_aa'), E: morph('AA_VI_11_E'),
     I: morph('AA_VI_12_I'), O: morph('AA_VI_13_O'), U: morph('AA_VI_14_U'),
-  };
-  const blinkL = morph('AK_09_EyeBlinkLeft');
-  const blinkR = morph('AK_10_EyeBlinkRight');
-  const browUp = morph('AK_03_BrowInnerUp');
+    };
+    blinkL = morph('AK_09_EyeBlinkLeft');
+    blinkR = morph('AK_10_EyeBlinkRight');
+    browUp = morph('AK_03_BrowInnerUp');
+  }
 
   let lineIndex = 0;
   let speech: ReturnType<typeof visemeTrack> | null = null;
   let speechStart = 0;
-  playBtn.removeAttribute('disabled');
   playBtn.addEventListener('click', () => {
-    const text = LINES[lineIndex % LINES.length] ?? '';
+    const text = lines[lineIndex % lines.length] ?? '';
     lineIndex++;
     subtitle.textContent = text;
     speech = visemeTrack(text);
@@ -279,8 +354,11 @@ export async function startProof(root: HTMLElement): Promise<void> {
   const timer = new THREE.Timer();
   let frames = 0;
   let fpsTime = 0;
-  status.textContent = manifest.baked ? '' : 'Room shown without its baked light (geometry check).';
-  status.hidden = manifest.baked;
+  if (firstId) await setPerson(firstId);
+  if (!manifest.baked) {
+    status.textContent = 'Room shown without its baked light (geometry check).';
+    status.hidden = false;
+  }
   root.querySelector('.proof')?.setAttribute('data-ready', '');
 
   renderer.setAnimationLoop(() => {

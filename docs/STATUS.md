@@ -32,6 +32,20 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.15.1.0.** The recurring cast in 3D, from Microsoft
+  Rocketbox (Kelbo's pick over MakeHuman). `art/people/cast.json` maps 14
+  people to Rocketbox avatars: the three Provincial Court judges, Crake and
+  Achterberg, Amadi, Strand, Feist, Haldane and Marr, Reyes, Natarajan,
+  Purcell, and Amira Haddad (now in her own avatar, so Judge Okafor can
+  have the one she had). `build.py --all` builds them all in about a minute
+  on four cores, with male or female motion capture as fitting; packed,
+  each is about 0.8 to 1.4 MB (15 MB together, loaded one at a time). The
+  3D test (`?proof=1`) has an "On the stand" picker and `?who=<id>`.
+  Library limits: Rocketbox has one Black woman in office clothes (given to
+  Judge Okafor, so Celeste Amadi has a stand-in for now), no plain female
+  patrol uniform (Natarajan is in plain clothes), and its male uniform is
+  generic. Judges' robes will be made in Blender.
+
 - **3 December 2026, 0.15.0.0.** Crown case 6, *R. v. Vantassel* (robbery,
   difficulty 4, five prep days), the Crown path's stage 1 make-or-break. A
   hooded man held a knife low at the Ferry Street Market's night clerk and
