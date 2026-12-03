@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "quality": "preview",
+  "baked": true,
+  "lightmapSize": 2048,
+  "lightmapScale": 4.5,
+  "samples": 128,
+  "blender": "5.3.0",
+  "files": {
+    "glb": "office1c.glb",
+    "props": "office1_props.glb",
+    "lightmap": "office1c_lightmap.ktx2"
+  },
+  "cameras": [
+    {
+      "name": "wide",
+      "position": [
+        3.6,
+        1.75,
+        3.3
+      ],
+      "target": [
+        -1,
+        0.9,
+        -1
+      ],
+      "fov": 54,
+      "aspect": 1.7778
+    },
+    {
+      "name": "desk",
+      "position": [
+        -0.25,
+        1.55,
+        0.75
+      ],
+      "target": [
+        -0.25,
+        0.74,
+        -0.4
+      ],
+      "fov": 50,
+      "aspect": 0.9
+    },
+    {
+      "name": "board",
+      "position": [
+        0.3,
+        1.4,
+        0.8
+      ],
+      "target": [
+        -2.3,
+        1.3,
+        0.6
+      ],
+      "fov": 46,
+      "aspect": 0.9
+    },
+    {
+      "name": "record",
+      "position": [
+        -1.8,
+        1.6,
+        1.7
+      ],
+      "target": [
+        -4.5,
+        1.55,
+        1.7
+      ],
+      "fov": 52,
+      "aspect": 0.9
+    },
+    {
+      "name": "shelf",
+      "position": [
+        2.6,
+        1.45,
+        1.8
+      ],
+      "target": [
+        2.6,
+        1.32,
+        3.5
+      ],
+      "fov": 50,
+      "aspect": 0.9
+    },
+    {
+      "name": "window",
+      "position": [
+        -0.2,
+        1.5,
+        0.6
+      ],
+      "target": [
+        0.3,
+        3,
+        -12
+      ],
+      "fov": 54,
+      "aspect": 0.9
+    },
+    {
+      "name": "door",
+      "position": [
+        1.2,
+        1.6,
+        1
+      ],
+      "target": [
+        -4.5,
+        1.2,
+        -1.5
+      ],
+      "fov": 50,
+      "aspect": 0.9
+    }
+  ],
+  "objects": [
+    {
+      "name": "casefile",
+      "label": "Case file",
+      "at": [
+        -0.45,
+        0.76,
+        -0.32
+      ],
+      "radius": 0.22,
+      "camera": "desk",
+      "action": "case"
+    },
+    {
+      "name": "laptop",
+      "label": "Laptop",
+      "at": [
+        0.15,
+        0.85,
+        -0.4
+      ],
+      "radius": 0.25,
+      "camera": "desk",
+      "action": "records"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "at": [
+        -0.85,
+        0.78,
+        -0.5
+      ],
+      "radius": 0.15,
+      "camera": "desk",
+      "action": "phone"
+    },
+    {
+      "name": "board",
+      "label": "Case board",
+      "at": [
+        -2.3,
+        1.3,
+        0.6
+      ],
+      "radius": 0.7,
+      "camera": "board",
+      "action": "board"
+    },
+    {
+      "name": "record",
+      "label": "Record wall",
+      "at": [
+        -4.5,
+        1.55,
+        1.7
+      ],
+      "radius": 1,
+      "camera": "record",
+      "action": "record"
+    },
+    {
+      "name": "shelf",
+      "label": "Shelf",
+      "at": [
+        2.6,
+        1.05,
+        3.3
+      ],
+      "radius": 0.8,
+      "camera": "shelf",
+      "action": "shelf"
+    },
+    {
+      "name": "door",
+      "label": "Door",
+      "at": [
+        -4.5,
+        1.1,
+        -1.5
+      ],
+      "radius": 0.7,
+      "camera": "door",
+      "action": "court"
+    }
+  ],
+  "record": {
+    "origin": [
+      -4.47,
+      1,
+      1.7
+    ],
+    "normal": [
+      1,
+      0,
+      0
+    ],
+    "width": 2.4,
+    "height": 1.2
+  },
+  "mementos": {
+    "file": "mementos_props.glb",
+    "slots": [
+      {
+        "at": [
+          3.18,
+          1.245,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.948,
+          1.245,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.716,
+          1.245,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.484,
+          1.245,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.252,
+          1.245,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.02,
+          1.245,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          3.18,
+          1.605,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.948,
+          1.605,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.716,
+          1.605,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.484,
+          1.605,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.252,
+          1.605,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.02,
+          1.605,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.54,
+          0.84,
+          3.4
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.28,
+          0.84,
+          3.4
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.02,
+          0.84,
+          3.4
+        ],
+        "turn": 180
+      }
+    ]
+  }
+}
