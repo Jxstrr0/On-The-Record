@@ -1,0 +1,1753 @@
+{
+  "id": "d3-04a-back-lane",
+  "title": "R. v. Achebe",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Aggravated assault",
+    "summary": "At 1:40 on a Saturday morning, in the back lane behind The Gantry in Old Market, Tobi Achebe punched Brody Lindahl once, and then, as Lindahl was getting up, kicked him once in the face. Lindahl lost his left eye. Tobi says Lindahl and a friend followed him out to his car after a spilled drink, shoved him into a dumpster and came at him, and that Lindahl was reaching into his jacket when he kicked. A patron's phone video shows the kick. The Crown says it shows a man kicking someone who was already down. Twelve jurors will decide.",
+    "client": "achebe",
+    "prepDays": 6,
+    "lines": [
+      "d3-04a.intake.amadi.01",
+      "d3-04a.intake.player.01",
+      "d3-04a.intake.amadi.02",
+      "d3-04a.intake.achebe.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-04a.outcome.fairweather.01",
+      "d3-04a.outcome.achebe.01",
+      "d3-04a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-04a.outcome.fairweather.02",
+      "d3-04a.outcome.achebe.02",
+      "d3-04a.outcome.amadi.02"
+    ],
+    "hung": [
+      "d3-04a.outcome.fairweather.03",
+      "d3-04a.outcome.achebe.03",
+      "d3-04a.outcome.amadi.03"
+    ],
+    "loss": [
+      "d3-04a.outcome.fairweather.04",
+      "d3-04a.outcome.achebe.04",
+      "d3-04a.outcome.amadi.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown, Court of King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "achebe",
+      "name": "Tobi Achebe",
+      "role": "your client, 29, Carrow Transit bus mechanic"
+    },
+    {
+      "id": "lindahl",
+      "name": "Brody Lindahl",
+      "role": "the complainant, 33, sheet-metal worker"
+    },
+    {
+      "id": "mott",
+      "name": "Dex Mott",
+      "role": "Brody Lindahl's friend"
+    },
+    {
+      "id": "arnason",
+      "name": "Dr. Petra Arnason",
+      "role": "ophthalmologist, Westbank General"
+    },
+    {
+      "id": "vigneault",
+      "name": "Esme Vigneault",
+      "role": "tenant of the loft across the lane"
+    },
+    {
+      "id": "holm",
+      "name": "Seamus Holm",
+      "role": "paramedic, Carrow EMS"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [
+      "fact:do-him"
+    ],
+    "themes": [
+      {
+        "id": "eye",
+        "label": "An eye for a spilled drink",
+        "issues": [
+          "harm",
+          "response"
+        ],
+        "lines": [
+          "d3-04a.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "down",
+        "label": "He was already down",
+        "issues": [
+          "response"
+        ],
+        "lines": [
+          "d3-04a.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "walk-away",
+        "label": "He could have walked away",
+        "issues": [
+          "threat"
+        ],
+        "lines": [
+          "d3-04a.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "harm",
+      "name": "The eye",
+      "question": "Did the kick cause Brody Lindahl to lose his eye?",
+      "start": 92
+    },
+    {
+      "id": "threat",
+      "name": "No real threat",
+      "question": "Was Tobi not facing a real threat when he kicked: has the Crown disproved that he believed, on reasonable grounds, that force was coming?",
+      "start": 90
+    },
+    {
+      "id": "response",
+      "name": "Too much force",
+      "question": "Was the kick an unreasonable response in the circumstances?",
+      "start": 86
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-tobi",
+        "label": "Meet Tobi at the transit garage",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He came straight from a shift.",
+        "summary": "Inside, Brody knocked Tobi's drink over and told him to buy another \"and one for me\". Tobi left. Brody and his friend Dex followed him into the lane. Brody shoved him back into the dumpster and swung at him; Tobi punched once, and Brody went down. Dex was shouting. Brody got up on one knee with his right hand inside his jacket, and Tobi kicked.",
+        "reveals": [
+          "fact:shove",
+          "fact:hand-in-jacket"
+        ],
+        "lines": [
+          "d3-04a.lead.achebe.01"
+        ]
+      },
+      {
+        "id": "doorbell",
+        "label": "Canvass the lofts across the lane",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Somebody has a camera.",
+        "summary": "Esme Vigneault's doorbell camera, on the loft door across the lane, recorded a 22-second motion clip at 1:39:51: Brody and Dex walk at Tobi from both sides; Brody shoves him into the dumpster and swings first; Tobi punches once. The clip ends as Brody falls.",
+        "reveals": [
+          "ev:doorbell",
+          "fact:esme"
+        ],
+        "lines": [
+          "d3-04a.lead.player.01"
+        ]
+      },
+      {
+        "id": "video",
+        "label": "Watch the Crown's phone video with the sound up",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A patio patron filmed it.",
+        "summary": "The patron's video starts after the punch. Brody is on one knee, right hand at the front of his jacket. Off camera, Dex shouts \"Do him, Brody! Do him!\" Then the kick. Then Tobi runs.",
+        "reveals": [
+          "ev:video-audio",
+          "fact:do-him"
+        ],
+        "lines": [
+          "d3-04a.lead.player.02"
+        ]
+      },
+      {
+        "id": "paramedic",
+        "label": "Read the ambulance report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who took him to hospital?",
+        "summary": "Paramedic Seamus Holm's report: \"Removed folding knife, blade open, from pt's right hand before transport; bagged and handed to police.\" The police property log lists the knife as found \"in jacket pocket\".",
+        "reveals": [
+          "ev:paramedic",
+          "fact:open-knife"
+        ],
+        "lines": [
+          "d3-04a.lead.player.03"
+        ]
+      },
+      {
+        "id": "mott-record",
+        "label": "Pull Dex Mott's record",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Brody's friend.",
+        "summary": "Two assault convictions, 2019 and 2022, both outside bars. His statement to police: \"I stayed back by the door the whole time.\"",
+        "reveals": [
+          "fact:mott-statement"
+        ],
+        "lines": [
+          "d3-04a.lead.player.04"
+        ]
+      },
+      {
+        "id": "eye-review",
+        "label": "Have a second ophthalmologist review the injury",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Could the fall have done it?",
+        "summary": "A defence ophthalmologist reviews the scans and the police photos: a ruptured globe with a fracture of the orbital rim. A kick can do it; so can a fall onto a hard edge. The police photos show blood on the steel corner of the dumpster at face height for a man on one knee.",
+        "reveals": [
+          "ev:dumpster-photo"
+        ],
+        "lines": [
+          "d3-04a.lead.player.05"
+        ]
+      },
+      {
+        "id": "gantry",
+        "label": "Ask the staff at The Gantry",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The bar.",
+        "summary": "The bartender remembers a spilled drink and nothing else. Nobody inside saw the lane.",
+        "reveals": [],
+        "lines": [
+          "d3-04a.lead.player.06"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [],
+  "offer": {
+    "label": "Plead to assault causing bodily harm",
+    "terms": "Tobi pleads guilty to assault causing bodily harm. The Crown asks for a conditional sentence: a year served at home, and no jail.",
+    "pressure": {
+      "ids": [
+        "ev:doorbell",
+        "ev:paramedic",
+        "fact:do-him",
+        "ev:dumpster-photo"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-04a.offer.duquette.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "two-of-them",
+      "label": "Two of them, and a hand in a jacket",
+      "summary": "Tobi was followed, cornered by two men, shoved and swung at. When the man he'd knocked down came up reaching into his jacket, he kicked once and ran.",
+      "themes": [
+        {
+          "id": "followed",
+          "label": "They followed him",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d3-04a.opening.player.01"
+          ]
+        },
+        {
+          "id": "one-kick",
+          "label": "One kick, then he ran",
+          "issues": [
+            "response"
+          ],
+          "lines": [
+            "d3-04a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "before-the-video",
+      "label": "Before the video starts",
+      "summary": "The Crown's video starts halfway through. The doorbell camera shows the first half: two men coming at Tobi from both sides, a shove and a swing.",
+      "requires": [
+        "ev:doorbell"
+      ],
+      "shift": {
+        "threat": 4
+      },
+      "themes": [
+        {
+          "id": "22-seconds",
+          "label": "Twenty-two seconds",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d3-04a.opening.player.03"
+          ]
+        },
+        {
+          "id": "do-him",
+          "label": "\"Do him, Brody\"",
+          "issues": [
+            "threat",
+            "response"
+          ],
+          "lines": [
+            "d3-04a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-knife",
+      "label": "The open knife",
+      "summary": "Brody Lindahl came up off the ground with an open knife in his hand. The paramedic took it out of his fingers.",
+      "requires": [
+        "ev:paramedic"
+      ],
+      "shift": {
+        "threat": 3,
+        "response": 3
+      },
+      "themes": [
+        {
+          "id": "blade-open",
+          "label": "Blade open",
+          "issues": [
+            "threat",
+            "response"
+          ],
+          "lines": [
+            "d3-04a.opening.player.05"
+          ]
+        },
+        {
+          "id": "pocket",
+          "label": "\"In jacket pocket\"",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d3-04a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "lindahl",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "lin-eye",
+          "topic": "The eye",
+          "lines": [
+            "d3-04a.direct.duquette.01",
+            "d3-04a.direct.lindahl.01"
+          ],
+          "effects": {
+            "harm": 6,
+            "response": 5
+          }
+        },
+        {
+          "id": "lin-talk",
+          "topic": "Just talking",
+          "lines": [
+            "d3-04a.direct.duquette.02",
+            "d3-04a.direct.lindahl.02"
+          ],
+          "effects": {
+            "threat": 5
+          }
+        },
+        {
+          "id": "lin-down",
+          "topic": "Already down",
+          "lines": [
+            "d3-04a.direct.duquette.03",
+            "d3-04a.direct.lindahl.03"
+          ],
+          "effects": {
+            "threat": 5,
+            "response": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lin-x-shove",
+          "kind": "impeach",
+          "topic": "Just talking",
+          "lines": [
+            "d3-04a.cross.player.01",
+            "d3-04a.cross.lindahl.01"
+          ],
+          "effects": {
+            "threat": -4
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:doorbell"
+          ],
+          "after": "said:lin-talk"
+        },
+        {
+          "id": "lin-x-knife",
+          "kind": "question",
+          "topic": "The knife",
+          "lines": [
+            "d3-04a.cross.player.02",
+            "d3-04a.cross.lindahl.02"
+          ],
+          "effects": {
+            "threat": -3,
+            "response": -4
+          },
+          "requires": [
+            "fact:open-knife"
+          ]
+        },
+        {
+          "id": "lin-x-press",
+          "kind": "press",
+          "topic": "Reaching for it",
+          "lines": [
+            "d3-04a.cross.player.03",
+            "d3-04a.cross.lindahl.03"
+          ],
+          "effects": {
+            "threat": -3,
+            "response": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-04a.cross.lindahl.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-04a.broken.lindahl.01"
+        ],
+        "effects": {
+          "threat": -4,
+          "response": -6
+        }
+      }
+    },
+    {
+      "id": "mott",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "mot-back",
+          "topic": "Stayed back",
+          "lines": [
+            "d3-04a.direct.duquette.04",
+            "d3-04a.direct.mott.01"
+          ],
+          "effects": {
+            "threat": 5
+          }
+        },
+        {
+          "id": "mot-kick",
+          "topic": "The kick",
+          "lines": [
+            "d3-04a.direct.duquette.05",
+            "d3-04a.direct.mott.02"
+          ],
+          "effects": {
+            "response": 6,
+            "harm": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mot-x-flank",
+          "kind": "impeach",
+          "topic": "Stayed back",
+          "lines": [
+            "d3-04a.cross.player.04",
+            "d3-04a.cross.mott.01"
+          ],
+          "effects": {
+            "threat": -3
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:doorbell"
+          ],
+          "after": "said:mot-back"
+        },
+        {
+          "id": "mot-x-do-him",
+          "kind": "question",
+          "topic": "\"Do him\"",
+          "lines": [
+            "d3-04a.cross.player.05",
+            "d3-04a.cross.mott.02"
+          ],
+          "effects": {
+            "threat": -3
+          },
+          "requires": [
+            "fact:do-him"
+          ]
+        },
+        {
+          "id": "mot-x-record",
+          "kind": "question",
+          "topic": "Outside bars",
+          "lines": [
+            "d3-04a.cross.player.06",
+            "d3-04a.cross.mott.03"
+          ],
+          "effects": {
+            "threat": -2
+          },
+          "requires": [
+            "fact:mott-statement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arnason",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 90,
+      "direct": [
+        {
+          "id": "arn-injury",
+          "topic": "The injury",
+          "lines": [
+            "d3-04a.direct.duquette.06",
+            "d3-04a.direct.arnason.01"
+          ],
+          "effects": {
+            "harm": 6
+          }
+        },
+        {
+          "id": "arn-kick",
+          "topic": "Consistent with a kick",
+          "lines": [
+            "d3-04a.direct.duquette.07",
+            "d3-04a.direct.arnason.02"
+          ],
+          "effects": {
+            "harm": 6,
+            "response": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "arn-x-edge",
+          "kind": "question",
+          "topic": "A hard edge",
+          "lines": [
+            "d3-04a.cross.player.07",
+            "d3-04a.cross.arnason.01"
+          ],
+          "effects": {
+            "harm": -8
+          },
+          "requires": [
+            "ev:dumpster-photo"
+          ]
+        },
+        {
+          "id": "arn-x-blood",
+          "kind": "question",
+          "topic": "Blood alcohol",
+          "lines": [
+            "d3-04a.cross.player.08",
+            "d3-04a.cross.arnason.02"
+          ],
+          "effects": {
+            "threat": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "achebe",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ach-left",
+          "topic": "He left",
+          "lines": [
+            "d3-04a.direct.player.01",
+            "d3-04a.direct.achebe.01"
+          ],
+          "effects": {
+            "threat": -2
+          }
+        },
+        {
+          "id": "ach-two",
+          "topic": "Two of them",
+          "lines": [
+            "d3-04a.direct.player.02",
+            "d3-04a.direct.achebe.02"
+          ],
+          "effects": {
+            "threat": -3
+          },
+          "requires": [
+            "fact:shove"
+          ]
+        },
+        {
+          "id": "ach-jacket",
+          "topic": "The jacket",
+          "lines": [
+            "d3-04a.direct.player.03",
+            "d3-04a.direct.achebe.03"
+          ],
+          "effects": {
+            "threat": -3,
+            "response": -5
+          },
+          "requires": [
+            "fact:hand-in-jacket"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ach-x-car",
+          "kind": "question",
+          "topic": "Ten steps",
+          "lines": [
+            "d3-04a.cross.duquette.01",
+            "d3-04a.cross.achebe.01"
+          ],
+          "effects": {
+            "response": 4
+          }
+        },
+        {
+          "id": "ach-x-down",
+          "kind": "question",
+          "topic": "On his knees",
+          "lines": [
+            "d3-04a.cross.duquette.02",
+            "d3-04a.cross.achebe.02"
+          ],
+          "effects": {
+            "response": 4
+          }
+        },
+        {
+          "id": "ach-x-press",
+          "kind": "press",
+          "topic": "Like a football",
+          "lines": [
+            "d3-04a.cross.duquette.03",
+            "d3-04a.cross.achebe.03"
+          ],
+          "effects": {
+            "response": 7
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-04a.cross.achebe.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-04a.broken.achebe.01"
+        ],
+        "effects": {
+          "response": 8,
+          "threat": 4
+        }
+      }
+    },
+    {
+      "id": "vigneault",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:doorbell"
+      ],
+      "direct": [
+        {
+          "id": "vig-clip",
+          "topic": "The clip",
+          "lines": [
+            "d3-04a.direct.player.04",
+            "d3-04a.direct.vigneault.01"
+          ],
+          "effects": {
+            "threat": -3
+          }
+        },
+        {
+          "id": "vig-heard",
+          "topic": "What she heard",
+          "lines": [
+            "d3-04a.direct.player.05",
+            "d3-04a.direct.vigneault.02"
+          ],
+          "effects": {
+            "threat": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "vig-x-end",
+          "kind": "question",
+          "topic": "The clip ends",
+          "lines": [
+            "d3-04a.cross.duquette.04",
+            "d3-04a.cross.vigneault.01"
+          ],
+          "effects": {
+            "response": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "holm",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:paramedic"
+      ],
+      "direct": [
+        {
+          "id": "hol-knife",
+          "topic": "The knife",
+          "lines": [
+            "d3-04a.direct.player.06",
+            "d3-04a.direct.holm.01"
+          ],
+          "effects": {
+            "threat": -4,
+            "response": -3
+          }
+        },
+        {
+          "id": "hol-pocket",
+          "topic": "In jacket pocket",
+          "lines": [
+            "d3-04a.direct.player.07",
+            "d3-04a.direct.holm.02"
+          ],
+          "effects": {
+            "threat": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hol-x-when",
+          "kind": "question",
+          "topic": "When he opened it",
+          "lines": [
+            "d3-04a.cross.duquette.05",
+            "d3-04a.cross.holm.01"
+          ],
+          "effects": {
+            "threat": 4
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "doorbell-ex",
+      "name": "Esme Vigneault's doorbell clip",
+      "description": "1:39:51 to 1:40:13. Lindahl and Mott approach Achebe from both sides; Lindahl shoves him into the dumpster and swings; Achebe punches once; Lindahl falls.",
+      "side": "defence",
+      "through": [
+        "vigneault",
+        "lindahl",
+        "mott"
+      ],
+      "effects": {
+        "threat": -3
+      },
+      "requires": [
+        "ev:doorbell"
+      ],
+      "lines": [
+        "d3-04a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "paramedic-ex",
+      "name": "Seamus Holm's ambulance report",
+      "description": "\"Removed folding knife, blade open, from pt's right hand before transport; bagged and handed to police.\"",
+      "side": "defence",
+      "through": [
+        "holm",
+        "lindahl"
+      ],
+      "effects": {
+        "threat": -3,
+        "response": -3
+      },
+      "requires": [
+        "ev:paramedic"
+      ],
+      "lines": [
+        "d3-04a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "dumpster-ex",
+      "name": "the police photo of the dumpster",
+      "description": "The steel corner of the dumpster with blood at about 70 centimetres from the ground.",
+      "side": "defence",
+      "through": [
+        "arnason",
+        "holm"
+      ],
+      "effects": {
+        "harm": -6
+      },
+      "requires": [
+        "ev:dumpster-photo"
+      ],
+      "lines": [
+        "d3-04a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "video-ex",
+      "name": "the patio patron's phone video",
+      "description": "Begins after the punch. Lindahl on one knee; the kick; Achebe runs. (Audio, off camera: \"Do him, Brody!\")",
+      "side": "claim",
+      "through": [
+        "lindahl",
+        "mott",
+        "achebe"
+      ],
+      "effects": {
+        "response": 7,
+        "harm": 3
+      },
+      "lines": [
+        "d3-04a.exhibit.duquette.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-22",
+      "party": "defence",
+      "label": "Twenty-two seconds",
+      "issue": "threat",
+      "delta": -3,
+      "needs": [
+        "exhibit:doorbell-ex"
+      ],
+      "lines": [
+        "d3-04a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-knife",
+      "party": "defence",
+      "label": "Blade open",
+      "issue": "threat",
+      "delta": -3,
+      "needs": [
+        "said:hol-knife"
+      ],
+      "lines": [
+        "d3-04a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-talking",
+      "party": "defence",
+      "label": "\"Just talking\"",
+      "issue": "threat",
+      "delta": -3,
+      "needs": [
+        "impeached:lin-x-shove"
+      ],
+      "lines": [
+        "d3-04a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-stayed-back",
+      "party": "defence",
+      "label": "\"Stayed back\"",
+      "issue": "threat",
+      "delta": -2,
+      "needs": [
+        "impeached:mot-x-flank"
+      ],
+      "lines": [
+        "d3-04a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-edge",
+      "party": "defence",
+      "label": "The steel corner",
+      "issue": "harm",
+      "delta": -7,
+      "needs": [
+        "said:arn-x-edge"
+      ],
+      "lines": [
+        "d3-04a.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-ran",
+      "party": "defence",
+      "label": "One kick, then he ran",
+      "issue": "response",
+      "delta": -5,
+      "needs": [
+        "said:ach-jacket"
+      ],
+      "lines": [
+        "d3-04a.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-eye",
+      "party": "claim",
+      "label": "His eye",
+      "issue": "harm",
+      "delta": 6,
+      "needs": [
+        "said:arn-kick"
+      ],
+      "lines": [
+        "d3-04a.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "c-down",
+      "party": "claim",
+      "label": "On his knees",
+      "issue": "response",
+      "delta": 7,
+      "needs": [
+        "exhibit:video-ex"
+      ],
+      "lines": [
+        "d3-04a.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "c-car",
+      "party": "claim",
+      "label": "Ten steps",
+      "issue": "threat",
+      "delta": 5,
+      "needs": [
+        "said:ach-x-car"
+      ],
+      "lines": [
+        "d3-04a.closing.duquette.03"
+      ]
+    },
+    {
+      "id": "c-no-threat",
+      "party": "claim",
+      "label": "No threat to anybody",
+      "issue": "threat",
+      "delta": 5,
+      "needs": [
+        "said:lin-down"
+      ],
+      "lines": [
+        "d3-04a.closing.duquette.04"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "threat",
+      "response"
+    ],
+    "label": "Assault causing bodily harm"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-04a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-04a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-04a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-03-last-call"
+      ],
+      "lines": [
+        "d3-04a.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-04a.recall.duquette.01"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "regulars",
+        "label": "the three Old Market regulars",
+        "size": 3,
+        "lean": -2,
+        "attention": 60,
+        "listens": [
+          "threat"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A bartender, a tattoo artist and a cook. They know what a back lane is like at closing."
+      },
+      {
+        "id": "parents",
+        "label": "the parents from Bluffside",
+        "size": 4,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "harm",
+          "response"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Two couples' worth of school pickups. They can't stop looking at the eye patch."
+      },
+      {
+        "id": "trades",
+        "label": "the tradespeople",
+        "size": 3,
+        "lean": 0,
+        "attention": 55,
+        "listens": [
+          "response"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "An electrician, a welder, a framer. They want to see the clip again."
+      },
+      {
+        "id": "students",
+        "label": "the two university students",
+        "size": 2,
+        "lean": -1,
+        "attention": 45,
+        "listens": [
+          "threat"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "Engineering and nursing. They drift during the doctor and wake up for the video."
+      }
+    ]
+  },
+  "memento": {
+    "id": "transit-patch",
+    "name": "A Carrow Transit shoulder patch",
+    "description": "The blue-and-white patch off the work jacket Tobi wore every day of the trial under his suit. \"Twelve years at the garage,\" he said. \"I'd like you to have one of them.\""
+  },
+  "lines": [
+    {
+      "id": "d3-04a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Your first jury, and it's Duquette. He's been waiting for this. He'll play the video until the jurors can see it with their eyes shut."
+    },
+    {
+      "id": "d3-04a.intake.player.01",
+      "speaker": "player",
+      "text": "The video starts after the punch. What happened before it is the case."
+    },
+    {
+      "id": "d3-04a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Then find what happened before it. And remember the man lost an eye. Twelve people will be looking at him the whole trial."
+    },
+    {
+      "id": "d3-04a.intake.achebe.01",
+      "speaker": "achebe",
+      "text": "I fix buses. I've never been in a fight in my life. There were two of them and one of them was reaching for something. I'd do the same thing again, and I hate that I would.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-04a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Old Market lofts all have doorbell cameras now. Somebody's camera was pointing at that lane."
+    },
+    {
+      "id": "d3-04a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Self-defence: the Crown has to disprove it beyond a reasonable doubt. Once we put it in play, it's their burden, not ours."
+    },
+    {
+      "id": "d3-04a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Twelve people, four kinds. Watch who looks at the complainant and who looks at the video. I'll tell you when someone stops listening."
+    },
+    {
+      "id": "d3-04a.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "Old Market, a back lane, self-defence. You've stood up for a line cook in a lane like this. This one's in front of a jury."
+    },
+    {
+      "id": "d3-04a.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. Last time it was a judge. This time it's twelve of my favourite people. Shall we?"
+    },
+    {
+      "id": "d3-04a.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "Members of the jury, Brody Lindahl will never see out of his left eye again. Over a spilled drink."
+    },
+    {
+      "id": "d3-04a.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "You will watch the accused kick a man who was on the ground. Watch his foot. Then watch his face."
+    },
+    {
+      "id": "d3-04a.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "His car was ten steps away. He had the keys in his hand. He could have left."
+    },
+    {
+      "id": "d3-04a.lead.achebe.01",
+      "speaker": "achebe",
+      "text": "His hand went into his jacket. People don't reach into their jacket to get up. I kicked once and I ran to my car and I called 911 from the driver's seat.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.lead.player.01",
+      "speaker": "player",
+      "text": "Twenty-two seconds. Two men coming from both sides, a shove, a swing, then the punch. Duquette's video starts where this one ends."
+    },
+    {
+      "id": "d3-04a.lead.player.02",
+      "speaker": "player",
+      "text": "\"Do him, Brody.\" Turn the sound up and it's a different video."
+    },
+    {
+      "id": "d3-04a.lead.player.03",
+      "speaker": "player",
+      "text": "\"Blade open, from pt's right hand.\" The police log says jacket pocket. Somebody tidied it up."
+    },
+    {
+      "id": "d3-04a.lead.player.04",
+      "speaker": "player",
+      "text": "\"I stayed back by the door the whole time.\" The doorbell camera says otherwise."
+    },
+    {
+      "id": "d3-04a.lead.player.05",
+      "speaker": "player",
+      "text": "Blood on the dumpster's corner, at the height of a kneeling man's face. The kick didn't have to be what took the eye."
+    },
+    {
+      "id": "d3-04a.lead.player.06",
+      "speaker": "player",
+      "text": "A spilled drink and a busy Friday. Nothing about the lane."
+    },
+    {
+      "id": "d3-04a.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "Bodily harm, a year at home. He keeps his job at the garage, if Transit is understanding. I'd take it before the jury sees Mr. Lindahl's eye patch."
+    },
+    {
+      "id": "d3-04a.opening.player.01",
+      "speaker": "player",
+      "text": "Tobi Achebe left the bar to get away from Brody Lindahl. Brody Lindahl followed him, and brought a friend."
+    },
+    {
+      "id": "d3-04a.opening.player.02",
+      "speaker": "player",
+      "text": "One punch, one kick, and then he ran to his car and called 911 himself."
+    },
+    {
+      "id": "d3-04a.opening.player.03",
+      "speaker": "player",
+      "text": "You'll see twenty-two seconds the Crown's video doesn't show you."
+    },
+    {
+      "id": "d3-04a.opening.player.04",
+      "speaker": "player",
+      "text": "Turn up the sound on the Crown's own video and you'll hear his friend shouting: do him, Brody."
+    },
+    {
+      "id": "d3-04a.opening.player.05",
+      "speaker": "player",
+      "text": "The paramedic who treated Brody Lindahl took an open knife out of his right hand."
+    },
+    {
+      "id": "d3-04a.opening.player.06",
+      "speaker": "player",
+      "text": "By the time it reached the police property log, the knife had moved into his pocket. Ask yourselves how."
+    },
+    {
+      "id": "d3-04a.direct.duquette.01",
+      "speaker": "duquette",
+      "text": "Mr. Lindahl, what happened to your eye?"
+    },
+    {
+      "id": "d3-04a.direct.lindahl.01",
+      "speaker": "lindahl",
+      "text": "He kicked me in the face when I was on the ground. They took the eye out two days later.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.direct.duquette.02",
+      "speaker": "duquette",
+      "text": "Why did you go into the lane?"
+    },
+    {
+      "id": "d3-04a.direct.lindahl.02",
+      "speaker": "lindahl",
+      "text": "To talk to him. About the drink. That's all."
+    },
+    {
+      "id": "d3-04a.direct.duquette.03",
+      "speaker": "duquette",
+      "text": "Were you any threat to him when he kicked you?"
+    },
+    {
+      "id": "d3-04a.direct.lindahl.03",
+      "speaker": "lindahl",
+      "text": "I was on my knees. I couldn't see straight. I was no threat to anybody."
+    },
+    {
+      "id": "d3-04a.cross.player.01",
+      "speaker": "player",
+      "text": "Just talking. On this doorbell clip you walk at him from one side while Mr. Mott walks from the other, and you shove him into a dumpster and swing."
+    },
+    {
+      "id": "d3-04a.cross.lindahl.01",
+      "speaker": "lindahl",
+      "text": "I... I was drunk. I don't remember the shove.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-04a.cross.player.02",
+      "speaker": "player",
+      "text": "The paramedic took a folding knife out of your right hand. The blade was open."
+    },
+    {
+      "id": "d3-04a.cross.lindahl.02",
+      "speaker": "lindahl",
+      "text": "I carry it for work. I must have... I don't know when I got it out."
+    },
+    {
+      "id": "d3-04a.cross.player.03",
+      "speaker": "player",
+      "text": "When you came up off the ground, your hand was in your jacket, going for that knife."
+    },
+    {
+      "id": "d3-04a.cross.lindahl.03",
+      "speaker": "lindahl",
+      "text": "I lost my eye! And you want to talk about my jacket?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-04a.cross.lindahl.04",
+      "speaker": "lindahl",
+      "text": "I don't remember. I was hurt."
+    },
+    {
+      "id": "d3-04a.broken.lindahl.01",
+      "speaker": "lindahl",
+      "text": "I went out there to put him on the ground. Dex said do him and I was going to. I had the knife out. I don't know what I was going to do with it. I wake up every night not knowing.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.direct.duquette.04",
+      "speaker": "duquette",
+      "text": "Where were you when this happened?"
+    },
+    {
+      "id": "d3-04a.direct.mott.01",
+      "speaker": "mott",
+      "text": "By the bar's back door. I stayed back the whole time."
+    },
+    {
+      "id": "d3-04a.direct.duquette.05",
+      "speaker": "duquette",
+      "text": "What did you see?"
+    },
+    {
+      "id": "d3-04a.direct.mott.02",
+      "speaker": "mott",
+      "text": "Brody was down, trying to get up, and that guy just kicked him in the head like a football."
+    },
+    {
+      "id": "d3-04a.cross.player.04",
+      "speaker": "player",
+      "text": "You stayed back by the door. On this clip, you walk straight at Tobi from his left while Brody comes from his right."
+    },
+    {
+      "id": "d3-04a.cross.mott.01",
+      "speaker": "mott",
+      "text": "I was going to break it up.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-04a.cross.player.05",
+      "speaker": "player",
+      "text": "On the Crown's video, someone shouts \"Do him, Brody.\" That was you."
+    },
+    {
+      "id": "d3-04a.cross.mott.02",
+      "speaker": "mott",
+      "text": "It's just something you say."
+    },
+    {
+      "id": "d3-04a.cross.player.06",
+      "speaker": "player",
+      "text": "You've been convicted of assault twice, both times outside bars."
+    },
+    {
+      "id": "d3-04a.cross.mott.03",
+      "speaker": "mott",
+      "text": "That's got nothing to do with this."
+    },
+    {
+      "id": "d3-04a.direct.duquette.06",
+      "speaker": "duquette",
+      "text": "What injury did Mr. Lindahl suffer?"
+    },
+    {
+      "id": "d3-04a.direct.arnason.01",
+      "speaker": "arnason",
+      "text": "A ruptured left globe with a fracture of the orbital rim. The eye couldn't be saved."
+    },
+    {
+      "id": "d3-04a.direct.duquette.07",
+      "speaker": "duquette",
+      "text": "Is that consistent with a kick to the face?"
+    },
+    {
+      "id": "d3-04a.direct.arnason.02",
+      "speaker": "arnason",
+      "text": "Entirely. A boot to the orbit is a classic mechanism."
+    },
+    {
+      "id": "d3-04a.cross.player.07",
+      "speaker": "player",
+      "text": "Doctor, is the same injury consistent with a fall face-first onto a hard steel edge?"
+    },
+    {
+      "id": "d3-04a.cross.arnason.01",
+      "speaker": "arnason",
+      "text": "It is. I can't tell you from the injury alone which it was."
+    },
+    {
+      "id": "d3-04a.cross.player.08",
+      "speaker": "player",
+      "text": "What was Mr. Lindahl's blood alcohol when he arrived?"
+    },
+    {
+      "id": "d3-04a.cross.arnason.02",
+      "speaker": "arnason",
+      "text": "About 0.21. Well over twice the driving limit."
+    },
+    {
+      "id": "d3-04a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The doorbell camera clip from the loft across the lane. Twenty-two seconds."
+    },
+    {
+      "id": "d3-04a.exhibit.player.02",
+      "speaker": "player",
+      "text": "The ambulance report, and the knife."
+    },
+    {
+      "id": "d3-04a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Police photo 14: the corner of the dumpster."
+    },
+    {
+      "id": "d3-04a.exhibit.duquette.01",
+      "speaker": "duquette",
+      "text": "The video, members of the jury. Watch his foot."
+    },
+    {
+      "id": "d3-04a.direct.player.01",
+      "speaker": "player",
+      "text": "Why did you leave the bar?"
+    },
+    {
+      "id": "d3-04a.direct.achebe.01",
+      "speaker": "achebe",
+      "text": "He wanted me to buy him a drink for spilling mine. I don't fight. I went to my car."
+    },
+    {
+      "id": "d3-04a.direct.player.02",
+      "speaker": "player",
+      "text": "What happened in the lane?"
+    },
+    {
+      "id": "d3-04a.direct.achebe.02",
+      "speaker": "achebe",
+      "text": "They came at me from both sides. He shoved me into the dumpster and swung. I hit him once. I've never hit anyone before."
+    },
+    {
+      "id": "d3-04a.direct.player.03",
+      "speaker": "player",
+      "text": "Why did you kick him?"
+    },
+    {
+      "id": "d3-04a.direct.achebe.03",
+      "speaker": "achebe",
+      "text": "He was coming up with his hand in his jacket and his friend was yelling do him. I thought it was a knife. I kicked once and ran."
+    },
+    {
+      "id": "d3-04a.cross.duquette.01",
+      "speaker": "duquette",
+      "text": "Your car was ten steps away. You had your keys in your hand. You could have run before the kick, instead of after."
+    },
+    {
+      "id": "d3-04a.cross.achebe.01",
+      "speaker": "achebe",
+      "text": "With my back to a man reaching into his jacket? No."
+    },
+    {
+      "id": "d3-04a.cross.duquette.02",
+      "speaker": "duquette",
+      "text": "He was on his knees, Mr. Achebe."
+    },
+    {
+      "id": "d3-04a.cross.achebe.02",
+      "speaker": "achebe",
+      "text": "One knee. Getting up."
+    },
+    {
+      "id": "d3-04a.cross.duquette.03",
+      "speaker": "duquette",
+      "text": "You kicked a kneeling, drunk, bleeding man in the face as hard as you could. Like a football. Say it."
+    },
+    {
+      "id": "d3-04a.cross.achebe.03",
+      "speaker": "achebe",
+      "text": "I was scared! I was scared, okay?",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.cross.achebe.04",
+      "speaker": "achebe",
+      "text": "I kicked once, to stop him getting up. Then I ran."
+    },
+    {
+      "id": "d3-04a.broken.achebe.01",
+      "speaker": "achebe",
+      "text": "I was so angry. Not just scared. Angry. He'd been on me all night and I wanted him to stay down. I don't know which one kicked him. I've been trying to work it out for a year.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.direct.player.04",
+      "speaker": "player",
+      "text": "What does your doorbell camera record?"
+    },
+    {
+      "id": "d3-04a.direct.vigneault.01",
+      "speaker": "vigneault",
+      "text": "Twenty-second clips when something moves. It caught two men walking at one from both sides, and the bigger one shoving him."
+    },
+    {
+      "id": "d3-04a.direct.player.05",
+      "speaker": "player",
+      "text": "Did you hear anything?"
+    },
+    {
+      "id": "d3-04a.direct.vigneault.02",
+      "speaker": "vigneault",
+      "text": "Someone yelling \"do him\". Over and over. I called 911 too."
+    },
+    {
+      "id": "d3-04a.cross.duquette.04",
+      "speaker": "duquette",
+      "text": "Your clip ends before the kick. You didn't see the kick."
+    },
+    {
+      "id": "d3-04a.cross.vigneault.01",
+      "speaker": "vigneault",
+      "text": "No. I saw what came before it."
+    },
+    {
+      "id": "d3-04a.direct.player.06",
+      "speaker": "player",
+      "text": "What did you take from Mr. Lindahl before transport?"
+    },
+    {
+      "id": "d3-04a.direct.holm.01",
+      "speaker": "holm",
+      "text": "A folding knife, blade open, out of his right hand. I don't load a patient holding an open blade."
+    },
+    {
+      "id": "d3-04a.direct.player.07",
+      "speaker": "player",
+      "text": "The police property log says the knife was found in his jacket pocket."
+    },
+    {
+      "id": "d3-04a.direct.holm.02",
+      "speaker": "holm",
+      "text": "It was in his hand. I bagged it and gave it to the constable. Where it went after that, I can't say."
+    },
+    {
+      "id": "d3-04a.cross.duquette.05",
+      "speaker": "duquette",
+      "text": "You don't know when he opened that knife. He may have pulled it after he was kicked, in fear."
+    },
+    {
+      "id": "d3-04a.cross.holm.01",
+      "speaker": "holm",
+      "text": "I don't know when. I know where it was when I got there."
+    },
+    {
+      "id": "d3-04a.closing.player.01",
+      "speaker": "player",
+      "text": "The Crown's video starts halfway through. You've seen the first half: two men, both sides, a shove and a swing."
+    },
+    {
+      "id": "d3-04a.closing.player.02",
+      "speaker": "player",
+      "text": "When the paramedic got there, Brody Lindahl had an open knife in his hand."
+    },
+    {
+      "id": "d3-04a.closing.player.03",
+      "speaker": "player",
+      "text": "Mr. Lindahl told you he went out to talk. The camera shows you how he talks."
+    },
+    {
+      "id": "d3-04a.closing.player.04",
+      "speaker": "player",
+      "text": "Mr. Mott stayed back by the door, he said. He was coming from Tobi's left."
+    },
+    {
+      "id": "d3-04a.closing.player.05",
+      "speaker": "player",
+      "text": "The Crown's own doctor can't tell you whether it was the boot or the dumpster's corner. That's a reasonable doubt with blood on it."
+    },
+    {
+      "id": "d3-04a.closing.player.06",
+      "speaker": "player",
+      "text": "One kick, and he ran, and he called 911 himself. That isn't a man who wanted to hurt someone. It's a man who wanted to get away."
+    },
+    {
+      "id": "d3-04a.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "A boot to the orbit. The classic mechanism, said the doctor."
+    },
+    {
+      "id": "d3-04a.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "Watch it one more time. A man on his knees, and a kick to the face."
+    },
+    {
+      "id": "d3-04a.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "Ten steps to his car, keys in hand. He chose the kick."
+    },
+    {
+      "id": "d3-04a.closing.duquette.04",
+      "speaker": "duquette",
+      "text": "On his knees, seeing double, he was no threat to anybody."
+    },
+    {
+      "id": "d3-04a.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Members of the jury, on the charge of aggravated assault, how do you find the accused? Not guilty. Mr. Achebe, you're free to go. Mind how you go."
+    },
+    {
+      "id": "d3-04a.outcome.achebe.01",
+      "speaker": "achebe",
+      "text": "I'm going to call his mother. Brody's. I don't know what I'll say. I keep thinking she should hear somebody say sorry, even if it shouldn't be me."
+    },
+    {
+      "id": "d3-04a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Your first jury, against Duquette, with a man in an eye patch in the front row. He'll be telling this story at the Crown office tonight, and he'll be telling it well."
+    },
+    {
+      "id": "d3-04a.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The verdict is not guilty of aggravated assault, guilty of assault causing bodily harm. I'll hear submissions on sentence."
+    },
+    {
+      "id": "d3-04a.outcome.achebe.02",
+      "speaker": "achebe",
+      "text": "Bodily harm. They believed the punch and not the kick. That's about right, I suppose. That's how I feel about it too.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Not the eye. That's the part that would've sent him to prison. The rest, we can argue at sentencing."
+    },
+    {
+      "id": "d3-04a.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "Members of the jury, you've told me twice you can't agree. I won't ask a third time. I declare a mistrial, and I thank you."
+    },
+    {
+      "id": "d3-04a.outcome.achebe.03",
+      "speaker": "achebe",
+      "text": "So nobody decided. I go back to the garage on Monday and everybody still wonders.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Duquette will want the retrial; he wanted a jury and he'll want another. Unless the doorbell clip gets to him first. Send it with a note."
+    },
+    {
+      "id": "d3-04a.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Guilty as charged. Mr. Achebe, you'll be remanded for a pre-sentence report."
+    },
+    {
+      "id": "d3-04a.outcome.achebe.04",
+      "speaker": "achebe",
+      "text": "I called 911 myself. I sat in my car and waited for them. I'd have run if I'd done what they said.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.outcome.amadi.04",
+      "speaker": "amadi",
+      "text": "The jury watched that video four times. Next time, make them watch ours five.",
+      "emotion": "stern"
+    }
+  ]
+}

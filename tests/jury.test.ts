@@ -5,7 +5,7 @@ import { playTrial } from '../game/rules/bots.ts';
 import { hear, initJury, juryVerdict, react, vote } from '../game/rules/jury.ts';
 import { Trial } from '../game/rules/trial.ts';
 import { validateCase } from '../game/rules/validate.ts';
-import { decideVerdict } from '../game/rules/verdict.ts';
+import { decideVerdict, outcomeScene } from '../game/rules/verdict.ts';
 import { FULL_PREP, MINI, MINI_JURY } from './fixtures/mini-case.ts';
 
 const board = { identity: 70, intent: 72 };
@@ -97,5 +97,14 @@ describe('juries', () => {
     const t = playTrial(MINI, FULL_PREP, 'judge', 'expert');
     expect(t.state.jury).toBeUndefined();
     expect(t.state.verdict?.jury).toBeUndefined();
+  });
+
+  it('plays the hung scene when a jury hangs, and the outcome scene otherwise', () => {
+    const c = { ...MINI_JURY, outcomes: { win: ['w'], partial: ['p'], loss: ['l'], hung: ['h'], withdrawn: ['x'] } };
+    expect(outcomeScene(c, 'partial', 'trial', true)).toEqual(['h']);
+    expect(outcomeScene(c, 'partial', 'trial', false)).toEqual(['p']);
+    expect(outcomeScene(c, 'partial', 'withdrawn', false)).toEqual(['x']);
+    const noHung = { ...c, outcomes: { partial: ['p'] } };
+    expect(outcomeScene(noHung, 'partial', 'trial', true)).toEqual(['p']);
   });
 });
