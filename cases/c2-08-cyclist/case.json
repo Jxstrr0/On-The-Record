@@ -1,0 +1,2191 @@
+{
+  "id": "c2-08-cyclist",
+  "title": "R. v. Delorme",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Dangerous driving causing bodily harm (a delivery driver)",
+    "summary": "At 9:14 on a Thursday night in October, a Swiftbite driver's hatchback went through the light at Gault and Quarter and hit Leah Sokolowski, 34, a music teacher cycling home. She spent three weeks in hospital with a broken pelvis. The driver, Ryan Delorme, 27, had three deliveries running late. His lawyer says the light was changing, the cyclist was hard to see, and the real driver that night was the Swiftbite app.",
+    "client": "delorme",
+    "prepDays": 5,
+    "lines": [
+      "c2-08.intake.crake.01",
+      "c2-08.intake.player.01",
+      "c2-08.intake.crake.02",
+      "c2-08.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-08.outcome.bergeron.01",
+      "c2-08.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-08.outcome.bergeron.02",
+      "c2-08.outcome.sokolowski.01",
+      "c2-08.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-08.outcome.bergeron.03",
+      "c2-08.outcome.delorme.01",
+      "c2-08.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-08.outcome.bergeron.04",
+      "c2-08.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "delorme",
+      "name": "Ryan Delorme",
+      "role": "the accused, 27, Swiftbite driver"
+    },
+    {
+      "id": "sokolowski",
+      "name": "Leah Sokolowski",
+      "role": "the cyclist, 34, music teacher"
+    },
+    {
+      "id": "haddad",
+      "name": "Amira Haddad",
+      "role": "night dispatcher, Swiftbite Delivery",
+      "recurring": true
+    },
+    {
+      "id": "pankiw",
+      "name": "Sergeant Rhoda Pankiw",
+      "role": "Carrow Police Service, collision reconstruction"
+    },
+    {
+      "id": "tkachuk",
+      "name": "Deb Tkachuk",
+      "role": "bus operator, Carrow Transit"
+    },
+    {
+      "id": "dupuis",
+      "name": "Tyler Dupuis",
+      "role": "Swiftbite driver",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "fact:nudges",
+      "fact:rating",
+      "fact:dark-coat"
+    ],
+    "themes": [
+      {
+        "id": "the-app",
+        "label": "The app",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "c2-08.opening.feist.01"
+        ]
+      },
+      {
+        "id": "stale-amber",
+        "label": "A changing light",
+        "issues": [
+          "driving"
+        ],
+        "lines": [
+          "c2-08.opening.feist.02"
+        ]
+      },
+      {
+        "id": "dark-coat",
+        "label": "A dark coat",
+        "issues": [
+          "harm"
+        ],
+        "lines": [
+          "c2-08.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "driving",
+      "name": "The driving",
+      "question": "Did he drive in a way that was dangerous to the public: through a red light, too fast?",
+      "start": 60
+    },
+    {
+      "id": "departure",
+      "name": "Marked departure",
+      "question": "Was it a marked departure from what a careful driver would do, not just a mistake?",
+      "start": 50
+    },
+    {
+      "id": "harm",
+      "name": "The harm",
+      "question": "Did his driving cause Leah Sokolowski's injuries?",
+      "start": 70
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:medical"
+    ],
+    "leads": [
+      {
+        "id": "gps",
+        "label": "Ask Swiftbite for the driver's GPS",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every Swiftbite car reports where it is.",
+        "summary": "Amira Haddad, the night dispatcher, pulls the trip: Delorme's hatchback was doing 71 km/h in a 50 zone for the last two blocks of Gault Street and crossed Quarter at 9:14:09. It didn't slow until after the intersection.",
+        "reveals": [
+          "ev:gps",
+          "fact:speed"
+        ],
+        "lines": [
+          "c2-08.lead.haddad.01"
+        ]
+      },
+      {
+        "id": "signal",
+        "label": "Get the city's signal timing",
+        "kind": "records",
+        "days": 1,
+        "teaser": "How stale was the amber?",
+        "summary": "The city's controller log for Gault and Quarter: the amber lasts four seconds, then a one-second all-red. Delorme's GPS puts him in the intersection 2.6 seconds after Gault Street turned red. Quarter Street had been green for a second and a half.",
+        "requires": [
+          "fact:speed"
+        ],
+        "reveals": [
+          "ev:signal",
+          "fact:red"
+        ],
+        "lines": [
+          "c2-08.lead.player.01"
+        ]
+      },
+      {
+        "id": "bus-video",
+        "label": "Get the bus's forward camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A city bus was stopped at the light.",
+        "summary": "The 4 bus was stopped at the red on Gault, in the curb lane. Its forward camera shows the hatchback pass on the left at speed, under a red light, and Leah Sokolowski already in the intersection with a white headlight and a flashing red tail light. Her coat is dark; her lights are not.",
+        "reveals": [
+          "ev:bus-video",
+          "fact:her-lights"
+        ],
+        "lines": [
+          "c2-08.lead.player.02"
+        ]
+      },
+      {
+        "id": "tkachuk",
+        "label": "Talk to the bus operator",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She had the best seat in the house.",
+        "summary": "Deb Tkachuk has driven the 4 for eleven years. She saw the hatchback come up beside her and saw the driver's face lit from below, \"looking down at his lap, blue light on his chin\", just before he went through.",
+        "requires": [
+          "ev:bus-video"
+        ],
+        "reveals": [
+          "fact:lit-face"
+        ],
+        "lines": [
+          "c2-08.lead.tkachuk.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:horn"
+          ],
+          "note": "Bus operator Deb Tkachuk told police she \"leans on the horn\" at delivery drivers who look at their phones."
+        }
+      },
+      {
+        "id": "app-log",
+        "label": "Get the app's log from his phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What was on the screen?",
+        "summary": "Swiftbite's server log for Delorme's account: three \"running late\" messages between 9:10 and 9:13. Then, at 9:14:05, four seconds before the crash, he tapped \"Accept\" on a fourth order. The app records every tap and where the car was when it happened.",
+        "requires": [
+          "ev:gps"
+        ],
+        "reveals": [
+          "ev:app-log",
+          "fact:accept-tap"
+        ],
+        "lines": [
+          "c2-08.lead.player.03"
+        ]
+      },
+      {
+        "id": "policy",
+        "label": "Read Swiftbite's driver rules",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What does the company tell drivers about the app?",
+        "summary": "The driver handbook Delorme signed in March, page two, in bold: \"Never touch the app while your vehicle is moving. Pull over to accept orders.\" A late order costs a driver rating points; there's no penalty for pulling over.",
+        "requires": [
+          "ev:app-log"
+        ],
+        "reveals": [
+          "ev:policy"
+        ],
+        "lines": [
+          "c2-08.lead.haddad.02"
+        ]
+      },
+      {
+        "id": "recon",
+        "label": "Get the traffic unit's reconstruction",
+        "kind": "records",
+        "days": 2,
+        "teaser": "What do the marks on the road say?",
+        "summary": "Sergeant Rhoda Pankiw: no braking marks before the point of impact, eleven metres of them after. The hatchback's own data recorder agrees: brakes first applied 0.3 seconds after the bicycle was hit. A driver looking at the road would have braked well before.",
+        "reveals": [
+          "ev:recon",
+          "fact:no-brakes"
+        ],
+        "lines": [
+          "c2-08.lead.pankiw.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:light-out"
+          ],
+          "note": "The street light on the northeast corner of Gault and Quarter was out on the night of the collision (city work order, two days earlier)."
+        }
+      },
+      {
+        "id": "doorbells",
+        "label": "Canvass Quarter Street for doorbell cameras",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody on Quarter might have caught it.",
+        "summary": "Two doorbell cameras, both pointed at porches. One cat.",
+        "reveals": [],
+        "lines": [
+          "c2-08.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-other-crashes",
+      "label": "Keep out other drivers' crashes",
+      "argument": "Feist wants Tyler Dupuis to tell the court about three other Swiftbite drivers who crashed this year. Those were other drivers on other nights. Whether this driver's driving was a marked departure doesn't turn on theirs.",
+      "requires": [
+        "ev:policy"
+      ],
+      "grantedLines": [
+        "c2-08.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "c2-08.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to careless driving",
+    "terms": "The criminal charge is withdrawn. Delorme pleads guilty to careless driving under the traffic act, pays a fine and loses his licence for a year.",
+    "pressure": {
+      "ids": [
+        "ev:signal",
+        "ev:app-log",
+        "ev:recon",
+        "fact:lit-face"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-08.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "red-at-seventy",
+      "label": "Through a red at seventy",
+      "summary": "Seventy-one in a fifty, through a red light, into a cyclist who was already crossing on her green.",
+      "themes": [
+        {
+          "id": "seventy-one",
+          "label": "Seventy-one",
+          "issues": [
+            "driving"
+          ],
+          "lines": [
+            "c2-08.opening.player.01"
+          ]
+        },
+        {
+          "id": "her-green",
+          "label": "Her green",
+          "issues": [
+            "driving",
+            "harm"
+          ],
+          "lines": [
+            "c2-08.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-looking",
+      "label": "He wasn't looking",
+      "requires": [
+        "fact:no-brakes"
+      ],
+      "shift": {
+        "departure": 3
+      },
+      "summary": "A bus operator saw him looking down, and the car's own recorder says he braked only after he'd hit her.",
+      "themes": [
+        {
+          "id": "blue-light",
+          "label": "Blue light",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "c2-08.opening.player.03"
+          ]
+        },
+        {
+          "id": "after-her",
+          "label": "After her",
+          "issues": [
+            "departure",
+            "harm"
+          ],
+          "lines": [
+            "c2-08.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eyes-down",
+      "label": "Eyes on the screen",
+      "requires": [
+        "ev:app-log"
+      ],
+      "shift": {
+        "departure": 4
+      },
+      "summary": "Four seconds before the crash he was accepting another order, and he never braked until he'd hit her.",
+      "themes": [
+        {
+          "id": "accept",
+          "label": "Accept",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "c2-08.opening.player.05"
+          ]
+        },
+        {
+          "id": "no-brakes",
+          "label": "No brakes",
+          "issues": [
+            "departure",
+            "harm"
+          ],
+          "lines": [
+            "c2-08.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "his-choice",
+      "label": "The app pushed, he chose",
+      "requires": [
+        "ev:policy"
+      ],
+      "shift": {
+        "departure": 3,
+        "driving": 2
+      },
+      "summary": "Give Feist the app: Swiftbite pushed him. But his own handbook told him to pull over, and he chose the order.",
+      "themes": [
+        {
+          "id": "pushed",
+          "label": "It pushed him",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "c2-08.opening.player.07"
+          ]
+        },
+        {
+          "id": "pull-over",
+          "label": "Pull over",
+          "issues": [
+            "departure",
+            "driving"
+          ],
+          "lines": [
+            "c2-08.opening.player.08"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "haddad",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "had-speed",
+          "topic": "Seventy-one",
+          "lines": [
+            "c2-08.direct.player.01",
+            "c2-08.direct.haddad.01"
+          ],
+          "effects": {
+            "driving": 8
+          },
+          "requires": [
+            "ev:gps"
+          ]
+        },
+        {
+          "id": "had-accept",
+          "topic": "The accept tap",
+          "lines": [
+            "c2-08.direct.player.02",
+            "c2-08.direct.haddad.02"
+          ],
+          "effects": {
+            "departure": 9
+          },
+          "requires": [
+            "ev:app-log"
+          ]
+        },
+        {
+          "id": "had-rules",
+          "topic": "Pull over",
+          "lines": [
+            "c2-08.direct.player.03",
+            "c2-08.direct.haddad.03"
+          ],
+          "effects": {
+            "departure": 7
+          },
+          "requires": [
+            "ev:policy"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "had-x-nudges",
+          "kind": "question",
+          "topic": "Hurry",
+          "lines": [
+            "c2-08.cross.feist.01",
+            "c2-08.cross.haddad.01"
+          ],
+          "effects": {
+            "departure": -5
+          }
+        },
+        {
+          "id": "had-x-rating",
+          "kind": "question",
+          "topic": "The rating",
+          "lines": [
+            "c2-08.cross.feist.02",
+            "c2-08.cross.haddad.02"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "requires": [
+            "fact:rating"
+          ]
+        },
+        {
+          "id": "had-x-company",
+          "kind": "press",
+          "topic": "Your company",
+          "lines": [
+            "c2-08.cross.feist.03",
+            "c2-08.cross.haddad.03"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-08.cross.haddad.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pankiw",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "lead:recon"
+      ],
+      "direct": [
+        {
+          "id": "pan-no-brakes",
+          "topic": "No braking",
+          "lines": [
+            "c2-08.direct.player.04",
+            "c2-08.direct.pankiw.01"
+          ],
+          "effects": {
+            "departure": 10,
+            "harm": 4
+          },
+          "requires": [
+            "ev:recon"
+          ]
+        },
+        {
+          "id": "pan-see",
+          "topic": "In view",
+          "lines": [
+            "c2-08.direct.player.05",
+            "c2-08.direct.pankiw.02"
+          ],
+          "effects": {
+            "harm": 7,
+            "departure": 4
+          },
+          "requires": [
+            "ev:recon"
+          ]
+        },
+        {
+          "id": "pan-stop",
+          "topic": "Stopping distance",
+          "lines": [
+            "c2-08.direct.player.06",
+            "c2-08.direct.pankiw.03"
+          ],
+          "effects": {
+            "driving": 7
+          },
+          "requires": [
+            "ev:recon"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pan-x-coat",
+          "kind": "question",
+          "topic": "A dark coat",
+          "lines": [
+            "c2-08.cross.feist.04",
+            "c2-08.cross.pankiw.01"
+          ],
+          "effects": {
+            "harm": -3
+          },
+          "requires": [
+            "fact:dark-coat"
+          ]
+        },
+        {
+          "id": "pan-x-light",
+          "kind": "question",
+          "topic": "The light was out",
+          "lines": [
+            "c2-08.cross.feist.05",
+            "c2-08.cross.pankiw.02"
+          ],
+          "effects": {
+            "harm": -5,
+            "departure": -3
+          },
+          "requires": [
+            "fact:light-out"
+          ]
+        },
+        {
+          "id": "pan-x-model",
+          "kind": "question",
+          "topic": "A model",
+          "lines": [
+            "c2-08.cross.feist.06",
+            "c2-08.cross.pankiw.03"
+          ],
+          "effects": {
+            "driving": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "tkachuk",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "requires": [
+        "lead:tkachuk"
+      ],
+      "direct": [
+        {
+          "id": "tka-red",
+          "topic": "Stopped at the red",
+          "lines": [
+            "c2-08.direct.player.07",
+            "c2-08.direct.tkachuk.01"
+          ],
+          "effects": {
+            "driving": 7
+          }
+        },
+        {
+          "id": "tka-face",
+          "topic": "Blue light on his chin",
+          "lines": [
+            "c2-08.direct.player.08",
+            "c2-08.direct.tkachuk.02"
+          ],
+          "effects": {
+            "departure": 10
+          },
+          "requires": [
+            "fact:lit-face"
+          ]
+        },
+        {
+          "id": "tka-lights",
+          "topic": "Her lights",
+          "lines": [
+            "c2-08.direct.player.09",
+            "c2-08.direct.tkachuk.03"
+          ],
+          "effects": {
+            "harm": 7
+          },
+          "requires": [
+            "fact:her-lights"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "tka-x-angle",
+          "kind": "question",
+          "topic": "From the side",
+          "lines": [
+            "c2-08.cross.feist.07",
+            "c2-08.cross.tkachuk.01"
+          ],
+          "effects": {
+            "departure": -4
+          }
+        },
+        {
+          "id": "tka-x-horn",
+          "kind": "press",
+          "topic": "Against drivers",
+          "lines": [
+            "c2-08.cross.feist.08",
+            "c2-08.cross.tkachuk.02"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "composure": 40,
+          "requires": [
+            "fact:horn"
+          ],
+          "holdLines": [
+            "c2-08.cross.tkachuk.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sokolowski",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "sok-green",
+          "topic": "On her green",
+          "lines": [
+            "c2-08.direct.player.10",
+            "c2-08.direct.sokolowski.01"
+          ],
+          "effects": {
+            "driving": 6,
+            "harm": 4
+          }
+        },
+        {
+          "id": "sok-lights",
+          "topic": "Her lights",
+          "lines": [
+            "c2-08.direct.player.11",
+            "c2-08.direct.sokolowski.02"
+          ],
+          "effects": {
+            "harm": 7
+          }
+        },
+        {
+          "id": "sok-injury",
+          "topic": "Three weeks",
+          "lines": [
+            "c2-08.direct.player.12",
+            "c2-08.direct.sokolowski.03"
+          ],
+          "effects": {
+            "harm": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sok-x-coat",
+          "kind": "question",
+          "topic": "Black coat",
+          "lines": [
+            "c2-08.cross.feist.09",
+            "c2-08.cross.sokolowski.01"
+          ],
+          "effects": {
+            "harm": -4
+          },
+          "requires": [
+            "fact:dark-coat"
+          ]
+        },
+        {
+          "id": "sok-x-memory",
+          "kind": "press",
+          "topic": "You hit your head",
+          "lines": [
+            "c2-08.cross.feist.10",
+            "c2-08.cross.sokolowski.02"
+          ],
+          "effects": {
+            "driving": -5
+          },
+          "composure": 35,
+          "holdLines": [
+            "c2-08.cross.sokolowski.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delorme",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "del-amber",
+          "topic": "Changing",
+          "lines": [
+            "c2-08.direct.feist.01",
+            "c2-08.direct.delorme.01"
+          ],
+          "effects": {
+            "driving": -8
+          }
+        },
+        {
+          "id": "del-nudges",
+          "topic": "Three messages",
+          "lines": [
+            "c2-08.direct.feist.02",
+            "c2-08.direct.delorme.02"
+          ],
+          "effects": {
+            "departure": -9
+          }
+        },
+        {
+          "id": "del-eyes",
+          "topic": "Eyes on the road",
+          "lines": [
+            "c2-08.direct.feist.03",
+            "c2-08.direct.delorme.03"
+          ],
+          "effects": {
+            "departure": -8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "del-x-red",
+          "kind": "impeach",
+          "topic": "Two point six seconds",
+          "lines": [
+            "c2-08.cross.player.01",
+            "c2-08.cross.delorme.01"
+          ],
+          "effects": {
+            "driving": 8
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:signal"
+          ],
+          "after": "said:del-amber"
+        },
+        {
+          "id": "del-x-accept",
+          "kind": "impeach",
+          "topic": "Accept",
+          "lines": [
+            "c2-08.cross.player.02",
+            "c2-08.cross.delorme.02"
+          ],
+          "effects": {
+            "departure": 9
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:app-log"
+          ],
+          "after": "said:del-eyes"
+        },
+        {
+          "id": "del-x-brakes",
+          "kind": "impeach",
+          "topic": "After her",
+          "lines": [
+            "c2-08.cross.player.03",
+            "c2-08.cross.delorme.03"
+          ],
+          "effects": {
+            "departure": 7
+          },
+          "credibility": 40,
+          "requires": [
+            "ev:recon"
+          ],
+          "after": "said:del-eyes"
+        },
+        {
+          "id": "del-x-chin",
+          "kind": "question",
+          "topic": "Blue light",
+          "lines": [
+            "c2-08.cross.player.04",
+            "c2-08.cross.delorme.04"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "requires": [
+            "fact:lit-face"
+          ]
+        },
+        {
+          "id": "del-x-handbook",
+          "kind": "impeach",
+          "topic": "Page two",
+          "lines": [
+            "c2-08.cross.player.05",
+            "c2-08.cross.delorme.05"
+          ],
+          "effects": {
+            "departure": 8
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:policy"
+          ],
+          "after": "said:del-nudges"
+        },
+        {
+          "id": "del-x-press",
+          "kind": "press",
+          "topic": "One more order",
+          "lines": [
+            "c2-08.cross.player.06",
+            "c2-08.cross.delorme.06"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-08.cross.delorme.07"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-08.broken.delorme.01"
+        ],
+        "effects": {
+          "departure": 10,
+          "driving": 6,
+          "harm": 5
+        }
+      }
+    },
+    {
+      "id": "dupuis",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "dup-nudges",
+          "topic": "Every night",
+          "lines": [
+            "c2-08.direct.feist.04",
+            "c2-08.direct.dupuis.01"
+          ],
+          "effects": {
+            "departure": -8
+          }
+        },
+        {
+          "id": "dup-others",
+          "topic": "Other crashes",
+          "lines": [
+            "c2-08.direct.feist.05",
+            "c2-08.direct.dupuis.02"
+          ],
+          "effects": {
+            "departure": -8
+          },
+          "excludedBy": "exclude-other-crashes"
+        },
+        {
+          "id": "dup-accept",
+          "topic": "Everyone accepts",
+          "lines": [
+            "c2-08.direct.feist.06",
+            "c2-08.direct.dupuis.03"
+          ],
+          "effects": {
+            "departure": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dup-x-pull",
+          "kind": "question",
+          "topic": "You pull over",
+          "lines": [
+            "c2-08.cross.player.07",
+            "c2-08.cross.dupuis.01"
+          ],
+          "effects": {
+            "departure": 6
+          }
+        },
+        {
+          "id": "dup-x-rating",
+          "kind": "question",
+          "topic": "Your rating",
+          "lines": [
+            "c2-08.cross.player.08",
+            "c2-08.cross.dupuis.02"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "requires": [
+            "ev:policy"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "medical-ex",
+      "name": "the hospital record",
+      "description": "Leah Sokolowski: fractured pelvis, admitted three weeks at Westbank General; walker for two months.",
+      "side": "claim",
+      "through": [
+        "sokolowski",
+        "pankiw"
+      ],
+      "effects": {
+        "harm": 6
+      },
+      "requires": [
+        "ev:medical"
+      ],
+      "lines": [
+        "c2-08.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "gps-ex",
+      "name": "the GPS trip log",
+      "description": "71 km/h in a 50 zone for two blocks of Gault Street; through Quarter at 9:14:09; slowing only after.",
+      "side": "claim",
+      "through": [
+        "haddad",
+        "delorme"
+      ],
+      "effects": {
+        "driving": 6
+      },
+      "requires": [
+        "ev:gps"
+      ],
+      "lines": [
+        "c2-08.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "signal-ex",
+      "name": "the signal controller log",
+      "description": "Gault Street red from 9:14:06.4; the hatchback in the intersection at 9:14:09, 2.6 seconds into the red.",
+      "side": "claim",
+      "through": [
+        "pankiw",
+        "delorme"
+      ],
+      "effects": {
+        "driving": 7
+      },
+      "requires": [
+        "ev:signal"
+      ],
+      "lines": [
+        "c2-08.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "bus-ex",
+      "name": "the bus camera video",
+      "description": "The 4 bus stopped at the red; the hatchback passing at speed; the cyclist in the intersection with a white headlight and a flashing red tail light.",
+      "side": "claim",
+      "through": [
+        "tkachuk",
+        "pankiw",
+        "delorme"
+      ],
+      "effects": {
+        "driving": 5,
+        "harm": 5
+      },
+      "requires": [
+        "ev:bus-video"
+      ],
+      "lines": [
+        "c2-08.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "app-ex",
+      "name": "the app tap log",
+      "description": "Three \"running late\" messages, 9:10 to 9:13; \"Accept\" tapped at 9:14:05 at 71 km/h.",
+      "side": "claim",
+      "through": [
+        "haddad",
+        "delorme"
+      ],
+      "effects": {
+        "departure": 7
+      },
+      "requires": [
+        "ev:app-log"
+      ],
+      "lines": [
+        "c2-08.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "handbook-ex",
+      "name": "the driver handbook",
+      "description": "Signed by Delorme in March. Page two, in bold: \"Never touch the app while your vehicle is moving. Pull over to accept orders.\"",
+      "side": "claim",
+      "through": [
+        "haddad",
+        "delorme",
+        "dupuis"
+      ],
+      "effects": {
+        "departure": 6
+      },
+      "requires": [
+        "ev:policy"
+      ],
+      "lines": [
+        "c2-08.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-red",
+      "party": "claim",
+      "label": "2.6 seconds of red",
+      "issue": "driving",
+      "delta": 7,
+      "needs": [
+        "exhibit:signal-ex"
+      ],
+      "lines": [
+        "c2-08.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-seventy",
+      "party": "claim",
+      "label": "Seventy-one",
+      "issue": "driving",
+      "delta": 6,
+      "needs": [
+        "said:had-speed"
+      ],
+      "lines": [
+        "c2-08.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-accept",
+      "party": "claim",
+      "label": "Accept",
+      "issue": "departure",
+      "delta": 8,
+      "needs": [
+        "impeached:del-x-accept"
+      ],
+      "lines": [
+        "c2-08.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-no-brakes",
+      "party": "claim",
+      "label": "No brakes",
+      "issue": "departure",
+      "delta": 6,
+      "needs": [
+        "said:pan-no-brakes"
+      ],
+      "lines": [
+        "c2-08.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-chin",
+      "party": "claim",
+      "label": "Blue light on his chin",
+      "issue": "departure",
+      "delta": 5,
+      "needs": [
+        "said:tka-face"
+      ],
+      "lines": [
+        "c2-08.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-page-two",
+      "party": "claim",
+      "label": "Page two",
+      "issue": "departure",
+      "delta": 6,
+      "needs": [
+        "impeached:del-x-handbook"
+      ],
+      "lines": [
+        "c2-08.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-lights",
+      "party": "claim",
+      "label": "Her lights",
+      "issue": "harm",
+      "delta": 6,
+      "needs": [
+        "exhibit:bus-ex"
+      ],
+      "lines": [
+        "c2-08.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-told-them",
+      "party": "claim",
+      "label": "We told them",
+      "issue": "harm",
+      "delta": 3,
+      "needs": [
+        "said:pan-x-light"
+      ],
+      "lines": [
+        "c2-08.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-the-app",
+      "party": "defence",
+      "label": "The app",
+      "issue": "departure",
+      "delta": -8,
+      "needs": [
+        "said:del-nudges"
+      ],
+      "lines": [
+        "c2-08.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-everyone",
+      "party": "defence",
+      "label": "Everybody does it",
+      "issue": "departure",
+      "delta": -6,
+      "needs": [
+        "said:dup-accept"
+      ],
+      "lines": [
+        "c2-08.closing.feist.02"
+      ]
+    },
+    {
+      "id": "d-amber",
+      "party": "defence",
+      "label": "A changing light",
+      "issue": "driving",
+      "delta": -6,
+      "needs": [
+        "said:del-amber"
+      ],
+      "lines": [
+        "c2-08.closing.feist.03"
+      ]
+    },
+    {
+      "id": "d-dark-corner",
+      "party": "defence",
+      "label": "A dark corner",
+      "issue": "harm",
+      "delta": -5,
+      "needs": [
+        "said:pan-x-light"
+      ],
+      "lines": [
+        "c2-08.closing.feist.04"
+      ]
+    },
+    {
+      "id": "d-coat",
+      "party": "defence",
+      "label": "A dark coat",
+      "issue": "harm",
+      "delta": -4,
+      "needs": [
+        "said:sok-x-coat"
+      ],
+      "lines": [
+        "c2-08.closing.feist.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-08.intake.crake.01",
+      "speaker": "crake",
+      "text": "Dangerous driving causing bodily harm. A Swiftbite driver at Gault and Quarter, and a cyclist with a broken pelvis."
+    },
+    {
+      "id": "c2-08.intake.player.01",
+      "speaker": "player",
+      "text": "Who's defending?"
+    },
+    {
+      "id": "c2-08.intake.crake.02",
+      "speaker": "crake",
+      "text": "Lorna Feist, in front of Bergeron. Feist will put the app on trial: three late orders, the nudges, a company that tells young men to hurry. Some of it is even true."
+    },
+    {
+      "id": "c2-08.intake.crake.03",
+      "speaker": "crake",
+      "text": "Dangerous driving isn't bad driving. It's a marked departure from what a careful driver would do. Show Bergeron the departure, not just the crash."
+    },
+    {
+      "id": "c2-08.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "The app pushed him. It didn't hold his thumb on the screen at seventy kilometres an hour through a red light. That was a marked departure, and Ms. Sokolowski paid for it. Guilty."
+    },
+    {
+      "id": "c2-08.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You let Feist have the app and still won. That's the hardest kind of win: you gave her the true part."
+    },
+    {
+      "id": "c2-08.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "On Mr. Delorme's plea, guilty of careless driving under the traffic act. A fine and a year without a licence."
+    },
+    {
+      "id": "c2-08.outcome.sokolowski.01",
+      "speaker": "sokolowski",
+      "text": "A year. I'll be walking with a cane longer than that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A careless driving plea for a red light at seventy. Feist will tell her friends about it. Make sure you know why you took it."
+    },
+    {
+      "id": "c2-08.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "This was careless, and the company's part in it troubles me. But I'm not satisfied it was a marked departure. Not guilty of dangerous driving."
+    },
+    {
+      "id": "c2-08.outcome.delorme.01",
+      "speaker": "delorme",
+      "text": "I'm sorry. I am. I just... I'm going back to work tomorrow.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Feist made it a trial about Swiftbite. Find where it stopped being about the company and started being about his thumb."
+    },
+    {
+      "id": "c2-08.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c2-08.outcome.crake.04",
+      "speaker": "crake",
+      "text": "If you couldn't show the departure, you couldn't. Call Ms. Sokolowski yourself. Don't let her hear it from a letter."
+    },
+    {
+      "id": "c2-08.opening.feist.01",
+      "speaker": "feist",
+      "text": "Three messages in four minutes, Your Honour: \"Order running late! Hurry to protect your rating.\" Swiftbite built a machine that tells young men to hurry. Mr. Delorme did what it told him."
+    },
+    {
+      "id": "c2-08.opening.feist.02",
+      "speaker": "feist",
+      "text": "The light at Gault and Quarter was changing. Every driver in this city has gone through a stale amber. That's careless at worst. It isn't a crime."
+    },
+    {
+      "id": "c2-08.opening.feist.03",
+      "speaker": "feist",
+      "text": "A black coat on a dark street, Your Honour. Nobody wanted Ms. Sokolowski hurt. But she was very hard to see."
+    },
+    {
+      "id": "c2-08.lead.haddad.01",
+      "speaker": "haddad",
+      "text": "Seventy-one in a fifty, two blocks, and no slowing down till after Quarter. I pulled one of these for a court before. I'll stand behind every line."
+    },
+    {
+      "id": "c2-08.lead.player.01",
+      "speaker": "player",
+      "text": "Two point six seconds of red. Not a stale amber. Quarter Street was already green."
+    },
+    {
+      "id": "c2-08.lead.player.02",
+      "speaker": "player",
+      "text": "Red light, and the bus stopped for it. And her lights are on, front and back. You can see the red one blinking."
+    },
+    {
+      "id": "c2-08.lead.tkachuk.01",
+      "speaker": "tkachuk",
+      "text": "Blue light on his chin. He was looking down. I've seen that face a thousand times out my window, and I lean on the horn every time.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.lead.player.03",
+      "speaker": "player",
+      "text": "Accept, at nine fourteen and five seconds. Four seconds before Quarter Street. He wasn't reading a nudge. He was taking another order."
+    },
+    {
+      "id": "c2-08.lead.haddad.02",
+      "speaker": "haddad",
+      "text": "Page two, in bold. We say it at every orientation. Pull over. I say it on the radio too. Nobody listens.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.lead.pankiw.01",
+      "speaker": "pankiw",
+      "text": "He didn't brake for her. He braked because of her. That's a driver who wasn't looking. One more thing, and it's not good for you: the street light on the northeast corner was out that night."
+    },
+    {
+      "id": "c2-08.lead.player.04",
+      "speaker": "player",
+      "text": "Two porches and a cat. A day gone."
+    },
+    {
+      "id": "c2-08.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Granted. Other drivers' crashes are other drivers' trials. Mr. Dupuis can tell me what the app does to him, not what happened to people who aren't here."
+    },
+    {
+      "id": "c2-08.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Denied. It goes to the pressure the defence says he was under. I'll give it what it's worth.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08.offer.feist.01",
+      "speaker": "feist",
+      "text": "Careless driving, a fine and a year without a licence. He loses his job, which is the real sentence, and Ms. Sokolowski doesn't have to sit through Swiftbite's dirty laundry. I'd take it."
+    },
+    {
+      "id": "c2-08.opening.player.01",
+      "speaker": "player",
+      "text": "Seventy-one kilometres an hour on Gault Street, Your Honour. The limit is fifty."
+    },
+    {
+      "id": "c2-08.opening.player.02",
+      "speaker": "player",
+      "text": "Leah Sokolowski was crossing Quarter Street on a green light. He came through on a red."
+    },
+    {
+      "id": "c2-08.opening.player.03",
+      "speaker": "player",
+      "text": "A bus operator stopped at the red saw his face lit blue from below, looking down at his lap."
+    },
+    {
+      "id": "c2-08.opening.player.04",
+      "speaker": "player",
+      "text": "And his own car recorded the moment he first touched the brake: after he hit her."
+    },
+    {
+      "id": "c2-08.opening.player.05",
+      "speaker": "player",
+      "text": "At nine fourteen and five seconds, he tapped \"Accept\" on his phone. Four seconds later, he hit Leah Sokolowski."
+    },
+    {
+      "id": "c2-08.opening.player.06",
+      "speaker": "player",
+      "text": "He didn't brake for her. He braked after her."
+    },
+    {
+      "id": "c2-08.opening.player.07",
+      "speaker": "player",
+      "text": "The defence will tell you Swiftbite pushed this driver. The Crown agrees. The company sent him three messages to hurry."
+    },
+    {
+      "id": "c2-08.opening.player.08",
+      "speaker": "player",
+      "text": "And the company's own handbook, page two, in bold, told him what to do about them: pull over. He didn't."
+    },
+    {
+      "id": "c2-08.direct.player.01",
+      "speaker": "player",
+      "text": "What does the GPS show for the last two blocks?"
+    },
+    {
+      "id": "c2-08.direct.haddad.01",
+      "speaker": "haddad",
+      "text": "Seventy-one kilometres an hour in a fifty. Steady. He crossed Quarter at nine fourteen and nine seconds and didn't slow down until after."
+    },
+    {
+      "id": "c2-08.direct.player.02",
+      "speaker": "player",
+      "text": "What did the app record at nine fourteen and five seconds?"
+    },
+    {
+      "id": "c2-08.direct.haddad.02",
+      "speaker": "haddad",
+      "text": "He accepted an order. A fourth one. The car was moving at seventy-one when he did it."
+    },
+    {
+      "id": "c2-08.direct.player.03",
+      "speaker": "player",
+      "text": "What does Swiftbite tell drivers about using the app while driving?"
+    },
+    {
+      "id": "c2-08.direct.haddad.03",
+      "speaker": "haddad",
+      "text": "Never touch it while you're moving. Pull over to accept. It's in the handbook, page two, in bold, and I say it on the radio most nights."
+    },
+    {
+      "id": "c2-08.cross.feist.01",
+      "speaker": "feist",
+      "text": "Your app sent Mr. Delorme three messages in four minutes telling him to hurry, didn't it?"
+    },
+    {
+      "id": "c2-08.cross.haddad.01",
+      "speaker": "haddad",
+      "text": "It did. I hate those messages. I didn't write them.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.cross.feist.02",
+      "speaker": "feist",
+      "text": "And a driver whose rating drops gets fewer shifts. Isn't that right?"
+    },
+    {
+      "id": "c2-08.cross.haddad.02",
+      "speaker": "haddad",
+      "text": "Under eighty percent, yes. Fewer night shifts."
+    },
+    {
+      "id": "c2-08.cross.feist.03",
+      "speaker": "feist",
+      "text": "You're here to make sure Swiftbite isn't the one on trial, aren't you, Ms. Haddad? Blame the driver, save the brand."
+    },
+    {
+      "id": "c2-08.cross.haddad.03",
+      "speaker": "haddad",
+      "text": "That's not fair! I'm the one who tells them to slow down!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08.cross.haddad.04",
+      "speaker": "haddad",
+      "text": "I'm here because I pulled the log, Counsel. I'd pull it for him too.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08.direct.player.04",
+      "speaker": "player",
+      "text": "When did the hatchback first brake?"
+    },
+    {
+      "id": "c2-08.direct.pankiw.01",
+      "speaker": "pankiw",
+      "text": "Three tenths of a second after impact. No marks before it, eleven metres after. The car's own recorder agrees."
+    },
+    {
+      "id": "c2-08.direct.player.05",
+      "speaker": "player",
+      "text": "Could a driver looking ahead have seen Ms. Sokolowski?"
+    },
+    {
+      "id": "c2-08.direct.pankiw.02",
+      "speaker": "pankiw",
+      "text": "From a hundred metres back, under the street lights, with her lights on. Easily."
+    },
+    {
+      "id": "c2-08.direct.player.06",
+      "speaker": "player",
+      "text": "Could he have stopped at fifty?"
+    },
+    {
+      "id": "c2-08.direct.pankiw.03",
+      "speaker": "pankiw",
+      "text": "At fifty, looking ahead, he stops with room to spare. At seventy-one, even looking, it's close."
+    },
+    {
+      "id": "c2-08.cross.feist.04",
+      "speaker": "feist",
+      "text": "Ms. Sokolowski was wearing a black coat, Sergeant."
+    },
+    {
+      "id": "c2-08.cross.pankiw.01",
+      "speaker": "pankiw",
+      "text": "She was. Her lights weren't black."
+    },
+    {
+      "id": "c2-08.cross.feist.05",
+      "speaker": "feist",
+      "text": "The street light on that corner was out, Sergeant. Your own report says so."
+    },
+    {
+      "id": "c2-08.cross.pankiw.02",
+      "speaker": "pankiw",
+      "text": "It was. The other three weren't, and neither were hers."
+    },
+    {
+      "id": "c2-08.cross.feist.06",
+      "speaker": "feist",
+      "text": "Your reconstruction is a computer model with assumptions, isn't it?"
+    },
+    {
+      "id": "c2-08.cross.pankiw.03",
+      "speaker": "pankiw",
+      "text": "It's a model checked against his own car's recorder. The two agree to a tenth of a second."
+    },
+    {
+      "id": "c2-08.direct.player.07",
+      "speaker": "player",
+      "text": "What was the light doing when the hatchback passed you?"
+    },
+    {
+      "id": "c2-08.direct.tkachuk.01",
+      "speaker": "tkachuk",
+      "text": "Red. I'd been stopped at it a good while. He came past me like I was parked."
+    },
+    {
+      "id": "c2-08.direct.player.08",
+      "speaker": "player",
+      "text": "Could you see the driver?"
+    },
+    {
+      "id": "c2-08.direct.tkachuk.02",
+      "speaker": "tkachuk",
+      "text": "His face, lit from below. Blue light on his chin, looking down at his lap. Then the bang.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.direct.player.09",
+      "speaker": "player",
+      "text": "Could you see the cyclist before it happened?"
+    },
+    {
+      "id": "c2-08.direct.tkachuk.03",
+      "speaker": "tkachuk",
+      "text": "Clear as anything. White light on the front, a red one blinking on the back. She was halfway across."
+    },
+    {
+      "id": "c2-08.cross.feist.07",
+      "speaker": "feist",
+      "text": "You saw his face from the side, through two windows, for a second or less."
+    },
+    {
+      "id": "c2-08.cross.tkachuk.01",
+      "speaker": "tkachuk",
+      "text": "A second. I've had eleven years of seconds like it."
+    },
+    {
+      "id": "c2-08.cross.feist.08",
+      "speaker": "feist",
+      "text": "You've told the police you \"lean on the horn\" at delivery drivers. You don't like them much, do you?"
+    },
+    {
+      "id": "c2-08.cross.tkachuk.02",
+      "speaker": "tkachuk",
+      "text": "I don't like them hitting people! What kind of question is that?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-08.cross.tkachuk.03",
+      "speaker": "tkachuk",
+      "text": "I lean on the horn at anybody looking at their lap, Counsel. Bus drivers too.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08.direct.player.10",
+      "speaker": "player",
+      "text": "What was the light doing when you started across Quarter Street?"
+    },
+    {
+      "id": "c2-08.direct.sokolowski.01",
+      "speaker": "sokolowski",
+      "text": "It had just gone green. I always wait for the green. I teach eight-year-olds to wait for the green."
+    },
+    {
+      "id": "c2-08.direct.player.11",
+      "speaker": "player",
+      "text": "Were your bike lights on?"
+    },
+    {
+      "id": "c2-08.direct.sokolowski.02",
+      "speaker": "sokolowski",
+      "text": "Both of them. The back one flashes. My brother gave it to me after a car clipped him on Ferry Street."
+    },
+    {
+      "id": "c2-08.direct.player.12",
+      "speaker": "player",
+      "text": "What were your injuries?"
+    },
+    {
+      "id": "c2-08.direct.sokolowski.03",
+      "speaker": "sokolowski",
+      "text": "A broken pelvis. Three weeks at Westbank General, two months on a walker. I still can't sit at the piano for a full lesson.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08.cross.feist.09",
+      "speaker": "feist",
+      "text": "You were wearing a black wool coat that night, Ms. Sokolowski."
+    },
+    {
+      "id": "c2-08.cross.sokolowski.01",
+      "speaker": "sokolowski",
+      "text": "My winter coat. Yes."
+    },
+    {
+      "id": "c2-08.cross.feist.10",
+      "speaker": "feist",
+      "text": "You hit your head on the pavement. You can't really be sure what colour the light was, can you, Ms. Sokolowski?"
+    },
+    {
+      "id": "c2-08.cross.sokolowski.02",
+      "speaker": "sokolowski",
+      "text": "I... I had a helmet on. I remember the green. I remember it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08.cross.sokolowski.03",
+      "speaker": "sokolowski",
+      "text": "I remember waiting for it, Counsel. I always wait for it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08.direct.feist.01",
+      "speaker": "feist",
+      "text": "What was the light doing as you came to Quarter?"
+    },
+    {
+      "id": "c2-08.direct.delorme.01",
+      "speaker": "delorme",
+      "text": "Amber, changing. I thought I'd make it. I didn't see her until she was there.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.direct.feist.02",
+      "speaker": "feist",
+      "text": "What was the app doing?"
+    },
+    {
+      "id": "c2-08.direct.delorme.02",
+      "speaker": "delorme",
+      "text": "Running late, running late, running late. Three in four minutes. If my rating drops under eighty, I lose my nights. I've got rent.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.direct.feist.03",
+      "speaker": "feist",
+      "text": "Were you looking at the road?"
+    },
+    {
+      "id": "c2-08.direct.delorme.03",
+      "speaker": "delorme",
+      "text": "Yes. The phone's on the dash mount. I only glanced at it."
+    },
+    {
+      "id": "c2-08.cross.player.01",
+      "speaker": "player",
+      "text": "Amber, changing. The city's log puts you in the intersection two point six seconds after your light turned red. Quarter Street was already green. What was changing?"
+    },
+    {
+      "id": "c2-08.cross.delorme.01",
+      "speaker": "delorme",
+      "text": "I... it felt like amber.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.cross.player.02",
+      "speaker": "player",
+      "text": "You only glanced. At nine fourteen and five seconds, at seventy-one kilometres an hour, you tapped \"Accept\" on a fourth order. That isn't a glance, Mr. Delorme. That's a decision."
+    },
+    {
+      "id": "c2-08.cross.delorme.02",
+      "speaker": "delorme",
+      "text": "It was one tap. Everybody does it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08.cross.player.03",
+      "speaker": "player",
+      "text": "Eyes on the road. Then why does your own car's recorder say you first touched the brake three tenths of a second after you hit her?"
+    },
+    {
+      "id": "c2-08.cross.delorme.03",
+      "speaker": "delorme",
+      "text": "It happened so fast.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.cross.player.04",
+      "speaker": "player",
+      "text": "A bus operator stopped beside you saw your face lit blue from below, looking down. What were you looking at?"
+    },
+    {
+      "id": "c2-08.cross.delorme.04",
+      "speaker": "delorme",
+      "text": "The map. Maybe. I don't remember.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.cross.player.05",
+      "speaker": "player",
+      "text": "Three messages, you had rent. You signed this handbook in March. Page two, in bold: \"Pull over to accept orders.\" There's no penalty for pulling over, is there?"
+    },
+    {
+      "id": "c2-08.cross.delorme.05",
+      "speaker": "delorme",
+      "text": "No. There isn't. You just lose a minute.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08.cross.player.06",
+      "speaker": "player",
+      "text": "You were seventy-one in a fifty, through a red, thumb on the screen, all for one more order. You knew exactly how dangerous that was, didn't you?"
+    },
+    {
+      "id": "c2-08.cross.delorme.06",
+      "speaker": "delorme",
+      "text": "I know! I know it now! I think about her every night!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08.cross.delorme.07",
+      "speaker": "delorme",
+      "text": "I was doing my job the way the app wanted it done, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08.broken.delorme.01",
+      "speaker": "delorme",
+      "text": "I saw the new order come up and I took it. I wasn't looking. I wasn't looking at all.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08.direct.feist.04",
+      "speaker": "feist",
+      "text": "Do you get the running-late messages too?"
+    },
+    {
+      "id": "c2-08.direct.dupuis.01",
+      "speaker": "dupuis",
+      "text": "Every night. They come in threes. You can feel your rating going down while you read them."
+    },
+    {
+      "id": "c2-08.direct.feist.05",
+      "speaker": "feist",
+      "text": "Have other Swiftbite drivers crashed this year?"
+    },
+    {
+      "id": "c2-08.direct.dupuis.02",
+      "speaker": "dupuis",
+      "text": "Three that I know of. All on late orders."
+    },
+    {
+      "id": "c2-08.direct.feist.06",
+      "speaker": "feist",
+      "text": "Do drivers accept orders while they're moving?"
+    },
+    {
+      "id": "c2-08.direct.dupuis.03",
+      "speaker": "dupuis",
+      "text": "Everybody does. If you pull over, the order goes to someone who didn't."
+    },
+    {
+      "id": "c2-08.cross.player.07",
+      "speaker": "player",
+      "text": "Do you accept orders while you're moving, Mr. Dupuis?"
+    },
+    {
+      "id": "c2-08.cross.dupuis.01",
+      "speaker": "dupuis",
+      "text": "Me? No. I pull over. I had a bad night once, a couple of years ago. I pull over now."
+    },
+    {
+      "id": "c2-08.cross.player.08",
+      "speaker": "player",
+      "text": "And your rating?"
+    },
+    {
+      "id": "c2-08.cross.dupuis.02",
+      "speaker": "dupuis",
+      "text": "Ninety-one. You lose a few orders. You don't lose your nights."
+    },
+    {
+      "id": "c2-08.exhibit.player.01",
+      "speaker": "player",
+      "text": "Ms. Sokolowski's record from Westbank General."
+    },
+    {
+      "id": "c2-08.exhibit.player.02",
+      "speaker": "player",
+      "text": "Swiftbite's GPS log. Read the speed column."
+    },
+    {
+      "id": "c2-08.exhibit.player.03",
+      "speaker": "player",
+      "text": "The city's signal log for Gault and Quarter."
+    },
+    {
+      "id": "c2-08.exhibit.player.04",
+      "speaker": "player",
+      "text": "The bus's forward camera. Watch her tail light."
+    },
+    {
+      "id": "c2-08.exhibit.player.05",
+      "speaker": "player",
+      "text": "Swiftbite's tap log. Nine fourteen and five seconds."
+    },
+    {
+      "id": "c2-08.exhibit.player.06",
+      "speaker": "player",
+      "text": "The handbook he signed. Page two."
+    },
+    {
+      "id": "c2-08.closing.player.01",
+      "speaker": "player",
+      "text": "Two point six seconds of red. Not a stale amber. Her light was green."
+    },
+    {
+      "id": "c2-08.closing.player.02",
+      "speaker": "player",
+      "text": "Seventy-one in a fifty, for two blocks, without slowing."
+    },
+    {
+      "id": "c2-08.closing.player.03",
+      "speaker": "player",
+      "text": "Not a glance. A tap on \"Accept\" at seventy-one, four seconds before the crash."
+    },
+    {
+      "id": "c2-08.closing.player.04",
+      "speaker": "player",
+      "text": "He didn't brake for her. He braked after her."
+    },
+    {
+      "id": "c2-08.closing.player.05",
+      "speaker": "player",
+      "text": "A bus operator watched him look down at his lap."
+    },
+    {
+      "id": "c2-08.closing.player.06",
+      "speaker": "player",
+      "text": "The app pushed him. His own handbook told him to pull over. He chose the order."
+    },
+    {
+      "id": "c2-08.closing.player.07",
+      "speaker": "player",
+      "text": "A black coat, and a white light and a flashing red one. She could be seen. He wasn't looking."
+    },
+    {
+      "id": "c2-08.closing.player.08",
+      "speaker": "player",
+      "text": "The Crown told the defence about the dark corner the day it learned of it. Three other lights, and hers, were working."
+    },
+    {
+      "id": "c2-08.closing.feist.01",
+      "speaker": "feist",
+      "text": "Three messages in four minutes. Swiftbite was driving that car as much as he was."
+    },
+    {
+      "id": "c2-08.closing.feist.02",
+      "speaker": "feist",
+      "text": "Every driver accepts on the move, because the company pays them to."
+    },
+    {
+      "id": "c2-08.closing.feist.03",
+      "speaker": "feist",
+      "text": "He thought he'd make the amber. That's careless. It isn't criminal."
+    },
+    {
+      "id": "c2-08.closing.feist.04",
+      "speaker": "feist",
+      "text": "The street light on that corner was out. The Crown told us so itself."
+    },
+    {
+      "id": "c2-08.closing.feist.05",
+      "speaker": "feist",
+      "text": "A black coat on a dark street."
+    },
+    {
+      "id": "c2-08.recall.crake.01",
+      "speaker": "crake",
+      "text": "You beat Feist on Fisk by preparing Mara for her. Prepare Leah the same way. Feist will be polite to her for an hour."
+    },
+    {
+      "id": "c2-08.recall.crake.02",
+      "speaker": "crake",
+      "text": "Feist beat you on Fisk. She wore the complainant down. Leah's a teacher; she'll want to be precise. Let her."
+    },
+    {
+      "id": "c2-08.recall.crake.03",
+      "speaker": "crake",
+      "text": "You took Feist's peace bond on Fisk. She'll offer careless driving here. It's a much worse fit."
+    },
+    {
+      "id": "c2-08.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Crown, I remember a witness you pushed too hard. Mr. Delorme may deserve to be pressed. Nobody deserves to be bullied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Crown. You treated your witnesses well last time. Ms. Sokolowski will need that."
+    },
+    {
+      "id": "c2-08.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Crown. Last trial dragged. A crash takes nine seconds; I hope this trial takes less than nine days.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08.recall.feist.01",
+      "speaker": "feist",
+      "text": "Crown. Twice now. I've started telling my clients your name early, so it isn't a surprise."
+    },
+    {
+      "id": "c2-08.recall.feist.02",
+      "speaker": "feist",
+      "text": "Crown. Nice to see you again. I'll try to win the same way: slowly."
+    },
+    {
+      "id": "c2-08.recall.feist.03",
+      "speaker": "feist",
+      "text": "You've taken my offers before. This one's a careless driving. Think about it before you say no."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-04-tracker:win"
+      ],
+      "lines": [
+        "c2-08.recall.crake.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-04-tracker:loss"
+      ],
+      "lines": [
+        "c2-08.recall.crake.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-04-tracker:partial"
+      ],
+      "lines": [
+        "c2-08.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-08.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-08.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-08.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-08.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-08.recall.feist.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:deal"
+      ],
+      "unless": [
+        "memory:feist:beaten",
+        "memory:feist:lost"
+      ],
+      "lines": [
+        "c2-08.recall.feist.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "bent-bell",
+    "name": "A bent bicycle bell",
+    "description": "From Leah Sokolowski's handlebars, in a padded envelope with a note: \"It still rings. So do I, mostly. Thank you for believing the green.\""
+  }
+}
