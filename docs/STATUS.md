@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Pipeline proof (headless Blender room corner, talking character) | First pass on the live site at `?proof=1`; the voiced line waits on a quote and Kelbo's yes |
+| Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); its mouth uses the real timing, the sound waits on where audio is hosted |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
@@ -31,6 +31,14 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.15.2.0.** First recorded voice line, with Kelbo's yes:
+  Amira Haddad's "Drivers don't leave their phones. It's how they get
+  paid." in ElevenLabs' stock voice "Hope" (59 credits). Its word timings
+  are in `public/voice/timings.json`, and the 3D test's mouth now follows
+  them: each word's mouth shapes share the time the voice spent on that
+  word. Lines without a recording still use guessed timing. The sound
+  itself waits on where audio is hosted.
 
 - **3 December 2026, 0.15.1.0.** The recurring cast in 3D, from Microsoft
   Rocketbox (Kelbo's pick over MakeHuman). `art/people/cast.json` maps 14

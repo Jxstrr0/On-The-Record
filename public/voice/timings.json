@@ -1,0 +1,22 @@
+{
+  "about": "Word timings for recorded voice lines, by line ID, from ElevenLabs' timestamps. The audio itself lives outside this repo (docs/HANDOFF.md section 9). Times are seconds from the start of the file.",
+  "lines": {
+    "d1-01.cross.haddad.03": {
+      "voice": "Hope",
+      "text": "Drivers don't leave their phones. It's how they get paid.",
+      "duration": 2.74,
+      "words": [
+        { "word": "Drivers", "start": 0, "end": 0.406 },
+        { "word": "don't", "start": 0.43, "end": 0.569 },
+        { "word": "leave", "start": 0.592, "end": 0.731 },
+        { "word": "their", "start": 0.755, "end": 0.894 },
+        { "word": "phones.", "start": 0.929, "end": 1.347 },
+        { "word": "It's", "start": 1.37, "end": 1.498 },
+        { "word": "how", "start": 1.533, "end": 1.637 },
+        { "word": "they", "start": 1.683, "end": 1.811 },
+        { "word": "get", "start": 1.892, "end": 2.02 },
+        { "word": "paid.", "start": 2.067, "end": 2.74 }
+      ]
+    }
+  }
+}

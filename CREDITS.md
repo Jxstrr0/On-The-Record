@@ -54,6 +54,16 @@ cast of this game instead of MakeHuman). Fetched at build time from a pinned com
 The arms of Northmark on the courtroom wall are invented for the game and
 built in code (`art/court/corner.py`).
 
+## Voice
+
+Generated with ElevenLabs on Kelbo's account, one line at a time after his
+yes (docs/HANDOFF.md section 9). The audio lives outside this repo; only the
+word timings are here, in `public/voice/timings.json`.
+
+| Line | Voice | Made | Notes |
+| --- | --- | --- | --- |
+| d1-01.cross.haddad.03 (Amira Haddad) | ElevenLabs stock voice "Hope", eleven_multilingual_v2 | 3 December 2026, 59 credits | Test line for lip-sync; timings unchanged |
+
 ## Code
 
 | Library | Licence |
