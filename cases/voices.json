@@ -1528,6 +1528,97 @@
       "status": "cast",
       "voice": "Dan- Friendly next door guy",
       "voice_id": "qJsSkHpclvcRJauUuFGN"
+    },
+    "mercer": {
+      "name": "Lucas Mercer",
+      "direction": "27, tow truck driver out of Greyhorn, accused of armed robbery. Easygoing, scared, a bit indignant.",
+      "status": "cast",
+      "voice": "Coleton",
+      "voice_id": "w8BWg9NadPHKvRpMML8g"
+    },
+    "lowry": {
+      "name": "Thea Lowry",
+      "direction": "Night clerk at the Junction 16 Travel Centre. Kind, shaken, trying hard to be right.",
+      "status": "cast",
+      "voice": "Chrissy - Calm & Friendly",
+      "voice_id": "WXccWyYUiqefOJEGQg7u"
+    },
+    "leclair": {
+      "name": "Cst. Bram Leclair",
+      "direction": "Northmark Provincial Police; ran the photo lineup by the book. Earnest, fair, honest about its limits.",
+      "status": "cast",
+      "voice": "JM Campbell - Audiobooks & More",
+      "voice_id": "M9sp2IqccXnDJBhILgfI"
+    },
+    "strachan": {
+      "name": "Sgt. Rowan Strachan",
+      "direction": "Northmark Provincial Police investigator. Steady, a little satisfied with himself.",
+      "status": "cast",
+      "voice": "Jeff - Smooth Canadian",
+      "voice_id": "bE3COCGjWQ0g9MBhv2cf"
+    },
+    "demir": {
+      "name": "Yusuf Demir",
+      "direction": "Forensic video analyst. Precise, unflappable, faintly amused.",
+      "status": "cast",
+      "voice": "SAG",
+      "voice_id": "R0mwToZqhCFIzjZf5c71"
+    },
+    "synnott": {
+      "name": "Marla Synnott",
+      "direction": "Manager of the Junction 16 Travel Centre. Brisk, practical, protective of her staff.",
+      "status": "cast",
+      "voice": "Amber Casual, Lively, Expressive",
+      "voice_id": "JWt4XsQAqVmAOYaXhXSz"
+    },
+    "gendron": {
+      "name": "Étienne Gendron",
+      "direction": "44, grain farmer near Greyhorn, accused of impaired driving causing death. Plain, guilt-ridden, honest to a fault.",
+      "status": "cast",
+      "voice": "JCPaquet - Narration",
+      "voice_id": "JwR0oIyuEH28HBROA5SR"
+    },
+    "kowal": {
+      "name": "Ruth Kowal",
+      "direction": "Ezra Kowal's mother. Grieving, dignified, fierce for her son.",
+      "status": "cast",
+      "voice": "Monica - Comforting informative friend",
+      "voice_id": "xFZ2494E4gsdiE6Mdi0l"
+    },
+    "holtby": {
+      "name": "Cst. Paige Holtby",
+      "direction": "Northmark Provincial Police, Greyhorn detachment. Competent, overloaded that night, defensive about the delay.",
+      "status": "cast",
+      "voice": "Victoria - Calm, Clear, Authentic",
+      "voice_id": "emq3mMl0jOrvzLdzqQkH"
+    },
+    "mbeki": {
+      "name": "Cpl. Femi Mbeki",
+      "direction": "Collision reconstructionist, Northmark Provincial Police. Careful, honest when the data changes.",
+      "status": "cast",
+      "voice": "Leroy Narrates",
+      "voice_id": "BFGhGOm3HyJAqLWYfyhS"
+    },
+    "ferrante": {
+      "name": "Dr. Anouk Ferrante",
+      "direction": "Toxicologist, provincial forensic lab. Professional, exact, concedes the limits of a read-back.",
+      "status": "cast",
+      "voice": "Bella - Professional, Bright, Warm",
+      "voice_id": "hpp4J3VqNfWAUOO0d1Us"
+    },
+    "ivey": {
+      "name": "Niall Ivey",
+      "direction": "Collision reconstruction engineer for the defence. Calm, technical, dry.",
+      "status": "cast",
+      "voice": "Tom Lacey",
+      "voice_id": "lEaKdznmNBoTvk0Meab2"
+    },
+    "roux": {
+      "name": "Dalia Roux",
+      "direction": "Bartender at the wedding. Warm, observant, nobody's fool.",
+      "status": "cast",
+      "voice": "Martyna",
+      "voice_id": "read99bvcn1JZlgGrsUC"
     }
   }
 }

@@ -90,6 +90,8 @@ Provincial Police.
 | **Prairie Tire & Lube** | Tire shop; receipts name who paid. | d3-03a |
 | **Northline Rail** | Freight railway serving the Northline Grain Terminal; unit grain trains at 70 km/h; event recorders on every locomotive; whistle posts a quarter-mile before public crossings. | d3-03b |
 | **Northmark Transport** | The province's transport regulator; reviews level crossings. | d3-03b |
+| **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. | d3-05a |
+| **Greyhorn community hall** | Hall weddings with drink tickets, five per guest, and a bartender who watches the best man. | d3-05b |
 | **Carrow EMS** | The city ambulance service; paramedics write a patient care report on every call and bag anything they take off a patient for police. | d3-04a |
 
 ## The justice system (simplified on purpose)
@@ -105,7 +107,7 @@ recognisably Canadian, never a law lesson.
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
 | **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). |
-| **Northmark Provincial Police** | Rural policing. |
+| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b); photo lineups run double-blind (d3-05a). |
 | **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). |
 | **Legal Aid Northmark** | Where many first clients come from. |
 | **Law Society of Northmark** | Licensing; the articling year. |

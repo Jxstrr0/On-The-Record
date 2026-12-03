@@ -4,7 +4,7 @@
     "defence": [
       { "stage": 1, "planned": 6, "cases": ["d1-01-porch-light", "d1-02-bottom-rack", "d1-03-last-call", "d1-04-cold-snap", "d1-05-warm-car", "d1-06-one-photo"] },
       { "stage": 2, "planned": 10, "cases": ["d2-01-swallow", "d2-02-cold-room", "d2-03-group-chat", "d2-04-last-shift", "d2-05-night-nine", "d2-06-tip-jar", "d2-07-the-closer", "d2-08-door-staff", "d2-09-whiteout", "d2-10-the-cabinet"] },
-      { "stage": 3, "planned": 10, "cases": [["d3-01a-bridge-deck", "d3-01b-the-will"], ["d3-02a-rental-car", "d3-02b-skylight"], ["d3-03a-the-inspector", "d3-03b-the-crossing"], ["d3-04a-back-lane", "d3-04b-upstairs"]] }
+      { "stage": 3, "planned": 10, "cases": [["d3-01a-bridge-deck", "d3-01b-the-will"], ["d3-02a-rental-car", "d3-02b-skylight"], ["d3-03a-the-inspector", "d3-03b-the-crossing"], ["d3-04a-back-lane", "d3-04b-upstairs"], ["d3-05a-truck-stop", "d3-05b-wedding"]] }
     ],
     "crown": [
       { "stage": 1, "planned": 6, "cases": ["c1-01-bike-rack", "c1-02-bench-door", "c1-03-deposit", "c1-04-snowbank", "c1-05-bus-shelter", "c1-06-night-clerk"] },
