@@ -1,0 +1,1949 @@
+{
+  "id": "c2-10-bodycam",
+  "title": "R. v. Kell",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Assault causing bodily harm, by a police officer",
+    "summary": "At 11:02 on a Friday night in March, Constables Bryce Kell and Jordan Reyes arrested Wade Thorsby, 38, outside the Ferry Street Market in the Flats for walking out with a case of beer. Thorsby left in an ambulance with a broken cheekbone. Kell, 29, says Thorsby fought him and fell against the curb. Kell's body camera was \"never switched on\". Reyes, his partner, says he was at the car and didn't see.",
+    "client": "thorsby",
+    "prepDays": 6,
+    "lines": [
+      "c2-10.intake.crake.01",
+      "c2-10.intake.vance.01",
+      "c2-10.intake.player.01",
+      "c2-10.intake.crake.02"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-10.outcome.okafor.01",
+      "c2-10.outcome.thorsby.01",
+      "c2-10.outcome.vance.01"
+    ],
+    "partial": [
+      "c2-10.outcome.okafor.02",
+      "c2-10.outcome.vance.02"
+    ],
+    "loss": [
+      "c2-10.outcome.okafor.03",
+      "c2-10.outcome.kell.01",
+      "c2-10.outcome.vance.03"
+    ],
+    "withdrawn": [
+      "c2-10.outcome.okafor.04",
+      "c2-10.outcome.vance.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "vance",
+      "name": "Margot Vance",
+      "role": "Chief Crown Prosecutor, Carrow"
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, for the police association",
+      "recurring": true
+    },
+    {
+      "id": "kell",
+      "name": "Constable Bryce Kell",
+      "role": "the accused, 29, Carrow Police Service patrol"
+    },
+    {
+      "id": "thorsby",
+      "name": "Wade Thorsby",
+      "role": "the complainant, 38"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service patrol",
+      "recurring": true
+    },
+    {
+      "id": "adeyemi",
+      "name": "Dr. Kwame Adeyemi",
+      "role": "emergency physician, Westbank General"
+    },
+    {
+      "id": "wierzba",
+      "name": "Tomasz Wierzba",
+      "role": "night clerk, the Ferry Street Market",
+      "recurring": true
+    },
+    {
+      "id": "hask",
+      "name": "Detective Sergeant Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "ev:arrest-report",
+      "fact:record",
+      "fact:grabbed-vest",
+      "fact:curb",
+      "fact:reyes-first"
+    ],
+    "themes": [
+      {
+        "id": "resisted",
+        "label": "He fought",
+        "issues": [
+          "excess"
+        ],
+        "lines": [
+          "c2-10.opening.marr.01"
+        ]
+      },
+      {
+        "id": "his-record",
+        "label": "A man with a record",
+        "issues": [
+          "force"
+        ],
+        "lines": [
+          "c2-10.opening.marr.02"
+        ]
+      },
+      {
+        "id": "the-curb",
+        "label": "The curb",
+        "issues": [
+          "injury"
+        ],
+        "lines": [
+          "c2-10.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "force",
+      "name": "The blow",
+      "question": "Did Constable Kell strike Mr. Thorsby in the face?",
+      "start": 60
+    },
+    {
+      "id": "excess",
+      "name": "More than needed",
+      "question": "Was it more force than the arrest reasonably needed?",
+      "start": 52
+    },
+    {
+      "id": "injury",
+      "name": "The injury",
+      "question": "Did Kell's blow, and not a fall, break Mr. Thorsby's cheekbone?",
+      "start": 68
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:arrest-report"
+    ],
+    "leads": [
+      {
+        "id": "reyes",
+        "label": "Talk to Reyes",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He was there. He says he was at the car.",
+        "summary": "Reyes looks at the table for most of it. He was opening the cruiser door. He heard Kell say \"stop resisting\" three times, then a thud, then Thorsby screaming. His first written statement says \"I did not see the use of force.\" He won't say more than that, yet. That statement goes to the defence, and they have it already.",
+        "reveals": [
+          "fact:reyes-heard"
+        ],
+        "lines": [
+          "c2-10.lead.reyes.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:reyes-first"
+          ],
+          "note": "Cst. Reyes's first statement: \"I did not see the use of force.\""
+        }
+      },
+      {
+        "id": "cam-log",
+        "label": "Get Kell's body camera device log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "\"Never switched on.\"",
+        "summary": "The camera's own log: fully charged, docked out at the start of shift. The record button was pressed at 11:02:14, and pressed again at 11:02:18 to stop. Four seconds of footage: a sidewalk, and Kell's hand. Twenty-two seconds later, the arrest.",
+        "reveals": [
+          "ev:cam-log",
+          "fact:switched-off"
+        ],
+        "lines": [
+          "c2-10.lead.player.01"
+        ]
+      },
+      {
+        "id": "reyes-cam",
+        "label": "Get Reyes's body camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Reyes's camera was on.",
+        "summary": "Reyes's camera faces the cruiser door, so there's no picture of the arrest. The audio is clear: \"Stop resisting\" three times, with no sound of a struggle between them. Then a heavy thud, a scream, and Kell, quietly: \"That's for the vest.\"",
+        "reveals": [
+          "ev:reyes-audio",
+          "fact:for-the-vest"
+        ],
+        "lines": [
+          "c2-10.lead.player.02"
+        ]
+      },
+      {
+        "id": "store-video",
+        "label": "Get the Ferry Street Market's outside camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The store has two cameras.",
+        "summary": "Tomasz Wierzba, the night clerk, has kept the outside camera on since the robbery last year. At the edge of the frame at 11:02:31, Thorsby is face down on the sidewalk with his hands cuffed behind him. At 11:02:40, Kell drops his knee onto the side of Thorsby's head. The curb is three metres away.",
+        "reveals": [
+          "ev:store-video",
+          "fact:cuffed"
+        ],
+        "lines": [
+          "c2-10.lead.wierzba.01"
+        ]
+      },
+      {
+        "id": "medical",
+        "label": "Get the emergency records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What broke the cheekbone?",
+        "summary": "Dr. Kwame Adeyemi, Westbank General: a depressed fracture of the left cheekbone with the pattern of a direct, heavy blow from above. \"Not a fall onto a flat edge. A fall onto a curb leaves a line. This is a dent.\"",
+        "reveals": [
+          "ev:medical",
+          "fact:from-above"
+        ],
+        "lines": [
+          "c2-10.lead.adeyemi.01"
+        ]
+      },
+      {
+        "id": "dispatch",
+        "label": "Get the radio log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did Kell call in?",
+        "summary": "11:03:05, Kell: \"One in custody, no injuries.\" 11:09:40, Kell: \"Requesting EMS for a male who fell during arrest.\" Six and a half minutes in between.",
+        "reveals": [
+          "ev:radio",
+          "fact:no-injuries"
+        ],
+        "lines": [
+          "c2-10.lead.player.03"
+        ]
+      },
+      {
+        "id": "training",
+        "label": "Read Kell's training file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who taught him?",
+        "summary": "Field training under Detective Sergeant Wendell Hask, his first year. Hask's evaluation: \"Closes it on the street. Doesn't let them get comfortable. Will be a fine officer.\" The use-of-force course Kell passed teaches knee strikes to the shoulder and thigh of a resisting subject, never the head, never a restrained subject.",
+        "reveals": [
+          "fact:hask-trained",
+          "fact:never-head"
+        ],
+        "lines": [
+          "c2-10.lead.player.04"
+        ]
+      },
+      {
+        "id": "canvass",
+        "label": "Canvass Ferry Street for witnesses",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody on Ferry Street might have seen it.",
+        "summary": "Two apartments with a view; one tenant was asleep, the other says she doesn't talk to anyone about police, ever, and shuts the door.",
+        "reveals": [],
+        "lines": [
+          "c2-10.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "adverse-reyes",
+      "label": "Ask to cross-examine Reyes on his first statement",
+      "argument": "Constable Reyes is a Crown witness who wrote \"I did not see the use of force\" and has since told the Crown what he heard. If he holds to the first version, the Crown asks leave to put his statement and his own camera's audio to him, as it would to an opposing witness.",
+      "requires": [
+        "fact:reyes-heard"
+      ],
+      "grantedLines": [
+        "c2-10.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "c2-10.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to common assault",
+    "terms": "Kell pleads guilty to common assault and gets a conditional discharge. The assault causing bodily harm charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:store-video",
+        "ev:cam-log",
+        "ev:reyes-audio",
+        "ev:medical"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-10.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "broken-face",
+      "label": "A broken face",
+      "summary": "Mr. Thorsby went into a police arrest with a whole face and came out of it with a broken one.",
+      "themes": [
+        {
+          "id": "whole-face",
+          "label": "A whole face",
+          "issues": [
+            "injury"
+          ],
+          "lines": [
+            "c2-10.opening.player.01"
+          ]
+        },
+        {
+          "id": "in-custody",
+          "label": "In their custody",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "c2-10.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-cuffs",
+      "label": "Already in handcuffs",
+      "requires": [
+        "ev:store-video"
+      ],
+      "shift": {
+        "excess": 4,
+        "force": 3
+      },
+      "summary": "He was face down and cuffed when the knee came down, and the camera that should have recorded it was turned off four seconds after it was turned on.",
+      "themes": [
+        {
+          "id": "cuffed",
+          "label": "Cuffed",
+          "issues": [
+            "excess"
+          ],
+          "lines": [
+            "c2-10.opening.player.03"
+          ]
+        },
+        {
+          "id": "turned-off",
+          "label": "Turned off",
+          "issues": [
+            "excess",
+            "force"
+          ],
+          "lines": [
+            "c2-10.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "for-the-vest",
+      "label": "\"That's for the vest\"",
+      "requires": [
+        "ev:reyes-audio"
+      ],
+      "shift": {
+        "excess": 4
+      },
+      "summary": "Three calls of \"stop resisting\" with no struggle between them, a thud, and the officer's own words: \"That's for the vest.\"",
+      "themes": [
+        {
+          "id": "no-struggle",
+          "label": "No struggle",
+          "issues": [
+            "excess"
+          ],
+          "lines": [
+            "c2-10.opening.player.05"
+          ]
+        },
+        {
+          "id": "payback",
+          "label": "Payback",
+          "issues": [
+            "excess",
+            "force"
+          ],
+          "lines": [
+            "c2-10.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "thorsby",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 30,
+      "credibility": 40,
+      "direct": [
+        {
+          "id": "tho-knee",
+          "topic": "The knee",
+          "lines": [
+            "c2-10.direct.player.01",
+            "c2-10.direct.thorsby.01"
+          ],
+          "effects": {
+            "force": 6,
+            "excess": 4
+          }
+        },
+        {
+          "id": "tho-vest",
+          "topic": "The vest",
+          "lines": [
+            "c2-10.direct.player.02",
+            "c2-10.direct.thorsby.02"
+          ],
+          "effects": {
+            "excess": 4
+          }
+        },
+        {
+          "id": "tho-face",
+          "topic": "His face",
+          "lines": [
+            "c2-10.direct.player.03",
+            "c2-10.direct.thorsby.03"
+          ],
+          "effects": {
+            "injury": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tho-x-record",
+          "kind": "question",
+          "topic": "Eleven convictions",
+          "lines": [
+            "c2-10.cross.marr.01",
+            "c2-10.cross.thorsby.01"
+          ],
+          "effects": {
+            "force": -7
+          }
+        },
+        {
+          "id": "tho-x-drunk",
+          "kind": "question",
+          "topic": "Drunk",
+          "lines": [
+            "c2-10.cross.marr.02",
+            "c2-10.cross.thorsby.02"
+          ],
+          "effects": {
+            "force": -5,
+            "excess": -3
+          }
+        },
+        {
+          "id": "tho-x-liar",
+          "kind": "press",
+          "topic": "A story",
+          "lines": [
+            "c2-10.cross.marr.03",
+            "c2-10.cross.thorsby.03"
+          ],
+          "effects": {
+            "force": -6,
+            "excess": -5
+          },
+          "composure": 30,
+          "holdLines": [
+            "c2-10.cross.thorsby.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "rey-first",
+          "topic": "At the car",
+          "lines": [
+            "c2-10.direct.player.04",
+            "c2-10.direct.reyes.01"
+          ],
+          "effects": {
+            "force": 2
+          }
+        },
+        {
+          "id": "rey-heard",
+          "topic": "What he heard",
+          "lines": [
+            "c2-10.direct.player.05",
+            "c2-10.direct.reyes.02"
+          ],
+          "effects": {
+            "force": 8,
+            "excess": 8
+          },
+          "requires": [
+            "granted:adverse-reyes"
+          ]
+        },
+        {
+          "id": "rey-cuffed",
+          "topic": "Already cuffed",
+          "lines": [
+            "c2-10.direct.player.06",
+            "c2-10.direct.reyes.03"
+          ],
+          "effects": {
+            "excess": 7
+          },
+          "requires": [
+            "granted:adverse-reyes"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-x-chaos",
+          "kind": "question",
+          "topic": "A struggle",
+          "lines": [
+            "c2-10.cross.marr.04",
+            "c2-10.cross.reyes.01"
+          ],
+          "effects": {
+            "force": -3
+          }
+        },
+        {
+          "id": "rey-x-wrote",
+          "kind": "question",
+          "topic": "He wrote it",
+          "lines": [
+            "c2-10.cross.marr.05",
+            "c2-10.cross.reyes.02"
+          ],
+          "effects": {
+            "force": -6,
+            "excess": -3
+          },
+          "requires": [
+            "fact:reyes-first"
+          ]
+        },
+        {
+          "id": "rey-x-loyal",
+          "kind": "press",
+          "topic": "His partner",
+          "lines": [
+            "c2-10.cross.marr.06",
+            "c2-10.cross.reyes.03"
+          ],
+          "effects": {
+            "excess": -5
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-10.cross.reyes.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adeyemi",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "lead:medical"
+      ],
+      "direct": [
+        {
+          "id": "ade-dent",
+          "topic": "A dent",
+          "lines": [
+            "c2-10.direct.player.07",
+            "c2-10.direct.adeyemi.01"
+          ],
+          "effects": {
+            "injury": 8,
+            "force": 4
+          },
+          "requires": [
+            "ev:medical"
+          ]
+        },
+        {
+          "id": "ade-curb",
+          "topic": "Not the curb",
+          "lines": [
+            "c2-10.direct.player.08",
+            "c2-10.direct.adeyemi.02"
+          ],
+          "effects": {
+            "injury": 8
+          },
+          "requires": [
+            "ev:medical"
+          ]
+        },
+        {
+          "id": "ade-knee",
+          "topic": "A knee",
+          "lines": [
+            "c2-10.direct.player.09",
+            "c2-10.direct.adeyemi.03"
+          ],
+          "effects": {
+            "force": 6,
+            "excess": 4
+          },
+          "requires": [
+            "ev:medical"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ade-x-cant",
+          "kind": "question",
+          "topic": "Can't say",
+          "lines": [
+            "c2-10.cross.marr.07",
+            "c2-10.cross.adeyemi.01"
+          ],
+          "effects": {
+            "injury": -3
+          }
+        },
+        {
+          "id": "ade-x-drunk",
+          "kind": "question",
+          "topic": "A drunk fall",
+          "lines": [
+            "c2-10.cross.marr.08",
+            "c2-10.cross.adeyemi.02"
+          ],
+          "effects": {
+            "injury": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kell",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "kel-fought",
+          "topic": "He fought",
+          "lines": [
+            "c2-10.direct.marr.01",
+            "c2-10.direct.kell.01"
+          ],
+          "effects": {
+            "excess": -9
+          }
+        },
+        {
+          "id": "kel-curb",
+          "topic": "The curb",
+          "lines": [
+            "c2-10.direct.marr.02",
+            "c2-10.direct.kell.02"
+          ],
+          "effects": {
+            "injury": -9,
+            "force": -5
+          }
+        },
+        {
+          "id": "kel-camera",
+          "topic": "The camera",
+          "lines": [
+            "c2-10.direct.marr.03",
+            "c2-10.direct.kell.03"
+          ],
+          "effects": {
+            "force": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kel-x-off",
+          "kind": "impeach",
+          "topic": "Switched off",
+          "lines": [
+            "c2-10.cross.player.01",
+            "c2-10.cross.kell.01"
+          ],
+          "effects": {
+            "force": 7,
+            "excess": 6
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:cam-log"
+          ],
+          "after": "said:kel-camera"
+        },
+        {
+          "id": "kel-x-cuffed",
+          "kind": "impeach",
+          "topic": "Already cuffed",
+          "lines": [
+            "c2-10.cross.player.02",
+            "c2-10.cross.kell.02"
+          ],
+          "effects": {
+            "excess": 10,
+            "force": 6
+          },
+          "credibility": 25,
+          "requires": [
+            "ev:store-video"
+          ],
+          "after": "said:kel-fought"
+        },
+        {
+          "id": "kel-x-radio",
+          "kind": "impeach",
+          "topic": "No injuries",
+          "lines": [
+            "c2-10.cross.player.03",
+            "c2-10.cross.kell.03"
+          ],
+          "effects": {
+            "injury": 6,
+            "force": 4
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:radio"
+          ],
+          "after": "said:kel-curb"
+        },
+        {
+          "id": "kel-x-vest",
+          "kind": "question",
+          "topic": "For the vest",
+          "lines": [
+            "c2-10.cross.player.04",
+            "c2-10.cross.kell.04"
+          ],
+          "effects": {
+            "excess": 7
+          },
+          "requires": [
+            "fact:for-the-vest"
+          ]
+        },
+        {
+          "id": "kel-x-press",
+          "kind": "press",
+          "topic": "Taught",
+          "lines": [
+            "c2-10.cross.player.05",
+            "c2-10.cross.kell.05"
+          ],
+          "effects": {
+            "excess": 6
+          },
+          "composure": 45,
+          "holdLines": [
+            "c2-10.cross.kell.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-10.broken.kell.01"
+        ],
+        "effects": {
+          "excess": 12,
+          "force": 8,
+          "injury": 4
+        }
+      }
+    },
+    {
+      "id": "hask",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "has-trained",
+          "topic": "His training",
+          "lines": [
+            "c2-10.direct.marr.04",
+            "c2-10.direct.hask.01"
+          ],
+          "effects": {
+            "excess": -6
+          }
+        },
+        {
+          "id": "has-knee",
+          "topic": "Knee strikes",
+          "lines": [
+            "c2-10.direct.marr.05",
+            "c2-10.direct.hask.02"
+          ],
+          "effects": {
+            "excess": -8
+          }
+        },
+        {
+          "id": "has-cameras",
+          "topic": "The cameras",
+          "lines": [
+            "c2-10.direct.marr.06",
+            "c2-10.direct.hask.03"
+          ],
+          "effects": {
+            "force": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "has-x-head",
+          "kind": "impeach",
+          "topic": "Never the head",
+          "lines": [
+            "c2-10.cross.player.06",
+            "c2-10.cross.hask.01"
+          ],
+          "effects": {
+            "excess": 8
+          },
+          "credibility": 60,
+          "requires": [
+            "fact:never-head"
+          ],
+          "after": "said:has-knee"
+        },
+        {
+          "id": "has-x-log",
+          "kind": "impeach",
+          "topic": "A button",
+          "lines": [
+            "c2-10.cross.player.07",
+            "c2-10.cross.hask.02"
+          ],
+          "effects": {
+            "force": 6,
+            "excess": 4
+          },
+          "credibility": 60,
+          "requires": [
+            "ev:cam-log"
+          ],
+          "after": "said:has-cameras"
+        },
+        {
+          "id": "has-x-street",
+          "kind": "question",
+          "topic": "Closes it on the street",
+          "lines": [
+            "c2-10.cross.player.08",
+            "c2-10.cross.hask.03"
+          ],
+          "effects": {
+            "excess": 6
+          },
+          "requires": [
+            "fact:hask-trained"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "report-ex",
+      "name": "the arrest report",
+      "description": "Kell's report: \"subject resisted, fell against curb, sustained facial injury\"; Reyes: \"I did not see the use of force.\"",
+      "side": "defence",
+      "through": [
+        "kell",
+        "reyes"
+      ],
+      "effects": {
+        "injury": -3,
+        "force": -2
+      },
+      "requires": [
+        "ev:arrest-report"
+      ],
+      "lines": [
+        "c2-10.exhibit.marr.01"
+      ]
+    },
+    {
+      "id": "camlog-ex",
+      "name": "Kell's body camera log",
+      "description": "Record pressed 11:02:14, stop pressed 11:02:18; battery full; four seconds of footage.",
+      "side": "claim",
+      "through": [
+        "kell",
+        "hask"
+      ],
+      "effects": {
+        "force": 5,
+        "excess": 4
+      },
+      "requires": [
+        "ev:cam-log"
+      ],
+      "lines": [
+        "c2-10.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "audio-ex",
+      "name": "Reyes's body camera audio",
+      "description": "\"Stop resisting\" three times with no sound of a struggle; a thud; a scream; \"That's for the vest.\"",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "kell"
+      ],
+      "effects": {
+        "excess": 7
+      },
+      "requires": [
+        "ev:reyes-audio"
+      ],
+      "lines": [
+        "c2-10.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "store-ex",
+      "name": "the market's outside camera",
+      "description": "Thorsby face down and cuffed at 11:02:31; Kell's knee onto his head at 11:02:40; the curb three metres away.",
+      "side": "claim",
+      "through": [
+        "thorsby",
+        "kell",
+        "reyes"
+      ],
+      "effects": {
+        "excess": 8,
+        "force": 6,
+        "injury": 4
+      },
+      "requires": [
+        "ev:store-video"
+      ],
+      "lines": [
+        "c2-10.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "medical-ex",
+      "name": "the emergency record",
+      "description": "Depressed fracture of the left cheekbone from a direct blow from above; no linear fracture, no curb laceration.",
+      "side": "claim",
+      "through": [
+        "adeyemi",
+        "kell"
+      ],
+      "effects": {
+        "injury": 7
+      },
+      "requires": [
+        "ev:medical"
+      ],
+      "lines": [
+        "c2-10.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "radio-ex",
+      "name": "the radio log",
+      "description": "11:03:05 \"one in custody, no injuries\"; 11:09:40 \"requesting EMS for a male who fell during arrest\".",
+      "side": "claim",
+      "through": [
+        "kell",
+        "reyes"
+      ],
+      "effects": {
+        "injury": 4,
+        "force": 3
+      },
+      "requires": [
+        "ev:radio"
+      ],
+      "lines": [
+        "c2-10.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-cuffed",
+      "party": "claim",
+      "label": "Already cuffed",
+      "issue": "excess",
+      "delta": 9,
+      "needs": [
+        "impeached:kel-x-cuffed"
+      ],
+      "lines": [
+        "c2-10.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-switched-off",
+      "party": "claim",
+      "label": "Switched off",
+      "issue": "force",
+      "delta": 6,
+      "needs": [
+        "impeached:kel-x-off"
+      ],
+      "lines": [
+        "c2-10.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-vest",
+      "party": "claim",
+      "label": "\"That's for the vest\"",
+      "issue": "excess",
+      "delta": 7,
+      "needs": [
+        "said:rey-heard"
+      ],
+      "lines": [
+        "c2-10.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-dent",
+      "party": "claim",
+      "label": "A dent, not a line",
+      "issue": "injury",
+      "delta": 7,
+      "needs": [
+        "said:ade-curb"
+      ],
+      "lines": [
+        "c2-10.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-six-minutes",
+      "party": "claim",
+      "label": "Six minutes",
+      "issue": "injury",
+      "delta": 4,
+      "needs": [
+        "impeached:kel-x-radio"
+      ],
+      "lines": [
+        "c2-10.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-never-head",
+      "party": "claim",
+      "label": "Never the head",
+      "issue": "excess",
+      "delta": 6,
+      "needs": [
+        "impeached:has-x-head"
+      ],
+      "lines": [
+        "c2-10.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-record",
+      "party": "defence",
+      "label": "His record",
+      "issue": "force",
+      "delta": -7,
+      "needs": [
+        "said:tho-x-record"
+      ],
+      "lines": [
+        "c2-10.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-didnt-see",
+      "party": "defence",
+      "label": "\"I did not see\"",
+      "issue": "force",
+      "delta": -7,
+      "needs": [
+        "said:rey-x-wrote"
+      ],
+      "lines": [
+        "c2-10.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-fought",
+      "party": "defence",
+      "label": "He fought",
+      "issue": "excess",
+      "delta": -7,
+      "needs": [
+        "said:kel-fought"
+      ],
+      "lines": [
+        "c2-10.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-curb",
+      "party": "defence",
+      "label": "The curb",
+      "issue": "injury",
+      "delta": -6,
+      "needs": [
+        "said:kel-curb"
+      ],
+      "lines": [
+        "c2-10.closing.marr.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-10.intake.crake.01",
+      "speaker": "crake",
+      "text": "A police officer charged with assault causing bodily harm. Bryce Kell. A broken cheekbone outside the Ferry Street Market, and a body camera that was \"never switched on\"."
+    },
+    {
+      "id": "c2-10.intake.vance.01",
+      "speaker": "vance",
+      "text": "This is the file I'll be watching, Counsel. Margot Vance. I'll be in Judge Okafor's gallery. Nothing about this case is routine, so don't treat it as routine."
+    },
+    {
+      "id": "c2-10.intake.player.01",
+      "speaker": "player",
+      "text": "Who's defending?"
+    },
+    {
+      "id": "c2-10.intake.crake.02",
+      "speaker": "crake",
+      "text": "Gideon Marr, for the police association. Kell was trained by Wendell Hask. And his partner was Jordan Reyes. You know Reyes. He'll want to help you, and he'll want to help Kell more."
+    },
+    {
+      "id": "c2-10.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "Mr. Thorsby was face down and handcuffed when Constable Kell dropped his knee onto his face. Whatever Mr. Thorsby did earlier that night, that was not force the arrest needed. Guilty."
+    },
+    {
+      "id": "c2-10.outcome.thorsby.01",
+      "speaker": "thorsby",
+      "text": "Nobody ever believed me before. About anything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.outcome.vance.01",
+      "speaker": "vance",
+      "text": "You prosecuted a police officer on a police officer's evidence and never once made it about the uniform. Come and see me about the homicide list."
+    },
+    {
+      "id": "c2-10.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On Constable Kell's plea, guilty of common assault. A conditional discharge. The bodily harm count is withdrawn."
+    },
+    {
+      "id": "c2-10.outcome.vance.02",
+      "speaker": "vance",
+      "text": "A discharge for a broken cheekbone. The association will call it a win. Be sure you could explain to Mr. Thorsby why it was yours too."
+    },
+    {
+      "id": "c2-10.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "There was a struggle, and the only witness who saw the end of it says he didn't. I'm left with a doubt. Not guilty."
+    },
+    {
+      "id": "c2-10.outcome.kell.01",
+      "speaker": "kell",
+      "text": "Thank you, Your Honour. I'd like to get back to work.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-10.outcome.vance.03",
+      "speaker": "vance",
+      "text": "Marr made it about Mr. Thorsby's record. Find the moment it stopped being about him."
+    },
+    {
+      "id": "c2-10.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c2-10.outcome.vance.04",
+      "speaker": "vance",
+      "text": "If the evidence wasn't there, withdrawing was honest. Tell Mr. Thorsby yourself. Then tell me what you'd have needed."
+    },
+    {
+      "id": "c2-10.opening.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Thorsby fought two officers on a dark street, Your Honour. He grabbed Constable Kell's vest and wouldn't let go. Force met force."
+    },
+    {
+      "id": "c2-10.opening.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Thorsby has eleven convictions, including one for assaulting a peace officer. He was drunk. The Crown's case is his word."
+    },
+    {
+      "id": "c2-10.opening.marr.03",
+      "speaker": "marr",
+      "text": "He went down hard against the curb. That's where his cheekbone broke."
+    },
+    {
+      "id": "c2-10.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "I was at the car door. I heard it. I didn't... I wrote that I didn't see. Can we leave it there?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.lead.player.01",
+      "speaker": "player",
+      "text": "Not never switched on. On at 11:02:14, off at 11:02:18. He turned it off."
+    },
+    {
+      "id": "c2-10.lead.player.02",
+      "speaker": "player",
+      "text": "\"Stop resisting,\" three times, and no struggle in between. Then the thud. Then: \"That's for the vest.\""
+    },
+    {
+      "id": "c2-10.lead.wierzba.01",
+      "speaker": "wierzba",
+      "text": "Since the robbery I leave the outside one on all night. Here. He's already in handcuffs. Watch the knee.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.lead.adeyemi.01",
+      "speaker": "adeyemi",
+      "text": "A fall leaves a line. This is a dent, from above. Something heavy came down on that face."
+    },
+    {
+      "id": "c2-10.lead.player.03",
+      "speaker": "player",
+      "text": "\"No injuries\" at 11:03. \"Fell during arrest\" at 11:09. Six minutes to think of a curb."
+    },
+    {
+      "id": "c2-10.lead.player.04",
+      "speaker": "player",
+      "text": "Shoulder and thigh, resisting subjects only. Never the head. Never someone in cuffs."
+    },
+    {
+      "id": "c2-10.lead.player.05",
+      "speaker": "player",
+      "text": "One asleep, one door shut. A day gone."
+    },
+    {
+      "id": "c2-10.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Granted, if he goes back to his first statement. Constable Reyes is a police officer testifying about his partner. The court will hear him tested."
+    },
+    {
+      "id": "c2-10.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "Denied. He's your witness, Crown. You take him as you find him.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-10.offer.marr.01",
+      "speaker": "marr",
+      "text": "Common assault, a conditional discharge. My client keeps the possibility of a career; Mr. Thorsby gets an admission. And your Chief Crown doesn't spend a week watching a police officer's trial. My clients are reasonable people."
+    },
+    {
+      "id": "c2-10.opening.player.01",
+      "speaker": "player",
+      "text": "Wade Thorsby walked out of the Ferry Street Market with a case of beer and an unbroken face, Your Honour. He left in an ambulance."
+    },
+    {
+      "id": "c2-10.opening.player.02",
+      "speaker": "player",
+      "text": "Everything that happened to his face happened in police custody."
+    },
+    {
+      "id": "c2-10.opening.player.03",
+      "speaker": "player",
+      "text": "At 11:02:31 Mr. Thorsby was face down with his hands cuffed behind his back. At 11:02:40 Constable Kell dropped his knee onto his head."
+    },
+    {
+      "id": "c2-10.opening.player.04",
+      "speaker": "player",
+      "text": "Constable Kell's body camera wasn't \"never switched on\". It was switched on, and then switched off."
+    },
+    {
+      "id": "c2-10.opening.player.05",
+      "speaker": "player",
+      "text": "His partner's camera recorded \"stop resisting\" three times, Your Honour, and not a sound of anyone resisting."
+    },
+    {
+      "id": "c2-10.opening.player.06",
+      "speaker": "player",
+      "text": "Then a blow, and five words: \"That's for the vest.\" That isn't control. That's payback."
+    },
+    {
+      "id": "c2-10.direct.player.01",
+      "speaker": "player",
+      "text": "What happened after you were on the ground?"
+    },
+    {
+      "id": "c2-10.direct.thorsby.01",
+      "speaker": "thorsby",
+      "text": "I was down. They had the cuffs on me. Then something came down on my face like a sledgehammer.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-10.direct.player.02",
+      "speaker": "player",
+      "text": "Did you touch the officer?"
+    },
+    {
+      "id": "c2-10.direct.thorsby.02",
+      "speaker": "thorsby",
+      "text": "I grabbed his vest when he took me down. I let go. I was already cuffed when he hit me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.direct.player.03",
+      "speaker": "player",
+      "text": "What were your injuries?"
+    },
+    {
+      "id": "c2-10.direct.thorsby.03",
+      "speaker": "thorsby",
+      "text": "Broke my cheekbone. Plate and four screws. I still can't feel my top lip."
+    },
+    {
+      "id": "c2-10.cross.marr.01",
+      "speaker": "marr",
+      "text": "You have eleven convictions, Mr. Thorsby, including assaulting a peace officer."
+    },
+    {
+      "id": "c2-10.cross.thorsby.01",
+      "speaker": "thorsby",
+      "text": "Eight years ago. Yeah.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-10.cross.marr.02",
+      "speaker": "marr",
+      "text": "You'd been drinking since four that afternoon. You can't really say what came down on your face, or when."
+    },
+    {
+      "id": "c2-10.cross.thorsby.02",
+      "speaker": "thorsby",
+      "text": "I know when. I was in cuffs."
+    },
+    {
+      "id": "c2-10.cross.marr.03",
+      "speaker": "marr",
+      "text": "You fought two officers, you fell, and now there's a lawsuit to think about. This is a story, isn't it, Mr. Thorsby?"
+    },
+    {
+      "id": "c2-10.cross.thorsby.03",
+      "speaker": "thorsby",
+      "text": "Go to hell! You think I did this to my own face?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-10.cross.thorsby.04",
+      "speaker": "thorsby",
+      "text": "I've lied to cops before, Counsel. Not about this.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-10.direct.player.04",
+      "speaker": "player",
+      "text": "Where were you when Mr. Thorsby was injured?"
+    },
+    {
+      "id": "c2-10.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "At the cruiser, opening the back door. I didn't see the use of force.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.direct.player.05",
+      "speaker": "player",
+      "text": "Constable, what did you hear?"
+    },
+    {
+      "id": "c2-10.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "\"Stop resisting,\" three times. I didn't hear him resisting. Then a thud, and the scream. Then Bryce said, \"That's for the vest.\"",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-10.direct.player.06",
+      "speaker": "player",
+      "text": "Was Mr. Thorsby handcuffed when you went to the car?"
+    },
+    {
+      "id": "c2-10.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "Yes. I cuffed him myself. Then I went for the door.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.cross.marr.04",
+      "speaker": "marr",
+      "text": "It was dark, it was loud, and an arrest is chaos. You can't tell this court what happened behind you."
+    },
+    {
+      "id": "c2-10.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "I can tell you what I heard."
+    },
+    {
+      "id": "c2-10.cross.marr.05",
+      "speaker": "marr",
+      "text": "You wrote \"I did not see the use of force\" that same night, Constable. That was the truth."
+    },
+    {
+      "id": "c2-10.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "It was true. I didn't see it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.cross.marr.06",
+      "speaker": "marr",
+      "text": "The Crown has pressured you into turning on your own partner, hasn't it, Constable?"
+    },
+    {
+      "id": "c2-10.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "Nobody pressured me! I've been trying to get this right for a year!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-10.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "After Vantassel I write everything down, Counsel. This time I should have written more.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-10.direct.player.07",
+      "speaker": "player",
+      "text": "What kind of injury did Mr. Thorsby have?"
+    },
+    {
+      "id": "c2-10.direct.adeyemi.01",
+      "speaker": "adeyemi",
+      "text": "A depressed fracture of the left cheekbone. The bone was pushed in, from above. That takes a heavy, direct blow."
+    },
+    {
+      "id": "c2-10.direct.player.08",
+      "speaker": "player",
+      "text": "Could a fall against a curb do that?"
+    },
+    {
+      "id": "c2-10.direct.adeyemi.02",
+      "speaker": "adeyemi",
+      "text": "A fall against an edge leaves a linear fracture and a cut along it. He has neither. This is a dent."
+    },
+    {
+      "id": "c2-10.direct.player.09",
+      "speaker": "player",
+      "text": "Is the injury consistent with a knee dropped onto the face of someone lying on the ground?"
+    },
+    {
+      "id": "c2-10.direct.adeyemi.03",
+      "speaker": "adeyemi",
+      "text": "Entirely consistent. A knee with a body's weight behind it, onto a face against concrete."
+    },
+    {
+      "id": "c2-10.cross.marr.07",
+      "speaker": "marr",
+      "text": "You weren't there, Doctor. You can't say what struck him."
+    },
+    {
+      "id": "c2-10.cross.adeyemi.01",
+      "speaker": "adeyemi",
+      "text": "No. I can say what didn't: a flat fall."
+    },
+    {
+      "id": "c2-10.cross.marr.08",
+      "speaker": "marr",
+      "text": "Intoxicated people fall awkwardly. They twist. They hit things at strange angles."
+    },
+    {
+      "id": "c2-10.cross.adeyemi.02",
+      "speaker": "adeyemi",
+      "text": "They do. They don't dent their cheekbone from above."
+    },
+    {
+      "id": "c2-10.direct.marr.01",
+      "speaker": "marr",
+      "text": "What happened when you took Mr. Thorsby to the ground?"
+    },
+    {
+      "id": "c2-10.direct.kell.01",
+      "speaker": "kell",
+      "text": "He grabbed my vest and wouldn't let go. He was kicking. I used a knee strike to the shoulder to gain control, like I was trained."
+    },
+    {
+      "id": "c2-10.direct.marr.02",
+      "speaker": "marr",
+      "text": "How was he hurt?"
+    },
+    {
+      "id": "c2-10.direct.kell.02",
+      "speaker": "kell",
+      "text": "When we went down, his face hit the curb. I called for EMS as soon as I saw blood."
+    },
+    {
+      "id": "c2-10.direct.marr.03",
+      "speaker": "marr",
+      "text": "Why didn't your body camera record?"
+    },
+    {
+      "id": "c2-10.direct.kell.03",
+      "speaker": "kell",
+      "text": "It never switched on. They fail all the time. Ask anyone."
+    },
+    {
+      "id": "c2-10.cross.player.01",
+      "speaker": "player",
+      "text": "It never switched on. The camera's own log: record pressed at 11:02:14. Stop pressed at 11:02:18. Four seconds of sidewalk. Who pressed stop, Constable?"
+    },
+    {
+      "id": "c2-10.cross.kell.01",
+      "speaker": "kell",
+      "text": "I... must have bumped it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.cross.player.02",
+      "speaker": "player",
+      "text": "He was kicking, so you used a knee strike. The market's camera shows Mr. Thorsby face down with his hands cuffed behind him at 11:02:31. Your knee comes down at 11:02:40. On his head. What was he kicking with?"
+    },
+    {
+      "id": "c2-10.cross.kell.02",
+      "speaker": "kell",
+      "text": "It's... it's dark on that video.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.cross.player.03",
+      "speaker": "player",
+      "text": "You called EMS as soon as you saw blood. At 11:03 you radioed \"one in custody, no injuries\". Six minutes later, \"a male who fell during arrest\". What happened in those six minutes?"
+    },
+    {
+      "id": "c2-10.cross.kell.03",
+      "speaker": "kell",
+      "text": "I didn't see the injury at first. It was dark.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.cross.player.04",
+      "speaker": "player",
+      "text": "Your partner's camera recorded you saying \"That's for the vest.\" What was for the vest, Constable?"
+    },
+    {
+      "id": "c2-10.cross.kell.04",
+      "speaker": "kell",
+      "text": "I don't remember saying that."
+    },
+    {
+      "id": "c2-10.cross.player.05",
+      "speaker": "player",
+      "text": "Knee strikes to the shoulder and thigh of a resisting subject. Never the head. Never someone in cuffs. You knew that rule, Constable, and you broke it."
+    },
+    {
+      "id": "c2-10.cross.kell.05",
+      "speaker": "kell",
+      "text": "You weren't there! You don't know what it's like on that street!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-10.cross.kell.06",
+      "speaker": "kell",
+      "text": "I followed my training, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-10.broken.kell.01",
+      "speaker": "kell",
+      "text": "He grabbed my vest in front of my partner. I was angry. I put my knee down. I turned the camera off before because I knew I might. There.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-10.direct.marr.04",
+      "speaker": "marr",
+      "text": "You trained Constable Kell?"
+    },
+    {
+      "id": "c2-10.direct.hask.01",
+      "speaker": "hask",
+      "text": "His first year. A fine young officer. He closes it on the street, which is what the public wants from us."
+    },
+    {
+      "id": "c2-10.direct.marr.05",
+      "speaker": "marr",
+      "text": "Is a knee strike approved force?"
+    },
+    {
+      "id": "c2-10.direct.hask.02",
+      "speaker": "hask",
+      "text": "To gain control of a resisting subject, yes. It ends fights quickly, which is kinder to everybody, including the subject."
+    },
+    {
+      "id": "c2-10.direct.marr.06",
+      "speaker": "marr",
+      "text": "Do body cameras fail?"
+    },
+    {
+      "id": "c2-10.direct.hask.03",
+      "speaker": "hask",
+      "text": "Constantly. I've seen a dozen come back blank. Officers don't build them, Counsel. They wear them."
+    },
+    {
+      "id": "c2-10.cross.player.06",
+      "speaker": "player",
+      "text": "Approved, you said. The course Constable Kell passed teaches knee strikes to the shoulder and the thigh of a resisting subject. Never the head. Never a subject in handcuffs. Is that the training, Sergeant?"
+    },
+    {
+      "id": "c2-10.cross.hask.01",
+      "speaker": "hask",
+      "text": "That's the course, yes. The street is a little less tidy than the course.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-10.cross.player.07",
+      "speaker": "player",
+      "text": "They come back blank. This one didn't fail. Its log shows a button pressed to stop it four seconds after it started. Is that a failure, Sergeant?"
+    },
+    {
+      "id": "c2-10.cross.hask.02",
+      "speaker": "hask",
+      "text": "That would be a button, Counsel. I'll grant you that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-10.cross.player.08",
+      "speaker": "player",
+      "text": "\"Closes it on the street.\" Your words, in his evaluation. Is a knee on a handcuffed man's head closing it on the street?"
+    },
+    {
+      "id": "c2-10.cross.hask.03",
+      "speaker": "hask",
+      "text": "No. It isn't. I didn't teach him that."
+    },
+    {
+      "id": "c2-10.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "The arrest report, written that night."
+    },
+    {
+      "id": "c2-10.exhibit.player.01",
+      "speaker": "player",
+      "text": "The camera's own log. Two button presses."
+    },
+    {
+      "id": "c2-10.exhibit.player.02",
+      "speaker": "player",
+      "text": "Constable Reyes's camera. Listen between the words."
+    },
+    {
+      "id": "c2-10.exhibit.player.03",
+      "speaker": "player",
+      "text": "The Ferry Street Market's outside camera. Eleven oh two and forty seconds."
+    },
+    {
+      "id": "c2-10.exhibit.player.04",
+      "speaker": "player",
+      "text": "Mr. Thorsby's emergency record."
+    },
+    {
+      "id": "c2-10.exhibit.player.05",
+      "speaker": "player",
+      "text": "The radio log. Two calls, six minutes apart."
+    },
+    {
+      "id": "c2-10.closing.player.01",
+      "speaker": "player",
+      "text": "Face down, cuffed, and then the knee. No arrest needs that."
+    },
+    {
+      "id": "c2-10.closing.player.02",
+      "speaker": "player",
+      "text": "A camera that was switched on, and then switched off, four seconds before."
+    },
+    {
+      "id": "c2-10.closing.player.03",
+      "speaker": "player",
+      "text": "His own partner heard it: \"That's for the vest.\""
+    },
+    {
+      "id": "c2-10.closing.player.04",
+      "speaker": "player",
+      "text": "A curb leaves a line. This is a dent, from above."
+    },
+    {
+      "id": "c2-10.closing.player.05",
+      "speaker": "player",
+      "text": "\"No injuries\" at 11:03. A curb at 11:09."
+    },
+    {
+      "id": "c2-10.closing.player.06",
+      "speaker": "player",
+      "text": "Even his trainer says: never the head, never in cuffs."
+    },
+    {
+      "id": "c2-10.closing.marr.01",
+      "speaker": "marr",
+      "text": "Eleven convictions, one for assaulting a peace officer."
+    },
+    {
+      "id": "c2-10.closing.marr.02",
+      "speaker": "marr",
+      "text": "The only officer who could have seen it wrote, that night, that he didn't."
+    },
+    {
+      "id": "c2-10.closing.marr.03",
+      "speaker": "marr",
+      "text": "He grabbed the vest. He kicked. A knee ended it, as the training teaches."
+    },
+    {
+      "id": "c2-10.closing.marr.04",
+      "speaker": "marr",
+      "text": "He went down against the curb."
+    },
+    {
+      "id": "c2-10.recall.crake.01",
+      "speaker": "crake",
+      "text": "Reyes did a show-up at the corner for you in Pruden, your first file. He's come a long way since. Today he has to come further."
+    },
+    {
+      "id": "c2-10.recall.reyes.01",
+      "speaker": "reyes",
+      "text": "Counsel. After Vantassel I write everything down. I want you to know I tried. I'm still trying.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.recall.wierzba.01",
+      "speaker": "wierzba",
+      "text": "The prosecutor from the robbery. I keep the outside camera on now, all night. That's why I have this.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-10.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Crown, I remember a witness you pushed too hard. Mr. Thorsby is a difficult man and a complainant. Treat him like one.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-10.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Crown. You've been careful in this room. A police officer in the dock needs exactly that. So does Mr. Thorsby."
+    },
+    {
+      "id": "c2-10.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Crown. I remember wasted time last trial. The Chief Crown is in my gallery. Don't waste hers either.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-10.recall.marr.01",
+      "speaker": "marr",
+      "text": "Crown. You've beaten me before. The association has asked me not to let that become a habit."
+    },
+    {
+      "id": "c2-10.recall.marr.02",
+      "speaker": "marr",
+      "text": "Crown. We've done this before, and it went my way. Let's be precise again."
+    },
+    {
+      "id": "c2-10.recall.marr.03",
+      "speaker": "marr",
+      "text": "You've taken my offers before. This one comes with the association's compliments."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "c2-10.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-06-night-clerk"
+      ],
+      "lines": [
+        "c2-10.recall.reyes.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-06-night-clerk"
+      ],
+      "lines": [
+        "c2-10.recall.wierzba.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-10.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-10.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-10.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-10.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-10.recall.marr.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:deal"
+      ],
+      "unless": [
+        "memory:marr:beaten",
+        "memory:marr:lost"
+      ],
+      "lines": [
+        "c2-10.recall.marr.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "empty-camera-case",
+    "name": "A body camera's empty case",
+    "description": "The hard case Kell's camera came in, cleared from the exhibit locker, with a note from Margot Vance: \"Every camera on. Every button logged. Policy as of Monday. Keep this on your shelf.\""
+  }
+}

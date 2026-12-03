@@ -140,6 +140,7 @@ a villain in stage 1.
 | "Get the knife before the lawyer": a question before the caution | c1-06 (Reyes) |
 | "The closer": a long interview where the detective supplies the details and the suspect agrees to them | d2-07 (Hask himself, on the stand) |
 | "A deal for the second man": a promise in the cruiser, kept out of the notebook | c2-07 (Hask, on the Crown's side) |
+| "Close it on the street" gone too far: a knee on a cuffed man, a body camera switched off | c2-10 (Kell, a constable Hask trained) |
 
 ## Out of scope
 
