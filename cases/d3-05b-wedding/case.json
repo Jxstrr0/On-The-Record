@@ -323,7 +323,7 @@
         "ev:module"
       ],
       "shift": {
-        "cause": 4
+        "cause": -4
       },
       "themes": [
         {
@@ -357,7 +357,7 @@
         "fact:pop"
       ],
       "shift": {
-        "alcohol": 3
+        "alcohol": -3
       },
       "themes": [
         {
@@ -387,7 +387,7 @@
       "label": "Two families",
       "summary": "No one disputes this is a tragedy for both families. The question is whether alcohol caused it.",
       "shift": {
-        "cause": 2
+        "cause": -2
       },
       "themes": [
         {

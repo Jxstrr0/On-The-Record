@@ -105,6 +105,14 @@ describe('validator', () => {
     expect(r.errors).toEqual([]);
   });
 
+  it("refuses a theory that shifts proof against the player's own side", () => {
+    const bad = structuredClone(MINI);
+    bad.theories[0]!.shift = { identity: 3 };
+    expect(validateCase(bad, { strict: false }).errors.some((e) => e.includes('against the player'))).toBe(true);
+    bad.theories[0]!.shift = { identity: -3 };
+    expect(validateCase(bad, { strict: false }).errors.some((e) => e.includes('against the player'))).toBe(false);
+  });
+
   it('catches broken references', () => {
     const broken = structuredClone(MINI);
     broken.lines = broken.lines.filter((l) => l.id !== 'a-eye-saw');

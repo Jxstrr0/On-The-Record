@@ -302,7 +302,7 @@
         "ev:height"
       ],
       "shift": {
-        "identity": 4
+        "identity": -4
       },
       "themes": [
         {
@@ -332,7 +332,7 @@
       "label": "Nobody knows what it was",
       "summary": "Even if the jury thinks it was Lucas, nobody can say the gun was real.",
       "shift": {
-        "firearm": 4
+        "firearm": -4
       },
       "themes": [
         {
@@ -365,7 +365,7 @@
         "fact:dunphy"
       ],
       "shift": {
-        "identity": 3
+        "identity": -3
       },
       "themes": [
         {

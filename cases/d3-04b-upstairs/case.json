@@ -344,7 +344,7 @@
         "ev:lab"
       ],
       "shift": {
-        "set": 4
+        "set": -4
       },
       "themes": [
         {
@@ -377,7 +377,7 @@
         "ev:threat-text"
       ],
       "shift": {
-        "identity": 4
+        "identity": -4
       },
       "themes": [
         {

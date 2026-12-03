@@ -176,7 +176,7 @@
       "id": "threat",
       "name": "No real threat",
       "question": "Was Tobi not facing a real threat when he kicked: has the Crown disproved that he believed, on reasonable grounds, that force was coming?",
-      "start": 90
+      "start": 94
     },
     {
       "id": "response",
@@ -344,7 +344,7 @@
         "ev:doorbell"
       ],
       "shift": {
-        "threat": 4
+        "threat": -4
       },
       "themes": [
         {
@@ -378,8 +378,8 @@
         "ev:paramedic"
       ],
       "shift": {
-        "threat": 3,
-        "response": 3
+        "threat": -3,
+        "response": -3
       },
       "themes": [
         {

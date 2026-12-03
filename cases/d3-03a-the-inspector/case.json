@@ -165,13 +165,13 @@
       "id": "influence",
       "name": "His inspections",
       "question": "Were Marc's inspections of Gaudet homes bent by the gifts?",
-      "start": 91
+      "start": 95
     },
     {
       "id": "purpose",
       "name": "A marked departure",
       "question": "Was this a serious, marked departure from what the public is owed: using his office for something other than the public good?",
-      "start": 88
+      "start": 94
     }
   ],
   "investigation": {
@@ -339,7 +339,7 @@
         "ev:disclosure-email"
       ],
       "shift": {
-        "purpose": 4
+        "purpose": -4
       },
       "themes": [
         {
@@ -373,7 +373,7 @@
         "ev:reinspection"
       ],
       "shift": {
-        "influence": 3
+        "influence": -3
       },
       "themes": [
         {
