@@ -1,7 +1,10 @@
 // On the Record: the game's entry point.
-// The title card leads into the text prototype of case 1. The 3D office and
-// courtroom plug in here as they are built (see docs/STATUS.md).
-import caseData from '../cases/d1-01-porch-light/case.json';
+// The title card leads into the text prototype of the defence path's cases.
+// The 3D office and courtroom plug in here as they are built (see
+// docs/STATUS.md).
+import case1 from '../cases/d1-01-porch-light/case.json';
+import case2 from '../cases/d1-02-bottom-rack/case.json';
+import { docket } from './rules/docket.ts';
 import type { CaseFile } from './rules/types.ts';
 import { PlayScreen } from './ui/play.ts';
 import { tally } from './rules/career.ts';
@@ -9,20 +12,25 @@ import { renderCareer } from './ui/career.ts';
 import { loadCareer, loadRun } from './ui/save.ts';
 import { renderTitle } from './ui/title.ts';
 
-const CASE = caseData as unknown as CaseFile;
+/** The defence path, stage 1, in the order a career plays it. */
+const CASES = [case1, case2] as unknown as CaseFile[];
 const app = document.getElementById('app');
 
 function title(): void {
   if (!app) return;
   const career = loadCareer();
   const t = tally(career);
+  const savedCase = CASES.find((c) => loadRun(c.id) !== null);
   renderTitle(app, {
     recordLine: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost · ${t.points} points` : '',
     onCareer: () => renderCareer(app, title),
     version: __GAME_VERSION__,
-    caseTitle: CASE.title,
-    hasSave: loadRun(CASE.id) !== null,
-    onPlay: (fresh) => new PlayScreen(app, CASE, title, fresh),
+    cases: docket(career, CASES),
+    saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
+    onPlay: (caseId, fresh) => {
+      const c = CASES.find((x) => x.id === caseId);
+      if (c) new PlayScreen(app, c, title, fresh);
+    },
   });
   window.scrollTo(0, 0);
 }

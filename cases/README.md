@@ -1,6 +1,15 @@
 # Cases
 
 One data file per case, read by the engine and editable without touching
-code. The format and its validator are being built next; see
-`docs/STATUS.md`. Script sheets (line ID, character, text, emotion, voice
-file name) live beside each case.
+code. The format is `docs/CASE-FORMAT.md`; `tests/cases.test.ts` runs the
+validator on every case here. The play order of each path is the `CASES`
+list in `game/main.ts`.
+
+| Case | Path, stage | Title | Charge |
+| --- | --- | --- | --- |
+| `d1-01-porch-light` | Defence, 1 | R. v. Dupuis | Mischief under $5,000 |
+| `d1-02-bottom-rack` | Defence, 1 | R. v. Pelletier | Theft under $5,000 |
+
+Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
+Script sheets (line ID, character, text, emotion, voice file name) will live
+beside each case.

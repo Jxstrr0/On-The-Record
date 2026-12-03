@@ -48,6 +48,7 @@ player lines short.
 | --- | --- |
 | **Det. Sgt. Wendell Hask** | Carrow Police Service. The story thread (see WORLD.md). Trained half the patrol officers in the city. |
 | **Cst. Jordan Reyes** | Patrol constable, four years in. Decent, rushed, trained by Hask. Case d1-01. |
+| **Cst. Meera Natarajan** | Patrol constable. Careful on paper, writes up later from whatever report is to hand, as Hask taught. Case d1-02. |
 
 ## Rival counsel on the Crown path
 

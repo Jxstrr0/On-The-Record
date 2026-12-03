@@ -26,7 +26,7 @@ delivery apps are part of every case.
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. |
 | **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street. |
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. |
-| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. |
+| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School. |
 | **Westbank** | Across the river. Hospitals, the university, the remand centre. |
 | **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. |
 
@@ -35,6 +35,14 @@ delivery apps are part of every case.
 **Pellam** (potash mine), **Greyhorn** (grain and the regional hospital),
 **Duckwater** (lake cottages, summer). Rural policing is the Northmark
 Provincial Police.
+
+### Businesses
+
+| Name | What | First case |
+| --- | --- | --- |
+| **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork. | d1-01 |
+| **Northmark Mutual** | Car and home insurer. | d1-01 |
+| **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
 
 ## The justice system (simplified on purpose)
 
