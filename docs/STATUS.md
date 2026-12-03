@@ -20,7 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 5 of 6 (c1-01 to c1-05) |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 
 ## Environment (checked 3 December 2026)
@@ -31,6 +31,27 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.15.0.0.** Crown case 6, *R. v. Vantassel* (robbery,
+  difficulty 4, five prep days), the Crown path's stage 1 make-or-break. A
+  hooded man held a knife low at the Ferry Street Market's night clerk and
+  took $340. Constable Reyes stopped Brett Vantassel six blocks away in a
+  jacket with the same torn reflective strip, with twenties and a roll of
+  loonies. The catch is a Hask habit: "get the knife before the lawyer".
+  Before cautioning him, Reyes asked where the knife was, and Vantassel said
+  "I tossed it". It leads to the knife in a storm drain, and it is poison in
+  court: Gideon Marr already knows about the missing caution, and leaning on
+  the statement wrecks Reyes and the knife with him. The clean case is a
+  double-blind lineup (the clerk said "seventy percent" and drew the hooked
+  blade before seeing a photo) and the phone's path east from the store
+  (two of the five days; he lives two blocks away, which the defence learns).
+  Judge Okafor. 126 lines. Bots (400 runs): no prep loses every time; the
+  clean route with the phone records wins 99% expert and average; clean
+  without the phone wins 82% and 39%; any route that uses the car statement
+  loses. The bots ask every helpful-looking question, so the cheapest-first
+  row (which reads the notebook and then uses it) loses every time: the case
+  hinges on a choice they can't make. Random prep wins 52% and 36%. Both
+  paths now have all six stage 1 cases.
 
 - **3 December 2026, 0.14.0.0.** Crown case 5, *R. v. Strom* (impaired
   driving by cannabis, difficulty 3): at 2 a.m. a car ran a red light on

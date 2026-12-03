@@ -89,3 +89,10 @@ people, met from the other chair. Rows here are what changes on that path.
 | Rosalind Fenn | Night cleaner, waiting at the shelter | c1-05 | Saw a woman leave the driver's door; her 911 call said "a guy ran off from the driver's side". | Shaken, stubborn. Saves a square of the old glass (memento). |
 | Cst. Mireille Pankratz | Carrow Police Service, drug recognition evaluator | c1-05 | Did the eye exam in a hallway because the dark room was in use. | Steady expert; concedes fairly. |
 | Kai Lindell | The accused's friend, the man who ran | c1-05 | Had a warrant for unpaid fines; texted "I crashed it lol". | Poor witness for either side. |
+| Gideon Marr | Defence counsel (technician) | c1-03, c1-06 | Offered theft under $5,000 for Vantassel (c1-06). Knew about the missing caution before the Crown did. | His second case against the player. |
+| Cst. Jordan Reyes | Carrow Police Service patrol, the player's witness | c1-01, c1-06 | Asked "Where's the knife?" before cautioning Vantassel ("get the knife before the lawyer", Hask). Wrote it all down. | Ashamed if impeached. The Crown path's sharpest Hask moment in stage 1. |
+| Brett Vantassel | Accused, 29, tire shop worker, lives two blocks from the store | c1-06 | "I tossed it." | Silent at trial. |
+| Tomasz Wierzba | Night clerk, Ferry Street Market; a second-year student | c1-06 | Said "a knife or something" on the 911 call; drew the hooked blade at the lineup. Switches to days. | Mails his name tag (memento). |
+| Det. Cst. Hana Brightwater | Carrow Police Service, major crimes | c1-06 | Runs double-blind lineups and writes the witness's words exactly. "Not in my unit." | Steady; the opposite of Hask. A good witness to call again. |
+| Neha Ramsaran | Crime analyst, Carrow Police Service | c1-06 | "I put phones on roads." | Precise; concedes limits. |
+| Lexi Gauthier | The accused's girlfriend | c1-06 | Alibi: on her couch watching hockey; a couch video sent on by her sister. | Loyal; breaks if pressed on the times. |

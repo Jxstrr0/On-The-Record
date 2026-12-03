@@ -56,6 +56,7 @@ Provincial Police.
 | **Tamarack Lumber** | Lumber yard; contractors' credit accounts; "we phone people". | c1-03 |
 | **Sandvik Home Renovations** | Brock Sandvik's contracting company, struck off in July; later BSR Contracting. | c1-03 |
 | **Ironbridge Railers** | Minor hockey club at the Ironbridge rink; the city streams every game from the rafters. | c1-02 |
+| **Ferry Street Market** | Corner store in the Flats, open till one; two cameras, a lottery machine, one night clerk. | c1-06 |
 
 ## The justice system (simplified on purpose)
 
@@ -115,6 +116,7 @@ a villain in stage 1.
 | "Show them the face": one photo instead of a lineup | d1-06 (Purcell) |
 | A show-up at the corner, on the Crown's side of the file | c1-01 (Reyes) |
 | Notes written up next morning from the complaint, on the Crown's side | c1-04 (Natarajan) |
+| "Get the knife before the lawyer": a question before the caution | c1-06 (Reyes) |
 
 ## Out of scope
 
