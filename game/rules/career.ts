@@ -8,6 +8,7 @@
 
 import type { CaseResult, RunState } from './caserun.ts';
 import type { CourtNote } from './memory.ts';
+import type { FirmState } from './firm.ts';
 import { cyrb128 } from './rng.ts';
 
 export type CareerPath = 'defence' | 'crown';
@@ -40,6 +41,8 @@ export interface Career {
   /** One entry per case: the first time it was finished. Replays are practice. */
   record: RecordEntry[];
   run: SavedRun | null;
+  /** Stage 3 on: the files picked, the junior mentored (game/rules/firm.ts). */
+  firm?: FirmState;
 }
 
 export const SAVE_PREFIX = 'OTR1:';

@@ -36,8 +36,8 @@ plus the shift from the theory the player picked in pretrial.
    the record** (said in court, entered as an exhibit, or an impeachment). An
    unproven point backfires: half its effect swings the other way and the
    judge loses patience.
-5. **Verdict.** The judge decides each issue against the bar. Juries arrive
-   at King's Bench (stage 3).
+5. **Verdict.** The judge decides each issue against the bar, or, at King's
+   Bench from stage 3, the jury does (see "Juries").
 
 ## Action points
 
@@ -183,3 +183,74 @@ record like everything else:
 
 Stage titles and the review scenes (Ostrander and Amadi on the defence path,
 Crake on the Crown path) are in `cases/career/stages.json`.
+
+## Juries
+
+King's Bench criminal trials from stage 3 go to a jury of twelve
+(`game/rules/jury.ts`). The issues board still shows the evidence: what a
+careful judge would make of it. The jury hears the same trial in three or
+four **blocs**, each written for the case ("the retirees in the front row",
+"the two farmers from past Greyhorn"), and each with:
+
+- **Attention**, 10 to 100. Every move on the board reaches a bloc only in
+  part: 40% at no attention at all, rising to 100% at full attention, and a
+  little more on the issues the bloc listens for. Each bloc keeps its own
+  copy of the board.
+- **Lean**, in proof points toward one side, at most 12 either way.
+
+What moves them (numbers in `TUNING.jury`):
+
+| In court | Attention | Lean |
+| --- | --- | --- |
+| A question | −1 (restless blocs −2); −2 more if it moved nothing | |
+| An exhibit | +5 (practical blocs +8) | |
+| An impeachment | +6 | 1 toward the side that made it (sceptical blocs 2) |
+| A press that lands | +3 | on a sympathetic witness, 3 against the side that pressed (soft blocs 6) |
+| A press that fails | | 1 against the side that pressed |
+| A witness breaks | +8 | |
+| A wrong objection overruled | −2 | |
+| A recess | +15 | |
+| Resting early | +1 per unused AP | |
+| An opening theme on an issue the bloc listens for | +6 | 1.5 toward that side |
+| A closing point | | proved, on an issue they listen for: 1 toward that side; not on the record: 2 against |
+
+**The verdict.** Each bloc decides every issue from its own copy of the
+board plus its lean. A criminal jury must be **unanimous**: every bloc
+guilty is a conviction, every bloc not guilty an acquittal, every bloc at
+least the lesser offence a conviction on it, and anything else a **hung
+jury**: a mistrial, which counts as a partial result for either side.
+
+**Reading the jury.** The jury box under the issues board shows each bloc's
+attention and lean up to difficulty 3 (`TUNING.jury.hideMetersFrom`). From
+difficulty 4 the meters are hidden: watch the jurors instead (the log
+says who leans in, who drifts, who frowns at whom), unless the player
+mentors the junior who reads juries. The same reactions drive the jurors in
+the 3D jury box.
+
+**Appeals** after a jury verdict take the tainted evidence back out of each
+bloc's copy of the board, in the share that bloc took in, and ask the
+jury's question again.
+
+## The firm
+
+Stage 3 opens the firm, light (`game/rules/firm.ts`, `cases/career/firm.json`):
+
+- **Two files per slot** (Kelbo, 3 December 2026). Each stage 3 slot puts two
+  files on the player's desk. They take one; a colleague (Benedikt Ruiz on
+  the defence path, Rafael Duquette on the Crown path) takes the other. The
+  colleague's chance of winning is their skill (0.9) minus 0.12 per point of
+  difficulty, rolled once from the career's firm seed, so it never changes.
+  It never counts toward the player's record. Cases can remember it:
+  `firm:colleague:<case id>:<win, partial or loss>`.
+- **A junior to mentor.** Before the first stage 3 file the player picks one
+  of three juniors. They sit second chair from then on and bring one perk to
+  every case from stage 3 on:
+
+| Perk | What it does |
+| --- | --- |
+| `prep-day` | One more prep day on every file |
+| `second-chair` | One more action point in each witness phase |
+| `jury-reader` | The jury's meters stay visible at any difficulty, and every bloc starts 10 points more attentive |
+
+Cases can gate scenes on `firm:mentor:<junior id>`. Everything is worked out
+from the career (its firm seed, picks and mentor), so nothing else is saved.

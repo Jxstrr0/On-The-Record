@@ -16,6 +16,8 @@ Nothing non-commercial, no-derivatives or share-alike.
 | Asset | Author | Licence | Notes |
 | --- | --- | --- | --- |
 | Longlight Interactive logo (`public/brand/`) | Longlight Interactive | All rights reserved | Official press-kit files, unchanged |
+| On the Record app icon (`public/icons/`, `public/favicon.svg`) | Longlight Interactive | All rights reserved | The arms of Northmark, drawn in code (`art/icon/make.py`) |
+| Home screen pictures (`public/home/`) | Longlight Interactive | All rights reserved | The Provincial Court, rendered from the game's own room |
 
 ## 3D, textures, audio
 

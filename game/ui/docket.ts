@@ -1,8 +1,11 @@
 // The docket: every case on this career's path, stage by stage, with the
-// review at the end of each stage and the second-chance files. Opened from
-// the home screen's Continue (game/ui/home.ts), and where a case returns to.
+// review at the end of each stage, the second-chance files, stage 3's
+// file choices and junior, and pack files. Opened from the home screen's
+// Continue (game/ui/home.ts), and where a case returns to.
 import type { CareerPath } from '../rules/career.ts';
-import type { DocketEntry } from '../rules/docket.ts';
+import { isChoice, type DocketEntry } from '../rules/docket.ts';
+import type { PackSection } from '../rules/catalog.ts';
+import type { Junior } from '../rules/firm.ts';
 import type { Progress, Review } from '../rules/promotion.ts';
 import { el } from './dom.ts';
 
@@ -25,6 +28,16 @@ export interface DocketOptions {
   onCareer: () => void;
   /** Open the 3D office. */
   onDesk: () => void;
+  /** Stage 3 on: take one file of a slot; a colleague takes the other. */
+  onPickFile: (slotId: string, caseId: string) => void;
+  /** The junior this career mentors, once chosen. */
+  mentor: Junior | null;
+  /** The juniors on offer while the career can still choose one; null otherwise. */
+  juniors: Junior[] | null;
+  juniorLine: (lineId: string) => string;
+  onChooseMentor: (juniorId: string) => void;
+  /** Extra files from packs (DLC). */
+  packs: PackSection[];
   /** Back to the home screen. */
   onHome: () => void;
 }
@@ -45,7 +58,36 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
   restart?.addEventListener('click', () => opts.onPlay(saved!.caseId, true));
 
   const next = opts.progress.next;
+  const OUTCOME_SHORT = { win: 'won', partial: 'a partial result', loss: 'lost' } as const;
+  /** A slot that offers two files: pick one while it's open; afterwards, what the colleague did with the other. */
+  const slotNote = (c: DocketEntry): HTMLElement | null => {
+    const p = c.slot?.passed;
+    return p ? el('p', { class: 'muted slot__passed' }, `${p.by} took the other file, ${p.title}: ${OUTCOME_SHORT[p.outcome]}.`) : null;
+  };
+  const choiceCard = (c: DocketEntry): HTMLElement => {
+    const slot = c.slot!;
+    const open = c.status === 'open' && !opts.juniors;
+    return el(
+      'div',
+      { class: 'card stack slot' },
+      el('p', { class: 'kicker' }, `Case ${c.number}: two files on your desk. Take one; ${opts.path === 'defence' ? 'a colleague' : 'another Crown'} takes the other.`),
+      ...slot.options.map((o) => {
+        const b = el(
+          'button',
+          { class: 'card choice', type: 'button', disabled: !open },
+          el('span', {}, el('b', {}, o.title), ` · difficulty ${o.difficulty}`, el('br', {}), el('span', { class: 'muted' }, o.charge), el('br', {}), o.summary),
+        );
+        b.addEventListener('click', () => {
+          if (window.confirm(`Take ${o.title}? The other file goes to a colleague, and you can't swap back.`)) opts.onPickFile(slot.id, o.id);
+        });
+        return b;
+      }),
+      c.status === 'locked' ? el('p', { class: 'muted' }, `Opens when case ${c.number - 1} is finished.`) : null,
+      opts.juniors && c.status === 'open' ? el('p', { class: 'muted' }, 'Choose your junior first.') : null,
+    );
+  };
   const caseButton = (c: DocketEntry, firstLocked: string): HTMLElement => {
+    if (isChoice(c) && c.slot) return choiceCard(c);
     const isNext = !saved && c === next;
     const label =
       c.status === 'done' && c.result
@@ -61,7 +103,8 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       if (saved && saved.caseId !== c.id && !window.confirm(`Your unfinished case, ${saved.title}, will be lost. Start ${c.title}?`)) return;
       opts.onPlay(c.id, saved?.caseId === c.id ? false : true);
     });
-    return b;
+    const note = slotNote(c);
+    return note ? el('div', { class: 'stack' }, b, note) : b;
   };
 
   // The docket: each stage's cases, the review at the end of each stage, and
@@ -105,6 +148,44 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     );
   });
 
+  // Stage 3 on: choose the junior to mentor (once, before the stage's first file).
+  const mentorPicker = opts.juniors
+    ? el(
+        'section',
+        { class: 'stack', 'aria-labelledby': 'junior-h' },
+        el('h2', { class: 'title__docket', id: 'junior-h' }, 'Choose a junior to mentor'),
+        el('p', { class: 'muted' }, 'They sit second chair on every file from now on, and bring one thing with them. You can only choose once.'),
+        ...opts.juniors.map((j) => {
+          const b = el(
+            'button',
+            { class: 'card choice', type: 'button' },
+            el('span', {}, el('b', {}, j.name), ` · ${j.role}`, el('br', {}), `“${opts.juniorLine(j.lines[0] ?? '')}”`, el('br', {}), el('span', { class: 'muted' }, j.pitch)),
+          );
+          b.addEventListener('click', () => {
+            if (window.confirm(`Mentor ${j.name}? You can't change your mind later.`)) opts.onChooseMentor(j.id);
+          });
+          return b;
+        }),
+      )
+    : opts.mentor
+      ? el('p', { class: 'muted' }, `Your junior: ${opts.mentor.name}. ${opts.mentor.pitch}`)
+      : null;
+
+  // Packs: extra files that sit outside the stage reviews.
+  const packs = opts.packs.map((p) =>
+    el(
+      'section',
+      { class: 'stack' },
+      el('h2', { class: 'title__docket' }, `Extra files: ${p.pack.title}`),
+      el('p', { class: 'muted' }, p.open ? p.pack.description : `Opens at stage ${p.pack.opensAt}.`),
+      ...p.cases.map((c, i) => {
+        const b = el('button', { class: 'btn', type: 'button', disabled: !p.open }, `${i + 1}. ${c.title}`);
+        b.addEventListener('click', () => opts.onPlay(c.id, saved?.caseId === c.id ? false : true));
+        return b;
+      }),
+    ),
+  );
+
   // A new career picks its path; it can switch until the first case starts.
   const pathPicker = opts.paths
     ? el(
@@ -144,7 +225,9 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         opts.recordLine ? el('p', { class: 'title__record' }, `Your record: ${opts.recordLine}`) : null,
         el('div', { class: 'stack' }, resume, restart, desk),
         pathPicker,
+        mentorPicker,
         ...docket,
+        ...packs,
         el('div', { class: 'stack' }, career),
         el('p', { class: 'title__extra' }, el('a', { href: '?proof=1' }, 'See the 3D courtroom test')),
       ),

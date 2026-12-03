@@ -10,6 +10,11 @@
         "promoted": ["career.d1.ostrander.01", "career.d1.amadi.01"],
         "passed-over": ["career.d1.ostrander.02", "career.d1.amadi.02"],
         "late": ["career.d1.amadi.03"]
+      },
+      "2": {
+        "promoted": ["career.d2.ostrander.01", "career.d2.amadi.01"],
+        "passed-over": ["career.d2.ostrander.02", "career.d2.amadi.02"],
+        "late": ["career.d2.amadi.03"]
       }
     },
     "crown": {
@@ -17,6 +22,11 @@
         "promoted": ["career.c1.crake.01", "career.c1.crake.02"],
         "passed-over": ["career.c1.crake.03"],
         "late": ["career.c1.crake.04"]
+      },
+      "2": {
+        "promoted": ["career.c2.vance.01", "career.c2.crake.01"],
+        "passed-over": ["career.c2.vance.02"],
+        "late": ["career.c2.vance.03"]
       }
     }
   },
@@ -29,6 +39,15 @@
     { "id": "career.c1.crake.01", "speaker": "Fiona Crake", "text": "The Chief Crown signed it this morning. Crown prosecutor: your own files, and your name on a door." },
     { "id": "career.c1.crake.02", "speaker": "Fiona Crake", "text": "I'm down the hall if you need me. Try not to need me." },
     { "id": "career.c1.crake.03", "speaker": "Fiona Crake", "text": "The Chief Crown wants another look before she signs. Two more files, and I won't be holding your hand on either.", "emotion": "stern" },
-    { "id": "career.c1.crake.04", "speaker": "Fiona Crake", "text": "Signed. Crown prosecutor, a season late. Get your name on the door before anybody changes their mind." }
+    { "id": "career.c1.crake.04", "speaker": "Fiona Crake", "text": "Signed. Crown prosecutor, a season late. Get your name on the door before anybody changes their mind." },
+    { "id": "career.d2.ostrander.01", "speaker": "Hugh Ostrander", "text": "Calloway was in the paper, and they spelled the firm's name right. Partner. The junior kind: a corner, a junior to train, and no vote until I say so." },
+    { "id": "career.d2.amadi.01", "speaker": "Celeste Amadi", "text": "King's Bench is a different room. Twelve people who never went to law school decide, and they can tell when you're performing. Talk to them like neighbours." },
+    { "id": "career.d2.ostrander.02", "speaker": "Hugh Ostrander", "text": "The partnership committee met. Not this year. Nobody doubts the hours; they doubt the Calloway transcript." },
+    { "id": "career.d2.amadi.02", "speaker": "Celeste Amadi", "text": "Two more files. Win them properly and I'll walk them into the committee myself.", "emotion": "stern" },
+    { "id": "career.d2.amadi.03", "speaker": "Celeste Amadi", "text": "The committee voted. Partner, a season late. The corner office has a draft. I checked, and I'm not trading." },
+    { "id": "career.c2.vance.01", "speaker": "Margot Vance", "text": "Senior Crown. King's Bench files, juries, a junior of your own, and the homicide list when there's a homicide." },
+    { "id": "career.c2.crake.01", "speaker": "Fiona Crake", "text": "Twelve jurors can't see your disclosure checklist. Work as if they can." },
+    { "id": "career.c2.vance.02", "speaker": "Margot Vance", "text": "Not yet. Two more files, and I'll read every page of both.", "emotion": "stern" },
+    { "id": "career.c2.vance.03", "speaker": "Margot Vance", "text": "Senior Crown. Later than I'd hoped, and better than I'd feared. Your junior starts Monday." }
   ]
 }

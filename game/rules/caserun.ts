@@ -74,7 +74,8 @@ export class CaseRun {
       seed,
       rng: this.rng.save(),
       stage: 'intake',
-      daysLeft: c.intake.prepDays,
+      // A mentored junior who digs: one more prep day (game/rules/firm.ts).
+      daysLeft: c.intake.prepDays + (memory?.perks?.includes('prep-day') ? 1 : 0),
       found: [...c.investigation.start],
       followed: [],
       notes: [],
@@ -234,7 +235,8 @@ export class CaseRun {
 
   prep(): Prep {
     const memory = this.state.memory;
-    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted], disclosed: this.disclosed(), ...(memory ? { memory } : {}) };
+    const perks = memory?.perks;
+    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted], disclosed: this.disclosed(), ...(memory ? { memory } : {}), ...(perks?.length ? { perks } : {}) };
   }
 
   /** Everything the player's side has had to disclose so far (Crown path). */

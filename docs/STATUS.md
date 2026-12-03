@@ -20,12 +20,16 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
+| Home screen, settings, credits, app icon | Done (0.45.0.0): live courtroom backdrop, Continue / new career / load / settings / credits / case packs, installable with its own icon |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
+| Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 0 of 20. Crown: 0 of 20 |
+| Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +40,45 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.45.0.0.** A proper home screen and an app icon.
+  The game now opens on the empty Provincial Court seen from the gallery
+  (a still picture at once, then the live 3D room drifting slowly; a mouse
+  leans it a little), with the title "On the Record" and a clay
+  recording light. The menu: **Continue** (the case in progress, or the
+  docket) or **Start your career** for a new player, **Your desk**, **Your
+  record**, and the smaller doors: **New career** (choose Defence or Crown,
+  with a warning and a copy-your-code button when a career exists), **Load
+  a career** (save code or backup file), **Settings**, **Credits** and
+  **Case packs** (read from the pack catalogue). Phones put the title at the
+  top, the arms of Northmark in the middle and the menu at the bottom; wide
+  screens put the menu in a column on the left. Settings (`game/settings.ts`):
+  voices on or off, voice volume with a sample line, text size (three
+  steps), and 3D scenes on or off (the same switch as the trial's "Text
+  only"; off also skips the office and the home screen's live room). The
+  credits are read from CREDITS.md (`game/ui/credits-data.ts`), voices
+  folded to one row each. The old title card's case list is now **Your
+  docket** (`game/ui/docket.ts`), with a back button to home; finished cases
+  return there. App icon: the arms of Northmark on a slate and purple tile
+  (`art/icon/make.py`, `tools/icons.cjs`), as the favicon, the iOS home
+  screen icon and the Android install icons (with a maskable version), plus
+  a web manifest so "Add to Home Screen" opens the game full screen.
+
+- **3 December 2026, 0.44.0.0.** Stage 3 systems. **Juries** at King's
+  Bench: twelve jurors in three or four blocs, each hearing the trial through
+  its own attention and lean; bullying a sympathetic witness turns them,
+  exhibits wake them up, a dull hour loses them; they must be unanimous, or
+  the jury hangs (docs/TRIAL-RULES.md, "Juries"). The jury box shows under
+  the issues board; from difficulty 4 only the jurors' reactions show.
+  **Two files per slot** in stage 3 (Kelbo's choice): take one, a colleague
+  takes the other and their result is remembered. **A junior to mentor**,
+  one of three per path, each with a perk. The case list moved out of the
+  code into `cases/career/docket.json`, and **packs** of extra files
+  (`packs/`) drop in without touching the career, for DLC later. Stage 2
+  review scenes written (partner; Senior Crown). For the 3D thread: the King's
+  Bench courtroom needs the twelve-seat jury box, and trial log events of
+  kind `jury` carry `bloc`, `cue` (`lean-in`, `restless`, `notes`, `frown`,
+  `nod`) and `toward` for juror animation.
 
 - **3 December 2026, 0.43.2.0.** Sixteen more memento models, so every
   case written so far has its own on the office shelf: the stage 2 cases on

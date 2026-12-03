@@ -9,10 +9,16 @@ import { expand } from '../game/rules/shared.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
 
 const DIR = new URL('../cases/', import.meta.url).pathname;
-const cases = readdirSync(DIR, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && existsSync(join(DIR, d.name, 'case.json')))
+// Every case folder in cases/, and in each pack of extra files in packs/<pack>/.
+const PACKS = new URL('../packs/', import.meta.url).pathname;
+const caseDirs = [
+  DIR,
+  ...(existsSync(PACKS) ? readdirSync(PACKS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join(PACKS, d.name)) : []),
+].flatMap((dir) => readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(dir, d.name, 'case.json'))).map((d) => join(dir, d.name)));
+const cases = caseDirs
+  .map((d) => ({ name: d }))
     // A shared (second-chance) file is checked once from each chair.
-  .flatMap((d) => expand(JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile));
+  .flatMap((d) => expand(JSON.parse(readFileSync(join(d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile));
 
 describe('cases', () => {
   it('finds the case folder', () => expect(Array.isArray(cases)).toBe(true));

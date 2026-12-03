@@ -5,10 +5,11 @@
 // credits, case packs). The smaller doors open as panels over the same
 // backdrop, so the room keeps drifting while you change a setting.
 //
-// Case packs (DLC after 1.0) have a panel already, so a pack only needs an
-// entry in PACKS.
+// Case packs (DLC) list themselves from the catalogue (packs/, see
+// docs/CASE-FORMAT.md "Packs"): a new pack shows up here with no edit.
 
 import { decodeSave, encodeSave, type CareerPath } from '../rules/career.ts';
+import type { PackManifest } from '../rules/catalog.ts';
 import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
 import { playVoice } from '../voice/player.ts';
 import { el } from './dom.ts';
@@ -42,15 +43,9 @@ export interface HomeOptions {
   onNewCareer: (path: CareerPath) => void;
   /** A career was loaded from a code: show home again with it. */
   onLoaded: () => void;
+  /** Every case pack the game ships with. */
+  packs: PackManifest[];
 }
-
-/** A case pack: a run of new files after 1.0 (none yet). */
-interface CasePack {
-  id: string;
-  title: string;
-  blurb: string;
-}
-const PACKS: CasePack[] = [];
 
 const PATHS: Record<CareerPath, { name: string; role: string; line: string }> = {
   defence: {
@@ -368,10 +363,16 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
   }
 
   function packsPanel(): HTMLElement[] {
-    const intro = el('p', {}, 'After 1.0, new cases arrive as case packs: a run of files for both chairs that slots into your career, with new judges, rivals and mementos for the office.');
-    const list = PACKS.length
-      ? el('ul', { class: 'credits__list' }, ...PACKS.map((p) => el('li', {}, el('span', { class: 'credits__name' }, p.title), el('span', { class: 'credits__by' }, p.blurb))))
-      : el('p', { class: 'panel__note' }, 'No packs yet. The main game comes first.');
+    const intro = el('p', {}, 'Case packs are runs of extra files that slot into your career, with new judges, rivals and mementos for the office. Their files appear on your docket once your career reaches the pack’s stage.');
+    const list = opts.packs.length
+      ? el(
+          'ul',
+          { class: 'credits__list' },
+          ...opts.packs.map((p) =>
+            el('li', {}, el('span', { class: 'credits__name' }, p.title), el('span', { class: 'credits__by' }, `${p.description} · ${p.cases.length} file${p.cases.length === 1 ? '' : 's'} · opens at stage ${p.opensAt}`)),
+          ),
+        )
+      : el('p', { class: 'panel__note' }, 'No packs yet. The main game comes first; packs follow after 1.0.');
     return [intro, list];
   }
 

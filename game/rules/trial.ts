@@ -11,6 +11,7 @@ import { Rng, type RngState } from './rng.ts';
 import { GROUNDS, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, type Verdict } from './verdict.ts';
+import { cueText, hasJury, hear, initJury, react, type JuryCue, type JuryEvent, type JuryState } from './jury.ts';
 import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, Party, Prep, Testimony, Theme, Witness } from './types.ts';
 
 export type Phase = 'opening' | 'claim-case' | 'defence-case' | 'closing' | 'verdict';
@@ -46,8 +47,12 @@ export interface TrialError {
 }
 
 export interface TrialEvent {
-  kind: 'line' | 'ruling' | 'proof' | 'phase' | 'note' | 'verdict';
+  kind: 'line' | 'ruling' | 'proof' | 'phase' | 'note' | 'verdict' | 'jury';
   text: string;
+  /** Jury reactions: the bloc ("all" for the whole jury), what they do, and toward which side. */
+  bloc?: string;
+  cue?: JuryCue;
+  toward?: Party;
   speaker?: string;
   lineId?: string;
   emotion?: Emotion;
@@ -78,6 +83,8 @@ export interface TrialState {
   verdict: Verdict | null;
   /** How the player behaved in front of the judge, for judge memory (game/rules/memory.ts). */
   conduct?: Conduct;
+  /** Each jury bloc's attention, lean and own copy of the board (jury trials only). */
+  jury?: JuryState;
 }
 
 /** The player's conduct in this trial. */
@@ -169,6 +176,8 @@ export class Trial {
       verdict: null,
       conduct: { start: patience[this.player], bullied: 0, overruled: 0 },
     };
+    // King's Bench juries: each bloc starts from the opening board.
+    if (hasJury(c)) this.state.jury = initJury(c, proof, prep.perks?.includes('jury-reader') ? TUNING.jury.readerAttention : 0);
     this.emit({ kind: 'phase', text: 'Openings' });
     // Remembered scenes: the judge or a rival recalls an earlier case.
     for (const r of c.recall ?? []) if (r.at === 'trial' && this.recalls(r)) for (const id of r.lines) this.line(id);
@@ -551,14 +560,17 @@ export class Trial {
     const override = this.c.ap?.[phase];
     const b = override ?? base;
     const mod = Math.trunc((this.state.patience[party] - 50) / TUNING.ap.patienceStep);
-    return Math.max(phase === 'closing' ? 1 : 2, b + mod);
+    // A mentored junior in the second chair: one more AP in each witness phase.
+    const junior = phase === 'case' && party === this.player && this.prep.perks?.includes('second-chair') ? 1 : 0;
+    return Math.max(phase === 'closing' ? 1 : 2, b + mod + junior);
   }
 
   private openings(): void {
     for (const party of ['claim', 'defence'] as Party[]) {
       for (const theme of this.themesFor(party)) {
         if (theme.lines?.length) for (const id of theme.lines) this.line(id);
-        else this.say(this.speakerFor(party), `Your Honour, keep one thing in mind: ${theme.label}.`);
+        else this.say(this.speakerFor(party), `${this.state.jury ? 'Members of the jury' : 'Your Honour'}, keep one thing in mind: ${theme.label}.`);
+        this.juryEvent({ kind: 'theme', by: party, issues: theme.issues });
       }
     }
   }
@@ -593,6 +605,7 @@ export class Trial {
     const s = this.state;
     const banked = Math.max(0, s.ap[party]) * TUNING.patience.restPerAP;
     this.bumpPatience(party, banked);
+    this.juryEvent({ kind: 'rest', by: party, banked: Math.max(0, s.ap[party]) });
     s.ap[party] = 0;
     s.rested[party] = true;
     this.say(this.speakerFor(party), STOCK.rested(this.partyName(party)), stockId(this.speakerFor(party), STOCK_KEY.rest(this.partyName(party))));
@@ -609,6 +622,7 @@ export class Trial {
     const ws = this.ws(stand);
     ws.composure = Math.min(this.witness(stand).composure, ws.composure + TUNING.recessComposure);
     this.say(this.c.judge.id, STOCK.recess, stockId(this.c.judge.id, 'recess'));
+    this.juryEvent({ kind: 'recess', by: party });
     this.emit({ kind: 'note', text: `${this.name(stand)} steadies (composure ${Math.round(ws.composure)}).` });
   }
 
@@ -674,6 +688,7 @@ export class Trial {
       } else {
         this.bumpPatience(objector, -this.penalty(TUNING.patience.wrongObjection));
         if (objector === this.player && s.conduct) s.conduct.overruled++;
+        this.juryEvent({ kind: 'overruled', by: objector });
       }
     }
     if (pending.kind === 'testimony') this.answerTestimony(pending.asker, stand, item as Testimony);
@@ -694,6 +709,7 @@ export class Trial {
     this.addRecord(`said:${t.id}`);
     const moved = this.applyEffects(t.effects, asker, ws.credibility / 100);
     if (moved < 0.5) this.wasted(asker);
+    this.juryEvent({ kind: 'question', by: asker, wasted: moved < 0.5 });
   }
 
   private answerCross(asker: Party, stand: string, x: CrossLine): void {
@@ -706,6 +722,7 @@ export class Trial {
       this.addRecord(`said:${x.id}`);
       const moved = this.applyEffects(x.effects, asker, ws.credibility / 100);
       if (moved < 0.5) this.wasted(asker);
+      this.juryEvent({ kind: 'question', by: asker, wasted: moved < 0.5 });
       return;
     }
     if (x.kind === 'press') {
@@ -720,6 +737,7 @@ export class Trial {
           if (asker === this.player && this.state.conduct) this.state.conduct.bullied++;
           this.emit({ kind: 'note', text: `The judge frowns: ${this.name(stand)} is a sympathetic witness.` });
         }
+        this.juryEvent({ kind: 'press', by: asker, landed: true, bullying: w.sympathetic });
         if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);
       } else {
         if (x.holdLines?.length) for (const id of x.holdLines) this.line(id);
@@ -730,6 +748,7 @@ export class Trial {
         this.applyEffects(back, null, 1);
         this.bumpPatience(asker, -this.penalty(TUNING.patience.failedPress));
         ws.composure = Math.max(0, ws.composure - Math.round((x.composure ?? 25) / 3));
+        this.juryEvent({ kind: 'press', by: asker, landed: false, bullying: false });
       }
       return;
     }
@@ -749,6 +768,7 @@ export class Trial {
     }
     if (Object.keys(retro).length) this.applyEffects(retro, asker, 1, false);
     this.emit({ kind: 'note', text: `${this.name(stand)}'s credibility drops to ${Math.round(ws.credibility)}.` });
+    this.juryEvent({ kind: 'impeach', by: asker });
     if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);
   }
 
@@ -762,6 +782,7 @@ export class Trial {
       for (const id of w.broken.lines) this.line(id);
       this.applyEffects(w.broken.effects, asker, 1);
     }
+    this.juryEvent({ kind: 'broken', by: asker });
   }
 
   private enterExhibit(party: Party, e: Evidence): void {
@@ -777,6 +798,7 @@ export class Trial {
     else this.say(this.speakerFor(party), `I'd like to enter ${e.name} as an exhibit.`);
     this.emit({ kind: 'note', text: `${e.name} is entered as an exhibit.` });
     this.applyEffects(e.effects, party, 1);
+    this.juryEvent({ kind: 'exhibit', by: party });
   }
 
   private close(party: Party, ids: string[]): void {
@@ -789,6 +811,7 @@ export class Trial {
       if (pt.lines?.length) for (const lid of pt.lines) this.line(lid);
       else this.say(this.speakerFor(party), pt.label);
       const proved = pt.needs.every((n) => s.record.includes(n));
+      this.juryEvent({ kind: 'closing', by: party, issue: pt.issue, proved });
       if (proved) {
         const bonus = themeIssues.has(pt.issue) ? TUNING.themeBonus : 1;
         this.applyEffects({ [pt.issue]: pt.delta * bonus }, null, 1);
@@ -804,7 +827,7 @@ export class Trial {
   private finishTrial(): void {
     const s = this.state;
     s.phase = 'verdict';
-    s.verdict = decideVerdict(this.c, s.proof);
+    s.verdict = decideVerdict(this.c, s.proof, s.jury);
     this.emit({ kind: 'phase', text: 'Verdict' });
     this.emit({ kind: 'verdict', text: s.verdict.label, speaker: this.c.judge.id });
   }
@@ -835,7 +858,40 @@ export class Trial {
       }
     }
     if (total > 0) this.emit({ kind: 'proof', text: '', effects: applied });
+    // The jury hears it too, each bloc as closely as it's listening.
+    if (total > 0 && s.jury) hear(this.c, s.jury, applied);
     return total;
+  }
+
+  /** Something happened in front of the jury: show what the jurors do. */
+  private juryEvent(ev: JuryEvent): void {
+    const jury = this.state.jury;
+    if (!jury) return;
+    const moves = react(this.c, jury, ev);
+    const blocs = this.c.jury?.blocs ?? [];
+    // When every bloc does the same thing, it's the whole jury.
+    const groups = new Map<string, typeof moves>();
+    for (const m of moves) {
+      const key = `${m.cue}:${m.toward ?? ''}`;
+      groups.set(key, [...(groups.get(key) ?? []), m]);
+    }
+    for (const group of groups.values()) {
+      const first = group[0];
+      if (!first) continue;
+      const whole = blocs.length > 1 && group.length === blocs.length;
+      const list = whole ? [{ ...first, bloc: 'all' }] : group;
+      for (const m of list) {
+        const b = m.bloc === 'all' ? { id: 'all', label: 'the jury', size: 12, lean: 0, attention: 0, listens: [] } : blocs.find((x) => x.id === m.bloc);
+        if (!b) continue;
+        this.emit({ kind: 'jury', text: cueText(b, m, (p) => this.sideWord(p)), bloc: m.bloc, cue: m.cue, ...(m.toward ? { toward: m.toward } : {}) });
+      }
+    }
+  }
+
+  /** "the Crown", "the defence", "the plaintiff", "the defendant". */
+  sideWord(party: Party): string {
+    if (party === 'claim') return this.c.kind === 'criminal' ? 'the Crown' : 'the plaintiff';
+    return this.c.kind === 'criminal' ? 'the defence' : 'the defendant';
   }
 
   private wasted(party: Party): void {

@@ -4,6 +4,7 @@
 // found, every lead can be reached within the prep days, and ids are unique.
 // Run by tests/cases.test.ts on every case in cases/.
 
+import { TUNING } from './tuning.ts';
 import type { CaseFile, Requires } from './types.ts';
 
 export interface Report {
@@ -15,8 +16,8 @@ export interface Report {
 const LINE_ID = /^[a-z0-9][a-z0-9.-]*$/;
 
 /** Ids the career supplies (judge and rival memory, earlier cases), not the case. */
-export const fromCareer = (id: string): boolean => id.startsWith('memory:') || id.startsWith('past:');
-const MEMORY_ID = /^(memory:[a-z0-9-]+:(met|respect|wary|bully|beaten|beaten-twice|lost|deal)|past:[a-z0-9-]+(:(win|partial|loss))?)$/;
+export const fromCareer = (id: string): boolean => id.startsWith('memory:') || id.startsWith('past:') || id.startsWith('firm:');
+const MEMORY_ID = /^(memory:[a-z0-9-]+:(met|respect|wary|bully|beaten|beaten-twice|lost|deal)|past:[a-z0-9-]+(:(win|partial|loss))?|firm:(mentor:[a-z0-9-]+|colleague:[a-z0-9-]+(:(win|partial|loss))?))$/;
 
 export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Report {
   const errors: string[] = [];
@@ -272,6 +273,28 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     if (![...r.requires, ...(r.unless ?? [])].some(fromCareer)) warn(`${at} names no memory or past-case id, so it isn't a memory`);
   }
   for (const [k, ids] of Object.entries(c.outcomes ?? {})) needLines(ids, `The ${k} scene`);
+
+  // ---- jury (King's Bench) ----
+  if (c.verdictBy === 'jury') {
+    if (c.kind !== 'criminal') err('Only criminal trials have juries (civil trials at King\'s Bench are judge alone)');
+    if (c.court !== 'kings-bench') err('Juries sit only in King\'s Bench');
+    const blocs = c.jury?.blocs ?? [];
+    if (blocs.length < 2 || blocs.length > 4) err(`A jury needs two to four blocs (has ${blocs.length})`);
+    const size = blocs.reduce((a, b) => a + b.size, 0);
+    if (blocs.length && size !== TUNING.jury.criminalSize) err(`The jury's blocs add up to ${size} jurors, not ${TUNING.jury.criminalSize}`);
+    const blocIds = new Set<string>();
+    for (const b of blocs) {
+      const at = `Jury bloc "${b.id}"`;
+      if (blocIds.has(b.id) || b.id === 'all') err(`${at}: bloc ids must be unique and not "all"`);
+      blocIds.add(b.id);
+      if (!b.label.trim()) err(`${at} needs a label`);
+      if (b.size < 1) err(`${at} needs at least one juror`);
+      if (Math.abs(b.lean) > TUNING.jury.lean.max) err(`${at} leans more than ${TUNING.jury.lean.max}`);
+      if (b.attention < TUNING.jury.attention.min || b.attention > TUNING.jury.attention.max) err(`${at} attention must be ${TUNING.jury.attention.min} to ${TUNING.jury.attention.max}`);
+      if (!b.listens.length) warn(`${at} listens for no issue`);
+      for (const i of b.listens) if (!issues.has(i)) err(`${at} listens for "${i}", which isn't an issue`);
+    }
+  } else if (c.jury) err('The case has a jury but its verdict is by a judge (set "verdictBy": "jury")');
 
   // ---- unused lines ----
   for (const id of lineIds) if (!used.has(id)) warn(`Line "${id}" is never used`);

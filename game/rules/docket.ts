@@ -8,6 +8,21 @@ import type { Career, RecordEntry } from './career.ts';
 export interface DocketCase {
   id: string;
   title: string;
+  /** A slot that offers two files (stage 3 on, game/rules/firm.ts). Until one is
+   *  picked, the entry's id is "choice:<slot id>" and it can't be played. */
+  slot?: SlotInfo;
+}
+
+export interface SlotInfo {
+  id: string;
+  options: { id: string; title: string; difficulty: number; charge: string; summary: string }[];
+  /** Once picked: the file the colleague took, and how they did. */
+  passed?: { id: string; title: string; outcome: 'win' | 'partial' | 'loss'; by: string };
+}
+
+/** True for a slot still waiting for the player to pick a file. */
+export function isChoice(c: DocketCase): boolean {
+  return c.id.startsWith('choice:');
 }
 
 export interface DocketEntry extends DocketCase {
@@ -24,7 +39,7 @@ export function docket(career: Career, cases: DocketCase[]): DocketEntry[] {
     const result = done.get(c.id);
     const prev = cases[i - 1];
     const status: DocketEntry['status'] = result ? 'done' : !prev || done.has(prev.id) ? 'open' : 'locked';
-    return { id: c.id, title: c.title, number: i + 1, status, ...(result ? { result } : {}) };
+    return { id: c.id, title: c.title, number: i + 1, status, ...(c.slot ? { slot: c.slot } : {}), ...(result ? { result } : {}) };
   });
 }
 
