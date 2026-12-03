@@ -2,7 +2,7 @@
 // rulings, recesses. Each gets a line id of its own so every character can
 // later have these voiced once and reused in every case.
 
-import type { Ground } from './types';
+import type { Ground } from './types.ts';
 
 export const GROUND_LABEL: Record<Ground, string> = {
   hearsay: 'Hearsay',

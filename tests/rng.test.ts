@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Rng, stream } from '../game/rules/rng';
+import { Rng, stream } from '../game/rules/rng.ts';
 
 describe('Rng', () => {
   it('repeats exactly from the same seed', () => {

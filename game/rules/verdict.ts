@@ -3,8 +3,8 @@
 // with the threshold. Juries arrive at King's Bench (stage 3) and will plug in
 // here.
 
-import { TUNING } from './tuning';
-import type { CaseFile, Party } from './types';
+import { TUNING } from './tuning.ts';
+import type { CaseFile, Party } from './types.ts';
 
 export type Outcome = 'win' | 'partial' | 'loss';
 

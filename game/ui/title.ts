@@ -1,5 +1,5 @@
 // The title card: game name, studio lockup and the build number.
-import { el } from './dom';
+import { el } from './dom.ts';
 
 export function renderTitle(root: HTMLElement, version: string): void {
   const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;

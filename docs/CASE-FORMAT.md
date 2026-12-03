@@ -1,0 +1,90 @@
+# Case file format
+
+Each case is one folder in `cases/`, named by its id (`cases/d1-01-porch-light/`),
+holding `case.json`. The engine reads it as-is: dialogue, numbers and
+structure can all change without touching code. The types are in
+`game/rules/types.ts`; the validator is `game/rules/validate.ts` and runs on
+every case in every PR (`tests/cases.test.ts`).
+
+## Proof and effects
+
+Proof is always measured for the side that carries the burden (the Crown, or
+the plaintiff), 0 to 100. Every `effects` block is a change in proof:
+`{ "identity": 8 }` helps the Crown prove identity, `{ "identity": -8 }` helps
+the defence. Criminal issues are proved at 75, civil at 50.
+
+## Knowledge ids
+
+One flat set of strings ties the case together:
+
+| Shape | Comes from |
+| --- | --- |
+| `lead:<lead id>` | following that lead |
+| `ev:<name>`, `fact:<name>` | a lead's `reveals`, or `investigation.start` |
+| `said:<testimony or cross id>` | that answer being given in court |
+| `exhibit:<evidence id>` | that exhibit being entered |
+| `impeached:<cross id>` | that impeachment landing |
+| `broken:<witness id>` | that witness breaking |
+
+`requires` lists ids that must all be known. Closing points use `needs`,
+which may only list record ids (`said:`, `exhibit:`, `impeached:`,
+`broken:`): a point lands only if it is actually on the record.
+
+## Top level
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `title` | `"d1-01-porch-light"`, `"R. v. Marchuk"` |
+| `kind` | `criminal` or `civil` |
+| `court` | `provincial`, `kings-bench`, `appeal` |
+| `playerParty` | `defence` or `claim` (Crown or plaintiff) |
+| `path`, `stage`, `difficulty` | `defence`/`crown`/`shared`, 1 to 4, 1 to 5 |
+| `verdictBy` | `judge` or `jury` |
+| `intake` | `charge`, `summary`, `client` (cast id), `prepDays` |
+| `cast` | everyone who speaks: `id`, `name`, `role`, `recurring` |
+| `counsel` | cast ids of the player's counsel and the other side's |
+| `judge` | `id`, `patience` (0 to 100), `strictness` (0 to 1), `errorRate` (0 to 1) |
+| `opponent` | `id`, `style` (`grinder`, `showman`, `technician`), `knows` (ids it can use in cross), `themes` |
+| `issues` | 3 to 5: `id`, `name`, `question`, `start` |
+| `investigation` | `start` (ids known at intake, including disclosure) and `leads` |
+| `motions` | pretrial motions: `id`, `label`, `argument`, `requires`, lines |
+| `offer` | optional plea or settlement: offered when the player found `pressure.needed` of `pressure.ids` |
+| `theories` | 2 or 3: `id`, `label`, `summary`, `themes` (2 or more), optional `shift` and `requires` |
+| `witnesses` | see below |
+| `evidence` | `id`, `name`, `description`, `side`, `through` (witness ids), `effects`, optional `requires`, `excludedBy`, `lines` |
+| `closing` | points: `id`, `party`, `label`, `issue`, `delta`, `needs`, `lines` |
+| `lesser` | optional: `issues` that alone give a partial result, and its `label` |
+| `lines` | every scripted line: `id`, `speaker`, `text`, `emotion` |
+| `memento` | what the case leaves in the office: `id`, `name`, `description` |
+
+## Leads
+
+`id`, `label`, `kind` (`interview`, `records`, `scene`, `expert`), `days`,
+`teaser` (shown before), `summary` (the file note after), `requires`,
+`reveals`, `lines`, and `deadEnd: true` for a lead that goes nowhere on
+purpose. Leads must cost more days in total than the case allows: the player
+can't follow everything.
+
+## Witnesses
+
+| Field | Meaning |
+| --- | --- |
+| `id` | also their cast id |
+| `calledBy` | `claim` or `defence` |
+| `sympathetic` | pressing them hard costs goodwill |
+| `composure`, `credibility` | 1 to 100 |
+| `requires` | the calling side must know these to call them |
+| `direct` | testimony: `id`, `topic` (button label), `lines` (question then answer), `effects`, optional `objection` (the ground it's improper on), `group`, `requires`, `excludedBy` |
+| `cross` | lines: `id`, `kind` (`question`, `press`, `impeach`), `topic`, `lines`, `effects`, `composure` or `credibility` damage, `objection`, `group`, `requires`, `after` (impeach: the testimony it contradicts), `holdLines` (press: when the witness holds firm) |
+| `broken` | `lines` and `effects` when their composure hits zero |
+
+Two questions with the same `group` cover the same ground: once one is
+answered, the other closes. Use it for a leading version (bigger effect,
+`objection: "leading"`) and a proper one.
+
+## Line ids
+
+Line ids are the voice file names: lowercase letters, digits, dots and
+dashes, unique within the case. Convention: `<case>.<scene>.<speaker>.<n>`,
+for example `d1-01.direct.okafor.03`. The validator checks every line is
+used, exists, and is spoken by someone in the cast.

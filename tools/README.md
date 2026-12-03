@@ -1,5 +1,9 @@
 # Tools
 
 - `check-repo.mjs`: privacy and housekeeping scan, run by the Check workflow.
+- `bots.ts`: balance bots. `node tools/bots.ts cases/<id>/case.json --runs 500`
+  plays the case with every skill level and investigation strategy and prints
+  win, partial and loss rates.
 
-Coming: the case validator, balance bots, lip-sync bake and voice sheet tools.
+The case validator lives in `game/rules/validate.ts` and runs in the tests.
+Coming: lip-sync bake and voice sheet tools.

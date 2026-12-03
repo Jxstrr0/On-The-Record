@@ -1,0 +1,247 @@
+// The case validator. Checks a case file before it can ship:
+// every line exists and has a speaker in the cast, every effect names a real
+// issue, every requirement can actually be met, every piece of evidence can be
+// found, every lead can be reached within the prep days, and ids are unique.
+// Run by tests/cases.test.ts on every case in cases/.
+
+import type { CaseFile, Requires } from './types.ts';
+
+export interface Report {
+  errors: string[];
+  warnings: string[];
+}
+
+/** Line ids double as voice file names: lowercase letters, digits, dots and dashes. */
+const LINE_ID = /^[a-z0-9][a-z0-9.-]*$/;
+
+export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Report {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const strict = opts.strict ?? true;
+  const err = (m: string): void => void errors.push(m);
+  const warn = (m: string): void => void warnings.push(m);
+
+  // ---- ids ----
+  const seen = new Map<string, string>();
+  const claim = (id: string, what: string): void => {
+    if (!id) err(`${what} has an empty id`);
+    const prev = seen.get(id);
+    if (prev) err(`Duplicate id "${id}" (${prev} and ${what})`);
+    else seen.set(id, what);
+  };
+  for (const w of c.witnesses) {
+    for (const t of w.direct) claim(t.id, `testimony of ${w.id}`);
+    for (const x of w.cross) claim(x.id, `cross line on ${w.id}`);
+  }
+  for (const e of c.evidence) claim(e.id, 'evidence');
+  for (const l of c.investigation.leads) claim(l.id, 'lead');
+  for (const p of c.closing) claim(p.id, 'closing point');
+  for (const m of c.motions) claim(m.id, 'motion');
+  const themeIds = new Set<string>();
+  for (const t of [...c.theories.flatMap((x) => x.themes), ...c.opponent.themes]) {
+    if (themeIds.has(t.id)) err(`Duplicate theme id "${t.id}"`);
+    themeIds.add(t.id);
+  }
+
+  // ---- cast and lines ----
+  const cast = new Set(c.cast.map((m) => m.id));
+  const lineIds = new Set<string>();
+  for (const l of c.lines) {
+    if (lineIds.has(l.id)) err(`Duplicate line id "${l.id}"`);
+    lineIds.add(l.id);
+    if (!LINE_ID.test(l.id)) err(`Line id "${l.id}" can't be a voice file name (use a-z, 0-9, dots and dashes)`);
+    if (!cast.has(l.speaker)) err(`Line "${l.id}" is spoken by "${l.speaker}", who isn't in the cast`);
+    if (!l.text.trim()) err(`Line "${l.id}" is empty`);
+  }
+  for (const id of [c.counsel.player, c.counsel.opponent, c.judge.id, c.opponent.id, c.intake.client]) {
+    if (!cast.has(id)) err(`"${id}" is named in the file but isn't in the cast`);
+  }
+  const used = new Set<string>();
+  const needLines = (ids: string[] | undefined, where: string): void => {
+    for (const id of ids ?? []) {
+      used.add(id);
+      if (!lineIds.has(id)) err(`${where} uses line "${id}", which doesn't exist`);
+    }
+  };
+
+  // ---- issues and effects ----
+  const issues = new Set(c.issues.map((i) => i.id));
+  if (strict && (c.issues.length < 3 || c.issues.length > 5)) err(`A case needs 3 to 5 issues (has ${c.issues.length})`);
+  for (const i of c.issues) if (i.start < 0 || i.start > 100) err(`Issue "${i.id}" starts outside 0 to 100`);
+  const effects = (e: Record<string, number>, where: string): void => {
+    for (const k of Object.keys(e)) if (!issues.has(k)) err(`${where} moves "${k}", which isn't an issue`);
+  };
+
+  // ---- what can be known ----
+  // From investigation: the start, each lead's id and reveals.
+  const fromInvestigation = new Set<string>(c.investigation.start);
+  for (const l of c.investigation.leads) {
+    fromInvestigation.add(`lead:${l.id}`);
+    for (const r of l.reveals) fromInvestigation.add(r);
+  }
+  // From the trial record.
+  const fromRecord = new Set<string>();
+  for (const w of c.witnesses) {
+    for (const t of w.direct) fromRecord.add(`said:${t.id}`);
+    for (const x of w.cross) {
+      fromRecord.add(x.kind === 'impeach' ? `impeached:${x.id}` : `said:${x.id}`);
+    }
+    fromRecord.add(`broken:${w.id}`);
+  }
+  for (const e of c.evidence) fromRecord.add(`exhibit:${e.id}`);
+  const opponentKnows = new Set([...c.opponent.knows, ...fromRecord]);
+  const playerKnows = new Set([...fromInvestigation, ...fromRecord]);
+  const partyKnows = (party: 'claim' | 'defence'): Set<string> => (party === c.playerParty ? playerKnows : opponentKnows);
+  const reqs = (r: Requires | undefined, known: Set<string>, where: string): void => {
+    for (const id of r ?? []) if (!known.has(id)) err(`${where} requires "${id}", which nothing in the case provides`);
+  };
+  const motionIds = new Set(c.motions.map((m) => m.id));
+  const excl = (m: string | undefined, where: string): void => {
+    if (m && !motionIds.has(m)) err(`${where} is excluded by motion "${m}", which doesn't exist`);
+  };
+
+  // ---- witnesses ----
+  const witnessIds = new Set(c.witnesses.map((w) => w.id));
+  for (const w of c.witnesses) {
+    const where = `Witness "${w.id}"`;
+    if (!cast.has(w.id)) err(`${where} isn't in the cast`);
+    if (w.composure <= 0 || w.composure > 100) err(`${where} composure must be 1 to 100`);
+    if (w.credibility <= 0 || w.credibility > 100) err(`${where} credibility must be 1 to 100`);
+    reqs(w.requires, partyKnows(w.calledBy), where);
+    if (w.direct.length === 0) warn(`${where} has no direct testimony`);
+    if (w.cross.length === 0) warn(`${where} has no cross-examination lines`);
+    const crosser = w.calledBy === 'claim' ? 'defence' : 'claim';
+    for (const t of w.direct) {
+      const at = `Testimony "${t.id}"`;
+      needLines(t.lines, at);
+      if (t.lines.length < 2) err(`${at} needs a question line and an answer line`);
+      effects(t.effects, at);
+      reqs(t.requires, partyKnows(w.calledBy), at);
+      excl(t.excludedBy, at);
+    }
+    for (const x of w.cross) {
+      const at = `Cross line "${x.id}"`;
+      needLines(x.lines, at);
+      needLines(x.holdLines, at);
+      if (x.lines.length < 2) err(`${at} needs a question line and an answer line`);
+      effects(x.effects, at);
+      reqs(x.requires, partyKnows(crosser), at);
+      excl(x.excludedBy, at);
+      if (x.kind === 'impeach') {
+        if (!x.after) warn(`${at} is an impeachment with no "after": it can be used before the witness says anything`);
+        else if (!w.direct.some((t) => `said:${t.id}` === x.after)) err(`${at} needs "${x.after}", which isn't this witness's own testimony`);
+        if (!x.requires?.length) err(`${at} is an impeachment, so it must require something found in investigation`);
+      }
+    }
+    if (w.broken) {
+      needLines(w.broken.lines, `${where} breaking`);
+      effects(w.broken.effects, `${where} breaking`);
+    }
+  }
+
+  // ---- evidence ----
+  for (const e of c.evidence) {
+    const at = `Evidence "${e.id}"`;
+    effects(e.effects, at);
+    needLines(e.lines, at);
+    excl(e.excludedBy, at);
+    if (e.through.length === 0) err(`${at} has no witness to enter it through`);
+    for (const w of e.through) if (!witnessIds.has(w)) err(`${at} is entered through "${w}", who isn't a witness`);
+    reqs(e.requires, partyKnows(e.side), at);
+    if (e.side === c.playerParty && !e.requires?.length && !c.investigation.start.length) {
+      warn(`${at} needs no investigation: the player always has it`);
+    }
+    // A player-side exhibit is only usable if one of its witnesses can take the stand for the player.
+    if (e.side === c.playerParty) {
+      const reachable = e.through.some((id) => c.witnesses.some((w) => w.id === id));
+      if (!reachable) err(`${at} can never be entered`);
+    }
+  }
+
+  // ---- leads: reachable within the prep days ----
+  const required = new Set<string>([
+    ...c.investigation.leads.flatMap((l) => l.requires ?? []),
+    ...c.theories.flatMap((t) => t.requires ?? []),
+    ...c.motions.flatMap((m) => m.requires),
+    ...c.evidence.flatMap((e) => e.requires ?? []),
+    ...c.witnesses.flatMap((w) => [...(w.requires ?? []), ...w.direct.flatMap((t) => t.requires ?? []), ...w.cross.flatMap((x) => x.requires ?? [])]),
+    ...(c.offer?.pressure.ids ?? []),
+  ]);
+  const leadById = new Map(c.investigation.leads.map((l) => [l.id, l]));
+  const cost = new Map<string, number>(); // cheapest days to know each id
+  for (const id of c.investigation.start) cost.set(id, 0);
+  for (let pass = 0; pass < 50; pass++) {
+    let changed = false;
+    for (const l of leadById.values()) {
+      const need = (l.requires ?? []).map((r) => cost.get(r));
+      if (need.some((n) => n === undefined)) continue;
+      const total = l.days + need.reduce<number>((a, b) => a + (b as number), 0);
+      for (const r of [`lead:${l.id}`, ...l.reveals]) {
+        const prev = cost.get(r);
+        if (prev === undefined || total < prev) {
+          cost.set(r, total);
+          changed = true;
+        }
+      }
+    }
+    if (!changed) break;
+  }
+  for (const l of c.investigation.leads) {
+    const at = `Lead "${l.id}"`;
+    needLines(l.lines, at);
+    if (l.days < 1) err(`${at} must cost at least 1 day`);
+    const reach = cost.get(`lead:${l.id}`);
+    if (reach === undefined) err(`${at} can never be reached`);
+    else if (reach > c.intake.prepDays) err(`${at} needs ${reach} days to reach, more than the ${c.intake.prepDays} prep days`);
+    if (l.reveals.length === 0 && !l.deadEnd && !required.has(`lead:${l.id}`)) err(`${at} reveals nothing; mark it "deadEnd": true if that's on purpose`);
+    // A lead nothing uses is a hidden dead end.
+    const usedSomewhere = [`lead:${l.id}`, ...l.reveals].some((r) => required.has(r));
+    if (!l.deadEnd && !usedSomewhere) warn(`${at} reveals ids nothing else uses`);
+  }
+  const totalDays = c.investigation.leads.reduce((a, l) => a + l.days, 0);
+  if (strict && totalDays <= c.intake.prepDays) err(`There must be more leads than days (leads cost ${totalDays}, prep is ${c.intake.prepDays})`);
+
+  // ---- theories, motions, closing ----
+  if (c.theories.length < (strict ? 2 : 1)) err(`A case needs ${strict ? 'two or three' : 'at least one'} theories`);
+  for (const t of c.theories) {
+    const at = `Theory "${t.id}"`;
+    if (t.themes.length < 2) err(`${at} needs at least two themes`);
+    if (t.shift) effects(t.shift, at);
+    reqs(t.requires, fromInvestigation, at);
+    for (const th of t.themes) {
+      for (const i of th.issues) if (!issues.has(i)) err(`Theme "${th.id}" names "${i}", which isn't an issue`);
+      needLines(th.lines, `Theme "${th.id}"`);
+    }
+  }
+  if (c.theories.every((t) => t.requires?.length)) err('At least one theory must need no investigation');
+  for (const th of c.opponent.themes) {
+    for (const i of th.issues) if (!issues.has(i)) err(`Theme "${th.id}" names "${i}", which isn't an issue`);
+    needLines(th.lines, `Theme "${th.id}"`);
+  }
+  for (const m of c.motions) {
+    reqs(m.requires, fromInvestigation, `Motion "${m.id}"`);
+    needLines(m.grantedLines, `Motion "${m.id}"`);
+    needLines(m.deniedLines, `Motion "${m.id}"`);
+  }
+  for (const p of c.closing) {
+    const at = `Closing point "${p.id}"`;
+    if (!issues.has(p.issue)) err(`${at} names "${p.issue}", which isn't an issue`);
+    for (const n of p.needs) if (!fromRecord.has(n)) err(`${at} needs "${n}", which can never be on the record`);
+    needLines(p.lines, at);
+    const helps = p.party === 'claim' ? p.delta > 0 : p.delta < 0;
+    if (!helps) err(`${at} moves its issue the wrong way for ${p.party}`);
+  }
+  for (const party of ['claim', 'defence'] as const) {
+    if (!c.closing.some((p) => p.party === party)) err(`No closing points for ${party}`);
+  }
+  if (c.offer) {
+    needLines(c.offer.lines, 'The offer');
+    for (const id of c.offer.pressure.ids) if (!fromInvestigation.has(id)) err(`The offer counts "${id}", which investigation never finds`);
+  }
+  if (c.lesser) for (const i of c.lesser.issues) if (!issues.has(i)) err(`The lesser offence names "${i}", which isn't an issue`);
+
+  // ---- unused lines ----
+  for (const id of lineIds) if (!used.has(id)) warn(`Line "${id}" is never used`);
+
+  return { errors, warnings };
+}
