@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "quality": "preview",
+  "quality": "full",
   "baked": true,
   "lightmapSize": 2048,
   "lightmapScale": 2.5,
-  "samples": 128,
+  "samples": 512,
   "blender": "5.3.0",
   "files": {
     "glb": "provincial.glb",
