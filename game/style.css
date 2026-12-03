@@ -496,3 +496,15 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .look span { font-size: 0.9rem; text-align: center; }
 .look[aria-pressed='true'] { border-color: #7b3fc4; font-weight: 600; }
 .look:focus-visible { outline: 3px solid #7b3fc4; outline-offset: 2px; }
+
+/* The jury box (King's Bench): one row per bloc, attention and lean. */
+.jury { margin-top: 0.6rem; display: grid; gap: 0.35rem; }
+.jury__title { margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.jury__bloc .issue__name { font-size: 0.85rem; }
+.jury__meters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; align-items: center; }
+.meter--thin { height: 0.4rem; }
+.jury__lean { position: relative; height: 0.4rem; border-radius: 999px; background: var(--line); }
+.jury__lean::before { content: ''; position: absolute; left: 50%; top: -0.15rem; bottom: -0.15rem; width: 1px; background: var(--muted); }
+.jury__mark { position: absolute; top: -0.2rem; width: 0.8rem; height: 0.8rem; margin-left: -0.4rem; border-radius: 50%; background: var(--accent-2); }
+.log__jury { margin: 0.2rem 0; font-size: 0.85rem; font-style: italic; color: var(--muted); }
+.slot__passed { margin: 0.1rem 0 0; font-size: 0.85rem; }

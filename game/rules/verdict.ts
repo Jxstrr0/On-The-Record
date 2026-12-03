@@ -1,8 +1,10 @@
 // Verdicts and record points.
-// Judge alone (stages 1 and 2): each issue is decided by comparing its proof
-// with the threshold. Juries arrive at King's Bench (stage 3) and will plug in
-// here.
+// Judge alone (stages 1 and 2, and some King's Bench trials): each issue is
+// decided by comparing its proof with the threshold. A jury (King's Bench,
+// from stage 3) decides from each bloc's own view of the board
+// (game/rules/jury.ts), and must be unanimous.
 
+import { hasJury, juryVerdict, type JuryState, type Vote } from './jury.ts';
 import { TUNING } from './tuning.ts';
 import type { CaseFile, Party } from './types.ts';
 
@@ -17,14 +19,28 @@ export interface Verdict {
   outcome: Outcome;
   label: string;
   points: number;
+  /** A jury's verdict: how each bloc voted, and whether it hung. */
+  jury?: { votes: Record<string, Vote>; hung: boolean };
 }
 
 export function threshold(c: CaseFile): number {
   return c.kind === 'criminal' ? TUNING.threshold.criminal : TUNING.threshold.civil;
 }
 
-export function decideVerdict(c: CaseFile, proof: Record<string, number>): Verdict {
+export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?: JuryState): Verdict {
   const bar = threshold(c);
+  if (jury && hasJury(c) && c.kind === 'criminal') {
+    const j = juryVerdict(c, jury, bar);
+    const label = j.hung
+      ? 'The jury cannot agree. A mistrial.'
+      : j.result === 'claim'
+        ? 'The jury finds the accused guilty as charged.'
+        : j.result === 'partial'
+          ? `The jury finds the accused ${lowerFirst(c.lesser?.label ?? 'guilty of a lesser offence')}.`
+          : 'The jury finds the accused not guilty.';
+    const outcome = outcomeFor(c.playerParty, j.result);
+    return { proved: j.proved, result: j.result, outcome, label, points: recordPoints(c.difficulty, outcome), jury: { votes: j.votes, hung: j.hung } };
+  }
   const proved: Record<string, boolean> = {};
   for (const issue of c.issues) proved[issue.id] = (proof[issue.id] ?? 0) >= bar;
   const all = c.issues.every((i) => proved[i.id]);
@@ -67,4 +83,8 @@ export function outcomeFor(player: Party, result: Verdict['result']): Outcome {
 /** Record points: difficulty x points per difficulty x the outcome's weight. */
 export function recordPoints(difficulty: number, outcome: Outcome | 'appealWin'): number {
   return Math.round(difficulty * TUNING.pointsPerDifficulty * TUNING.outcomeWeight[outcome]);
+}
+
+function lowerFirst(s: string): string {
+  return s.charAt(0).toLowerCase() + s.slice(1);
 }

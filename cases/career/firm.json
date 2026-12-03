@@ -1,0 +1,70 @@
+{
+  "about": "The firm, light (stage 3 on; game/rules/firm.ts). Each path has three juniors to mentor, each with one perk, and the colleague who takes the file the player passes in each slot. Line ids are voice file names; speakers are cast ids in cases/voices.json.",
+  "opensAt": 3,
+  "colleagues": {
+    "defence": { "id": "ruiz", "name": "Benedikt Ruiz", "skill": 0.9 },
+    "crown": { "id": "duquette", "name": "Rafael Duquette", "skill": 0.9 }
+  },
+  "juniors": {
+    "defence": [
+      {
+        "id": "kwan",
+        "name": "Odessa Kwan",
+        "role": "first-year associate, Ostrander Bell LLP; ten years a paralegal first",
+        "perk": "prep-day",
+        "pitch": "She knows every records clerk in the Law Courts: one more prep day on every file.",
+        "lines": ["firm.junior.kwan.01"]
+      },
+      {
+        "id": "takeda",
+        "name": "Jun Takeda",
+        "role": "first-year associate, Ostrander Bell LLP; a moot court finalist",
+        "perk": "second-chair",
+        "pitch": "Quick at the counsel table: one more action point in every witness phase.",
+        "lines": ["firm.junior.takeda.01"]
+      },
+      {
+        "id": "petrakis",
+        "name": "Sloane Petrakis",
+        "role": "first-year associate, Ostrander Bell LLP; two summers as a King's Bench clerk",
+        "perk": "jury-reader",
+        "pitch": "She watches the jury box: you can always see where the jury stands, and every juror starts a little more awake.",
+        "lines": ["firm.junior.petrakis.01"]
+      }
+    ],
+    "crown": [
+      {
+        "id": "saleh",
+        "name": "Noor Saleh",
+        "role": "junior Crown; pulled records for Major Crimes before law school",
+        "perk": "prep-day",
+        "pitch": "She knows which drawer the police leave things in: one more prep day on every file.",
+        "lines": ["firm.junior.saleh.01"]
+      },
+      {
+        "id": "brady",
+        "name": "Rhys Brady",
+        "role": "junior Crown; argued every moot his law school entered",
+        "perk": "second-chair",
+        "pitch": "The next exhibit is in your hand before you reach for it: one more action point in every witness phase.",
+        "lines": ["firm.junior.brady.01"]
+      },
+      {
+        "id": "dufort",
+        "name": "Beatrix Dufort",
+        "role": "junior Crown; taught high school drama for twenty years first",
+        "perk": "jury-reader",
+        "pitch": "She knows what bored looks like from the back of a room: you can always see where the jury stands, and every juror starts a little more awake.",
+        "lines": ["firm.junior.dufort.01"]
+      }
+    ]
+  },
+  "lines": [
+    { "id": "firm.junior.kwan.01", "speaker": "kwan", "text": "The woman in the registry answers on the first ring if you bring her the good coffee. That's a day saved, every file." },
+    { "id": "firm.junior.takeda.01", "speaker": "takeda", "text": "Give me the binders. The next question will be on your table before you sit down." },
+    { "id": "firm.junior.petrakis.01", "speaker": "petrakis", "text": "Juror four touches her glasses when she's stopped believing someone. I'll tell you which one is four." },
+    { "id": "firm.junior.saleh.01", "speaker": "saleh", "text": "I pulled records for Major Crimes for six years. I know which drawer things get left in." },
+    { "id": "firm.junior.brady.01", "speaker": "brady", "text": "Your next exhibit will be in your hand before you reach for it. That's the whole job, and I'm good at it." },
+    { "id": "firm.junior.dufort.01", "speaker": "dufort", "text": "Twenty years of grade elevens. I know what bored looks like from the back of a room, and I know how to fix it." }
+  ]
+}
