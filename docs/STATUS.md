@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 18 of 20 (slots 1 to 9). Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 0 of 20 |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,21 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.55.0.0.** Stage 3, slot 10, the make-or-break: two
+  new defence files, and the partners vote on the player at four o'clock on
+  verdict day. *R. v. Faraday* (Mr. Big, a jury): second-degree murder on a
+  confession to an undercover "crime boss" after five months of paid
+  friendship; the fight is whether the confession goes in at all, with the
+  operation's own script ("Plant method. Gauge reaction."), a kitchen with
+  no blood in it and the newspaper that printed every other detail (Venn,
+  Duquette; Hask's unit). *Marchand v. Corrigan Developments* (the hoist):
+  the firm's biggest client sued by two families after a construction hoist
+  fell on a bus shelter; the fight is who controlled the hoist, what the
+  developer knew and whether the postponed inspection mattered, with the
+  rental contract, the hoist inspector's "Monday's fine" and an engineer's
+  ten weeks of fatigue cracks (Rao, Marr). Balance with planned prep and
+  good play: Mr. Big 76% (manslaughter as the lesser verdict), the hoist
+  83%. The defence path's stage 3 cases are complete.
 - **3 December 2026, 0.54.0.0.** Stage 3, slot 9: two new defence files,
   both jury trials. *R. v. Wiebe* (the shelter): manslaughter after a night
   worker at a men's shelter held a man face down until police came; the

@@ -1,0 +1,1798 @@
+{
+  "id": "d3-10a-mr-big",
+  "title": "R. v. Faraday",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Second-degree murder",
+    "summary": "In October 2024, Corey Lindqvist, 26, left the Ironbridge apartment he shared with Garrett Faraday and never came back. In April his body came out of the river below the rail bridge, with a fracture at the back of his skull. Garrett and Corey had argued that night over $1,400 in rent. Nobody was charged for a year. Then Detective Sergeant Hask's Major Crimes unit ran an undercover operation: for five months, officers posing as a criminal organization befriended Garrett, paid him $9,800 for driving jobs, and brought him to meet the boss, \"Lou\". In a hotel suite, Lou told Garrett the organization could make the murder go away if he told the truth. Garrett said he'd hit Corey with a bat in the kitchen and put him in the river off the rail bridge. Garrett says he made it up because they were the only friends he had.",
+    "client": "faraday",
+    "prepDays": 7,
+    "lines": [
+      "d3-10a.intake.amadi.01",
+      "d3-10a.intake.player.01",
+      "d3-10a.intake.amadi.02",
+      "d3-10a.intake.faraday.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-10a.outcome.venn.01",
+      "d3-10a.outcome.faraday.01",
+      "d3-10a.outcome.amadi.01",
+      "d3-10a.outcome.ostrander.01"
+    ],
+    "partial": [
+      "d3-10a.outcome.venn.02",
+      "d3-10a.outcome.faraday.02",
+      "d3-10a.outcome.amadi.02",
+      "d3-10a.outcome.ostrander.02"
+    ],
+    "hung": [
+      "d3-10a.outcome.venn.03",
+      "d3-10a.outcome.faraday.03",
+      "d3-10a.outcome.amadi.03",
+      "d3-10a.outcome.ostrander.03"
+    ],
+    "loss": [
+      "d3-10a.outcome.venn.04",
+      "d3-10a.outcome.faraday.04",
+      "d3-10a.outcome.amadi.04",
+      "d3-10a.outcome.ostrander.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "ostrander",
+      "name": "Hugh Ostrander",
+      "role": "senior partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "hask",
+      "name": "Det. Sgt. Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    },
+    {
+      "id": "faraday",
+      "name": "Garrett Faraday",
+      "role": "your client, 30, laid off from the grain terminal"
+    },
+    {
+      "id": "lindqvist",
+      "name": "Dawn Lindqvist",
+      "role": "Corey Lindqvist's mother"
+    },
+    {
+      "id": "lou",
+      "name": "\"Lou\"",
+      "role": "undercover officer who played the crime boss"
+    },
+    {
+      "id": "benedek",
+      "name": "Dr. Anneliese Benedek",
+      "role": "forensic pathologist"
+    },
+    {
+      "id": "gagnon",
+      "name": "Cst. Josée Gagnon",
+      "role": "Carrow Police Service, forensic identification"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [
+      "fact:fight"
+    ],
+    "themes": [
+      {
+        "id": "own-words",
+        "label": "In his own words",
+        "issues": [
+          "killed"
+        ],
+        "lines": [
+          "d3-10a.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "the-rent",
+        "label": "Fourteen hundred dollars",
+        "issues": [
+          "killed",
+          "intent"
+        ],
+        "lines": [
+          "d3-10a.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "the-river",
+        "label": "The river",
+        "issues": [
+          "unlawful"
+        ],
+        "lines": [
+          "d3-10a.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "killed",
+      "name": "Who killed Corey",
+      "question": "Did Garrett cause Corey's death?",
+      "start": 88
+    },
+    {
+      "id": "unlawful",
+      "name": "Not an accident",
+      "question": "Was Corey's death an unlawful killing, and not a fall or an accident?",
+      "start": 90
+    },
+    {
+      "id": "intent",
+      "name": "Meant to kill",
+      "question": "Did Garrett mean to kill Corey, or to cause him an injury he knew was likely to kill?",
+      "start": 86
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-garrett",
+        "label": "Meet Garrett at the remand centre",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He asks about Lou first.",
+        "summary": "Laid off from the grain terminal in 2023; his mother in palliative care; no friends left in Carrow. The organization paid him, took him to a lake resort, and said he was \"family\". He admits the argument with Corey over the rent: Corey said he'd tell Garrett's mother he was broke. Garrett says Corey left at about one in the morning and Garrett went to bed.",
+        "reveals": [
+          "fact:vulnerable",
+          "fact:fight"
+        ],
+        "lines": [
+          "d3-10a.lead.faraday.01"
+        ]
+      },
+      {
+        "id": "scenarios",
+        "label": "Get the full scenario logs",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Kwan was right.",
+        "summary": "Thirty-eight scenarios over five months, every one scripted by Hask's unit. Scenario 23, two weeks before the confession: the undercover officer \"Benny\" tells Garrett, unprompted, how the organization once fixed things for \"a guy who took a bat to someone who owed him money\". The script note reads: \"Plant method. Gauge reaction.\" The bat appears nowhere in Garrett's words until the hotel suite.",
+        "reveals": [
+          "ev:scenarios"
+        ],
+        "lines": [
+          "d3-10a.lead.player.01"
+        ]
+      },
+      {
+        "id": "luminol",
+        "label": "Read the forensic identification report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the kitchen show?",
+        "summary": "In November 2024, Constable Josée Gagnon processed the apartment: luminol on the kitchen floor, cupboards, grout, the hallway and the tub. No blood anywhere. No cleaning products out of the ordinary. Her report was disclosed as a one-line summary: \"Scene processed. No results of value.\"",
+        "reveals": [
+          "ev:luminol"
+        ],
+        "lines": [
+          "d3-10a.lead.player.02"
+        ]
+      },
+      {
+        "id": "news",
+        "label": "Read everything the Ledger printed",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What was public?",
+        "summary": "The Carrow Ledger, April 2025: body found \"below the rail bridge\"; \"a head injury\"; \"the roommate's argument over rent\". Every detail in Garrett's confession was in the paper, except the bat and the kitchen. The bat came from scenario 23. The kitchen was the only room he could have named.",
+        "reveals": [
+          "ev:news"
+        ],
+        "lines": [
+          "d3-10a.lead.player.03"
+        ]
+      },
+      {
+        "id": "payments",
+        "label": "Total what the operation paid him",
+        "kind": "records",
+        "days": 1,
+        "teaser": "How much, and for what?",
+        "summary": "$9,800 over five months for \"driving jobs\" that moved empty boxes; $1,500 \"for your mom\" a week before the hotel meeting; a promise of a $20,000 \"bigger job\" if Lou could \"trust him\". In the same months, Garrett's own bank account never went above $300.",
+        "reveals": [
+          "ev:payments"
+        ],
+        "lines": [
+          "d3-10a.lead.player.04"
+        ]
+      },
+      {
+        "id": "gagnon",
+        "label": "Talk to the forensic identification officer",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Would she testify?",
+        "summary": "Constable Gagnon remembers the apartment. She was never called back after the undercover operation started and never told about the bat. She'll testify if subpoenaed: luminol finds blood years later, even after bleach, which tends to make it glow more, not less.",
+        "reveals": [
+          "ev:gagnon"
+        ],
+        "lines": [
+          "d3-10a.lead.gagnon.01"
+        ]
+      },
+      {
+        "id": "bridge",
+        "label": "Walk the rail bridge",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Could Corey have fallen?",
+        "summary": "A gap in the fence where people cut across the bridge to the Flats, worn into a path. It proves people use it. It doesn't prove Corey did.",
+        "reveals": [],
+        "lines": [
+          "d3-10a.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-confession",
+      "label": "Keep out the confession to \"Lou\"",
+      "argument": "A confession to an undercover crime boss is presumed inadmissible. This one was bought: five months, $9,800, a lonely man with a dying mother, told his only friends would leave him if he lied and that Lou would fix everything if he confessed. It has no marker of reliability. Every detail was in the newspaper or in the police's own script, and the one place he named, the kitchen, has no blood in it. Its prejudice far outweighs its worth, and the way it was obtained preyed on his loneliness.",
+      "requires": [
+        "ev:scenarios",
+        "fact:vulnerable"
+      ],
+      "grantedLines": [
+        "d3-10a.motion.venn.01",
+        "d3-10a.motion.duquette.01"
+      ],
+      "deniedLines": [
+        "d3-10a.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to manslaughter",
+    "terms": "Garrett pleads guilty to manslaughter. The Crown and defence jointly ask for seven years, less his time on remand.",
+    "pressure": {
+      "ids": [
+        "ev:scenarios",
+        "ev:luminol",
+        "ev:news",
+        "ev:payments"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-10a.offer.duquette.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "their-bat",
+      "label": "The bat was theirs",
+      "summary": "Every detail of the confession was in the newspaper or in the police's own script. The bat came from scenario 23. Garrett said what he'd been taught to say.",
+      "requires": [
+        "ev:scenarios"
+      ],
+      "shift": {
+        "killed": -2
+      },
+      "themes": [
+        {
+          "id": "scenario-23",
+          "label": "Scenario 23",
+          "issues": [
+            "killed"
+          ],
+          "lines": [
+            "d3-10a.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-paper",
+          "label": "The newspaper",
+          "issues": [
+            "killed"
+          ],
+          "lines": [
+            "d3-10a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean-kitchen",
+      "label": "A clean kitchen",
+      "summary": "Garrett said he hit Corey with a bat in the kitchen. The kitchen has no blood in it. The confession is wrong about the one thing it adds.",
+      "requires": [
+        "ev:luminol"
+      ],
+      "shift": {
+        "killed": -1
+      },
+      "themes": [
+        {
+          "id": "luminol",
+          "label": "No blood",
+          "issues": [
+            "killed"
+          ],
+          "lines": [
+            "d3-10a.opening.player.03"
+          ]
+        },
+        {
+          "id": "never-asked",
+          "label": "Never asked",
+          "issues": [
+            "killed"
+          ],
+          "lines": [
+            "d3-10a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lonely-man",
+      "label": "A lonely man",
+      "summary": "The police found the loneliest man in Carrow, became his only friends, and told him he'd lose them unless he confessed.",
+      "shift": {
+        "killed": -1
+      },
+      "themes": [
+        {
+          "id": "family",
+          "label": "\"Family\"",
+          "issues": [
+            "killed"
+          ],
+          "lines": [
+            "d3-10a.opening.player.05"
+          ]
+        },
+        {
+          "id": "the-money",
+          "label": "The money",
+          "issues": [
+            "killed"
+          ],
+          "lines": [
+            "d3-10a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "lindqvist",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "lin-call",
+          "topic": "The last call",
+          "lines": [
+            "d3-10a.direct.duquette.01",
+            "d3-10a.direct.lindqvist.01"
+          ],
+          "effects": {
+            "killed": 4
+          }
+        },
+        {
+          "id": "lin-river",
+          "topic": "April",
+          "lines": [
+            "d3-10a.direct.duquette.02",
+            "d3-10a.direct.lindqvist.02"
+          ],
+          "effects": {
+            "unlawful": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lin-x-gentle",
+          "kind": "question",
+          "topic": "Garrett",
+          "lines": [
+            "d3-10a.cross.player.01",
+            "d3-10a.cross.lindqvist.01"
+          ],
+          "effects": {
+            "killed": -2,
+            "intent": -2
+          }
+        },
+        {
+          "id": "lin-x-friend",
+          "kind": "question",
+          "topic": "A friend's",
+          "lines": [
+            "d3-10a.cross.player.02",
+            "d3-10a.cross.lindqvist.02"
+          ],
+          "effects": {
+            "killed": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lou",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "lou-said",
+          "topic": "What he said",
+          "lines": [
+            "d3-10a.direct.duquette.03",
+            "d3-10a.direct.lou.01"
+          ],
+          "effects": {
+            "killed": 9,
+            "intent": 4
+          },
+          "excludedBy": "exclude-confession"
+        },
+        {
+          "id": "lou-calm",
+          "topic": "His manner",
+          "lines": [
+            "d3-10a.direct.duquette.04",
+            "d3-10a.direct.lou.02"
+          ],
+          "effects": {
+            "killed": 4
+          },
+          "excludedBy": "exclude-confession"
+        }
+      ],
+      "cross": [
+        {
+          "id": "lou-x-out",
+          "kind": "impeach",
+          "topic": "\"You're out\"",
+          "lines": [
+            "d3-10a.cross.player.03",
+            "d3-10a.cross.lou.01"
+          ],
+          "effects": {
+            "killed": -2
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:payments"
+          ],
+          "after": "said:lou-said"
+        },
+        {
+          "id": "lou-x-23",
+          "kind": "impeach",
+          "topic": "Scenario 23",
+          "lines": [
+            "d3-10a.cross.player.04",
+            "d3-10a.cross.lou.02"
+          ],
+          "effects": {
+            "killed": -2
+          },
+          "composure": 30,
+          "credibility": 30,
+          "requires": [
+            "ev:scenarios"
+          ],
+          "after": "said:lou-said"
+        },
+        {
+          "id": "lou-x-press",
+          "kind": "press",
+          "topic": "Relieved",
+          "lines": [
+            "d3-10a.cross.player.05",
+            "d3-10a.cross.lou.03"
+          ],
+          "effects": {
+            "killed": -1
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-10a.cross.lou.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-10a.broken.lou.01"
+        ],
+        "effects": {
+          "killed": -2
+        }
+      }
+    },
+    {
+      "id": "hask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 90,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "has-op",
+          "topic": "The operation",
+          "lines": [
+            "d3-10a.direct.duquette.05",
+            "d3-10a.direct.hask.01"
+          ],
+          "effects": {
+            "killed": 3
+          }
+        },
+        {
+          "id": "has-detail",
+          "topic": "The details",
+          "lines": [
+            "d3-10a.direct.duquette.06",
+            "d3-10a.direct.hask.02"
+          ],
+          "effects": {
+            "killed": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "has-x-23",
+          "kind": "impeach",
+          "topic": "Plant method",
+          "lines": [
+            "d3-10a.cross.player.06",
+            "d3-10a.cross.hask.01"
+          ],
+          "effects": {
+            "killed": -3
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:scenarios"
+          ],
+          "after": "said:has-detail"
+        },
+        {
+          "id": "has-x-gagnon",
+          "kind": "question",
+          "topic": "The kitchen",
+          "lines": [
+            "d3-10a.cross.player.07",
+            "d3-10a.cross.hask.02"
+          ],
+          "effects": {
+            "killed": -2
+          },
+          "requires": [
+            "ev:luminol"
+          ]
+        },
+        {
+          "id": "has-x-press",
+          "kind": "press",
+          "topic": "The detail only the killer knows",
+          "lines": [
+            "d3-10a.cross.player.08",
+            "d3-10a.cross.hask.03"
+          ],
+          "effects": {
+            "killed": -1
+          },
+          "composure": 20,
+          "holdLines": [
+            "d3-10a.cross.hask.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-10a.broken.hask.01"
+        ],
+        "effects": {
+          "killed": -3
+        }
+      }
+    },
+    {
+      "id": "benedek",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "ben-fracture",
+          "topic": "The fracture",
+          "lines": [
+            "d3-10a.direct.duquette.07",
+            "d3-10a.direct.benedek.01"
+          ],
+          "effects": {
+            "unlawful": 5,
+            "intent": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ben-x-girder",
+          "kind": "question",
+          "topic": "The bridge",
+          "lines": [
+            "d3-10a.cross.player.09",
+            "d3-10a.cross.benedek.01"
+          ],
+          "effects": {
+            "unlawful": -4,
+            "intent": -3
+          }
+        },
+        {
+          "id": "ben-x-bat",
+          "kind": "question",
+          "topic": "A bat",
+          "lines": [
+            "d3-10a.cross.player.10",
+            "d3-10a.cross.benedek.02"
+          ],
+          "effects": {
+            "killed": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "gagnon",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:gagnon"
+      ],
+      "direct": [
+        {
+          "id": "gag-none",
+          "topic": "No blood",
+          "lines": [
+            "d3-10a.direct.player.01",
+            "d3-10a.direct.gagnon.01"
+          ],
+          "effects": {
+            "killed": -2
+          }
+        },
+        {
+          "id": "gag-bleach",
+          "topic": "Cleaned?",
+          "lines": [
+            "d3-10a.direct.player.02",
+            "d3-10a.direct.gagnon.02"
+          ],
+          "effects": {
+            "killed": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "gag-x-hall",
+          "kind": "question",
+          "topic": "Elsewhere",
+          "lines": [
+            "d3-10a.cross.duquette.01",
+            "d3-10a.cross.gagnon.01"
+          ],
+          "effects": {
+            "killed": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "faraday",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "far-night",
+          "topic": "That night",
+          "lines": [
+            "d3-10a.direct.player.03",
+            "d3-10a.direct.faraday.01"
+          ],
+          "effects": {
+            "killed": -2
+          },
+          "requires": [
+            "fact:fight"
+          ]
+        },
+        {
+          "id": "far-why",
+          "topic": "Why he said it",
+          "lines": [
+            "d3-10a.direct.player.04",
+            "d3-10a.direct.faraday.02"
+          ],
+          "effects": {
+            "killed": -2
+          },
+          "requires": [
+            "fact:vulnerable"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "far-x-texts",
+          "kind": "question",
+          "topic": "\"Don't you dare\"",
+          "lines": [
+            "d3-10a.cross.duquette.02",
+            "d3-10a.cross.faraday.01"
+          ],
+          "effects": {
+            "killed": 3,
+            "intent": 2
+          }
+        },
+        {
+          "id": "far-x-press",
+          "kind": "press",
+          "topic": "The river",
+          "lines": [
+            "d3-10a.cross.duquette.03",
+            "d3-10a.cross.faraday.02"
+          ],
+          "effects": {
+            "killed": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-10a.cross.faraday.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-10a.broken.faraday.01"
+        ],
+        "effects": {
+          "killed": 6,
+          "intent": -3
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "video-ex",
+      "name": "the hotel suite video",
+      "description": "Hidden camera, 47 minutes. At 31:10: \"I hit him. With a bat. In the kitchen. Then I put him in the river off the rail bridge.\"",
+      "side": "claim",
+      "through": [
+        "lou",
+        "hask",
+        "faraday"
+      ],
+      "effects": {
+        "killed": 7,
+        "intent": 3
+      },
+      "lines": [
+        "d3-10a.exhibit.duquette.01"
+      ],
+      "excludedBy": "exclude-confession"
+    },
+    {
+      "id": "texts-ex",
+      "name": "Corey's texts",
+      "description": "11:48 p.m.: \"pay me the 1400 or I'm calling your mom. she should know.\" Garrett: \"don't you dare.\"",
+      "side": "claim",
+      "through": [
+        "lindqvist",
+        "faraday",
+        "hask"
+      ],
+      "effects": {
+        "killed": 3,
+        "intent": 2
+      },
+      "lines": [
+        "d3-10a.exhibit.duquette.02"
+      ]
+    },
+    {
+      "id": "s23-ex",
+      "name": "scenario 23",
+      "description": "Undercover script, two weeks before the hotel suite: Benny tells the target how the boss fixed things for \"a guy who took a bat to someone who owed money\". Script note: \"Plant method. Gauge reaction.\"",
+      "side": "defence",
+      "through": [
+        "hask",
+        "lou",
+        "faraday"
+      ],
+      "effects": {
+        "killed": -2
+      },
+      "requires": [
+        "ev:scenarios"
+      ],
+      "lines": [
+        "d3-10a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "luminol-ex",
+      "name": "the luminol report",
+      "description": "November 2024: luminol on the kitchen floor, cupboards, grout, hallway and tub. No reaction anywhere.",
+      "side": "defence",
+      "through": [
+        "gagnon",
+        "hask",
+        "benedek"
+      ],
+      "effects": {
+        "killed": -2
+      },
+      "requires": [
+        "ev:luminol"
+      ],
+      "lines": [
+        "d3-10a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "ledger-ex",
+      "name": "the Ledger stories",
+      "description": "April 2025: \"below the rail bridge\", \"a head injury\", \"the roommate's argument over rent\".",
+      "side": "defence",
+      "through": [
+        "hask",
+        "lou",
+        "lindqvist"
+      ],
+      "effects": {
+        "killed": -2
+      },
+      "requires": [
+        "ev:news"
+      ],
+      "lines": [
+        "d3-10a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "pay-ex",
+      "name": "the operation's payment ledger",
+      "description": "$9,800 for driving jobs; $1,500 \"for your mom\"; a $20,000 \"bigger job\" promised on \"trust\".",
+      "side": "defence",
+      "through": [
+        "lou",
+        "hask",
+        "faraday"
+      ],
+      "effects": {
+        "killed": -2
+      },
+      "requires": [
+        "ev:payments"
+      ],
+      "lines": [
+        "d3-10a.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-23",
+      "party": "defence",
+      "label": "Plant method",
+      "issue": "killed",
+      "delta": -2,
+      "needs": [
+        "exhibit:s23-ex"
+      ],
+      "lines": [
+        "d3-10a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-kitchen",
+      "party": "defence",
+      "label": "A clean kitchen",
+      "issue": "killed",
+      "delta": -2,
+      "needs": [
+        "exhibit:luminol-ex"
+      ],
+      "lines": [
+        "d3-10a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-family",
+      "party": "defence",
+      "label": "The price of staying",
+      "issue": "killed",
+      "delta": -2,
+      "needs": [
+        "said:far-why"
+      ],
+      "lines": [
+        "d3-10a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-girder",
+      "party": "defence",
+      "label": "A fall",
+      "issue": "unlawful",
+      "delta": -3,
+      "needs": [
+        "said:ben-x-girder"
+      ],
+      "lines": [
+        "d3-10a.closing.player.04"
+      ]
+    },
+    {
+      "id": "c-words",
+      "party": "claim",
+      "label": "In his own words",
+      "issue": "killed",
+      "delta": 7,
+      "needs": [
+        "exhibit:video-ex"
+      ],
+      "lines": [
+        "d3-10a.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "c-dare",
+      "party": "claim",
+      "label": "Don't you dare",
+      "issue": "intent",
+      "delta": 5,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "d3-10a.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "c-blow",
+      "party": "claim",
+      "label": "One heavy blow",
+      "issue": "unlawful",
+      "delta": 4,
+      "needs": [
+        "said:ben-fracture"
+      ],
+      "lines": [
+        "d3-10a.closing.duquette.03"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "killed",
+      "unlawful"
+    ],
+    "label": "Manslaughter"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-10a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-10a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-10a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d2-07-the-closer"
+      ],
+      "lines": [
+        "d3-10a.recall.player.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d3-07a-the-cellmate"
+      ],
+      "lines": [
+        "d3-10a.recall.player.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-10a.recall.duquette.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:lost"
+      ],
+      "unless": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-10a.recall.duquette.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "parents",
+        "label": "the four parents",
+        "size": 4,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "killed",
+          "intent"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They're thinking about Dawn Lindqvist setting a place at Sunday supper."
+      },
+      {
+        "id": "workers",
+        "label": "the three from the rail yards and the terminals",
+        "size": 3,
+        "lean": -2,
+        "attention": 60,
+        "listens": [
+          "killed"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They know what a layoff does to a man, and what ten thousand dollars means."
+      },
+      {
+        "id": "office",
+        "label": "the three office workers",
+        "size": 3,
+        "lean": 1,
+        "attention": 70,
+        "listens": [
+          "killed",
+          "unlawful"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They'll want to see the script, not hear about it."
+      },
+      {
+        "id": "retirees",
+        "label": "the two retirees",
+        "size": 2,
+        "lean": 0,
+        "attention": 50,
+        "listens": [
+          "killed"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They watch a lot of police shows. They believe a confession."
+      }
+    ]
+  },
+  "memento": {
+    "id": "lake-postcard",
+    "name": "A lake resort postcard",
+    "description": "A glossy postcard from the lake resort the organization took Garrett to: \"Wish you were here!\" in Lou's handwriting on the back. \"The only postcard anyone ever sent me,\" Garrett said. \"You keep it. I can't look at it.\""
+  },
+  "lines": [
+    {
+      "id": "d3-10a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Hugh wants you to know the partners vote on Friday after the verdict. He also wants you to know he'd have taken the Corrigan file. I'm telling you both because you'd want to know."
+    },
+    {
+      "id": "d3-10a.intake.player.01",
+      "speaker": "player",
+      "text": "A Mr. Big confession. The Crown has to earn its way in."
+    },
+    {
+      "id": "d3-10a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Exactly. A confession to a fake crime boss is presumed inadmissible unless the Crown shows it's worth more than the harm it does. Reliability, inducements, and whether they preyed on him. Find out what Garrett told them that he couldn't have got from the paper or from them."
+    },
+    {
+      "id": "d3-10a.intake.faraday.01",
+      "speaker": "faraday",
+      "text": "They were the first people in two years who wanted me around. Lou said if I lied I was out, and if I told the truth he'd fix it. So I told him what he wanted. I don't even own a bat.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Undercover operations log every scenario: who said what, what was paid, what was planned. Ask for the logs, all of them, not the summary."
+    },
+    {
+      "id": "d3-10a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "The test for these confessions is reliability first. Does it contain anything only the killer would know, that the police didn't already put in front of him? That's the whole motion."
+    },
+    {
+      "id": "d3-10a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "The jury will watch the hotel video. They'll see him say it. You need to show them what happened in the five months before the camera came on."
+    },
+    {
+      "id": "d3-10a.recall.player.01",
+      "speaker": "player",
+      "text": "Last time it was a six-hour interview, and the black gym bag was Hask's word before it was the accused's. Read every scenario for the bat."
+    },
+    {
+      "id": "d3-10a.recall.player.02",
+      "speaker": "player",
+      "text": "A cellmate, and now a crime boss. Hask doesn't change his methods. He scales them up."
+    },
+    {
+      "id": "d3-10a.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. You've had my number before. This time the jury watches him say it himself."
+    },
+    {
+      "id": "d3-10a.recall.duquette.02",
+      "speaker": "duquette",
+      "text": "Counsel. I've got a man confessing on video, in his own words, to his own crime. Good luck."
+    },
+    {
+      "id": "d3-10a.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "Members of the jury, you will watch the accused tell you, in his own words, how he killed Corey Lindqvist."
+    },
+    {
+      "id": "d3-10a.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "Fourteen hundred dollars in rent. That's what Corey Lindqvist's life was worth to him."
+    },
+    {
+      "id": "d3-10a.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "Then he put Corey in the river and let his mother wonder for six months."
+    },
+    {
+      "id": "d3-10a.lead.faraday.01",
+      "speaker": "faraday",
+      "text": "Benny drove me to see my mom twice when my car died. Lou gave me an envelope for her funeral before she was even gone. You know what that's like? Being wanted?",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.lead.player.01",
+      "speaker": "player",
+      "text": "\"Plant method. Gauge reaction.\" The bat was in Hask's script two weeks before it was in Garrett's mouth."
+    },
+    {
+      "id": "d3-10a.lead.player.02",
+      "speaker": "player",
+      "text": "\"No results of value.\" No blood in the kitchen where he says he hit a man in the head with a bat."
+    },
+    {
+      "id": "d3-10a.lead.player.03",
+      "speaker": "player",
+      "text": "The river, the bridge, the head, the rent. All in the paper. The only new things he said were the bat they gave him and a kitchen with no blood in it."
+    },
+    {
+      "id": "d3-10a.lead.player.04",
+      "speaker": "player",
+      "text": "Nearly ten thousand dollars to a man with three hundred in the bank, and twenty thousand more dangled if he said the right thing."
+    },
+    {
+      "id": "d3-10a.lead.gagnon.01",
+      "speaker": "gagnon",
+      "text": "Nobody asked me again. If someone had told me \"bat, kitchen\", I'd have gone back with a light and a crowbar for the baseboards. Nobody told me."
+    },
+    {
+      "id": "d3-10a.lead.player.05",
+      "speaker": "player",
+      "text": "A worn path and a gap in the fence. A good place to fall, and no way to prove anyone did."
+    },
+    {
+      "id": "d3-10a.motion.venn.01",
+      "speaker": "venn",
+      "text": "The inducements were enormous and aimed precisely at Mr. Faraday's isolation. The only detail not already public was supplied by an officer two weeks earlier, and the forensic evidence contradicts the rest. The confession's worth is slight and its prejudice is grave. It is excluded."
+    },
+    {
+      "id": "d3-10a.motion.duquette.01",
+      "speaker": "duquette",
+      "text": "My Lord, the Crown will need a moment to consider its position."
+    },
+    {
+      "id": "d3-10a.motion.venn.02",
+      "speaker": "venn",
+      "text": "The inducements were substantial, but Mr. Faraday was not threatened with violence, and he told Lou where the body went in. The confession will go to the jury, and I will caution them in the strongest terms about how it was obtained."
+    },
+    {
+      "id": "d3-10a.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "Manslaughter, seven years, and he's out before he's forty. If the confession goes in, he gets life. Take it to him tonight; it's gone once the jury is sworn."
+    },
+    {
+      "id": "d3-10a.opening.player.01",
+      "speaker": "player",
+      "text": "Two weeks before the hotel suite, an officer told Garrett a story about a bat. The script note says: \"Plant method.\""
+    },
+    {
+      "id": "d3-10a.opening.player.02",
+      "speaker": "player",
+      "text": "The river, the bridge, the head injury, the rent. You'll read every one of them in the Carrow Ledger, months before Garrett said them."
+    },
+    {
+      "id": "d3-10a.opening.player.03",
+      "speaker": "player",
+      "text": "The police sprayed that kitchen floor to the grout. There was no blood. Not a drop."
+    },
+    {
+      "id": "d3-10a.opening.player.04",
+      "speaker": "player",
+      "text": "The officer who searched the kitchen was never told what Garrett said. Nobody wanted to check."
+    },
+    {
+      "id": "d3-10a.opening.player.05",
+      "speaker": "player",
+      "text": "For five months, they told Garrett Faraday he was family. Then they told him the price of staying."
+    },
+    {
+      "id": "d3-10a.opening.player.06",
+      "speaker": "player",
+      "text": "Ten thousand dollars to a man with three hundred in the bank."
+    },
+    {
+      "id": "d3-10a.direct.duquette.01",
+      "speaker": "duquette",
+      "text": "Mrs. Lindqvist, when did you last speak to Corey?"
+    },
+    {
+      "id": "d3-10a.direct.lindqvist.01",
+      "speaker": "lindqvist",
+      "text": "That night, about midnight. He said Garrett was losing it over the rent and he was going to sleep at a friend's.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.direct.duquette.02",
+      "speaker": "duquette",
+      "text": "And in April?"
+    },
+    {
+      "id": "d3-10a.direct.lindqvist.02",
+      "speaker": "lindqvist",
+      "text": "They called me to the river. Six months I'd been setting a place for him at Sunday supper.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.cross.player.01",
+      "speaker": "player",
+      "text": "Mrs. Lindqvist, I'm so sorry. Did Corey ever tell you Garrett had hurt him, or anyone?"
+    },
+    {
+      "id": "d3-10a.cross.lindqvist.01",
+      "speaker": "lindqvist",
+      "text": "No. Garrett was the gentle one. That's why none of this makes sense to me."
+    },
+    {
+      "id": "d3-10a.cross.player.02",
+      "speaker": "player",
+      "text": "Corey said he was going to sleep at a friend's. Did he say which friend?"
+    },
+    {
+      "id": "d3-10a.cross.lindqvist.02",
+      "speaker": "lindqvist",
+      "text": "No. I told the police that. I don't know if anyone looked."
+    },
+    {
+      "id": "d3-10a.direct.duquette.03",
+      "speaker": "duquette",
+      "text": "Officer, what did the accused tell you in the hotel suite?"
+    },
+    {
+      "id": "d3-10a.direct.lou.01",
+      "speaker": "lou",
+      "text": "That he hit Corey Lindqvist with a bat in the kitchen during a fight about rent, and put him in the river off the rail bridge that night."
+    },
+    {
+      "id": "d3-10a.direct.duquette.04",
+      "speaker": "duquette",
+      "text": "How did he seem?"
+    },
+    {
+      "id": "d3-10a.direct.lou.02",
+      "speaker": "lou",
+      "text": "Calm. Relieved, I'd say. Like he'd been waiting to tell someone."
+    },
+    {
+      "id": "d3-10a.cross.player.03",
+      "speaker": "player",
+      "text": "You told him the organization knew he'd done it, that if he lied he was out, and if he told the truth you'd make it go away. Out of the only friends he had."
+    },
+    {
+      "id": "d3-10a.cross.lou.01",
+      "speaker": "lou",
+      "text": "That's the technique. It's designed to make the truth the safe answer.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-10a.cross.player.04",
+      "speaker": "player",
+      "text": "Two weeks earlier, your colleague Benny told Garrett about a man who took a bat to someone who owed money. The script said, \"Plant method.\" Did you know that when he said \"bat\" to you?"
+    },
+    {
+      "id": "d3-10a.cross.lou.02",
+      "speaker": "lou",
+      "text": "I knew the scenario had run. I... wasn't asked to treat it as contamination.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-10a.cross.player.05",
+      "speaker": "player",
+      "text": "\"Relieved.\" A man with a dying mother, promised twenty thousand dollars if you could trust him. Of course he looked relieved. He'd passed your test."
+    },
+    {
+      "id": "d3-10a.cross.lou.03",
+      "speaker": "lou",
+      "text": "He gave details. I didn't.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-10a.cross.lou.04",
+      "speaker": "lou",
+      "text": "He gave the details. I listened."
+    },
+    {
+      "id": "d3-10a.broken.lou.01",
+      "speaker": "lou",
+      "text": "I've played the boss in nine of these. Most of them, you know. This one I didn't know. I told Hask that. He said the jury would know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-10a.direct.duquette.05",
+      "speaker": "duquette",
+      "text": "Detective Sergeant, why an undercover operation?"
+    },
+    {
+      "id": "d3-10a.direct.hask.01",
+      "speaker": "hask",
+      "text": "A year without charges, a body in the river, and a roommate who'd argued with him that night. Sometimes the only way to the truth is to give a man a reason to tell it."
+    },
+    {
+      "id": "d3-10a.direct.duquette.06",
+      "speaker": "duquette",
+      "text": "Did the accused give details the public didn't have?"
+    },
+    {
+      "id": "d3-10a.direct.hask.02",
+      "speaker": "hask",
+      "text": "The bat. That was never released. That's the detail only the killer knows."
+    },
+    {
+      "id": "d3-10a.cross.player.06",
+      "speaker": "player",
+      "text": "Scenario 23, Detective Sergeant. Your script. \"Plant method. Gauge reaction.\" Your officer said \"bat\" to Garrett two weeks before he said it to Lou."
+    },
+    {
+      "id": "d3-10a.cross.hask.01",
+      "speaker": "hask",
+      "text": "Scenarios are written to be credible. A bat is a common weapon. I'd hardly call it planting.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-10a.cross.player.07",
+      "speaker": "player",
+      "text": "After Garrett said \"kitchen\", did you send anyone back to that kitchen?"
+    },
+    {
+      "id": "d3-10a.cross.hask.02",
+      "speaker": "hask",
+      "text": "The scene had been processed. There was nothing more to find."
+    },
+    {
+      "id": "d3-10a.cross.player.08",
+      "speaker": "player",
+      "text": "You told this jury the bat was the detail only the killer knew. You knew your own officer had told him."
+    },
+    {
+      "id": "d3-10a.cross.hask.03",
+      "speaker": "hask",
+      "text": "I listen, counsel. That's all I've ever done.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-10a.cross.hask.04",
+      "speaker": "hask",
+      "text": "I stand by the operation."
+    },
+    {
+      "id": "d3-10a.broken.hask.01",
+      "speaker": "hask",
+      "text": "Every one of these, there's a defence lawyer who finds a line in a script. Every one. And every one of them, the man did it. I've been doing this twenty-six years. I know.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-10a.direct.duquette.07",
+      "speaker": "duquette",
+      "text": "Dr. Benedek, what killed Corey Lindqvist?"
+    },
+    {
+      "id": "d3-10a.direct.benedek.01",
+      "speaker": "benedek",
+      "text": "A depressed fracture at the back of the skull from a single heavy blow by something rounded. He was likely unconscious or dead when he entered the water."
+    },
+    {
+      "id": "d3-10a.cross.player.09",
+      "speaker": "player",
+      "text": "Doctor, could a fall from the rail bridge onto a girder or the rocks below cause that fracture?"
+    },
+    {
+      "id": "d3-10a.cross.benedek.01",
+      "speaker": "benedek",
+      "text": "A fall onto a rounded steel edge could. I can't exclude it after six months in the water."
+    },
+    {
+      "id": "d3-10a.cross.player.10",
+      "speaker": "player",
+      "text": "Can you say it was a bat?"
+    },
+    {
+      "id": "d3-10a.cross.benedek.02",
+      "speaker": "benedek",
+      "text": "No. Something rounded and heavy. A bat is one possibility of many."
+    },
+    {
+      "id": "d3-10a.exhibit.duquette.01",
+      "speaker": "duquette",
+      "text": "The video, members of the jury. Thirty-one minutes in. Watch his face."
+    },
+    {
+      "id": "d3-10a.exhibit.duquette.02",
+      "speaker": "duquette",
+      "text": "\"Don't you dare.\" An hour before Corey disappeared."
+    },
+    {
+      "id": "d3-10a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Scenario 23. Read the note at the bottom."
+    },
+    {
+      "id": "d3-10a.exhibit.player.02",
+      "speaker": "player",
+      "text": "No blood. Anywhere."
+    },
+    {
+      "id": "d3-10a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Everything Garrett said, except the bat, was on the front page."
+    },
+    {
+      "id": "d3-10a.exhibit.player.04",
+      "speaker": "player",
+      "text": "What the truth was worth to Garrett, on their own books."
+    },
+    {
+      "id": "d3-10a.direct.player.01",
+      "speaker": "player",
+      "text": "Constable Gagnon, what did you find in the kitchen?"
+    },
+    {
+      "id": "d3-10a.direct.gagnon.01",
+      "speaker": "gagnon",
+      "text": "Nothing. Luminol on the floor, the grout, the cupboard fronts, the hallway, the tub. No reaction."
+    },
+    {
+      "id": "d3-10a.direct.player.02",
+      "speaker": "player",
+      "text": "Could someone have cleaned it away?"
+    },
+    {
+      "id": "d3-10a.direct.gagnon.02",
+      "speaker": "gagnon",
+      "text": "Not from grout and baseboards, not with anything you'd buy. Bleach makes luminol glow more, not less."
+    },
+    {
+      "id": "d3-10a.cross.duquette.01",
+      "speaker": "duquette",
+      "text": "Constable, it proves nothing happened in the kitchen. It doesn't prove nothing happened."
+    },
+    {
+      "id": "d3-10a.cross.gagnon.01",
+      "speaker": "gagnon",
+      "text": "That's right. It proves the confession's wrong about the kitchen."
+    },
+    {
+      "id": "d3-10a.direct.player.03",
+      "speaker": "player",
+      "text": "What happened the night Corey disappeared?"
+    },
+    {
+      "id": "d3-10a.direct.faraday.01",
+      "speaker": "faraday",
+      "text": "We yelled about the rent. He said he'd tell my mom. He left about one. I went to bed. That's all."
+    },
+    {
+      "id": "d3-10a.direct.player.04",
+      "speaker": "player",
+      "text": "Why did you tell Lou you killed him?"
+    },
+    {
+      "id": "d3-10a.direct.faraday.02",
+      "speaker": "faraday",
+      "text": "Because Lou said he already knew, and if I lied I was out. Benny had told me about the bat guy. I thought that was the answer they wanted. I'd have said anything to stay.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.cross.duquette.02",
+      "speaker": "duquette",
+      "text": "\"Don't you dare.\" You were furious with him, Mr. Faraday."
+    },
+    {
+      "id": "d3-10a.cross.faraday.01",
+      "speaker": "faraday",
+      "text": "I was. My mom was dying. I didn't want her last month to be about me being broke."
+    },
+    {
+      "id": "d3-10a.cross.duquette.03",
+      "speaker": "duquette",
+      "text": "You knew it was the rail bridge. You knew it was the river. You knew it was the back of his head."
+    },
+    {
+      "id": "d3-10a.cross.faraday.02",
+      "speaker": "faraday",
+      "text": "It was in the paper! Everybody knew!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-10a.cross.faraday.03",
+      "speaker": "faraday",
+      "text": "It was in the paper. Everybody in Ironbridge read it."
+    },
+    {
+      "id": "d3-10a.broken.faraday.01",
+      "speaker": "faraday",
+      "text": "He came back. Corey. About two. He'd been drinking, he wanted to fight, he shoved me, I shoved him back, and he walked out again. I never told anyone because I knew how it would sound. I never saw him after that. I swear I never saw him after that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.closing.player.01",
+      "speaker": "player",
+      "text": "\"Plant method. Gauge reaction.\" They planted the bat, and two weeks later they harvested it."
+    },
+    {
+      "id": "d3-10a.closing.player.02",
+      "speaker": "player",
+      "text": "The confession adds two things to what was in the newspaper: a bat the police gave him, and a kitchen with no blood in it."
+    },
+    {
+      "id": "d3-10a.closing.player.03",
+      "speaker": "player",
+      "text": "They became his family and then told him the price of staying. He paid it."
+    },
+    {
+      "id": "d3-10a.closing.player.04",
+      "speaker": "player",
+      "text": "Even the pathologist can't tell you this wasn't a fall."
+    },
+    {
+      "id": "d3-10a.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "You watched him say it. Calm. Relieved. In his own words."
+    },
+    {
+      "id": "d3-10a.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "\"Don't you dare.\" An hour later Corey was gone."
+    },
+    {
+      "id": "d3-10a.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "A single heavy blow to the back of the head. Nobody falls like that."
+    },
+    {
+      "id": "d3-10a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Faraday, you are free to go. Members of the jury, you were asked to look past a man's own words, and you did it carefully. Thank you."
+    },
+    {
+      "id": "d3-10a.outcome.faraday.01",
+      "speaker": "faraday",
+      "text": "My mom died in February. I didn't get to go. I'm going to go see her now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Hask was in the back row. He left before the jury was out of the box. The partners vote at four. Hugh says he's never seen a Mr. Big confession lose in front of Venn. Neither had I."
+    },
+    {
+      "id": "d3-10a.outcome.ostrander.01",
+      "speaker": "ostrander",
+      "text": "Four o'clock. Wear the grey suit."
+    },
+    {
+      "id": "d3-10a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "The jury finds Mr. Faraday not guilty of murder, and guilty of manslaughter. Sentencing in six weeks."
+    },
+    {
+      "id": "d3-10a.outcome.faraday.02",
+      "speaker": "faraday",
+      "text": "So they think I did it, but not on purpose. I didn't do it at all.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "That's a jury that didn't trust the confession and couldn't let go of it either. Appeal on the caution, and on scenario 23. The partners vote at four; you kept a man from life. That counts."
+    },
+    {
+      "id": "d3-10a.outcome.ostrander.02",
+      "speaker": "ostrander",
+      "text": "Half a win in a murder trial is still a murder trial. We'll talk at four."
+    },
+    {
+      "id": "d3-10a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The jury cannot agree. I declare a mistrial. Mr. Duquette, the Crown will advise."
+    },
+    {
+      "id": "d3-10a.outcome.faraday.03",
+      "speaker": "faraday",
+      "text": "Again? I can't do all this again.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-10a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Duquette won't put that video in front of a second jury after the first one split on it. Write to him tonight about scenario 23."
+    },
+    {
+      "id": "d3-10a.outcome.ostrander.03",
+      "speaker": "ostrander",
+      "text": "A mistrial. The partners will want to know why you didn't take seven years."
+    },
+    {
+      "id": "d3-10a.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Guilty of second-degree murder. Mr. Faraday, the sentence is life imprisonment. I will hear submissions on parole eligibility."
+    },
+    {
+      "id": "d3-10a.outcome.faraday.04",
+      "speaker": "faraday",
+      "text": "I said it because they were my friends.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10a.outcome.amadi.04",
+      "speaker": "amadi",
+      "text": "The jury watched him say it and nothing after that mattered. Appeal: the confession should never have gone in. We'll be in front of the Court of Appeal within the year, and so will Hask's methods.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d3-10a.outcome.ostrander.04",
+      "speaker": "ostrander",
+      "text": "The vote's at four. I'll tell them you lost the right file the right way. I'm not sure that's enough."
+    }
+  ]
+}

@@ -1948,6 +1948,41 @@
       "status": "cast",
       "voice": "Myriam",
       "voice_id": "I7qs7sGMuqqIuJ1AE3eT"
+    },
+    "corrigan": {
+      "name": "Vivian Corrigan",
+      "direction": "Fifties. Chief executive of a family building firm. Composed and exact in public; the grief shows in what she leaves out. Never pleads.",
+      "status": "cast",
+      "voice": "Sloane - Bold and Polished",
+      "voice_id": "m8AHWg36LJTQWKmfeGVv"
+    },
+    "marchand": {
+      "name": "Paul Marchand",
+      "direction": "Late fifties. A father whose daughter was killed waiting for a bus. Quiet, plain, holds steady until he cannot. No theatrics.",
+      "status": "cast",
+      "voice": "Vincent W. Davis Voice",
+      "voice_id": "rMxoUiufNLar6QLKTnA2"
+    },
+    "halloran": {
+      "name": "Wade Halloran",
+      "direction": "Fifties. Construction project manager, twenty-odd years of sites. Blunt, defensive, used to winning arguments by volume.",
+      "status": "cast",
+      "voice": "Mike - Multi Trade Expert",
+      "voice_id": "kSSJYNGo5Kev6qgwVloV"
+    },
+    "sadowski": {
+      "name": "Morley Sadowski",
+      "direction": "Forties. Hoist inspector for a rental firm that has gone under. Practical and decent, eaten up by guilt; flat until it cracks.",
+      "status": "cast",
+      "voice": "Jacob W",
+      "voice_id": "v82xy7WSjbCKV7oNbzBU"
+    },
+    "kasprzak": {
+      "name": "Dr. Oren Kasprzak",
+      "direction": "Fifties. Structural engineer, metal fatigue. Calm, precise, likes a plain image (tree rings). Unbothered by cross.",
+      "status": "cast",
+      "voice": "Jacob L. - Instructional & Tutorial",
+      "voice_id": "1WymfzrdYH9uWAjj0Q15"
     }
   }
 }
