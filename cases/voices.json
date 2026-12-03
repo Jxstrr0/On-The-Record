@@ -2438,6 +2438,69 @@
       "status": "cast",
       "voice": "Jeremy - Casual Guy Next Door",
       "voice_id": "5gaEGrWSk4v20HMfIhgC"
+    },
+    "kerri": {
+      "name": "Kerri Mackinnon",
+      "direction": "Mid-thirties, Northmark (Canadian) English, small-town. Two years of grief worn down to anger; flat and hard until the last text, where it cracks.",
+      "status": "cast",
+      "voice": "OD | Natural Human Voice",
+      "voice_id": "xLEEybnShiXZ6FEQi1Pc"
+    },
+    "dube": {
+      "name": "Yvonne Dube",
+      "direction": "Fifties, Northmark (Canadian) English. Mine shift supervisor: blunt, practical, a little defensive about the log she never checked.",
+      "status": "cast",
+      "voice": "DEE",
+      "voice_id": "ttT1aKNcSNj2AQl3tOWf"
+    },
+    "ostrom": {
+      "name": "Marty Ostrom",
+      "direction": "Forties, Northmark (Canadian) English. Night-shift miner, loyal to his co-worker; easygoing until the times stop adding up.",
+      "status": "cast",
+      "voice": "Jesse - Warm, Grounded Storyteller",
+      "voice_id": "h2xIjZ55vV0VPubOhQSe"
+    },
+    "lisowski": {
+      "name": "Emmett Lisowski",
+      "direction": "Mid-thirties, Northmark (Canadian) English. Mine electrician; quiet, flat and careful, then wounded pride, then a confession that comes out low and even.",
+      "status": "cast",
+      "voice": "Kevin - Casual Narrator",
+      "voice_id": "XPyRRscAXpWFjaq4vM8d"
+    },
+    "dorrie": {
+      "name": "Dorrie Pinder",
+      "direction": "Mid-forties, Northmark (Canadian) English. Warm and plain-spoken; grief kept tidy until she talks about four o clock.",
+      "status": "cast",
+      "voice": "Karyn Marie",
+      "voice_id": "Bei7gfuiSf1d6MzqSagA"
+    },
+    "jaycee": {
+      "name": "Jaycee Romanow",
+      "direction": "Nineteen, Northmark (Canadian) English. Nervous, honest, a little defensive about the clip she posted.",
+      "status": "cast",
+      "voice": "Kate -  Surprised & Excited",
+      "voice_id": "bshPAWYM9E3kueiqa6gJ"
+    },
+    "teodora": {
+      "name": "Teodora Vandal",
+      "direction": "Forties, Northmark (Canadian) English. Doughnut shop manager: brisk, organised, proud the footage was never touched.",
+      "status": "cast",
+      "voice": "West Coast Claire - Polished, fun, 40s",
+      "voice_id": "Njyal6YaZP7toPqE0LDG"
+    },
+    "marisol": {
+      "name": "Marisol Sousa",
+      "direction": "Mid-twenties, Northmark (Canadian) English. Frightened for her boyfriend; quick and upset, honest when pinned.",
+      "status": "cast",
+      "voice": "Mira - warm and natural",
+      "voice_id": "9XELrPIyVsbmAjCB3Bwh"
+    },
+    "tiago": {
+      "name": "Tiago Carvalho",
+      "direction": "Twenty-four, Northmark (Canadian) English. Apprentice roofer with no record; polite, scared, then a flash of wounded pride, then shame.",
+      "status": "cast",
+      "voice": "Yohanna - Warm American English",
+      "voice_id": "2clQal1n7cysOIoRt0KL"
     }
   }
 }

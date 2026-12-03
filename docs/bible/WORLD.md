@@ -58,7 +58,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Ironbridge Railers** | Minor hockey club at the Ironbridge rink; the city streams every game from the rafters. | c1-02 |
 | **Ferry Street Market** | Corner store in the Flats, open till one; two cameras, a lottery machine, one night clerk. | c1-06 |
 | **Bridgehead Cash** | Cheque casher in Westbank; cashes anything with matching ID, phones nobody. | d2-01 |
-| **Daybreak Donuts** | Coffee and doughnut shop on Gault Street; the parking lot where Kyle Ostby hands out cheques. | d2-01 |
+| **Daybreak Donuts** | Coffee and doughnut shop on Gault Street; the parking lot where Kyle Ostby hands out cheques. The drive-through line backs onto Gault on Saturday mornings; concrete wheel stops along the lot edge, a roof camera over the lane (no sound), loyalty cards with twelve stamps for a free dozen (c3-07b). | d2-01 |
 | **Westbank Cycle Works** | Bike shop in Westbank; the owner hides trackers in his best bikes. | c2-01 |
 | **Quarter Street Lofts** | Sixty-unit building in the Flats; one parkade, a fob log at its door. | c2-01 |
 | **Northfrost Refrigeration** | Commercial refrigeration repair; Marguerite Lacasse. | d2-02 |
@@ -100,6 +100,7 @@ Provincial Police, which has a marine unit on the lake.
 | **The Sallow river trail** | Groomed every winter by a volunteer trail club: a classic ski track and a snowmobile lane four metres apart with reflector wands between, crossing at the Ferry Street landing; club speed limit 30 km/h near the landings. Ice-fishing shacks below the rail bridge. | c3-05b |
 | **Willowbend Lodge** | 64-bed private care home on the west side of Carrow, begun in its owner's mother's house; two wings (Birch, memory care, 18 residents; Spruce) joined by a long hallway; an access system logs every exit door. | c3-06a |
 | **Pratt's phone repair** | One-counter phone and laptop repair shop on Quarter Street in the Flats, with a back room. | c3-06b |
+| **The pit road and the Range Road 236 culvert** | A gravel pit off Township Road 368 near Pellam, where couples park; north of it, a big culvert where Range Road 236 crosses the creek, silt on the north side. | c3-07a |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
@@ -113,7 +114,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Northmark Transport** | The province's transport regulator; reviews level crossings. | d3-03b |
 | **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. | d3-05a |
 | **Greyhorn community hall** | Hall weddings with drink tickets, five per guest, and a bartender who watches the best man. | d3-05b |
-| **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. | d3-06a |
+| **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. Every badge in and out is logged; the north gate has no guard after 10 p.m.; the shop keeps a sign-out sheet for fuel cans (c3-07a). | d3-06a |
 | **The Carrow Ledger** | The city's daily paper. Iris Bellweather writes its restaurant column; stars out of five. | d3-06b |
 | **City of Carrow Public Health** | Inspects every restaurant kitchen; reports are public and list "critical infractions". | d3-06b |
 | **Carrow Golf and Country Club** | South of the river. Thursday foursomes; Hugh Ostrander plays every week with Bertram Wexford. The clubhouse hosted the Fairway Income Club's seminars. | d3-08b |

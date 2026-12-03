@@ -1,0 +1,1760 @@
+{
+  "id": "c3-07a-mr-big",
+  "title": "R. v. Lisowski",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Second-degree murder",
+    "summary": "Two summers ago, on an August morning, Shauna Mackinnon, 31, a dental hygienist in Pellam, was found in her burned-out car in a gravel pit off Township Road 368. She had been struck on the back of the head before the fire. She had left her boyfriend, Emmett Lisowski, a mine electrician, three weeks before. He was on night shift at the Northbrook Potash mine and there was no case against him for two years. Then Det. Sgt. Hask's Major Crimes unit ran a Mr. Big operation: eight months, $14,000 in paid jobs, a fake criminal organization, and a hotel suite where its boss, \"Lou\", promised to make the problem go away if Lisowski told the truth. He did. Or he told them what they wanted. Twelve jurors will decide, if they ever hear it.",
+    "client": "kerri",
+    "prepDays": 7,
+    "lines": [
+      "c3-07a.intake.crake.01",
+      "c3-07a.intake.player.01",
+      "c3-07a.intake.crake.02",
+      "c3-07a.intake.kerri.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-07a.outcome.venn.01",
+      "c3-07a.outcome.kerri.01",
+      "c3-07a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-07a.outcome.venn.02",
+      "c3-07a.outcome.kerri.02",
+      "c3-07a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-07a.outcome.venn.03",
+      "c3-07a.outcome.kerri.03",
+      "c3-07a.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-07a.outcome.venn.04",
+      "c3-07a.outcome.kerri.04",
+      "c3-07a.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-07a.outcome.venn.05",
+      "c3-07a.outcome.kerri.05",
+      "c3-07a.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "kerri",
+      "name": "Kerri Mackinnon",
+      "role": "Shauna Mackinnon's sister"
+    },
+    {
+      "id": "dube",
+      "name": "Yvonne Dube",
+      "role": "night shift supervisor, Northbrook Potash"
+    },
+    {
+      "id": "lou",
+      "name": "\"Lou\"",
+      "role": "undercover officer who played the crime boss",
+      "recurring": true
+    },
+    {
+      "id": "benedek",
+      "name": "Dr. Anneliese Benedek",
+      "role": "forensic pathologist",
+      "recurring": true
+    },
+    {
+      "id": "ostrom",
+      "name": "Marty Ostrom",
+      "role": "Lisowski's co-worker on night shift"
+    },
+    {
+      "id": "lisowski",
+      "name": "Emmett Lisowski",
+      "role": "the accused, 34, mine electrician"
+    },
+    {
+      "id": "hask",
+      "name": "Det. Sgt. Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "ev:confession",
+      "fact:the-threat"
+    ],
+    "themes": [
+      {
+        "id": "they-wrote-it",
+        "label": "They wrote it",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-07a.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "the-debtor",
+        "label": "The debtor",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-07a.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "on-shift",
+        "label": "On shift",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-07a.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "who",
+      "name": "He did it",
+      "question": "Was it Emmett Lisowski who struck Shauna Mackinnon?",
+      "start": 38
+    },
+    {
+      "id": "cause",
+      "name": "Killed by the blow",
+      "question": "Did that blow cause her death?",
+      "start": 66
+    },
+    {
+      "id": "intent",
+      "name": "Meant it",
+      "question": "Did he mean to kill her, or to cause her bodily harm he knew was likely to kill her?",
+      "start": 44
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:confession"
+    ],
+    "leads": [
+      {
+        "id": "kerri",
+        "label": "Visit Kerri Mackinnon",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Shauna's sister.",
+        "summary": "Kerri has Shauna's texts from the last three weeks. July 30: \"He's parked outside the clinic again.\" August 9, 10:52 p.m.: \"Emmett wants to talk. Meeting him at the pit road so he stops coming to the house. I'll text you after.\" She never did.",
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "c3-07a.lead.kerri.01"
+        ]
+      },
+      {
+        "id": "badge",
+        "label": "Get the mine badge records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Was he really underground all night?",
+        "summary": "Northbrook's gate system: Lisowski badged in for night shift at 6:52 p.m., out through the north gate at 11:31 p.m., back in at 2:14 a.m. His supervisor's shift log shows him on the panel 9 conveyor all night. The north gate is the one with no guard after ten.",
+        "reveals": [
+          "ev:badge"
+        ],
+        "lines": [
+          "c3-07a.lead.player.01"
+        ]
+      },
+      {
+        "id": "dube",
+        "label": "Talk to the shift supervisor",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Yvonne Dube wrote the shift log.",
+        "summary": "Yvonne Dube wrote \"Lisowski, P9 conveyor, all shift\" off the underground board, where his brass check tag hung all night, the way she always did. She never went to panel 9. She didn't know about the badge-out until police asked a week later. The shop sign-out sheet shows a five-gallon diesel jerry can signed out to \"E.L.\" at 11:20 that night and never signed back in.",
+        "reveals": [
+          "ev:dube"
+        ],
+        "lines": [
+          "c3-07a.lead.dube.01"
+        ]
+      },
+      {
+        "id": "scripts",
+        "label": "Read the operation's scenario scripts",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Every scenario was planned on paper.",
+        "summary": "Forty-one scenarios over eight months. Lisowski was paid $14,000 for driving and counting jobs. In scenario 27, officers staged a beating of a \"debtor\" in front of him, with fake blood. The script for scenario 41, the hotel suite, has a note in Hask's hand: \"If he denies, remind him of the debtor (sc. 27).\" On the recording, after Lisowski's first denial, Lou says: \"You remember that guy in the garage. I don't like liars, Emmett.\" Two minutes later Lisowski starts talking. Nothing in any script mentions a phone, or a culvert.",
+        "reveals": [
+          "ev:scripts"
+        ],
+        "lines": [
+          "c3-07a.lead.player.02"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:the-threat"
+          ],
+          "note": "From the scenario scripts: scenario 27 staged a beating of a supposed debtor in front of him; the hotel-suite script told Lou to \"remind him of the debtor\" if he denied, and Lou said, \"You remember that guy in the garage. I don't like liars,\" before the confession; he was paid $14,000 over eight months."
+        }
+      },
+      {
+        "id": "culvert",
+        "label": "Search the culvert he described",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He told Lou where he threw her phone.",
+        "summary": "In the hotel suite, Lisowski said he threw Shauna's phone \"in the big culvert where Range Road 236 crosses the creek, north side\". That was never in any news story or any police release; police never found her phone. Divers find a phone in the silt on the north side of that culvert. The SIM card is Shauna's.",
+        "requires": [
+          "ev:confession"
+        ],
+        "reveals": [
+          "ev:phone"
+        ],
+        "lines": [
+          "c3-07a.lead.player.03"
+        ]
+      },
+      {
+        "id": "benedek",
+        "label": "Ask the pathologist",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Was she dead before the fire?",
+        "summary": "Dr. Benedek's autopsy report: a depressed fracture at the back of the skull from a narrow, heavy bar-shaped object, at least two blows. No soot in her airway and no carbon monoxide in her blood: she was dead before the fire was set. Diesel residue throughout the car.",
+        "reveals": [
+          "ev:autopsy"
+        ],
+        "lines": [
+          "c3-07a.lead.benedek.01"
+        ]
+      },
+      {
+        "id": "newman",
+        "label": "Check Shauna's new friend",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Was there anyone else?",
+        "summary": "Shauna had started seeing a co-worker, Raj, in August. He was in Carrow that night at his brother's birthday: twenty people, photos with timestamps, a taxi receipt. He's grieved for two years and has nothing to add.",
+        "reveals": [],
+        "lines": [
+          "c3-07a.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-confession",
+      "label": "Admit the Mr. Big confession",
+      "argument": "The Crown applies to admit Lisowski's statements to \"Lou\" in the hotel suite. Their probative value is high: he told the boss where he threw Shauna Mackinnon's phone, a detail never released and never known to police, and the phone was found there. The Crown concedes the inducements were large and that Lou reminded him of a staged beating when he first denied it; it asks that the jury hear the confession, with the court's caution about how it was obtained.",
+      "requires": [
+        "ev:confession",
+        "ev:phone"
+      ],
+      "grantedLines": [
+        "c3-07a.motion.venn.01"
+      ],
+      "deniedLines": [
+        "c3-07a.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to manslaughter",
+    "terms": "Lisowski pleads guilty to manslaughter. A joint submission: twelve years, less time in custody, and a lifetime weapons ban. The Crown doesn't play the hotel-suite recording.",
+    "pressure": {
+      "ids": [
+        "ev:phone",
+        "ev:badge",
+        "ev:dube",
+        "ev:texts"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-07a.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-phone",
+      "label": "Her phone, where he said",
+      "summary": "Whatever you think of how the police got him talking, he told them something nobody knew: where Shauna's phone was. It was there.",
+      "requires": [
+        "ev:phone"
+      ],
+      "shift": {
+        "who": 5
+      },
+      "themes": [
+        {
+          "id": "the-culvert",
+          "label": "The culvert",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-07a.opening.player.01"
+          ]
+        },
+        {
+          "id": "not-fed",
+          "label": "Not fed to him",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-07a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-north-gate",
+      "label": "The north gate",
+      "summary": "He says he was underground all night. The mine's own gate says he left at 11:31, came back at 2:14, and signed out a can of diesel on the way.",
+      "shift": {
+        "who": 3
+      },
+      "themes": [
+        {
+          "id": "badged-out",
+          "label": "Badged out",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-07a.opening.player.03"
+          ]
+        },
+        {
+          "id": "diesel",
+          "label": "Five gallons of diesel",
+          "issues": [
+            "who",
+            "intent"
+          ],
+          "lines": [
+            "c3-07a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-pit-road",
+      "label": "\"Meeting him at the pit road\"",
+      "summary": "Her last text says where she was going and who she was meeting. The rest is what he did there.",
+      "requires": [
+        "ev:texts"
+      ],
+      "shift": {
+        "who": 3,
+        "intent": 2
+      },
+      "themes": [
+        {
+          "id": "last-text",
+          "label": "Her last text",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-07a.opening.player.05"
+          ]
+        },
+        {
+          "id": "from-behind",
+          "label": "From behind",
+          "issues": [
+            "intent",
+            "cause"
+          ],
+          "lines": [
+            "c3-07a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "kerri",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "requires": [
+        "lead:kerri"
+      ],
+      "direct": [
+        {
+          "id": "ker-text",
+          "topic": "The last text",
+          "lines": [
+            "c3-07a.direct.player.01",
+            "c3-07a.direct.kerri.01"
+          ],
+          "effects": {
+            "who": 8
+          }
+        },
+        {
+          "id": "ker-clinic",
+          "topic": "Outside the clinic",
+          "lines": [
+            "c3-07a.direct.player.02",
+            "c3-07a.direct.kerri.02"
+          ],
+          "effects": {
+            "who": 4,
+            "intent": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ker-x-never",
+          "kind": "question",
+          "topic": "Never violent",
+          "lines": [
+            "c3-07a.cross.haldane.01",
+            "c3-07a.cross.kerri.01"
+          ],
+          "effects": {
+            "intent": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "benedek",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:benedek"
+      ],
+      "direct": [
+        {
+          "id": "ben-blows",
+          "topic": "Two blows",
+          "lines": [
+            "c3-07a.direct.player.03",
+            "c3-07a.direct.benedek.01"
+          ],
+          "effects": {
+            "cause": 9,
+            "intent": 6
+          }
+        },
+        {
+          "id": "ben-fire",
+          "topic": "Before the fire",
+          "lines": [
+            "c3-07a.direct.player.04",
+            "c3-07a.direct.benedek.02"
+          ],
+          "effects": {
+            "cause": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ben-x-one",
+          "kind": "question",
+          "topic": "One swing",
+          "lines": [
+            "c3-07a.cross.haldane.02",
+            "c3-07a.cross.benedek.01"
+          ],
+          "effects": {
+            "intent": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "dube",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "requires": [
+        "lead:dube"
+      ],
+      "direct": [
+        {
+          "id": "dub-log",
+          "topic": "The shift log",
+          "lines": [
+            "c3-07a.direct.player.05",
+            "c3-07a.direct.dube.01"
+          ],
+          "effects": {
+            "who": 5
+          }
+        },
+        {
+          "id": "dub-diesel",
+          "topic": "The jerry can",
+          "lines": [
+            "c3-07a.direct.player.06",
+            "c3-07a.direct.dube.02"
+          ],
+          "effects": {
+            "who": 7,
+            "intent": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dub-x-tl",
+          "kind": "question",
+          "topic": "E.L.",
+          "lines": [
+            "c3-07a.cross.haldane.03",
+            "c3-07a.cross.dube.01"
+          ],
+          "effects": {
+            "who": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lou",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 55,
+      "requires": [
+        "granted:admit-confession"
+      ],
+      "direct": [
+        {
+          "id": "lou-suite",
+          "topic": "The hotel suite",
+          "lines": [
+            "c3-07a.direct.player.07",
+            "c3-07a.direct.lou.01"
+          ],
+          "effects": {
+            "who": 10,
+            "intent": 6
+          }
+        },
+        {
+          "id": "lou-phone",
+          "topic": "The phone",
+          "lines": [
+            "c3-07a.direct.player.08",
+            "c3-07a.direct.lou.02"
+          ],
+          "effects": {
+            "who": 8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lou-x-garage",
+          "kind": "impeach",
+          "topic": "The garage",
+          "lines": [
+            "c3-07a.cross.haldane.04",
+            "c3-07a.cross.lou.01"
+          ],
+          "effects": {
+            "who": -7
+          },
+          "composure": 10,
+          "credibility": 25,
+          "requires": [
+            "fact:the-threat"
+          ],
+          "after": "said:lou-suite"
+        },
+        {
+          "id": "lou-x-money",
+          "kind": "question",
+          "topic": "Fourteen thousand",
+          "lines": [
+            "c3-07a.cross.haldane.05",
+            "c3-07a.cross.lou.02"
+          ],
+          "effects": {
+            "who": -3
+          }
+        },
+        {
+          "id": "lou-x-tenth",
+          "kind": "press",
+          "topic": "The tenth time",
+          "lines": [
+            "c3-07a.cross.haldane.06",
+            "c3-07a.cross.lou.03"
+          ],
+          "effects": {
+            "who": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-07a.cross.lou.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ostrom",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ost-saw",
+          "topic": "Saw him",
+          "lines": [
+            "c3-07a.direct.haldane.01",
+            "c3-07a.direct.ostrom.01"
+          ],
+          "effects": {
+            "who": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ost-x-sure",
+          "kind": "question",
+          "topic": "Which night",
+          "lines": [
+            "c3-07a.cross.player.01",
+            "c3-07a.cross.ostrom.01"
+          ],
+          "effects": {
+            "who": 4
+          }
+        },
+        {
+          "id": "ost-x-badge",
+          "kind": "question",
+          "topic": "The badge",
+          "lines": [
+            "c3-07a.cross.player.02",
+            "c3-07a.cross.ostrom.02"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "requires": [
+            "ev:badge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lisowski",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "lis-lies",
+          "topic": "Lies for Lou",
+          "lines": [
+            "c3-07a.direct.haldane.02",
+            "c3-07a.direct.lisowski.01"
+          ],
+          "effects": {
+            "who": -9
+          }
+        },
+        {
+          "id": "lis-shift",
+          "topic": "On shift",
+          "lines": [
+            "c3-07a.direct.haldane.03",
+            "c3-07a.direct.lisowski.02"
+          ],
+          "effects": {
+            "who": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lis-x-phone",
+          "kind": "impeach",
+          "topic": "The culvert",
+          "lines": [
+            "c3-07a.cross.player.03",
+            "c3-07a.cross.lisowski.01"
+          ],
+          "effects": {
+            "who": 12
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "ev:phone"
+          ],
+          "after": "said:lis-lies"
+        },
+        {
+          "id": "lis-x-gate",
+          "kind": "impeach",
+          "topic": "The north gate",
+          "lines": [
+            "c3-07a.cross.player.04",
+            "c3-07a.cross.lisowski.02"
+          ],
+          "effects": {
+            "who": 8
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:badge"
+          ],
+          "after": "said:lis-shift"
+        },
+        {
+          "id": "lis-x-diesel",
+          "kind": "question",
+          "topic": "The diesel",
+          "lines": [
+            "c3-07a.cross.player.05",
+            "c3-07a.cross.lisowski.03"
+          ],
+          "effects": {
+            "who": 5,
+            "intent": 2
+          },
+          "requires": [
+            "ev:dube"
+          ]
+        },
+        {
+          "id": "lis-x-press",
+          "kind": "press",
+          "topic": "She turned around",
+          "lines": [
+            "c3-07a.cross.player.06",
+            "c3-07a.cross.lisowski.04"
+          ],
+          "effects": {
+            "who": 9,
+            "intent": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-07a.cross.lisowski.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-07a.broken.lisowski.01"
+        ],
+        "effects": {
+          "who": 14,
+          "intent": 10,
+          "cause": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "confession-ex",
+      "name": "The hotel-suite recording",
+      "description": "Recording, 1 h 12 min. Accused to \"Lou\": met S.M. at the pit road; she turned to her car; struck her twice; diesel; car burned; phone thrown \"in the big culvert where Range Road 236 crosses the creek, north side\". (Scenario 27 excluded.)",
+      "side": "claim",
+      "through": [
+        "lou",
+        "lisowski"
+      ],
+      "effects": {
+        "who": 9,
+        "intent": 5
+      },
+      "requires": [
+        "granted:admit-confession"
+      ],
+      "lines": [
+        "c3-07a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "phone-ex",
+      "name": "Shauna's phone",
+      "description": "Recovered by police divers from creek silt, north side of the Range Road 236 culvert. SIM registered to S. Mackinnon. Location never released publicly; not in any scenario script.",
+      "side": "claim",
+      "through": [
+        "lou",
+        "lisowski"
+      ],
+      "effects": {
+        "who": 9
+      },
+      "requires": [
+        "ev:phone"
+      ],
+      "lines": [
+        "c3-07a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "scripts-ex",
+      "name": "The scenario scripts",
+      "description": "All 41 scenario scripts, eight months. Scenario 27: staged beating of a \"debtor\" in a garage (fake blood). Scenario 41 (hotel suite), note: \"If he denies, remind him of the debtor (sc. 27).\" No script, briefing or note mentions the victim's phone, the creek or Range Road 236.",
+      "side": "claim",
+      "through": [
+        "lou"
+      ],
+      "effects": {
+        "who": 4
+      },
+      "requires": [
+        "ev:scripts"
+      ],
+      "lines": [
+        "c3-07a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "badge-ex",
+      "name": "The mine gate records",
+      "description": "Northbrook Potash, Aug 9 to 10: T. LISOWSKI badge in 18:52 (main); out 23:31 (north gate, unguarded after 22:00); in 02:14 (north gate).",
+      "side": "claim",
+      "through": [
+        "dube",
+        "lisowski",
+        "ostrom"
+      ],
+      "effects": {
+        "who": 8
+      },
+      "requires": [
+        "ev:badge"
+      ],
+      "lines": [
+        "c3-07a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "shop-ex",
+      "name": "The shop sign-out sheet",
+      "description": "Aug 9, 23:20: \"Diesel, 5 gal can\", signed \"E.L.\" Returned: blank. Fire investigator's report on the car: diesel accelerant throughout.",
+      "side": "claim",
+      "through": [
+        "dube",
+        "lisowski"
+      ],
+      "effects": {
+        "who": 7,
+        "intent": 3
+      },
+      "requires": [
+        "ev:dube"
+      ],
+      "lines": [
+        "c3-07a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "Shauna's texts to Kerri",
+      "description": "Jul 30: \"He's parked outside the clinic again.\" Aug 9, 22:52: \"Emmett wants to talk. Meeting him at the pit road so he stops coming to the house. I'll text you after.\"",
+      "side": "claim",
+      "through": [
+        "kerri",
+        "lisowski"
+      ],
+      "effects": {
+        "who": 8
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "c3-07a.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "autopsy-ex",
+      "name": "Dr. Benedek's report",
+      "description": "Cause of death: blunt force head injury; depressed fracture, occipital, at least two impacts, narrow heavy bar-shaped object. No soot in airway; carboxyhaemoglobin negative. Death preceded fire.",
+      "side": "claim",
+      "through": [
+        "benedek"
+      ],
+      "effects": {
+        "cause": 9,
+        "intent": 5
+      },
+      "requires": [
+        "ev:autopsy"
+      ],
+      "lines": [
+        "c3-07a.exhibit.player.07"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-phone",
+      "party": "claim",
+      "label": "Her phone",
+      "issue": "who",
+      "delta": 10,
+      "needs": [
+        "exhibit:phone-ex"
+      ],
+      "lines": [
+        "c3-07a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-gate",
+      "party": "claim",
+      "label": "The north gate",
+      "issue": "who",
+      "delta": 8,
+      "needs": [
+        "exhibit:badge-ex"
+      ],
+      "lines": [
+        "c3-07a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-text",
+      "party": "claim",
+      "label": "\"I'll text you after\"",
+      "issue": "who",
+      "delta": 7,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "c3-07a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-twice",
+      "party": "claim",
+      "label": "Twice, from behind",
+      "issue": "intent",
+      "delta": 9,
+      "needs": [
+        "said:ben-blows"
+      ],
+      "lines": [
+        "c3-07a.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-dead",
+      "party": "claim",
+      "label": "Before the fire",
+      "issue": "cause",
+      "delta": 7,
+      "needs": [
+        "said:ben-fire"
+      ],
+      "lines": [
+        "c3-07a.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-wrote",
+      "party": "defence",
+      "label": "They wrote it",
+      "issue": "who",
+      "delta": -8,
+      "needs": [
+        "impeached:lou-x-garage"
+      ],
+      "lines": [
+        "c3-07a.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-marty",
+      "party": "defence",
+      "label": "Marty saw him",
+      "issue": "who",
+      "delta": -6,
+      "needs": [
+        "said:ost-saw"
+      ],
+      "lines": [
+        "c3-07a.closing.haldane.02"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "who",
+      "cause"
+    ],
+    "label": "Manslaughter"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-07a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-07a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-07a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c3-06b-the-informant"
+      ],
+      "lines": [
+        "c3-07a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-07a.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-07a.recall.haldane.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "miners",
+        "label": "the three from Pellam",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "Two miners and a mine office clerk. They know the north gate, and they know nobody walks to panel 9 at midnight."
+      },
+      {
+        "id": "sceptics",
+        "label": "the jurors who distrust police tactics",
+        "size": 3,
+        "lean": -2,
+        "attention": 60,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A retired union rep, a law student and a man who keeps looking at Hask in the gallery."
+      },
+      {
+        "id": "parents",
+        "label": "the parents",
+        "size": 3,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "intent",
+          "cause"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Two mothers and a father with grown daughters. They watched Kerri Mackinnon read the last text."
+      },
+      {
+        "id": "young",
+        "label": "the youngest three",
+        "size": 3,
+        "lean": 0,
+        "attention": 50,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A server, an apprentice electrician and a delivery driver, all under twenty-five."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-sim",
+    "name": "Shauna's SIM card",
+    "description": "Not the card, which stays in evidence, but the little cardboard holder it came in, found in a drawer at Kerri's. On the back, in Shauna's writing, her number, and in Kerri's underneath: \"You found her phone. Thank you for not letting it stay down there.\""
+  },
+  "lines": [
+    {
+      "id": "c3-07a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Venn, a jury, Ines Haldane, and a Mr. Big confession. The confession is presumed inadmissible. You'll have to show Venn it's worth more than the harm it does, and the way you show that is with something the confession told you that nobody else could have."
+    },
+    {
+      "id": "c3-07a.intake.player.01",
+      "speaker": "player",
+      "text": "And if there isn't anything?"
+    },
+    {
+      "id": "c3-07a.intake.crake.02",
+      "speaker": "crake",
+      "text": "Then you build it without him talking. That's your choice to make, not Hask's. Read every scenario script before you decide. Hask's unit writes them down, and I'd want to know exactly what Lou said to him the night he confessed."
+    },
+    {
+      "id": "c3-07a.intake.kerri.01",
+      "speaker": "kerri",
+      "text": "Two years I've watched him walk around Pellam. Two years. I don't care how they got him to say it. He said it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-07a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "A real confession tells the police something they didn't know. Where's the thing nobody's found? A weapon, a phone, keys. If he told Lou where it is and it's there, that's your case."
+    },
+    {
+      "id": "c3-07a.recall.brady.01",
+      "speaker": "brady",
+      "text": "After the Supreme Court's Mr. Big ruling, the Crown has to prove the confession's probative value outweighs its prejudicial effect. Inducements, threats, the accused's circumstances, and above all, confirmation. Then there's abuse of process, if the police went too far."
+    },
+    {
+      "id": "c3-07a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "If the jury hears it, they'll watch a man brag to a gangster for an hour. Some of them will hate him for the bragging. Venn knows that. So will Haldane."
+    },
+    {
+      "id": "c3-07a.recall.player.01",
+      "speaker": "player",
+      "text": "Hask again. Last time it was a paid agent and a payment he left out of the brief. Read the whole file, every page."
+    },
+    {
+      "id": "c3-07a.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "Counsel. Eight months of men in leather jackets telling a lonely electrician he could be one of them. I hope you've read scenario 41."
+    },
+    {
+      "id": "c3-07a.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "You again. You've got a confession. I've got the men who wrote it."
+    },
+    {
+      "id": "c3-07a.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Members of the jury, the police spent $14,000 and eight months pretending to be the only friends Emmett Lisowski had. Then they told him the price of staying was a story. He gave them one."
+    },
+    {
+      "id": "c3-07a.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "They beat a man bloody in front of him. Fake blood, but he didn't know that. Then the boss told him what happens to liars."
+    },
+    {
+      "id": "c3-07a.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "On the night Shauna Mackinnon died, Emmett was nine hundred metres underground, fixing a conveyor."
+    },
+    {
+      "id": "c3-07a.lead.kerri.01",
+      "speaker": "kerri",
+      "text": "\"I'll text you after.\" I've read it every night for two years.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07a.lead.player.01",
+      "speaker": "player",
+      "text": "Out at 11:31, back at 2:14. Two hours and forty-three minutes off a mine site he says he never left."
+    },
+    {
+      "id": "c3-07a.lead.dube.01",
+      "speaker": "dube",
+      "text": "I wrote what the board said. I didn't walk to panel 9. Nobody walks to panel 9 at midnight.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07a.lead.player.02",
+      "speaker": "player",
+      "text": "Hask wrote the threat into the script, and Lou used it. That goes to Haldane, today. The phone and the culvert came from nobody but Lisowski."
+    },
+    {
+      "id": "c3-07a.lead.player.03",
+      "speaker": "player",
+      "text": "Her phone, two years in the silt, exactly where he said. Nobody fed him that."
+    },
+    {
+      "id": "c3-07a.lead.benedek.01",
+      "speaker": "benedek",
+      "text": "Two blows at least, from behind, with something narrow and heavy. She didn't breathe the smoke. She was gone before the fire."
+    },
+    {
+      "id": "c3-07a.lead.player.04",
+      "speaker": "player",
+      "text": "Twenty witnesses and a taxi receipt. It wasn't Raj."
+    },
+    {
+      "id": "c3-07a.motion.venn.01",
+      "speaker": "venn",
+      "text": "Eight months and fourteen thousand dollars is a powerful inducement, and the reminder of the garage comes close to a threat. But the phone came from his mouth, not the officer's, and it was in the silt where he said. That is confirmation of the most compelling kind. The confession is admitted, and I'll caution the jury in the strongest terms about how it was obtained."
+    },
+    {
+      "id": "c3-07a.motion.venn.02",
+      "speaker": "venn",
+      "text": "The inducements here are very large, and I am troubled by the staged violence and by what the officer reminded him of when he denied it. I'm not satisfied the probative value outweighs the prejudice. The confession stays out. The phone you may prove by how you found it, without the words that led you there."
+    },
+    {
+      "id": "c3-07a.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Manslaughter, and twelve years. He'll say he hit her and didn't mean her to die. You avoid a Mr. Big application in front of Harold Venn, and Kerri Mackinnon never has to sit through eight months of police theatre."
+    },
+    {
+      "id": "c3-07a.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, for two years nobody knew where Shauna Mackinnon's phone was. Emmett Lisowski knew. Divers found it where he said."
+    },
+    {
+      "id": "c3-07a.opening.player.02",
+      "speaker": "player",
+      "text": "The police leaned on him hard. You'll hear exactly how. They never mentioned a phone, or a culvert."
+    },
+    {
+      "id": "c3-07a.opening.player.03",
+      "speaker": "player",
+      "text": "At 11:31 he badged out through the one gate with no guard after ten. At 2:14 he badged back in."
+    },
+    {
+      "id": "c3-07a.opening.player.04",
+      "speaker": "player",
+      "text": "At 11:20 he signed out five gallons of diesel. It never came back. Her car burned with diesel."
+    },
+    {
+      "id": "c3-07a.opening.player.05",
+      "speaker": "player",
+      "text": "At 10:52 she texted her sister: \"Emmett wants to talk. Meeting him at the pit road.\""
+    },
+    {
+      "id": "c3-07a.opening.player.06",
+      "speaker": "player",
+      "text": "She was struck at least twice from behind with a heavy bar. She was dead before the fire."
+    },
+    {
+      "id": "c3-07a.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Mackinnon, what was the last thing your sister sent you?"
+    },
+    {
+      "id": "c3-07a.direct.kerri.01",
+      "speaker": "kerri",
+      "text": "\"Emmett wants to talk. Meeting him at the pit road so he stops coming to the house. I'll text you after.\" At 10:52.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07a.direct.player.02",
+      "speaker": "player",
+      "text": "How were things between them that summer?"
+    },
+    {
+      "id": "c3-07a.direct.kerri.02",
+      "speaker": "kerri",
+      "text": "She left him in July. He parked outside her clinic every day for a week. She said he wouldn't hurt her. She said it twice, like she was telling herself."
+    },
+    {
+      "id": "c3-07a.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Ms. Mackinnon, in five years together, Shauna never told you Emmett had hit her."
+    },
+    {
+      "id": "c3-07a.cross.kerri.01",
+      "speaker": "kerri",
+      "text": "No. Never. Until he did.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-07a.direct.player.03",
+      "speaker": "player",
+      "text": "Dr. Benedek, how did Shauna Mackinnon die?"
+    },
+    {
+      "id": "c3-07a.direct.benedek.01",
+      "speaker": "benedek",
+      "text": "At least two blows to the back of the head from a narrow, heavy, bar-shaped object. A depressed skull fracture. That killed her."
+    },
+    {
+      "id": "c3-07a.direct.player.04",
+      "speaker": "player",
+      "text": "Was she alive when the car burned?"
+    },
+    {
+      "id": "c3-07a.direct.benedek.02",
+      "speaker": "benedek",
+      "text": "No. No soot in her airway, no carbon monoxide in her blood. She was dead before the fire."
+    },
+    {
+      "id": "c3-07a.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "Doctor, a single panicked swing could cause a fatal fracture."
+    },
+    {
+      "id": "c3-07a.cross.benedek.01",
+      "speaker": "benedek",
+      "text": "One could. This was at least two."
+    },
+    {
+      "id": "c3-07a.direct.player.05",
+      "speaker": "player",
+      "text": "Ms. Dube, how did you know where Mr. Lisowski was that night?"
+    },
+    {
+      "id": "c3-07a.direct.dube.01",
+      "speaker": "dube",
+      "text": "I didn't. I wrote \"P9 conveyor, all shift\" off the board at the start. I never went to panel 9. Nobody does at midnight unless something breaks."
+    },
+    {
+      "id": "c3-07a.direct.player.06",
+      "speaker": "player",
+      "text": "What does the shop sheet show at 11:20?"
+    },
+    {
+      "id": "c3-07a.direct.dube.02",
+      "speaker": "dube",
+      "text": "A five-gallon diesel can signed out to \"E.L.\" It was never signed back in, and we never found it."
+    },
+    {
+      "id": "c3-07a.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "Anyone can write \"E.L.\" on a sign-out sheet, Ms. Dube."
+    },
+    {
+      "id": "c3-07a.cross.dube.01",
+      "speaker": "dube",
+      "text": "Anyone can. We've got one E.L. on nights."
+    },
+    {
+      "id": "c3-07a.direct.player.07",
+      "speaker": "player",
+      "text": "Officer, what did Mr. Lisowski tell you in the suite?"
+    },
+    {
+      "id": "c3-07a.direct.lou.01",
+      "speaker": "lou",
+      "text": "That he met Shauna at the pit road, she said she was done with him, she turned to get in her car, and he hit her with what he had in his hand. Twice. Then the diesel, then the car. Then her phone, in the culvert at Range Road 236."
+    },
+    {
+      "id": "c3-07a.direct.player.08",
+      "speaker": "player",
+      "text": "Did anyone suggest the phone or the culvert to him?"
+    },
+    {
+      "id": "c3-07a.direct.lou.02",
+      "speaker": "lou",
+      "text": "No. I asked what else could tie him to it. He said her phone, and told me where. I'd never heard of the culvert."
+    },
+    {
+      "id": "c3-07a.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "\"You remember that guy in the garage. I don't like liars, Emmett.\" Your words, officer, from your sergeant's script, the moment he said he didn't do it. Three weeks after he watched your men beat a man bloody."
+    },
+    {
+      "id": "c3-07a.cross.lou.01",
+      "speaker": "lou",
+      "text": "Those were my words. It was in the script. And two minutes later he told me about the culvert.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07a.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Fourteen thousand dollars, eight months, and the only friends he had. If he said nothing, he lost all of it."
+    },
+    {
+      "id": "c3-07a.cross.lou.02",
+      "speaker": "lou",
+      "text": "That's how these operations work. The money and the friendship are the point."
+    },
+    {
+      "id": "c3-07a.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "This is the tenth time you've played the boss. You've watched men say yes to you because they were frightened of you. That's the job, isn't it? Being frightening?"
+    },
+    {
+      "id": "c3-07a.cross.lou.03",
+      "speaker": "lou",
+      "text": "The job is being believable. Frightened men tell you what you want. This one told me something I didn't know.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-07a.cross.lou.04",
+      "speaker": "lou",
+      "text": "I'm sure about the phone."
+    },
+    {
+      "id": "c3-07a.exhibit.player.01",
+      "speaker": "player",
+      "text": "In his own voice, members of the jury."
+    },
+    {
+      "id": "c3-07a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Two years in the silt, exactly where he said."
+    },
+    {
+      "id": "c3-07a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Every page the police wrote. Read them for the phone. It isn't there."
+    },
+    {
+      "id": "c3-07a.exhibit.player.04",
+      "speaker": "player",
+      "text": "Out at 11:31. Back at 2:14."
+    },
+    {
+      "id": "c3-07a.exhibit.player.05",
+      "speaker": "player",
+      "text": "Five gallons of diesel, signed out by E.L., never returned."
+    },
+    {
+      "id": "c3-07a.exhibit.player.06",
+      "speaker": "player",
+      "text": "\"I'll text you after.\""
+    },
+    {
+      "id": "c3-07a.exhibit.player.07",
+      "speaker": "player",
+      "text": "Two blows, from behind. Dead before the fire."
+    },
+    {
+      "id": "c3-07a.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Ostrom, did you see Emmett on shift that night?"
+    },
+    {
+      "id": "c3-07a.direct.ostrom.01",
+      "speaker": "ostrom",
+      "text": "On panel 9, around one. I went by with a loader and he waved. I told the police that two years ago."
+    },
+    {
+      "id": "c3-07a.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Ostrom, you work nights four on, four off. How do you know it was August 9 and not the night before?"
+    },
+    {
+      "id": "c3-07a.cross.ostrom.01",
+      "speaker": "ostrom",
+      "text": "Because the police asked me about it a week after. I think it was that night."
+    },
+    {
+      "id": "c3-07a.cross.player.02",
+      "speaker": "player",
+      "text": "The gate has him outside the mine from 11:31 to 2:14. Is the gate wrong, or are you?"
+    },
+    {
+      "id": "c3-07a.cross.ostrom.02",
+      "speaker": "ostrom",
+      "text": "I... maybe it was later than one. Maybe it was after two.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07a.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Emmett, why did you tell Lou you killed Shauna?"
+    },
+    {
+      "id": "c3-07a.direct.lisowski.01",
+      "speaker": "lisowski",
+      "text": "Because they were my friends. Because I'd watched them beat a man in a garage, and Lou said he didn't like liars. So I told him what was in the paper. The pit, the car, the fire. He wanted more, so I gave him more.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07a.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Where were you that night?"
+    },
+    {
+      "id": "c3-07a.direct.lisowski.02",
+      "speaker": "lisowski",
+      "text": "At work. On the conveyor. Marty saw me."
+    },
+    {
+      "id": "c3-07a.cross.player.03",
+      "speaker": "player",
+      "text": "Lou never said a word about a phone. You told him it was in the culvert at Range Road 236, north side. Divers found it there. How did you know?"
+    },
+    {
+      "id": "c3-07a.cross.lisowski.01",
+      "speaker": "lisowski",
+      "text": "I... I guessed. Everybody throws stuff in that culvert.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07a.cross.player.04",
+      "speaker": "player",
+      "text": "You were on the conveyor all night. The gate says you left at 11:31 and came back at 2:14."
+    },
+    {
+      "id": "c3-07a.cross.lisowski.02",
+      "speaker": "lisowski",
+      "text": "I went to the truck. For a sleep. In the lot.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07a.cross.player.05",
+      "speaker": "player",
+      "text": "And the five gallons of diesel signed out to E.L. at 11:20?"
+    },
+    {
+      "id": "c3-07a.cross.lisowski.03",
+      "speaker": "lisowski",
+      "text": "For the generator at my place. I forgot to sign it back."
+    },
+    {
+      "id": "c3-07a.cross.player.06",
+      "speaker": "player",
+      "text": "She told you she was done. She turned to get in her car. And you hit her from behind, twice."
+    },
+    {
+      "id": "c3-07a.cross.lisowski.04",
+      "speaker": "lisowski",
+      "text": "She laughed! She said I was pathetic and she turned around and she laughed! I didn't... I didn't plan anything!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-07a.cross.lisowski.05",
+      "speaker": "lisowski",
+      "text": "I wasn't there."
+    },
+    {
+      "id": "c3-07a.broken.lisowski.01",
+      "speaker": "lisowski",
+      "text": "I had the bar from the truck because I was going to fix her mirror. That's what I told myself. She said she was done and she turned around, and I hit her. And then she was on the ground and I hit her again because I couldn't stand her looking at me. Then I went back for the diesel. I told Lou the truth. Nobody had to tell me about the culvert. I put it there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07a.closing.player.01",
+      "speaker": "player",
+      "text": "He says he guessed. Out of every ditch and culvert between Pellam and the lakes, he guessed the north side of the one at Range Road 236. Nobody guesses that."
+    },
+    {
+      "id": "c3-07a.closing.player.02",
+      "speaker": "player",
+      "text": "Out at 11:31, back at 2:14, five gallons of diesel signed out in between. He told you he was on a conveyor."
+    },
+    {
+      "id": "c3-07a.closing.player.03",
+      "speaker": "player",
+      "text": "She told her sister where she was going and who she was meeting. She never texted after."
+    },
+    {
+      "id": "c3-07a.closing.player.04",
+      "speaker": "player",
+      "text": "Two blows to the back of the head with a heavy bar. Whatever he meant when he swung the first time, he knew what the second would do."
+    },
+    {
+      "id": "c3-07a.closing.player.05",
+      "speaker": "player",
+      "text": "She was dead before the fire. The blows killed her."
+    },
+    {
+      "id": "c3-07a.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "When he said no, they reminded him of a man beaten bloody in a garage. A frightened man tells you whatever keeps him safe. How can you be sure of anything he said in that room?"
+    },
+    {
+      "id": "c3-07a.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "A man who worked beside him saw him on the conveyor. You don't need to believe Marty. You only need to doubt the Crown."
+    },
+    {
+      "id": "c3-07a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Members of the jury, on the charge of second-degree murder, how do you find the accused? Guilty. Mr. Lisowski, the sentence for second-degree murder is life imprisonment. I'll hear submissions on parole eligibility. Members of the jury, thank you."
+    },
+    {
+      "id": "c3-07a.outcome.kerri.01",
+      "speaker": "kerri",
+      "text": "Two years. He said it to a gangster and you made him say it to twelve people. Thank you. I'm going to go and tell my mom.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You told the jury about the garage before Haldane could. You won it on the phone, and on the gate, and on her text. That's how you use a Mr. Big. If you have to use one at all."
+    },
+    {
+      "id": "c3-07a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "The accused is convicted of manslaughter. I'll hear sentencing submissions."
+    },
+    {
+      "id": "c3-07a.outcome.kerri.02",
+      "speaker": "kerri",
+      "text": "Manslaughter. Like he slipped. He went back for the diesel.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-07a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "He'll serve years for it, and he'll serve them as the man who killed her. It isn't murder. It isn't nothing either. Go and sit with her sister for a while."
+    },
+    {
+      "id": "c3-07a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-07a.outcome.kerri.03",
+      "speaker": "kerri",
+      "text": "So he walks around Pellam for the rest of his life.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-07a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "With her phone in an evidence locker. I want to hear your reasons, all of them.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-07a.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Members of the jury, you tell me you cannot agree. I won't send you back. I declare a mistrial, and I thank you."
+    },
+    {
+      "id": "c3-07a.outcome.kerri.04",
+      "speaker": "kerri",
+      "text": "Some of them believed him. That he made it all up for his new friends.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "The garage got into some of them. If you retry it, put the phone first and Lou last."
+    },
+    {
+      "id": "c3-07a.outcome.venn.05",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Lisowski, you're free to go."
+    },
+    {
+      "id": "c3-07a.outcome.kerri.05",
+      "speaker": "kerri",
+      "text": "He told them where her phone was. He told them.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07a.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Haldane made it about the garage. You needed it to be about the culvert and the gate.",
+      "emotion": "stern"
+    }
+  ]
+}
