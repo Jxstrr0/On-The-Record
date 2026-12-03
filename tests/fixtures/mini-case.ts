@@ -1,5 +1,5 @@
 // A tiny case for engine tests. Not a real case: real cases live in cases/.
-import type { CaseFile } from '../../game/rules/types';
+import type { CaseFile } from '../../game/rules/types.ts';
 
 const L = (id: string, speaker: string, text: string) => ({ id, speaker, text });
 
@@ -38,6 +38,20 @@ export const MINI: CaseFile = {
     { id: 'identity', name: 'Identity', question: 'Was it the accused?', start: 70 },
     { id: 'intent', name: 'Intent', question: 'Was it on purpose?', start: 72 },
   ],
+  investigation: {
+    start: [],
+    leads: [
+      { id: 'pal', label: 'Find his friend', kind: 'interview', days: 1, teaser: 'He says he was out.', summary: 'His friend Pal backs him up.', reveals: [] },
+      { id: 'get-receipt', label: 'Get the bar receipt', kind: 'records', days: 1, teaser: 'The bar keeps receipts.', summary: 'A receipt at 9:40 p.m.', requires: ['lead:pal'], reveals: ['ev:receipt'] },
+      { id: 'glasses', label: 'Visit the neighbour', kind: 'scene', days: 1, teaser: 'See her porch.', summary: 'She wears thick glasses.', reveals: ['fact:glasses'] },
+      { id: 'statement', label: 'Read her police statement', kind: 'records', days: 1, teaser: 'Disclosure.', summary: 'She wrote "a man".', reveals: ['ev:statement'] },
+      { id: 'canvass', label: 'Canvass the street', kind: 'scene', days: 2, teaser: 'Maybe someone else saw.', summary: 'Nobody saw anything.', reveals: [], deadEnd: true },
+    ],
+  },
+  motions: [
+    { id: 'exclude-photo', label: 'Exclude the doorbell photo', argument: 'It was never disclosed properly.', requires: ['ev:statement'] },
+  ],
+  offer: { label: 'Plead to a lesser offence', terms: 'A fine.', pressure: { ids: ['ev:receipt', 'ev:statement'], needed: 2 } },
   theories: [
     {
       id: 'wrong-man',
@@ -92,7 +106,7 @@ export const MINI: CaseFile = {
     },
   ],
   evidence: [
-    { id: 'photo', name: 'the doorbell photo', description: 'A blurry figure.', side: 'claim', through: ['cop'], effects: { identity: 4 } },
+    { id: 'photo', name: 'the doorbell photo', description: 'A blurry figure.', side: 'claim', through: ['cop'], effects: { identity: 4 }, excludedBy: 'exclude-photo' },
     { id: 'receipt', name: 'the bar receipt', description: 'Time-stamped 9:40 p.m.', side: 'defence', through: ['pal'], effects: { identity: -8 }, requires: ['ev:receipt'] },
   ],
   closing: [

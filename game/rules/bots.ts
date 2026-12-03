@@ -8,11 +8,11 @@
 //   random  - any legal action.
 //   passive - lets everything go and asks nothing: the floor.
 
-import { valueFor } from './opponent';
-import { Rng } from './rng';
-import { TUNING } from './tuning';
-import { Trial, type Action, type Choice } from './trial';
-import type { CaseFile, Prep } from './types';
+import { valueFor } from './opponent.ts';
+import { Rng } from './rng.ts';
+import { TUNING } from './tuning.ts';
+import { Trial, type Action, type Choice } from './trial.ts';
+import type { CaseFile, Prep } from './types.ts';
 
 export type Policy = 'expert' | 'average' | 'random' | 'passive';
 

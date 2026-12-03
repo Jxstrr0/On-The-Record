@@ -2,7 +2,7 @@
 // These are starting values from docs/HANDOFF.md section 4, to be tuned with
 // the balance bots (tools/bots.ts). Change them here, never inline.
 
-import type { CounselStyle, CrossKind } from './types';
+import type { CounselStyle, CrossKind } from './types.ts';
 
 export const TUNING = {
   /** Proof needed to decide an issue for the side carrying the burden. */

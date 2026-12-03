@@ -2,11 +2,11 @@
 // own action points and a style (grinder, showman or technician).
 // Every choice that isn't forced uses the trial's seeded stream.
 
-import type { Rng } from './rng';
-import { GROUNDS } from './stock';
-import { TUNING, type StyleTuning } from './tuning';
-import type { Effects, Ground, Party } from './types';
-import type { Trial } from './trial';
+import type { Rng } from './rng.ts';
+import { GROUNDS } from './stock.ts';
+import { TUNING, type StyleTuning } from './tuning.ts';
+import type { Effects, Ground, Party } from './types.ts';
+import type { Trial } from './trial.ts';
 
 export type OpponentMove =
   | { type: 'ask'; id: string }

@@ -6,12 +6,12 @@
 // acts on its own inside `run()` until the player has a decision to make.
 // `choices()` lists what the player can do right now.
 
-import { chooseOpponentAction, chooseOpponentThemes, opponentClosing, opponentObjects, opponentRecesses } from './opponent';
-import { Rng, type RngState } from './rng';
-import { GROUNDS, STOCK, stockId } from './stock';
-import { TUNING } from './tuning';
-import { decideVerdict, type Verdict } from './verdict';
-import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, Party, Prep, Testimony, Theme, Witness } from './types';
+import { chooseOpponentAction, chooseOpponentThemes, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
+import { Rng, type RngState } from './rng.ts';
+import { GROUNDS, STOCK, stockId } from './stock.ts';
+import { TUNING } from './tuning.ts';
+import { decideVerdict, type Verdict } from './verdict.ts';
+import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, Party, Prep, Testimony, Theme, Witness } from './types.ts';
 
 export type Phase = 'opening' | 'claim-case' | 'defence-case' | 'closing' | 'verdict';
 

@@ -1,0 +1,246 @@
+// One case from intake to verdict: intake, investigation, pretrial, trial.
+// Like the trial, a CaseRun is a plain-JSON state plus pure rules, so it
+// saves, replays and runs under the balance bots.
+
+import { Rng, type RngState } from './rng.ts';
+import { Trial, type TrialError, type TrialState } from './trial.ts';
+import { recordPoints, type Outcome } from './verdict.ts';
+import type { CaseFile, Lead, Motion, Prep, Theory } from './types.ts';
+
+export type Stage = 'intake' | 'investigation' | 'pretrial' | 'trial' | 'done';
+
+export interface CaseNote {
+  text: string;
+  lines?: string[];
+}
+
+export interface RunError {
+  kind: 'motion-wrongly-denied';
+  motion: string;
+}
+
+export interface CaseResult {
+  outcome: Outcome;
+  label: string;
+  points: number;
+  via: 'trial' | 'deal' | 'withdrawn';
+}
+
+export interface RunState {
+  caseId: string;
+  seed: string;
+  rng: RngState;
+  stage: Stage;
+  daysLeft: number;
+  found: string[];
+  followed: string[];
+  notes: CaseNote[];
+  theory: string | null;
+  motion: string | null;
+  motionRuled: boolean;
+  granted: string[];
+  offer: 'none' | 'open' | 'declined' | 'accepted';
+  trial: TrialState | null;
+  errors: RunError[];
+  result: CaseResult | null;
+}
+
+export class CaseRun {
+  readonly c: CaseFile;
+  state: RunState;
+  private rng: Rng;
+  private trialObj: Trial | null = null;
+
+  constructor(c: CaseFile, seed: string, saved?: RunState) {
+    this.c = c;
+    if (saved) {
+      this.state = saved;
+      this.rng = new Rng(saved.rng);
+      if (saved.trial) this.trialObj = new Trial(c, this.prep(), seed, saved.trial);
+      return;
+    }
+    this.rng = new Rng(`${seed}::case`);
+    this.state = {
+      caseId: c.id,
+      seed,
+      rng: this.rng.save(),
+      stage: 'intake',
+      daysLeft: c.intake.prepDays,
+      found: [...c.investigation.start],
+      followed: [],
+      notes: [],
+      theory: null,
+      motion: null,
+      motionRuled: false,
+      granted: [],
+      offer: 'none',
+      trial: null,
+      errors: [],
+      result: null,
+    };
+  }
+
+  private sync(): void {
+    this.state.rng = this.rng.save();
+  }
+
+  private expect(stage: Stage): void {
+    if (this.state.stage !== stage) throw new Error(`Not in ${stage} (now ${this.state.stage})`);
+  }
+
+  /** Close the intake file and start investigating. */
+  begin(): void {
+    this.expect('intake');
+    this.state.stage = 'investigation';
+  }
+
+  // --- Investigation ---------------------------------------------------------
+
+  private knows(ids: string[] | undefined): boolean {
+    return !ids || ids.every((id) => this.state.found.includes(id));
+  }
+
+  /** Leads that can be followed now (requirements met, not done, affordable). */
+  availableLeads(): Lead[] {
+    return this.c.investigation.leads.filter(
+      (l) => !this.state.followed.includes(l.id) && this.knows(l.requires) && l.days <= this.state.daysLeft,
+    );
+  }
+
+  /** Leads that are visible but too expensive for the days left. */
+  unaffordableLeads(): Lead[] {
+    return this.c.investigation.leads.filter(
+      (l) => !this.state.followed.includes(l.id) && this.knows(l.requires) && l.days > this.state.daysLeft,
+    );
+  }
+
+  follow(leadId: string): Lead {
+    this.expect('investigation');
+    const lead = this.availableLeads().find((l) => l.id === leadId);
+    if (!lead) throw new Error(`Lead "${leadId}" is not available`);
+    const s = this.state;
+    s.daysLeft -= lead.days;
+    s.followed.push(lead.id);
+    for (const id of [`lead:${lead.id}`, ...lead.reveals]) if (!s.found.includes(id)) s.found.push(id);
+    s.notes.push({ text: lead.summary, ...(lead.lines ? { lines: lead.lines } : {}) });
+    if (s.daysLeft <= 0 || this.availableLeads().length === 0) this.toPretrial();
+    return lead;
+  }
+
+  /** Stop investigating early (or when the days run out). */
+  endInvestigation(): void {
+    this.expect('investigation');
+    this.toPretrial();
+  }
+
+  private toPretrial(): void {
+    const s = this.state;
+    s.stage = 'pretrial';
+    const offer = this.c.offer;
+    if (offer) {
+      const hits = offer.pressure.ids.filter((id) => s.found.includes(id)).length;
+      if (hits >= offer.pressure.needed) s.offer = 'open';
+    }
+    this.sync();
+  }
+
+  // --- Pretrial ---------------------------------------------------------------
+
+  availableTheories(): Theory[] {
+    return this.c.theories.filter((t) => this.knows(t.requires));
+  }
+
+  chooseTheory(id: string): void {
+    this.expect('pretrial');
+    if (!this.availableTheories().some((t) => t.id === id)) throw new Error(`Theory "${id}" is not available`);
+    this.state.theory = id;
+  }
+
+  /** Motions the player may bring (at most one per case). */
+  motions(): Motion[] {
+    return this.c.motions.filter((m) => (m.party ?? this.c.playerParty) === this.c.playerParty);
+  }
+
+  /** Bring one motion, or none. The judge grants it only if it has a basis. */
+  bringMotion(id: string | null): boolean {
+    this.expect('pretrial');
+    const s = this.state;
+    if (s.motionRuled) throw new Error('One motion per case');
+    s.motionRuled = true;
+    if (id === null) return false;
+    const m = this.motions().find((x) => x.id === id);
+    if (!m) throw new Error(`Motion "${id}" is not available`);
+    s.motion = id;
+    let granted = this.knows(m.requires);
+    if (granted && this.rng.chance(this.c.judge.errorRate)) {
+      granted = false;
+      s.errors.push({ kind: 'motion-wrongly-denied', motion: id });
+    }
+    if (granted) s.granted.push(id);
+    this.sync();
+    return granted;
+  }
+
+  acceptOffer(): void {
+    this.expect('pretrial');
+    if (this.state.offer !== 'open' || !this.c.offer) throw new Error('No offer on the table');
+    this.state.offer = 'accepted';
+    this.finish('partial', this.c.offer.label, 'deal');
+  }
+
+  declineOffer(): void {
+    if (this.state.offer === 'open') this.state.offer = 'declined';
+  }
+
+  /** Crown only: withdraw a weak charge. An honourable partial result. */
+  canWithdraw(): boolean {
+    return this.c.playerParty === 'claim' && this.c.kind === 'criminal' && this.state.stage === 'pretrial';
+  }
+
+  withdraw(): void {
+    if (!this.canWithdraw()) throw new Error('Only the Crown can withdraw a charge before trial');
+    this.finish('partial', 'The Crown withdraws the charge.', 'withdrawn');
+  }
+
+  prep(): Prep {
+    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted] };
+  }
+
+  startTrial(): Trial {
+    this.expect('pretrial');
+    if (!this.state.theory) throw new Error('Pick a theory of the case first');
+    if (!this.state.motionRuled) this.state.motionRuled = true;
+    if (this.state.offer === 'open') this.state.offer = 'declined';
+    this.state.stage = 'trial';
+    this.trialObj = new Trial(this.c, this.prep(), this.state.seed);
+    this.state.trial = this.trialObj.state;
+    return this.trialObj;
+  }
+
+  // --- Trial -------------------------------------------------------------------
+
+  get trial(): Trial {
+    if (!this.trialObj) throw new Error('No trial yet');
+    return this.trialObj;
+  }
+
+  /** Call after each trial action: records the result once the verdict is in. */
+  update(): void {
+    const t = this.trialObj;
+    if (!t) return;
+    this.state.trial = t.state;
+    const v = t.state.verdict;
+    if (v && this.state.stage === 'trial') this.finish(v.outcome, v.label, 'trial');
+  }
+
+  /** Errors that happened in this case, for the appeal. */
+  errors(): (TrialError | RunError)[] {
+    return [...this.state.errors, ...(this.state.trial?.errors ?? [])];
+  }
+
+  private finish(outcome: Outcome, label: string, via: CaseResult['via']): void {
+    this.state.stage = 'done';
+    this.state.result = { outcome, label, points: recordPoints(this.c.difficulty, outcome), via };
+    this.sync();
+  }
+}

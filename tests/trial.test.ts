@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { playTrial } from '../game/rules/bots';
-import { Trial } from '../game/rules/trial';
-import { decideVerdict, recordPoints } from '../game/rules/verdict';
-import { EMPTY_PREP, FULL_PREP, MINI } from './fixtures/mini-case';
+import { playTrial } from '../game/rules/bots.ts';
+import { Trial } from '../game/rules/trial.ts';
+import { decideVerdict, recordPoints } from '../game/rules/verdict.ts';
+import { EMPTY_PREP, FULL_PREP, MINI } from './fixtures/mini-case.ts';
 
 function start(prep = FULL_PREP, seed = 'seed-1') {
   const t = new Trial(MINI, prep, seed);

@@ -65,6 +65,8 @@ export interface Theory {
   id: string;
   label: string;
   summary: string;
+  /** Only offered if investigation found these. */
+  requires?: Requires;
   themes: Theme[];
   /** Proof shifts applied when the trial opens with this theory. */
   shift?: Effects;
@@ -197,6 +199,13 @@ export interface CaseFile {
   judge: Judge;
   opponent: OpposingCounsel;
   issues: Issue[];
+  investigation: {
+    /** Knowledge at intake: the file, and the Crown's disclosure on the defence path. */
+    start: string[];
+    leads: Lead[];
+  };
+  motions: Motion[];
+  offer?: Offer;
   theories: Theory[];
   witnesses: Witness[];
   evidence: Evidence[];
@@ -206,6 +215,51 @@ export interface CaseFile {
   /** Optional overrides for the action-point budget per phase. */
   ap?: Partial<Record<'case' | 'closing', number>>;
   memento: { id: string; name: string; description: string };
+}
+
+export type LeadKind = 'interview' | 'records' | 'scene' | 'expert';
+
+/** One thing to chase during investigation. Every lead costs prep days. */
+export interface Lead {
+  id: string;
+  label: string; // "Talk to the neighbour across the street"
+  kind: LeadKind;
+  days: number;
+  /** Shown before following it, on the case board. */
+  teaser: string;
+  /** What the file note says once it's done. */
+  summary: string;
+  /** Knowledge needed before the lead appears. */
+  requires?: Requires;
+  /** Knowledge gained. "lead:<id>" is always added too. */
+  reveals: string[];
+  /** Scripted lines played when the lead is followed (a call, a visit). */
+  lines?: string[];
+  /** True if it leads nowhere. Writers mark these so the validator knows they're on purpose. */
+  deadEnd?: boolean;
+}
+
+export interface Motion {
+  id: string;
+  label: string; // "Exclude the show-up identification"
+  /** Plain-language argument shown to the player. */
+  argument: string;
+  /** Knowledge that gives the motion a basis. Without it the judge denies it. */
+  requires: Requires;
+  /** Which side may bring it (default: the player's). */
+  party?: Party;
+  /** Lines when granted and when denied. */
+  grantedLines?: string[];
+  deniedLines?: string[];
+}
+
+/** A plea deal or settlement the other side offers before trial. */
+export interface Offer {
+  label: string; // "Plead to mischief under $5,000, conditional discharge"
+  terms: string;
+  /** Offered only if the player found at least this many of these ids. */
+  pressure: { ids: string[]; needed: number };
+  lines?: string[];
 }
 
 /** What the player brings to trial from investigation and pretrial. */
