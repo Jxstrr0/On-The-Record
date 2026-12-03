@@ -1692,6 +1692,88 @@
       "id": "c1-05.outcome.crake.04",
       "speaker": "crake",
       "text": "Who drove is a hard question. Withdrawing is allowed. Guessing isn't. Make sure you knew which one this was."
+    },
+    {
+      "id": "c1-05.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Crown. You were brisk in the Kostiuk matter. Be brisk again."
+    },
+    {
+      "id": "c1-05.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Crown, the last time you were here we ran long. We will not run long.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Crown, I recall a sixteen-year-old in that box and how he was treated. Take more care today.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "I've been waiting for this. The rink was a fluke, darling, and we both know it.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-05.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Back for more? I'll be gentle. No, I won't.",
+      "emotion": "smug"
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c1-05.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "lines": [
+        "c1-05.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "unless": [
+        "memory:lisle:wary"
+      ],
+      "lines": [
+        "c1-05.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c1-05.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "lines": [
+        "c1-05.recall.haldane.02"
+      ]
     }
   ],
   "memento": {

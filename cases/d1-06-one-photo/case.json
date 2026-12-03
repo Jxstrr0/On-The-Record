@@ -1941,6 +1941,90 @@
       "id": "d1-06.outcome.amadi.02",
       "speaker": "amadi",
       "text": "Hugh will read this one too. So will I, tonight. Bring me the appeal grounds in the morning."
+    },
+    {
+      "id": "d1-06.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel, the teller is sixty-one and has done nothing wrong. Remember that, because I do remember your last cross.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. You've been well prepared in this room before. I'm expecting the same."
+    },
+    {
+      "id": "d1-06.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel, last time you cost this court a morning. Your articling review is today, I'm told. Make it count.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.recall.crake.01",
+      "speaker": "crake",
+      "text": "Twice now. Ostrander will be reading this one. So will my boss.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.recall.crake.02",
+      "speaker": "crake",
+      "text": "We're even, or near enough. Let's settle it."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d1-06.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d1-06.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d1-06.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d1-06.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "unless": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d1-06.recall.crake.02"
+      ]
     }
   ],
   "memento": {

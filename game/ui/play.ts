@@ -7,7 +7,7 @@ import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
 import { threshold } from '../rules/verdict.ts';
 import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
-import type { CaseFile, Ground, Lead } from '../rules/types.ts';
+import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
 import { el } from './dom.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
 import { TUNING as T } from '../rules/tuning.ts';
@@ -32,12 +32,16 @@ export class PlayScreen {
   /** Set when this playthrough put the case on the career record. */
   private counted = false;
 
-  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false) {
+  /** What the judge and rival remember, for a fresh start (a saved run keeps its own). */
+  private memory: Memory | undefined;
+
+  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory) {
     this.root = root;
     this.onQuit = onQuit;
+    this.memory = memory;
     const saved = fresh ? null : loadRun(c.id);
     const seed = saved?.seed ?? `${c.id}-${Date.now().toString(36)}`;
-    this.run = new CaseRun(c, seed, saved?.state);
+    this.run = new CaseRun(c, seed, saved?.state, memory);
     this.counted = saved?.counted ?? false;
     this.render();
   }
@@ -140,7 +144,7 @@ export class PlayScreen {
             el('dd', {}, `${c.intake.prepDays} days`),
           ),
         ),
-        this.dialogue(c.intake.lines),
+        this.dialogue([...(c.intake.lines ?? []), ...this.run.recallLines('intake')]),
         this.button('Open the case board', () => {
           this.run.begin();
           this.render();
@@ -586,11 +590,11 @@ export class PlayScreen {
         ),
         this.appealCard(),
         // A withdrawn charge has its own scene: the partial one is written for the deal.
-        this.dialogue(r.via === 'withdrawn' ? this.c.outcomes?.withdrawn : this.c.outcomes?.[r.outcome]),
+        this.dialogue([...((r.via === 'withdrawn' ? this.c.outcomes?.withdrawn : this.c.outcomes?.[r.outcome]) ?? []), ...this.run.recallLines('result')]),
         el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),
         this.button('Play the case again', () => {
           clearRun();
-          const fresh = new PlayScreen(this.root, this.c, this.onQuit, true);
+          const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory);
           void fresh;
         }, 'btn btn--primary'),
         this.button('Back to the title', () => this.onQuit(), 'btn btn--quiet'),
@@ -606,7 +610,8 @@ export class PlayScreen {
   private recordEntry(): RecordEntry {
     const r = this.run.state.result;
     if (!r) throw new Error('No result yet');
-    return { caseId: this.c.id, title: this.c.title, outcome: r.outcome, label: r.label, via: r.via, points: r.points, memento: this.c.memento.name };
+    const court = this.run.courtNote();
+    return { caseId: this.c.id, title: this.c.title, outcome: r.outcome, label: r.label, via: r.via, points: r.points, memento: this.c.memento.name, ...(court ? { court } : {}) };
   }
 
   /** On the result screen: the way into an appeal, or how the appeal went. */

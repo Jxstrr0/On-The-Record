@@ -1840,6 +1840,87 @@
       "id": "c1-04.outcome.crake.04",
       "speaker": "crake",
       "text": "Some neighbour cases should end quietly. Just make sure it wasn't because you blinked first."
+    },
+    {
+      "id": "c1-04.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Crown, the last time you were before me, a witness was handled roughly. Mrs. Bellamy will not be.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Crown. You were fair to everyone in the Pruden trial. I noticed."
+    },
+    {
+      "id": "c1-04.recall.feist.01",
+      "speaker": "feist",
+      "text": "You beat me on the bike. Leonard Haugen isn't a bike, Counsel."
+    },
+    {
+      "id": "c1-04.recall.feist.02",
+      "speaker": "feist",
+      "text": "Last time Constable Reyes did my work for me. Let's see who does it this time.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-04.recall.feist.03",
+      "speaker": "feist",
+      "text": "You took my deal last time. Don't think I'll offer it every time."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c1-04.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c1-04.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c1-04.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "lines": [
+        "c1-04.recall.feist.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:deal"
+      ],
+      "unless": [
+        "memory:feist:beaten",
+        "memory:feist:lost"
+      ],
+      "lines": [
+        "c1-04.recall.feist.03"
+      ]
     }
   ],
   "memento": {

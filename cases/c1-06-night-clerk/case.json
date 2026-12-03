@@ -1929,6 +1929,87 @@
       "id": "c1-06.outcome.crake.04",
       "speaker": "crake",
       "text": "Withdrawing your last file of the year takes nerve. Make sure it was judgment and not fear. The office will ask which."
+    },
+    {
+      "id": "c1-06.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Crown. Your Sandvik trial was tidy. I'd like tidy again."
+    },
+    {
+      "id": "c1-06.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Crown, last time you tested my patience. Today it's shorter.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Crown, I remember how a witness was handled in your last trial before me. Not in this one.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-06.recall.marr.01",
+      "speaker": "marr",
+      "text": "You beat me on the deposit, Counsel. I've billed forty hours making sure you don't do it twice."
+    },
+    {
+      "id": "c1-06.recall.marr.02",
+      "speaker": "marr",
+      "text": "We meet again. I'll try to be as brief as last time.",
+      "emotion": "smug"
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c1-06.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c1-06.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c1-06.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c1-06.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "lines": [
+        "c1-06.recall.marr.02"
+      ]
     }
   ],
   "memento": {

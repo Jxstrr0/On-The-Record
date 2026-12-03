@@ -176,6 +176,31 @@ export interface Lesser {
   label: string; // "Guilty of the lesser offence of mischief"
 }
 
+/**
+ * A scene that plays only when the career remembers something: a judge who
+ * respects the player, a rival they beat, an earlier case. `requires` and
+ * `unless` usually list memory ids ("memory:okafor:wary",
+ * "past:d1-01-porch-light:win"), and may list investigation ids too. Every
+ * matching scene plays, in file order.
+ */
+export interface Recall {
+  /** Where it plays: after the intake lines, before the openings, or after the result scene. */
+  at: 'intake' | 'trial' | 'result';
+  requires: Requires;
+  unless?: Requires;
+  lines: string[];
+}
+
+/** What the recurring cast remembers going into a case (game/rules/memory.ts). */
+export interface Memory {
+  /** Ids both sides know: "memory:<cast id>:<tag>", "past:<case id>:<outcome>". */
+  ids: string[];
+  /** Change to the judge's starting patience with the player. */
+  patience: number;
+  /** Times the player has beaten this opposing counsel (they study the player). */
+  rivalWins: number;
+}
+
 export interface CaseFile {
   id: string;
   title: string;
@@ -220,6 +245,8 @@ export interface CaseFile {
   closing: ClosingPoint[];
   lesser?: Lesser;
   lines: ScriptLine[];
+  /** Scenes that play only when the career remembers something. */
+  recall?: Recall[];
   /** Optional overrides for the action-point budget per phase. */
   ap?: Partial<Record<'case' | 'closing', number>>;
   memento: { id: string; name: string; description: string };
@@ -286,4 +313,6 @@ export interface Prep {
   granted: string[];
   /** Knowledge the player's side disclosed to the other side (Crown path). */
   disclosed?: string[];
+  /** What the judge and opposing counsel remember from earlier cases. */
+  memory?: Memory;
 }

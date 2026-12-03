@@ -26,6 +26,8 @@ One flat set of strings ties the case together:
 | `impeached:<cross id>` | that impeachment landing |
 | `broken:<witness id>` | that witness breaking |
 
+| `memory:<cast id>:<tag>`, `past:<case id>[:<outcome>]` | the career: what judges and rivals remember, and earlier cases (docs/TRIAL-RULES.md, "Memory") |
+
 `requires` lists ids that must all be known. Closing points use `needs`,
 which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 `broken:`): a point lands only if it is actually on the record.
@@ -56,6 +58,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `lesser` | optional: `issues` that alone give a partial result, and its `label` |
 | `outcomes` | line ids for the scene after the result: `win`, `partial`, `loss`, and on the Crown path `withdrawn` (plays instead of `partial` when the Crown withdraws, since `partial` is usually the deal). Write them so they fit any route the player took |
 | `lines` | every scripted line: `id`, `speaker`, `text`, `emotion` |
+| `recall` | optional scenes that play only when the career remembers something: `at` (`intake`, `trial` or `result`), `requires`, optional `unless`, `lines`. Every matching scene plays, in file order, so use `unless` to keep them apart |
 | `memento` | what the case leaves in the office: `id`, `name`, `description` |
 
 ## Leads

@@ -22,6 +22,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
+| Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
+| Stage 2 cases (10 per path) | Being written (a separate track from the 3D and voice work) |
 
 ## Environment (checked 3 December 2026)
 
@@ -31,6 +33,20 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.16.0.0.** Judge and rival memory. Judges and
+  opposing counsel now remember the player across a career. A judge's
+  standing moves with how much of their patience the player kept or wasted,
+  gets a little for every clean trial and drops hard for bullying a
+  sympathetic witness; it sets their starting patience with the player in
+  the next case (up to 12 either way). A rival the player has beaten objects
+  more often and more accurately, and one beaten twice offers a deal sooner.
+  Cases can play remembered scenes (`recall`): the seven stage 1 cases where
+  a judge or rival comes back now open with a line about last time (Crake
+  after Dupuis, Okafor after a bullied witness, Haldane after the rink, and
+  so on). The career screen has a "Who remembers you" list. Nothing new is
+  saved: standing is worked out from the record. Rules in
+  `docs/TRIAL-RULES.md`.
 
 - **3 December 2026, 0.15.3.0.** The test line has sound. Kelbo chose the
   studio's asset host for voice, so the file is at
