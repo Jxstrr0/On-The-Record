@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "quality": "preview",
+  "quality": "full",
   "baked": true,
   "lightmapSize": 2048,
-  "lightmapScale": 4.5,
-  "samples": 128,
+  "lightmapScale": 4.25,
+  "samples": 512,
   "blender": "5.3.0",
   "files": {
     "glb": "office1.glb",
@@ -76,15 +76,15 @@
       "name": "shelf",
       "position": [
         2.6,
-        1.45,
-        1.8
+        1.55,
+        1.7
       ],
       "target": [
         2.6,
-        1.32,
+        1.45,
         3.5
       ],
-      "fov": 50,
+      "fov": 52,
       "aspect": 0.9
     },
     {
@@ -184,10 +184,10 @@
       "label": "Shelf",
       "at": [
         2.6,
-        1.05,
+        1.35,
         3.3
       ],
-      "radius": 0.8,
+      "radius": 0.9,
       "camera": "shelf",
       "action": "shelf"
     },
@@ -313,6 +313,54 @@
         "at": [
           2.02,
           1.605,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          3.18,
+          1.965,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.948,
+          1.965,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.716,
+          1.965,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.484,
+          1.965,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.252,
+          1.965,
+          3.48
+        ],
+        "turn": 180
+      },
+      {
+        "at": [
+          2.02,
+          1.965,
           3.48
         ],
         "turn": 180
