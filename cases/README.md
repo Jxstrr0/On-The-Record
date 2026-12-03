@@ -23,6 +23,7 @@ list in `game/main.ts`.
 | `c2-01-bike-shop` | Crown, 2 | R. v. Pruden | Break and enter (a bike shop) |
 | `d2-02-cold-room` | Defence, 2 | Abernathy v. Rennick Holdings | Small claim: $4,400 for a dead cooler |
 | `c2-02-mouthwash` | Crown, 2 | R. v. Ashby | Driving over 80 (breath) |
+| `d2-03-group-chat` | Defence, 2 | R. v. Mwangi | Break and enter with intent (a garage) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice

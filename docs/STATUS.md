@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 2 of 10 (d2-01, d2-02). Crown: 2 of 10 (c2-01, c2-02). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 3 of 10 (d2-01 to d2-03). Crown: 2 of 10 (c2-01, c2-02). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -35,6 +35,19 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.22.0.0.** Defence stage 2, case 3: *R. v. Mwangi*
+  (`cases/d2-03-group-chat/`, Judge Lisle, Achterberg, difficulty 3). A
+  flyer carrier is "the guy casing houses" on a neighbourhood group chat; a
+  week later a garage is entered and the homeowner "recognizes" him on a
+  doorbell clip. The full video (no vest, no face, a bike), the flyer
+  company's drop log, the chat's edit history ("probably fine" to "casing
+  houses"), Natarajan's notes copied from the chat, and a neighbour who says
+  the flyer boy always waves. A lesser verdict (unlawfully in a dwelling-
+  house) if identity and entry are proved but not intent. Recall scenes for
+  Amadi and Natarajan (by Pelletier), Lisle and Achterberg. 121 lines. Bots:
+  planned prep 91% expert / 83% average; the chat route 76%; the neighbour
+  route 66%; no prep 0%.
 
 - **3 December 2026, 0.21.0.0.** Crown stage 2, case 2: *R. v. Ashby*
   (`cases/c2-02-mouthwash/`, Judge Lisle, Haldane, difficulty 2). A Calder
