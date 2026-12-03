@@ -94,6 +94,10 @@ Provincial Police, which has a marine unit on the lake.
 | **Borealis Group Benefits** | Group health benefits insurer; runs the Carrow Transit workers' plan. Pays claims by direct deposit; its system checks that a claim is filled in, not that the patient was there. Plan booklet doesn't define "treatment". | c3-03a |
 | **Linden Grain** | The grain elevator at Greyhorn; every load weighed in and out on a scale ticket with time and gross weight; open late at harvest. | c3-03b |
 | **The Harbison** | Six-storey walk-up on Ferry Street in the Flats, across from Ferry Street Market (whose outside camera covers its side door and lot); front and back stairwells, no elevator; both lobby cameras dead since spring; managed by Ross Kinney. | c3-04a |
+| **Kestrel Auction Mart** | Livestock auction in Kestrel, a ranch town about 240 kilometres west of Greyhorn; a provincial brand inspector checks every load at the ring and can hold the proceeds. | c3-05a |
+| **Northmark Livestock Inspection** | The province's brand inspectors; every calf carries a registry ear tag from birth, and brands are on file. | c3-05a |
+| **The Ferry Street Tavern** | Old bar at the top of the Ferry Street landing in the Flats, its door facing the river path; pool table, a till that logs every drink, Gil Odell behind the bar for thirty years. | d3-07a, c3-05b |
+| **The Sallow river trail** | Groomed every winter by a volunteer trail club: a classic ski track and a snowmobile lane four metres apart with reflector wands between, crossing at the Ferry Street landing; club speed limit 30 km/h near the landings. Ice-fishing shacks below the rail bridge. | c3-05b |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |

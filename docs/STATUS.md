@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 8 of 20 (slots 1 to 4) |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 10 of 20 (slots 1 to 5) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,23 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.60.0.0.** Stage 3, Crown slot 5, both juries,
+  difficulty 4. *R. v. Ingram* (the herd, Fairweather, Marr): forty-one
+  calves loaded off a widow's pasture at 3:41 a.m., tags cut out, branded
+  over and sold 240 kilometres away. The neighbour admits they were hers and
+  says her late husband promised them for two winters of hay. Colour of
+  right: the Crown needn't prove he was wrong, only that he didn't honestly
+  believe it, so it proves conduct: a cut chain on the dashcam, burned tags,
+  and his own July bill for every dollar of the hay. *R. v. Mazur* (the
+  river, Venn, Haldane): a snowmobile hits a skier in the Sallow river track
+  at night and rides on; eleven minutes later the rider downs a double rye
+  "for the shock". Crake lays impaired, not over eighty, to keep the
+  after-drinking exception out of it; the twelve-pack, the friend's ice
+  shack and Dr. Tolland taking the rye out of the readings carry it. Ten new
+  voices cast (no credits spent); Holtby, Odell, Reyes and Tolland return.
+  Balance (300 runs, prepared expert / average): herd 100% / 77%, river
+  90% / 90%. Both have hung-jury scenes; the river has a lesser offence
+  (impaired operation).
 - **3 December 2026, 0.59.0.0.** Stage 3, Crown slot 4: the Crown's first
   juries, difficulty 4. *R. v. Dobrev* (the stairwell, Venn, Feist): a letter
   carrier struck with a lug wrench in his building's back stairwell named his

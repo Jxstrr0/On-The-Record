@@ -2291,6 +2291,76 @@
       "status": "cast",
       "voice": "Noah",
       "voice_id": "eZm9vdjYgL9PZKtf7XMM"
+    },
+    "hovland": {
+      "name": "Barb Hovland",
+      "direction": "66, cow-calf rancher and widow; plain prairie speech, proud, angry under the grief",
+      "status": "cast",
+      "voice": "Gentle Mara",
+      "voice_id": "3cb1kceDIYlJwnoZWqaw"
+    },
+    "ostapovich": {
+      "name": "Ruben Ostapovich",
+      "direction": "brand inspector; calm, exact, has seen every trick at a sale ring",
+      "status": "cast",
+      "voice": "Timothy- Calm and Friendly",
+      "voice_id": "ChQqMZXF8WJq1B4JTpTv"
+    },
+    "meunier": {
+      "name": "Denny Meunier",
+      "direction": "cattle-liner driver; unhurried, a load is a load",
+      "status": "cast",
+      "voice": "Albert Bellows midwest trucker narrator",
+      "voice_id": "py1hFZJmmpGQEahpRuaE"
+    },
+    "baptiste": {
+      "name": "Wilmer Baptiste",
+      "direction": "retired farmer from the café coffee row; warm, slow, honest when pushed",
+      "status": "cast",
+      "voice": "Seafarer’s Wisdom - Warm American Male Narrator ",
+      "voice_id": "rZbZnXAJrO5SpeFzEHvF"
+    },
+    "ingram": {
+      "name": "Dalton Ingram",
+      "direction": "49, rancher and hauler; stubborn, money-scared, breaks into shame; keep the drawl light, prairie not southern",
+      "status": "cast",
+      "voice": "Rich",
+      "voice_id": "ZPQIhmOU6dxcnhcAjNkS"
+    },
+    "ainsley": {
+      "name": "Ainsley Brandt",
+      "direction": "39, piano teacher; gentle, tired, brave about the walker",
+      "status": "cast",
+      "voice": "Pixie - soft, natural, expressive",
+      "voice_id": "NtG1l6Rz3id7jdKO8IIf"
+    },
+    "theo": {
+      "name": "Theo Brandt",
+      "direction": "41, city arborist; steady until he talks about the rider looking back",
+      "status": "cast",
+      "voice": "Nate - Natural, Warm, Podcast Voice",
+      "voice_id": "Ifu36BnEjjIY932etsqk"
+    },
+    "dombrowski": {
+      "name": "Kip Dombrowski",
+      "direction": "the ice-shack friend; ashamed of his first lie, careful now",
+      "status": "cast",
+      "voice": "Cole - Calm, conversational",
+      "voice_id": "p4obTiHKLtDPScKL6P2f"
+    },
+    "lavoie": {
+      "name": "Ruthanne Lavoie",
+      "direction": "volunteer groomer; dry, a little put-upon, scrupulously fair",
+      "status": "cast",
+      "voice": "Marie - Warm & Expressive",
+      "voice_id": "Bv9P233zucGXSrswwl5g"
+    },
+    "mazur": {
+      "name": "Kurtis Mazur",
+      "direction": "36, auto-body painter; defensive, then cracks",
+      "status": "cast",
+      "voice": "Patrick - Natural Conversation Warm, Informative, Bold",
+      "voice_id": "AGTpoPSOpNvf1FxnDhdR"
     }
   }
 }

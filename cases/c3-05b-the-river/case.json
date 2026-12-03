@@ -1,0 +1,1967 @@
+{
+  "id": "c3-05b-the-river",
+  "title": "R. v. Mazur",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Impaired operation causing bodily harm",
+    "summary": "At 9:20 on a Tuesday night in February, a snowmobile came up the frozen Sallow River and hit Ainsley Brandt where the groomed ski track runs beside the sled lane, a few hundred metres below the Ferry Street landing. Her pelvis and her thigh bone broke. It slowed, then went on. Eleven minutes later Kurtis Mazur, 36, walked into the Ferry Street Tavern at the top of the landing and drank a double rye in one go, \"for the shock\". At 10:25 Cst. Reyes found his sled in the tavern lot with a ski-pole basket jammed in the bumper. His breath read 100 and 90, about an hour and a half after the crash. Mazur says that was the rye. Twelve jurors will decide.",
+    "client": "ainsley",
+    "prepDays": 7,
+    "lines": [
+      "c3-05b.intake.crake.01",
+      "c3-05b.intake.player.01",
+      "c3-05b.intake.crake.02",
+      "c3-05b.intake.ainsley.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-05b.outcome.venn.01",
+      "c3-05b.outcome.theo.01",
+      "c3-05b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-05b.outcome.venn.02",
+      "c3-05b.outcome.theo.02",
+      "c3-05b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-05b.outcome.venn.03",
+      "c3-05b.outcome.theo.03",
+      "c3-05b.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-05b.outcome.venn.04",
+      "c3-05b.outcome.theo.04",
+      "c3-05b.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-05b.outcome.venn.05",
+      "c3-05b.outcome.theo.05",
+      "c3-05b.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "ainsley",
+      "name": "Ainsley Brandt",
+      "role": "the complainant, 39, piano teacher"
+    },
+    {
+      "id": "theo",
+      "name": "Theo Brandt",
+      "role": "her husband, 41, city arborist"
+    },
+    {
+      "id": "odell",
+      "name": "Gil Odell",
+      "role": "bartender, the Ferry Street Tavern",
+      "recurring": true
+    },
+    {
+      "id": "reyes",
+      "name": "Cst. Jordan Reyes",
+      "role": "Carrow Police Service patrol",
+      "recurring": true
+    },
+    {
+      "id": "dombrowski",
+      "name": "Kip Dombrowski",
+      "role": "the accused's friend; it was his ice shack"
+    },
+    {
+      "id": "tolland",
+      "name": "Dr. Imogen Tolland",
+      "role": "toxicologist, Northmark Forensic Laboratory",
+      "recurring": true
+    },
+    {
+      "id": "lavoie",
+      "name": "Ruthanne Lavoie",
+      "role": "volunteer groomer, the river trail club"
+    },
+    {
+      "id": "mazur",
+      "name": "Kurtis Mazur",
+      "role": "the accused, 36, auto-body painter"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "ev:readings",
+      "fact:kip-first"
+    ],
+    "themes": [
+      {
+        "id": "for-the-shock",
+        "label": "For the shock",
+        "issues": [
+          "before"
+        ],
+        "lines": [
+          "c3-05b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "shock-not-drink",
+        "label": "Shock, not drink",
+        "issues": [
+          "impaired"
+        ],
+        "lines": [
+          "c3-05b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "blue-lights",
+        "label": "Every sled has blue lights",
+        "issues": [
+          "sled"
+        ],
+        "lines": [
+          "c3-05b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "sled",
+      "name": "His sled",
+      "question": "Was it Mazur's snowmobile that hit Ainsley Brandt?",
+      "start": 60
+    },
+    {
+      "id": "before",
+      "name": "Drinking before",
+      "question": "Had Mazur been drinking before he rode, not only after?",
+      "start": 48
+    },
+    {
+      "id": "impaired",
+      "name": "Impaired at 9:20",
+      "question": "Was his ability to operate the snowmobile impaired by alcohol when he hit her?",
+      "start": 47
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:readings"
+    ],
+    "leads": [
+      {
+        "id": "brandts",
+        "label": "Visit the Brandts",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Ainsley is home from rehab.",
+        "summary": "Ainsley is in a hospital bed in the front room. She remembers nothing after Theo's headlamp. Theo remembers everything. They ski the river every Tuesday after her last lesson. He was twenty metres ahead in the track. A sled came up the river fast, weaving, with a blue light bar across the front, and drifted out of the sled lane and into the track behind him. He heard it. He turned and she was in the snow. The sled slowed, he saw a rider look back, and then it went on toward the Ferry Street landing. He phoned 911 at 9:21 with her head in his lap.",
+        "reveals": [
+          "ev:theo",
+          "ev:911"
+        ],
+        "lines": [
+          "c3-05b.lead.theo.01"
+        ]
+      },
+      {
+        "id": "odell",
+        "label": "Talk to the bartender",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The Ferry Street Tavern sits at the top of the landing.",
+        "summary": "Gil Odell was behind the bar at 9:31 when a man in a sled suit came in, white, and asked him to undo his helmet strap because his fingers wouldn't do it. He smelled of beer before Gil poured anything. He ordered a double rye, poured with a jigger, and put it back in one go. \"For the shock. I think I hit a deer on the river.\" Gil gave him a glass of water. The till shows the double at 9:32 and nothing else on the tab.",
+        "reveals": [
+          "ev:odell",
+          "ev:till"
+        ],
+        "lines": [
+          "c3-05b.lead.odell.01"
+        ]
+      },
+      {
+        "id": "kip",
+        "label": "Find who he was with",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He came downriver from somewhere.",
+        "summary": "Kip Dombrowski has an ice shack on the river below the rail bridge. Kurtis rode down to it at about 6:30 and left at about 9:05. They were fishing for pickerel and drinking beer. Kip says, carefully, that Kurtis had \"six, maybe seven\" and he had three or four. That night, when Cst. Reyes phoned him, Kip said \"a couple\".",
+        "reveals": [
+          "ev:kip"
+        ],
+        "lines": [
+          "c3-05b.lead.dombrowski.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:kip-first"
+          ],
+          "note": "Kip Dombrowski's first statement, by phone to Cst. Reyes the night of the crash: Kurtis had \"a couple\" of beers at the shack."
+        }
+      },
+      {
+        "id": "shack",
+        "label": "Search the ice shack",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Kip has agreed to let Cst. Reyes in.",
+        "summary": "In the shack, a garbage bag with eleven empty cans of the same lager. In Kurtis's sled bag, still in the tavern lot, a liquor store receipt: one twelve-pack of that lager, 5:52 p.m., paid with his card.",
+        "reveals": [
+          "ev:cans"
+        ],
+        "lines": [
+          "c3-05b.lead.reyes.01"
+        ]
+      },
+      {
+        "id": "sled",
+        "label": "Examine the sled",
+        "kind": "records",
+        "days": 1,
+        "teaser": "It went to the police garage on a flatdeck.",
+        "summary": "Under a warrant, the sled: a cracked cowl on the right front, a ski-pole basket wedged in the bumper and blue fibres in the crack. The blue matches Ainsley's jacket. The digital dash keeps the trip: 14.2 kilometres that night, top speed 96 km/h. The trail club's limit near the landings is 30.",
+        "reveals": [
+          "ev:sled"
+        ],
+        "lines": [
+          "c3-05b.lead.player.01"
+        ]
+      },
+      {
+        "id": "tolland",
+        "label": "Ask Dr. Tolland for a report",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Take the double out of the readings.",
+        "summary": "Dr. Tolland's report. Take out the double rye entirely, using the till time and a jigger's pour, and allow for normal elimination. At 9:20 Mazur was at least 85 and probably near 105. On his own story, a couple of beers around seven and the double, he should have blown under 30. At 80 and above, everyone's ability to divide attention, to watch a trail and a throttle and the dark at once, is impaired. Her one caveat: if he drank cans just before he left the shack, some of it wasn't in his blood yet at 9:20, and her low end drops to about 70.",
+        "requires": [
+          "ev:till"
+        ],
+        "reveals": [
+          "ev:tolland"
+        ],
+        "lines": [
+          "c3-05b.lead.tolland.01"
+        ]
+      },
+      {
+        "id": "trail",
+        "label": "Ask the trail club about the river",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who grooms the track and the lane?",
+        "summary": "Ruthanne Lavoie grooms the river trail on Tuesdays. The ski track and the sled lane run four metres apart with reflector wands between, and they cross at the Ferry Street landing. On a February night she'd expect ten or fifteen sleds on that stretch, and \"half of them have those blue lights now\". She proves nothing about Mazur, and she'll make a good witness for Haldane.",
+        "reveals": [],
+        "lines": [
+          "c3-05b.lead.lavoie.01"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-911",
+      "label": "Admit Theo Brandt's 911 call as a spontaneous statement",
+      "argument": "Theo Brandt called 911 at 9:21, a minute after the crash, with his wife unconscious in the snow. The recording is not offered to bolster him, but for what he said in the moment, under the pressure of what had just happened, before there was any chance to reflect or invent: the blue light bar, and the sled heading for the Ferry Street landing.",
+      "requires": [
+        "ev:911"
+      ],
+      "grantedLines": [
+        "c3-05b.motion.venn.01"
+      ],
+      "deniedLines": [
+        "c3-05b.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to dangerous operation",
+    "terms": "Mazur pleads guilty to dangerous operation of a conveyance causing bodily harm. A joint submission: nine months in jail, then a three-year prohibition on operating any motor vehicle, snowmobiles included.",
+    "pressure": {
+      "ids": [
+        "ev:sled",
+        "ev:tolland",
+        "ev:cans",
+        "ev:odell"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-05b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-shack",
+      "label": "Before the rye",
+      "summary": "Mazur spent two and a half hours in an ice shack with a twelve-pack he bought himself, and rode away from it at nine o'clock. The double rye at 9:32 is real. It's just not most of what was in him.",
+      "shift": {
+        "before": 4
+      },
+      "themes": [
+        {
+          "id": "eleven-cans",
+          "label": "Eleven cans",
+          "issues": [
+            "before"
+          ],
+          "lines": [
+            "c3-05b.opening.player.01"
+          ]
+        },
+        {
+          "id": "take-it-out",
+          "label": "Take the rye out",
+          "issues": [
+            "before",
+            "impaired"
+          ],
+          "lines": [
+            "c3-05b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ninety-six",
+      "label": "Ninety-six by a ski track",
+      "summary": "A sober rider doesn't do ninety-six by the landings, drift out of his lane into a ski track, and then need a stranger to undo his helmet strap.",
+      "requires": [
+        "ev:sled"
+      ],
+      "shift": {
+        "impaired": 4
+      },
+      "themes": [
+        {
+          "id": "the-dash",
+          "label": "The dash",
+          "issues": [
+            "impaired"
+          ],
+          "lines": [
+            "c3-05b.opening.player.03"
+          ]
+        },
+        {
+          "id": "helmet-strap",
+          "label": "The helmet strap",
+          "issues": [
+            "impaired",
+            "before"
+          ],
+          "lines": [
+            "c3-05b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basket",
+      "label": "Her pole basket",
+      "summary": "Whatever Mazur thinks he hit, he hit Ainsley Brandt: her ski-pole basket was in his bumper and her jacket was in his cowl.",
+      "shift": {
+        "sled": 4
+      },
+      "themes": [
+        {
+          "id": "in-the-bumper",
+          "label": "In his bumper",
+          "issues": [
+            "sled"
+          ],
+          "lines": [
+            "c3-05b.opening.player.05"
+          ]
+        },
+        {
+          "id": "not-a-deer",
+          "label": "Not a deer",
+          "issues": [
+            "sled",
+            "impaired"
+          ],
+          "lines": [
+            "c3-05b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "theo",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "theo-sled",
+          "topic": "The sled",
+          "lines": [
+            "c3-05b.direct.player.01",
+            "c3-05b.direct.theo.01"
+          ],
+          "effects": {
+            "sled": 5,
+            "impaired": 5
+          }
+        },
+        {
+          "id": "theo-look",
+          "topic": "He looked back",
+          "lines": [
+            "c3-05b.direct.player.02",
+            "c3-05b.direct.theo.02"
+          ],
+          "effects": {
+            "sled": 7
+          }
+        },
+        {
+          "id": "theo-lamp",
+          "topic": "Her headlamp",
+          "lines": [
+            "c3-05b.direct.player.03",
+            "c3-05b.direct.theo.03"
+          ],
+          "effects": {
+            "impaired": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "theo-x-dark",
+          "kind": "question",
+          "topic": "In the dark",
+          "lines": [
+            "c3-05b.cross.haldane.01",
+            "c3-05b.cross.theo.01"
+          ],
+          "effects": {
+            "sled": -2
+          }
+        },
+        {
+          "id": "theo-x-lights",
+          "kind": "question",
+          "topic": "Blue lights",
+          "lines": [
+            "c3-05b.cross.haldane.02",
+            "c3-05b.cross.theo.02"
+          ],
+          "effects": {
+            "sled": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ainsley",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "ain-hurt",
+          "topic": "Her injuries",
+          "lines": [
+            "c3-05b.direct.player.04",
+            "c3-05b.direct.ainsley.01"
+          ],
+          "effects": {
+            "sled": 3
+          }
+        },
+        {
+          "id": "ain-track",
+          "topic": "The track",
+          "lines": [
+            "c3-05b.direct.player.05",
+            "c3-05b.direct.ainsley.02"
+          ],
+          "effects": {
+            "impaired": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ain-x-remember",
+          "kind": "question",
+          "topic": "What she remembers",
+          "lines": [
+            "c3-05b.cross.haldane.03",
+            "c3-05b.cross.ainsley.01"
+          ],
+          "effects": {
+            "sled": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "odell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "requires": [
+        "lead:odell"
+      ],
+      "direct": [
+        {
+          "id": "odell-door",
+          "topic": "At the door",
+          "lines": [
+            "c3-05b.direct.player.06",
+            "c3-05b.direct.odell.01"
+          ],
+          "effects": {
+            "before": 7,
+            "impaired": 5
+          }
+        },
+        {
+          "id": "odell-pour",
+          "topic": "The pour",
+          "lines": [
+            "c3-05b.direct.player.07",
+            "c3-05b.direct.odell.02"
+          ],
+          "effects": {
+            "before": 3,
+            "sled": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "odell-x-shock",
+          "kind": "question",
+          "topic": "Shock",
+          "lines": [
+            "c3-05b.cross.haldane.04",
+            "c3-05b.cross.odell.01"
+          ],
+          "effects": {
+            "impaired": -2
+          }
+        },
+        {
+          "id": "odell-x-heavy",
+          "kind": "question",
+          "topic": "A heavy pour",
+          "lines": [
+            "c3-05b.cross.haldane.05",
+            "c3-05b.cross.odell.02"
+          ],
+          "effects": {
+            "before": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "reyes-lot",
+          "topic": "The tavern lot",
+          "lines": [
+            "c3-05b.direct.player.08",
+            "c3-05b.direct.reyes.01"
+          ],
+          "effects": {
+            "sled": 6
+          }
+        },
+        {
+          "id": "reyes-said",
+          "topic": "What he said",
+          "lines": [
+            "c3-05b.direct.player.09",
+            "c3-05b.direct.reyes.02"
+          ],
+          "effects": {
+            "before": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "reyes-x-steady",
+          "kind": "question",
+          "topic": "Steady",
+          "lines": [
+            "c3-05b.cross.haldane.06",
+            "c3-05b.cross.reyes.01"
+          ],
+          "effects": {
+            "impaired": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "dombrowski",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "requires": [
+        "lead:kip"
+      ],
+      "direct": [
+        {
+          "id": "kip-shack",
+          "topic": "At the shack",
+          "lines": [
+            "c3-05b.direct.player.10",
+            "c3-05b.direct.dombrowski.01"
+          ],
+          "effects": {
+            "before": 8,
+            "impaired": 3
+          }
+        },
+        {
+          "id": "kip-last",
+          "topic": "The last can",
+          "lines": [
+            "c3-05b.direct.player.11",
+            "c3-05b.direct.dombrowski.02"
+          ],
+          "effects": {
+            "before": 3,
+            "impaired": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kip-x-first",
+          "kind": "impeach",
+          "topic": "A couple",
+          "lines": [
+            "c3-05b.cross.haldane.07",
+            "c3-05b.cross.dombrowski.01"
+          ],
+          "effects": {
+            "before": -6
+          },
+          "composure": 10,
+          "credibility": 30,
+          "requires": [
+            "fact:kip-first"
+          ],
+          "after": "said:kip-shack"
+        },
+        {
+          "id": "kip-x-friend",
+          "kind": "question",
+          "topic": "Old friends",
+          "lines": [
+            "c3-05b.cross.haldane.08",
+            "c3-05b.cross.dombrowski.02"
+          ],
+          "effects": {
+            "before": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tolland",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:tolland"
+      ],
+      "direct": [
+        {
+          "id": "tol-subtract",
+          "topic": "Taking out the rye",
+          "lines": [
+            "c3-05b.direct.player.12",
+            "c3-05b.direct.tolland.01"
+          ],
+          "effects": {
+            "before": 9,
+            "impaired": 4
+          }
+        },
+        {
+          "id": "tol-divided",
+          "topic": "Divided attention",
+          "lines": [
+            "c3-05b.direct.player.13",
+            "c3-05b.direct.tolland.02"
+          ],
+          "effects": {
+            "impaired": 8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tol-x-absorbing",
+          "kind": "question",
+          "topic": "Still absorbing",
+          "lines": [
+            "c3-05b.cross.haldane.09",
+            "c3-05b.cross.tolland.01"
+          ],
+          "effects": {
+            "impaired": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "lavoie",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "lav-lights",
+          "topic": "Blue lights",
+          "lines": [
+            "c3-05b.direct.haldane.01",
+            "c3-05b.direct.lavoie.01"
+          ],
+          "effects": {
+            "sled": -6
+          }
+        },
+        {
+          "id": "lav-cross",
+          "topic": "The crossing",
+          "lines": [
+            "c3-05b.direct.haldane.02",
+            "c3-05b.direct.lavoie.02"
+          ],
+          "effects": {
+            "impaired": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lav-x-below",
+          "kind": "question",
+          "topic": "Below the landing",
+          "lines": [
+            "c3-05b.cross.player.01",
+            "c3-05b.cross.lavoie.01"
+          ],
+          "effects": {
+            "impaired": 3
+          }
+        },
+        {
+          "id": "lav-x-limit",
+          "kind": "question",
+          "topic": "The limit",
+          "lines": [
+            "c3-05b.cross.player.02",
+            "c3-05b.cross.lavoie.02"
+          ],
+          "effects": {
+            "impaired": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "mazur",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "maz-couple",
+          "topic": "A couple",
+          "lines": [
+            "c3-05b.direct.haldane.03",
+            "c3-05b.direct.mazur.01"
+          ],
+          "effects": {
+            "before": -8
+          }
+        },
+        {
+          "id": "maz-drift",
+          "topic": "A drift",
+          "lines": [
+            "c3-05b.direct.haldane.04",
+            "c3-05b.direct.mazur.02"
+          ],
+          "effects": {
+            "impaired": -5,
+            "sled": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "maz-x-twelve",
+          "kind": "impeach",
+          "topic": "The twelve-pack",
+          "lines": [
+            "c3-05b.cross.player.03",
+            "c3-05b.cross.mazur.01"
+          ],
+          "effects": {
+            "before": 9
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:cans"
+          ],
+          "after": "said:maz-couple"
+        },
+        {
+          "id": "maz-x-under30",
+          "kind": "impeach",
+          "topic": "Under thirty",
+          "lines": [
+            "c3-05b.cross.player.04",
+            "c3-05b.cross.mazur.02"
+          ],
+          "effects": {
+            "before": 7,
+            "impaired": 3
+          },
+          "composure": 15,
+          "credibility": 25,
+          "requires": [
+            "ev:tolland"
+          ],
+          "after": "said:maz-couple"
+        },
+        {
+          "id": "maz-x-96",
+          "kind": "question",
+          "topic": "Ninety-six",
+          "lines": [
+            "c3-05b.cross.player.05",
+            "c3-05b.cross.mazur.03"
+          ],
+          "effects": {
+            "impaired": 6
+          },
+          "requires": [
+            "ev:sled"
+          ]
+        },
+        {
+          "id": "maz-x-deer",
+          "kind": "question",
+          "topic": "A deer",
+          "lines": [
+            "c3-05b.cross.player.06",
+            "c3-05b.cross.mazur.04"
+          ],
+          "effects": {
+            "sled": 5,
+            "impaired": 2
+          },
+          "requires": [
+            "ev:odell"
+          ]
+        },
+        {
+          "id": "maz-x-press",
+          "kind": "press",
+          "topic": "You looked back",
+          "lines": [
+            "c3-05b.cross.player.07",
+            "c3-05b.cross.mazur.05"
+          ],
+          "effects": {
+            "sled": 8,
+            "impaired": 5
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-05b.cross.mazur.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-05b.broken.mazur.01"
+        ],
+        "effects": {
+          "before": 14,
+          "impaired": 10,
+          "sled": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "readings-ex",
+      "name": "The breath certificate",
+      "description": "Approved instrument, Carrow Police Service: 10:58 p.m., 100 mg per 100 mL; 11:20 p.m., 90 mg per 100 mL. Demand made 10:33 p.m. by Cst. J. Reyes.",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "tolland",
+        "mazur"
+      ],
+      "effects": {
+        "before": 3,
+        "impaired": 2
+      },
+      "requires": [
+        "ev:readings"
+      ],
+      "lines": [
+        "c3-05b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "911-ex",
+      "name": "Theo Brandt's 911 call",
+      "description": "9:21 p.m., 1 min 48 s. \"A sled hit my wife on the river, below Ferry Street. She's not moving. It had blue lights across the front. He slowed down and looked and then he took off toward the Ferry Street landing.\"",
+      "side": "claim",
+      "through": [
+        "theo"
+      ],
+      "effects": {
+        "sled": 8
+      },
+      "requires": [
+        "granted:admit-911"
+      ],
+      "lines": [
+        "c3-05b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "sled-ex",
+      "name": "The sled",
+      "description": "Photos and examination: cracked right front cowl; ski-pole basket wedged in the bumper; blue fibres in the crack matching the complainant's jacket. Dash trip record: 14.2 km, top speed 96 km/h. Trail club limit near the landings: 30 km/h.",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "mazur"
+      ],
+      "effects": {
+        "sled": 9,
+        "impaired": 6
+      },
+      "requires": [
+        "ev:sled"
+      ],
+      "lines": [
+        "c3-05b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "till-ex",
+      "name": "The tavern till record",
+      "description": "Ferry Street Tavern, Tuesday, tab 41: 9:32 p.m., double rye (2 oz). No other items. Closed 10:40 p.m.",
+      "side": "claim",
+      "through": [
+        "odell",
+        "tolland"
+      ],
+      "effects": {
+        "before": 3
+      },
+      "requires": [
+        "ev:till"
+      ],
+      "lines": [
+        "c3-05b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "cans-ex",
+      "name": "The receipt and the empties",
+      "description": "Liquor store receipt from the accused's sled bag: one twelve-pack of lager, 5:52 p.m., paid by the accused's debit card. From the Dombrowski ice shack: eleven empty cans of the same lager.",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "dombrowski",
+        "mazur"
+      ],
+      "effects": {
+        "before": 9
+      },
+      "requires": [
+        "ev:cans"
+      ],
+      "lines": [
+        "c3-05b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "tolland-ex",
+      "name": "Dr. Tolland's report",
+      "description": "Back-calculation to 9:20 p.m. with the 9:32 double rye (2 oz, 40%) removed: 85 to 105 mg per 100 mL. On the accused's stated drinking (two beers c. 7 p.m. plus the double), expected readings under 30. Caveat: drinking within about 20 minutes of 9:20 would lower the low end to about 70.",
+      "side": "claim",
+      "through": [
+        "tolland"
+      ],
+      "effects": {
+        "before": 8,
+        "impaired": 5
+      },
+      "requires": [
+        "ev:tolland"
+      ],
+      "lines": [
+        "c3-05b.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-cans",
+      "party": "claim",
+      "label": "Eleven cans",
+      "issue": "before",
+      "delta": 9,
+      "needs": [
+        "exhibit:cans-ex"
+      ],
+      "lines": [
+        "c3-05b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-subtract",
+      "party": "claim",
+      "label": "Take the rye out",
+      "issue": "before",
+      "delta": 9,
+      "needs": [
+        "said:tol-subtract"
+      ],
+      "lines": [
+        "c3-05b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-strap",
+      "party": "claim",
+      "label": "The helmet strap",
+      "issue": "impaired",
+      "delta": 8,
+      "needs": [
+        "said:odell-door"
+      ],
+      "lines": [
+        "c3-05b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-96",
+      "party": "claim",
+      "label": "Ninety-six",
+      "issue": "impaired",
+      "delta": 8,
+      "needs": [
+        "exhibit:sled-ex"
+      ],
+      "lines": [
+        "c3-05b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-basket",
+      "party": "claim",
+      "label": "Her basket",
+      "issue": "sled",
+      "delta": 8,
+      "needs": [
+        "exhibit:sled-ex"
+      ],
+      "lines": [
+        "c3-05b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-shock",
+      "party": "defence",
+      "label": "For the shock",
+      "issue": "before",
+      "delta": -7,
+      "needs": [
+        "said:maz-drift"
+      ],
+      "lines": [
+        "c3-05b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-seventy",
+      "party": "defence",
+      "label": "Seventy",
+      "issue": "impaired",
+      "delta": -6,
+      "needs": [
+        "said:tol-x-absorbing"
+      ],
+      "lines": [
+        "c3-05b.closing.haldane.02"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "before",
+      "impaired"
+    ],
+    "label": "Impaired operation"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-05b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-05b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-05b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-02-mouthwash"
+      ],
+      "lines": [
+        "c3-05b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-05b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-05b.recall.haldane.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "sledders",
+        "label": "the two sledders and the hunting guide",
+        "size": 3,
+        "lean": -1,
+        "attention": 60,
+        "listens": [
+          "sled",
+          "impaired"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They all ride. They know what ninety-six feels like on river ice, and how many sleds have blue lights."
+      },
+      {
+        "id": "trail",
+        "label": "the runner, the coach and the dog walker",
+        "size": 3,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "impaired"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They use the river trails all winter. They keep looking at the walker by the gallery door."
+      },
+      {
+        "id": "regulars",
+        "label": "the three who drink in the Flats",
+        "size": 3,
+        "lean": -1,
+        "attention": 55,
+        "listens": [
+          "before"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A cook, a roofer and a retired bus driver. They know what a double looks like, and what eleven cans look like."
+      },
+      {
+        "id": "nights",
+        "label": "the night-shift workers",
+        "size": 3,
+        "lean": 0,
+        "attention": 45,
+        "listens": [
+          "before",
+          "sled"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A pharmacist, a security guard and a baker, all running on very little sleep."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-headlamp",
+    "name": "Ainsley Brandt's headlamp",
+    "description": "A scuffed blue headlamp with a cracked strap, still working. The note with it, in careful handwriting: \"Theo says you should have it. It was on.\""
+  },
+  "lines": [
+    {
+      "id": "c3-05b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Venn, a jury, and Ines Haldane, who has spent a whole career explaining breath readings away. This time she doesn't need mouthwash. She's got a double rye with a till receipt."
+    },
+    {
+      "id": "c3-05b.intake.player.01",
+      "speaker": "player",
+      "text": "Why impaired and not over eighty?"
+    },
+    {
+      "id": "c3-05b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Because the rye went down inside the two hours, and over eighty would turn into a side-trial about the after-drinking exception and whether he had any reason to expect a breath demand. I'd rather not give Haldane a second trial inside the first. Impaired is about one thing: the man on that sled at 9:20. So find out what he drank before he got on it."
+    },
+    {
+      "id": "c3-05b.intake.ainsley.01",
+      "speaker": "ainsley",
+      "text": "I don't remember it. I remember Theo's headlamp ahead of me, and then a ceiling. They tell me I'll walk without the frame by summer.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Nobody drinks alone on a river in February. Somebody was with him before he got on that sled. Find them before Haldane's investigator does."
+    },
+    {
+      "id": "c3-05b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Impaired to any degree. Not drunk, not falling down. Any degree, from slight to great. A breath reading helps, but the jury needs to see how he was riding, too."
+    },
+    {
+      "id": "c3-05b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Half that jury will own a sled, or wish they did. Don't make it about snowmobiles. Make it about what he drank."
+    },
+    {
+      "id": "c3-05b.recall.player.01",
+      "speaker": "player",
+      "text": "Haldane and Dr. Tolland again. Last time it was a rinse. This time it's a real drink, and the arithmetic is harder."
+    },
+    {
+      "id": "c3-05b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "Counsel. Twelve people who've all had a drink to steady their nerves. I'd think about that."
+    },
+    {
+      "id": "c3-05b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "You again. Bring your calculator. I've brought a receipt."
+    },
+    {
+      "id": "c3-05b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Members of the jury, Kurtis Mazur walked into a bar and drank a double rye in one swallow, in front of a bartender, with the till running. The Crown's whole case is a breath reading taken after it."
+    },
+    {
+      "id": "c3-05b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "A man who's just hit something in the dark shakes. His hands fumble. He goes pale. You'll hear all of that described as drunk."
+    },
+    {
+      "id": "c3-05b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "Blue light bars are on half the sleds on that river. You'll hear about one of them."
+    },
+    {
+      "id": "c3-05b.lead.theo.01",
+      "speaker": "theo",
+      "text": "He looked back. I saw his visor turn. Then he opened it up and went.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05b.lead.odell.01",
+      "speaker": "odell",
+      "text": "He smelled like a brewery coming in the door. And there aren't any deer on the Sallow at Ferry Street. Not in thirty years."
+    },
+    {
+      "id": "c3-05b.lead.dombrowski.01",
+      "speaker": "dombrowski",
+      "text": "I said a couple to the cop. I didn't know about the lady then. I'm not lying for him now.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-05b.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "Eleven cans from a twelve-pack he paid for himself. I wrote it all down, with the time. I always do now."
+    },
+    {
+      "id": "c3-05b.lead.player.01",
+      "speaker": "player",
+      "text": "Her pole basket in his bumper, her jacket in his cowl, and ninety-six on the dash."
+    },
+    {
+      "id": "c3-05b.lead.tolland.01",
+      "speaker": "tolland",
+      "text": "I can take the rye out. I can't take out drinks I don't know about, so I need to know when the last can went down."
+    },
+    {
+      "id": "c3-05b.lead.lavoie.01",
+      "speaker": "lavoie",
+      "text": "Blue lights are the fashion. I've asked the club to ban them. Nobody listens to the groomer."
+    },
+    {
+      "id": "c3-05b.motion.venn.01",
+      "speaker": "venn",
+      "text": "A minute after the event, with his wife unconscious at his knees. If that isn't spontaneous, nothing is. The jury may hear it."
+    },
+    {
+      "id": "c3-05b.motion.venn.02",
+      "speaker": "venn",
+      "text": "Mr. Brandt is here and will testify. I see no need for the jury to hear him twice, once at his most distressing. The recording stays out."
+    },
+    {
+      "id": "c3-05b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Ninety-six kilometres an hour by a ski track is dangerous. I'll give you that, and so will he. What I won't give you is a drunk. Take the dangerous operation, and Mrs. Brandt doesn't have to come to court on a walker."
+    },
+    {
+      "id": "c3-05b.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, Kurtis Mazur bought a twelve-pack at 5:52 that night. Eleven empties were in the shack where he spent the evening."
+    },
+    {
+      "id": "c3-05b.opening.player.02",
+      "speaker": "player",
+      "text": "You'll hear a toxicologist take the double rye out of his breath readings entirely. What's left is still too much."
+    },
+    {
+      "id": "c3-05b.opening.player.03",
+      "speaker": "player",
+      "text": "The sled's own dash says ninety-six kilometres an hour, where the limit is thirty."
+    },
+    {
+      "id": "c3-05b.opening.player.04",
+      "speaker": "player",
+      "text": "He walked into that bar smelling of beer, and couldn't undo his own helmet strap."
+    },
+    {
+      "id": "c3-05b.opening.player.05",
+      "speaker": "player",
+      "text": "Police found Ainsley Brandt's ski-pole basket jammed in his bumper."
+    },
+    {
+      "id": "c3-05b.opening.player.06",
+      "speaker": "player",
+      "text": "He told the bartender he'd hit a deer."
+    },
+    {
+      "id": "c3-05b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Brandt, what did you see?"
+    },
+    {
+      "id": "c3-05b.direct.theo.01",
+      "speaker": "theo",
+      "text": "A sled coming up the river fast, weaving, with a blue light bar across the front. It drifted out of the lane and into our track. I heard it hit her."
+    },
+    {
+      "id": "c3-05b.direct.player.02",
+      "speaker": "player",
+      "text": "What did the rider do?"
+    },
+    {
+      "id": "c3-05b.direct.theo.02",
+      "speaker": "theo",
+      "text": "Slowed down. Looked back. I saw the visor turn toward us. Then he opened it up and went for the Ferry Street landing.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05b.direct.player.03",
+      "speaker": "player",
+      "text": "Was Ainsley lit?"
+    },
+    {
+      "id": "c3-05b.direct.theo.03",
+      "speaker": "theo",
+      "text": "Headlamp on, reflective strips on her jacket. She was in the track. I know because that's where I found her."
+    },
+    {
+      "id": "c3-05b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Brandt, you were twenty metres ahead, facing away, at night. You turned after the impact."
+    },
+    {
+      "id": "c3-05b.cross.theo.01",
+      "speaker": "theo",
+      "text": "I turned when I heard the engine change. I saw the end of it, and him leaving."
+    },
+    {
+      "id": "c3-05b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "You can't tell this jury how many sleds on the Sallow have blue light bars."
+    },
+    {
+      "id": "c3-05b.cross.theo.02",
+      "speaker": "theo",
+      "text": "No. I can tell them one hit my wife and went to Ferry Street."
+    },
+    {
+      "id": "c3-05b.direct.player.04",
+      "speaker": "player",
+      "text": "Mrs. Brandt, what were your injuries?"
+    },
+    {
+      "id": "c3-05b.direct.ainsley.01",
+      "speaker": "ainsley",
+      "text": "A broken pelvis and a broken thigh bone. Nine weeks in Westbank General and rehab. I teach piano. I couldn't sit at one until last month.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05b.direct.player.05",
+      "speaker": "player",
+      "text": "Where were you skiing?"
+    },
+    {
+      "id": "c3-05b.direct.ainsley.02",
+      "speaker": "ainsley",
+      "text": "In the track, behind Theo. Every Tuesday for six years. We never ski the sled lane. Nobody sensible does."
+    },
+    {
+      "id": "c3-05b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "Mrs. Brandt, I'm so sorry. You don't remember the moment itself, do you?"
+    },
+    {
+      "id": "c3-05b.cross.ainsley.01",
+      "speaker": "ainsley",
+      "text": "No. I remember Theo's light, and then a ceiling."
+    },
+    {
+      "id": "c3-05b.direct.player.06",
+      "speaker": "player",
+      "text": "Mr. Odell, how did the accused seem when he came in?"
+    },
+    {
+      "id": "c3-05b.direct.odell.01",
+      "speaker": "odell",
+      "text": "White. He asked me to undo his helmet strap because his fingers wouldn't work it. And he smelled of beer before I'd poured him anything."
+    },
+    {
+      "id": "c3-05b.direct.player.07",
+      "speaker": "player",
+      "text": "What did you serve him?"
+    },
+    {
+      "id": "c3-05b.direct.odell.02",
+      "speaker": "odell",
+      "text": "A double rye, measured with a jigger. He put it back in one go and said, \"For the shock. I think I hit a deer on the river.\" I gave him water after that."
+    },
+    {
+      "id": "c3-05b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "Mr. Odell, a man who's just hit something in the dark would be white and shaky, wouldn't he? Fumbling with a strap?"
+    },
+    {
+      "id": "c3-05b.cross.odell.01",
+      "speaker": "odell",
+      "text": "Could be. Shock doesn't smell like beer, though."
+    },
+    {
+      "id": "c3-05b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "A big night, a man in distress. You might have poured heavy."
+    },
+    {
+      "id": "c3-05b.cross.odell.02",
+      "speaker": "odell",
+      "text": "Thirty years with a jigger, ma'am. The till says double because it was a double."
+    },
+    {
+      "id": "c3-05b.direct.player.08",
+      "speaker": "player",
+      "text": "Constable, what did you find at 10:25?"
+    },
+    {
+      "id": "c3-05b.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "A sled with a blue light bar in the tavern lot, the cowl cracked and a ski-pole basket wedged in the bumper. The accused was at the bar. I arrested him and made the breath demand."
+    },
+    {
+      "id": "c3-05b.direct.player.09",
+      "speaker": "player",
+      "text": "Did he say anything about drinking?"
+    },
+    {
+      "id": "c3-05b.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "\"I had the one here. For the shock.\" I wrote it down with the time. He didn't mention anywhere else."
+    },
+    {
+      "id": "c3-05b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "Constable, he walked to your car without help. Steady on his feet. No slurring."
+    },
+    {
+      "id": "c3-05b.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "He was steady. He was also very careful about it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-05b.direct.player.10",
+      "speaker": "player",
+      "text": "Mr. Dombrowski, how much did Kurtis drink at your shack?"
+    },
+    {
+      "id": "c3-05b.direct.dombrowski.01",
+      "speaker": "dombrowski",
+      "text": "Six, maybe seven. I had three or four. It was his twelve-pack."
+    },
+    {
+      "id": "c3-05b.direct.player.11",
+      "speaker": "player",
+      "text": "When did he finish his last one?"
+    },
+    {
+      "id": "c3-05b.direct.dombrowski.02",
+      "speaker": "dombrowski",
+      "text": "Before nine. We'd quit fishing. He was sitting there with an empty for a while, talking about leaving."
+    },
+    {
+      "id": "c3-05b.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Mr. Dombrowski, the night of the crash you told Constable Reyes, and I quote, Kurtis had \"a couple\"."
+    },
+    {
+      "id": "c3-05b.cross.dombrowski.01",
+      "speaker": "dombrowski",
+      "text": "I did say that. I said it to keep him out of trouble. I didn't know about her yet.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-05b.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "You've known Kurtis since high school. You'd want to help him."
+    },
+    {
+      "id": "c3-05b.cross.dombrowski.02",
+      "speaker": "dombrowski",
+      "text": "I did want to. That's why I lied the first time.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05b.direct.player.12",
+      "speaker": "player",
+      "text": "Dr. Tolland, what was his blood alcohol at 9:20 if we take out the double rye entirely?"
+    },
+    {
+      "id": "c3-05b.direct.tolland.01",
+      "speaker": "tolland",
+      "text": "At least 85, and more probably near 105. On his own account, two beers around seven and the double, he'd have blown under 30. He blew 100."
+    },
+    {
+      "id": "c3-05b.direct.player.13",
+      "speaker": "player",
+      "text": "What does that mean for riding a snowmobile at night?"
+    },
+    {
+      "id": "c3-05b.direct.tolland.02",
+      "speaker": "tolland",
+      "text": "At 80 and above, everyone's ability to divide attention is impaired: the trail, the throttle, the dark, all at once. That's not a matter of tolerance. Experienced drinkers simply hide it better."
+    },
+    {
+      "id": "c3-05b.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "Doctor, if Mr. Mazur finished his last cans just before he left the shack, some of that alcohol wasn't in his blood yet at 9:20."
+    },
+    {
+      "id": "c3-05b.cross.tolland.01",
+      "speaker": "tolland",
+      "text": "That's right. If he drank them at nine, my low end drops to about 70. Mr. Dombrowski says the last can was before nine and he sat with it empty a while."
+    },
+    {
+      "id": "c3-05b.exhibit.player.01",
+      "speaker": "player",
+      "text": "One hundred, members of the jury, and ninety."
+    },
+    {
+      "id": "c3-05b.exhibit.player.02",
+      "speaker": "player",
+      "text": "One minute after the crash: blue lights, and toward the Ferry Street landing."
+    },
+    {
+      "id": "c3-05b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Her basket in his bumper, and ninety-six on his dash."
+    },
+    {
+      "id": "c3-05b.exhibit.player.04",
+      "speaker": "player",
+      "text": "One double, at 9:32. Nothing else on the tab."
+    },
+    {
+      "id": "c3-05b.exhibit.player.05",
+      "speaker": "player",
+      "text": "A twelve-pack he bought at 5:52, and eleven empties by nine."
+    },
+    {
+      "id": "c3-05b.exhibit.player.06",
+      "speaker": "player",
+      "text": "Take the rye out completely, and he's still at eighty-five or more."
+    },
+    {
+      "id": "c3-05b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Ms. Lavoie, how many sleds use that stretch on a winter night?"
+    },
+    {
+      "id": "c3-05b.direct.lavoie.01",
+      "speaker": "lavoie",
+      "text": "Ten, fifteen. Half of them have the blue light bars now. I've asked the club to ban them."
+    },
+    {
+      "id": "c3-05b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "And the ski track and the sled lane?"
+    },
+    {
+      "id": "c3-05b.direct.lavoie.02",
+      "speaker": "lavoie",
+      "text": "Four metres apart with wands between, and they cross at the Ferry Street landing. No sign at the crossing. I've asked for one of those too."
+    },
+    {
+      "id": "c3-05b.cross.player.01",
+      "speaker": "player",
+      "text": "Mrs. Brandt was hit a few hundred metres below the landing. Not at the crossing."
+    },
+    {
+      "id": "c3-05b.cross.lavoie.01",
+      "speaker": "lavoie",
+      "text": "If that's where she was, then no. Down there the sled lane's on its own side of the wands."
+    },
+    {
+      "id": "c3-05b.cross.player.02",
+      "speaker": "player",
+      "text": "What's the club's speed limit near the landings?"
+    },
+    {
+      "id": "c3-05b.cross.lavoie.02",
+      "speaker": "lavoie",
+      "text": "Thirty. Most people do fifty. Ninety-six is crazy, down there."
+    },
+    {
+      "id": "c3-05b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Mr. Mazur, how much had you had to drink before you got on the sled?"
+    },
+    {
+      "id": "c3-05b.direct.mazur.01",
+      "speaker": "mazur",
+      "text": "A couple of beers at Kip's, around seven. Then nothing for two hours. I was fine to ride."
+    },
+    {
+      "id": "c3-05b.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "What did you think you'd hit?"
+    },
+    {
+      "id": "c3-05b.direct.mazur.02",
+      "speaker": "mazur",
+      "text": "A drift, or a deer. Something. I looked back and couldn't see anything. I went up to the tavern to calm down and I had the rye because I was shaking.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-05b.cross.player.03",
+      "speaker": "player",
+      "text": "A couple of beers. You bought a twelve-pack at 5:52 and there were eleven empties in Kip's shack by nine."
+    },
+    {
+      "id": "c3-05b.cross.mazur.01",
+      "speaker": "mazur",
+      "text": "Kip drank a lot of those.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-05b.cross.player.04",
+      "speaker": "player",
+      "text": "On your story, Dr. Tolland says you'd have blown under thirty. You blew a hundred."
+    },
+    {
+      "id": "c3-05b.cross.mazur.02",
+      "speaker": "mazur",
+      "text": "I don't know about any of that science."
+    },
+    {
+      "id": "c3-05b.cross.player.05",
+      "speaker": "player",
+      "text": "Your own dash says ninety-six kilometres an hour, by the landings, by a ski track."
+    },
+    {
+      "id": "c3-05b.cross.mazur.03",
+      "speaker": "mazur",
+      "text": "Everybody opens it up on the straight. I wasn't by the landing yet."
+    },
+    {
+      "id": "c3-05b.cross.player.06",
+      "speaker": "player",
+      "text": "You told Mr. Odell you'd hit a deer. Have you ever seen a deer on the Sallow below Ferry Street?"
+    },
+    {
+      "id": "c3-05b.cross.mazur.04",
+      "speaker": "mazur",
+      "text": "I don't know what I saw."
+    },
+    {
+      "id": "c3-05b.cross.player.07",
+      "speaker": "player",
+      "text": "You slowed. You looked back. You saw a headlamp in the snow, and you rode away from it to a bar."
+    },
+    {
+      "id": "c3-05b.cross.mazur.05",
+      "speaker": "mazur",
+      "text": "I saw a light, okay? I saw a light and I knew, and I thought if I go back I'm done. I'm done anyway.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05b.cross.mazur.06",
+      "speaker": "mazur",
+      "text": "I couldn't see anything."
+    },
+    {
+      "id": "c3-05b.broken.mazur.01",
+      "speaker": "mazur",
+      "text": "It was more than a couple. It was most of the twelve. I knew I shouldn't ride. Kip said stay and I said it's six kilometres of river, what's going to happen. I had it pinned on the straight because I wanted to be home. Then there was a light right in front of me. I had the rye because I thought it would cover it. That's the truth.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05b.closing.player.01",
+      "speaker": "player",
+      "text": "He bought a twelve-pack at 5:52. By nine there were eleven empties. The double rye at 9:32 is real. It's just the last drink of the night, not the first."
+    },
+    {
+      "id": "c3-05b.closing.player.02",
+      "speaker": "player",
+      "text": "Dr. Tolland took the rye out completely. What's left is eighty-five or more, at 9:20, on that sled."
+    },
+    {
+      "id": "c3-05b.closing.player.03",
+      "speaker": "player",
+      "text": "Shock doesn't smell like beer. A man who couldn't undo his own helmet strap had been riding a sled at ninety-six minutes before."
+    },
+    {
+      "id": "c3-05b.closing.player.04",
+      "speaker": "player",
+      "text": "Ninety-six where the limit is thirty, out of his lane and into a ski track. That's what impaired looks like on a river."
+    },
+    {
+      "id": "c3-05b.closing.player.05",
+      "speaker": "player",
+      "text": "Whatever he says he hit, her pole basket was in his bumper."
+    },
+    {
+      "id": "c3-05b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "He drank a double rye in one swallow because he was shaking. The breath reading measured that drink. You can't be sure it measured anything else."
+    },
+    {
+      "id": "c3-05b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "The Crown's own expert told you that if the last beers went down late, the low end is seventy. If you can't be sure, you must acquit."
+    },
+    {
+      "id": "c3-05b.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Members of the jury, on the charge of impaired operation causing bodily harm, how do you find the accused? Guilty. Thank you. Mr. Mazur, I'll order a pre-sentence report. Your release is revoked."
+    },
+    {
+      "id": "c3-05b.outcome.theo.01",
+      "speaker": "theo",
+      "text": "She asked me to tell you she's playing again. Scales, mostly. It's the best sound in the house.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Haldane gave them a receipt. You gave them the eleven cans before it. A jury can count."
+    },
+    {
+      "id": "c3-05b.outcome.venn.02",
+      "speaker": "venn",
+      "text": "The accused stands convicted, though not of the offence as charged. I'll hear sentencing submissions."
+    },
+    {
+      "id": "c3-05b.outcome.theo.02",
+      "speaker": "theo",
+      "text": "Convicted. Not of the whole of it, though. That's the part she'll ask about.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A conviction, and no more sleds for him for a good long while. It isn't everything. Make sure you know which part you didn't get, and why."
+    },
+    {
+      "id": "c3-05b.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-05b.outcome.theo.03",
+      "speaker": "theo",
+      "text": "She has a walker in the front room and he has his sled back. You explain it to her.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "You had a twelve-pack, a pole basket and a toxicologist. Next time, tell me before you let one of those go."
+    },
+    {
+      "id": "c3-05b.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Members of the jury, you've told me you can't reach a verdict. I won't ask you again. I declare a mistrial, and thank you for your service."
+    },
+    {
+      "id": "c3-05b.outcome.theo.04",
+      "speaker": "theo",
+      "text": "Some of them thought it was the rye. One drink at a bar, and some of them couldn't see past it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "That double was always going to be the loudest thing in the room. If you retry it, put the twelve-pack in front of them before Haldane says the word \"shock\"."
+    },
+    {
+      "id": "c3-05b.outcome.venn.05",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Mazur, you're free to go."
+    },
+    {
+      "id": "c3-05b.outcome.theo.05",
+      "speaker": "theo",
+      "text": "He looked back at her. He looked right at her, and he rode to a bar.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05b.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Haldane made it about one drink with a receipt. You needed it to be about everything he drank without one.",
+      "emotion": "stern"
+    }
+  ]
+}
