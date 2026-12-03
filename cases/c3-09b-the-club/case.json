@@ -1932,17 +1932,18 @@
     {
       "id": "c3-09b.outcome.fairweather.02",
       "speaker": "fairweather",
-      "text": "The jury has returned its verdict."
+      "text": "Mr. Ellery, on your plea of guilty, I accept the joint submission. Four years, and a restitution order in favour of the members."
     },
     {
       "id": "c3-09b.outcome.sobczak.02",
       "speaker": "sobczak",
-      "text": "I don't understand what happens now."
+      "text": "Four years. Some of us won't be here when he gets out, and he'll still owe us.",
+      "emotion": "upset"
     },
     {
       "id": "c3-09b.outcome.crake.02",
       "speaker": "crake",
-      "text": "Sit down with Mrs. Sobczak and explain it slowly. Then come and see me."
+      "text": "A guilty plea is a conviction, and Helen never had to sit in that box. Go and tell her yourself why the casino isn't in the agreed facts."
     },
     {
       "id": "c3-09b.outcome.fairweather.03",
