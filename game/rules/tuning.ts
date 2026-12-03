@@ -170,6 +170,18 @@ export const TUNING = {
     readerAttention: 10,
   },
 
+  /** The Court of Appeal (game/rules/panel.ts), stage 4. */
+  panel: {
+    /** Justices on a panel. A majority decides. */
+    size: 3,
+    /** How far a justice must accept a ground (their own board plus lean) to allow the appeal on it. */
+    bar: 60,
+    /** Share of an unsupported answer's effects that swings back against the side that gave it. */
+    answerBackfire: 0.5,
+    /** Lean lost with the asking justice for an answer the record doesn't support. */
+    unsupportedSway: 3,
+  },
+
   /** The firm (game/rules/firm.ts): stage 3's file choices and mentored junior. */
   firm: {
     /** A colleague's chance of winning a file of difficulty d is skill - d x perDifficulty. */

@@ -161,6 +161,61 @@ Civil trials stay judge alone.
 Write the blocs for the case: who would really be on a Carrow jury for it,
 and what they'd listen for. `docs/bible/STAGE3.md` has the house rules.
 
+## Court of Appeal (stage 4)
+
+A Court of Appeal file has `"court": "appeal"` and `"verdictBy": "panel"`,
+and writes its own `panel` (docs/TRIAL-RULES.md, "The Court of Appeal"). It
+uses the same fields as a trial, read a little differently:
+
+- **`claim` is the appellant, `defence` the respondent.** The player is
+  usually the appellant, appealing a conviction; on a Crown appeal of an
+  acquittal the player is the respondent (`"playerParty": "defence"`).
+- **Issues are the grounds of appeal**, two to five. `start` is how far the
+  court accepts the ground before anyone speaks. `remedy` says what the
+  court orders if it allows the appeal on that ground: `acquittal`,
+  `new-trial` (the default) or `substitute` (a lesser verdict or sentence: a
+  partial result), with an optional `label` for the words read out.
+- **Investigation is reading the record**: the transcript, the exhibits,
+  trial counsel's file, and the leads the trial missed. On appeal the record
+  is what the player has read, so a submission's `needs` (and an answer's)
+  may name anything investigation finds; the respondent's may name anything
+  in `opponent.knows`.
+- **Theories are the factum's lead arguments**, and their themes are the
+  grounds argued first. A theme on a ground a justice cares about wins that
+  justice a little.
+- **The one motion is usually the fresh-evidence application.** Witnesses
+  are heard only if it's granted: give each one `"requires":
+  ["granted:<motion id>"]`. A file with no fresh evidence has no witnesses.
+- **Closing points are the oral submissions.** The appellant makes theirs
+  first, then the respondent.
+- No `lesser`, no `jury`, and no appeal from the decision.
+
+`panel.justices` is exactly three:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | a cast id; `judge.id` (the presiding justice) must be one of the three |
+| `lean` | where they start, in proof points: positive toward the appellant. Keep it between −4 and 4; the most it can reach is 12 |
+| `listens` | the grounds this justice cares about most (shown to the player, and a theme or submission on them moves this justice more) |
+| `dissent` | line ids this justice reads when the court splits and they are in the minority. Write it to work either way the court went, or name the side they'd have taken |
+
+`panel.questions` are the questions from the bench. Each follows one
+submission (`after`, a closing point id; one question per submission) and
+is put to the side that made it:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | unique in the case |
+| `justice` | the justice who asks |
+| `after` | the submission it interrupts |
+| `lines` | the question |
+| `answers` | two or more: `id`, `label` (the button), `lines`, `effects`, optional `needs` (what the answer leans on; if the side can't support it, it backfires) and `sway` (how the asking justice takes it: lean toward the answering side, negative for an answer that costs goodwill) |
+
+Write at least one answer that's right only if the player read the right
+part of the record, and one honest concession that gives a little ground
+but keeps the justice's respect. The respondent answers on its own, with the
+best answer it can support.
+
 ## The docket, file pairs and packs
 
 `cases/career/docket.json` holds each path's stages in play order. A stage

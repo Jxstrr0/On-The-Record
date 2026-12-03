@@ -201,9 +201,18 @@ const CUE_TEXT: Record<JuryCue, string> = {
   nod: 'nod along with',
 };
 
+/** The same, for one person (a justice of the Court of Appeal). */
+const CUE_TEXT_ONE: Record<JuryCue, string> = {
+  'lean-in': 'leans in',
+  restless: 'shifts in their seat',
+  notes: 'writes something down',
+  frown: 'frowns at',
+  nod: 'nods along with',
+};
+
 /** One line for the log: "The three retirees in the front row lean in." `sideName` gives "the Crown", "the defence". */
 export function cueText(b: JuryBloc, m: JuryMove, sideName: (p: Party) => string): string {
   const who = b.label.charAt(0).toUpperCase() + b.label.slice(1);
-  const verb = CUE_TEXT[m.cue];
+  const verb = (b.size === 1 ? CUE_TEXT_ONE : CUE_TEXT)[m.cue];
   return m.toward && (m.cue === 'frown' || m.cue === 'nod') ? `${who} ${verb} ${sideName(m.toward)}.` : `${who} ${verb}.`;
 }

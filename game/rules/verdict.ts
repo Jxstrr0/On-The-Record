@@ -2,9 +2,11 @@
 // Judge alone (stages 1 and 2, and some King's Bench trials): each issue is
 // decided by comparing its proof with the threshold. A jury (King's Bench,
 // from stage 3) decides from each bloc's own view of the board
-// (game/rules/jury.ts), and must be unanimous.
+// (game/rules/jury.ts), and must be unanimous. The Court of Appeal (stage 4)
+// is three justices, and a majority decides (game/rules/panel.ts).
 
 import { hasJury, juryVerdict, type JuryState, type Vote } from './jury.ts';
+import { hasPanel, panelDecision, panelLabel, type PanelVote } from './panel.ts';
 import { TUNING } from './tuning.ts';
 import type { CaseFile, Party } from './types.ts';
 
@@ -21,14 +23,29 @@ export interface Verdict {
   points: number;
   /** A jury's verdict: how each bloc voted, and whether it hung. */
   jury?: { votes: Record<string, Vote>; hung: boolean };
+  /** The Court of Appeal's decision: each justice's vote, the order made and who dissented. */
+  panel?: { votes: Record<string, PanelVote>; grounds: string[]; remedy: string | null; dissent: string | null };
 }
 
 export function threshold(c: CaseFile): number {
+  if (c.verdictBy === 'panel') return TUNING.panel.bar;
   return c.kind === 'criminal' ? TUNING.threshold.criminal : TUNING.threshold.civil;
 }
 
 export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?: JuryState): Verdict {
   const bar = threshold(c);
+  if (jury && hasPanel(c)) {
+    const d = panelDecision(c, jury, bar);
+    const outcome = outcomeFor(c.playerParty, d.result);
+    return {
+      proved: d.proved,
+      result: d.result,
+      outcome,
+      label: panelLabel(c, d),
+      points: recordPoints(c.difficulty, outcome),
+      panel: { votes: d.votes, grounds: d.grounds, remedy: d.remedy, dissent: d.dissent },
+    };
+  }
   if (jury && hasJury(c) && c.kind === 'criminal') {
     const j = juryVerdict(c, jury, bar);
     const label = j.hung

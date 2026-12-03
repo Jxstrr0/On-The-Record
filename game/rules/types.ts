@@ -50,6 +50,23 @@ export interface Issue {
   question: string; // "Was it Dale Marchuk at the door?"
   /** Proof when the trial opens, before prep shifts. */
   start: number;
+  /**
+   * Court of Appeal only: what the panel orders if it allows the appeal on
+   * this ground (default: a new trial). The issue is then a ground of appeal,
+   * and its proof is how far the panel accepts it.
+   */
+  remedy?: Remedy;
+}
+
+/**
+ * What a Court of Appeal orders when it allows an appeal on a ground:
+ * acquittal (an acquittal is entered), new-trial (the case goes back for a
+ * new trial), substitute (a lesser verdict or sentence replaces the one
+ * appealed: a partial result). `label` replaces the default words.
+ */
+export interface Remedy {
+  kind: 'acquittal' | 'new-trial' | 'substitute';
+  label?: string;
 }
 
 export interface Theme {
@@ -201,6 +218,53 @@ export interface Jury {
   blocs: JuryBloc[];
 }
 
+/**
+ * One justice of a Court of Appeal panel (docs/TRIAL-RULES.md, "The Court of
+ * Appeal"). A justice hears the hearing like a jury bloc of one that never
+ * stops listening: their own copy of the board, a lean (positive toward the
+ * appellant) and the grounds they care about most.
+ */
+export interface PanelJustice {
+  id: string; // a cast id
+  /** Starting lean in proof points, positive toward the appellant. */
+  lean: number;
+  /** Grounds (issues) this justice cares about most. */
+  listens: string[];
+  /** Read out after the decision when this justice is the one in the minority. */
+  dissent?: string[];
+}
+
+/** An answer to a question from the bench. */
+export interface PanelAnswer {
+  id: string;
+  /** Short label for the button. */
+  label: string;
+  lines: string[];
+  effects: Effects;
+  /** What the answer leans on: ids the answering side must know (the record, its brief). Unsupported answers backfire. */
+  needs?: Requires;
+  /** How the asking justice takes it: lean toward the answering side (negative: against it). */
+  sway?: number;
+}
+
+/** A question one justice puts to counsel right after a submission. */
+export interface PanelQuestion {
+  id: string;
+  /** The justice who asks (a panel justice id). */
+  justice: string;
+  /** Asked right after this submission (a closing point id); the side that made it answers. */
+  after: string;
+  /** The question itself. */
+  lines: string[];
+  answers: PanelAnswer[];
+}
+
+/** The Court of Appeal: three justices and the questions they ask. */
+export interface Panel {
+  justices: PanelJustice[];
+  questions: PanelQuestion[];
+}
+
 export interface Lesser {
   /** If these issues are proved but the full charge isn't, the result is partial. */
   issues: string[];
@@ -244,7 +308,8 @@ export interface CaseFile {
   path: 'defence' | 'crown' | 'shared';
   stage: 1 | 2 | 3 | 4;
   difficulty: 1 | 2 | 3 | 4 | 5;
-  verdictBy: 'judge' | 'jury';
+  /** judge: judge alone. jury: King's Bench jury. panel: the Court of Appeal (three justices, majority). */
+  verdictBy: 'judge' | 'jury' | 'panel';
   intake: {
     charge: string;
     summary: string;
@@ -284,6 +349,13 @@ export interface CaseFile {
   recall?: Recall[];
   /** The jury, for a case with `verdictBy: "jury"` (King's Bench, criminal). */
   jury?: Jury;
+  /**
+   * The Court of Appeal panel, for a case with `verdictBy: "panel"`. On
+   * appeal, `claim` is the appellant (who must make out a ground) and
+   * `defence` the respondent; `c.judge` is the presiding justice. Witnesses
+   * are heard only on a fresh-evidence application.
+   */
+  panel?: Panel;
   /** Optional overrides for the action-point budget per phase. */
   ap?: Partial<Record<'case' | 'closing', number>>;
   memento: { id: string; name: string; description: string };

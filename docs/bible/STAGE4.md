@@ -28,9 +28,9 @@ From `docs/HANDOFF.md` section 5. After each verdict, the player gets one short 
 - **Focus.** Criminal, corporate or injury. This changes which earned files arrive in slots 5 to 7.
 - **Firm health.** One number: the player's record plus the associates' records. Reaching certain levels promotes the player from founder to named partner, and from named partner to managing partner.
 
-## The Court of Appeal (engine work)
+## The Court of Appeal (built, 0.66.0.0)
 
-A new hearing type for slots 6 to 8. It builds on the appeal model in `game/rules/appeal.ts`, but this time the player argues it.
+A new hearing type for slots 6 to 8, built on the trial engine (`game/rules/panel.ts`; rules in `docs/TRIAL-RULES.md`, "The Court of Appeal"; format in `docs/CASE-FORMAT.md`). This time the player argues the appeal.
 
 - **No witnesses.** The record is fixed. The player builds grounds from the trial transcript and argues them in front of a three-judge panel.
 - **The panel asks questions.** Each judge has a concern, so the player has to answer it, not just recite their argument.
