@@ -34,3 +34,52 @@ describe('visemeTrack', () => {
     }
   });
 });
+
+describe('visemeTrack with recorded timings', () => {
+  const words = [
+    { word: 'Get', start: 0, end: 0.2 },
+    { word: 'paid.', start: 1.0, end: 1.4 },
+  ];
+
+  it('lasts as long as the recording', () => {
+    expect(visemeTrack('Get paid.', words).duration).toBeCloseTo(1.55, 5);
+  });
+
+  it('puts each word where the voice says it', () => {
+    const track = visemeTrack('Get paid.', words);
+    // "paid" opens on p: lips closed near the start of the word, not before.
+    expect(track.at(1.03)?.PP ?? 0).toBeGreaterThan(0.5);
+    expect(track.at(0.6)?.PP ?? 0).toBe(0);
+    // In the gap between words the mouth rests.
+    expect(Object.values(track.at(0.6) ?? {}).every((v) => v === 0)).toBe(true);
+  });
+
+  it('matches every timed line in public/voice to its case text', async () => {
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const timings = JSON.parse(readFileSync('public/voice/timings.json', 'utf8')) as {
+      lines: Record<string, { text: string; words: { word: string; start: number; end: number }[] }>;
+    };
+    const texts = new Map<string, string>();
+    for (const dir of readdirSync('cases', { withFileTypes: true })) {
+      if (!dir.isDirectory()) continue;
+      let raw: string;
+      try {
+        raw = readFileSync(`cases/${dir.name}/case.json`, 'utf8');
+      } catch {
+        continue;
+      }
+      JSON.stringify(JSON.parse(raw), (k, v: unknown) => {
+        if (v && typeof v === 'object' && 'id' in v && 'text' in v) {
+          const line = v as { id: unknown; text: unknown };
+          if (typeof line.id === 'string' && typeof line.text === 'string') texts.set(line.id, line.text);
+        }
+        return v;
+      });
+    }
+    for (const [id, line] of Object.entries(timings.lines)) {
+      expect(texts.get(id), id).toBe(line.text);
+      expect(line.words.map((w) => w.word).join(' ')).toBe(line.text);
+      for (const w of line.words) expect(w.end).toBeGreaterThanOrEqual(w.start);
+    }
+  });
+});

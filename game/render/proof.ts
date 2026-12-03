@@ -7,8 +7,9 @@
 // The room is drawn unlit with its baked lightmap (MeshBasicMaterial: the
 // surface texture × the Cycles lighting), like Lombard's shop. The witness
 // is lit live by a sky light, the low winter sun and a soft environment, so
-// she can move. Mouth shapes come from the text for now (placeholder timing
-// until recorded voice lines arrive, which will bring exact timings).
+// she can move. Mouth shapes come from the text. A line that has been
+// recorded uses the recording's word timings (public/voice/timings.json);
+// the rest use guessed timing.
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -16,7 +17,7 @@ import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { el } from '../ui/dom.ts';
-import { visemeTrack, type VisemeKey } from './visemes.ts';
+import { visemeTrack, type VisemeKey, type WordTiming } from './visemes.ts';
 
 interface CornerManifest {
   lightmapScale: number;
@@ -61,6 +62,9 @@ export async function startProof(root: HTMLElement): Promise<void> {
   const playBtn = el('button', { class: 'btn btn--primary', type: 'button', disabled: '' }, 'Play a line');
   const camBar = el('div', { class: 'proof__cams', role: 'group', 'aria-label': 'Camera' });
   const fps = el('span', { class: 'proof__fps' });
+  const GUESSED_NOTE = 'Pipeline test. No voice yet: the mouth follows the words with placeholder timing.';
+  const TIMED_NOTE = 'Pipeline test. This line is recorded: the mouth follows the real voice timing (sound to come).';
+  const note = el('p', { class: 'proof__note' }, GUESSED_NOTE);
   root.replaceChildren(
     el(
       'main',
@@ -74,7 +78,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
         el('label', { class: 'proof__pick' }, 'On the stand ', picker),
         el('div', { class: 'proof__line' }, speaker, subtitle),
         playBtn,
-        el('p', { class: 'proof__note' }, 'Pipeline test. No voice yet: the mouth follows the words with placeholder timing.'),
+        note,
         status,
       ),
     ),
@@ -113,6 +117,17 @@ export async function startProof(root: HTMLElement): Promise<void> {
   } catch {
     status.textContent = 'Could not load the test files. Check the connection and reload.';
     return;
+  }
+  // Recorded lines' word timings, matched by their text. Optional: without
+  // the file every line just uses guessed timing.
+  const timed = new Map<string, WordTiming[]>();
+  try {
+    const t = (await fetch(`${base}voice/timings.json`).then((r) => r.json())) as {
+      lines: Record<string, { text: string; words: WordTiming[] }>;
+    };
+    for (const line of Object.values(t.lines)) timed.set(line.text, line.words);
+  } catch {
+    // No timings: fine.
   }
   const asked = new URLSearchParams(location.search).get('who');
   const firstId = cast.some((c) => c.id === asked) ? (asked as string) : (cast.find((c) => c.id === 'haddad') ?? cast[0])?.id;
@@ -321,7 +336,9 @@ export async function startProof(root: HTMLElement): Promise<void> {
     const text = lines[lineIndex % lines.length] ?? '';
     lineIndex++;
     subtitle.textContent = text;
-    speech = visemeTrack(text);
+    const words = timed.get(text);
+    note.textContent = words ? TIMED_NOTE : GUESSED_NOTE;
+    speech = visemeTrack(text, words);
     speechStart = timer.getElapsed();
     fadeTo('talk');
   });
