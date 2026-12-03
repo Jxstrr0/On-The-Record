@@ -45,4 +45,6 @@ built in code (`art/court/corner.py`).
 | Library | Licence |
 | --- | --- |
 | three.js | MIT |
+| meshoptimizer decoder (in three.js, used for the 3D files) | MIT |
+| Basis Universal transcoder (`public/basis/`, copied from three.js) | Apache 2.0 |
 | sfc32 and cyrb128 (in `game/rules/rng.ts`) | Public domain |

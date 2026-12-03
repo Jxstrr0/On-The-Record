@@ -1,0 +1,143 @@
+name: Build 3D
+
+# Rebuilds the 3D test scenes with headless Blender (art/README.md), packs
+# them (tools/pack.mjs), and commits the result to the branch it ran on.
+#
+# From the GitHub app: Actions → Build 3D → Run workflow → pick a branch
+# (not main) and a quality → Run. The new files land on that branch, so
+# they arrive on main through its pull request like any other change.
+#
+# Two jobs, the same split as Lombard's bake: "build" runs Blender and the
+# npm packages with a read-only token and keeps no token in git, then hands
+# its files on as a run artifact. "commit" holds the write token but runs no
+# package code: it only downloads those files and commits them.
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: 'preview = 1024 px lightmap, about 6 minutes; full = 2048 px, about 30 minutes'
+        type: choice
+        options: [preview, full]
+        default: preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-3d-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Pinned on purpose; change all three together, never "latest".
+  BLENDER_VERSION: '5.3.0'
+  BLENDER_SERIES: '5.3'
+  # Blender's own published checksum (download.blender.org/release/Blender5.3/blender-5.3.0.sha256).
+  BLENDER_SHA256: dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05
+
+jobs:
+  build:
+    if: github.ref != 'refs/heads/main'
+    # Standard runner only: larger runners are always billed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The cache holds Blender's download as it came; it's checked against
+      # Blender's checksum every run before it's unpacked.
+      - name: Cache the Blender download
+        id: blender-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/blender-dl
+          key: blender-dl-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Download Blender ${{ env.BLENDER_VERSION }}
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender-dl
+          curl -fsSL --retry 3 -o ~/blender-dl/blender.tar.xz "https://download.blender.org/release/Blender${BLENDER_SERIES}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          echo "${BLENDER_SHA256}  $HOME/blender-dl/blender.tar.xz" | sha256sum -c -
+
+      - name: Check and unpack Blender
+        run: |
+          echo "${BLENDER_SHA256}  $HOME/blender-dl/blender.tar.xz" | sha256sum -c -
+          mkdir -p ~/blender
+          tar -xJf ~/blender-dl/blender.tar.xz -C ~/blender --strip-components=1
+
+      - name: Blender system libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libx11-6
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: npm ci
+        run: npm ci --ignore-scripts
+
+      - name: Courtroom corner (${{ inputs.quality }})
+        run: ~/blender/blender --background --factory-startup --python art/court/corner.py -- --quality ${{ inputs.quality }}
+
+      - name: Witness (Amira Haddad)
+        run: ~/blender/blender --background --factory-startup --python art/people/build.py -- --id haddad
+
+      - name: Pack (meshopt + KTX2)
+        run: node tools/pack.mjs
+
+      - name: Upload the build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-3d
+          path: |
+            art/out/court/
+            public/proof/
+          retention-days: 14
+
+  commit:
+    # No npm, no Blender, no package code: only git and the runner's gh.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch the files from the first job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dl=$(mktemp -d)
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n build-3d -D "$dl"
+          test -d "$dl/public/proof/court"
+          test -d "$dl/art/out/court"
+          echo "BUILD_DL=$dl" >> "$GITHUB_ENV"
+
+      - name: Commit to ${{ github.ref_name }}
+        env:
+          QUALITY: ${{ inputs.quality }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for i in 1 2 3 4; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard FETCH_HEAD
+            # Only the two places the build writes come across.
+            rm -rf public/proof/court public/proof/people
+            cp -r "$BUILD_DL/public/proof/court" "$BUILD_DL/public/proof/people" public/proof/
+            cp "$BUILD_DL"/art/out/court/*.jpg art/out/court/
+            git add -A public/proof art/out/court
+            if git diff --cached --quiet; then
+              echo "nothing changed"
+              exit 0
+            fi
+            git commit -q -m "Build 3D test scenes ($QUALITY)"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1

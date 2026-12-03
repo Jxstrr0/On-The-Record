@@ -8,10 +8,10 @@
   "blender": "5.3.0",
   "files": {
     "glb": "corner.glb",
-    "lightmap": "corner_lightmap.png"
+    "lightmap": "corner_lightmap.ktx2"
   },
   "witness": [
-    1.0,
+    1,
     0.3,
     -2.25
   ],
@@ -24,7 +24,7 @@
         3.9
       ],
       "target": [
-        1.0,
+        1,
         1.45,
         -2.2
       ],
@@ -38,7 +38,7 @@
         0.7
       ],
       "target": [
-        1.0,
+        1,
         1.86,
         -2.25
       ],
@@ -48,11 +48,11 @@
       "name": "wide",
       "position": [
         3.5,
-        2.0,
+        2,
         4.95
       ],
       "target": [
-        -1.0,
+        -1,
         1.75,
         -2.6
       ],

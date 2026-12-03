@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+// Packs the Blender exports in art/out/tmp/raw/ into small files for the game
+// in public/proof/:
+//   court/corner.glb            meshopt-compressed, surface textures as KTX2 (ETC1S)
+//   court/corner_lightmap.ktx2  the baked light, KTX2 (UASTC + Zstd)
+//   people/<id>.glb             meshopt-compressed, face shapes stored sparse
+// KTX2 textures stay compressed on the phone's GPU (about a sixth of the
+// memory of a JPEG or PNG once decoded). Run after the art scripts:
+//   node tools/pack.mjs
+import { copyFile, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS, KHRTextureBasisu } from '@gltf-transform/extensions';
+import { dedup, meshopt, prune, quantize, sparse } from '@gltf-transform/functions';
+import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+import { encodeToKTX2 } from 'ktx2-encoder';
+import jpeg from 'jpeg-js';
+import { PNG } from 'pngjs';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const RAW = path.join(ROOT, 'art/out/tmp/raw');
+const OUT = path.join(ROOT, 'public/proof');
+
+await MeshoptEncoder.ready;
+await MeshoptDecoder.ready;
+const io = new NodeIO()
+  .registerExtensions(ALL_EXTENSIONS)
+  .registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+
+function decodeImage(buffer) {
+  const b = Buffer.from(buffer);
+  if (b[0] === 0x89 && b[1] === 0x50) {
+    const png = PNG.sync.read(b);
+    return { data: new Uint8Array(png.data), width: png.width, height: png.height };
+  }
+  const img = jpeg.decode(b, { useTArray: true, formatAsRGBA: true, maxMemoryUsageInMB: 1024 });
+  return { data: new Uint8Array(img.data), width: img.width, height: img.height };
+}
+
+/** The Basis encoder prints every mip level; keep the log readable. */
+async function quiet(fn) {
+  const write = process.stdout.write;
+  process.stdout.write = () => true;
+  try {
+    return await fn();
+  } finally {
+    process.stdout.write = write;
+  }
+}
+
+async function packRoom(name) {
+  const doc = await io.read(path.join(RAW, 'court', `${name}.glb`));
+  await doc.transform(
+    dedup(),
+    // keepAttributes: the lightmap's uv1 isn't referenced by any glTF texture.
+    prune({ keepExtras: true, keepAttributes: true }),
+    // 14-bit texture coordinates keep the lightmap islands crisp.
+    quantize({ quantizeTexcoord: 14, quantizePosition: 14 }),
+    meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
+  );
+  const textures = doc.getRoot().listTextures();
+  if (textures.length) doc.createExtension(KHRTextureBasisu).setRequired(true);
+  for (const tex of textures) {
+    const ktx2 = await quiet(() =>
+      encodeToKTX2(new Uint8Array(tex.getImage()), {
+        isUASTC: false,
+        qualityLevel: 200,
+        compressionLevel: 2,
+        needSupercompression: true,
+        isPerceptual: true,
+        isSetKTX2SRGBTransferFunc: true,
+        generateMipmap: true,
+        imageDecoder: decodeImage,
+      }),
+    );
+    tex.setImage(ktx2).setMimeType('image/ktx2');
+  }
+  await io.write(path.join(OUT, 'court', `${name}.glb`), doc);
+
+  const png = await readFile(path.join(RAW, 'court', `${name}_lightmap.png`));
+  const lightmap = await quiet(() =>
+    encodeToKTX2(new Uint8Array(png), {
+      isUASTC: true,
+      uastcLDRQualityLevel: 2,
+      needSupercompression: true,
+      isPerceptual: true,
+      isSetKTX2SRGBTransferFunc: true,
+      generateMipmap: true,
+      // Lightmaps are smooth, so rate-distortion tuning costs little and halves the size.
+      enableRDO: true,
+      rdoQualityLevel: 1,
+      imageDecoder: decodeImage,
+    }),
+  );
+  await writeFile(path.join(OUT, 'court', `${name}_lightmap.ktx2`), lightmap);
+
+  const manifest = JSON.parse(await readFile(path.join(RAW, 'court', `${name}.json`), 'utf8'));
+  manifest.files = { glb: `${name}.glb`, lightmap: `${name}_lightmap.ktx2` };
+  await writeFile(path.join(OUT, 'court', `${name}.json`), JSON.stringify(manifest, null, 2) + '\n');
+  return [`court/${name}.glb`, `court/${name}_lightmap.ktx2`];
+}
+
+async function packPerson(id) {
+  const doc = await io.read(path.join(RAW, 'people', `${id}.glb`));
+  await doc.transform(
+    dedup(),
+    prune({ keepExtras: true }),
+    // Face shapes move only the face: store just the vertices that move.
+    sparse({ ratio: 1 / 3 }),
+    quantize(),
+    meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
+  );
+  await io.write(path.join(OUT, 'people', `${id}.glb`), doc);
+  await copyFile(path.join(RAW, 'people', `${id}.json`), path.join(OUT, 'people', `${id}.json`));
+  return [`people/${id}.glb`];
+}
+
+const written = [];
+for (const f of await readdir(path.join(RAW, 'court')).catch(() => [])) {
+  if (f.endsWith('.glb')) written.push(...(await packRoom(f.slice(0, -4))));
+}
+for (const f of await readdir(path.join(RAW, 'people')).catch(() => [])) {
+  if (f.endsWith('.glb')) written.push(...(await packPerson(f.slice(0, -4))));
+}
+for (const f of written) console.log(`[pack] ${f}: ${((await stat(path.join(OUT, f))).size / 1024).toFixed(0)} KB`);

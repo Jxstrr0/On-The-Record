@@ -28,6 +28,12 @@ proven.
 
 ## Log
 
+- **3 December 2026, 0.2.1.0.** The 3D test's files are packed by
+  `tools/pack.mjs` (meshopt, sparse face shapes, KTX2): 4.4 MB down to
+  2.1 MB with no visible change. New **Build 3D** workflow rebuilds and
+  packs the scenes in Actions on any branch but `main` (Blender 5.3.0,
+  checksum-checked) and commits the result to that branch.
+
 - **3 December 2026.** Pipeline proof, first pass. `art/court/corner.py`
   builds a Provincial Court corner (witness box, bench on its dais, clerk's
   desk, counsel table, ash panelling, the arms of Northmark, clerestory and a
@@ -40,8 +46,7 @@ proven.
   draw calls), the witness lit live, idle/talk/listen clips, blinks, eyes
   and head that follow the camera, and mouth shapes from the text with
   placeholder timing. Still to do: one voiced line (needs an ElevenLabs
-  quote and a yes), Draco/KTX2 packing, a bake workflow in Actions, and a
-  measurement on a real mid-range phone.
+  quote and a yes) and a measurement on a real mid-range phone.
 
 - **3 December 2026, 0.1.0.0.** Case 1 playable in text on the phone: case
   file, case board with prep days, pretrial (offer, theory, motion), the

@@ -10,8 +10,10 @@ ARKit face shapes), keeps only the face shapes the game drives, adds three
 motion-capture clips from the same library (idle, talk, listen), shrinks
 the textures, and writes:
 
-    public/proof/people/<id>.glb
-    public/proof/people/<id>.json   morph target names the game uses
+    art/out/tmp/raw/people/<id>.glb
+    art/out/tmp/raw/people/<id>.json   morph target names the game uses
+
+then `node tools/pack.mjs` compresses it into public/proof/people/.
 """
 
 from __future__ import annotations
@@ -29,7 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import kit  # noqa: E402
 
 ROOT = kit.ART.parent
-OUT = ROOT / "public" / "proof" / "people"
+# Raw exports; tools/pack.mjs compresses them into public/proof/people/.
+OUT = kit.ART / "out" / "tmp" / "raw" / "people"
 
 # Pinned to one commit of github.com/microsoft/Microsoft-Rocketbox so a
 # rebuild always gets the same files.
