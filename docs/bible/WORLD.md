@@ -84,6 +84,9 @@ Provincial Police, which has a marine unit on the lake.
 | **Corrigan Developments** | Condominium developer run by Vivian Corrigan; sister company to her uncle's Corrigan Civil. Building the Meridian; Ostrander Bell's biggest client. | d3-10b |
 | **The Meridian** | Corrigan Developments' 32-storey condominium tower on Riverside Drive downtown; a bus shelter by the sidewalk hoarding. The top of its material hoist fell in a May windstorm (d3-10b). | d3-10b |
 | **Talbot Hoist Rentals** | Was the province's biggest hoist rental company: erected, inspected and ran its hoists (monthly visual tie-in checks, quarterly dye tests, park the car below 60 km/h of wind). Paid its insurance limit after the Meridian and went under. | d3-10b |
+| **Demchuk Transport** | One truck, one owner-driver, a yard and a bungalow on an acreage at the edge of Ironbridge off Range Road 30; a yard barbecue every summer. | c3-01a |
+| **Breck Coin & Stamp** | Coin shop in Old Market; photographs every seller and keeps a purchase book. | c3-01a |
+| **The Greyhorn Co-op** | Grocery, hardware, cardlock and farm supply counter in Greyhorn; a member-elected board sets all pay (bylaw 7.3: "except through the payroll"); members' dividend cut to nothing after the Lavallee fraud. | c3-01b |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
