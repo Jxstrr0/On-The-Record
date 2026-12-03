@@ -1,0 +1,1597 @@
+{
+  "id": "d3-03a-the-inspector",
+  "title": "R. v. Duchene",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Breach of trust by a public officer",
+    "summary": "Marc Duchene has inspected houses for the City of Carrow for twenty-four years. Over two years he passed nineteen new homes built by Gaudet Homes, fourteen of them on the first visit. In the same two years Rennie Gaudet gave him a $4,000 barbecue, a week at Gaudet's cabin at Kettle Lake, and a set of winter tires. The Crown says an inspector who takes gifts from a builder he inspects has sold his office. Marc says Rennie is married to his cousin.",
+    "client": "duchene",
+    "prepDays": 6,
+    "lines": [
+      "d3-03a.intake.amadi.01",
+      "d3-03a.intake.player.01",
+      "d3-03a.intake.amadi.02",
+      "d3-03a.intake.duchene.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-03a.outcome.rao.01",
+      "d3-03a.outcome.duchene.01",
+      "d3-03a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-03a.outcome.achterberg.01",
+      "d3-03a.outcome.duchene.02",
+      "d3-03a.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-03a.outcome.rao.02",
+      "d3-03a.outcome.duchene.03",
+      "d3-03a.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Senior Crown",
+      "recurring": true
+    },
+    {
+      "id": "duchene",
+      "name": "Marc Duchene",
+      "role": "your client, 57, City of Carrow building inspector"
+    },
+    {
+      "id": "gaudet",
+      "name": "Rennie Gaudet",
+      "role": "owner, Gaudet Homes"
+    },
+    {
+      "id": "kasper",
+      "name": "Yvette Kasper",
+      "role": "City of Carrow auditor"
+    },
+    {
+      "id": "tobin",
+      "name": "Wilf Tobin",
+      "role": "chief building official, Marc Duchene's supervisor"
+    },
+    {
+      "id": "ulrich",
+      "name": "Linnea Ulrich",
+      "role": "structural engineer"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:first-pass"
+    ],
+    "themes": [
+      {
+        "id": "three-gifts",
+        "label": "Three gifts",
+        "issues": [
+          "benefit"
+        ],
+        "lines": [
+          "d3-03a.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "fourteen",
+        "label": "Fourteen of nineteen",
+        "issues": [
+          "influence"
+        ],
+        "lines": [
+          "d3-03a.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "public-trust",
+        "label": "The public trust",
+        "issues": [
+          "purpose"
+        ],
+        "lines": [
+          "d3-03a.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "benefit",
+      "name": "Gifts in office",
+      "question": "Did Marc accept benefits from a builder he regulated, knowing he was?",
+      "start": 90
+    },
+    {
+      "id": "influence",
+      "name": "His inspections",
+      "question": "Were Marc's inspections of Gaudet homes bent by the gifts?",
+      "start": 95
+    },
+    {
+      "id": "purpose",
+      "name": "A marked departure",
+      "question": "Was this a serious, marked departure from what the public is owed: using his office for something other than the public good?",
+      "start": 94
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-duchene",
+        "label": "Meet Marc at his kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Twenty-four years in a hard hat.",
+        "summary": "Rennie Gaudet married Marc's cousin Doreen in 2009. The barbecue was a sixtieth-birthday present for Marc's wife; the cabin week was a family reunion with forty people. Marc says he bought the winter tires himself, from Rennie's shop account, and paid cash. In 2022, when the Gaudet files started coming to him, he says he emailed his boss to ask if someone else should take them.",
+        "reveals": [
+          "fact:family",
+          "fact:disclosed",
+          "fact:tires-paid"
+        ],
+        "lines": [
+          "d3-03a.lead.duchene.01"
+        ]
+      },
+      {
+        "id": "email",
+        "label": "Search the city's email server",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Did he really write to his boss?",
+        "summary": "March 2022, Marc to Wilf Tobin, chief building official: \"Re: Gaudet files. Rennie Gaudet is married to my cousin. Should someone else take his inspections? Happy to swap.\" Tobin opened it the same day and never answered. Eleven Gaudet files were assigned to Marc after it.",
+        "requires": [
+          "fact:disclosed"
+        ],
+        "reveals": [
+          "ev:disclosure-email",
+          "fact:tobin-read"
+        ],
+        "lines": [
+          "d3-03a.lead.player.01"
+        ]
+      },
+      {
+        "id": "tires",
+        "label": "Find the tire receipt",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Marc says he paid.",
+        "summary": "Prairie Tire & Lube, November 2023: four winter tires, mounted, $640, \"paid cash: M. Duchene\". Rennie's statement to police says he \"gave Marc a set of tires\".",
+        "requires": [
+          "fact:tires-paid"
+        ],
+        "reveals": [
+          "ev:tire-receipt"
+        ],
+        "lines": [
+          "d3-03a.lead.player.02"
+        ]
+      },
+      {
+        "id": "audit",
+        "label": "Take the city auditor's numbers apart",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Fourteen of nineteen.",
+        "summary": "The audit counts a \"first-pass\" as any file closed in one booking. Nine of Marc's fourteen were final inspections, which pass first time city-wide 78% of the time; the auditor compared them against all inspection stages, where the average is 61%. By stage, Marc's Gaudet rate is ordinary.",
+        "reveals": [
+          "fact:audit-flaw"
+        ],
+        "lines": [
+          "d3-03a.lead.player.03"
+        ]
+      },
+      {
+        "id": "reinspect",
+        "label": "Hire an engineer to re-inspect the houses",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Are the houses any good?",
+        "summary": "Linnea Ulrich, a structural engineer, inspected eight of the fourteen Gaudet homes Marc passed first time. All met code. She'd have flagged one deck ledger as \"tighten at next maintenance\", nothing more.",
+        "reveals": [
+          "ev:reinspection"
+        ],
+        "lines": [
+          "d3-03a.lead.ulrich.01"
+        ]
+      },
+      {
+        "id": "gaudet-deal",
+        "label": "Read the Crown's deal with Gaudet",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Why is the builder not charged?",
+        "summary": "Rennie Gaudet has a written agreement: in exchange for testifying, the Crown won't charge him with offering a benefit to an official. He signed it two days after the city pulled his builder's licence.",
+        "reveals": [
+          "ev:gaudet-deal"
+        ],
+        "lines": [
+          "d3-03a.lead.player.04"
+        ]
+      },
+      {
+        "id": "neighbours",
+        "label": "Ask Marc's neighbours about him",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Character.",
+        "summary": "Everyone on the street likes Marc. Nobody knows anything about Rennie Gaudet. Achterberg won't dispute that he's liked.",
+        "reveals": [],
+        "lines": [
+          "d3-03a.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [],
+  "offer": {
+    "label": "Plead to the bylaw offence",
+    "terms": "Marc pleads guilty under the city's code of conduct bylaw to accepting a gift over $200, pays a $2,500 fine and resigns. The criminal charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:disclosure-email",
+        "ev:tire-receipt",
+        "ev:reinspection",
+        "ev:gaudet-deal"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-03a.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "family",
+      "label": "Family, not a bribe",
+      "summary": "Rennie is family. The gifts were family gifts, and the houses were sound.",
+      "themes": [
+        {
+          "id": "cousin",
+          "label": "His cousin's husband",
+          "issues": [
+            "benefit",
+            "purpose"
+          ],
+          "lines": [
+            "d3-03a.opening.player.01"
+          ]
+        },
+        {
+          "id": "sound",
+          "label": "Sound houses",
+          "issues": [
+            "influence"
+          ],
+          "lines": [
+            "d3-03a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-asked",
+      "label": "He asked to be taken off",
+      "summary": "Marc told his boss about the conflict and asked to swap the files. The city kept sending them.",
+      "requires": [
+        "ev:disclosure-email"
+      ],
+      "shift": {
+        "purpose": -4
+      },
+      "themes": [
+        {
+          "id": "swap",
+          "label": "\"Happy to swap\"",
+          "issues": [
+            "purpose"
+          ],
+          "lines": [
+            "d3-03a.opening.player.03"
+          ]
+        },
+        {
+          "id": "eleven",
+          "label": "Eleven more files",
+          "issues": [
+            "purpose",
+            "benefit"
+          ],
+          "lines": [
+            "d3-03a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nothing-bought",
+      "label": "Nothing was bought",
+      "summary": "An engineer checked the houses: all to code. The audit compared the wrong numbers. If Gaudet bought something, there's nothing to show for it.",
+      "requires": [
+        "ev:reinspection"
+      ],
+      "shift": {
+        "influence": -3
+      },
+      "themes": [
+        {
+          "id": "to-code",
+          "label": "All to code",
+          "issues": [
+            "influence"
+          ],
+          "lines": [
+            "d3-03a.opening.player.05"
+          ]
+        },
+        {
+          "id": "wrong-numbers",
+          "label": "The wrong numbers",
+          "issues": [
+            "influence"
+          ],
+          "lines": [
+            "d3-03a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "gaudet",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "gau-why",
+          "topic": "Why the gifts",
+          "lines": [
+            "d3-03a.direct.achterberg.01",
+            "d3-03a.direct.gaudet.01"
+          ],
+          "effects": {
+            "influence": 7,
+            "purpose": 5
+          }
+        },
+        {
+          "id": "gau-tires",
+          "topic": "The tires",
+          "lines": [
+            "d3-03a.direct.achterberg.02",
+            "d3-03a.direct.gaudet.02"
+          ],
+          "effects": {
+            "benefit": 5
+          }
+        },
+        {
+          "id": "gau-everyone",
+          "topic": "How it works",
+          "lines": [
+            "d3-03a.direct.achterberg.03",
+            "d3-03a.direct.gaudet.03"
+          ],
+          "effects": {
+            "purpose": 4
+          },
+          "objection": "speculation"
+        }
+      ],
+      "cross": [
+        {
+          "id": "gau-x-receipt",
+          "kind": "impeach",
+          "topic": "The tire receipt",
+          "lines": [
+            "d3-03a.cross.player.01",
+            "d3-03a.cross.gaudet.01"
+          ],
+          "effects": {
+            "benefit": -6
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:tire-receipt"
+          ],
+          "after": "said:gau-tires"
+        },
+        {
+          "id": "gau-x-deal",
+          "kind": "question",
+          "topic": "The deal",
+          "lines": [
+            "d3-03a.cross.player.02",
+            "d3-03a.cross.gaudet.02"
+          ],
+          "effects": {
+            "influence": -5,
+            "purpose": -3
+          },
+          "requires": [
+            "ev:gaudet-deal"
+          ]
+        },
+        {
+          "id": "gau-x-doreen",
+          "kind": "question",
+          "topic": "Doreen",
+          "lines": [
+            "d3-03a.cross.player.03",
+            "d3-03a.cross.gaudet.03"
+          ],
+          "effects": {
+            "benefit": -3,
+            "purpose": -4
+          },
+          "requires": [
+            "fact:family"
+          ]
+        },
+        {
+          "id": "gau-x-press",
+          "kind": "press",
+          "topic": "Selling a story",
+          "lines": [
+            "d3-03a.cross.player.04",
+            "d3-03a.cross.gaudet.04"
+          ],
+          "effects": {
+            "influence": -6,
+            "purpose": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-03a.cross.gaudet.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-03a.broken.gaudet.01"
+        ],
+        "effects": {
+          "influence": -7,
+          "purpose": -5
+        }
+      }
+    },
+    {
+      "id": "kasper",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "kas-rate",
+          "topic": "First-pass rate",
+          "lines": [
+            "d3-03a.direct.achterberg.04",
+            "d3-03a.direct.kasper.01"
+          ],
+          "effects": {
+            "influence": 8
+          }
+        },
+        {
+          "id": "kas-others",
+          "topic": "Other inspectors",
+          "lines": [
+            "d3-03a.direct.achterberg.05",
+            "d3-03a.direct.kasper.02"
+          ],
+          "effects": {
+            "influence": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kas-x-stage",
+          "kind": "question",
+          "topic": "By stage",
+          "lines": [
+            "d3-03a.cross.player.05",
+            "d3-03a.cross.kasper.01"
+          ],
+          "effects": {
+            "influence": -6
+          },
+          "requires": [
+            "fact:audit-flaw"
+          ]
+        },
+        {
+          "id": "kas-x-houses",
+          "kind": "question",
+          "topic": "The houses",
+          "lines": [
+            "d3-03a.cross.player.06",
+            "d3-03a.cross.kasper.02"
+          ],
+          "effects": {
+            "influence": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "tobin",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "tob-never",
+          "topic": "Never told",
+          "lines": [
+            "d3-03a.direct.achterberg.06",
+            "d3-03a.direct.tobin.01"
+          ],
+          "effects": {
+            "purpose": 7,
+            "benefit": 3
+          }
+        },
+        {
+          "id": "tob-policy",
+          "topic": "The policy",
+          "lines": [
+            "d3-03a.direct.achterberg.07",
+            "d3-03a.direct.tobin.02"
+          ],
+          "effects": {
+            "benefit": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tob-x-email",
+          "kind": "impeach",
+          "topic": "March 2022",
+          "lines": [
+            "d3-03a.cross.player.07",
+            "d3-03a.cross.tobin.01"
+          ],
+          "effects": {
+            "purpose": -9,
+            "benefit": -3
+          },
+          "composure": 30,
+          "credibility": 40,
+          "requires": [
+            "ev:disclosure-email"
+          ],
+          "after": "said:tob-never"
+        },
+        {
+          "id": "tob-x-assigned",
+          "kind": "question",
+          "topic": "Who assigned them",
+          "lines": [
+            "d3-03a.cross.player.08",
+            "d3-03a.cross.tobin.02"
+          ],
+          "effects": {
+            "purpose": -5
+          },
+          "requires": [
+            "fact:tobin-read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duchene",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "duc-family",
+          "topic": "Family",
+          "lines": [
+            "d3-03a.direct.player.01",
+            "d3-03a.direct.duchene.01"
+          ],
+          "effects": {
+            "benefit": -4,
+            "purpose": -4
+          }
+        },
+        {
+          "id": "duc-asked",
+          "topic": "He asked",
+          "lines": [
+            "d3-03a.direct.player.02",
+            "d3-03a.direct.duchene.02"
+          ],
+          "effects": {
+            "purpose": -6
+          }
+        },
+        {
+          "id": "duc-bellamy",
+          "topic": "Bellamy Crescent",
+          "lines": [
+            "d3-03a.direct.player.03",
+            "d3-03a.direct.duchene.03"
+          ],
+          "effects": {
+            "influence": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "duc-x-policy",
+          "kind": "question",
+          "topic": "Twenty-three signatures",
+          "lines": [
+            "d3-03a.cross.achterberg.01",
+            "d3-03a.cross.duchene.01"
+          ],
+          "effects": {
+            "benefit": 5
+          }
+        },
+        {
+          "id": "duc-x-cabin",
+          "kind": "question",
+          "topic": "Kettle Lake",
+          "lines": [
+            "d3-03a.cross.achterberg.02",
+            "d3-03a.cross.duchene.02"
+          ],
+          "effects": {
+            "benefit": 3
+          }
+        },
+        {
+          "id": "duc-x-press",
+          "kind": "press",
+          "topic": "Knew how it looked",
+          "lines": [
+            "d3-03a.cross.achterberg.03",
+            "d3-03a.cross.duchene.03"
+          ],
+          "effects": {
+            "purpose": 6,
+            "benefit": 3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-03a.cross.duchene.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-03a.broken.duchene.01"
+        ],
+        "effects": {
+          "purpose": 7,
+          "benefit": 4
+        }
+      }
+    },
+    {
+      "id": "ulrich",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:reinspect"
+      ],
+      "direct": [
+        {
+          "id": "ulr-code",
+          "topic": "All to code",
+          "lines": [
+            "d3-03a.direct.player.04",
+            "d3-03a.direct.ulrich.01"
+          ],
+          "effects": {
+            "influence": -6
+          }
+        },
+        {
+          "id": "ulr-ledger",
+          "topic": "The deck ledger",
+          "lines": [
+            "d3-03a.direct.player.05",
+            "d3-03a.direct.ulrich.02"
+          ],
+          "effects": {
+            "influence": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ulr-x-eight",
+          "kind": "question",
+          "topic": "Eight, not fourteen",
+          "lines": [
+            "d3-03a.cross.achterberg.04",
+            "d3-03a.cross.ulrich.01"
+          ],
+          "effects": {
+            "influence": 3
+          }
+        },
+        {
+          "id": "ulr-x-hired",
+          "kind": "question",
+          "topic": "Paid by the defence",
+          "lines": [
+            "d3-03a.cross.achterberg.05",
+            "d3-03a.cross.ulrich.02"
+          ],
+          "effects": {
+            "influence": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "email-ex",
+      "name": "Marc's March 2022 email to Wilf Tobin",
+      "description": "\"Re: Gaudet files. Rennie Gaudet is married to my cousin. Should someone else take his inspections? Happy to swap.\" Opened by W. Tobin the same day. No reply.",
+      "side": "defence",
+      "through": [
+        "tobin",
+        "duchene"
+      ],
+      "effects": {
+        "purpose": -7
+      },
+      "requires": [
+        "ev:disclosure-email"
+      ],
+      "lines": [
+        "d3-03a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "receipt-ex",
+      "name": "the Prairie Tire & Lube receipt",
+      "description": "Four winter tires, mounted, $640. \"Paid cash: M. Duchene.\" November 2023.",
+      "side": "defence",
+      "through": [
+        "gaudet",
+        "duchene"
+      ],
+      "effects": {
+        "benefit": -4
+      },
+      "requires": [
+        "ev:tire-receipt"
+      ],
+      "lines": [
+        "d3-03a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "reinspect-ex",
+      "name": "Linnea Ulrich's re-inspection report",
+      "description": "Eight of the fourteen first-pass Gaudet homes inspected: all meet code. One deck ledger noted for maintenance.",
+      "side": "defence",
+      "through": [
+        "ulrich"
+      ],
+      "effects": {
+        "influence": -4
+      },
+      "requires": [
+        "ev:reinspection"
+      ],
+      "lines": [
+        "d3-03a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "policy-ex",
+      "name": "the city's signed gift policy",
+      "description": "\"No gift or benefit over $200 from any person whose work you inspect.\" Signed annually by M. Duchene, 2001 to 2024.",
+      "side": "claim",
+      "through": [
+        "tobin",
+        "duchene"
+      ],
+      "effects": {
+        "benefit": 5
+      },
+      "lines": [
+        "d3-03a.exhibit.achterberg.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-email",
+      "party": "defence",
+      "label": "\"Happy to swap\"",
+      "issue": "purpose",
+      "delta": -7,
+      "needs": [
+        "exhibit:email-ex"
+      ],
+      "lines": [
+        "d3-03a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-tobin",
+      "party": "defence",
+      "label": "Read the same day",
+      "issue": "purpose",
+      "delta": -7,
+      "needs": [
+        "impeached:tob-x-email"
+      ],
+      "lines": [
+        "d3-03a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-receipt",
+      "party": "defence",
+      "label": "He paid for the tires",
+      "issue": "benefit",
+      "delta": -5,
+      "needs": [
+        "impeached:gau-x-receipt"
+      ],
+      "lines": [
+        "d3-03a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-houses",
+      "party": "defence",
+      "label": "Every house to code",
+      "issue": "influence",
+      "delta": -7,
+      "needs": [
+        "said:ulr-code"
+      ],
+      "lines": [
+        "d3-03a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-stage",
+      "party": "defence",
+      "label": "Like with like",
+      "issue": "influence",
+      "delta": -7,
+      "needs": [
+        "said:kas-x-stage"
+      ],
+      "lines": [
+        "d3-03a.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-bellamy",
+      "party": "defence",
+      "label": "He failed him five times",
+      "issue": "influence",
+      "delta": -5,
+      "needs": [
+        "said:duc-bellamy"
+      ],
+      "lines": [
+        "d3-03a.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-gifts",
+      "party": "claim",
+      "label": "Three gifts",
+      "issue": "benefit",
+      "delta": 6,
+      "needs": [
+        "said:gau-tires"
+      ],
+      "lines": [
+        "d3-03a.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "c-rate",
+      "party": "claim",
+      "label": "Fourteen of nineteen",
+      "issue": "influence",
+      "delta": 6,
+      "needs": [
+        "said:kas-rate"
+      ],
+      "lines": [
+        "d3-03a.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "c-policy",
+      "party": "claim",
+      "label": "Twenty-three signatures",
+      "issue": "benefit",
+      "delta": 5,
+      "needs": [
+        "exhibit:policy-ex"
+      ],
+      "lines": [
+        "d3-03a.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "c-moving",
+      "party": "claim",
+      "label": "Keep my files moving",
+      "issue": "purpose",
+      "delta": 6,
+      "needs": [
+        "said:gau-why"
+      ],
+      "lines": [
+        "d3-03a.closing.achterberg.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-03a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-03a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-03a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-03a.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-03a.recall.achterberg.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "inspection-tag",
+    "name": "A green PASSED tag",
+    "description": "One of Marc's old City of Carrow inspection tags, his badge number stamped on it, a twist of wire still through the hole. \"Every one of those meant something,\" he said, and left it on your desk."
+  },
+  "lines": [
+    {
+      "id": "d3-03a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "A building inspector and a builder's barbecue. Achterberg has charged it as breach of trust, which means he thinks it's about the office, not the money."
+    },
+    {
+      "id": "d3-03a.intake.player.01",
+      "speaker": "player",
+      "text": "Breach of trust needs more than a gift. It needs him to have used his job for something other than the public good."
+    },
+    {
+      "id": "d3-03a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Then find out whether the houses are any good. If they're sound, what did Gaudet buy?"
+    },
+    {
+      "id": "d3-03a.intake.duchene.01",
+      "speaker": "duchene",
+      "text": "Rennie's family. You don't refuse a birthday present from family. I know how it looks. I've known how it looks for two years.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-03a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "City email is kept for seven years. If he ever told anyone about the cousin, it's on a server somewhere."
+    },
+    {
+      "id": "d3-03a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "The leading case on breach of trust says a marked departure from the standard expected of the office. A gift alone isn't enough. I'll brief it."
+    },
+    {
+      "id": "d3-03a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Rao reads the Crown's chart before the Crown does. If the audit's numbers are wrong, she'll want to see them taken apart, line by line."
+    },
+    {
+      "id": "d3-03a.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. You beat me on a bridge. I've brought a building this time. Shall we see if it stands?"
+    },
+    {
+      "id": "d3-03a.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "We've met. You'll find I haven't changed my methods. They work."
+    },
+    {
+      "id": "d3-03a.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A barbecue, a cabin and four tires, My Lady, from the one builder whose homes he passed fastest."
+    },
+    {
+      "id": "d3-03a.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Fourteen of nineteen on the first visit. Other inspectors pass this builder barely half the time."
+    },
+    {
+      "id": "d3-03a.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "An inspector holds the public's trust in every house he signs. He sold it for patio furniture."
+    },
+    {
+      "id": "d3-03a.lead.duchene.01",
+      "speaker": "duchene",
+      "text": "I wrote to Wilf. I said, Rennie's married to my cousin, should someone else take his houses? He never wrote back. The files kept coming."
+    },
+    {
+      "id": "d3-03a.lead.player.01",
+      "speaker": "player",
+      "text": "\"Should someone else take his inspections?\" Read the same day. Never answered. Eleven more files sent to him after it."
+    },
+    {
+      "id": "d3-03a.lead.player.02",
+      "speaker": "player",
+      "text": "Six hundred and forty dollars, cash, in Marc's name. Gaudet told the police he gave them to him."
+    },
+    {
+      "id": "d3-03a.lead.player.03",
+      "speaker": "player",
+      "text": "She compared his finals against everyone's everything. Stage by stage, he's ordinary."
+    },
+    {
+      "id": "d3-03a.lead.ulrich.01",
+      "speaker": "ulrich",
+      "text": "Eight houses. All to code. One deck ledger I'd have written up as a note, not a failure. If he was bought, nobody got their money's worth."
+    },
+    {
+      "id": "d3-03a.lead.player.04",
+      "speaker": "player",
+      "text": "No charge, in exchange for his evidence. Signed two days after he lost his licence. He needed a story to sell."
+    },
+    {
+      "id": "d3-03a.lead.player.05",
+      "speaker": "player",
+      "text": "A street full of people who'd lend him their snowblower. Nothing Rao can use."
+    },
+    {
+      "id": "d3-03a.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A bylaw fine and a resignation. No record. He keeps his pension, more or less. I'd urge you to put it to him before my auditor testifies."
+    },
+    {
+      "id": "d3-03a.opening.player.01",
+      "speaker": "player",
+      "text": "Rennie Gaudet is married to Marc's cousin. The barbecue was a birthday present at a family party."
+    },
+    {
+      "id": "d3-03a.opening.player.02",
+      "speaker": "player",
+      "text": "The Crown can't point to one house Marc passed that shouldn't have passed."
+    },
+    {
+      "id": "d3-03a.opening.player.03",
+      "speaker": "player",
+      "text": "In March 2022, Marc wrote to his boss: should someone else take these? Happy to swap. Nobody answered."
+    },
+    {
+      "id": "d3-03a.opening.player.04",
+      "speaker": "player",
+      "text": "The city read that email and sent him eleven more Gaudet files."
+    },
+    {
+      "id": "d3-03a.opening.player.05",
+      "speaker": "player",
+      "text": "An independent engineer went through eight of these houses. Every one met code."
+    },
+    {
+      "id": "d3-03a.opening.player.06",
+      "speaker": "player",
+      "text": "The audit compared Marc's final inspections with everyone's inspections of every kind. Compare like with like and he's ordinary."
+    },
+    {
+      "id": "d3-03a.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Why did you give Mr. Duchene those gifts?"
+    },
+    {
+      "id": "d3-03a.direct.gaudet.01",
+      "speaker": "gaudet",
+      "text": "To keep my files moving. A week's delay costs me a closing. Marc never delayed me."
+    },
+    {
+      "id": "d3-03a.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Tell us about the tires."
+    },
+    {
+      "id": "d3-03a.direct.gaudet.02",
+      "speaker": "gaudet",
+      "text": "I gave him a set of winter tires in November. Put them on his truck at my guy's shop."
+    },
+    {
+      "id": "d3-03a.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Is this how inspections work in Carrow?"
+    },
+    {
+      "id": "d3-03a.direct.gaudet.03",
+      "speaker": "gaudet",
+      "text": "Everybody knows you look after your inspector. Every builder does it."
+    },
+    {
+      "id": "d3-03a.cross.player.01",
+      "speaker": "player",
+      "text": "Prairie Tire & Lube's receipt: six hundred and forty dollars, paid cash by M. Duchene. You didn't give him those tires, did you?"
+    },
+    {
+      "id": "d3-03a.cross.gaudet.01",
+      "speaker": "gaudet",
+      "text": "I... I put them through my account. He might have paid me back. I don't remember.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-03a.cross.player.02",
+      "speaker": "player",
+      "text": "You signed an agreement that you won't be charged, two days after you lost your licence."
+    },
+    {
+      "id": "d3-03a.cross.gaudet.02",
+      "speaker": "gaudet",
+      "text": "The Crown offered it. I'd have been a fool to say no."
+    },
+    {
+      "id": "d3-03a.cross.player.03",
+      "speaker": "player",
+      "text": "You're married to Marc's cousin, Doreen. The barbecue was for his wife's sixtieth."
+    },
+    {
+      "id": "d3-03a.cross.gaudet.03",
+      "speaker": "gaudet",
+      "text": "It was at the party, yeah. Doreen picked it out."
+    },
+    {
+      "id": "d3-03a.cross.player.04",
+      "speaker": "player",
+      "text": "You lost your licence, you were facing charges, and you bought your way out with a story about Marc."
+    },
+    {
+      "id": "d3-03a.cross.gaudet.04",
+      "speaker": "gaudet",
+      "text": "It's not a story!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-03a.cross.gaudet.05",
+      "speaker": "gaudet",
+      "text": "I told the police what I did. That's all."
+    },
+    {
+      "id": "d3-03a.broken.gaudet.01",
+      "speaker": "gaudet",
+      "text": "Marc never did a thing for me. Never. He failed my framing on Bellamy Crescent and I screamed at him in the street. The Crown wanted an inspector. I gave them the one I had.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03a.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "What did your audit find?"
+    },
+    {
+      "id": "d3-03a.direct.kasper.01",
+      "speaker": "kasper",
+      "text": "Mr. Duchene passed 74% of Gaudet files on the first booking. Across the city, the first-pass rate is 61%."
+    },
+    {
+      "id": "d3-03a.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "And Gaudet files with other inspectors?"
+    },
+    {
+      "id": "d3-03a.direct.kasper.02",
+      "speaker": "kasper",
+      "text": "Fifty-eight percent."
+    },
+    {
+      "id": "d3-03a.cross.player.05",
+      "speaker": "player",
+      "text": "Nine of his fourteen were final inspections. What's the city-wide first-pass rate for finals?"
+    },
+    {
+      "id": "d3-03a.cross.kasper.01",
+      "speaker": "kasper",
+      "text": "Seventy-eight percent. I didn't break it out by stage. I accept that I should have."
+    },
+    {
+      "id": "d3-03a.cross.player.06",
+      "speaker": "player",
+      "text": "Did your audit find a single Gaudet house that didn't meet code?"
+    },
+    {
+      "id": "d3-03a.cross.kasper.02",
+      "speaker": "kasper",
+      "text": "That wasn't in my mandate. I audited the process, not the houses."
+    },
+    {
+      "id": "d3-03a.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "Did Mr. Duchene ever tell you of any connection to Gaudet Homes?"
+    },
+    {
+      "id": "d3-03a.direct.tobin.01",
+      "speaker": "tobin",
+      "text": "Never. If he had, I'd have reassigned the files that day."
+    },
+    {
+      "id": "d3-03a.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "What does the city's policy say about gifts?"
+    },
+    {
+      "id": "d3-03a.direct.tobin.02",
+      "speaker": "tobin",
+      "text": "Nothing over two hundred dollars from anyone you regulate. Every inspector signs it every year."
+    },
+    {
+      "id": "d3-03a.cross.player.07",
+      "speaker": "player",
+      "text": "March 2022. \"Rennie Gaudet is married to my cousin. Should someone else take his inspections? Happy to swap.\" Your server says you opened it the same day."
+    },
+    {
+      "id": "d3-03a.cross.tobin.01",
+      "speaker": "tobin",
+      "text": "I get two hundred emails a day. I... I must have missed what it said.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-03a.cross.player.08",
+      "speaker": "player",
+      "text": "Who assigned the Gaudet files to Marc after March 2022?"
+    },
+    {
+      "id": "d3-03a.cross.tobin.02",
+      "speaker": "tobin",
+      "text": "I did. All eleven."
+    },
+    {
+      "id": "d3-03a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Marc Duchene's email of March 2022 to his supervisor, with the server's read receipt."
+    },
+    {
+      "id": "d3-03a.exhibit.player.02",
+      "speaker": "player",
+      "text": "The receipt for the winter tires."
+    },
+    {
+      "id": "d3-03a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Ms. Ulrich's report on the eight houses."
+    },
+    {
+      "id": "d3-03a.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The city's gift policy, My Lady, signed by the accused twenty-three times."
+    },
+    {
+      "id": "d3-03a.direct.player.01",
+      "speaker": "player",
+      "text": "Who is Rennie Gaudet to you?"
+    },
+    {
+      "id": "d3-03a.direct.duchene.01",
+      "speaker": "duchene",
+      "text": "My cousin Doreen's husband. Fifteen years of Christmases."
+    },
+    {
+      "id": "d3-03a.direct.player.02",
+      "speaker": "player",
+      "text": "What did you do when Gaudet files started coming to you?"
+    },
+    {
+      "id": "d3-03a.direct.duchene.02",
+      "speaker": "duchene",
+      "text": "I wrote to Wilf and asked him to give them to someone else. He didn't answer, so I did them properly."
+    },
+    {
+      "id": "d3-03a.direct.player.03",
+      "speaker": "player",
+      "text": "Did you ever fail a Gaudet house?"
+    },
+    {
+      "id": "d3-03a.direct.duchene.03",
+      "speaker": "duchene",
+      "text": "Five times. I failed his framing on Bellamy Crescent and he swore at me in the street. Doreen didn't speak to me for a month."
+    },
+    {
+      "id": "d3-03a.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You signed the gift policy twenty-three times, Mr. Duchene. Two hundred dollars. The barbecue cost four thousand."
+    },
+    {
+      "id": "d3-03a.cross.duchene.01",
+      "speaker": "duchene",
+      "text": "It was for my wife. At her party. I didn't think of it as the policy. I should have."
+    },
+    {
+      "id": "d3-03a.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "A week at Mr. Gaudet's cabin at Kettle Lake. Free."
+    },
+    {
+      "id": "d3-03a.cross.duchene.02",
+      "speaker": "duchene",
+      "text": "With forty relatives and one bathroom. I'd hardly call it free."
+    },
+    {
+      "id": "d3-03a.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You told your own lawyer you knew how it looked. You knew for two years, and you kept the barbecue."
+    },
+    {
+      "id": "d3-03a.cross.duchene.03",
+      "speaker": "duchene",
+      "text": "I knew how it looked. I knew what it was. Those aren't the same.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03a.cross.duchene.04",
+      "speaker": "duchene",
+      "text": "I asked to be taken off. What else was I meant to do?"
+    },
+    {
+      "id": "d3-03a.broken.duchene.01",
+      "speaker": "duchene",
+      "text": "I liked it. The barbecue, the lake. I liked being the one in the family who could make things easy, even if I never did. I should have given it all back the day I wrote that email.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03a.direct.player.04",
+      "speaker": "player",
+      "text": "What did you find in the eight Gaudet houses?"
+    },
+    {
+      "id": "d3-03a.direct.ulrich.01",
+      "speaker": "ulrich",
+      "text": "Every one met code. Foundations, framing, fire separation, all of it."
+    },
+    {
+      "id": "d3-03a.direct.player.05",
+      "speaker": "player",
+      "text": "Anything at all?"
+    },
+    {
+      "id": "d3-03a.direct.ulrich.02",
+      "speaker": "ulrich",
+      "text": "One deck ledger with two bolts a little loose. I'd write it as a maintenance note. Most inspectors wouldn't mention it."
+    },
+    {
+      "id": "d3-03a.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Eight houses of fourteen, Ms. Ulrich. You don't know about the other six."
+    },
+    {
+      "id": "d3-03a.cross.ulrich.01",
+      "speaker": "ulrich",
+      "text": "I don't. Eight of eight is a fair sample, though, if the theory is that he was passing bad work."
+    },
+    {
+      "id": "d3-03a.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "You were hired and paid by the defence."
+    },
+    {
+      "id": "d3-03a.cross.ulrich.02",
+      "speaker": "ulrich",
+      "text": "I was. The houses weren't."
+    },
+    {
+      "id": "d3-03a.closing.player.01",
+      "speaker": "player",
+      "text": "A man selling his office doesn't write to his boss asking to be taken off the file."
+    },
+    {
+      "id": "d3-03a.closing.player.02",
+      "speaker": "player",
+      "text": "Mr. Tobin told you he'd never been told. His own server says he read it the day it came."
+    },
+    {
+      "id": "d3-03a.closing.player.03",
+      "speaker": "player",
+      "text": "Mr. Gaudet told the police he gave Marc tires. Marc paid six hundred and forty dollars for them, cash."
+    },
+    {
+      "id": "d3-03a.closing.player.04",
+      "speaker": "player",
+      "text": "Eight houses, every one to code. If Mr. Gaudet bought something, he didn't get it."
+    },
+    {
+      "id": "d3-03a.closing.player.05",
+      "speaker": "player",
+      "text": "The auditor agrees: compare final inspections with final inspections, and Marc is ordinary."
+    },
+    {
+      "id": "d3-03a.closing.player.06",
+      "speaker": "player",
+      "text": "Marc failed Gaudet's work five times, and was sworn at in the street for it."
+    },
+    {
+      "id": "d3-03a.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A barbecue, a cabin and tires, from a builder whose files he held."
+    },
+    {
+      "id": "d3-03a.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Seventy-four percent against sixty-one. Numbers don't have cousins."
+    },
+    {
+      "id": "d3-03a.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "He signed the policy twenty-three times. He knew the line, and he crossed it by four thousand dollars."
+    },
+    {
+      "id": "d3-03a.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "The builder told you why he gave: to keep his files moving. They moved."
+    },
+    {
+      "id": "d3-03a.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Mr. Duchene should not have kept these gifts, and he knew it. But he disclosed the relationship and asked to be relieved, the houses were sound, and the Crown's statistics don't survive cross-examination. That is poor judgment, not a marked departure. He is acquitted."
+    },
+    {
+      "id": "d3-03a.outcome.duchene.01",
+      "speaker": "duchene",
+      "text": "I'm giving the barbecue back. Doreen can have it. I'll miss the lake."
+    },
+    {
+      "id": "d3-03a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Achterberg wrote something in his notebook when Rao said \"don't survive cross-examination\". Underlined twice. You're in that notebook now."
+    },
+    {
+      "id": "d3-03a.outcome.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The charge is withdrawn on the bylaw plea. Mr. Duchene has resigned. The city will be reviewing its gift policy, which I gather it should have done some time ago."
+    },
+    {
+      "id": "d3-03a.outcome.duchene.02",
+      "speaker": "duchene",
+      "text": "Twenty-four years and I leave over a barbecue. At least there's no record.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No conviction and most of a pension. Ostrander will call it a win. He'll call it that at the partners' table, too."
+    },
+    {
+      "id": "d3-03a.outcome.rao.02",
+      "speaker": "rao",
+      "text": "An inspector who accepts thousands in gifts from a builder he regulates, contrary to a policy he signed every year, departs markedly from what the public is owed. I find Mr. Duchene guilty."
+    },
+    {
+      "id": "d3-03a.outcome.duchene.03",
+      "speaker": "duchene",
+      "text": "I asked to be taken off. I asked.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The email was the case. Next time, make Tobin explain it before Achterberg can explain it for him.",
+      "emotion": "stern"
+    }
+  ]
+}

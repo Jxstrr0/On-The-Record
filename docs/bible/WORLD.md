@@ -24,15 +24,15 @@ delivery apps are part of every case.
 | Place | Character |
 | --- | --- |
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. The Sallow Grand Hotel (lobby locked to non-guests after midnight; an unheated parkade). |
-| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street. |
-| **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. |
+| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street, Willow Street (two-storey houses split into suites). |
+| **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. The Gantry (a bar with a back lane of dumpsters and lofts across it). The city closed the main street for eleven weeks one autumn to replace the sewer; every bar on it lost about a quarter of its business. |
 | **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
 | **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre. |
 | **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. |
 
 ### Towns
 
-**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital),
+**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow),
 **Duckwater** (lake cottages, summer). Rural policing is the Northmark
 Provincial Police.
 
@@ -78,6 +78,24 @@ Provincial Police.
 | **Westbank General emergency department** | Locked medication cabinets in three pods (A, B, C), opened by badge and four-digit PIN; badges left in the readers on bad nights; waste co-signed by a second nurse; a paper return-bin log at the pharmacy. | d2-10 |
 | **Quarter Street Lofts** | Condo building on Quarter Street with an underground parkade: fob log, a camera on the parkade door, numbered stalls (12 by the door, 41 at the far end), and a strata council that fines residents. | sc1-01 |
 | **Carrow Granite Club** | Six-sheet curling club with a bar and a camera on the coat room door; a fall bonspiel; a discipline book kept by the manager; a coat room bench at knee height right inside the door. | sc1-02 |
+| **Corrigan Civil** | Bridge and road contractor; the Ninth Street bridge rehab. Pleaded guilty to failing to maintain fall protection and paid $180,000 (d3-01a). | d3-01a |
+| **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
+| **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
+| **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
+| **Comfort at Home Care** | Home care agency; live-in caregivers; no gifts over $100, warnings in writing. | d3-01b |
+| **Ironbridge Cold Storage** | Refrigerated warehouse in Ironbridge; a flat roof coated silver in 2019, twelve skylights and all; an incident log nobody reads. | d3-02b |
+| **Silverline Coatings** | Roof coating contractor; invoices list everything it covered. | d3-02b |
+| **Gaudet Homes** | Rennie Gaudet's home building company; nineteen new houses in two years; licence pulled by the city. | d3-03a |
+| **City of Carrow Building Inspections** | Inspectors under a chief building official; a gift policy (nothing over $200) signed every year; email kept seven years. | d3-03a |
+| **Prairie Tire & Lube** | Tire shop; receipts name who paid. | d3-03a |
+| **Northline Rail** | Freight railway serving the Northline Grain Terminal; unit grain trains at 70 km/h; event recorders on every locomotive; whistle posts a quarter-mile before public crossings. | d3-03b |
+| **Northmark Transport** | The province's transport regulator; reviews level crossings. | d3-03b |
+| **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. | d3-05a |
+| **Greyhorn community hall** | Hall weddings with drink tickets, five per guest, and a bartender who watches the best man. | d3-05b |
+| **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. | d3-06a |
+| **The Carrow Ledger** | The city's daily paper. Iris Bellweather writes its restaurant column; stars out of five. | d3-06b |
+| **City of Carrow Public Health** | Inspects every restaurant kitchen; reports are public and list "critical infractions". | d3-06b |
+| **Carrow EMS** | The city ambulance service; paramedics write a patient care report on every call and bag anything they take off a patient for police. | d3-04a |
 
 ## The justice system (simplified on purpose)
 
@@ -91,8 +109,8 @@ recognisably Canadian, never a law lesson.
 | **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
-| **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05). |
-| **Northmark Provincial Police** | Rural policing. |
+| **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). |
+| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b); photo lineups run double-blind (d3-05a). |
 | **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). |
 | **Legal Aid Northmark** | Where many first clients come from. |
 | **Law Society of Northmark** | Licensing; the articling year. |

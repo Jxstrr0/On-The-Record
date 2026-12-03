@@ -18,6 +18,7 @@ import { TUNING } from './tuning.ts';
 import type { TrialError, TrialState } from './trial.ts';
 import type { CaseFile, Effects } from './types.ts';
 import { decideVerdict, threshold } from './verdict.ts';
+import { hearing } from './jury.ts';
 
 export type Strength = 'decisive' | 'material' | 'slight' | 'none';
 
@@ -64,6 +65,8 @@ function excludedItems(c: CaseFile, motion: string, trial: TrialState): string[]
 /** Decide the case again with some items' effects taken back out. */
 function weigh(c: CaseFile, trial: TrialState, items: string[]): Strength {
   const proof = { ...trial.proof };
+  // A jury's blocs each took in their share of the tainted evidence; take that back out too.
+  const jury = trial.jury ? (JSON.parse(JSON.stringify(trial.jury)) as typeof trial.jury) : undefined;
   let biggest = 0;
   for (const id of items) {
     const item = itemEffects(c, id);
@@ -72,9 +75,13 @@ function weigh(c: CaseFile, trial: TrialState, items: string[]): Strength {
       if (!(issue in proof)) continue;
       proof[issue] = Math.max(0, Math.min(100, (proof[issue] as number) - d));
       biggest = Math.max(biggest, Math.abs(d));
+      for (const b of c.jury?.blocs ?? []) {
+        const s = jury?.[b.id];
+        if (s && issue in s.proof) s.proof[issue] = Math.max(0, Math.min(100, (s.proof[issue] as number) - d * hearing(b, s, issue)));
+      }
     }
   }
-  const again = decideVerdict(c, proof);
+  const again = decideVerdict(c, proof, jury);
   if (again.outcome !== 'loss') return 'decisive';
   if (biggest >= TUNING.appeal.material) return 'material';
   return items.length ? 'slight' : 'none';

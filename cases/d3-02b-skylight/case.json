@@ -1,0 +1,1578 @@
+{
+  "id": "d3-02b-skylight",
+  "title": "Hartwell v. Ironbridge Cold Storage",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: an injured roofer sues a building owner",
+    "summary": "Ironbridge Cold Storage hired Wes Hartwell, 44, who runs a two-man roofing outfit, to patch a leak on its warehouse's flat roof. The whole roof was coated silver. Halfway to the leak he stepped on what looked like roof and was a skylight, coated over, and fell seven metres onto a row of pallets: a broken back and a shattered heel. He'll walk with a cane and won't roof again. He sues the owner for his lost income and care, about $1.2 million. He has to prove it on the balance of probabilities.",
+    "client": "hartwell",
+    "prepDays": 5,
+    "lines": [
+      "d3-02b.intake.ostrander.01",
+      "d3-02b.intake.player.01",
+      "d3-02b.intake.ostrander.02",
+      "d3-02b.intake.hartwell.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-02b.outcome.venn.01",
+      "d3-02b.outcome.hartwell.01",
+      "d3-02b.outcome.ostrander.01"
+    ],
+    "partial": [
+      "d3-02b.outcome.venn.02",
+      "d3-02b.outcome.hartwell.02",
+      "d3-02b.outcome.ostrander.02"
+    ],
+    "loss": [
+      "d3-02b.outcome.venn.03",
+      "d3-02b.outcome.hartwell.03",
+      "d3-02b.outcome.ostrander.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "ostrander",
+      "name": "Hugh Ostrander",
+      "role": "senior partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "Strand Property Law",
+      "recurring": true
+    },
+    {
+      "id": "hartwell",
+      "name": "Wes Hartwell",
+      "role": "your client, 44, roofer"
+    },
+    {
+      "id": "tremblay",
+      "name": "Nico Tremblay",
+      "role": "Wes Hartwell's helper, 22"
+    },
+    {
+      "id": "mehta",
+      "name": "Arjun Mehta",
+      "role": "refrigeration technician"
+    },
+    {
+      "id": "huxley",
+      "name": "Ted Huxley",
+      "role": "facility manager, Ironbridge Cold Storage"
+    },
+    {
+      "id": "esposito",
+      "name": "Marion Esposito",
+      "role": "roofing safety consultant"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:course"
+    ],
+    "themes": [
+      {
+        "id": "own-safety",
+        "label": "His own safety",
+        "issues": [
+          "fault"
+        ],
+        "lines": [
+          "d3-02b.opening.strand.01"
+        ]
+      },
+      {
+        "id": "stay-off",
+        "label": "Stay off the middle",
+        "issues": [
+          "warning"
+        ],
+        "lines": [
+          "d3-02b.opening.strand.02"
+        ]
+      },
+      {
+        "id": "dry-roof",
+        "label": "Fixing a leak",
+        "issues": [
+          "hazard"
+        ],
+        "lines": [
+          "d3-02b.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "hazard",
+      "name": "A hidden danger",
+      "question": "Did Ironbridge know, or ought it to have known, that its coated skylights were a hidden danger?",
+      "start": 36
+    },
+    {
+      "id": "warning",
+      "name": "No warning",
+      "question": "Did Ironbridge fail to warn Wes or mark the skylights?",
+      "start": 40
+    },
+    {
+      "id": "fault",
+      "name": "Not his own fault",
+      "question": "Was the fall not Wes's own fault, for walking the roof untied?",
+      "start": 59
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-hartwell",
+        "label": "Meet Wes at the rehab hospital",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's learning to use a cane.",
+        "summary": "The facility manager, Ted Huxley, walked Wes and his helper Nico to the roof hatch and pointed at the leak \"over by the far parapet\". Nobody mentioned skylights. There were no anchor points anywhere on the roof to tie off to, and Wes had come to patch a leak, not to reroof: he'd brought no guardrail system.",
+        "reveals": [
+          "fact:no-anchors",
+          "fact:walked-up"
+        ],
+        "lines": [
+          "d3-02b.lead.hartwell.01"
+        ]
+      },
+      {
+        "id": "coating",
+        "label": "Find who coated the roof",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The roof was coated in 2019.",
+        "summary": "Silverline Coatings' 2019 invoice to Ironbridge: \"Coat full roof incl. existing skylights (12) per owner instruction, to stop leaks.\" Signed off by T. Huxley.",
+        "reveals": [
+          "ev:invoice",
+          "fact:owner-instruction"
+        ],
+        "lines": [
+          "d3-02b.lead.player.01"
+        ]
+      },
+      {
+        "id": "near-miss",
+        "label": "Get Ironbridge's incident log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every warehouse keeps one.",
+        "summary": "July 2021: \"Refrigeration tech (A. Mehta) put foot through coated skylight above dock 3, caught himself on frame. Near miss. Action: mark skylights.\" Nothing after it says the action was ever done.",
+        "reveals": [
+          "ev:near-miss",
+          "fact:mehta"
+        ],
+        "lines": [
+          "d3-02b.lead.player.02"
+        ]
+      },
+      {
+        "id": "nico",
+        "label": "Talk to Nico, the helper",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He was on the roof too.",
+        "summary": "Nico, 22, was ten feet behind Wes. Huxley said \"stay by the hatch while you set up\" and then \"the leak's over by the far parapet, you'll see the stain.\" To reach it, you had to cross the middle of the roof.",
+        "reveals": [
+          "fact:had-to-cross"
+        ],
+        "lines": [
+          "d3-02b.lead.tremblay.01"
+        ]
+      },
+      {
+        "id": "drawings",
+        "label": "Pull the city's permit drawings",
+        "kind": "records",
+        "days": 2,
+        "teaser": "The building was permitted in 1998.",
+        "summary": "The 1998 drawings show twelve skylights in two rows down the middle of the roof. Ironbridge's copy has Huxley's initials on the roof plan from the 2019 coating job.",
+        "reveals": [
+          "ev:drawings"
+        ],
+        "lines": [
+          "d3-02b.lead.player.03"
+        ]
+      },
+      {
+        "id": "course",
+        "label": "Look at Wes's safety training",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Strand will.",
+        "summary": "Wes's 2015 fall protection course: \"Above three metres, tie off or use a guardrail or warning line system. No exceptions.\" He signed it. Strand has a copy.",
+        "reveals": [
+          "fact:course"
+        ],
+        "lines": [
+          "d3-02b.lead.player.04"
+        ]
+      },
+      {
+        "id": "insurer",
+        "label": "Call Wes's own insurer",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He had a policy.",
+        "summary": "His disability policy pays $1,800 a month for two years and has nothing to say about the roof.",
+        "reveals": [],
+        "lines": [
+          "d3-02b.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [],
+  "offer": {
+    "label": "Settle for $380,000",
+    "terms": "Ironbridge's insurer pays Wes $380,000 and his costs, with no admission of fault.",
+    "pressure": {
+      "ids": [
+        "ev:invoice",
+        "ev:near-miss",
+        "ev:drawings",
+        "fact:had-to-cross"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d3-02b.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "looked-like-roof",
+      "label": "It looked like roof",
+      "summary": "Wes walked a roof that looked solid because Ironbridge had painted its holes the same colour as the roof, and told him nothing.",
+      "themes": [
+        {
+          "id": "same-silver",
+          "label": "The same silver",
+          "issues": [
+            "hazard"
+          ],
+          "lines": [
+            "d3-02b.opening.player.01"
+          ]
+        },
+        {
+          "id": "over-there",
+          "label": "\"Over there\"",
+          "issues": [
+            "warning"
+          ],
+          "lines": [
+            "d3-02b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "they-knew",
+      "label": "They knew",
+      "summary": "Ironbridge ordered the skylights coated, and two years later a technician put his foot through one. The log said: mark them. Nobody did.",
+      "requires": [
+        "ev:near-miss"
+      ],
+      "shift": {
+        "hazard": 4,
+        "warning": 2
+      },
+      "themes": [
+        {
+          "id": "per-owner",
+          "label": "Per owner instruction",
+          "issues": [
+            "hazard"
+          ],
+          "lines": [
+            "d3-02b.opening.player.03"
+          ]
+        },
+        {
+          "id": "near-miss",
+          "label": "A near miss",
+          "issues": [
+            "hazard",
+            "warning"
+          ],
+          "lines": [
+            "d3-02b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nothing-to-tie",
+      "label": "Nothing to tie off to",
+      "summary": "There wasn't an anchor on the whole roof. A roofer hired for a one-hour patch can't tie off to the sky.",
+      "requires": [
+        "fact:had-to-cross"
+      ],
+      "shift": {
+        "fault": 4
+      },
+      "themes": [
+        {
+          "id": "no-anchors",
+          "label": "No anchors",
+          "issues": [
+            "fault"
+          ],
+          "lines": [
+            "d3-02b.opening.player.05"
+          ]
+        },
+        {
+          "id": "one-hour",
+          "label": "A one-hour patch",
+          "issues": [
+            "fault"
+          ],
+          "lines": [
+            "d3-02b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "hartwell",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "har-looked",
+          "topic": "What he saw",
+          "lines": [
+            "d3-02b.direct.player.01",
+            "d3-02b.direct.hartwell.01"
+          ],
+          "effects": {
+            "hazard": 5
+          }
+        },
+        {
+          "id": "har-told",
+          "topic": "What he was told",
+          "lines": [
+            "d3-02b.direct.player.02",
+            "d3-02b.direct.hartwell.02"
+          ],
+          "effects": {
+            "warning": 6
+          }
+        },
+        {
+          "id": "har-anchors",
+          "topic": "Anchors",
+          "lines": [
+            "d3-02b.direct.player.03",
+            "d3-02b.direct.hartwell.03"
+          ],
+          "effects": {
+            "fault": 6
+          }
+        },
+        {
+          "id": "har-everyone",
+          "topic": "Everyone does it",
+          "lines": [
+            "d3-02b.direct.player.04",
+            "d3-02b.direct.hartwell.04"
+          ],
+          "effects": {
+            "fault": 4
+          },
+          "objection": "leading"
+        }
+      ],
+      "cross": [
+        {
+          "id": "har-x-course",
+          "kind": "question",
+          "topic": "No exceptions",
+          "lines": [
+            "d3-02b.cross.strand.01",
+            "d3-02b.cross.hartwell.01"
+          ],
+          "effects": {
+            "fault": -6
+          },
+          "requires": [
+            "fact:course"
+          ]
+        },
+        {
+          "id": "har-x-hatch",
+          "kind": "question",
+          "topic": "Stay by the hatch",
+          "lines": [
+            "d3-02b.cross.strand.02",
+            "d3-02b.cross.hartwell.02"
+          ],
+          "effects": {
+            "warning": -3
+          }
+        },
+        {
+          "id": "har-x-press",
+          "kind": "press",
+          "topic": "A thousand roofs",
+          "lines": [
+            "d3-02b.cross.strand.03",
+            "d3-02b.cross.hartwell.03"
+          ],
+          "effects": {
+            "fault": -6
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-02b.cross.hartwell.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-02b.broken.hartwell.01"
+        ],
+        "effects": {
+          "fault": -7
+        }
+      }
+    },
+    {
+      "id": "tremblay",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:nico"
+      ],
+      "direct": [
+        {
+          "id": "tre-pointed",
+          "topic": "Where he pointed",
+          "lines": [
+            "d3-02b.direct.player.05",
+            "d3-02b.direct.tremblay.01"
+          ],
+          "effects": {
+            "warning": 6,
+            "fault": 4
+          }
+        },
+        {
+          "id": "tre-nothing",
+          "topic": "Nothing about skylights",
+          "lines": [
+            "d3-02b.direct.player.06",
+            "d3-02b.direct.tremblay.02"
+          ],
+          "effects": {
+            "warning": 5,
+            "hazard": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tre-x-hatch",
+          "kind": "question",
+          "topic": "Stay by the hatch",
+          "lines": [
+            "d3-02b.cross.strand.04",
+            "d3-02b.cross.tremblay.01"
+          ],
+          "effects": {
+            "warning": -3
+          }
+        },
+        {
+          "id": "tre-x-boss",
+          "kind": "press",
+          "topic": "Your boss",
+          "lines": [
+            "d3-02b.cross.strand.05",
+            "d3-02b.cross.tremblay.02"
+          ],
+          "effects": {
+            "warning": -4,
+            "fault": -3
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-02b.cross.tremblay.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mehta",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:near-miss"
+      ],
+      "direct": [
+        {
+          "id": "meh-foot",
+          "topic": "Dock 3",
+          "lines": [
+            "d3-02b.direct.player.07",
+            "d3-02b.direct.mehta.01"
+          ],
+          "effects": {
+            "hazard": 8
+          }
+        },
+        {
+          "id": "meh-told",
+          "topic": "Who he told",
+          "lines": [
+            "d3-02b.direct.player.08",
+            "d3-02b.direct.mehta.02"
+          ],
+          "effects": {
+            "hazard": 5,
+            "warning": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "meh-x-different",
+          "kind": "question",
+          "topic": "A different job",
+          "lines": [
+            "d3-02b.cross.strand.06",
+            "d3-02b.cross.mehta.01"
+          ],
+          "effects": {
+            "hazard": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "huxley",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "hux-told",
+          "topic": "What he said",
+          "lines": [
+            "d3-02b.direct.strand.01",
+            "d3-02b.direct.huxley.01"
+          ],
+          "effects": {
+            "warning": -7
+          }
+        },
+        {
+          "id": "hux-routine",
+          "topic": "Routine",
+          "lines": [
+            "d3-02b.direct.strand.02",
+            "d3-02b.direct.huxley.02"
+          ],
+          "effects": {
+            "hazard": -4
+          }
+        },
+        {
+          "id": "hux-his-job",
+          "topic": "His job",
+          "lines": [
+            "d3-02b.direct.strand.03",
+            "d3-02b.direct.huxley.03"
+          ],
+          "effects": {
+            "fault": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hux-x-mind",
+          "kind": "impeach",
+          "topic": "\"Mind the skylights\"",
+          "lines": [
+            "d3-02b.cross.player.01",
+            "d3-02b.cross.huxley.01"
+          ],
+          "effects": {
+            "warning": 7
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "fact:walked-up"
+          ],
+          "after": "said:hux-told"
+        },
+        {
+          "id": "hux-x-log",
+          "kind": "question",
+          "topic": "Mark skylights",
+          "lines": [
+            "d3-02b.cross.player.02",
+            "d3-02b.cross.huxley.02"
+          ],
+          "effects": {
+            "hazard": 5,
+            "warning": 5
+          },
+          "requires": [
+            "ev:near-miss"
+          ]
+        },
+        {
+          "id": "hux-x-ordered",
+          "kind": "question",
+          "topic": "Per owner instruction",
+          "lines": [
+            "d3-02b.cross.player.03",
+            "d3-02b.cross.huxley.03"
+          ],
+          "effects": {
+            "hazard": 5
+          },
+          "requires": [
+            "fact:owner-instruction"
+          ]
+        },
+        {
+          "id": "hux-x-press",
+          "kind": "press",
+          "topic": "Twelve holes",
+          "lines": [
+            "d3-02b.cross.player.04",
+            "d3-02b.cross.huxley.04"
+          ],
+          "effects": {
+            "warning": 6,
+            "hazard": 4
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-02b.cross.huxley.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-02b.broken.huxley.01"
+        ],
+        "effects": {
+          "warning": 8,
+          "hazard": 6
+        }
+      }
+    },
+    {
+      "id": "esposito",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "esp-standard",
+          "topic": "The standard",
+          "lines": [
+            "d3-02b.direct.strand.04",
+            "d3-02b.direct.esposito.01"
+          ],
+          "effects": {
+            "fault": -5
+          }
+        },
+        {
+          "id": "esp-check",
+          "topic": "Check the roof",
+          "lines": [
+            "d3-02b.direct.strand.05",
+            "d3-02b.direct.esposito.02"
+          ],
+          "effects": {
+            "fault": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "esp-x-hidden",
+          "kind": "question",
+          "topic": "An opening you can't see",
+          "lines": [
+            "d3-02b.cross.player.05",
+            "d3-02b.cross.esposito.01"
+          ],
+          "effects": {
+            "hazard": 4,
+            "fault": 5
+          }
+        },
+        {
+          "id": "esp-x-anchors",
+          "kind": "question",
+          "topic": "No anchors",
+          "lines": [
+            "d3-02b.cross.player.06",
+            "d3-02b.cross.esposito.02"
+          ],
+          "effects": {
+            "fault": 4
+          },
+          "requires": [
+            "fact:no-anchors"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "invoice-ex",
+      "name": "Silverline Coatings' 2019 invoice",
+      "description": "\"Coat full roof incl. existing skylights (12) per owner instruction, to stop leaks.\" Approved: T. Huxley.",
+      "side": "claim",
+      "through": [
+        "huxley",
+        "hartwell"
+      ],
+      "effects": {
+        "hazard": 7
+      },
+      "requires": [
+        "ev:invoice"
+      ],
+      "lines": [
+        "d3-02b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "near-miss-ex",
+      "name": "Ironbridge's incident log, July 2021",
+      "description": "\"Refrigeration tech (A. Mehta) put foot through coated skylight above dock 3, caught himself on frame. Near miss. Action: mark skylights.\" No later entry.",
+      "side": "claim",
+      "through": [
+        "huxley",
+        "mehta"
+      ],
+      "effects": {
+        "hazard": 6,
+        "warning": 6
+      },
+      "requires": [
+        "ev:near-miss"
+      ],
+      "lines": [
+        "d3-02b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "drawings-ex",
+      "name": "the 1998 roof plan",
+      "description": "Twelve skylights in two rows down the centre of the roof. Initialled \"T.H.\" in 2019.",
+      "side": "claim",
+      "through": [
+        "huxley"
+      ],
+      "effects": {
+        "hazard": 5
+      },
+      "requires": [
+        "ev:drawings"
+      ],
+      "lines": [
+        "d3-02b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "course-ex",
+      "name": "Wes Hartwell's 2015 fall protection certificate",
+      "description": "\"Above three metres, tie off or use a guardrail or warning line system. No exceptions.\" Signed W. Hartwell.",
+      "side": "defence",
+      "through": [
+        "hartwell",
+        "esposito"
+      ],
+      "effects": {
+        "fault": -6
+      },
+      "lines": [
+        "d3-02b.exhibit.strand.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-invoice",
+      "party": "claim",
+      "label": "Per owner instruction",
+      "issue": "hazard",
+      "delta": 7,
+      "needs": [
+        "exhibit:invoice-ex"
+      ],
+      "lines": [
+        "d3-02b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-near-miss",
+      "party": "claim",
+      "label": "Mark skylights",
+      "issue": "warning",
+      "delta": 7,
+      "needs": [
+        "exhibit:near-miss-ex"
+      ],
+      "lines": [
+        "d3-02b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-statement",
+      "party": "claim",
+      "label": "Not one word",
+      "issue": "warning",
+      "delta": 7,
+      "needs": [
+        "impeached:hux-x-mind"
+      ],
+      "lines": [
+        "d3-02b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-cant-see",
+      "party": "claim",
+      "label": "Can't set a line around what you can't see",
+      "issue": "fault",
+      "delta": 7,
+      "needs": [
+        "said:esp-x-hidden"
+      ],
+      "lines": [
+        "d3-02b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-cross",
+      "party": "claim",
+      "label": "He had to cross",
+      "issue": "fault",
+      "delta": 5,
+      "needs": [
+        "said:tre-pointed"
+      ],
+      "lines": [
+        "d3-02b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-mehta",
+      "party": "claim",
+      "label": "Up to the hip",
+      "issue": "hazard",
+      "delta": 5,
+      "needs": [
+        "said:meh-foot"
+      ],
+      "lines": [
+        "d3-02b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-course",
+      "party": "defence",
+      "label": "No exceptions",
+      "issue": "fault",
+      "delta": -5,
+      "needs": [
+        "exhibit:course-ex"
+      ],
+      "lines": [
+        "d3-02b.closing.strand.01"
+      ]
+    },
+    {
+      "id": "d-standard",
+      "party": "defence",
+      "label": "His responsibility",
+      "issue": "fault",
+      "delta": -6,
+      "needs": [
+        "said:esp-standard"
+      ],
+      "lines": [
+        "d3-02b.closing.strand.02"
+      ]
+    },
+    {
+      "id": "d-hatch",
+      "party": "defence",
+      "label": "Stay by the hatch",
+      "issue": "warning",
+      "delta": -5,
+      "needs": [
+        "said:hux-told"
+      ],
+      "lines": [
+        "d3-02b.closing.strand.03"
+      ]
+    },
+    {
+      "id": "d-routine",
+      "party": "defence",
+      "label": "Every warehouse",
+      "issue": "hazard",
+      "delta": -4,
+      "needs": [
+        "said:hux-routine"
+      ],
+      "lines": [
+        "d3-02b.closing.strand.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-02b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-02b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-02b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d3-02b.recall.strand.01"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "roof-chalk",
+    "name": "A stick of blue roofer's chalk",
+    "description": "Worn to a stub, from the pouch on Wes's belt the day he fell. He gave it to you on crutches: \"I won't be marking any more roofs. You mark something.\""
+  },
+  "lines": [
+    {
+      "id": "d3-02b.intake.ostrander.01",
+      "speaker": "ostrander",
+      "text": "Pamela Strand for the warehouse. She sends a nasty letter after every loss, so let's give her something to write about."
+    },
+    {
+      "id": "d3-02b.intake.player.01",
+      "speaker": "player",
+      "text": "A roofer who wasn't tied off, on a roof he was paid to be on. Strand will say it's all his own fault."
+    },
+    {
+      "id": "d3-02b.intake.ostrander.02",
+      "speaker": "ostrander",
+      "text": "She'll say it in a voice that carries to the parking lot. Venn doesn't like voices. He likes paper. Find paper."
+    },
+    {
+      "id": "d3-02b.intake.hartwell.01",
+      "speaker": "hartwell",
+      "text": "Twenty years I've walked roofs. I look at every inch. That roof looked like roof.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Coating companies invoice by the job and list everything they covered. I'll find who did that roof."
+    },
+    {
+      "id": "d3-02b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Occupiers' liability. The owner has to make the premises reasonably safe for the work it hired him to do. I'll have the cases by morning."
+    },
+    {
+      "id": "d3-02b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Venn reads every exhibit himself, the night before. Put the best document on top of the pile."
+    },
+    {
+      "id": "d3-02b.recall.strand.01",
+      "speaker": "strand",
+      "text": "You again. I've had my letterhead reprinted since our last meeting. You inspired a new font."
+    },
+    {
+      "id": "d3-02b.opening.strand.01",
+      "speaker": "strand",
+      "text": "My Lord, the law puts a roofer's safety in one pair of hands: his own. He didn't tie off."
+    },
+    {
+      "id": "d3-02b.opening.strand.02",
+      "speaker": "strand",
+      "text": "He was told to stay by the hatch. He walked to the middle."
+    },
+    {
+      "id": "d3-02b.opening.strand.03",
+      "speaker": "strand",
+      "text": "My client coated a leaking roof. That's what responsible owners do."
+    },
+    {
+      "id": "d3-02b.lead.hartwell.01",
+      "speaker": "hartwell",
+      "text": "He pointed across the roof and said \"over there\". If he'd said \"there are twelve holes under that paint\", I'd have walked the parapet on my knees."
+    },
+    {
+      "id": "d3-02b.lead.player.01",
+      "speaker": "player",
+      "text": "\"Including existing skylights, twelve, per owner instruction.\" They asked for it, and Huxley signed it."
+    },
+    {
+      "id": "d3-02b.lead.player.02",
+      "speaker": "player",
+      "text": "Two years before Wes fell, a technician put his foot through the same kind of skylight. \"Action: mark skylights.\" They never did."
+    },
+    {
+      "id": "d3-02b.lead.tremblay.01",
+      "speaker": "tremblay",
+      "text": "He said stay by the hatch while you set up. Then he pointed at the far side. You can't get to the far side from the hatch without walking across."
+    },
+    {
+      "id": "d3-02b.lead.player.03",
+      "speaker": "player",
+      "text": "Two rows of six, right down the middle. Huxley had the drawing in his hand when he ordered the coating."
+    },
+    {
+      "id": "d3-02b.lead.player.04",
+      "speaker": "player",
+      "text": "\"No exceptions.\" He signed it. Strand will read it aloud, slowly."
+    },
+    {
+      "id": "d3-02b.lead.player.05",
+      "speaker": "player",
+      "text": "Eighteen hundred a month for two years, and nothing about the fall. A day spent on paperwork."
+    },
+    {
+      "id": "d3-02b.offer.strand.01",
+      "speaker": "strand",
+      "text": "Three hundred and eighty thousand. A bargain, counsel, and I don't say that word lightly. Well. I say it often. But I mean it today."
+    },
+    {
+      "id": "d3-02b.opening.player.01",
+      "speaker": "player",
+      "text": "Ironbridge painted its skylights the same silver as its roof, and then sent a man up there."
+    },
+    {
+      "id": "d3-02b.opening.player.02",
+      "speaker": "player",
+      "text": "The facility manager pointed across the roof and said \"over there\". Not one word about twelve holes in between."
+    },
+    {
+      "id": "d3-02b.opening.player.03",
+      "speaker": "player",
+      "text": "The coating invoice says \"skylights included, per owner instruction\". The owner asked for this."
+    },
+    {
+      "id": "d3-02b.opening.player.04",
+      "speaker": "player",
+      "text": "In 2021 a technician put his foot through one. The log says \"mark skylights\". They never did."
+    },
+    {
+      "id": "d3-02b.opening.player.05",
+      "speaker": "player",
+      "text": "There is not one anchor point on that roof. Not one."
+    },
+    {
+      "id": "d3-02b.opening.player.06",
+      "speaker": "player",
+      "text": "He was hired to patch a leak for an hour, not to build a guardrail around a warehouse."
+    },
+    {
+      "id": "d3-02b.direct.player.01",
+      "speaker": "player",
+      "text": "What did the roof look like?"
+    },
+    {
+      "id": "d3-02b.direct.hartwell.01",
+      "speaker": "hartwell",
+      "text": "Silver, end to end. No curbs, no frames, no bumps. I've walked a thousand roofs. That one looked flat and solid."
+    },
+    {
+      "id": "d3-02b.direct.player.02",
+      "speaker": "player",
+      "text": "What did Mr. Huxley tell you about the roof?"
+    },
+    {
+      "id": "d3-02b.direct.hartwell.02",
+      "speaker": "hartwell",
+      "text": "Where the leak was. That's all. Nothing about skylights."
+    },
+    {
+      "id": "d3-02b.direct.player.03",
+      "speaker": "player",
+      "text": "Why weren't you tied off?"
+    },
+    {
+      "id": "d3-02b.direct.hartwell.03",
+      "speaker": "hartwell",
+      "text": "There was nothing to tie to. No anchors anywhere. I looked. For an hour's patch, you work the edges and watch your feet. I was watching my feet."
+    },
+    {
+      "id": "d3-02b.direct.player.04",
+      "speaker": "player",
+      "text": "And every roofer in Carrow would have done the same, wouldn't they?"
+    },
+    {
+      "id": "d3-02b.direct.hartwell.04",
+      "speaker": "hartwell",
+      "text": "Every one I know."
+    },
+    {
+      "id": "d3-02b.cross.strand.01",
+      "speaker": "strand",
+      "text": "Your own course, Mr. Hartwell: \"Above three metres, tie off. No exceptions.\" You signed it."
+    },
+    {
+      "id": "d3-02b.cross.hartwell.01",
+      "speaker": "hartwell",
+      "text": "I did. And on a roof with no anchors, you bring a warning line. I didn't, for a patch. That's on me."
+    },
+    {
+      "id": "d3-02b.cross.strand.02",
+      "speaker": "strand",
+      "text": "You were told to stay by the hatch, and you walked to the middle of the roof."
+    },
+    {
+      "id": "d3-02b.cross.hartwell.02",
+      "speaker": "hartwell",
+      "text": "I was told to stay by the hatch while I set up. Then I was told the leak was on the far side."
+    },
+    {
+      "id": "d3-02b.cross.strand.03",
+      "speaker": "strand",
+      "text": "A thousand roofs, Mr. Hartwell, and you didn't think to ask a single question about this one?"
+    },
+    {
+      "id": "d3-02b.cross.hartwell.03",
+      "speaker": "hartwell",
+      "text": "I asked where the leak was. Who asks if the roof's got holes painted over?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-02b.cross.hartwell.04",
+      "speaker": "hartwell",
+      "text": "I asked what I always ask."
+    },
+    {
+      "id": "d3-02b.broken.hartwell.01",
+      "speaker": "hartwell",
+      "text": "I was in a hurry. I had a second job that afternoon. I should've walked the parapet. I know I should've. I just didn't think a roof would lie to me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02b.direct.player.05",
+      "speaker": "player",
+      "text": "Where did Mr. Huxley say the leak was?"
+    },
+    {
+      "id": "d3-02b.direct.tremblay.01",
+      "speaker": "tremblay",
+      "text": "By the far parapet. He pointed right across the middle. You'd have to walk across to get there."
+    },
+    {
+      "id": "d3-02b.direct.player.06",
+      "speaker": "player",
+      "text": "Did he say anything about skylights?"
+    },
+    {
+      "id": "d3-02b.direct.tremblay.02",
+      "speaker": "tremblay",
+      "text": "No. I didn't know there were any till Wes went through one."
+    },
+    {
+      "id": "d3-02b.cross.strand.04",
+      "speaker": "strand",
+      "text": "You heard him say, \"Stay by the hatch.\""
+    },
+    {
+      "id": "d3-02b.cross.tremblay.01",
+      "speaker": "tremblay",
+      "text": "While we set up. Then he pointed at the far side."
+    },
+    {
+      "id": "d3-02b.cross.strand.05",
+      "speaker": "strand",
+      "text": "Mr. Hartwell is your boss. You'd like him to win."
+    },
+    {
+      "id": "d3-02b.cross.tremblay.02",
+      "speaker": "tremblay",
+      "text": "He was my boss. He's not anybody's boss now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02b.cross.tremblay.03",
+      "speaker": "tremblay",
+      "text": "I'd like him to walk again. That's what I'd like."
+    },
+    {
+      "id": "d3-02b.direct.player.07",
+      "speaker": "player",
+      "text": "What happened above dock 3 in July 2021?"
+    },
+    {
+      "id": "d3-02b.direct.mehta.01",
+      "speaker": "mehta",
+      "text": "I was checking a condenser line. My right leg went straight through a skylight up to the hip. I caught the frame with my arms."
+    },
+    {
+      "id": "d3-02b.direct.player.08",
+      "speaker": "player",
+      "text": "Who did you tell?"
+    },
+    {
+      "id": "d3-02b.direct.mehta.02",
+      "speaker": "mehta",
+      "text": "Mr. Huxley, that afternoon. He wrote it in the log and said they'd mark them."
+    },
+    {
+      "id": "d3-02b.cross.strand.06",
+      "speaker": "strand",
+      "text": "You were working near a condenser, not walking the roof for a leak. A different job, a different route."
+    },
+    {
+      "id": "d3-02b.cross.mehta.01",
+      "speaker": "mehta",
+      "text": "Same roof. Same silver. Same skylights."
+    },
+    {
+      "id": "d3-02b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Silverline Coatings' invoice for the 2019 coating, signed off by Mr. Huxley."
+    },
+    {
+      "id": "d3-02b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Ironbridge's own incident log for July 2021."
+    },
+    {
+      "id": "d3-02b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The 1998 roof plan, from Ironbridge's own file, with Mr. Huxley's initials on it."
+    },
+    {
+      "id": "d3-02b.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "Mr. Hartwell's fall protection certificate. With his signature, My Lord, right there."
+    },
+    {
+      "id": "d3-02b.direct.strand.01",
+      "speaker": "strand",
+      "text": "What did you tell Mr. Hartwell on the roof?"
+    },
+    {
+      "id": "d3-02b.direct.huxley.01",
+      "speaker": "huxley",
+      "text": "Stay by the hatch. Mind the skylights. The leak's on the far side."
+    },
+    {
+      "id": "d3-02b.direct.strand.02",
+      "speaker": "strand",
+      "text": "Was coating the roof unusual?"
+    },
+    {
+      "id": "d3-02b.direct.huxley.02",
+      "speaker": "huxley",
+      "text": "Every warehouse in Ironbridge coats its roof. We had leaks."
+    },
+    {
+      "id": "d3-02b.direct.strand.03",
+      "speaker": "strand",
+      "text": "Whose job is a roofer's safety on a roof?"
+    },
+    {
+      "id": "d3-02b.direct.huxley.03",
+      "speaker": "huxley",
+      "text": "His own. That's why you hire a professional."
+    },
+    {
+      "id": "d3-02b.cross.player.01",
+      "speaker": "player",
+      "text": "In your statement to the insurer, two days after the fall, you wrote: \"Showed contractors hatch and leak location.\" Not one word about skylights."
+    },
+    {
+      "id": "d3-02b.cross.huxley.01",
+      "speaker": "huxley",
+      "text": "I... I'm sure I said it. I'm sure I'd have said it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-02b.cross.player.02",
+      "speaker": "player",
+      "text": "After Mr. Mehta's near miss you wrote, \"Action: mark skylights.\" Did you mark them?"
+    },
+    {
+      "id": "d3-02b.cross.huxley.02",
+      "speaker": "huxley",
+      "text": "It went in the budget request. It wasn't approved."
+    },
+    {
+      "id": "d3-02b.cross.player.03",
+      "speaker": "player",
+      "text": "You asked Silverline to coat over the skylights."
+    },
+    {
+      "id": "d3-02b.cross.huxley.03",
+      "speaker": "huxley",
+      "text": "They leaked. Coating them stopped the leaks."
+    },
+    {
+      "id": "d3-02b.cross.player.04",
+      "speaker": "player",
+      "text": "You knew there were twelve holes in that roof, painted to look solid, and you sent a man across it without a word."
+    },
+    {
+      "id": "d3-02b.cross.huxley.04",
+      "speaker": "huxley",
+      "text": "I sent him to the leak!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-02b.cross.huxley.05",
+      "speaker": "huxley",
+      "text": "I told him where the leak was. I told him what I tell everyone."
+    },
+    {
+      "id": "d3-02b.broken.huxley.01",
+      "speaker": "huxley",
+      "text": "The owner said marking them would cost more than the leaks ever did. I wrote it in the log so somebody would read it. Nobody read it. I didn't say anything on the roof. I forgot they were there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02b.direct.strand.04",
+      "speaker": "strand",
+      "text": "What does the standard require of a roofer on a flat roof with no anchors?"
+    },
+    {
+      "id": "d3-02b.direct.esposito.01",
+      "speaker": "esposito",
+      "text": "A warning line two metres from any edge or opening, or a guardrail, or a portable anchor. It's his responsibility to bring one."
+    },
+    {
+      "id": "d3-02b.direct.strand.05",
+      "speaker": "strand",
+      "text": "Should a careful roofer check a roof for openings before crossing it?"
+    },
+    {
+      "id": "d3-02b.direct.esposito.02",
+      "speaker": "esposito",
+      "text": "Always. Walk it, probe it, or ask for the roof plan."
+    },
+    {
+      "id": "d3-02b.cross.player.05",
+      "speaker": "player",
+      "text": "A warning line goes two metres from an opening you can see. How does a roofer set one around an opening that's been painted to look like roof?"
+    },
+    {
+      "id": "d3-02b.cross.esposito.01",
+      "speaker": "esposito",
+      "text": "He can't, unless he's told. The owner should have marked them."
+    },
+    {
+      "id": "d3-02b.cross.player.06",
+      "speaker": "player",
+      "text": "Should an owner who hires roofers provide anchor points?"
+    },
+    {
+      "id": "d3-02b.cross.esposito.02",
+      "speaker": "esposito",
+      "text": "Good practice says yes. Many don't."
+    },
+    {
+      "id": "d3-02b.closing.player.01",
+      "speaker": "player",
+      "text": "Ironbridge asked for its skylights to be painted over. Its manager signed the invoice."
+    },
+    {
+      "id": "d3-02b.closing.player.02",
+      "speaker": "player",
+      "text": "Two years before this fall, Ironbridge's own log said: mark skylights. Nobody did."
+    },
+    {
+      "id": "d3-02b.closing.player.03",
+      "speaker": "player",
+      "text": "Mr. Huxley told you he said \"mind the skylights\". Two days after the fall, he wrote down what he said, and it wasn't that."
+    },
+    {
+      "id": "d3-02b.closing.player.04",
+      "speaker": "player",
+      "text": "Even the defence expert agrees: you can't guard an opening nobody tells you is there."
+    },
+    {
+      "id": "d3-02b.closing.player.05",
+      "speaker": "player",
+      "text": "The leak was on the far side. There was no way there except across the middle."
+    },
+    {
+      "id": "d3-02b.closing.player.06",
+      "speaker": "player",
+      "text": "Arjun Mehta went through one up to the hip in 2021. Ironbridge knew exactly what its roof was hiding."
+    },
+    {
+      "id": "d3-02b.closing.strand.01",
+      "speaker": "strand",
+      "text": "\"No exceptions.\" His words. His signature. His fall."
+    },
+    {
+      "id": "d3-02b.closing.strand.02",
+      "speaker": "strand",
+      "text": "The standard puts the warning line in the roofer's truck, not the owner's."
+    },
+    {
+      "id": "d3-02b.closing.strand.03",
+      "speaker": "strand",
+      "text": "He was told where to stand and what to mind. He went somewhere else."
+    },
+    {
+      "id": "d3-02b.closing.strand.04",
+      "speaker": "strand",
+      "text": "Every warehouse in Ironbridge coats its roof. That isn't negligence; it's maintenance."
+    },
+    {
+      "id": "d3-02b.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Ironbridge painted over its skylights, was told by its own log to mark them, and sent a contractor across the roof without a word. The danger was hidden by the defendant and known to it. Judgment for the plaintiff, with damages as assessed and costs."
+    },
+    {
+      "id": "d3-02b.outcome.hartwell.01",
+      "speaker": "hartwell",
+      "text": "I can't roof. But my kids can stay in their school. That's the thing I was scared of."
+    },
+    {
+      "id": "d3-02b.outcome.ostrander.01",
+      "speaker": "ostrander",
+      "text": "Strand will send her letter. Frame it. Venn doesn't write judgments like that for everyone."
+    },
+    {
+      "id": "d3-02b.outcome.venn.02",
+      "speaker": "venn",
+      "text": "Ironbridge failed in its duty, but Mr. Hartwell bears a share of the blame for crossing the roof untied. His damages are reduced accordingly."
+    },
+    {
+      "id": "d3-02b.outcome.hartwell.02",
+      "speaker": "hartwell",
+      "text": "Half my fault. Okay. I'll take half. I was the one who stepped.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02b.outcome.ostrander.02",
+      "speaker": "ostrander",
+      "text": "A judgment with a discount. The insurer will pay quickly to stop the interest. It's a decent day."
+    },
+    {
+      "id": "d3-02b.outcome.venn.03",
+      "speaker": "venn",
+      "text": "Whatever the owner's shortcomings, the plaintiff crossed an unguarded flat roof without any fall protection, contrary to his training. The claim is dismissed."
+    },
+    {
+      "id": "d3-02b.outcome.hartwell.03",
+      "speaker": "hartwell",
+      "text": "So it's my back and my fault. Good to know.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-02b.outcome.ostrander.03",
+      "speaker": "ostrander",
+      "text": "Strand's letter will be here by Monday. I'll read it so you don't have to.",
+      "emotion": "stern"
+    }
+  ]
+}

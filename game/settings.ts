@@ -1,0 +1,81 @@
+// The player's settings (the Settings panel on the home screen), kept on
+// this device under "otr." keys like the save. Every read and write is
+// wrapped: a private window or full storage must never crash the game, it
+// just won't remember.
+//
+//   otr.view3d    "off" plays as text only: no 3D court, office or backdrop
+//   otr.sound     "off" mutes the cast's recorded voices
+//   otr.volume    voice volume, 0 to 100 (default 80)
+//   otr.textsize  "1", "1.125" or "1.25": the interface's text scale
+
+const VIEW_KEY = 'otr.view3d';
+const SOUND_KEY = 'otr.sound';
+const VOLUME_KEY = 'otr.volume';
+const TEXT_KEY = 'otr.textsize';
+
+function read(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function write(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Private mode: the choice holds until the page closes.
+  }
+}
+
+/** The text sizes on offer, as a scale of the normal size. */
+export const TEXT_SIZES = [
+  { scale: 1, label: 'Standard' },
+  { scale: 1.125, label: 'Large' },
+  { scale: 1.25, label: 'Larger' },
+] as const;
+
+export const settings = {
+  /** 3D scenes (court, office, the home screen's live backdrop). */
+  get view3d(): boolean {
+    return read(VIEW_KEY) !== 'off';
+  },
+  set view3d(on: boolean) {
+    write(VIEW_KEY, on ? 'on' : 'off');
+  },
+  /** The cast's recorded voices. */
+  get sound(): boolean {
+    return read(SOUND_KEY) !== 'off';
+  },
+  set sound(on: boolean) {
+    write(SOUND_KEY, on ? 'on' : 'off');
+  },
+  /** Voice volume, 0 to 1. */
+  get volume(): number {
+    const n = Number(read(VOLUME_KEY) ?? 80);
+    return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) / 100 : 0.8;
+  },
+  set volume(v: number) {
+    write(VOLUME_KEY, String(Math.round(Math.min(1, Math.max(0, v)) * 100)));
+  },
+  /** The text scale, one of TEXT_SIZES. */
+  get textScale(): number {
+    const n = Number(read(TEXT_KEY) ?? 1);
+    return TEXT_SIZES.some((s) => s.scale === n) ? n : 1;
+  },
+  set textScale(n: number) {
+    write(TEXT_KEY, String(n));
+    applyTextScale();
+  },
+};
+
+/** Put the chosen text size on the page (style.css reads --text-scale). */
+export function applyTextScale(): void {
+  document.documentElement.style.setProperty('--text-scale', String(settings.textScale));
+}
+
+/** The volume a recorded line should play at right now: 0 when voices are off. */
+export function voiceVolume(): number {
+  return settings.sound ? settings.volume : 0;
+}

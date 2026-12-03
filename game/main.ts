@@ -1,85 +1,33 @@
 // On the Record: the game's entry point.
-// The title card leads into the text prototype of each path's cases.
-// The 3D office and courtroom plug in here as they are built (see
-// docs/STATUS.md).
-import case1 from '../cases/d1-01-porch-light/case.json';
-import case2 from '../cases/d1-02-bottom-rack/case.json';
-import case3 from '../cases/d1-03-last-call/case.json';
-import case4 from '../cases/d1-04-cold-snap/case.json';
-import case5 from '../cases/d1-05-warm-car/case.json';
-import case6 from '../cases/d1-06-one-photo/case.json';
-import crown1 from '../cases/c1-01-bike-rack/case.json';
-import crown2 from '../cases/c1-02-bench-door/case.json';
-import crown3 from '../cases/c1-03-deposit/case.json';
-import crown4 from '../cases/c1-04-snowbank/case.json';
-import crown5 from '../cases/c1-05-bus-shelter/case.json';
-import crown6 from '../cases/c1-06-night-clerk/case.json';
-import d2_01 from '../cases/d2-01-swallow/case.json';
-import c2_01 from '../cases/c2-01-bike-shop/case.json';
-import d2_02 from '../cases/d2-02-cold-room/case.json';
-import c2_02 from '../cases/c2-02-mouthwash/case.json';
-import d2_03 from '../cases/d2-03-group-chat/case.json';
-import c2_03 from '../cases/c2-03-new-name/case.json';
-import d2_04 from '../cases/d2-04-last-shift/case.json';
-import c2_04 from '../cases/c2-04-tracker/case.json';
-import d2_05 from '../cases/d2-05-night-nine/case.json';
-import c2_05 from '../cases/c2-05-garage-fire/case.json';
-import d2_06 from '../cases/d2-06-tip-jar/case.json';
-import c2_06 from '../cases/c2-06-fuel-cards/case.json';
-import d2_07 from '../cases/d2-07-the-closer/case.json';
-import c2_07 from '../cases/c2-07-second-man/case.json';
-import d2_08 from '../cases/d2-08-door-staff/case.json';
-import c2_08 from '../cases/c2-08-cyclist/case.json';
-import d2_09 from '../cases/d2-09-whiteout/case.json';
-import c2_09 from '../cases/c2-09-grandson/case.json';
-import d2_10 from '../cases/d2-10-the-cabinet/case.json';
-import c2_10 from '../cases/c2-10-bodycam/case.json';
-import sc1_01 from '../cases/sc1-01-parkade/case.json';
-import sc1_02 from '../cases/sc1-02-coat-room/case.json';
+// The home screen (game/ui/home.ts) is the front door: Continue opens the
+// case in progress or the docket of each path's cases; the 3D office and
+// the record and saves screen hang off both (see docs/STATUS.md).
 import stages from '../cases/career/stages.json';
-import { progress, type Review, type StagePlan } from './rules/promotion.ts';
-import type { CaseFile, SharedCaseFile } from './rules/types.ts';
-import { forChair } from './rules/shared.ts';
+import { progress, type Review } from './rules/promotion.ts';
+import type { CaseFile } from './rules/types.ts';
+import { CATALOG, FIRM } from './cases.ts';
+import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
 import { PlayScreen } from './ui/play.ts';
-import { canChoosePath, choosePath, tally, type CareerPath } from './rules/career.ts';
+import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
 import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
-import { renderTitle } from './ui/title.ts';
+import { renderDocket } from './ui/docket.ts';
+import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
 import { renderOffice } from './ui/office-screen.ts';
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
 
-/** Each path's cases by stage, in the order a career plays them. The last
- *  case of each stage is its make-or-break. `planned` is the stage's size once
- *  it's all written. */
-const STAGE_CASES: Record<CareerPath, { stage: number; planned: number; cases: CaseFile[] }[]> = {
-  defence: [
-    { stage: 1, planned: 6, cases: [case1, case2, case3, case4, case5, case6] as unknown as CaseFile[] },
-    { stage: 2, planned: 10, cases: [d2_01, d2_02, d2_03, d2_04, d2_05, d2_06, d2_07, d2_08, d2_09, d2_10] as unknown as CaseFile[] },
-  ],
-  crown: [
-    { stage: 1, planned: 6, cases: [crown1, crown2, crown3, crown4, crown5, crown6] as unknown as CaseFile[] },
-    { stage: 2, planned: 10, cases: [c2_01, c2_02, c2_03, c2_04, c2_05, c2_06, c2_07, c2_08, c2_09, c2_10] as unknown as CaseFile[] },
-  ],
-};
-/** Second-chance files after being passed over at the end of a stage: shared files, played from the career's own chair. */
-const SECOND_CHANCE: Record<number, SharedCaseFile[]> = {
-  1: [sc1_01, sc1_02] as unknown as SharedCaseFile[],
-};
-const secondChance = (path: CareerPath, stage: number): CaseFile[] => (SECOND_CHANCE[stage] ?? []).map((f) => forChair(f, path));
-const PATHS: Record<CareerPath, CaseFile[]> = {
-  defence: STAGE_CASES.defence.flatMap((s) => s.cases),
-  crown: STAGE_CASES.crown.flatMap((s) => s.cases),
-};
-/** Every case a career on this path can open, its own chair's second-chance files included. */
-const all = (path: CareerPath): CaseFile[] => [...PATHS.defence, ...PATHS.crown, ...Object.keys(SECOND_CHANCE).flatMap((s) => secondChance(path, Number(s)))];
+/** Every case a career on this path can open (its stages, both files of each slot, second-chance files, packs). */
+const all = (path: CareerPath): CaseFile[] => CATALOG.all(path);
 
-function plans(path: CareerPath): StagePlan[] {
-  const brief = (c: CaseFile) => ({ id: c.id, title: c.title, difficulty: c.difficulty });
-  return STAGE_CASES[path].map((s) => ({ stage: s.stage, planned: s.planned, cases: s.cases.map(brief), secondChance: secondChance(path, s.stage).map(brief) }));
+/** What the judge, the rival and the firm remember going into a case. */
+function memory(career: ReturnType<typeof loadCareer>, c: CaseFile, cases: CaseFile[]) {
+  const m = memoryFor(career, c, cases);
+  const firm = CATALOG.firmMemory(career, c);
+  return { ...m, ids: [...m.ids, ...firm.ids], ...(firm.perks?.length ? { perks: firm.perks } : {}) };
 }
 
 type StageScenes = { titles: Record<string, Record<string, string>>; reviews: Record<string, Record<string, Record<string, string[]>>>; lines: { id: string; speaker: string; text: string }[] };
@@ -91,63 +39,120 @@ const reviewScene = (path: CareerPath) => (r: Review, late: boolean) => {
 };
 const app = document.getElementById('app');
 
-function title(): void {
+/** The case in progress on this career, if any. */
+function savedCase(path: CareerPath): { caseId: string; title: string } | null {
+  const c = all(path).find((x) => loadRun(x.id) !== null);
+  return c ? { caseId: c.id, title: c.title } : null;
+}
+
+/** The home screen: title, live courtroom, and the menu. */
+function home(): void {
   if (!app) return;
   const career = loadCareer();
   const t = tally(career);
-  const prog = progress(career, plans(career.path));
+  const prog = progress(career, CATALOG.plans(career));
+  const saved = savedCase(career.path);
+  renderHome(app, {
+    version: __GAME_VERSION__,
+    career: {
+      started: career.record.length > 0 || saved !== null,
+      path: career.path,
+      stageTitle: stageTitle(career.path)(prog.stage),
+      record: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost` : '',
+      finished: career.record.length,
+      saved,
+      next: prog.next ? { number: prog.next.number, title: prog.next.title } : null,
+    },
+    onContinue: () => (saved ? play(saved.caseId, false) : docket()),
+    onDesk: desk,
+    onCareer: () => renderCareer(app, home, all(career.path)),
+    onNewCareer: (path) => {
+      saveCareer(newCareer(path));
+      docket();
+    },
+    onLoaded: home,
+    packs: CATALOG.packs,
+  });
+}
+
+/** The docket: every case on this career's path, stage by stage. */
+function docket(): void {
+  if (!app) return;
+  const career = loadCareer();
+  const t = tally(career);
+  const prog = progress(career, CATALOG.plans(career));
   if (career.stage !== prog.stage) {
     career.stage = prog.stage;
     saveCareer(career);
   }
   const ALL = all(career.path);
-  const savedCase = ALL.find((c) => loadRun(c.id) !== null);
-  renderTitle(app, {
+  renderDocket(app, {
     recordLine: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost · ${t.points} points` : '',
-    onCareer: () => renderCareer(app, title, ALL),
-    version: __GAME_VERSION__,
+    onCareer: () => renderCareer(app, docket, ALL),
     path: career.path,
     // The path can change until the first case is started.
-    paths: canChoosePath(career) && PATHS.crown.length > 0 ? ['defence', 'crown'] : null,
+    paths: canChoosePath(career) ? ['defence', 'crown'] : null,
     onChoosePath: (p) => {
       if (choosePath(career, p)) saveCareer(career);
-      title();
+      docket();
     },
     progress: prog,
     stageTitle: stageTitle(career.path),
     reviewScene: reviewScene(career.path),
-    saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
+    saved: savedCase(career.path),
     onPlay: play,
     onDesk: desk,
+    // Stage 3 on: pick one of two files; the colleague takes the other.
+    onPickFile: (slotId, caseId) => {
+      const slot = CATALOG.allSlots(career.path).find((x) => x.id === slotId);
+      if (slot && pick(career, slot, caseId, newSeed())) saveCareer(career);
+      docket();
+    },
+    // Stage 3 on: the junior you mentor.
+    mentor: mentorOf(career, FIRM) ?? null,
+    juniors: canChooseMentor(career, prog.stage, FIRM) ? FIRM.juniors[career.path] : null,
+    juniorLine: (id) => FIRM.lines.find((l) => l.id === id)?.text ?? '',
+    onChooseMentor: (id) => {
+      if (chooseMentor(career, id, FIRM)) saveCareer(career);
+      docket();
+    },
+    packs: CATALOG.packSections(career, prog.stage).filter((p) => p.cases.length),
+    onHome: home,
   });
   window.scrollTo(0, 0);
 }
 
 function play(caseId: string, fresh: boolean): void {
+  // A slot still waiting for a pick is chosen on the docket.
+  if (caseId.startsWith('choice:')) return docket();
   const career = loadCareer();
   const ALL = all(career.path);
   const c = ALL.find((x) => x.id === caseId);
-  // What the judge and rival remember from this career's earlier cases.
-  if (app && c) new PlayScreen(app, c, title, fresh, memoryFor(career, c, ALL));
+  // What the judge, the rival and the firm remember from this career's earlier cases.
+  if (app && c) new PlayScreen(app, c, docket, fresh, memory(career, c, ALL));
+}
+
+/** A seed for the colleagues' results: made once per career, when the first file is picked. */
+function newSeed(): string {
+  return `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`;
 }
 
 /** The 3D office: the career's home (docs/HANDOFF.md section 6). */
 function desk(): void {
   if (!app) return;
   const career = loadCareer();
-  const prog = progress(career, plans(career.path));
+  const prog = progress(career, CATALOG.plans(career));
   const ALL = all(career.path);
-  const savedCase = ALL.find((c) => loadRun(c.id) !== null);
   renderOffice(app, {
     path: career.path,
     stage: prog.stage,
     record: career.record,
     mementos: career.record.map((e) => ALL.find((c) => c.id === e.caseId)?.memento ?? { id: e.memento, name: e.memento, description: '' }),
     next: prog.next ?? null,
-    saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
+    saved: savedCase(career.path),
     onPlay: play,
     onCareer: () => renderCareer(app, desk, ALL),
-    onBack: title,
+    onBack: home,
   });
   window.scrollTo(0, 0);
 }
@@ -156,5 +161,5 @@ function desk(): void {
 if (app && new URLSearchParams(location.search).has('proof')) {
   void import('./render/proof.ts').then((m) => m.startProof(app));
 } else {
-  title();
+  home();
 }

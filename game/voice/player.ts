@@ -6,6 +6,7 @@
 import { el } from '../ui/dom.ts';
 import { VOICE_HOST, voiceKey, type PlayerPreset } from './lines.ts';
 import { LIBRARY_TAKES, takeKeys } from './plan.ts';
+import { voiceVolume } from '../settings.ts';
 
 const recorded = new Set<string>();
 let current: HTMLAudioElement | null = null;
@@ -34,6 +35,7 @@ export function preset(): PlayerPreset {
 export function playVoice(key: string): void {
   current?.pause();
   const audio = new Audio(`${VOICE_HOST}${key}.mp3`);
+  audio.volume = voiceVolume();
   current = audio;
   audio.play().catch(() => {
     // Blocked or offline: the text is on screen anyway.
@@ -42,7 +44,8 @@ export function playVoice(key: string): void {
 
 /** A small play button for a line, or null when it isn't recorded. */
 export function voiceButton(lineId: string | undefined, speaker: string, playerId: string): HTMLElement | null {
-  if (!lineId) return null;
+  // Voices off in Settings: no play buttons.
+  if (!lineId || voiceVolume() === 0) return null;
   const key = voiceKey(lineId, speaker, playerId, preset());
   // Library lines (objections, rulings) have up to three takes; play any one
   // that's recorded, so a line heard every trial doesn't sound canned.

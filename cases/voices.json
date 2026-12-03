@@ -1192,6 +1192,503 @@
       "status": "cast",
       "voice": "Apple - Hip, fun, relatable & conversational narrator",
       "voice_id": "rhKGiHCLeAC5KPBEZiUq"
+    },
+    "venn": {
+      "name": "Justice Harold Venn",
+      "direction": "King's Bench justice. Old school, slow and exact, robes just so. Dry; never raises his voice. Hates a leading question more than a lie.",
+      "status": "cast",
+      "voice": "Tucker Thomas",
+      "voice_id": "EI3BL0ECeQayX8N4doHx"
+    },
+    "rao": {
+      "name": "Justice Sunita Rao",
+      "direction": "King's Bench justice. Modern and efficient; short, clear sentences. Warm to a tidy exhibit book, cool to waffle.",
+      "status": "cast",
+      "voice": "Kayleigh - Poised Tech Tutorial Narrator",
+      "voice_id": "fK3Sm9ujL18r46zw0ri0"
+    },
+    "kwan": {
+      "name": "Odessa Kwan",
+      "direction": "Your junior (stage 3 on). Ten years a paralegal before law school; practical, wry, knows every registry clerk by name.",
+      "status": "cast",
+      "voice": "Cristina - Kind & Knowledgable",
+      "voice_id": "nNxSR5cEfEZoafhHixd1"
+    },
+    "takeda": {
+      "name": "Jun Takeda",
+      "direction": "Your junior (stage 3 on). Late twenties, moot court finalist; quick, precise, a little eager.",
+      "status": "cast",
+      "voice": "Aman - Conversational",
+      "voice_id": "gmGN00alXgfIBJ4END4p"
+    },
+    "petrakis": {
+      "name": "Sloane Petrakis",
+      "direction": "Your junior (stage 3 on). Two summers as a King's Bench clerk; quiet, observant, reads a jury box like a book.",
+      "status": "cast",
+      "voice": "Bri - Calm, Warm, Reassuring",
+      "voice_id": "pzXYLespwi48YnRBYxIW"
+    },
+    "kerekes": {
+      "name": "Laszlo Kerekes",
+      "direction": "Site foreman, 51, thirty years on bridges. Plain-spoken and proud; carries the fall like a weight.",
+      "status": "cast",
+      "voice": "Q. Patrick - Raspy, Trustworthy, Unpretentious",
+      "voice_id": "7oES1ORyeFJLVrsZXtP7"
+    },
+    "paquin": {
+      "name": "Jesse Paquin",
+      "direction": "Labourer, 23, the man who fell. Still on a cane; not angry at anyone, just wants it to make sense.",
+      "status": "cast",
+      "voice": "Loyal - Conversational & Casual",
+      "voice_id": "6ERVtmmxU0xToHKMxwW2"
+    },
+    "vachon": {
+      "name": "Rudy Vachon",
+      "direction": "Concrete pump operator. Blunt, defensive about his own part in the day.",
+      "status": "cast",
+      "voice": "Ian F",
+      "voice_id": "fqC6xtOMah88mCmagyZC"
+    },
+    "thorvaldson": {
+      "name": "Gail Thorvaldson",
+      "direction": "Inspector, Northmark Occupational Safety. Measured, procedural, careful with words.",
+      "status": "cast",
+      "voice": "Aubrey- Warm, Natural",
+      "voice_id": "WW6sLeD5qongZzLpuGuQ"
+    },
+    "fiorillo": {
+      "name": "Teague Fiorillo",
+      "direction": "Rigger, Span & Line Rigging. Calm and technical; a man who checks his own knots twice.",
+      "status": "cast",
+      "voice": "Fred - calm and instructive",
+      "voice_id": "dOHn4Joj5rlcMhFyPfvo"
+    },
+    "annelise": {
+      "name": "Annelise Mahler",
+      "direction": "Your client, 58, the daughter cut out of the will. Tired, grieving, guilty about the distance; flashes of anger.",
+      "status": "cast",
+      "voice": "Keane",
+      "voice_id": "WZzHq9KPoDqkXbZ96PW1"
+    },
+    "osei": {
+      "name": "Dr. Abena Osei",
+      "direction": "Elsa Mahler's family doctor. Precise and kind; won't overstate a finding.",
+      "status": "cast",
+      "voice": "Elizabeth - Warm, Friendly, Natural",
+      "voice_id": "ObbU4xcKKSzU1A5fzq7m"
+    },
+    "fontaine": {
+      "name": "Dolores Fontaine",
+      "direction": "Live-in caregiver, 52. Devoted and defensive; years of night shifts in her voice.",
+      "status": "cast",
+      "voice": "Rachelle -  warm, confident",
+      "voice_id": "an7YTFF59ZoP0C1a8Isz"
+    },
+    "ogilvie": {
+      "name": "Trent Ogilvie",
+      "direction": "A strip-mall wills lawyer. Glib until his own file is read back to him.",
+      "status": "cast",
+      "voice": "Ashley Gordon - expressive, cool & clear",
+      "voice_id": "MPg42ZNt9M5HK0OndUTJ"
+    },
+    "rioux": {
+      "name": "Bernice Rioux",
+      "direction": "Neighbour, 79, forty years across the street. Chatty, loyal to everyone, honest by accident.",
+      "status": "cast",
+      "voice": "Linda – Gentle Mom Storytime Voice",
+      "voice_id": "0mLOQqwA3kovxF1ID7z6"
+    },
+    "duquette": {
+      "name": "Rafael Duquette",
+      "direction": "Crown at King's Bench (stage 3 on). A showman: plays to the jury box, warm and dangerous, enjoys himself. The Crown path's colleague.",
+      "status": "cast",
+      "voice": "Jae",
+      "voice_id": "quYBSltBVe10Ud9I6q9p"
+    },
+    "fairweather": {
+      "name": "Justice Colm Fairweather",
+      "direction": "King's Bench justice. Folksy, unhurried, kind to juries; a sudden edge on disclosure.",
+      "status": "cast",
+      "voice": "Bestfield",
+      "voice_id": "HH6Geddqgxuyy8tMZxuB"
+    },
+    "nyberg": {
+      "name": "Anders Nyberg",
+      "direction": "Apprentice electrician, 26. Polite, frightened, honest to a fault.",
+      "status": "cast",
+      "voice": "Isaac - Friendly, Kind & Conversational",
+      "voice_id": "IwvKQ5U1T8fo4Tj8CVZm"
+    },
+    "vickery": {
+      "name": "Cst. Tobias Vickery",
+      "direction": "Carrow Police traffic constable. Sure of himself; defensive when his own video is played.",
+      "status": "cast",
+      "voice": "Steve - Calm & Deep",
+      "voice_id": "lwEXiqfwr8LVieZr4gv0"
+    },
+    "beaudry": {
+      "name": "Det. Sgt. Rhonda Beaudry",
+      "direction": "Carrow Police drug section, the Crown's expert. Brisk, experienced, fair when pinned.",
+      "status": "cast",
+      "voice": "Nicola",
+      "voice_id": "BCSReyfiy8gGm10bXPSD"
+    },
+    "morin": {
+      "name": "Shaye Morin",
+      "direction": "Kody Lantz's ex, 25. Bitter about him, protective of the drivers he used.",
+      "status": "cast",
+      "voice": "Brittney - Conversational and Fun",
+      "voice_id": "BBGL1mJ66fANrjWTOM5c"
+    },
+    "hartwell": {
+      "name": "Wes Hartwell",
+      "direction": "Roofer, 44, now on a cane. Plain, proud; anger close to the surface.",
+      "status": "cast",
+      "voice": "Greg Belanger",
+      "voice_id": "xkjEupUimaDJL8C1opjh"
+    },
+    "tremblay": {
+      "name": "Nico Tremblay",
+      "direction": "Roofer's helper, 22. Loyal, nervous in a suit.",
+      "status": "cast",
+      "voice": "Jordan – Confident Male Social Creator",
+      "voice_id": "eqHvv2T6LnwyvBtloclR"
+    },
+    "mehta": {
+      "name": "Arjun Mehta",
+      "direction": "Refrigeration technician. Matter-of-fact; tells it once, exactly.",
+      "status": "cast",
+      "voice": "Shahid - Indian American Accent",
+      "voice_id": "K7dgBrqKg5sD1PZ5Nm1d"
+    },
+    "huxley": {
+      "name": "Ted Huxley",
+      "direction": "Facility manager, Ironbridge Cold Storage. Harried middle manager; covers for the owner until he can't.",
+      "status": "cast",
+      "voice": "Anthony - Customer Service and Podcast",
+      "voice_id": "LarzfwpmN5DivSRuH80W"
+    },
+    "esposito": {
+      "name": "Marion Esposito",
+      "direction": "Roofing safety consultant, the defence expert. Crisp, technical, honest when cornered.",
+      "status": "cast",
+      "voice": "Angela",
+      "voice_id": "Ld7ghgU0YfBCvWCKsFaM"
+    },
+    "duchene": {
+      "name": "Marc Duchene",
+      "direction": "City building inspector, 57, twenty-four years. Steady, decent, embarrassed; a little stubborn.",
+      "status": "cast",
+      "voice": "Kevin - Midwest Storyteller",
+      "voice_id": "yc9fSCwas713712CcVPw"
+    },
+    "gaudet": {
+      "name": "Rennie Gaudet",
+      "direction": "Home builder who lost his licence. Brash, aggrieved, a salesman's patter that cracks.",
+      "status": "cast",
+      "voice": "Eddie - Good for everything",
+      "voice_id": "3dFXDS3Onnd8dpfwJj2k"
+    },
+    "kasper": {
+      "name": "Yvette Kasper",
+      "direction": "City of Carrow auditor. Precise, unshowy; concedes a fair point cleanly.",
+      "status": "cast",
+      "voice": "Matilda - Knowledgable, Professional",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX"
+    },
+    "tobin": {
+      "name": "Wilf Tobin",
+      "direction": "Chief building official. Bureaucratic, defensive, two hundred emails a day.",
+      "status": "cast",
+      "voice": "George – Conversational Narrator",
+      "voice_id": "cfGaCvDOpgX5b3ebfCn5"
+    },
+    "ulrich": {
+      "name": "Linnea Ulrich",
+      "direction": "Structural engineer, defence expert. Dry and exact.",
+      "status": "cast",
+      "voice": "Cathy - Education and Training",
+      "voice_id": "CjMMH7Hn9e1cyYT78Tfu"
+    },
+    "ngozi": {
+      "name": "Ngozi Okeke",
+      "direction": "Your client, 41, a widow with two children. Composed, grieving, fierce for her husband's name.",
+      "status": "cast",
+      "voice": "Chinasa - Engaging Nigerian Educator",
+      "voice_id": "d1KWwYqv9dirTwU7JEaC"
+    },
+    "rempel": {
+      "name": "Bettina Rempel",
+      "direction": "School bus driver, thirty years on one route. Plain-spoken, angry on behalf of the kids.",
+      "status": "cast",
+      "voice": "Gwendolyn Hart",
+      "voice_id": "u74c2nEBhaSThKmcGmib"
+    },
+    "wollaston": {
+      "name": "Ivor Wollaston",
+      "direction": "Traffic safety engineer. Measured, a dry joke under it.",
+      "status": "cast",
+      "voice": "Victor - Documentary Voice",
+      "voice_id": "Nqq3Kr2AiGtk9G8OYzDp"
+    },
+    "sigurdson": {
+      "name": "Ewan Sigurdson",
+      "direction": "Locomotive engineer, eleven years on the line. Haunted; holds it together until he doesn't.",
+      "status": "cast",
+      "voice": "Jim - Weathered, Calm Narrator",
+      "voice_id": "IN9sG3MZcelcdP8xyJ30"
+    },
+    "isfeld": {
+      "name": "Calvin Isfeld",
+      "direction": "Railway sightline consultant for Northline. Smooth, technical.",
+      "status": "cast",
+      "voice": "Basalt - Calm & Friendly",
+      "voice_id": "78svjDGaE0yhuVhLSf83"
+    },
+    "achebe": {
+      "name": "Tobi Achebe",
+      "direction": "29, Carrow Transit bus mechanic, accused of aggravated assault. Quiet, decent, shaken; hates that he would do it again.",
+      "status": "cast",
+      "voice": "Chris- Clear & Friendly",
+      "voice_id": "K99b3onCzXC4a1mC0NdD"
+    },
+    "lindahl": {
+      "name": "Brody Lindahl",
+      "direction": "33, sheet-metal worker, the complainant; lost his left eye. Loud in a bar, small on the stand.",
+      "status": "cast",
+      "voice": "Brian R Faulkner",
+      "voice_id": "evbdtmWHmrpiAYubOLzg"
+    },
+    "mott": {
+      "name": "Dex Mott",
+      "direction": "Brody Lindahl's friend. Young, defensive, remembers what suits Brody.",
+      "status": "cast",
+      "voice": "Xander - Casual & Expressive",
+      "voice_id": "hxthX8FrjxmmGckq4gDK"
+    },
+    "arnason": {
+      "name": "Dr. Petra Arnason",
+      "direction": "Ophthalmologist, Westbank General. Plain, exact, kind to the jury.",
+      "status": "cast",
+      "voice": "Katherine - Calm & Serious",
+      "voice_id": "J7gii3pWdApH2b9t8Q3G"
+    },
+    "vigneault": {
+      "name": "Esme Vigneault",
+      "direction": "Tenant of the loft across the lane; her doorbell camera saw the start. Bright, nervous, honest.",
+      "status": "cast",
+      "voice": "Rose - Gen Z & Upbeat",
+      "voice_id": "grNi3FzebPHA7xE0IOs6"
+    },
+    "holm": {
+      "name": "Seamus Holm",
+      "direction": "Paramedic, Carrow EMS. Calm, procedural; found the open knife.",
+      "status": "cast",
+      "voice": "Joel - Natural and reassuring",
+      "voice_id": "6iwCQ4DWhL4B28msWWW8"
+    },
+    "rasmussen": {
+      "name": "Henrik Rasmussen",
+      "direction": "61, retired machinist and landlord, accused of arson. Heavy-set widower; gruff, proud, breaks when the boy upstairs is mentioned.",
+      "status": "cast",
+      "voice": "Alexander's Voice",
+      "voice_id": "ZcfESFah430aVbL0swSA"
+    },
+    "boucher": {
+      "name": "Talia Boucher",
+      "direction": "34, the upstairs tenant; got out with her son in their socks. Frightened, fair, hiding something about her ex.",
+      "status": "cast",
+      "voice": "Bonnie - Warm, Expressive, Friendly",
+      "voice_id": "2W2xusOcCwn9c7fnu1IO"
+    },
+    "cormier": {
+      "name": "Lt. Dionne Cormier",
+      "direction": "Fire investigator, Carrow Fire. Experienced and sure of herself; old-school methods.",
+      "status": "cast",
+      "voice": "Allison",
+      "voice_id": "ZqwJErMVj9XrOjo1Dz6V"
+    },
+    "sefton": {
+      "name": "Det. Cst. Garland Sefton",
+      "direction": "Carrow Police major crimes. Dry, tunnel-visioned: had his suspect early.",
+      "status": "cast",
+      "voice": "Chris - Dry Sarcastic Sardonic Straight",
+      "voice_id": "cG5aywCwo02La1qAJKNJ"
+    },
+    "kirby": {
+      "name": "Dr. Rhiannon Kirby",
+      "direction": "Fire scientist for the defence. Patient teacher, quietly devastating.",
+      "status": "cast",
+      "voice": "Lauren A - Calm and Natural",
+      "voice_id": "xrKqcvKLaQvveV07zBaR"
+    },
+    "ferland": {
+      "name": "Jules Ferland",
+      "direction": "Neighbour across the street on Willow. Folksy, funny, certain of what he saw.",
+      "status": "cast",
+      "voice": "Dan- Friendly next door guy",
+      "voice_id": "qJsSkHpclvcRJauUuFGN"
+    },
+    "mercer": {
+      "name": "Lucas Mercer",
+      "direction": "27, tow truck driver out of Greyhorn, accused of armed robbery. Easygoing, scared, a bit indignant.",
+      "status": "cast",
+      "voice": "Coleton",
+      "voice_id": "w8BWg9NadPHKvRpMML8g"
+    },
+    "lowry": {
+      "name": "Thea Lowry",
+      "direction": "Night clerk at the Junction 16 Travel Centre. Kind, shaken, trying hard to be right.",
+      "status": "cast",
+      "voice": "Chrissy - Calm & Friendly",
+      "voice_id": "WXccWyYUiqefOJEGQg7u"
+    },
+    "leclair": {
+      "name": "Cst. Bram Leclair",
+      "direction": "Northmark Provincial Police; ran the photo lineup by the book. Earnest, fair, honest about its limits.",
+      "status": "cast",
+      "voice": "JM Campbell - Audiobooks & More",
+      "voice_id": "M9sp2IqccXnDJBhILgfI"
+    },
+    "strachan": {
+      "name": "Sgt. Rowan Strachan",
+      "direction": "Northmark Provincial Police investigator. Steady, a little satisfied with himself.",
+      "status": "cast",
+      "voice": "Jeff - Smooth Canadian",
+      "voice_id": "bE3COCGjWQ0g9MBhv2cf"
+    },
+    "demir": {
+      "name": "Yusuf Demir",
+      "direction": "Forensic video analyst. Precise, unflappable, faintly amused.",
+      "status": "cast",
+      "voice": "SAG",
+      "voice_id": "R0mwToZqhCFIzjZf5c71"
+    },
+    "synnott": {
+      "name": "Marla Synnott",
+      "direction": "Manager of the Junction 16 Travel Centre. Brisk, practical, protective of her staff.",
+      "status": "cast",
+      "voice": "Amber Casual, Lively, Expressive",
+      "voice_id": "JWt4XsQAqVmAOYaXhXSz"
+    },
+    "gendron": {
+      "name": "Étienne Gendron",
+      "direction": "44, grain farmer near Greyhorn, accused of impaired driving causing death. Plain, guilt-ridden, honest to a fault.",
+      "status": "cast",
+      "voice": "JCPaquet - Narration",
+      "voice_id": "JwR0oIyuEH28HBROA5SR"
+    },
+    "kowal": {
+      "name": "Ruth Kowal",
+      "direction": "Ezra Kowal's mother. Grieving, dignified, fierce for her son.",
+      "status": "cast",
+      "voice": "Monica - Comforting informative friend",
+      "voice_id": "xFZ2494E4gsdiE6Mdi0l"
+    },
+    "holtby": {
+      "name": "Cst. Paige Holtby",
+      "direction": "Northmark Provincial Police, Greyhorn detachment. Competent, overloaded that night, defensive about the delay.",
+      "status": "cast",
+      "voice": "Victoria - Calm, Clear, Authentic",
+      "voice_id": "emq3mMl0jOrvzLdzqQkH"
+    },
+    "mbeki": {
+      "name": "Cpl. Femi Mbeki",
+      "direction": "Collision reconstructionist, Northmark Provincial Police. Careful, honest when the data changes.",
+      "status": "cast",
+      "voice": "Leroy Narrates",
+      "voice_id": "BFGhGOm3HyJAqLWYfyhS"
+    },
+    "ferrante": {
+      "name": "Dr. Anouk Ferrante",
+      "direction": "Toxicologist, provincial forensic lab. Professional, exact, concedes the limits of a read-back.",
+      "status": "cast",
+      "voice": "Bella - Professional, Bright, Warm",
+      "voice_id": "hpp4J3VqNfWAUOO0d1Us"
+    },
+    "ivey": {
+      "name": "Niall Ivey",
+      "direction": "Collision reconstruction engineer for the defence. Calm, technical, dry.",
+      "status": "cast",
+      "voice": "Tom Lacey",
+      "voice_id": "lEaKdznmNBoTvk0Meab2"
+    },
+    "roux": {
+      "name": "Dalia Roux",
+      "direction": "Bartender at the wedding. Warm, observant, nobody's fool.",
+      "status": "cast",
+      "voice": "Martyna",
+      "voice_id": "read99bvcn1JZlgGrsUC"
+    },
+    "arcuri": {
+      "name": "Silvio Arcuri",
+      "direction": "Shift boss at Northbrook Potash, charged after a roof fall. Steady, proud, grieving a man he trained.",
+      "status": "cast",
+      "voice": "Bradley",
+      "voice_id": "z7EeP29ksbq8iLtNWKc6"
+    },
+    "kosik": {
+      "name": "Renata Kosik",
+      "direction": "Miner on Arcuri's crew. Plain-spoken, loyal, shaken.",
+      "status": "cast",
+      "voice": "Chillexandra",
+      "voice_id": "6XPwEJ5Vqw3III00jINW"
+    },
+    "holt": {
+      "name": "Dr. Lena Holt",
+      "direction": "Northbrook's ground control engineer. Careful, exact, a little defensive.",
+      "status": "cast",
+      "voice": "Simone",
+      "voice_id": "UrHwYe995WqRWGlA4spv"
+    },
+    "corwin": {
+      "name": "Hal Corwin",
+      "direction": "Provincial mines inspector. Measured and official.",
+      "status": "cast",
+      "voice": "Jason P. Worobec",
+      "voice_id": "3RY5h7DeqeGY5EV6NrAl"
+    },
+    "asante": {
+      "name": "Prof. Edwin Asante",
+      "direction": "Rock mechanics engineer for the defence. Patient teacher.",
+      "status": "cast",
+      "voice": "Okoduwa O.",
+      "voice_id": "2qxqQsobXd3l33Vnd6LL"
+    },
+    "lapointe": {
+      "name": "Benoit Lapointe",
+      "direction": "Scaler underground. Blunt, Québécois, tired of being blamed.",
+      "status": "cast",
+      "voice": "Alex",
+      "voice_id": "9fEeC7FrzKJWvKjl4Rrc"
+    },
+    "bellweather": {
+      "name": "Iris Bellweather",
+      "direction": "Restaurant critic at the Carrow Ledger, sued for a column. Dry, quick, stubborn.",
+      "status": "cast",
+      "voice": "Dot",
+      "voice_id": "VWH2c3eNaWZMOIq4VMUS"
+    },
+    "vey": {
+      "name": "Conrad Vey",
+      "direction": "The plaintiff's accountant. Smooth and sure of his numbers.",
+      "status": "cast",
+      "voice": "Nicolas",
+      "voice_id": "DIWDLvFLwh4LSnX4LBgp"
+    },
+    "nand": {
+      "name": "Sunil Nand",
+      "direction": "City of Carrow public health inspector. Calm, precise, unbothered.",
+      "status": "cast",
+      "voice": "Vincent Nijjar",
+      "voice_id": "VrVIRALeNyiMalBGnVQB"
+    },
+    "marchetti": {
+      "name": "Fen Marchetti",
+      "direction": "Forensic accountant for the defence. Dry wit, plain numbers.",
+      "status": "cast",
+      "voice": "Bernadette",
+      "voice_id": "2otYROpSb1JJz46llGht"
     }
   }
 }

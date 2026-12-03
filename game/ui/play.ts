@@ -5,7 +5,8 @@
 import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
-import { threshold } from '../rules/verdict.ts';
+import { outcomeScene, threshold } from '../rules/verdict.ts';
+import { attentionWord, leanWord } from '../rules/jury.ts';
 import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
 import { el } from './dom.ts';
@@ -91,7 +92,7 @@ export class PlayScreen {
     return el(
       'header',
       { class: 'bar' },
-      el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the title' }, '‹'),
+      el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to your docket' }, '‹'),
       el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, this.c.title), el('span', { class: 'bar__step' }, step)),
     );
   }
@@ -396,9 +397,16 @@ export class PlayScreen {
         ),
       );
     });
-    const goal = me === 'defence' ? `You need any one issue below ${bar}.` : `You need every issue at ${bar} or more.`;
+    const goal = s.jury
+      ? me === 'defence'
+        ? `Every juror must find every issue at ${bar} to convict. Keep one issue below ${bar} in any juror's mind.`
+        : `Every juror must find every issue at ${bar} or more.`
+      : me === 'defence'
+        ? `You need any one issue below ${bar}.`
+        : `You need every issue at ${bar} or more.`;
     node.replaceChildren(
       el('div', { class: 'board__issues' }, ...meters),
+      this.juryBox(t) ?? '',
       el(
         'p',
         { class: 'board__stats' },
@@ -407,6 +415,43 @@ export class PlayScreen {
         el('span', {}, `Judge's patience ${Math.round(s.patience[me])}`),
       ),
       el('p', { class: 'board__goal' }, goal),
+    );
+  }
+
+  /**
+   * The jury box (King's Bench): each bloc, how closely it's listening and
+   * which way it leans. From difficulty 4 the meters are hidden and only
+   * the jurors' behaviour shows, unless a junior who reads juries sits second chair.
+   */
+  private juryBox(t: Trial): HTMLElement | null {
+    const jury = t.state.jury;
+    const blocs = this.c.jury?.blocs;
+    if (!jury || !blocs) return null;
+    const meters = this.c.difficulty < TUNING.jury.hideMetersFrom || !!t.prep.perks?.includes('jury-reader');
+    return el(
+      'div',
+      { class: 'jury', 'aria-label': 'The jury' },
+      el('p', { class: 'jury__title' }, meters ? 'The jury' : 'The jury (watch them: no meters at this level)'),
+      ...blocs.map((b) => {
+        const st = jury[b.id];
+        if (!st) return null;
+        const words = `${attentionWord(st)}, ${leanWord(st, this.c.kind)}`;
+        // Lean runs from -12 (defence) to +12 (the side with the burden): drawn as a marker on a centred track.
+        const leanPct = 50 + (st.lean / TUNING.jury.lean.max) * 50;
+        return el(
+          'div',
+          { class: 'jury__bloc' },
+          el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, `${b.label} (${b.size})`), el('span', { class: 'issue__val' }, meters ? words : attentionWord(st))),
+          meters
+            ? el(
+                'div',
+                { class: 'jury__meters' },
+                el('div', { class: 'meter meter--thin', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(st.attention)), 'aria-label': `${b.label}: attention ${Math.round(st.attention)}` }, el('span', { class: 'meter__fill', style: `width:${st.attention}%` })),
+                el('div', { class: 'jury__lean', 'aria-label': `${b.label}: ${leanWord(st, this.c.kind)}` }, el('span', { class: 'jury__mark', style: `left:${leanPct}%` })),
+              )
+            : null,
+        );
+      }),
     );
   }
 
@@ -444,6 +489,8 @@ export class PlayScreen {
       }
       case 'verdict':
         return el('p', { class: 'log__verdict' }, `${this.name(e.speaker ?? '')}: ${e.text}`);
+      case 'jury':
+        return el('p', { class: 'log__jury' }, e.text);
       default:
         return el('p', { class: 'log__note' }, e.text);
     }
@@ -612,23 +659,38 @@ export class PlayScreen {
           el('h2', {}, r.label),
           el('p', { class: 'result__outcome' }, `${outcomeLabel} · ${r.points} record points`),
           issues,
+          this.juryVotes(),
           recordNote,
         ),
         this.appealCard(),
-        // A withdrawn charge has its own scene: the partial one is written for the deal.
-        this.dialogue([...((r.via === 'withdrawn' ? this.c.outcomes?.withdrawn : this.c.outcomes?.[r.outcome]) ?? []), ...this.run.recallLines('result')]),
+        // A withdrawn charge and a hung jury have their own scenes: the partial one is written for the deal or the lesser offence.
+        this.dialogue([...outcomeScene(this.c, r.outcome, r.via, r.via === 'trial' && !!this.run.state.trial?.verdict?.jury?.hung), ...this.run.recallLines('result')]),
         el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),
         this.button('Play the case again', () => {
           clearRun();
           const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory);
           void fresh;
         }, 'btn btn--primary'),
-        this.button('Back to the title', () => this.onQuit(), 'btn btn--quiet'),
+        this.button('Back to your docket', () => this.onQuit(), 'btn btn--quiet'),
       ),
     );
     this.root.replaceChildren(page);
     this.wireBack(page);
     window.scrollTo(0, 0);
+  }
+
+  /** How each bloc of the jury voted. */
+  private juryVotes(): HTMLElement | null {
+    const v = this.run.state.trial?.verdict?.jury;
+    const blocs = this.c.jury?.blocs;
+    if (!v || !blocs) return null;
+    const WORD = { guilty: 'guilty', lesser: 'the lesser offence', 'not-guilty': 'not guilty' } as const;
+    return el(
+      'div',
+      {},
+      el('p', { class: 'kicker' }, v.hung ? 'The jury could not agree' : 'The jury'),
+      el('ul', { class: 'plain' }, ...blocs.map((b) => el('li', {}, `${b.label} (${b.size}): ${WORD[v.votes[b.id] ?? 'not-guilty']}`))),
+    );
   }
 
   // ---- Appeal ------------------------------------------------------------------

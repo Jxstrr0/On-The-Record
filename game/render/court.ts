@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { VOICE_HOST } from '../voice/lines.ts';
+import { voiceVolume } from '../settings.ts';
 import type { Emotion } from '../rules/types.ts';
 import { Person } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
@@ -180,7 +181,8 @@ export class CourtView {
       const ms = visemeTrack(text, words).duration * 1000;
       return new Promise((done) => window.setTimeout(done, ms));
     }
-    const url = words && voice ? `${VOICE_HOST}${voice}.mp3` : undefined;
+    // Voices off in Settings: the mouth still follows the recorded timing, silently.
+    const url = words && voice && voiceVolume() > 0 ? `${VOICE_HOST}${voice}.mp3` : undefined;
     return new Promise((done) => {
       person.say(text, words, url, opts.emotion);
       person.onDone = done;

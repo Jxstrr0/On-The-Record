@@ -1,0 +1,1735 @@
+{
+  "id": "d3-05b-wedding",
+  "title": "R. v. Gendron",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Impaired operation causing death",
+    "summary": "At 12:40 on an August night, driving home from his brother's wedding at the Greyhorn community hall, Étienne Gendron's pickup hit a small car pulling out of a field approach on Range Road 224. The driver, Ezra Kowal, 19, died at the scene. Étienne, the best man, had been drinking. The constable smelled alcohol at 12:44 and made the breath demand at 1:31. The breath samples, taken at 2:52 and 3:14, read 90 and 80. The Crown's toxicologist says he was at about 110 when he was driving. The Crown says a sober driver would have stopped.",
+    "client": "gendron",
+    "prepDays": 6,
+    "lines": [
+      "d3-05b.intake.amadi.01",
+      "d3-05b.intake.player.01",
+      "d3-05b.intake.amadi.02",
+      "d3-05b.intake.gendron.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-05b.outcome.fairweather.01",
+      "d3-05b.outcome.gendron.01",
+      "d3-05b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-05b.outcome.fairweather.02",
+      "d3-05b.outcome.gendron.02",
+      "d3-05b.outcome.amadi.02"
+    ],
+    "hung": [
+      "d3-05b.outcome.fairweather.03",
+      "d3-05b.outcome.gendron.03",
+      "d3-05b.outcome.amadi.03"
+    ],
+    "loss": [
+      "d3-05b.outcome.fairweather.04",
+      "d3-05b.outcome.gendron.04",
+      "d3-05b.outcome.amadi.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown, Court of King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "gendron",
+      "name": "Étienne Gendron",
+      "role": "your client, 44, grain farmer near Greyhorn"
+    },
+    {
+      "id": "kowal",
+      "name": "Ruth Kowal",
+      "role": "Ezra Kowal's mother"
+    },
+    {
+      "id": "holtby",
+      "name": "Cst. Paige Holtby",
+      "role": "Northmark Provincial Police, Greyhorn detachment"
+    },
+    {
+      "id": "mbeki",
+      "name": "Cpl. Femi Mbeki",
+      "role": "collision reconstructionist, Northmark Provincial Police"
+    },
+    {
+      "id": "ferrante",
+      "name": "Dr. Anouk Ferrante",
+      "role": "toxicologist, provincial forensic lab"
+    },
+    {
+      "id": "ivey",
+      "name": "Niall Ivey",
+      "role": "collision reconstruction engineer"
+    },
+    {
+      "id": "roux",
+      "name": "Dalia Roux",
+      "role": "bartender at the wedding"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [
+      "fact:last-toast"
+    ],
+    "themes": [
+      {
+        "id": "mother",
+        "label": "A mother at a kitchen table",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "d3-05b.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "best-man",
+        "label": "The best man",
+        "issues": [
+          "alcohol"
+        ],
+        "lines": [
+          "d3-05b.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "sober-stop",
+        "label": "A sober driver stops",
+        "issues": [
+          "cause",
+          "conduct"
+        ],
+        "lines": [
+          "d3-05b.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "alcohol",
+      "name": "Impaired",
+      "question": "Was his ability to drive impaired by alcohol?",
+      "start": 79
+    },
+    {
+      "id": "conduct",
+      "name": "His driving",
+      "question": "Did he drive below the standard of a careful driver?",
+      "start": 78
+    },
+    {
+      "id": "cause",
+      "name": "The cause",
+      "question": "Did the impairment contribute to Ezra's death?",
+      "start": 88
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-etienne",
+        "label": "Meet Étienne at the farm",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He hasn't driven since.",
+        "summary": "Four beers between five and eleven, with supper, and a glass of sparkling wine for the toast at 11:45. Left at 12:20, doing about 80 on the grid road. A small car came out of the Lysyk field approach on his right with no lights on; he saw it when his own lights hit its door.",
+        "reveals": [
+          "fact:no-lights",
+          "fact:last-toast"
+        ],
+        "lines": [
+          "d3-05b.lead.gendron.01"
+        ]
+      },
+      {
+        "id": "notes",
+        "label": "Read the constable's notes",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Disclosure.",
+        "summary": "Cst. Holtby arrived 12:42, smelled alcohol 12:44, and wrote \"scene mgmt, wait on tow\" until 1:31, when she made the breath demand. A second car arrived 12:52. Samples at 2:52 and 3:14: both more than two hours after the driving, so the Crown needs a toxicologist to read them back.",
+        "reveals": [
+          "fact:late-demand",
+          "fact:backup"
+        ],
+        "lines": [
+          "d3-05b.lead.player.01"
+        ]
+      },
+      {
+        "id": "black-box",
+        "label": "Pull the truck's airbag module",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Five seconds of data.",
+        "summary": "Niall Ivey downloads the module: 78 km/h in an 80 zone, throttle off and full brake 1.3 seconds before impact. A sober, alert driver needs about 1.5 seconds to see and react to an unlit car crossing at night. The car was in his path for about 1.6 seconds before impact.",
+        "reveals": [
+          "ev:module",
+          "fact:reaction"
+        ],
+        "lines": [
+          "d3-05b.lead.ivey.01"
+        ]
+      },
+      {
+        "id": "car",
+        "label": "Examine the Kowal car's lights",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "At the impound lot.",
+        "summary": "The headlight switch is in the off position. Both headlamp filaments broke cold, without stretching, which happens when the bulb is off at impact.",
+        "reveals": [
+          "ev:lights"
+        ],
+        "lines": [
+          "d3-05b.lead.player.02"
+        ]
+      },
+      {
+        "id": "bartender",
+        "label": "Find the wedding bartender",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who poured?",
+        "summary": "Dalia Roux: drink tickets, five per guest. Étienne used four, the last at 9:40, then drank pop and coffee; she poured the toast glass herself, \"about a third of a glass\". She cut two other guests off. Not him.",
+        "reveals": [
+          "fact:pop",
+          "ev:tickets"
+        ],
+        "lines": [
+          "d3-05b.lead.roux.01"
+        ]
+      },
+      {
+        "id": "guests",
+        "label": "Canvass the wedding guests",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Two hundred people saw him.",
+        "summary": "Everybody says he was \"fine\", and everybody had been drinking. A jury won't take any of them.",
+        "reveals": [],
+        "lines": [
+          "d3-05b.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-breath",
+      "label": "Keep out the breath readings",
+      "argument": "The constable smelled alcohol at 12:44, had backup by 12:52, and didn't make the breath demand until 1:31. Forty-seven minutes isn't \"as soon as practicable\", and waiting for a tow truck isn't a reason. The samples were unlawfully taken and should be excluded.",
+      "requires": [
+        "fact:late-demand"
+      ],
+      "grantedLines": [
+        "d3-05b.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "d3-05b.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to impaired driving",
+    "terms": "Étienne pleads guilty to impaired operation, without causing death. The Crown asks for a year in jail and a three-year driving ban.",
+    "pressure": {
+      "ids": [
+        "fact:late-demand",
+        "ev:module",
+        "ev:lights",
+        "fact:pop"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-05b.offer.duquette.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-dark",
+      "label": "A car in the dark",
+      "summary": "Ezra pulled out of a field approach with no lights. Étienne braked faster than a sober driver is expected to. The drink didn't cause this; the dark did.",
+      "requires": [
+        "ev:module"
+      ],
+      "shift": {
+        "cause": -4
+      },
+      "themes": [
+        {
+          "id": "no-lights",
+          "label": "No lights",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d3-05b.opening.player.01"
+          ]
+        },
+        {
+          "id": "one-three",
+          "label": "One point three seconds",
+          "issues": [
+            "cause",
+            "conduct"
+          ],
+          "lines": [
+            "d3-05b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-beers",
+      "label": "Four beers and coffee",
+      "summary": "Four beers over six hours with supper, pop and coffee after ten, a third of a glass for the toast. Not impaired.",
+      "requires": [
+        "fact:pop"
+      ],
+      "shift": {
+        "alcohol": -3
+      },
+      "themes": [
+        {
+          "id": "tickets",
+          "label": "Four tickets",
+          "issues": [
+            "alcohol"
+          ],
+          "lines": [
+            "d3-05b.opening.player.03"
+          ]
+        },
+        {
+          "id": "coffee",
+          "label": "Coffee after ten",
+          "issues": [
+            "alcohol"
+          ],
+          "lines": [
+            "d3-05b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grief",
+      "label": "Two families",
+      "summary": "No one disputes this is a tragedy for both families. The question is whether alcohol caused it.",
+      "shift": {
+        "cause": -2
+      },
+      "themes": [
+        {
+          "id": "both",
+          "label": "Two families",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d3-05b.opening.player.05"
+          ]
+        },
+        {
+          "id": "question",
+          "label": "One question",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d3-05b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "kowal",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "kow-ezra",
+          "topic": "Ezra",
+          "lines": [
+            "d3-05b.direct.duquette.01",
+            "d3-05b.direct.kowal.01"
+          ],
+          "effects": {
+            "cause": 5,
+            "alcohol": 2
+          }
+        },
+        {
+          "id": "kow-careful",
+          "topic": "Careful",
+          "lines": [
+            "d3-05b.direct.duquette.02",
+            "d3-05b.direct.kowal.02"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kow-x-text",
+          "kind": "question",
+          "topic": "12:38",
+          "lines": [
+            "d3-05b.cross.player.01",
+            "d3-05b.cross.kowal.01"
+          ],
+          "effects": {
+            "cause": -2
+          },
+          "requires": [
+            "ev:lights"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holtby",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "hol-smell",
+          "topic": "Observations",
+          "lines": [
+            "d3-05b.direct.duquette.03",
+            "d3-05b.direct.holtby.01"
+          ],
+          "effects": {
+            "alcohol": 7
+          }
+        },
+        {
+          "id": "hol-said",
+          "topic": "What he said",
+          "lines": [
+            "d3-05b.direct.duquette.04",
+            "d3-05b.direct.holtby.02"
+          ],
+          "effects": {
+            "alcohol": 3
+          }
+        },
+        {
+          "id": "hol-readings",
+          "topic": "The readings",
+          "lines": [
+            "d3-05b.direct.duquette.05",
+            "d3-05b.direct.holtby.03"
+          ],
+          "effects": {
+            "alcohol": 8
+          },
+          "excludedBy": "exclude-breath"
+        }
+      ],
+      "cross": [
+        {
+          "id": "hol-x-tow",
+          "kind": "impeach",
+          "topic": "The tow truck",
+          "lines": [
+            "d3-05b.cross.player.02",
+            "d3-05b.cross.holtby.01"
+          ],
+          "effects": {
+            "alcohol": -5
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "fact:late-demand"
+          ],
+          "after": "said:hol-smell"
+        },
+        {
+          "id": "hol-x-eyes",
+          "kind": "question",
+          "topic": "Eyes and tailgate",
+          "lines": [
+            "d3-05b.cross.player.03",
+            "d3-05b.cross.holtby.02"
+          ],
+          "effects": {
+            "alcohol": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbeki",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "mbe-sober",
+          "topic": "A sober driver",
+          "lines": [
+            "d3-05b.direct.duquette.06",
+            "d3-05b.direct.mbeki.01"
+          ],
+          "effects": {
+            "cause": 8,
+            "conduct": 5
+          }
+        },
+        {
+          "id": "mbe-speed",
+          "topic": "Speed",
+          "lines": [
+            "d3-05b.direct.duquette.07",
+            "d3-05b.direct.mbeki.02"
+          ],
+          "effects": {
+            "conduct": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mbe-x-module",
+          "kind": "impeach",
+          "topic": "One point three seconds",
+          "lines": [
+            "d3-05b.cross.player.04",
+            "d3-05b.cross.mbeki.01"
+          ],
+          "effects": {
+            "cause": -8,
+            "conduct": -4
+          },
+          "composure": 30,
+          "credibility": 40,
+          "requires": [
+            "ev:module"
+          ],
+          "after": "said:mbe-sober"
+        },
+        {
+          "id": "mbe-x-lights",
+          "kind": "question",
+          "topic": "\"Seeing the car early\"",
+          "lines": [
+            "d3-05b.cross.player.05",
+            "d3-05b.cross.mbeki.02"
+          ],
+          "effects": {
+            "cause": -6
+          },
+          "requires": [
+            "ev:lights"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferrante",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "fer-readback",
+          "topic": "Read-back",
+          "lines": [
+            "d3-05b.direct.duquette.08",
+            "d3-05b.direct.ferrante.01"
+          ],
+          "effects": {
+            "alcohol": 8
+          },
+          "excludedBy": "exclude-breath"
+        },
+        {
+          "id": "fer-impair",
+          "topic": "Impairment",
+          "lines": [
+            "d3-05b.direct.duquette.09",
+            "d3-05b.direct.ferrante.02"
+          ],
+          "effects": {
+            "alcohol": 5,
+            "cause": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fer-x-toast",
+          "kind": "question",
+          "topic": "The toast",
+          "lines": [
+            "d3-05b.cross.player.06",
+            "d3-05b.cross.ferrante.01"
+          ],
+          "effects": {
+            "alcohol": -6
+          },
+          "requires": [
+            "fact:last-toast"
+          ]
+        },
+        {
+          "id": "fer-x-reaction",
+          "kind": "question",
+          "topic": "Reaction time",
+          "lines": [
+            "d3-05b.cross.player.07",
+            "d3-05b.cross.ferrante.02"
+          ],
+          "effects": {
+            "cause": -4,
+            "alcohol": -2
+          },
+          "requires": [
+            "ev:module"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gendron",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "gen-drinks",
+          "topic": "What he drank",
+          "lines": [
+            "d3-05b.direct.player.01",
+            "d3-05b.direct.gendron.01"
+          ],
+          "effects": {
+            "alcohol": -5
+          }
+        },
+        {
+          "id": "gen-dark",
+          "topic": "The dark",
+          "lines": [
+            "d3-05b.direct.player.02",
+            "d3-05b.direct.gendron.02"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "requires": [
+            "fact:no-lights"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "gen-x-few",
+          "kind": "question",
+          "topic": "\"A few\"",
+          "lines": [
+            "d3-05b.cross.duquette.01",
+            "d3-05b.cross.gendron.01"
+          ],
+          "effects": {
+            "alcohol": 3
+          }
+        },
+        {
+          "id": "gen-x-press",
+          "kind": "press",
+          "topic": "Why drive?",
+          "lines": [
+            "d3-05b.cross.duquette.02",
+            "d3-05b.cross.gendron.02"
+          ],
+          "effects": {
+            "alcohol": 5,
+            "conduct": 2
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-05b.cross.gendron.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-05b.broken.gendron.01"
+        ],
+        "effects": {
+          "alcohol": 6,
+          "cause": 3
+        }
+      }
+    },
+    {
+      "id": "ivey",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:black-box"
+      ],
+      "direct": [
+        {
+          "id": "ive-module",
+          "topic": "The module",
+          "lines": [
+            "d3-05b.direct.player.03",
+            "d3-05b.direct.ivey.01"
+          ],
+          "effects": {
+            "conduct": -6,
+            "cause": -4
+          }
+        },
+        {
+          "id": "ive-sober",
+          "topic": "A sober driver",
+          "lines": [
+            "d3-05b.direct.player.04",
+            "d3-05b.direct.ivey.02"
+          ],
+          "effects": {
+            "cause": -8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ive-x-gravel",
+          "kind": "question",
+          "topic": "Gravel",
+          "lines": [
+            "d3-05b.cross.duquette.03",
+            "d3-05b.cross.ivey.01"
+          ],
+          "effects": {
+            "conduct": 2
+          }
+        },
+        {
+          "id": "ive-x-paid",
+          "kind": "question",
+          "topic": "Retained",
+          "lines": [
+            "d3-05b.cross.duquette.04",
+            "d3-05b.cross.ivey.02"
+          ],
+          "effects": {
+            "cause": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "roux",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "lead:bartender"
+      ],
+      "direct": [
+        {
+          "id": "rou-tickets",
+          "topic": "Four tickets",
+          "lines": [
+            "d3-05b.direct.player.05",
+            "d3-05b.direct.roux.01"
+          ],
+          "effects": {
+            "alcohol": -9
+          }
+        },
+        {
+          "id": "rou-cutoff",
+          "topic": "Cut off",
+          "lines": [
+            "d3-05b.direct.player.06",
+            "d3-05b.direct.roux.02"
+          ],
+          "effects": {
+            "alcohol": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rou-x-flask",
+          "kind": "question",
+          "topic": "Other drinks",
+          "lines": [
+            "d3-05b.cross.duquette.05",
+            "d3-05b.cross.roux.01"
+          ],
+          "effects": {
+            "alcohol": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "module-ex",
+      "name": "the truck's airbag module data",
+      "description": "Five seconds before impact: 78 km/h, throttle off and full brake at 1.3 s before impact. Typical sober perception-reaction time at night: 1.5 s.",
+      "side": "defence",
+      "through": [
+        "ivey",
+        "mbeki"
+      ],
+      "effects": {
+        "cause": -7,
+        "conduct": -4
+      },
+      "requires": [
+        "ev:module"
+      ],
+      "lines": [
+        "d3-05b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "lights-ex",
+      "name": "the Kowal car's light switch and bulbs",
+      "description": "Headlight switch in the off position; both headlamp filaments broke cold.",
+      "side": "defence",
+      "through": [
+        "mbeki",
+        "ivey"
+      ],
+      "effects": {
+        "cause": -6
+      },
+      "requires": [
+        "ev:lights"
+      ],
+      "lines": [
+        "d3-05b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "tickets-ex",
+      "name": "the drink tickets",
+      "description": "Five tickets issued to the accused; four redeemed, the last at 9:40 p.m.; one unredeemed, found in his jacket.",
+      "side": "defence",
+      "through": [
+        "roux",
+        "holtby"
+      ],
+      "effects": {
+        "alcohol": -7
+      },
+      "requires": [
+        "ev:tickets"
+      ],
+      "lines": [
+        "d3-05b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "scene-ex",
+      "name": "the scene photos",
+      "description": "Range Road 224 at night: the pickup's grille in the small car's driver door, 30 metres east of the Lysyk field approach.",
+      "side": "claim",
+      "through": [
+        "holtby",
+        "mbeki"
+      ],
+      "effects": {
+        "cause": 5,
+        "conduct": 3
+      },
+      "lines": [
+        "d3-05b.exhibit.duquette.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-module",
+      "party": "defence",
+      "label": "One point three",
+      "issue": "cause",
+      "delta": -7,
+      "needs": [
+        "exhibit:module-ex"
+      ],
+      "lines": [
+        "d3-05b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-dark",
+      "party": "defence",
+      "label": "No lights",
+      "issue": "cause",
+      "delta": -6,
+      "needs": [
+        "exhibit:lights-ex"
+      ],
+      "lines": [
+        "d3-05b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-corporal",
+      "party": "defence",
+      "label": "The corporal agreed",
+      "issue": "cause",
+      "delta": -5,
+      "needs": [
+        "impeached:mbe-x-module"
+      ],
+      "lines": [
+        "d3-05b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-ticket",
+      "party": "defence",
+      "label": "The fifth ticket",
+      "issue": "alcohol",
+      "delta": -7,
+      "needs": [
+        "exhibit:tickets-ex"
+      ],
+      "lines": [
+        "d3-05b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-tow",
+      "party": "defence",
+      "label": "Waiting on a tow",
+      "issue": "alcohol",
+      "delta": -4,
+      "needs": [
+        "impeached:hol-x-tow"
+      ],
+      "lines": [
+        "d3-05b.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-readings",
+      "party": "claim",
+      "label": "Ninety and eighty",
+      "issue": "alcohol",
+      "delta": 7,
+      "needs": [
+        "said:hol-readings"
+      ],
+      "lines": [
+        "d3-05b.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "c-sober",
+      "party": "claim",
+      "label": "A sober driver",
+      "issue": "cause",
+      "delta": 7,
+      "needs": [
+        "said:mbe-sober"
+      ],
+      "lines": [
+        "d3-05b.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "c-text",
+      "party": "claim",
+      "label": "\"leaving now luv u\"",
+      "issue": "cause",
+      "delta": 5,
+      "needs": [
+        "said:kow-ezra"
+      ],
+      "lines": [
+        "d3-05b.closing.duquette.03"
+      ]
+    },
+    {
+      "id": "c-tailgate",
+      "party": "claim",
+      "label": "The tailgate",
+      "issue": "alcohol",
+      "delta": 5,
+      "needs": [
+        "said:hol-smell"
+      ],
+      "lines": [
+        "d3-05b.closing.duquette.04"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "alcohol",
+      "conduct"
+    ],
+    "label": "Impaired operation (not causing death)"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-05b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-05b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-05b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-05b.recall.duquette.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:lost"
+      ],
+      "unless": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-05b.recall.duquette.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "rural",
+        "label": "the five from the farms and towns",
+        "size": 5,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "alcohol",
+          "cause"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "Every one of them has driven home from a hall wedding. Every one of them has a field approach."
+      },
+      {
+        "id": "parents",
+        "label": "the three parents of teenagers",
+        "size": 3,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "cause"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They look at Ruth Kowal and think of their own kids' texts."
+      },
+      {
+        "id": "numbers",
+        "label": "the accountant and the two engineers",
+        "size": 3,
+        "lean": 0,
+        "attention": 70,
+        "listens": [
+          "alcohol",
+          "conduct"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They want the readings, the seconds and the metres."
+      },
+      {
+        "id": "student",
+        "label": "the student",
+        "size": 1,
+        "lean": -2,
+        "attention": 45,
+        "listens": [
+          "cause"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "Twenty, doesn't own a car, and thinks everybody over forty drinks too much."
+      }
+    ]
+  },
+  "memento": {
+    "id": "boutonniere",
+    "name": "A dried boutonnière",
+    "description": "A pressed wheat-and-cornflower boutonnière from the wedding, gone pale in a sandwich bag. \"My sister-in-law made them,\" Étienne said. \"I couldn't throw it out and I can't look at it. Would you keep it?\""
+  },
+  "lines": [
+    {
+      "id": "d3-05b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Duquette again, and a jury again. A boy is dead and the accused was the best man with a bar tab. Duquette will put the boy's mother first and the breath readings last, and the jury will remember both."
+    },
+    {
+      "id": "d3-05b.intake.player.01",
+      "speaker": "player",
+      "text": "Forty-seven minutes between smelling it and asking for it. That's not \"as soon as practicable\"."
+    },
+    {
+      "id": "d3-05b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Maybe. And even if the numbers go, the question is still whether the drink killed that boy or the dark did. Find out which."
+    },
+    {
+      "id": "d3-05b.intake.gendron.01",
+      "speaker": "gendron",
+      "text": "I see that car every time I close my eyes. No lights. Then lights, mine, on his door. I had four beers over six hours and I'd have hit him stone sober. I don't know if anyone will ever believe that. I don't know if I do.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Newer trucks keep a black box in the airbag module. Five seconds before impact: speed, brake, throttle. I'll get it pulled."
+    },
+    {
+      "id": "d3-05b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "\"As soon as practicable\" has about forty years of cases behind it. I'll find the ones where the officer waited for a tow truck."
+    },
+    {
+      "id": "d3-05b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Half that jury will have driven home from a hall wedding. Don't make them feel it. Make them see the field approach."
+    },
+    {
+      "id": "d3-05b.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. Second jury. I've been practising my face for when they come back."
+    },
+    {
+      "id": "d3-05b.recall.duquette.02",
+      "speaker": "duquette",
+      "text": "Counsel. You know how this goes. I'll try not to enjoy it."
+    },
+    {
+      "id": "d3-05b.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "Members of the jury, Ruth Kowal waited up. Her son was nineteen, and he was eleven minutes from home."
+    },
+    {
+      "id": "d3-05b.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "The accused gave a toast at a quarter to twelve. Then he picked up his keys."
+    },
+    {
+      "id": "d3-05b.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "A sober driver sees that car. A sober driver stops."
+    },
+    {
+      "id": "d3-05b.lead.gendron.01",
+      "speaker": "gendron",
+      "text": "No lights. I'd swear on my kids. A dark shape and then a door with my lights on it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.lead.player.01",
+      "speaker": "player",
+      "text": "Smelled it at 12:44. Backup at 12:52. Demand at 1:31. She waited on a tow truck for forty minutes with the demand in her pocket."
+    },
+    {
+      "id": "d3-05b.lead.ivey.01",
+      "speaker": "ivey",
+      "text": "He was braking in one point three. The textbook says one and a half for a sober driver who's expecting nothing. He beat the textbook."
+    },
+    {
+      "id": "d3-05b.lead.player.02",
+      "speaker": "player",
+      "text": "Switch off. Filaments broke cold. He pulled out in the dark."
+    },
+    {
+      "id": "d3-05b.lead.roux.01",
+      "speaker": "roux",
+      "text": "Four tickets. The fifth one's still in his jacket, probably. After ten he was on coffee. I watch the best man; they're always the problem. He wasn't."
+    },
+    {
+      "id": "d3-05b.lead.player.03",
+      "speaker": "player",
+      "text": "Two hundred guests, all of whom think he was fine and none of whom could drive home either."
+    },
+    {
+      "id": "d3-05b.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "A second officer was there at 12:52. Waiting for the tow was a choice, not a necessity. The demand wasn't made as soon as practicable, and the readings are excluded. The constable's observations are not."
+    },
+    {
+      "id": "d3-05b.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "It's a fatal collision scene at night. The constable had a lot to do. On this record, the delay was reasonable. The readings are admissible."
+    },
+    {
+      "id": "d3-05b.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "Impaired, no death. A year and a three-year ban. Mrs. Kowal doesn't like it. I've told her a jury might like it less."
+    },
+    {
+      "id": "d3-05b.opening.player.01",
+      "speaker": "player",
+      "text": "Ezra Kowal pulled onto that road with his headlights off. That is a tragedy. It isn't Étienne's crime."
+    },
+    {
+      "id": "d3-05b.opening.player.02",
+      "speaker": "player",
+      "text": "Étienne was braking in one point three seconds. A sober, careful driver needs one and a half."
+    },
+    {
+      "id": "d3-05b.opening.player.03",
+      "speaker": "player",
+      "text": "He had five drink tickets. He used four, the last at 9:40."
+    },
+    {
+      "id": "d3-05b.opening.player.04",
+      "speaker": "player",
+      "text": "The bartender who cut two guests off watched the best man all night. After ten, he was on coffee."
+    },
+    {
+      "id": "d3-05b.opening.player.05",
+      "speaker": "player",
+      "text": "Two families left that wedding happy. One of them lost a son. The other is here."
+    },
+    {
+      "id": "d3-05b.opening.player.06",
+      "speaker": "player",
+      "text": "You'll be asked one hard question: not whether he drank, but whether drinking killed Ezra Kowal."
+    },
+    {
+      "id": "d3-05b.direct.duquette.01",
+      "speaker": "duquette",
+      "text": "Tell us about Ezra."
+    },
+    {
+      "id": "d3-05b.direct.kowal.01",
+      "speaker": "kowal",
+      "text": "Nineteen. Apprentice welder. He'd been at his girlfriend's out on the Lysyk place. He always texted when he left. He texted at 12:38: \"leaving now luv u\".",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.direct.duquette.02",
+      "speaker": "duquette",
+      "text": "What kind of driver was he?"
+    },
+    {
+      "id": "d3-05b.direct.kowal.02",
+      "speaker": "kowal",
+      "text": "Careful. He drove like his grandfather. He'd have had his lights on.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.cross.player.01",
+      "speaker": "player",
+      "text": "Mrs. Kowal, I'm so sorry. Ezra texted you at 12:38, just as he was leaving."
+    },
+    {
+      "id": "d3-05b.cross.kowal.01",
+      "speaker": "kowal",
+      "text": "He did. He always did."
+    },
+    {
+      "id": "d3-05b.direct.duquette.03",
+      "speaker": "duquette",
+      "text": "What did you observe about the accused?"
+    },
+    {
+      "id": "d3-05b.direct.holtby.01",
+      "speaker": "holtby",
+      "text": "A strong smell of alcohol on his breath, red, glassy eyes, and he steadied himself on the tailgate."
+    },
+    {
+      "id": "d3-05b.direct.duquette.04",
+      "speaker": "duquette",
+      "text": "Did he say anything?"
+    },
+    {
+      "id": "d3-05b.direct.holtby.02",
+      "speaker": "holtby",
+      "text": "\"I had a few at the wedding. I'm the best man.\""
+    },
+    {
+      "id": "d3-05b.direct.duquette.05",
+      "speaker": "duquette",
+      "text": "What were the breath readings?"
+    },
+    {
+      "id": "d3-05b.direct.holtby.03",
+      "speaker": "holtby",
+      "text": "Ninety and eighty, at 2:52 and 3:14."
+    },
+    {
+      "id": "d3-05b.cross.player.02",
+      "speaker": "player",
+      "text": "Constable, you smelled alcohol at 12:44, a second officer arrived at 12:52, and you made the demand at 1:31. You were waiting on a tow truck."
+    },
+    {
+      "id": "d3-05b.cross.holtby.01",
+      "speaker": "holtby",
+      "text": "I was managing a fatal scene. I... yes. The tow was in my notes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-05b.cross.player.03",
+      "speaker": "player",
+      "text": "Red eyes at one in the morning, after a crash that killed a boy. Would yours have been steady?"
+    },
+    {
+      "id": "d3-05b.cross.holtby.02",
+      "speaker": "holtby",
+      "text": "Maybe not. He was shaking."
+    },
+    {
+      "id": "d3-05b.direct.duquette.06",
+      "speaker": "duquette",
+      "text": "Could a sober driver have avoided this collision?"
+    },
+    {
+      "id": "d3-05b.direct.mbeki.01",
+      "speaker": "mbeki",
+      "text": "An alert driver at the limit, seeing the car early, could likely have stopped or swerved."
+    },
+    {
+      "id": "d3-05b.direct.duquette.07",
+      "speaker": "duquette",
+      "text": "How fast was he going?"
+    },
+    {
+      "id": "d3-05b.direct.mbeki.02",
+      "speaker": "mbeki",
+      "text": "Seventy-eight, give or take, on a gravel grid road at night."
+    },
+    {
+      "id": "d3-05b.cross.player.04",
+      "speaker": "player",
+      "text": "Corporal, the truck's module shows full brake one point three seconds before impact. The standard you use for a sober driver is one and a half."
+    },
+    {
+      "id": "d3-05b.cross.mbeki.01",
+      "speaker": "mbeki",
+      "text": "I didn't have the module. If that's the data, he reacted inside the normal range.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-05b.cross.player.05",
+      "speaker": "player",
+      "text": "\"Seeing the car early.\" With its headlights off?"
+    },
+    {
+      "id": "d3-05b.cross.mbeki.02",
+      "speaker": "mbeki",
+      "text": "Without lights, it's a dark car on a dark road. Detection would be much later."
+    },
+    {
+      "id": "d3-05b.direct.duquette.08",
+      "speaker": "duquette",
+      "text": "What was the accused's blood alcohol when he was driving?"
+    },
+    {
+      "id": "d3-05b.direct.ferrante.01",
+      "speaker": "ferrante",
+      "text": "Between 100 and 120, reading back from the breath samples at a normal elimination rate."
+    },
+    {
+      "id": "d3-05b.direct.duquette.09",
+      "speaker": "duquette",
+      "text": "Is a driver impaired at that level?"
+    },
+    {
+      "id": "d3-05b.direct.ferrante.02",
+      "speaker": "ferrante",
+      "text": "Every driver is impaired in divided attention and reaction time well below that."
+    },
+    {
+      "id": "d3-05b.cross.player.06",
+      "speaker": "player",
+      "text": "Your read-back assumes he wasn't still absorbing alcohol. He drank a toast at 11:45, fifty-five minutes before the crash."
+    },
+    {
+      "id": "d3-05b.cross.ferrante.01",
+      "speaker": "ferrante",
+      "text": "A third of a glass of wine is a small amount. But if he was absorbing, the read-back overstates him."
+    },
+    {
+      "id": "d3-05b.cross.player.07",
+      "speaker": "player",
+      "text": "You say impairment slows reaction. This driver braked in one point three seconds."
+    },
+    {
+      "id": "d3-05b.cross.ferrante.02",
+      "speaker": "ferrante",
+      "text": "That's a quick reaction. I can't explain an individual result."
+    },
+    {
+      "id": "d3-05b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The truck's black box. Watch the brake line, members of the jury."
+    },
+    {
+      "id": "d3-05b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The switch, and the bulbs. Off."
+    },
+    {
+      "id": "d3-05b.exhibit.player.03",
+      "speaker": "player",
+      "text": "His fifth drink ticket, still in his jacket pocket."
+    },
+    {
+      "id": "d3-05b.exhibit.duquette.01",
+      "speaker": "duquette",
+      "text": "This is what the truck did."
+    },
+    {
+      "id": "d3-05b.direct.player.01",
+      "speaker": "player",
+      "text": "What did you drink at the wedding?"
+    },
+    {
+      "id": "d3-05b.direct.gendron.01",
+      "speaker": "gendron",
+      "text": "Four beers between five and nine-forty. Coffee after. A little sparkling wine for my toast. I knew I was driving."
+    },
+    {
+      "id": "d3-05b.direct.player.02",
+      "speaker": "player",
+      "text": "What did you see?"
+    },
+    {
+      "id": "d3-05b.direct.gendron.02",
+      "speaker": "gendron",
+      "text": "Nothing. Then a door in my lights. I was already braking when I hit him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.cross.duquette.01",
+      "speaker": "duquette",
+      "text": "You told the constable, \"I had a few. I'm the best man.\""
+    },
+    {
+      "id": "d3-05b.cross.gendron.01",
+      "speaker": "gendron",
+      "text": "I did. I was telling her the truth."
+    },
+    {
+      "id": "d3-05b.cross.duquette.02",
+      "speaker": "duquette",
+      "text": "Two hundred people at that hall, Mr. Gendron, and not one of them could drive you home?"
+    },
+    {
+      "id": "d3-05b.cross.gendron.02",
+      "speaker": "gendron",
+      "text": "I didn't think I needed one! I'd have walked if I'd thought so!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-05b.cross.gendron.03",
+      "speaker": "gendron",
+      "text": "I didn't think I needed one. I still don't think I did."
+    },
+    {
+      "id": "d3-05b.broken.gendron.01",
+      "speaker": "gendron",
+      "text": "I wanted to stay till the end. My brother's wedding. I could've slept in the truck. I said to myself, you're fine, you're always fine. Maybe I was. I'll never know, and that boy's mother never gets to not know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.direct.player.03",
+      "speaker": "player",
+      "text": "What does the truck's module show?"
+    },
+    {
+      "id": "d3-05b.direct.ivey.01",
+      "speaker": "ivey",
+      "text": "Seventy-eight in an eighty, throttle off and full brake one point three seconds before impact."
+    },
+    {
+      "id": "d3-05b.direct.player.04",
+      "speaker": "player",
+      "text": "Could a sober driver have avoided it?"
+    },
+    {
+      "id": "d3-05b.direct.ivey.02",
+      "speaker": "ivey",
+      "text": "Not with an unlit car crossing at night. The car was in his path for about one point six seconds. A sober driver needs one point five to react and then has nothing left to stop with."
+    },
+    {
+      "id": "d3-05b.cross.duquette.03",
+      "speaker": "duquette",
+      "text": "Seventy-eight on gravel at night. Is that careful?"
+    },
+    {
+      "id": "d3-05b.cross.ivey.01",
+      "speaker": "ivey",
+      "text": "It's under the limit on a road built for it."
+    },
+    {
+      "id": "d3-05b.cross.duquette.04",
+      "speaker": "duquette",
+      "text": "You were hired by the defence."
+    },
+    {
+      "id": "d3-05b.cross.ivey.02",
+      "speaker": "ivey",
+      "text": "I was. The module wasn't."
+    },
+    {
+      "id": "d3-05b.direct.player.05",
+      "speaker": "player",
+      "text": "How much did the accused drink?"
+    },
+    {
+      "id": "d3-05b.direct.roux.01",
+      "speaker": "roux",
+      "text": "Four tickets, the last at nine-forty. Pop and coffee after. I poured his toast: a third of a glass."
+    },
+    {
+      "id": "d3-05b.direct.player.06",
+      "speaker": "player",
+      "text": "Did you cut anyone off that night?"
+    },
+    {
+      "id": "d3-05b.direct.roux.02",
+      "speaker": "roux",
+      "text": "Two guests. Not him. I watch the best man."
+    },
+    {
+      "id": "d3-05b.cross.duquette.05",
+      "speaker": "duquette",
+      "text": "People bring flasks to hall weddings, Ms. Roux."
+    },
+    {
+      "id": "d3-05b.cross.roux.01",
+      "speaker": "roux",
+      "text": "They do. I never saw him with one."
+    },
+    {
+      "id": "d3-05b.closing.player.01",
+      "speaker": "player",
+      "text": "He was braking in one point three seconds. The Crown's own standard for a sober driver is one and a half."
+    },
+    {
+      "id": "d3-05b.closing.player.02",
+      "speaker": "player",
+      "text": "Ezra pulled out with his lights off. No driver, drunk or sober, sees that in time."
+    },
+    {
+      "id": "d3-05b.closing.player.03",
+      "speaker": "player",
+      "text": "The Crown's own reconstructionist told you: if that's the data, he reacted inside the normal range."
+    },
+    {
+      "id": "d3-05b.closing.player.04",
+      "speaker": "player",
+      "text": "His fifth drink ticket was still in his jacket."
+    },
+    {
+      "id": "d3-05b.closing.player.05",
+      "speaker": "player",
+      "text": "The constable waited forty-seven minutes, for a tow truck, to ask for a breath sample."
+    },
+    {
+      "id": "d3-05b.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "Ninety and eighty, two hours later. He was over the limit when he killed Ezra Kowal."
+    },
+    {
+      "id": "d3-05b.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "A sober driver stops. He didn't."
+    },
+    {
+      "id": "d3-05b.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "\"Leaving now, love you.\" That was the last thing Ezra Kowal ever said to his mother."
+    },
+    {
+      "id": "d3-05b.closing.duquette.04",
+      "speaker": "duquette",
+      "text": "He had to hold the tailgate to stand."
+    },
+    {
+      "id": "d3-05b.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Not guilty on all counts. Mr. Gendron, you're free to go. Mrs. Kowal, I am sorry. Nothing that happened in this room changes what you lost."
+    },
+    {
+      "id": "d3-05b.outcome.gendron.01",
+      "speaker": "gendron",
+      "text": "I'm going to go to Ruth Kowal's door. Not today. When she'll let me. I don't know what I'll say.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Duquette went to shake the mother's hand before he came to shake yours. That's why juries like him. He'll be back with a breath case that has the demand on time."
+    },
+    {
+      "id": "d3-05b.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "Not guilty of impaired operation causing death. Guilty of impaired operation. I'll hear submissions on sentence."
+    },
+    {
+      "id": "d3-05b.outcome.gendron.02",
+      "speaker": "gendron",
+      "text": "They don't think I killed him. Just that I shouldn't have been driving. That's... I can carry that. That's fair.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No death count. A driving ban and probably some jail. You kept the worst word off his record."
+    },
+    {
+      "id": "d3-05b.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The jury can't agree, and I won't push them. A mistrial. The Crown will advise."
+    },
+    {
+      "id": "d3-05b.outcome.gendron.03",
+      "speaker": "gendron",
+      "text": "Ruth Kowal has to sit through it again. Because of me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Duquette has to decide whether to put a grieving mother on the stand twice. Send him the module data and the light switch and let him decide."
+    },
+    {
+      "id": "d3-05b.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Guilty as charged. Mr. Gendron, you'll be remanded for sentencing."
+    },
+    {
+      "id": "d3-05b.outcome.gendron.04",
+      "speaker": "gendron",
+      "text": "I'd have hit him sober. I'll say it in prison too. Nobody has to believe it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05b.outcome.amadi.04",
+      "speaker": "amadi",
+      "text": "The jury heard \"best man\" and \"breath readings\" and stopped at the field approach. Next time, put the switch in their hands first.",
+      "emotion": "stern"
+    }
+  ]
+}

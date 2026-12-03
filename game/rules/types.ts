@@ -170,6 +170,37 @@ export interface OpposingCounsel {
   themes: Theme[];
 }
 
+/**
+ * What a bloc of jurors is like (docs/TRIAL-RULES.md, "Juries").
+ * soft: bullying a sympathetic witness costs twice as much with them.
+ * practical: exhibits hold their attention.
+ * sceptical: an impeachment moves them further.
+ * restless: their attention drifts faster on every question.
+ */
+export type JurorTrait = 'soft' | 'practical' | 'sceptical' | 'restless';
+
+/** A group of jurors who hear the trial the same way. */
+export interface JuryBloc {
+  id: string;
+  /** Shown in the jury box and in the log: "Three retirees in the front row". */
+  label: string;
+  /** Jurors in this bloc. A criminal jury's blocs add up to twelve. */
+  size: number;
+  /** Starting lean in proof points, positive toward the side carrying the burden. */
+  lean: number;
+  /** Starting attention, 0 to 100. */
+  attention: number;
+  /** Issues they listen for most closely. */
+  listens: string[];
+  traits?: JurorTrait[];
+  /** A line about them for the jury box card. */
+  description?: string;
+}
+
+export interface Jury {
+  blocs: JuryBloc[];
+}
+
 export interface Lesser {
   /** If these issues are proved but the full charge isn't, the result is partial. */
   issues: string[];
@@ -199,6 +230,8 @@ export interface Memory {
   patience: number;
   /** Times the player has beaten this opposing counsel (they study the player). */
   rivalWins: number;
+  /** What the junior the player mentors brings to the case (stage 3 on). */
+  perks?: Perk[];
 }
 
 export interface CaseFile {
@@ -223,9 +256,11 @@ export interface CaseFile {
   /**
    * Scenes after the verdict or deal, by the player's outcome. `withdrawn`
    * plays instead of `partial` when the Crown withdraws the charge, because
-   * the partial scene is usually written for the plea deal.
+   * the partial scene is usually written for the plea deal. `hung` plays
+   * instead of `partial` when a jury can't agree, because a case with a
+   * lesser offence writes its partial scene for that verdict.
    */
-  outcomes?: Partial<Record<'win' | 'partial' | 'loss' | 'withdrawn', string[]>>;
+  outcomes?: Partial<Record<'win' | 'partial' | 'loss' | 'withdrawn' | 'hung', string[]>>;
   cast: CastMember[];
   /** Cast ids for the player's counsel and the other side's. */
   counsel: { player: string; opponent: string };
@@ -247,6 +282,8 @@ export interface CaseFile {
   lines: ScriptLine[];
   /** Scenes that play only when the career remembers something. */
   recall?: Recall[];
+  /** The jury, for a case with `verdictBy: "jury"` (King's Bench, criminal). */
+  jury?: Jury;
   /** Optional overrides for the action-point budget per phase. */
   ap?: Partial<Record<'case' | 'closing', number>>;
   memento: { id: string; name: string; description: string };
@@ -341,4 +378,14 @@ export interface Prep {
   disclosed?: string[];
   /** What the judge and opposing counsel remember from earlier cases. */
   memory?: Memory;
+  /** Perks from the junior the player mentors (stage 3 on): game/rules/firm.ts. */
+  perks?: Perk[];
 }
+
+/**
+ * What a mentored junior brings to every case (docs/TRIAL-RULES.md, "The firm").
+ * prep-day: one more prep day. second-chair: one more action point in each
+ * witness phase. jury-reader: the jury's meters stay visible at any difficulty,
+ * and every bloc starts a little more attentive.
+ */
+export type Perk = 'prep-day' | 'second-chair' | 'jury-reader';

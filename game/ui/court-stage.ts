@@ -20,7 +20,8 @@ export interface Seat {
   mark: string;
 }
 
-/** localStorage key for the 3D view switch ("off" to hide it). */
+/** localStorage key for the 3D view switch ("off" to hide it); the same
+ *  switch as "3D scenes" in Settings (game/settings.ts). */
 const VIEW_KEY = 'otr.view3d';
 /** localStorage key for the player's look: "player_a" or "player_b". */
 const LOOK_KEY = 'otr.look';
