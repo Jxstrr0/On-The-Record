@@ -29,7 +29,8 @@ the 1k colour maps end up inside `public/proof/court/corner.glb`.
 | Large Floor Tiles 02 | Poly Haven | https://polyhaven.com/a/large_floor_tiles_02 | CC0 | Colour map only, 1k, tinted lighter |
 
 Characters and motion (Microsoft Rocketbox, MIT; Kelbo approved this one
-library on 5 November 2026). Fetched at build time from a pinned commit by
+library on 5 November 2026, and on 3 December 2026 chose it for the whole
+cast of this game instead of MakeHuman). Fetched at build time from a pinned commit by
 `art/people/build.py`.
 
 | Asset | Author | Link | Licence | Changes |
