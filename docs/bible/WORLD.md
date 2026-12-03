@@ -26,7 +26,7 @@ delivery apps are part of every case.
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. The Sallow Grand Hotel (lobby locked to non-guests after midnight; an unheated parkade). |
 | **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street, Willow Street (two-storey houses split into suites). Lantern House, a 64-bed men's shelter (one overnight worker on the floor since a funding cut; a dormitory with a fire extinguisher by the door). The Ferry Street Tavern (a gravel lot out the back; the front door faces the river path). |
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. The Gantry (a bar with a back lane of dumpsters and lofts across it). The city closed the main street for eleven weeks one autumn to replace the sewer; every bar on it lost about a quarter of its business. |
-| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
+| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Ridgeview Close (new houses, c3-02b). Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
 | **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre (Westbank Remand Centre: prisoners keep their disclosure binders in their cells; every cell move is logged with a reason). Student houses; the campus rink, where pills change hands in the lot behind it. |
 | **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. The rail bridge over the river, with a gap in its fence where people cut across to the Flats (d3-10a). |
 
@@ -87,6 +87,9 @@ Provincial Police, which has a marine unit on the lake.
 | **Demchuk Transport** | One truck, one owner-driver, a yard and a bungalow on an acreage at the edge of Ironbridge off Range Road 30; a yard barbecue every summer. | c3-01a |
 | **Breck Coin & Stamp** | Coin shop in Old Market; photographs every seller and keeps a purchase book. | c3-01a |
 | **The Greyhorn Co-op** | Grocery, hardware, cardlock and farm supply counter in Greyhorn; a member-elected board sets all pay (bylaw 7.3: "except through the payroll"); members' dividend cut to nothing after the Lavallee fraud. | c3-01b |
+| **Coupler Road shop bays** | A strip of six rented shop bays in Ironbridge, across from the Northline Grain Terminal; owned by Maurice Tessier; two cameras that point at bays 1 and 2. Bay 6 (no window, a back door) was Garnet Fab & Weld's. | c3-02a |
+| **Okonkwo Electric** | Marcy Okonkwo's one-truck electrical business in Calder Heights; every tool engraved OKONKWO ELEC. | c3-02a |
+| **Moberly Concrete** | Merle Moberly's driveway and slab company: four finishers, a white pickup with a lumber rack and an amber strobe bar, an account at Tamarack Lumber. | c3-02b |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |

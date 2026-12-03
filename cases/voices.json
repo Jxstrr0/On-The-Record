@@ -2067,6 +2067,90 @@
       "status": "cast",
       "voice": "Maria Moody | Grandmotherly Storykeeper",
       "voice_id": "wGcFBfKz5yUQqhqr0mVy"
+    },
+    "engstrom": {
+      "name": "Cst. Liv Engstrom",
+      "direction": "Young patrol officer; careful, honest, still turning that night over",
+      "status": "cast",
+      "voice": "Lara",
+      "voice_id": "vChnJZ1Cu89g2XXumPfT"
+    },
+    "okonkwo": {
+      "name": "Marcy Okonkwo",
+      "direction": "Electrician in her forties; dry, blunt, furious about her tools",
+      "status": "cast",
+      "voice": "Hazel X",
+      "voice_id": "YyqkX0AHv8W5D1vxG9lR"
+    },
+    "petrosyan": {
+      "name": "Ivan Petrosyan",
+      "direction": "Night security guard; matter-of-fact, a light accent",
+      "status": "cast",
+      "voice": "Mihai",
+      "voice_id": "14iWUINMs4HQDhlTdS7G"
+    },
+    "tessier": {
+      "name": "Maurice Tessier",
+      "direction": "Older landlord; plain, a little rueful",
+      "status": "cast",
+      "voice": "DR Parr",
+      "voice_id": "QTsFt9OpsJoyxbXFpdFz"
+    },
+    "garnet": {
+      "name": "Darren Garnet",
+      "direction": "Welder, 38; low, guarded, cracks under pressure",
+      "status": "cast",
+      "voice": "Andrew",
+      "voice_id": "0d69w251mkAsBeYT9IKf"
+    },
+    "olynyk": {
+      "name": "Sid Olynyk",
+      "direction": "Farm equipment repairman; loyal, gruff, out of his depth",
+      "status": "cast",
+      "voice": "Carl Runk",
+      "voice_id": "lpML4vQfXdU7oWsn2Cdt"
+    },
+    "annika": {
+      "name": "Annika Vandersteen",
+      "direction": "Respiratory therapist, 39; organised, frightened, honest about her own part",
+      "status": "cast",
+      "voice": "Stacy",
+      "voice_id": "lAaEXiMr0SpoeuXVOpl6"
+    },
+    "nate": {
+      "name": "Nate Vandersteen",
+      "direction": "Her husband; quiet, steady",
+      "status": "cast",
+      "voice": "Mike",
+      "voice_id": "zfc8CJQpe8Kqyl0vvCzo"
+    },
+    "moberly": {
+      "name": "Merle Moberly",
+      "direction": "Concrete contractor, 54; deep and raspy, aggrieved, a temper he calls honesty",
+      "status": "cast",
+      "voice": "Chuck Miller",
+      "voice_id": "HIGUfNOdjuWQwwapnTRW"
+    },
+    "teagan": {
+      "name": "Teagan Hrycak",
+      "direction": "Former finisher, late twenties; guilty, direct",
+      "status": "cast",
+      "voice": "Katie",
+      "voice_id": "UrdIUsVuyr5QSUJdS5hu"
+    },
+    "iwasiw": {
+      "name": "Orest Iwasiw",
+      "direction": "Ready-mix salesman, sixties; friendly, protective of an old customer",
+      "status": "cast",
+      "voice": "J Thomas",
+      "voice_id": "f5gk6ENs9vgDBvfkTj7e"
+    },
+    "arbuckle": {
+      "name": "Hazel Arbuckle",
+      "direction": "Structural engineer; precise, unbothered by whose side she helps",
+      "status": "cast",
+      "voice": "Melanie",
+      "voice_id": "h2OBoQqre8SPfGehinER"
     }
   }
 }

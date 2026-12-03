@@ -9,7 +9,7 @@
     "crown": [
       { "stage": 1, "planned": 6, "cases": ["c1-01-bike-rack", "c1-02-bench-door", "c1-03-deposit", "c1-04-snowbank", "c1-05-bus-shelter", "c1-06-night-clerk"] },
       { "stage": 2, "planned": 10, "cases": ["c2-01-bike-shop", "c2-02-mouthwash", "c2-03-new-name", "c2-04-tracker", "c2-05-garage-fire", "c2-06-fuel-cards", "c2-07-second-man", "c2-08-cyclist", "c2-09-grandson", "c2-10-bodycam"] },
-      { "stage": 3, "planned": 10, "cases": [["c3-01a-home-invasion", "c3-01b-the-co-op"]] }
+      { "stage": 3, "planned": 10, "cases": [["c3-01a-home-invasion", "c3-01b-the-co-op"], ["c3-02a-the-garage", "c3-02b-the-debt"]] }
     ]
   },
   "secondChance": {
