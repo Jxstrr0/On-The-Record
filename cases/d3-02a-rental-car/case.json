@@ -1,0 +1,1511 @@
+{
+  "id": "d3-02a-rental-car",
+  "title": "R. v. Nyberg",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Possession of fentanyl for the purpose of trafficking",
+    "summary": "On a Sunday morning in October, a traffic constable stopped a grey rental car doing 128 on Highway 6, forty minutes short of Greyhorn. In the trunk was a gym bag holding 412 blue pills: fentanyl, pressed to look like oxycodone. The driver, Anders Nyberg, 26, an apprentice electrician with no record, says the car and the bag were his cousin's, and he was paid $200 to drive them to Greyhorn. The Crown says he knew what he was carrying.",
+    "client": "nyberg",
+    "prepDays": 5,
+    "lines": [
+      "d3-02a.intake.amadi.01",
+      "d3-02a.intake.player.01",
+      "d3-02a.intake.amadi.02",
+      "d3-02a.intake.nyberg.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-02a.outcome.fairweather.01",
+      "d3-02a.outcome.nyberg.01",
+      "d3-02a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-02a.outcome.fairweather.02",
+      "d3-02a.outcome.nyberg.02",
+      "d3-02a.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-02a.outcome.fairweather.03",
+      "d3-02a.outcome.nyberg.03",
+      "d3-02a.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown, Court of King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "nyberg",
+      "name": "Anders Nyberg",
+      "role": "your client, 26, apprentice electrician"
+    },
+    {
+      "id": "vickery",
+      "name": "Cst. Tobias Vickery",
+      "role": "Carrow Police Service, traffic"
+    },
+    {
+      "id": "beaudry",
+      "name": "Det. Sgt. Rhonda Beaudry",
+      "role": "Carrow Police Service, drug section"
+    },
+    {
+      "id": "morin",
+      "name": "Shaye Morin",
+      "role": "Kody Lantz's ex-girlfriend, 25"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [
+      "fact:couch-money"
+    ],
+    "themes": [
+      {
+        "id": "four-hundred",
+        "label": "Four hundred and twelve pills",
+        "issues": [
+          "purpose"
+        ],
+        "lines": [
+          "d3-02a.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "his-hands",
+        "label": "His hands on the wheel",
+        "issues": [
+          "control"
+        ],
+        "lines": [
+          "d3-02a.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "didnt-look",
+        "label": "He didn't want to look",
+        "issues": [
+          "knowledge"
+        ],
+        "lines": [
+          "d3-02a.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "question": "Did Anders know the bag held drugs, or deliberately shut his eyes to it?",
+      "start": 90
+    },
+    {
+      "id": "control",
+      "name": "Possession",
+      "question": "Did Anders have the bag in his possession and control?",
+      "start": 92
+    },
+    {
+      "id": "purpose",
+      "name": "For trafficking",
+      "question": "Were the pills held to be sold or delivered on?",
+      "start": 92
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-nyberg",
+        "label": "Meet Anders at his apprenticeship office",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's still going to work.",
+        "summary": "His cousin Kody Lantz rented the car on Saturday, put a gym bag in the trunk, and asked Anders to drive it to Greyhorn on Sunday: \"drop the car and the bag at Mitch's, take the bus home, two hundred for your time.\" At the roadside, before he was told he could call a lawyer, the constable kept asking what was in the bag, and Anders said: \"I figured it might be weed. I didn't look.\"",
+        "reveals": [
+          "fact:kody",
+          "fact:roadside"
+        ],
+        "lines": [
+          "d3-02a.lead.nyberg.01"
+        ]
+      },
+      {
+        "id": "bodycam",
+        "label": "Watch the constable's body camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The stop was recorded.",
+        "summary": "At 9:41 Anders asks, \"Can I call a lawyer?\" Cst. Vickery says \"In a minute,\" and keeps asking about the bag for six more minutes before reading him his rights at 9:48. The \"might be weed\" answer comes at 9:46. The Crown disclosed the video eleven days ago.",
+        "requires": [
+          "fact:roadside"
+        ],
+        "reveals": [
+          "ev:bodycam",
+          "fact:no-counsel"
+        ],
+        "lines": [
+          "d3-02a.lead.player.01"
+        ]
+      },
+      {
+        "id": "rental",
+        "label": "Get the rental company's file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Whose car was it?",
+        "summary": "Rented Saturday by Kody Lantz on his own card, Kody the only authorised driver. The car's tracker shows it parked outside Kody's apartment overnight; it moved at 7:52 a.m. Sunday, when Anders says he picked up the keys from Kody's mailbox.",
+        "reveals": [
+          "ev:rental",
+          "fact:kodys-car"
+        ],
+        "lines": [
+          "d3-02a.lead.player.02"
+        ]
+      },
+      {
+        "id": "lab",
+        "label": "Read the lab report on the bag",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Prints and DNA.",
+        "summary": "No prints of Anders's anywhere: not on the gym bag, the zipper, or the bags of pills inside. Kody Lantz's right thumb is on the inner bag. DNA on the zipper pull is a mixture; Anders is excluded.",
+        "reveals": [
+          "ev:lab"
+        ],
+        "lines": [
+          "d3-02a.lead.player.03"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Go through Anders's texts with him",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He gave police his phone.",
+        "summary": "Saturday night, Kody: \"Dont stop anywhere dont open nothing just drive.\" Anders: \"lol ok whats in it.\" Kody: \"couch money.\" Duquette has the same messages.",
+        "reveals": [
+          "ev:texts",
+          "fact:asked"
+        ],
+        "lines": [
+          "d3-02a.lead.player.04"
+        ]
+      },
+      {
+        "id": "shaye",
+        "label": "Find Kody's ex-girlfriend",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Kody lost his licence in March.",
+        "summary": "Shaye Morin left Kody in the summer. He lost his licence in March and since then has had \"whoever had a licence and needed fifty bucks\" drive to Greyhorn every second Sunday, always in a rental, always with a gym bag. \"He never told any of them. Telling them makes them expensive.\"",
+        "reveals": [
+          "fact:kody-runner"
+        ],
+        "lines": [
+          "d3-02a.lead.morin.01"
+        ]
+      },
+      {
+        "id": "mitch",
+        "label": "Look for Mitch's place in Greyhorn",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The address Kody gave.",
+        "summary": "The Greyhorn address Kody gave Anders is a closed tire shop with a padlocked bay. Nobody there knows a Mitch.",
+        "reveals": [],
+        "lines": [
+          "d3-02a.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-roadside",
+      "label": "Keep out what Anders said before he got a lawyer",
+      "argument": "Anders asked for a lawyer at 9:41. The constable told him to wait and kept questioning him. Everything he said before his rights were read is a breach of his right to counsel, and it should be excluded.",
+      "requires": [
+        "fact:no-counsel"
+      ],
+      "grantedLines": [
+        "d3-02a.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "d3-02a.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to simple possession",
+    "terms": "Anders pleads guilty to possession of fentanyl, not trafficking. The Crown asks for a suspended sentence and two years' probation.",
+    "pressure": {
+      "ids": [
+        "ev:rental",
+        "ev:lab",
+        "ev:bodycam",
+        "fact:kody-runner"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d3-02a.offer.duquette.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "blind-mule",
+      "label": "The driver nobody told",
+      "summary": "Kody rented the car, packed the bag and paid a cousin to drive it. Anders asked what was in it and was lied to.",
+      "themes": [
+        {
+          "id": "asked",
+          "label": "He asked",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d3-02a.opening.player.01"
+          ]
+        },
+        {
+          "id": "kodys-car",
+          "label": "Kody's car, Kody's bag",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d3-02a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-mark",
+      "label": "Not a mark on it",
+      "summary": "The lab found Kody's thumb on the pills and nothing of Anders's anywhere, and he never had the bag in his hands.",
+      "requires": [
+        "ev:lab"
+      ],
+      "shift": {
+        "control": 4,
+        "knowledge": 2
+      },
+      "themes": [
+        {
+          "id": "no-prints",
+          "label": "Not one print",
+          "issues": [
+            "control",
+            "knowledge"
+          ],
+          "lines": [
+            "d3-02a.opening.player.03"
+          ]
+        },
+        {
+          "id": "hundred-minutes",
+          "label": "An hour and forty minutes",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d3-02a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kodys-trick",
+      "label": "Kody's trick",
+      "summary": "Kody had used a different unknowing driver every second Sunday since he lost his licence. Not telling them was the point.",
+      "requires": [
+        "fact:kody-runner"
+      ],
+      "shift": {
+        "knowledge": 3
+      },
+      "themes": [
+        {
+          "id": "every-second",
+          "label": "Every second Sunday",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d3-02a.opening.player.05"
+          ]
+        },
+        {
+          "id": "expensive",
+          "label": "Telling them makes them expensive",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d3-02a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "vickery",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "vic-stop",
+          "topic": "The stop",
+          "lines": [
+            "d3-02a.direct.duquette.01",
+            "d3-02a.direct.vickery.01"
+          ],
+          "effects": {
+            "knowledge": 4
+          }
+        },
+        {
+          "id": "vic-weed",
+          "topic": "What he said",
+          "lines": [
+            "d3-02a.direct.duquette.02",
+            "d3-02a.direct.vickery.02"
+          ],
+          "effects": {
+            "knowledge": 7
+          },
+          "excludedBy": "exclude-roadside"
+        },
+        {
+          "id": "vic-keys",
+          "topic": "The keys",
+          "lines": [
+            "d3-02a.direct.duquette.03",
+            "d3-02a.direct.vickery.03"
+          ],
+          "effects": {
+            "control": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "vic-x-lawyer",
+          "kind": "impeach",
+          "topic": "Can I call a lawyer?",
+          "lines": [
+            "d3-02a.cross.player.01",
+            "d3-02a.cross.vickery.01"
+          ],
+          "effects": {
+            "knowledge": -6
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "ev:bodycam"
+          ],
+          "after": "said:vic-weed"
+        },
+        {
+          "id": "vic-x-car",
+          "kind": "question",
+          "topic": "Whose name",
+          "lines": [
+            "d3-02a.cross.player.02",
+            "d3-02a.cross.vickery.02"
+          ],
+          "effects": {
+            "control": -5
+          },
+          "requires": [
+            "ev:rental"
+          ]
+        },
+        {
+          "id": "vic-x-sweat",
+          "kind": "question",
+          "topic": "Sweating at 128",
+          "lines": [
+            "d3-02a.cross.player.03",
+            "d3-02a.cross.vickery.03"
+          ],
+          "effects": {
+            "knowledge": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "beaudry",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "bea-quantity",
+          "topic": "Four hundred and twelve pills",
+          "lines": [
+            "d3-02a.direct.duquette.04",
+            "d3-02a.direct.beaudry.01"
+          ],
+          "effects": {
+            "purpose": 8
+          }
+        },
+        {
+          "id": "bea-couriers",
+          "topic": "Couriers",
+          "lines": [
+            "d3-02a.direct.duquette.05",
+            "d3-02a.direct.beaudry.02"
+          ],
+          "effects": {
+            "knowledge": 4
+          }
+        },
+        {
+          "id": "bea-type",
+          "topic": "People like him",
+          "lines": [
+            "d3-02a.direct.duquette.06",
+            "d3-02a.direct.beaudry.03"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "objection": "speculation"
+        }
+      ],
+      "cross": [
+        {
+          "id": "bea-x-blind",
+          "kind": "question",
+          "topic": "Blind couriers",
+          "lines": [
+            "d3-02a.cross.player.04",
+            "d3-02a.cross.beaudry.01"
+          ],
+          "effects": {
+            "knowledge": -6
+          },
+          "requires": [
+            "fact:kody-runner"
+          ]
+        },
+        {
+          "id": "bea-x-asked",
+          "kind": "question",
+          "topic": "Whats in it",
+          "lines": [
+            "d3-02a.cross.player.05",
+            "d3-02a.cross.beaudry.02"
+          ],
+          "effects": {
+            "knowledge": -5
+          },
+          "requires": [
+            "fact:asked"
+          ]
+        },
+        {
+          "id": "bea-x-prints",
+          "kind": "question",
+          "topic": "No prints",
+          "lines": [
+            "d3-02a.cross.player.06",
+            "d3-02a.cross.beaudry.03"
+          ],
+          "effects": {
+            "control": -3,
+            "knowledge": -3
+          },
+          "requires": [
+            "ev:lab"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nyberg",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "nyb-kody",
+          "topic": "Kody",
+          "lines": [
+            "d3-02a.direct.player.01",
+            "d3-02a.direct.nyberg.01"
+          ],
+          "effects": {
+            "knowledge": -4
+          }
+        },
+        {
+          "id": "nyb-asked",
+          "topic": "Whats in it",
+          "lines": [
+            "d3-02a.direct.player.02",
+            "d3-02a.direct.nyberg.02"
+          ],
+          "effects": {
+            "knowledge": -6
+          }
+        },
+        {
+          "id": "nyb-never",
+          "topic": "Never touched it",
+          "lines": [
+            "d3-02a.direct.player.03",
+            "d3-02a.direct.nyberg.03"
+          ],
+          "effects": {
+            "control": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "nyb-x-dont-open",
+          "kind": "question",
+          "topic": "Don't open nothing",
+          "lines": [
+            "d3-02a.cross.duquette.01",
+            "d3-02a.cross.nyberg.01"
+          ],
+          "effects": {
+            "knowledge": 4
+          }
+        },
+        {
+          "id": "nyb-x-mirror",
+          "kind": "question",
+          "topic": "The mirror",
+          "lines": [
+            "d3-02a.cross.duquette.02",
+            "d3-02a.cross.nyberg.02"
+          ],
+          "effects": {
+            "knowledge": 2
+          }
+        },
+        {
+          "id": "nyb-x-press",
+          "kind": "press",
+          "topic": "Two hundred not to look",
+          "lines": [
+            "d3-02a.cross.duquette.03",
+            "d3-02a.cross.nyberg.03"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-02a.cross.nyberg.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-02a.broken.nyberg.01"
+        ],
+        "effects": {
+          "knowledge": 6
+        }
+      }
+    },
+    {
+      "id": "morin",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:shaye"
+      ],
+      "direct": [
+        {
+          "id": "mor-licence",
+          "topic": "Since March",
+          "lines": [
+            "d3-02a.direct.player.04",
+            "d3-02a.direct.morin.01"
+          ],
+          "effects": {
+            "knowledge": -4,
+            "control": -2
+          }
+        },
+        {
+          "id": "mor-never-told",
+          "topic": "He never told them",
+          "lines": [
+            "d3-02a.direct.player.05",
+            "d3-02a.direct.morin.02"
+          ],
+          "effects": {
+            "knowledge": -5
+          }
+        },
+        {
+          "id": "mor-anders",
+          "topic": "What Kody said",
+          "lines": [
+            "d3-02a.direct.player.06",
+            "d3-02a.direct.morin.03"
+          ],
+          "effects": {
+            "knowledge": -5
+          },
+          "objection": "hearsay"
+        }
+      ],
+      "cross": [
+        {
+          "id": "mor-x-ex",
+          "kind": "question",
+          "topic": "The ex",
+          "lines": [
+            "d3-02a.cross.duquette.04",
+            "d3-02a.cross.morin.01"
+          ],
+          "effects": {
+            "knowledge": 3
+          }
+        },
+        {
+          "id": "mor-x-drove",
+          "kind": "press",
+          "topic": "Did you drive?",
+          "lines": [
+            "d3-02a.cross.duquette.05",
+            "d3-02a.cross.morin.02"
+          ],
+          "effects": {
+            "knowledge": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-02a.cross.morin.03"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "lab-ex",
+      "name": "the lab report",
+      "description": "No prints of the accused on the gym bag, zipper or pill bags. Kody Lantz's right thumb on the inner bag. Zipper DNA a mixture; the accused excluded.",
+      "side": "defence",
+      "through": [
+        "beaudry",
+        "nyberg"
+      ],
+      "effects": {
+        "control": -4,
+        "knowledge": -3
+      },
+      "requires": [
+        "ev:lab"
+      ],
+      "lines": [
+        "d3-02a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "rental-ex",
+      "name": "the rental agreement and tracker log",
+      "description": "Renter and only driver: Kody Lantz, his card. Parked at his apartment overnight; moved 7:52 a.m. Sunday.",
+      "side": "defence",
+      "through": [
+        "vickery",
+        "nyberg"
+      ],
+      "effects": {
+        "control": -3
+      },
+      "requires": [
+        "ev:rental"
+      ],
+      "lines": [
+        "d3-02a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "bodycam-ex",
+      "name": "Cst. Vickery's body camera",
+      "description": "9:41: \"Can I call a lawyer?\" \"In a minute.\" 9:46: \"I figured it might be weed.\" 9:48: rights read.",
+      "side": "defence",
+      "through": [
+        "vickery"
+      ],
+      "effects": {
+        "knowledge": -3
+      },
+      "requires": [
+        "ev:bodycam"
+      ],
+      "lines": [
+        "d3-02a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "the Saturday night texts",
+      "description": "Kody: \"Dont stop anywhere dont open nothing just drive.\" Anders: \"lol ok whats in it.\" Kody: \"couch money.\"",
+      "side": "claim",
+      "through": [
+        "nyberg",
+        "beaudry"
+      ],
+      "effects": {
+        "knowledge": 4
+      },
+      "lines": [
+        "d3-02a.exhibit.duquette.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-lawyer",
+      "party": "defence",
+      "label": "\"In a minute\"",
+      "issue": "knowledge",
+      "delta": -6,
+      "needs": [
+        "impeached:vic-x-lawyer"
+      ],
+      "lines": [
+        "d3-02a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-prints",
+      "party": "defence",
+      "label": "Not one print",
+      "issue": "control",
+      "delta": -4,
+      "needs": [
+        "exhibit:lab-ex"
+      ],
+      "lines": [
+        "d3-02a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-rental",
+      "party": "defence",
+      "label": "Kody's car",
+      "issue": "control",
+      "delta": -4,
+      "needs": [
+        "exhibit:rental-ex"
+      ],
+      "lines": [
+        "d3-02a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-asked",
+      "party": "defence",
+      "label": "He asked",
+      "issue": "knowledge",
+      "delta": -5,
+      "needs": [
+        "said:nyb-asked"
+      ],
+      "lines": [
+        "d3-02a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-trick",
+      "party": "defence",
+      "label": "Kody's trick",
+      "issue": "knowledge",
+      "delta": -5,
+      "needs": [
+        "said:mor-never-told"
+      ],
+      "lines": [
+        "d3-02a.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-blind",
+      "party": "defence",
+      "label": "Blind couriers",
+      "issue": "knowledge",
+      "delta": -5,
+      "needs": [
+        "said:bea-x-blind"
+      ],
+      "lines": [
+        "d3-02a.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-pills",
+      "party": "claim",
+      "label": "Four hundred and twelve",
+      "issue": "purpose",
+      "delta": 6,
+      "needs": [
+        "said:bea-quantity"
+      ],
+      "lines": [
+        "d3-02a.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "d-weed",
+      "party": "claim",
+      "label": "\"Might be weed\"",
+      "issue": "knowledge",
+      "delta": 7,
+      "needs": [
+        "said:vic-weed"
+      ],
+      "lines": [
+        "d3-02a.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "d-dont-open",
+      "party": "claim",
+      "label": "Don't open nothing",
+      "issue": "knowledge",
+      "delta": 5,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "d3-02a.closing.duquette.03"
+      ]
+    },
+    {
+      "id": "d-keys",
+      "party": "claim",
+      "label": "His keys",
+      "issue": "control",
+      "delta": 5,
+      "needs": [
+        "said:vic-keys"
+      ],
+      "lines": [
+        "d3-02a.closing.duquette.04"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "knowledge",
+      "control"
+    ],
+    "label": "Possession of fentanyl"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-02a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-02a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-02a.recall.petrakis.01"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "wire-strippers",
+    "name": "A pair of red-handled wire strippers",
+    "description": "Anders's first tool, bought the week he started his apprenticeship. His name is scratched into one handle. He left them on your desk: \"You fixed something. They're for that.\""
+  },
+  "lines": [
+    {
+      "id": "d3-02a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Ruiz wanted this one. Fentanyl in a rental car is a career file for Duquette, and he'll try it like one."
+    },
+    {
+      "id": "d3-02a.intake.player.01",
+      "speaker": "player",
+      "text": "Four hundred pills and a driver who says he never opened the trunk. What does Duquette have?"
+    },
+    {
+      "id": "d3-02a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "The bag, the car and the driver's seat. And whatever the boy said at the side of the highway before anyone gave him a lawyer."
+    },
+    {
+      "id": "d3-02a.intake.nyberg.01",
+      "speaker": "nyberg",
+      "text": "Kody said it was couch money. I didn't ask what that meant. I'm asking now.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-02a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "I'll get the rental company's file before Duquette thinks to. Counter clerks keep everything."
+    },
+    {
+      "id": "d3-02a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Fairweather wrote the leading judgment on late disclosure. If the Crown's late with anything, he'll want to hear it."
+    },
+    {
+      "id": "d3-02a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Judge alone, so no jury to play to. Duquette will play to the gallery anyway. Let him."
+    },
+    {
+      "id": "d3-02a.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "Four hundred and twelve pills, My Lord. That isn't a habit. That's a delivery."
+    },
+    {
+      "id": "d3-02a.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "He had the keys, the car and the trunk. Whatever was in it was his to carry."
+    },
+    {
+      "id": "d3-02a.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "A man paid two hundred dollars not to open a trunk knows exactly why he isn't opening it."
+    },
+    {
+      "id": "d3-02a.lead.nyberg.01",
+      "speaker": "nyberg",
+      "text": "He kept asking. I said I wanted to call someone and he said, \"Sure, in a minute, just tell me what's in the bag.\" So I told him what I thought.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-02a.lead.player.01",
+      "speaker": "player",
+      "text": "9:41, \"Can I call a lawyer?\" 9:46, \"might be weed.\" 9:48, his rights. Six minutes he shouldn't have had to answer."
+    },
+    {
+      "id": "d3-02a.lead.player.02",
+      "speaker": "player",
+      "text": "Kody's name, Kody's card, Kody's driveway all night. Anders had the car for an hour and forty minutes."
+    },
+    {
+      "id": "d3-02a.lead.player.03",
+      "speaker": "player",
+      "text": "Kody's thumb on the inner bag. Not one mark of Anders's, inside or out."
+    },
+    {
+      "id": "d3-02a.lead.player.04",
+      "speaker": "player",
+      "text": "\"Whats in it.\" He asked. The answer he got was a lie: couch money."
+    },
+    {
+      "id": "d3-02a.lead.morin.01",
+      "speaker": "morin",
+      "text": "He'd find some kid who needed money for rent. He'd say it was for a friend. He never, ever told them. That was the whole trick."
+    },
+    {
+      "id": "d3-02a.lead.player.05",
+      "speaker": "player",
+      "text": "A padlock and a tire sign. Whoever Mitch is, he doesn't get his mail here."
+    },
+    {
+      "id": "d3-02a.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "He asked for a lawyer and was told \"in a minute\". A minute is not what the Charter says. The answers given before 9:48 are excluded."
+    },
+    {
+      "id": "d3-02a.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "I'm not persuaded on this record. The statement is admissible. Its weight is another matter."
+    },
+    {
+      "id": "d3-02a.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "Simple possession and probation. He walks out of here an electrician with a record, instead of a courier with four years. I'm being generous, and I'm never generous twice."
+    },
+    {
+      "id": "d3-02a.opening.player.01",
+      "speaker": "player",
+      "text": "Anders asked his cousin what was in the bag. He was told \"couch money\". That is not knowing. That is being lied to."
+    },
+    {
+      "id": "d3-02a.opening.player.02",
+      "speaker": "player",
+      "text": "Kody rented the car, Kody packed the bag, and Kody's thumb is on the pills."
+    },
+    {
+      "id": "d3-02a.opening.player.03",
+      "speaker": "player",
+      "text": "Not one print, not one cell of Anders Nyberg anywhere on that bag."
+    },
+    {
+      "id": "d3-02a.opening.player.04",
+      "speaker": "player",
+      "text": "He had that car for an hour and forty minutes. Kody had it for a day."
+    },
+    {
+      "id": "d3-02a.opening.player.05",
+      "speaker": "player",
+      "text": "Since March, Kody Lantz has sent a different driver to Greyhorn every second Sunday."
+    },
+    {
+      "id": "d3-02a.opening.player.06",
+      "speaker": "player",
+      "text": "He never told them what they carried. A driver who knows costs more."
+    },
+    {
+      "id": "d3-02a.direct.duquette.01",
+      "speaker": "duquette",
+      "text": "Tell His Lordship about the stop."
+    },
+    {
+      "id": "d3-02a.direct.vickery.01",
+      "speaker": "vickery",
+      "text": "One twenty-eight in a hundred zone. The driver was sweating and kept looking at the trunk in his mirror."
+    },
+    {
+      "id": "d3-02a.direct.duquette.02",
+      "speaker": "duquette",
+      "text": "What did the accused say about the bag?"
+    },
+    {
+      "id": "d3-02a.direct.vickery.02",
+      "speaker": "vickery",
+      "text": "He said, \"I figured it might be weed. I didn't look.\""
+    },
+    {
+      "id": "d3-02a.direct.duquette.03",
+      "speaker": "duquette",
+      "text": "Who had the keys?"
+    },
+    {
+      "id": "d3-02a.direct.vickery.03",
+      "speaker": "vickery",
+      "text": "He did. In the ignition, and the trunk fob on the same ring."
+    },
+    {
+      "id": "d3-02a.cross.player.01",
+      "speaker": "player",
+      "text": "At 9:41 on your own camera he asks, \"Can I call a lawyer?\" You say \"in a minute\" and keep asking for six more."
+    },
+    {
+      "id": "d3-02a.cross.vickery.01",
+      "speaker": "vickery",
+      "text": "I... I wanted to know what was in the trunk before I opened it. For safety.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-02a.cross.player.02",
+      "speaker": "player",
+      "text": "Whose name was on the rental agreement?"
+    },
+    {
+      "id": "d3-02a.cross.vickery.02",
+      "speaker": "vickery",
+      "text": "Kody Lantz. The accused wasn't on it."
+    },
+    {
+      "id": "d3-02a.cross.player.03",
+      "speaker": "player",
+      "text": "Most people stopped at a hundred and twenty-eight look nervous, Constable."
+    },
+    {
+      "id": "d3-02a.cross.vickery.03",
+      "speaker": "vickery",
+      "text": "Some do. Most look at me, not the trunk."
+    },
+    {
+      "id": "d3-02a.direct.duquette.04",
+      "speaker": "duquette",
+      "text": "What do four hundred and twelve pressed fentanyl pills tell you?"
+    },
+    {
+      "id": "d3-02a.direct.beaudry.01",
+      "speaker": "beaudry",
+      "text": "Trafficking. Eight to twelve thousand dollars on the street. Nobody uses that many."
+    },
+    {
+      "id": "d3-02a.direct.duquette.05",
+      "speaker": "duquette",
+      "text": "Do traffickers trust drivers who don't know what they're carrying?"
+    },
+    {
+      "id": "d3-02a.direct.beaudry.02",
+      "speaker": "beaudry",
+      "text": "Rarely. A driver who doesn't know can panic, or steal it, or drive off with it."
+    },
+    {
+      "id": "d3-02a.direct.duquette.06",
+      "speaker": "duquette",
+      "text": "In your experience, are drivers like the accused usually in on it?"
+    },
+    {
+      "id": "d3-02a.direct.beaudry.03",
+      "speaker": "beaudry",
+      "text": "Almost always. They know."
+    },
+    {
+      "id": "d3-02a.cross.player.04",
+      "speaker": "player",
+      "text": "You've seen dealers use drivers who don't know, Sergeant. You've written about it."
+    },
+    {
+      "id": "d3-02a.cross.beaudry.01",
+      "speaker": "beaudry",
+      "text": "Blind couriers. Yes. A dealer who has lost his licence might."
+    },
+    {
+      "id": "d3-02a.cross.player.05",
+      "speaker": "player",
+      "text": "Sergeant, in your experience, does a courier who's in on it text the dealer to ask what's in the bag?"
+    },
+    {
+      "id": "d3-02a.cross.beaudry.02",
+      "speaker": "beaudry",
+      "text": "Not usually. They already know."
+    },
+    {
+      "id": "d3-02a.cross.player.06",
+      "speaker": "player",
+      "text": "In your experience, does a courier who packs nothing and touches nothing leave no prints?"
+    },
+    {
+      "id": "d3-02a.cross.beaudry.03",
+      "speaker": "beaudry",
+      "text": "If he never touched the bag, there'd be nothing of his on it. There isn't."
+    },
+    {
+      "id": "d3-02a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The lab's report on the bag and what's in it."
+    },
+    {
+      "id": "d3-02a.exhibit.player.02",
+      "speaker": "player",
+      "text": "The rental agreement, and the car's tracker log for the weekend."
+    },
+    {
+      "id": "d3-02a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Constable Vickery's body camera, from 9:38 to 9:50."
+    },
+    {
+      "id": "d3-02a.exhibit.duquette.01",
+      "speaker": "duquette",
+      "text": "The accused's own phone, Saturday night. \"Don't open nothing.\""
+    },
+    {
+      "id": "d3-02a.direct.player.01",
+      "speaker": "player",
+      "text": "Why did you drive the car?"
+    },
+    {
+      "id": "d3-02a.direct.nyberg.01",
+      "speaker": "nyberg",
+      "text": "Kody's my cousin. He said he couldn't drive, he'd lost his licence, and he'd give me two hundred. I'm an apprentice. Two hundred is a week of groceries."
+    },
+    {
+      "id": "d3-02a.direct.player.02",
+      "speaker": "player",
+      "text": "Did you ask what was in the bag?"
+    },
+    {
+      "id": "d3-02a.direct.nyberg.02",
+      "speaker": "nyberg",
+      "text": "I texted him, \"what's in it.\" He said couch money. I thought he'd sold a couch. I know how that sounds."
+    },
+    {
+      "id": "d3-02a.direct.player.03",
+      "speaker": "player",
+      "text": "Did you ever touch the bag?"
+    },
+    {
+      "id": "d3-02a.direct.nyberg.03",
+      "speaker": "nyberg",
+      "text": "No. I never opened the trunk. It was in there when I got the keys."
+    },
+    {
+      "id": "d3-02a.cross.duquette.01",
+      "speaker": "duquette",
+      "text": "\"Don't open nothing.\" Did that strike you as a normal thing to say about a couch, Mr. Nyberg?"
+    },
+    {
+      "id": "d3-02a.cross.nyberg.01",
+      "speaker": "nyberg",
+      "text": "It struck me as Kody."
+    },
+    {
+      "id": "d3-02a.cross.duquette.02",
+      "speaker": "duquette",
+      "text": "The constable says you kept looking at the trunk in your mirror."
+    },
+    {
+      "id": "d3-02a.cross.nyberg.02",
+      "speaker": "nyberg",
+      "text": "I was looking at the cruiser. It was behind the trunk."
+    },
+    {
+      "id": "d3-02a.cross.duquette.03",
+      "speaker": "duquette",
+      "text": "Two hundred dollars to drive a bag you were told not to open, to an address you'd never seen. You knew. You just didn't want to say it."
+    },
+    {
+      "id": "d3-02a.cross.nyberg.03",
+      "speaker": "nyberg",
+      "text": "I didn't know. I just didn't think about it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02a.cross.nyberg.04",
+      "speaker": "nyberg",
+      "text": "I asked him. He lied to me. That's all I've got."
+    },
+    {
+      "id": "d3-02a.broken.nyberg.01",
+      "speaker": "nyberg",
+      "text": "I knew Kody. I knew what Kody does. I didn't want it to be that, so I didn't look. That's the truth.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02a.direct.player.04",
+      "speaker": "player",
+      "text": "How did Kody get to Greyhorn after he lost his licence?"
+    },
+    {
+      "id": "d3-02a.direct.morin.01",
+      "speaker": "morin",
+      "text": "He paid people. Every second Sunday, a rental and a gym bag, and whoever needed fifty bucks."
+    },
+    {
+      "id": "d3-02a.direct.player.05",
+      "speaker": "player",
+      "text": "Did he tell the drivers what they carried?"
+    },
+    {
+      "id": "d3-02a.direct.morin.02",
+      "speaker": "morin",
+      "text": "Never. He said a driver who knows gets expensive, and a driver who doesn't know looks innocent if he's stopped."
+    },
+    {
+      "id": "d3-02a.direct.player.06",
+      "speaker": "player",
+      "text": "Did Kody ever talk about Anders?"
+    },
+    {
+      "id": "d3-02a.direct.morin.03",
+      "speaker": "morin",
+      "text": "He said Anders was the perfect driver because he'd never ask questions."
+    },
+    {
+      "id": "d3-02a.cross.duquette.04",
+      "speaker": "duquette",
+      "text": "You left Mr. Lantz in the summer. On bad terms, I take it."
+    },
+    {
+      "id": "d3-02a.cross.morin.01",
+      "speaker": "morin",
+      "text": "On the worst terms. That doesn't make me wrong about him."
+    },
+    {
+      "id": "d3-02a.cross.duquette.05",
+      "speaker": "duquette",
+      "text": "Did you ever drive one of those rentals yourself, Ms. Morin?"
+    },
+    {
+      "id": "d3-02a.cross.morin.02",
+      "speaker": "morin",
+      "text": "Once. In April. I didn't know either.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02a.cross.morin.03",
+      "speaker": "morin",
+      "text": "I'm not on trial, Mr. Duquette."
+    },
+    {
+      "id": "d3-02a.closing.player.01",
+      "speaker": "player",
+      "text": "He asked for a lawyer and was told \"in a minute\". The answer the Crown relies on came in that minute."
+    },
+    {
+      "id": "d3-02a.closing.player.02",
+      "speaker": "player",
+      "text": "Kody's thumb is on the pills. Nothing of Anders is anywhere on that bag."
+    },
+    {
+      "id": "d3-02a.closing.player.03",
+      "speaker": "player",
+      "text": "Kody's name, Kody's card, Kody's driveway all night. Anders had the keys for an hour and forty minutes."
+    },
+    {
+      "id": "d3-02a.closing.player.04",
+      "speaker": "player",
+      "text": "Wilful blindness means choosing not to ask. Anders asked, in writing, and was lied to."
+    },
+    {
+      "id": "d3-02a.closing.player.05",
+      "speaker": "player",
+      "text": "Kody never told his drivers. A driver who doesn't know looks innocent when he's stopped. Anders looked innocent because he was."
+    },
+    {
+      "id": "d3-02a.closing.player.06",
+      "speaker": "player",
+      "text": "The Crown's own expert agrees: a dealer with no licence uses drivers who don't know."
+    },
+    {
+      "id": "d3-02a.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "Four hundred and twelve pills is a delivery, not a habit."
+    },
+    {
+      "id": "d3-02a.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "In his own words: he figured it might be drugs, and he chose not to look."
+    },
+    {
+      "id": "d3-02a.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "\"Don't open nothing.\" A man who reads that and drives on has decided not to know."
+    },
+    {
+      "id": "d3-02a.closing.duquette.04",
+      "speaker": "duquette",
+      "text": "The keys were in his ignition and the trunk fob was on the ring."
+    },
+    {
+      "id": "d3-02a.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "I'm left with a reasonable doubt that Mr. Nyberg knew what was in that bag, or chose not to know. He asked, and he was lied to. He is acquitted. Mr. Duquette, I expect the Crown will be looking for Mr. Lantz."
+    },
+    {
+      "id": "d3-02a.outcome.nyberg.01",
+      "speaker": "nyberg",
+      "text": "I'm going to work tomorrow. I'm going to work every day. I'm never driving anything for anybody again."
+    },
+    {
+      "id": "d3-02a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Duquette shook your hand on the way out. He doesn't do that. He'll want a rematch in front of twelve people."
+    },
+    {
+      "id": "d3-02a.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "I can't be sure these pills were his to deliver on, but he had them and he knew enough. He's convicted of possession."
+    },
+    {
+      "id": "d3-02a.outcome.nyberg.02",
+      "speaker": "nyberg",
+      "text": "A record. The union said they'd see. I don't know what that means either.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-02a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Not a courier, which is what matters at sentencing. He'll keep his apprenticeship if the union's kind."
+    },
+    {
+      "id": "d3-02a.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The accused chose not to look, and I find that he knew. He is convicted as charged."
+    },
+    {
+      "id": "d3-02a.outcome.nyberg.03",
+      "speaker": "nyberg",
+      "text": "Kody's still out there. I'm the one going in.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-02a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Duquette will tell this one at every Crown dinner for a year. Read the bodycam ruling twice. There's an appeal in it.",
+      "emotion": "stern"
+    }
+  ]
+}
