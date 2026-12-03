@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 1 of 10 (d2-01). Crown: 1 of 10 (c2-01). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 2 of 10 (d2-01, d2-02). Crown: 1 of 10 (c2-01). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -35,6 +35,20 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.20.0.0.** Defence stage 2, case 2: *Abernathy v.
+  Rennick Holdings* (`cases/d2-02-cold-room/`, Judge Bergeron, Strand,
+  difficulty 2), the first time the defence-path player sues. Grace
+  Abernathy's rented commissary cooler died over the August long weekend;
+  she claims the stock and the deposit Rennick kept "for the door". Issues:
+  the deposit, the compressor, the stock (at cost, not menu prices). Find
+  the lease, her freezer sheets and photos, Wozniak and Rennick's own
+  maintenance log ("Next spring. CR."), a refrigeration technician and her
+  supplier invoices. Recall scenes for Ostrander (by how the Fairbairn flood
+  ended), Grace (if the player did the Last Call case), Bergeron, Strand,
+  and Rennick if he loses to the player twice. 130 lines. Bots: planned prep
+  83% expert / 67% average (the rest partial); the log route 100% / 90%; no
+  prep 0% wins, 13% partial.
 
 - **3 December 2026, 0.19.0.0.** Crown stage 2, case 1: *R. v. Pruden*
   (`cases/c2-01-bike-shop/`, Judge Bergeron, Feist, difficulty 2). Dallas
