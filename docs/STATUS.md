@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 12 of 20 (slots 1 to 6). Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 14 of 20 (slots 1 to 7). Crown: 0 of 20 |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.52.0.0.** Stage 3, slot 7: two new defence files,
+  both jury trials. *R. v. Tran* (the cellmate): second-degree murder on the
+  word of a remand informant Hask moved into the accused's cell (Venn,
+  Duquette); the first of Hask's stage 3 habits. *R. v. Boyko* (the dealer):
+  manslaughter after a student's overdose; the dealer admits the sale and
+  the fight is over what actually killed him (Fairweather, Crake). Balance
+  with planned prep and good play: the cellmate 75% (21% hung or
+  manslaughter); the dealer 81%.
 - **3 December 2026, 0.51.0.0.** Stage 3, slot 6: two new defence files.
   *R. v. Arcuri* (the mine): a night shift manager charged with criminal
   negligence after a roof fall at the Pellam potash mine, in front of a jury
