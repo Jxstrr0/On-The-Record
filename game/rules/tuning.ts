@@ -75,6 +75,20 @@ export const TUNING = {
     technician: { objectRate: 0.85, accuracy: 0.95, frivolous: 0.01, riskTaste: 0.1, pressTaste: 0.9, reserve: 2 },
   } satisfies Record<CounselStyle, StyleTuning>,
 
+  /** Appeals (game/rules/appeal.ts). */
+  appeal: {
+    /** Chance the appeal is allowed, by the strongest ground argued. */
+    chance: { decisive: 0.85, material: 0.35, slight: 0.1, none: 0 },
+    /** Taken off for each ground that isn't an error at all. */
+    badGround: 0.15,
+    maxChance: 0.9,
+    maxGrounds: 3,
+    /** An error that moved an issue this much is material. */
+    material: 5,
+    /** "Unreasonable verdict" is only arguable when an issue cleared the bar by this little. */
+    closeCall: 3,
+  },
+
   /** Record points = difficulty x this x the outcome's weight. */
   pointsPerDifficulty: 10,
   outcomeWeight: {

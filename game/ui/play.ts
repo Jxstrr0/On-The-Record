@@ -9,7 +9,8 @@ import { threshold } from '../rules/verdict.ts';
 import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead } from '../rules/types.ts';
 import { el } from './dom.ts';
-import { addToRecord, onRecord } from '../rules/career.ts';
+import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
+import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
 
 const KIND_LABEL: Record<Lead['kind'], string> = {
@@ -37,6 +38,7 @@ export class PlayScreen {
     const saved = fresh ? null : loadRun(c.id);
     const seed = saved?.seed ?? `${c.id}-${Date.now().toString(36)}`;
     this.run = new CaseRun(c, seed, saved?.state);
+    this.counted = saved?.counted ?? false;
     this.render();
   }
 
@@ -45,8 +47,9 @@ export class PlayScreen {
   }
 
   private save(): void {
-    if (this.run.state.stage === 'done') clearRun();
-    else saveRun({ caseId: this.c.id, seed: this.run.state.seed, state: this.run.state });
+    // A lost trial stays saved until it's appealed (or not), so the player can come back to it.
+    if (this.run.state.stage === 'done' && !this.run.canAppeal()) clearRun();
+    else saveRun({ caseId: this.c.id, seed: this.run.state.seed, state: this.run.state, counted: this.counted });
   }
 
   private name(id: string): string {
@@ -508,9 +511,10 @@ export class PlayScreen {
     // The first finish of a case goes on the career record; replays are practice.
     const career = loadCareer();
     if (!onRecord(career, this.c.id)) {
-      addToRecord(career, { caseId: this.c.id, title: this.c.title, outcome: r.outcome, label: r.label, via: r.via, points: r.points, memento: this.c.memento.name });
+      addToRecord(career, this.recordEntry());
       saveCareer(career);
       this.counted = true;
+      this.save();
     }
     const kept = onRecord(career, this.c.id);
     const recordNote = this.counted
@@ -544,6 +548,7 @@ export class PlayScreen {
           issues,
           recordNote,
         ),
+        this.appealCard(),
         this.dialogue(this.c.outcomes?.[r.outcome]),
         el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),
         this.button('Play the case again', () => {
@@ -552,6 +557,94 @@ export class PlayScreen {
           void fresh;
         }, 'btn btn--primary'),
         this.button('Back to the title', () => this.onQuit(), 'btn btn--quiet'),
+      ),
+    );
+    this.root.replaceChildren(page);
+    this.wireBack(page);
+    window.scrollTo(0, 0);
+  }
+
+  // ---- Appeal ------------------------------------------------------------------
+
+  private recordEntry(): RecordEntry {
+    const r = this.run.state.result;
+    if (!r) throw new Error('No result yet');
+    return { caseId: this.c.id, title: this.c.title, outcome: r.outcome, label: r.label, via: r.via, points: r.points, memento: this.c.memento.name };
+  }
+
+  /** On the result screen: the way into an appeal, or how the appeal went. */
+  private appealCard(): HTMLElement | null {
+    const heard = this.run.state.appeal;
+    if (heard && heard.grounds.length === 0) return null; // the verdict was accepted
+    if (heard) {
+      return el(
+        'section',
+        { class: `card result result--${heard.allowed ? 'win' : 'loss'}` },
+        el('p', { class: 'kicker' }, 'Court of Appeal'),
+        el('h3', {}, heard.allowed ? 'Appeal allowed' : 'Appeal dismissed'),
+        el('p', {}, heard.reasons),
+      );
+    }
+    if (!this.run.canAppeal()) return null;
+    const errors = this.run.appealGrounds().filter((g) => g.id.startsWith('error-')).length;
+    return el(
+      'section',
+      { class: 'card' },
+      el('p', { class: 'kicker' }, 'Appeal'),
+      el('h3', {}, 'Take it to the Court of Appeal?'),
+      el('p', {}, errors ? 'The trial judge may have made a mistake that hurt your client. ' : 'You can appeal, though nothing obvious went wrong at trial. '),
+      el('p', { class: 'muted' }, `A win on appeal is worth ${Math.round(T.outcomeWeight.appealWin * 100)}% of a trial win. You get one appeal.`),
+      this.button('Consider an appeal', () => this.renderAppeal(), 'btn btn--primary'),
+      this.button('Accept the verdict', () => {
+        // Closing the door on an appeal: finish with the loss as it stands.
+        this.run.state.appeal = { grounds: [], chance: 0, allowed: false, reasons: 'You accepted the verdict and did not appeal.' };
+        this.save();
+        this.render();
+      }, 'btn btn--quiet'),
+    );
+  }
+
+  private renderAppeal(): void {
+    const grounds = this.run.appealGrounds();
+    const picked = new Set<string>();
+    const max = T.appeal.maxGrounds;
+    const file = this.button('File the appeal', () => {
+      this.run.appeal([...picked]);
+      if (this.counted) {
+        const career = loadCareer();
+        updateRecord(career, this.recordEntry());
+        saveCareer(career);
+      }
+      this.save();
+      this.render();
+    }, 'btn btn--primary');
+    file.disabled = true;
+    const items = grounds.map((g) => {
+      const box = el('input', { type: 'checkbox', value: g.id }) as HTMLInputElement;
+      const label = el('label', { class: 'card choice' }, box, el('span', {}, el('b', {}, g.title), el('br', {}), g.detail));
+      box.addEventListener('change', () => {
+        if (box.checked && picked.size >= max) {
+          box.checked = false;
+          return;
+        }
+        if (box.checked) picked.add(g.id);
+        else picked.delete(g.id);
+        label.classList.toggle('choice--on', box.checked);
+        file.disabled = picked.size === 0;
+      });
+      return label;
+    });
+    const page = el(
+      'div',
+      { class: 'screen' },
+      this.header('Appeal'),
+      el(
+        'main',
+        { class: 'body' },
+        el('p', {}, `Pick up to ${max} grounds. Three judges will ask one question: without the mistake, would the verdict have been different? Weak grounds waste the panel's time and count against you.`),
+        el('div', { class: 'stack' }, ...items),
+        file,
+        this.button('Back to the result', () => this.render(), 'btn btn--quiet'),
       ),
     );
     this.root.replaceChildren(page);

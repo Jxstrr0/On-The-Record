@@ -19,6 +19,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
+| Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
 
 ## Environment (checked 3 December 2026)
 
@@ -28,6 +29,13 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.4.0.0.** Appeals. After a lost trial, one appeal on
+  the judge's errors: each ground is weighed by deciding the case again
+  without the tainted evidence (decisive, material, slight, none), padding
+  with bad grounds lowers the odds, and an allowed appeal is worth 60% of a
+  trial win. The panel gives its reasons; the career record updates. Rules
+  in `docs/TRIAL-RULES.md`.
 
 - **3 December 2026, 0.3.0.0.** Career record and save codes. The first
   finish of each case goes on the record (replays are practice and never

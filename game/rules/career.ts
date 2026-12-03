@@ -26,6 +26,8 @@ export interface SavedRun {
   caseId: string;
   seed: string;
   state: RunState;
+  /** True once this playthrough's result went on the record (so an appeal updates it). */
+  counted?: boolean;
 }
 
 export interface Career {
@@ -49,6 +51,12 @@ export function addToRecord(career: Career, entry: RecordEntry): boolean {
   if (career.record.some((e) => e.caseId === entry.caseId)) return false;
   career.record.push(entry);
   return true;
+}
+
+/** An appeal changed the result of a case this career already recorded. */
+export function updateRecord(career: Career, entry: RecordEntry): void {
+  const i = career.record.findIndex((e) => e.caseId === entry.caseId);
+  if (i >= 0) career.record[i] = entry;
 }
 
 export function onRecord(career: Career, caseId: string): RecordEntry | undefined {

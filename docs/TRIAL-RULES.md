@@ -71,6 +71,31 @@ patience cuts counsel off for the rest of the phase. Judges sometimes
 **wrongly overrule** a good objection; the engine logs it as an appealable
 error for the appeal hearing.
 
+## Appeals
+
+After a lost trial the player gets one appeal (`game/rules/appeal.ts`). The
+grounds on offer are every judge's error that hurt the player (a good
+objection wrongly overruled, a motion with a basis wrongly denied), plus two
+that sound tempting but aren't errors: "the verdict was unreasonable" (only
+arguable when an issue cleared the bar by 3 points or less) and "the judge
+was against your client". Pick up to three.
+
+The panel asks one question: without the mistake, would the verdict have
+been different? The engine takes the tainted evidence's effects back out of
+the final proof and decides the case again:
+
+| Strength | Means | Chance the appeal is allowed |
+| --- | --- | --- |
+| Decisive | The verdict flips without it | 85% |
+| Material | It moved an issue by 5 or more | 35% |
+| Slight | It barely mattered | 10% |
+| None | Not an error at all | 0% |
+
+The chance comes from the strongest ground argued, minus 15 points for each
+ground that isn't an error (padding an appeal costs you). The roll comes
+from the case seed's `appeal` stream. An allowed appeal is an appeal win:
+60% of a trial win's record points. The player can also accept the verdict.
+
 ## Opposing counsel
 
 Same rules, same costs, own AP. Styles:
