@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 14 of 20 (slots 1 to 7) |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 16 of 20 (slots 1 to 8) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,24 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.63.0.0.** Stage 3, Crown slot 8, both juries,
+  difficulty 5. *R. v. Moreland* (the dogs, Fairweather, Marr): two big
+  dogs pull a nine-year-old off her bike on a lane. Their owner had a
+  written warning in June, a bite in August he paid off in cash, and a
+  neighbour's note in his visor, and held his gate shut with a bungee cord.
+  Criminal negligence: which dogs (canine DNA against two loose dogs from
+  the animal control file, which the Crown discloses), a marked and
+  substantial departure, and reckless disregard. *R. v. Galloway* (lake
+  country, Venn, Haldane): a father keeps his daughter nine days past a
+  weekend at a lake cabin. The custody order and consent are easy; the
+  case is the imminent-harm defence, which the Crown must disprove: the
+  ex-boyfriend who bruised her in May had moved out in June, and child
+  protection gave the father the duty counsel number. Poppy, eight, can
+  testify from a side room by video. Thirteen new voices cast (no credits
+  spent; Poppy's voice is marked for an audition before any lines are
+  made); Adeyemi and Moffat return. Balance (500 runs, prepared expert /
+  average): dogs 83% / 85%, lake country 86% / 85%. Both have hung-jury
+  scenes; neither has a lesser offence the law would allow.
 - **3 December 2026, 0.62.0.0.** Stage 3, Crown slot 7, both juries,
   difficulty 5 (proof meters hidden). *R. v. Lisowski* (Mr. Big, Venn,
   Haldane): a woman killed at a gravel pit and burned in her car; two years

@@ -101,6 +101,8 @@ Provincial Police, which has a marine unit on the lake.
 | **Willowbend Lodge** | 64-bed private care home on the west side of Carrow, begun in its owner's mother's house; two wings (Birch, memory care, 18 residents; Spruce) joined by a long hallway; an access system logs every exit door. | c3-06a |
 | **Pratt's phone repair** | One-counter phone and laptop repair shop on Quarter Street in the Flats, with a back room. | c3-06b |
 | **The pit road and the Range Road 236 culvert** | A gravel pit off Township Road 368 near Pellam, where couples park; north of it, a big culvert where Range Road 236 crosses the creek, silt on the north side. | c3-07a |
+| **Juniper Lane** | A gravel lane where Calder Heights gives way to acreages along the creek; children ride it home from school. A landscaping yard behind a six-foot fence, doorbell cameras across the lane, a creek path where loose dogs get reported. | c3-08a |
+| **Kinsella Lake** | A fishing lake four hours north of Carrow up Highway 9; cabins reached by boat in summer. The provincial police marine unit patrols it. | c3-08b |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |

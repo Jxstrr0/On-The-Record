@@ -1,0 +1,1762 @@
+{
+  "id": "c3-08b-lake-country",
+  "title": "R. v. Galloway",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Abduction in contravention of a custody order",
+    "summary": "Poppy Galloway is eight. Since March a court order has given her mother, Vesna, custody, and her father, Everett, every second weekend in Carrow, with no nights out of the city unless Vesna agrees in writing. On a Thursday in July Everett asked to take Poppy to his sister's cabin at Kinsella Lake for the weekend, back Sunday. Vesna said yes. Sunday came and went. His phone was off. Nine days later a provincial police boat found them at the cabin, four hours north, with six weeks of groceries in the shed. Everett says Vesna's ex-boyfriend had hurt Poppy in May, nobody would listen, and he took her somewhere safe.",
+    "client": "vesna",
+    "prepDays": 7,
+    "lines": [
+      "c3-08b.intake.crake.01",
+      "c3-08b.intake.player.01",
+      "c3-08b.intake.crake.02",
+      "c3-08b.intake.vesna.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-08b.outcome.venn.01",
+      "c3-08b.outcome.vesna.01",
+      "c3-08b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-08b.outcome.venn.02",
+      "c3-08b.outcome.vesna.02",
+      "c3-08b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-08b.outcome.venn.03",
+      "c3-08b.outcome.vesna.03",
+      "c3-08b.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-08b.outcome.venn.04",
+      "c3-08b.outcome.vesna.04",
+      "c3-08b.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-08b.outcome.venn.05",
+      "c3-08b.outcome.vesna.05",
+      "c3-08b.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "vesna",
+      "name": "Vesna Galloway",
+      "role": "Poppy's mother"
+    },
+    {
+      "id": "moffat",
+      "name": "Cst. Rhea Moffat",
+      "role": "Northmark Provincial Police, marine unit",
+      "recurring": true
+    },
+    {
+      "id": "dhillon",
+      "name": "Cst. Amrit Dhillon",
+      "role": "Carrow Police Service, digital forensics"
+    },
+    {
+      "id": "tessaro",
+      "name": "Hélène Tessaro",
+      "role": "child protection worker"
+    },
+    {
+      "id": "poppy",
+      "name": "Poppy Galloway",
+      "role": "eight years old"
+    },
+    {
+      "id": "bryn",
+      "name": "Bryn Galloway",
+      "role": "Everett's sister, owns the cabin"
+    },
+    {
+      "id": "everett",
+      "name": "Everett Galloway",
+      "role": "the accused, 39, heavy-equipment operator"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "ev:report",
+      "fact:may-file"
+    ],
+    "themes": [
+      {
+        "id": "a-father",
+        "label": "A father",
+        "issues": [
+          "harm"
+        ],
+        "lines": [
+          "c3-08b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "she-said-yes",
+        "label": "She said yes",
+        "issues": [
+          "order"
+        ],
+        "lines": [
+          "c3-08b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "somebody-listen",
+        "label": "Until somebody listened",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "c3-08b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "order",
+      "name": "Broke the order",
+      "question": "Did he know of the custody order, and keep Poppy in breach of it?",
+      "start": 69
+    },
+    {
+      "id": "intent",
+      "name": "Meant to keep her",
+      "question": "Did he mean to keep Poppy from her mother?",
+      "start": 46
+    },
+    {
+      "id": "harm",
+      "name": "No imminent harm",
+      "question": "Has the Crown proved he didn't take Poppy to protect her from imminent harm?",
+      "start": 32
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:report"
+    ],
+    "leads": [
+      {
+        "id": "vesna",
+        "label": "Sit down with Vesna Galloway",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Poppy's mother.",
+        "summary": "Vesna has the texts. Thursday, 8:14 p.m., Everett: \"Can I take Poppy to Bryn's cabin at Kinsella this weekend? Back Sunday night.\" Vesna: \"Fine. Whatever. Back Sunday by 6 or I'm calling someone.\" And the order, signed by consent in March with Everett standing beside his lawyer. Troy Ainsworth, the ex-boyfriend, moved out on June 2 and lives in Greyhorn with his brother.",
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "c3-08b.lead.vesna.01"
+        ]
+      },
+      {
+        "id": "cps",
+        "label": "Get the child protection file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "They investigated in May.",
+        "summary": "Hélène Tessaro's file. May 11: a bruise on Poppy's upper arm; Troy Ainsworth admitted grabbing her arm when she ran from the table. Finding: not substantiated as abuse, \"some concern\", mother to supervise contact. Closed June 9, after Ainsworth moved out. July 3: Everett phoned asking about the file; Tessaro told him it was closed and how to apply to the court to change the order.",
+        "reveals": [
+          "ev:cps"
+        ],
+        "lines": [
+          "c3-08b.lead.player.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:may-file"
+          ],
+          "note": "From the child protection file: a bruise on Poppy's upper arm on May 11; Troy Ainsworth admitted grabbing her arm; finding \"not substantiated\" with \"some concern\"; closed June 9."
+        }
+      },
+      {
+        "id": "laptop",
+        "label": "Search Everett's laptop",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Seized at the cabin.",
+        "summary": "Cst. Amrit Dhillon's report. In the two weeks before the trip: \"can a father get custody if he moves provinces\", \"homeschool registration northern Northmark\", \"how long before police stop looking for a parent\". No search about Troy Ainsworth, child protection, or emergency orders.",
+        "reveals": [
+          "ev:laptop"
+        ],
+        "lines": [
+          "c3-08b.lead.player.02"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Get the bank and store records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did he take with him?",
+        "summary": "Friday, 4:10 p.m.: $3,800 cash withdrawn, most of his account. 4:45 p.m.: $612 at the wholesale club: flour, canned goods, powdered milk, a water filter, children's vitamins, two packs of school workbooks, grade 3. He switched his phone off at 7:02 p.m. on the highway north.",
+        "reveals": [
+          "ev:receipts"
+        ],
+        "lines": [
+          "c3-08b.lead.player.03"
+        ]
+      },
+      {
+        "id": "poppy",
+        "label": "Watch Poppy's interview",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Recorded at the child advocacy centre.",
+        "summary": "Poppy, on video, two days after she came home: \"Daddy said it was an adventure and Mommy knew. He said maybe we'd live at the lake and I could do school with the workbooks.\" Asked about Troy: \"He doesn't live with us anymore. He came one time for his hockey bag and Mommy made him wait outside.\" Asked if anyone had hurt her lately: \"No.\"",
+        "reveals": [
+          "ev:poppy"
+        ],
+        "lines": [
+          "c3-08b.lead.player.04"
+        ]
+      },
+      {
+        "id": "moffat",
+        "label": "Talk to the officer who found them",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Cst. Moffat came by boat.",
+        "summary": "Cst. Rhea Moffat found the cabin from the water on the ninth day. Poppy was on the dock, fishing. Everett came down with his hands open and said, \"I wasn't bringing her back till somebody listened.\" He didn't say who he'd tried to tell.",
+        "reveals": [
+          "ev:moffat"
+        ],
+        "lines": [
+          "c3-08b.lead.moffat.01"
+        ]
+      },
+      {
+        "id": "troy",
+        "label": "Check Troy Ainsworth",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The ex-boyfriend.",
+        "summary": "No criminal record. A lease in Greyhorn from June 1, his brother's place. He was at work on a road crew outside Greyhorn every day of the nine. He hasn't seen Poppy since June.",
+        "reveals": [],
+        "lines": [
+          "c3-08b.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-poppy",
+      "label": "Let Poppy testify by video and adopt her interview",
+      "argument": "The Crown applies for Poppy, who is eight, to give her evidence from a room outside the courtroom by video link, with a support person, and to adopt her recorded interview from two days after she came home, made while the events were fresh. It spares her from describing it all again in front of her father.",
+      "requires": [
+        "ev:poppy"
+      ],
+      "grantedLines": [
+        "c3-08b.motion.venn.01"
+      ],
+      "deniedLines": [
+        "c3-08b.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to disobeying a court order",
+    "terms": "Everett pleads guilty to disobeying a court order. A joint submission: probation for two years, a parenting course, no contact with Poppy except as the family court orders, and a written apology to Vesna. The abduction charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:texts",
+        "ev:laptop",
+        "ev:poppy",
+        "ev:receipts"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-08b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "back-by-six",
+      "label": "\"Back Sunday by 6\"",
+      "summary": "She agreed to a weekend. He kept Poppy nine days, four hours north, with his phone off.",
+      "shift": {
+        "order": 3
+      },
+      "themes": [
+        {
+          "id": "a-weekend",
+          "label": "A weekend",
+          "issues": [
+            "order"
+          ],
+          "lines": [
+            "c3-08b.opening.player.01"
+          ]
+        },
+        {
+          "id": "phone-off",
+          "label": "The phone went off",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "c3-08b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "six-weeks",
+      "label": "Six weeks of groceries",
+      "summary": "A man coming back Sunday doesn't empty his bank account, buy six weeks of food and grade 3 workbooks, and search how long police look for a parent.",
+      "requires": [
+        "ev:receipts"
+      ],
+      "shift": {
+        "intent": 4
+      },
+      "themes": [
+        {
+          "id": "workbooks",
+          "label": "Grade 3 workbooks",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "c3-08b.opening.player.03"
+          ]
+        },
+        {
+          "id": "the-search",
+          "label": "His searches",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "c3-08b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "troy-gone",
+      "label": "The danger had moved out",
+      "summary": "What happened in May was real, and it was dealt with. By July, the man he says he feared had been gone for six weeks, and Everett knew it.",
+      "requires": [
+        "ev:cps"
+      ],
+      "shift": {
+        "harm": 4
+      },
+      "themes": [
+        {
+          "id": "june-second",
+          "label": "June 2",
+          "issues": [
+            "harm"
+          ],
+          "lines": [
+            "c3-08b.opening.player.05"
+          ]
+        },
+        {
+          "id": "who-he-called",
+          "label": "Who he called",
+          "issues": [
+            "harm"
+          ],
+          "lines": [
+            "c3-08b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "vesna",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "ves-order",
+          "topic": "The order",
+          "lines": [
+            "c3-08b.direct.player.01",
+            "c3-08b.direct.vesna.01"
+          ],
+          "effects": {
+            "order": 6
+          }
+        },
+        {
+          "id": "ves-sunday",
+          "topic": "Sunday at six",
+          "lines": [
+            "c3-08b.direct.player.02",
+            "c3-08b.direct.vesna.02"
+          ],
+          "effects": {
+            "order": 4,
+            "intent": 4
+          }
+        },
+        {
+          "id": "ves-troy",
+          "topic": "Troy",
+          "lines": [
+            "c3-08b.direct.player.03",
+            "c3-08b.direct.vesna.03"
+          ],
+          "effects": {
+            "harm": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ves-x-yes",
+          "kind": "question",
+          "topic": "She said yes",
+          "lines": [
+            "c3-08b.cross.haldane.01",
+            "c3-08b.cross.vesna.01"
+          ],
+          "effects": {
+            "order": -2
+          }
+        },
+        {
+          "id": "ves-x-bruise",
+          "kind": "question",
+          "topic": "The bruise",
+          "lines": [
+            "c3-08b.cross.haldane.02",
+            "c3-08b.cross.vesna.02"
+          ],
+          "effects": {
+            "harm": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "moffat",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "requires": [
+        "lead:moffat"
+      ],
+      "direct": [
+        {
+          "id": "mof-found",
+          "topic": "At the cabin",
+          "lines": [
+            "c3-08b.direct.player.04",
+            "c3-08b.direct.moffat.01"
+          ],
+          "effects": {
+            "intent": 7,
+            "harm": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mof-x-calm",
+          "kind": "question",
+          "topic": "Calm",
+          "lines": [
+            "c3-08b.cross.haldane.03",
+            "c3-08b.cross.moffat.01"
+          ],
+          "effects": {
+            "intent": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "dhillon",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "requires": [
+        "lead:laptop"
+      ],
+      "direct": [
+        {
+          "id": "dhi-search",
+          "topic": "The searches",
+          "lines": [
+            "c3-08b.direct.player.05",
+            "c3-08b.direct.dhillon.01"
+          ],
+          "effects": {
+            "intent": 9
+          }
+        },
+        {
+          "id": "dhi-none",
+          "topic": "What was missing",
+          "lines": [
+            "c3-08b.direct.player.06",
+            "c3-08b.direct.dhillon.02"
+          ],
+          "effects": {
+            "harm": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dhi-x-who",
+          "kind": "question",
+          "topic": "Who typed it",
+          "lines": [
+            "c3-08b.cross.haldane.04",
+            "c3-08b.cross.dhillon.01"
+          ],
+          "effects": {
+            "intent": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tessaro",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "lead:cps"
+      ],
+      "direct": [
+        {
+          "id": "tes-closed",
+          "topic": "Closed",
+          "lines": [
+            "c3-08b.direct.player.07",
+            "c3-08b.direct.tessaro.01"
+          ],
+          "effects": {
+            "harm": 8
+          }
+        },
+        {
+          "id": "tes-call",
+          "topic": "The July 3 call",
+          "lines": [
+            "c3-08b.direct.player.08",
+            "c3-08b.direct.tessaro.02"
+          ],
+          "effects": {
+            "harm": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tes-x-concern",
+          "kind": "impeach",
+          "topic": "\"Some concern\"",
+          "lines": [
+            "c3-08b.cross.haldane.05",
+            "c3-08b.cross.tessaro.01"
+          ],
+          "effects": {
+            "harm": -5
+          },
+          "composure": 5,
+          "credibility": 10,
+          "requires": [
+            "fact:may-file"
+          ],
+          "after": "said:tes-closed"
+        }
+      ]
+    },
+    {
+      "id": "poppy",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 80,
+      "requires": [
+        "granted:admit-poppy"
+      ],
+      "direct": [
+        {
+          "id": "pop-adventure",
+          "topic": "An adventure",
+          "lines": [
+            "c3-08b.direct.player.09",
+            "c3-08b.direct.poppy.01"
+          ],
+          "effects": {
+            "intent": 8,
+            "order": 3
+          }
+        },
+        {
+          "id": "pop-troy",
+          "topic": "Troy",
+          "lines": [
+            "c3-08b.direct.player.10",
+            "c3-08b.direct.poppy.02"
+          ],
+          "effects": {
+            "harm": 8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pop-x-scared",
+          "kind": "question",
+          "topic": "Scared",
+          "lines": [
+            "c3-08b.cross.haldane.06",
+            "c3-08b.cross.poppy.01"
+          ],
+          "effects": {
+            "harm": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bryn",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "bry-fine",
+          "topic": "She was fine with it",
+          "lines": [
+            "c3-08b.direct.haldane.01",
+            "c3-08b.direct.bryn.01"
+          ],
+          "effects": {
+            "harm": -5,
+            "intent": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bry-x-weekend",
+          "kind": "question",
+          "topic": "How long",
+          "lines": [
+            "c3-08b.cross.player.01",
+            "c3-08b.cross.bryn.01"
+          ],
+          "effects": {
+            "intent": 4
+          }
+        },
+        {
+          "id": "bry-x-troy",
+          "kind": "question",
+          "topic": "Since June",
+          "lines": [
+            "c3-08b.cross.player.02",
+            "c3-08b.cross.bryn.02"
+          ],
+          "effects": {
+            "harm": 4
+          },
+          "requires": [
+            "ev:texts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everett",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "eve-protect",
+          "topic": "To keep her safe",
+          "lines": [
+            "c3-08b.direct.haldane.02",
+            "c3-08b.direct.everett.01"
+          ],
+          "effects": {
+            "harm": -9
+          }
+        },
+        {
+          "id": "eve-yes",
+          "topic": "She said yes",
+          "lines": [
+            "c3-08b.direct.haldane.03",
+            "c3-08b.direct.everett.02"
+          ],
+          "effects": {
+            "order": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "eve-x-six",
+          "kind": "impeach",
+          "topic": "\"Back Sunday by 6\"",
+          "lines": [
+            "c3-08b.cross.player.03",
+            "c3-08b.cross.everett.01"
+          ],
+          "effects": {
+            "order": 7,
+            "intent": 3
+          },
+          "composure": 15,
+          "credibility": 25,
+          "requires": [
+            "ev:texts"
+          ],
+          "after": "said:eve-yes"
+        },
+        {
+          "id": "eve-x-june",
+          "kind": "impeach",
+          "topic": "Since June",
+          "lines": [
+            "c3-08b.cross.player.04",
+            "c3-08b.cross.everett.02"
+          ],
+          "effects": {
+            "harm": 9
+          },
+          "composure": 20,
+          "credibility": 35,
+          "requires": [
+            "ev:cps"
+          ],
+          "after": "said:eve-protect"
+        },
+        {
+          "id": "eve-x-search",
+          "kind": "impeach",
+          "topic": "How long police look",
+          "lines": [
+            "c3-08b.cross.player.05",
+            "c3-08b.cross.everett.03"
+          ],
+          "effects": {
+            "intent": 9
+          },
+          "composure": 20,
+          "credibility": 35,
+          "requires": [
+            "ev:laptop"
+          ],
+          "after": "said:eve-protect"
+        },
+        {
+          "id": "eve-x-court",
+          "kind": "question",
+          "topic": "Duty counsel",
+          "lines": [
+            "c3-08b.cross.player.06",
+            "c3-08b.cross.everett.04"
+          ],
+          "effects": {
+            "harm": 5
+          },
+          "requires": [
+            "ev:cps"
+          ]
+        },
+        {
+          "id": "eve-x-press",
+          "kind": "press",
+          "topic": "Four days a month",
+          "lines": [
+            "c3-08b.cross.player.07",
+            "c3-08b.cross.everett.05"
+          ],
+          "effects": {
+            "intent": 7,
+            "harm": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-08b.cross.everett.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-08b.broken.everett.01"
+        ],
+        "effects": {
+          "harm": 12,
+          "intent": 8
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "order-ex",
+      "name": "The custody order",
+      "description": "Consent order, March 14. Custody of Poppy Galloway to the mother. Father's parenting time: alternate weekends, Friday 5 p.m. to Sunday 6 p.m., within Carrow. \"Neither parent shall remove the child from the City of Carrow overnight without the other's written consent.\" Signed by both parents and counsel.",
+      "side": "claim",
+      "through": [
+        "vesna",
+        "everett"
+      ],
+      "effects": {
+        "order": 7
+      },
+      "lines": [
+        "c3-08b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "The Thursday texts",
+      "description": "Thu 20:14, E.G.: \"Can I take Poppy to Bryn's cabin at Kinsella this weekend? Back Sunday night.\" 20:31, V.G.: \"Fine. Whatever. Back Sunday by 6 or I'm calling someone.\"",
+      "side": "claim",
+      "through": [
+        "vesna",
+        "everett",
+        "bryn"
+      ],
+      "effects": {
+        "order": 5,
+        "intent": 3
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "c3-08b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "laptop-ex",
+      "name": "Cst. Dhillon's laptop report",
+      "description": "User account EVERETT, two weeks before departure: \"can a father get custody if he moves provinces\"; \"homeschool registration northern Northmark\"; \"how long before police stop looking for a parent\". No searches for child protection, emergency orders or T. Ainsworth.",
+      "side": "claim",
+      "through": [
+        "dhillon",
+        "everett"
+      ],
+      "effects": {
+        "intent": 8
+      },
+      "requires": [
+        "ev:laptop"
+      ],
+      "lines": [
+        "c3-08b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "receipts-ex",
+      "name": "The Friday receipts",
+      "description": "Fri 16:10: cash withdrawal $3,800. 16:45: wholesale club $612.40: flour, canned goods, powdered milk, water filter, children's vitamins, 2 x grade 3 workbook packs. Phone off 19:02 (last tower, Highway 9 north).",
+      "side": "claim",
+      "through": [
+        "everett",
+        "bryn"
+      ],
+      "effects": {
+        "intent": 6
+      },
+      "requires": [
+        "ev:receipts"
+      ],
+      "lines": [
+        "c3-08b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "cps-ex",
+      "name": "The child protection closing note",
+      "description": "File closed June 9. \"Mr. Ainsworth relocated to Greyhorn June 2. Child reports feeling safe at home. Mother protective.\" Addendum July 3: \"Father called. Advised file closed; advised re court application; duty counsel number given.\"",
+      "side": "claim",
+      "through": [
+        "tessaro",
+        "everett"
+      ],
+      "effects": {
+        "harm": 7
+      },
+      "requires": [
+        "ev:cps"
+      ],
+      "lines": [
+        "c3-08b.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-six",
+      "party": "claim",
+      "label": "\"Back Sunday by 6\"",
+      "issue": "order",
+      "delta": 8,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "c3-08b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-workbooks",
+      "party": "claim",
+      "label": "Workbooks and groceries",
+      "issue": "intent",
+      "delta": 8,
+      "needs": [
+        "exhibit:receipts-ex"
+      ],
+      "lines": [
+        "c3-08b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-search",
+      "party": "claim",
+      "label": "How long they look",
+      "issue": "intent",
+      "delta": 8,
+      "needs": [
+        "exhibit:laptop-ex"
+      ],
+      "lines": [
+        "c3-08b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-gone",
+      "party": "claim",
+      "label": "Gone since June",
+      "issue": "harm",
+      "delta": 9,
+      "needs": [
+        "said:tes-closed"
+      ],
+      "lines": [
+        "c3-08b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-counsel",
+      "party": "claim",
+      "label": "The number he never called",
+      "issue": "harm",
+      "delta": 6,
+      "needs": [
+        "said:tes-call"
+      ],
+      "lines": [
+        "c3-08b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-father",
+      "party": "defence",
+      "label": "A father",
+      "issue": "harm",
+      "delta": -8,
+      "needs": [
+        "said:eve-protect"
+      ],
+      "lines": [
+        "c3-08b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-yes",
+      "party": "defence",
+      "label": "She said yes",
+      "issue": "order",
+      "delta": -5,
+      "needs": [
+        "said:eve-yes"
+      ],
+      "lines": [
+        "c3-08b.closing.haldane.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-08b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-08b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-08b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c3-07b-one-punch"
+      ],
+      "lines": [
+        "c3-08b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-08b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-08b.recall.haldane.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "fathers",
+        "label": "the fathers",
+        "size": 3,
+        "lean": -2,
+        "attention": 60,
+        "listens": [
+          "harm"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Three divorced or separated fathers, two with every-second-weekend orders of their own. One of them hasn't looked at Vesna once."
+      },
+      {
+        "id": "mothers",
+        "label": "the mothers",
+        "size": 3,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "intent",
+          "harm"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "Three mothers. They counted the nine days on their fingers while Vesna testified."
+      },
+      {
+        "id": "readers",
+        "label": "the readers",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "order",
+          "intent"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A bank teller, an engineer and a retired school principal. They want the paper: the order, the texts, the searches."
+      },
+      {
+        "id": "young",
+        "label": "the youngest three",
+        "size": 3,
+        "lean": 0,
+        "attention": 45,
+        "listens": [
+          "harm"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "Three jurors in their twenties, none with children. They think a weekend at a lake sounds nice."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-lake-stone",
+    "name": "A stone from Kinsella Lake",
+    "description": "A flat grey stone with a ladybug painted on it in nail polish, left at the front desk in an envelope from Vesna: \"Poppy picked this at the lake and wanted the lawyer who was careful with her to have it. She still loves her dad. So do I, mostly. Thank you.\""
+  },
+  "lines": [
+    {
+      "id": "c3-08b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Three things. He knew about the order and broke it. He meant to keep her from her mother. And the one that will decide it: if he says he was protecting her from imminent harm, and there's anything to it, you have to disprove it beyond a reasonable doubt."
+    },
+    {
+      "id": "c3-08b.intake.player.01",
+      "speaker": "player",
+      "text": "Imminent. Not a worry. Not something that happened in May."
+    },
+    {
+      "id": "c3-08b.intake.crake.02",
+      "speaker": "crake",
+      "text": "And with Ines Haldane, a father in a pressed shirt telling twelve people he'd do it again. Half the jury will want him to be right. Be careful with the little girl. Be careful with all of them."
+    },
+    {
+      "id": "c3-08b.intake.vesna.01",
+      "speaker": "vesna",
+      "text": "Nine days. I didn't know if she was alive. I said yes to a weekend at the lake. A weekend.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "If he was really protecting her, he called someone. Police, child protection, a lawyer, anybody. Find out who he called, and who he didn't."
+    },
+    {
+      "id": "c3-08b.recall.brady.01",
+      "speaker": "brady",
+      "text": "The law gives him a defence if he took her to protect her from imminent harm. Once there's an air of reality to it, it's ours to disprove. It's about the danger at the time he took her, not his feelings about it."
+    },
+    {
+      "id": "c3-08b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Poppy can give her evidence from a room down the hall, by video, and adopt what she told the police. Don't make an eight-year-old sit across from her dad."
+    },
+    {
+      "id": "c3-08b.recall.player.01",
+      "speaker": "player",
+      "text": "Last time the jury liked the accused and I had to make the act matter. This time they'll like him even more."
+    },
+    {
+      "id": "c3-08b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "Counsel. Last time you had a phone in a culvert. This time I have a father. Let's see what the jury makes of that."
+    },
+    {
+      "id": "c3-08b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Counsel. I hope you've brought something better than a court order. Juries have children too."
+    },
+    {
+      "id": "c3-08b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Members of the jury, in May, a grown man left a bruise on Poppy's arm. The system wrote \"some concern\" in a file and closed it. Everett didn't close it."
+    },
+    {
+      "id": "c3-08b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Vesna Galloway agreed, in writing, that Poppy could go to the lake. You'll see the text."
+    },
+    {
+      "id": "c3-08b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "He wasn't hiding her from her mother. He was waiting for someone to listen."
+    },
+    {
+      "id": "c3-08b.lead.vesna.01",
+      "speaker": "vesna",
+      "text": "Troy grabbed her arm once in May. Once. I ended it. He's been gone since the second of June and Everett knows it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-08b.lead.player.01",
+      "speaker": "player",
+      "text": "\"Some concern\" and a bruise. That's Haldane's whole defence, and it goes to her today. So does the July 3 call, and what Tessaro told him."
+    },
+    {
+      "id": "c3-08b.lead.player.02",
+      "speaker": "player",
+      "text": "\"How long before police stop looking for a parent.\" Not one search about how to protect her."
+    },
+    {
+      "id": "c3-08b.lead.player.03",
+      "speaker": "player",
+      "text": "Six weeks of food and grade 3 workbooks, for a weekend."
+    },
+    {
+      "id": "c3-08b.lead.player.04",
+      "speaker": "player",
+      "text": "\"Maybe we'd live at the lake.\" She's eight, and she says it like it was a treat."
+    },
+    {
+      "id": "c3-08b.lead.moffat.01",
+      "speaker": "moffat",
+      "text": "He was calm. Polite. He said he'd been waiting for us. He didn't run."
+    },
+    {
+      "id": "c3-08b.lead.player.05",
+      "speaker": "player",
+      "text": "Gone since June, working two hours away. He isn't the danger anyone's afraid of."
+    },
+    {
+      "id": "c3-08b.motion.venn.01",
+      "speaker": "venn",
+      "text": "She's eight, the interview was recorded within two days, and she can be cross-examined on it. She'll testify from the side room by video, and if she adopts her interview it's her evidence. Ms. Haldane will be gentle."
+    },
+    {
+      "id": "c3-08b.motion.venn.02",
+      "speaker": "venn",
+      "text": "I'm not satisfied the interview was conducted without leading questions. The recording isn't admitted. If the Crown wants Poppy's evidence, she'll have to give it fresh, and I won't have that today."
+    },
+    {
+      "id": "c3-08b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "He'll plead to disobeying the order. Probation, a parenting course, and whatever the family court decides. He's a father, not a kidnapper. Poppy never has to see him in a courtroom."
+    },
+    {
+      "id": "c3-08b.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, Vesna Galloway said yes to a weekend at the lake. \"Back Sunday by 6.\" He came back nine days later, in a police boat."
+    },
+    {
+      "id": "c3-08b.opening.player.02",
+      "speaker": "player",
+      "text": "At 7:02 on the Friday night, on the highway north, he switched his phone off. It stayed off for nine days."
+    },
+    {
+      "id": "c3-08b.opening.player.03",
+      "speaker": "player",
+      "text": "Before he left he bought six weeks of food and two packs of grade 3 workbooks. Poppy starts grade 3 in September."
+    },
+    {
+      "id": "c3-08b.opening.player.04",
+      "speaker": "player",
+      "text": "He searched \"how long before police stop looking for a parent\". He never once searched how to protect her."
+    },
+    {
+      "id": "c3-08b.opening.player.05",
+      "speaker": "player",
+      "text": "Troy Ainsworth moved out of Vesna's house on June 2 and has lived two hours away ever since. Everett knew."
+    },
+    {
+      "id": "c3-08b.opening.player.06",
+      "speaker": "player",
+      "text": "Child protection told him exactly how to ask a court to change the order. He went to a cabin instead and turned his phone off."
+    },
+    {
+      "id": "c3-08b.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Galloway, what does the March order say?"
+    },
+    {
+      "id": "c3-08b.direct.vesna.01",
+      "speaker": "vesna",
+      "text": "Poppy lives with me. Everett has every second weekend in Carrow. No nights out of the city unless I agree in writing. He agreed to it. He signed it standing next to his lawyer."
+    },
+    {
+      "id": "c3-08b.direct.player.02",
+      "speaker": "player",
+      "text": "What happened on the Sunday?"
+    },
+    {
+      "id": "c3-08b.direct.vesna.02",
+      "speaker": "vesna",
+      "text": "Six o'clock, nothing. Seven, his phone went straight to voicemail. At nine I called the police. Then nine days.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.direct.player.03",
+      "speaker": "player",
+      "text": "Tell the jury about Troy Ainsworth."
+    },
+    {
+      "id": "c3-08b.direct.vesna.03",
+      "speaker": "vesna",
+      "text": "He grabbed Poppy's arm in May when she ran from the table. It left a bruise. I called child protection myself, and I ended it. He moved out on the second of June. Everett knew. Poppy told him. I told him."
+    },
+    {
+      "id": "c3-08b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Mrs. Galloway, you agreed in writing that Poppy could go to the lake."
+    },
+    {
+      "id": "c3-08b.cross.vesna.01",
+      "speaker": "vesna",
+      "text": "For a weekend. \"Back Sunday by 6.\" I wrote that too."
+    },
+    {
+      "id": "c3-08b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "A grown man bruised your daughter, and he was in your home for three more weeks."
+    },
+    {
+      "id": "c3-08b.cross.vesna.02",
+      "speaker": "vesna",
+      "text": "Yes. And I'll be sorry about those three weeks for the rest of my life.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.direct.player.04",
+      "speaker": "player",
+      "text": "Constable, what did Mr. Galloway say when you arrived?"
+    },
+    {
+      "id": "c3-08b.direct.moffat.01",
+      "speaker": "moffat",
+      "text": "He came down to the dock with his hands open and said, \"I wasn't bringing her back till somebody listened.\" I asked who he'd told. He didn't answer."
+    },
+    {
+      "id": "c3-08b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "He was calm, he didn't run, and his daughter was fishing on the dock, happy."
+    },
+    {
+      "id": "c3-08b.cross.moffat.01",
+      "speaker": "moffat",
+      "text": "All true. She was happy. She thought it was a holiday."
+    },
+    {
+      "id": "c3-08b.direct.player.05",
+      "speaker": "player",
+      "text": "Constable Dhillon, what did you find on the laptop?"
+    },
+    {
+      "id": "c3-08b.direct.dhillon.01",
+      "speaker": "dhillon",
+      "text": "In the two weeks before the trip: \"can a father get custody if he moves provinces\", \"homeschool registration northern Northmark\", and \"how long before police stop looking for a parent\"."
+    },
+    {
+      "id": "c3-08b.direct.player.06",
+      "speaker": "player",
+      "text": "Any searches about child protection, or emergency orders, or Troy Ainsworth?"
+    },
+    {
+      "id": "c3-08b.direct.dhillon.02",
+      "speaker": "dhillon",
+      "text": "None. Not one."
+    },
+    {
+      "id": "c3-08b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "Constable, you can't say who typed those searches."
+    },
+    {
+      "id": "c3-08b.cross.dhillon.01",
+      "speaker": "dhillon",
+      "text": "It's his laptop, his account, his password. He lives alone. That's as far as I can take it."
+    },
+    {
+      "id": "c3-08b.direct.player.07",
+      "speaker": "player",
+      "text": "Ms. Tessaro, why did you close the file?"
+    },
+    {
+      "id": "c3-08b.direct.tessaro.01",
+      "speaker": "tessaro",
+      "text": "The mother acted at once. Mr. Ainsworth moved out on June 2. Poppy told me she felt safe at home. By June 9 there was nothing left to protect her from."
+    },
+    {
+      "id": "c3-08b.direct.player.08",
+      "speaker": "player",
+      "text": "Did Mr. Galloway contact you?"
+    },
+    {
+      "id": "c3-08b.direct.tessaro.02",
+      "speaker": "tessaro",
+      "text": "On July 3. I told him the file was closed, and that if he wanted to change the custody order he could apply to the court, and I gave him the duty counsel number."
+    },
+    {
+      "id": "c3-08b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Your file says \"some concern\", Ms. Tessaro. A bruise on an eight-year-old's arm, from a grown man. And you closed it."
+    },
+    {
+      "id": "c3-08b.cross.tessaro.01",
+      "speaker": "tessaro",
+      "text": "I wrote \"some concern\" in May. By June the man was gone."
+    },
+    {
+      "id": "c3-08b.direct.player.09",
+      "speaker": "player",
+      "text": "Poppy, what did your dad tell you about the trip?"
+    },
+    {
+      "id": "c3-08b.direct.poppy.01",
+      "speaker": "poppy",
+      "text": "That it was an adventure and Mommy knew. And maybe we'd live at the lake, and I could do school with the workbooks."
+    },
+    {
+      "id": "c3-08b.direct.player.10",
+      "speaker": "player",
+      "text": "Does Troy still live at your house?"
+    },
+    {
+      "id": "c3-08b.direct.poppy.02",
+      "speaker": "poppy",
+      "text": "No. He came one time for his hockey bag and Mommy made him wait outside. I told Daddy."
+    },
+    {
+      "id": "c3-08b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "Poppy, were you scared of Troy?"
+    },
+    {
+      "id": "c3-08b.cross.poppy.01",
+      "speaker": "poppy",
+      "text": "When he grabbed my arm. Not after. He's not there anymore."
+    },
+    {
+      "id": "c3-08b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Signed by him, in March."
+    },
+    {
+      "id": "c3-08b.exhibit.player.02",
+      "speaker": "player",
+      "text": "\"Back Sunday by 6.\""
+    },
+    {
+      "id": "c3-08b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Read the third one twice."
+    },
+    {
+      "id": "c3-08b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Grade 3 workbooks, for a weekend."
+    },
+    {
+      "id": "c3-08b.exhibit.player.05",
+      "speaker": "player",
+      "text": "\"Duty counsel number given.\" He knew exactly where to go."
+    },
+    {
+      "id": "c3-08b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Ms. Galloway, what did your brother tell you about the trip?"
+    },
+    {
+      "id": "c3-08b.direct.bryn.01",
+      "speaker": "bryn",
+      "text": "That Vesna was fine with it, and he needed to get Poppy away from that house for a while. He was scared for her. I believed him. I still do."
+    },
+    {
+      "id": "c3-08b.cross.player.01",
+      "speaker": "player",
+      "text": "Ms. Galloway, how long did he say he'd be at your cabin?"
+    },
+    {
+      "id": "c3-08b.cross.bryn.01",
+      "speaker": "bryn",
+      "text": "He said the weekend. Then he said a while. I didn't ask.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-08b.cross.player.02",
+      "speaker": "player",
+      "text": "Did he tell you Troy Ainsworth had moved out in June?"
+    },
+    {
+      "id": "c3-08b.cross.bryn.02",
+      "speaker": "bryn",
+      "text": "No. He never said that."
+    },
+    {
+      "id": "c3-08b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Everett, why did you take Poppy to the lake?"
+    },
+    {
+      "id": "c3-08b.direct.everett.01",
+      "speaker": "everett",
+      "text": "Because a man put a bruise on my daughter's arm and everyone wrote it in a file and closed it. I called child protection and they said it was closed. Nobody was going to keep her safe but me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Did you think you were allowed to take her?"
+    },
+    {
+      "id": "c3-08b.direct.everett.02",
+      "speaker": "everett",
+      "text": "Vesna said fine. She wrote fine."
+    },
+    {
+      "id": "c3-08b.cross.player.03",
+      "speaker": "player",
+      "text": "She wrote \"fine\", and then she wrote \"back Sunday by 6\". You read both, didn't you?"
+    },
+    {
+      "id": "c3-08b.cross.everett.01",
+      "speaker": "everett",
+      "text": "I read it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-08b.cross.player.04",
+      "speaker": "player",
+      "text": "Troy Ainsworth moved out on June 2. Poppy told you. Vesna told you. Child protection told you on July 3. What imminent harm was Poppy in, that Friday?"
+    },
+    {
+      "id": "c3-08b.cross.everett.02",
+      "speaker": "everett",
+      "text": "He could have come back. He came for his hockey bag.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-08b.cross.player.05",
+      "speaker": "player",
+      "text": "You searched \"how long before police stop looking for a parent\". Not one search about protecting her. Why would a man waiting for someone to listen want to know how long until they stop looking?"
+    },
+    {
+      "id": "c3-08b.cross.everett.03",
+      "speaker": "everett",
+      "text": "I was... I didn't know what was going to happen.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.cross.player.06",
+      "speaker": "player",
+      "text": "On July 3 you were given the duty counsel number and told how to ask a court to change the order. Did you call it?"
+    },
+    {
+      "id": "c3-08b.cross.everett.04",
+      "speaker": "everett",
+      "text": "No."
+    },
+    {
+      "id": "c3-08b.cross.player.07",
+      "speaker": "player",
+      "text": "Four days a month. Every second Sunday at six you handed her back. That's what you couldn't stand."
+    },
+    {
+      "id": "c3-08b.cross.everett.05",
+      "speaker": "everett",
+      "text": "Do you know what it's like? Driving away every second Sunday with her waving in the window?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-08b.cross.everett.06",
+      "speaker": "everett",
+      "text": "I was protecting her."
+    },
+    {
+      "id": "c3-08b.broken.everett.01",
+      "speaker": "everett",
+      "text": "Troy was gone. I knew he was gone. She told me in the truck in June, and I was glad. I just... I get her four days a month, and every second Sunday I hand her back and drive home to nothing. I told myself it was about Troy because that sounded like a reason. It was about me. I'm sorry, Vesna. I'm so sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.closing.player.01",
+      "speaker": "player",
+      "text": "She said yes to a weekend and wrote down when it ended. He kept Poppy nine days past it, four hours north, with his phone off."
+    },
+    {
+      "id": "c3-08b.closing.player.02",
+      "speaker": "player",
+      "text": "Six weeks of food. Grade 3 workbooks. His whole bank account in cash. That's not a weekend. That's a plan."
+    },
+    {
+      "id": "c3-08b.closing.player.03",
+      "speaker": "player",
+      "text": "He wanted to know how long the police would look for him. A man waiting for someone to listen doesn't need to know that."
+    },
+    {
+      "id": "c3-08b.closing.player.04",
+      "speaker": "player",
+      "text": "May was real, and it was dealt with. By July the man was two hours away, and Everett knew it. You can't protect a child from imminent harm that moved out six weeks before."
+    },
+    {
+      "id": "c3-08b.closing.player.05",
+      "speaker": "player",
+      "text": "Child protection gave him the number for duty counsel and told him how to go to court. He went to a cabin."
+    },
+    {
+      "id": "c3-08b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "A man bruised his daughter, and the system closed the file. Everett did what any of you might have done. If you think he may honestly have been protecting her, you must acquit."
+    },
+    {
+      "id": "c3-08b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "She wrote \"fine\". He went where she agreed he could go. The rest is a family court matter, not a crime."
+    },
+    {
+      "id": "c3-08b.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Members of the jury, on the charge of abduction in contravention of a custody order, how do you find the accused? Guilty. Thank you. Mr. Galloway, I'll hear sentencing submissions. I'll also hear what the family court should know."
+    },
+    {
+      "id": "c3-08b.outcome.vesna.01",
+      "speaker": "vesna",
+      "text": "I don't want him gone from her life. I want him to know he can't do that. She still asks when she's going back to the lake.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You never made him a monster, and you never let May become July. That's how you win a case the jury doesn't want to win."
+    },
+    {
+      "id": "c3-08b.outcome.venn.02",
+      "speaker": "venn",
+      "text": "The jury has returned its verdict."
+    },
+    {
+      "id": "c3-08b.outcome.vesna.02",
+      "speaker": "vesna",
+      "text": "What does that mean for Poppy?"
+    },
+    {
+      "id": "c3-08b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Go and explain it to her mother. Gently."
+    },
+    {
+      "id": "c3-08b.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-08b.outcome.vesna.03",
+      "speaker": "vesna",
+      "text": "So next time he can keep her ten days. Or a month.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-08b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "I'd like to hear the reason. Then I'd like you to call the family court lawyer and tell her yourself.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-08b.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Members of the jury, you tell me you cannot agree, and that more time won't change that. I declare a mistrial. Thank you."
+    },
+    {
+      "id": "c3-08b.outcome.vesna.04",
+      "speaker": "vesna",
+      "text": "Some of them think he was right. That he saved her. From a man who wasn't there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "The fathers couldn't get past May. If you retry it, put June 2 in front of them first and keep it there."
+    },
+    {
+      "id": "c3-08b.outcome.venn.05",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Galloway, you're free to go."
+    },
+    {
+      "id": "c3-08b.outcome.vesna.05",
+      "speaker": "vesna",
+      "text": "Nine days. And I'm supposed to hand her to him Friday at five.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08b.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Haldane made it about the bruise in May. You needed it to be about the workbooks, the searches and the phone that went off.",
+      "emotion": "stern"
+    }
+  ]
+}
