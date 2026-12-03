@@ -46,6 +46,8 @@ scenes in `career/stages.json`. Extra packs of files go in `packs/`.
 | `sc1-02-coat-room` | Second chance, 1 (either chair) | R. v. Kuzyk | Assault causing bodily harm (a shove at a curling club) |
 | `s4-01a-the-antifreeze` | Shared, 4 (defence chair, both paths) | R. v. Arneson | First-degree murder (ethylene glycol poisoning; jury) |
 | `s4-01b-the-waiting-room` | Shared, 4 (plaintiff, both paths) | Sabourin v. Westbank General | Medical negligence (a missed stroke) |
+| `s4-02a-the-lining` | Shared, 4 (defence chair, both paths) | R. v. Quillan | Importing cocaine (four kilos in a suitcase lining; jury) |
+| `s4-02b-the-terminal` | Shared, 4 (plaintiff, both paths) | Lockhart v. Prairie Gate Grain | Wrongful dismissal after a safety report (corporate) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice

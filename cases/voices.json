@@ -2851,6 +2851,83 @@
       "status": "cast",
       "voice": "Sheldon - Authoritative & Confident",
       "voice_id": "dOjZhQQ7H59oEb9vGqKm"
+    },
+    "tessa": {
+      "name": "Tessa Quillan",
+      "direction": "Accused, 31, a pastry cook. Earnest, frightened, plain-spoken; gets up at four and sounds it.",
+      "status": "cast",
+      "voice": "Nichole - Warm, Bright, Relaxed",
+      "voice_id": "Rtit1qOlHUemzHmoiyRF"
+    },
+    "kyla": {
+      "name": "Kyla Bouchard",
+      "direction": "Tessa's oldest friend, a hotel front desk clerk. Loyal, quick, a little defiant on the stand.",
+      "status": "cast",
+      "voice": "Elodie - Bubbly & Upbeat Social Media",
+      "voice_id": "WwCnx4CdUkpmrh5ic6qJ"
+    },
+    "mattila": {
+      "name": "Officer Leona Mattila",
+      "direction": "Border services officer. Brisk, procedural, sure of herself until the timeline comes out.",
+      "status": "cast",
+      "voice": "Veda Sky – Fast Warm Customer Care Agent",
+      "voice_id": "NyWgWmqfYUKW3o1odamM"
+    },
+    "bello": {
+      "name": "Det. Cst. Ifeoma Bello",
+      "direction": "Carrow Police airport detail. Calm, exact, unbothered by Crown counsel.",
+      "status": "cast",
+      "voice": "Mama Adunni - Warm Nigerian Storyteller",
+      "voice_id": "QZLbid8N3SmCTwflu4O4"
+    },
+    "iskander": {
+      "name": "Dr. Pavel Iskander",
+      "direction": "Forensic chemist. Precise, unhurried, concedes only what the numbers concede.",
+      "status": "cast",
+      "voice": "Bryan - Calm, Warm Tech Explainer",
+      "voice_id": "PpKVq6pKXrcM69Jgv1YK"
+    },
+    "delahunt": {
+      "name": "Det. Sgt. Cormac Delahunt",
+      "direction": "Carrow Police drug unit, twenty years. Blunt, certain, a little contemptuous of defence counsel.",
+      "status": "cast",
+      "voice": "Manny - Mature New Yorker",
+      "voice_id": "dM8aLfJETZltg0HtnkXb"
+    },
+    "lockhart": {
+      "name": "Vaughn Lockhart",
+      "direction": "Plaintiff, 54, a grain terminal safety manager. Gruff, exact, proud; anger close to the surface.",
+      "status": "cast",
+      "voice": "Max",
+      "voice_id": "xu1K7sdDhneihKUKk36A"
+    },
+    "fenske": {
+      "name": "Soren Fenske",
+      "direction": "Millwright. Plain-spoken, dry, steady.",
+      "status": "cast",
+      "voice": "Cainin voice",
+      "voice_id": "nrVEOerftmygE1LiYZ9q"
+    },
+    "okerlund": {
+      "name": "Piers Okerlund",
+      "direction": "Plant manager. Firm, impatient, used to being obeyed.",
+      "status": "cast",
+      "voice": "Adam - Dominant, Firm",
+      "voice_id": "pNInz6obpgDQGcFmaJgB"
+    },
+    "petley": {
+      "name": "Noemi Petley",
+      "direction": "Human resources director. Calm, polished, policy-first.",
+      "status": "cast",
+      "voice": "Vikky - Meditative",
+      "voice_id": "bxqISA8KBL6yz8t5fgHA"
+    },
+    "vasko": {
+      "name": "Quentin Vasko",
+      "direction": "Recruiter, the company's expert. Smooth, salesy, deflates when caught.",
+      "status": "cast",
+      "voice": "Ted X - Crisp, Modern Commercial & Ad",
+      "voice_id": "zmoKyttV2mYY9o24linz"
     }
   }
 }
