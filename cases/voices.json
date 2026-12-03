@@ -6,82 +6,194 @@
     "player.p1": {
       "name": "You (voice 1)",
       "direction": "Mid-twenties, Northmark (Canadian) English. Quick and earnest, a little nervous in the first cases, never smug. Short lines.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "Megan - Expressive & Playful", "voice_id": "k56mKR2rds72oUAqTsob", "why": "Young Canadian woman, natural and conversational; already in the account." },
-        { "voice": "Ashley - Friendly Canadian Woman", "voice_id": "wQJCXK2yFPlu1whUjk6N", "why": "Canadian, plain and believable; good for a student finding her feet." },
-        { "voice": "Elle - Native Canadian English, soft", "voice_id": "LEtzpbClfd4XVH3LtQTE", "why": "Softer Canadian voice; would grow into confidence less obviously." }
-      ]
+        {
+          "voice": "Megan - Expressive & Playful",
+          "voice_id": "k56mKR2rds72oUAqTsob",
+          "why": "Young Canadian woman, natural and conversational; already in the account."
+        },
+        {
+          "voice": "Ashley - Friendly Canadian Woman",
+          "voice_id": "wQJCXK2yFPlu1whUjk6N",
+          "why": "Canadian, plain and believable; good for a student finding her feet."
+        },
+        {
+          "voice": "Elle - Native Canadian English, soft",
+          "voice_id": "LEtzpbClfd4XVH3LtQTE",
+          "why": "Softer Canadian voice; would grow into confidence less obviously."
+        }
+      ],
+      "voice": "Megan - Expressive & Playful",
+      "voice_id": "k56mKR2rds72oUAqTsob"
     },
     "player.p2": {
       "name": "You (voice 2)",
       "direction": "Mid-twenties, Northmark (Canadian) English. Quick and earnest, a little nervous in the first cases, never smug. Short lines.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "Simon - Clear, Engaging", "voice_id": "FyYFoP6qNryBV7G8rnI9", "why": "West-coast Canadian, steady and articulate without sounding like an ad." },
-        { "voice": "Noah - Confident Canadian", "voice_id": "9hb1f7xQcMLB90qbYSY3", "why": "Young Canadian man, warm and clear; a touch polished." },
-        { "voice": "Sanj", "voice_id": "p8XNf9CF5fRQX0DzC2I5", "why": "Canadian man in his thirties, professional; a little older than the role." }
-      ]
+        {
+          "voice": "Simon - Clear, Engaging",
+          "voice_id": "FyYFoP6qNryBV7G8rnI9",
+          "why": "West-coast Canadian, steady and articulate without sounding like an ad."
+        },
+        {
+          "voice": "Noah - Confident Canadian",
+          "voice_id": "9hb1f7xQcMLB90qbYSY3",
+          "why": "Young Canadian man, warm and clear; a touch polished."
+        },
+        {
+          "voice": "Sanj",
+          "voice_id": "p8XNf9CF5fRQX0DzC2I5",
+          "why": "Canadian man in his thirties, professional; a little older than the role."
+        }
+      ],
+      "voice": "Simon - Clear, Engaging",
+      "voice_id": "FyYFoP6qNryBV7G8rnI9"
     },
     "amadi": {
       "name": "Celeste Amadi",
       "direction": "Forties. Warm, fast, dry. Never says good job; says that'll do. Teaches by handing you the hard file.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "Abby - Conversational, Warm, Funny", "voice_id": "b1fu18ehYUVnbLjA7vJ3", "why": "Witty and quick with warm humour: the dry mentor." },
-        { "voice": "Porter", "voice_id": "fh4Z6fexOfOKioQPKJ06", "why": "Warm, mature, quietly confident; less dry, more steady." },
-        { "voice": "Sarah - Canadian", "voice_id": "3WWCEZBjuSkNJBmtXRNi", "why": "Middle-aged Canadian, friendly and calm." }
-      ]
+        {
+          "voice": "Abby - Conversational, Warm, Funny",
+          "voice_id": "b1fu18ehYUVnbLjA7vJ3",
+          "why": "Witty and quick with warm humour: the dry mentor."
+        },
+        {
+          "voice": "Porter",
+          "voice_id": "fh4Z6fexOfOKioQPKJ06",
+          "why": "Warm, mature, quietly confident; less dry, more steady."
+        },
+        {
+          "voice": "Sarah - Canadian",
+          "voice_id": "3WWCEZBjuSkNJBmtXRNi",
+          "why": "Middle-aged Canadian, friendly and calm."
+        }
+      ],
+      "voice": "Abby - Conversational, Warm, Funny",
+      "voice_id": "b1fu18ehYUVnbLjA7vJ3"
     },
     "okafor": {
       "name": "Judge Miriam Okafor",
       "direction": "Provincial Court judge. Measured, exact, dry one-liners; hates hearsay dressed up as evidence. Never raises her voice; doesn't need to.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "Cheryl - Older & Polished", "voice_id": "98dvI6mDdyv5hVpyJA5M", "why": "Older, polished Black professional woman: authority without volume." },
-        { "voice": "Ava - Clear Warm Educator", "voice_id": "Qm3vYqvY6yNUsbo2dIyn", "why": "Measured pace, clear diction, authority and warmth." },
-        { "voice": "Happiness", "voice_id": "27KLIzImvBJHDY9NfXQh", "why": "Nigerian-American voice; fits the name, less tested for a bench register." }
-      ]
+        {
+          "voice": "Cheryl - Older & Polished",
+          "voice_id": "98dvI6mDdyv5hVpyJA5M",
+          "why": "Older, polished Black professional woman: authority without volume."
+        },
+        {
+          "voice": "Ava - Clear Warm Educator",
+          "voice_id": "Qm3vYqvY6yNUsbo2dIyn",
+          "why": "Measured pace, clear diction, authority and warmth."
+        },
+        {
+          "voice": "Happiness",
+          "voice_id": "27KLIzImvBJHDY9NfXQh",
+          "why": "Nigerian-American voice; fits the name, less tested for a bench register."
+        }
+      ],
+      "voice": "Cheryl - Older & Polished",
+      "voice_id": "98dvI6mDdyv5hVpyJA5M"
     },
     "crake": {
       "name": "Fiona Crake",
       "direction": "Crown prosecutor, fifteen years in. The grinder: methodical, every question in order, never theatrical. Respects preparation.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "Claire - Crisp & Unhurried", "voice_id": "umwdC76NumBsGtudno3p", "why": "Crisp, even, unhurried, warm but authoritative: a grinder." },
-        { "voice": "Leslie - Believable, Midwest", "voice_id": "i1BZoJ1XC4EwiHGkyHCn", "why": "Plain prairie-sounding steadiness." },
-        { "voice": "Olive Lark", "voice_id": "MhYVsEu6Sf1YdDhCRTmn", "why": "A little grit and quiet strength, precise diction; reads younger." }
-      ]
+        {
+          "voice": "Claire - Crisp & Unhurried",
+          "voice_id": "umwdC76NumBsGtudno3p",
+          "why": "Crisp, even, unhurried, warm but authoritative: a grinder."
+        },
+        {
+          "voice": "Leslie - Believable, Midwest",
+          "voice_id": "i1BZoJ1XC4EwiHGkyHCn",
+          "why": "Plain prairie-sounding steadiness."
+        },
+        {
+          "voice": "Olive Lark",
+          "voice_id": "MhYVsEu6Sf1YdDhCRTmn",
+          "why": "A little grit and quiet strength, precise diction; reads younger."
+        }
+      ],
+      "voice": "Claire - Crisp & Unhurried",
+      "voice_id": "umwdC76NumBsGtudno3p"
     },
     "reyes": {
       "name": "Cst. Jordan Reyes",
       "direction": "Patrol constable, four years in. Decent, rushed, trained by Hask. Embarrassed, not hostile, when caught out.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "Matthew - Calm Canadian", "voice_id": "8rR7lSanqYt6DVpJHArb", "why": "Young Canadian man, plain and earnest." },
-        { "voice": "Jordan - Warm & Gritty", "voice_id": "OwEAPhTFInN6VSRT9QXm", "why": "Mid-pitch with a bit of grit; more edge under cross." },
-        { "voice": "Steven - Calm & Confident", "voice_id": "jfFeCDuL9WXiM0ttVy4l", "why": "Neutral Canadian, robust; reads older than four years in." }
-      ]
+        {
+          "voice": "Matthew - Calm Canadian",
+          "voice_id": "8rR7lSanqYt6DVpJHArb",
+          "why": "Young Canadian man, plain and earnest."
+        },
+        {
+          "voice": "Jordan - Warm & Gritty",
+          "voice_id": "OwEAPhTFInN6VSRT9QXm",
+          "why": "Mid-pitch with a bit of grit; more edge under cross."
+        },
+        {
+          "voice": "Steven - Calm & Confident",
+          "voice_id": "jfFeCDuL9WXiM0ttVy4l",
+          "why": "Neutral Canadian, robust; reads older than four years in."
+        }
+      ],
+      "voice": "Matthew - Calm Canadian",
+      "voice_id": "8rR7lSanqYt6DVpJHArb"
     },
     "dupuis": {
       "name": "Tyler Dupuis",
       "direction": "Nineteen, delivery driver, scared. Talks fast when nervous, polite to the judge.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "Lip - Sincere, Clear & Warm", "voice_id": "DGqQmo441r9TwJq0migX", "why": "Younger-brother sound; sincere." },
-        { "voice": "Sheldon - Youthful", "voice_id": "ujcXHLWtGPYXnqBoMBgg", "why": "Youthful with natural voice cracks; risk of sounding comic." },
-        { "voice": "Daniel Montero", "voice_id": "CrDWNkpnkQOtRdr9KXsD", "why": "Young and soft-spoken." }
-      ]
+        {
+          "voice": "Lip - Sincere, Clear & Warm",
+          "voice_id": "DGqQmo441r9TwJq0migX",
+          "why": "Younger-brother sound; sincere."
+        },
+        {
+          "voice": "Sheldon - Youthful",
+          "voice_id": "ujcXHLWtGPYXnqBoMBgg",
+          "why": "Youthful with natural voice cracks; risk of sounding comic."
+        },
+        {
+          "voice": "Daniel Montero",
+          "voice_id": "CrDWNkpnkQOtRdr9KXsD",
+          "why": "Young and soft-spoken."
+        }
+      ],
+      "voice": "Lip - Sincere, Clear & Warm",
+      "voice_id": "DGqQmo441r9TwJq0migX"
     },
     "becker": {
       "name": "Lorraine Becker",
       "direction": "Seventy-one, the neighbour across the street. Sure of herself until cross; never a caricature.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "Nana Margaret - Little Old Lady, Clear", "voice_id": "xIzR6egd3S3LJZbVW0c1", "why": "Elderly, warm, natural American/Canadian accent, studio clean." },
-        { "voice": "Nan - Warm Vintage Storyteller", "voice_id": "jVMsZEw3hfmEAe9OUUtS", "why": "Crisp diction, a little theatrical." },
-        { "voice": "Gramma Sherry", "voice_id": "mdpRX5ndZ28fmYwb5P0J", "why": "Strong, deep elderly voice; more stubborn." }
-      ]
+        {
+          "voice": "Nana Margaret - Little Old Lady, Clear",
+          "voice_id": "xIzR6egd3S3LJZbVW0c1",
+          "why": "Elderly, warm, natural American/Canadian accent, studio clean."
+        },
+        {
+          "voice": "Nan - Warm Vintage Storyteller",
+          "voice_id": "jVMsZEw3hfmEAe9OUUtS",
+          "why": "Crisp diction, a little theatrical."
+        },
+        {
+          "voice": "Gramma Sherry",
+          "voice_id": "mdpRX5ndZ28fmYwb5P0J",
+          "why": "Strong, deep elderly voice; more stubborn."
+        }
+      ],
+      "voice": "Nana Margaret - Little Old Lady, Clear",
+      "voice_id": "xIzR6egd3S3LJZbVW0c1"
     },
     "haddad": {
       "name": "Amira Haddad",
@@ -94,12 +206,26 @@
     "szabo": {
       "name": "Ray Szabo",
       "direction": "The truck's owner. Gruff and certain, blames Tyler whatever happens.",
-      "status": "shortlist",
+      "status": "cast",
       "shortlist": [
-        { "voice": "T Buzwah", "voice_id": "E534d5GDlenSDUZdrsoV", "why": "Canadian, raspy, dry; speeds up when worked up." },
-        { "voice": "Todd - Serious", "voice_id": "Zg3W3ZSRu0g2ehgdwXw5", "why": "Deep, direct Canadian." },
-        { "voice": "Vane - Rugged", "voice_id": "cymHWdiF8WjUCg6vvFxx", "why": "Weathered and cynical." }
-      ]
+        {
+          "voice": "T Buzwah",
+          "voice_id": "E534d5GDlenSDUZdrsoV",
+          "why": "Canadian, raspy, dry; speeds up when worked up."
+        },
+        {
+          "voice": "Todd - Serious",
+          "voice_id": "Zg3W3ZSRu0g2ehgdwXw5",
+          "why": "Deep, direct Canadian."
+        },
+        {
+          "voice": "Vane - Rugged",
+          "voice_id": "cymHWdiF8WjUCg6vvFxx",
+          "why": "Weathered and cynical."
+        }
+      ],
+      "voice": "T Buzwah",
+      "voice_id": "E534d5GDlenSDUZdrsoV"
     }
   }
 }
