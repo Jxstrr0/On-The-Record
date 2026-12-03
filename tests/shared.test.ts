@@ -24,7 +24,7 @@ const file = {
   issues: [{ id: 'taking', name: 'Taking', question: '?', start: 60 }],
   witnesses: [{ id: 'w', calledBy: 'claim', sympathetic: false, composure: 50, credibility: 50,
     direct: [{ id: 'd1', topic: 't', lines: ['x.direct.claim.01', 'x.direct.w.01'], effects: { taking: 5 } }],
-    cross: [{ id: 'c1', kind: 'question', topic: 't', lines: ['x.cross.defence.01', 'x.cross.w.01'], effects: { taking: -5 } }] }],
+    cross: [{ id: 'c1', kind: 'question', topic: 't', lines: ['x.cross.defence.01', 'x.cross.w.01'], effects: { taking: -5 }, excludedBy: 'keep-out' }] }],
   evidence: [], closing: [],
   lines: [
     { id: 'x.direct.claim.01', speaker: 'claim', text: 'Crown asks.' },
@@ -36,7 +36,7 @@ const file = {
   ],
   chairs: {
     defence: { ...chairBits('defence', 'crake', 'd-lead'), issueStart: { taking: 70 } },
-    crown: chairBits('claim', 'feist', 'c-lead'),
+    crown: { ...chairBits('claim', 'feist', 'c-lead'), motions: [{ id: 'keep-out', label: 'Keep it out', argument: '', requires: [] }] },
   },
 } as unknown as SharedCaseFile;
 
@@ -64,6 +64,11 @@ describe('shared files', () => {
     expect(d.issues[0]!.start).toBe(70);
     expect(c.issues[0]!.start).toBe(60);
     expect('chairs' in d).toBe(false);
+  });
+
+  it("drops a motion's exclusion in the chair that can't argue it", () => {
+    expect(forChair(file, 'crown').witnesses[0]!.cross[0]!.excludedBy).toBe('keep-out');
+    expect('excludedBy' in forChair(file, 'defence').witnesses[0]!.cross[0]!).toBe(false);
   });
 
   it("keeps only the lines a chair's file uses", () => {

@@ -1,0 +1,2009 @@
+{
+  "id": "sc1-01-parkade",
+  "title": "R. v. Ruud",
+  "kind": "criminal",
+  "court": "provincial",
+  "path": "shared",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "cast": [
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "ruud",
+      "name": "Denise Ruud",
+      "role": "the accused, 52, retired school secretary"
+    },
+    {
+      "id": "dufresne",
+      "name": "Grant Dufresne",
+      "role": "the complainant, 44, strata council president"
+    },
+    {
+      "id": "vass",
+      "name": "Shelby Vass",
+      "role": "building manager, Quarter Street Lofts"
+    },
+    {
+      "id": "ashworth",
+      "name": "Tom Ashworth",
+      "role": "resident, Quarter Street Lofts, walks his dog at night"
+    }
+  ],
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "issues": [
+    {
+      "id": "damage",
+      "name": "The damage",
+      "question": "Was Mr. Dufresne's truck keyed down its whole side?",
+      "start": 88
+    },
+    {
+      "id": "identity",
+      "name": "It was her",
+      "question": "Was it Denise Ruud who keyed it?",
+      "start": 55
+    },
+    {
+      "id": "wilful",
+      "name": "On purpose",
+      "question": "Was it done on purpose, not a brush in a tight parkade?",
+      "start": 62
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "dufresne",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "dfr-scratch",
+          "topic": "The scratch",
+          "lines": [
+            "sc1-01.direct.claim.01",
+            "sc1-01.direct.dufresne.01"
+          ],
+          "effects": {
+            "damage": 7,
+            "wilful": 5
+          }
+        },
+        {
+          "id": "dfr-notes",
+          "topic": "The notes",
+          "lines": [
+            "sc1-01.direct.claim.02",
+            "sc1-01.direct.dufresne.02"
+          ],
+          "effects": {
+            "identity": 6,
+            "wilful": 4
+          },
+          "requires": [
+            "ev:notes"
+          ]
+        },
+        {
+          "id": "dfr-dashcam",
+          "topic": "The dashcam",
+          "lines": [
+            "sc1-01.direct.claim.03",
+            "sc1-01.direct.dufresne.03"
+          ],
+          "effects": {
+            "identity": 7,
+            "wilful": 4
+          },
+          "requires": [
+            "ev:dashcam"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dfr-x-many",
+          "kind": "question",
+          "topic": "Many enemies",
+          "lines": [
+            "sc1-01.cross.defence.01",
+            "sc1-01.cross.dufresne.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:strata-fights"
+          ],
+          "excludedBy": "exclude-minutes"
+        },
+        {
+          "id": "dfr-x-ashworth",
+          "kind": "question",
+          "topic": "Mr. Ashworth's dog",
+          "lines": [
+            "sc1-01.cross.defence.02",
+            "sc1-01.cross.dufresne.02"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:ashworth-fob"
+          ]
+        },
+        {
+          "id": "dfr-x-press",
+          "kind": "press",
+          "topic": "Wanted it to be her",
+          "lines": [
+            "sc1-01.cross.defence.03",
+            "sc1-01.cross.dufresne.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "composure": 40,
+          "holdLines": [
+            "sc1-01.cross.dufresne.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vass",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "vas-fob",
+          "topic": "The fob log",
+          "lines": [
+            "sc1-01.direct.claim.04",
+            "sc1-01.direct.vass.01"
+          ],
+          "effects": {
+            "identity": 7
+          }
+        },
+        {
+          "id": "vas-camera",
+          "topic": "The door camera",
+          "lines": [
+            "sc1-01.direct.claim.05",
+            "sc1-01.direct.vass.02"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "ev:door-cam"
+          ]
+        },
+        {
+          "id": "vas-paint",
+          "topic": "The paint",
+          "lines": [
+            "sc1-01.direct.claim.06",
+            "sc1-01.direct.vass.03"
+          ],
+          "effects": {
+            "identity": 5,
+            "wilful": 3
+          },
+          "requires": [
+            "ev:key-paint"
+          ],
+          "excludedBy": "exclude-vass-paint"
+        }
+      ],
+      "cross": [
+        {
+          "id": "vas-x-other",
+          "kind": "impeach",
+          "topic": "One other fob",
+          "lines": [
+            "sc1-01.cross.defence.04",
+            "sc1-01.cross.vass.01"
+          ],
+          "effects": {
+            "identity": -7
+          },
+          "credibility": 50,
+          "requires": [
+            "fact:ashworth-fob"
+          ],
+          "after": "said:vas-fob"
+        },
+        {
+          "id": "vas-x-left",
+          "kind": "question",
+          "topic": "Turned left",
+          "lines": [
+            "sc1-01.cross.defence.05",
+            "sc1-01.cross.vass.02"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "requires": [
+            "ev:stall-map"
+          ]
+        },
+        {
+          "id": "vas-x-silver",
+          "kind": "question",
+          "topic": "A silver car",
+          "lines": [
+            "sc1-01.cross.defence.06",
+            "sc1-01.cross.vass.03"
+          ],
+          "effects": {
+            "identity": -5,
+            "wilful": -2
+          },
+          "requires": [
+            "fact:her-car"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruud",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "ruu-glasses",
+          "topic": "Her glasses",
+          "lines": [
+            "sc1-01.direct.defence.01",
+            "sc1-01.direct.ruud.01"
+          ],
+          "effects": {
+            "identity": -7
+          }
+        },
+        {
+          "id": "ruu-own-car",
+          "topic": "At her own car",
+          "lines": [
+            "sc1-01.direct.defence.02",
+            "sc1-01.direct.ruud.02"
+          ],
+          "effects": {
+            "identity": -6
+          }
+        },
+        {
+          "id": "ruu-note",
+          "topic": "The note",
+          "lines": [
+            "sc1-01.direct.defence.03",
+            "sc1-01.direct.ruud.03"
+          ],
+          "effects": {
+            "wilful": -5,
+            "identity": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ruu-x-threat",
+          "kind": "question",
+          "topic": "And see",
+          "lines": [
+            "sc1-01.cross.claim.01",
+            "sc1-01.cross.ruud.01"
+          ],
+          "effects": {
+            "wilful": 6,
+            "identity": 3
+          },
+          "requires": [
+            "ev:notes"
+          ]
+        },
+        {
+          "id": "ruu-x-dashcam",
+          "kind": "impeach",
+          "topic": "The sleeve",
+          "lines": [
+            "sc1-01.cross.claim.02",
+            "sc1-01.cross.ruud.02"
+          ],
+          "effects": {
+            "identity": 8
+          },
+          "credibility": 40,
+          "requires": [
+            "ev:dashcam"
+          ],
+          "after": "said:ruu-own-car"
+        },
+        {
+          "id": "ruu-x-eight",
+          "kind": "question",
+          "topic": "Eight minutes",
+          "lines": [
+            "sc1-01.cross.claim.03",
+            "sc1-01.cross.ruud.03"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        },
+        {
+          "id": "ruu-x-press",
+          "kind": "press",
+          "topic": "You hated that truck",
+          "lines": [
+            "sc1-01.cross.claim.04",
+            "sc1-01.cross.ruud.04"
+          ],
+          "effects": {
+            "wilful": 5,
+            "identity": 4
+          },
+          "composure": 40,
+          "holdLines": [
+            "sc1-01.cross.ruud.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "sc1-01.broken.ruud.01"
+        ],
+        "effects": {
+          "identity": 7,
+          "wilful": 5
+        }
+      }
+    },
+    {
+      "id": "ashworth",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ash-saw",
+          "topic": "She was at her car",
+          "lines": [
+            "sc1-01.direct.defence.04",
+            "sc1-01.direct.ashworth.01"
+          ],
+          "effects": {
+            "identity": -8
+          },
+          "requires": [
+            "fact:ashworth-saw"
+          ]
+        },
+        {
+          "id": "ash-when",
+          "topic": "When",
+          "lines": [
+            "sc1-01.direct.defence.05",
+            "sc1-01.direct.ashworth.02"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "requires": [
+            "fact:ashworth-saw"
+          ]
+        },
+        {
+          "id": "ash-truck",
+          "topic": "The truck",
+          "lines": [
+            "sc1-01.direct.defence.06",
+            "sc1-01.direct.ashworth.03"
+          ],
+          "effects": {
+            "identity": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ash-x-dog",
+          "kind": "question",
+          "topic": "The dog fine",
+          "lines": [
+            "sc1-01.cross.claim.05",
+            "sc1-01.cross.ashworth.01"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        },
+        {
+          "id": "ash-x-about",
+          "kind": "question",
+          "topic": "About two-eighteen",
+          "lines": [
+            "sc1-01.cross.claim.06",
+            "sc1-01.cross.ashworth.02"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "ash-x-friend",
+          "kind": "press",
+          "topic": "Her friend",
+          "lines": [
+            "sc1-01.cross.claim.07",
+            "sc1-01.cross.ashworth.03"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "composure": 45,
+          "holdLines": [
+            "sc1-01.cross.ashworth.04"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "fob-ex",
+      "name": "the fob log",
+      "description": "Ruud's fob: in 2:13, out 2:21. Ashworth's fob: in 2:15, out 2:24.",
+      "side": "claim",
+      "through": [
+        "vass",
+        "ruud",
+        "ashworth"
+      ],
+      "effects": {
+        "identity": 4
+      },
+      "requires": [
+        "ev:fob-log"
+      ],
+      "lines": [
+        "sc1-01.exhibit.claim.01"
+      ]
+    },
+    {
+      "id": "notes-ex",
+      "name": "the windshield notes",
+      "description": "His: \"Learn to park.\" Hers: \"Touch my car again and see.\"",
+      "side": "claim",
+      "through": [
+        "dufresne",
+        "ruud"
+      ],
+      "effects": {
+        "wilful": 4,
+        "identity": 3
+      },
+      "requires": [
+        "ev:notes"
+      ],
+      "lines": [
+        "sc1-01.exhibit.claim.02"
+      ]
+    },
+    {
+      "id": "dashcam-ex",
+      "name": "the dashcam clip",
+      "description": "Parking mode, 2:17:40: an impact alert; a dark sleeve with a white cuff stripe moving down the driver's door.",
+      "side": "claim",
+      "through": [
+        "dufresne",
+        "ruud"
+      ],
+      "effects": {
+        "identity": 6
+      },
+      "requires": [
+        "ev:dashcam"
+      ],
+      "lines": [
+        "sc1-01.exhibit.claim.03"
+      ]
+    },
+    {
+      "id": "stall-ex",
+      "name": "the parkade stall map",
+      "description": "Stall 12 (the truck) is beside the door, to the right; stall 41 (Ms. Ruud's car) is sixty metres away, to the left.",
+      "side": "defence",
+      "through": [
+        "vass",
+        "ruud",
+        "ashworth"
+      ],
+      "effects": {
+        "identity": -5
+      },
+      "requires": [
+        "ev:stall-map"
+      ],
+      "lines": [
+        "sc1-01.exhibit.defence.01"
+      ]
+    },
+    {
+      "id": "car-ex",
+      "name": "photos of Ms. Ruud's car",
+      "description": "Her own silver hatchback, with a long scrape on the driver's door from the parkade pillar.",
+      "side": "defence",
+      "through": [
+        "ruud",
+        "vass"
+      ],
+      "effects": {
+        "identity": -4,
+        "wilful": -2
+      },
+      "requires": [
+        "fact:her-car"
+      ],
+      "lines": [
+        "sc1-01.exhibit.defence.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-sleeve",
+      "party": "claim",
+      "label": "The sleeve",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:dfr-dashcam"
+      ],
+      "lines": [
+        "sc1-01.closing.claim.01"
+      ]
+    },
+    {
+      "id": "k-and-see",
+      "party": "claim",
+      "label": "\"And see\"",
+      "issue": "wilful",
+      "delta": 6,
+      "needs": [
+        "exhibit:notes-ex"
+      ],
+      "lines": [
+        "sc1-01.closing.claim.02"
+      ]
+    },
+    {
+      "id": "k-paint",
+      "party": "claim",
+      "label": "Silver on her key",
+      "issue": "identity",
+      "delta": 4,
+      "needs": [
+        "said:vas-paint"
+      ],
+      "lines": [
+        "sc1-01.closing.claim.03"
+      ]
+    },
+    {
+      "id": "k-whole-side",
+      "party": "claim",
+      "label": "Headlight to tailgate",
+      "issue": "wilful",
+      "delta": 5,
+      "needs": [
+        "said:dfr-scratch"
+      ],
+      "lines": [
+        "sc1-01.closing.claim.04"
+      ]
+    },
+    {
+      "id": "d-ashworth",
+      "party": "defence",
+      "label": "On her knees",
+      "issue": "identity",
+      "delta": -7,
+      "needs": [
+        "said:ash-saw"
+      ],
+      "lines": [
+        "sc1-01.closing.defence.01"
+      ]
+    },
+    {
+      "id": "d-other-fob",
+      "party": "defence",
+      "label": "One other fob",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "impeached:vas-x-other"
+      ],
+      "lines": [
+        "sc1-01.closing.defence.02"
+      ]
+    },
+    {
+      "id": "d-turned-left",
+      "party": "defence",
+      "label": "She turned left",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "said:vas-x-left"
+      ],
+      "lines": [
+        "sc1-01.closing.defence.03"
+      ]
+    },
+    {
+      "id": "d-silver",
+      "party": "defence",
+      "label": "Half the parkade is silver",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "exhibit:car-ex"
+      ],
+      "lines": [
+        "sc1-01.closing.defence.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "sc1-01.direct.claim.01",
+      "speaker": "claim",
+      "text": "What did you find in the morning?"
+    },
+    {
+      "id": "sc1-01.direct.dufresne.01",
+      "speaker": "dufresne",
+      "text": "A line from the headlight to the tailgate. Through the clear coat, right to the metal. Twenty-eight hundred dollars to fix.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-01.direct.claim.02",
+      "speaker": "claim",
+      "text": "Had you and Ms. Ruud had any trouble?"
+    },
+    {
+      "id": "sc1-01.direct.dufresne.02",
+      "speaker": "dufresne",
+      "text": "She parks over the line. I left a note: \"Learn to park.\" She left one back: \"Touch my car again and see.\""
+    },
+    {
+      "id": "sc1-01.direct.claim.03",
+      "speaker": "claim",
+      "text": "Does your truck record anything when it's parked?"
+    },
+    {
+      "id": "sc1-01.direct.dufresne.03",
+      "speaker": "dufresne",
+      "text": "Parking mode. It flagged a bump at 2:17 and 40 seconds. You see a dark sleeve with a white stripe at the cuff, going down the door."
+    },
+    {
+      "id": "sc1-01.cross.defence.01",
+      "speaker": "defence",
+      "text": "You're the strata council president. You've fined or written up a dozen residents this year."
+    },
+    {
+      "id": "sc1-01.cross.dufresne.01",
+      "speaker": "dufresne",
+      "text": "Somebody has to enforce the bylaws.",
+      "emotion": "smug"
+    },
+    {
+      "id": "sc1-01.cross.defence.02",
+      "speaker": "defence",
+      "text": "Including Mr. Ashworth, over his dog in the parkade."
+    },
+    {
+      "id": "sc1-01.cross.dufresne.02",
+      "speaker": "dufresne",
+      "text": "That dog's not allowed down there. He knows it."
+    },
+    {
+      "id": "sc1-01.cross.defence.03",
+      "speaker": "defence",
+      "text": "You decided it was Ms. Ruud before you'd watched a second of video, because you'd had a note war with her."
+    },
+    {
+      "id": "sc1-01.cross.dufresne.03",
+      "speaker": "dufresne",
+      "text": "Who else would it be? She threatened my truck in writing!",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-01.cross.dufresne.04",
+      "speaker": "dufresne",
+      "text": "I gave the police what I had, Counsel. That's all.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.direct.claim.04",
+      "speaker": "claim",
+      "text": "Whose fob opened the parkade that night?"
+    },
+    {
+      "id": "sc1-01.direct.vass.01",
+      "speaker": "vass",
+      "text": "Ms. Ruud's, at 2:13 in, and out again at 2:21. Nobody else that hour except one other fob."
+    },
+    {
+      "id": "sc1-01.direct.claim.05",
+      "speaker": "claim",
+      "text": "What does the door camera show at 2:13?"
+    },
+    {
+      "id": "sc1-01.direct.vass.02",
+      "speaker": "vass",
+      "text": "A woman in a long dark coat, hood up. It's Ms. Ruud, I'd know that coat anywhere. White stripe on the cuffs."
+    },
+    {
+      "id": "sc1-01.direct.claim.06",
+      "speaker": "claim",
+      "text": "What did the police find on Ms. Ruud's key?"
+    },
+    {
+      "id": "sc1-01.direct.vass.03",
+      "speaker": "vass",
+      "text": "They told me silver paint, in the teeth of her car key. His truck's silver."
+    },
+    {
+      "id": "sc1-01.cross.defence.04",
+      "speaker": "defence",
+      "text": "Nobody else, except one other fob. Whose fob, Ms. Vass?"
+    },
+    {
+      "id": "sc1-01.cross.vass.01",
+      "speaker": "vass",
+      "text": "Mr. Ashworth's. 2:15 in, 2:24 out. He walks his dog.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-01.cross.defence.05",
+      "speaker": "defence",
+      "text": "Which way does the woman on the camera turn after the door?"
+    },
+    {
+      "id": "sc1-01.cross.vass.02",
+      "speaker": "vass",
+      "text": "Left. Toward the far end. Mr. Dufresne's truck is to the right, by the door."
+    },
+    {
+      "id": "sc1-01.cross.defence.06",
+      "speaker": "defence",
+      "text": "What colour is Ms. Ruud's own car?"
+    },
+    {
+      "id": "sc1-01.cross.vass.03",
+      "speaker": "vass",
+      "text": "Silver. Half the parkade's silver."
+    },
+    {
+      "id": "sc1-01.direct.defence.01",
+      "speaker": "defence",
+      "text": "Why did you go down to the parkade at two in the morning?"
+    },
+    {
+      "id": "sc1-01.direct.ruud.01",
+      "speaker": "ruud",
+      "text": "I couldn't sleep and I wanted to read. My reading glasses were in the car. So I put my coat on and went down."
+    },
+    {
+      "id": "sc1-01.direct.defence.02",
+      "speaker": "defence",
+      "text": "Where did you go in the parkade?"
+    },
+    {
+      "id": "sc1-01.direct.ruud.02",
+      "speaker": "ruud",
+      "text": "Straight to my car, stall forty-one, at the far end. The glasses had slid under the seat. I was on my knees with the dome light on for five minutes."
+    },
+    {
+      "id": "sc1-01.direct.defence.03",
+      "speaker": "defence",
+      "text": "Why did you write \"Touch my car again and see\"?"
+    },
+    {
+      "id": "sc1-01.direct.ruud.03",
+      "speaker": "ruud",
+      "text": "Because he'd put his hand on my mirror and folded it in. I was angry. I'm not proud of the note. I didn't touch his truck.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-01.cross.claim.01",
+      "speaker": "claim",
+      "text": "\"Touch my car again and see.\" See what, Ms. Ruud?"
+    },
+    {
+      "id": "sc1-01.cross.ruud.01",
+      "speaker": "ruud",
+      "text": "I don't know. It's a thing people say.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-01.cross.claim.02",
+      "speaker": "claim",
+      "text": "Straight to your car. At 2:17 and 40 seconds his dashcam shows a dark sleeve with a white stripe at the cuff going down his door. Your coat has a white stripe at the cuff."
+    },
+    {
+      "id": "sc1-01.cross.ruud.02",
+      "speaker": "ruud",
+      "text": "So do a hundred coats. I was at my car!",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc1-01.cross.claim.03",
+      "speaker": "claim",
+      "text": "Eight minutes in the parkade for a pair of glasses."
+    },
+    {
+      "id": "sc1-01.cross.ruud.03",
+      "speaker": "ruud",
+      "text": "They were under the seat. I'm fifty-two. Kneeling takes a while."
+    },
+    {
+      "id": "sc1-01.cross.claim.04",
+      "speaker": "claim",
+      "text": "You hated that truck, Ms. Ruud. It crowded your car every day, and that night you finally did something about it."
+    },
+    {
+      "id": "sc1-01.cross.ruud.04",
+      "speaker": "ruud",
+      "text": "I hated the notes! Not the truck! I'd never do that to anybody's car!",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc1-01.cross.ruud.05",
+      "speaker": "ruud",
+      "text": "I went down for my glasses, Counsel. I came back up with my glasses.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.broken.ruud.01",
+      "speaker": "ruud",
+      "text": "I walked past it. I had my car key out. I thought about it, all right? I thought about it. I don't know if I touched it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc1-01.direct.defence.04",
+      "speaker": "defence",
+      "text": "What did you see when you walked your dog through the parkade?"
+    },
+    {
+      "id": "sc1-01.direct.ashworth.01",
+      "speaker": "ashworth",
+      "text": "Denise, at her own car at the far end, door open, dome light on, on her knees looking under the seat. I said, \"Lost something?\" She said, \"My glasses, as usual.\""
+    },
+    {
+      "id": "sc1-01.direct.defence.05",
+      "speaker": "defence",
+      "text": "When was that?"
+    },
+    {
+      "id": "sc1-01.direct.ashworth.02",
+      "speaker": "ashworth",
+      "text": "On my way back to the door. Two-eighteen, about. My dog takes four minutes to do anything."
+    },
+    {
+      "id": "sc1-01.direct.defence.06",
+      "speaker": "defence",
+      "text": "Did you notice Mr. Dufresne's truck?"
+    },
+    {
+      "id": "sc1-01.direct.ashworth.03",
+      "speaker": "ashworth",
+      "text": "I walked past it twice. I didn't look at it. I try not to look at anything of his."
+    },
+    {
+      "id": "sc1-01.cross.claim.05",
+      "speaker": "claim",
+      "text": "Mr. Dufresne fined you two hundred dollars over your dog in the parkade."
+    },
+    {
+      "id": "sc1-01.cross.ashworth.01",
+      "speaker": "ashworth",
+      "text": "He did. I paid it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-01.cross.claim.06",
+      "speaker": "claim",
+      "text": "\"About\" two-eighteen. You didn't look at a clock."
+    },
+    {
+      "id": "sc1-01.cross.ashworth.02",
+      "speaker": "ashworth",
+      "text": "No. My dog doesn't wear a watch."
+    },
+    {
+      "id": "sc1-01.cross.claim.07",
+      "speaker": "claim",
+      "text": "You and Ms. Ruud are friends. You'd say anything to keep her out of trouble, and out of the strata newsletter."
+    },
+    {
+      "id": "sc1-01.cross.ashworth.03",
+      "speaker": "ashworth",
+      "text": "I'd say what I saw! That's what I'm doing!",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-01.cross.ashworth.04",
+      "speaker": "ashworth",
+      "text": "She was on her knees looking for her glasses, Counsel. I can't make that more exciting.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.exhibit.claim.01",
+      "speaker": "claim",
+      "text": "The parkade's fob log."
+    },
+    {
+      "id": "sc1-01.exhibit.claim.02",
+      "speaker": "claim",
+      "text": "The two notes from the windshields."
+    },
+    {
+      "id": "sc1-01.exhibit.claim.03",
+      "speaker": "claim",
+      "text": "The truck's own dashcam, two seventeen and forty seconds."
+    },
+    {
+      "id": "sc1-01.exhibit.defence.01",
+      "speaker": "defence",
+      "text": "The parkade's stall map."
+    },
+    {
+      "id": "sc1-01.exhibit.defence.02",
+      "speaker": "defence",
+      "text": "Ms. Ruud's car. Silver, and scraped by the pillar."
+    },
+    {
+      "id": "sc1-01.closing.claim.01",
+      "speaker": "claim",
+      "text": "A white-striped cuff going down his door at two seventeen, while her fob had her in the parkade."
+    },
+    {
+      "id": "sc1-01.closing.claim.02",
+      "speaker": "claim",
+      "text": "\"Touch my car again and see.\" Five days later, he saw."
+    },
+    {
+      "id": "sc1-01.closing.claim.03",
+      "speaker": "claim",
+      "text": "Silver paint in the teeth of her key."
+    },
+    {
+      "id": "sc1-01.closing.claim.04",
+      "speaker": "claim",
+      "text": "Nobody brushes a truck from the headlight to the tailgate by accident."
+    },
+    {
+      "id": "sc1-01.closing.defence.01",
+      "speaker": "defence",
+      "text": "At two-eighteen a neighbour saw her on her knees at her own car, sixty metres away."
+    },
+    {
+      "id": "sc1-01.closing.defence.02",
+      "speaker": "defence",
+      "text": "She wasn't the only one in the parkade, and he isn't short of enemies."
+    },
+    {
+      "id": "sc1-01.closing.defence.03",
+      "speaker": "defence",
+      "text": "The camera shows her turning left, away from his truck."
+    },
+    {
+      "id": "sc1-01.closing.defence.04",
+      "speaker": "defence",
+      "text": "Her own car is silver, and scraped. So is her key."
+    },
+    {
+      "id": "sc1-01.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Your first of two. A keyed truck in a parkade, a note war, and a retired school secretary with a fob log against her."
+    },
+    {
+      "id": "sc1-01.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "I'm watching, not helping. Crake is prosecuting, in front of Lisle. Find out where Ms. Ruud actually went in that parkade, and who else was down there."
+    },
+    {
+      "id": "sc1-01.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "Ms. Ruud was seen at her own car at the far end, another fob was in the parkade, and a striped cuff is not a person. Not guilty."
+    },
+    {
+      "id": "sc1-01.outcome.ruud.01",
+      "speaker": "ruud",
+      "text": "I'm going to park in the exact middle of my stall for the rest of my life.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-01.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "One down. You found the dog walker and the stall map. That's digging. One more."
+    },
+    {
+      "id": "sc1-01.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "The charge is stayed on a peace bond: Ms. Ruud keeps the peace, stays away from Mr. Dufresne's truck and pays for the repair."
+    },
+    {
+      "id": "sc1-01.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "She pays for a scratch she may not have made. Sometimes that's the right trade. Tell me why it was here."
+    },
+    {
+      "id": "sc1-01.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "Her fob, her coat, her note, and his truck at two seventeen. Guilty."
+    },
+    {
+      "id": "sc1-01.outcome.ruud.02",
+      "speaker": "ruud",
+      "text": "I went down for my glasses.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc1-01.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Who else was in that parkade? That's the question you didn't get to. Ask it first next time."
+    },
+    {
+      "id": "sc1-01.opening.crake.01",
+      "speaker": "crake",
+      "text": "Ms. Ruud's fob opened the parkade at 2:13, Your Honour. At 2:17, the truck's own camera recorded the damage."
+    },
+    {
+      "id": "sc1-01.opening.crake.02",
+      "speaker": "crake",
+      "text": "\"Touch my car again and see.\" Her words, on his windshield, five days before."
+    },
+    {
+      "id": "sc1-01.lead.ruud.01",
+      "speaker": "ruud",
+      "text": "Tom came through with that little dog and said, \"Lost something?\" Ask him. And my car's silver too, you know. That pillar's had it in for me for years.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc1-01.lead.ashworth.01",
+      "speaker": "ashworth",
+      "text": "On her knees at her own car with the dome light on. Two-eighteen, give or take. And yes, before you ask, he fined me too."
+    },
+    {
+      "id": "sc1-01.lead.player.01",
+      "speaker": "player",
+      "text": "The truck is to the right of the door. She turns left."
+    },
+    {
+      "id": "sc1-01.lead.player.02",
+      "speaker": "player",
+      "text": "Twelve residents fined or written up. He isn't short of people who'd like to key his truck."
+    },
+    {
+      "id": "sc1-01.lead.player.03",
+      "speaker": "player",
+      "text": "Asleep, all of them. A day gone."
+    },
+    {
+      "id": "sc1-01.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Granted. Ms. Vass can tell me about her own building. Paint is for whoever tested it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Denied. I'll give it the little weight second-hand paint deserves.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.offer.crake.01",
+      "speaker": "crake",
+      "text": "A peace bond and the repair bill. No record. She can buy her neighbour's silence for twenty-eight hundred dollars. Tell her I'd take it."
+    },
+    {
+      "id": "sc1-01.opening.defence.01",
+      "speaker": "defence",
+      "text": "Denise Ruud couldn't sleep, Your Honour. Her reading glasses were in her car, so she went down to get them."
+    },
+    {
+      "id": "sc1-01.opening.defence.02",
+      "speaker": "defence",
+      "text": "Her car is at the far end of that parkade. That's where she went."
+    },
+    {
+      "id": "sc1-01.opening.defence.03",
+      "speaker": "defence",
+      "text": "At about two-eighteen, a neighbour walking his dog saw her on her knees at her own car, the dome light on."
+    },
+    {
+      "id": "sc1-01.opening.defence.04",
+      "speaker": "defence",
+      "text": "And hers wasn't the only fob in that parkade."
+    },
+    {
+      "id": "sc1-01.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel, I remember how you treated a witness in this room. Mr. Dufresne is irritating. That isn't a licence.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel. You were brisk and fair the last time you were before me. Again, please."
+    },
+    {
+      "id": "sc1-01.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. You wasted my morning last time. I have a short list today and a shorter temper.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. I hear you had a hard review. You beat me once anyway, so I'm not taking this lightly."
+    },
+    {
+      "id": "sc1-01.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. A second chance. Prepare this one like it's the only one."
+    },
+    {
+      "id": "sc1-01.intake.crake.01",
+      "speaker": "crake",
+      "text": "Your first of two. A keyed truck, a note war between neighbours, and a fob log. Lorna Feist is defending, in front of Lisle."
+    },
+    {
+      "id": "sc1-01.intake.crake.02",
+      "speaker": "crake",
+      "text": "No hand-holding, as promised. One thing, though: the complainant is very sure. Being sure isn't evidence. Find out who else was in that parkade before Feist does."
+    },
+    {
+      "id": "sc1-01.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "Her fob, her coat on his dashcam at two seventeen, her written threat. A neighbour's \"about two-eighteen\" doesn't move that. Guilty."
+    },
+    {
+      "id": "sc1-01.outcome.dufresne.01",
+      "speaker": "dufresne",
+      "text": "Thank you. I'll be parking on the street.",
+      "emotion": "smug"
+    },
+    {
+      "id": "sc1-01.outcome.crake.01",
+      "speaker": "crake",
+      "text": "One down. You found the other fob before Feist could make it a surprise, and it still held. One more."
+    },
+    {
+      "id": "sc1-01.outcome.lisle.05",
+      "speaker": "lisle",
+      "text": "The charge is stayed on a peace bond: Ms. Ruud keeps the peace, stays away from Mr. Dufresne's truck and pays for the repair."
+    },
+    {
+      "id": "sc1-01.outcome.crake.02",
+      "speaker": "crake",
+      "text": "He gets his truck fixed and she gets no record. For a neighbour dispute, that can be the right answer. Make sure you know why it was."
+    },
+    {
+      "id": "sc1-01.outcome.lisle.06",
+      "speaker": "lisle",
+      "text": "A neighbour saw her at her own car, another fob was in the parkade, and a striped cuff is not a person. Not guilty."
+    },
+    {
+      "id": "sc1-01.outcome.ruud.03",
+      "speaker": "ruud",
+      "text": "I'd like my glasses back from the evidence room, please.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-01.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Feist found the dog walker. Did you? Look at who else the log let in."
+    },
+    {
+      "id": "sc1-01.outcome.lisle.07",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "sc1-01.outcome.crake.04",
+      "speaker": "crake",
+      "text": "If the other fob and the dog walker were enough to sink it, withdrawing was honest. Write down what you'd have needed."
+    },
+    {
+      "id": "sc1-01.opening.feist.01",
+      "speaker": "feist",
+      "text": "Ms. Ruud went down to her own car for her reading glasses, Your Honour. A neighbour saw her there, on her knees."
+    },
+    {
+      "id": "sc1-01.opening.feist.02",
+      "speaker": "feist",
+      "text": "Mr. Dufresne has fined or written up twelve residents this year. He chose the one who wrote him a rude note."
+    },
+    {
+      "id": "sc1-01.lead.dufresne.01",
+      "speaker": "dufresne",
+      "text": "Her note's right there. \"Touch my car again and see.\" What more do you need? The dashcam? I haven't looked. I know who did it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-01.lead.player.04",
+      "speaker": "player",
+      "text": "Two seventeen and forty seconds. A dark sleeve, white stripe at the cuff, going down the door."
+    },
+    {
+      "id": "sc1-01.lead.vass.01",
+      "speaker": "vass",
+      "text": "That's Denise's coat. And there's one other fob, Tom Ashworth's, with his dog. He told the officer he saw her at her car."
+    },
+    {
+      "id": "sc1-01.lead.player.05",
+      "speaker": "player",
+      "text": "Silver in the teeth of her key. And a note that half the cars in Northmark are silver."
+    },
+    {
+      "id": "sc1-01.lead.player.06",
+      "speaker": "player",
+      "text": "Asleep, all of them. A day gone."
+    },
+    {
+      "id": "sc1-01.motion.lisle.03",
+      "speaker": "lisle",
+      "text": "Granted in part. Counsel can ask about anyone who was in that parkade. The rest of the building's grievances can stay in the minutes."
+    },
+    {
+      "id": "sc1-01.motion.lisle.04",
+      "speaker": "lisle",
+      "text": "Denied. A man with many enemies is relevant when the question is who. I'll keep it short.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.offer.feist.01",
+      "speaker": "feist",
+      "text": "A peace bond and she pays for the repair. No admission. Mr. Dufresne gets his twenty-eight hundred dollars and his parking stall back. Everybody goes back to hating each other quietly."
+    },
+    {
+      "id": "sc1-01.opening.claim.01",
+      "speaker": "claim",
+      "text": "At 2:13 a.m., Denise Ruud's fob opened the parkade door, Your Honour."
+    },
+    {
+      "id": "sc1-01.opening.claim.02",
+      "speaker": "claim",
+      "text": "Five days earlier, she'd written on his windshield: \"Touch my car again and see.\""
+    },
+    {
+      "id": "sc1-01.opening.claim.03",
+      "speaker": "claim",
+      "text": "At 2:17 and 40 seconds, the truck's own camera recorded a dark sleeve with a white-striped cuff going down the driver's door."
+    },
+    {
+      "id": "sc1-01.opening.claim.04",
+      "speaker": "claim",
+      "text": "Ms. Ruud's coat has a white-striped cuff. She was in the parkade from 2:13 to 2:21."
+    },
+    {
+      "id": "sc1-01.recall.lisle.04",
+      "speaker": "lisle",
+      "text": "Crown, I remember how you treated a witness in this room. Ms. Ruud is fifty-two and frightened. Remember that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.recall.lisle.05",
+      "speaker": "lisle",
+      "text": "Crown. You were brisk and fair the last time you were before me. Again, please."
+    },
+    {
+      "id": "sc1-01.recall.lisle.06",
+      "speaker": "lisle",
+      "text": "Crown. You wasted my morning last time. I have a short list today and a shorter temper.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-01.recall.feist.01",
+      "speaker": "feist",
+      "text": "Crown. I hear the review was hard. You beat me once anyway. I'll be thorough."
+    },
+    {
+      "id": "sc1-01.recall.feist.02",
+      "speaker": "feist",
+      "text": "Crown. A second chance. I'll be gentle with your complainant, and very thorough."
+    }
+  ],
+  "chairs": {
+    "defence": {
+      "playerParty": "defence",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "articling student, Ostrander Bell LLP"
+        },
+        {
+          "id": "amadi",
+          "name": "Celeste Amadi",
+          "role": "senior associate, Ostrander Bell LLP",
+          "recurring": true
+        },
+        {
+          "id": "crake",
+          "name": "Fiona Crake",
+          "role": "Crown prosecutor",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "crake"
+      },
+      "intake": {
+        "charge": "Mischief under $5,000 (a keyed truck)",
+        "summary": "Overnight in October, someone keyed Grant Dufresne's new silver pickup from headlight to tailgate in the Quarter Street Lofts parkade. His neighbour Denise Ruud, 52, had been trading angry windshield notes with him for weeks, and her fob opened the parkade door at 2:13 a.m. She says she went down for her reading glasses.",
+        "client": "ruud",
+        "prepDays": 3,
+        "lines": [
+          "sc1-01.intake.amadi.01",
+          "sc1-01.intake.amadi.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc1-01.outcome.lisle.01",
+          "sc1-01.outcome.ruud.01",
+          "sc1-01.outcome.amadi.01"
+        ],
+        "partial": [
+          "sc1-01.outcome.lisle.02",
+          "sc1-01.outcome.amadi.02"
+        ],
+        "loss": [
+          "sc1-01.outcome.lisle.03",
+          "sc1-01.outcome.ruud.02",
+          "sc1-01.outcome.amadi.03"
+        ]
+      },
+      "opponent": {
+        "id": "crake",
+        "style": "grinder",
+        "knows": [
+          "ev:fob-log",
+          "ev:door-cam",
+          "ev:notes",
+          "ev:dashcam",
+          "ev:key-paint"
+        ],
+        "themes": [
+          {
+            "id": "her-fob",
+            "label": "Her fob",
+            "issues": [
+              "identity"
+            ],
+            "lines": [
+              "sc1-01.opening.crake.01"
+            ]
+          },
+          {
+            "id": "the-notes",
+            "label": "The notes",
+            "issues": [
+              "wilful"
+            ],
+            "lines": [
+              "sc1-01.opening.crake.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {
+        "identity": 92,
+        "wilful": 70
+      },
+      "investigation": {
+        "start": [
+          "ev:fob-log",
+          "ev:door-cam",
+          "ev:notes",
+          "ev:dashcam",
+          "ev:key-paint"
+        ],
+        "leads": [
+          {
+            "id": "meet-denise",
+            "label": "Meet Denise Ruud",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Retired, mortified, and furious.",
+            "summary": "Denise went down at 2:13 for her reading glasses, which had slid under her seat. Her car is in stall 41 at the far end. Tom Ashworth from the fourth floor came through with his dog and spoke to her. Her own car is silver, with a long scrape from the parkade pillar.",
+            "reveals": [
+              "fact:her-car",
+              "fact:mentions-tom"
+            ],
+            "lines": [
+              "sc1-01.lead.ruud.01"
+            ]
+          },
+          {
+            "id": "ashworth",
+            "label": "Find Tom Ashworth",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "The man with the dog.",
+            "summary": "Tom Ashworth's fob is the other one in the log, 2:15 to 2:24. On his way back to the door, about 2:18, he saw Denise on her knees at her own car, dome light on. Dufresne fined him two hundred dollars over the dog last month.",
+            "requires": [
+              "fact:mentions-tom"
+            ],
+            "reveals": [
+              "fact:ashworth-saw",
+              "fact:ashworth-fob"
+            ],
+            "lines": [
+              "sc1-01.lead.ashworth.01"
+            ]
+          },
+          {
+            "id": "stall-map",
+            "label": "Get the stall map and watch the door camera",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Where are the cars?",
+            "summary": "The truck is in stall 12, right beside the door. Denise's car is in stall 41, sixty metres away. On the door camera, the woman in the long coat turns left, away from the truck.",
+            "reveals": [
+              "ev:stall-map"
+            ],
+            "lines": [
+              "sc1-01.lead.player.01"
+            ]
+          },
+          {
+            "id": "strata",
+            "label": "Read the strata council minutes",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Who else has trouble with Mr. Dufresne?",
+            "summary": "Twelve residents written up or fined by the council president this year, from bikes in the hallway to a dog in the parkade.",
+            "reveals": [
+              "fact:strata-fights"
+            ],
+            "lines": [
+              "sc1-01.lead.player.02"
+            ]
+          },
+          {
+            "id": "canvass",
+            "label": "Knock on doors on the parkade level",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Maybe someone heard it.",
+            "summary": "Everyone on the ground floor was asleep, or says so.",
+            "reveals": [],
+            "lines": [
+              "sc1-01.lead.player.03"
+            ],
+            "deadEnd": true
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-vass-paint",
+          "label": "Keep out the building manager's account of the paint",
+          "argument": "Ms. Vass will repeat what the police told her about the paint on Ms. Ruud's key. She didn't test it, and the officer who did isn't being called.",
+          "requires": [
+            "ev:key-paint"
+          ],
+          "grantedLines": [
+            "sc1-01.motion.lisle.01"
+          ],
+          "deniedLines": [
+            "sc1-01.motion.lisle.02"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Take a peace bond and pay for the repair",
+        "terms": "The charge is stayed. Ruud enters a peace bond for a year, stays away from Dufresne's truck and pays the $2,800 repair.",
+        "pressure": {
+          "ids": [
+            "fact:ashworth-saw",
+            "ev:stall-map",
+            "fact:strata-fights"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc1-01.offer.crake.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "glasses",
+          "label": "She went down for her glasses",
+          "summary": "A woman who couldn't sleep went down to her own car for her reading glasses, and came back up with them.",
+          "themes": [
+            {
+              "id": "reading",
+              "label": "Reading glasses",
+              "issues": [
+                "identity"
+              ],
+              "lines": [
+                "sc1-01.opening.defence.01"
+              ]
+            },
+            {
+              "id": "far-end",
+              "label": "The far end",
+              "issues": [
+                "identity"
+              ],
+              "lines": [
+                "sc1-01.opening.defence.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "seen-there",
+          "label": "Seen at her own car",
+          "requires": [
+            "fact:ashworth-saw"
+          ],
+          "shift": {
+            "identity": -3
+          },
+          "summary": "A neighbour saw her on her knees at her own car, sixty metres from the truck, at the time the damage was done; and she wasn't the only one down there.",
+          "themes": [
+            {
+              "id": "on-her-knees",
+              "label": "On her knees",
+              "issues": [
+                "identity"
+              ],
+              "lines": [
+                "sc1-01.opening.defence.03"
+              ]
+            },
+            {
+              "id": "not-alone",
+              "label": "Not alone",
+              "issues": [
+                "identity"
+              ],
+              "lines": [
+                "sc1-01.opening.defence.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:lisle:bully"
+          ],
+          "lines": [
+            "sc1-01.recall.lisle.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:lisle:respect"
+          ],
+          "unless": [
+            "memory:lisle:bully"
+          ],
+          "lines": [
+            "sc1-01.recall.lisle.02"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:lisle:wary"
+          ],
+          "unless": [
+            "memory:lisle:bully"
+          ],
+          "lines": [
+            "sc1-01.recall.lisle.03"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:crake:beaten"
+          ],
+          "lines": [
+            "sc1-01.recall.crake.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:crake:lost"
+          ],
+          "unless": [
+            "memory:crake:beaten"
+          ],
+          "lines": [
+            "sc1-01.recall.crake.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "reading-glasses",
+        "name": "A pair of drugstore reading glasses",
+        "description": "From Denise Ruud, in a case with a sticky note: \"Spare pair. Keep them in your desk, not your car.\""
+      }
+    },
+    "crown": {
+      "playerParty": "claim",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "junior Crown prosecutor, Northmark Prosecution Service"
+        },
+        {
+          "id": "crake",
+          "name": "Fiona Crake",
+          "role": "Crown prosecutor, your supervisor",
+          "recurring": true
+        },
+        {
+          "id": "feist",
+          "name": "Lorna Feist",
+          "role": "defence counsel, Legal Aid Northmark",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "feist"
+      },
+      "intake": {
+        "charge": "Mischief under $5,000 (a keyed truck)",
+        "summary": "Overnight in October, someone keyed Grant Dufresne's new silver pickup from headlight to tailgate in the Quarter Street Lofts parkade. His neighbour Denise Ruud, 52, had been trading angry windshield notes with him for weeks, and her fob opened the parkade door at 2:13 a.m. She says she went down for her reading glasses.",
+        "client": "ruud",
+        "prepDays": 4,
+        "lines": [
+          "sc1-01.intake.crake.01",
+          "sc1-01.intake.crake.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc1-01.outcome.lisle.04",
+          "sc1-01.outcome.dufresne.01",
+          "sc1-01.outcome.crake.01"
+        ],
+        "partial": [
+          "sc1-01.outcome.lisle.05",
+          "sc1-01.outcome.crake.02"
+        ],
+        "loss": [
+          "sc1-01.outcome.lisle.06",
+          "sc1-01.outcome.ruud.03",
+          "sc1-01.outcome.crake.03"
+        ],
+        "withdrawn": [
+          "sc1-01.outcome.lisle.07",
+          "sc1-01.outcome.crake.04"
+        ]
+      },
+      "opponent": {
+        "id": "feist",
+        "style": "grinder",
+        "knows": [
+          "fact:ashworth-saw",
+          "fact:her-car",
+          "ev:stall-map",
+          "fact:strata-fights",
+          "fact:ashworth-fob"
+        ],
+        "themes": [
+          {
+            "id": "glasses",
+            "label": "Her glasses",
+            "issues": [
+              "identity"
+            ],
+            "lines": [
+              "sc1-01.opening.feist.01"
+            ]
+          },
+          {
+            "id": "his-enemies",
+            "label": "His enemies",
+            "issues": [
+              "identity"
+            ],
+            "lines": [
+              "sc1-01.opening.feist.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {
+        "identity": 70,
+        "wilful": 64
+      },
+      "investigation": {
+        "start": [
+          "ev:fob-log"
+        ],
+        "leads": [
+          {
+            "id": "dufresne",
+            "label": "Meet Grant Dufresne",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "The complainant, and very sure.",
+            "summary": "Dufresne has photos of the scratch and both windshield notes: his \"Learn to park\" and her \"Touch my car again and see\". His truck has a parking-mode dashcam; he hasn't looked at it, because he \"knows who did it\".",
+            "reveals": [
+              "ev:notes",
+              "fact:has-dashcam"
+            ],
+            "lines": [
+              "sc1-01.lead.dufresne.01"
+            ]
+          },
+          {
+            "id": "dashcam",
+            "label": "Pull the truck's dashcam",
+            "kind": "records",
+            "days": 1,
+            "teaser": "He never looked.",
+            "summary": "Parking mode flagged an impact at 2:17:40. Thirty seconds of clip: the door, and a dark sleeve with a white stripe at the cuff moving down it, holding something small and bright.",
+            "requires": [
+              "fact:has-dashcam"
+            ],
+            "reveals": [
+              "ev:dashcam"
+            ],
+            "lines": [
+              "sc1-01.lead.player.04"
+            ]
+          },
+          {
+            "id": "door-cam",
+            "label": "Watch the parkade door camera",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Who came in?",
+            "summary": "2:13: a woman in a long dark coat with white-striped cuffs, hood up. Shelby Vass, the manager, knows the coat: Denise Ruud's. The log also shows one other fob that hour: Tom Ashworth's, 2:15 to 2:24. Ashworth told the officer he saw Ruud at her own car; the Crown has to disclose that.",
+            "reveals": [
+              "ev:door-cam",
+              "fact:ashworth-fob"
+            ],
+            "lines": [
+              "sc1-01.lead.vass.01"
+            ],
+            "disclose": {
+              "ids": [
+                "fact:ashworth-saw"
+              ],
+              "note": "Resident Tom Ashworth told police he saw Ms. Ruud at her own car, on her knees, at about 2:18."
+            }
+          },
+          {
+            "id": "key-paint",
+            "label": "Send her car key to the lab",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Her key was seized at arrest.",
+            "summary": "Silver paint flecks in the teeth of her car key, consistent with the truck's factory silver. The lab notes silver is the most common car colour in the province.",
+            "reveals": [
+              "ev:key-paint"
+            ],
+            "lines": [
+              "sc1-01.lead.player.05"
+            ]
+          },
+          {
+            "id": "canvass",
+            "label": "Knock on doors on the parkade level",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Maybe someone heard it.",
+            "summary": "Everyone on the ground floor was asleep, or says so.",
+            "reveals": [],
+            "lines": [
+              "sc1-01.lead.player.06"
+            ],
+            "deadEnd": true
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-minutes",
+          "label": "Keep out the strata council's other disputes",
+          "argument": "Feist wants Mr. Dufresne cross-examined on a dozen other residents' disputes. None of them was in the parkade that night except Mr. Ashworth, who'll testify. The rest is a fishing trip.",
+          "requires": [
+            "fact:ashworth-fob"
+          ],
+          "grantedLines": [
+            "sc1-01.motion.lisle.03"
+          ],
+          "deniedLines": [
+            "sc1-01.motion.lisle.04"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Take a peace bond and the repair",
+        "terms": "The charge is stayed. Ruud enters a peace bond for a year, stays away from Dufresne's truck and pays the $2,800 repair.",
+        "pressure": {
+          "ids": [
+            "ev:dashcam",
+            "ev:notes",
+            "ev:door-cam",
+            "ev:key-paint"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc1-01.offer.feist.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "her-fob",
+          "label": "Her fob, his truck",
+          "summary": "Her fob opened the door at 2:13 and the truck was keyed at 2:17, five days after she threatened it in writing.",
+          "themes": [
+            {
+              "id": "two-thirteen",
+              "label": "Two-thirteen",
+              "issues": [
+                "identity"
+              ],
+              "lines": [
+                "sc1-01.opening.claim.01"
+              ]
+            },
+            {
+              "id": "and-see",
+              "label": "\"And see\"",
+              "issues": [
+                "wilful"
+              ],
+              "lines": [
+                "sc1-01.opening.claim.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "the-sleeve",
+          "label": "The sleeve on his door",
+          "requires": [
+            "ev:dashcam"
+          ],
+          "shift": {
+            "identity": 4
+          },
+          "summary": "His own dashcam caught her striped cuff going down his door at 2:17, inside her eight minutes.",
+          "themes": [
+            {
+              "id": "the-cuff",
+              "label": "The cuff",
+              "issues": [
+                "identity"
+              ],
+              "lines": [
+                "sc1-01.opening.claim.03"
+              ]
+            },
+            {
+              "id": "her-coat",
+              "label": "Her coat",
+              "issues": [
+                "identity",
+                "wilful"
+              ],
+              "lines": [
+                "sc1-01.opening.claim.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:lisle:bully"
+          ],
+          "lines": [
+            "sc1-01.recall.lisle.04"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:lisle:respect"
+          ],
+          "unless": [
+            "memory:lisle:bully"
+          ],
+          "lines": [
+            "sc1-01.recall.lisle.05"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:lisle:wary"
+          ],
+          "unless": [
+            "memory:lisle:bully"
+          ],
+          "lines": [
+            "sc1-01.recall.lisle.06"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:feist:beaten"
+          ],
+          "lines": [
+            "sc1-01.recall.feist.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:feist:lost"
+          ],
+          "unless": [
+            "memory:feist:beaten"
+          ],
+          "lines": [
+            "sc1-01.recall.feist.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "windshield-note",
+        "name": "A windshield note in an exhibit sleeve",
+        "description": "\"Learn to park.\" Released from evidence, with Crake's handwriting on the sleeve: \"Second chances are earned. You earned it.\""
+      }
+    }
+  }
+}
