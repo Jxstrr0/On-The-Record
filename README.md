@@ -1,3 +1,25 @@
 # On the Record
 
-A courtroom career game by Longlight Interactive. Work in progress.
+A courtroom career game by Longlight Interactive. Work hand-written cases
+from intake to verdict in the province of Northmark. Every verdict goes on
+your record, and your record is your career: junior lawyer, to your own
+firm, to the bench.
+
+**In development.** Nothing is released until 1.0.
+
+## For Kelbo: editing guide
+
+- `docs/HANDOFF.md` is the plan. `docs/STATUS.md` says what's built.
+- `cases/` will hold one file per case; you can edit dialogue there without
+  touching code.
+- `VERSION` is the build number players see. Changing it on `main` makes a
+  GitHub Release.
+- `CREDITS.md` lists every outside asset and its licence.
+
+## Running it
+
+Every merge to `main` deploys to https://ontherecord.longlight.games/.
+On a computer: `npm ci`, then `npm run dev` to play locally, or
+`npm run check` to run every check the robots run.
+
+© 2026 Kelbo / Longlight Interactive

@@ -1,0 +1,78 @@
+# Notes for Claude
+
+**On the Record** is Longlight Interactive's courtroom career game: hand-written
+cases from intake to verdict in a realistic 3D office and courtroom, set in the
+fictional province of Northmark (capital Carrow). Your win/loss record is your
+career. Owner: Kelbo (GitHub `Jxstrr0`).
+
+- **Plan of record:** `docs/HANDOFF.md`. Section 2 is settled; don't reopen it.
+  Section 12 lists what's still open. Progress lives in `docs/STATUS.md`.
+- **Live at** https://ontherecord.longlight.games/ (GitHub Pages from Actions;
+  DNS line in `Jxstrr0/longlight-assets` `dns/records.json`). Unreleased:
+  nothing is announced or linked until 1.0, and the page carries `noindex` plus
+  a `robots.txt` that asks search engines to stay away.
+
+## Working on this repo
+
+- **Branch, PR, squash-merge on green.** Kelbo allows merging your own PRs once
+  the **Check** job passes. Never push straight to `main`. Never merge someone
+  else's PR on a green check alone: tell Kelbo.
+- Before pushing, run `npm run check` (type check, tests, repo check, build).
+- Kelbo is a beginner-plus coder who reviews on his phone. Explain changes in
+  plain language; post screenshots or a playable link. Never ask for anything
+  that needs his PC.
+- Ask questions as short multiple-choice prompts, a few at a time.
+- **Canadian spelling** in all game text and docs (colour, honour, defence,
+  centre, licence as a noun).
+- Commits are authored as `Jxstrr0 <322161611+Jxstrr0@users.noreply.github.com>`
+  with the Claude co-author trailer.
+- Scope is ambitious on purpose. Raise trade-offs; never cut silently.
+
+## Privacy (the repo is public)
+
+Everything here is public: files, commit messages, PR text, Actions logs and
+history. Use the name **Kelbo** only, never a real name, initials, email,
+address or anything personal. No keys, tokens or passwords. Credits and
+licences for every outside asset go in `CREDITS.md` the day the asset arrives.
+`tools/check-repo.mjs` scans for emails, phone numbers and key shapes, but your
+own read of the diff is the real check.
+
+## Money
+
+- **Never spend ElevenLabs credits** (voices, auditions, sound effects) without
+  a script sheet, a quote and Kelbo's explicit yes in the conversation.
+  Regenerate changed lines one at a time, never a whole case.
+- Anything else paid (asset stores, Cloudflare beyond the free tier, design
+  credits) needs a plain-language cost and a yes first.
+
+## Tech
+
+- **Stack:** TypeScript (strict), Vite (`base: './'`), three.js 0.187 from npm,
+  plain DOM interface, Vitest. Node 22.
+- **Layout:** `game/` (engine, rules, interface), `cases/` (one data file per
+  case plus script sheets), `art/` (headless Blender build scripts and
+  exported scenes), `tools/` (case validator, balance bots, lip-sync bake,
+  voice sheet tools, repo check), `docs/` (design, bibles, writing guide,
+  continuity ledger), `tests/`.
+- **The rules engine (`game/rules/`) is pure:** no DOM, no three.js, no clock,
+  no `Math.random`. Every roll comes from a named seeded stream
+  (`game/rules/rng.ts`). `tests/rules-purity.test.ts` enforces it. Tuning
+  numbers live in data tables, not inline.
+- **Versions:** four numbers in `VERSION` (`Major.Minor.Patch.Build`).
+  `package.json` keeps a three-number version players never see. Changing
+  `VERSION` on `main` publishes a GitHub Release (`release.yml`).
+- **Storage names (reserved):** localStorage `otr.*`, IndexedDB `otr`, caches
+  `otr-`, save code `OTR1:`, backup file `on-the-record-backup-YYYY-MM-DD.txt`.
+  Never clear anything outside the `otr` prefix.
+- **Big files** (voice lines, 3D scenes over a few MB) go to
+  `Jxstrr0/longlight-assets` under `files/ontherecord/`, served from
+  `https://assets.longlight.games/ontherecord/`. Ask Kelbo before the game
+  first loads from that host.
+- **Look:** realistic 3D, modern glass, fixed cameras. The interface uses the
+  Longlight brand: Space Grotesk (self-hosted in `public/fonts/`), clay
+  `#D97757`, purple `#7B3FC4`, slate `#141413`, ivory `#FAF9F5`, lilac
+  `#B48CE8`. Logo files in `public/brand/` are the official press-kit copies:
+  never redraw or recolour them. Footer line: `© <year> Kelbo / Longlight
+  Interactive`. The issues board never relies on colour alone.
+- Studio-wide facts (names already taken, reusable systems in other games):
+  `Jxstrr0/Kelbo.Website` `.github/LONGLIGHT-STUDIO.md`.

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+# Voice lines and big 3D files live on Cloudflare storage, never in git.
+audio/
+*.blend1
+art/out/tmp/

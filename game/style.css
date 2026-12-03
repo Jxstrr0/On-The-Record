@@ -1,0 +1,125 @@
+/* On the Record: interface styles.
+   The interface uses the Longlight brand (see docs/HANDOFF.md section 10).
+   Every colour is a CSS variable so light and dark stay in step. */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* The five Longlight colours. */
+  --ll-clay: #d97757;
+  --ll-purple: #7b3fc4;
+  --ll-slate: #141413;
+  --ll-ivory: #faf9f5;
+  --ll-lilac: #b48ce8;
+
+  /* Dark is the default: a courtroom after hours. */
+  --bg: var(--ll-slate);
+  --surface: #1c1b19;
+  --card: #24231f;
+  --line: #3a3833;
+  --text: var(--ll-ivory);
+  --muted: #b1ada4;
+  --accent: var(--ll-clay);
+  --accent-2: var(--ll-lilac);
+  --focus: var(--ll-lilac);
+
+  /* Text size the player can change later (Settings). */
+  --text-scale: 1;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: var(--ll-ivory);
+    --surface: #f1eee7;
+    --card: #ffffff;
+    --line: #d8d3c8;
+    --text: var(--ll-slate);
+    --muted: #5b5850;
+    --accent: #a8482a; /* clay, darkened for text contrast on ivory */
+    --accent-2: var(--ll-purple);
+    --focus: var(--ll-purple);
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: calc(16px * var(--text-scale));
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.boot {
+  padding: 2rem 1rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Title card ---- */
+.title {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: max(2rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
+}
+.title__kicker {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.title__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.title__line { margin: 0; font-size: 1.1rem; }
+.title__status { margin: 0; color: var(--muted); }
+.title__foot {
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.title__foot p { margin: 0.25rem 0 0; }
+.title__logo { display: block; width: 13rem; height: auto; margin-bottom: 0.75rem; }
