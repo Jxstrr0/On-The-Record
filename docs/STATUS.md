@@ -37,6 +37,12 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.43.1.0.** Sixteen more memento models, so every
+  case written so far has its own on the office shelf: the stage 2 cases on
+  both paths and the stage 1 second-chance files (reading glasses, a curling
+  club pin, the "Learn to park" note, a bonspiel score card, the melted
+  padlock, the bent bicycle bell, Amira's dispatch headset, and the rest).
+
 - **3 December 2026, 0.43.0.0.** Second-chance file 2 for stage 1: R. v.
   Kuzyk (sc1-02-coat-room), assault causing bodily harm, in front of Okafor.
   Played from the player's own chair: defending with Amadi watching
