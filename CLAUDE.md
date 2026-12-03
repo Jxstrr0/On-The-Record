@@ -66,8 +66,9 @@ own read of the diff is the real check.
   Never clear anything outside the `otr` prefix.
 - **Big files** (voice lines, 3D scenes over a few MB) go to
   `Jxstrr0/longlight-assets` under `files/ontherecord/`, served from
-  `https://assets.longlight.games/ontherecord/`. Ask Kelbo before the game
-  first loads from that host.
+  `https://assets.longlight.games/ontherecord/`. Kelbo OK'd the game loading
+  from that host on 3 December 2026 (voice lines first, in `voice/`, named by
+  line ID). It is the game's only outside host.
 - **Look:** realistic 3D, modern glass, fixed cameras. The interface uses the
   Longlight brand: Space Grotesk (self-hosted in `public/fonts/`), clay
   `#D97757`, purple `#7B3FC4`, slate `#141413`, ivory `#FAF9F5`, lilac

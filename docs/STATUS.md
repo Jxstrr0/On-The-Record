@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); its mouth uses the real timing, the sound waits on where audio is hosted |
+| Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
@@ -31,6 +31,13 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.15.3.0.** The test line has sound. Kelbo chose the
+  studio's asset host for voice, so the file is at
+  `assets.longlight.games/ontherecord/voice/d1-01.cross.haddad.03.mp3`
+  (longlight-assets #108). In the 3D test the mouth now runs on the audio's
+  own clock, at rest while it loads; if the sound can't play, the line
+  carries on silently with the same timing.
 
 - **3 December 2026, 0.15.2.0.** First recorded voice line, with Kelbo's yes:
   Amira Haddad's "Drivers don't leave their phones. It's how they get
