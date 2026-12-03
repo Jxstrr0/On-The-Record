@@ -20,7 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 3 of 6 (d1-01 to d1-03). Crown: 0 of 6 |
+| Stage 1 cases (6 per path) | Defence: 4 of 6 (d1-01 to d1-04). Crown: 0 of 6 |
 
 ## Environment (checked 3 December 2026)
 
@@ -30,6 +30,19 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.7.0.0.** Case 4, *Rennick Holdings v. Fairbairn*,
+  the first civil case (defence, small claims, difficulty 2). A landlord
+  sues an emergency nurse for $11,600 after a pipe burst in a cold snap
+  while he was away. Three heads of claim (the flood downstairs, repainting,
+  carpet), each decided on the balance of probabilities, so partial results
+  are common: the defendant pays only the bills that are proved. Judge
+  Okafor, Pamela Strand for the landlord (new recurring civil rival,
+  showman). 9 leads; a motion to exclude photos taken three weeks later
+  during the renovation. 149 lines, about 10,700 characters. Bots (400
+  runs): no prep loses every time; planned prep wins 100% expert, 71%
+  average (the rest partial); random prep is mostly partial. The interface
+  now says "Plaintiff's lawyer" and "offers to settle" in civil cases.
 
 - **3 December 2026, 0.6.0.0.** Case 3, *R. v. Thibodeau* (defence,
   assault causing bodily harm, difficulty 2): a line cook punched a man who

@@ -1,0 +1,2140 @@
+{
+  "id": "d1-04-cold-snap",
+  "title": "Rennick Holdings v. Fairbairn",
+  "kind": "civil",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Small claim: $11,600 for a burst pipe",
+    "summary": "Over New Year's, in a minus thirty-eight cold snap, a pipe burst in Owen Fairbairn's rented flat on Ferry Street while he was away, flooding the unit below. His landlord sues for three bills: the unit downstairs ($6,200), repainting ($2,100) and new carpet ($3,300). Each is decided on the balance of probabilities.",
+    "client": "fairbairn",
+    "prepDays": 4,
+    "lines": [
+      "d1-04.intake.amadi.01",
+      "d1-04.intake.amadi.02",
+      "d1-04.intake.player.01",
+      "d1-04.intake.amadi.03",
+      "d1-04.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-04.outcome.okafor.01",
+      "d1-04.outcome.fairbairn.01",
+      "d1-04.outcome.amadi.01"
+    ],
+    "partial": [
+      "d1-04.outcome.okafor.02",
+      "d1-04.outcome.amadi.02"
+    ],
+    "loss": [
+      "d1-04.outcome.okafor.03",
+      "d1-04.outcome.fairbairn.02",
+      "d1-04.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "lawyer for the landlord, Strand Property Law",
+      "recurring": true
+    },
+    {
+      "id": "fairbairn",
+      "name": "Owen Fairbairn",
+      "role": "the defendant, 29, emergency nurse"
+    },
+    {
+      "id": "rennick",
+      "name": "Carl Rennick",
+      "role": "the landlord, Rennick Holdings"
+    },
+    {
+      "id": "wozniak",
+      "name": "Stan Wozniak",
+      "role": "plumber, Wozniak Plumbing"
+    },
+    {
+      "id": "ambrose",
+      "name": "Ruth Ambrose",
+      "role": "tenant downstairs, 66"
+    },
+    {
+      "id": "lam",
+      "name": "Wing Lam",
+      "role": "master plumber"
+    },
+    {
+      "id": "mann",
+      "name": "Jas Mann",
+      "role": "the unit's previous tenant"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [],
+    "themes": [
+      {
+        "id": "four-days",
+        "label": "Four days away in a cold snap",
+        "issues": [
+          "downstairs"
+        ],
+        "lines": [
+          "d1-04.opening.strand.01"
+        ]
+      },
+      {
+        "id": "ceiling",
+        "label": "Water through Mrs. Ambrose's ceiling",
+        "issues": [
+          "downstairs"
+        ],
+        "lines": [
+          "d1-04.opening.strand.02"
+        ]
+      },
+      {
+        "id": "every-room",
+        "label": "Every room needs repair",
+        "issues": [
+          "walls",
+          "carpet"
+        ],
+        "lines": [
+          "d1-04.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "downstairs",
+      "name": "The flood downstairs",
+      "question": "Must Owen pay $6,200 for the water damage downstairs?",
+      "start": 42
+    },
+    {
+      "id": "walls",
+      "name": "The repainting",
+      "question": "Must Owen pay $2,100 to repaint the flat?",
+      "start": 38
+    },
+    {
+      "id": "carpet",
+      "name": "The carpet",
+      "question": "Must Owen pay $3,300 for new carpet?",
+      "start": 40
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:claim-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-owen",
+        "label": "Meet Owen after his night shift",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He gets off at seven a.m. Bring coffee.",
+        "summary": "Owen left the heat at 18 on his smart thermostat and closed every window before four days at home in Greyhorn over New Year's. The bedroom carpet was stained and worn when he moved in; it's in the move-in report.",
+        "reveals": [
+          "fact:thermostat",
+          "fact:old-carpet"
+        ],
+        "lines": [
+          "d1-04.lead.fairbairn.01",
+          "d1-04.lead.fairbairn.02",
+          "d1-04.lead.player.01",
+          "d1-04.lead.fairbairn.03"
+        ]
+      },
+      {
+        "id": "thermo-log",
+        "label": "Pull the thermostat's history",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Smart thermostats remember everything, even what you'd rather they didn't.",
+        "requires": [
+          "fact:thermostat"
+        ],
+        "summary": "Set to 18 the whole four days. Indoor temperature between 17 and 18 until 5:52 a.m. on January 3, when the thermostat lost power (the water reached the breaker).",
+        "reveals": [
+          "ev:thermo-log"
+        ],
+        "lines": [
+          "d1-04.lead.player.02"
+        ]
+      },
+      {
+        "id": "move-in",
+        "label": "Find the move-in inspection report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Landlords make tenants sign one. Some forget they signed it too.",
+        "requires": [
+          "fact:old-carpet"
+        ],
+        "summary": "Signed by Carl Rennick and Owen: \"Carpet: worn, stained, bedroom and entry. Walls: scuffs and nail holes throughout.\" The carpet went in when Rennick bought the building in 2011.",
+        "reveals": [
+          "ev:move-in"
+        ],
+        "lines": [
+          "d1-04.lead.player.03"
+        ]
+      },
+      {
+        "id": "last-tenant",
+        "label": "Track down the unit's last tenant",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody lived there last winter. Maybe the pipe remembers them too.",
+        "summary": "Jas Mann lived in the unit until last spring. She emailed Rennick in January: \"Kitchen pipe froze again, the wall behind the sink is ice cold.\" His reply: \"I'll get to it in the spring.\" She forwarded both.",
+        "reveals": [
+          "ev:complaint"
+        ],
+        "lines": [
+          "d1-04.lead.mann.01",
+          "d1-04.lead.mann.02"
+        ]
+      },
+      {
+        "id": "visit-unit",
+        "label": "Look at the wall where the pipe burst",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "The repair crew hasn't closed the wall yet.",
+        "summary": "The supply line runs up the north exterior wall behind the kitchen sink. No insulation, just old newspaper from 1974. Next to the bathroom window, the exhaust vent's flap is broken and swings in the wind.",
+        "reveals": [
+          "fact:exterior-wall",
+          "fact:vent"
+        ],
+        "lines": [
+          "d1-04.lead.player.04",
+          "d1-04.lead.player.05"
+        ]
+      },
+      {
+        "id": "own-plumber",
+        "label": "Get an independent plumber's opinion",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "The landlord's plumber has spoken. Ask one who works for nobody in this.",
+        "requires": [
+          "fact:exterior-wall"
+        ],
+        "summary": "Wing Lam, master plumber: an uninsulated line in a north wall at minus thirty-eight will freeze with the heat at 18. Foam and drywall would have fixed it for about two hundred dollars. She'll testify.",
+        "reveals": [
+          "ev:plumber-opinion"
+        ],
+        "lines": [
+          "d1-04.lead.lam.01",
+          "d1-04.lead.lam.02"
+        ]
+      },
+      {
+        "id": "ask-ambrose",
+        "label": "Visit Mrs. Ambrose downstairs",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Her ceiling came down. She's still drying out her good chair.",
+        "summary": "Mrs. Ambrose saw \"something flapping\" at Owen's bathroom window while taking out the garbage, in the evening, from the yard. She assumed it was the curtain.",
+        "reveals": [
+          "fact:ambrose-yard"
+        ],
+        "lines": [
+          "d1-04.lead.ambrose.01",
+          "d1-04.lead.ambrose.02"
+        ]
+      },
+      {
+        "id": "photo-dates",
+        "label": "Check the dates on the landlord's photos",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every phone photo carries the date it was taken.",
+        "summary": "Mr. Rennick's photos of \"the damage\" to the walls and carpet were taken January 24, three weeks after the flood, once his crew had started tearing out drywall.",
+        "reveals": [
+          "fact:photo-dates"
+        ],
+        "lines": [
+          "d1-04.lead.player.06"
+        ]
+      },
+      {
+        "id": "permits",
+        "label": "Search the city's permit records for the building",
+        "kind": "records",
+        "days": 1,
+        "teaser": "If anyone ever insulated those walls, there'd be a permit.",
+        "summary": "Nothing since a new furnace in 2009. Small insulation jobs don't need permits, so it proves nothing either way.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-04.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "late-photos",
+      "label": "Exclude the landlord's late photographs",
+      "argument": "Mr. Rennick's pictures of \"the damage\" were taken three weeks after the flood, once his own crew had started demolition. They show his renovation, not Owen's tenancy. Needs the photos' dates.",
+      "requires": [
+        "fact:photo-dates"
+      ],
+      "grantedLines": [
+        "d1-04.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d1-04.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle: Owen pays $2,500 and the claim ends",
+    "terms": "Owen pays the landlord $2,500 and both sides sign a release. No judgment, no admission. He loses his damage deposit on top.",
+    "pressure": {
+      "ids": [
+        "ev:thermo-log",
+        "ev:complaint",
+        "ev:move-in",
+        "ev:plumber-opinion"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-04.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "cold-wall",
+      "label": "A pipe in a cold wall",
+      "summary": "Pipes freeze at forty below. Owen kept the heat on and went home for New Year's; the landlord's uninsulated wall did the rest. And he's billing new for old.",
+      "themes": [
+        {
+          "id": "forty-below",
+          "label": "Forty below breaks pipes",
+          "issues": [
+            "downstairs"
+          ],
+          "lines": [
+            "d1-04.opening.player.01"
+          ]
+        },
+        {
+          "id": "old-things",
+          "label": "Old carpet, old walls",
+          "issues": [
+            "carpet",
+            "walls"
+          ],
+          "lines": [
+            "d1-04.opening.player.02"
+          ]
+        },
+        {
+          "id": "heat-on",
+          "label": "He kept the heat on",
+          "issues": [
+            "downstairs"
+          ],
+          "lines": [
+            "d1-04.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "landlord-knew",
+      "label": "The landlord knew about that pipe",
+      "requires": [
+        "ev:complaint"
+      ],
+      "shift": {
+        "downstairs": -3
+      },
+      "summary": "The same pipe froze last winter. The last tenant told Mr. Rennick in writing, and he said he'd fix it in the spring. He didn't, and he didn't tell Owen.",
+      "themes": [
+        {
+          "id": "in-the-spring",
+          "label": "\"I'll get to it in the spring\"",
+          "issues": [
+            "downstairs"
+          ],
+          "lines": [
+            "d1-04.opening.player.04"
+          ]
+        },
+        {
+          "id": "same-pipe",
+          "label": "Same pipe, same wall, last winter",
+          "issues": [
+            "downstairs"
+          ],
+          "lines": [
+            "d1-04.opening.player.05"
+          ]
+        },
+        {
+          "id": "not-told",
+          "label": "Nobody told Owen",
+          "issues": [
+            "downstairs"
+          ],
+          "lines": [
+            "d1-04.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-for-old",
+      "label": "He's billing new for old",
+      "requires": [
+        "ev:move-in"
+      ],
+      "shift": {
+        "carpet": -3,
+        "walls": -2
+      },
+      "summary": "The move-in report Mr. Rennick signed says the carpet was worn and stained and the walls were scuffed throughout. He can't make Owen pay for a renovation.",
+      "themes": [
+        {
+          "id": "carpet-2011",
+          "label": "A carpet from 2011",
+          "issues": [
+            "carpet"
+          ],
+          "lines": [
+            "d1-04.opening.player.07"
+          ]
+        },
+        {
+          "id": "scuffs",
+          "label": "Scuffed when he moved in",
+          "issues": [
+            "walls"
+          ],
+          "lines": [
+            "d1-04.opening.player.08"
+          ]
+        },
+        {
+          "id": "renovation",
+          "label": "A renovation on Owen's bill",
+          "issues": [
+            "carpet",
+            "walls"
+          ],
+          "lines": [
+            "d1-04.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "rennick",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ren-own",
+          "topic": "His building",
+          "effects": {
+            "downstairs": 2
+          },
+          "lines": [
+            "d1-04.direct.strand.01",
+            "d1-04.direct.rennick.01"
+          ]
+        },
+        {
+          "id": "ren-first",
+          "topic": "Whether the pipe had frozen before",
+          "effects": {
+            "downstairs": 5
+          },
+          "lines": [
+            "d1-04.direct.strand.02",
+            "d1-04.direct.rennick.02"
+          ]
+        },
+        {
+          "id": "ren-found",
+          "topic": "What he found in the flat",
+          "effects": {
+            "downstairs": 5,
+            "walls": 2
+          },
+          "lines": [
+            "d1-04.direct.strand.03",
+            "d1-04.direct.rennick.03"
+          ]
+        },
+        {
+          "id": "ren-photos",
+          "topic": "His photographs of the damage",
+          "effects": {
+            "walls": 5,
+            "carpet": 5
+          },
+          "excludedBy": "late-photos",
+          "lines": [
+            "d1-04.direct.strand.04",
+            "d1-04.direct.rennick.04"
+          ]
+        },
+        {
+          "id": "ren-cost",
+          "topic": "What it all cost",
+          "effects": {
+            "downstairs": 3,
+            "walls": 3,
+            "carpet": 4
+          },
+          "lines": [
+            "d1-04.direct.strand.05",
+            "d1-04.direct.rennick.05"
+          ]
+        },
+        {
+          "id": "ren-care",
+          "topic": "Why he thinks the tenant let it freeze",
+          "effects": {
+            "downstairs": 5
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-04.direct.strand.06",
+            "d1-04.direct.rennick.06"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ren-email",
+          "kind": "impeach",
+          "topic": "Last winter's emails about the same pipe",
+          "effects": {
+            "downstairs": -9
+          },
+          "credibility": 35,
+          "after": "said:ren-first",
+          "requires": [
+            "ev:complaint"
+          ],
+          "lines": [
+            "d1-04.cross.player.01",
+            "d1-04.cross.rennick.01"
+          ]
+        },
+        {
+          "id": "ren-log",
+          "kind": "impeach",
+          "topic": "The thermostat log says 18 degrees",
+          "effects": {
+            "downstairs": -7
+          },
+          "credibility": 30,
+          "after": "said:ren-found",
+          "requires": [
+            "ev:thermo-log"
+          ],
+          "lines": [
+            "d1-04.cross.player.02",
+            "d1-04.cross.rennick.02"
+          ]
+        },
+        {
+          "id": "ren-age",
+          "kind": "question",
+          "topic": "How old the carpet was",
+          "effects": {
+            "carpet": -5
+          },
+          "requires": [
+            "ev:move-in"
+          ],
+          "lines": [
+            "d1-04.cross.player.03",
+            "d1-04.cross.rennick.03"
+          ]
+        },
+        {
+          "id": "ren-scuffs",
+          "kind": "question",
+          "topic": "The walls on the move-in report",
+          "effects": {
+            "walls": -4
+          },
+          "requires": [
+            "ev:move-in"
+          ],
+          "lines": [
+            "d1-04.cross.player.04",
+            "d1-04.cross.rennick.04"
+          ]
+        },
+        {
+          "id": "ren-court",
+          "kind": "press",
+          "topic": "His other small claims",
+          "effects": {
+            "downstairs": -1
+          },
+          "composure": 20,
+          "objection": "relevance",
+          "lines": [
+            "d1-04.cross.player.05",
+            "d1-04.cross.rennick.05"
+          ],
+          "holdLines": [
+            "d1-04.cross.rennick.06"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "downstairs": -6
+        },
+        "lines": [
+          "d1-04.broken.rennick.01"
+        ]
+      }
+    },
+    {
+      "id": "wozniak",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "woz-who",
+          "topic": "His work",
+          "effects": {
+            "downstairs": 1
+          },
+          "lines": [
+            "d1-04.direct.strand.07",
+            "d1-04.direct.wozniak.01"
+          ]
+        },
+        {
+          "id": "woz-pipe",
+          "topic": "What made the pipe burst",
+          "effects": {
+            "downstairs": 6
+          },
+          "lines": [
+            "d1-04.direct.strand.08",
+            "d1-04.direct.wozniak.02"
+          ]
+        },
+        {
+          "id": "woz-cold",
+          "topic": "Whether the flat was left cold",
+          "effects": {
+            "downstairs": 6
+          },
+          "objection": "leading",
+          "lines": [
+            "d1-04.direct.strand.09",
+            "d1-04.direct.wozniak.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "woz-wall",
+          "kind": "question",
+          "topic": "Where the pipe runs",
+          "effects": {
+            "downstairs": -5
+          },
+          "requires": [
+            "fact:exterior-wall"
+          ],
+          "lines": [
+            "d1-04.cross.player.06",
+            "d1-04.cross.wozniak.01"
+          ]
+        },
+        {
+          "id": "woz-insul",
+          "kind": "question",
+          "topic": "What was insulating it",
+          "effects": {
+            "downstairs": -4
+          },
+          "lines": [
+            "d1-04.cross.player.07",
+            "d1-04.cross.wozniak.02"
+          ]
+        },
+        {
+          "id": "woz-18",
+          "kind": "question",
+          "topic": "Whether it can freeze with the heat at 18",
+          "effects": {
+            "downstairs": -5
+          },
+          "requires": [
+            "ev:thermo-log"
+          ],
+          "lines": [
+            "d1-04.cross.player.08",
+            "d1-04.cross.wozniak.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambrose",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "amb-ceiling",
+          "topic": "The water",
+          "effects": {
+            "downstairs": 4
+          },
+          "lines": [
+            "d1-04.direct.strand.10",
+            "d1-04.direct.ambrose.01"
+          ]
+        },
+        {
+          "id": "amb-window",
+          "topic": "What she saw at his window",
+          "effects": {
+            "downstairs": 5
+          },
+          "lines": [
+            "d1-04.direct.strand.11",
+            "d1-04.direct.ambrose.02"
+          ]
+        },
+        {
+          "id": "amb-told",
+          "topic": "What the landlord told her about Owen",
+          "effects": {
+            "downstairs": 4
+          },
+          "objection": "hearsay",
+          "lines": [
+            "d1-04.direct.strand.12",
+            "d1-04.direct.ambrose.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "amb-nice",
+          "kind": "question",
+          "topic": "What kind of neighbour Owen is",
+          "effects": {
+            "downstairs": -2
+          },
+          "lines": [
+            "d1-04.cross.player.09",
+            "d1-04.cross.ambrose.01"
+          ]
+        },
+        {
+          "id": "amb-dark",
+          "kind": "question",
+          "topic": "When and where she saw it",
+          "effects": {
+            "downstairs": -4
+          },
+          "requires": [
+            "fact:ambrose-yard"
+          ],
+          "lines": [
+            "d1-04.cross.player.10",
+            "d1-04.cross.ambrose.02"
+          ]
+        },
+        {
+          "id": "amb-vent",
+          "kind": "question",
+          "topic": "The broken vent flap",
+          "effects": {
+            "downstairs": -5
+          },
+          "requires": [
+            "fact:vent"
+          ],
+          "lines": [
+            "d1-04.cross.player.11",
+            "d1-04.cross.ambrose.03"
+          ]
+        },
+        {
+          "id": "amb-sure",
+          "kind": "press",
+          "topic": "Whether she really knows",
+          "effects": {
+            "downstairs": -4
+          },
+          "composure": 30,
+          "lines": [
+            "d1-04.cross.player.12",
+            "d1-04.cross.ambrose.04"
+          ],
+          "holdLines": [
+            "d1-04.cross.ambrose.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "downstairs": -5
+        },
+        "lines": [
+          "d1-04.broken.ambrose.01"
+        ]
+      }
+    },
+    {
+      "id": "fairbairn",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 65,
+      "requires": [
+        "lead:meet-owen"
+      ],
+      "direct": [
+        {
+          "id": "owe-who",
+          "topic": "Who he is",
+          "effects": {
+            "downstairs": -2
+          },
+          "lines": [
+            "d1-04.direct.player.01",
+            "d1-04.direct.fairbairn.01"
+          ]
+        },
+        {
+          "id": "owe-trip",
+          "topic": "What he did before he left",
+          "effects": {
+            "downstairs": -5
+          },
+          "lines": [
+            "d1-04.direct.player.02",
+            "d1-04.direct.fairbairn.02"
+          ]
+        },
+        {
+          "id": "owe-careful",
+          "topic": "That he was a careful tenant",
+          "effects": {
+            "downstairs": -6
+          },
+          "objection": "leading",
+          "group": "careful",
+          "lines": [
+            "d1-04.direct.player.03",
+            "d1-04.direct.fairbairn.03"
+          ]
+        },
+        {
+          "id": "owe-told",
+          "topic": "Whether anyone warned him about the pipe",
+          "effects": {
+            "downstairs": -4
+          },
+          "group": "careful",
+          "lines": [
+            "d1-04.direct.player.04",
+            "d1-04.direct.fairbairn.04"
+          ]
+        },
+        {
+          "id": "owe-carpet",
+          "topic": "The carpet when he moved in",
+          "effects": {
+            "carpet": -4
+          },
+          "lines": [
+            "d1-04.direct.player.05",
+            "d1-04.direct.fairbairn.05"
+          ]
+        },
+        {
+          "id": "owe-walls",
+          "topic": "The walls when he moved in",
+          "effects": {
+            "walls": -3
+          },
+          "lines": [
+            "d1-04.direct.player.06",
+            "d1-04.direct.fairbairn.06"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "owe-drip",
+          "kind": "question",
+          "topic": "Whether he left a tap dripping",
+          "effects": {
+            "downstairs": 5
+          },
+          "lines": [
+            "d1-04.cross.strand.01",
+            "d1-04.cross.fairbairn.01"
+          ]
+        },
+        {
+          "id": "owe-away",
+          "kind": "question",
+          "topic": "Four days away in a cold snap",
+          "effects": {
+            "downstairs": 3
+          },
+          "lines": [
+            "d1-04.cross.strand.02",
+            "d1-04.cross.fairbairn.02"
+          ]
+        },
+        {
+          "id": "owe-holes",
+          "kind": "press",
+          "topic": "Nail holes in every room",
+          "effects": {
+            "walls": 5
+          },
+          "composure": 35,
+          "lines": [
+            "d1-04.cross.strand.03",
+            "d1-04.cross.fairbairn.03"
+          ],
+          "holdLines": [
+            "d1-04.cross.fairbairn.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "downstairs": 5
+        },
+        "lines": [
+          "d1-04.broken.fairbairn.01"
+        ]
+      }
+    },
+    {
+      "id": "lam",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "ev:plumber-opinion"
+      ],
+      "direct": [
+        {
+          "id": "lam-who",
+          "topic": "Her work",
+          "effects": {
+            "downstairs": -1
+          },
+          "lines": [
+            "d1-04.direct.player.07",
+            "d1-04.direct.lam.01"
+          ]
+        },
+        {
+          "id": "lam-wall",
+          "topic": "Why the pipe froze",
+          "effects": {
+            "downstairs": -6
+          },
+          "lines": [
+            "d1-04.direct.player.08",
+            "d1-04.direct.lam.02"
+          ]
+        },
+        {
+          "id": "lam-fix",
+          "topic": "What insulating it would have cost",
+          "effects": {
+            "downstairs": -3
+          },
+          "lines": [
+            "d1-04.direct.player.09",
+            "d1-04.direct.lam.03"
+          ]
+        },
+        {
+          "id": "lam-why",
+          "topic": "Why the landlord never fixed it",
+          "effects": {
+            "downstairs": -3
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-04.direct.player.10",
+            "d1-04.direct.lam.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "lam-drip",
+          "kind": "question",
+          "topic": "Whether a dripping tap would have saved it",
+          "effects": {
+            "downstairs": 4
+          },
+          "lines": [
+            "d1-04.cross.strand.04",
+            "d1-04.cross.lam.01"
+          ]
+        },
+        {
+          "id": "lam-paid",
+          "kind": "question",
+          "topic": "Who is paying her",
+          "effects": {
+            "downstairs": 2
+          },
+          "lines": [
+            "d1-04.cross.strand.05",
+            "d1-04.cross.lam.02"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "invoices",
+      "name": "the repair invoices",
+      "description": "Wozniak Plumbing and the restoration crew: $6,200 downstairs, $2,100 painting, $3,300 carpet.",
+      "side": "claim",
+      "through": [
+        "rennick",
+        "wozniak"
+      ],
+      "effects": {
+        "downstairs": 2,
+        "walls": 2,
+        "carpet": 2
+      },
+      "lines": [
+        "d1-04.exhibit.strand.01"
+      ]
+    },
+    {
+      "id": "damage-photos",
+      "name": "the landlord's photographs",
+      "description": "Mr. Rennick's photos of stained walls and soaked carpet, dated January 24.",
+      "side": "claim",
+      "through": [
+        "rennick"
+      ],
+      "effects": {
+        "walls": 4,
+        "carpet": 4
+      },
+      "excludedBy": "late-photos",
+      "lines": [
+        "d1-04.exhibit.strand.02"
+      ]
+    },
+    {
+      "id": "thermo-record",
+      "name": "the thermostat history",
+      "description": "Set to 18 degrees for four days; inside never below 17 until the power cut at 5:52 a.m. on January 3.",
+      "side": "defence",
+      "through": [
+        "fairbairn",
+        "rennick"
+      ],
+      "effects": {
+        "downstairs": -5
+      },
+      "requires": [
+        "ev:thermo-log"
+      ],
+      "lines": [
+        "d1-04.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "move-in-report",
+      "name": "the move-in inspection report",
+      "description": "Signed by both: carpet worn and stained, walls scuffed with nail holes throughout.",
+      "side": "defence",
+      "through": [
+        "rennick",
+        "fairbairn"
+      ],
+      "effects": {
+        "carpet": -5,
+        "walls": -4
+      },
+      "requires": [
+        "ev:move-in"
+      ],
+      "lines": [
+        "d1-04.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "complaint-email",
+      "name": "last winter's emails",
+      "description": "The previous tenant: \"Kitchen pipe froze again.\" Mr. Rennick: \"I'll get to it in the spring.\"",
+      "side": "defence",
+      "through": [
+        "rennick"
+      ],
+      "effects": {
+        "downstairs": -5
+      },
+      "requires": [
+        "ev:complaint"
+      ],
+      "lines": [
+        "d1-04.exhibit.player.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-email",
+      "party": "defence",
+      "label": "\"I'll get to it in the spring\"",
+      "issue": "downstairs",
+      "delta": -6,
+      "needs": [
+        "impeached:ren-email"
+      ],
+      "lines": [
+        "d1-04.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-log",
+      "party": "defence",
+      "label": "Eighteen degrees, four days straight",
+      "issue": "downstairs",
+      "delta": -5,
+      "needs": [
+        "impeached:ren-log"
+      ],
+      "lines": [
+        "d1-04.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-wall",
+      "party": "defence",
+      "label": "A pipe in the north wall",
+      "issue": "downstairs",
+      "delta": -4,
+      "needs": [
+        "said:woz-wall"
+      ],
+      "lines": [
+        "d1-04.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-18",
+      "party": "defence",
+      "label": "It freezes even with the heat on",
+      "issue": "downstairs",
+      "delta": -4,
+      "needs": [
+        "said:woz-18"
+      ],
+      "lines": [
+        "d1-04.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-vent",
+      "party": "defence",
+      "label": "The flapping was the broken vent",
+      "issue": "downstairs",
+      "delta": -4,
+      "needs": [
+        "said:amb-vent"
+      ],
+      "lines": [
+        "d1-04.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-lam",
+      "party": "defence",
+      "label": "It's the wall, not the tenant",
+      "issue": "downstairs",
+      "delta": -5,
+      "needs": [
+        "said:lam-wall"
+      ],
+      "lines": [
+        "d1-04.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-carpet",
+      "party": "defence",
+      "label": "A carpet from 2011",
+      "issue": "carpet",
+      "delta": -5,
+      "needs": [
+        "said:ren-age"
+      ],
+      "lines": [
+        "d1-04.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-movein",
+      "party": "defence",
+      "label": "The walls were scuffed before Owen",
+      "issue": "walls",
+      "delta": -5,
+      "needs": [
+        "exhibit:move-in-report"
+      ],
+      "lines": [
+        "d1-04.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-trip",
+      "party": "defence",
+      "label": "Heat on, windows shut",
+      "issue": "downstairs",
+      "delta": -3,
+      "needs": [
+        "said:owe-trip"
+      ],
+      "lines": [
+        "d1-04.closing.player.09"
+      ]
+    },
+    {
+      "id": "k-ceiling",
+      "party": "claim",
+      "label": "Water through her ceiling",
+      "issue": "downstairs",
+      "delta": 4,
+      "needs": [
+        "said:amb-ceiling"
+      ],
+      "lines": [
+        "d1-04.closing.strand.01"
+      ]
+    },
+    {
+      "id": "k-window",
+      "party": "claim",
+      "label": "The open window",
+      "issue": "downstairs",
+      "delta": 4,
+      "needs": [
+        "said:amb-window"
+      ],
+      "lines": [
+        "d1-04.closing.strand.02"
+      ]
+    },
+    {
+      "id": "k-cold",
+      "party": "claim",
+      "label": "Pipes freeze in cold flats",
+      "issue": "downstairs",
+      "delta": 4,
+      "needs": [
+        "said:woz-pipe"
+      ],
+      "lines": [
+        "d1-04.closing.strand.03"
+      ]
+    },
+    {
+      "id": "k-drip",
+      "party": "claim",
+      "label": "Not even a dripping tap",
+      "issue": "downstairs",
+      "delta": 4,
+      "needs": [
+        "said:owe-drip"
+      ],
+      "lines": [
+        "d1-04.closing.strand.04"
+      ]
+    },
+    {
+      "id": "k-photos",
+      "party": "claim",
+      "label": "Every room damaged",
+      "issue": "walls",
+      "delta": 4,
+      "needs": [
+        "exhibit:damage-photos"
+      ],
+      "lines": [
+        "d1-04.closing.strand.05"
+      ]
+    },
+    {
+      "id": "k-bill",
+      "party": "claim",
+      "label": "Every dollar invoiced",
+      "issue": "carpet",
+      "delta": 4,
+      "needs": [
+        "said:ren-cost"
+      ],
+      "lines": [
+        "d1-04.closing.strand.06"
+      ]
+    },
+    {
+      "id": "k-holes",
+      "party": "claim",
+      "label": "Holes in every wall",
+      "issue": "walls",
+      "delta": 4,
+      "needs": [
+        "said:owe-holes"
+      ],
+      "lines": [
+        "d1-04.closing.strand.07"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-04.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Something different. A civil claim, small claims court, Judge Okafor. Our client is being sued, not charged."
+    },
+    {
+      "id": "d1-04.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Owen Fairbairn, a nurse. His landlord says Owen let the flat freeze over New Year's. A pipe burst, the unit downstairs flooded, and the landlord wants eleven thousand six hundred dollars."
+    },
+    {
+      "id": "d1-04.intake.player.01",
+      "speaker": "player",
+      "text": "What do we have to prove?"
+    },
+    {
+      "id": "d1-04.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Nothing. The landlord has to show each bill is more likely than not Owen's fault. The bar is much lower than in criminal court."
+    },
+    {
+      "id": "d1-04.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Pamela Strand acts for the landlord. She likes an audience. There won't be one.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-04.lead.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "Eighteen degrees, every window shut. I'm from Greyhorn. I know what minus forty does to a house."
+    },
+    {
+      "id": "d1-04.lead.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "The thermostat's one of those app ones. It keeps a history, I think."
+    },
+    {
+      "id": "d1-04.lead.player.01",
+      "speaker": "player",
+      "text": "And the carpet he wants three thousand dollars for?"
+    },
+    {
+      "id": "d1-04.lead.fairbairn.03",
+      "speaker": "fairbairn",
+      "text": "Stained when I moved in. Worn right through by the door. We wrote it all down on the inspection sheet.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04.lead.player.02",
+      "speaker": "player",
+      "text": "Set point eighteen, four days straight. Inside never dropped below seventeen. Then nothing at five fifty-two: the water hit the breaker."
+    },
+    {
+      "id": "d1-04.lead.player.03",
+      "speaker": "player",
+      "text": "\"Carpet worn and stained. Walls, scuffs and nail holes throughout.\" Signed C. Rennick. He billed Owen for brand new everything."
+    },
+    {
+      "id": "d1-04.lead.mann.01",
+      "speaker": "mann",
+      "text": "Froze twice that winter. I sent him an email both times. Here, I'll forward them."
+    },
+    {
+      "id": "d1-04.lead.mann.02",
+      "speaker": "mann",
+      "text": "\"I'll get to it in the spring.\" That was Carl's whole answer. Spring came. He didn't.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-04.lead.player.04",
+      "speaker": "player",
+      "text": "North wall. No insulation, just a nineteen seventy-four sports section stuffed behind the pipe."
+    },
+    {
+      "id": "d1-04.lead.player.05",
+      "speaker": "player",
+      "text": "And outside, beside the bathroom window, a vent flap with a broken hinge, banging in the wind."
+    },
+    {
+      "id": "d1-04.lead.lam.01",
+      "speaker": "lam",
+      "text": "North wall, no insulation, minus thirty-eight with a wind? Eighteen inside won't save it. That's the wall's fault, not the tenant's."
+    },
+    {
+      "id": "d1-04.lead.lam.02",
+      "speaker": "lam",
+      "text": "Two hundred dollars of foam and an afternoon. I'll say so in court, if you like."
+    },
+    {
+      "id": "d1-04.lead.ambrose.01",
+      "speaker": "ambrose",
+      "text": "From the yard, dear, when I took the garbage out. Something flapping up there by his bathroom. I thought, that boy's left his window open."
+    },
+    {
+      "id": "d1-04.lead.ambrose.02",
+      "speaker": "ambrose",
+      "text": "Evening. Well, it's dark at five in January, isn't it?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04.lead.player.06",
+      "speaker": "player",
+      "text": "January twenty-fourth. Three weeks after the flood, and the demolition crew's ladder is in the corner of two of them."
+    },
+    {
+      "id": "d1-04.lead.player.07",
+      "speaker": "player",
+      "text": "One permit: a furnace, two thousand nine. Insulation doesn't need one. A whole day for nothing."
+    },
+    {
+      "id": "d1-04.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Photographs of a renovation in progress are not photographs of what the tenant left behind, Ms. Strand. They're excluded."
+    },
+    {
+      "id": "d1-04.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "You say the photos are late, Counsel. Show me how you know, or sit down. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04.offer.strand.01",
+      "speaker": "strand",
+      "text": "My client is a reasonable man. Twenty-five hundred, a mutual release, and everyone goes home. It's a bargain, Counsel, and it won't be on the table in front of Judge Okafor.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-04.opening.player.01",
+      "speaker": "player",
+      "text": "It was minus thirty-eight that week. Pipes burst all over the Flats. This one happened to be in Mr. Rennick's building."
+    },
+    {
+      "id": "d1-04.opening.player.02",
+      "speaker": "player",
+      "text": "Mr. Rennick wants a brand-new carpet and freshly painted walls for a flat that had neither when Owen moved in."
+    },
+    {
+      "id": "d1-04.opening.player.03",
+      "speaker": "player",
+      "text": "Owen grew up in Greyhorn. He kept the heat on and the windows shut. He did what a careful tenant does."
+    },
+    {
+      "id": "d1-04.opening.player.04",
+      "speaker": "player",
+      "text": "Last January, Mr. Rennick wrote six words about this exact pipe: \"I'll get to it in the spring.\""
+    },
+    {
+      "id": "d1-04.opening.player.05",
+      "speaker": "player",
+      "text": "Same pipe. Same wall. It froze twice the winter before Owen moved in."
+    },
+    {
+      "id": "d1-04.opening.player.06",
+      "speaker": "player",
+      "text": "Nobody told Owen. A landlord who knows his pipe freezes and says nothing can't bill the tenant when it does."
+    },
+    {
+      "id": "d1-04.opening.player.07",
+      "speaker": "player",
+      "text": "The carpet went in when Mr. Rennick bought the building in 2011. It was worn through by the door before Owen ever saw it."
+    },
+    {
+      "id": "d1-04.opening.player.08",
+      "speaker": "player",
+      "text": "Scuffs and nail holes throughout. Those aren't our words. They're the landlord's, on his own form, with his signature."
+    },
+    {
+      "id": "d1-04.opening.player.09",
+      "speaker": "player",
+      "text": "A flood is not a licence to renovate on the tenant's money."
+    },
+    {
+      "id": "d1-04.opening.strand.01",
+      "speaker": "strand",
+      "text": "The defendant left his flat empty for four days in the coldest week of the year. Something was bound to give, and it did."
+    },
+    {
+      "id": "d1-04.opening.strand.02",
+      "speaker": "strand",
+      "text": "At six in the morning, water poured through a sixty-six-year-old woman's ceiling light. Someone has to pay for that."
+    },
+    {
+      "id": "d1-04.opening.strand.03",
+      "speaker": "strand",
+      "text": "Every wall stained, every carpet ruined. My client is only asking to be put back where he was."
+    },
+    {
+      "id": "d1-04.direct.strand.01",
+      "speaker": "strand",
+      "text": "Mr. Rennick, tell the court about the building."
+    },
+    {
+      "id": "d1-04.direct.rennick.01",
+      "speaker": "rennick",
+      "text": "A fourplex on Ferry Street. I've owned it fourteen years. I look after it myself."
+    },
+    {
+      "id": "d1-04.direct.strand.02",
+      "speaker": "strand",
+      "text": "Had any pipe in that building ever frozen before?"
+    },
+    {
+      "id": "d1-04.direct.rennick.02",
+      "speaker": "rennick",
+      "text": "Never. Fourteen years, never a frozen pipe."
+    },
+    {
+      "id": "d1-04.direct.strand.03",
+      "speaker": "strand",
+      "text": "What did you find when you went up to the defendant's flat?"
+    },
+    {
+      "id": "d1-04.direct.rennick.03",
+      "speaker": "rennick",
+      "text": "Ice on the kitchen floor, water everywhere, and the thermostat turned right down."
+    },
+    {
+      "id": "d1-04.direct.strand.04",
+      "speaker": "strand",
+      "text": "You photographed the damage?"
+    },
+    {
+      "id": "d1-04.direct.rennick.04",
+      "speaker": "rennick",
+      "text": "Every room. Water stains on every wall, the carpet soaked through and ruined."
+    },
+    {
+      "id": "d1-04.direct.strand.05",
+      "speaker": "strand",
+      "text": "What did the repairs cost?"
+    },
+    {
+      "id": "d1-04.direct.rennick.05",
+      "speaker": "rennick",
+      "text": "Sixty-two hundred for Ruth's unit, twenty-one hundred to repaint, thirty-three hundred for carpet. It's all invoiced."
+    },
+    {
+      "id": "d1-04.direct.strand.06",
+      "speaker": "strand",
+      "text": "Why do you think the defendant let his flat freeze?"
+    },
+    {
+      "id": "d1-04.direct.rennick.06",
+      "speaker": "rennick",
+      "text": "Young people don't pay for the heat, so they don't care. That's the truth of it."
+    },
+    {
+      "id": "d1-04.cross.player.01",
+      "speaker": "player",
+      "text": "You told us no pipe had ever frozen. Last January your tenant wrote, \"Kitchen pipe froze again,\" and you replied, \"I'll get to it in the spring.\" Did you?"
+    },
+    {
+      "id": "d1-04.cross.rennick.01",
+      "speaker": "rennick",
+      "text": "I got busy. It thawed. It was fine after.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04.cross.player.02",
+      "speaker": "player",
+      "text": "You said the thermostat was turned right down. Its own record says eighteen degrees for four days. What did you actually see?"
+    },
+    {
+      "id": "d1-04.cross.rennick.02",
+      "speaker": "rennick",
+      "text": "The screen was dark. I assumed. The water must have shorted it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04.cross.player.03",
+      "speaker": "player",
+      "text": "How old was the carpet you want Owen to replace?"
+    },
+    {
+      "id": "d1-04.cross.rennick.03",
+      "speaker": "rennick",
+      "text": "It went in when I bought the place in 2011. Good carpet, though."
+    },
+    {
+      "id": "d1-04.cross.player.04",
+      "speaker": "player",
+      "text": "Your own move-in report says \"scuffs and nail holes throughout\". Is that your signature?"
+    },
+    {
+      "id": "d1-04.cross.rennick.04",
+      "speaker": "rennick",
+      "text": "That's my signature. Fine."
+    },
+    {
+      "id": "d1-04.cross.player.05",
+      "speaker": "player",
+      "text": "You've taken four tenants to small claims court in two years, haven't you, Mr. Rennick?"
+    },
+    {
+      "id": "d1-04.cross.rennick.05",
+      "speaker": "rennick",
+      "text": "Five. People wreck things.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-04.cross.rennick.06",
+      "speaker": "rennick",
+      "text": "I don't see that's any of your business.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-04.broken.rennick.01",
+      "speaker": "rennick",
+      "text": "All right. It froze last winter too. I meant to insulate it. It's an old building, things slide.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-04.direct.strand.07",
+      "speaker": "strand",
+      "text": "Mr. Wozniak, what do you do?"
+    },
+    {
+      "id": "d1-04.direct.wozniak.01",
+      "speaker": "wozniak",
+      "text": "Wozniak Plumbing. Thirty years. I do all of Mr. Rennick's buildings."
+    },
+    {
+      "id": "d1-04.direct.strand.08",
+      "speaker": "strand",
+      "text": "What caused the burst?"
+    },
+    {
+      "id": "d1-04.direct.wozniak.02",
+      "speaker": "wozniak",
+      "text": "The supply line under the kitchen sink froze and split. Pipes freeze when a flat gets cold."
+    },
+    {
+      "id": "d1-04.direct.strand.09",
+      "speaker": "strand",
+      "text": "So the flat must have been left cold, mustn't it?"
+    },
+    {
+      "id": "d1-04.direct.wozniak.03",
+      "speaker": "wozniak",
+      "text": "It must have been, yes."
+    },
+    {
+      "id": "d1-04.cross.player.06",
+      "speaker": "player",
+      "text": "Where does that supply line run?"
+    },
+    {
+      "id": "d1-04.cross.wozniak.01",
+      "speaker": "wozniak",
+      "text": "Up the outside wall behind the sink. The north side."
+    },
+    {
+      "id": "d1-04.cross.player.07",
+      "speaker": "player",
+      "text": "What insulation was around the pipe?"
+    },
+    {
+      "id": "d1-04.cross.wozniak.02",
+      "speaker": "wozniak",
+      "text": "Not much. Some old newspaper. I've seen worse."
+    },
+    {
+      "id": "d1-04.cross.player.08",
+      "speaker": "player",
+      "text": "Can an uninsulated line in a north wall freeze at minus thirty-eight with the heat at eighteen inside?"
+    },
+    {
+      "id": "d1-04.cross.wozniak.03",
+      "speaker": "wozniak",
+      "text": "It can. I've seen it. More than once, in the Flats."
+    },
+    {
+      "id": "d1-04.direct.strand.10",
+      "speaker": "strand",
+      "text": "Mrs. Ambrose, what happened on the morning of January third?"
+    },
+    {
+      "id": "d1-04.direct.ambrose.01",
+      "speaker": "ambrose",
+      "text": "Six in the morning, water pouring out of my ceiling light. Right onto my good chair.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04.direct.strand.11",
+      "speaker": "strand",
+      "text": "Did you notice anything about the defendant's flat while he was away?"
+    },
+    {
+      "id": "d1-04.direct.ambrose.02",
+      "speaker": "ambrose",
+      "text": "His bathroom window was open. I saw it flapping the whole time he was gone."
+    },
+    {
+      "id": "d1-04.direct.strand.12",
+      "speaker": "strand",
+      "text": "What did Mr. Rennick tell you about the defendant?"
+    },
+    {
+      "id": "d1-04.direct.ambrose.03",
+      "speaker": "ambrose",
+      "text": "Carl said the boy never turns his heat up. Never."
+    },
+    {
+      "id": "d1-04.cross.player.09",
+      "speaker": "player",
+      "text": "What kind of neighbour is Owen?"
+    },
+    {
+      "id": "d1-04.cross.ambrose.01",
+      "speaker": "ambrose",
+      "text": "Lovely. He carries my groceries up. He's a nurse, you know."
+    },
+    {
+      "id": "d1-04.cross.player.10",
+      "speaker": "player",
+      "text": "Where were you when you saw the window?"
+    },
+    {
+      "id": "d1-04.cross.ambrose.02",
+      "speaker": "ambrose",
+      "text": "In the yard, taking the garbage out. In the evening. It was dark, I suppose."
+    },
+    {
+      "id": "d1-04.cross.player.11",
+      "speaker": "player",
+      "text": "Right beside that window is the bathroom vent, and its flap is broken. Could that be what you saw flapping?"
+    },
+    {
+      "id": "d1-04.cross.ambrose.03",
+      "speaker": "ambrose",
+      "text": "Oh. I suppose it could. Something was flapping, that's all I know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04.cross.player.12",
+      "speaker": "player",
+      "text": "You don't actually know that window was open, do you, Mrs. Ambrose?"
+    },
+    {
+      "id": "d1-04.cross.ambrose.04",
+      "speaker": "ambrose",
+      "text": "I... no. I don't, dear. I thought I did.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04.cross.ambrose.05",
+      "speaker": "ambrose",
+      "text": "I know what I saw, young person.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04.broken.ambrose.01",
+      "speaker": "ambrose",
+      "text": "I don't know what I saw. I just know my ceiling came down on my good chair.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Fairbairn, what do you do?"
+    },
+    {
+      "id": "d1-04.direct.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "I'm a nurse in emergency at Westbank General. Nights, mostly."
+    },
+    {
+      "id": "d1-04.direct.player.02",
+      "speaker": "player",
+      "text": "What did you do to the flat before you went to Greyhorn?"
+    },
+    {
+      "id": "d1-04.direct.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "Heat at eighteen, every window shut and locked. I grew up there, I know what minus forty does."
+    },
+    {
+      "id": "d1-04.direct.player.03",
+      "speaker": "player",
+      "text": "You did everything a careful tenant would do, didn't you?"
+    },
+    {
+      "id": "d1-04.direct.fairbairn.03",
+      "speaker": "fairbairn",
+      "text": "Yes."
+    },
+    {
+      "id": "d1-04.direct.player.04",
+      "speaker": "player",
+      "text": "Did anyone ever warn you about that kitchen pipe?"
+    },
+    {
+      "id": "d1-04.direct.fairbairn.04",
+      "speaker": "fairbairn",
+      "text": "Never. Nobody said a word."
+    },
+    {
+      "id": "d1-04.direct.player.05",
+      "speaker": "player",
+      "text": "What was the carpet like when you moved in?"
+    },
+    {
+      "id": "d1-04.direct.fairbairn.05",
+      "speaker": "fairbairn",
+      "text": "Stained in the bedroom, worn through by the door. We wrote it on the inspection sheet."
+    },
+    {
+      "id": "d1-04.direct.player.06",
+      "speaker": "player",
+      "text": "And the walls?"
+    },
+    {
+      "id": "d1-04.direct.fairbairn.06",
+      "speaker": "fairbairn",
+      "text": "Scuffed. Nail holes all over from the last tenant. I hung two pictures."
+    },
+    {
+      "id": "d1-04.cross.strand.01",
+      "speaker": "strand",
+      "text": "You didn't leave a tap dripping, did you, Mr. Fairbairn?"
+    },
+    {
+      "id": "d1-04.cross.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "No. I didn't know to, for that pipe. Nobody told me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04.cross.strand.02",
+      "speaker": "strand",
+      "text": "Four days away, in the coldest week of the year?"
+    },
+    {
+      "id": "d1-04.cross.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "It was New Year's. I went home to my mom's."
+    },
+    {
+      "id": "d1-04.cross.strand.03",
+      "speaker": "strand",
+      "text": "You hung pictures in every room, didn't you? Nail holes everywhere?"
+    },
+    {
+      "id": "d1-04.cross.fairbairn.03",
+      "speaker": "fairbairn",
+      "text": "Two pictures! Okay, and a calendar. And a mirror.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-04.cross.fairbairn.04",
+      "speaker": "fairbairn",
+      "text": "Two pictures. The holes were there before me.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04.broken.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "Maybe I should have had someone check on it. I don't know. I'm not a plumber.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04.direct.player.07",
+      "speaker": "player",
+      "text": "Ms. Lam, what do you do?"
+    },
+    {
+      "id": "d1-04.direct.lam.01",
+      "speaker": "lam",
+      "text": "Master plumber, twenty-two years. Mostly old houses in the Flats."
+    },
+    {
+      "id": "d1-04.direct.player.08",
+      "speaker": "player",
+      "text": "Why did that pipe freeze?"
+    },
+    {
+      "id": "d1-04.direct.lam.02",
+      "speaker": "lam",
+      "text": "An uninsulated line in a north wall, minus thirty-eight with wind. At eighteen inside it will freeze. It's the wall, not the tenant."
+    },
+    {
+      "id": "d1-04.direct.player.09",
+      "speaker": "player",
+      "text": "What would it have cost to insulate it?"
+    },
+    {
+      "id": "d1-04.direct.lam.03",
+      "speaker": "lam",
+      "text": "Spray foam and a patch of drywall. Two hundred dollars, one afternoon."
+    },
+    {
+      "id": "d1-04.direct.player.10",
+      "speaker": "player",
+      "text": "Why do you think Mr. Rennick never insulated it?"
+    },
+    {
+      "id": "d1-04.direct.lam.04",
+      "speaker": "lam",
+      "text": "Cheaper not to. Until it isn't."
+    },
+    {
+      "id": "d1-04.cross.strand.04",
+      "speaker": "strand",
+      "text": "A dripping tap would have saved that pipe, wouldn't it?"
+    },
+    {
+      "id": "d1-04.cross.lam.01",
+      "speaker": "lam",
+      "text": "Probably. Most tenants don't know that trick, unless someone tells them."
+    },
+    {
+      "id": "d1-04.cross.strand.05",
+      "speaker": "strand",
+      "text": "The defendant's lawyers are paying you to be here?"
+    },
+    {
+      "id": "d1-04.cross.lam.02",
+      "speaker": "lam",
+      "text": "My usual rate. Same as I'd charge you.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-04.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "The invoices, Your Honour, every dollar of eleven thousand six hundred."
+    },
+    {
+      "id": "d1-04.exhibit.strand.02",
+      "speaker": "strand",
+      "text": "Mr. Rennick's photographs of each room."
+    },
+    {
+      "id": "d1-04.exhibit.player.01",
+      "speaker": "player",
+      "text": "The thermostat's own history, printed from the app."
+    },
+    {
+      "id": "d1-04.exhibit.player.02",
+      "speaker": "player",
+      "text": "The move-in inspection report, signed by Mr. Rennick and by Owen."
+    },
+    {
+      "id": "d1-04.exhibit.player.03",
+      "speaker": "player",
+      "text": "Two emails from last January, between Mr. Rennick and the tenant before Owen."
+    },
+    {
+      "id": "d1-04.closing.player.01",
+      "speaker": "player",
+      "text": "He told you no pipe had ever frozen. His own email says he knew, and put it off."
+    },
+    {
+      "id": "d1-04.closing.player.02",
+      "speaker": "player",
+      "text": "The thermostat says eighteen degrees, every hour Owen was away. The heat was on."
+    },
+    {
+      "id": "d1-04.closing.player.03",
+      "speaker": "player",
+      "text": "Even his own plumber says that pipe runs up the coldest wall in the building."
+    },
+    {
+      "id": "d1-04.closing.player.04",
+      "speaker": "player",
+      "text": "And his own plumber agrees: it can freeze with the heat at eighteen. He's seen it."
+    },
+    {
+      "id": "d1-04.closing.player.05",
+      "speaker": "player",
+      "text": "What Mrs. Ambrose saw flapping, in the dark, was a broken vent the landlord never fixed either."
+    },
+    {
+      "id": "d1-04.closing.player.06",
+      "speaker": "player",
+      "text": "Ms. Lam told you plainly: it's the wall, not the tenant. Two hundred dollars would have prevented all of it."
+    },
+    {
+      "id": "d1-04.closing.player.07",
+      "speaker": "player",
+      "text": "He wants a new carpet for one he put in fourteen years ago."
+    },
+    {
+      "id": "d1-04.closing.player.08",
+      "speaker": "player",
+      "text": "The walls were scuffed and full of holes before Owen moved in. The landlord signed that."
+    },
+    {
+      "id": "d1-04.closing.player.09",
+      "speaker": "player",
+      "text": "Owen left the heat on and every window shut. That is what a careful tenant does."
+    },
+    {
+      "id": "d1-04.closing.strand.01",
+      "speaker": "strand",
+      "text": "Water poured through Mrs. Ambrose's ceiling because the defendant's pipe froze."
+    },
+    {
+      "id": "d1-04.closing.strand.02",
+      "speaker": "strand",
+      "text": "His neighbour saw the window flapping open while he was away."
+    },
+    {
+      "id": "d1-04.closing.strand.03",
+      "speaker": "strand",
+      "text": "A plumber of thirty years told you: pipes freeze when a flat gets cold."
+    },
+    {
+      "id": "d1-04.closing.strand.04",
+      "speaker": "strand",
+      "text": "He didn't leave so much as a dripping tap. The simplest precaution there is."
+    },
+    {
+      "id": "d1-04.closing.strand.05",
+      "speaker": "strand",
+      "text": "You've seen the photographs. Every wall stained."
+    },
+    {
+      "id": "d1-04.closing.strand.06",
+      "speaker": "strand",
+      "text": "Every dollar is invoiced. My client is out of pocket eleven thousand six hundred dollars."
+    },
+    {
+      "id": "d1-04.closing.strand.07",
+      "speaker": "strand",
+      "text": "Pictures, a calendar, a mirror. He admitted the holes."
+    },
+    {
+      "id": "d1-04.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "The claim is dismissed. Mr. Rennick, insulate your pipes."
+    },
+    {
+      "id": "d1-04.outcome.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "I don't owe anything? I'm still paying off nursing school.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. Strand will send you a nasty letter about something. Frame it.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-04.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "Judgment for the plaintiff in part. Mr. Fairbairn will pay for what was proved, and the rest of the claim is dismissed."
+    },
+    {
+      "id": "d1-04.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Partial isn't nothing. He pays for what was really his, and not a dollar more."
+    },
+    {
+      "id": "d1-04.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Judgment for the plaintiff in full, eleven thousand six hundred dollars, with costs.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04.outcome.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "Eleven thousand dollars. That's a year of my loan.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "We'll read the transcript. Appeals from small claims are rare. Make it count if we bring one."
+    }
+  ],
+  "memento": {
+    "id": "er-mug",
+    "name": "A Westbank General emergency department mug",
+    "description": "Owen left it with a note: \"Night shift fuel. If you're ever in emergency, ask for me. Not that I hope you are.\""
+  }
+}

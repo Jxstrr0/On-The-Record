@@ -7,8 +7,8 @@ track it per save once judge and rival memory arrive (stage 2).
 
 | Character | Role | First case | What they know | Standing with the player |
 | --- | --- | --- | --- | --- |
-| Celeste Amadi | Senior associate, articling principal (defence path) | d1-01 | Gave the player the Dupuis file to see if they'd dig, then the Pelletier file (d1-02) and the Thibodeau file (d1-03). | Neutral, watching. "That'll do" after a win; an appeal talk after a loss. |
-| Judge Miriam Okafor | Provincial Court | d1-01 | Rules on the show-up motion; remembers wasted time. | Starts at 60 patience. A clean first trial earns her respect; wrong objections are remembered. |
+| Celeste Amadi | Senior associate, articling principal (defence path) | d1-01 | Gave the player the Dupuis file to see if they'd dig, then the Pelletier file (d1-02) the Thibodeau file (d1-03) and the first civil file, Fairbairn (d1-04). | Neutral, watching. "That'll do" after a win; an appeal talk after a loss. |
+| Judge Miriam Okafor | Provincial Court | d1-01, d1-04 | Rules on the show-up motion (d1-01) and the late photographs (d1-04, small claims); remembers wasted time. | Starts at 60 patience. A clean first trial earns her respect; wrong objections are remembered. |
 | Fiona Crake | Crown prosecutor (grinder) | d1-01 | Offered a peace bond if the defence found enough (d1-01); a conditional discharge in d1-03, "you prepare, so I'm offering". | Professional. Respects preparation, not theatrics. |
 | Cst. Jordan Reyes | Carrow Police Service patrol | d1-01, d1-03 | Did a show-up identification "the way Sergeant Hask trained us" (d1-01). In d1-03 he writes whole statements down now, "after the last one", but still skipped the bouncer: "closed it on the street". | If impeached or pressed on the show-up, he's embarrassed, not hostile. Returns later. |
 | Det. Sgt. Wendell Hask | Carrow Police Service | named in d1-01 | Not on screen. Trained Reyes ("close it on the street") and Natarajan ("write it up once it's settled", d1-02). | The story thread (docs/bible/WORLD.md). |
@@ -29,3 +29,10 @@ track it per save once judge and rival memory arrive (stage 2).
 | Shane Pruitt | Complainant, 31 | d1-03 | Banned from two Old Market bars. Waited by the staff door. | Hostile. A possible future accused. |
 | Teo Marangoni | Doorman, the Ballast Room | d1-03 | Heard the threat and didn't call the police (the owner's rule). | Guilty conscience; helpful if treated fairly. |
 | Grace Abernathy | Owner, the Midnight Perogy food truck | d1-03 | Filmed the start of the fight. | Friendly, chatty. Sees everything in that alley on Fridays. |
+| Pamela Strand | Landlord's lawyer, Strand Property Law (showman) | d1-04 | Offered $2,500 to settle. | Theatrical, sends nasty letters after losing. The defence path's recurring civil rival. |
+| Owen Fairbairn | Client, 29, emergency nurse at Westbank General | d1-04 | Grateful if the claim is dismissed; leaves an ER mug (memento). From Greyhorn. | A friendly face if the player ever needs a medical witness. |
+| Carl Rennick | Landlord, Rennick Holdings (fourplex on Ferry Street) | d1-04 | Knew the pipe froze the winter before. Sues tenants often. | Hostile. |
+| Stan Wozniak | Plumber, does all Rennick's buildings | d1-04 | Honest under cross: a north-wall pipe can freeze with the heat on. | Neutral. |
+| Ruth Ambrose | Tenant downstairs, 66 | d1-04 | Saw "something flapping": the broken vent. Fond of Owen. | Kind. If bullied, the judge remembers. |
+| Wing Lam | Master plumber, old houses in the Flats | d1-04 | Testified the wall, not the tenant, froze the pipe. | Friendly expert the firm can call again. |
+| Jas Mann | The flat's previous tenant | d1-04 | Forwarded last winter's emails. | Friendly. |
