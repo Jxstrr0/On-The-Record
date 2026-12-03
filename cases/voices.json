@@ -1843,6 +1843,111 @@
       "status": "cast",
       "voice": "Cathy",
       "voice_id": "PpiKXaqIckkQiEfMzlEJ"
+    },
+    "wiebe": {
+      "name": "Curtis Wiebe",
+      "direction": "Night support worker, 29. Decent, worn out, frightened of what he did.",
+      "status": "cast",
+      "voice": "Diego",
+      "voice_id": "bzJeEp3MF2SS8KECamtH"
+    },
+    "fenwick": {
+      "name": "Walt Fenwick",
+      "direction": "Shelter resident, 72. Plain-spoken, grateful, a little shaky.",
+      "status": "cast",
+      "voice": "Dusty Miller",
+      "voice_id": "iZ6BlQ9w8LYVdZKD58my"
+    },
+    "sandhu": {
+      "name": "Priya Sandhu",
+      "direction": "Shelter support worker. Honest, haunted, defensive when pushed.",
+      "status": "cast",
+      "voice": "Ash",
+      "voice_id": "2dDzpDuNxZQVoXv3ZTep"
+    },
+    "kincaid": {
+      "name": "Ruth Kincaid",
+      "direction": "Shelter executive director. Polished, protective of the shelter, cornered on the budget.",
+      "status": "cast",
+      "voice": "Tiffany",
+      "voice_id": "6fLd3vCll0LutxnciLI8"
+    },
+    "vukovic": {
+      "name": "Mile Vukovic",
+      "direction": "Retired use-of-force instructor. Calm, candid about his own past teaching.",
+      "status": "cast",
+      "voice": "Yuli",
+      "voice_id": "uRelcyofiaung47J1a7j"
+    },
+    "kavanagh": {
+      "name": "Nolan Kavanagh",
+      "direction": "One-van mover, 38. Easygoing until cornered, then indignant.",
+      "status": "cast",
+      "voice": "Christopher the Calm",
+      "voice_id": "ZVPrW2QqxPdgNjLNyOqn"
+    },
+    "basaraba": {
+      "name": "Teodor Basaraba",
+      "direction": "Jeweller, 60s, thirty-one years on Tamblyn Road. Wounded, precise, fair.",
+      "status": "cast",
+      "voice": "Viktor",
+      "voice_id": "Xh5OictnmgRO4dff7pLm"
+    },
+    "shaw": {
+      "name": "Det. Cst. Farrah Shaw",
+      "direction": "Property crimes detective. Composed, defensive about the file.",
+      "status": "cast",
+      "voice": "Lola",
+      "voice_id": "MQCqYs9QBU817XwwHCTz"
+    },
+    "rennert": {
+      "name": "Gail Rennert",
+      "direction": "Strip mall property manager. Brisk, practical, a little put upon.",
+      "status": "cast",
+      "voice": "Mimi",
+      "voice_id": "WFQEclDmwA91uPmOpB1Z"
+    },
+    "mulvaney": {
+      "name": "Brent Mulvaney",
+      "direction": "One of the crew, serving six years. Flat, unbothered, oddly honest.",
+      "status": "cast",
+      "voice": "Seth",
+      "voice_id": "s5QOPhggDAWPUtASLvqh"
+    },
+    "holowka": {
+      "name": "Reg Holowka",
+      "direction": "Mover, 22 years in the business. Matter-of-fact, amused.",
+      "status": "cast",
+      "voice": "Tony",
+      "voice_id": "iYRG51hXsf7WMZejCznl"
+    },
+    "faraday": {
+      "name": "Garrett Faraday",
+      "direction": "Laid-off grain terminal worker, 30. Soft-spoken, lonely, raw.",
+      "status": "cast",
+      "voice": "Soap",
+      "voice_id": "oWrodqVzuce4T1h9q677"
+    },
+    "lindqvist": {
+      "name": "Dawn Lindqvist",
+      "direction": "The victim's mother. Worn by grief, scrupulously fair.",
+      "status": "cast",
+      "voice": "Simone",
+      "voice_id": "4jTQ1AHQa8pGUOeRIiC8"
+    },
+    "lou": {
+      "name": "\"Lou\"",
+      "direction": "Undercover officer who played the crime boss. Calm, deliberate, sure of the technique.",
+      "status": "cast",
+      "voice": "Romulus II",
+      "voice_id": "7lJ2JuXZKHyck5zlS7XQ"
+    },
+    "gagnon": {
+      "name": "Cst. Josée Gagnon",
+      "direction": "Forensic identification officer. Precise, a little indignant nobody asked her.",
+      "status": "cast",
+      "voice": "Myriam",
+      "voice_id": "I7qs7sGMuqqIuJ1AE3eT"
     }
   }
 }

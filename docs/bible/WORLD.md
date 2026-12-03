@@ -24,7 +24,7 @@ delivery apps are part of every case.
 | Place | Character |
 | --- | --- |
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. The Sallow Grand Hotel (lobby locked to non-guests after midnight; an unheated parkade). |
-| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street, Willow Street (two-storey houses split into suites). The Ferry Street Tavern (a gravel lot out the back; the front door faces the river path). |
+| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street, Willow Street (two-storey houses split into suites). Lantern House, a 64-bed men's shelter (one overnight worker on the floor since a funding cut; a dormitory with a fire extinguisher by the door). The Ferry Street Tavern (a gravel lot out the back; the front door faces the river path). |
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. The Gantry (a bar with a back lane of dumpsters and lofts across it). The city closed the main street for eleven weeks one autumn to replace the sewer; every bar on it lost about a quarter of its business. |
 | **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
 | **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre (Westbank Remand Centre: prisoners keep their disclosure binders in their cells; every cell move is logged with a reason). Student houses; the campus rink, where pills change hands in the lot behind it. |
@@ -71,6 +71,8 @@ Provincial Police, which has a marine unit on the lake.
 | **Holloway Yard & Snow** | Gordon Holloway's landscaping and snow-clearing business; the crew wear dark parkas with reflective stripes. | c2-05 |
 | **Northline Grain Terminal** | Grain terminal in Ironbridge; fleet fuel cards kept in a locked box in the scale house; a yard fuel book since September. | c2-06 |
 | **Ironbridge Cardlock** | Commercial fuel station in Ironbridge; forty trucking companies; a pump camera since December. | c2-06 |
+| **Basaraba Jewellers** | In the Tamblyn Road strip since the 1990s; a safe room against the back wall, a rear camera that catches the edge of the next unit's door. Broken into over an Easter long weekend through a crawl hole from unit 4. The strip's lease (clause 14) allows renovation only between 10 p.m. and 7 a.m. | d3-09b |
+| **Kavanagh Haul** | One white cube van with the name and phone number on the side; one driver, Nolan Kavanagh. | d3-09b |
 | **Heights Pharmacy** | Pharmacy in the Tamblyn Road strip, Calder Heights; a height strip on the door frame and a camera over the counter. | d2-07 |
 | **Old Market Liquor** | Liquor store in Old Market; one till, a door camera; robbed at 10:51 on a Saturday night in January. | c2-07 |
 | **City of Carrow Roads** | The city's snow plows: a twelve-hour rule for operators, night route supervisors, and a controller in each plow that logs speed, blade and wing every second; no dash cameras. | d2-09 |
@@ -110,7 +112,7 @@ recognisably Canadian, never a law lesson.
 | **Court of King's Bench for Northmark** | Stage 3 and 4. Serious trials, juries from stage 3, robes. |
 | **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
-| **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
+| **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit, a property crimes unit. Licence plate readers on the main arteries (Tamblyn Road among them, d3-09b). |
 | **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). |
 | **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b); photo lineups run double-blind (d3-05a). |
 | **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). |

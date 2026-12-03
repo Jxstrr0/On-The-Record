@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 16 of 20 (slots 1 to 8). Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 18 of 20 (slots 1 to 9). Crown: 0 of 20 |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,19 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.54.0.0.** Stage 3, slot 9: two new defence files,
+  both jury trials. *R. v. Wiebe* (the shelter): manslaughter after a night
+  worker at a men's shelter held a man face down until police came; the
+  fight is self-defence and defence of a 72-year-old resident, the shelter's
+  own log ("appeared unresponsive; on release, bit") and the training slide
+  that taught the hold (Fairweather, Duquette). *R. v. Kavanagh* (the
+  tunnel): a one-van mover charged as the getaway driver in a jewellery
+  store break-in; the fight is what he knew, with his day book, the strip
+  mall's after-hours lease and a crew member who says they kept him "in the
+  cab and stupid" (Rao, Achterberg). Balance with planned prep and good
+  play: the shelter 79% (assault as the lesser verdict), the tunnel 86%.
+  Game text in slots 8 and 9 no longer names real cases or section numbers
+  (WORLD.md, "Out of scope").
 - **3 December 2026, 0.53.0.0.** Stage 3, slot 8: two new defence files.
   *R. v. Ahlquist* (the boat): a fishing guide looks back at a client's cap
   for 2.6 seconds and his boat kills a paddleboarder on Duckwater Lake;
