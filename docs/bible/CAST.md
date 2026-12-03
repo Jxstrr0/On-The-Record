@@ -35,7 +35,9 @@ player lines short.
 | --- | --- | --- |
 | **Pamela Strand** | Strand Property Law. Acts for landlords and small businesses in small claims and up. | **Showman.** Plays to the room even when there isn't one; offers "bargains"; sends nasty letters after a loss. |
 
-## Judges (about 8 recur)
+## Judges (about 10 recur)
+
+The Court of Appeal sits in panels of three from these four (docs/bible/STAGE4.md).
 
 | Judge | Court | Patience | Strictness | Habits |
 | --- | --- | --- | --- | --- |
@@ -45,8 +47,10 @@ player lines short.
 | **Justice Harold Venn** | King's Bench | 55 | 0.7 | Old school, robes just so, slow and exact. |
 | **Justice Sunita Rao** | King's Bench | 60 | 0.5 | Modern, efficient, likes clean exhibits. |
 | **Justice Colm Fairweather** | King's Bench | 65 | 0.5 | Folksy jury instructions; secretly the strictest on disclosure. |
-| **Justice Adaeze Nwosu** | Court of Appeal | 60 | 0.7 | Leads the panel; asks the question you hoped nobody would. |
-| **Justice Pierre Lamontagne** | Court of Appeal | 55 | 0.6 | Gentle, precise, quotes the trial transcript from memory. |
+| **Chief Justice Margaret Strathearn** | Court of Appeal | 55 | 0.7 | Presides whenever she sits; courteous, brisk, asks the last question and the hardest. |
+| **Justice Anders Holmgren** | Court of Appeal | 60 | 0.7 | A former trial judge; reads the jury charge back to counsel word for word. |
+| **Justice Ravi Kalsi** | Court of Appeal | 65 | 0.6 | A former Legal Aid lawyer; kind to appellants, merciless to junk science. |
+| **Justice Irina Ivanova** | Court of Appeal | 50 | 0.8 | A former Crown; defers to juries unless shown why not; the likeliest dissent. |
 
 ## Police
 
@@ -71,3 +75,21 @@ Achterberg and Duquette are senior colleagues down the hall.
 | **Lorna Feist** | Legal aid defence. Grinder. Knows every client by name. First case c1-01. |
 | **Ines Haldane** | Private defence. Showman. Wins on cross. First case c1-02. |
 | **Gideon Marr** | Big-firm defence. Technician. Bills in six-minute units, objects in three. First case c1-03. |
+
+## Your own firm (stage 4, both paths)
+
+The player founds their own firm,
+then hires from a small staff written in advance, one after each stage 4
+verdict, or nobody (`cases/career/firm.json` `practice`). Until an associate
+is hired, the client the player passes goes to a contract lawyer.
+
+| Character | Who | Brings |
+| --- | --- | --- |
+| **Orla Ishikawa** | Associate. Five years at Legal Aid Northmark, trained by Lorna Feist. | Takes the criminal files you pass; one more action point in every witness phase. |
+| **Obi Abara** | Associate. Seven years in Gideon Marr's litigation group. | Takes the corporate and injury files you pass, and wins more of them. |
+| **Zofia Brandao** | Investigator. Eleven years a Carrow Police detective. | One more prep day on every file. |
+| **Lucien Halasz** | Paralegal. Twenty-two years a court reporter at the Law Courts. | You can always see where the jury and the bench stand. |
+
+Stage 4 opponents are the familiar ones, now facing the founder: Crake,
+Duquette and Achterberg for the Crown; Gideon Marr and Pamela Strand for
+civil defendants.

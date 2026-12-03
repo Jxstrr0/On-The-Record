@@ -455,3 +455,37 @@ mentored junior appears in later cases, through `firm:mentor:<id>` scenes.
 | Beatrix Dufort | Junior Crown (Crown junior; jury-reader) | Stage 3 start | Taught high school drama for twenty years before law school. | Mentored, if chosen. |
 | Rafael Duquette | Crown, King's Bench; the Crown path's colleague, the defence path's showman opponent | Stage 3 | Takes the file the player passes on the Crown path; prosecutes the player on the defence path. | Colleague or rival, by path. |
 | Margot Vance | Chief Crown Prosecutor | c2-10 | Promotes the Crown player to Senior Crown at the stage 2 review. At the stage 3 review: "The deputy's chair is yours if you want it. I don't think you do." The Crown player leaves to found a defence firm (stage 4). | Watching. |
+
+## Stage 4: your own firm (both paths)
+
+Stage 4 files are shared: the same file on both paths, from the defence or
+plaintiff's side (docs/bible/STAGE4.md). The mentored junior follows the
+founder to the new firm and keeps their perk; case files still greet them
+through `firm:mentor:<id>` scenes, with all six juniors in the cast. The
+firm's own staff are hired after each verdict (`cases/career/firm.json`
+`practice`) and appear through `firm:staff:<id>` scenes.
+
+| Character | Role | First case | What they know | Standing with the player |
+| --- | --- | --- | --- | --- |
+| Orla Ishikawa | Associate, criminal (second-chair) | Firm phase | Five years at Legal Aid Northmark, trained by Lorna Feist: "I ask one question too many. It's usually the one that matters." Takes the criminal files the founder passes once hired. | Hired, if chosen. |
+| Obi Abara | Associate, corporate and injury | Firm phase | Seven years in Gideon Marr's litigation group, "burying plaintiffs in paper". Takes the corporate and injury files the founder passes once hired. | Hired, if chosen. |
+| Zofia Brandao | Investigator (prep-day) | Firm phase | Eleven years a Carrow Police detective; left Major Crimes because she "didn't like how some files got closed". | Hired, if chosen. |
+| Lucien Halasz | Paralegal (jury-reader) | Firm phase | Twenty-two years a court reporter at the Law Courts; reads a judge's lean before she knows it. | Hired, if chosen. |
+| Fiona Crake | Crown, King's Bench; across the aisle on both paths | s4-01a | Prosecutes Marit Arneson for first-degree murder; offers manslaughter and eight years. To a defence-path founder: "Your first trial was against me, over a porch light." To a Crown-path founder, her former junior: "I trained you to read the whole file." | Respects preparation; honest about her case when it thins. |
+| Justice Colm Fairweather | Court of King's Bench | s4-01a | Heard R. v. Arneson (a jury); keeps out the toxicologist's "repeated doses" opinion on a defence motion, because it rests on an email nobody will swear to. "As thin as March ice, but that goes to weight." | As before. |
+| Marit Arneson | Accused, 48, a dental hygienist, Calder Heights | s4-01a | Bought the Ashdown antifreeze because Tor texted her to; called the Northmark Nurse Line on the Saturday; put him to sleep in the den on the Friday, angry, thinking he was drunk. Leaves the founder Tor's snowmobile key on a foam float (via her sister). | Desperate; worries about the dog. |
+| Tor Arneson | Deceased, 53, parts manager at a farm equipment dealer | s4-01a | Mixed sixty-forty coolant for his 1979 snowmobile in a sports drink bottle on his workbench; told triage he "drank from the wrong bottle in the garage". Tripled his life insurance with Lodestar Life the week after his brother's funeral. | (Deceased.) |
+| Irene Pasternak | The Arnesons' neighbour, 71 | s4-01a | Heard Marit say "Some days I could kill him" the morning after Tor's sprinkler drowned her tomatoes; saw the green jug carried into the garage. | Proud of her eyes. |
+| Dr. Lydia Paskal | Forensic toxicologist, Northmark Forensic Laboratory | s4-01a | Her "repeated ingestion" opinion rests on Det. Sgt. Brecken's email, not a statement; concedes one large swallow untreated for two days looks the same. | Honest when cornered. |
+| Det. Sgt. Warren Brecken | Carrow Police Service, Major Crimes | s4-01a | Charted Tor's four snowmobile searches as "re: antifreeze"; held item 31 without testing it. | Defensive; "I go where the evidence goes." |
+| Garth Imrie | Insurance agent, Lodestar Life | s4-01a | Tor came in alone to triple his cover: "My brother left his wife a mortgage and a casserole dish." | Genial. |
+| Priscilla Nyambura | Emergency triage nurse, Westbank General | s4-01a | Wrote "drank from the wrong bottle in the garage" word for word; never called by police. | Exact, unhurried. |
+| Justice Sunita Rao | Court of King's Bench | s4-01b | Heard Sabourin v. Westbank General (judge alone); keeps out Dr. Thursby's opinion on causation on the plaintiff's motion, as a treating physician too close to it. | As before. |
+| Gideon Marr | Counsel for Westbank General and Dr. Thackeray | s4-01b | Offers $650,000 and costs, no admission. To a defence-path founder: "Last time I sued your client. Now you're suing mine." To a Crown-path founder: "Now you send invoices. Welcome to my side of the street." | Cool; gracious in defeat. |
+| Manon Sabourin | Plaintiff, 41, Carrow school bus driver (Route 14, Calder Heights) for twenty-two years | s4-01b | Slipped at the bus yard, tore a vertebral artery; sent home from Westbank General as inner-ear vertigo at 3:40 a.m.; a major stroke by 8:40. Walks with a cane; school bus licence cancelled. Leaves the founder her laminated Route 14 card. | Slow, careful speech; stubborn. |
+| Denis Sabourin | Manon's husband, an electrician | s4-01b | Heard Manon tell the doctor about her neck: "probably slept on it funny." | Protective. |
+| Dr. Farida Rahimi | Emergency physician (plaintiff's expert, from another province) | s4-01b | "'Neuro grossly normal' isn't an exam for dizziness." | Brisk. |
+| Dr. Ama Boateng | Stroke neurologist (plaintiff's expert) | s4-01b | Admitted, more likely than not no big stroke; if one came at eight on a ward, "the clot is out by nine". | Calm, exact. |
+| Tracy Ebbels | Triage nurse, Westbank General | s4-01b | Triaged Manon level 4 as "anxious" off a six-year-old prescription; skipped the hospital's stroke screen. | Overworked; honest when pinned. |
+| Dr. Owain Thackeray | Emergency physician, Westbank General (a defendant) | s4-01b | Typed "gait steady" at 10:41 a.m., after Manon came back by ambulance; eleven hours into his shift. | Exhausted, decent. |
+| Dr. Malcolm Thursby | Chief of neurology, Westbank General | s4-01b | Treated Manon the morning of the stroke and decided against clot retrieval; the defence's expert. | Assured. |

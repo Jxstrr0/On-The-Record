@@ -59,7 +59,7 @@ chair on both paths (`path: "shared"`). Recall scenes tell the paths apart
 with `past:` ids (a defence-path player has fought these Crowns; a Crown-path
 player sat beside them). Difficulty 5 throughout. Prosecutors: Crake,
 Duquette, Achterberg. Civil opponents: Marr, Strand. Working titles and
-names, checked when each case is written.
+names, checked when each case is written. Written so far: slot 1 (0.69.0.0).
 
 | Slot | Court | File A | File B |
 | --- | --- | --- | --- |

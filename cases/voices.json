@@ -2760,6 +2760,97 @@
       "status": "cast",
       "voice": "David Baker confident calm mature male",
       "voice_id": "fxnZk29PIJ3WKEC9MDEo"
+    },
+    "marit": {
+      "name": "Marit Arneson",
+      "direction": "48, dental hygienist on trial for her husband's murder. Worn out, guilty about the den, flashes of anger; never theatrical.",
+      "status": "cast",
+      "voice": "Sarah - Mature, Reassuring, Confident",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL"
+    },
+    "pasternak": {
+      "name": "Irene Pasternak",
+      "direction": "71, the neighbour. Sharp, proud of her eyes and her garden, a faint Ukrainian lilt from her parents' kitchen.",
+      "status": "cast",
+      "voice": "Natasha - Russian Accent",
+      "voice_id": "rl5Q2u6U81iTG1BKztyX"
+    },
+    "paskal": {
+      "name": "Dr. Lydia Paskal",
+      "direction": "Forensic toxicologist. Precise, calm, honest when cornered.",
+      "status": "cast",
+      "voice": "Alice",
+      "voice_id": "8O5vViJCUYRgsvPMOyYD"
+    },
+    "brecken": {
+      "name": "Det. Sgt. Warren Brecken",
+      "direction": "Major Crimes, mid-fifties. Solid, a little defensive, sure of himself until he isn't.",
+      "status": "cast",
+      "voice": "Brian - Deep, Resonant and Comforting",
+      "voice_id": "nPczCjzI2devNBz1zQrb"
+    },
+    "imrie": {
+      "name": "Garth Imrie",
+      "direction": "Small-town insurance agent. Genial, chatty, careful with numbers.",
+      "status": "cast",
+      "voice": "Gerard",
+      "voice_id": "tu4E71HisVMyRN07YcMz"
+    },
+    "nyambura": {
+      "name": "Priscilla Nyambura",
+      "direction": "Emergency triage nurse, nineteen years in. Calm, exact, unhurried.",
+      "status": "cast",
+      "voice": "Sunshine",
+      "voice_id": "ILOi7c78ZjOMihNakIBb"
+    },
+    "sabourin": {
+      "name": "Manon Sabourin",
+      "direction": "41, school bus driver after a stroke. Speech a little slow and careful; warm, stubborn, tired.",
+      "status": "cast",
+      "voice": "Nina's voice",
+      "voice_id": "LNVXn1lnKVIQThBEHgdF"
+    },
+    "denis": {
+      "name": "Denis Sabourin",
+      "direction": "Manon's husband, an electrician. Plain-spoken, protective, angry under it.",
+      "status": "cast",
+      "voice": "Ford",
+      "voice_id": "My3hwbR7YfcS0UqtIcVX"
+    },
+    "rahimi": {
+      "name": "Dr. Farida Rahimi",
+      "direction": "Emergency physician, twenty years in. Brisk, clear, a little dry.",
+      "status": "cast",
+      "voice": "Romana",
+      "voice_id": "XKIjyhlygHsohdlVo1S2"
+    },
+    "boateng": {
+      "name": "Dr. Ama Boateng",
+      "direction": "Stroke neurologist. Calm, exact, kind.",
+      "status": "cast",
+      "voice": "funmi caim and friendly",
+      "voice_id": "kRUG5Aq4biseM3kDMqeR"
+    },
+    "ebbels": {
+      "name": "Tracy Ebbels",
+      "direction": "Triage nurse. Overworked, defensive, honest when pinned.",
+      "status": "cast",
+      "voice": "Callah- Calm & Social Media Friendly",
+      "voice_id": "aGPsz2volAoUhZwZKFw5"
+    },
+    "thackeray": {
+      "name": "Dr. Owain Thackeray",
+      "direction": "Emergency physician, forties. Exhausted, decent, defensive until he isn't.",
+      "status": "cast",
+      "voice": "David - Podcast Host",
+      "voice_id": "TEqcoTRXckhMX663aPpQ"
+    },
+    "thursby": {
+      "name": "Dr. Malcolm Thursby",
+      "direction": "Chief of neurology, sixties. Assured, courteous, used to being right.",
+      "status": "cast",
+      "voice": "Sheldon - Authoritative & Confident",
+      "voice_id": "dOjZhQQ7H59oEb9vGqKm"
     }
   }
 }
