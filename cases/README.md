@@ -17,6 +17,7 @@ list in `game/main.ts`.
 | `c1-02-bench-door` | Crown, 1 | R. v. Kostiuk | Assault (a minor hockey referee) |
 | `c1-03-deposit` | Crown, 1 | R. v. Sandvik | Fraud under $5,000 (a renovation deposit) |
 | `c1-04-snowbank` | Crown, 1 | R. v. Haugen | Uttering threats (burn, or bury?) |
+| `c1-05-bus-shelter` | Crown, 1 | R. v. Strom | Impaired driving, cannabis (who was driving?) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 Script sheets (line ID, character, text, emotion, voice file name) will live

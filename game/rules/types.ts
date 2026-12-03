@@ -195,8 +195,12 @@ export interface CaseFile {
     /** The intake scene: the file handed over, the first meeting. */
     lines?: string[];
   };
-  /** Scenes after the verdict or deal, by the player's outcome. */
-  outcomes?: Partial<Record<'win' | 'partial' | 'loss', string[]>>;
+  /**
+   * Scenes after the verdict or deal, by the player's outcome. `withdrawn`
+   * plays instead of `partial` when the Crown withdraws the charge, because
+   * the partial scene is usually written for the plea deal.
+   */
+  outcomes?: Partial<Record<'win' | 'partial' | 'loss' | 'withdrawn', string[]>>;
   cast: CastMember[];
   /** Cast ids for the player's counsel and the other side's. */
   counsel: { player: string; opponent: string };

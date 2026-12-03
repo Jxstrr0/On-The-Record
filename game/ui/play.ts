@@ -585,7 +585,8 @@ export class PlayScreen {
           recordNote,
         ),
         this.appealCard(),
-        this.dialogue(this.c.outcomes?.[r.outcome]),
+        // A withdrawn charge has its own scene: the partial one is written for the deal.
+        this.dialogue(r.via === 'withdrawn' ? this.c.outcomes?.withdrawn : this.c.outcomes?.[r.outcome]),
         el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),
         this.button('Play the case again', () => {
           clearRun();

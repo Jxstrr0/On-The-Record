@@ -34,6 +34,10 @@
       "c1-04.outcome.bergeron.03",
       "c1-04.outcome.bellamy.01",
       "c1-04.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-04.outcome.bergeron.04",
+      "c1-04.outcome.crake.04"
     ]
   },
   "cast": [
@@ -1826,6 +1830,16 @@
       "id": "c1-04.outcome.crake.03",
       "speaker": "crake",
       "text": "Two letters and a doubt. Go back over what you handed Feist, and what you prepared your witnesses to say about it."
+    },
+    {
+      "id": "c1-04.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn. Gentlemen, may I suggest sharing a snowblower."
+    },
+    {
+      "id": "c1-04.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Some neighbour cases should end quietly. Just make sure it wasn't because you blinked first."
     }
   ],
   "memento": {

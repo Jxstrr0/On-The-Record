@@ -54,6 +54,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `evidence` | `id`, `name`, `description`, `side`, `through` (witness ids), `effects`, optional `requires`, `excludedBy`, `lines` |
 | `closing` | points: `id`, `party`, `label`, `issue`, `delta`, `needs`, `lines` |
 | `lesser` | optional: `issues` that alone give a partial result, and its `label` |
+| `outcomes` | line ids for the scene after the result: `win`, `partial`, `loss`, and on the Crown path `withdrawn` (plays instead of `partial` when the Crown withdraws, since `partial` is usually the deal). Write them so they fit any route the player took |
 | `lines` | every scripted line: `id`, `speaker`, `text`, `emotion` |
 | `memento` | what the case leaves in the office: `id`, `name`, `description` |
 
