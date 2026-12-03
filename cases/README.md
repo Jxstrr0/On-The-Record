@@ -35,6 +35,7 @@ list in `game/main.ts`.
 | `c2-07-second-man` | Crown, 2 | R. v. Okoro | Robbery (a liquor store) |
 | `d2-08-door-staff` | Defence, 2 | Pruitt v. Kostash | Small claim: $14,500 for a broken wrist |
 | `c2-08-cyclist` | Crown, 2 | R. v. Delorme | Dangerous driving causing bodily harm (a delivery driver) |
+| `d2-09-whiteout` | Defence, 2 | R. v. Dyck | Dangerous driving causing bodily harm (a city snowplow) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice

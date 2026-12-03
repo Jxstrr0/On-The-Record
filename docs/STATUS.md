@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 8 of 10 (d2-01 to d2-08). Crown: 8 of 10 (c2-01 to c2-08). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 9 of 10 (d2-01 to d2-09). Crown: 8 of 10 (c2-01 to c2-08). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,23 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.36.0.0.** Defence stage 2, case 9: R. v. Dyck
+  (d2-09-whiteout), dangerous driving causing bodily harm, in front of Lisle
+  with Crake prosecuting, difficulty 4. A city plow operator on his
+  fourteenth hour hit Colleen Bayliss, a hospital porter crossing mid-block
+  on Bridge Road in a whiteout. Crake keeps it simple: tired, too fast,
+  never saw her. The defence finds the night she can't keep simple: the
+  plow's own controller log (31 km/h and braking, not the GPS's 38), the
+  radio log where Dyck said "I'm done" at hour twelve and his supervisor
+  said "Negative", the airport's weather record (the city pulled its own
+  buses), and an engineer who sat in the cab: a person appears at 22 metres
+  and a plow needs 30 to stop. Ms. Bayliss is honest and doesn't want him
+  jailed. A defence motion keeps out a remark from an operator nobody
+  called. Offer: careless driving and a fine. Balance (bots, 300 runs,
+  defence effects at 80%): no prep loses; planned prep wins 100%; the radio
+  route about 79%; the engineer's route about 85%; the radio log with the
+  engineer 100%.
 
 - **3 December 2026, 0.35.0.0.** Crown stage 2, case 8: R. v. Delorme
   (c2-08-cyclist), dangerous driving causing bodily harm, in front of
