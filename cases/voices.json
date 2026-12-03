@@ -1192,6 +1192,111 @@
       "status": "cast",
       "voice": "Apple - Hip, fun, relatable & conversational narrator",
       "voice_id": "rhKGiHCLeAC5KPBEZiUq"
+    },
+    "venn": {
+      "name": "Justice Harold Venn",
+      "direction": "King's Bench justice. Old school, slow and exact, robes just so. Dry; never raises his voice. Hates a leading question more than a lie.",
+      "status": "cast",
+      "voice": "Tucker Thomas",
+      "voice_id": "EI3BL0ECeQayX8N4doHx"
+    },
+    "rao": {
+      "name": "Justice Sunita Rao",
+      "direction": "King's Bench justice. Modern and efficient; short, clear sentences. Warm to a tidy exhibit book, cool to waffle.",
+      "status": "cast",
+      "voice": "Kayleigh - Poised Tech Tutorial Narrator",
+      "voice_id": "fK3Sm9ujL18r46zw0ri0"
+    },
+    "kwan": {
+      "name": "Odessa Kwan",
+      "direction": "Your junior (stage 3 on). Ten years a paralegal before law school; practical, wry, knows every registry clerk by name.",
+      "status": "cast",
+      "voice": "Cristina - Kind & Knowledgable",
+      "voice_id": "nNxSR5cEfEZoafhHixd1"
+    },
+    "takeda": {
+      "name": "Jun Takeda",
+      "direction": "Your junior (stage 3 on). Late twenties, moot court finalist; quick, precise, a little eager.",
+      "status": "cast",
+      "voice": "Aman - Conversational",
+      "voice_id": "gmGN00alXgfIBJ4END4p"
+    },
+    "petrakis": {
+      "name": "Sloane Petrakis",
+      "direction": "Your junior (stage 3 on). Two summers as a King's Bench clerk; quiet, observant, reads a jury box like a book.",
+      "status": "cast",
+      "voice": "Bri - Calm, Warm, Reassuring",
+      "voice_id": "pzXYLespwi48YnRBYxIW"
+    },
+    "kerekes": {
+      "name": "Laszlo Kerekes",
+      "direction": "Site foreman, 51, thirty years on bridges. Plain-spoken and proud; carries the fall like a weight.",
+      "status": "cast",
+      "voice": "Q. Patrick - Raspy, Trustworthy, Unpretentious",
+      "voice_id": "7oES1ORyeFJLVrsZXtP7"
+    },
+    "paquin": {
+      "name": "Jesse Paquin",
+      "direction": "Labourer, 23, the man who fell. Still on a cane; not angry at anyone, just wants it to make sense.",
+      "status": "cast",
+      "voice": "Loyal - Conversational & Casual",
+      "voice_id": "6ERVtmmxU0xToHKMxwW2"
+    },
+    "vachon": {
+      "name": "Rudy Vachon",
+      "direction": "Concrete pump operator. Blunt, defensive about his own part in the day.",
+      "status": "cast",
+      "voice": "Ian F",
+      "voice_id": "fqC6xtOMah88mCmagyZC"
+    },
+    "thorvaldson": {
+      "name": "Gail Thorvaldson",
+      "direction": "Inspector, Northmark Occupational Safety. Measured, procedural, careful with words.",
+      "status": "cast",
+      "voice": "Aubrey- Warm, Natural",
+      "voice_id": "WW6sLeD5qongZzLpuGuQ"
+    },
+    "fiorillo": {
+      "name": "Teague Fiorillo",
+      "direction": "Rigger, Span & Line Rigging. Calm and technical; a man who checks his own knots twice.",
+      "status": "cast",
+      "voice": "Fred - calm and instructive",
+      "voice_id": "dOHn4Joj5rlcMhFyPfvo"
+    },
+    "annelise": {
+      "name": "Annelise Mahler",
+      "direction": "Your client, 58, the daughter cut out of the will. Tired, grieving, guilty about the distance; flashes of anger.",
+      "status": "cast",
+      "voice": "Keane",
+      "voice_id": "WZzHq9KPoDqkXbZ96PW1"
+    },
+    "osei": {
+      "name": "Dr. Abena Osei",
+      "direction": "Elsa Mahler's family doctor. Precise and kind; won't overstate a finding.",
+      "status": "cast",
+      "voice": "Elizabeth - Warm, Friendly, Natural",
+      "voice_id": "ObbU4xcKKSzU1A5fzq7m"
+    },
+    "fontaine": {
+      "name": "Dolores Fontaine",
+      "direction": "Live-in caregiver, 52. Devoted and defensive; years of night shifts in her voice.",
+      "status": "cast",
+      "voice": "Rachelle -  warm, confident",
+      "voice_id": "an7YTFF59ZoP0C1a8Isz"
+    },
+    "ogilvie": {
+      "name": "Trent Ogilvie",
+      "direction": "A strip-mall wills lawyer. Glib until his own file is read back to him.",
+      "status": "cast",
+      "voice": "Ashley Gordon - expressive, cool & clear",
+      "voice_id": "MPg42ZNt9M5HK0OndUTJ"
+    },
+    "rioux": {
+      "name": "Bernice Rioux",
+      "direction": "Neighbour, 79, forty years across the street. Chatty, loyal to everyone, honest by accident.",
+      "status": "cast",
+      "voice": "Linda – Gentle Mom Storytime Voice",
+      "voice_id": "0mLOQqwA3kovxF1ID7z6"
     }
   }
 }

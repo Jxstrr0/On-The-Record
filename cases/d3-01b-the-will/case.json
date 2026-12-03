@@ -1,0 +1,1741 @@
+{
+  "id": "d3-01b-the-will",
+  "title": "Mahler v. Fontaine",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: a claim to set aside a will",
+    "summary": "Elsa Mahler, 88, died in March in her Calder Heights bungalow. For thirty years her will left everything to her only child, Annelise. Eight months before she died she signed a new one: the house and nearly all of the $900,000 estate to Dolores Fontaine, her live-in caregiver for three years, and $20,000 to Annelise. Annelise asks the court to set the new will aside. She carries the burden, on the balance of probabilities.",
+    "client": "annelise",
+    "prepDays": 5,
+    "lines": [
+      "d3-01b.intake.ostrander.01",
+      "d3-01b.intake.player.01",
+      "d3-01b.intake.ostrander.02",
+      "d3-01b.intake.annelise.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-01b.outcome.rao.01",
+      "d3-01b.outcome.annelise.01",
+      "d3-01b.outcome.ostrander.01"
+    ],
+    "partial": [
+      "d3-01b.outcome.rao.02",
+      "d3-01b.outcome.annelise.02",
+      "d3-01b.outcome.ostrander.02"
+    ],
+    "loss": [
+      "d3-01b.outcome.rao.03",
+      "d3-01b.outcome.annelise.03",
+      "d3-01b.outcome.ostrander.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "ostrander",
+      "name": "Hugh Ostrander",
+      "role": "senior partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "annelise",
+      "name": "Annelise Mahler",
+      "role": "your client, 58, Elsa Mahler's daughter"
+    },
+    {
+      "id": "osei",
+      "name": "Dr. Abena Osei",
+      "role": "Elsa Mahler's family doctor"
+    },
+    {
+      "id": "fontaine",
+      "name": "Dolores Fontaine",
+      "role": "Elsa Mahler's live-in caregiver, 52"
+    },
+    {
+      "id": "ogilvie",
+      "name": "Trent Ogilvie",
+      "role": "the lawyer who drew the new will"
+    },
+    {
+      "id": "rioux",
+      "name": "Bernice Rioux",
+      "role": "Elsa Mahler's neighbour, 79"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:devoted",
+      "fact:roof-loan"
+    ],
+    "themes": [
+      {
+        "id": "her-wishes",
+        "label": "Her wishes",
+        "issues": [
+          "knowledge"
+        ],
+        "lines": [
+          "d3-01b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "three-years",
+        "label": "Three years of care",
+        "issues": [
+          "influence"
+        ],
+        "lines": [
+          "d3-01b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "sharp",
+        "label": "Sharp as a tack",
+        "issues": [
+          "capacity"
+        ],
+        "lines": [
+          "d3-01b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "capacity",
+      "name": "Capacity",
+      "question": "Did Elsa lack the capacity to make a new will: to know her property, her family, and what she was doing?",
+      "start": 38
+    },
+    {
+      "id": "influence",
+      "name": "Undue influence",
+      "question": "Did Dolores Fontaine overbear Elsa's will to get the new one?",
+      "start": 46
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge and approval",
+      "question": "Did Elsa not truly know and approve what the new will said?",
+      "start": 48
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-annelise",
+        "label": "Meet Annelise at her hotel downtown",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She drove in from Greyhorn.",
+        "summary": "Annelise visited her mother monthly from Greyhorn, three hours each way. The old will, drawn by the family's lawyer in 1994, left everything to her. Her mother's family doctor was Dr. Osei. In the last year, when Annelise phoned, Dolores usually answered and said Elsa was resting.",
+        "reveals": [
+          "fact:old-will",
+          "fact:gp",
+          "fact:calls-answered"
+        ],
+        "lines": [
+          "d3-01b.lead.annelise.01"
+        ]
+      },
+      {
+        "id": "gp-records",
+        "label": "Get Dr. Osei's clinical notes",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The doctor saw her every month.",
+        "summary": "Four months before the new will: a cognitive screen, 19 out of 30, \"moderate impairment\". The note: \"Repeats questions. Believes her late husband is at the cottage. Cannot say who manages her banking.\"",
+        "requires": [
+          "fact:gp"
+        ],
+        "reveals": [
+          "ev:moca",
+          "fact:confused-money"
+        ],
+        "lines": [
+          "d3-01b.lead.player.01"
+        ]
+      },
+      {
+        "id": "lawyer-file",
+        "label": "Subpoena the drafting lawyer's file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who drew the new will, and how?",
+        "summary": "Trent Ogilvie, a lawyer in a Tamblyn Road strip mall, met Elsa once, for forty minutes. Dolores booked the appointment, drove her, and paid his bill from Elsa's chequing account. His note: \"D.F. present to assist client's hearing.\" There are no notes of any questions about Elsa's property or family.",
+        "reveals": [
+          "ev:lawyer-file",
+          "fact:dee-in-room"
+        ],
+        "lines": [
+          "d3-01b.lead.player.02"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Get Elsa's bank records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The money tells its own story.",
+        "summary": "Two months before the new will, Dolores was added as a joint holder on Elsa's chequing account. Over the last year, $38,000 moved from Elsa's accounts to Dolores, described as \"wages\" and \"gift\". The agency already paid her wages.",
+        "reveals": [
+          "ev:bank",
+          "fact:joint"
+        ],
+        "lines": [
+          "d3-01b.lead.player.03"
+        ]
+      },
+      {
+        "id": "agency",
+        "label": "Read the care agency's file on Dolores",
+        "kind": "records",
+        "days": 2,
+        "teaser": "She came through an agency.",
+        "summary": "Comfort at Home Care's policy forbids caregivers to accept gifts over $100. In 2022, at a previous client's home, Dolores was given a written warning for accepting $5,000 \"for her daughter's tuition\". She returned it.",
+        "reveals": [
+          "ev:agency-warning"
+        ],
+        "lines": [
+          "d3-01b.lead.player.04"
+        ]
+      },
+      {
+        "id": "neighbour",
+        "label": "Talk to the neighbour across the street",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Bernice Rioux has lived across from Elsa for forty years.",
+        "summary": "Bernice is fond of Dolores and will say so: Elsa called her \"my angel\". But she also says Dolores kept Elsa's phone in her apron pocket, and Elsa stopped coming to Thursday bridge the spring before the will.",
+        "reveals": [
+          "fact:phone-apron",
+          "fact:bridge-stopped"
+        ],
+        "lines": [
+          "d3-01b.lead.rioux.01"
+        ]
+      },
+      {
+        "id": "pastor",
+        "label": "Ask at Elsa's church",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She went every Sunday.",
+        "summary": "The pastor remembers Elsa fondly, but she stopped coming two years ago and he hasn't seen her since. He knows nothing about the will.",
+        "reveals": [],
+        "lines": [
+          "d3-01b.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [],
+  "offer": {
+    "label": "Settle: the house to Dolores, the savings to Annelise",
+    "terms": "The estate is split by agreement. Dolores keeps the house; Annelise takes the savings and investments, about $420,000. Each side pays its own costs.",
+    "pressure": {
+      "ids": [
+        "ev:moca",
+        "ev:lawyer-file",
+        "ev:bank",
+        "ev:agency-warning"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d3-01b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "losing-her-way",
+      "label": "A mother losing her way",
+      "summary": "Elsa was eighty-eight and failing. She didn't understand what she was signing, and the will it replaced had stood for thirty years.",
+      "themes": [
+        {
+          "id": "thirty-years",
+          "label": "Thirty years, one will",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d3-01b.opening.player.01"
+          ]
+        },
+        {
+          "id": "husband",
+          "label": "She asked for her husband",
+          "issues": [
+            "capacity"
+          ],
+          "lines": [
+            "d3-01b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dees-lawyer",
+      "label": "Dee's lawyer, Dee's appointment",
+      "summary": "Dolores found the lawyer, booked him, drove Elsa there, sat in the room and paid him from Elsa's account.",
+      "requires": [
+        "ev:lawyer-file"
+      ],
+      "shift": {
+        "influence": 4,
+        "knowledge": 2
+      },
+      "themes": [
+        {
+          "id": "in-the-room",
+          "label": "In the room",
+          "issues": [
+            "influence"
+          ],
+          "lines": [
+            "d3-01b.opening.player.03"
+          ]
+        },
+        {
+          "id": "forty-minutes",
+          "label": "Forty minutes",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d3-01b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nineteen",
+      "label": "Nineteen out of thirty",
+      "summary": "Her own doctor found moderate impairment four months before the will. She couldn't say who did her banking.",
+      "requires": [
+        "ev:moca"
+      ],
+      "shift": {
+        "capacity": 4
+      },
+      "themes": [
+        {
+          "id": "the-score",
+          "label": "Nineteen out of thirty",
+          "issues": [
+            "capacity"
+          ],
+          "lines": [
+            "d3-01b.opening.player.05"
+          ]
+        },
+        {
+          "id": "banking",
+          "label": "Who does your banking?",
+          "issues": [
+            "capacity",
+            "knowledge"
+          ],
+          "lines": [
+            "d3-01b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "annelise",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ann-decline",
+          "topic": "Her mother's last year",
+          "lines": [
+            "d3-01b.direct.player.01",
+            "d3-01b.direct.annelise.01"
+          ],
+          "effects": {
+            "capacity": 5
+          }
+        },
+        {
+          "id": "ann-old-will",
+          "topic": "The old will",
+          "lines": [
+            "d3-01b.direct.player.02",
+            "d3-01b.direct.annelise.02"
+          ],
+          "effects": {
+            "knowledge": 4
+          }
+        },
+        {
+          "id": "ann-calls",
+          "topic": "The phone",
+          "lines": [
+            "d3-01b.direct.player.03",
+            "d3-01b.direct.annelise.03"
+          ],
+          "effects": {
+            "influence": 4
+          }
+        },
+        {
+          "id": "ann-lead",
+          "topic": "She was controlling her",
+          "lines": [
+            "d3-01b.direct.player.04",
+            "d3-01b.direct.annelise.04"
+          ],
+          "effects": {
+            "influence": 7
+          },
+          "objection": "leading"
+        }
+      ],
+      "cross": [
+        {
+          "id": "ann-x-monthly",
+          "kind": "question",
+          "topic": "Once a month",
+          "lines": [
+            "d3-01b.cross.marr.01",
+            "d3-01b.cross.annelise.01"
+          ],
+          "effects": {
+            "influence": -3
+          }
+        },
+        {
+          "id": "ann-x-roof",
+          "kind": "question",
+          "topic": "The roof",
+          "lines": [
+            "d3-01b.cross.marr.02",
+            "d3-01b.cross.annelise.02"
+          ],
+          "effects": {
+            "knowledge": -3,
+            "influence": -2
+          },
+          "requires": [
+            "fact:roof-loan"
+          ]
+        },
+        {
+          "id": "ann-x-press",
+          "kind": "press",
+          "topic": "Here for the house",
+          "lines": [
+            "d3-01b.cross.marr.03",
+            "d3-01b.cross.annelise.03"
+          ],
+          "effects": {
+            "influence": -5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-01b.cross.annelise.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-01b.broken.annelise.01"
+        ],
+        "effects": {
+          "influence": -6
+        }
+      }
+    },
+    {
+      "id": "osei",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "lead:gp-records"
+      ],
+      "direct": [
+        {
+          "id": "osei-moca",
+          "topic": "The cognitive screen",
+          "lines": [
+            "d3-01b.direct.player.05",
+            "d3-01b.direct.osei.01"
+          ],
+          "effects": {
+            "capacity": 8
+          }
+        },
+        {
+          "id": "osei-banking",
+          "topic": "Her banking",
+          "lines": [
+            "d3-01b.direct.player.06",
+            "d3-01b.direct.osei.02"
+          ],
+          "effects": {
+            "capacity": 5,
+            "knowledge": 4
+          }
+        },
+        {
+          "id": "osei-pressure",
+          "topic": "What the neighbour told her",
+          "lines": [
+            "d3-01b.direct.player.07",
+            "d3-01b.direct.osei.03"
+          ],
+          "effects": {
+            "influence": 6
+          },
+          "objection": "hearsay"
+        }
+      ],
+      "cross": [
+        {
+          "id": "osei-x-not-capacity",
+          "kind": "question",
+          "topic": "Not a capacity test",
+          "lines": [
+            "d3-01b.cross.marr.04",
+            "d3-01b.cross.osei.01"
+          ],
+          "effects": {
+            "capacity": -5
+          }
+        },
+        {
+          "id": "osei-x-good-days",
+          "kind": "question",
+          "topic": "Good days",
+          "lines": [
+            "d3-01b.cross.marr.05",
+            "d3-01b.cross.osei.02"
+          ],
+          "effects": {
+            "capacity": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "fontaine",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "fon-drove",
+          "topic": "She asked to go",
+          "lines": [
+            "d3-01b.direct.marr.01",
+            "d3-01b.direct.fontaine.01"
+          ],
+          "effects": {
+            "influence": -5,
+            "knowledge": -3
+          }
+        },
+        {
+          "id": "fon-room",
+          "topic": "In the room",
+          "lines": [
+            "d3-01b.direct.marr.02",
+            "d3-01b.direct.fontaine.02"
+          ],
+          "effects": {
+            "influence": -3
+          }
+        },
+        {
+          "id": "fon-no-gifts",
+          "topic": "Never asked",
+          "lines": [
+            "d3-01b.direct.marr.03",
+            "d3-01b.direct.fontaine.03"
+          ],
+          "effects": {
+            "influence": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fon-x-warning",
+          "kind": "impeach",
+          "topic": "The 2022 warning",
+          "lines": [
+            "d3-01b.cross.player.01",
+            "d3-01b.cross.fontaine.01"
+          ],
+          "effects": {
+            "influence": 7
+          },
+          "composure": 20,
+          "credibility": 35,
+          "requires": [
+            "ev:agency-warning"
+          ],
+          "after": "said:fon-no-gifts"
+        },
+        {
+          "id": "fon-x-joint",
+          "kind": "question",
+          "topic": "The joint account",
+          "lines": [
+            "d3-01b.cross.player.02",
+            "d3-01b.cross.fontaine.02"
+          ],
+          "effects": {
+            "influence": 5
+          },
+          "requires": [
+            "ev:bank"
+          ]
+        },
+        {
+          "id": "fon-x-phone",
+          "kind": "question",
+          "topic": "The phone in her apron",
+          "lines": [
+            "d3-01b.cross.player.03",
+            "d3-01b.cross.fontaine.03"
+          ],
+          "effects": {
+            "influence": 4
+          },
+          "requires": [
+            "fact:phone-apron"
+          ]
+        },
+        {
+          "id": "fon-x-press",
+          "kind": "press",
+          "topic": "Your lawyer, your appointment",
+          "lines": [
+            "d3-01b.cross.player.04",
+            "d3-01b.cross.fontaine.04"
+          ],
+          "effects": {
+            "influence": 7
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-01b.cross.fontaine.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-01b.broken.fontaine.01"
+        ],
+        "effects": {
+          "influence": 9,
+          "knowledge": 5
+        }
+      }
+    },
+    {
+      "id": "ogilvie",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "ogi-clear",
+          "topic": "What she wanted",
+          "lines": [
+            "d3-01b.direct.marr.04",
+            "d3-01b.direct.ogilvie.01"
+          ],
+          "effects": {
+            "knowledge": -6,
+            "capacity": -3
+          }
+        },
+        {
+          "id": "ogi-alone",
+          "topic": "Alone with her",
+          "lines": [
+            "d3-01b.direct.marr.05",
+            "d3-01b.direct.ogilvie.02"
+          ],
+          "effects": {
+            "influence": -5
+          }
+        },
+        {
+          "id": "ogi-sharp",
+          "topic": "Sharp",
+          "lines": [
+            "d3-01b.direct.marr.06",
+            "d3-01b.direct.ogilvie.03"
+          ],
+          "effects": {
+            "capacity": -6
+          },
+          "objection": "leading"
+        }
+      ],
+      "cross": [
+        {
+          "id": "ogi-x-room",
+          "kind": "impeach",
+          "topic": "His own note: \"D.F. present\"",
+          "lines": [
+            "d3-01b.cross.player.05",
+            "d3-01b.cross.ogilvie.01"
+          ],
+          "effects": {
+            "influence": 6,
+            "knowledge": 4
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "fact:dee-in-room"
+          ],
+          "after": "said:ogi-alone"
+        },
+        {
+          "id": "ogi-x-questions",
+          "kind": "question",
+          "topic": "No questions asked",
+          "lines": [
+            "d3-01b.cross.player.06",
+            "d3-01b.cross.ogilvie.02"
+          ],
+          "effects": {
+            "capacity": 5,
+            "knowledge": 3
+          },
+          "requires": [
+            "ev:lawyer-file"
+          ]
+        },
+        {
+          "id": "ogi-x-paid",
+          "kind": "question",
+          "topic": "Who paid",
+          "lines": [
+            "d3-01b.cross.player.07",
+            "d3-01b.cross.ogilvie.03"
+          ],
+          "effects": {
+            "influence": 4
+          },
+          "requires": [
+            "ev:lawyer-file"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rioux",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "rio-angel",
+          "topic": "My angel",
+          "lines": [
+            "d3-01b.direct.marr.07",
+            "d3-01b.direct.rioux.01"
+          ],
+          "effects": {
+            "influence": -4
+          }
+        },
+        {
+          "id": "rio-bridge",
+          "topic": "Bridge on Thursdays",
+          "lines": [
+            "d3-01b.direct.marr.08",
+            "d3-01b.direct.rioux.02"
+          ],
+          "effects": {
+            "capacity": -4
+          }
+        },
+        {
+          "id": "rio-why",
+          "topic": "Why the daughter sued",
+          "lines": [
+            "d3-01b.direct.marr.09",
+            "d3-01b.direct.rioux.03"
+          ],
+          "effects": {
+            "influence": -5
+          },
+          "objection": "speculation"
+        }
+      ],
+      "cross": [
+        {
+          "id": "rio-x-stopped",
+          "kind": "question",
+          "topic": "When bridge stopped",
+          "lines": [
+            "d3-01b.cross.player.08",
+            "d3-01b.cross.rioux.01"
+          ],
+          "effects": {
+            "capacity": 5
+          },
+          "requires": [
+            "fact:bridge-stopped"
+          ]
+        },
+        {
+          "id": "rio-x-phone",
+          "kind": "question",
+          "topic": "Elsa's phone",
+          "lines": [
+            "d3-01b.cross.player.09",
+            "d3-01b.cross.rioux.02"
+          ],
+          "effects": {
+            "influence": 4
+          },
+          "requires": [
+            "fact:phone-apron"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "moca-ex",
+      "name": "Dr. Osei's cognitive screen",
+      "description": "Montreal-style cognitive screen, four months before the new will: 19/30. \"Repeats questions. Believes late husband is at the cottage. Cannot say who manages her banking.\"",
+      "side": "claim",
+      "through": [
+        "osei"
+      ],
+      "effects": {
+        "capacity": 6
+      },
+      "requires": [
+        "ev:moca"
+      ],
+      "lines": [
+        "d3-01b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "lawyer-file-ex",
+      "name": "Trent Ogilvie's file",
+      "description": "One meeting, forty minutes. \"D.F. present to assist client's hearing.\" Appointment booked by D. Fontaine; account paid from E. Mahler's chequing. No note of any question about property or family.",
+      "side": "claim",
+      "through": [
+        "ogilvie",
+        "fontaine"
+      ],
+      "effects": {
+        "knowledge": 6,
+        "influence": 4
+      },
+      "requires": [
+        "ev:lawyer-file"
+      ],
+      "lines": [
+        "d3-01b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "bank-ex",
+      "name": "Elsa Mahler's bank records",
+      "description": "Dolores Fontaine added as joint holder on chequing, two months before the will. $38,000 to D. Fontaine over twelve months: \"wages\", \"gift\".",
+      "side": "claim",
+      "through": [
+        "fontaine",
+        "annelise"
+      ],
+      "effects": {
+        "influence": 7
+      },
+      "requires": [
+        "ev:bank"
+      ],
+      "lines": [
+        "d3-01b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "agency-ex",
+      "name": "the care agency's warning",
+      "description": "Comfort at Home Care, 2022: written warning to D. Fontaine for accepting $5,000 from a client, contrary to policy (no gifts over $100). Returned.",
+      "side": "claim",
+      "through": [
+        "fontaine"
+      ],
+      "effects": {
+        "influence": 4
+      },
+      "requires": [
+        "ev:agency-warning"
+      ],
+      "lines": [
+        "d3-01b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "card-ex",
+      "name": "Elsa's birthday card to Dolores",
+      "description": "\"To my angel Dee, who keeps me in my own house. Love, Elsa.\" In a shaky hand, a month before the new will.",
+      "side": "defence",
+      "through": [
+        "fontaine",
+        "rioux"
+      ],
+      "effects": {
+        "influence": -5,
+        "knowledge": -3
+      },
+      "lines": [
+        "d3-01b.exhibit.marr.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-room",
+      "party": "claim",
+      "label": "In the room",
+      "issue": "influence",
+      "delta": 7,
+      "needs": [
+        "impeached:ogi-x-room"
+      ],
+      "lines": [
+        "d3-01b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-warning",
+      "party": "claim",
+      "label": "Five thousand before",
+      "issue": "influence",
+      "delta": 5,
+      "needs": [
+        "impeached:fon-x-warning"
+      ],
+      "lines": [
+        "d3-01b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-bank",
+      "party": "claim",
+      "label": "The joint account",
+      "issue": "influence",
+      "delta": 5,
+      "needs": [
+        "exhibit:bank-ex"
+      ],
+      "lines": [
+        "d3-01b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-score",
+      "party": "claim",
+      "label": "Nineteen out of thirty",
+      "issue": "capacity",
+      "delta": 7,
+      "needs": [
+        "said:osei-moca"
+      ],
+      "lines": [
+        "d3-01b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-banking",
+      "party": "claim",
+      "label": "Who does your banking?",
+      "issue": "knowledge",
+      "delta": 6,
+      "needs": [
+        "said:osei-banking"
+      ],
+      "lines": [
+        "d3-01b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-forty",
+      "party": "claim",
+      "label": "Forty minutes, no questions",
+      "issue": "knowledge",
+      "delta": 5,
+      "needs": [
+        "said:ogi-x-questions"
+      ],
+      "lines": [
+        "d3-01b.closing.player.06"
+      ]
+    },
+    {
+      "id": "p-bridge",
+      "party": "claim",
+      "label": "She stopped coming to bridge",
+      "issue": "capacity",
+      "delta": 4,
+      "needs": [
+        "said:rio-x-stopped"
+      ],
+      "lines": [
+        "d3-01b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-wishes",
+      "party": "defence",
+      "label": "Her wishes",
+      "issue": "knowledge",
+      "delta": -6,
+      "needs": [
+        "said:ogi-clear"
+      ],
+      "lines": [
+        "d3-01b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-card",
+      "party": "defence",
+      "label": "\"My angel Dee\"",
+      "issue": "influence",
+      "delta": -6,
+      "needs": [
+        "exhibit:card-ex"
+      ],
+      "lines": [
+        "d3-01b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-good-days",
+      "party": "defence",
+      "label": "Good days",
+      "issue": "capacity",
+      "delta": -5,
+      "needs": [
+        "said:osei-x-good-days"
+      ],
+      "lines": [
+        "d3-01b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-monthly",
+      "party": "defence",
+      "label": "Once a month",
+      "issue": "influence",
+      "delta": -4,
+      "needs": [
+        "said:ann-x-monthly"
+      ],
+      "lines": [
+        "d3-01b.closing.marr.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-01b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-01b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-01b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d2-02-cold-room"
+      ],
+      "lines": [
+        "d3-01b.recall.ostrander.01"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "crabapple-jelly",
+    "name": "A jar of Elsa's crabapple jelly",
+    "description": "From the last batch Elsa made, two autumns before she died, with her label in careful capitals: CRABAPPLE, and the year. Annelise found a dozen in the basement and brought you one."
+  },
+  "lines": [
+    {
+      "id": "d3-01b.intake.ostrander.01",
+      "speaker": "ostrander",
+      "text": "Annelise Mahler's late husband was a client of ours for twenty years. She came to us, and I'd like her to leave happy."
+    },
+    {
+      "id": "d3-01b.intake.player.01",
+      "speaker": "player",
+      "text": "A will challenge against a caregiver. Who acts for the estate?"
+    },
+    {
+      "id": "d3-01b.intake.ostrander.02",
+      "speaker": "ostrander",
+      "text": "Gideon Marr. His firm took the file on contingency, which tells you what they think of their chances. Justice Rao, judge alone."
+    },
+    {
+      "id": "d3-01b.intake.annelise.01",
+      "speaker": "annelise",
+      "text": "Mom couldn't remember my husband had died. She asked about him every visit. And I'm supposed to believe she understood a will?",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "I'll get the land titles search and the bank's signature cards. Wills cases are won on dates."
+    },
+    {
+      "id": "d3-01b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Marr bills in six-minute units. He'll make every objection count. I'll have the case law on undue influence on your desk tonight."
+    },
+    {
+      "id": "d3-01b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Rao likes a clean exhibit book. One tab per document, dates on the spine. I'll build it."
+    },
+    {
+      "id": "d3-01b.recall.ostrander.01",
+      "speaker": "ostrander",
+      "text": "You carried a plaintiff's burden for the perogy woman, I'm told. Same burden. Bigger house."
+    },
+    {
+      "id": "d3-01b.opening.marr.01",
+      "speaker": "marr",
+      "text": "Elsa Mahler told her lawyer exactly what she wanted, in her own words. A will is a person's last wishes. These were hers."
+    },
+    {
+      "id": "d3-01b.opening.marr.02",
+      "speaker": "marr",
+      "text": "For three years Ms. Fontaine bathed her, fed her and sat up with her. Gratitude isn't undue influence."
+    },
+    {
+      "id": "d3-01b.opening.marr.03",
+      "speaker": "marr",
+      "text": "She played bridge on Thursdays until the spring she died. Ask her partner."
+    },
+    {
+      "id": "d3-01b.lead.annelise.01",
+      "speaker": "annelise",
+      "text": "I'd call on Sundays. Dee would pick up. \"She's resting, she's had a hard day.\" Every Sunday for a year, she was resting.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.lead.player.01",
+      "speaker": "player",
+      "text": "Nineteen out of thirty, four months before the will. And she couldn't say who did her banking."
+    },
+    {
+      "id": "d3-01b.lead.player.02",
+      "speaker": "player",
+      "text": "\"D.F. present to assist client's hearing.\" She was in the room when the will that made her rich was drawn."
+    },
+    {
+      "id": "d3-01b.lead.player.03",
+      "speaker": "player",
+      "text": "Joint on the account two months before the will, and thirty-eight thousand in \"gifts\" on top of wages the agency paid."
+    },
+    {
+      "id": "d3-01b.lead.player.04",
+      "speaker": "player",
+      "text": "A written warning, three years ago, for taking five thousand dollars from another client."
+    },
+    {
+      "id": "d3-01b.lead.rioux.01",
+      "speaker": "rioux",
+      "text": "Dee kept Elsa's phone in her apron. Said it was so Elsa wouldn't lose it. Elsa did lose things. Her cards, at bridge. She stopped coming last spring."
+    },
+    {
+      "id": "d3-01b.lead.player.05",
+      "speaker": "player",
+      "text": "A kind man with nothing to say about the last two years. A day gone."
+    },
+    {
+      "id": "d3-01b.offer.marr.01",
+      "speaker": "marr",
+      "text": "My client will give up the savings if your client gives up the house. Call it four hundred and twenty thousand reasons to stop. I suggest she take it before Rao reads the bridge club's score sheets."
+    },
+    {
+      "id": "d3-01b.opening.player.01",
+      "speaker": "player",
+      "text": "For thirty years Elsa Mahler had one will, and it left everything to her daughter."
+    },
+    {
+      "id": "d3-01b.opening.player.02",
+      "speaker": "player",
+      "text": "In her last year she asked her daughter where her husband was. He'd been dead six years."
+    },
+    {
+      "id": "d3-01b.opening.player.03",
+      "speaker": "player",
+      "text": "When this will was drawn, the woman who got the house was sitting beside the testator."
+    },
+    {
+      "id": "d3-01b.opening.player.04",
+      "speaker": "player",
+      "text": "One meeting, forty minutes, and not one question about what she owned or who her family was."
+    },
+    {
+      "id": "d3-01b.opening.player.05",
+      "speaker": "player",
+      "text": "Four months before this will, her doctor scored her nineteen out of thirty."
+    },
+    {
+      "id": "d3-01b.opening.player.06",
+      "speaker": "player",
+      "text": "She couldn't tell her doctor who managed her money. She couldn't have known what she was giving away."
+    },
+    {
+      "id": "d3-01b.direct.player.01",
+      "speaker": "player",
+      "text": "How was your mother in her last year?"
+    },
+    {
+      "id": "d3-01b.direct.annelise.01",
+      "speaker": "annelise",
+      "text": "Lost. She asked where Dad was. She called me by my aunt's name. Some visits she was herself for an hour, and then she'd be gone again.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.direct.player.02",
+      "speaker": "player",
+      "text": "What did your mother's will say before last summer?"
+    },
+    {
+      "id": "d3-01b.direct.annelise.02",
+      "speaker": "annelise",
+      "text": "Everything to me, ten thousand to the church. She told me so at Dad's funeral. She said, \"It's simple, so you'll never have to fight anybody.\""
+    },
+    {
+      "id": "d3-01b.direct.player.03",
+      "speaker": "player",
+      "text": "What happened when you phoned your mother?"
+    },
+    {
+      "id": "d3-01b.direct.annelise.03",
+      "speaker": "annelise",
+      "text": "Dolores answered. Every time, for a year. My mother was always resting."
+    },
+    {
+      "id": "d3-01b.direct.player.04",
+      "speaker": "player",
+      "text": "Dolores was controlling your mother, wasn't she?"
+    },
+    {
+      "id": "d3-01b.direct.annelise.04",
+      "speaker": "annelise",
+      "text": "Completely."
+    },
+    {
+      "id": "d3-01b.cross.marr.01",
+      "speaker": "marr",
+      "text": "You visited once a month, Ms. Mahler. Dolores was there every day."
+    },
+    {
+      "id": "d3-01b.cross.annelise.01",
+      "speaker": "annelise",
+      "text": "I live three hours away. I came when I could."
+    },
+    {
+      "id": "d3-01b.cross.marr.02",
+      "speaker": "marr",
+      "text": "Two years ago you asked your mother for thirty thousand dollars for a new roof, and she said no."
+    },
+    {
+      "id": "d3-01b.cross.annelise.02",
+      "speaker": "annelise",
+      "text": "She said no. She was right, too. We got the roof patched."
+    },
+    {
+      "id": "d3-01b.cross.marr.03",
+      "speaker": "marr",
+      "text": "You weren't there for her, and now you want the house of the woman who was."
+    },
+    {
+      "id": "d3-01b.cross.annelise.03",
+      "speaker": "annelise",
+      "text": "I wasn't there enough. I know that. I'll know it every day.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.cross.annelise.04",
+      "speaker": "annelise",
+      "text": "I'm here because my mother didn't know what she signed."
+    },
+    {
+      "id": "d3-01b.broken.annelise.01",
+      "speaker": "annelise",
+      "text": "I wasn't there. Dee was. Every night. I'm angry at myself and I've been taking it out on her, and I know that, and I still don't think Mom knew.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.direct.player.05",
+      "speaker": "player",
+      "text": "What did you find four months before the new will?"
+    },
+    {
+      "id": "d3-01b.direct.osei.01",
+      "speaker": "osei",
+      "text": "Nineteen out of thirty on a standard screen. Moderate impairment. She repeated questions and believed her husband was at the cottage."
+    },
+    {
+      "id": "d3-01b.direct.player.06",
+      "speaker": "player",
+      "text": "Could she tell you about her finances?"
+    },
+    {
+      "id": "d3-01b.direct.osei.02",
+      "speaker": "osei",
+      "text": "No. I asked who managed her banking and she didn't know. She thought it might be her husband."
+    },
+    {
+      "id": "d3-01b.direct.player.07",
+      "speaker": "player",
+      "text": "Did anyone raise concerns with you about Mrs. Mahler's caregiver?"
+    },
+    {
+      "id": "d3-01b.direct.osei.03",
+      "speaker": "osei",
+      "text": "A neighbour called the clinic and said the caregiver was pressuring her."
+    },
+    {
+      "id": "d3-01b.cross.marr.04",
+      "speaker": "marr",
+      "text": "A cognitive screen is not a test of testamentary capacity, is it, Doctor?"
+    },
+    {
+      "id": "d3-01b.cross.osei.01",
+      "speaker": "osei",
+      "text": "No. It measures impairment. Capacity is a legal question. I'd expect impairment of that degree to affect it."
+    },
+    {
+      "id": "d3-01b.cross.marr.05",
+      "speaker": "marr",
+      "text": "Patients with moderate impairment have good days and bad days."
+    },
+    {
+      "id": "d3-01b.cross.osei.02",
+      "speaker": "osei",
+      "text": "They do. On a good day she could be quite clear for a while."
+    },
+    {
+      "id": "d3-01b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Dr. Osei's cognitive screen and her note from that visit."
+    },
+    {
+      "id": "d3-01b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Mr. Ogilvie's whole file on the new will. It's two pages."
+    },
+    {
+      "id": "d3-01b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Elsa Mahler's bank records for her last year."
+    },
+    {
+      "id": "d3-01b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The written warning Comfort at Home Care gave Ms. Fontaine in 2022."
+    },
+    {
+      "id": "d3-01b.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "A birthday card Mrs. Mahler wrote to my client, a month before the will."
+    },
+    {
+      "id": "d3-01b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Whose idea was the visit to the lawyer?"
+    },
+    {
+      "id": "d3-01b.direct.fontaine.01",
+      "speaker": "fontaine",
+      "text": "Elsa's. She asked me to find someone who wasn't her husband's lawyer. She said she wanted it to be her own."
+    },
+    {
+      "id": "d3-01b.direct.marr.02",
+      "speaker": "marr",
+      "text": "Why were you in the room?"
+    },
+    {
+      "id": "d3-01b.direct.fontaine.02",
+      "speaker": "fontaine",
+      "text": "Her hearing aids whistled. She'd say yes to anything she didn't hear. I was there so she'd hear."
+    },
+    {
+      "id": "d3-01b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Did you ever ask Mrs. Mahler for money?"
+    },
+    {
+      "id": "d3-01b.direct.fontaine.03",
+      "speaker": "fontaine",
+      "text": "Never. I'd never take a gift from a client. It's not allowed, and it's not who I am."
+    },
+    {
+      "id": "d3-01b.cross.player.01",
+      "speaker": "player",
+      "text": "In 2022 your agency gave you a written warning for taking five thousand dollars from another client."
+    },
+    {
+      "id": "d3-01b.cross.fontaine.01",
+      "speaker": "fontaine",
+      "text": "I gave it back. My daughter's tuition was due and I was ashamed and I gave it back.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.cross.player.02",
+      "speaker": "player",
+      "text": "Two months before the will, you were added to Elsa's bank account."
+    },
+    {
+      "id": "d3-01b.cross.fontaine.02",
+      "speaker": "fontaine",
+      "text": "To pay the bills. Someone had to pay the bills."
+    },
+    {
+      "id": "d3-01b.cross.player.03",
+      "speaker": "player",
+      "text": "You kept Elsa's phone in your apron pocket."
+    },
+    {
+      "id": "d3-01b.cross.fontaine.03",
+      "speaker": "fontaine",
+      "text": "So she wouldn't lose it. She lost everything."
+    },
+    {
+      "id": "d3-01b.cross.player.04",
+      "speaker": "player",
+      "text": "You found the lawyer, you booked him, you drove her, you sat in the room, and you paid him out of her account."
+    },
+    {
+      "id": "d3-01b.cross.fontaine.04",
+      "speaker": "fontaine",
+      "text": "Yes. All of it. Who else was going to?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-01b.cross.fontaine.05",
+      "speaker": "fontaine",
+      "text": "I did what she asked me to do. That's what I always did."
+    },
+    {
+      "id": "d3-01b.broken.fontaine.01",
+      "speaker": "fontaine",
+      "text": "She was frightened Annelise would put her in a home. I told her the new will would keep her in her house. It wasn't true, a will doesn't do that. I let her think it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Was Mrs. Mahler clear about what she wanted?"
+    },
+    {
+      "id": "d3-01b.direct.ogilvie.01",
+      "speaker": "ogilvie",
+      "text": "Perfectly. The house and the residue to Ms. Fontaine, twenty thousand to her daughter. She repeated it back to me."
+    },
+    {
+      "id": "d3-01b.direct.marr.05",
+      "speaker": "marr",
+      "text": "Did you speak with Mrs. Mahler about her wishes privately?"
+    },
+    {
+      "id": "d3-01b.direct.ogilvie.02",
+      "speaker": "ogilvie",
+      "text": "Of course. I always see the client alone for the instructions."
+    },
+    {
+      "id": "d3-01b.direct.marr.06",
+      "speaker": "marr",
+      "text": "She was perfectly sharp that day, wasn't she?"
+    },
+    {
+      "id": "d3-01b.direct.ogilvie.03",
+      "speaker": "ogilvie",
+      "text": "Sharp as anyone in this room."
+    },
+    {
+      "id": "d3-01b.cross.player.05",
+      "speaker": "player",
+      "text": "Your own note says: \"D.F. present to assist client's hearing.\" You didn't see her alone."
+    },
+    {
+      "id": "d3-01b.cross.ogilvie.01",
+      "speaker": "ogilvie",
+      "text": "I... the note says that. She was there for the hearing aids. I suppose she was there throughout.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-01b.cross.player.06",
+      "speaker": "player",
+      "text": "Your file has no note of a single question about what she owned or who her family was."
+    },
+    {
+      "id": "d3-01b.cross.ogilvie.02",
+      "speaker": "ogilvie",
+      "text": "I didn't write those down. I'm sure I asked something."
+    },
+    {
+      "id": "d3-01b.cross.player.07",
+      "speaker": "player",
+      "text": "Who booked the appointment and paid your bill?"
+    },
+    {
+      "id": "d3-01b.cross.ogilvie.03",
+      "speaker": "ogilvie",
+      "text": "Ms. Fontaine booked it. It was paid from Mrs. Mahler's account, I think by Ms. Fontaine."
+    },
+    {
+      "id": "d3-01b.direct.marr.07",
+      "speaker": "marr",
+      "text": "How did Mrs. Mahler speak about Ms. Fontaine?"
+    },
+    {
+      "id": "d3-01b.direct.rioux.01",
+      "speaker": "rioux",
+      "text": "\"My angel.\" Every time. Dee did everything for her."
+    },
+    {
+      "id": "d3-01b.direct.marr.08",
+      "speaker": "marr",
+      "text": "Was Mrs. Mahler still playing bridge?"
+    },
+    {
+      "id": "d3-01b.direct.rioux.02",
+      "speaker": "rioux",
+      "text": "Thursdays, at the community hall. She was a terror at the table. Sharp as a tack."
+    },
+    {
+      "id": "d3-01b.direct.marr.09",
+      "speaker": "marr",
+      "text": "Why do you think the daughter is suing?"
+    },
+    {
+      "id": "d3-01b.direct.rioux.03",
+      "speaker": "rioux",
+      "text": "Money. Why else does anybody sue?"
+    },
+    {
+      "id": "d3-01b.cross.player.08",
+      "speaker": "player",
+      "text": "When did Elsa last come to bridge?"
+    },
+    {
+      "id": "d3-01b.cross.rioux.01",
+      "speaker": "rioux",
+      "text": "Last spring. She kept losing track of her cards. It was hard to watch."
+    },
+    {
+      "id": "d3-01b.cross.player.09",
+      "speaker": "player",
+      "text": "Where did Elsa keep her phone?"
+    },
+    {
+      "id": "d3-01b.cross.rioux.02",
+      "speaker": "rioux",
+      "text": "Dee kept it. In her apron. So Elsa wouldn't lose it."
+    },
+    {
+      "id": "d3-01b.closing.player.01",
+      "speaker": "player",
+      "text": "The lawyer told you he saw her alone. His own note says Dolores was there throughout."
+    },
+    {
+      "id": "d3-01b.closing.player.02",
+      "speaker": "player",
+      "text": "Dolores told you she'd never take a gift. She'd been warned in writing for exactly that."
+    },
+    {
+      "id": "d3-01b.closing.player.03",
+      "speaker": "player",
+      "text": "Joint on the account, thirty-eight thousand in gifts, and then a will. In that order."
+    },
+    {
+      "id": "d3-01b.closing.player.04",
+      "speaker": "player",
+      "text": "Her doctor found moderate impairment four months before. She thought her husband was at the cottage."
+    },
+    {
+      "id": "d3-01b.closing.player.05",
+      "speaker": "player",
+      "text": "She couldn't say who managed her money. She couldn't have known what she was giving away."
+    },
+    {
+      "id": "d3-01b.closing.player.06",
+      "speaker": "player",
+      "text": "Forty minutes, and not one recorded question about what she owned or who her family was."
+    },
+    {
+      "id": "d3-01b.closing.player.07",
+      "speaker": "player",
+      "text": "Even her friend at bridge saw it. She lost track of her cards, and stopped coming."
+    },
+    {
+      "id": "d3-01b.closing.marr.01",
+      "speaker": "marr",
+      "text": "She told her lawyer what she wanted and repeated it back to him."
+    },
+    {
+      "id": "d3-01b.closing.marr.02",
+      "speaker": "marr",
+      "text": "\"To my angel Dee, who keeps me in my own house.\" Her words, in her hand."
+    },
+    {
+      "id": "d3-01b.closing.marr.03",
+      "speaker": "marr",
+      "text": "Even the plaintiff's doctor agrees she had good days. A will needs only one."
+    },
+    {
+      "id": "d3-01b.closing.marr.04",
+      "speaker": "marr",
+      "text": "Her daughter came once a month. Gratitude to the woman who came every day isn't undue influence."
+    },
+    {
+      "id": "d3-01b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Ms. Fontaine arranged the lawyer, sat in on the instructions, paid the account and held the purse. Against a doctor's finding of moderate impairment, I'm not satisfied Mrs. Mahler knew and approved this will. It is set aside. The 1994 will stands."
+    },
+    {
+      "id": "d3-01b.outcome.annelise.01",
+      "speaker": "annelise",
+      "text": "Thank you. I'm going to sit in her kitchen for a while before I do anything with it."
+    },
+    {
+      "id": "d3-01b.outcome.ostrander.01",
+      "speaker": "ostrander",
+      "text": "A happy client, and Marr's contingency fee evaporating on the courthouse steps. That's a good Tuesday."
+    },
+    {
+      "id": "d3-01b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "The estate will be divided as the order sets out. Neither side has everything it came for."
+    },
+    {
+      "id": "d3-01b.outcome.annelise.02",
+      "speaker": "annelise",
+      "text": "Dee gets the house I grew up in. I get money. I suppose that's something.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.outcome.ostrander.02",
+      "speaker": "ostrander",
+      "text": "A respectable result, and nobody can say we didn't get her something. I'll take her to lunch."
+    },
+    {
+      "id": "d3-01b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "Mrs. Mahler was elderly and impaired, but the evidence doesn't persuade me she lacked capacity or that her will was overborne. The claim is dismissed. The will of last July stands."
+    },
+    {
+      "id": "d3-01b.outcome.annelise.03",
+      "speaker": "annelise",
+      "text": "Twenty thousand dollars. For forty years of being her daughter.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01b.outcome.ostrander.03",
+      "speaker": "ostrander",
+      "text": "Marr will send a costs letter by Friday. I'll answer it myself.",
+      "emotion": "stern"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 0 of 20. Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 2 of 20 (slot 1: `d3-01a-bridge-deck`, `d3-01b-the-will`). Crown: 0 of 20 |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,18 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.46.0.0.** Stage 3, slot 1 on the defence path: the
+  first pair of King's Bench files. *R. v. Kerekes* (`d3-01a-bridge-deck`):
+  a site foreman charged with criminal negligence after a labourer fell from
+  the Ninth Street bridge deck, with a superintendent's text and a missing
+  lifeline behind it (Venn, Achterberg). *Mahler v. Fontaine*
+  (`d3-01b-the-will`): a daughter's claim to set aside her mother's last
+  will, made eight months before she died, in favour of the live-in
+  caregiver (Rao, Marr). Take one; Benedikt Ruiz takes the other. Both
+  balanced over 300 bot runs (planned prep with good play wins 85% and 78%;
+  no prep wins none). Fifteen new voices cast from the ElevenLabs library
+  (the two King's Bench judges, the three juniors, both files' witnesses);
+  voice sheets written, nothing recorded.
 - **3 December 2026, 0.45.0.0.** A proper home screen and an app icon.
   The game now opens on the empty Provincial Court seen from the gallery
   (a still picture at once, then the live 3D room drifting slowly; a mouse

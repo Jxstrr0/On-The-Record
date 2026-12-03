@@ -1,0 +1,1923 @@
+{
+  "id": "d3-01a-bridge-deck",
+  "title": "R. v. Kerekes",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Criminal negligence causing bodily harm",
+    "summary": "On the Ninth Street bridge rehab, a section of guardrail came off the east edge of the deck so a concrete pump's boom could swing through. Twenty minutes later Jesse Paquin, 23, stepped back to grab a hose and fell four metres to the gravel below: a broken pelvis and two broken wrists. The Crown says the foreman, Laszlo Kerekes, ordered the rail off and let the pour go ahead over an open edge.",
+    "client": "kerekes",
+    "prepDays": 5,
+    "lines": [
+      "d3-01a.intake.amadi.01",
+      "d3-01a.intake.player.01",
+      "d3-01a.intake.amadi.02",
+      "d3-01a.intake.kerekes.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-01a.outcome.venn.01",
+      "d3-01a.outcome.kerekes.01",
+      "d3-01a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-01a.outcome.venn.02",
+      "d3-01a.outcome.kerekes.02",
+      "d3-01a.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-01a.outcome.venn.03",
+      "d3-01a.outcome.kerekes.03",
+      "d3-01a.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Senior Crown",
+      "recurring": true
+    },
+    {
+      "id": "kerekes",
+      "name": "Laszlo Kerekes",
+      "role": "your client, 51, site foreman"
+    },
+    {
+      "id": "paquin",
+      "name": "Jesse Paquin",
+      "role": "labourer, 23, the man who fell"
+    },
+    {
+      "id": "vachon",
+      "name": "Rudy Vachon",
+      "role": "concrete pump operator"
+    },
+    {
+      "id": "thorvaldson",
+      "name": "Gail Thorvaldson",
+      "role": "inspector, Northmark Occupational Safety"
+    },
+    {
+      "id": "fiorillo",
+      "name": "Teague Fiorillo",
+      "role": "rigger, Span & Line Rigging"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "ev:inspector-file"
+    ],
+    "themes": [
+      {
+        "id": "edge-was-his",
+        "label": "The edge was his",
+        "issues": [
+          "duty"
+        ],
+        "lines": [
+          "d3-01a.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "no-rail",
+        "label": "No rail, no line",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "d3-01a.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "four-metres",
+        "label": "Four metres to gravel",
+        "issues": [
+          "causation"
+        ],
+        "lines": [
+          "d3-01a.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "duty",
+      "name": "His edge",
+      "question": "Was keeping the east edge protected Laszlo Kerekes's duty that morning?",
+      "start": 84
+    },
+    {
+      "id": "departure",
+      "name": "Marked departure",
+      "question": "Was what he did a marked and substantial departure from what a careful foreman does: wanton or reckless disregard?",
+      "start": 94
+    },
+    {
+      "id": "causation",
+      "name": "The fall",
+      "question": "Did the open edge cause Jesse Paquin's fall?",
+      "start": 88
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-kerekes",
+        "label": "Meet Laszlo at his kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Twenty-six years of foreman.",
+        "summary": "At 9:00 Laszlo was in the site trailer doing the pour tickets. He told Rudy Vachon on the radio to wait for him before the rail came off. When he came out at 9:35 the rail was on the deck and Jesse was on the gravel. Afterwards the safety inspector told him he had to answer her questions, so he did: \"I should have been out there.\"",
+        "reveals": [
+          "fact:wait-for-me",
+          "fact:trailer",
+          "fact:compelled"
+        ],
+        "lines": [
+          "d3-01a.lead.kerekes.01",
+          "d3-01a.lead.kerekes.02"
+        ]
+      },
+      {
+        "id": "pump-phone",
+        "label": "Get the pump operator's work phone records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "The pump truck runs on a company phone plan.",
+        "summary": "Span Concrete's phone account: at 9:12, a text from the project superintendent, Wade Halloran, to Rudy Vachon: \"Pull the rail now don't wait for Laszlo. Truck's costing us $400 an hour.\" Vachon replied \"ok\". Nothing from Laszlo's phone to Vachon all morning.",
+        "requires": [
+          "fact:wait-for-me"
+        ],
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "d3-01a.lead.player.01"
+        ]
+      },
+      {
+        "id": "sheets",
+        "label": "Read the daily hazard sheets and the fall protection plan",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Six weeks of paperwork.",
+        "summary": "Laszlo signed a hazard sheet every morning for six weeks. His fall protection plan for the east edge calls for the guardrail \"or, when the rail is down for the boom, tie-off to the horizontal lifeline, no exceptions.\"",
+        "reveals": [
+          "ev:hazard-sheets",
+          "fact:plan"
+        ],
+        "lines": [
+          "d3-01a.lead.player.02"
+        ]
+      },
+      {
+        "id": "lifeline",
+        "label": "Ask the rigging company about the lifeline",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The plan says there was a lifeline.",
+        "summary": "Teague Fiorillo of Span & Line Rigging took the horizontal lifeline down two days before the fall, on a work order signed by Halloran \"to clear the boom path\". Laszlo emailed Halloran that afternoon: \"Lifeline down = no tie-off on the east edge. Need it back before Thursday's pour.\" Nobody put it back.",
+        "requires": [
+          "fact:plan"
+        ],
+        "reveals": [
+          "ev:lifeline-log",
+          "ev:complaint-email"
+        ],
+        "lines": [
+          "d3-01a.lead.fiorillo.01"
+        ]
+      },
+      {
+        "id": "site",
+        "label": "Walk the bridge deck",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Where was the trailer?",
+        "summary": "The site trailer sits below the west abutment. From its only window you see the gravel and the river, not the deck. The gap where the rail came off is two and a half metres wide.",
+        "reveals": [
+          "fact:no-view"
+        ],
+        "lines": [
+          "d3-01a.lead.player.03"
+        ]
+      },
+      {
+        "id": "paquin-statement",
+        "label": "Read Jesse Paquin's statement to the inspector",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Disclosure from the Crown.",
+        "summary": "Jesse told the inspector: \"Rudy yelled the rail was coming off and I went to grab the hose before the boom swung. I wasn't clipped. You can't reach the hose clipped.\" And: \"Laszlo always said clip in or go home.\"",
+        "reveals": [
+          "ev:paquin-statement",
+          "fact:unclipped"
+        ],
+        "lines": [
+          "d3-01a.lead.player.04"
+        ]
+      },
+      {
+        "id": "inspector-file",
+        "label": "Read the safety branch's report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the inspector find, and who did she blame?",
+        "summary": "The safety branch charged the employer, Corrigan Civil, with failing to maintain fall protection, and the company paid $180,000. The report names the lifeline's removal on the superintendent's order as \"the root cause\".",
+        "reveals": [
+          "fact:company-fined",
+          "fact:root-cause"
+        ],
+        "lines": [
+          "d3-01a.lead.player.05"
+        ]
+      },
+      {
+        "id": "steward",
+        "label": "Talk to the union steward",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He was on the deck that morning.",
+        "summary": "The steward liked Laszlo, liked Jesse, and was at the coffee truck when it happened. He'll say Laszlo was a good foreman, which Achterberg won't dispute and Venn won't care about.",
+        "reveals": [],
+        "lines": [
+          "d3-01a.lead.player.06"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-compelled",
+      "label": "Keep out what Laszlo told the safety inspector",
+      "argument": "The inspector told Laszlo the law required him to answer her questions. A statement the law compels for a safety inquiry can't be used to convict him of a crime.",
+      "requires": [
+        "fact:compelled"
+      ],
+      "grantedLines": [
+        "d3-01a.motion.venn.01"
+      ],
+      "deniedLines": [
+        "d3-01a.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead guilty for a conditional sentence",
+    "terms": "Laszlo pleads guilty to criminal negligence causing bodily harm. The Crown asks for a conditional sentence served at home, no jail.",
+    "pressure": {
+      "ids": [
+        "ev:texts",
+        "ev:lifeline-log",
+        "ev:complaint-email",
+        "fact:root-cause"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d3-01a.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "accident",
+      "label": "An accident, not a crime",
+      "summary": "Laszlo was careful every day for six weeks. A terrible accident on one morning isn't a marked departure.",
+      "themes": [
+        {
+          "id": "every-sheet",
+          "label": "Every sheet signed",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d3-01a.opening.player.01"
+          ]
+        },
+        {
+          "id": "clip-in",
+          "label": "Clip in or go home",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d3-01a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-his-order",
+      "label": "Not his order",
+      "summary": "The superintendent texted the pump operator to pull the rail and not wait for Laszlo, who was in the trailer and had said to wait.",
+      "requires": [
+        "ev:texts"
+      ],
+      "shift": {
+        "duty": -4
+      },
+      "themes": [
+        {
+          "id": "halloran-text",
+          "label": "\"Don't wait for Laszlo\"",
+          "issues": [
+            "duty"
+          ],
+          "lines": [
+            "d3-01a.opening.player.03"
+          ]
+        },
+        {
+          "id": "wait-for-me",
+          "label": "\"Wait for me\"",
+          "issues": [
+            "duty"
+          ],
+          "lines": [
+            "d3-01a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lifeline",
+      "label": "He asked for the lifeline back",
+      "summary": "The plan said rail or lifeline, no exceptions. The superintendent took the lifeline down, and Laszlo asked in writing for it back.",
+      "requires": [
+        "ev:lifeline-log"
+      ],
+      "shift": {
+        "departure": -2
+      },
+      "themes": [
+        {
+          "id": "line-down",
+          "label": "The lifeline came down",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d3-01a.opening.player.05"
+          ]
+        },
+        {
+          "id": "need-it-back",
+          "label": "\"Need it back before Thursday\"",
+          "issues": [
+            "departure",
+            "duty"
+          ],
+          "lines": [
+            "d3-01a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "paquin",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "paq-fall",
+          "topic": "The fall",
+          "lines": [
+            "d3-01a.direct.achterberg.01",
+            "d3-01a.direct.paquin.01"
+          ],
+          "effects": {
+            "causation": 5
+          }
+        },
+        {
+          "id": "paq-nobody-told",
+          "topic": "Did anyone warn him",
+          "lines": [
+            "d3-01a.direct.achterberg.02",
+            "d3-01a.direct.paquin.02"
+          ],
+          "effects": {
+            "departure": 4,
+            "duty": 2
+          }
+        },
+        {
+          "id": "paq-boss",
+          "topic": "Who ran the deck",
+          "lines": [
+            "d3-01a.direct.achterberg.03",
+            "d3-01a.direct.paquin.03"
+          ],
+          "effects": {
+            "duty": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "paq-x-unclipped",
+          "kind": "question",
+          "topic": "Clipped in?",
+          "lines": [
+            "d3-01a.cross.player.01",
+            "d3-01a.cross.paquin.01"
+          ],
+          "effects": {
+            "causation": -6
+          },
+          "requires": [
+            "fact:unclipped"
+          ]
+        },
+        {
+          "id": "paq-x-rule",
+          "kind": "question",
+          "topic": "Laszlo's rule",
+          "lines": [
+            "d3-01a.cross.player.02",
+            "d3-01a.cross.paquin.02"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "requires": [
+            "ev:paquin-statement"
+          ]
+        },
+        {
+          "id": "paq-x-statement",
+          "kind": "impeach",
+          "topic": "His statement: \"Rudy yelled\"",
+          "lines": [
+            "d3-01a.cross.player.03",
+            "d3-01a.cross.paquin.03"
+          ],
+          "effects": {
+            "departure": -6,
+            "causation": -3
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:paquin-statement"
+          ],
+          "after": "said:paq-nobody-told"
+        },
+        {
+          "id": "paq-x-press",
+          "kind": "press",
+          "topic": "Your own fault",
+          "lines": [
+            "d3-01a.cross.player.04",
+            "d3-01a.cross.paquin.04"
+          ],
+          "effects": {
+            "causation": -7
+          },
+          "composure": 40,
+          "holdLines": [
+            "d3-01a.cross.paquin.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-01a.broken.paquin.01"
+        ],
+        "effects": {
+          "causation": -5,
+          "departure": -4
+        }
+      }
+    },
+    {
+      "id": "vachon",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "vac-laszlo-told",
+          "topic": "Who said to pull the rail",
+          "lines": [
+            "d3-01a.direct.achterberg.04",
+            "d3-01a.direct.vachon.01"
+          ],
+          "effects": {
+            "duty": 8,
+            "departure": 3
+          }
+        },
+        {
+          "id": "vac-pour",
+          "topic": "The pour",
+          "lines": [
+            "d3-01a.direct.achterberg.05",
+            "d3-01a.direct.vachon.02"
+          ],
+          "effects": {
+            "departure": 2
+          }
+        },
+        {
+          "id": "vac-corners",
+          "topic": "What the crew said about Laszlo",
+          "lines": [
+            "d3-01a.direct.achterberg.06",
+            "d3-01a.direct.vachon.03"
+          ],
+          "effects": {
+            "departure": 6
+          },
+          "objection": "hearsay"
+        }
+      ],
+      "cross": [
+        {
+          "id": "vac-x-texts",
+          "kind": "impeach",
+          "topic": "Halloran's text",
+          "lines": [
+            "d3-01a.cross.player.05",
+            "d3-01a.cross.vachon.01"
+          ],
+          "effects": {
+            "duty": -10
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "ev:texts"
+          ],
+          "after": "said:vac-laszlo-told"
+        },
+        {
+          "id": "vac-x-wait",
+          "kind": "question",
+          "topic": "\"Wait for me\"",
+          "lines": [
+            "d3-01a.cross.player.06",
+            "d3-01a.cross.vachon.02"
+          ],
+          "effects": {
+            "duty": -5
+          },
+          "requires": [
+            "fact:wait-for-me"
+          ]
+        },
+        {
+          "id": "vac-x-press",
+          "kind": "press",
+          "topic": "The money",
+          "lines": [
+            "d3-01a.cross.player.07",
+            "d3-01a.cross.vachon.03"
+          ],
+          "effects": {
+            "duty": -6,
+            "departure": -3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-01a.cross.vachon.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-01a.broken.vachon.01"
+        ],
+        "effects": {
+          "duty": -8
+        }
+      }
+    },
+    {
+      "id": "thorvaldson",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 90,
+      "direct": [
+        {
+          "id": "tho-edge",
+          "topic": "An unprotected edge",
+          "lines": [
+            "d3-01a.direct.achterberg.07",
+            "d3-01a.direct.thorvaldson.01"
+          ],
+          "effects": {
+            "departure": 8,
+            "causation": 3
+          }
+        },
+        {
+          "id": "tho-foreman",
+          "topic": "Whose edge",
+          "lines": [
+            "d3-01a.direct.achterberg.08",
+            "d3-01a.direct.thorvaldson.02"
+          ],
+          "effects": {
+            "duty": 5
+          }
+        },
+        {
+          "id": "tho-admission",
+          "topic": "What he told her",
+          "lines": [
+            "d3-01a.direct.achterberg.09",
+            "d3-01a.direct.thorvaldson.03"
+          ],
+          "effects": {
+            "duty": 4,
+            "departure": 4
+          },
+          "excludedBy": "exclude-compelled"
+        }
+      ],
+      "cross": [
+        {
+          "id": "tho-x-fined",
+          "kind": "question",
+          "topic": "Who she charged",
+          "lines": [
+            "d3-01a.cross.player.08",
+            "d3-01a.cross.thorvaldson.01"
+          ],
+          "effects": {
+            "duty": -4
+          },
+          "requires": [
+            "fact:company-fined"
+          ]
+        },
+        {
+          "id": "tho-x-root",
+          "kind": "question",
+          "topic": "Root cause",
+          "lines": [
+            "d3-01a.cross.player.09",
+            "d3-01a.cross.thorvaldson.02"
+          ],
+          "effects": {
+            "departure": -4,
+            "duty": -3
+          },
+          "requires": [
+            "fact:root-cause"
+          ]
+        },
+        {
+          "id": "tho-x-plan",
+          "kind": "question",
+          "topic": "His plan was a good one",
+          "lines": [
+            "d3-01a.cross.player.10",
+            "d3-01a.cross.thorvaldson.03"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "requires": [
+            "fact:plan"
+          ]
+        },
+        {
+          "id": "tho-x-guess",
+          "kind": "question",
+          "topic": "What would have happened",
+          "lines": [
+            "d3-01a.cross.player.11",
+            "d3-01a.cross.thorvaldson.04"
+          ],
+          "effects": {
+            "causation": -4
+          },
+          "objection": "speculation"
+        }
+      ]
+    },
+    {
+      "id": "kerekes",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "ker-sheets",
+          "topic": "Every morning",
+          "lines": [
+            "d3-01a.direct.player.01",
+            "d3-01a.direct.kerekes.01"
+          ],
+          "effects": {
+            "departure": -3
+          },
+          "requires": [
+            "ev:hazard-sheets"
+          ]
+        },
+        {
+          "id": "ker-lead",
+          "topic": "Never ordered it off",
+          "lines": [
+            "d3-01a.direct.player.02",
+            "d3-01a.direct.kerekes.02"
+          ],
+          "effects": {
+            "duty": -8
+          },
+          "objection": "leading",
+          "group": "order"
+        },
+        {
+          "id": "ker-order",
+          "topic": "Who decided when the rail came off",
+          "lines": [
+            "d3-01a.direct.player.03",
+            "d3-01a.direct.kerekes.03"
+          ],
+          "effects": {
+            "duty": -5
+          },
+          "group": "order",
+          "requires": [
+            "fact:wait-for-me"
+          ]
+        },
+        {
+          "id": "ker-email",
+          "topic": "The email about the lifeline",
+          "lines": [
+            "d3-01a.direct.player.04",
+            "d3-01a.direct.kerekes.04"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "requires": [
+            "ev:complaint-email"
+          ]
+        },
+        {
+          "id": "ker-trailer",
+          "topic": "The trailer",
+          "lines": [
+            "d3-01a.direct.player.05",
+            "d3-01a.direct.kerekes.05"
+          ],
+          "effects": {
+            "duty": -3
+          },
+          "requires": [
+            "fact:no-view"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ker-x-foreman",
+          "kind": "question",
+          "topic": "The foreman",
+          "lines": [
+            "d3-01a.cross.achterberg.01",
+            "d3-01a.cross.kerekes.01"
+          ],
+          "effects": {
+            "duty": 4
+          }
+        },
+        {
+          "id": "ker-x-knew",
+          "kind": "question",
+          "topic": "He knew the lifeline was down",
+          "lines": [
+            "d3-01a.cross.achterberg.02",
+            "d3-01a.cross.kerekes.02"
+          ],
+          "effects": {
+            "departure": 4
+          }
+        },
+        {
+          "id": "ker-x-press",
+          "kind": "press",
+          "topic": "He let the pour go ahead",
+          "lines": [
+            "d3-01a.cross.achterberg.03",
+            "d3-01a.cross.kerekes.03"
+          ],
+          "effects": {
+            "departure": 7
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-01a.cross.kerekes.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-01a.broken.kerekes.01"
+        ],
+        "effects": {
+          "departure": 9
+        }
+      }
+    },
+    {
+      "id": "fiorillo",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:lifeline"
+      ],
+      "direct": [
+        {
+          "id": "fio-order",
+          "topic": "Who took the lifeline down",
+          "lines": [
+            "d3-01a.direct.player.06",
+            "d3-01a.direct.fiorillo.01"
+          ],
+          "effects": {
+            "departure": -3,
+            "duty": -3
+          }
+        },
+        {
+          "id": "fio-argued",
+          "topic": "The argument in the lot",
+          "lines": [
+            "d3-01a.direct.player.07",
+            "d3-01a.direct.fiorillo.02"
+          ],
+          "effects": {
+            "departure": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fio-x-saw",
+          "kind": "question",
+          "topic": "Wasn't there",
+          "lines": [
+            "d3-01a.cross.achterberg.04",
+            "d3-01a.cross.fiorillo.01"
+          ],
+          "effects": {
+            "duty": 2
+          }
+        },
+        {
+          "id": "fio-x-stop",
+          "kind": "question",
+          "topic": "Could have stopped work",
+          "lines": [
+            "d3-01a.cross.achterberg.05",
+            "d3-01a.cross.fiorillo.02"
+          ],
+          "effects": {
+            "departure": 4
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "texts-ex",
+      "name": "the superintendent's text",
+      "description": "9:12 a.m., Wade Halloran to Rudy Vachon: \"Pull the rail now don't wait for Laszlo. Truck's costing us $400 an hour.\" Reply: \"ok\".",
+      "side": "defence",
+      "through": [
+        "vachon",
+        "kerekes"
+      ],
+      "effects": {
+        "duty": -8
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "d3-01a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "sheets-ex",
+      "name": "the hazard sheets and the fall protection plan",
+      "description": "Thirty daily hazard sheets signed L. Kerekes, and his plan for the east edge: \"Guardrail, or when the rail is down for the boom, tie-off to the horizontal lifeline, no exceptions.\"",
+      "side": "defence",
+      "through": [
+        "kerekes",
+        "thorvaldson"
+      ],
+      "effects": {
+        "departure": -3
+      },
+      "requires": [
+        "ev:hazard-sheets"
+      ],
+      "lines": [
+        "d3-01a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "lifeline-ex",
+      "name": "the rigging work order",
+      "description": "Span & Line Rigging, two days before the fall: remove horizontal lifeline, east edge, \"to clear boom path\". Authorized: W. Halloran.",
+      "side": "defence",
+      "through": [
+        "fiorillo",
+        "thorvaldson"
+      ],
+      "effects": {
+        "departure": -3,
+        "duty": -2
+      },
+      "requires": [
+        "ev:lifeline-log"
+      ],
+      "lines": [
+        "d3-01a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "email-ex",
+      "name": "Laszlo's email to the superintendent",
+      "description": "\"Lifeline down = no tie-off on the east edge. Need it back before Thursday's pour.\" Sent 3:47 p.m., two days before the fall. No reply.",
+      "side": "defence",
+      "through": [
+        "kerekes"
+      ],
+      "effects": {
+        "departure": -5
+      },
+      "requires": [
+        "ev:complaint-email"
+      ],
+      "lines": [
+        "d3-01a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "gap-photo",
+      "name": "the photograph of the open edge",
+      "description": "The east edge after the fall: the rail section lying on the deck, a hose snaking to the edge, the gravel four metres below.",
+      "side": "claim",
+      "through": [
+        "thorvaldson",
+        "paquin"
+      ],
+      "effects": {
+        "departure": 4,
+        "causation": 3
+      },
+      "lines": [
+        "d3-01a.exhibit.achterberg.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-text",
+      "party": "defence",
+      "label": "\"Don't wait for Laszlo\"",
+      "issue": "duty",
+      "delta": -7,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "d3-01a.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-impeach-rudy",
+      "party": "defence",
+      "label": "Rudy changed his story",
+      "issue": "duty",
+      "delta": -6,
+      "needs": [
+        "impeached:vac-x-texts"
+      ],
+      "lines": [
+        "d3-01a.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-plan",
+      "party": "defence",
+      "label": "A good plan",
+      "issue": "departure",
+      "delta": -3,
+      "needs": [
+        "exhibit:sheets-ex"
+      ],
+      "lines": [
+        "d3-01a.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-email",
+      "party": "defence",
+      "label": "He asked for the line back",
+      "issue": "departure",
+      "delta": -4,
+      "needs": [
+        "said:ker-email"
+      ],
+      "lines": [
+        "d3-01a.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-root",
+      "party": "defence",
+      "label": "The root cause",
+      "issue": "departure",
+      "delta": -3,
+      "needs": [
+        "said:tho-x-root"
+      ],
+      "lines": [
+        "d3-01a.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-unclipped",
+      "party": "defence",
+      "label": "He unclipped for the hose",
+      "issue": "causation",
+      "delta": -5,
+      "needs": [
+        "said:paq-x-unclipped"
+      ],
+      "lines": [
+        "d3-01a.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-edge",
+      "party": "claim",
+      "label": "No rail, no line",
+      "issue": "departure",
+      "delta": 5,
+      "needs": [
+        "said:tho-edge"
+      ],
+      "lines": [
+        "d3-01a.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-foreman",
+      "party": "claim",
+      "label": "His own plan",
+      "issue": "duty",
+      "delta": 5,
+      "needs": [
+        "said:tho-foreman"
+      ],
+      "lines": [
+        "d3-01a.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-rudy",
+      "party": "claim",
+      "label": "Nothing comes off his deck",
+      "issue": "duty",
+      "delta": 4,
+      "needs": [
+        "said:vac-laszlo-told"
+      ],
+      "lines": [
+        "d3-01a.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-admitted",
+      "party": "claim",
+      "label": "\"I should have shut it down\"",
+      "issue": "departure",
+      "delta": 7,
+      "needs": [
+        "broken:kerekes"
+      ],
+      "lines": [
+        "d3-01a.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "k-fall",
+      "party": "claim",
+      "label": "Four metres",
+      "issue": "causation",
+      "delta": 4,
+      "needs": [
+        "said:paq-fall"
+      ],
+      "lines": [
+        "d3-01a.closing.achterberg.05"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-01a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-01a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-01a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d2-09-whiteout"
+      ],
+      "lines": [
+        "d3-01a.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten-twice"
+      ],
+      "lines": [
+        "d3-01a.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "unless": [
+        "memory:achterberg:beaten-twice"
+      ],
+      "lines": [
+        "d3-01a.recall.achterberg.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-01a.recall.achterberg.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "foreman-hard-hat",
+    "name": "Laszlo's hard hat",
+    "description": "A white hard hat with LASZLO on a strip of tape across the brim, and a sticker on the back: CLIP IN OR GO HOME. Left on your corner office sofa with no note."
+  },
+  "lines": [
+    {
+      "id": "d3-01a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Your first King's Bench file as a partner. Justice Venn, judge alone, and Desmond Achterberg for the Crown."
+    },
+    {
+      "id": "d3-01a.intake.player.01",
+      "speaker": "player",
+      "text": "A foreman charged for a fall on a city job."
+    },
+    {
+      "id": "d3-01a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "The company paid its fine under the safety act and went back to work. The Crown wants a person. Laszlo is the person who was standing closest."
+    },
+    {
+      "id": "d3-01a.intake.kerekes.01",
+      "speaker": "kerekes",
+      "text": "I've run crews for twenty-six years. Nobody went off my deck. Until Jesse.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "I'll pull the safety branch's file and the rigging company's work orders. Bridge jobs leave paper everywhere."
+    },
+    {
+      "id": "d3-01a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Achterberg cross-examines from page numbers. I'll tab every page he could possibly want."
+    },
+    {
+      "id": "d3-01a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Venn alone, no jury. He reads the exhibits himself, so they need to be clean."
+    },
+    {
+      "id": "d3-01a.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "Another worker in the dock for a choice his employer made. You've done this one before, with a snowplow."
+    },
+    {
+      "id": "d3-01a.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I've read your last two transcripts against me, twice each. I won't be making those mistakes."
+    },
+    {
+      "id": "d3-01a.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "We meet again, at a higher altitude. I'm told the view is better."
+    },
+    {
+      "id": "d3-01a.recall.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Counsel. Last time, page forty-one. You'll remember."
+    },
+    {
+      "id": "d3-01a.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Under the site's own fall protection plan, the east edge was the foreman's responsibility. Mr. Kerekes wrote that plan himself."
+    },
+    {
+      "id": "d3-01a.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "For twenty minutes there was no guardrail and no lifeline on a four-metre drop, while a crew worked beside it."
+    },
+    {
+      "id": "d3-01a.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Mr. Paquin fell through the gap where the rail had been. That is the whole of causation."
+    },
+    {
+      "id": "d3-01a.lead.kerekes.01",
+      "speaker": "kerekes",
+      "text": "I said on the radio, \"Rudy, wait for me before that rail comes off.\" Then I went back to the tickets. That's the last thing I said before he fell."
+    },
+    {
+      "id": "d3-01a.lead.kerekes.02",
+      "speaker": "kerekes",
+      "text": "The inspector said I had to answer, it was the law. So I answered. I said I should have been out there. I should have.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.lead.player.01",
+      "speaker": "player",
+      "text": "\"Pull the rail now, don't wait for Laszlo.\" The superintendent went around him."
+    },
+    {
+      "id": "d3-01a.lead.player.02",
+      "speaker": "player",
+      "text": "Rail, or the lifeline, no exceptions. In his own handwriting, six weeks before the fall."
+    },
+    {
+      "id": "d3-01a.lead.fiorillo.01",
+      "speaker": "fiorillo",
+      "text": "Halloran signed the order. Laszlo came over and argued with him in the lot. I heard \"Thursday\" a lot."
+    },
+    {
+      "id": "d3-01a.lead.player.03",
+      "speaker": "player",
+      "text": "From the trailer you can't see the deck at all. He couldn't have watched the rail come off."
+    },
+    {
+      "id": "d3-01a.lead.player.04",
+      "speaker": "player",
+      "text": "He knew the rail was coming off. He unclipped to reach the hose, and Laszlo's rule was clip in or go home."
+    },
+    {
+      "id": "d3-01a.lead.player.05",
+      "speaker": "player",
+      "text": "\"Root cause: removal of the lifeline on the superintendent's order.\" The inspector wrote that herself."
+    },
+    {
+      "id": "d3-01a.lead.player.06",
+      "speaker": "player",
+      "text": "A nice man at the coffee truck. A day I won't get back."
+    },
+    {
+      "id": "d3-01a.motion.venn.01",
+      "speaker": "venn",
+      "text": "Granted. Mr. Kerekes was told he must answer, and he did. The Crown may not use that answer against him in this trial."
+    },
+    {
+      "id": "d3-01a.motion.venn.02",
+      "speaker": "venn",
+      "text": "Denied. I'm not satisfied on this record that the statement was compelled rather than volunteered. It comes in.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d3-01a.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A plea and a conditional sentence. He sleeps at home every night. I'd take it, if I had a client who signed that plan."
+    },
+    {
+      "id": "d3-01a.opening.player.01",
+      "speaker": "player",
+      "text": "Six weeks, thirty mornings, thirty hazard sheets. This foreman was careful."
+    },
+    {
+      "id": "d3-01a.opening.player.02",
+      "speaker": "player",
+      "text": "His rule on that deck was clip in or go home. Everybody knew it."
+    },
+    {
+      "id": "d3-01a.opening.player.03",
+      "speaker": "player",
+      "text": "At 9:12 the superintendent texted: pull the rail now, don't wait for Laszlo. He didn't."
+    },
+    {
+      "id": "d3-01a.opening.player.04",
+      "speaker": "player",
+      "text": "The last thing Laszlo said on the radio was: wait for me before that rail comes off."
+    },
+    {
+      "id": "d3-01a.opening.player.05",
+      "speaker": "player",
+      "text": "Two days before the fall, the lifeline came down on the superintendent's signature, not Laszlo's."
+    },
+    {
+      "id": "d3-01a.opening.player.06",
+      "speaker": "player",
+      "text": "Laszlo wrote it down: lifeline down, no tie-off, need it back before Thursday. Thursday was the fall."
+    },
+    {
+      "id": "d3-01a.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Tell us what happened at about 9:30, Mr. Paquin."
+    },
+    {
+      "id": "d3-01a.direct.paquin.01",
+      "speaker": "paquin",
+      "text": "I stepped back for the hose and there was nothing there. Then I was on the gravel looking at my hands.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Did anyone tell you the rail was coming off?"
+    },
+    {
+      "id": "d3-01a.direct.paquin.02",
+      "speaker": "paquin",
+      "text": "No. Nobody told us. It was just gone."
+    },
+    {
+      "id": "d3-01a.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Who ran the deck?"
+    },
+    {
+      "id": "d3-01a.direct.paquin.03",
+      "speaker": "paquin",
+      "text": "Laszlo. Laszlo runs everything on that deck."
+    },
+    {
+      "id": "d3-01a.cross.player.01",
+      "speaker": "player",
+      "text": "Were you clipped in when you stepped back?"
+    },
+    {
+      "id": "d3-01a.cross.paquin.01",
+      "speaker": "paquin",
+      "text": "No. You can't reach the hose clipped in. Nobody can."
+    },
+    {
+      "id": "d3-01a.cross.player.02",
+      "speaker": "player",
+      "text": "What did Laszlo tell the crew about clipping in?"
+    },
+    {
+      "id": "d3-01a.cross.paquin.02",
+      "speaker": "paquin",
+      "text": "Clip in or go home. He said it every morning. He said it like a joke but he meant it."
+    },
+    {
+      "id": "d3-01a.cross.player.03",
+      "speaker": "player",
+      "text": "You told the inspector: \"Rudy yelled the rail was coming off and I went to grab the hose.\" So someone did tell you."
+    },
+    {
+      "id": "d3-01a.cross.paquin.03",
+      "speaker": "paquin",
+      "text": "Rudy yelled. Yeah. I forgot that. I'm sorry. I did hear it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.cross.player.04",
+      "speaker": "player",
+      "text": "You unclipped beside an edge you knew was open. That's on you, isn't it?"
+    },
+    {
+      "id": "d3-01a.cross.paquin.04",
+      "speaker": "paquin",
+      "text": "Maybe. Maybe it is. I was twenty-three and I wanted the hose before the boom came round.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.cross.paquin.05",
+      "speaker": "paquin",
+      "text": "I did my job the way everybody did it. Don't put this on me.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-01a.broken.paquin.01",
+      "speaker": "paquin",
+      "text": "Everybody unclipped for the hose. Every single pour. Laszlo used to yell at us for it and we did it anyway when he was in the trailer.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Who told you to take the rail off?"
+    },
+    {
+      "id": "d3-01a.direct.vachon.01",
+      "speaker": "vachon",
+      "text": "Laszlo. It's his deck. Nothing comes off that deck unless the foreman says so."
+    },
+    {
+      "id": "d3-01a.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Why did the rail need to come off?"
+    },
+    {
+      "id": "d3-01a.direct.vachon.02",
+      "speaker": "vachon",
+      "text": "The boom needs the room to swing. You can't pour the east bay with the rail up."
+    },
+    {
+      "id": "d3-01a.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "What did the crew say about how Mr. Kerekes ran the deck?"
+    },
+    {
+      "id": "d3-01a.direct.vachon.03",
+      "speaker": "vachon",
+      "text": "The boys said Laszlo was always cutting corners to make the pour schedule."
+    },
+    {
+      "id": "d3-01a.cross.player.05",
+      "speaker": "player",
+      "text": "At 9:12 the superintendent texted you: \"Pull the rail now, don't wait for Laszlo.\" You answered \"ok\". Laszlo didn't tell you anything."
+    },
+    {
+      "id": "d3-01a.cross.vachon.01",
+      "speaker": "vachon",
+      "text": "Okay. Halloran texted. But Laszlo's the foreman, he should've been out there.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-01a.cross.player.06",
+      "speaker": "player",
+      "text": "What did Laszlo say on the radio about the rail?"
+    },
+    {
+      "id": "d3-01a.cross.vachon.02",
+      "speaker": "vachon",
+      "text": "He said wait for him. But the truck was waiting, and the truck's four hundred an hour."
+    },
+    {
+      "id": "d3-01a.cross.player.07",
+      "speaker": "player",
+      "text": "You pulled that rail because the superintendent was counting the minutes, not because of anything Laszlo said."
+    },
+    {
+      "id": "d3-01a.cross.vachon.03",
+      "speaker": "vachon",
+      "text": "The truck was costing them. Everybody knew it. Halloran was on me all morning.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-01a.cross.vachon.04",
+      "speaker": "vachon",
+      "text": "I pull the rail when I'm told. That's all I'm saying."
+    },
+    {
+      "id": "d3-01a.broken.vachon.01",
+      "speaker": "vachon",
+      "text": "Laszlo said wait. Halloran said don't. Halloran signs my hours. I pulled it and I yelled it was coming off and that's all I did.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "What did you find on the east edge?"
+    },
+    {
+      "id": "d3-01a.direct.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "No guardrail and no lifeline. A four-metre drop with no fall protection of any kind, and a crew working beside it."
+    },
+    {
+      "id": "d3-01a.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "Under the site's plan, who was responsible for the east edge?"
+    },
+    {
+      "id": "d3-01a.direct.thorvaldson.02",
+      "speaker": "thorvaldson",
+      "text": "The plan names the foreman for the east edge. He wrote it."
+    },
+    {
+      "id": "d3-01a.direct.achterberg.09",
+      "speaker": "achterberg",
+      "text": "What did Mr. Kerekes tell you when you spoke to him that afternoon?"
+    },
+    {
+      "id": "d3-01a.direct.thorvaldson.03",
+      "speaker": "thorvaldson",
+      "text": "He said, \"I should have been out there.\""
+    },
+    {
+      "id": "d3-01a.cross.player.08",
+      "speaker": "player",
+      "text": "Who did the safety branch charge for this fall?"
+    },
+    {
+      "id": "d3-01a.cross.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "The employer, Corrigan Civil. They pleaded guilty and paid a hundred and eighty thousand dollars."
+    },
+    {
+      "id": "d3-01a.cross.player.09",
+      "speaker": "player",
+      "text": "What did your report name as the root cause?"
+    },
+    {
+      "id": "d3-01a.cross.thorvaldson.02",
+      "speaker": "thorvaldson",
+      "text": "The removal of the lifeline on the superintendent's order, two days earlier. With the lifeline up, the rail coming off is survivable."
+    },
+    {
+      "id": "d3-01a.cross.player.10",
+      "speaker": "player",
+      "text": "Was the fall protection plan Mr. Kerekes wrote an adequate plan?"
+    },
+    {
+      "id": "d3-01a.cross.thorvaldson.03",
+      "speaker": "thorvaldson",
+      "text": "It was a good plan. Better than most I see. It wasn't followed."
+    },
+    {
+      "id": "d3-01a.cross.player.11",
+      "speaker": "player",
+      "text": "If the lifeline had been up, Mr. Paquin would have walked away from this, wouldn't he have?"
+    },
+    {
+      "id": "d3-01a.cross.thorvaldson.04",
+      "speaker": "thorvaldson",
+      "text": "Probably. If he'd clipped to it. I can't tell you what he'd have done."
+    },
+    {
+      "id": "d3-01a.direct.player.01",
+      "speaker": "player",
+      "text": "What did you do every morning on that bridge?"
+    },
+    {
+      "id": "d3-01a.direct.kerekes.01",
+      "speaker": "kerekes",
+      "text": "Walk the deck, check the edges, sign the hazard sheet. Thirty mornings. You can count them."
+    },
+    {
+      "id": "d3-01a.direct.player.02",
+      "speaker": "player",
+      "text": "You never ordered that rail off, did you?"
+    },
+    {
+      "id": "d3-01a.direct.kerekes.02",
+      "speaker": "kerekes",
+      "text": "Never."
+    },
+    {
+      "id": "d3-01a.direct.player.03",
+      "speaker": "player",
+      "text": "Who decided when the rail came off that morning?"
+    },
+    {
+      "id": "d3-01a.direct.kerekes.03",
+      "speaker": "kerekes",
+      "text": "It should have been me. I told Rudy to wait for me. Somebody else decided."
+    },
+    {
+      "id": "d3-01a.direct.player.04",
+      "speaker": "player",
+      "text": "What did you do when the lifeline came down?"
+    },
+    {
+      "id": "d3-01a.direct.kerekes.04",
+      "speaker": "kerekes",
+      "text": "I wrote to Halloran the same day. Lifeline down means no tie-off on the east edge. I needed it back before Thursday."
+    },
+    {
+      "id": "d3-01a.direct.player.05",
+      "speaker": "player",
+      "text": "What can you see from the site trailer?"
+    },
+    {
+      "id": "d3-01a.direct.kerekes.05",
+      "speaker": "kerekes",
+      "text": "Gravel and the river. Not the deck. I'd have had to be up the stairs."
+    },
+    {
+      "id": "d3-01a.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You were the foreman, Mr. Kerekes. The east edge was yours under your own plan."
+    },
+    {
+      "id": "d3-01a.cross.kerekes.01",
+      "speaker": "kerekes",
+      "text": "Yes. It was mine."
+    },
+    {
+      "id": "d3-01a.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "You knew the lifeline had been down for two days."
+    },
+    {
+      "id": "d3-01a.cross.kerekes.02",
+      "speaker": "kerekes",
+      "text": "I knew. I said so. In writing."
+    },
+    {
+      "id": "d3-01a.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You knew the edge had no lifeline, you knew the rail would come off for the pour, and you went to do paperwork. You let it happen."
+    },
+    {
+      "id": "d3-01a.cross.kerekes.03",
+      "speaker": "kerekes",
+      "text": "I asked for the line back. I told Rudy to wait. What was I supposed to do, stand on the edge myself?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-01a.cross.kerekes.04",
+      "speaker": "kerekes",
+      "text": "I did what a foreman does. I asked, and I wrote it down."
+    },
+    {
+      "id": "d3-01a.broken.kerekes.01",
+      "speaker": "kerekes",
+      "text": "I should have shut the pour down. I had the authority. I didn't want to be the foreman who cost them another four hundred an hour. So I went and did the tickets.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.direct.player.06",
+      "speaker": "player",
+      "text": "Who signed the order to take the lifeline down?"
+    },
+    {
+      "id": "d3-01a.direct.fiorillo.01",
+      "speaker": "fiorillo",
+      "text": "Wade Halloran, the superintendent. To clear the boom path. It's on the work order."
+    },
+    {
+      "id": "d3-01a.direct.player.07",
+      "speaker": "player",
+      "text": "How did Mr. Kerekes take it?"
+    },
+    {
+      "id": "d3-01a.direct.fiorillo.02",
+      "speaker": "fiorillo",
+      "text": "He was out in the lot arguing with Halloran about it. He kept saying \"Thursday\". He wanted it back up before the pour."
+    },
+    {
+      "id": "d3-01a.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "You weren't on the bridge the morning of the fall."
+    },
+    {
+      "id": "d3-01a.cross.fiorillo.01",
+      "speaker": "fiorillo",
+      "text": "No. I was on a job in Ironbridge."
+    },
+    {
+      "id": "d3-01a.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Could a foreman stop a pour if the edge wasn't protected?"
+    },
+    {
+      "id": "d3-01a.cross.fiorillo.02",
+      "speaker": "fiorillo",
+      "text": "Any foreman can stop work. It's just that nobody thanks you for it."
+    },
+    {
+      "id": "d3-01a.exhibit.player.01",
+      "speaker": "player",
+      "text": "I'd like to enter the text the superintendent sent Mr. Vachon at 9:12."
+    },
+    {
+      "id": "d3-01a.exhibit.player.02",
+      "speaker": "player",
+      "text": "The hazard sheets for every morning on the job, and the fall protection plan, in Mr. Kerekes's handwriting."
+    },
+    {
+      "id": "d3-01a.exhibit.player.03",
+      "speaker": "player",
+      "text": "The work order that took the lifeline down, signed by the superintendent."
+    },
+    {
+      "id": "d3-01a.exhibit.player.04",
+      "speaker": "player",
+      "text": "Mr. Kerekes's email to the superintendent, two days before the fall. Nobody answered it."
+    },
+    {
+      "id": "d3-01a.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The inspector's photograph of the east edge, taken at 10:40."
+    },
+    {
+      "id": "d3-01a.closing.player.01",
+      "speaker": "player",
+      "text": "The superintendent went around the foreman on purpose. Don't wait for Laszlo. That was the order that opened the edge."
+    },
+    {
+      "id": "d3-01a.closing.player.02",
+      "speaker": "player",
+      "text": "Mr. Vachon told you Laszlo gave the order. Then he saw his own phone."
+    },
+    {
+      "id": "d3-01a.closing.player.03",
+      "speaker": "player",
+      "text": "The inspector called his plan better than most she sees. A reckless man doesn't write that plan."
+    },
+    {
+      "id": "d3-01a.closing.player.04",
+      "speaker": "player",
+      "text": "When the lifeline came down, he put it in writing the same day. That is the opposite of reckless disregard."
+    },
+    {
+      "id": "d3-01a.closing.player.05",
+      "speaker": "player",
+      "text": "The Crown's own inspector named the root cause, and it wasn't Laszlo Kerekes."
+    },
+    {
+      "id": "d3-01a.closing.player.06",
+      "speaker": "player",
+      "text": "Jesse unclipped for the hose, as the crew did when the foreman wasn't watching. Laszlo's rule was clip in or go home."
+    },
+    {
+      "id": "d3-01a.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "No guardrail, no lifeline, four metres of air, and a crew at work. Every careful foreman knows what that is."
+    },
+    {
+      "id": "d3-01a.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "He wrote the plan that made the east edge his."
+    },
+    {
+      "id": "d3-01a.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Nothing comes off that deck unless the foreman says so. His own crew told you that."
+    },
+    {
+      "id": "d3-01a.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "He told you himself: he had the authority to stop the pour, and he didn't want to be the foreman who cost them money."
+    },
+    {
+      "id": "d3-01a.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "He stepped back and there was nothing there."
+    },
+    {
+      "id": "d3-01a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "The duty to protect that edge was real, but the evidence is that the superintendent removed the protection over the foreman's written objection and went around him to open the edge. That is not a marked and substantial departure by Mr. Kerekes. Not guilty."
+    },
+    {
+      "id": "d3-01a.outcome.kerekes.01",
+      "speaker": "kerekes",
+      "text": "I'll go and see Jesse. I don't know what I'll say. I'll go anyway."
+    },
+    {
+      "id": "d3-01a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "A partner's first King's Bench acquittal, in front of Venn. He'll remember the email exhibits. He remembers everything."
+    },
+    {
+      "id": "d3-01a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "On Mr. Kerekes's plea, a conditional sentence of twelve months, to be served at home, with three hundred hours of community service."
+    },
+    {
+      "id": "d3-01a.outcome.kerekes.02",
+      "speaker": "kerekes",
+      "text": "Twelve months at home. I can't go on a site for a year. That's my whole life, that deck.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "He keeps his house and his evenings. Whether he keeps his trade is another matter. We should have argued it."
+    },
+    {
+      "id": "d3-01a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "Mr. Kerekes had charge of that edge, knew it was unprotected, and let the work go on. That is a marked and substantial departure. Guilty."
+    },
+    {
+      "id": "d3-01a.outcome.kerekes.03",
+      "speaker": "kerekes",
+      "text": "Twenty-six years. One morning in the trailer.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-01a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The superintendent is still on the job, and the foreman has a record. There's an appeal in there somewhere. Find it."
+    }
+  ]
+}

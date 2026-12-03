@@ -78,6 +78,11 @@ Provincial Police.
 | **Westbank General emergency department** | Locked medication cabinets in three pods (A, B, C), opened by badge and four-digit PIN; badges left in the readers on bad nights; waste co-signed by a second nurse; a paper return-bin log at the pharmacy. | d2-10 |
 | **Quarter Street Lofts** | Condo building on Quarter Street with an underground parkade: fob log, a camera on the parkade door, numbered stalls (12 by the door, 41 at the far end), and a strata council that fines residents. | sc1-01 |
 | **Carrow Granite Club** | Six-sheet curling club with a bar and a camera on the coat room door; a fall bonspiel; a discipline book kept by the manager; a coat room bench at knee height right inside the door. | sc1-02 |
+| **Corrigan Civil** | Bridge and road contractor; the Ninth Street bridge rehab. Pleaded guilty to failing to maintain fall protection and paid $180,000 (d3-01a). | d3-01a |
+| **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
+| **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
+| **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
+| **Comfort at Home Care** | Home care agency; live-in caregivers; no gifts over $100, warnings in writing. | d3-01b |
 
 ## The justice system (simplified on purpose)
 
