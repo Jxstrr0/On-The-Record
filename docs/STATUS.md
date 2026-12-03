@@ -27,8 +27,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 
 Claude cloud workspace: 4 CPU cores, about 15 GB memory, no GPU. `bpy` 5.3.0
 installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
-`ambientcg.com` and `extensions.blender.org` answer. MPFB headless not yet
-proven.
+`ambientcg.com` and `extensions.blender.org` answer. People come from
+Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 

@@ -213,7 +213,7 @@ Asset sources:
 | Source | Use | Licence |
 | --- | --- | --- |
 | Poly Haven (polyhaven.com) | Furniture, props, wood/stone/fabric materials, sky lighting | CC0 |
-| MPFB, the MakeHuman plugin for Blender | All human characters | Generated characters are CC0; the plugin is GPL. v2.0.17 has batch random humans. Clothing and hair are limited |
+| Microsoft Rocketbox (github.com/microsoft/Microsoft-Rocketbox) | All human characters and their motion capture (Kelbo, 3 December 2026: chosen over MakeHuman, the same library Lombard uses) | MIT, credit kept in `CREDITS.md`. 115 rigged avatars with face shapes and visemes, plus a mocap library |
 | ambientCG | Extra materials | CC0, confirm per asset |
 | Sketchfab and similar | Specific props not found elsewhere | CC BY per asset, credit required |
 | Made in Blender | Architecture, court furniture, robes, suits, hair, coat of arms | Original |
