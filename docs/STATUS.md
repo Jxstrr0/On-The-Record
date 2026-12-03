@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 8 of 10 (d2-01 to d2-08). Crown: 7 of 10 (c2-01 to c2-07). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 8 of 10 (d2-01 to d2-08). Crown: 8 of 10 (c2-01 to c2-08). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,24 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.35.0.0.** Crown stage 2, case 8: R. v. Delorme
+  (c2-08-cyclist), dangerous driving causing bodily harm, in front of
+  Bergeron with Feist defending, difficulty 4. A Swiftbite driver went
+  through the light at Gault and Quarter and hit Leah Sokolowski, a music
+  teacher on her bike. Feist puts the app on trial: three "running late"
+  messages in four minutes. The case is about marked departure, not the
+  crash. Amira Haddad pulls the GPS (71 in a 50) and the app's tap log (he
+  accepted a fourth order four seconds before impact); the city's signal log
+  shows 2.6 seconds of red; the bus camera shows her lights; the bus
+  operator saw his face lit blue from below; the reconstruction shows he
+  braked only after. Swiftbite's own handbook says to pull over, so the
+  Crown can give Feist the app and still win. Two disclosures: the corner
+  street light was out, and the bus operator's dislike of delivery drivers.
+  A Crown motion keeps out other drivers' crashes. Offer: careless driving.
+  Balance (bots, 300 runs): no prep loses; planned prep wins 100% (expert)
+  and 95% (average); the app log with the handbook about 81%; the eyewitness
+  route without the app log about 29%; the app log alone usually loses.
 
 - **3 December 2026, 0.34.0.0.** Defence stage 2, case 8: Pruitt v. Kostash
   (d2-08-door-staff), a civil claim in front of Bergeron with Strand for the

@@ -40,7 +40,7 @@ Provincial Police.
 
 | Name | What | First case |
 | --- | --- | --- |
-| **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork (managers wear navy fleeces). Carrow office on Gault Street; drivers' tips are pooled by a script only an administrator can change (d2-06). | d1-01 |
+| **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork (managers wear navy fleeces). Carrow office on Gault Street; drivers' tips are pooled by a script only an administrator can change (d2-06). The app sends "running late" messages in threes and logs every tap; the driver handbook says to pull over to accept orders (c2-08). | d1-01 |
 | **Northmark Mutual** | Car and home insurer. | d1-01 |
 | **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
 | **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule was "no police unless somebody's bleeding" until the Thibodeau trial; now staff call the police for anyone who won't leave, and the back steps have a salt log. | d1-03, d2-08 |
@@ -67,7 +67,7 @@ Provincial Police.
 | **BSR Contracting** | Brock Sandvik's new renovation company; "twenty years, no complaints, fully bonded" (it isn't). | c2-03 |
 | **Ferryman Credit Union** | Credit union on Ferry Street; Dominic Fyfe does its small-business lending. | c2-03 |
 | **Bearing Tags** | Maker of small GPS trackers; accounts tied to an email and a card. | c2-04 |
-| **Carrow Transit** | The city buses. The night 9 runs from Westbank General past the care homes on the west side; operators sit behind a safety screen. | d2-05 |
+| **Carrow Transit** | The city buses. The night 9 runs from Westbank General past the care homes on the west side; operators sit behind a safety screen. The 4 runs along Gault Street through the Flats; buses carry forward cameras (c2-08). | d2-05 |
 | **Holloway Yard & Snow** | Gordon Holloway's landscaping and snow-clearing business; the crew wear dark parkas with reflective stripes. | c2-05 |
 | **Northline Grain Terminal** | Grain terminal in Ironbridge; fleet fuel cards kept in a locked box in the scale house; a yard fuel book since September. | c2-06 |
 | **Ironbridge Cardlock** | Commercial fuel station in Ironbridge; forty trucking companies; a pump camera since December. | c2-06 |
