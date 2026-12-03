@@ -112,6 +112,11 @@ export const TUNING = {
     rivalDealAfter: 2,
   },
 
+  /** Promotion (game/rules/promotion.ts): the share of a stage's possible points needed to move up. */
+  promotion: {
+    share: 0.5,
+  },
+
   /** Record points = difficulty x this x the outcome's weight. */
   pointsPerDifficulty: 10,
   outcomeWeight: {

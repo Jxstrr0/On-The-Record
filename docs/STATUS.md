@@ -23,6 +23,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
 | Stage 2 cases (10 per path) | Being written (a separate track from the 3D and voice work) |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
@@ -34,6 +35,16 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.17.0.0.** Promotion. The title now lists the docket
+  by stage, with a review card at the end of each: promoted if the stage
+  earned half its possible points and the make-or-break case (the stage's
+  last) was won; otherwise passed over, with two second-chance files and
+  then a late promotion. Stage 1's review plays Ostrander and Amadi's verdict
+  on the articling year (defence) or Crake's word from the Chief Crown
+  (Crown), from `cases/career/stages.json`. Stage 2 shows as being written.
+  The second-chance files aren't written yet, so for now a passed-over
+  career goes straight on, marked late.
 
 - **3 December 2026, 0.16.1.0.** The voice pipeline. `cases/voices.json`
   says who voices whom (a three-voice shortlist per role from the free

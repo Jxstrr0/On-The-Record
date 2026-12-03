@@ -117,7 +117,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: (Case
         el(
           'section',
           { class: 'card' },
-          el('p', { class: 'kicker' }, career.path === 'crown' ? 'Crown · stage 1' : 'Defence · stage 1'),
+          el('p', { class: 'kicker' }, `${career.path === 'crown' ? 'Crown' : 'Defence'} · stage ${career.stage}`),
           el('h2', {}, `${t.wins} won · ${t.partials} partial · ${t.losses} lost`),
           el('p', {}, `${t.points} record points`),
           record,
