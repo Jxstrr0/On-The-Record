@@ -29,3 +29,13 @@ export const STOCK = {
 export function stockId(speaker: string, key: string): string {
   return `stock.${speaker}.${key}`;
 }
+
+/**
+ * Keys for the stock lines whose words change with the case, so each wording
+ * has its own id (and its own voice file): calling a witness names them, and
+ * resting names the side ("The Crown", "The defence", ...).
+ */
+export const STOCK_KEY = {
+  call: (witnessId: string): string => `call.${witnessId}`,
+  rest: (partyName: string): string => `rest.${partyName.replace(/^The /, '').toLowerCase()}`,
+} as const;
