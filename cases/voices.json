@@ -1444,6 +1444,90 @@
       "status": "cast",
       "voice": "Basalt - Calm & Friendly",
       "voice_id": "78svjDGaE0yhuVhLSf83"
+    },
+    "achebe": {
+      "name": "Tobi Achebe",
+      "direction": "29, Carrow Transit bus mechanic, accused of aggravated assault. Quiet, decent, shaken; hates that he would do it again.",
+      "status": "cast",
+      "voice": "Chris- Clear & Friendly",
+      "voice_id": "K99b3onCzXC4a1mC0NdD"
+    },
+    "lindahl": {
+      "name": "Brody Lindahl",
+      "direction": "33, sheet-metal worker, the complainant; lost his left eye. Loud in a bar, small on the stand.",
+      "status": "cast",
+      "voice": "Brian R Faulkner",
+      "voice_id": "evbdtmWHmrpiAYubOLzg"
+    },
+    "mott": {
+      "name": "Dex Mott",
+      "direction": "Brody Lindahl's friend. Young, defensive, remembers what suits Brody.",
+      "status": "cast",
+      "voice": "Xander - Casual & Expressive",
+      "voice_id": "hxthX8FrjxmmGckq4gDK"
+    },
+    "arnason": {
+      "name": "Dr. Petra Arnason",
+      "direction": "Ophthalmologist, Westbank General. Plain, exact, kind to the jury.",
+      "status": "cast",
+      "voice": "Katherine - Calm & Serious",
+      "voice_id": "J7gii3pWdApH2b9t8Q3G"
+    },
+    "vigneault": {
+      "name": "Esme Vigneault",
+      "direction": "Tenant of the loft across the lane; her doorbell camera saw the start. Bright, nervous, honest.",
+      "status": "cast",
+      "voice": "Rose - Gen Z & Upbeat",
+      "voice_id": "grNi3FzebPHA7xE0IOs6"
+    },
+    "holm": {
+      "name": "Seamus Holm",
+      "direction": "Paramedic, Carrow EMS. Calm, procedural; found the open knife.",
+      "status": "cast",
+      "voice": "Joel - Natural and reassuring",
+      "voice_id": "6iwCQ4DWhL4B28msWWW8"
+    },
+    "rasmussen": {
+      "name": "Henrik Rasmussen",
+      "direction": "61, retired machinist and landlord, accused of arson. Heavy-set widower; gruff, proud, breaks when the boy upstairs is mentioned.",
+      "status": "cast",
+      "voice": "Alexander's Voice",
+      "voice_id": "ZcfESFah430aVbL0swSA"
+    },
+    "boucher": {
+      "name": "Talia Boucher",
+      "direction": "34, the upstairs tenant; got out with her son in their socks. Frightened, fair, hiding something about her ex.",
+      "status": "cast",
+      "voice": "Bonnie - Warm, Expressive, Friendly",
+      "voice_id": "2W2xusOcCwn9c7fnu1IO"
+    },
+    "cormier": {
+      "name": "Lt. Dionne Cormier",
+      "direction": "Fire investigator, Carrow Fire. Experienced and sure of herself; old-school methods.",
+      "status": "cast",
+      "voice": "Allison",
+      "voice_id": "ZqwJErMVj9XrOjo1Dz6V"
+    },
+    "sefton": {
+      "name": "Det. Cst. Garland Sefton",
+      "direction": "Carrow Police major crimes. Dry, tunnel-visioned: had his suspect early.",
+      "status": "cast",
+      "voice": "Chris - Dry Sarcastic Sardonic Straight",
+      "voice_id": "cG5aywCwo02La1qAJKNJ"
+    },
+    "kirby": {
+      "name": "Dr. Rhiannon Kirby",
+      "direction": "Fire scientist for the defence. Patient teacher, quietly devastating.",
+      "status": "cast",
+      "voice": "Lauren A - Calm and Natural",
+      "voice_id": "xrKqcvKLaQvveV07zBaR"
+    },
+    "ferland": {
+      "name": "Jules Ferland",
+      "direction": "Neighbour across the street on Willow. Folksy, funny, certain of what he saw.",
+      "status": "cast",
+      "voice": "Dan- Friendly next door guy",
+      "voice_id": "qJsSkHpclvcRJauUuFGN"
     }
   }
 }

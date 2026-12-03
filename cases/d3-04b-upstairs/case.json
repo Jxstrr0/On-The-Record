@@ -1,0 +1,1818 @@
+{
+  "id": "d3-04b-upstairs",
+  "title": "R. v. Rasmussen",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Arson, disregard for human life",
+    "summary": "At 2:55 on a Sunday morning in January, fire broke out in the empty downstairs suite of Henrik Rasmussen's two-storey on Willow Street in the Flats. Upstairs, his tenant Talia Boucher and her eight-year-old son got out by the back stairs in their socks. The fire investigator found pour patterns and gasoline. Henrik, 61, had been in the house until eleven that night, was two months behind on the mortgage, and had lost a tenancy hearing to Talia in September. His phone touched the tower nearest the house at 2:41. He says he was asleep across town.",
+    "client": "rasmussen",
+    "prepDays": 6,
+    "lines": [
+      "d3-04b.intake.amadi.01",
+      "d3-04b.intake.player.01",
+      "d3-04b.intake.amadi.02",
+      "d3-04b.intake.rasmussen.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-04b.outcome.rao.01",
+      "d3-04b.outcome.rasmussen.01",
+      "d3-04b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-04b.outcome.rao.02",
+      "d3-04b.outcome.rasmussen.02",
+      "d3-04b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-04b.outcome.rao.03",
+      "d3-04b.outcome.rasmussen.03",
+      "d3-04b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, now on King's Bench files",
+      "recurring": true
+    },
+    {
+      "id": "rasmussen",
+      "name": "Henrik Rasmussen",
+      "role": "your client, 61, retired machinist and landlord"
+    },
+    {
+      "id": "boucher",
+      "name": "Talia Boucher",
+      "role": "the upstairs tenant, 34"
+    },
+    {
+      "id": "cormier",
+      "name": "Lt. Dionne Cormier",
+      "role": "fire investigator, Carrow Fire"
+    },
+    {
+      "id": "sefton",
+      "name": "Det. Cst. Garland Sefton",
+      "role": "Carrow Police Service, major crimes"
+    },
+    {
+      "id": "kirby",
+      "name": "Dr. Rhiannon Kirby",
+      "role": "fire scientist"
+    },
+    {
+      "id": "ferland",
+      "name": "Jules Ferland",
+      "role": "neighbour across the street"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:away-text"
+    ],
+    "themes": [
+      {
+        "id": "the-night",
+        "label": "The one night she was away",
+        "issues": [
+          "identity",
+          "life"
+        ],
+        "lines": [
+          "d3-04b.opening.crake.01"
+        ]
+      },
+      {
+        "id": "gas",
+        "label": "His gasoline",
+        "issues": [
+          "set",
+          "identity"
+        ],
+        "lines": [
+          "d3-04b.opening.crake.02"
+        ]
+      },
+      {
+        "id": "socks",
+        "label": "Out in their socks",
+        "issues": [
+          "life"
+        ],
+        "lines": [
+          "d3-04b.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "set",
+      "name": "Set on purpose",
+      "question": "Was the fire set deliberately?",
+      "start": 84
+    },
+    {
+      "id": "identity",
+      "name": "Henrik",
+      "question": "Was it Henrik who set it?",
+      "start": 86
+    },
+    {
+      "id": "life",
+      "name": "Lives at risk",
+      "question": "Did he set it knowing the upstairs might be occupied, or not caring?",
+      "start": 90
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-henrik",
+        "label": "Meet Henrik at his apartment",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's been sleeping in his sister's spare room.",
+        "summary": "Talia had texted on Friday that she'd be at her mother's in Pellam till Sunday and asked him to fix the dryer. He was at the house from four till eleven on Saturday: the dryer upstairs, then drywall downstairs. He keeps two gas cans for his generator and pressure washer in the downstairs utility room. Home by half past eleven, alone; his wife died three years ago.",
+        "reveals": [
+          "fact:gas-cans",
+          "fact:dryer"
+        ],
+        "lines": [
+          "d3-04b.lead.rasmussen.01"
+        ]
+      },
+      {
+        "id": "lab",
+        "label": "Read the lab's sample map",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Eight samples, one diagram.",
+        "summary": "Eight debris samples. Two are positive for gasoline: both within a metre of the melted gas cans in the utility room. The six others, including all three from the \"pour trail\" down the hall, are negative.",
+        "reveals": [
+          "ev:lab"
+        ],
+        "lines": [
+          "d3-04b.lead.player.01"
+        ]
+      },
+      {
+        "id": "fire-science",
+        "label": "Have a fire scientist review the report",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "The investigator relied on burn patterns.",
+        "summary": "Dr. Rhiannon Kirby: once a room reaches flashover, the floor burns in irregular patches that look like pour patterns; the 2019 edition of the investigators' own guide says they can't be read as proof of a liquid. The fire likely started at the utility room's ceiling light, which was on a circuit Henrik had opened up that afternoon for the drywall.",
+        "reveals": [
+          "ev:fire-review",
+          "fact:wiring"
+        ],
+        "lines": [
+          "d3-04b.lead.kirby.01"
+        ]
+      },
+      {
+        "id": "ex",
+        "label": "Read Talia's peace bond file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "She has one against her ex.",
+        "summary": "Talia's ex, Travis Dempsey, is under a peace bond after an October text: \"Ill burn you out of that place and the old man with you.\" He drives a dark grey pickup.",
+        "reveals": [
+          "ev:threat-text",
+          "fact:dempsey"
+        ],
+        "lines": [
+          "d3-04b.lead.player.02"
+        ]
+      },
+      {
+        "id": "neighbour",
+        "label": "Knock on doors across the street",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody was up.",
+        "summary": "Jules Ferland let his dog out at about 2:50. He saw a thin man in a dark hoodie walking fast away from the house toward Ferry Street, where a pickup started up a minute later. Henrik is five foot eight and heavy-set.",
+        "reveals": [
+          "fact:hoodie"
+        ],
+        "lines": [
+          "d3-04b.lead.ferland.01"
+        ]
+      },
+      {
+        "id": "tower",
+        "label": "Map the phone tower",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "The 2:41 ping.",
+        "summary": "The 2:41 record is an incoming call from a robocaller, unanswered. The tower's sector that took it covers a wedge two kilometres long, including Henrik's apartment block 1.2 km from Willow Street.",
+        "reveals": [
+          "ev:tower-map"
+        ],
+        "lines": [
+          "d3-04b.lead.player.03"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Ask Henrik's bank about the mortgage",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Motive.",
+        "summary": "Two months behind, as the Crown says, and a renewal letter on file. Nothing that helps or hurts beyond what Crake already has.",
+        "reveals": [],
+        "lines": [
+          "d3-04b.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [],
+  "offer": {
+    "label": "Plead to arson of property",
+    "terms": "Henrik pleads guilty to arson causing damage to property, his own. The Crown drops the disregard-for-life charge and asks for two years less a day.",
+    "pressure": {
+      "ids": [
+        "ev:lab",
+        "ev:fire-review",
+        "ev:threat-text",
+        "fact:hoodie"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-04b.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "his-house",
+      "label": "Thirty years in that house",
+      "summary": "Henrik was there fixing the tenant's dryer and doing drywall. His gas cans were where they'd been for thirty years. He went home at eleven.",
+      "themes": [
+        {
+          "id": "dryer",
+          "label": "The dryer",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-04b.opening.player.01"
+          ]
+        },
+        {
+          "id": "thirty-years",
+          "label": "Thirty years of gas cans",
+          "issues": [
+            "set"
+          ],
+          "lines": [
+            "d3-04b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-pour",
+      "label": "There was no pour",
+      "summary": "The only gasoline was next to the cans. The pour trail tested negative three times. Flashover makes those patterns, and the fire likely started at a light fixture.",
+      "requires": [
+        "ev:lab"
+      ],
+      "shift": {
+        "set": 4
+      },
+      "themes": [
+        {
+          "id": "three-negatives",
+          "label": "Three negatives",
+          "issues": [
+            "set"
+          ],
+          "lines": [
+            "d3-04b.opening.player.03"
+          ]
+        },
+        {
+          "id": "flashover",
+          "label": "Flashover",
+          "issues": [
+            "set"
+          ],
+          "lines": [
+            "d3-04b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-hoodie",
+      "label": "The man in the hoodie",
+      "summary": "A thin man in a hoodie walked away from the fire to a pickup on Ferry Street. Talia's ex had promised to burn her out.",
+      "requires": [
+        "ev:threat-text"
+      ],
+      "shift": {
+        "identity": 4
+      },
+      "themes": [
+        {
+          "id": "promise",
+          "label": "\"I'll burn you out\"",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-04b.opening.player.05"
+          ]
+        },
+        {
+          "id": "hoodie",
+          "label": "Thin, hood up",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-04b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "boucher",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "bou-smoke",
+          "topic": "The smoke",
+          "lines": [
+            "d3-04b.direct.crake.01",
+            "d3-04b.direct.boucher.01"
+          ],
+          "effects": {
+            "life": 7
+          }
+        },
+        {
+          "id": "bou-told",
+          "topic": "She told him",
+          "lines": [
+            "d3-04b.direct.crake.02",
+            "d3-04b.direct.boucher.02"
+          ],
+          "effects": {
+            "identity": 5,
+            "life": -3
+          }
+        },
+        {
+          "id": "bou-hearing",
+          "topic": "The hearing",
+          "lines": [
+            "d3-04b.direct.crake.03",
+            "d3-04b.direct.boucher.03"
+          ],
+          "effects": {
+            "identity": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bou-x-dempsey",
+          "kind": "question",
+          "topic": "Travis Dempsey",
+          "lines": [
+            "d3-04b.cross.player.01",
+            "d3-04b.cross.boucher.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "requires": [
+            "ev:threat-text"
+          ]
+        },
+        {
+          "id": "bou-x-bike",
+          "kind": "question",
+          "topic": "The bicycle",
+          "lines": [
+            "d3-04b.cross.player.02",
+            "d3-04b.cross.boucher.02"
+          ],
+          "effects": {
+            "identity": -3,
+            "life": -2
+          }
+        },
+        {
+          "id": "bou-x-press",
+          "kind": "press",
+          "topic": "The grey pickup",
+          "lines": [
+            "d3-04b.cross.player.03",
+            "d3-04b.cross.boucher.03"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-04b.cross.boucher.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-04b.broken.boucher.01"
+        ],
+        "effects": {
+          "identity": -10
+        }
+      }
+    },
+    {
+      "id": "cormier",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "cor-pour",
+          "topic": "Pour patterns",
+          "lines": [
+            "d3-04b.direct.crake.04",
+            "d3-04b.direct.cormier.01"
+          ],
+          "effects": {
+            "set": 8
+          }
+        },
+        {
+          "id": "cor-dog",
+          "topic": "The dog",
+          "lines": [
+            "d3-04b.direct.crake.05",
+            "d3-04b.direct.cormier.02"
+          ],
+          "effects": {
+            "set": 5
+          }
+        },
+        {
+          "id": "cor-landlord",
+          "topic": "In her experience",
+          "lines": [
+            "d3-04b.direct.crake.06",
+            "d3-04b.direct.cormier.03"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "objection": "speculation"
+        }
+      ],
+      "cross": [
+        {
+          "id": "cor-x-lab",
+          "kind": "impeach",
+          "topic": "Three negatives",
+          "lines": [
+            "d3-04b.cross.player.04",
+            "d3-04b.cross.cormier.01"
+          ],
+          "effects": {
+            "set": -7
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "ev:lab"
+          ],
+          "after": "said:cor-pour"
+        },
+        {
+          "id": "cor-x-guide",
+          "kind": "question",
+          "topic": "Your own guide",
+          "lines": [
+            "d3-04b.cross.player.05",
+            "d3-04b.cross.cormier.02"
+          ],
+          "effects": {
+            "set": -6
+          },
+          "requires": [
+            "ev:fire-review"
+          ]
+        },
+        {
+          "id": "cor-x-light",
+          "kind": "question",
+          "topic": "The light fixture",
+          "lines": [
+            "d3-04b.cross.player.06",
+            "d3-04b.cross.cormier.03"
+          ],
+          "effects": {
+            "set": -5
+          },
+          "requires": [
+            "fact:wiring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sefton",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "sef-ping",
+          "topic": "2:41",
+          "lines": [
+            "d3-04b.direct.crake.07",
+            "d3-04b.direct.sefton.01"
+          ],
+          "effects": {
+            "identity": 7
+          }
+        },
+        {
+          "id": "sef-money",
+          "topic": "The money",
+          "lines": [
+            "d3-04b.direct.crake.08",
+            "d3-04b.direct.sefton.02"
+          ],
+          "effects": {
+            "identity": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sef-x-robocall",
+          "kind": "question",
+          "topic": "A robocall",
+          "lines": [
+            "d3-04b.cross.player.07",
+            "d3-04b.cross.sefton.01"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "ev:tower-map"
+          ]
+        },
+        {
+          "id": "sef-x-sector",
+          "kind": "impeach",
+          "topic": "Three blocks",
+          "lines": [
+            "d3-04b.cross.player.08",
+            "d3-04b.cross.sefton.02"
+          ],
+          "effects": {
+            "identity": -7
+          },
+          "composure": 30,
+          "credibility": 40,
+          "requires": [
+            "ev:tower-map"
+          ],
+          "after": "said:sef-ping"
+        },
+        {
+          "id": "sef-x-dempsey",
+          "kind": "question",
+          "topic": "Did you look for Dempsey?",
+          "lines": [
+            "d3-04b.cross.player.09",
+            "d3-04b.cross.sefton.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:dempsey"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rasmussen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ras-dryer",
+          "topic": "The dryer",
+          "lines": [
+            "d3-04b.direct.player.01",
+            "d3-04b.direct.rasmussen.01"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:dryer"
+          ]
+        },
+        {
+          "id": "ras-cans",
+          "topic": "The cans",
+          "lines": [
+            "d3-04b.direct.player.02",
+            "d3-04b.direct.rasmussen.02"
+          ],
+          "effects": {
+            "set": -5
+          },
+          "requires": [
+            "fact:gas-cans"
+          ]
+        },
+        {
+          "id": "ras-eli",
+          "topic": "Eli",
+          "lines": [
+            "d3-04b.direct.player.03",
+            "d3-04b.direct.rasmussen.03"
+          ],
+          "effects": {
+            "life": -6,
+            "identity": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ras-x-regret",
+          "kind": "question",
+          "topic": "\"You'll regret this\"",
+          "lines": [
+            "d3-04b.cross.crake.01",
+            "d3-04b.cross.rasmussen.01"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "ras-x-money",
+          "kind": "question",
+          "topic": "Behind",
+          "lines": [
+            "d3-04b.cross.crake.02",
+            "d3-04b.cross.rasmussen.02"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "ras-x-press",
+          "kind": "press",
+          "topic": "The one weekend",
+          "lines": [
+            "d3-04b.cross.crake.03",
+            "d3-04b.cross.rasmussen.03"
+          ],
+          "effects": {
+            "identity": 6,
+            "life": 3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-04b.cross.rasmussen.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-04b.broken.rasmussen.01"
+        ],
+        "effects": {
+          "identity": 7,
+          "life": 3
+        }
+      }
+    },
+    {
+      "id": "kirby",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:fire-science"
+      ],
+      "direct": [
+        {
+          "id": "kir-flashover",
+          "topic": "Flashover",
+          "lines": [
+            "d3-04b.direct.player.04",
+            "d3-04b.direct.kirby.01"
+          ],
+          "effects": {
+            "set": -7
+          }
+        },
+        {
+          "id": "kir-light",
+          "topic": "The light",
+          "lines": [
+            "d3-04b.direct.player.05",
+            "d3-04b.direct.kirby.02"
+          ],
+          "effects": {
+            "set": -7
+          },
+          "requires": [
+            "fact:wiring"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kir-x-dog",
+          "kind": "question",
+          "topic": "The dog",
+          "lines": [
+            "d3-04b.cross.crake.04",
+            "d3-04b.cross.kirby.01"
+          ],
+          "effects": {
+            "set": -2
+          }
+        },
+        {
+          "id": "kir-x-paid",
+          "kind": "question",
+          "topic": "Retained",
+          "lines": [
+            "d3-04b.cross.crake.05",
+            "d3-04b.cross.kirby.02"
+          ],
+          "effects": {
+            "set": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferland",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "requires": [
+        "lead:neighbour"
+      ],
+      "direct": [
+        {
+          "id": "fer-hoodie",
+          "topic": "The hoodie",
+          "lines": [
+            "d3-04b.direct.player.06",
+            "d3-04b.direct.ferland.01"
+          ],
+          "effects": {
+            "identity": -7
+          }
+        },
+        {
+          "id": "fer-not-him",
+          "topic": "Not Henrik",
+          "lines": [
+            "d3-04b.direct.player.07",
+            "d3-04b.direct.ferland.02"
+          ],
+          "effects": {
+            "identity": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fer-x-dark",
+          "kind": "question",
+          "topic": "Dark",
+          "lines": [
+            "d3-04b.cross.crake.06",
+            "d3-04b.cross.ferland.01"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        },
+        {
+          "id": "fer-x-dog",
+          "kind": "question",
+          "topic": "The dog",
+          "lines": [
+            "d3-04b.cross.crake.07",
+            "d3-04b.cross.ferland.02"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "lab-ex",
+      "name": "the lab's sample map",
+      "description": "Eight samples. Positive for gasoline: 2, both within 1 m of the melted gas cans. Negative: 6, including all 3 from the hall.",
+      "side": "defence",
+      "through": [
+        "cormier",
+        "kirby"
+      ],
+      "effects": {
+        "set": -6
+      },
+      "requires": [
+        "ev:lab"
+      ],
+      "lines": [
+        "d3-04b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "threat-ex",
+      "name": "Travis Dempsey's October text",
+      "description": "\"Ill burn you out of that place and the old man with you.\" Exhibit to the peace bond, November.",
+      "side": "defence",
+      "through": [
+        "boucher",
+        "sefton"
+      ],
+      "effects": {
+        "identity": -6
+      },
+      "requires": [
+        "ev:threat-text"
+      ],
+      "lines": [
+        "d3-04b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "tower-ex",
+      "name": "the tower sector map",
+      "description": "The sector that took the 2:41 call: a wedge about 2 km long, covering both Willow Street and the accused's apartment block.",
+      "side": "defence",
+      "through": [
+        "sefton",
+        "rasmussen"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:tower-map"
+      ],
+      "lines": [
+        "d3-04b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "photo-ex",
+      "name": "the hall floor photos",
+      "description": "The downstairs hall after the fire: dark irregular patches running from the front door to the utility room.",
+      "side": "claim",
+      "through": [
+        "cormier",
+        "kirby"
+      ],
+      "effects": {
+        "set": 6
+      },
+      "lines": [
+        "d3-04b.exhibit.crake.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-negatives",
+      "party": "defence",
+      "label": "Three negatives",
+      "issue": "set",
+      "delta": -7,
+      "needs": [
+        "exhibit:lab-ex"
+      ],
+      "lines": [
+        "d3-04b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-flashover",
+      "party": "defence",
+      "label": "Flashover",
+      "issue": "set",
+      "delta": -6,
+      "needs": [
+        "said:kir-flashover"
+      ],
+      "lines": [
+        "d3-04b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-lieutenant",
+      "party": "defence",
+      "label": "\"Negatives don't rule it out\"",
+      "issue": "set",
+      "delta": -5,
+      "needs": [
+        "impeached:cor-x-lab"
+      ],
+      "lines": [
+        "d3-04b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-sector",
+      "party": "defence",
+      "label": "His own bedroom",
+      "issue": "identity",
+      "delta": -7,
+      "needs": [
+        "impeached:sef-x-sector"
+      ],
+      "lines": [
+        "d3-04b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-burn-out",
+      "party": "defence",
+      "label": "\"I'll burn you out\"",
+      "issue": "identity",
+      "delta": -7,
+      "needs": [
+        "exhibit:threat-ex"
+      ],
+      "lines": [
+        "d3-04b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-coat-hanger",
+      "party": "defence",
+      "label": "A coat hanger",
+      "issue": "identity",
+      "delta": -6,
+      "needs": [
+        "said:fer-not-him"
+      ],
+      "lines": [
+        "d3-04b.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-weekend",
+      "party": "claim",
+      "label": "The one weekend",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:bou-told"
+      ],
+      "lines": [
+        "d3-04b.closing.crake.01"
+      ]
+    },
+    {
+      "id": "c-pour",
+      "party": "claim",
+      "label": "The floor",
+      "issue": "set",
+      "delta": 7,
+      "needs": [
+        "exhibit:photo-ex"
+      ],
+      "lines": [
+        "d3-04b.closing.crake.02"
+      ]
+    },
+    {
+      "id": "c-ping",
+      "party": "claim",
+      "label": "2:41",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:sef-ping"
+      ],
+      "lines": [
+        "d3-04b.closing.crake.03"
+      ]
+    },
+    {
+      "id": "c-socks",
+      "party": "claim",
+      "label": "In their socks",
+      "issue": "life",
+      "delta": 7,
+      "needs": [
+        "said:bou-smoke"
+      ],
+      "lines": [
+        "d3-04b.closing.crake.04"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "set",
+      "identity"
+    ],
+    "label": "Arson (damage to property)"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-04b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-04b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-04b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d3-04b.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d3-04b.recall.crake.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "renters",
+        "label": "the four renters from the Flats",
+        "size": 4,
+        "lean": 3,
+        "attention": 60,
+        "listens": [
+          "identity",
+          "life"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Two of them have landlords like Henrik. One of them has a landlord exactly like Henrik."
+      },
+      {
+        "id": "owners",
+        "label": "the three homeowners",
+        "size": 3,
+        "lean": -1,
+        "attention": 55,
+        "listens": [
+          "identity"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They own houses with gas cans in the garage and furnaces they've opened up themselves."
+      },
+      {
+        "id": "science",
+        "label": "the nurse, the engineer and the lab tech",
+        "size": 3,
+        "lean": 0,
+        "attention": 70,
+        "listens": [
+          "set"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They want the lab results, not the photos."
+      },
+      {
+        "id": "retirees",
+        "label": "the two retirees by the window",
+        "size": 2,
+        "lean": -2,
+        "attention": 45,
+        "listens": [
+          "life"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They've been on a jury before and want lunch."
+      }
+    ]
+  },
+  "memento": {
+    "id": "bike-chain-tool",
+    "name": "A bicycle chain tool",
+    "description": "Small, steel, worn bright on the handle. Henrik used it to fix Eli's chain in October. \"The boy's bike's fixed,\" he said. \"I won't need it now. You keep it.\""
+  },
+  "lines": [
+    {
+      "id": "d3-04b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Crake's first King's Bench jury. She'll grind it the way she grinds everything: one fact at a time, until the jurors can't remember there was any other way to see it."
+    },
+    {
+      "id": "d3-04b.intake.player.01",
+      "speaker": "player",
+      "text": "Motive, opportunity, gasoline and a phone ping. What's he got?"
+    },
+    {
+      "id": "d3-04b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Thirty years in that house and no record. And the gas cans were his, which is either the worst thing about the case or the best."
+    },
+    {
+      "id": "d3-04b.intake.rasmussen.01",
+      "speaker": "rasmussen",
+      "text": "That house paid for my wife's cancer. You think I'd burn it with a boy asleep upstairs? I fixed his bicycle in October.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-04b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "The lab keeps every sample's location on a diagram. Let's see which ones came back positive, and where they were."
+    },
+    {
+      "id": "d3-04b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Fire investigation changed a lot in twenty years. \"Pour patterns\" were how they used to convict people who didn't do it. I'll find the papers."
+    },
+    {
+      "id": "d3-04b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Renters on the jury will hate a landlord before he opens his mouth. Homeowners won't. Count them when they're picked."
+    },
+    {
+      "id": "d3-04b.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. Different court, same checklist. I've added a line for you."
+    },
+    {
+      "id": "d3-04b.recall.crake.02",
+      "speaker": "crake",
+      "text": "We've done this before. I'll do it the same way."
+    },
+    {
+      "id": "d3-04b.opening.crake.01",
+      "speaker": "crake",
+      "text": "Members of the jury, the accused set this fire on the one weekend he believed his tenant would be gone. She came home early."
+    },
+    {
+      "id": "d3-04b.opening.crake.02",
+      "speaker": "crake",
+      "text": "His house, his gasoline, his money troubles, and his phone, at 2:41 in the morning."
+    },
+    {
+      "id": "d3-04b.opening.crake.03",
+      "speaker": "crake",
+      "text": "A mother and her eight-year-old came down the back stairs in their socks, in January."
+    },
+    {
+      "id": "d3-04b.lead.rasmussen.01",
+      "speaker": "rasmussen",
+      "text": "Of course there's gasoline in there. There's been gasoline in that utility room since 1994. I mow three lawns."
+    },
+    {
+      "id": "d3-04b.lead.player.01",
+      "speaker": "player",
+      "text": "The hall \"pour trail\" is three negatives. The only gasoline is next to the cans it came out of."
+    },
+    {
+      "id": "d3-04b.lead.kirby.01",
+      "speaker": "kirby",
+      "text": "Flashover writes its own pour patterns. We stopped convicting people on them fifteen years ago, or we were meant to. And he'd had that ceiling circuit open that afternoon."
+    },
+    {
+      "id": "d3-04b.lead.player.02",
+      "speaker": "player",
+      "text": "\"I'll burn you out of that place and the old man with you.\" October. A peace bond, and a grey pickup."
+    },
+    {
+      "id": "d3-04b.lead.ferland.01",
+      "speaker": "ferland",
+      "text": "Skinny guy, hood up, walking like he was late for something. Then a truck started on Ferry. I didn't think about it till the sirens."
+    },
+    {
+      "id": "d3-04b.lead.player.03",
+      "speaker": "player",
+      "text": "A robocall he slept through, picked up by a tower that covers his own bedroom."
+    },
+    {
+      "id": "d3-04b.lead.player.04",
+      "speaker": "player",
+      "text": "Two months behind. Crake has this already. A day spent confirming her motive."
+    },
+    {
+      "id": "d3-04b.offer.crake.01",
+      "speaker": "crake",
+      "text": "Property arson, two years less a day. He's sixty-one. He'll be out in sixteen months. That's my offer and it's a fair one, which is the only kind I make."
+    },
+    {
+      "id": "d3-04b.opening.player.01",
+      "speaker": "player",
+      "text": "Henrik Rasmussen was at that house on Saturday because his tenant asked him to fix her dryer."
+    },
+    {
+      "id": "d3-04b.opening.player.02",
+      "speaker": "player",
+      "text": "The gas cans in that utility room had been there since 1994. He mows three lawns."
+    },
+    {
+      "id": "d3-04b.opening.player.03",
+      "speaker": "player",
+      "text": "The Crown's pour trail was tested three times. Three times, no gasoline."
+    },
+    {
+      "id": "d3-04b.opening.player.04",
+      "speaker": "player",
+      "text": "A room that reaches flashover burns its floor in patterns that look like a pour. The investigators' own guide says so."
+    },
+    {
+      "id": "d3-04b.opening.player.05",
+      "speaker": "player",
+      "text": "In October, Talia Boucher's ex-boyfriend texted her: I'll burn you out of that place and the old man with you."
+    },
+    {
+      "id": "d3-04b.opening.player.06",
+      "speaker": "player",
+      "text": "At ten to three, a neighbour saw a thin man in a hoodie walking fast from the house to a pickup."
+    },
+    {
+      "id": "d3-04b.direct.crake.01",
+      "speaker": "crake",
+      "text": "What woke you?"
+    },
+    {
+      "id": "d3-04b.direct.boucher.01",
+      "speaker": "boucher",
+      "text": "The smoke alarm, and then the smoke. Black. I grabbed Eli and we went down the back stairs in our socks.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.direct.crake.02",
+      "speaker": "crake",
+      "text": "Did the accused know you'd be away that weekend?"
+    },
+    {
+      "id": "d3-04b.direct.boucher.02",
+      "speaker": "boucher",
+      "text": "I texted him Friday. I said I'd be at my mom's till Sunday. Then Eli got sick and we came home Saturday night."
+    },
+    {
+      "id": "d3-04b.direct.crake.03",
+      "speaker": "crake",
+      "text": "How were things between you and your landlord?"
+    },
+    {
+      "id": "d3-04b.direct.boucher.03",
+      "speaker": "boucher",
+      "text": "He tried to evict me in the summer. I won at the tenancy board in September. He said, \"You'll regret this.\""
+    },
+    {
+      "id": "d3-04b.cross.player.01",
+      "speaker": "player",
+      "text": "In October your ex, Travis Dempsey, texted you: \"I'll burn you out of that place and the old man with you.\""
+    },
+    {
+      "id": "d3-04b.cross.boucher.01",
+      "speaker": "boucher",
+      "text": "He did. That's why there's a peace bond."
+    },
+    {
+      "id": "d3-04b.cross.player.02",
+      "speaker": "player",
+      "text": "Mr. Rasmussen fixed your son's bicycle in October."
+    },
+    {
+      "id": "d3-04b.cross.boucher.02",
+      "speaker": "boucher",
+      "text": "He did. Eli likes him. That's what makes it so...",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.cross.player.03",
+      "speaker": "player",
+      "text": "When you came home that night, Ms. Boucher, was there a grey pickup on Ferry Street?"
+    },
+    {
+      "id": "d3-04b.cross.boucher.03",
+      "speaker": "boucher",
+      "text": "I don't know. I had a sick kid in the back seat.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.cross.boucher.04",
+      "speaker": "boucher",
+      "text": "I didn't look. I was carrying Eli."
+    },
+    {
+      "id": "d3-04b.broken.boucher.01",
+      "speaker": "boucher",
+      "text": "Travis's truck was at the corner when I came home. I saw it. I didn't say because I had Eli upstairs and I didn't want it to be him. I didn't want it to be anyone I'd let near my son.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.direct.crake.04",
+      "speaker": "crake",
+      "text": "What did you find in the downstairs suite?"
+    },
+    {
+      "id": "d3-04b.direct.cormier.01",
+      "speaker": "cormier",
+      "text": "Irregular pour patterns on the hall floor running to the utility room, and a low burn at the door. Classic signs of a poured accelerant."
+    },
+    {
+      "id": "d3-04b.direct.crake.05",
+      "speaker": "crake",
+      "text": "Did you use an accelerant-detection dog?"
+    },
+    {
+      "id": "d3-04b.direct.cormier.02",
+      "speaker": "cormier",
+      "text": "Yes. Juno alerted in four places, including the hall."
+    },
+    {
+      "id": "d3-04b.direct.crake.06",
+      "speaker": "crake",
+      "text": "In your experience, who sets fires in rental houses?"
+    },
+    {
+      "id": "d3-04b.direct.cormier.03",
+      "speaker": "cormier",
+      "text": "Landlords who need the insurance more than the rent. More often than you'd think."
+    },
+    {
+      "id": "d3-04b.cross.player.04",
+      "speaker": "player",
+      "text": "Lieutenant, the lab tested all three of your hall samples. All three were negative for gasoline."
+    },
+    {
+      "id": "d3-04b.cross.cormier.01",
+      "speaker": "cormier",
+      "text": "Burning can consume an accelerant. Negatives don't rule it out.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-04b.cross.player.05",
+      "speaker": "player",
+      "text": "Your own guide says that after flashover, burn patterns alone can't prove a liquid was poured. Did this room reach flashover?"
+    },
+    {
+      "id": "d3-04b.cross.cormier.02",
+      "speaker": "cormier",
+      "text": "It did. I accept the guide says that."
+    },
+    {
+      "id": "d3-04b.cross.player.06",
+      "speaker": "player",
+      "text": "Did you examine the utility room's ceiling light? Mr. Rasmussen had that circuit open that afternoon."
+    },
+    {
+      "id": "d3-04b.cross.cormier.03",
+      "speaker": "cormier",
+      "text": "I didn't take it down. I didn't know about the circuit."
+    },
+    {
+      "id": "d3-04b.direct.crake.07",
+      "speaker": "crake",
+      "text": "Where was the accused's phone at 2:41?"
+    },
+    {
+      "id": "d3-04b.direct.sefton.01",
+      "speaker": "sefton",
+      "text": "Connected to the tower three blocks from Willow Street."
+    },
+    {
+      "id": "d3-04b.direct.crake.08",
+      "speaker": "crake",
+      "text": "What did you learn about his finances?"
+    },
+    {
+      "id": "d3-04b.direct.sefton.02",
+      "speaker": "sefton",
+      "text": "Two months behind on the mortgage, and the house insured for four hundred and eighty thousand."
+    },
+    {
+      "id": "d3-04b.cross.player.07",
+      "speaker": "player",
+      "text": "That 2:41 record is an incoming robocall that went unanswered, isn't it?"
+    },
+    {
+      "id": "d3-04b.cross.sefton.01",
+      "speaker": "sefton",
+      "text": "It's an incoming call. I didn't check who from."
+    },
+    {
+      "id": "d3-04b.cross.player.08",
+      "speaker": "player",
+      "text": "Three blocks from Willow Street. That tower's sector runs two kilometres and covers Mr. Rasmussen's own apartment."
+    },
+    {
+      "id": "d3-04b.cross.sefton.02",
+      "speaker": "sefton",
+      "text": "It... the sector is wide. Yes. It covers his building.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-04b.cross.player.09",
+      "speaker": "player",
+      "text": "Did you ever look for Travis Dempsey?"
+    },
+    {
+      "id": "d3-04b.cross.sefton.03",
+      "speaker": "sefton",
+      "text": "We had our suspect."
+    },
+    {
+      "id": "d3-04b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The lab's sample diagram, members of the jury. Red dots positive, blue dots negative."
+    },
+    {
+      "id": "d3-04b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The text that got Travis Dempsey a peace bond."
+    },
+    {
+      "id": "d3-04b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The coverage map for the tower's east sector."
+    },
+    {
+      "id": "d3-04b.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "The hall floor. Look at it, members of the jury. It looks exactly like what it is."
+    },
+    {
+      "id": "d3-04b.direct.player.01",
+      "speaker": "player",
+      "text": "Why were you at the house on Saturday?"
+    },
+    {
+      "id": "d3-04b.direct.rasmussen.01",
+      "speaker": "rasmussen",
+      "text": "Talia asked me to fix the dryer while she was away. Then I did drywall downstairs till eleven."
+    },
+    {
+      "id": "d3-04b.direct.player.02",
+      "speaker": "player",
+      "text": "Why was there gasoline in the utility room?"
+    },
+    {
+      "id": "d3-04b.direct.rasmussen.02",
+      "speaker": "rasmussen",
+      "text": "Two cans, generator and pressure washer. Same shelf for thirty years."
+    },
+    {
+      "id": "d3-04b.direct.player.03",
+      "speaker": "player",
+      "text": "Would you have set a fire under that apartment?"
+    },
+    {
+      "id": "d3-04b.direct.rasmussen.03",
+      "speaker": "rasmussen",
+      "text": "Never. Never. I put the boy's chain back on his bicycle in October. He calls me Mr. Henry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.cross.crake.01",
+      "speaker": "crake",
+      "text": "After the tenancy hearing you told Ms. Boucher, \"You'll regret this.\""
+    },
+    {
+      "id": "d3-04b.cross.rasmussen.01",
+      "speaker": "rasmussen",
+      "text": "I meant she'd regret living in a house with a bad furnace I wasn't allowed in to fix. I said it badly."
+    },
+    {
+      "id": "d3-04b.cross.crake.02",
+      "speaker": "crake",
+      "text": "Two months behind, Mr. Rasmussen, and four hundred and eighty thousand of insurance."
+    },
+    {
+      "id": "d3-04b.cross.rasmussen.02",
+      "speaker": "rasmussen",
+      "text": "Two months behind for the first time in thirty years. I'd have sold it before I burned it."
+    },
+    {
+      "id": "d3-04b.cross.crake.03",
+      "speaker": "crake",
+      "text": "She told you she'd be away. You were in that house until eleven, with your gasoline. The one weekend it would be empty."
+    },
+    {
+      "id": "d3-04b.cross.rasmussen.03",
+      "speaker": "rasmussen",
+      "text": "It wasn't empty! The boy was there!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-04b.cross.rasmussen.04",
+      "speaker": "rasmussen",
+      "text": "I fixed her dryer and I went home."
+    },
+    {
+      "id": "d3-04b.broken.rasmussen.01",
+      "speaker": "rasmussen",
+      "text": "I did want her out. I said things. I thought about selling it with her in it and I thought about how much easier it would be if the place just... I thought it. I never did it. I'm ashamed I thought it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.direct.player.04",
+      "speaker": "player",
+      "text": "What happens to a floor when a room reaches flashover?"
+    },
+    {
+      "id": "d3-04b.direct.kirby.01",
+      "speaker": "kirby",
+      "text": "Everything burns at once, unevenly. You get patches that look exactly like poured liquid. Our own guide has said so since 2019."
+    },
+    {
+      "id": "d3-04b.direct.player.05",
+      "speaker": "player",
+      "text": "Where did this fire most likely start?"
+    },
+    {
+      "id": "d3-04b.direct.kirby.02",
+      "speaker": "kirby",
+      "text": "At the utility room ceiling light. The circuit had been opened that day; the fixture shows arcing. That's an accident, not an arson."
+    },
+    {
+      "id": "d3-04b.cross.crake.04",
+      "speaker": "crake",
+      "text": "The dog alerted in four places, Doctor."
+    },
+    {
+      "id": "d3-04b.cross.kirby.01",
+      "speaker": "kirby",
+      "text": "Dogs alert to burnt plastics and floor finishes. That's why we send samples to the lab. The lab said no."
+    },
+    {
+      "id": "d3-04b.cross.crake.05",
+      "speaker": "crake",
+      "text": "You're paid by the defence."
+    },
+    {
+      "id": "d3-04b.cross.kirby.02",
+      "speaker": "kirby",
+      "text": "Yes. The lab isn't."
+    },
+    {
+      "id": "d3-04b.direct.player.06",
+      "speaker": "player",
+      "text": "What did you see at ten to three?"
+    },
+    {
+      "id": "d3-04b.direct.ferland.01",
+      "speaker": "ferland",
+      "text": "A skinny guy, hood up, walking fast from the house toward Ferry. Then a truck started."
+    },
+    {
+      "id": "d3-04b.direct.player.07",
+      "speaker": "player",
+      "text": "Could it have been Mr. Rasmussen?"
+    },
+    {
+      "id": "d3-04b.direct.ferland.02",
+      "speaker": "ferland",
+      "text": "Henry? No. Henry's built like a fridge. This guy was a coat hanger."
+    },
+    {
+      "id": "d3-04b.cross.crake.06",
+      "speaker": "crake",
+      "text": "It was ten to three, in January, under one streetlight. You saw a shape."
+    },
+    {
+      "id": "d3-04b.cross.ferland.01",
+      "speaker": "ferland",
+      "text": "A thin shape. Henry isn't one."
+    },
+    {
+      "id": "d3-04b.cross.crake.07",
+      "speaker": "crake",
+      "text": "You were watching your dog, Mr. Ferland."
+    },
+    {
+      "id": "d3-04b.cross.ferland.02",
+      "speaker": "ferland",
+      "text": "My dog was watching him. So I did too."
+    },
+    {
+      "id": "d3-04b.closing.player.01",
+      "speaker": "player",
+      "text": "The Crown's pour trail was tested three times, and three times there was no gasoline."
+    },
+    {
+      "id": "d3-04b.closing.player.02",
+      "speaker": "player",
+      "text": "The patterns on that floor are what flashover does. The investigator's own guide says so."
+    },
+    {
+      "id": "d3-04b.closing.player.03",
+      "speaker": "player",
+      "text": "Negatives don't rule it out, the lieutenant said. In a criminal court, the Crown has to rule it in."
+    },
+    {
+      "id": "d3-04b.closing.player.04",
+      "speaker": "player",
+      "text": "The tower that caught that robocall covers Henrik's own bedroom."
+    },
+    {
+      "id": "d3-04b.closing.player.05",
+      "speaker": "player",
+      "text": "Someone promised to burn that house, in writing. It wasn't Henrik, and nobody went looking for him."
+    },
+    {
+      "id": "d3-04b.closing.player.06",
+      "speaker": "player",
+      "text": "The man walking away from that fire was thin as a coat hanger. You've seen Henrik."
+    },
+    {
+      "id": "d3-04b.closing.crake.01",
+      "speaker": "crake",
+      "text": "She told him she'd be away. He picked that weekend."
+    },
+    {
+      "id": "d3-04b.closing.crake.02",
+      "speaker": "crake",
+      "text": "Look at the hall floor again. A trail from the door to his gas cans."
+    },
+    {
+      "id": "d3-04b.closing.crake.03",
+      "speaker": "crake",
+      "text": "At 2:41 his phone was three blocks from that house."
+    },
+    {
+      "id": "d3-04b.closing.crake.04",
+      "speaker": "crake",
+      "text": "A mother and her son, down the back stairs in their socks. That is what was put at risk."
+    },
+    {
+      "id": "d3-04b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Members of the jury, how do you find the accused? Not guilty on all counts. Mr. Rasmussen, you are discharged."
+    },
+    {
+      "id": "d3-04b.outcome.rasmussen.01",
+      "speaker": "rasmussen",
+      "text": "I'm going to rebuild it. Talia can have the upstairs back if she wants it, same rent. Eli's bike's in my sister's garage."
+    },
+    {
+      "id": "d3-04b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Crake packed her binders in order, tab by tab, and walked out without a word. That's a compliment. She'll be back with a checklist with your name on it."
+    },
+    {
+      "id": "d3-04b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "The jury was unable to agree. I declare a mistrial. The Crown will advise whether it intends to proceed again."
+    },
+    {
+      "id": "d3-04b.outcome.rasmussen.02",
+      "speaker": "rasmussen",
+      "text": "So I do it all again? I'm sixty-one. I don't know if I have it in me twice.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Crake will try it again if she thinks she can win it. Give her a reason not to: send her the fire scientist's report with a note."
+    },
+    {
+      "id": "d3-04b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "Guilty as charged. Mr. Rasmussen, you'll be remanded in custody pending sentence."
+    },
+    {
+      "id": "d3-04b.outcome.rasmussen.03",
+      "speaker": "rasmussen",
+      "text": "Somebody find the man in the hoodie. Somebody. Please.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The jury looked at the floor photos and stopped listening. Next time, the lab map goes up first, and it stays up.",
+      "emotion": "stern"
+    }
+  ]
+}
