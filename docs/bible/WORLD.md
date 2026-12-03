@@ -28,7 +28,7 @@ delivery apps are part of every case.
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. The Gantry (a bar with a back lane of dumpsters and lofts across it). The city closed the main street for eleven weeks one autumn to replace the sewer; every bar on it lost about a quarter of its business. |
 | **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
 | **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre (Westbank Remand Centre: prisoners keep their disclosure binders in their cells; every cell move is logged with a reason). Student houses; the campus rink, where pills change hands in the lot behind it. |
-| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. |
+| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. The rail bridge over the river, with a gap in its fence where people cut across to the Flats (d3-10a). |
 
 ### Towns
 
@@ -81,6 +81,9 @@ Provincial Police, which has a marine unit on the lake.
 | **Quarter Street Lofts** | Condo building on Quarter Street with an underground parkade: fob log, a camera on the parkade door, numbered stalls (12 by the door, 41 at the far end), and a strata council that fines residents. | sc1-01 |
 | **Carrow Granite Club** | Six-sheet curling club with a bar and a camera on the coat room door; a fall bonspiel; a discipline book kept by the manager; a coat room bench at knee height right inside the door. | sc1-02 |
 | **Corrigan Civil** | Bridge and road contractor; the Ninth Street bridge rehab. Pleaded guilty to failing to maintain fall protection and paid $180,000 (d3-01a). | d3-01a |
+| **Corrigan Developments** | Condominium developer run by Vivian Corrigan; sister company to her uncle's Corrigan Civil. Building the Meridian; Ostrander Bell's biggest client. | d3-10b |
+| **The Meridian** | Corrigan Developments' 32-storey condominium tower on Riverside Drive downtown; a bus shelter by the sidewalk hoarding. The top of its material hoist fell in a May windstorm (d3-10b). | d3-10b |
+| **Talbot Hoist Rentals** | Was the province's biggest hoist rental company: erected, inspected and ran its hoists (monthly visual tie-in checks, quarterly dye tests, park the car below 60 km/h of wind). Paid its insurance limit after the Meridian and went under. | d3-10b |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
@@ -165,6 +168,8 @@ a villain in stage 1.
 | "The closer": a long interview where the detective supplies the details and the suspect agrees to them | d2-07 (Hask himself, on the stand) |
 | "A deal for the second man": a promise in the cruiser, kept out of the notebook | c2-07 (Hask, on the Crown's side) |
 | "Close it on the street" gone too far: a knee on a cuffed man, a body camera switched off | c2-10 (Kell, a constable Hask trained) |
+| "The cellmate": an informant moved into the accused's cell "at police request" | d3-07a (Hask) |
+| "Mr. Big": a five-month undercover operation that scripts the detail it later calls the one only the killer knew | d3-10a (Hask's unit) |
 
 ## Out of scope
 
