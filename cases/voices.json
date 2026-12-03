@@ -1766,6 +1766,83 @@
       "status": "cast",
       "voice": "Anjali",
       "voice_id": "nNRgGlLjuPRE3GCx084M"
+    },
+    "ahlquist": {
+      "name": "Leif Ahlquist",
+      "direction": "Fishing guide, 61, thirty-four years on Duckwater. Quiet, weathered, carrying it.",
+      "status": "cast",
+      "voice": "Alden",
+      "voice_id": "S9V0fuqWOqX0i8Kb8ctu"
+    },
+    "whitcombe": {
+      "name": "Abby Whitcombe",
+      "direction": "The victim's sister, watched from the swim raft. Grieving, clear.",
+      "status": "cast",
+      "voice": "Allison",
+      "voice_id": "5PRck20KwgjnuRwGS7v0"
+    },
+    "osterberg": {
+      "name": "Dale Osterberg",
+      "direction": "Leif's client that evening. Friendly, guilty about his hat.",
+      "status": "cast",
+      "voice": "David",
+      "voice_id": "TqOasn6BO225ydKxXhaK"
+    },
+    "ingersoll": {
+      "name": "Gordon Ingersoll",
+      "direction": "Retired cottager with binoculars and a petition. Sure of himself, a little gruff.",
+      "status": "cast",
+      "voice": "Mister Gruff",
+      "voice_id": "mSOmKHC6GZcZbSTGlqHO"
+    },
+    "moffat": {
+      "name": "Cst. Rhea Moffat",
+      "direction": "Provincial police marine officer. Steady, a little defensive about her file.",
+      "status": "cast",
+      "voice": "Blue",
+      "voice_id": "YGWwh1G8pUwWmJyCCpma"
+    },
+    "liang": {
+      "name": "Ben Liang",
+      "direction": "Marine accident reconstructionist. Plain, careful, kind.",
+      "status": "cast",
+      "voice": "Ryan",
+      "voice_id": "k4y7oH3fGzflgF9qzAPE"
+    },
+    "wexford": {
+      "name": "Bertram Wexford",
+      "direction": "Retired car dealer, 68, chair of the investment club. Hearty, proud, defensive.",
+      "status": "cast",
+      "voice": "Rusty Malone",
+      "voice_id": "507tTFX0IPtqFzGd1CAL"
+    },
+    "sobczak": {
+      "name": "Helen Sobczak",
+      "direction": "Retired teacher, 74, lost her savings. Gentle, wounded.",
+      "status": "cast",
+      "voice": "Linda",
+      "voice_id": "prqcFePeALHihEWRj5ll"
+    },
+    "tolliver": {
+      "name": "Ray Tolliver",
+      "direction": "Retired farmer, 71, a club member. Blunt, a little unsure on details.",
+      "status": "cast",
+      "voice": "Grandpa Dave",
+      "voice_id": "W6LGAzr52MjJazvXqoXq"
+    },
+    "raskin": {
+      "name": "Anton Raskin",
+      "direction": "Court-appointed receiver. Precise, neutral.",
+      "status": "cast",
+      "voice": "Charles",
+      "voice_id": "JsrIJzhkegmrtozsL1wV"
+    },
+    "lavigne": {
+      "name": "Dr. Celia Lavigne",
+      "direction": "Forensic document examiner. Exact, faintly amused.",
+      "status": "cast",
+      "voice": "Cathy",
+      "voice_id": "PpiKXaqIckkQiEfMzlEJ"
     }
   }
 }

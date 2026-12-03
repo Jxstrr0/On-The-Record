@@ -1,0 +1,1445 @@
+{
+  "id": "d3-08b-the-club",
+  "title": "Investors v. Wexford",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil fraud: a claim for $2.3 million",
+    "summary": "For five years the Fairway Income Club paid its members 8% a year, every quarter, like clockwork. Forty-one retirees, most of them from the Carrow Golf and Country Club, put in $6.4 million. In March the payments stopped, and the club's treasurer, Clive Ellery, was charged with fraud: there were no investments, only new members' money paying old members. The receiver has found $1.5 million to share among everyone. Thirty-eight members are suing the club's chair, Bertram Wexford, for the $2.3 million they're still out. They say he stood up at the clubhouse seminars and told them the fund was audited and \"as safe as a GIC\". Bertram lost $600,000 of his own. He also plays golf with Hugh Ostrander every Thursday.",
+    "client": "wexford",
+    "prepDays": 6,
+    "lines": [
+      "d3-08b.intake.amadi.01",
+      "d3-08b.intake.player.01",
+      "d3-08b.intake.amadi.02",
+      "d3-08b.intake.wexford.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-08b.outcome.venn.01",
+      "d3-08b.outcome.wexford.01",
+      "d3-08b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-08b.outcome.venn.02",
+      "d3-08b.outcome.wexford.02",
+      "d3-08b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-08b.outcome.venn.03",
+      "d3-08b.outcome.wexford.03",
+      "d3-08b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "counsel for the investors",
+      "recurring": true
+    },
+    {
+      "id": "wexford",
+      "name": "Bertram Wexford",
+      "role": "your client, 68, chair of the Fairway Income Club"
+    },
+    {
+      "id": "sobczak",
+      "name": "Helen Sobczak",
+      "role": "retired teacher, a club member"
+    },
+    {
+      "id": "tolliver",
+      "name": "Ray Tolliver",
+      "role": "retired farmer, a club member"
+    },
+    {
+      "id": "raskin",
+      "name": "Anton Raskin",
+      "role": "court-appointed receiver"
+    },
+    {
+      "id": "lavigne",
+      "name": "Dr. Celia Lavigne",
+      "role": "forensic document examiner"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:fees"
+    ],
+    "themes": [
+      {
+        "id": "audited",
+        "label": "\"Audited every year\"",
+        "issues": [
+          "false"
+        ],
+        "lines": [
+          "d3-08b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "fees",
+        "label": "The finder's fees",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "d3-08b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "the-chair",
+        "label": "The chair",
+        "issues": [
+          "relied"
+        ],
+        "lines": [
+          "d3-08b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "false",
+      "name": "False statements",
+      "question": "Did Bertram tell the members something false as a fact?",
+      "start": 52
+    },
+    {
+      "id": "knew",
+      "name": "Knew, or didn't care",
+      "question": "Did he know it was false, or say it without caring whether it was true?",
+      "start": 54
+    },
+    {
+      "id": "relied",
+      "name": "Relied on him",
+      "question": "Did the members invest because of what Bertram told them?",
+      "start": 46
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-bertram",
+        "label": "Meet Bertram at the clubhouse",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has a folder.",
+        "summary": "Bertram keeps a folder of the annual audit letters Clive gave him, on Pruett & Hale letterhead, 2019 to 2023. He put in $600,000, and his sister Margaret $200,000. In 2021 he asked Clive to show the board the bank statements; Clive refused, citing members' privacy, and Bertram let it go. He doesn't mention the finder's fees until asked, and then says they were \"a thank-you\".",
+        "reveals": [
+          "fact:letters",
+          "fact:own-money",
+          "fact:refused",
+          "fact:fees"
+        ],
+        "lines": [
+          "d3-08b.lead.wexford.01"
+        ]
+      },
+      {
+        "id": "recording",
+        "label": "Ask the members for anything from the seminars",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Petrakis thinks someone recorded one.",
+        "summary": "A member, Joan Hartle, recorded the 2022 seminar for her husband, who was in hospital. Bertram says: \"Clive has it audited every year by Pruett and Hale. I've seen the letters myself.\" Clive then spends forty minutes on the returns, the \"safe as a GIC\" line, and the sign-up forms.",
+        "reveals": [
+          "ev:recording"
+        ],
+        "lines": [
+          "d3-08b.lead.player.01"
+        ]
+      },
+      {
+        "id": "forgery",
+        "label": "Have a document examiner look at the audit letters",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Are they real?",
+        "summary": "Dr. Celia Lavigne: the five letters are forgeries, built on a Pruett & Hale letterhead template the firm stopped using in 2016. The partner's signature is the same image pasted five times. A layperson holding them would have no reason to doubt them. Pruett & Hale confirm they never audited the club.",
+        "reveals": [
+          "ev:forgery"
+        ],
+        "lines": [
+          "d3-08b.lead.lavigne.01"
+        ]
+      },
+      {
+        "id": "minutes",
+        "label": "Read the club minutes",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Kwan was right about golf clubs.",
+        "summary": "Board minutes, October 2021: \"Chair asked that the board review the fund's bank statements. Treasurer declined, citing member privacy. Chair to follow up.\" There's no follow-up in any later minutes.",
+        "reveals": [
+          "ev:minutes"
+        ],
+        "lines": [
+          "d3-08b.lead.player.02"
+        ]
+      },
+      {
+        "id": "receiver",
+        "label": "Read the receiver's report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where did the money go?",
+        "summary": "Anton Raskin's report: $6.4 million in, $2.0 million paid back out as \"returns\", $1.5 million found, the rest gone to Clive's casino accounts and a numbered company. $38,000 to Bertram as \"finder's fees\". Of the 38 plaintiffs, 24 signed up at seminars where Clive gave the pitch and sent out his quarterly newsletter promising 8%; 14 joined after a one-on-one with Bertram.",
+        "reveals": [
+          "ev:receiver",
+          "fact:newsletters"
+        ],
+        "lines": [
+          "d3-08b.lead.player.03"
+        ]
+      },
+      {
+        "id": "golf",
+        "label": "Talk to Bertram's Thursday foursome",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "They know him best.",
+        "summary": "Three retired men who think the whole thing is a shame, think Bertram is a fine fellow, and invested nothing because \"you never mix golf and money\".",
+        "reveals": [],
+        "lines": [
+          "d3-08b.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-ellery",
+      "label": "Keep out Clive Ellery's police statement",
+      "argument": "The plaintiffs want to read in Clive Ellery's police statement, \"Bertram knew everything\", instead of calling him. He's awaiting his own criminal trial, and they don't want him on the stand any more than we do. It's hearsay from the man charged with the fraud, blaming someone else to save himself, and nobody can cross-examine a piece of paper. They could call him. It isn't necessary, and it isn't reliable.",
+      "requires": [
+        "ev:forgery"
+      ],
+      "grantedLines": [
+        "d3-08b.motion.venn.01"
+      ],
+      "deniedLines": [
+        "d3-08b.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle",
+    "terms": "Bertram pays the plaintiffs $450,000 and returns the $38,000 in finder's fees. The plaintiffs release him from all claims. No admission of liability.",
+    "pressure": {
+      "ids": [
+        "ev:recording",
+        "ev:forgery",
+        "ev:minutes",
+        "fact:newsletters"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-08b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "fooled-too",
+      "label": "Fooled too",
+      "summary": "Clive Ellery forged the audit letters and fooled everyone, Bertram first. Bertram put in $600,000 of his own, and his sister's savings.",
+      "requires": [
+        "ev:forgery"
+      ],
+      "shift": {
+        "knew": -4
+      },
+      "themes": [
+        {
+          "id": "forged",
+          "label": "Forged letters",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-08b.opening.player.01"
+          ]
+        },
+        {
+          "id": "own-money",
+          "label": "His own money",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-08b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clives-words",
+      "label": "Clive's words",
+      "summary": "Bertram said Clive had it audited, and he'd seen the letters. Both were true. The \"safe as a GIC\" pitch was Clive's.",
+      "requires": [
+        "ev:recording"
+      ],
+      "shift": {
+        "false": -3
+      },
+      "themes": [
+        {
+          "id": "he-said",
+          "label": "\"Clive has it audited\"",
+          "issues": [
+            "false"
+          ],
+          "lines": [
+            "d3-08b.opening.player.03"
+          ]
+        },
+        {
+          "id": "gic",
+          "label": "Whose pitch",
+          "issues": [
+            "false"
+          ],
+          "lines": [
+            "d3-08b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clives-pitch",
+      "label": "Clive's pitch",
+      "summary": "Most of these members joined on Clive's seminars and Clive's newsletters, not anything Bertram said.",
+      "shift": {
+        "relied": -3
+      },
+      "themes": [
+        {
+          "id": "newsletters",
+          "label": "The newsletters",
+          "issues": [
+            "relied"
+          ],
+          "lines": [
+            "d3-08b.opening.player.05"
+          ]
+        },
+        {
+          "id": "seminars",
+          "label": "The seminars",
+          "issues": [
+            "relied"
+          ],
+          "lines": [
+            "d3-08b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sobczak",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "sob-lost",
+          "topic": "What she lost",
+          "lines": [
+            "d3-08b.direct.marr.01",
+            "d3-08b.direct.sobczak.01"
+          ],
+          "effects": {
+            "relied": 4
+          }
+        },
+        {
+          "id": "sob-said",
+          "topic": "What he said",
+          "lines": [
+            "d3-08b.direct.marr.02",
+            "d3-08b.direct.sobczak.02"
+          ],
+          "effects": {
+            "false": 5,
+            "relied": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sob-x-recording",
+          "kind": "question",
+          "topic": "His words",
+          "lines": [
+            "d3-08b.cross.player.01",
+            "d3-08b.cross.sobczak.01"
+          ],
+          "effects": {
+            "false": -5
+          },
+          "requires": [
+            "ev:recording"
+          ]
+        },
+        {
+          "id": "sob-x-newsletter",
+          "kind": "question",
+          "topic": "The newsletter",
+          "lines": [
+            "d3-08b.cross.player.02",
+            "d3-08b.cross.sobczak.02"
+          ],
+          "effects": {
+            "relied": -5
+          },
+          "requires": [
+            "fact:newsletters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tolliver",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "tol-checked",
+          "topic": "Checked the books",
+          "lines": [
+            "d3-08b.direct.marr.03",
+            "d3-08b.direct.tolliver.01"
+          ],
+          "effects": {
+            "false": 7,
+            "knew": 5,
+            "relied": 4
+          }
+        },
+        {
+          "id": "tol-fees",
+          "topic": "The fees",
+          "lines": [
+            "d3-08b.direct.marr.04",
+            "d3-08b.direct.tolliver.02"
+          ],
+          "effects": {
+            "knew": 4,
+            "relied": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tol-x-minutes",
+          "kind": "impeach",
+          "topic": "Never saw the books",
+          "lines": [
+            "d3-08b.cross.player.03",
+            "d3-08b.cross.tolliver.01"
+          ],
+          "effects": {
+            "false": -7,
+            "knew": -3
+          },
+          "composure": 30,
+          "credibility": 40,
+          "requires": [
+            "ev:minutes"
+          ],
+          "after": "said:tol-checked"
+        },
+        {
+          "id": "tol-x-gic",
+          "kind": "question",
+          "topic": "The GIC line",
+          "lines": [
+            "d3-08b.cross.player.04",
+            "d3-08b.cross.tolliver.02"
+          ],
+          "effects": {
+            "false": -4
+          },
+          "requires": [
+            "ev:recording"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raskin",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "ras-ponzi",
+          "topic": "Where it went",
+          "lines": [
+            "d3-08b.direct.marr.05",
+            "d3-08b.direct.raskin.01"
+          ],
+          "effects": {
+            "false": 5
+          }
+        },
+        {
+          "id": "ras-fees",
+          "topic": "The fees",
+          "lines": [
+            "d3-08b.direct.marr.06",
+            "d3-08b.direct.raskin.02"
+          ],
+          "effects": {
+            "knew": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ras-x-loss",
+          "kind": "question",
+          "topic": "His own loss",
+          "lines": [
+            "d3-08b.cross.player.05",
+            "d3-08b.cross.raskin.01"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "requires": [
+            "fact:own-money"
+          ]
+        },
+        {
+          "id": "ras-x-split",
+          "kind": "question",
+          "topic": "Who joined how",
+          "lines": [
+            "d3-08b.cross.player.06",
+            "d3-08b.cross.raskin.02"
+          ],
+          "effects": {
+            "relied": -7
+          },
+          "requires": [
+            "ev:receiver"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lavigne",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:forgery"
+      ],
+      "direct": [
+        {
+          "id": "lav-forged",
+          "topic": "Forged",
+          "lines": [
+            "d3-08b.direct.player.01",
+            "d3-08b.direct.lavigne.01"
+          ],
+          "effects": {
+            "knew": -6
+          }
+        },
+        {
+          "id": "lav-lay",
+          "topic": "A layperson",
+          "lines": [
+            "d3-08b.direct.player.02",
+            "d3-08b.direct.lavigne.02"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lav-x-side",
+          "kind": "question",
+          "topic": "Side by side",
+          "lines": [
+            "d3-08b.cross.marr.01",
+            "d3-08b.cross.lavigne.01"
+          ],
+          "effects": {
+            "knew": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "wexford",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "wex-letters",
+          "topic": "The letters",
+          "lines": [
+            "d3-08b.direct.player.03",
+            "d3-08b.direct.wexford.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "fact:letters"
+          ]
+        },
+        {
+          "id": "wex-asked",
+          "topic": "He asked",
+          "lines": [
+            "d3-08b.direct.player.04",
+            "d3-08b.direct.wexford.02"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:refused"
+          ]
+        },
+        {
+          "id": "wex-own",
+          "topic": "His own money",
+          "lines": [
+            "d3-08b.direct.player.05",
+            "d3-08b.direct.wexford.03"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "fact:own-money"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "wex-x-fees",
+          "kind": "question",
+          "topic": "The fees",
+          "lines": [
+            "d3-08b.cross.marr.02",
+            "d3-08b.cross.wexford.01"
+          ],
+          "effects": {
+            "knew": 5,
+            "relied": 2
+          }
+        },
+        {
+          "id": "wex-x-press",
+          "kind": "press",
+          "topic": "Follow up",
+          "lines": [
+            "d3-08b.cross.marr.03",
+            "d3-08b.cross.wexford.02"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-08b.cross.wexford.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-08b.broken.wexford.01"
+        ],
+        "effects": {
+          "knew": 9
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "recording-ex",
+      "name": "the 2022 seminar recording",
+      "description": "Phone recording by a member: \"Clive has it audited every year by Pruett and Hale. I've seen the letters myself.\" Then forty minutes of Clive Ellery's pitch.",
+      "side": "defence",
+      "through": [
+        "sobczak",
+        "tolliver",
+        "wexford"
+      ],
+      "effects": {
+        "false": -6
+      },
+      "requires": [
+        "ev:recording"
+      ],
+      "lines": [
+        "d3-08b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "letters-ex",
+      "name": "the forged audit letters",
+      "description": "Five letters on Pruett & Hale letterhead, 2019 to 2023, each with the same pasted signature. Pruett & Hale never audited the club.",
+      "side": "defence",
+      "through": [
+        "lavigne",
+        "wexford",
+        "raskin"
+      ],
+      "effects": {
+        "knew": -7
+      },
+      "requires": [
+        "ev:forgery"
+      ],
+      "lines": [
+        "d3-08b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "minutes-ex",
+      "name": "the October 2021 minutes",
+      "description": "\"Chair asked that the board review the fund's bank statements. Treasurer declined, citing member privacy. Chair to follow up.\"",
+      "side": "defence",
+      "through": [
+        "tolliver",
+        "wexford",
+        "raskin"
+      ],
+      "effects": {
+        "knew": -4,
+        "false": -2
+      },
+      "requires": [
+        "ev:minutes"
+      ],
+      "lines": [
+        "d3-08b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "ellery-ex",
+      "name": "Clive Ellery's police statement",
+      "description": "Statement to Carrow Police Service fraud investigators, April: \"Bertram knew everything. He saw the bank statements. He took his cut.\"",
+      "side": "claim",
+      "through": [
+        "raskin",
+        "wexford"
+      ],
+      "effects": {
+        "knew": 7,
+        "false": 2
+      },
+      "lines": [
+        "d3-08b.exhibit.marr.01"
+      ],
+      "excludedBy": "exclude-ellery"
+    },
+    {
+      "id": "fees-ex",
+      "name": "the finder's fee ledger",
+      "description": "Seven payments from C. Ellery to B. Wexford, 2020 to 2023, $38,000 in all, each within a week of new members joining through him.",
+      "side": "claim",
+      "through": [
+        "raskin",
+        "wexford"
+      ],
+      "effects": {
+        "knew": 5,
+        "relied": 2
+      },
+      "lines": [
+        "d3-08b.exhibit.marr.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-forged",
+      "party": "defence",
+      "label": "Forged letters",
+      "issue": "knew",
+      "delta": -7,
+      "needs": [
+        "exhibit:letters-ex"
+      ],
+      "lines": [
+        "d3-08b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-own",
+      "party": "defence",
+      "label": "His own money",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:ras-x-loss"
+      ],
+      "lines": [
+        "d3-08b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-words",
+      "party": "defence",
+      "label": "\"Clive has it audited\"",
+      "issue": "false",
+      "delta": -6,
+      "needs": [
+        "exhibit:recording-ex"
+      ],
+      "lines": [
+        "d3-08b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-split",
+      "party": "defence",
+      "label": "Twenty-four of thirty-eight",
+      "issue": "relied",
+      "delta": -6,
+      "needs": [
+        "said:ras-x-split"
+      ],
+      "lines": [
+        "d3-08b.closing.player.04"
+      ]
+    },
+    {
+      "id": "c-audited",
+      "party": "claim",
+      "label": "\"Audited every year\"",
+      "issue": "false",
+      "delta": 5,
+      "needs": [
+        "said:sob-said"
+      ],
+      "lines": [
+        "d3-08b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "c-fees",
+      "party": "claim",
+      "label": "Seven payments",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:fees-ex"
+      ],
+      "lines": [
+        "d3-08b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "c-chair",
+      "party": "claim",
+      "label": "The chair",
+      "issue": "relied",
+      "delta": 5,
+      "needs": [
+        "said:tol-checked"
+      ],
+      "lines": [
+        "d3-08b.closing.marr.03"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-08b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-08b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-08b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "d3-08b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "d3-08b.recall.marr.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "ball-marker",
+    "name": "A brass ball marker",
+    "description": "A brass golf ball marker engraved \"FIC 8%\", from the club's first anniversary. Bertram left it on your desk without a note."
+  },
+  "lines": [
+    {
+      "id": "d3-08b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Hugh asked for you by name. This is the paying file, and Bertram is a friend of the firm. That's not a reason to lose it, and it's not a reason to forget who's on the other side."
+    },
+    {
+      "id": "d3-08b.intake.player.01",
+      "speaker": "player",
+      "text": "Thirty-eight retirees."
+    },
+    {
+      "id": "d3-08b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Fraud means he said something false, knew it or didn't care, and they relied on it. Marr only needs more likely than not. Find out what Bertram actually said, and what he actually knew."
+    },
+    {
+      "id": "d3-08b.intake.wexford.01",
+      "speaker": "wexford",
+      "text": "I lost six hundred thousand dollars. My sister lost two hundred. Do they think I'd have put Margaret's money in if I'd known? Clive Ellery fooled all of us, and I'm the one they can find.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-08b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Clubs keep minutes. Even golf clubs. Especially golf clubs. If Bertram ever asked to see the books, it'll be in there."
+    },
+    {
+      "id": "d3-08b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "\"Clive tells me it's audited\" and \"it's audited\" are different statements. One of them is true. Find out which one he said."
+    },
+    {
+      "id": "d3-08b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Somebody at a retirees' seminar recorded it on their phone for a spouse who couldn't come. Ask around."
+    },
+    {
+      "id": "d3-08b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I bill by the six minutes, so I'll be brief: I've read the minutes too."
+    },
+    {
+      "id": "d3-08b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. Thirty-eight clients, one defendant. I prefer those odds."
+    },
+    {
+      "id": "d3-08b.opening.marr.01",
+      "speaker": "marr",
+      "text": "My Lord, the defendant told a room full of retirees the fund was audited every year. It never was."
+    },
+    {
+      "id": "d3-08b.opening.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Ellery paid the defendant $38,000 in finder's fees for bringing in members. The members were never told."
+    },
+    {
+      "id": "d3-08b.opening.marr.03",
+      "speaker": "marr",
+      "text": "They invested because the chair of the club, a man they'd golfed with for twenty years, told them it was safe."
+    },
+    {
+      "id": "d3-08b.lead.wexford.01",
+      "speaker": "wexford",
+      "text": "The fees were a thank-you. Clive insisted. I didn't think it was anybody's business. I suppose it's everybody's now."
+    },
+    {
+      "id": "d3-08b.lead.player.01",
+      "speaker": "player",
+      "text": "\"Clive has it audited.\" Not \"it's audited\". And the GIC line is Clive's, not his."
+    },
+    {
+      "id": "d3-08b.lead.lavigne.01",
+      "speaker": "lavigne",
+      "text": "Same signature, pixel for pixel, five years running. Nobody signs like that. Nobody but a printer."
+    },
+    {
+      "id": "d3-08b.lead.player.02",
+      "speaker": "player",
+      "text": "He asked. Clive said no. And then nothing, for two years. That cuts both ways."
+    },
+    {
+      "id": "d3-08b.lead.player.03",
+      "speaker": "player",
+      "text": "Twenty-four joined at Clive's seminars, off Clive's newsletters. Fourteen joined after talking to Bertram. That's a real split."
+    },
+    {
+      "id": "d3-08b.lead.player.04",
+      "speaker": "player",
+      "text": "\"You never mix golf and money.\" Twenty years of Thursdays, and not one of them put in a dollar."
+    },
+    {
+      "id": "d3-08b.motion.venn.01",
+      "speaker": "venn",
+      "text": "The plaintiffs could have called Mr. Ellery and chose not to. A man accused of the fraud, naming another man to share it, untested by any cross-examination. It's neither necessary nor reliable. The statement is excluded."
+    },
+    {
+      "id": "d3-08b.motion.venn.02",
+      "speaker": "venn",
+      "text": "The statement is hearsay, but parts of it are confirmed by the receiver's records, and a man awaiting his own fraud trial is in no practical sense available to anyone. I'll admit it and give it the weight it deserves, which may not be much."
+    },
+    {
+      "id": "d3-08b.offer.marr.01",
+      "speaker": "marr",
+      "text": "Four hundred and fifty, plus the fees. It's less than he lost himself. It's more than he'd like. My clients would like to be done."
+    },
+    {
+      "id": "d3-08b.opening.player.01",
+      "speaker": "player",
+      "text": "My Lord, Clive Ellery forged five years of audit letters. Bertram Wexford kept them in a folder because he believed them."
+    },
+    {
+      "id": "d3-08b.opening.player.02",
+      "speaker": "player",
+      "text": "Bertram put in $600,000 of his own money, and $200,000 of his sister's. Nobody does that with a fraud they know about."
+    },
+    {
+      "id": "d3-08b.opening.player.03",
+      "speaker": "player",
+      "text": "You'll hear Bertram's actual words, recorded: \"Clive has it audited every year. I've seen the letters.\" Both of those things were true."
+    },
+    {
+      "id": "d3-08b.opening.player.04",
+      "speaker": "player",
+      "text": "\"Safe as a GIC\" was Clive Ellery's line, at Clive Ellery's seminars."
+    },
+    {
+      "id": "d3-08b.opening.player.05",
+      "speaker": "player",
+      "text": "Every quarter, Clive Ellery mailed out a newsletter promising 8%. That's what brought most of these members in."
+    },
+    {
+      "id": "d3-08b.opening.player.06",
+      "speaker": "player",
+      "text": "Twenty-four of the plaintiffs signed up at Clive's seminars, after Clive's pitch."
+    },
+    {
+      "id": "d3-08b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mrs. Sobczak, how much did you invest?"
+    },
+    {
+      "id": "d3-08b.direct.sobczak.01",
+      "speaker": "sobczak",
+      "text": "A hundred and eighty thousand dollars. My pension commutation, and the house money after my husband died.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08b.direct.marr.02",
+      "speaker": "marr",
+      "text": "Why did you invest?"
+    },
+    {
+      "id": "d3-08b.direct.sobczak.02",
+      "speaker": "sobczak",
+      "text": "Bertram stood at the front of the room and said it was audited every year. Bertram sold me my first car. I trusted Bertram.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08b.cross.player.01",
+      "speaker": "player",
+      "text": "Mrs. Sobczak, I'm sorry for what you've lost. On the recording of that seminar, Bertram says, \"Clive has it audited every year.\" Does that sound like what you heard?"
+    },
+    {
+      "id": "d3-08b.cross.sobczak.01",
+      "speaker": "sobczak",
+      "text": "I suppose... yes. Clive has it audited. I heard 'audited'."
+    },
+    {
+      "id": "d3-08b.cross.player.02",
+      "speaker": "player",
+      "text": "Before you signed, did you read Mr. Ellery's newsletter?"
+    },
+    {
+      "id": "d3-08b.cross.sobczak.02",
+      "speaker": "sobczak",
+      "text": "Every quarter. That's how I knew about the 8%."
+    },
+    {
+      "id": "d3-08b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Mr. Tolliver, what did the defendant tell you?"
+    },
+    {
+      "id": "d3-08b.direct.tolliver.01",
+      "speaker": "tolliver",
+      "text": "Over coffee at the clubhouse. He said, \"Ray, I've checked the books myself. It's as safe as a GIC.\""
+    },
+    {
+      "id": "d3-08b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Did he tell you he was paid for bringing you in?"
+    },
+    {
+      "id": "d3-08b.direct.tolliver.02",
+      "speaker": "tolliver",
+      "text": "No. I'd have thought about that."
+    },
+    {
+      "id": "d3-08b.cross.player.03",
+      "speaker": "player",
+      "text": "Mr. Tolliver, the board minutes from October 2021 say Bertram asked to see the bank statements and Clive Ellery refused. Bertram never saw the books. Are you sure that's what he said?"
+    },
+    {
+      "id": "d3-08b.cross.tolliver.01",
+      "speaker": "tolliver",
+      "text": "Maybe he said he'd seen the letters. It was coffee. It was four years ago.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-08b.cross.player.04",
+      "speaker": "player",
+      "text": "Where did you first hear \"safe as a GIC\"?"
+    },
+    {
+      "id": "d3-08b.cross.tolliver.02",
+      "speaker": "tolliver",
+      "text": "Clive said it at the seminar. Everybody said it after that."
+    },
+    {
+      "id": "d3-08b.direct.marr.05",
+      "speaker": "marr",
+      "text": "Mr. Raskin, what was the Fairway Income Club?"
+    },
+    {
+      "id": "d3-08b.direct.raskin.01",
+      "speaker": "raskin",
+      "text": "A Ponzi scheme. There were never any investments. New members' money paid old members' returns."
+    },
+    {
+      "id": "d3-08b.direct.marr.06",
+      "speaker": "marr",
+      "text": "Did the defendant receive anything from Mr. Ellery?"
+    },
+    {
+      "id": "d3-08b.direct.raskin.02",
+      "speaker": "raskin",
+      "text": "Thirty-eight thousand dollars over four years, marked \"finder's fee\", each one after a new member joined through him."
+    },
+    {
+      "id": "d3-08b.cross.player.05",
+      "speaker": "player",
+      "text": "Mr. Raskin, how much did Bertram Wexford lose?"
+    },
+    {
+      "id": "d3-08b.cross.raskin.01",
+      "speaker": "raskin",
+      "text": "Six hundred thousand, net of what he was paid back. His sister, two hundred. He's the largest single loser."
+    },
+    {
+      "id": "d3-08b.cross.player.06",
+      "speaker": "player",
+      "text": "Of the thirty-eight plaintiffs, how many joined after a one-on-one with Bertram?"
+    },
+    {
+      "id": "d3-08b.cross.raskin.02",
+      "speaker": "raskin",
+      "text": "Fourteen. The other twenty-four signed up at Mr. Ellery's seminars."
+    },
+    {
+      "id": "d3-08b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The recording, My Lord. Listen for the first word: \"Clive\"."
+    },
+    {
+      "id": "d3-08b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The audit letters Bertram kept in his folder. Forgeries, every one."
+    },
+    {
+      "id": "d3-08b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The minutes. He asked to see the books."
+    },
+    {
+      "id": "d3-08b.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Ellery's statement to the police, My Lord: \"Bertram knew everything.\""
+    },
+    {
+      "id": "d3-08b.exhibit.marr.02",
+      "speaker": "marr",
+      "text": "Seven payments, My Lord. A week after each new member."
+    },
+    {
+      "id": "d3-08b.direct.player.01",
+      "speaker": "player",
+      "text": "Dr. Lavigne, are the audit letters genuine?"
+    },
+    {
+      "id": "d3-08b.direct.lavigne.01",
+      "speaker": "lavigne",
+      "text": "No. They're built on a letterhead template retired in 2016, with one signature image pasted onto all five."
+    },
+    {
+      "id": "d3-08b.direct.player.02",
+      "speaker": "player",
+      "text": "Would a layperson have spotted that?"
+    },
+    {
+      "id": "d3-08b.direct.lavigne.02",
+      "speaker": "lavigne",
+      "text": "Not without the five side by side and a loupe. Each one alone looks like any accountant's letter."
+    },
+    {
+      "id": "d3-08b.cross.marr.01",
+      "speaker": "marr",
+      "text": "The defendant had all five, side by side, in one folder."
+    },
+    {
+      "id": "d3-08b.cross.lavigne.01",
+      "speaker": "lavigne",
+      "text": "He did. I had a loupe and a reason to look."
+    },
+    {
+      "id": "d3-08b.direct.player.03",
+      "speaker": "player",
+      "text": "Where did the audit letters come from?"
+    },
+    {
+      "id": "d3-08b.direct.wexford.01",
+      "speaker": "wexford",
+      "text": "Clive handed me one every spring at the board meeting. I filed them. I believed them."
+    },
+    {
+      "id": "d3-08b.direct.player.04",
+      "speaker": "player",
+      "text": "Did you ever ask to see the books?"
+    },
+    {
+      "id": "d3-08b.direct.wexford.02",
+      "speaker": "wexford",
+      "text": "In 2021. Clive said member privacy. It's in the minutes."
+    },
+    {
+      "id": "d3-08b.direct.player.05",
+      "speaker": "player",
+      "text": "How much of your own money was in the club?"
+    },
+    {
+      "id": "d3-08b.direct.wexford.03",
+      "speaker": "wexford",
+      "text": "Six hundred thousand. And Margaret's two hundred. I talked her into it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08b.cross.marr.02",
+      "speaker": "marr",
+      "text": "Thirty-eight thousand dollars, Mr. Wexford. A week after each member you brought in. You told none of them."
+    },
+    {
+      "id": "d3-08b.cross.wexford.01",
+      "speaker": "wexford",
+      "text": "Clive called it a thank-you. I should have said. I didn't think it mattered."
+    },
+    {
+      "id": "d3-08b.cross.marr.03",
+      "speaker": "marr",
+      "text": "\"Chair to follow up.\" Two years, Mr. Wexford. You never followed up."
+    },
+    {
+      "id": "d3-08b.cross.wexford.02",
+      "speaker": "wexford",
+      "text": "I was the chair of a golf club investment group, not a forensic accountant!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-08b.cross.wexford.03",
+      "speaker": "wexford",
+      "text": "Clive said no, and I trusted him. So did everyone in this room."
+    },
+    {
+      "id": "d3-08b.broken.wexford.01",
+      "speaker": "wexford",
+      "text": "In 2023 a quarterly payment came from a different bank. A numbered company. I looked at it for a long time. I didn't ask, because if I asked and the answer was bad, it was my friends' money and my sister's. So I didn't ask.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08b.closing.player.01",
+      "speaker": "player",
+      "text": "He kept forged audit letters in a folder because he believed them. A man who knows about a fraud doesn't keep its paperwork like a treasure."
+    },
+    {
+      "id": "d3-08b.closing.player.02",
+      "speaker": "player",
+      "text": "The largest single loser in this fraud is the man they're suing for it."
+    },
+    {
+      "id": "d3-08b.closing.player.03",
+      "speaker": "player",
+      "text": "He said Clive had it audited, and he'd seen the letters. Both were true. Clive lied to him first."
+    },
+    {
+      "id": "d3-08b.closing.player.04",
+      "speaker": "player",
+      "text": "Twenty-four of these plaintiffs joined at Clive's seminars, on Clive's newsletters. They didn't rely on Bertram. They relied on Clive."
+    },
+    {
+      "id": "d3-08b.closing.marr.01",
+      "speaker": "marr",
+      "text": "He told them it was audited. It never was."
+    },
+    {
+      "id": "d3-08b.closing.marr.02",
+      "speaker": "marr",
+      "text": "Seven payments, each a week after a new friend signed. He was paid to bring them in, and he didn't tell them."
+    },
+    {
+      "id": "d3-08b.closing.marr.03",
+      "speaker": "marr",
+      "text": "\"Ray, I've checked the books myself.\" Ray believed him."
+    },
+    {
+      "id": "d3-08b.outcome.venn.01",
+      "speaker": "venn",
+      "text": "The plaintiffs haven't shown that Mr. Wexford knew the fund was a fraud, or spoke recklessly about it. The claim against him is dismissed. I'll hear from counsel on costs, and I'd ask the defendant to think carefully before seeking them from these people."
+    },
+    {
+      "id": "d3-08b.outcome.wexford.01",
+      "speaker": "wexford",
+      "text": "Thank you. Thursday, then. Hugh will want to hear all about it.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d3-08b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Hugh's delighted, and the cheque will clear. Helen Sobczak waited for the elevator with her daughter for a long time. I held the door. You might think about who held the door for you."
+    },
+    {
+      "id": "d3-08b.outcome.venn.02",
+      "speaker": "venn",
+      "text": "I don't find fraud. I do find Mr. Wexford was careless in what he told the fourteen members he brought in one-on-one, and that he should have disclosed his fees. He's liable to those fourteen for their losses, less what the receiver recovers."
+    },
+    {
+      "id": "d3-08b.outcome.wexford.02",
+      "speaker": "wexford",
+      "text": "Fourteen of them. I can live with fourteen. I'll have to.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-08b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "That's about where the truth is. Hugh will call it a loss. Helen Sobczak won't call it anything. She joined at a seminar, so she gets nothing from him."
+    },
+    {
+      "id": "d3-08b.outcome.venn.03",
+      "speaker": "venn",
+      "text": "I find Mr. Wexford made false statements to the members, recklessly, and that they relied on him. Judgment for the plaintiffs for their unrecovered losses."
+    },
+    {
+      "id": "d3-08b.outcome.wexford.03",
+      "speaker": "wexford",
+      "text": "I lost more than any of them. Doesn't anybody remember that?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-08b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The finder's fees did it. A man paid to bring in his friends doesn't get to be just another victim. Hugh will want to know why. Tell him.",
+      "emotion": "stern"
+    }
+  ]
+}
