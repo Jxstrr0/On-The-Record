@@ -1,0 +1,1728 @@
+{
+  "id": "c3-03b-grid-road",
+  "title": "R. v. Penfold",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Dangerous driving causing death",
+    "summary": "At 7:50 on a Tuesday evening in late September, Gord Penfold's loaded tandem grain truck went through the uncontrolled corner of Range Road 219 and Township Road 352, eleven kilometres west of Greyhorn, and hit the driver's side of Elsie Burkhart's car as she came from his right. Elsie, 44, a home-care aide on her way back from her last client, died at the scene. A neighbour was combining the field at the corner and his dust was across both roads. Penfold, 56, has farmed there for thirty years. He told the first officer he never saw her car and never saw the dust until he was in it. His lawyer says this is a terrible accident at a blind corner, not a crime.",
+    "client": "corbin",
+    "prepDays": 7,
+    "lines": [
+      "c3-03b.intake.crake.01",
+      "c3-03b.intake.player.01",
+      "c3-03b.intake.crake.02",
+      "c3-03b.intake.crake.03",
+      "c3-03b.intake.corbin.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-03b.outcome.fairweather.01",
+      "c3-03b.outcome.corbin.01",
+      "c3-03b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-03b.outcome.fairweather.02",
+      "c3-03b.outcome.corbin.02",
+      "c3-03b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-03b.outcome.fairweather.03",
+      "c3-03b.outcome.corbin.03",
+      "c3-03b.outcome.crake.03"
+    ],
+    "loss": [
+      "c3-03b.outcome.fairweather.04",
+      "c3-03b.outcome.penfold.01",
+      "c3-03b.outcome.corbin.04",
+      "c3-03b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "corbin",
+      "name": "Corbin Burkhart",
+      "role": "Elsie Burkhart's husband, 47"
+    },
+    {
+      "id": "nygaard",
+      "name": "Halvor Nygaard",
+      "role": "grain farmer, combining the field at the corner"
+    },
+    {
+      "id": "mbeki",
+      "name": "Cpl. Femi Mbeki",
+      "role": "collision reconstructionist, Northmark Provincial Police",
+      "recurring": true
+    },
+    {
+      "id": "mackie",
+      "name": "Wyatt Mackie",
+      "role": "hired man on the Penfold farm, 23"
+    },
+    {
+      "id": "penfold",
+      "name": "Gord Penfold",
+      "role": "the accused, 56, grain farmer near Greyhorn"
+    },
+    {
+      "id": "ivey",
+      "name": "Niall Ivey",
+      "role": "collision reconstruction engineer",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "ev:scene",
+      "fact:her-speed"
+    ],
+    "themes": [
+      {
+        "id": "blind-corner",
+        "label": "A blind corner in the dust",
+        "issues": [
+          "speed",
+          "marked"
+        ],
+        "lines": [
+          "c3-03b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "her-speed",
+        "label": "She was going faster",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "c3-03b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "harvest",
+        "label": "Harvest hours",
+        "issues": [
+          "marked"
+        ],
+        "lines": [
+          "c3-03b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "speed",
+      "name": "Into the dust",
+      "question": "Did Penfold drive into a dust cloud he could see without slowing down?",
+      "start": 50
+    },
+    {
+      "id": "marked",
+      "name": "Marked departure",
+      "question": "Was his driving a marked departure from what a reasonable driver would do, not a momentary lapse?",
+      "start": 53
+    },
+    {
+      "id": "cause",
+      "name": "Cause of death",
+      "question": "Did his driving contribute significantly to Elsie Burkhart's death?",
+      "start": 70
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:scene"
+    ],
+    "leads": [
+      {
+        "id": "mbeki",
+        "label": "Get the reconstruction report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Cpl. Mbeki measured the corner that night.",
+        "summary": "Cpl. Femi Mbeki's scene report: no pre-impact skid from the truck, only a short scuff where the brakes locked at the very end. The truck went 46 metres past the corner after impact. Elsie's car has an airbag module too, and he downloaded it: she was doing 102 km/h in an 80 and braked about a second before impact. Both drivers went into the same dust.",
+        "reveals": [
+          "ev:mbeki"
+        ],
+        "lines": [
+          "c3-03b.lead.mbeki.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:her-speed"
+          ],
+          "note": "Cpl. Mbeki's report: Elsie Burkhart's airbag module shows 102 km/h in an 80 zone, braking about a second before impact."
+        }
+      },
+      {
+        "id": "ecm",
+        "label": "Download the truck's engine module",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A warrant, a laptop and a technician.",
+        "summary": "Under a warrant, the truck's engine control module gives the last minute before impact second by second. Speed 93 to 95 km/h for the last 40 seconds, cruise control on. No change in throttle as the truck entered the dust about 180 metres from the corner. Brake applied 0.9 seconds before impact, at 94.",
+        "reveals": [
+          "ev:ecm"
+        ],
+        "lines": [
+          "c3-03b.lead.player.01"
+        ]
+      },
+      {
+        "id": "nygaard",
+        "label": "Interview the neighbour on the combine",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Halvor Nygaard called 911.",
+        "summary": "Halvor Nygaard was combining canola in the field on the northeast side of the corner. The wind had been from the north all evening and his dust had lain across both roads \"like a wall\" for the best part of twenty minutes. Two other vehicles came through before the truck. Both slowed to a crawl and put their four-ways on. The truck didn't. \"No brake lights. Not one.\"",
+        "reveals": [
+          "ev:nygaard"
+        ],
+        "lines": [
+          "c3-03b.lead.nygaard.01"
+        ]
+      },
+      {
+        "id": "mackie",
+        "label": "Talk to the hired man",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Wyatt Mackie worked the Penfold harvest.",
+        "summary": "Wyatt Mackie, 23, has worked harvest for the Penfolds for three seasons. Gord had been up since four, hauling since six. At supper Gord fell asleep sitting at the tailgate with a sandwich in his hand. Wyatt offered to take the last load. Gord said, \"You'll put it in the ditch,\" and took the keys.",
+        "reveals": [
+          "ev:mackie"
+        ],
+        "lines": [
+          "c3-03b.lead.mackie.01"
+        ]
+      },
+      {
+        "id": "tickets",
+        "label": "Get the elevator's scale tickets",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every load he weighed that day.",
+        "summary": "The Linden Grain elevator at Greyhorn weighed four loads from the Penfold farm that day: 6:41 a.m., 10:52, 2:30 p.m. and 5:44. The truck is registered for 24,500 kilograms gross. Every load came in between 27,200 and 27,900. The load in the wreck, weighed off the tow truck's scale, was 27,600. Wyatt's loads the week before, in the same truck, were all under the limit. A heavier truck takes longer to stop.",
+        "reveals": [
+          "ev:tickets"
+        ],
+        "lines": [
+          "c3-03b.lead.player.02"
+        ]
+      },
+      {
+        "id": "texts",
+        "label": "Get Penfold's phone",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A production order for his messages that evening.",
+        "summary": "At 7:31, nineteen minutes before the crash, Gord texted his wife from the yard: \"Up since 4. Eyes like sand. Last load then bed.\" She wrote back: \"Let Wyatt take it.\" He didn't answer. The phone wasn't used again until he called 911 at 7:52.",
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "c3-03b.lead.player.03"
+        ]
+      },
+      {
+        "id": "autopsy",
+        "label": "Read the medical examiner's report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "How did she die?",
+        "summary": "Elsie was belted. She died of head and chest injuries from the driver's side impact. The medical examiner's note: the injuries were caused by the truck entering the driver's compartment, and would have been fatal at any speed of her own car, since the force came from the truck.",
+        "reveals": [
+          "ev:autopsy"
+        ],
+        "lines": [
+          "c3-03b.lead.player.04"
+        ]
+      },
+      {
+        "id": "signs",
+        "label": "Ask the municipality about the corner",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Should there have been a stop sign?",
+        "summary": "The rural municipality's road file: the corner has never had a sign on any side, like most grid road corners in the district, and nobody has ever asked for one. There were no collisions there in the last twenty years. It doesn't help either side.",
+        "reveals": [],
+        "lines": [
+          "c3-03b.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "qualify-mbeki",
+      "label": "Qualify Cpl. Mbeki to give opinion evidence on the engine module data",
+      "argument": "Cpl. Mbeki has reconstructed collisions for eleven years and has read engine and airbag modules in over two hundred of them. The Crown asks that he be qualified to give opinion evidence on what the truck's engine control module recorded, and what it means for speed, throttle and braking at the corner.",
+      "requires": [
+        "ev:ecm"
+      ],
+      "grantedLines": [
+        "c3-03b.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "c3-03b.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to careless driving",
+    "terms": "Penfold pleads guilty to careless driving under the provincial Traffic Act: the maximum fine and a two-year driving prohibition. The criminal charge is withdrawn. He agrees to an agreed statement of facts that admits his speed.",
+    "pressure": {
+      "ids": [
+        "ev:ecm",
+        "ev:nygaard",
+        "ev:mackie",
+        "ev:texts"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c3-03b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "into-the-wall",
+      "label": "Into the wall",
+      "summary": "Two other drivers saw the same dust and slowed to a crawl with their four-ways on. Penfold drove a loaded grain truck into it at full speed.",
+      "shift": {
+        "speed": 2
+      },
+      "themes": [
+        {
+          "id": "two-others",
+          "label": "Two other drivers slowed",
+          "issues": [
+            "speed",
+            "marked"
+          ],
+          "lines": [
+            "c3-03b.opening.player.01"
+          ]
+        },
+        {
+          "id": "twenty-tonnes",
+          "label": "Twenty tonnes, no brakes",
+          "issues": [
+            "speed"
+          ],
+          "lines": [
+            "c3-03b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eyes-like-sand",
+      "label": "Eyes like sand",
+      "summary": "He knew he was too tired to drive. He'd fallen asleep at supper, he'd said so himself in writing, and he turned down the man who offered to drive for him.",
+      "requires": [
+        "ev:mackie"
+      ],
+      "shift": {
+        "marked": 4
+      },
+      "themes": [
+        {
+          "id": "asleep-at-supper",
+          "label": "Asleep at supper",
+          "issues": [
+            "marked"
+          ],
+          "lines": [
+            "c3-03b.opening.player.03"
+          ]
+        },
+        {
+          "id": "take-the-keys",
+          "label": "He took the keys",
+          "issues": [
+            "marked"
+          ],
+          "lines": [
+            "c3-03b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "every-load",
+      "label": "Every load",
+      "summary": "This wasn't one bad moment at a blind corner. He ran that truck three tonnes over its weight all day, and drove the last load into the dust as if it were empty.",
+      "requires": [
+        "ev:tickets"
+      ],
+      "shift": {
+        "marked": 3
+      },
+      "themes": [
+        {
+          "id": "all-day",
+          "label": "All day, every load",
+          "issues": [
+            "marked",
+            "speed"
+          ],
+          "lines": [
+            "c3-03b.opening.player.05"
+          ]
+        },
+        {
+          "id": "not-a-moment",
+          "label": "Not a moment",
+          "issues": [
+            "marked"
+          ],
+          "lines": [
+            "c3-03b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "nygaard",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "nyg-wall",
+          "topic": "The dust",
+          "lines": [
+            "c3-03b.direct.player.01",
+            "c3-03b.direct.nygaard.01"
+          ],
+          "effects": {
+            "speed": 4,
+            "marked": 2
+          }
+        },
+        {
+          "id": "nyg-others",
+          "topic": "The other drivers",
+          "lines": [
+            "c3-03b.direct.player.02",
+            "c3-03b.direct.nygaard.02"
+          ],
+          "effects": {
+            "marked": 5,
+            "speed": 2
+          },
+          "requires": [
+            "ev:nygaard"
+          ]
+        },
+        {
+          "id": "nyg-lights",
+          "topic": "Brake lights",
+          "lines": [
+            "c3-03b.direct.player.03",
+            "c3-03b.direct.nygaard.03"
+          ],
+          "effects": {
+            "speed": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "nyg-x-gust",
+          "kind": "question",
+          "topic": "A gust",
+          "lines": [
+            "c3-03b.cross.haldane.01",
+            "c3-03b.cross.nygaard.01"
+          ],
+          "effects": {
+            "speed": -2
+          }
+        },
+        {
+          "id": "nyg-x-your-dust",
+          "kind": "press",
+          "topic": "Your dust",
+          "lines": [
+            "c3-03b.cross.haldane.02",
+            "c3-03b.cross.nygaard.02"
+          ],
+          "effects": {
+            "cause": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-03b.cross.nygaard.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbeki",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "mbe-scene",
+          "topic": "The corner",
+          "lines": [
+            "c3-03b.direct.player.04",
+            "c3-03b.direct.mbeki.01"
+          ],
+          "effects": {
+            "speed": 3
+          },
+          "requires": [
+            "ev:mbeki"
+          ]
+        },
+        {
+          "id": "mbe-ecm",
+          "topic": "The engine module",
+          "lines": [
+            "c3-03b.direct.player.05",
+            "c3-03b.direct.mbeki.02"
+          ],
+          "effects": {
+            "speed": 6,
+            "marked": 4
+          },
+          "requires": [
+            "granted:qualify-mbeki"
+          ]
+        },
+        {
+          "id": "mbe-fifty",
+          "topic": "At a safe speed",
+          "lines": [
+            "c3-03b.direct.player.06",
+            "c3-03b.direct.mbeki.03"
+          ],
+          "effects": {
+            "cause": 7,
+            "marked": 2
+          },
+          "requires": [
+            "granted:qualify-mbeki"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "mbe-x-her",
+          "kind": "impeach",
+          "topic": "Her speed",
+          "lines": [
+            "c3-03b.cross.haldane.03",
+            "c3-03b.cross.mbeki.01"
+          ],
+          "effects": {
+            "cause": -3,
+            "speed": -2
+          },
+          "composure": 15,
+          "credibility": 15,
+          "requires": [
+            "fact:her-speed"
+          ],
+          "after": "said:mbe-scene"
+        },
+        {
+          "id": "mbe-x-eighty",
+          "kind": "question",
+          "topic": "At the limit",
+          "lines": [
+            "c3-03b.cross.haldane.04",
+            "c3-03b.cross.mbeki.02"
+          ],
+          "effects": {
+            "cause": -1,
+            "marked": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "mackie",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 75,
+      "requires": [
+        "lead:mackie"
+      ],
+      "direct": [
+        {
+          "id": "mac-supper",
+          "topic": "Supper",
+          "lines": [
+            "c3-03b.direct.player.07",
+            "c3-03b.direct.mackie.01"
+          ],
+          "effects": {
+            "marked": 5
+          }
+        },
+        {
+          "id": "mac-keys",
+          "topic": "The keys",
+          "lines": [
+            "c3-03b.direct.player.08",
+            "c3-03b.direct.mackie.02"
+          ],
+          "effects": {
+            "marked": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mac-x-harvest",
+          "kind": "question",
+          "topic": "Harvest hours",
+          "lines": [
+            "c3-03b.cross.haldane.05",
+            "c3-03b.cross.mackie.01"
+          ],
+          "effects": {
+            "marked": -2
+          }
+        },
+        {
+          "id": "mac-x-fired",
+          "kind": "press",
+          "topic": "Let go",
+          "lines": [
+            "c3-03b.cross.haldane.06",
+            "c3-03b.cross.mackie.02"
+          ],
+          "effects": {
+            "marked": -3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-03b.cross.mackie.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ivey",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "ive-both",
+          "topic": "Two drivers",
+          "lines": [
+            "c3-03b.direct.haldane.01",
+            "c3-03b.direct.ivey.01"
+          ],
+          "effects": {
+            "cause": -4,
+            "marked": -3
+          }
+        },
+        {
+          "id": "ive-corner",
+          "topic": "The corner",
+          "lines": [
+            "c3-03b.direct.haldane.02",
+            "c3-03b.direct.ivey.02"
+          ],
+          "effects": {
+            "marked": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ive-x-fifty",
+          "kind": "question",
+          "topic": "At fifty",
+          "lines": [
+            "c3-03b.cross.player.01",
+            "c3-03b.cross.ivey.01"
+          ],
+          "effects": {
+            "cause": 6,
+            "marked": 2
+          }
+        },
+        {
+          "id": "ive-x-cruise",
+          "kind": "impeach",
+          "topic": "Cruise control",
+          "lines": [
+            "c3-03b.cross.player.02",
+            "c3-03b.cross.ivey.02"
+          ],
+          "effects": {
+            "marked": 5,
+            "speed": 2
+          },
+          "composure": 15,
+          "credibility": 20,
+          "requires": [
+            "granted:qualify-mbeki"
+          ],
+          "after": "said:ive-both"
+        }
+      ]
+    },
+    {
+      "id": "penfold",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "pen-never",
+          "topic": "He never saw it",
+          "lines": [
+            "c3-03b.direct.haldane.03",
+            "c3-03b.direct.penfold.01"
+          ],
+          "effects": {
+            "speed": -7
+          }
+        },
+        {
+          "id": "pen-thirty",
+          "topic": "Thirty years",
+          "lines": [
+            "c3-03b.direct.haldane.04",
+            "c3-03b.direct.penfold.02"
+          ],
+          "effects": {
+            "marked": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pen-x-sand",
+          "kind": "impeach",
+          "topic": "Eyes like sand",
+          "lines": [
+            "c3-03b.cross.player.03",
+            "c3-03b.cross.penfold.01"
+          ],
+          "effects": {
+            "marked": 6
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:texts"
+          ],
+          "after": "said:pen-never"
+        },
+        {
+          "id": "pen-x-wall",
+          "kind": "impeach",
+          "topic": "You saw it",
+          "lines": [
+            "c3-03b.cross.player.04",
+            "c3-03b.cross.penfold.02"
+          ],
+          "effects": {
+            "speed": 5,
+            "marked": 2
+          },
+          "composure": 25,
+          "credibility": 30,
+          "requires": [
+            "ev:nygaard"
+          ],
+          "after": "said:pen-never"
+        },
+        {
+          "id": "pen-x-keys",
+          "kind": "question",
+          "topic": "The keys",
+          "lines": [
+            "c3-03b.cross.player.05",
+            "c3-03b.cross.penfold.03"
+          ],
+          "effects": {
+            "marked": 3
+          },
+          "requires": [
+            "ev:mackie"
+          ]
+        },
+        {
+          "id": "pen-x-weight",
+          "kind": "question",
+          "topic": "Three tonnes over",
+          "lines": [
+            "c3-03b.cross.player.06",
+            "c3-03b.cross.penfold.04"
+          ],
+          "effects": {
+            "marked": 3
+          },
+          "requires": [
+            "ev:tickets"
+          ]
+        },
+        {
+          "id": "pen-x-cruise",
+          "kind": "question",
+          "topic": "Cruise control",
+          "lines": [
+            "c3-03b.cross.player.07",
+            "c3-03b.cross.penfold.05"
+          ],
+          "effects": {
+            "speed": 3,
+            "marked": 3
+          },
+          "requires": [
+            "granted:qualify-mbeki"
+          ]
+        },
+        {
+          "id": "pen-x-press",
+          "kind": "press",
+          "topic": "Thirty years",
+          "lines": [
+            "c3-03b.cross.player.08",
+            "c3-03b.cross.penfold.06"
+          ],
+          "effects": {
+            "marked": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-03b.cross.penfold.07"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-03b.broken.penfold.01"
+        ],
+        "effects": {
+          "marked": 10,
+          "speed": 5
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "scene-ex",
+      "name": "Scene diagram and photographs",
+      "description": "Cpl. Mbeki's diagram of the corner of Range Road 219 and Township Road 352: no stop signs; the canola field on the northeast side; the truck's 46-metre run past the corner. Photographs taken by the first officer at 8:10 p.m., dust still hanging over the corner.",
+      "side": "claim",
+      "through": [
+        "mbeki",
+        "nygaard",
+        "penfold"
+      ],
+      "effects": {
+        "speed": 2
+      },
+      "requires": [
+        "ev:scene"
+      ],
+      "lines": [
+        "c3-03b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "ecm-ex",
+      "name": "The engine module download",
+      "description": "Last 60 seconds before impact, second by second: speed 93 to 95 km/h; cruise control engaged; throttle unchanged from 180 m out; service brake at -0.9 s; impact at 94 km/h.",
+      "side": "claim",
+      "through": [
+        "mbeki",
+        "ivey",
+        "penfold"
+      ],
+      "effects": {
+        "speed": 5,
+        "marked": 4
+      },
+      "requires": [
+        "granted:qualify-mbeki"
+      ],
+      "lines": [
+        "c3-03b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "tickets-ex",
+      "name": "The Linden Grain scale tickets",
+      "description": "Four loads from the Penfold farm, gross weight: 6:41 a.m., 27,410 kg; 10:52 a.m., 27,880 kg; 2:30 p.m., 27,230 kg; 5:44 p.m., 27,650 kg. Registered gross weight: 24,500 kg. The load in the wreck: 27,600 kg.",
+      "side": "claim",
+      "through": [
+        "mackie",
+        "penfold"
+      ],
+      "effects": {
+        "marked": 5,
+        "speed": 2
+      },
+      "requires": [
+        "ev:tickets"
+      ],
+      "lines": [
+        "c3-03b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "The 7:31 texts",
+      "description": "7:31 p.m., G. Penfold to his wife: \"Up since 4. Eyes like sand. Last load then bed.\" Reply, 7:33: \"Let Wyatt take it.\" No answer.",
+      "side": "claim",
+      "through": [
+        "penfold",
+        "mackie"
+      ],
+      "effects": {
+        "marked": 6
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "c3-03b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "autopsy-ex",
+      "name": "The medical examiner's report",
+      "description": "Cause of death: head and chest injuries from a driver's side impact; seatbelt worn. \"The force of the impact came from the striking vehicle; the injuries would have been fatal at any speed of the deceased's vehicle.\"",
+      "side": "claim",
+      "through": [
+        "mbeki",
+        "ivey"
+      ],
+      "effects": {
+        "cause": 8
+      },
+      "requires": [
+        "ev:autopsy"
+      ],
+      "lines": [
+        "c3-03b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "her-module-ex",
+      "name": "Elsie Burkhart's airbag module",
+      "description": "Last 5 seconds before impact: 101 to 102 km/h; brake at about -1.0 s; impact at 88 km/h.",
+      "side": "defence",
+      "through": [
+        "mbeki",
+        "ivey"
+      ],
+      "effects": {
+        "cause": -2
+      },
+      "lines": [
+        "c3-03b.exhibit.haldane.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-wall",
+      "party": "claim",
+      "label": "Two others slowed",
+      "issue": "speed",
+      "delta": 5,
+      "needs": [
+        "said:nyg-others"
+      ],
+      "lines": [
+        "c3-03b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-sand",
+      "party": "claim",
+      "label": "Eyes like sand",
+      "issue": "marked",
+      "delta": 7,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "c3-03b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-day",
+      "party": "claim",
+      "label": "A day, not a moment",
+      "issue": "marked",
+      "delta": 5,
+      "needs": [
+        "exhibit:tickets-ex"
+      ],
+      "lines": [
+        "c3-03b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-force",
+      "party": "claim",
+      "label": "The force came from his truck",
+      "issue": "cause",
+      "delta": 8,
+      "needs": [
+        "exhibit:autopsy-ex"
+      ],
+      "lines": [
+        "c3-03b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-both",
+      "party": "defence",
+      "label": "Two drivers",
+      "issue": "cause",
+      "delta": -3,
+      "needs": [
+        "said:ive-both"
+      ],
+      "lines": [
+        "c3-03b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-moment",
+      "party": "defence",
+      "label": "A moment",
+      "issue": "marked",
+      "delta": -6,
+      "needs": [
+        "said:pen-thirty"
+      ],
+      "lines": [
+        "c3-03b.closing.haldane.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-03b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-03b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-03b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-08-cyclist"
+      ],
+      "lines": [
+        "c3-03b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-03b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-03b.recall.haldane.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "route-list",
+    "name": "Elsie Burkhart's route list",
+    "description": "Her list of eleven home-care clients, in her handwriting, from the fridge door. Beside one name: \"Mr. Agnew, Thurs. Cribbage. Let him win.\" Corbin Burkhart gave it to you after the verdict."
+  },
+  "lines": [
+    {
+      "id": "c3-03b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fairweather, and Ines Haldane for Penfold. She'll offer careless driving before you've finished reading the file. She always offers careless driving."
+    },
+    {
+      "id": "c3-03b.intake.player.01",
+      "speaker": "player",
+      "text": "Maybe this time it is careless driving."
+    },
+    {
+      "id": "c3-03b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Maybe. A man who was going a bit fast and looked away for a second hasn't committed a crime, however awful the result. You need more than a bad moment. You need driving that a careful farmer would look at and say, \"No. Not like that.\""
+    },
+    {
+      "id": "c3-03b.intake.crake.03",
+      "speaker": "crake",
+      "text": "And she'll tell Fairweather that Elsie was going too fast as well. That's not a defence, but if you let her keep saying it, it starts to sound like one."
+    },
+    {
+      "id": "c3-03b.intake.corbin.01",
+      "speaker": "corbin",
+      "text": "She had a list of eleven people she visited every week. Two of them phoned me on Wednesday to ask where she was.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "A truck that new has an engine module. It keeps the last few minutes of speed, throttle and brake. Nobody downloads it unless somebody asks."
+    },
+    {
+      "id": "c3-03b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Marked departure. Not \"was he careless\" but \"was this far below what a reasonable driver would do in the same spot\". A momentary lapse usually isn't enough. A pattern usually is."
+    },
+    {
+      "id": "c3-03b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Fairweather farmed till he was twenty. He'll know what harvest hours are. Don't explain them to him. Show him what's different about this one."
+    },
+    {
+      "id": "c3-03b.recall.player.01",
+      "speaker": "player",
+      "text": "Delorme had an app to blame. Penfold has dust, a blind corner and thirty years of driving that road. Harder to put on trial than an app."
+    },
+    {
+      "id": "c3-03b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "You again. I've brought a farmer this time. Judges like farmers."
+    },
+    {
+      "id": "c3-03b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Counsel. You know I offered careless. You'll wish you'd taken it by Thursday."
+    },
+    {
+      "id": "c3-03b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "My Lord, a dust cloud from a combine rolled across a corner with no stop sign on any side. Two drivers went into it. Only one is on trial."
+    },
+    {
+      "id": "c3-03b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Mrs. Burkhart's own car says she was doing a hundred and two, into the same dust."
+    },
+    {
+      "id": "c3-03b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "Every farmer in this province is up at four in September. That isn't a crime, it's a harvest."
+    },
+    {
+      "id": "c3-03b.lead.mbeki.01",
+      "speaker": "mbeki",
+      "text": "I'll be honest about her speed. It was too fast. It's also not why a twenty-tonne truck came out of a dust cloud at her door without braking."
+    },
+    {
+      "id": "c3-03b.lead.player.01",
+      "speaker": "player",
+      "text": "Cruise control on, into a cloud he couldn't see through, and he didn't touch it for a hundred and eighty metres."
+    },
+    {
+      "id": "c3-03b.lead.nygaard.01",
+      "speaker": "nygaard",
+      "text": "I stopped the combine twice to let it settle. The other two came through at a walk with their four-ways going. He came through like it was the middle of the day.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.lead.mackie.01",
+      "speaker": "mackie",
+      "text": "I said I'd take it. I've got my licence for the tandem. He laughed and said I'd put it in the ditch.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.lead.player.02",
+      "speaker": "player",
+      "text": "Three tonnes over, every load, all day. And a heavier truck takes longer to stop."
+    },
+    {
+      "id": "c3-03b.lead.player.03",
+      "speaker": "player",
+      "text": "\"Eyes like sand.\" Nineteen minutes before."
+    },
+    {
+      "id": "c3-03b.lead.player.04",
+      "speaker": "player",
+      "text": "Belted. And the force came from his side."
+    },
+    {
+      "id": "c3-03b.lead.player.05",
+      "speaker": "player",
+      "text": "No sign, no history, no complaints. Haldane will say it's a blind corner. It's a corner."
+    },
+    {
+      "id": "c3-03b.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Eleven years and two hundred modules. He's qualified, and Ms. Haldane can cross-examine on any line of that download she likes."
+    },
+    {
+      "id": "c3-03b.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "I'm not satisfied he's done enough of this make of module to give opinion evidence on it. He can tell me what he did. He can't tell me what it means."
+    },
+    {
+      "id": "c3-03b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Careless driving. Maximum fine, two years off the road, and an agreed statement that says ninety-four. Mr. Burkhart gets a court finding his wife was killed by a man driving carelessly, and nobody has to cross-examine him about her speed."
+    },
+    {
+      "id": "c3-03b.opening.player.01",
+      "speaker": "player",
+      "text": "My Lord, two drivers came through that dust before Gord Penfold. Both slowed to a crawl with their four-ways on."
+    },
+    {
+      "id": "c3-03b.opening.player.02",
+      "speaker": "player",
+      "text": "He didn't. Twenty tonnes of grain truck went into a cloud he couldn't see through, and the brake lights never came on."
+    },
+    {
+      "id": "c3-03b.opening.player.03",
+      "speaker": "player",
+      "text": "Two hours before the crash, Gord Penfold fell asleep at his tailgate with a sandwich in his hand."
+    },
+    {
+      "id": "c3-03b.opening.player.04",
+      "speaker": "player",
+      "text": "His hired man offered to take the last load. He took the keys."
+    },
+    {
+      "id": "c3-03b.opening.player.05",
+      "speaker": "player",
+      "text": "Four loads that day, my Lord, and every one of them three tonnes over what that truck is registered to carry."
+    },
+    {
+      "id": "c3-03b.opening.player.06",
+      "speaker": "player",
+      "text": "The defence will call this a moment. It was a day."
+    },
+    {
+      "id": "c3-03b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Nygaard, what was the dust like at that corner?"
+    },
+    {
+      "id": "c3-03b.direct.nygaard.01",
+      "speaker": "nygaard",
+      "text": "Like a wall. Wind out of the north all evening, and my dust lay right across both roads. Twenty minutes, near enough."
+    },
+    {
+      "id": "c3-03b.direct.player.02",
+      "speaker": "player",
+      "text": "Did anyone else drive through it?"
+    },
+    {
+      "id": "c3-03b.direct.nygaard.02",
+      "speaker": "nygaard",
+      "text": "Two, before the truck. A pickup and a car. Both came through at a walk with their four-ways on."
+    },
+    {
+      "id": "c3-03b.direct.player.03",
+      "speaker": "player",
+      "text": "What did you see of the truck?"
+    },
+    {
+      "id": "c3-03b.direct.nygaard.03",
+      "speaker": "nygaard",
+      "text": "Headlights going into the dust. No brake lights. Then the noise.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Nygaard, dust comes and goes with the wind. A gust can put a cloud across a road in a second."
+    },
+    {
+      "id": "c3-03b.cross.nygaard.01",
+      "speaker": "nygaard",
+      "text": "It can. This one had been there twenty minutes. I'd stopped the combine twice to let it settle."
+    },
+    {
+      "id": "c3-03b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "It was your dust, sir. Your combine, upwind of a corner, at dusk. If anyone made that corner dangerous, it was you."
+    },
+    {
+      "id": "c3-03b.cross.nygaard.02",
+      "speaker": "nygaard",
+      "text": "You think I don't know that? I've thought about nothing else since!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.cross.nygaard.03",
+      "speaker": "nygaard",
+      "text": "It was my dust. Two people slowed down for it."
+    },
+    {
+      "id": "c3-03b.direct.player.04",
+      "speaker": "player",
+      "text": "Corporal, what did the corner tell you?"
+    },
+    {
+      "id": "c3-03b.direct.mbeki.01",
+      "speaker": "mbeki",
+      "text": "No pre-impact skid from the truck, only a short scuff where the brakes locked at the end. It went forty-six metres past the corner after impact."
+    },
+    {
+      "id": "c3-03b.direct.player.05",
+      "speaker": "player",
+      "text": "What does the truck's engine module show?"
+    },
+    {
+      "id": "c3-03b.direct.mbeki.02",
+      "speaker": "mbeki",
+      "text": "Ninety-three to ninety-five for the last forty seconds, cruise control on. No change in throttle as it entered the dust about a hundred and eighty metres out. Brakes at nine-tenths of a second, still at ninety-four."
+    },
+    {
+      "id": "c3-03b.direct.player.06",
+      "speaker": "player",
+      "text": "If he'd slowed to fifty when he entered the dust, as the other drivers did?"
+    },
+    {
+      "id": "c3-03b.direct.mbeki.03",
+      "speaker": "mbeki",
+      "text": "At fifty, a truck that size stops in well under the distance he had. She'd have crossed in front of him."
+    },
+    {
+      "id": "c3-03b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "Corporal, Mrs. Burkhart's own airbag module says one hundred and two, in the same dust. Faster than my client."
+    },
+    {
+      "id": "c3-03b.cross.mbeki.01",
+      "speaker": "mbeki",
+      "text": "It does. She was going too fast for that dust as well. That's in my report."
+    },
+    {
+      "id": "c3-03b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "At the posted limit, eighty, could my client have stopped in time?"
+    },
+    {
+      "id": "c3-03b.cross.mbeki.02",
+      "speaker": "mbeki",
+      "text": "In that visibility, probably not. Eighty is the limit for a clear road. That road wasn't clear."
+    },
+    {
+      "id": "c3-03b.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Mackie, what happened at supper?"
+    },
+    {
+      "id": "c3-03b.direct.mackie.01",
+      "speaker": "mackie",
+      "text": "We ate at the tailgate about half past five. Gord fell asleep sitting up with a sandwich in his hand. I took it off him so he wouldn't drop it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.direct.player.08",
+      "speaker": "player",
+      "text": "What happened before the last load?"
+    },
+    {
+      "id": "c3-03b.direct.mackie.02",
+      "speaker": "mackie",
+      "text": "I said I'd take it. I've got my licence for the tandem. He laughed and said I'd put it in the ditch, and took the keys.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Mr. Mackie, everybody on that farm was up at four. You were too."
+    },
+    {
+      "id": "c3-03b.cross.mackie.01",
+      "speaker": "mackie",
+      "text": "Everybody's up at four. Not everybody's still driving the tandem at eight."
+    },
+    {
+      "id": "c3-03b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "Mr. Penfold let you go after harvest. You're not here as his friend, are you?"
+    },
+    {
+      "id": "c3-03b.cross.mackie.02",
+      "speaker": "mackie",
+      "text": "He let me go because he couldn't look at me! I offered to drive!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.cross.mackie.03",
+      "speaker": "mackie",
+      "text": "I'm here because I offered to drive."
+    },
+    {
+      "id": "c3-03b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The corner, my Lord. And the dust, twenty minutes later, still there."
+    },
+    {
+      "id": "c3-03b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Cruise control, my Lord. All the way into the dust."
+    },
+    {
+      "id": "c3-03b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Three tonnes over, my Lord. Every load."
+    },
+    {
+      "id": "c3-03b.exhibit.player.04",
+      "speaker": "player",
+      "text": "\"Eyes like sand.\" His words, my Lord, nineteen minutes before."
+    },
+    {
+      "id": "c3-03b.exhibit.player.05",
+      "speaker": "player",
+      "text": "She was belted, my Lord. The force came from his truck."
+    },
+    {
+      "id": "c3-03b.exhibit.haldane.01",
+      "speaker": "haldane",
+      "text": "One hundred and two, my Lord. Into the same dust."
+    },
+    {
+      "id": "c3-03b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Ivey, what do the two modules tell you together?"
+    },
+    {
+      "id": "c3-03b.direct.ivey.01",
+      "speaker": "ivey",
+      "text": "Two vehicles entering the same dust from two directions, both well over a safe speed for it. Hers was the faster. Neither driver could see the other until about a second out."
+    },
+    {
+      "id": "c3-03b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Is that corner unusual?"
+    },
+    {
+      "id": "c3-03b.direct.ivey.02",
+      "speaker": "ivey",
+      "text": "No signs on any side, a crop right to the ditch. With dust on it, it's as blind as a corner gets."
+    },
+    {
+      "id": "c3-03b.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Ivey, at fifty kilometres an hour, would this collision have happened?"
+    },
+    {
+      "id": "c3-03b.cross.ivey.01",
+      "speaker": "ivey",
+      "text": "On those numbers, almost certainly not. She'd have been through the corner before he reached it."
+    },
+    {
+      "id": "c3-03b.cross.player.02",
+      "speaker": "player",
+      "text": "You told my friend both drivers were going too fast for the dust. One of them had his cruise control on for a hundred and eighty metres of it."
+    },
+    {
+      "id": "c3-03b.cross.ivey.02",
+      "speaker": "ivey",
+      "text": "That's right. I'd have expected some throttle change. There wasn't any."
+    },
+    {
+      "id": "c3-03b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Mr. Penfold, what happened at the corner?"
+    },
+    {
+      "id": "c3-03b.direct.penfold.01",
+      "speaker": "penfold",
+      "text": "I never saw the dust till I was in it. It was getting dark, I had my lights on, and then it was all brown and then she was there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "How long have you driven that road?"
+    },
+    {
+      "id": "c3-03b.direct.penfold.02",
+      "speaker": "penfold",
+      "text": "Thirty years. Every harvest. I've never had so much as a ticket."
+    },
+    {
+      "id": "c3-03b.cross.player.03",
+      "speaker": "player",
+      "text": "You told this court you were fine. Nineteen minutes before, you texted your wife, \"Up since 4. Eyes like sand.\""
+    },
+    {
+      "id": "c3-03b.cross.penfold.01",
+      "speaker": "penfold",
+      "text": "That's... that's just a thing you say at harvest.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-03b.cross.player.04",
+      "speaker": "player",
+      "text": "You said you never saw the dust till you were in it. It had been across that road for twenty minutes. Two drivers saw it and slowed to a walk."
+    },
+    {
+      "id": "c3-03b.cross.penfold.02",
+      "speaker": "penfold",
+      "text": "I... I saw something. I thought it was thinner than it was.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-03b.cross.player.05",
+      "speaker": "player",
+      "text": "Wyatt Mackie offered to take that load, and you told him he'd put it in the ditch."
+    },
+    {
+      "id": "c3-03b.cross.penfold.03",
+      "speaker": "penfold",
+      "text": "He's twenty-three. I didn't want him on that road in the dark."
+    },
+    {
+      "id": "c3-03b.cross.player.06",
+      "speaker": "player",
+      "text": "Every load you hauled that day was three tonnes over what your truck is registered to carry, Mr. Penfold."
+    },
+    {
+      "id": "c3-03b.cross.penfold.04",
+      "speaker": "penfold",
+      "text": "Everybody hauls a bit heavy at harvest. The elevator doesn't turn you away."
+    },
+    {
+      "id": "c3-03b.cross.player.07",
+      "speaker": "player",
+      "text": "Your cruise control was set at ninety-four the whole way into that cloud, Mr. Penfold."
+    },
+    {
+      "id": "c3-03b.cross.penfold.05",
+      "speaker": "penfold",
+      "text": "It's a long straight road. You set it."
+    },
+    {
+      "id": "c3-03b.cross.player.08",
+      "speaker": "player",
+      "text": "Thirty years on that road. You knew that corner had no signs. You knew what a combine's dust does in a north wind. And you didn't lift your foot."
+    },
+    {
+      "id": "c3-03b.cross.penfold.06",
+      "speaker": "penfold",
+      "text": "Do you think I don't see it every night? Do you think I need you to tell me?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03b.cross.penfold.07",
+      "speaker": "penfold",
+      "text": "I've driven that road thirty years."
+    },
+    {
+      "id": "c3-03b.broken.penfold.01",
+      "speaker": "penfold",
+      "text": "I saw it. I saw the dust from the hill. I thought, I'll be through it in a second, and I'll be home, and I'll sleep. I didn't want to slow down because if I slowed down I'd close my eyes. That's the truth. I didn't slow down so I wouldn't fall asleep.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.closing.player.01",
+      "speaker": "player",
+      "text": "Two ordinary drivers saw that dust and slowed to a walk. That is what a reasonable driver does. Gord Penfold kept his cruise control on."
+    },
+    {
+      "id": "c3-03b.closing.player.02",
+      "speaker": "player",
+      "text": "He knew he was too tired to drive. He wrote it down, and nineteen minutes later he drove into a cloud at ninety-four."
+    },
+    {
+      "id": "c3-03b.closing.player.03",
+      "speaker": "player",
+      "text": "This was not a moment's inattention. It was a whole day of running a truck three tonnes over, and a last load driven into a cloud at ninety-four."
+    },
+    {
+      "id": "c3-03b.closing.player.04",
+      "speaker": "player",
+      "text": "Her speed doesn't matter to the law the way the defence wants it to. His driving needn't be the only cause, only a significant one. She was belted, and the force that killed her came from his truck."
+    },
+    {
+      "id": "c3-03b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "Two drivers, one corner, one cloud of dust. One of them was going faster, and the Crown has only charged the one who lived."
+    },
+    {
+      "id": "c3-03b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "Thirty years without a ticket, my Lord. A bad few seconds at a blind corner is a tragedy. It isn't a crime."
+    },
+    {
+      "id": "c3-03b.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "I've driven harvest roads myself, and I've driven them tired. That's why this is clear to me. Two drivers slowed to a crawl for that dust. The accused, knowing he was exhausted, held ninety-four on cruise control into a cloud he couldn't see through. Mrs. Burkhart's speed was also too high, but the law asks whether his driving was a significant cause, not the only one, and it plainly was. A marked departure. Guilty."
+    },
+    {
+      "id": "c3-03b.outcome.corbin.01",
+      "speaker": "corbin",
+      "text": "Her list's still on the fridge. I keep thinking somebody should go see Mr. Agnew on Thursdays.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You didn't make it about speed. You made it about a man who knew and kept going. That's the difference between careless and dangerous, and Fairweather saw it."
+    },
+    {
+      "id": "c3-03b.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "On the agreed facts, Mr. Penfold, you are guilty of careless driving. The maximum fine, and you're prohibited from driving for two years. The criminal charge is withdrawn."
+    },
+    {
+      "id": "c3-03b.outcome.corbin.02",
+      "speaker": "corbin",
+      "text": "Careless. Like he spilled something.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A finding of fact that says ninety-four, and nobody had to stand up and argue about Elsie's speed in front of her husband. That's worth something. Whether it's worth enough is for you."
+    },
+    {
+      "id": "c3-03b.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-03b.outcome.corbin.03",
+      "speaker": "corbin",
+      "text": "So that's it. Dust.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Go and see Mr. Burkhart yourself. Don't send a letter."
+    },
+    {
+      "id": "c3-03b.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "This was bad driving at a dangerous corner, and a woman is dead. But I'm left with a reasonable doubt that it went beyond carelessness into a marked departure: two drivers entered the same dust too fast, and I can't say his was the conduct of a man who knew better. Not guilty."
+    },
+    {
+      "id": "c3-03b.outcome.penfold.01",
+      "speaker": "penfold",
+      "text": "I'm sorry. I'm so sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.outcome.corbin.04",
+      "speaker": "corbin",
+      "text": "He's sorry. I'll tell her clients.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Haldane made it two drivers in a cloud. You needed to show it was one tired man who'd been told to stop.",
+      "emotion": "stern"
+    }
+  ]
+}

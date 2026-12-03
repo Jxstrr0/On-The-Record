@@ -32,7 +32,7 @@ delivery apps are part of every case.
 
 ### Towns
 
-**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow),
+**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow; the Linden Grain elevator; gravel grid roads with unsigned corners, such as Range Road 219 at Township Road 352, eleven kilometres west, c3-03b),
 **Duckwater** (lake cottages, summer; Sandbar Bay is the busiest bay on Duckwater Lake, paddleboards and a swim raft on August evenings, no speed limit outside the 10 km/h shoreline strip since council voted one down in 2024; fishing guides run the middle at 30 to 40 km/h). Rural policing is the Northmark
 Provincial Police, which has a marine unit on the lake.
 
@@ -90,6 +90,9 @@ Provincial Police, which has a marine unit on the lake.
 | **Coupler Road shop bays** | A strip of six rented shop bays in Ironbridge, across from the Northline Grain Terminal; owned by Maurice Tessier; two cameras that point at bays 1 and 2. Bay 6 (no window, a back door) was Garnet Fab & Weld's. | c3-02a |
 | **Okonkwo Electric** | Marcy Okonkwo's one-truck electrical business in Calder Heights; every tool engraved OKONKWO ELEC. | c3-02a |
 | **Moberly Concrete** | Merle Moberly's driveway and slab company: four finishers, a white pickup with a lumber rack and an amber strobe bar, an account at Tamarack Lumber. | c3-02b |
+| **Somers Physio & Sport** | Meredith Somers's physiotherapy clinic in Westbank; a paper appointment book beside the scheduling screen; billing software that logs every login, time and internet address; closed after the charges. | c3-03a |
+| **Borealis Group Benefits** | Group health benefits insurer; runs the Carrow Transit workers' plan. Pays claims by direct deposit; its system checks that a claim is filled in, not that the patient was there. Plan booklet doesn't define "treatment". | c3-03a |
+| **Linden Grain** | The grain elevator at Greyhorn; every load weighed in and out on a scale ticket with time and gross weight; open late at harvest. | c3-03b |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
@@ -123,7 +126,7 @@ recognisably Canadian, never a law lesson.
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit, a property crimes unit. Licence plate readers on the main arteries (Tamblyn Road among them, d3-09b). |
 | **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). |
-| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b); photo lineups run double-blind (d3-05a). |
+| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b) and, under a warrant, truck engine modules (c3-03b); photo lineups run double-blind (d3-05a). |
 | **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). |
 | **Legal Aid Northmark** | Where many first clients come from. |
 | **Law Society of Northmark** | Licensing; the articling year. |

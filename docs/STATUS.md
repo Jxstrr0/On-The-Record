@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 4 of 20 (slots 1 and 2) |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 6 of 20 (slots 1 to 3) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,23 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.58.0.0.** Stage 3, Crown slot 3, both judge alone,
+  difficulty 4. *R. v. Somers* (the clinic): a physiotherapist billed a
+  transit workers' benefits plan for visits that never happened, fourteen
+  of them while the complainant was in hospital. The Crown proves the
+  $38,600 in a sample of sixty files rather than the insurer's $212,000
+  projection, then shows the false claims went in under the owner's own
+  login, at night, from her house; Marr argues the projection, a password
+  on a sticky note and "treatment by telephone". *R. v. Penfold* (grid
+  road): a tired farmer held 94 km/h on cruise control into a combine's
+  dust at an unsigned corner and killed a home-care aide coming from his
+  right. The question is careless or dangerous: two other drivers slowed
+  to a walk, he'd fallen asleep at supper, texted "Eyes like sand" and
+  turned down the hired man's offer to drive, and ran the truck three
+  tonnes over all day. Haldane argues the victim's own speed (true, and
+  not a defence). 11 new voices cast (no credits spent); Cpl. Mbeki and
+  Niall Ivey return from the defence path. Balance (300 runs, prepared
+  expert / average): clinic 86% / 70%, grid road 97% / 75%.
 - **3 December 2026, 0.57.0.0.** Stage 3, Crown slot 2, both judge alone.
   *R. v. Garnet* (the garage): a welder found grinding the hidden number
   off a pickup stolen forty minutes earlier, two more stolen vehicles in
