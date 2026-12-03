@@ -5,14 +5,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { playTrial } from '../game/rules/bots.ts';
-import type { CaseFile } from '../game/rules/types.ts';
+import { expand } from '../game/rules/shared.ts';
+import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
 import { caseVoiceLines, lineIdOf, PLAYER_PRESETS, voiceKey, voiceTexts } from '../game/voice/lines.ts';
 import { baseKeyOf, planCase, takeKeys, takesFor } from '../game/voice/plan.ts';
 
 const DIR = new URL('../cases/', import.meta.url).pathname;
 const cases = readdirSync(DIR, { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(DIR, d.name, 'case.json')))
-  .map((d) => JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile);
+  .flatMap((d) => expand(JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile));
 
 describe('voice lines', () => {
   it('names player files per preset and maps them back', () => {
@@ -23,7 +24,7 @@ describe('voice lines', () => {
   });
 
   for (const c of cases) {
-    it(`${c.id}: every spoken trial line has a voice line`, () => {
+    it(`${c.id} (${c.path}): every spoken trial line has a voice line`, () => {
       const known = new Map(caseVoiceLines(c).map((l) => [l.id, l.text]));
       const found = [...new Set([...c.investigation.start, ...c.investigation.leads.flatMap((l) => [`lead:${l.id}`, ...l.reveals])])];
       for (const policy of ['expert', 'random'] as const) {

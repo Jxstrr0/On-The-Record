@@ -1,0 +1,1818 @@
+{
+  "id": "d2-09-whiteout",
+  "title": "R. v. Dyck",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Dangerous driving causing bodily harm (a city snowplow)",
+    "summary": "At 4:40 a.m. on a Tuesday in February, in blowing snow, a City of Carrow plow on Bridge Road in Westbank hit Colleen Bayliss, 44, a hospital porter crossing mid-block from the bus stop to Westbank General. She broke her leg and her collarbone and spent a week in hospital. The plow operator, Marvin Dyck, 58, had been driving for fourteen hours. The Crown says a tired man drove a twenty-tonne truck too fast into weather he couldn't see through.",
+    "client": "dyck",
+    "prepDays": 5,
+    "lines": [
+      "d2-09.intake.amadi.01",
+      "d2-09.intake.player.01",
+      "d2-09.intake.amadi.02",
+      "d2-09.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-09.outcome.lisle.01",
+      "d2-09.outcome.dyck.01",
+      "d2-09.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-09.outcome.lisle.02",
+      "d2-09.outcome.dyck.02",
+      "d2-09.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-09.outcome.lisle.03",
+      "d2-09.outcome.dyck.03",
+      "d2-09.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "dyck",
+      "name": "Marvin Dyck",
+      "role": "your client, 58, City of Carrow plow operator"
+    },
+    {
+      "id": "bayliss",
+      "name": "Colleen Bayliss",
+      "role": "the pedestrian, 44, porter at Westbank General"
+    },
+    {
+      "id": "tetrault",
+      "name": "Royce Tetrault",
+      "role": "night route supervisor, City of Carrow Roads"
+    },
+    {
+      "id": "pankiw",
+      "name": "Sergeant Rhoda Pankiw",
+      "role": "Carrow Police Service, collision reconstruction"
+    },
+    {
+      "id": "solheim",
+      "name": "Sigrid Solheim",
+      "role": "engineer, defence collision expert"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "ev:gps",
+      "fact:fourteen-hours",
+      "fact:fatigue-rule"
+    ],
+    "themes": [
+      {
+        "id": "fourteen",
+        "label": "Fourteen hours",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "d2-09.opening.crake.01"
+        ]
+      },
+      {
+        "id": "too-fast",
+        "label": "Too fast for the snow",
+        "issues": [
+          "driving"
+        ],
+        "lines": [
+          "d2-09.opening.crake.02"
+        ]
+      },
+      {
+        "id": "never-saw",
+        "label": "He never saw her",
+        "issues": [
+          "causation"
+        ],
+        "lines": [
+          "d2-09.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "driving",
+      "name": "The driving",
+      "question": "Did he drive in a way that was dangerous to the public in those conditions?",
+      "start": 84
+    },
+    {
+      "id": "departure",
+      "name": "Marked departure",
+      "question": "Was it a marked departure from what a careful plow operator would have done?",
+      "start": 82
+    },
+    {
+      "id": "causation",
+      "name": "Caused the harm",
+      "question": "Was his driving, and not just the storm, a real cause of Colleen Bayliss's injuries?",
+      "start": 88
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:gps"
+    ],
+    "leads": [
+      {
+        "id": "meet-marvin",
+        "label": "Meet Marvin Dyck at his kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Twenty-two years on the plows, and a clean record.",
+        "summary": "Marvin has plowed Westbank for twenty-two years without a claim. At hour twelve he radioed his supervisor to say he was done; he was told nobody went home until Route 7 was clear for the morning shift change at the hospital. He had his amber beacons, headlights and wing lights on. He'd slowed because he couldn't see the curb.",
+        "reveals": [
+          "fact:asked-off",
+          "fact:lights-on"
+        ],
+        "lines": [
+          "d2-09.lead.dyck.01"
+        ]
+      },
+      {
+        "id": "blade-log",
+        "label": "Get the plow's blade and speed log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown has the GPS. The plow keeps its own log.",
+        "summary": "The truck's controller logs speed every second and the blade and wing positions. The Crown's 38 km/h is an average over the block before. In the last 150 metres he was at 31, slowing, and his foot was on the brake 1.4 seconds before impact. The wing plow was out, throwing snow to the right, away from the bus stop side.",
+        "reveals": [
+          "ev:blade-log",
+          "fact:thirty-one"
+        ],
+        "lines": [
+          "d2-09.lead.player.01"
+        ]
+      },
+      {
+        "id": "dispatch",
+        "label": "Get the night's radio log and overtime sheet",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who decided he kept driving?",
+        "summary": "City of Carrow Roads' radio log, 2:41 a.m.: \"Unit 14, I'm at twelve, I'm done, my eyes are going.\" Royce Tetrault: \"Negative. Nobody's off till 7 is open for the hospital.\" The overtime sheet has six operators past twelve hours that night, and Tetrault's signature on every line.",
+        "reveals": [
+          "ev:radio-log",
+          "fact:tetrault-ordered"
+        ],
+        "lines": [
+          "d2-09.lead.player.02"
+        ]
+      },
+      {
+        "id": "weather",
+        "label": "Get the airport's weather record",
+        "kind": "records",
+        "days": 1,
+        "teaser": "How bad was it?",
+        "summary": "Carrow airport, 4:00 to 5:00 a.m.: blowing snow, visibility 200 metres falling to 100 in gusts, winds gusting to 60. The city had pulled its buses at 4:15; Ms. Bayliss's bus was the last one through.",
+        "reveals": [
+          "ev:weather"
+        ],
+        "lines": [
+          "d2-09.lead.player.03"
+        ]
+      },
+      {
+        "id": "solheim",
+        "label": "Hire a collision expert",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "What could a careful driver have done?",
+        "summary": "Sigrid Solheim sat in a city plow cab on Bridge Road on a snowy night with a mannequin in a dark parka. At night in blowing snow, the blade and its own snow cloud hide a person crossing from the left until about 22 metres. Stopping a loaded plow from 31 km/h on packed snow takes about 30. \"A perfect driver at thirty-one hits her too. You'd need to be under twenty-four, in a storm, on a road the city told him to open by six.\"",
+        "reveals": [
+          "ev:solheim-report",
+          "fact:unavoidable"
+        ],
+        "lines": [
+          "d2-09.lead.solheim.01"
+        ]
+      },
+      {
+        "id": "scene",
+        "label": "Walk Bridge Road at night",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Where was she crossing?",
+        "summary": "The bus stop is across Bridge Road from the hospital's staff entrance; the nearest crosswalk is 280 metres away. There's a path worn through the snowbank where everyone crosses. The street light above it was working that night, but the snow hid it from the cab until the last few metres.",
+        "reveals": [
+          "fact:light-hidden"
+        ],
+        "lines": [
+          "d2-09.lead.player.04"
+        ]
+      },
+      {
+        "id": "bayliss",
+        "label": "Ask to speak with Colleen Bayliss",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She's the Crown's witness, but she may talk.",
+        "summary": "She agrees, on the phone, through her lawyer. She's honest and in pain: she crossed where she always crosses, hood up against the wind, earbuds in for the bus ride. \"I didn't see the plow either. I heard it at the very end. I don't want him in jail. I want the city to stop running people fourteen hours.\"",
+        "reveals": [
+          "fact:hood-earbuds",
+          "fact:no-jail"
+        ],
+        "lines": [
+          "d2-09.lead.bayliss.01"
+        ]
+      },
+      {
+        "id": "dashcam",
+        "label": "Ask other operators for dash cameras",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Maybe another plow caught it.",
+        "summary": "City plows don't have dash cameras. Two operators have their own phones on the dash; neither was on Bridge Road.",
+        "reveals": [],
+        "lines": [
+          "d2-09.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-wrecked",
+      "label": "Keep out what another operator supposedly said",
+      "argument": "Crake wants Royce Tetrault to say another operator told him Mr. Dyck \"looked wrecked\" at the 3 a.m. coffee stop. That operator isn't being called. It's a second-hand remark offered for its truth.",
+      "requires": [
+        "ev:radio-log"
+      ],
+      "grantedLines": [
+        "d2-09.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d2-09.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to careless driving: a fine",
+    "terms": "The criminal charge is withdrawn. Dyck pleads guilty to careless driving under the traffic act and pays a fine.",
+    "pressure": {
+      "ids": [
+        "ev:blade-log",
+        "ev:radio-log",
+        "ev:solheim-report",
+        "ev:weather"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-09.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "slow-and-lit",
+      "label": "Slow, and lit up",
+      "summary": "He'd slowed to a crawl, every light on the truck was on, and he braked before he hit her.",
+      "themes": [
+        {
+          "id": "lit",
+          "label": "Every light on",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d2-09.opening.player.01"
+          ]
+        },
+        {
+          "id": "slowing",
+          "label": "Slowing",
+          "issues": [
+            "driving"
+          ],
+          "lines": [
+            "d2-09.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "told-to-drive",
+      "label": "Told to keep driving",
+      "requires": [
+        "ev:radio-log"
+      ],
+      "shift": {
+        "departure": -3
+      },
+      "summary": "At hour twelve he said he was done. His supervisor said nobody goes home. The departure, if there was one, wasn't his.",
+      "themes": [
+        {
+          "id": "im-done",
+          "label": "\"I'm done\"",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d2-09.opening.player.03"
+          ]
+        },
+        {
+          "id": "the-city",
+          "label": "The city's road",
+          "issues": [
+            "departure",
+            "driving"
+          ],
+          "lines": [
+            "d2-09.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "any-driver",
+      "label": "Any driver hits her",
+      "requires": [
+        "ev:solheim-report"
+      ],
+      "shift": {
+        "departure": -3,
+        "causation": -3
+      },
+      "summary": "In that storm, from that cab, at that speed, a perfect driver sees her too late to stop.",
+      "themes": [
+        {
+          "id": "twenty-two",
+          "label": "Twenty-two metres",
+          "issues": [
+            "causation",
+            "departure"
+          ],
+          "lines": [
+            "d2-09.opening.player.05"
+          ]
+        },
+        {
+          "id": "not-a-crime",
+          "label": "An accident",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d2-09.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "pankiw",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "pan-speed",
+          "topic": "Thirty-eight",
+          "lines": [
+            "d2-09.direct.crake.01",
+            "d2-09.direct.pankiw.01"
+          ],
+          "effects": {
+            "driving": 7
+          }
+        },
+        {
+          "id": "pan-saw",
+          "topic": "Never saw her",
+          "lines": [
+            "d2-09.direct.crake.02",
+            "d2-09.direct.pankiw.02"
+          ],
+          "effects": {
+            "causation": 5,
+            "departure": 4
+          }
+        },
+        {
+          "id": "pan-mass",
+          "topic": "Twenty tonnes",
+          "lines": [
+            "d2-09.direct.crake.03",
+            "d2-09.direct.pankiw.03"
+          ],
+          "effects": {
+            "causation": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pan-x-average",
+          "kind": "impeach",
+          "topic": "An average",
+          "lines": [
+            "d2-09.cross.player.01",
+            "d2-09.cross.pankiw.01"
+          ],
+          "effects": {
+            "driving": -6
+          },
+          "credibility": 45,
+          "requires": [
+            "ev:blade-log"
+          ],
+          "after": "said:pan-speed"
+        },
+        {
+          "id": "pan-x-braked",
+          "kind": "question",
+          "topic": "He braked",
+          "lines": [
+            "d2-09.cross.player.02",
+            "d2-09.cross.pankiw.02"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "requires": [
+            "ev:blade-log"
+          ]
+        },
+        {
+          "id": "pan-x-cab",
+          "kind": "question",
+          "topic": "From the cab",
+          "lines": [
+            "d2-09.cross.player.03",
+            "d2-09.cross.pankiw.03"
+          ],
+          "effects": {
+            "causation": -3
+          },
+          "requires": [
+            "fact:light-hidden"
+          ]
+        },
+        {
+          "id": "pan-x-buses",
+          "kind": "question",
+          "topic": "The buses",
+          "lines": [
+            "d2-09.cross.player.04",
+            "d2-09.cross.pankiw.04"
+          ],
+          "effects": {
+            "driving": -3,
+            "causation": -2
+          },
+          "requires": [
+            "ev:weather"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tetrault",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "tet-rule",
+          "topic": "The twelve-hour rule",
+          "lines": [
+            "d2-09.direct.crake.04",
+            "d2-09.direct.tetrault.01"
+          ],
+          "effects": {
+            "departure": 7
+          }
+        },
+        {
+          "id": "tet-never",
+          "topic": "Never told me",
+          "lines": [
+            "d2-09.direct.crake.05",
+            "d2-09.direct.tetrault.02"
+          ],
+          "effects": {
+            "departure": 6
+          }
+        },
+        {
+          "id": "tet-wrecked",
+          "topic": "\"Wrecked\"",
+          "lines": [
+            "d2-09.direct.crake.06",
+            "d2-09.direct.tetrault.03"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "excludedBy": "exclude-wrecked"
+        }
+      ],
+      "cross": [
+        {
+          "id": "tet-x-radio",
+          "kind": "impeach",
+          "topic": "\"Negative\"",
+          "lines": [
+            "d2-09.cross.player.05",
+            "d2-09.cross.tetrault.01"
+          ],
+          "effects": {
+            "departure": -8
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:radio-log"
+          ],
+          "after": "said:tet-never"
+        },
+        {
+          "id": "tet-x-sheet",
+          "kind": "question",
+          "topic": "Six past twelve",
+          "lines": [
+            "d2-09.cross.player.06",
+            "d2-09.cross.tetrault.02"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "requires": [
+            "fact:tetrault-ordered"
+          ]
+        },
+        {
+          "id": "tet-x-blame",
+          "kind": "press",
+          "topic": "Blame the driver",
+          "lines": [
+            "d2-09.cross.player.07",
+            "d2-09.cross.tetrault.03"
+          ],
+          "effects": {
+            "departure": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-09.cross.tetrault.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bayliss",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 90,
+      "direct": [
+        {
+          "id": "bay-crossing",
+          "topic": "Crossing",
+          "lines": [
+            "d2-09.direct.crake.07",
+            "d2-09.direct.bayliss.01"
+          ],
+          "effects": {
+            "causation": 4
+          }
+        },
+        {
+          "id": "bay-hit",
+          "topic": "The plow",
+          "lines": [
+            "d2-09.direct.crake.08",
+            "d2-09.direct.bayliss.02"
+          ],
+          "effects": {
+            "causation": 6,
+            "driving": 3
+          }
+        },
+        {
+          "id": "bay-injuries",
+          "topic": "Her injuries",
+          "lines": [
+            "d2-09.direct.crake.09",
+            "d2-09.direct.bayliss.03"
+          ],
+          "effects": {
+            "causation": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bay-x-hood",
+          "kind": "question",
+          "topic": "Hood and earbuds",
+          "lines": [
+            "d2-09.cross.player.08",
+            "d2-09.cross.bayliss.01"
+          ],
+          "effects": {
+            "causation": -5
+          },
+          "requires": [
+            "fact:hood-earbuds"
+          ]
+        },
+        {
+          "id": "bay-x-wall",
+          "kind": "question",
+          "topic": "A wall of light",
+          "lines": [
+            "d2-09.cross.player.09",
+            "d2-09.cross.bayliss.02"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "requires": [
+            "fact:lights-on"
+          ]
+        },
+        {
+          "id": "bay-x-jail",
+          "kind": "question",
+          "topic": "What she wants",
+          "lines": [
+            "d2-09.cross.player.10",
+            "d2-09.cross.bayliss.03"
+          ],
+          "effects": {
+            "departure": -3
+          },
+          "requires": [
+            "fact:no-jail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyck",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "dyc-slow",
+          "topic": "Slowing",
+          "lines": [
+            "d2-09.direct.player.01",
+            "d2-09.direct.dyck.01"
+          ],
+          "effects": {
+            "driving": -5
+          }
+        },
+        {
+          "id": "dyc-asked",
+          "topic": "\"I'm done\"",
+          "lines": [
+            "d2-09.direct.player.02",
+            "d2-09.direct.dyck.02"
+          ],
+          "effects": {
+            "departure": -6
+          },
+          "requires": [
+            "fact:asked-off"
+          ]
+        },
+        {
+          "id": "dyc-lights",
+          "topic": "Every light",
+          "lines": [
+            "d2-09.direct.player.03",
+            "d2-09.direct.dyck.03"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "requires": [
+            "fact:lights-on"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dyc-x-tired",
+          "kind": "question",
+          "topic": "Tired",
+          "lines": [
+            "d2-09.cross.crake.01",
+            "d2-09.cross.dyck.01"
+          ],
+          "effects": {
+            "departure": 7
+          }
+        },
+        {
+          "id": "dyc-x-pull",
+          "kind": "question",
+          "topic": "Pull over",
+          "lines": [
+            "d2-09.cross.crake.02",
+            "d2-09.cross.dyck.02"
+          ],
+          "effects": {
+            "departure": 6
+          }
+        },
+        {
+          "id": "dyc-x-press",
+          "kind": "press",
+          "topic": "Never saw her",
+          "lines": [
+            "d2-09.cross.crake.03",
+            "d2-09.cross.dyck.03"
+          ],
+          "effects": {
+            "causation": 4,
+            "departure": 4
+          },
+          "composure": 45,
+          "holdLines": [
+            "d2-09.cross.dyck.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-09.broken.dyck.01"
+        ],
+        "effects": {
+          "departure": 10,
+          "causation": 4
+        }
+      }
+    },
+    {
+      "id": "solheim",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:solheim"
+      ],
+      "direct": [
+        {
+          "id": "sol-see",
+          "topic": "Twenty-two metres",
+          "lines": [
+            "d2-09.direct.player.04",
+            "d2-09.direct.solheim.01"
+          ],
+          "effects": {
+            "causation": -6,
+            "departure": -3
+          }
+        },
+        {
+          "id": "sol-stop",
+          "topic": "Thirty to stop",
+          "lines": [
+            "d2-09.direct.player.05",
+            "d2-09.direct.solheim.02"
+          ],
+          "effects": {
+            "causation": -5,
+            "driving": -3
+          }
+        },
+        {
+          "id": "sol-any",
+          "topic": "Any driver",
+          "lines": [
+            "d2-09.direct.player.06",
+            "d2-09.direct.solheim.03"
+          ],
+          "effects": {
+            "departure": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sol-x-slower",
+          "kind": "question",
+          "topic": "Slower",
+          "lines": [
+            "d2-09.cross.crake.04",
+            "d2-09.cross.solheim.01"
+          ],
+          "effects": {
+            "driving": 5
+          }
+        },
+        {
+          "id": "sol-x-paid",
+          "kind": "press",
+          "topic": "Paid",
+          "lines": [
+            "d2-09.cross.crake.05",
+            "d2-09.cross.solheim.02"
+          ],
+          "effects": {
+            "departure": 3
+          },
+          "composure": 55,
+          "holdLines": [
+            "d2-09.cross.solheim.03"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "gps-ex",
+      "name": "the city GPS log",
+      "description": "Unit 14 on Bridge Road: 38 km/h average over the block before the collision at 4:40 a.m.",
+      "side": "claim",
+      "through": [
+        "pankiw",
+        "dyck"
+      ],
+      "effects": {
+        "driving": 4
+      },
+      "requires": [
+        "ev:gps"
+      ],
+      "lines": [
+        "d2-09.exhibit.crake.01"
+      ]
+    },
+    {
+      "id": "blade-ex",
+      "name": "the plow controller log",
+      "description": "Second by second: 31 km/h and slowing for the last 150 metres; brake applied 1.4 seconds before impact; blade down, wing out to the right.",
+      "side": "defence",
+      "through": [
+        "pankiw",
+        "dyck",
+        "solheim"
+      ],
+      "effects": {
+        "driving": -5,
+        "departure": -2
+      },
+      "requires": [
+        "ev:blade-log"
+      ],
+      "lines": [
+        "d2-09.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "radio-ex",
+      "name": "the radio log",
+      "description": "2:41 a.m., Unit 14: \"I'm at twelve, I'm done, my eyes are going.\" Supervisor: \"Negative. Nobody's off till 7 is open.\"",
+      "side": "defence",
+      "through": [
+        "tetrault",
+        "dyck"
+      ],
+      "effects": {
+        "departure": -5
+      },
+      "requires": [
+        "ev:radio-log"
+      ],
+      "lines": [
+        "d2-09.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "weather-ex",
+      "name": "the airport weather record",
+      "description": "Blowing snow, visibility 200 metres falling to 100 in gusts, 4:00 to 5:00 a.m.; city buses pulled at 4:15.",
+      "side": "defence",
+      "through": [
+        "pankiw",
+        "solheim",
+        "dyck"
+      ],
+      "effects": {
+        "driving": -3,
+        "causation": -2
+      },
+      "requires": [
+        "ev:weather"
+      ],
+      "lines": [
+        "d2-09.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "solheim-ex",
+      "name": "Ms. Solheim's sight-line report",
+      "description": "A person in a dark parka visible from the cab at about 22 metres; stopping distance from 31 km/h about 30 metres.",
+      "side": "defence",
+      "through": [
+        "solheim",
+        "pankiw"
+      ],
+      "effects": {
+        "causation": -4,
+        "departure": -3
+      },
+      "requires": [
+        "ev:solheim-report"
+      ],
+      "lines": [
+        "d2-09.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-thirty-one",
+      "party": "defence",
+      "label": "Thirty-one and braking",
+      "issue": "driving",
+      "delta": -6,
+      "needs": [
+        "impeached:pan-x-average"
+      ],
+      "lines": [
+        "d2-09.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-negative",
+      "party": "defence",
+      "label": "\"Negative\"",
+      "issue": "departure",
+      "delta": -6,
+      "needs": [
+        "impeached:tet-x-radio"
+      ],
+      "lines": [
+        "d2-09.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-any-driver",
+      "party": "defence",
+      "label": "Any driver",
+      "issue": "causation",
+      "delta": -6,
+      "needs": [
+        "said:sol-any"
+      ],
+      "lines": [
+        "d2-09.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-lit",
+      "party": "defence",
+      "label": "Lit like a ship",
+      "issue": "departure",
+      "delta": -4,
+      "needs": [
+        "said:bay-x-wall"
+      ],
+      "lines": [
+        "d2-09.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-storm",
+      "party": "defence",
+      "label": "The storm",
+      "issue": "causation",
+      "delta": -3,
+      "needs": [
+        "exhibit:weather-ex"
+      ],
+      "lines": [
+        "d2-09.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-fourteen",
+      "party": "claim",
+      "label": "Fourteen hours",
+      "issue": "departure",
+      "delta": 7,
+      "needs": [
+        "said:dyc-x-tired"
+      ],
+      "lines": [
+        "d2-09.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-pull-over",
+      "party": "claim",
+      "label": "He could have parked",
+      "issue": "departure",
+      "delta": 6,
+      "needs": [
+        "said:dyc-x-pull"
+      ],
+      "lines": [
+        "d2-09.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-too-fast",
+      "party": "claim",
+      "label": "Too fast to stop",
+      "issue": "driving",
+      "delta": 6,
+      "needs": [
+        "said:pan-speed"
+      ],
+      "lines": [
+        "d2-09.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-her-leg",
+      "party": "claim",
+      "label": "Her leg",
+      "issue": "causation",
+      "delta": 5,
+      "needs": [
+        "said:bay-injuries"
+      ],
+      "lines": [
+        "d2-09.closing.crake.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-09.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "A city snowplow, a whiteout and a hospital porter with a broken leg. Dangerous driving causing bodily harm."
+    },
+    {
+      "id": "d2-09.intake.player.01",
+      "speaker": "player",
+      "text": "Fourteen hours behind the wheel. That's the Crown's whole case, isn't it?"
+    },
+    {
+      "id": "d2-09.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "That, and Lisle's patience, which is short. Crake is prosecuting. She'll make it simple: tired, too fast, didn't see her."
+    },
+    {
+      "id": "d2-09.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Dangerous driving isn't a bad outcome. It's a marked departure from what a careful driver would have done in that seat, that night. Find out what a careful driver could have done."
+    },
+    {
+      "id": "d2-09.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "A careful driver in that cab, in that snow, at that speed, does not see Ms. Bayliss in time either. This was a terrible accident. It was not a crime. Not guilty."
+    },
+    {
+      "id": "d2-09.outcome.dyck.01",
+      "speaker": "dyck",
+      "text": "Twenty-two years. I'd like to go and see her. Is that allowed now?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "You made Lisle sit in the cab. That's the only seat that mattered."
+    },
+    {
+      "id": "d2-09.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On Mr. Dyck's plea, guilty of careless driving under the traffic act. A fine. The criminal charge is withdrawn."
+    },
+    {
+      "id": "d2-09.outcome.dyck.02",
+      "speaker": "dyck",
+      "text": "Careless. I've never been careless in my life.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "He keeps his licence and probably his job. Make sure you'd still say it was the right deal if you'd had the reconstruction."
+    },
+    {
+      "id": "d2-09.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "Fourteen hours, a whiteout, and a truck that didn't slow down enough. That is a marked departure. Guilty."
+    },
+    {
+      "id": "d2-09.outcome.dyck.03",
+      "speaker": "dyck",
+      "text": "I asked to go home. I asked.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Crake kept it simple and you let her. Find the part of the night she couldn't keep simple."
+    },
+    {
+      "id": "d2-09.opening.crake.01",
+      "speaker": "crake",
+      "text": "Fourteen hours behind the wheel of a twenty-tonne truck, Your Honour, when the city's own rule is twelve. Mr. Dyck knew he was tired. He kept driving."
+    },
+    {
+      "id": "d2-09.opening.crake.02",
+      "speaker": "crake",
+      "text": "Thirty-eight kilometres an hour into snow so thick he couldn't see the end of his own blade. A careful driver slows to what he can see."
+    },
+    {
+      "id": "d2-09.opening.crake.03",
+      "speaker": "crake",
+      "text": "He told the officer at the scene he never saw her at all. Not late. Never."
+    },
+    {
+      "id": "d2-09.lead.dyck.01",
+      "speaker": "dyck",
+      "text": "I called in at hour twelve. Royce said nobody goes home till 7's done, the hospital needs it for six. So I kept going. Slow. Slower than I ever drive.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09.lead.player.01",
+      "speaker": "player",
+      "text": "Thirty-one, not thirty-eight, and braking before he hit her. The Crown's number is a block-long average."
+    },
+    {
+      "id": "d2-09.lead.player.02",
+      "speaker": "player",
+      "text": "\"I'm done, my eyes are going.\" And \"Negative.\" Six operators past twelve hours, all signed off by the supervisor."
+    },
+    {
+      "id": "d2-09.lead.player.03",
+      "speaker": "player",
+      "text": "A hundred metres in the gusts, and the city pulled its own buses twenty-five minutes before."
+    },
+    {
+      "id": "d2-09.lead.solheim.01",
+      "speaker": "solheim",
+      "text": "Twenty-two metres to see her. Thirty to stop. At thirty-one there's no driver alive who doesn't hit her. I'll put that in writing."
+    },
+    {
+      "id": "d2-09.lead.player.04",
+      "speaker": "player",
+      "text": "Everybody crosses here. There's a path in the snowbank. From the cab, that street light disappears in the snow."
+    },
+    {
+      "id": "d2-09.lead.bayliss.01",
+      "speaker": "bayliss",
+      "text": "I didn't see it either. Not until it was there. I don't want him in jail. I want somebody to ask why he was still out there.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09.lead.player.05",
+      "speaker": "player",
+      "text": "No cameras, and nobody else on Bridge Road. A day gone."
+    },
+    {
+      "id": "d2-09.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Granted. If the Crown wants the other operator's opinion of Mr. Dyck's face, it can bring the other operator."
+    },
+    {
+      "id": "d2-09.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Denied. It goes to what the supervisor knew. I'll weigh it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09.offer.crake.01",
+      "speaker": "crake",
+      "text": "Careless driving and a fine. Your client keeps his licence, probably keeps his job, and Ms. Bayliss doesn't have to relive it in front of Theodore Lisle. I'd take it, Counsel. I'd take it today."
+    },
+    {
+      "id": "d2-09.opening.player.01",
+      "speaker": "player",
+      "text": "Amber beacons, headlights, wing lights. Marvin Dyck's truck was the brightest thing on Bridge Road that night."
+    },
+    {
+      "id": "d2-09.opening.player.02",
+      "speaker": "player",
+      "text": "He was slowing, Your Honour, because he couldn't see the curb. A careful driver does exactly that."
+    },
+    {
+      "id": "d2-09.opening.player.03",
+      "speaker": "player",
+      "text": "At 2:41 that morning, Marvin Dyck radioed in: \"I'm at twelve, I'm done.\" He was told: \"Negative.\""
+    },
+    {
+      "id": "d2-09.opening.player.04",
+      "speaker": "player",
+      "text": "The city wanted Route 7 open for the hospital by six. It sent him back out into the storm to do it."
+    },
+    {
+      "id": "d2-09.opening.player.05",
+      "speaker": "player",
+      "text": "From that cab, in that snow, a person in a dark parka appears at twenty-two metres. The truck needs thirty to stop."
+    },
+    {
+      "id": "d2-09.opening.player.06",
+      "speaker": "player",
+      "text": "This was a terrible accident. The Crown has to prove it was a crime."
+    },
+    {
+      "id": "d2-09.direct.crake.01",
+      "speaker": "crake",
+      "text": "How fast was the plow travelling?"
+    },
+    {
+      "id": "d2-09.direct.pankiw.01",
+      "speaker": "pankiw",
+      "text": "Thirty-eight kilometres an hour on the GPS. In a hundred metres of visibility, that's too fast to stop for anything you can't see."
+    },
+    {
+      "id": "d2-09.direct.crake.02",
+      "speaker": "crake",
+      "text": "What did Mr. Dyck say at the scene?"
+    },
+    {
+      "id": "d2-09.direct.pankiw.02",
+      "speaker": "pankiw",
+      "text": "\"I never saw her. I never saw her at all.\" He said it four times."
+    },
+    {
+      "id": "d2-09.direct.crake.03",
+      "speaker": "crake",
+      "text": "What difference does the truck make?"
+    },
+    {
+      "id": "d2-09.direct.pankiw.03",
+      "speaker": "pankiw",
+      "text": "A loaded plow is twenty tonnes. Whatever it hits loses."
+    },
+    {
+      "id": "d2-09.cross.player.01",
+      "speaker": "player",
+      "text": "Thirty-eight on the GPS. The GPS reports once every ten seconds. The plow's own controller logs every second, and it says thirty-one in the last hundred and fifty metres, slowing. Did you ask for the controller log, Sergeant?"
+    },
+    {
+      "id": "d2-09.cross.pankiw.01",
+      "speaker": "pankiw",
+      "text": "I didn't know the city's plows kept one. If that's what it says, I'd accept thirty-one.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09.cross.player.02",
+      "speaker": "player",
+      "text": "And the controller shows his foot on the brake one point four seconds before impact. He did see something, didn't he?"
+    },
+    {
+      "id": "d2-09.cross.pankiw.02",
+      "speaker": "pankiw",
+      "text": "Something. Too late to stop. But yes, he braked."
+    },
+    {
+      "id": "d2-09.cross.player.03",
+      "speaker": "player",
+      "text": "Did you sit in a plow cab on Bridge Road at night, Sergeant? From up there, the street light over that path disappears in blowing snow until the last few metres."
+    },
+    {
+      "id": "d2-09.cross.pankiw.03",
+      "speaker": "pankiw",
+      "text": "I measured from the road, not from the cab. I'd accept the cab sits higher."
+    },
+    {
+      "id": "d2-09.cross.player.04",
+      "speaker": "player",
+      "text": "The city pulled its buses at 4:15 because of visibility. Did your reconstruction account for a hundred metres falling to less in the gusts?"
+    },
+    {
+      "id": "d2-09.cross.pankiw.04",
+      "speaker": "pankiw",
+      "text": "I used a hundred. In a gust it could have been less."
+    },
+    {
+      "id": "d2-09.direct.crake.04",
+      "speaker": "crake",
+      "text": "What is the city's rule on operator hours?"
+    },
+    {
+      "id": "d2-09.direct.tetrault.01",
+      "speaker": "tetrault",
+      "text": "Twelve hours, then you're off. Every operator signs it. If you're tired, you pull over and call it in."
+    },
+    {
+      "id": "d2-09.direct.crake.05",
+      "speaker": "crake",
+      "text": "Did Mr. Dyck tell you he was too tired to drive?"
+    },
+    {
+      "id": "d2-09.direct.tetrault.02",
+      "speaker": "tetrault",
+      "text": "Not that I recall. If he had, I'd have brought him in."
+    },
+    {
+      "id": "d2-09.direct.crake.06",
+      "speaker": "crake",
+      "text": "Had anyone said anything to you about Mr. Dyck that night?"
+    },
+    {
+      "id": "d2-09.direct.tetrault.03",
+      "speaker": "tetrault",
+      "text": "One of the boys at the three o'clock coffee stop said Marv looked wrecked."
+    },
+    {
+      "id": "d2-09.cross.player.05",
+      "speaker": "player",
+      "text": "\"Not that I recall.\" Two forty-one a.m., on the city's own radio log: \"Unit 14, I'm at twelve, I'm done, my eyes are going.\" And your answer: \"Negative. Nobody's off till 7 is open.\" Do you recall it now?"
+    },
+    {
+      "id": "d2-09.cross.tetrault.01",
+      "speaker": "tetrault",
+      "text": "That's... the hospital needed the road. I had six trucks and nine routes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09.cross.player.06",
+      "speaker": "player",
+      "text": "Six operators past twelve hours that night. Your signature on every line of the overtime sheet."
+    },
+    {
+      "id": "d2-09.cross.tetrault.02",
+      "speaker": "tetrault",
+      "text": "It was a storm. That's what storms are."
+    },
+    {
+      "id": "d2-09.cross.player.07",
+      "speaker": "player",
+      "text": "You kept him out, and now you'd rather it was his fault than yours, wouldn't you, Mr. Tetrault?"
+    },
+    {
+      "id": "d2-09.cross.tetrault.03",
+      "speaker": "tetrault",
+      "text": "I've been doing this thirty years! Don't you put this on me!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-09.cross.tetrault.04",
+      "speaker": "tetrault",
+      "text": "Every operator knows to pull over if he's done, Counsel. Marv knows it better than anyone.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09.direct.crake.07",
+      "speaker": "crake",
+      "text": "Where were you crossing?"
+    },
+    {
+      "id": "d2-09.direct.bayliss.01",
+      "speaker": "bayliss",
+      "text": "From the bus stop to the staff door. Where everybody crosses. I'd done it every morning for nine years."
+    },
+    {
+      "id": "d2-09.direct.crake.08",
+      "speaker": "crake",
+      "text": "What happened?"
+    },
+    {
+      "id": "d2-09.direct.bayliss.02",
+      "speaker": "bayliss",
+      "text": "There was a roar and a wall of light and then I was in the snowbank. I couldn't feel my leg.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09.direct.crake.09",
+      "speaker": "crake",
+      "text": "What were your injuries?"
+    },
+    {
+      "id": "d2-09.direct.bayliss.03",
+      "speaker": "bayliss",
+      "text": "A broken leg, a broken collarbone. A week upstairs in my own hospital. Four months before I could push a stretcher again.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09.cross.player.08",
+      "speaker": "player",
+      "text": "You had your hood up against the wind, and earbuds in."
+    },
+    {
+      "id": "d2-09.cross.bayliss.01",
+      "speaker": "bayliss",
+      "text": "I did. I didn't see the plow either. I only heard it at the very end."
+    },
+    {
+      "id": "d2-09.cross.player.09",
+      "speaker": "player",
+      "text": "\"A wall of light.\" The plow's lights were on."
+    },
+    {
+      "id": "d2-09.cross.bayliss.02",
+      "speaker": "bayliss",
+      "text": "All of them. It was lit up like a ship. I just didn't see it until it was right there."
+    },
+    {
+      "id": "d2-09.cross.player.10",
+      "speaker": "player",
+      "text": "Ms. Bayliss, what would you like to come of this?"
+    },
+    {
+      "id": "d2-09.cross.bayliss.03",
+      "speaker": "bayliss",
+      "text": "I don't want him in jail. I want somebody to ask why he was still out there at hour fourteen."
+    },
+    {
+      "id": "d2-09.direct.player.01",
+      "speaker": "player",
+      "text": "How fast were you going on Bridge Road?"
+    },
+    {
+      "id": "d2-09.direct.dyck.01",
+      "speaker": "dyck",
+      "text": "Slow. Slower than I ever drive. I couldn't see the curb, so I was feeling for it with the blade."
+    },
+    {
+      "id": "d2-09.direct.player.02",
+      "speaker": "player",
+      "text": "What did you do at hour twelve?"
+    },
+    {
+      "id": "d2-09.direct.dyck.02",
+      "speaker": "dyck",
+      "text": "I called in and said I was done. Royce said nobody goes home till 7's open for the hospital. So I went back out.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09.direct.player.03",
+      "speaker": "player",
+      "text": "What lights did you have on?"
+    },
+    {
+      "id": "d2-09.direct.dyck.03",
+      "speaker": "dyck",
+      "text": "Everything. Beacons, headlights, wing lights. You want people to see you coming in a storm."
+    },
+    {
+      "id": "d2-09.cross.crake.01",
+      "speaker": "crake",
+      "text": "You said your eyes were going. You knew you were too tired to drive safely, and you drove anyway."
+    },
+    {
+      "id": "d2-09.cross.dyck.01",
+      "speaker": "dyck",
+      "text": "I knew I was tired. I drove slower because of it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09.cross.crake.02",
+      "speaker": "crake",
+      "text": "The rule says if you're tired, pull over. You could have parked the truck and walked into the hospital."
+    },
+    {
+      "id": "d2-09.cross.dyck.02",
+      "speaker": "dyck",
+      "text": "And left Route 7 shut with the shift change coming? I've never done that."
+    },
+    {
+      "id": "d2-09.cross.crake.03",
+      "speaker": "crake",
+      "text": "\"I never saw her at all.\" Four times, Mr. Dyck. A careful driver sees a woman in the road."
+    },
+    {
+      "id": "d2-09.cross.dyck.03",
+      "speaker": "dyck",
+      "text": "I saw her! At the very end I saw her. That's why I was on the brake!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09.cross.dyck.04",
+      "speaker": "dyck",
+      "text": "I saw a shape too late, Counsel. That's what I meant by never.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09.broken.dyck.01",
+      "speaker": "dyck",
+      "text": "Fourteen hours. I should have parked it. Royce or no Royce, I should have parked it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09.direct.player.04",
+      "speaker": "player",
+      "text": "From the cab, in that storm, when does a person crossing from the left come into view?"
+    },
+    {
+      "id": "d2-09.direct.solheim.01",
+      "speaker": "solheim",
+      "text": "At about twenty-two metres. The blade and its own snow cloud hide everything closer to the ground until then."
+    },
+    {
+      "id": "d2-09.direct.player.05",
+      "speaker": "player",
+      "text": "How far does a loaded plow need to stop from thirty-one?"
+    },
+    {
+      "id": "d2-09.direct.solheim.02",
+      "speaker": "solheim",
+      "text": "About thirty metres on packed snow, with a perfect reaction."
+    },
+    {
+      "id": "d2-09.direct.player.06",
+      "speaker": "player",
+      "text": "Could a careful driver have avoided her?"
+    },
+    {
+      "id": "d2-09.direct.solheim.03",
+      "speaker": "solheim",
+      "text": "Not at thirty-one. Under twenty-four, perhaps. On a road the city told him to open by six, in a storm the city had pulled its own buses for."
+    },
+    {
+      "id": "d2-09.cross.crake.04",
+      "speaker": "crake",
+      "text": "So at twenty-three, he stops in time."
+    },
+    {
+      "id": "d2-09.cross.solheim.01",
+      "speaker": "solheim",
+      "text": "Perhaps. Nobody plows a road at twenty-three. It wouldn't be open by June."
+    },
+    {
+      "id": "d2-09.cross.crake.05",
+      "speaker": "crake",
+      "text": "You were hired by the defence, Ms. Solheim. You found what you were paid to find."
+    },
+    {
+      "id": "d2-09.cross.solheim.02",
+      "speaker": "solheim",
+      "text": "I was paid to sit in a cab with a mannequin. The mannequin wasn't paid.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-09.cross.solheim.03",
+      "speaker": "solheim",
+      "text": "I'd have given the Crown the same twenty-two metres, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "The city's GPS log for Unit 14."
+    },
+    {
+      "id": "d2-09.exhibit.player.01",
+      "speaker": "player",
+      "text": "The plow's own controller log. Second by second."
+    },
+    {
+      "id": "d2-09.exhibit.player.02",
+      "speaker": "player",
+      "text": "The city's radio log. Two forty-one a.m."
+    },
+    {
+      "id": "d2-09.exhibit.player.03",
+      "speaker": "player",
+      "text": "The airport's weather record for that hour."
+    },
+    {
+      "id": "d2-09.exhibit.player.04",
+      "speaker": "player",
+      "text": "Ms. Solheim's report. The sight lines from the cab."
+    },
+    {
+      "id": "d2-09.closing.player.01",
+      "speaker": "player",
+      "text": "Not thirty-eight. Thirty-one, slowing, with his foot on the brake."
+    },
+    {
+      "id": "d2-09.closing.player.02",
+      "speaker": "player",
+      "text": "He said he was done. The city said negative."
+    },
+    {
+      "id": "d2-09.closing.player.03",
+      "speaker": "player",
+      "text": "Twenty-two metres to see her, thirty to stop. Any driver hits her."
+    },
+    {
+      "id": "d2-09.closing.player.04",
+      "speaker": "player",
+      "text": "Ms. Bayliss herself says the plow was lit up like a ship."
+    },
+    {
+      "id": "d2-09.closing.player.05",
+      "speaker": "player",
+      "text": "The city pulled its own buses. It sent him back out."
+    },
+    {
+      "id": "d2-09.closing.crake.01",
+      "speaker": "crake",
+      "text": "He knew his eyes were going, and he kept driving a twenty-tonne truck."
+    },
+    {
+      "id": "d2-09.closing.crake.02",
+      "speaker": "crake",
+      "text": "The rule is simple: if you're tired, you park. He didn't."
+    },
+    {
+      "id": "d2-09.closing.crake.03",
+      "speaker": "crake",
+      "text": "Too fast for a hundred metres of visibility."
+    },
+    {
+      "id": "d2-09.closing.crake.04",
+      "speaker": "crake",
+      "text": "And Ms. Bayliss pushed a stretcher again four months later."
+    },
+    {
+      "id": "d2-09.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "You've done a driving file in front of Lisle before: Arcand and the warm car. He wants the numbers, not the weather report. Then the weather report."
+    },
+    {
+      "id": "d2-09.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel, I remember you badgering a witness in this room. Ms. Bayliss has a broken leg. Mind it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel. Last time you were quick and you were right. A collision case can be both. Please make it both."
+    },
+    {
+      "id": "d2-09.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. Last time you wandered. A snowstorm is a large thing to wander in. Don't.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. You keep beating me. I've started reading your cases before mine."
+    },
+    {
+      "id": "d2-09.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. One for you last time. This one's a broken leg. I'll be careful with it, and so should you."
+    },
+    {
+      "id": "d2-09.recall.crake.03",
+      "speaker": "crake",
+      "text": "Counsel. Last time I won on preparation. Did you sit in the cab this time?"
+    },
+    {
+      "id": "d2-09.recall.crake.04",
+      "speaker": "crake",
+      "text": "You took my plea last time. I've brought a better one. I'd still take it, if I were you."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-05-warm-car"
+      ],
+      "lines": [
+        "d2-09.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-09.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-09.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-09.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d2-09.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "unless": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d2-09.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-09.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:deal"
+      ],
+      "unless": [
+        "memory:crake:beaten",
+        "memory:crake:lost"
+      ],
+      "lines": [
+        "d2-09.recall.crake.04"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "route-map",
+    "name": "A plow route map with the overtime circled",
+    "description": "Route 7, Westbank, from Marvin Dyck's cab, with \"14 HRS\" circled in red marker and a note: \"Royce got written up. New rule: twelve means twelve. Thank you. M.D.\""
+  }
+}

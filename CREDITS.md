@@ -803,6 +803,12 @@ word timings are here, in `public/voice/timings.json`.
 | d2-04.lead.bly.01 (bly) | ElevenLabs voice "sain voice", eleven_v4 | 3 December 2026, 103 credits | |
 | stock.rostami.hold (rostami) | ElevenLabs voice "Dr. Eddyee Siingh - Warm and Mature", eleven_v4 | 3 December 2026, 27 credits | |
 | d2-04.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 83 credits | |
+| d2-06.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 3 December 2026, 116 credits | |
+| d2-06.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 3 December 2026, 162 credits | |
+| d2-06.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 3 December 2026, 108 credits | |
+| d2-07.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 3 December 2026, 90 credits | |
+| d2-07.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 3 December 2026, 124 credits | |
+| d2-07.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 3 December 2026, 173 credits | |
 
 ## Code
 

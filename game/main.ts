@@ -28,9 +28,16 @@ import d2_06 from '../cases/d2-06-tip-jar/case.json';
 import c2_06 from '../cases/c2-06-fuel-cards/case.json';
 import d2_07 from '../cases/d2-07-the-closer/case.json';
 import c2_07 from '../cases/c2-07-second-man/case.json';
+import d2_08 from '../cases/d2-08-door-staff/case.json';
+import c2_08 from '../cases/c2-08-cyclist/case.json';
+import d2_09 from '../cases/d2-09-whiteout/case.json';
+import c2_09 from '../cases/c2-09-grandson/case.json';
+import d2_10 from '../cases/d2-10-the-cabinet/case.json';
+import c2_10 from '../cases/c2-10-bodycam/case.json';
 import stages from '../cases/career/stages.json';
 import { progress, type Review, type StagePlan } from './rules/promotion.ts';
-import type { CaseFile } from './rules/types.ts';
+import type { CaseFile, SharedCaseFile } from './rules/types.ts';
+import { forChair } from './rules/shared.ts';
 import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
@@ -49,24 +56,26 @@ void loadRecorded();
 const STAGE_CASES: Record<CareerPath, { stage: number; planned: number; cases: CaseFile[] }[]> = {
   defence: [
     { stage: 1, planned: 6, cases: [case1, case2, case3, case4, case5, case6] as unknown as CaseFile[] },
-    { stage: 2, planned: 10, cases: [d2_01, d2_02, d2_03, d2_04, d2_05, d2_06, d2_07] as unknown as CaseFile[] },
+    { stage: 2, planned: 10, cases: [d2_01, d2_02, d2_03, d2_04, d2_05, d2_06, d2_07, d2_08, d2_09, d2_10] as unknown as CaseFile[] },
   ],
   crown: [
     { stage: 1, planned: 6, cases: [crown1, crown2, crown3, crown4, crown5, crown6] as unknown as CaseFile[] },
-    { stage: 2, planned: 10, cases: [c2_01, c2_02, c2_03, c2_04, c2_05, c2_06, c2_07] as unknown as CaseFile[] },
+    { stage: 2, planned: 10, cases: [c2_01, c2_02, c2_03, c2_04, c2_05, c2_06, c2_07, c2_08, c2_09, c2_10] as unknown as CaseFile[] },
   ],
 };
-/** Second-chance files after being passed over at the end of a stage, played from either path's chair. */
-const SECOND_CHANCE: Record<number, CaseFile[]> = {};
+/** Second-chance files after being passed over at the end of a stage: shared files, played from the career's own chair. */
+const SECOND_CHANCE: Record<number, SharedCaseFile[]> = {};
+const secondChance = (path: CareerPath, stage: number): CaseFile[] => (SECOND_CHANCE[stage] ?? []).map((f) => forChair(f, path));
 const PATHS: Record<CareerPath, CaseFile[]> = {
   defence: STAGE_CASES.defence.flatMap((s) => s.cases),
   crown: STAGE_CASES.crown.flatMap((s) => s.cases),
 };
-const ALL = [...PATHS.defence, ...PATHS.crown, ...Object.values(SECOND_CHANCE).flat()];
+/** Every case a career on this path can open, its own chair's second-chance files included. */
+const all = (path: CareerPath): CaseFile[] => [...PATHS.defence, ...PATHS.crown, ...Object.keys(SECOND_CHANCE).flatMap((s) => secondChance(path, Number(s)))];
 
 function plans(path: CareerPath): StagePlan[] {
   const brief = (c: CaseFile) => ({ id: c.id, title: c.title, difficulty: c.difficulty });
-  return STAGE_CASES[path].map((s) => ({ stage: s.stage, planned: s.planned, cases: s.cases.map(brief), secondChance: (SECOND_CHANCE[s.stage] ?? []).map(brief) }));
+  return STAGE_CASES[path].map((s) => ({ stage: s.stage, planned: s.planned, cases: s.cases.map(brief), secondChance: secondChance(path, s.stage).map(brief) }));
 }
 
 type StageScenes = { titles: Record<string, Record<string, string>>; reviews: Record<string, Record<string, Record<string, string[]>>>; lines: { id: string; speaker: string; text: string }[] };
@@ -87,6 +96,7 @@ function title(): void {
     career.stage = prog.stage;
     saveCareer(career);
   }
+  const ALL = all(career.path);
   const savedCase = ALL.find((c) => loadRun(c.id) !== null);
   renderTitle(app, {
     recordLine: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost · ${t.points} points` : '',
@@ -110,9 +120,11 @@ function title(): void {
 }
 
 function play(caseId: string, fresh: boolean): void {
+  const career = loadCareer();
+  const ALL = all(career.path);
   const c = ALL.find((x) => x.id === caseId);
   // What the judge and rival remember from this career's earlier cases.
-  if (app && c) new PlayScreen(app, c, title, fresh, memoryFor(loadCareer(), c, ALL));
+  if (app && c) new PlayScreen(app, c, title, fresh, memoryFor(career, c, ALL));
 }
 
 /** The 3D office: the career's home (docs/HANDOFF.md section 6). */
@@ -120,6 +132,7 @@ function desk(): void {
   if (!app) return;
   const career = loadCareer();
   const prog = progress(career, plans(career.path));
+  const ALL = all(career.path);
   const savedCase = ALL.find((c) => loadRun(c.id) !== null);
   renderOffice(app, {
     path: career.path,

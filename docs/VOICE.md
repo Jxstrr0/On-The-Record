@@ -37,12 +37,13 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | Recorded | Files | Credits |
 | --- | --- | --- |
 | Case 1 (`d1-01`), every non-player line (0.28.1.0) | 139 | about 9,200 |
-| Library plus key moments for 14 more cases (0.33.1.0) | 505 | 39,108 |
-| Key moments for `d2-03`, `d2-04`, `d2-05` (0.33.1.0) | 76 | 6,358 |
+| Library plus key moments for 14 more cases (0.41.1.0) | 505 | 39,108 |
+| Key moments for `d2-03`, `d2-04`, `d2-05` (0.41.1.0) | 76 | 6,358 |
+| Briefings for `d2-06` and `d2-07`, the last of the month's credits (0.41.1.0) | 6 | 773 |
 
 Still to record on 3 December 2026 (waiting for next month's credits):
-`c2-03` to `c2-07`, `d2-06` and `d2-07`, 180 files, about 16,100
-credits. Every speaker in them is already cast.
+the rest of `c2-03` to `c2-10` and `d2-06` to `d2-10` (13 cases), 323 files, about 29,200 credits. Every
+speaker in them is already cast.
 
 ## Recording more
 

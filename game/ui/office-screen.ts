@@ -85,7 +85,8 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
   void (async () => {
     try {
       const { OfficeView } = await import('../render/office.ts');
-      const v = await OfficeView.open(import.meta.env.BASE_URL);
+      // Same room, the Crown's dressing on the Crown path.
+      const v = await OfficeView.open(import.meta.env.BASE_URL, opts.path === 'crown' ? 'office1c' : 'office1');
       if (!stage.isConnected) {
         v.dispose();
         return;

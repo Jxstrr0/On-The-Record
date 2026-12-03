@@ -185,10 +185,10 @@ him as a defendant.
 
 ## Second-chance files (stage 1)
 
-Two files for a player passed over at the end of stage 1, played from the
-Crown's chair on the Crown path and the defence's chair on the defence path
-(waiting on Kelbo's answer on how they work). Short criminal trials,
-difficulty 2, written after the first stage 2 cases.
+Two files for a player passed over at the end of stage 1. Kelbo chose (3
+December 2026): **one shared file, played from your own chair**. The defence
+path defends it and the Crown path prosecutes the same file
+(`docs/CASE-FORMAT.md`, "Shared files"). Short criminal trials, difficulty 2.
 
 ## Names
 

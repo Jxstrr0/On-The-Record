@@ -33,6 +33,12 @@ list in `game/main.ts`.
 | `c2-06-fuel-cards` | Crown, 2 | R. v. Brennan | Theft over $5,000 (fuel cards) |
 | `d2-07-the-closer` | Defence, 2 | R. v. Seaborn | Robbery (a pharmacy) |
 | `c2-07-second-man` | Crown, 2 | R. v. Okoro | Robbery (a liquor store) |
+| `d2-08-door-staff` | Defence, 2 | Pruitt v. Kostash | Small claim: $14,500 for a broken wrist |
+| `c2-08-cyclist` | Crown, 2 | R. v. Delorme | Dangerous driving causing bodily harm (a delivery driver) |
+| `d2-09-whiteout` | Defence, 2 | R. v. Dyck | Dangerous driving causing bodily harm (a city snowplow) |
+| `c2-09-grandson` | Crown, 2 | R. v. Arsenault | Fraud over $5,000 (a grandparent scam courier) |
+| `d2-10-the-cabinet` | Defence, 2 | R. v. Calloway | Theft of hydromorphone from a hospital cabinet |
+| `c2-10-bodycam` | Crown, 2 | R. v. Kell | Assault causing bodily harm, by a police officer |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice

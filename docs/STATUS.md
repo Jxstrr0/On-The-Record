@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). Still to do: final-quality bake, the Crown office's own look, a look picker |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Still to do: final-quality bake |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -24,9 +24,9 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
-| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 7 of 10 (d2-01 to d2-07). Crown: 7 of 10 (c2-01 to c2-07). Plan: `docs/bible/STAGE2.md` |
-| Voice (key moments, silent player) | Recorded (0.33.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases, 720 files on the asset host. Left: `c2-03` to `c2-07`, `d2-06` and `d2-07`, 180 files, about 16,100 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); the stage 1 files aren't written yet, so a passed-over player goes on, promoted late |
+| Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
+| Voice (key moments, silent player) | Recorded (0.41.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10` and `d2-06` to `d2-10`, 323 files, about 29,200 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
 
@@ -37,7 +37,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.33.1.0.** Voice for the whole game, "key moments
+- **3 December 2026, 0.41.1.0.** Voice for the whole game, "key moments
   only" (Kelbo's choice): the player is silent, the cast speaks on each
   case's big beats, the rest stays as text. The rule is code
   (`game/voice/plan.ts`): the briefing, the first lead interview, the
@@ -45,12 +45,145 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   each witness breaking and the verdict scene are recorded; recurring judges'
   and lawyers' stock courtroom lines are a shared library with three takes
   each (`<key>.t2`, `<key>.t3`), played at random. Recorded: the library
-  (126 takes) and the key moments of 18 more cases, 581 files on eleven_v4,
-  45,466 credits, with Kelbo's go-ahead to spend this month's credits.
-  108 more characters cast in `cases/voices.json`. Every script sheet
-  (`cases/*/voice-sheet.csv`) now has a plan column. Left for next month (180 files, about 16,100 credits):
-  `c2-03` to `c2-07`, `d2-06` and `d2-07`. How it works and how to record more:
+  (126 takes), the key moments of 18 more cases and the briefings of
+  `d2-06` and `d2-07`, 587 files on eleven_v4, 46,239 credits, with Kelbo's go-ahead to spend this month's credits.
+  130 more characters cast in `cases/voices.json`. Every script sheet
+  (`cases/*/voice-sheet.csv`) now has a plan column. Left for next month (323 files, about 29,200 credits):
+  the rest of `c2-03` to `c2-10` and `d2-06` to `d2-10`. How it works and how to record more:
   `docs/VOICE.md`.
+
+- **3 December 2026, 0.41.0.0.** Shared files for second chances. Kelbo
+  chose that a second-chance file is one case played from the player's own
+  chair: the defence path defends it, the Crown path prosecutes it. A shared
+  file (`"path": "shared"`) holds what both sides see once, and a `chairs`
+  entry for each side; `forChair` (game/rules/shared.ts, pure) turns it into
+  an ordinary case, handing counsel's lines (spoken by `claim` or `defence`)
+  to the player or to that chair's opposing counsel, and keeping only the
+  lines that chair uses. The game builds each career's second-chance files
+  from its own chair; the case tests, voice tests, voice import and balance
+  bots check every shared file from both chairs. Format: docs/CASE-
+  FORMAT.md, "Shared files". No second-chance files are registered yet.
+
+- **3 December 2026, 0.40.0.0.** Crown stage 2, case 10, the make-or-break:
+  R. v. Kell (c2-10-bodycam), assault causing bodily harm by a police
+  officer, in front of Okafor with Marr defending for the police association
+  and the Chief Crown, Margot Vance, in the gallery, difficulty 5. Constable
+  Bryce Kell, trained by Hask, arrested Wade Thorsby outside the Ferry
+  Street Market; Thorsby left with a broken cheekbone. Kell says Thorsby
+  fought and hit the curb, and his camera "never switched on". Thorsby has
+  eleven convictions and is a poor witness; Reyes, Kell's partner, wrote "I
+  did not see" (the Crown must disclose it). The Crown can find the camera's
+  own log (switched on, then off, four seconds later), Reyes's camera audio
+  ("stop resisting" with no struggle, then "That's for the vest"), the
+  market's outside camera kept on by Tomasz Wierzba since c1-06 (Thorsby
+  cuffed before the knee), the emergency record (a dent from above, not a
+  curb line), the radio log ("no injuries", then "fell" six minutes later)
+  and Kell's training ("never the head"). Hask testifies for Kell and
+  concedes the button. A Crown motion lets the Crown test Reyes on his first
+  statement. Offer: common assault and a conditional discharge. Balance
+  (bots, 300 runs, defence effects at 115%): no prep loses; planned prep
+  wins 83% (expert) and 69% (average); the store camera with Reyes, the log,
+  the medical and the radio 100%; the store camera and medical alone about
+  18%. Stage 2 on the Crown path is complete.
+
+- **3 December 2026, 0.39.0.0.** The Crown path gets its own office: the
+  same room dressed as a shared desk in the Crown's office at the
+  courthouse (`art/office/stage1.py --crown`, "office1c"), with beige walls,
+  the arms of Northmark by the door and Crown files tied in red tape in
+  place of banker's boxes. And the player can choose how they look in the
+  3D courtroom: "How you look in court" on the career screen, two looks
+  with a picture of each (`otr.look`).
+
+- **3 December 2026, 0.38.0.0.** Defence stage 2, case 10, the make-or-
+  break: R. v. Calloway (d2-10-the-cabinet), in front of Okafor with
+  Achterberg prosecuting and Hugh Ostrander in the gallery, difficulty 5.
+  Fourteen vials of hydromorphone came out of Westbank General's emergency
+  cabinets under nurse Rachel Calloway's badge and PIN and were never
+  charted. Three issues: whose hands, the taking, and whether anything left
+  at all. The pharmacist's audit is a summary; the win is in the full
+  cabinet log (her badge opens Pod A and then Pod C, ninety metres away,
+  thirty-eight seconds later) plus either her charting times (she was in
+  Trauma Bay 1) or the co-signatures (ten of eleven wastes signed by one
+  nurse, Dallin Pryce, who works Pod C). The paper return-bin log puts six
+  vials back by lot number; a hair test is negative; Owen Fairbairn explains
+  the floor. A defence motion keeps out hallway talk from a charge nurse
+  named in Calloway's staffing complaint. Offer: theft under, a conditional
+  discharge and self-reporting to the College of Nurses. Balance (bots, 300
+  runs, defence effects at 75%): no prep loses; planned prep (which skips
+  the two-day log) wins 16% (expert); the log with her charting times or the
+  co-signatures wins 100%; the return-bin route alone about 26%. Stage 2 on
+  the defence path is complete.
+
+- **3 December 2026, 0.37.0.0.** Crown stage 2, case 9: R. v. Arsenault
+  (c2-09-grandson), fraud over $5,000, in front of Lisle with Marr
+  defending, difficulty 4. "Grandma, it's me, I'm in jail": Hedda Vold, 81,
+  handed $9,000 in a boot box to a courier at her door. Identity is agreed;
+  the trial is about what Brandon Arsenault knew. Marr says he answered a
+  job ad and was "just the driver" (the Crown must disclose that Mrs. Vold
+  says he said so). The Crown can find the second phone in his glove box
+  (ages beside every address and "make them say BAIL"), the other two doors
+  that afternoon, his ride-app log (logged off, and the app never handles
+  cash), his pay (ten percent of the takings every Friday), the ad itself
+  ("no questions") and the real grandson's time card. A Crown motion admits
+  the other two doors. Offer: possession of proceeds and repayment. Balance
+  (bots, 300 runs): no prep loses; planned prep wins 94% (expert) and 50%
+  (average); the phone route about 80%; the money route about 46%; phone and
+  money together 100%.
+
+- **3 December 2026, 0.36.0.0.** Defence stage 2, case 9: R. v. Dyck
+  (d2-09-whiteout), dangerous driving causing bodily harm, in front of Lisle
+  with Crake prosecuting, difficulty 4. A city plow operator on his
+  fourteenth hour hit Colleen Bayliss, a hospital porter crossing mid-block
+  on Bridge Road in a whiteout. Crake keeps it simple: tired, too fast,
+  never saw her. The defence finds the night she can't keep simple: the
+  plow's own controller log (31 km/h and braking, not the GPS's 38), the
+  radio log where Dyck said "I'm done" at hour twelve and his supervisor
+  said "Negative", the airport's weather record (the city pulled its own
+  buses), and an engineer who sat in the cab: a person appears at 22 metres
+  and a plow needs 30 to stop. Ms. Bayliss is honest and doesn't want him
+  jailed. A defence motion keeps out a remark from an operator nobody
+  called. Offer: careless driving and a fine. Balance (bots, 300 runs,
+  defence effects at 80%): no prep loses; planned prep wins 100%; the radio
+  route about 79%; the engineer's route about 85%; the radio log with the
+  engineer 100%.
+
+- **3 December 2026, 0.35.0.0.** Crown stage 2, case 8: R. v. Delorme
+  (c2-08-cyclist), dangerous driving causing bodily harm, in front of
+  Bergeron with Feist defending, difficulty 4. A Swiftbite driver went
+  through the light at Gault and Quarter and hit Leah Sokolowski, a music
+  teacher on her bike. Feist puts the app on trial: three "running late"
+  messages in four minutes. The case is about marked departure, not the
+  crash. Amira Haddad pulls the GPS (71 in a 50) and the app's tap log (he
+  accepted a fourth order four seconds before impact); the city's signal log
+  shows 2.6 seconds of red; the bus camera shows her lights; the bus
+  operator saw his face lit blue from below; the reconstruction shows he
+  braked only after. Swiftbite's own handbook says to pull over, so the
+  Crown can give Feist the app and still win. Two disclosures: the corner
+  street light was out, and the bus operator's dislike of delivery drivers.
+  A Crown motion keeps out other drivers' crashes. Offer: careless driving.
+  Balance (bots, 300 runs): no prep loses; planned prep wins 100% (expert)
+  and 95% (average); the app log with the handbook about 81%; the eyewitness
+  route without the app log about 29%; the app log alone usually loses.
+
+- **3 December 2026, 0.34.1.0.** The 3D courtroom picks one of the
+  recorded takes for objections and rulings (`.t2`, `.t3`), the way the text
+  view's play buttons do, so they don't repeat word for word.
+
+- **3 December 2026, 0.34.0.0.** Defence stage 2, case 8: Pruitt v. Kostash
+  (d2-08-door-staff), a civil claim in front of Bergeron with Strand for the
+  plaintiff, difficulty 4. Shane Pruitt, banned since the Thibodeau fight,
+  got into the Ballast Room's kitchen by the staff door; Teo Marangoni
+  walked him out by the elbow and Pruitt broke his wrist on the back steps.
+  He sues the owner, Nadia Kostash, for $14,500. Three issues: the force,
+  the fall and the damages. The bar has changed since stage 1: Teo called
+  911 first ("I'll be gentle"), and the steps have a salt log. Grace
+  Abernathy saw Pruitt wrench free and swing; the front door audio has him
+  promising to "come in the back like last time"; his employer's letter
+  shows he was laid off two weeks before the fall and went back on his
+  recall date. A defence motion keeps out the old fight. Balance (bots, 300
+  runs): no prep loses; planned prep wins outright 86% (expert) and 60%
+  (average), the rest partial; without Grace the defence usually wins only
+  in part.
 
 - **3 December 2026, 0.33.0.0.** Crown stage 2, case 7: R. v. Okoro
   (c2-07-second-man), in front of Lisle with Haldane defending, difficulty

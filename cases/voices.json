@@ -982,6 +982,160 @@
       "status": "cast",
       "voice": "Therese",
       "voice_id": "yX1d4od5qd09pvOQx88H"
+    },
+    "sokolowski": {
+      "name": "Leah Sokolowski",
+      "direction": "The cyclist, 34, music teacher. Clear and composed, but the crash still catches in her throat.",
+      "status": "cast",
+      "voice": "Melody - Soft, Conversational, Authentic",
+      "voice_id": "Lb0YjiVdotJrGAKbDrUs"
+    },
+    "delorme": {
+      "name": "Ryan Delorme",
+      "direction": "The accused, 27, Swiftbite driver. Defensive, talks fast when he's nervous.",
+      "status": "cast",
+      "voice": "Zahid - Natural Human",
+      "voice_id": "ZgTapWdOecg7jBKw8eL5"
+    },
+    "pankiw": {
+      "name": "Sergeant Rhoda Pankiw",
+      "direction": "Carrow Police Service, collision reconstruction. Methodical expert witness; numbers first, opinions last.",
+      "status": "cast",
+      "voice": "Tatyana",
+      "voice_id": "J60xcCIM7ET7HMi7hMZu"
+    },
+    "tkachuk": {
+      "name": "Deb Tkachuk",
+      "direction": "Bus operator, Carrow Transit. Blunt, practical, prairie plain-spoken.",
+      "status": "cast",
+      "voice": "Heather Rey",
+      "voice_id": "MnUw1cSnpiLoLhpd3Hqp"
+    },
+    "vold": {
+      "name": "Hedda Vold",
+      "direction": "The complainant, 81, Calder Heights. Proud and sharp, but tires; won't be talked down to.",
+      "status": "cast",
+      "voice": "Dolly - Southern Hospitality",
+      "voice_id": "nyQ6Ftl3gFwx4EgtQvN1"
+    },
+    "arsenault": {
+      "name": "Brandon Arsenault",
+      "direction": "The accused, 23. Charming on the surface, a little too smooth.",
+      "status": "cast",
+      "voice": "Dennis",
+      "voice_id": "EqBK1nNLrKpmVBtPH5ni"
+    },
+    "evan": {
+      "name": "Evan Vold",
+      "direction": "Mrs. Vold's grandson. Protective, earnest, out of his depth in court.",
+      "status": "cast",
+      "voice": "Nero Long - Young Asian Man, Soft, Sharp",
+      "voice_id": "bqrMgHayNVZuT5JFu9fs"
+    },
+    "joelle": {
+      "name": "Joelle Arsenault",
+      "direction": "The accused's sister. Loyal and worried, keeps covering for him.",
+      "status": "cast",
+      "voice": "Samantha - Clear & Conversational",
+      "voice_id": "KVbz7a8CpMk4Pd1YNddI"
+    },
+    "vance": {
+      "name": "Margot Vance",
+      "direction": "Chief Crown Prosecutor, Carrow. Few words, all of them weighed; the boss in the gallery.",
+      "status": "cast",
+      "voice": "Christina - Natural Conversational American Female Narrator",
+      "voice_id": "X03mvPuTfprif8QBAVeJ"
+    },
+    "thorsby": {
+      "name": "Wade Thorsby",
+      "direction": "The complainant, 38. Eleven convictions and a chip on his shoulder; a poor witness telling the truth.",
+      "status": "cast",
+      "voice": "Adam - Brooding, Dark, Tough American",
+      "voice_id": "IRHApOXLvnW57QJPQH2P"
+    },
+    "kell": {
+      "name": "Constable Bryce Kell",
+      "direction": "The accused, 29, Carrow Police Service patrol. Polite, rehearsed, a cop's calm with an edge under it.",
+      "status": "cast",
+      "voice": "Jack John - Natural Customer Support Agent",
+      "voice_id": "7EzWGsX10sAS4c9m9cPf"
+    },
+    "adeyemi": {
+      "name": "Dr. Kwame Adeyemi",
+      "direction": "Emergency physician, Westbank General. Precise, unhurried, explains injuries plainly.",
+      "status": "cast",
+      "voice": "Arinze | Warm African Male Narrator",
+      "voice_id": "WRfZoHORy3E2mUMPQZ5g"
+    },
+    "kostash": {
+      "name": "Nadia Kostash",
+      "direction": "Your client, owner of the Ballast Room. Tough bar owner, dry humour, hates being sued.",
+      "status": "cast",
+      "voice": "Jessica S - Husky American Voice",
+      "voice_id": "lLgB6ZeIe84FSJa9pO1a"
+    },
+    "brodeur": {
+      "name": "Dez Brodeur",
+      "direction": "Pruitt's friend. Loud, loyal, story changes a little each telling.",
+      "status": "cast",
+      "voice": "Jarnathan - warm, confident, versatile",
+      "voice_id": "c6SfcYrb2t09NHXiT80T"
+    },
+    "dyck": {
+      "name": "Marvin Dyck",
+      "direction": "Your client, 58, City of Carrow plow operator. Quiet working man, slow to speak, shaken.",
+      "status": "cast",
+      "voice": "W. L. Oxley",
+      "voice_id": "gOkFV1JMCt0G0n9xmBwV"
+    },
+    "tetrault": {
+      "name": "Royce Tetrault",
+      "direction": "Night route supervisor, City of Carrow Roads. Covers the city first, himself second.",
+      "status": "cast",
+      "voice": "Brian - Deep, Resonant and Comforting",
+      "voice_id": "Gubgw9l4dtIoQA9YZHgx"
+    },
+    "bayliss": {
+      "name": "Colleen Bayliss",
+      "direction": "The pedestrian, 44, porter at Westbank General. Plain-spoken and hurt, not vengeful.",
+      "status": "cast",
+      "voice": "Eryn - Natural, Conversational, Authentic, Real",
+      "voice_id": "dMyQqiVXTU80dDl2eNK8"
+    },
+    "solheim": {
+      "name": "Sigrid Solheim",
+      "direction": "Engineer, defence collision expert. Exact and confident; corrects counsel politely.",
+      "status": "cast",
+      "voice": "Lauren B - Friendly & Engaging Customer Care Agent",
+      "voice_id": "3liN8q8YoeB9Hk6AboKe"
+    },
+    "calloway": {
+      "name": "Rachel Calloway",
+      "direction": "Your client, 31, emergency nurse, Westbank General. Capable and exhausted; frightened under the professionalism.",
+      "status": "cast",
+      "voice": "Eryn - Hyper Real, Conversation, Natural, Authentic",
+      "voice_id": "kdnRe2koJdOK4Ovxn2DI"
+    },
+    "sethi": {
+      "name": "Anil Sethi",
+      "direction": "Pharmacist, Westbank General. Careful and by-the-book; his records are his pride.",
+      "status": "cast",
+      "voice": "Ranbir M - Customer Support (Neutral Accent)",
+      "voice_id": "2iAXJEMO2o0PqUHzvZwQ"
+    },
+    "kask": {
+      "name": "Maureen Kask",
+      "direction": "Charge nurse, emergency department, Westbank General. Firm, protective of her unit, no patience for nonsense.",
+      "status": "cast",
+      "voice": "Melissa - Engaging and Assertive",
+      "voice_id": "kmSKIBJseYb8PpGTrhfp"
+    },
+    "pryce": {
+      "name": "Dallin Pryce",
+      "direction": "Emergency nurse, Westbank General. Friendly colleague who knows more than he wants to say.",
+      "status": "cast",
+      "voice": "Liam - Conversational South East UK",
+      "voice_id": "v7O9mv7bFwcJWzbi7zc4"
     }
   }
 }

@@ -171,13 +171,16 @@ export class CourtView {
     this.speaker = castId;
     this.cut(this.shotFor(castId, opts.cross ?? false));
     const person = this.people.get(castId);
-    const words = opts.voice ? this.timings.get(opts.voice) : undefined;
+    // Library lines (objections, rulings) have up to three takes: pick one.
+    const takes = opts.voice ? [opts.voice, `${opts.voice}.t2`, `${opts.voice}.t3`].filter((k) => this.timings.has(k)) : [];
+    const voice = takes[Math.floor(Math.random() * takes.length)];
+    const words = voice ? this.timings.get(voice) : undefined;
     if (!person || !person.body.parent) {
       // Heard, not seen: give the caption time to be read.
       const ms = visemeTrack(text, words).duration * 1000;
       return new Promise((done) => window.setTimeout(done, ms));
     }
-    const url = words && opts.voice ? `${VOICE_HOST}${opts.voice}.mp3` : undefined;
+    const url = words && voice ? `${VOICE_HOST}${voice}.mp3` : undefined;
     return new Promise((done) => {
       person.say(text, words, url, opts.emotion);
       person.onDone = done;

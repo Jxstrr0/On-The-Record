@@ -35,11 +35,25 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "court"))
 import kit  # noqa: E402
+from corner import shield_outline, star, wave_band  # noqa: E402  (the Northmark arms)
 
 OUT_GAME = kit.ART / "out" / "tmp" / "raw" / "court"
 OUT_PREVIEW = kit.ART / "out" / "office"
 NAME = "office1"
+# The Crown's version of the same room (`--crown`): a shared desk in the
+# Crown's office at the courthouse. Same shell, different dressing
+# (docs/HANDOFF.md section 6): government beige, the arms of Northmark on the
+# wall, and Crown files tied in red instead of banker's boxes.
+CROWN = False
+CROWN_MATERIALS = {
+    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#7d7884", "roughness": 0.95},
+    "wall": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#e6dfcf", "roughness": 0.9},
+    "file_red": {"color": "#9b2f2a", "roughness": 0.6},
+    "bronze": {"color": "#9a7444", "roughness": 0.4},
+    "silver": {"color": "#c9ccd1", "roughness": 0.3},
+}
 VIEW_IMAGE = kit.CACHE / "office1_view.png"
 
 QUALITY = {
@@ -141,6 +155,7 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--quality", choices=list(QUALITY), default="preview")
     p.add_argument("--no-bake", action="store_true")
+    p.add_argument("--crown", action="store_true", help="the Crown's dressing (office1c)")
     p.add_argument("--no-previews", action="store_true")
     p.add_argument("--only", help="render just these previews, comma separated")
     p.add_argument("--manifest-only", action="store_true", help="rewrite cameras and objects, keep the last bake")
@@ -274,7 +289,34 @@ def build_desks(b: kit.Builder) -> None:
         b.box("black", (mx - 0.03, mx + 0.03), (1.33, 1.38), (DESK_TOP, DESK_TOP + 0.12))
     # banker's boxes: two under the desk, a stack of three beside it
     for (x, y, z, turn) in [(-0.85, 0.25, 0.0, 0), (-0.45, 0.28, 0.0, 6), (-1.45, 0.1, 0.0, 0), (-1.45, 0.1, 0.27, -4), (-1.42, 0.12, 0.54, 3)]:
-        banker_box(b, x, y, z, turn)
+        if CROWN:
+            crown_files(b, x, y, z, turn)
+        else:
+            banker_box(b, x, y, z, turn)
+
+
+def crown_files(b: kit.Builder, x: float, y: float, z: float, turn: float) -> None:
+    """A stack of Crown files: manila folders tied with red tape, about as big as a banker's box."""
+    w, d, h = 0.26, 0.34, 0.26
+    m = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(turn), 4, "Z")
+    b.prism("manila", [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], h, m)
+    # the red tape, once around each way
+    b.prism("file_red", [(-w / 2 - 0.004, -0.015), (w / 2 + 0.004, -0.015), (w / 2 + 0.004, 0.015), (-w / 2 - 0.004, 0.015)], h + 0.004, m)
+    b.prism("file_red", [(-0.015, -d / 2 - 0.004), (0.015, -d / 2 - 0.004), (0.015, d / 2 + 0.004), (-0.015, d / 2 + 0.004)], h + 0.004, m)
+
+
+def build_crown_arms(b: kit.Builder) -> None:
+    """The arms of Northmark on the -x wall, between the record wall and the
+    door, where the wide shot sees them."""
+    place = (
+        Matrix.Translation((X0 + 0.005, 0.2, 2.05))
+        # local x to +y, local y up, local z (the extrusion) toward the room
+        @ Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+        @ Matrix.Scale(0.6, 4)
+    )
+    b.prism("bronze", shield_outline(), 0.04, place)
+    b.prism("silver", wave_band(-0.12, 0.06, 0.035), 0.05, place)
+    b.prism("silver", star(0.2, 0.08), 0.05, place @ Matrix.Translation((0, 0.28, 0)))
 
 
 def banker_box(b: kit.Builder, x: float, y: float, z: float, turn: float) -> None:
@@ -440,7 +482,8 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
         "lightmapScale": scale,
         "samples": q["samples"],
         "blender": bpy.app.version_string,
-        "files": {"glb": f"{NAME}.glb", "props": f"{NAME}_props.glb", "lightmap": f"{NAME}_lightmap.png"},
+        # The Crown's room shares the defence room's props (the same plant).
+        "files": {"glb": f"{NAME}.glb", "props": "office1_props.glb", "lightmap": f"{NAME}_lightmap.png"},
         "cameras": [
             {
                 "name": c["name"],
@@ -463,7 +506,12 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
 
 
 def main() -> None:
+    global NAME, CROWN
     args = parse_args()
+    if args.crown:
+        CROWN = True
+        NAME = "office1c"
+        MATERIALS.update(CROWN_MATERIALS)
     if args.manifest_only:
         # Cameras and objects only: keep the last bake's scale.
         old = json.loads((OUT_GAME / f"{NAME}.json").read_text())
@@ -485,6 +533,8 @@ def main() -> None:
     build_record_wall(b)
     build_shelf(b)
     build_floor(b)
+    if CROWN:
+        build_crown_arms(b)
     room = b.finish(NAME)
     extras = build_extras()
     props = build_props()
@@ -499,7 +549,8 @@ def main() -> None:
         scale = kit.bake_lightmap(room, [extras], q["size"], q["margin"], OUT_GAME, NAME)
     room.data.uv_layers.active = room.data.uv_layers["uv0"]
     kit.export_glb(OUT_GAME / f"{NAME}.glb", [room, extras])
-    kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props)
+    if not CROWN:
+        kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props)
     write_manifest(args.quality, not args.no_bake, q, scale)
 
     if not args.no_previews:

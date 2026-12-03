@@ -484,3 +484,15 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
   vertical-align: middle;
 }
 .voice-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The look picker on the career screen */
+.looks { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.look {
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  flex: 1 1 8rem; padding: 0.6rem; border-radius: 0.75rem;
+  border: 2px solid var(--line, #d8d4cc); background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.look img { border-radius: 0.5rem; }
+.look span { font-size: 0.9rem; text-align: center; }
+.look[aria-pressed='true'] { border-color: #7b3fc4; font-weight: 600; }
+.look:focus-visible { outline: 3px solid #7b3fc4; outline-offset: 2px; }
