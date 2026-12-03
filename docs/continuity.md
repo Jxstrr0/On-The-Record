@@ -177,3 +177,18 @@ people, met from the other chair. Rows here are what changes on that path.
 | Wade Thorsby | Complainant, 38 | c2-10 | Walked out of the Ferry Street Market with a case of beer; eleven convictions, one for assaulting a peace officer; grabbed Kell's vest, then was cuffed. Broken cheekbone, plate and four screws. | Angry, a poor witness, telling the truth. "I've lied to cops before. Not about this." |
 | Dr. Kwame Adeyemi | Emergency physician, Westbank General | c2-10 | A depressed cheekbone fracture from a heavy blow from above: "A fall leaves a line. This is a dent." | Exact, unflappable. |
 | Margot Vance | Chief Crown Prosecutor, Carrow | c2-10 | Watches the stage 2 make-or-break from Okafor's gallery. A win puts the player on "the homicide list"; makes every body camera log a policy. | Demanding. Remembers how the player treated a difficult complainant. |
+
+## Second-chance files (either chair)
+
+Played only by a player passed over at a stage review, from their own chair.
+Both careers meet the same people, so nothing here may contradict either path.
+
+| Character | Role | First case | What they know | Standing with the player |
+| --- | --- | --- | --- | --- |
+| Denise Ruud | Accused, 52, retired school secretary, Quarter Street Lofts | sc1-01 | Traded windshield notes with Grant Dufresne ("Learn to park" / "Touch my car again and see") after he folded in her mirror. Went down to the parkade at 2:13 a.m. for her reading glasses; her own car is silver, in stall 41, scraped by a pillar. Breaks: "I thought about it. I don't know if I touched it." Leaves spare reading glasses as the defence memento. | Mortified, prickly. Honest about the note. |
+| Grant Dufresne | Complainant, 44, strata council president | sc1-01 | New silver pickup keyed headlight to tailgate ($2,800); parking-mode dashcam caught a striped cuff at 2:17:40, which he never watched. Has fined or written up twelve residents this year, Tom Ashworth among them. | Sure, smug, irritating. |
+| Shelby Vass | Building manager, Quarter Street Lofts | sc1-01 | Keeps the fob log and the door camera; knows Ms. Ruud's coat. Repeats what police said about the paint. | Helpful to whoever asks first. |
+| Tom Ashworth | Resident, Quarter Street Lofts, walks his dog at night | sc1-01 | Saw Ms. Ruud on her knees at her own car, dome light on, about 2:18. Fined $200 by Dufresne over the dog. | Blunt, loyal to Denise. |
+| Judge Theodore Lisle | Provincial Court | sc1-01 | Heard R. v. Ruud: keeps out the manager's second-hand paint (defence motion) or a building's worth of strata grievances (Crown motion). | As on both paths. |
+| Fiona Crake / Lorna Feist | Crown / defence counsel | sc1-01 | Crake hands the Crown player the file ("I won't be holding your hand") and prosecutes the defence player; Feist defends against the Crown player. Both offer a peace bond and the repair bill. | As on each path. |
+

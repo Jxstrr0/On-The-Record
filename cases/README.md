@@ -39,6 +39,7 @@ list in `game/main.ts`.
 | `c2-09-grandson` | Crown, 2 | R. v. Arsenault | Fraud over $5,000 (a grandparent scam courier) |
 | `d2-10-the-cabinet` | Defence, 2 | R. v. Calloway | Theft of hydromorphone from a hospital cabinet |
 | `c2-10-bodycam` | Crown, 2 | R. v. Kell | Assault causing bodily harm, by a police officer |
+| `sc1-01-parkade` | Second chance, 1 (either chair) | R. v. Ruud | Mischief under $5,000 (a keyed truck) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice

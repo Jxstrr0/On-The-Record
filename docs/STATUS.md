@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
-| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); the stage 1 files aren't written yet, so a passed-over player goes on, promoted late |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has one of two (sc1-01, 0.42.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
@@ -36,6 +36,26 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.42.0.0.** Second-chance file 1 for stage 1: R. v.
+  Ruud (sc1-01-parkade), mischief under $5,000, in front of Lisle. The first
+  shared file: a passed-over player plays it from their own chair, defending
+  with Amadi watching (Crake prosecutes) or prosecuting with Crake watching
+  (Feist defends). Someone keyed the strata president's new pickup in the
+  Quarter Street Lofts parkade; Denise Ruud, 52, had been trading windshield
+  notes with him and her fob let her in at 2:13 a.m. She says she went down
+  for her reading glasses. The defence can find the dog walker who saw her
+  at her own car at 2:18, the stall map (she turned away from the truck),
+  the other fob in the log, his twelve strata disputes and her own silver
+  car. The Crown can find the notes, the truck's parking-mode dashcam (a
+  striped cuff at 2:17:40), the door camera, the paint on her key, and must
+  disclose the dog walker. Each chair has its own motion, offer (a peace
+  bond and the repair bill), theories, recall lines and memento (spare
+  reading glasses; the "Learn to park" note). A motion's exclusion now drops
+  out in the chair that can't argue it. Balance (bots, 300 runs): no prep
+  loses from both chairs; planned prep wins 95% / 82% (defence, expert /
+  average) and 94% / 97% (Crown, which gets four days to find its four
+  leads); random prep about 10% (defence) and 20% (Crown).
 
 - **3 December 2026, 0.41.0.0.** Shared files for second chances. Kelbo
   chose that a second-chance file is one case played from the player's own

@@ -130,6 +130,9 @@ chair.
 - A line or witness the player's side needs must be reachable from that
   chair's leads; what the other side needs goes in that chair's
   `opponent.knows`.
+- Motions belong to one chair. An `excludedBy` naming a motion only one
+  chair has is dropped in the other chair, where that evidence simply comes
+  in.
 - Each chair is validated and balanced as its own case:
   `tests/cases.test.ts` checks both, and `node tools/bots.ts
   cases/<id>/case.json` runs both (`--chair crown` for one).
