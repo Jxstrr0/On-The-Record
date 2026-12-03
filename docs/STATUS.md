@@ -41,6 +41,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.52.3.0.** The things on the player's desk are
+  real models now (`art/office/desk.py`): a laptop with keys, trackpad and a
+  glowing screen, a desk phone with a handset, coiled cord and keypad, a
+  manila case file with its papers and tab, a mug, a pen and sticky notes.
+  They are lit live with the plant (`office1_props.glb`) and cast their
+  shadows into both offices' bake. The Laptop and Phone get their own camera
+  shots, and the Crown's shelf reads "What the cases left behind". Build 3D
+  can now rebuild just the offices.
 - **3 December 2026, 0.52.2.0.** The home screen's two still pictures
   (`public/home/court-wide.webp`, `court-tall.webp`) are re-rendered from the
   final-quality courtroom bake, from the same shots as the live backdrop.

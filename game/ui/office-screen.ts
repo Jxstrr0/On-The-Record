@@ -171,7 +171,8 @@ function contentFor(name: string, opts: OfficeOptions, close: () => void): (Node
     }
     case 'shelf':
       return [
-        el('h2', { class: 'office__h' }, 'What clients left behind'),
+        // The Crown has no clients: its keepsakes come from colleagues, police and victims.
+        el('h2', { class: 'office__h' }, opts.path === 'crown' ? 'What the cases left behind' : 'What clients left behind'),
         opts.mementos.length
           ? el('ul', { class: 'record' }, ...opts.mementos.map((m) => el('li', {}, el('strong', {}, m.name), ` · ${m.description}`)))
           : el('p', { class: 'muted' }, 'Empty for now. People leave things behind after a case, win or lose, and they end up here.'),

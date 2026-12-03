@@ -19,6 +19,11 @@ on:
         type: choice
         options: [preview, full]
         default: preview
+      rooms:
+        description: 'which to rebuild: all, or just the offices (both stage 1 offices, their props and the mementos)'
+        type: choice
+        options: [all, offices]
+        default: all
 
 permissions:
   contents: read
@@ -81,9 +86,11 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Courtroom corner (${{ inputs.quality }})
+        if: inputs.rooms == 'all'
         run: ~/blender/blender --background --factory-startup --python art/court/corner.py -- --quality ${{ inputs.quality }}
 
       - name: Provincial Court (${{ inputs.quality }})
+        if: inputs.rooms == 'all'
         run: ~/blender/blender --background --factory-startup --python art/court/provincial.py -- --quality ${{ inputs.quality }}
 
       - name: Stage 1 office (${{ inputs.quality }})
@@ -96,6 +103,7 @@ jobs:
         run: ~/blender/blender --background --factory-startup --python art/office/mementos.py
 
       - name: The cast (art/people/cast.json)
+        if: inputs.rooms == 'all'
         run: ~/blender/blender --background --factory-startup --python art/people/build.py -- --all
 
       - name: Pack (meshopt + KTX2)

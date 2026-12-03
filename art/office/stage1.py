@@ -36,6 +36,8 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "court"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import desk as desk_things  # noqa: E402  (the laptop, phone, case file on the player's desk)
 import kit  # noqa: E402
 from corner import shield_outline, star, wave_band  # noqa: E402  (the Northmark arms)
 
@@ -91,7 +93,6 @@ EXTRA_MATERIALS: dict[str, dict] = {
     "fixture": {"color": "#fffaf0", "kind": "unlit"},
     # the building opposite: a picture made below, drawn unlit
     "view": {"image": str(VIEW_IMAGE), "tile": 24.0, "kind": "unlit", "roughness": 1.0},
-    "screen_glow": {"color": "#cfd9e6", "kind": "unlit"},
 }
 
 X0, X1 = -4.5, 4.5
@@ -129,7 +130,9 @@ def _cam(name, position, target, fov, preview=(720, 1280)):
 CAMERAS = [
     _cam("wide", (3.6, -3.3, 1.75), (-1.0, 1.0, 0.9), 54, (1280, 720)),
     # Close shots are framed for the phone's office view (a little taller than wide).
-    _cam("desk", (-0.25, -0.75, 1.55), (-0.25, 0.4, 0.74), 50, (900, 1000)),
+    _cam("desk", (-0.4, -0.5, 1.42), (-0.42, 0.33, 0.74), 46, (900, 1000)),
+    _cam("laptop", (0.15, -0.32, 1.17), (0.15, 0.38, 0.86), 40, (900, 1000)),
+    _cam("phone", (-0.62, 0.0, 1.08), (-0.86, 0.53, 0.76), 36, (900, 1000)),
     _cam("board", (0.3, -0.8, 1.4), (-2.3, -0.6, 1.3), 46, (900, 1000)),
     _cam("record", (-1.8, -1.7, 1.6), (X0, -1.7, 1.55), 52, (900, 1000)),
     _cam("shelf", (2.6, -1.7, 1.55), (2.6, -3.5, 1.45), 52, (900, 1000)),
@@ -141,8 +144,8 @@ CAMERAS = [
 # glides to. `action` tells the game what the object does.
 OBJECTS = [
     {"name": "casefile", "label": "Case file", "at": (-0.45, 0.32, DESK_TOP + 0.03), "radius": 0.22, "camera": "desk", "action": "case"},
-    {"name": "laptop", "label": "Laptop", "at": (0.15, 0.4, DESK_TOP + 0.12), "radius": 0.25, "camera": "desk", "action": "records"},
-    {"name": "phone", "label": "Phone", "at": (-0.85, 0.5, DESK_TOP + 0.05), "radius": 0.15, "camera": "desk", "action": "phone"},
+    {"name": "laptop", "label": "Laptop", "at": (0.15, 0.4, DESK_TOP + 0.12), "radius": 0.25, "camera": "laptop", "action": "records"},
+    {"name": "phone", "label": "Phone", "at": (-0.85, 0.5, DESK_TOP + 0.05), "radius": 0.15, "camera": "phone", "action": "phone"},
     {"name": "board", "label": "Case board", "at": (-2.3, -0.6, 1.3), "radius": 0.7, "camera": "board", "action": "board"},
     {"name": "record", "label": "Record wall", "at": (X0, -1.7, 1.55), "radius": 1.0, "camera": "record", "action": "record"},
     {"name": "shelf", "label": "Shelf", "at": (2.6, -3.3, 1.35), "radius": 0.9, "camera": "shelf", "action": "shelf"},
@@ -268,21 +271,8 @@ def build_desks(b: kit.Builder) -> None:
     desk(b, RUIZ["x"], RUIZ["y"])
     # low fabric screen between them
     b.box("screen", (DESK["x"][0], DESK["x"][1]), (0.755, 0.795), (DESK_TOP, DESK_TOP + 0.42))
-    # the player's things: case file (manila folder with papers), laptop, phone
-    b.box("manila", (-0.62, -0.28), (0.18, 0.44), (DESK_TOP, DESK_TOP + 0.012))
-    b.box("card_ivory", (-0.6, -0.3), (0.2, 0.42), (DESK_TOP + 0.012, DESK_TOP + 0.02))
-    b.box("manila", (-0.6, -0.26), (0.2, 0.46), (DESK_TOP + 0.02, DESK_TOP + 0.03))
-    # laptop: base and lid, tilted back
-    lx, ly = 0.15, 0.32
-    b.box("steel", (lx - 0.17, lx + 0.17), (ly - 0.12, ly + 0.12), (DESK_TOP, DESK_TOP + 0.015))
-    # the lid stands up from the hinge, leaning back 18 degrees
-    lid = Matrix.Translation((lx, ly + 0.12, DESK_TOP + 0.015)) @ Matrix.Rotation(math.radians(72), 4, "X")
-    b.prism("steel", [(-0.17, 0.0), (0.17, 0.0), (0.17, 0.23), (-0.17, 0.23)], 0.008, lid)
-    # desk phone
-    b.box("black", (-0.95, -0.75), (0.45, 0.62), (DESK_TOP, DESK_TOP + 0.05))
-    b.box("black", (-0.93, -0.88), (0.47, 0.6), (DESK_TOP + 0.05, DESK_TOP + 0.08))
-    # a mug and a coffee ring of papers
-    b.cylinder("card_ivory", (0.45, 0.15, DESK_TOP), 0.04, 0.1, 12)
+    # (the player's things, the case file, laptop, phone and mug, are props:
+    # art/office/desk.py, added in build_props)
     # Ruiz's side: tidier, two monitors
     for mx in (-0.55, 0.15):
         b.box("black", (mx - 0.27, mx + 0.27), (1.3, 1.33), (DESK_TOP + 0.12, DESK_TOP + 0.45))
@@ -412,10 +402,6 @@ def build_extras() -> bpy.types.Object:
         b.box("fixture", (x - 0.29, x + 0.29), (y - 0.29, y + 0.29), (H - 0.012, H - 0.005), skip="t")
     # exit sign over the door
     b.box("fixture", (X0 + 0.01, X0 + 0.04), (1.3, 1.7), (2.32, 2.47), skip="w")
-    # laptop screen glow
-    # on the lid's face (same hinge and lean as the lid in build_desks)
-    lid = Matrix.Translation((0.15, 0.44, DESK_TOP + 0.015)) @ Matrix.Rotation(math.radians(72), 4, "X")
-    b.prism("screen_glow", [(-0.15, 0.02), (0.15, 0.02), (0.15, 0.21), (-0.15, 0.21)], 0.0095, lid)
     # the building opposite, across the street: a wall of picture
     b.box("view", (-30, 30), (22.0, 22.1), (-8.0, 30.0), skip="sewtb")
     ob = b.finish(f"{NAME}_extras")
@@ -455,7 +441,7 @@ def add_lighting() -> None:
         scene.collection.objects.link(lo)
 
 
-PROPS = {"plant": ("potted_plant_04", 1.0)}
+PROPS = {"plant": ("potted_plant_04", 1.0)}  # plus the desk things (desk.py)
 
 
 def build_props() -> list[bpy.types.Object]:
@@ -469,7 +455,8 @@ def build_props() -> list[bpy.types.Object]:
     bpy.ops.object.join()
     props = bpy.context.view_layer.objects.active
     props.name = f"{NAME}_props"
-    return [props]
+    # the player's desk things go in the same props file, as their own node
+    return [props, desk_things.build(DESK_TOP)]
 
 
 def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
@@ -554,10 +541,9 @@ def main() -> None:
     write_manifest(args.quality, not args.no_bake, q, scale)
 
     if not args.no_previews:
-        for n in ("fixture", "screen_glow"):
-            fx = bpy.data.materials[n].node_tree.nodes["Principled BSDF"]
-            fx.inputs["Emission Color"].default_value = (1, 0.97, 0.92, 1)
-            fx.inputs["Emission Strength"].default_value = 5 if n == "fixture" else 1.5
+        fx = bpy.data.materials["fixture"].node_tree.nodes["Principled BSDF"]
+        fx.inputs["Emission Color"].default_value = (1, 0.97, 0.92, 1)
+        fx.inputs["Emission Strength"].default_value = 5
         # the view glows as itself
         vm = bpy.data.materials["view"].node_tree
         bsdf = vm.nodes["Principled BSDF"]
