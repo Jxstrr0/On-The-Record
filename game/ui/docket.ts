@@ -1,11 +1,13 @@
 // The docket: every case on this career's path, stage by stage, with the
 // review at the end of each stage, the second-chance files, stage 3's
-// file choices and junior, and pack files. Opened from the home screen's
+// file choices and junior, stage 4's own firm (focus, hires, firm health),
+// and pack files. Opened from the home screen's
 // Continue (game/ui/home.ts), and where a case returns to.
 import type { CareerPath } from '../rules/career.ts';
 import { isChoice, type DocketEntry } from '../rules/docket.ts';
 import type { PackSection } from '../rules/catalog.ts';
 import type { Junior } from '../rules/firm.ts';
+import type { Area, Health, Staff } from '../rules/practice.ts';
 import type { Progress, Review } from '../rules/promotion.ts';
 import { el } from './dom.ts';
 
@@ -36,11 +38,33 @@ export interface DocketOptions {
   juniors: Junior[] | null;
   juniorLine: (lineId: string) => string;
   onChooseMentor: (juniorId: string) => void;
+  /** Stage 4: the founder's own firm; null before it opens. */
+  firm: FirmView | null;
   /** Extra files from packs (DLC). */
   packs: PackSection[];
   /** Back to the home screen. */
   onHome: () => void;
 }
+
+/** Stage 4: the founder's own firm, as the docket shows it (game/rules/practice.ts). */
+export interface FirmView {
+  health: Health;
+  /** Firm health needed for the next title, if there is one. */
+  nextTitle: { title: string; at: number } | null;
+  /** The firm's focus, once chosen. */
+  focus: { area: Area; label: string } | null;
+  /** The focus on offer while it's still to be chosen; null otherwise. */
+  focusChoices: { area: Area; label: string; pitch: string }[] | null;
+  onChooseFocus: (area: Area) => void;
+  /** Everyone hired so far. */
+  team: Staff[];
+  /** The hire waiting after a finished file: who's on offer. */
+  hiring: { slotId: string; staff: Staff[] } | null;
+  staffLine: (lineId: string) => string;
+  onHire: (slotId: string, staffId: string | null) => void;
+}
+
+const STAFF_KIND = { associate: 'Associate', investigator: 'Investigator', paralegal: 'Paralegal' } as const;
 
 const OUTCOME_WORD = { win: 'won', partial: 'partial result', loss: 'lost' } as const;
 
@@ -64,13 +88,22 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     const p = c.slot?.passed;
     return p ? el('p', { class: 'muted slot__passed' }, `${p.by} took the other file, ${p.title}: ${OUTCOME_SHORT[p.outcome]}.`) : null;
   };
-  const choiceCard = (c: DocketEntry): HTMLElement => {
+  const firm = opts.firm;
+  // What has to be settled before the next pair of files can be opened.
+  const waiting = opts.juniors ? 'Choose your junior first.' : firm?.focusChoices ? "Choose your firm's focus first." : firm?.hiring ? 'Settle the hire first.' : null;
+  const choiceCard = (c: DocketEntry, stage: number): HTMLElement => {
     const slot = c.slot!;
-    const open = c.status === 'open' && !opts.juniors;
+    const open = c.status === 'open' && !waiting;
+    // Stage 4: two clients want the founder; the other one goes to the firm.
+    const own = !!firm && stage >= 4;
+    const kicker = own
+      ? `Case ${c.number}: two clients want you. Take one; the firm takes the other.`
+      : `Case ${c.number}: two files on your desk. Take one; ${opts.path === 'defence' ? 'a colleague' : 'another Crown'} takes the other.`;
+    const ask = own ? (title: string) => `Take ${title}? The other client goes to the firm, and you can't swap back.` : (title: string) => `Take ${title}? The other file goes to a colleague, and you can't swap back.`;
     return el(
       'div',
       { class: 'card stack slot' },
-      el('p', { class: 'kicker' }, `Case ${c.number}: two files on your desk. Take one; ${opts.path === 'defence' ? 'a colleague' : 'another Crown'} takes the other.`),
+      el('p', { class: 'kicker' }, kicker),
       ...slot.options.map((o) => {
         const b = el(
           'button',
@@ -78,16 +111,16 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
           el('span', {}, el('b', {}, o.title), ` · difficulty ${o.difficulty}`, el('br', {}), el('span', { class: 'muted' }, o.charge), el('br', {}), o.summary),
         );
         b.addEventListener('click', () => {
-          if (window.confirm(`Take ${o.title}? The other file goes to a colleague, and you can't swap back.`)) opts.onPickFile(slot.id, o.id);
+          if (window.confirm(ask(o.title))) opts.onPickFile(slot.id, o.id);
         });
         return b;
       }),
       c.status === 'locked' ? el('p', { class: 'muted' }, `Opens when case ${c.number - 1} is finished.`) : null,
-      opts.juniors && c.status === 'open' ? el('p', { class: 'muted' }, 'Choose your junior first.') : null,
+      waiting && c.status === 'open' ? el('p', { class: 'muted' }, waiting) : null,
     );
   };
-  const caseButton = (c: DocketEntry, firstLocked: string): HTMLElement => {
-    if (isChoice(c) && c.slot) return choiceCard(c);
+  const caseButton = (c: DocketEntry, firstLocked: string, stage = 0): HTMLElement => {
+    if (isChoice(c) && c.slot) return choiceCard(c, stage);
     const isNext = !saved && c === next;
     const label =
       c.status === 'done' && c.result
@@ -117,7 +150,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         'section',
         { class: 'stack' },
         el('h2', { class: 'title__docket' }, `Stage ${sec.stage}: ${opts.stageTitle(sec.stage)}`),
-        ...sec.entries.map((c) => caseButton(c, `opens after your stage ${prev} review`)),
+        ...sec.entries.map((c) => caseButton(c, `opens after your stage ${prev} review`, sec.stage)),
         unwritten > 0 ? el('p', { class: 'muted' }, `${sec.entries.length ? `${unwritten} more ${unwritten === 1 ? 'case is' : 'cases are'}` : `All ${sec.planned} cases are`} being written.`) : null,
       );
     }
@@ -170,6 +203,79 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     : opts.mentor
       ? el('p', { class: 'muted' }, `Your junior: ${opts.mentor.name}. ${opts.mentor.pitch}`)
       : null;
+
+  // Stage 4: the founder's own firm. Its health and title, the focus (chosen
+  // once), the people on staff, and the hire after each finished file.
+  const firmSection = firm
+    ? el(
+        'section',
+        { class: 'stack', 'aria-labelledby': 'firm-h' },
+        el('h2', { class: 'title__docket', id: 'firm-h' }, 'Your firm'),
+        el(
+          'div',
+          { class: 'card stack' },
+          el('p', {}, el('b', {}, firm.health.title), ` · firm health ${firm.health.value} of 100`),
+          // The bar marks the health the next title needs.
+          el(
+            'div',
+            { class: 'meter firm__health', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(firm.health.value), 'aria-label': `Firm health, ${firm.health.value} of 100` },
+            el('span', { class: 'meter__fill', style: `width:${firm.health.value}%` }),
+            firm.nextTitle ? el('span', { class: 'meter__bar', style: `left:${firm.nextTitle.at}%` }) : null,
+          ),
+          el(
+            'p',
+            { class: 'muted' },
+            firm.nextTitle ? `${firm.nextTitle.title} at ${firm.nextTitle.at}. ` : '',
+            'Your own wins count most; the files your firm takes count too.',
+          ),
+          firm.focus ? el('p', {}, `Known for: ${firm.focus.label}.`) : null,
+          el('p', { class: 'muted' }, firm.team.length ? `On staff: ${firm.team.map((s) => `${s.name} (${STAFF_KIND[s.kind].toLowerCase()})`).join(', ')}.` : 'No one on staff yet. A contract lawyer takes the clients you pass.'),
+        ),
+        firm.focusChoices
+          ? el(
+              'div',
+              { class: 'stack' },
+              el('h3', { class: 'title__docket' }, 'What is your firm known for?'),
+              el('p', { class: 'muted' }, 'You choose once. It shapes which files your firm is best at.'),
+              ...firm.focusChoices.map((f) => {
+                const b = el('button', { class: 'card choice', type: 'button' }, el('span', {}, el('b', {}, f.label), el('br', {}), el('span', { class: 'muted' }, f.pitch)));
+                b.addEventListener('click', () => {
+                  if (window.confirm(`Make your firm known for ${f.label.toLowerCase()}? You can't change it later.`)) firm.onChooseFocus(f.area);
+                });
+                return b;
+              }),
+            )
+          : null,
+        firm.hiring
+          ? el(
+              'div',
+              { class: 'stack' },
+              el('h3', { class: 'title__docket' }, 'Room for one more'),
+              el('p', { class: 'muted' }, 'The file is closed and the firm can afford one more person. Whoever you hire stays, and helps on every file after this one.'),
+              ...firm.hiring.staff.map((s) => {
+                // Prep days add up (to a cap); a second chair or a reader of the room doesn't double.
+                const same = s.perk && s.perk !== 'prep-day' && opts.mentor?.perk === s.perk ? ` Your junior, ${opts.mentor.name}, already does this for you.` : '';
+                const b = el(
+                  'button',
+                  { class: 'card choice', type: 'button' },
+                  el('span', {}, el('b', {}, s.name), ` · ${STAFF_KIND[s.kind]}, ${s.role}`, el('br', {}), `“${firm.staffLine(s.lines[0] ?? '')}”`, el('br', {}), el('span', { class: 'muted' }, s.pitch + same)),
+                );
+                b.addEventListener('click', () => {
+                  if (window.confirm(`Hire ${s.name}?`)) firm.onHire(firm.hiring!.slotId, s.id);
+                });
+                return b;
+              }),
+              (() => {
+                const none = el('button', { class: 'btn btn--quiet', type: 'button' }, 'Nobody this time');
+                none.addEventListener('click', () => {
+                  if (window.confirm('Hire nobody this time? The chance may come again after your next file.')) firm.onHire(firm.hiring!.slotId, null);
+                });
+                return none;
+              })(),
+            )
+          : null,
+      )
+    : null;
 
   // Packs: extra files that sit outside the stage reviews.
   const packs = opts.packs.map((p) =>
@@ -225,6 +331,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         opts.recordLine ? el('p', { class: 'title__record' }, `Your record: ${opts.recordLine}`) : null,
         el('div', { class: 'stack' }, resume, restart, desk),
         pathPicker,
+        firmSection,
         mentorPicker,
         ...docket,
         ...packs,

@@ -18,9 +18,11 @@ follows `docs/HANDOFF.md` sections 2 and 5, and the same rules as stage 3
 | Difficulty | 3 to 5 | 5 throughout. Slot 8 is the career's make-or-break |
 | Office | Corner office | The firm's top-floor suite (3D thread) |
 
-## The firm phase (engine work)
+## The firm phase (built, 0.68.0.0)
 
-From `docs/HANDOFF.md` section 5. After each verdict, the player gets one short screen with four choices. It is never a billing screen.
+As built: `game/rules/practice.ts`, the "Your firm" card on the docket, rules in `docs/TRIAL-RULES.md` "Your own firm". Staff: Orla Ishikawa (criminal associate, second chair), Obi Abara (corporate and injury associate), Zofia Brandao (investigator, ex-Carrow Police Major Crimes, a prep day), Lucien Halasz (paralegal, ex-court reporter, reads the room). One change from the plan below: the focus can't change which files arrive, since all 16 are written as fixed pairs, so it gives files in its area a prep day more, helps the associates on them and makes wins in it worth more firm health. Case files can tag their `area` (corporate files must; criminal and civil default to criminal and injury).
+
+The plan, from `docs/HANDOFF.md` section 5. After each verdict, the player gets one short screen with four choices. It is never a billing screen.
 
 - **Hire.** A small staff, each written in advance, voiced and with a perk: two associates, an investigator, a paralegal. Proposal: you can hire one person after each slot, and everyone who has been hired stays.
 - **Delegate.** The file the player passes in a slot goes to an associate. Their result comes from the career seed and their skill, as Duquette's and Ruiz's did in stage 3, and it feeds into firm reputation.

@@ -74,8 +74,9 @@ export class CaseRun {
       seed,
       rng: this.rng.save(),
       stage: 'intake',
-      // A mentored junior who digs: one more prep day (game/rules/firm.ts).
-      daysLeft: c.intake.prepDays + (memory?.perks?.includes('prep-day') ? 1 : 0),
+      // A mentored junior who digs, the firm's investigator, a file in the firm's
+      // focus: a prep day each, up to TUNING.practice.maxPrepDays (game/rules/firm.ts, practice.ts).
+      daysLeft: c.intake.prepDays + Math.min(TUNING.practice.maxPrepDays, (memory?.perks ?? []).filter((p) => p === 'prep-day').length),
       found: [...c.investigation.start],
       followed: [],
       notes: [],

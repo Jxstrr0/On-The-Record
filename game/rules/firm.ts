@@ -17,6 +17,7 @@ import { stream } from './rng.ts';
 import { TUNING } from './tuning.ts';
 import type { Perk } from './types.ts';
 import type { Outcome } from './verdict.ts';
+import type { PracticeData } from './practice.ts';
 
 export interface Junior {
   id: string;
@@ -42,6 +43,8 @@ export interface FirmData {
   /** The stage the firm opens at. */
   opensAt: number;
   lines: { id: string; speaker: string; text: string; emotion?: string }[];
+  /** Stage 4: the founder's own firm (game/rules/practice.ts). */
+  practice?: PracticeData;
 }
 
 /** The career's firm choices. Optional on old saves. */
@@ -52,6 +55,10 @@ export interface FirmState {
   mentor?: string;
   /** Slot id ("3-1") -> the case id the player took. */
   picks?: Record<string, string>;
+  /** Stage 4 (game/rules/practice.ts): what the founder's firm is known for. */
+  focus?: 'criminal' | 'corporate' | 'injury';
+  /** Stage 4: slot id -> the staff member hired after it ("" for nobody). */
+  hires?: Record<string, string>;
 }
 
 /** One stage slot that offers two files. */
@@ -114,13 +121,14 @@ export function mentorOf(career: Career, data: FirmData): Junior | undefined {
 /**
  * What the firm adds to a case's memory: the mentor's perk (for cases at the
  * stage the firm opens or later) and ids a case file can gate scenes on:
- * "firm:mentor:<junior id>", "firm:colleague:<case id>:<outcome>".
+ * "firm:mentor:<junior id>", "firm:colleague:<case id>:<outcome>" (how the
+ * colleague, or in stage 4 the firm's associate, did with a passed file).
  */
 export function firmMemory(
   career: Career,
   caseStage: number,
   data: FirmData,
-  colleagueFiles: { id: string; difficulty: number }[],
+  passedFiles: { id: string; outcome: Outcome }[],
 ): { ids: string[]; perks: Perk[] } {
   const ids: string[] = [];
   const perks: Perk[] = [];
@@ -129,10 +137,6 @@ export function firmMemory(
     ids.push(`firm:mentor:${mentor.id}`);
     if (caseStage >= data.opensAt) perks.push(mentor.perk);
   }
-  const colleague = data.colleagues[career.path];
-  for (const f of colleagueFiles) {
-    const outcome = colleagueResult(career, f.id, f.difficulty, colleague);
-    ids.push(`firm:colleague:${f.id}`, `firm:colleague:${f.id}:${outcome}`);
-  }
+  for (const f of passedFiles) ids.push(`firm:colleague:${f.id}`, `firm:colleague:${f.id}:${f.outcome}`);
   return { ids, perks };
 }
