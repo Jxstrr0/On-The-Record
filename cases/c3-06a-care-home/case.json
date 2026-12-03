@@ -1,0 +1,1948 @@
+{
+  "id": "c3-06a-care-home",
+  "title": "R. v. Ashcroft",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Criminal negligence causing death",
+    "summary": "At 2:47 on a January morning, with the temperature at minus thirty-one, Ernest Fallis, 84, a retired land surveyor with dementia, walked out of the east exit of the Birch wing at Willowbend Lodge, a 64-bed care home on the west side of Carrow. A snowplow driver found him at 6:10, against a fence three hundred metres away, in pyjamas and slippers. He had walked out twice in December. The one night aide on duty was covering both wings and was at the other end of the building. The owner, Lionel Ashcroft, 58, cut the night staff in October and had the exit alarm turned down in November. Marr says it was a tragedy, not a crime. Twelve jurors will decide.",
+    "client": "gisele",
+    "prepDays": 7,
+    "lines": [
+      "c3-06a.intake.crake.01",
+      "c3-06a.intake.player.01",
+      "c3-06a.intake.crake.02",
+      "c3-06a.intake.gisele.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-06a.outcome.rao.01",
+      "c3-06a.outcome.gisele.01",
+      "c3-06a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-06a.outcome.rao.02",
+      "c3-06a.outcome.gisele.02",
+      "c3-06a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-06a.outcome.rao.03",
+      "c3-06a.outcome.gisele.03",
+      "c3-06a.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-06a.outcome.rao.04",
+      "c3-06a.outcome.gisele.04",
+      "c3-06a.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-06a.outcome.rao.05",
+      "c3-06a.outcome.gisele.05",
+      "c3-06a.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "gisele",
+      "name": "Gisele Fallis",
+      "role": "Ernest Fallis's daughter"
+    },
+    {
+      "id": "delacruz",
+      "name": "Rosa Delacruz",
+      "role": "night care aide, Willowbend Lodge"
+    },
+    {
+      "id": "hargrove",
+      "name": "Corinne Hargrove",
+      "role": "former director of care, Willowbend Lodge"
+    },
+    {
+      "id": "grier",
+      "name": "Cal Grier",
+      "role": "alarm technician"
+    },
+    {
+      "id": "sato",
+      "name": "Delphine Sato",
+      "role": "provincial care home inspector"
+    },
+    {
+      "id": "benedek",
+      "name": "Dr. Anneliese Benedek",
+      "role": "forensic pathologist",
+      "recurring": true
+    },
+    {
+      "id": "wendt",
+      "name": "Martin Wendt",
+      "role": "care home staffing consultant"
+    },
+    {
+      "id": "ashcroft",
+      "name": "Lionel Ashcroft",
+      "role": "the accused, 58, owner and administrator of Willowbend Lodge"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "ev:found",
+      "fact:skipped-round"
+    ],
+    "themes": [
+      {
+        "id": "within-the-rules",
+        "label": "Within the rules",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "c3-06a.opening.marr.01"
+        ]
+      },
+      {
+        "id": "the-round",
+        "label": "The two o'clock round",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "c3-06a.opening.marr.02"
+        ]
+      },
+      {
+        "id": "thirty-days",
+        "label": "Thirty days to fix it",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "c3-06a.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "departure",
+      "name": "Marked departure",
+      "question": "Was cutting the night staff and turning the alarm down a marked and substantial departure from what a reasonable operator would do?",
+      "start": 46
+    },
+    {
+      "id": "knew",
+      "name": "Reckless disregard",
+      "question": "Was the risk of a resident walking out unheard obvious, and did Ashcroft disregard it?",
+      "start": 44
+    },
+    {
+      "id": "cause",
+      "name": "Caused the death",
+      "question": "Did what he did contribute, more than trivially, to Ernest Fallis's death?",
+      "start": 64
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:found"
+    ],
+    "leads": [
+      {
+        "id": "gisele",
+        "label": "Visit Gisele Fallis",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Ernest's daughter.",
+        "summary": "Gisele has the two December incident reports Willowbend gave her. December 4, 4:20 p.m.: Ernest found in the east vestibule in his coat, \"looking for the survey truck\". December 19, 9:50 a.m.: found in the parking lot. Both times day staff found him. After the second, she asked Lionel Ashcroft for a wander bracelet. He told her, \"Our doors are alarmed, Ms. Fallis.\"",
+        "reveals": [
+          "ev:incidents",
+          "ev:gisele"
+        ],
+        "lines": [
+          "c3-06a.lead.gisele.01"
+        ]
+      },
+      {
+        "id": "delacruz",
+        "label": "Interview the night aide",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Rosa Delacruz was alone that night.",
+        "summary": "Rosa Delacruz worked nights at Willowbend for nine years, with a second aide until October. Since then: one aide for both wings, thirty-eight residents. At 2:35 a resident fell on the Spruce wing and Rosa was on the floor with her until 3:20, waiting for the on-call nurse to phone back. She never did her 2:00 round of Birch: she was changing a bed on Spruce. She heard nothing. \"The chime is a little ding at the Birch station. There was nobody at the Birch station. There's never anybody at the Birch station.\"",
+        "reveals": [
+          "ev:delacruz"
+        ],
+        "lines": [
+          "c3-06a.lead.delacruz.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:skipped-round"
+          ],
+          "note": "Rosa Delacruz's statement: she did not do her 2:00 a.m. round of the Birch wing, because she was changing a bed on the Spruce wing."
+        }
+      },
+      {
+        "id": "doorlog",
+        "label": "Download the door log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The exit doors keep their own record.",
+        "summary": "The access system's log for the Birch east exit: opened 2:47:12, closed 2:47:53. Alarm event, 2:47:12: \"CHIME, Birch station\". Before November 14, the same event reads \"SIREN, all zones\". On November 14 the setting was changed under the administrator's login.",
+        "reveals": [
+          "ev:doorlog"
+        ],
+        "lines": [
+          "c3-06a.lead.player.01"
+        ]
+      },
+      {
+        "id": "grier",
+        "label": "Find the alarm technician",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who changed the setting?",
+        "summary": "Cal Grier changed it, in person, on November 14. His work order is signed by Lionel Ashcroft: \"Owner instructs: Birch east exit to chime only, station. Neighbours complaining about siren at night.\" Below it, in Grier's hand: \"Advised owner against. Memory care exit. Owner insists.\"",
+        "reveals": [
+          "ev:workorder"
+        ],
+        "lines": [
+          "c3-06a.lead.grier.01"
+        ]
+      },
+      {
+        "id": "hargrove",
+        "label": "Talk to the former director of care",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Corinne Hargrove resigned in December.",
+        "summary": "Corinne Hargrove ran nursing at Willowbend for six years. On October 2 she emailed Ashcroft about the cut to one night aide: \"Two wings, one aide, and a memory care exit at the far end. Someone will walk out of Birch on a winter night. Please don't do this.\" His reply: \"Budget is the budget, Corinne.\" She resigned December 20, the day after Ernest was found in the parking lot.",
+        "reveals": [
+          "ev:email"
+        ],
+        "lines": [
+          "c3-06a.lead.hargrove.01"
+        ]
+      },
+      {
+        "id": "sato",
+        "label": "Get the inspection file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The province inspected in December.",
+        "summary": "Delphine Sato inspected Willowbend on December 20. Her report: \"Birch wing exit alarm not audible beyond the Birch station. Two elopement incidents in December. Correct within 30 days.\" Ashcroft's letter to her, December 23: \"Corrected. Alarm reviewed with our contractor.\" Nobody called the contractor.",
+        "reveals": [
+          "ev:inspection"
+        ],
+        "lines": [
+          "c3-06a.lead.sato.01"
+        ]
+      },
+      {
+        "id": "benedek",
+        "label": "Ask the pathologist",
+        "kind": "records",
+        "days": 2,
+        "teaser": "When did he die, and could he have lived?",
+        "summary": "Dr. Benedek's report: death by hypothermia, most likely between 4:00 and 5:00 a.m. At minus thirty-one in pyjamas, an elderly man becomes confused and then unable to walk within about thirty minutes, but survival is likely if he is found and warmed within the first hour. Found at 3:00 or 3:15, he would very probably have lived.",
+        "reveals": [
+          "ev:autopsy"
+        ],
+        "lines": [
+          "c3-06a.lead.benedek.01"
+        ]
+      },
+      {
+        "id": "budget",
+        "label": "Go through Willowbend's books",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the cut save?",
+        "summary": "The second night aide cost about $61,000 a year with benefits. In the same budget year, Ashcroft repaved the front lot and added a coffee bar to the lobby for families. None of it is illegal, and Marr will object that it's prejudice dressed up as evidence. It proves nothing about what he knew.",
+        "reveals": [],
+        "lines": [
+          "c3-06a.lead.player.02"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-incidents",
+      "label": "Admit the December incident reports as business records",
+      "argument": "Willowbend staff wrote both incident reports at the time, in the ordinary course of running the home, on the home's own forms. The Crown asks that they be admitted for what they record, Ernest Fallis found at the east exit twice in December, without calling each aide who wrote them.",
+      "requires": [
+        "ev:incidents"
+      ],
+      "grantedLines": [
+        "c3-06a.motion.rao.01"
+      ],
+      "deniedLines": [
+        "c3-06a.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea from the company",
+    "terms": "Willowbend Lodge Ltd. pleads guilty to criminal negligence causing death. A joint submission: a $250,000 fine, three years' probation with an independent monitor on staffing and alarms, and a public apology to the Fallis family. Lionel Ashcroft steps down as administrator while the monitor is in place, and the charge against him personally is stayed.",
+    "pressure": {
+      "ids": [
+        "ev:workorder",
+        "ev:email",
+        "ev:doorlog",
+        "ev:inspection"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-06a.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "chime-only",
+      "label": "Chime only",
+      "summary": "In November, Ashcroft had the memory care exit turned from a siren into a chime at a desk nobody sat at, over his technician's written warning, because the neighbours complained.",
+      "shift": {
+        "departure": 4
+      },
+      "themes": [
+        {
+          "id": "the-work-order",
+          "label": "The work order",
+          "issues": [
+            "departure",
+            "knew"
+          ],
+          "lines": [
+            "c3-06a.opening.player.01"
+          ]
+        },
+        {
+          "id": "empty-desk",
+          "label": "An empty desk",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "c3-06a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winter-night",
+      "label": "\"On a winter night\"",
+      "summary": "He was told, in writing, in October, exactly what would happen: someone would walk out of Birch on a winter night. Then it happened twice in December. Then he told the inspector he'd fixed it.",
+      "requires": [
+        "ev:email"
+      ],
+      "shift": {
+        "knew": 3
+      },
+      "themes": [
+        {
+          "id": "the-email",
+          "label": "The email",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c3-06a.opening.player.03"
+          ]
+        },
+        {
+          "id": "corrected",
+          "label": "\"Corrected\"",
+          "issues": [
+            "knew",
+            "departure"
+          ],
+          "lines": [
+            "c3-06a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-aide",
+      "label": "One aide, two wings",
+      "summary": "One aide for thirty-eight people on two wings is legal. One aide and a silent exit, after two escapes, isn't care.",
+      "shift": {
+        "departure": 3,
+        "cause": 2
+      },
+      "themes": [
+        {
+          "id": "alone",
+          "label": "Alone",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "c3-06a.opening.player.05"
+          ]
+        },
+        {
+          "id": "within-the-hour",
+          "label": "Within the hour",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "c3-06a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "gisele",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "gis-dad",
+          "topic": "Her father",
+          "lines": [
+            "c3-06a.direct.player.01",
+            "c3-06a.direct.gisele.01"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        },
+        {
+          "id": "gis-bracelet",
+          "topic": "The bracelet",
+          "lines": [
+            "c3-06a.direct.player.02",
+            "c3-06a.direct.gisele.02"
+          ],
+          "effects": {
+            "knew": 5,
+            "departure": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "gis-x-doctor",
+          "kind": "question",
+          "topic": "His doctor",
+          "lines": [
+            "c3-06a.cross.marr.01",
+            "c3-06a.cross.gisele.01"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        },
+        {
+          "id": "gis-x-choice",
+          "kind": "press",
+          "topic": "Another home",
+          "lines": [
+            "c3-06a.cross.marr.02",
+            "c3-06a.cross.gisele.02"
+          ],
+          "effects": {
+            "departure": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-06a.cross.gisele.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delacruz",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 65,
+      "requires": [
+        "lead:delacruz"
+      ],
+      "direct": [
+        {
+          "id": "del-alone",
+          "topic": "Alone",
+          "lines": [
+            "c3-06a.direct.player.03",
+            "c3-06a.direct.delacruz.01"
+          ],
+          "effects": {
+            "departure": 7
+          }
+        },
+        {
+          "id": "del-chime",
+          "topic": "The chime",
+          "lines": [
+            "c3-06a.direct.player.04",
+            "c3-06a.direct.delacruz.02"
+          ],
+          "effects": {
+            "departure": 5,
+            "knew": 3,
+            "cause": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "del-x-round",
+          "kind": "impeach",
+          "topic": "The two o'clock round",
+          "lines": [
+            "c3-06a.cross.marr.03",
+            "c3-06a.cross.delacruz.01"
+          ],
+          "effects": {
+            "cause": -7,
+            "departure": -2
+          },
+          "composure": 10,
+          "credibility": 10,
+          "requires": [
+            "fact:skipped-round"
+          ],
+          "after": "said:del-alone"
+        },
+        {
+          "id": "del-x-told",
+          "kind": "question",
+          "topic": "Told him",
+          "lines": [
+            "c3-06a.cross.marr.04",
+            "c3-06a.cross.delacruz.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hargrove",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 70,
+      "credibility": 75,
+      "requires": [
+        "lead:hargrove"
+      ],
+      "direct": [
+        {
+          "id": "har-email",
+          "topic": "The email",
+          "lines": [
+            "c3-06a.direct.player.05",
+            "c3-06a.direct.hargrove.01"
+          ],
+          "effects": {
+            "knew": 5,
+            "departure": 3
+          }
+        },
+        {
+          "id": "har-quit",
+          "topic": "Why she left",
+          "lines": [
+            "c3-06a.direct.player.06",
+            "c3-06a.direct.hargrove.02"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "har-x-worry",
+          "kind": "question",
+          "topic": "A worrier",
+          "lines": [
+            "c3-06a.cross.marr.05",
+            "c3-06a.cross.hargrove.01"
+          ],
+          "effects": {
+            "knew": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "grier",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "requires": [
+        "lead:grier"
+      ],
+      "direct": [
+        {
+          "id": "gri-order",
+          "topic": "The order",
+          "lines": [
+            "c3-06a.direct.player.07",
+            "c3-06a.direct.grier.01"
+          ],
+          "effects": {
+            "departure": 6
+          }
+        },
+        {
+          "id": "gri-warned",
+          "topic": "Advised against",
+          "lines": [
+            "c3-06a.direct.player.08",
+            "c3-06a.direct.grier.02"
+          ],
+          "effects": {
+            "knew": 5,
+            "departure": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "gri-x-false",
+          "kind": "question",
+          "topic": "False alarms",
+          "lines": [
+            "c3-06a.cross.marr.06",
+            "c3-06a.cross.grier.01"
+          ],
+          "effects": {
+            "departure": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "sato",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "requires": [
+        "lead:sato"
+      ],
+      "direct": [
+        {
+          "id": "sato-report",
+          "topic": "The report",
+          "lines": [
+            "c3-06a.direct.player.09",
+            "c3-06a.direct.sato.01"
+          ],
+          "effects": {
+            "knew": 4,
+            "departure": 3
+          }
+        },
+        {
+          "id": "sato-corrected",
+          "topic": "Corrected",
+          "lines": [
+            "c3-06a.direct.player.10",
+            "c3-06a.direct.sato.02"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sato-x-thirty",
+          "kind": "question",
+          "topic": "Thirty days",
+          "lines": [
+            "c3-06a.cross.marr.07",
+            "c3-06a.cross.sato.01"
+          ],
+          "effects": {
+            "knew": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "benedek",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:benedek"
+      ],
+      "direct": [
+        {
+          "id": "ben-cause",
+          "topic": "Hypothermia",
+          "lines": [
+            "c3-06a.direct.player.11",
+            "c3-06a.direct.benedek.01"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        },
+        {
+          "id": "ben-hour",
+          "topic": "Within the hour",
+          "lines": [
+            "c3-06a.direct.player.12",
+            "c3-06a.direct.benedek.02"
+          ],
+          "effects": {
+            "cause": 9
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ben-x-frail",
+          "kind": "question",
+          "topic": "Frail",
+          "lines": [
+            "c3-06a.cross.marr.08",
+            "c3-06a.cross.benedek.01"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wendt",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "wen-minimum",
+          "topic": "The minimum",
+          "lines": [
+            "c3-06a.direct.marr.01",
+            "c3-06a.direct.wendt.01"
+          ],
+          "effects": {
+            "departure": -8
+          }
+        },
+        {
+          "id": "wen-alarms",
+          "topic": "Alarms",
+          "lines": [
+            "c3-06a.direct.marr.02",
+            "c3-06a.direct.wendt.02"
+          ],
+          "effects": {
+            "departure": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "wen-x-both",
+          "kind": "question",
+          "topic": "Both at once",
+          "lines": [
+            "c3-06a.cross.player.01",
+            "c3-06a.cross.wendt.01"
+          ],
+          "effects": {
+            "departure": 6
+          }
+        },
+        {
+          "id": "wen-x-escapes",
+          "kind": "question",
+          "topic": "After two escapes",
+          "lines": [
+            "c3-06a.cross.player.02",
+            "c3-06a.cross.wendt.02"
+          ],
+          "effects": {
+            "knew": 3,
+            "departure": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "ashcroft",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "ash-mother",
+          "topic": "His mother's house",
+          "lines": [
+            "c3-06a.direct.marr.03",
+            "c3-06a.direct.ashcroft.01"
+          ],
+          "effects": {
+            "departure": -5,
+            "knew": -3
+          }
+        },
+        {
+          "id": "ash-budget",
+          "topic": "The budget",
+          "lines": [
+            "c3-06a.direct.marr.04",
+            "c3-06a.direct.ashcroft.02"
+          ],
+          "effects": {
+            "departure": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ash-x-order",
+          "kind": "impeach",
+          "topic": "The work order",
+          "lines": [
+            "c3-06a.cross.player.03",
+            "c3-06a.cross.ashcroft.01"
+          ],
+          "effects": {
+            "knew": 5,
+            "departure": 5
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:workorder"
+          ],
+          "after": "said:ash-budget"
+        },
+        {
+          "id": "ash-x-corrected",
+          "kind": "impeach",
+          "topic": "\"Corrected\"",
+          "lines": [
+            "c3-06a.cross.player.04",
+            "c3-06a.cross.ashcroft.02"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:inspection"
+          ],
+          "after": "said:ash-budget"
+        },
+        {
+          "id": "ash-x-joan",
+          "kind": "question",
+          "topic": "Budget is the budget",
+          "lines": [
+            "c3-06a.cross.player.05",
+            "c3-06a.cross.ashcroft.03"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "requires": [
+            "ev:email"
+          ]
+        },
+        {
+          "id": "ash-x-press",
+          "kind": "press",
+          "topic": "Our doors are alarmed",
+          "lines": [
+            "c3-06a.cross.player.06",
+            "c3-06a.cross.ashcroft.04"
+          ],
+          "effects": {
+            "knew": 5,
+            "departure": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-06a.cross.ashcroft.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-06a.broken.ashcroft.01"
+        ],
+        "effects": {
+          "knew": 9,
+          "departure": 8
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "found-ex",
+      "name": "The police report",
+      "description": "January 14, 6:10 a.m.: deceased male found by snowplow operator against a chain-link fence, 300 m east of Willowbend Lodge, in pyjamas and slippers. Air temperature −31 °C. Footprints from the Birch wing east exit.",
+      "side": "claim",
+      "through": [
+        "benedek",
+        "delacruz"
+      ],
+      "effects": {
+        "cause": 3
+      },
+      "requires": [
+        "ev:found"
+      ],
+      "lines": [
+        "c3-06a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "doorlog-ex",
+      "name": "The door log",
+      "description": "Birch east exit, Jan 14: OPEN 02:47:12, CLOSE 02:47:53. Alarm: CHIME, Birch station. Same door, Nov 13: alarm SIREN, all zones. Setting changed Nov 14, administrator login.",
+      "side": "claim",
+      "through": [
+        "grier",
+        "delacruz",
+        "ashcroft"
+      ],
+      "effects": {
+        "cause": 7,
+        "departure": 5
+      },
+      "requires": [
+        "ev:doorlog"
+      ],
+      "lines": [
+        "c3-06a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "workorder-ex",
+      "name": "Grier's work order",
+      "description": "Nov 14. \"Owner instructs: Birch east exit to chime only, station. Neighbours complaining about siren at night.\" Handwritten: \"Advised owner against. Memory care exit. Owner insists. C.G.\" Signed: L. Ashcroft.",
+      "side": "claim",
+      "through": [
+        "grier",
+        "ashcroft"
+      ],
+      "effects": {
+        "departure": 8,
+        "knew": 6
+      },
+      "requires": [
+        "ev:workorder"
+      ],
+      "lines": [
+        "c3-06a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "email-ex",
+      "name": "Corinne Hargrove's email",
+      "description": "Oct 2, C. Hargrove to L. Ashcroft: \"Two wings, one aide, and a memory care exit at the far end. Someone will walk out of Birch on a winter night. Please don't do this.\" Reply, Oct 2: \"Budget is the budget, Corinne.\"",
+      "side": "claim",
+      "through": [
+        "hargrove",
+        "ashcroft"
+      ],
+      "effects": {
+        "knew": 6,
+        "departure": 4
+      },
+      "requires": [
+        "ev:email"
+      ],
+      "lines": [
+        "c3-06a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "inspection-ex",
+      "name": "The inspection report and reply",
+      "description": "Dec 20, D. Sato: \"Birch wing exit alarm not audible beyond the Birch station. Two elopement incidents in December. Correct within 30 days.\" Dec 23, L. Ashcroft: \"Corrected. Alarm reviewed with our contractor.\"",
+      "side": "claim",
+      "through": [
+        "sato",
+        "ashcroft"
+      ],
+      "effects": {
+        "knew": 5
+      },
+      "requires": [
+        "ev:inspection"
+      ],
+      "lines": [
+        "c3-06a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "incidents-ex",
+      "name": "The December incident reports",
+      "description": "Dec 4, 4:20 p.m.: E. Fallis found in east vestibule in coat, \"looking for the survey truck\". Dec 19, 9:50 a.m.: E. Fallis found in parking lot. Both returned unharmed by day staff.",
+      "side": "claim",
+      "through": [
+        "gisele",
+        "ashcroft"
+      ],
+      "effects": {
+        "knew": 5
+      },
+      "requires": [
+        "granted:admit-incidents"
+      ],
+      "lines": [
+        "c3-06a.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "autopsy-ex",
+      "name": "Dr. Benedek's report",
+      "description": "Cause of death: hypothermia. Estimated time of death 04:00 to 05:00. Opinion: if found and rewarmed within about one hour of exposure, survival very probable.",
+      "side": "claim",
+      "through": [
+        "benedek"
+      ],
+      "effects": {
+        "cause": 8
+      },
+      "requires": [
+        "ev:autopsy"
+      ],
+      "lines": [
+        "c3-06a.exhibit.player.07"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-order",
+      "party": "claim",
+      "label": "Advised against",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:workorder-ex"
+      ],
+      "lines": [
+        "c3-06a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-email",
+      "party": "claim",
+      "label": "A winter night",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "exhibit:email-ex"
+      ],
+      "lines": [
+        "c3-06a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-both",
+      "party": "claim",
+      "label": "Both at once",
+      "issue": "departure",
+      "delta": 9,
+      "needs": [
+        "said:wen-x-both"
+      ],
+      "lines": [
+        "c3-06a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-hour",
+      "party": "claim",
+      "label": "Within the hour",
+      "issue": "cause",
+      "delta": 9,
+      "needs": [
+        "said:ben-hour"
+      ],
+      "lines": [
+        "c3-06a.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-desk",
+      "party": "claim",
+      "label": "An empty desk",
+      "issue": "cause",
+      "delta": 7,
+      "needs": [
+        "exhibit:doorlog-ex"
+      ],
+      "lines": [
+        "c3-06a.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-rules",
+      "party": "defence",
+      "label": "Within the rules",
+      "issue": "departure",
+      "delta": -7,
+      "needs": [
+        "said:wen-minimum"
+      ],
+      "lines": [
+        "c3-06a.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-round",
+      "party": "defence",
+      "label": "The round",
+      "issue": "cause",
+      "delta": -6,
+      "needs": [
+        "impeached:del-x-round"
+      ],
+      "lines": [
+        "c3-06a.closing.marr.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-06a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-06a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-06a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c3-03a-the-clinic"
+      ],
+      "lines": [
+        "c3-06a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-06a.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-06a.recall.marr.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "carers",
+        "label": "the two nurses and the home-care aide",
+        "size": 3,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "departure",
+          "cause"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've all worked a night short. One of them flinches when Marr says \"within the minimum\"."
+      },
+      {
+        "id": "families",
+        "label": "the three with parents in care",
+        "size": 3,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "knew"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They keep looking at Gisele Fallis, and then at the door."
+      },
+      {
+        "id": "owners",
+        "label": "the small-business owners",
+        "size": 3,
+        "lean": -2,
+        "attention": 55,
+        "listens": [
+          "departure"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A dentist, a restaurant owner and a man who runs a trucking company. They've all made a budget cut someone warned them about."
+      },
+      {
+        "id": "young",
+        "label": "the youngest three",
+        "size": 3,
+        "lean": 0,
+        "attention": 45,
+        "listens": [
+          "cause"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A barista, a courier and a grad student. Their grandparents are still at home."
+      }
+    ]
+  },
+  "memento": {
+    "id": "field-book",
+    "name": "Ernest Fallis's field book",
+    "description": "A surveyor's field book, oilcloth cover, 1979, every page in neat pencil: bearings, chains, a sketch of a coulee. On the last page Gisele has written: \"He'd want someone to keep a straight line. Dad would have liked you.\""
+  },
+  "lines": [
+    {
+      "id": "c3-06a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Rao, a jury, and Gideon Marr, who'll put the provincial staffing rules in front of them and say his client met every one. He probably did. Minimums are minimums."
+    },
+    {
+      "id": "c3-06a.intake.player.01",
+      "speaker": "player",
+      "text": "Criminal negligence isn't about meeting the minimum. It's a marked and substantial departure from what a reasonable person would do, knowing what he knew."
+    },
+    {
+      "id": "c3-06a.intake.crake.02",
+      "speaker": "crake",
+      "text": "Then prove what he knew. Not what a care home should know. What Lionel Ashcroft read, signed and was told, and what he did about it. And be careful with the aide. She's the one Marr will want them to blame."
+    },
+    {
+      "id": "c3-06a.intake.gisele.01",
+      "speaker": "gisele",
+      "text": "They told me the doors were alarmed. I asked for one of those bracelets after the second time and the man said, \"Our doors are alarmed, Ms. Fallis.\" He looked me in the eye.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Doors in places like that keep a log. Every open, every close, to the second. Somebody will have downloaded it. If they haven't, somebody should, before it writes over itself."
+    },
+    {
+      "id": "c3-06a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Wanton or reckless disregard is judged against a reasonable person, not by what's in his head. But what he actually knew is the best proof the risk was obvious. So the warnings matter more than the rules. Who warned him, in writing, and when."
+    },
+    {
+      "id": "c3-06a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Half that jury will have a parent in a place like Willowbend, or will soon. They'll be frightened, and frightened people want someone to blame. Make sure it's the right someone."
+    },
+    {
+      "id": "c3-06a.recall.player.01",
+      "speaker": "player",
+      "text": "Marr again. Last time it was an insurer's estimate. This time it'll be a provincial regulation."
+    },
+    {
+      "id": "c3-06a.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. My client built that home out of his mother's house. I'd ask you to remember that he is not the province."
+    },
+    {
+      "id": "c3-06a.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. A sad case, and a short one, I hope. Every rule was followed."
+    },
+    {
+      "id": "c3-06a.opening.marr.01",
+      "speaker": "marr",
+      "text": "Members of the jury, the province allows one care aide for up to forty residents at night. Willowbend had one aide for thirty-eight. Within the provincial minimum. You'll see the regulation."
+    },
+    {
+      "id": "c3-06a.opening.marr.02",
+      "speaker": "marr",
+      "text": "The aide on duty that night didn't do her two o'clock check of the Birch wing. That's not my client's fault, and it's not a crime either. It's a terrible night."
+    },
+    {
+      "id": "c3-06a.opening.marr.03",
+      "speaker": "marr",
+      "text": "The inspector gave him thirty days to fix the alarm. Mr. Fallis walked out on day twenty-five."
+    },
+    {
+      "id": "c3-06a.lead.gisele.01",
+      "speaker": "gisele",
+      "text": "Dad surveyed half this province on foot. Of course he went looking for the truck. He just needed someone to hear the door.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.lead.delacruz.01",
+      "speaker": "delacruz",
+      "text": "I skipped the two o'clock. I'll say it in court. I've said it to God every night since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.lead.player.01",
+      "speaker": "player",
+      "text": "Forty-one seconds with the door open, and one chime at an empty desk. In November it would have been a siren through the whole building."
+    },
+    {
+      "id": "c3-06a.lead.grier.01",
+      "speaker": "grier",
+      "text": "I wrote it on the order because I knew how it'd look if anybody ever asked. I didn't think anybody would.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-06a.lead.hargrove.01",
+      "speaker": "hargrove",
+      "text": "I wrote \"winter night\". I wrote it in October. I wish I'd been wrong.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.lead.sato.01",
+      "speaker": "sato",
+      "text": "He wrote \"Corrected\" three days later. I took him at his word. We take a lot of people at their word.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-06a.lead.benedek.01",
+      "speaker": "benedek",
+      "text": "Within the hour, I'd have expected him to live. By six, there was nothing anyone could have done."
+    },
+    {
+      "id": "c3-06a.lead.player.02",
+      "speaker": "player",
+      "text": "A coffee bar. It'll make the jury angry and it won't prove a thing. Leave it."
+    },
+    {
+      "id": "c3-06a.motion.rao.01",
+      "speaker": "rao",
+      "text": "Records made at the time, in the usual course, by people with a duty to make them. They're admitted. Short and clean. Thank you."
+    },
+    {
+      "id": "c3-06a.motion.rao.02",
+      "speaker": "rao",
+      "text": "One of these is unsigned and the other was written up two days late. I won't admit them on their own. If you want the December incidents, call someone who saw them."
+    },
+    {
+      "id": "c3-06a.offer.marr.01",
+      "speaker": "marr",
+      "text": "The company pleads. A large fine, a monitor in the building for three years, and an apology in writing. Mr. Ashcroft steps down as administrator while the monitor is there. What it won't do is put a man in prison for a funding formula."
+    },
+    {
+      "id": "c3-06a.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, in November Lionel Ashcroft signed an order turning the memory care exit alarm into a quiet chime. The man who did it wrote underneath: \"Advised owner against.\""
+    },
+    {
+      "id": "c3-06a.opening.player.02",
+      "speaker": "player",
+      "text": "At 2:47 that chime rang once, at a desk with nobody at it."
+    },
+    {
+      "id": "c3-06a.opening.player.03",
+      "speaker": "player",
+      "text": "In October his director of care wrote to him: \"Someone will walk out of Birch on a winter night.\" He wrote back: \"Budget is the budget.\""
+    },
+    {
+      "id": "c3-06a.opening.player.04",
+      "speaker": "player",
+      "text": "In December he wrote to the province that the alarm was corrected. Nobody touched it."
+    },
+    {
+      "id": "c3-06a.opening.player.05",
+      "speaker": "player",
+      "text": "Rosa Delacruz was alone with thirty-eight residents. That was legal. What came next wasn't."
+    },
+    {
+      "id": "c3-06a.opening.player.06",
+      "speaker": "player",
+      "text": "The pathologist will tell you that if anyone had heard that door, Ernest Fallis would very probably be alive."
+    },
+    {
+      "id": "c3-06a.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Fallis, tell the jury about your father."
+    },
+    {
+      "id": "c3-06a.direct.gisele.01",
+      "speaker": "gisele",
+      "text": "He was a surveyor for forty years. He walked every quarter section from here to the lakes. At the end he still got up at five to go find the truck.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.direct.player.02",
+      "speaker": "player",
+      "text": "What did you ask Mr. Ashcroft for after December 19?"
+    },
+    {
+      "id": "c3-06a.direct.gisele.02",
+      "speaker": "gisele",
+      "text": "A wander bracelet. He said, \"Our doors are alarmed, Ms. Fallis.\" Those words. He looked right at me.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06a.cross.marr.01",
+      "speaker": "marr",
+      "text": "Ms. Fallis, your father's own doctor never ordered a wander bracelet, did he?"
+    },
+    {
+      "id": "c3-06a.cross.gisele.01",
+      "speaker": "gisele",
+      "text": "No. Because the home told us the doors were alarmed."
+    },
+    {
+      "id": "c3-06a.cross.marr.02",
+      "speaker": "marr",
+      "text": "You were free to move him to another home with more staff."
+    },
+    {
+      "id": "c3-06a.cross.gisele.02",
+      "speaker": "gisele",
+      "text": "There's a two-year wait list for every memory care bed in this city! You know that! Everybody in this room knows that!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06a.cross.gisele.03",
+      "speaker": "gisele",
+      "text": "There was nowhere else."
+    },
+    {
+      "id": "c3-06a.direct.player.03",
+      "speaker": "player",
+      "text": "Ms. Delacruz, how many aides were on nights before October?"
+    },
+    {
+      "id": "c3-06a.direct.delacruz.01",
+      "speaker": "delacruz",
+      "text": "Two. One for each wing. After October, me. Thirty-eight people, two wings, a hallway between them as long as a hockey rink."
+    },
+    {
+      "id": "c3-06a.direct.player.04",
+      "speaker": "player",
+      "text": "What did the alarm sound like after November?"
+    },
+    {
+      "id": "c3-06a.direct.delacruz.02",
+      "speaker": "delacruz",
+      "text": "A ding. One ding, at the Birch station. Before, it was a siren you could hear in the parking lot. I told him in November I couldn't hear the ding from Spruce."
+    },
+    {
+      "id": "c3-06a.cross.marr.03",
+      "speaker": "marr",
+      "text": "Ms. Delacruz, you didn't do your two o'clock round of the Birch wing that night, did you?"
+    },
+    {
+      "id": "c3-06a.cross.delacruz.01",
+      "speaker": "delacruz",
+      "text": "No. I was changing a bed on Spruce. Then Mrs. Paley fell. I couldn't be in two places.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.cross.marr.04",
+      "speaker": "marr",
+      "text": "You didn't put any complaint about the chime in writing."
+    },
+    {
+      "id": "c3-06a.cross.delacruz.02",
+      "speaker": "delacruz",
+      "text": "I'm an aide. I told him in the hallway. He said the neighbours had complained."
+    },
+    {
+      "id": "c3-06a.direct.player.05",
+      "speaker": "player",
+      "text": "Ms. Hargrove, what did you write to Mr. Ashcroft on October 2?"
+    },
+    {
+      "id": "c3-06a.direct.hargrove.01",
+      "speaker": "hargrove",
+      "text": "That with one aide on two wings and a memory care exit at the far end, someone would walk out of Birch on a winter night. I asked him not to do it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.direct.player.06",
+      "speaker": "player",
+      "text": "Why did you resign?"
+    },
+    {
+      "id": "c3-06a.direct.hargrove.02",
+      "speaker": "hargrove",
+      "text": "Ernest was found in the parking lot on the nineteenth. I asked again for a second night aide, or a sitter for Birch. He said no. I gave notice the next morning."
+    },
+    {
+      "id": "c3-06a.cross.marr.05",
+      "speaker": "marr",
+      "text": "Ms. Hargrove, you objected to a great many budget decisions over six years, didn't you?"
+    },
+    {
+      "id": "c3-06a.cross.hargrove.01",
+      "speaker": "hargrove",
+      "text": "I objected to the ones that would hurt people. That one did."
+    },
+    {
+      "id": "c3-06a.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Grier, who told you to change the Birch exit to chime only?"
+    },
+    {
+      "id": "c3-06a.direct.grier.01",
+      "speaker": "grier",
+      "text": "Mr. Ashcroft. In person. Neighbours had complained about the siren going off at night."
+    },
+    {
+      "id": "c3-06a.direct.player.08",
+      "speaker": "player",
+      "text": "What did you tell him?"
+    },
+    {
+      "id": "c3-06a.direct.grier.02",
+      "speaker": "grier",
+      "text": "That it was a memory care exit and somebody needed to hear it from anywhere in the building. I wrote that I'd advised him against it, and he signed under it."
+    },
+    {
+      "id": "c3-06a.cross.marr.06",
+      "speaker": "marr",
+      "text": "That siren went off a dozen times a week for nothing, didn't it? Staff leaving for a smoke?"
+    },
+    {
+      "id": "c3-06a.cross.grier.01",
+      "speaker": "grier",
+      "text": "It did. The fix for that is a keypad for staff, not turning off the residents' alarm. I quoted him a keypad. Eleven hundred dollars."
+    },
+    {
+      "id": "c3-06a.direct.player.09",
+      "speaker": "player",
+      "text": "Ms. Sato, what did you find in December?"
+    },
+    {
+      "id": "c3-06a.direct.sato.01",
+      "speaker": "sato",
+      "text": "That the Birch exit alarm couldn't be heard past its own station, after two elopements that month. I ordered it corrected within thirty days."
+    },
+    {
+      "id": "c3-06a.direct.player.10",
+      "speaker": "player",
+      "text": "And what did Mr. Ashcroft tell you?"
+    },
+    {
+      "id": "c3-06a.direct.sato.02",
+      "speaker": "sato",
+      "text": "Three days later, in writing: \"Corrected. Alarm reviewed with our contractor.\" The contractor says nobody called him."
+    },
+    {
+      "id": "c3-06a.cross.marr.07",
+      "speaker": "marr",
+      "text": "You gave him thirty days. Mr. Fallis died on day twenty-five. He was within your deadline."
+    },
+    {
+      "id": "c3-06a.cross.sato.01",
+      "speaker": "sato",
+      "text": "He was within it. He also told me it was already done."
+    },
+    {
+      "id": "c3-06a.direct.player.11",
+      "speaker": "player",
+      "text": "Dr. Benedek, how did Ernest Fallis die?"
+    },
+    {
+      "id": "c3-06a.direct.benedek.01",
+      "speaker": "benedek",
+      "text": "Hypothermia. Most likely between four and five in the morning, at minus thirty-one, in pyjamas and slippers."
+    },
+    {
+      "id": "c3-06a.direct.player.12",
+      "speaker": "player",
+      "text": "If someone had heard the door at 2:47?"
+    },
+    {
+      "id": "c3-06a.direct.benedek.02",
+      "speaker": "benedek",
+      "text": "Found and warmed within the first hour, I'd have expected him to live. Very probably."
+    },
+    {
+      "id": "c3-06a.cross.marr.08",
+      "speaker": "marr",
+      "text": "He was eighty-four, with heart disease. You can't say he'd have lived for certain."
+    },
+    {
+      "id": "c3-06a.cross.benedek.01",
+      "speaker": "benedek",
+      "text": "Nothing is certain. Very probably is what I said, and what I mean."
+    },
+    {
+      "id": "c3-06a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Three hundred metres, members of the jury, in slippers."
+    },
+    {
+      "id": "c3-06a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Before November, a siren in every zone. After, a chime at one empty desk."
+    },
+    {
+      "id": "c3-06a.exhibit.player.03",
+      "speaker": "player",
+      "text": "\"Advised owner against.\" And his signature underneath."
+    },
+    {
+      "id": "c3-06a.exhibit.player.04",
+      "speaker": "player",
+      "text": "\"Someone will walk out of Birch on a winter night.\" October second."
+    },
+    {
+      "id": "c3-06a.exhibit.player.05",
+      "speaker": "player",
+      "text": "\"Corrected.\" It wasn't."
+    },
+    {
+      "id": "c3-06a.exhibit.player.06",
+      "speaker": "player",
+      "text": "Twice in December. Both times, somebody happened to see him."
+    },
+    {
+      "id": "c3-06a.exhibit.player.07",
+      "speaker": "player",
+      "text": "Found within the hour, very probably alive."
+    },
+    {
+      "id": "c3-06a.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Wendt, what does the province require at night?"
+    },
+    {
+      "id": "c3-06a.direct.wendt.01",
+      "speaker": "wendt",
+      "text": "One care aide for up to forty residents, with a nurse on call. Willowbend had one aide for thirty-eight and a nurse on call. It's within the rule, and it's common. Most homes in the province staff nights that way."
+    },
+    {
+      "id": "c3-06a.direct.marr.02",
+      "speaker": "marr",
+      "text": "And the alarm?"
+    },
+    {
+      "id": "c3-06a.direct.wendt.02",
+      "speaker": "wendt",
+      "text": "The regulation requires an alarm on memory care exits. It doesn't say how loud. Plenty of homes use station chimes to avoid upsetting residents."
+    },
+    {
+      "id": "c3-06a.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Wendt, how many of those homes with one aide on two wings also use a chime only at an unstaffed station?"
+    },
+    {
+      "id": "c3-06a.cross.wendt.01",
+      "speaker": "wendt",
+      "text": "With one aide on two wings... I wouldn't recommend both together. No."
+    },
+    {
+      "id": "c3-06a.cross.player.02",
+      "speaker": "player",
+      "text": "And after a resident had walked out twice in a month?"
+    },
+    {
+      "id": "c3-06a.cross.wendt.02",
+      "speaker": "wendt",
+      "text": "After that, I'd expect a bracelet, or a siren, or a sitter. Something."
+    },
+    {
+      "id": "c3-06a.direct.marr.03",
+      "speaker": "marr",
+      "text": "Mr. Ashcroft, how did Willowbend start?"
+    },
+    {
+      "id": "c3-06a.direct.ashcroft.01",
+      "speaker": "ashcroft",
+      "text": "It was my mother's house. She had dementia and there was nowhere to put her, so I made a place. Twenty-two years. I knew Ernest. I sat with him at Christmas.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.direct.marr.04",
+      "speaker": "marr",
+      "text": "Why cut to one night aide?"
+    },
+    {
+      "id": "c3-06a.direct.ashcroft.02",
+      "speaker": "ashcroft",
+      "text": "The province froze our funding three years running. It was cut nights or cut days, and days are when residents are awake. I stayed within the rules."
+    },
+    {
+      "id": "c3-06a.cross.player.03",
+      "speaker": "player",
+      "text": "Your technician wrote \"Advised owner against. Memory care exit.\" And you signed underneath it."
+    },
+    {
+      "id": "c3-06a.cross.ashcroft.01",
+      "speaker": "ashcroft",
+      "text": "The neighbours were phoning the city. I thought the staff would hear the chime.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-06a.cross.player.04",
+      "speaker": "player",
+      "text": "On December 23 you told the province the alarm was corrected. Who corrected it?"
+    },
+    {
+      "id": "c3-06a.cross.ashcroft.02",
+      "speaker": "ashcroft",
+      "text": "I... reviewed it. In my head. I meant to call Cal after the holidays.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-06a.cross.player.05",
+      "speaker": "player",
+      "text": "Corinne Hargrove wrote, \"Someone will walk out of Birch on a winter night.\" You wrote back, \"Budget is the budget.\""
+    },
+    {
+      "id": "c3-06a.cross.ashcroft.03",
+      "speaker": "ashcroft",
+      "text": "Corinne worried about everything. That was her job."
+    },
+    {
+      "id": "c3-06a.cross.player.06",
+      "speaker": "player",
+      "text": "You looked Gisele Fallis in the eye after the second escape and told her, \"Our doors are alarmed.\" You'd had that alarm turned into a doorbell five weeks before."
+    },
+    {
+      "id": "c3-06a.cross.ashcroft.04",
+      "speaker": "ashcroft",
+      "text": "What was I supposed to tell her? That we couldn't afford to watch him? That I couldn't afford anybody to watch anyone?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06a.cross.ashcroft.05",
+      "speaker": "ashcroft",
+      "text": "The doors were alarmed. They chimed."
+    },
+    {
+      "id": "c3-06a.broken.ashcroft.01",
+      "speaker": "ashcroft",
+      "text": "I knew. Corinne told me and Cal told me and Rosa told me in the hallway. I told myself the minimum was the minimum and the neighbours would stop phoning. I wrote \"corrected\" because I couldn't face another bill before Christmas. I sat with Ernest at Christmas. I knew.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.closing.player.01",
+      "speaker": "player",
+      "text": "He was told in October, he was told in November with his pen in his hand, and he was told by the province in December. Then he wrote \"Corrected\"."
+    },
+    {
+      "id": "c3-06a.closing.player.02",
+      "speaker": "player",
+      "text": "\"Someone will walk out of Birch on a winter night.\" That isn't hindsight, members of the jury. That was October."
+    },
+    {
+      "id": "c3-06a.closing.player.03",
+      "speaker": "player",
+      "text": "His own expert wouldn't recommend one aide on two wings with a chime at an empty desk. Mr. Ashcroft chose both. Each was legal. Together, after two escapes, they were a marked departure from anything a reasonable operator would do."
+    },
+    {
+      "id": "c3-06a.closing.player.04",
+      "speaker": "player",
+      "text": "If anyone had heard that door, Ernest Fallis would very probably be alive. Nobody heard it because Lionel Ashcroft made sure nobody would."
+    },
+    {
+      "id": "c3-06a.closing.player.05",
+      "speaker": "player",
+      "text": "One chime, at a desk nobody sat at. Before November, a siren in every zone."
+    },
+    {
+      "id": "c3-06a.closing.marr.01",
+      "speaker": "marr",
+      "text": "Every home in this province is staffed the way Willowbend was. If that's a crime, you'd need a bigger courthouse."
+    },
+    {
+      "id": "c3-06a.closing.marr.02",
+      "speaker": "marr",
+      "text": "The two o'clock round wasn't done. I don't blame Ms. Delacruz for that. But you can't be sure it was the alarm and not the round that cost Mr. Fallis his life."
+    },
+    {
+      "id": "c3-06a.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Members of the jury, on the charge of criminal negligence causing death, how do you find the accused? Guilty. Thank you. Mr. Ashcroft, I'll order a pre-sentence report. You'll remain on your release conditions until sentencing."
+    },
+    {
+      "id": "c3-06a.outcome.gisele.01",
+      "speaker": "gisele",
+      "text": "Dad used to say a line on a map only means something if someone walks it. Thank you for walking it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You didn't put the province on trial, and you didn't put the aide on trial. You put the man with the pen on trial. That's harder, and it's right."
+    },
+    {
+      "id": "c3-06a.outcome.rao.02",
+      "speaker": "rao",
+      "text": "On the company's plea, Willowbend Lodge Limited is convicted. I accept the joint submission: a fine of $250,000, three years' probation with an independent monitor, and a written apology. The charge against Mr. Ashcroft is stayed."
+    },
+    {
+      "id": "c3-06a.outcome.gisele.02",
+      "speaker": "gisele",
+      "text": "A company apologized to me. A company. He still owns it, doesn't he?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A monitor in that building for three years will save someone's father. It doesn't feel like enough. It may still be the most good this file could do."
+    },
+    {
+      "id": "c3-06a.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-06a.outcome.gisele.03",
+      "speaker": "gisele",
+      "text": "So he wrote \"corrected\" and that's the end of it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "You had his signature under \"advised against\". I'd like to hear why that wasn't enough.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-06a.outcome.rao.04",
+      "speaker": "rao",
+      "text": "Members of the jury, you've told me you can't agree, and I won't ask you to keep trying. I declare a mistrial. Thank you."
+    },
+    {
+      "id": "c3-06a.outcome.gisele.04",
+      "speaker": "gisele",
+      "text": "Some of them thought it was just a budget. Dad wasn't a budget.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "\"Within the rules\" got into some of them. If you retry it, make it about what he was told, not what the rules allow."
+    },
+    {
+      "id": "c3-06a.outcome.rao.05",
+      "speaker": "rao",
+      "text": "Not guilty. Mr. Ashcroft, you're free to go."
+    },
+    {
+      "id": "c3-06a.outcome.gisele.05",
+      "speaker": "gisele",
+      "text": "\"Our doors are alarmed, Ms. Fallis.\" I'll hear it every night.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06a.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Marr made it about the province's rules. You needed it to be about one man's warnings.",
+      "emotion": "stern"
+    }
+  ]
+}

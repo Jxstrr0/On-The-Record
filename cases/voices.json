@@ -2361,6 +2361,83 @@
       "status": "cast",
       "voice": "Patrick - Natural Conversation Warm, Informative, Bold",
       "voice_id": "AGTpoPSOpNvf1FxnDhdR"
+    },
+    "gisele": {
+      "name": "Gisele Fallis",
+      "direction": "Ernest Fallis's daughter, 50s; controlled grief, flashes of anger",
+      "status": "cast",
+      "voice": "Lucy - Friendly, Relaxed, Thoughtful",
+      "voice_id": "r5iFzIytiA1rzjhWFCjW"
+    },
+    "delacruz": {
+      "name": "Rosa Delacruz",
+      "direction": "night care aide, nine years on nights; tired, honest, guilt she carries openly",
+      "status": "cast",
+      "voice": "Alexandra",
+      "voice_id": "nTflam7bIlitYMWOnGXR"
+    },
+    "hargrove": {
+      "name": "Corinne Hargrove",
+      "direction": "former director of care; precise, quietly devastated she was right",
+      "status": "cast",
+      "voice": "Marie Callahasin - Warm, Grounded",
+      "voice_id": "L98c1yZIIK3on1wizQ55"
+    },
+    "grier": {
+      "name": "Cal Grier",
+      "direction": "alarm technician; plain, a little defensive, careful about his paperwork",
+      "status": "cast",
+      "voice": "Jerry B. - Hyper-Real Conversational Voice",
+      "voice_id": "1t1EeRixsJrKbiF1zwM6"
+    },
+    "sato": {
+      "name": "Delphine Sato",
+      "direction": "provincial care home inspector; crisp, procedural, a cold edge at \"Corrected\"",
+      "status": "cast",
+      "voice": "Jenifer- Professional, Approachable",
+      "voice_id": "cKLbkUTUBoxzpe6oCPbr"
+    },
+    "wendt": {
+      "name": "Martin Wendt",
+      "direction": "staffing consultant for the defence; smooth, then honest when cornered",
+      "status": "cast",
+      "voice": "Erik – Warm Conversational Explainer",
+      "voice_id": "tf59EoAildbGPLDoM2v8"
+    },
+    "ashcroft": {
+      "name": "Lionel Ashcroft",
+      "direction": "58, care home owner; reasonable, wounded, breaks into shame",
+      "status": "cast",
+      "voice": "James Adelaide - Grounded & Confident",
+      "voice_id": "pAsk6bF7z6dgt9LtmIaQ"
+    },
+    "corbett": {
+      "name": "Dwayne Corbett",
+      "direction": "paid police agent, 41; mouthy, defensive, quick to anger",
+      "status": "cast",
+      "voice": "Will - Neutral Energetic Everyman Voice",
+      "voice_id": "9rDVEB1kFor5yQ8AOjMo"
+    },
+    "ferris": {
+      "name": "Det. Cst. Lise Ferris",
+      "direction": "surveillance officer; flat, exact, says only what she saw",
+      "status": "cast",
+      "voice": "Kiora - Authentic, Natural Conversation",
+      "voice_id": "hGQkZQUA5RiOXIw7P9iO"
+    },
+    "jerome": {
+      "name": "Jerome Pratt",
+      "direction": "the accused's cousin, early 20s; loyal, nervous",
+      "status": "cast",
+      "voice": "Joel - Smooth & Natural",
+      "voice_id": "G7bJ0cnNDezf2z9EA3FB"
+    },
+    "pratt": {
+      "name": "Renny Pratt",
+      "direction": "33, phone-repair shop owner; glib, then cornered, then honest",
+      "status": "cast",
+      "voice": "Jeremy - Casual Guy Next Door",
+      "voice_id": "5gaEGrWSk4v20HMfIhgC"
     }
   }
 }
