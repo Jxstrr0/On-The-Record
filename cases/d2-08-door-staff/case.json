@@ -1,0 +1,1883 @@
+{
+  "id": "d2-08-door-staff",
+  "title": "Pruitt v. Kostash",
+  "kind": "civil",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Small claim: $14,500 for a broken wrist",
+    "summary": "Shane Pruitt, banned from the Ballast Room since the night Marcus Thibodeau hit him, got into its kitchen through the staff door at 1 a.m. on a Friday in January. Teo Marangoni, the doorman, walked him out by the arm. On the four concrete steps down to the alley, Pruitt fell and broke his wrist. He sues the owner, Nadia Kostash, for $14,500: twelve weeks of lost wages as a drywaller and his pain. He has to prove each part on the balance of probabilities.",
+    "client": "kostash",
+    "prepDays": 5,
+    "lines": [
+      "d2-08.intake.amadi.01",
+      "d2-08.intake.player.01",
+      "d2-08.intake.amadi.02",
+      "d2-08.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-08.outcome.bergeron.01",
+      "d2-08.outcome.kostash.01",
+      "d2-08.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-08.outcome.bergeron.02",
+      "d2-08.outcome.kostash.02",
+      "d2-08.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-08.outcome.bergeron.03",
+      "d2-08.outcome.kostash.03",
+      "d2-08.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "Pruitt's lawyer, Strand Property Law",
+      "recurring": true
+    },
+    {
+      "id": "kostash",
+      "name": "Nadia Kostash",
+      "role": "your client, owner of the Ballast Room"
+    },
+    {
+      "id": "pruitt",
+      "name": "Shane Pruitt",
+      "role": "the plaintiff, 32, drywaller",
+      "recurring": true
+    },
+    {
+      "id": "brodeur",
+      "name": "Dez Brodeur",
+      "role": "Pruitt's friend"
+    },
+    {
+      "id": "marangoni",
+      "name": "Teo Marangoni",
+      "role": "doorman, the Ballast Room",
+      "recurring": true
+    },
+    {
+      "id": "abernathy",
+      "name": "Grace Abernathy",
+      "role": "owner, the Midnight Perogy food truck",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:xray",
+      "fact:old-rule",
+      "fact:icy",
+      "fact:grabbed"
+    ],
+    "themes": [
+      {
+        "id": "handle-it",
+        "label": "\"We handle it ourselves\"",
+        "issues": [
+          "force"
+        ],
+        "lines": [
+          "d2-08.opening.strand.01"
+        ]
+      },
+      {
+        "id": "icy-steps",
+        "label": "Four icy steps",
+        "issues": [
+          "fall"
+        ],
+        "lines": [
+          "d2-08.opening.strand.02"
+        ]
+      },
+      {
+        "id": "his-hands",
+        "label": "A drywaller's hands",
+        "issues": [
+          "damages"
+        ],
+        "lines": [
+          "d2-08.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "force",
+      "name": "The force",
+      "question": "Did the doorman use more force than he reasonably needed?",
+      "start": 60
+    },
+    {
+      "id": "fall",
+      "name": "The fall",
+      "question": "Did the doorman's handling cause the fall, rather than Pruitt himself?",
+      "start": 68
+    },
+    {
+      "id": "damages",
+      "name": "The $14,500",
+      "question": "Did the wrist cost Pruitt twelve weeks of wages and $4,900 in pain?",
+      "start": 58
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:ban"
+    ],
+    "leads": [
+      {
+        "id": "meet-nadia",
+        "label": "Meet Nadia Kostash before opening",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She owns the Ballast Room, and the rule.",
+        "summary": "After the Thibodeau trial, Nadia scrapped her old rule: staff call the police for anyone who won't leave. That night Teo called 911 before he touched Pruitt. She also started a salt log for the back steps after a delivery driver slipped in November.",
+        "reveals": [
+          "fact:new-rule",
+          "fact:called-911",
+          "fact:salt-log-exists"
+        ],
+        "lines": [
+          "d2-08.lead.kostash.01"
+        ]
+      },
+      {
+        "id": "grace",
+        "label": "Talk to Grace Abernathy",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The perogy truck parks at the alley mouth on Fridays.",
+        "summary": "Grace had a clear view of the back steps under the light: Teo had Pruitt by the elbow, walking him, not dragging. At the top step Pruitt yanked his arm free, spun round to swing at Teo, and went down the steps backwards, hand out behind him. Teo never let go of the door.",
+        "reveals": [
+          "fact:grace-saw"
+        ],
+        "lines": [
+          "d2-08.lead.abernathy.01"
+        ]
+      },
+      {
+        "id": "hospital",
+        "label": "Get Pruitt's hospital records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the wrist actually cost?",
+        "summary": "Blood alcohol 0.19 on arrival. A wrist fracture \"consistent with a fall onto an outstretched hand, backwards\". Cast off at six weeks; the hand clinic cleared him for full duties at seven.",
+        "reveals": [
+          "ev:hospital",
+          "fact:cleared-seven"
+        ],
+        "lines": [
+          "d2-08.lead.player.01"
+        ]
+      },
+      {
+        "id": "employer",
+        "label": "Get Pruitt's employer's letter",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Twelve weeks of lost wages?",
+        "summary": "Pruitt's drywall contractor: he was laid off for the season on December 15th, two weeks before the fall, with a recall date of March 1st. He was recalled on March 1st and went back to work that day.",
+        "requires": [
+          "fact:cleared-seven"
+        ],
+        "reveals": [
+          "ev:layoff"
+        ],
+        "lines": [
+          "d2-08.lead.player.02"
+        ]
+      },
+      {
+        "id": "nine-one-one",
+        "label": "Get the 911 call",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Teo called before he walked him out.",
+        "summary": "12:58 a.m., Teo Marangoni: \"Banned guy in our kitchen, Shane Pruitt, he won't leave, he's had a lot. I'm going to walk him out the back.\" Dispatcher: \"Units are busy, twenty minutes. Don't put yourself at risk.\" Teo: \"I'll be gentle.\"",
+        "requires": [
+          "fact:called-911"
+        ],
+        "reveals": [
+          "ev:911"
+        ],
+        "lines": [
+          "d2-08.lead.player.03"
+        ]
+      },
+      {
+        "id": "door-audio",
+        "label": "Get the front door camera's audio",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The camera that records sound.",
+        "summary": "12:40 a.m., at the front door, Teo turns Pruitt away: \"You're banned, Shane.\" Pruitt: \"Fine. I'll come in the back like last time.\" Twelve minutes later he's in the kitchen.",
+        "reveals": [
+          "ev:door-audio"
+        ],
+        "lines": [
+          "d2-08.lead.player.04"
+        ]
+      },
+      {
+        "id": "salt",
+        "label": "Read the salt log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Strand will say the steps were icy.",
+        "summary": "The back steps were salted at 11:00 p.m. and 12:30 a.m., initialled T.M. and the cook on shift. The delivery driver's slip in November is why the log exists.",
+        "requires": [
+          "fact:salt-log-exists"
+        ],
+        "reveals": [
+          "ev:salt-log"
+        ],
+        "lines": [
+          "d2-08.lead.player.05"
+        ]
+      },
+      {
+        "id": "dez",
+        "label": "Find the friend Pruitt was with",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Strand has a witness.",
+        "summary": "Dez Brodeur was with Pruitt at the start of the night. He went home at midnight, before Pruitt went round the back. Everything he knows about the steps, Pruitt told him the next day.",
+        "reveals": [
+          "fact:dez-left"
+        ],
+        "lines": [
+          "d2-08.lead.player.06"
+        ]
+      },
+      {
+        "id": "socials",
+        "label": "Search Pruitt's social media",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Maybe he posted something.",
+        "summary": "Hockey highlights from three winters ago and a lot of complaints about bars. Nothing from the winter at all.",
+        "reveals": [],
+        "lines": [
+          "d2-08.lead.player.07"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-old-fight",
+      "label": "Keep out the Thibodeau fight",
+      "argument": "Strand wants Pruitt to tell the court a Ballast Room cook broke his nose last year. That was a different man, a different night, and a criminal case already decided. It says nothing about what Teo did on these steps.",
+      "requires": [
+        "fact:new-rule"
+      ],
+      "grantedLines": [
+        "d2-08.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "d2-08.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle for $6,000 and a release",
+    "terms": "Nadia Kostash pays Shane Pruitt $6,000. He signs a release. No admission of fault.",
+    "pressure": {
+      "ids": [
+        "ev:911",
+        "fact:grace-saw",
+        "ev:layoff",
+        "ev:hospital"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-08.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "walked-out",
+      "label": "He was walked out",
+      "summary": "Teo walked a banned, drunk trespasser out by the elbow, the way a doorman should, and called the police first.",
+      "themes": [
+        {
+          "id": "by-the-elbow",
+          "label": "By the elbow",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d2-08.opening.player.01"
+          ]
+        },
+        {
+          "id": "he-called",
+          "label": "He called first",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d2-08.opening.player.02"
+          ]
+        },
+        {
+          "id": "trespasser",
+          "label": "Through the back",
+          "issues": [
+            "force",
+            "fall"
+          ],
+          "lines": [
+            "d2-08.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-swung",
+      "label": "He wrenched free and swung",
+      "requires": [
+        "fact:grace-saw"
+      ],
+      "shift": {
+        "fall": -4
+      },
+      "summary": "At the top step Pruitt yanked loose and turned to swing at Teo. He fell backwards because of what he did.",
+      "themes": [
+        {
+          "id": "yanked-loose",
+          "label": "Yanked loose",
+          "issues": [
+            "fall"
+          ],
+          "lines": [
+            "d2-08.opening.player.04"
+          ]
+        },
+        {
+          "id": "backwards",
+          "label": "Backwards",
+          "issues": [
+            "fall"
+          ],
+          "lines": [
+            "d2-08.opening.player.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-lost-wages",
+      "label": "Not one lost day",
+      "requires": [
+        "ev:layoff"
+      ],
+      "shift": {
+        "damages": -5
+      },
+      "summary": "Pruitt was laid off two weeks before the fall and went back to work the day he was recalled.",
+      "themes": [
+        {
+          "id": "laid-off",
+          "label": "Laid off already",
+          "issues": [
+            "damages"
+          ],
+          "lines": [
+            "d2-08.opening.player.06"
+          ]
+        },
+        {
+          "id": "seven-weeks",
+          "label": "Seven weeks",
+          "issues": [
+            "damages"
+          ],
+          "lines": [
+            "d2-08.opening.player.07"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "pruitt",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 45,
+      "direct": [
+        {
+          "id": "pru-dragged",
+          "topic": "Dragged",
+          "lines": [
+            "d2-08.direct.strand.01",
+            "d2-08.direct.pruitt.01"
+          ],
+          "effects": {
+            "force": 7,
+            "fall": 6
+          }
+        },
+        {
+          "id": "pru-wages",
+          "topic": "Twelve weeks",
+          "lines": [
+            "d2-08.direct.strand.02",
+            "d2-08.direct.pruitt.02"
+          ],
+          "effects": {
+            "damages": 8
+          }
+        },
+        {
+          "id": "pru-pain",
+          "topic": "The pain",
+          "lines": [
+            "d2-08.direct.strand.03",
+            "d2-08.direct.pruitt.03"
+          ],
+          "effects": {
+            "damages": 4
+          }
+        },
+        {
+          "id": "pru-last-time",
+          "topic": "Last time",
+          "lines": [
+            "d2-08.direct.strand.04",
+            "d2-08.direct.pruitt.04"
+          ],
+          "effects": {
+            "force": 5
+          },
+          "excludedBy": "exclude-old-fight"
+        }
+      ],
+      "cross": [
+        {
+          "id": "pru-x-back",
+          "kind": "impeach",
+          "topic": "\"Like last time\"",
+          "lines": [
+            "d2-08.cross.player.01",
+            "d2-08.cross.pruitt.01"
+          ],
+          "effects": {
+            "force": -7
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:door-audio"
+          ],
+          "after": "said:pru-dragged"
+        },
+        {
+          "id": "pru-x-laidoff",
+          "kind": "impeach",
+          "topic": "Laid off already",
+          "lines": [
+            "d2-08.cross.player.02",
+            "d2-08.cross.pruitt.02"
+          ],
+          "effects": {
+            "damages": -12
+          },
+          "credibility": 25,
+          "requires": [
+            "ev:layoff"
+          ],
+          "after": "said:pru-wages"
+        },
+        {
+          "id": "pru-x-drunk",
+          "kind": "question",
+          "topic": "0.19",
+          "lines": [
+            "d2-08.cross.player.03",
+            "d2-08.cross.pruitt.03"
+          ],
+          "effects": {
+            "fall": -5
+          },
+          "requires": [
+            "ev:hospital"
+          ]
+        },
+        {
+          "id": "pru-x-swing",
+          "kind": "question",
+          "topic": "The swing",
+          "lines": [
+            "d2-08.cross.player.04",
+            "d2-08.cross.pruitt.04"
+          ],
+          "effects": {
+            "fall": -5
+          },
+          "requires": [
+            "fact:grace-saw"
+          ]
+        },
+        {
+          "id": "pru-x-press",
+          "kind": "press",
+          "topic": "You came for a fight",
+          "lines": [
+            "d2-08.cross.player.05",
+            "d2-08.cross.pruitt.05"
+          ],
+          "effects": {
+            "force": -4,
+            "fall": -3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-08.cross.pruitt.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-08.broken.pruitt.01"
+        ],
+        "effects": {
+          "fall": -8,
+          "force": -4
+        }
+      }
+    },
+    {
+      "id": "brodeur",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "bro-rough",
+          "topic": "Rough handling",
+          "lines": [
+            "d2-08.direct.strand.05",
+            "d2-08.direct.brodeur.01"
+          ],
+          "effects": {
+            "force": 5
+          }
+        },
+        {
+          "id": "bro-wrist",
+          "topic": "After",
+          "lines": [
+            "d2-08.direct.strand.06",
+            "d2-08.direct.brodeur.02"
+          ],
+          "effects": {
+            "damages": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bro-x-left",
+          "kind": "impeach",
+          "topic": "He went home at midnight",
+          "lines": [
+            "d2-08.cross.player.06",
+            "d2-08.cross.brodeur.01"
+          ],
+          "effects": {
+            "force": -6
+          },
+          "credibility": 25,
+          "requires": [
+            "fact:dez-left"
+          ],
+          "after": "said:bro-rough"
+        },
+        {
+          "id": "bro-x-drove",
+          "kind": "question",
+          "topic": "Drove him where",
+          "lines": [
+            "d2-08.cross.player.07",
+            "d2-08.cross.brodeur.02"
+          ],
+          "effects": {
+            "damages": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "marangoni",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "mar-called",
+          "topic": "He called first",
+          "lines": [
+            "d2-08.direct.player.01",
+            "d2-08.direct.marangoni.01"
+          ],
+          "effects": {
+            "force": -6
+          },
+          "requires": [
+            "fact:new-rule"
+          ]
+        },
+        {
+          "id": "mar-elbow",
+          "topic": "By the elbow",
+          "lines": [
+            "d2-08.direct.player.02",
+            "d2-08.direct.marangoni.02"
+          ],
+          "effects": {
+            "force": -6
+          }
+        },
+        {
+          "id": "mar-swing",
+          "topic": "The swing",
+          "lines": [
+            "d2-08.direct.player.03",
+            "d2-08.direct.marangoni.03"
+          ],
+          "effects": {
+            "fall": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mar-x-rule",
+          "kind": "question",
+          "topic": "\"We handle it ourselves\"",
+          "lines": [
+            "d2-08.cross.strand.01",
+            "d2-08.cross.marangoni.01"
+          ],
+          "effects": {
+            "force": 4
+          },
+          "requires": [
+            "fact:old-rule"
+          ]
+        },
+        {
+          "id": "mar-x-grip",
+          "kind": "question",
+          "topic": "Your grip",
+          "lines": [
+            "d2-08.cross.strand.02",
+            "d2-08.cross.marangoni.02"
+          ],
+          "effects": {
+            "force": 4
+          },
+          "requires": [
+            "fact:grabbed"
+          ]
+        },
+        {
+          "id": "mar-x-press",
+          "kind": "press",
+          "topic": "Bouncer",
+          "lines": [
+            "d2-08.cross.strand.03",
+            "d2-08.cross.marangoni.03"
+          ],
+          "effects": {
+            "force": 4
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-08.cross.marangoni.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-08.broken.marangoni.01"
+        ],
+        "effects": {
+          "force": 8
+        }
+      }
+    },
+    {
+      "id": "abernathy",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 80,
+      "requires": [
+        "lead:grace"
+      ],
+      "direct": [
+        {
+          "id": "abe-elbow",
+          "topic": "Like your uncle",
+          "lines": [
+            "d2-08.direct.player.04",
+            "d2-08.direct.abernathy.01"
+          ],
+          "effects": {
+            "force": -7
+          }
+        },
+        {
+          "id": "abe-yank",
+          "topic": "He yanked loose",
+          "lines": [
+            "d2-08.direct.player.05",
+            "d2-08.direct.abernathy.02"
+          ],
+          "effects": {
+            "fall": -9
+          }
+        },
+        {
+          "id": "abe-light",
+          "topic": "The light",
+          "lines": [
+            "d2-08.direct.player.06",
+            "d2-08.direct.abernathy.03"
+          ],
+          "effects": {
+            "fall": -3,
+            "force": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "abe-x-friend",
+          "kind": "question",
+          "topic": "Friends with the bar",
+          "lines": [
+            "d2-08.cross.strand.04",
+            "d2-08.cross.abernathy.01"
+          ],
+          "effects": {
+            "fall": 2
+          }
+        },
+        {
+          "id": "abe-x-busy",
+          "kind": "question",
+          "topic": "A Friday rush",
+          "lines": [
+            "d2-08.cross.strand.05",
+            "d2-08.cross.abernathy.02"
+          ],
+          "effects": {
+            "fall": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kostash",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "kos-rule",
+          "topic": "The new rule",
+          "lines": [
+            "d2-08.direct.player.07",
+            "d2-08.direct.kostash.01"
+          ],
+          "effects": {
+            "force": -6
+          },
+          "requires": [
+            "fact:new-rule"
+          ]
+        },
+        {
+          "id": "kos-salt",
+          "topic": "The salt log",
+          "lines": [
+            "d2-08.direct.player.08",
+            "d2-08.direct.kostash.02"
+          ],
+          "effects": {
+            "fall": -6
+          },
+          "requires": [
+            "ev:salt-log"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kos-x-old",
+          "kind": "question",
+          "topic": "The old rule",
+          "lines": [
+            "d2-08.cross.strand.06",
+            "d2-08.cross.kostash.01"
+          ],
+          "effects": {
+            "force": 4
+          },
+          "requires": [
+            "fact:old-rule"
+          ]
+        },
+        {
+          "id": "kos-x-icy",
+          "kind": "question",
+          "topic": "January steps",
+          "lines": [
+            "d2-08.cross.strand.07",
+            "d2-08.cross.kostash.02"
+          ],
+          "effects": {
+            "fall": 2
+          },
+          "requires": [
+            "fact:icy"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "photo-ex",
+      "name": "Pruitt's X-ray",
+      "description": "A fractured left wrist, the day after the fall.",
+      "side": "claim",
+      "through": [
+        "pruitt"
+      ],
+      "effects": {
+        "damages": 5
+      },
+      "requires": [
+        "fact:xray"
+      ],
+      "lines": [
+        "d2-08.exhibit.strand.01"
+      ]
+    },
+    {
+      "id": "call-ex",
+      "name": "the 911 call",
+      "description": "12:58 a.m.: \"Banned guy in our kitchen... I'm going to walk him out the back.\" \"Units are busy, twenty minutes.\" \"I'll be gentle.\"",
+      "side": "defence",
+      "through": [
+        "marangoni",
+        "pruitt"
+      ],
+      "effects": {
+        "force": -7
+      },
+      "requires": [
+        "ev:911"
+      ],
+      "lines": [
+        "d2-08.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "door-ex",
+      "name": "the front door audio",
+      "description": "12:40 a.m.: \"You're banned, Shane.\" \"Fine. I'll come in the back like last time.\"",
+      "side": "defence",
+      "through": [
+        "marangoni",
+        "pruitt"
+      ],
+      "effects": {
+        "force": -5
+      },
+      "requires": [
+        "ev:door-audio"
+      ],
+      "lines": [
+        "d2-08.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "hospital-ex",
+      "name": "the hospital records",
+      "description": "Blood alcohol 0.19. Fracture consistent with a fall backwards onto an outstretched hand. Cleared for full duties at seven weeks.",
+      "side": "defence",
+      "through": [
+        "pruitt"
+      ],
+      "effects": {
+        "fall": -5,
+        "damages": -5
+      },
+      "requires": [
+        "ev:hospital"
+      ],
+      "lines": [
+        "d2-08.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "layoff-ex",
+      "name": "the employer's letter",
+      "description": "Seasonal layoff December 15th; recalled March 1st; returned to work March 1st.",
+      "side": "defence",
+      "through": [
+        "pruitt",
+        "brodeur"
+      ],
+      "effects": {
+        "damages": -8
+      },
+      "requires": [
+        "ev:layoff"
+      ],
+      "lines": [
+        "d2-08.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "salt-ex",
+      "name": "the salt log",
+      "description": "Back steps salted 11:00 p.m. and 12:30 a.m., initialled.",
+      "side": "defence",
+      "through": [
+        "kostash",
+        "marangoni"
+      ],
+      "effects": {
+        "fall": -5
+      },
+      "requires": [
+        "ev:salt-log"
+      ],
+      "lines": [
+        "d2-08.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-called",
+      "party": "defence",
+      "label": "He called first",
+      "issue": "force",
+      "delta": -6,
+      "needs": [
+        "exhibit:call-ex"
+      ],
+      "lines": [
+        "d2-08.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-back",
+      "party": "defence",
+      "label": "\"Like last time\"",
+      "issue": "force",
+      "delta": -5,
+      "needs": [
+        "impeached:pru-x-back"
+      ],
+      "lines": [
+        "d2-08.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-swung",
+      "party": "defence",
+      "label": "He swung",
+      "issue": "fall",
+      "delta": -7,
+      "needs": [
+        "said:abe-yank"
+      ],
+      "lines": [
+        "d2-08.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-salted",
+      "party": "defence",
+      "label": "Salted twice",
+      "issue": "fall",
+      "delta": -4,
+      "needs": [
+        "exhibit:salt-ex"
+      ],
+      "lines": [
+        "d2-08.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-no-loss",
+      "party": "defence",
+      "label": "Not one lost day",
+      "issue": "damages",
+      "delta": -8,
+      "needs": [
+        "impeached:pru-x-laidoff"
+      ],
+      "lines": [
+        "d2-08.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-hearsay",
+      "party": "defence",
+      "label": "Gone home",
+      "issue": "force",
+      "delta": -4,
+      "needs": [
+        "impeached:bro-x-left"
+      ],
+      "lines": [
+        "d2-08.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-old-rule",
+      "party": "claim",
+      "label": "\"We handle it ourselves\"",
+      "issue": "force",
+      "delta": 5,
+      "needs": [
+        "said:kos-x-old"
+      ],
+      "lines": [
+        "d2-08.closing.strand.01"
+      ]
+    },
+    {
+      "id": "k-twisted",
+      "party": "claim",
+      "label": "Twisted up his back",
+      "issue": "force",
+      "delta": 6,
+      "needs": [
+        "said:pru-dragged"
+      ],
+      "lines": [
+        "d2-08.closing.strand.02"
+      ]
+    },
+    {
+      "id": "k-squeezed",
+      "party": "claim",
+      "label": "\"Maybe I squeezed\"",
+      "issue": "force",
+      "delta": 7,
+      "needs": [
+        "broken:marangoni"
+      ],
+      "lines": [
+        "d2-08.closing.strand.03"
+      ]
+    },
+    {
+      "id": "k-wages",
+      "party": "claim",
+      "label": "Twelve weeks",
+      "issue": "damages",
+      "delta": 6,
+      "needs": [
+        "said:pru-wages"
+      ],
+      "lines": [
+        "d2-08.closing.strand.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-08.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Shane Pruitt is suing the Ballast Room. You remember Shane Pruitt."
+    },
+    {
+      "id": "d2-08.intake.player.01",
+      "speaker": "player",
+      "text": "He was waiting by the staff door with a grudge."
+    },
+    {
+      "id": "d2-08.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "He got in through it this time. Teo walked him out, he fell down the back steps, and now he wants fourteen and a half thousand dollars from Nadia Kostash. Pamela Strand took it on contingency, so she only gets paid if he does."
+    },
+    {
+      "id": "d2-08.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Judge Bergeron. Strand will make it about a bar that handles things itself and a doorman who grabbed a drunk. Find out exactly what happened on those four steps."
+    },
+    {
+      "id": "d2-08.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Mr. Marangoni used the force any doorman would, and called the police before he used it. Mr. Pruitt fell because he wrenched free and swung. The claim is dismissed."
+    },
+    {
+      "id": "d2-08.outcome.kostash.01",
+      "speaker": "kostash",
+      "text": "No more handling it ourselves. I've said it to Teo, I've said it to the kitchen. We call. We called. And it still came to this.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Ostrander will like this one. A dismissed claim is money the client keeps."
+    },
+    {
+      "id": "d2-08.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Judgment for the plaintiff in part. Ms. Kostash pays what was proved; the rest is dismissed."
+    },
+    {
+      "id": "d2-08.outcome.kostash.02",
+      "speaker": "kostash",
+      "text": "Part of it. For a man who broke into my kitchen. Fine.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Find the part Bergeron believed. With Pruitt it's usually the money he says he lost."
+    },
+    {
+      "id": "d2-08.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "I find the doorman used more force than he needed on icy steps, and the bar answers for him. Judgment for the plaintiff."
+    },
+    {
+      "id": "d2-08.outcome.kostash.03",
+      "speaker": "kostash",
+      "text": "I put in the camera after the last lawsuit. I started calling the police. What else was I meant to do?",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Strand made the bar's old habits the defendant. Read where she did it."
+    },
+    {
+      "id": "d2-08.opening.strand.01",
+      "speaker": "strand",
+      "text": "The Ballast Room has a famous rule, Your Honour: no police unless somebody's bleeding. They handle it themselves. This is what handling it looks like."
+    },
+    {
+      "id": "d2-08.opening.strand.02",
+      "speaker": "strand",
+      "text": "Four concrete steps in January, and a doorman dragging a man down them by the arm."
+    },
+    {
+      "id": "d2-08.opening.strand.03",
+      "speaker": "strand",
+      "text": "Mr. Pruitt hangs drywall for a living. Twelve weeks without a working wrist is twelve weeks without a paycheque."
+    },
+    {
+      "id": "d2-08.lead.kostash.01",
+      "speaker": "kostash",
+      "text": "No more \"we handle it\". After that trial I made a new rule: you call. Teo called. He called before he laid a finger on him."
+    },
+    {
+      "id": "d2-08.lead.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Teo had him by the elbow like you'd walk your uncle home. Shane yanked loose, turned to take a swing, and went down backwards. Teo was holding the door the whole time."
+    },
+    {
+      "id": "d2-08.lead.player.01",
+      "speaker": "player",
+      "text": "Backwards, onto an outstretched hand. And cleared for full work at seven weeks, not twelve."
+    },
+    {
+      "id": "d2-08.lead.player.02",
+      "speaker": "player",
+      "text": "Laid off on December fifteenth, before he ever fell. Back on March first, as planned. Not one lost day."
+    },
+    {
+      "id": "d2-08.lead.player.03",
+      "speaker": "player",
+      "text": "\"I'll be gentle.\" At 12:58, before any of it. And the police were twenty minutes out."
+    },
+    {
+      "id": "d2-08.lead.player.04",
+      "speaker": "player",
+      "text": "\"I'll come in the back like last time.\" He told them what he was going to do."
+    },
+    {
+      "id": "d2-08.lead.player.05",
+      "speaker": "player",
+      "text": "Salted at eleven and twelve thirty. Initialled, both times."
+    },
+    {
+      "id": "d2-08.lead.player.06",
+      "speaker": "player",
+      "text": "He went home at midnight. Everything he'll say about the steps, he heard from Shane."
+    },
+    {
+      "id": "d2-08.lead.player.07",
+      "speaker": "player",
+      "text": "Two-year-old hockey clips. A day gone."
+    },
+    {
+      "id": "d2-08.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Granted. What happened in that alley last year was tried already. We're here about four steps in January."
+    },
+    {
+      "id": "d2-08.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Denied. It's part of the history between these people. I'll give it the little weight it deserves.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-08.offer.strand.01",
+      "speaker": "strand",
+      "text": "Six thousand, Counsel, and nobody has to hear about the Ballast Room's colourful history again. A bargain. I'd take it before Judge Bergeron meets my client's wrist."
+    },
+    {
+      "id": "d2-08.opening.player.01",
+      "speaker": "player",
+      "text": "Teo Marangoni walked Shane Pruitt out by the elbow. No more than that."
+    },
+    {
+      "id": "d2-08.opening.player.02",
+      "speaker": "player",
+      "text": "And before he touched him, he called the police. They were twenty minutes away."
+    },
+    {
+      "id": "d2-08.opening.player.03",
+      "speaker": "player",
+      "text": "Mr. Pruitt was banned. He came in through the kitchen."
+    },
+    {
+      "id": "d2-08.opening.player.04",
+      "speaker": "player",
+      "text": "At the top of those steps, Mr. Pruitt yanked his arm free and turned to swing at the doorman."
+    },
+    {
+      "id": "d2-08.opening.player.05",
+      "speaker": "player",
+      "text": "He fell backwards, onto his own outstretched hand. The hospital says so."
+    },
+    {
+      "id": "d2-08.opening.player.06",
+      "speaker": "player",
+      "text": "Two weeks before he fell, Mr. Pruitt was laid off for the season. He was recalled on March first, and went back on March first."
+    },
+    {
+      "id": "d2-08.opening.player.07",
+      "speaker": "player",
+      "text": "His own hand clinic cleared him for full duties in seven weeks, not twelve."
+    },
+    {
+      "id": "d2-08.direct.strand.01",
+      "speaker": "strand",
+      "text": "What did the doorman do?"
+    },
+    {
+      "id": "d2-08.direct.pruitt.01",
+      "speaker": "pruitt",
+      "text": "Grabbed my arm, twisted it up my back and shoved me down the stairs. I didn't have a chance.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-08.direct.strand.02",
+      "speaker": "strand",
+      "text": "How long were you off work?"
+    },
+    {
+      "id": "d2-08.direct.pruitt.02",
+      "speaker": "pruitt",
+      "text": "Twelve weeks. You can't hang board with one hand. That's nine thousand six hundred in wages."
+    },
+    {
+      "id": "d2-08.direct.strand.03",
+      "speaker": "strand",
+      "text": "And the pain?"
+    },
+    {
+      "id": "d2-08.direct.pruitt.03",
+      "speaker": "pruitt",
+      "text": "Still aches when it's cold. Which is always."
+    },
+    {
+      "id": "d2-08.direct.strand.04",
+      "speaker": "strand",
+      "text": "Is this the first time the Ballast Room has hurt you?"
+    },
+    {
+      "id": "d2-08.direct.pruitt.04",
+      "speaker": "pruitt",
+      "text": "Their cook broke my nose last year. Same alley. They've got a thing about me."
+    },
+    {
+      "id": "d2-08.cross.player.01",
+      "speaker": "player",
+      "text": "Before any of this, at 12:40, you were turned away at the front door, and the camera recorded you: \"I'll come in the back like last time.\" You were banned, and you came in through the kitchen."
+    },
+    {
+      "id": "d2-08.cross.pruitt.01",
+      "speaker": "pruitt",
+      "text": "I wanted to talk to Nadia. That's all.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-08.cross.player.02",
+      "speaker": "player",
+      "text": "Twelve weeks of wages. Your contractor laid you off for the season on December fifteenth, two weeks before you fell, and recalled you on March first. You went back on March first. Which day did the wrist cost you?"
+    },
+    {
+      "id": "d2-08.cross.pruitt.02",
+      "speaker": "pruitt",
+      "text": "I... I could've picked up side work.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08.cross.player.03",
+      "speaker": "player",
+      "text": "Your blood alcohol at the hospital was 0.19."
+    },
+    {
+      "id": "d2-08.cross.pruitt.03",
+      "speaker": "pruitt",
+      "text": "I'd had a few."
+    },
+    {
+      "id": "d2-08.cross.player.04",
+      "speaker": "player",
+      "text": "At the top of the steps, you pulled your arm free and turned to hit him, didn't you?"
+    },
+    {
+      "id": "d2-08.cross.pruitt.04",
+      "speaker": "pruitt",
+      "text": "I pulled away. Anybody would."
+    },
+    {
+      "id": "d2-08.cross.player.05",
+      "speaker": "player",
+      "text": "You went round the back looking for a fight, Mr. Pruitt, the same as last time, didn't you?"
+    },
+    {
+      "id": "d2-08.cross.pruitt.05",
+      "speaker": "pruitt",
+      "text": "Yeah, maybe I did! And their guy gave me one!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-08.cross.pruitt.06",
+      "speaker": "pruitt",
+      "text": "I went to talk. They're the ones who get physical.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-08.broken.pruitt.01",
+      "speaker": "pruitt",
+      "text": "Fine. I swung at him. I slipped. But he shouldn't have had his hands on me.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-08.direct.strand.05",
+      "speaker": "strand",
+      "text": "What do you know about how the Ballast Room's staff treat people?"
+    },
+    {
+      "id": "d2-08.direct.brodeur.01",
+      "speaker": "brodeur",
+      "text": "They're rough. Everybody knows. Shane came out of there with his arm wrecked."
+    },
+    {
+      "id": "d2-08.direct.strand.06",
+      "speaker": "strand",
+      "text": "How was Mr. Pruitt after?"
+    },
+    {
+      "id": "d2-08.direct.brodeur.02",
+      "speaker": "brodeur",
+      "text": "Couldn't do nothing for weeks. I drove him everywhere."
+    },
+    {
+      "id": "d2-08.cross.player.06",
+      "speaker": "player",
+      "text": "You went home at midnight. Mr. Pruitt went round the back after one. Everything you've said about the steps, he told you the next day, didn't he?"
+    },
+    {
+      "id": "d2-08.cross.brodeur.01",
+      "speaker": "brodeur",
+      "text": "Well... yeah. He told me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08.cross.player.07",
+      "speaker": "player",
+      "text": "You drove him everywhere. To work?"
+    },
+    {
+      "id": "d2-08.cross.brodeur.02",
+      "speaker": "brodeur",
+      "text": "He wasn't working. Nobody hangs board in January."
+    },
+    {
+      "id": "d2-08.direct.player.01",
+      "speaker": "player",
+      "text": "What did you do when you found Mr. Pruitt in the kitchen?"
+    },
+    {
+      "id": "d2-08.direct.marangoni.01",
+      "speaker": "marangoni",
+      "text": "Asked him to leave. Twice. Then I called 911, like Nadia says now. They said twenty minutes."
+    },
+    {
+      "id": "d2-08.direct.player.02",
+      "speaker": "player",
+      "text": "How did you take him out?"
+    },
+    {
+      "id": "d2-08.direct.marangoni.02",
+      "speaker": "marangoni",
+      "text": "By the elbow. Walked him to the back door. I've walked a hundred guys out that way. Nobody falls."
+    },
+    {
+      "id": "d2-08.direct.player.03",
+      "speaker": "player",
+      "text": "What happened at the steps?"
+    },
+    {
+      "id": "d2-08.direct.marangoni.03",
+      "speaker": "marangoni",
+      "text": "He yanked his arm out of my hand and turned around swinging. Then he was gone, backwards. I was still holding the door."
+    },
+    {
+      "id": "d2-08.cross.strand.01",
+      "speaker": "strand",
+      "text": "Last year you heard a man threaten a cook and didn't call the police. The owner's rule. \"We handle it ourselves.\""
+    },
+    {
+      "id": "d2-08.cross.marangoni.01",
+      "speaker": "marangoni",
+      "text": "Two years ago. Not now."
+    },
+    {
+      "id": "d2-08.cross.strand.02",
+      "speaker": "strand",
+      "text": "You had hold of his arm hard enough that he had to yank it free."
+    },
+    {
+      "id": "d2-08.cross.marangoni.02",
+      "speaker": "marangoni",
+      "text": "I had hold of his elbow. He's a big guy."
+    },
+    {
+      "id": "d2-08.cross.strand.03",
+      "speaker": "strand",
+      "text": "You're a bouncer, Mr. Marangoni. You like it. You liked putting Shane Pruitt down those steps, didn't you?"
+    },
+    {
+      "id": "d2-08.cross.marangoni.03",
+      "speaker": "marangoni",
+      "text": "No! I didn't! I called the cops, I didn't want any of it!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08.cross.marangoni.04",
+      "speaker": "marangoni",
+      "text": "I called the police first, ma'am. People who like it don't call.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-08.broken.marangoni.01",
+      "speaker": "marangoni",
+      "text": "Maybe I squeezed. He's the guy who got Marcus charged. Maybe I squeezed.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08.direct.player.04",
+      "speaker": "player",
+      "text": "What did you see on the back steps?"
+    },
+    {
+      "id": "d2-08.direct.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Teo had him by the elbow like you'd walk your uncle home. Nothing rough."
+    },
+    {
+      "id": "d2-08.direct.player.05",
+      "speaker": "player",
+      "text": "And then?"
+    },
+    {
+      "id": "d2-08.direct.abernathy.02",
+      "speaker": "abernathy",
+      "text": "Shane yanked loose at the top step, spun round to take a swing at Teo, and went down backwards. Teo was holding the door the whole time."
+    },
+    {
+      "id": "d2-08.direct.player.06",
+      "speaker": "player",
+      "text": "Could you see clearly?"
+    },
+    {
+      "id": "d2-08.direct.abernathy.03",
+      "speaker": "abernathy",
+      "text": "There's a light right over that door. I've parked there every Friday for six years."
+    },
+    {
+      "id": "d2-08.cross.strand.04",
+      "speaker": "strand",
+      "text": "You're friendly with the Ballast Room, Ms. Abernathy. Your truck lives off its customers."
+    },
+    {
+      "id": "d2-08.cross.abernathy.01",
+      "speaker": "abernathy",
+      "text": "My truck lives off perogies. I'd tell you if Teo did something wrong. I've told on worse."
+    },
+    {
+      "id": "d2-08.cross.strand.05",
+      "speaker": "strand",
+      "text": "One a.m. on a Friday. You had a line-up. You were watching your fryer, not the steps."
+    },
+    {
+      "id": "d2-08.cross.abernathy.02",
+      "speaker": "abernathy",
+      "text": "I was between orders. I looked because Shane was yelling."
+    },
+    {
+      "id": "d2-08.direct.player.07",
+      "speaker": "player",
+      "text": "What's the Ballast Room's rule now when someone won't leave?"
+    },
+    {
+      "id": "d2-08.direct.kostash.01",
+      "speaker": "kostash",
+      "text": "You call the police. Then, if you have to, you walk them out by the elbow, never anything more. I wrote it on the wall by the kitchen door."
+    },
+    {
+      "id": "d2-08.direct.player.08",
+      "speaker": "player",
+      "text": "Were the back steps salted that night?"
+    },
+    {
+      "id": "d2-08.direct.kostash.02",
+      "speaker": "kostash",
+      "text": "Eleven and twelve thirty. It's in the log, initialled."
+    },
+    {
+      "id": "d2-08.cross.strand.06",
+      "speaker": "strand",
+      "text": "For years your rule was \"no police unless somebody's bleeding\". That was your rule, wasn't it?"
+    },
+    {
+      "id": "d2-08.cross.kostash.01",
+      "speaker": "kostash",
+      "text": "It was. It isn't now. It took a court case to teach me."
+    },
+    {
+      "id": "d2-08.cross.strand.07",
+      "speaker": "strand",
+      "text": "Concrete steps in January. Salt doesn't work at minus thirty, does it?"
+    },
+    {
+      "id": "d2-08.cross.kostash.02",
+      "speaker": "kostash",
+      "text": "It was minus twelve that night. It works fine at minus twelve."
+    },
+    {
+      "id": "d2-08.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "My client's X-ray, Your Honour. A drywaller's wrist."
+    },
+    {
+      "id": "d2-08.exhibit.player.01",
+      "speaker": "player",
+      "text": "The 911 recording, Your Honour. Before anyone touched anyone."
+    },
+    {
+      "id": "d2-08.exhibit.player.02",
+      "speaker": "player",
+      "text": "The front door camera, with sound. 12:40."
+    },
+    {
+      "id": "d2-08.exhibit.player.03",
+      "speaker": "player",
+      "text": "Mr. Pruitt's own hospital records."
+    },
+    {
+      "id": "d2-08.exhibit.player.04",
+      "speaker": "player",
+      "text": "Mr. Pruitt's employer's letter. Look at the dates."
+    },
+    {
+      "id": "d2-08.exhibit.player.05",
+      "speaker": "player",
+      "text": "The salt log for the back steps."
+    },
+    {
+      "id": "d2-08.closing.player.01",
+      "speaker": "player",
+      "text": "\"I'll be gentle,\" said to a 911 dispatcher before anyone touched anyone."
+    },
+    {
+      "id": "d2-08.closing.player.02",
+      "speaker": "player",
+      "text": "He told the doorman he'd come in the back. Then he did."
+    },
+    {
+      "id": "d2-08.closing.player.03",
+      "speaker": "player",
+      "text": "He yanked loose and swung, and fell backwards. Ms. Abernathy saw it under the light."
+    },
+    {
+      "id": "d2-08.closing.player.04",
+      "speaker": "player",
+      "text": "The steps were salted twice before one a.m."
+    },
+    {
+      "id": "d2-08.closing.player.05",
+      "speaker": "player",
+      "text": "He was laid off before the fall and back at work the day he was recalled."
+    },
+    {
+      "id": "d2-08.closing.player.06",
+      "speaker": "player",
+      "text": "Mr. Brodeur had gone home. Everything he knows, Mr. Pruitt told him."
+    },
+    {
+      "id": "d2-08.closing.strand.01",
+      "speaker": "strand",
+      "text": "\"No police unless somebody's bleeding.\" Somebody was."
+    },
+    {
+      "id": "d2-08.closing.strand.02",
+      "speaker": "strand",
+      "text": "His arm twisted up his back, and down four concrete steps."
+    },
+    {
+      "id": "d2-08.closing.strand.03",
+      "speaker": "strand",
+      "text": "Even the doorman says he squeezed."
+    },
+    {
+      "id": "d2-08.closing.strand.04",
+      "speaker": "strand",
+      "text": "Twelve weeks without a working wrist."
+    },
+    {
+      "id": "d2-08.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "You got Marcus Thibodeau acquitted of hitting Pruitt. Pruitt hasn't forgotten, and he'll make sure Bergeron hasn't either."
+    },
+    {
+      "id": "d2-08.recall.amadi.02",
+      "speaker": "amadi",
+      "text": "Marcus was convicted of hitting Pruitt, on your file. Pruitt will be very sure of himself. Let him be."
+    },
+    {
+      "id": "d2-08.recall.abernathy.01",
+      "speaker": "abernathy",
+      "text": "You got my deposit back from Rennick, so I'm here for you this time. Don't tell my fryer.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-08.recall.abernathy.02",
+      "speaker": "abernathy",
+      "text": "We lost to Rennick together. I'm still here. Let's not lose to Shane Pruitt."
+    },
+    {
+      "id": "d2-08.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I remember you bullying a witness in this room. Mr. Pruitt is unpleasant. He is still a witness.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-08.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. You've been careful with witnesses in this room. Mr. Pruitt is hard to be careful with. Try."
+    },
+    {
+      "id": "d2-08.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. My notes from your last time here aren't warm. Let's improve them.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-08.recall.strand.01",
+      "speaker": "strand",
+      "text": "You again. I'm on contingency this time, Counsel, so if you win, I don't eat. Please lose.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-08.recall.strand.02",
+      "speaker": "strand",
+      "text": "Counsel. I've told my client all about you. He wasn't impressed. I was.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-08.recall.strand.03",
+      "speaker": "strand",
+      "text": "Counsel! How lovely. I'll try to keep it short.",
+      "emotion": "smug"
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-03-last-call:win"
+      ],
+      "lines": [
+        "d2-08.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-03-last-call:loss"
+      ],
+      "lines": [
+        "d2-08.recall.amadi.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d2-02-cold-room:win"
+      ],
+      "lines": [
+        "d2-08.recall.abernathy.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d2-02-cold-room:loss"
+      ],
+      "lines": [
+        "d2-08.recall.abernathy.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-08.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-08.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-08.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten-twice"
+      ],
+      "lines": [
+        "d2-08.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "unless": [
+        "memory:strand:beaten-twice"
+      ],
+      "lines": [
+        "d2-08.recall.strand.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:lost"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-08.recall.strand.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "bottle-opener",
+    "name": "A Ballast Room bottle opener",
+    "description": "Brass, heavy, engraved on the back by the kitchen: \"WE CALL NOW.\" From Nadia Kostash and Teo Marangoni."
+  }
+}
