@@ -1,0 +1,1836 @@
+{
+  "id": "c1-04-snowbank",
+  "title": "R. v. Haugen",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Uttering threats (to burn a garage)",
+    "summary": "On Bluffside Crescent in Calder Heights, after a winter of snow blown onto his driveway, Leonard Haugen, 63, shouted at his neighbour Curtis Bellamy from the end of his drive. Bellamy says the words were \"I'll burn your garage down\". Haugen says \"bury\", as in snow. A doorbell camera caught it, and so did the wind.",
+    "client": "haugen",
+    "prepDays": 4,
+    "lines": [
+      "c1-04.intake.crake.01",
+      "c1-04.intake.crake.02",
+      "c1-04.intake.player.01",
+      "c1-04.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-04.outcome.bergeron.01",
+      "c1-04.outcome.anjali.01",
+      "c1-04.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-04.outcome.bergeron.02",
+      "c1-04.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-04.outcome.bergeron.03",
+      "c1-04.outcome.bellamy.01",
+      "c1-04.outcome.crake.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "haugen",
+      "name": "Leonard Haugen",
+      "role": "the accused, 63, retired"
+    },
+    {
+      "id": "bellamy",
+      "name": "Curtis Bellamy",
+      "role": "the complainant, his neighbour"
+    },
+    {
+      "id": "anjali",
+      "name": "Anjali Bellamy",
+      "role": "the complainant's wife"
+    },
+    {
+      "id": "natarajan",
+      "name": "Constable Meera Natarajan",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "varnum",
+      "name": "Dr. Ilse Varnum",
+      "role": "forensic audio examiner"
+    },
+    {
+      "id": "joyce",
+      "name": "Joyce Haugen",
+      "role": "the accused's wife"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [],
+    "themes": [
+      {
+        "id": "bury",
+        "label": "Bury, in snow",
+        "issues": [
+          "words"
+        ],
+        "lines": [
+          "c1-04.opening.feist.01"
+        ]
+      },
+      {
+        "id": "wind",
+        "label": "The wind took the word",
+        "issues": [
+          "words"
+        ],
+        "lines": [
+          "c1-04.opening.feist.02"
+        ]
+      },
+      {
+        "id": "blowing-off",
+        "label": "Blowing off steam",
+        "issues": [
+          "serious"
+        ],
+        "lines": [
+          "c1-04.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "words",
+      "name": "Burn, not bury",
+      "question": "Did Haugen say he'd burn the garage?",
+      "start": 79
+    },
+    {
+      "id": "serious",
+      "name": "Meant seriously",
+      "question": "Were the words meant to be taken seriously?",
+      "start": 70
+    },
+    {
+      "id": "aimed",
+      "name": "Aimed at Bellamy",
+      "question": "Were the words aimed at Curtis Bellamy?",
+      "start": 74
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "doorbell",
+        "label": "Get the Bellamys' doorbell clip",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every house on Bluffside Crescent has a camera on the door.",
+        "summary": "The clip: Haugen at the end of his drive, shouting across. \"I'll b— your garage, Bellamy!\" The name is clear. The key word is lost in a gust of wind. The defence gets the clip, wind and all.",
+        "reveals": [
+          "ev:doorbell"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:muffled"
+          ],
+          "note": "The doorbell clip, where the key word is lost in the wind."
+        },
+        "lines": [
+          "c1-04.lead.player.01"
+        ]
+      },
+      {
+        "id": "audio-expert",
+        "label": "Send the clip to a forensic audio examiner",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Expensive, slow, and the only way to hear through the wind.",
+        "requires": [
+          "ev:doorbell"
+        ],
+        "summary": "Dr. Ilse Varnum filtered out the wind: the word has an \"r\" and ends on an \"n\", with no \"d\" or \"ee\" at the end. \"Burn\", in her opinion, rated \"probable\". Her report, rating and all, goes to the defence.",
+        "reveals": [
+          "ev:enhanced"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:probable"
+          ],
+          "note": "Dr. Varnum's report, which rates \"burn\" as probable, not certain."
+        },
+        "lines": [
+          "c1-04.lead.varnum.01"
+        ]
+      },
+      {
+        "id": "meet-bellamys",
+        "label": "Meet Curtis and Anjali Bellamy",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Their side of the fence. And their side of the snowbank.",
+        "summary": "Anjali heard \"burn your garage\" through the kitchen window. A week earlier someone left a note in their mailbox: \"You'll be sorry.\" Curtis's own texts to Haugen that week call him a \"senile old crank\"; those go to the defence.",
+        "reveals": [
+          "fact:anjali-heard",
+          "ev:note"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:curtis-texts"
+          ],
+          "note": "Curtis's texts to Haugen that week, calling him a \"senile old crank\"."
+        },
+        "lines": [
+          "c1-04.lead.anjali.01",
+          "c1-04.lead.bellamy.01"
+        ]
+      },
+      {
+        "id": "ask-natarajan",
+        "label": "Ask Constable Natarajan about her notes",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She spoke to Haugen at his door the same night.",
+        "summary": "At his door Haugen told her, \"I told him I'd bury his garage. In snow.\" He showed her captions from a phone app his grandson ran on the clip. Her notebook, written up the next morning from Bellamy's complaint, quotes \"burn\". The defence gets that too.",
+        "reveals": [
+          "fact:app-captions",
+          "fact:his-words"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:notes-later"
+          ],
+          "note": "Natarajan wrote her notes up the next morning, from Bellamy's complaint."
+        },
+        "lines": [
+          "c1-04.lead.natarajan.01",
+          "c1-04.lead.natarajan.02"
+        ]
+      },
+      {
+        "id": "complaints",
+        "label": "Pull the police call history for the street",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Feuds leave a trail of calls.",
+        "summary": "Haugen called the police about Bellamy's snow three times this winter. The last call, two days before the shout, ends with the dispatcher's note: \"Caller says he'll deal with it himself.\"",
+        "reveals": [
+          "fact:feud"
+        ],
+        "lines": [
+          "c1-04.lead.player.02"
+        ]
+      },
+      {
+        "id": "street",
+        "label": "Walk Bluffside Crescent",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "See the snowbank everyone is fighting about.",
+        "summary": "Two driveways and one enormous snowbank, taller than the mailbox. It explains the feud. It proves nothing about burn or bury.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-04.lead.player.03"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-captions",
+      "label": "Keep out the phone app captions",
+      "argument": "The defence wants to show captions a free phone app produced from the clip, which say \"bury\". No one can be cross-examined about how the app decided. It's not expert evidence. Needs to know about the captions.",
+      "requires": [
+        "fact:app-captions"
+      ],
+      "grantedLines": [
+        "c1-04.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "c1-04.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a peace bond",
+    "terms": "The threats charge is withdrawn. Haugen enters a twelve-month peace bond: he stays off the Bellamys' property and has no contact with them. The snow, sadly, is not covered.",
+    "pressure": {
+      "ids": [
+        "ev:doorbell",
+        "ev:enhanced",
+        "fact:anjali-heard",
+        "ev:note"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-04.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "shouted-it",
+      "label": "He shouted a threat over a feud",
+      "summary": "At the end of a winter-long feud, he stood at the end of his drive and shouted that he'd burn his neighbour's garage down.",
+      "themes": [
+        {
+          "id": "his-name",
+          "label": "\"Bellamy\"",
+          "issues": [
+            "aimed"
+          ],
+          "lines": [
+            "c1-04.opening.player.01"
+          ]
+        },
+        {
+          "id": "burn",
+          "label": "Burn, not bury",
+          "issues": [
+            "words"
+          ],
+          "lines": [
+            "c1-04.opening.player.02"
+          ]
+        },
+        {
+          "id": "winter-long",
+          "label": "A winter-long feud",
+          "issues": [
+            "serious"
+          ],
+          "lines": [
+            "c1-04.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "through-the-wind",
+      "label": "The word, through the wind",
+      "requires": [
+        "ev:enhanced"
+      ],
+      "shift": {
+        "words": 3
+      },
+      "summary": "A forensic audio examiner filtered out the wind. The word has an \"r\" and ends on an \"n\". Bury ends on a vowel.",
+      "themes": [
+        {
+          "id": "ends-n",
+          "label": "It ends on an \"n\"",
+          "issues": [
+            "words"
+          ],
+          "lines": [
+            "c1-04.opening.player.04"
+          ]
+        },
+        {
+          "id": "clip-name",
+          "label": "His name, clear on the clip",
+          "issues": [
+            "aimed"
+          ],
+          "lines": [
+            "c1-04.opening.player.05"
+          ]
+        },
+        {
+          "id": "heard-it",
+          "label": "She heard it too",
+          "issues": [
+            "words",
+            "serious"
+          ],
+          "lines": [
+            "c1-04.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deal-with-it",
+      "label": "\"He'll deal with it himself\"",
+      "requires": [
+        "fact:feud",
+        "ev:note"
+      ],
+      "shift": {
+        "serious": 3
+      },
+      "summary": "Three police calls, a mailbox note that said \"You'll be sorry\", and two days before the shout, he told a dispatcher he'd deal with it himself.",
+      "themes": [
+        {
+          "id": "three-calls",
+          "label": "Three calls to police",
+          "issues": [
+            "serious"
+          ],
+          "lines": [
+            "c1-04.opening.player.07"
+          ]
+        },
+        {
+          "id": "himself",
+          "label": "He'd deal with it himself",
+          "issues": [
+            "serious"
+          ],
+          "lines": [
+            "c1-04.opening.player.08"
+          ]
+        },
+        {
+          "id": "sorry",
+          "label": "\"You'll be sorry\"",
+          "issues": [
+            "serious",
+            "aimed"
+          ],
+          "lines": [
+            "c1-04.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "bellamy",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "cur-heard",
+          "topic": "What Haugen shouted",
+          "effects": {
+            "words": 5,
+            "aimed": 4
+          },
+          "lines": [
+            "c1-04.direct.player.01",
+            "c1-04.direct.bellamy.01"
+          ]
+        },
+        {
+          "id": "cur-scared",
+          "topic": "How he took it",
+          "effects": {
+            "serious": 4
+          },
+          "lines": [
+            "c1-04.direct.player.02",
+            "c1-04.direct.bellamy.02"
+          ]
+        },
+        {
+          "id": "cur-texts-pre",
+          "topic": "His own texts",
+          "effects": {
+            "serious": 3
+          },
+          "requires": [
+            "fact:curtis-texts"
+          ],
+          "lines": [
+            "c1-04.direct.player.03",
+            "c1-04.direct.bellamy.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "cur-crank",
+          "kind": "question",
+          "topic": "\"Senile old crank\"",
+          "effects": {
+            "words": -4,
+            "serious": -2
+          },
+          "requires": [
+            "fact:curtis-texts"
+          ],
+          "lines": [
+            "c1-04.cross.feist.01",
+            "c1-04.cross.bellamy.01"
+          ]
+        },
+        {
+          "id": "cur-wind",
+          "kind": "question",
+          "topic": "The word lost in the wind",
+          "effects": {
+            "words": -2
+          },
+          "requires": [
+            "fact:muffled"
+          ],
+          "lines": [
+            "c1-04.cross.feist.02",
+            "c1-04.cross.bellamy.02"
+          ]
+        },
+        {
+          "id": "cur-snow",
+          "kind": "question",
+          "topic": "Where his snow goes",
+          "effects": {
+            "words": -2
+          },
+          "lines": [
+            "c1-04.cross.feist.03",
+            "c1-04.cross.bellamy.03"
+          ]
+        },
+        {
+          "id": "cur-press",
+          "kind": "press",
+          "topic": "Whether he wanted Haugen charged",
+          "effects": {
+            "serious": -4
+          },
+          "composure": 40,
+          "lines": [
+            "c1-04.cross.feist.04",
+            "c1-04.cross.bellamy.04"
+          ],
+          "holdLines": [
+            "c1-04.cross.bellamy.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "words": -5
+        },
+        "lines": [
+          "c1-04.broken.bellamy.01"
+        ]
+      }
+    },
+    {
+      "id": "anjali",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "lead:meet-bellamys"
+      ],
+      "direct": [
+        {
+          "id": "anj-heard",
+          "topic": "What she heard",
+          "effects": {
+            "words": 7
+          },
+          "lines": [
+            "c1-04.direct.player.04",
+            "c1-04.direct.anjali.01"
+          ]
+        },
+        {
+          "id": "anj-afraid",
+          "topic": "Whether she was afraid",
+          "effects": {
+            "serious": 5
+          },
+          "lines": [
+            "c1-04.direct.player.05",
+            "c1-04.direct.anjali.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "anj-window",
+          "kind": "question",
+          "topic": "The window and the furnace",
+          "effects": {
+            "words": -3
+          },
+          "lines": [
+            "c1-04.cross.feist.05",
+            "c1-04.cross.anjali.01"
+          ]
+        },
+        {
+          "id": "anj-husband",
+          "kind": "press",
+          "topic": "Whether her husband told her first",
+          "effects": {
+            "words": -3
+          },
+          "composure": 45,
+          "lines": [
+            "c1-04.cross.feist.06",
+            "c1-04.cross.anjali.02"
+          ],
+          "holdLines": [
+            "c1-04.cross.anjali.03"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "words": -6
+        },
+        "lines": [
+          "c1-04.broken.anjali.01"
+        ]
+      }
+    },
+    {
+      "id": "natarajan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "nat-attended",
+          "topic": "What she found",
+          "effects": {
+            "aimed": 3
+          },
+          "lines": [
+            "c1-04.direct.player.06",
+            "c1-04.direct.natarajan.01"
+          ]
+        },
+        {
+          "id": "nat-burn",
+          "topic": "What her notes record",
+          "effects": {
+            "words": 5
+          },
+          "lines": [
+            "c1-04.direct.player.07",
+            "c1-04.direct.natarajan.02"
+          ]
+        },
+        {
+          "id": "nat-his-words",
+          "topic": "What the accused told her",
+          "effects": {
+            "aimed": 4
+          },
+          "requires": [
+            "fact:his-words"
+          ],
+          "lines": [
+            "c1-04.direct.player.08",
+            "c1-04.direct.natarajan.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "nat-later",
+          "kind": "impeach",
+          "topic": "Notes written next morning from the complaint",
+          "effects": {
+            "words": -3
+          },
+          "credibility": 20,
+          "after": "said:nat-burn",
+          "requires": [
+            "fact:notes-later"
+          ],
+          "lines": [
+            "c1-04.cross.feist.07",
+            "c1-04.cross.natarajan.01"
+          ]
+        },
+        {
+          "id": "nat-bury",
+          "kind": "question",
+          "topic": "What Haugen said at the door",
+          "effects": {
+            "words": -3
+          },
+          "lines": [
+            "c1-04.cross.feist.08",
+            "c1-04.cross.natarajan.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varnum",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:audio-expert"
+      ],
+      "direct": [
+        {
+          "id": "var-method",
+          "topic": "What she did with the clip",
+          "effects": {
+            "words": 3
+          },
+          "lines": [
+            "c1-04.direct.player.09",
+            "c1-04.direct.varnum.01"
+          ]
+        },
+        {
+          "id": "var-burn",
+          "topic": "Her opinion",
+          "effects": {
+            "words": 8
+          },
+          "lines": [
+            "c1-04.direct.player.10",
+            "c1-04.direct.varnum.02"
+          ]
+        },
+        {
+          "id": "var-probable",
+          "topic": "What \"probable\" means",
+          "effects": {
+            "words": 3
+          },
+          "requires": [
+            "fact:probable"
+          ],
+          "lines": [
+            "c1-04.direct.player.11",
+            "c1-04.direct.varnum.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "var-not-certain",
+          "kind": "question",
+          "topic": "Not certain",
+          "effects": {
+            "words": -5
+          },
+          "requires": [
+            "fact:probable"
+          ],
+          "lines": [
+            "c1-04.cross.feist.09",
+            "c1-04.cross.varnum.01"
+          ]
+        },
+        {
+          "id": "var-paid",
+          "kind": "question",
+          "topic": "Who paid her",
+          "effects": {
+            "words": -2
+          },
+          "lines": [
+            "c1-04.cross.feist.10",
+            "c1-04.cross.varnum.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haugen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "hau-bury",
+          "topic": "What he shouted",
+          "effects": {
+            "words": -4
+          },
+          "lines": [
+            "c1-04.direct.feist.01",
+            "c1-04.direct.haugen.01"
+          ]
+        },
+        {
+          "id": "hau-steam",
+          "topic": "Whether he meant harm",
+          "effects": {
+            "serious": -5
+          },
+          "lines": [
+            "c1-04.direct.feist.02",
+            "c1-04.direct.haugen.02"
+          ]
+        },
+        {
+          "id": "hau-captions",
+          "topic": "His grandson's app",
+          "effects": {
+            "words": -2
+          },
+          "excludedBy": "exclude-captions",
+          "lines": [
+            "c1-04.direct.feist.03",
+            "c1-04.direct.haugen.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "hau-himself",
+          "kind": "impeach",
+          "topic": "\"I'll deal with it myself\"",
+          "effects": {
+            "serious": 7
+          },
+          "credibility": 30,
+          "after": "said:hau-steam",
+          "requires": [
+            "fact:feud"
+          ],
+          "lines": [
+            "c1-04.cross.player.01",
+            "c1-04.cross.haugen.01"
+          ]
+        },
+        {
+          "id": "hau-note",
+          "kind": "question",
+          "topic": "\"You'll be sorry\"",
+          "effects": {
+            "serious": 5,
+            "aimed": 2
+          },
+          "requires": [
+            "ev:note"
+          ],
+          "lines": [
+            "c1-04.cross.player.02",
+            "c1-04.cross.haugen.02"
+          ]
+        },
+        {
+          "id": "hau-name",
+          "kind": "question",
+          "topic": "Whom he was shouting at",
+          "effects": {
+            "aimed": 5
+          },
+          "lines": [
+            "c1-04.cross.player.03",
+            "c1-04.cross.haugen.03"
+          ]
+        },
+        {
+          "id": "hau-n",
+          "kind": "press",
+          "topic": "The word ends on an \"n\"",
+          "effects": {
+            "words": 6
+          },
+          "composure": 35,
+          "requires": [
+            "ev:enhanced"
+          ],
+          "lines": [
+            "c1-04.cross.player.04",
+            "c1-04.cross.haugen.04"
+          ],
+          "holdLines": [
+            "c1-04.cross.haugen.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "words": 6,
+          "serious": 3
+        },
+        "lines": [
+          "c1-04.broken.haugen.01"
+        ]
+      }
+    },
+    {
+      "id": "joyce",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "joy-step",
+          "topic": "What she heard from the step",
+          "effects": {
+            "words": -3
+          },
+          "lines": [
+            "c1-04.direct.feist.04",
+            "c1-04.direct.joyce.01"
+          ]
+        },
+        {
+          "id": "joy-gentle",
+          "topic": "Her husband",
+          "effects": {
+            "serious": -3
+          },
+          "lines": [
+            "c1-04.direct.feist.05",
+            "c1-04.direct.joyce.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "joy-wife",
+          "kind": "question",
+          "topic": "Forty years married",
+          "effects": {
+            "words": 2
+          },
+          "lines": [
+            "c1-04.cross.player.05",
+            "c1-04.cross.joyce.01"
+          ]
+        },
+        {
+          "id": "joy-behind",
+          "kind": "question",
+          "topic": "Where she stood",
+          "effects": {
+            "words": 3
+          },
+          "lines": [
+            "c1-04.cross.player.06",
+            "c1-04.cross.joyce.02"
+          ]
+        },
+        {
+          "id": "joy-angry",
+          "kind": "question",
+          "topic": "How angry he was",
+          "effects": {
+            "serious": 4
+          },
+          "lines": [
+            "c1-04.cross.player.07",
+            "c1-04.cross.joyce.03"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "clip",
+      "name": "the doorbell clip",
+      "description": "\"I'll b— your garage, Bellamy!\" The key word is lost in the wind.",
+      "side": "claim",
+      "through": [
+        "bellamy",
+        "natarajan"
+      ],
+      "effects": {
+        "aimed": 5,
+        "words": 2
+      },
+      "requires": [
+        "ev:doorbell"
+      ],
+      "lines": [
+        "c1-04.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "enhanced",
+      "name": "the cleaned recording",
+      "description": "The clip with the wind filtered out; the word ends on an \"n\".",
+      "side": "claim",
+      "through": [
+        "varnum"
+      ],
+      "effects": {
+        "words": 6
+      },
+      "requires": [
+        "ev:enhanced"
+      ],
+      "lines": [
+        "c1-04.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "mailbox-note",
+      "name": "the mailbox note",
+      "description": "\"You'll be sorry.\" Left a week before.",
+      "side": "claim",
+      "through": [
+        "bellamy",
+        "anjali"
+      ],
+      "effects": {
+        "serious": 4
+      },
+      "requires": [
+        "ev:note"
+      ],
+      "lines": [
+        "c1-04.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "captions",
+      "name": "the app captions",
+      "description": "A screenshot of a phone app's captions of the clip: \"bury\".",
+      "side": "defence",
+      "through": [
+        "haugen",
+        "joyce"
+      ],
+      "effects": {
+        "words": -3
+      },
+      "excludedBy": "exclude-captions",
+      "lines": [
+        "c1-04.exhibit.feist.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-name",
+      "party": "claim",
+      "label": "He said his name",
+      "issue": "aimed",
+      "delta": 4,
+      "needs": [
+        "said:hau-name"
+      ],
+      "lines": [
+        "c1-04.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-anjali",
+      "party": "claim",
+      "label": "She heard burn",
+      "issue": "words",
+      "delta": 6,
+      "needs": [
+        "said:anj-heard"
+      ],
+      "lines": [
+        "c1-04.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-n",
+      "party": "claim",
+      "label": "It ends on an \"n\"",
+      "issue": "words",
+      "delta": 6,
+      "needs": [
+        "said:var-burn"
+      ],
+      "lines": [
+        "c1-04.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-himself",
+      "party": "claim",
+      "label": "He'd deal with it himself",
+      "issue": "serious",
+      "delta": 5,
+      "needs": [
+        "impeached:hau-himself"
+      ],
+      "lines": [
+        "c1-04.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-note",
+      "party": "claim",
+      "label": "\"You'll be sorry\"",
+      "issue": "serious",
+      "delta": 4,
+      "needs": [
+        "exhibit:mailbox-note"
+      ],
+      "lines": [
+        "c1-04.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-afraid",
+      "party": "claim",
+      "label": "They moved the cars",
+      "issue": "serious",
+      "delta": 3,
+      "needs": [
+        "said:anj-afraid"
+      ],
+      "lines": [
+        "c1-04.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-wind",
+      "party": "defence",
+      "label": "The wind took the word",
+      "issue": "words",
+      "delta": -2,
+      "needs": [
+        "said:anj-window"
+      ],
+      "lines": [
+        "c1-04.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-later",
+      "party": "defence",
+      "label": "The officer's \"burn\" was the complaint's",
+      "issue": "words",
+      "delta": -2,
+      "needs": [
+        "impeached:nat-later"
+      ],
+      "lines": [
+        "c1-04.closing.feist.02"
+      ]
+    },
+    {
+      "id": "d-probable",
+      "party": "defence",
+      "label": "Probable is not certain",
+      "issue": "words",
+      "delta": -5,
+      "needs": [
+        "said:var-not-certain"
+      ],
+      "lines": [
+        "c1-04.closing.feist.03"
+      ]
+    },
+    {
+      "id": "d-crank",
+      "party": "defence",
+      "label": "A feud on both sides",
+      "issue": "serious",
+      "delta": -3,
+      "needs": [
+        "said:cur-crank"
+      ],
+      "lines": [
+        "c1-04.closing.feist.04"
+      ]
+    },
+    {
+      "id": "d-wife",
+      "party": "defence",
+      "label": "She was on the step",
+      "issue": "words",
+      "delta": -2,
+      "needs": [
+        "said:joy-step"
+      ],
+      "lines": [
+        "c1-04.closing.feist.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-04.intake.crake.01",
+      "speaker": "crake",
+      "text": "Uttering threats. Leonard Haugen, sixty-three, Bluffside Crescent in Calder Heights. His neighbour, Curtis Bellamy, says Haugen stood at the end of his driveway and shouted, \"I'll burn your garage down, Bellamy.\""
+    },
+    {
+      "id": "c1-04.intake.crake.02",
+      "speaker": "crake",
+      "text": "Haugen says he shouted \"bury\". As in snow. Bellamy has been blowing his snow onto Haugen's driveway all winter."
+    },
+    {
+      "id": "c1-04.intake.player.01",
+      "speaker": "player",
+      "text": "Burn or bury. One letter."
+    },
+    {
+      "id": "c1-04.intake.crake.03",
+      "speaker": "crake",
+      "text": "Two letters, and a whole case. There's a doorbell camera, and there's wind. Lorna Feist for the defence, Judge Bergeron. This one's harder than it looks, so don't let it look easy.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04.lead.player.01",
+      "speaker": "player",
+      "text": "\"I'll b— your garage, Bellamy!\" His name, clear as a bell. The word that matters, gone in the wind."
+    },
+    {
+      "id": "c1-04.lead.varnum.01",
+      "speaker": "varnum",
+      "text": "An r, then an n, and nothing after it. Bury ends on a vowel. This doesn't. Burn is probable. I don't say certain. Nobody honest does with wind."
+    },
+    {
+      "id": "c1-04.lead.anjali.01",
+      "speaker": "anjali",
+      "text": "I was at the sink. Burn your garage. I heard it. I've been scared to park in there since.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.lead.bellamy.01",
+      "speaker": "bellamy",
+      "text": "And this was in our mailbox the week before. You'll be sorry. Who else writes notes like that? He's seventy years old in his head.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04.lead.natarajan.01",
+      "speaker": "natarajan",
+      "text": "He said bury. In snow. Then he showed me captions on his grandson's phone. Some app."
+    },
+    {
+      "id": "c1-04.lead.natarajan.02",
+      "speaker": "natarajan",
+      "text": "I wrote it up the next morning from the complaint. That's how I was taught. Write it up once it's settled.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.lead.player.02",
+      "speaker": "player",
+      "text": "Three calls about snow. The last one, two days before: caller says he'll deal with it himself."
+    },
+    {
+      "id": "c1-04.lead.player.03",
+      "speaker": "player",
+      "text": "A snowbank taller than the mailbox, all on Haugen's side. I'd shout too. It proves nothing."
+    },
+    {
+      "id": "c1-04.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "I won't have a free app giving expert evidence, Ms. Feist, in either direction. The captions are excluded. Mr. Haugen can tell us what he said."
+    },
+    {
+      "id": "c1-04.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "What captions? I've seen none. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04.offer.feist.01",
+      "speaker": "feist",
+      "text": "A peace bond, Counsel. He stays away, they stay away, nobody goes to jail over a snowbank. Leonard's never been in trouble in sixty-three years."
+    },
+    {
+      "id": "c1-04.opening.player.01",
+      "speaker": "player",
+      "text": "He shouted it across the street, and he ended it with his neighbour's name."
+    },
+    {
+      "id": "c1-04.opening.player.02",
+      "speaker": "player",
+      "text": "Anjali Bellamy heard the word from her kitchen. It was burn."
+    },
+    {
+      "id": "c1-04.opening.player.03",
+      "speaker": "player",
+      "text": "This wasn't a joke between friends. It came at the end of a winter of anger."
+    },
+    {
+      "id": "c1-04.opening.player.04",
+      "speaker": "player",
+      "text": "You'll hear from an audio examiner. The word ends on an n. Bury doesn't."
+    },
+    {
+      "id": "c1-04.opening.player.05",
+      "speaker": "player",
+      "text": "The clip catches his neighbour's name perfectly. The threat was meant for him."
+    },
+    {
+      "id": "c1-04.opening.player.06",
+      "speaker": "player",
+      "text": "And Anjali Bellamy heard it with her own ears, and hasn't parked in her garage since."
+    },
+    {
+      "id": "c1-04.opening.player.07",
+      "speaker": "player",
+      "text": "He called the police about the snow three times this winter."
+    },
+    {
+      "id": "c1-04.opening.player.08",
+      "speaker": "player",
+      "text": "On the third call, two days before, he told the dispatcher he would deal with it himself."
+    },
+    {
+      "id": "c1-04.opening.player.09",
+      "speaker": "player",
+      "text": "A week before that, a note in the Bellamys' mailbox: You'll be sorry."
+    },
+    {
+      "id": "c1-04.opening.feist.01",
+      "speaker": "feist",
+      "text": "Leonard said bury, Your Honour. Bury your garage. In the snow your neighbour keeps blowing onto his driveway."
+    },
+    {
+      "id": "c1-04.opening.feist.02",
+      "speaker": "feist",
+      "text": "The only recording loses the word in the wind. The Crown is guessing."
+    },
+    {
+      "id": "c1-04.opening.feist.03",
+      "speaker": "feist",
+      "text": "Even if you heard burn, it was a tired man shouting at a snowbank. No one took it as a plan."
+    },
+    {
+      "id": "c1-04.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Bellamy, what did the accused shout?"
+    },
+    {
+      "id": "c1-04.direct.bellamy.01",
+      "speaker": "bellamy",
+      "text": "\"I'll burn your garage down, Bellamy.\" Clear as day."
+    },
+    {
+      "id": "c1-04.direct.player.02",
+      "speaker": "player",
+      "text": "How did you take it?"
+    },
+    {
+      "id": "c1-04.direct.bellamy.02",
+      "speaker": "bellamy",
+      "text": "I moved the cars out of the garage that night. I've got kids."
+    },
+    {
+      "id": "c1-04.direct.player.03",
+      "speaker": "player",
+      "text": "You sent Mr. Haugen some unkind texts that week. Why?"
+    },
+    {
+      "id": "c1-04.direct.bellamy.03",
+      "speaker": "bellamy",
+      "text": "Because he kept calling the police on me over snow. I'm not proud of them.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.cross.feist.01",
+      "speaker": "feist",
+      "text": "That week you texted Mr. Haugen and called him a senile old crank, didn't you?"
+    },
+    {
+      "id": "c1-04.cross.bellamy.01",
+      "speaker": "bellamy",
+      "text": "I was angry. He was calling the police on me.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04.cross.feist.02",
+      "speaker": "feist",
+      "text": "On your own doorbell clip, the word is lost in the wind, isn't it?"
+    },
+    {
+      "id": "c1-04.cross.bellamy.02",
+      "speaker": "bellamy",
+      "text": "On the clip. Not in my ears."
+    },
+    {
+      "id": "c1-04.cross.feist.03",
+      "speaker": "feist",
+      "text": "Where does the snow from your driveway go, Mr. Bellamy?"
+    },
+    {
+      "id": "c1-04.cross.bellamy.03",
+      "speaker": "bellamy",
+      "text": "Some of it goes on his side. The wind does that."
+    },
+    {
+      "id": "c1-04.cross.feist.04",
+      "speaker": "feist",
+      "text": "You wanted him charged so he'd stop calling the police on you. That's what this is."
+    },
+    {
+      "id": "c1-04.cross.bellamy.04",
+      "speaker": "bellamy",
+      "text": "He threatened to burn my house down!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04.cross.bellamy.05",
+      "speaker": "bellamy",
+      "text": "I wanted my family safe. That's all.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04.broken.bellamy.01",
+      "speaker": "bellamy",
+      "text": "Fine, it was windy. I heard b-something garage. Anjali said burn. I believed her.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-04.direct.player.04",
+      "speaker": "player",
+      "text": "Mrs. Bellamy, what did you hear?"
+    },
+    {
+      "id": "c1-04.direct.anjali.01",
+      "speaker": "anjali",
+      "text": "Burn your garage. I was at the kitchen sink and the window was open a crack."
+    },
+    {
+      "id": "c1-04.direct.player.05",
+      "speaker": "player",
+      "text": "Did it frighten you?"
+    },
+    {
+      "id": "c1-04.direct.anjali.02",
+      "speaker": "anjali",
+      "text": "I haven't parked in the garage since. I check it before bed.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.cross.feist.05",
+      "speaker": "feist",
+      "text": "Open a crack, in February, with the furnace running, and the wind blowing?"
+    },
+    {
+      "id": "c1-04.cross.anjali.01",
+      "speaker": "anjali",
+      "text": "Yes. I heard it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.cross.feist.06",
+      "speaker": "feist",
+      "text": "Your husband came in shouting that he'd threatened to burn the garage. You heard it from him first, didn't you?"
+    },
+    {
+      "id": "c1-04.cross.anjali.02",
+      "speaker": "anjali",
+      "text": "No. I heard it myself."
+    },
+    {
+      "id": "c1-04.cross.anjali.03",
+      "speaker": "anjali",
+      "text": "I heard it before Curtis came in. I know what I heard.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04.broken.anjali.01",
+      "speaker": "anjali",
+      "text": "I heard shouting and garage. Curtis said burn. Maybe I put them together.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-04.direct.player.06",
+      "speaker": "player",
+      "text": "Constable, what did you do that night?"
+    },
+    {
+      "id": "c1-04.direct.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Took the complaint, viewed the doorbell clip, and spoke to the accused at his door."
+    },
+    {
+      "id": "c1-04.direct.player.07",
+      "speaker": "player",
+      "text": "What do your notes record that the accused shouted?"
+    },
+    {
+      "id": "c1-04.direct.natarajan.02",
+      "speaker": "natarajan",
+      "text": "\"I'll burn your garage down, Bellamy.\""
+    },
+    {
+      "id": "c1-04.direct.player.08",
+      "speaker": "player",
+      "text": "What did the accused tell you at his door?"
+    },
+    {
+      "id": "c1-04.direct.natarajan.03",
+      "speaker": "natarajan",
+      "text": "That he'd shouted at Mr. Bellamy about his garage. He said the word was bury."
+    },
+    {
+      "id": "c1-04.cross.feist.07",
+      "speaker": "feist",
+      "text": "You wrote those notes the next morning, from Mr. Bellamy's complaint. The word \"burn\" is his, not yours, isn't it?"
+    },
+    {
+      "id": "c1-04.cross.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I wrote them up once it was settled. The quote is from the complaint. Yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.cross.feist.08",
+      "speaker": "feist",
+      "text": "At his door, Mr. Haugen told you right away that the word was bury?"
+    },
+    {
+      "id": "c1-04.cross.natarajan.02",
+      "speaker": "natarajan",
+      "text": "Right away. Yes."
+    },
+    {
+      "id": "c1-04.direct.player.09",
+      "speaker": "player",
+      "text": "Dr. Varnum, what did you do with the clip?"
+    },
+    {
+      "id": "c1-04.direct.varnum.01",
+      "speaker": "varnum",
+      "text": "Removed the wind noise band by band, then compared the word against both candidates, spoken by forty speakers."
+    },
+    {
+      "id": "c1-04.direct.player.10",
+      "speaker": "player",
+      "text": "And your opinion?"
+    },
+    {
+      "id": "c1-04.direct.varnum.02",
+      "speaker": "varnum",
+      "text": "The word contains an r and ends on an n, with nothing after it. Bury ends on a vowel. It is probably burn."
+    },
+    {
+      "id": "c1-04.direct.player.11",
+      "speaker": "player",
+      "text": "Your report says \"probable\". Why not \"certain\"?"
+    },
+    {
+      "id": "c1-04.direct.varnum.03",
+      "speaker": "varnum",
+      "text": "Because I'm honest about wind. Probable, in my field, means I'd be surprised to be wrong."
+    },
+    {
+      "id": "c1-04.cross.feist.09",
+      "speaker": "feist",
+      "text": "Probable is not certain, Doctor."
+    },
+    {
+      "id": "c1-04.cross.varnum.01",
+      "speaker": "varnum",
+      "text": "No. It is not."
+    },
+    {
+      "id": "c1-04.cross.feist.10",
+      "speaker": "feist",
+      "text": "The Crown is paying you for this opinion?"
+    },
+    {
+      "id": "c1-04.cross.varnum.02",
+      "speaker": "varnum",
+      "text": "For my time. The opinion is not for sale."
+    },
+    {
+      "id": "c1-04.direct.feist.01",
+      "speaker": "feist",
+      "text": "Leonard, what did you shout that night?"
+    },
+    {
+      "id": "c1-04.direct.haugen.01",
+      "speaker": "haugen",
+      "text": "I'll bury your garage, Bellamy. Because he'd buried my driveway. Again."
+    },
+    {
+      "id": "c1-04.direct.feist.02",
+      "speaker": "feist",
+      "text": "Did you mean him any harm?"
+    },
+    {
+      "id": "c1-04.direct.haugen.02",
+      "speaker": "haugen",
+      "text": "I'm sixty-three. I was shovelling his snow off my drive at ten at night. I was blowing off steam."
+    },
+    {
+      "id": "c1-04.direct.feist.03",
+      "speaker": "feist",
+      "text": "Did anyone else listen to the clip?"
+    },
+    {
+      "id": "c1-04.direct.haugen.03",
+      "speaker": "haugen",
+      "text": "My grandson ran it through an app. It says bury, right on the screen."
+    },
+    {
+      "id": "c1-04.cross.player.01",
+      "speaker": "player",
+      "text": "Two days before, you told a police dispatcher you'd deal with it yourself. Is that what this was?"
+    },
+    {
+      "id": "c1-04.cross.haugen.01",
+      "speaker": "haugen",
+      "text": "I meant I'd shovel it myself! The police wouldn't do anything!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04.cross.player.02",
+      "speaker": "player",
+      "text": "Did you leave a note in their mailbox that said, \"You'll be sorry\"?"
+    },
+    {
+      "id": "c1-04.cross.haugen.02",
+      "speaker": "haugen",
+      "text": "About the snow. That he'd be sorry when the city fined him.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.cross.player.03",
+      "speaker": "player",
+      "text": "And you ended it with his name. You were shouting at him."
+    },
+    {
+      "id": "c1-04.cross.haugen.03",
+      "speaker": "haugen",
+      "text": "Of course at him. Who else?"
+    },
+    {
+      "id": "c1-04.cross.player.04",
+      "speaker": "player",
+      "text": "The examiner says the word ends on an n. Bury doesn't. Say it for the court: bury."
+    },
+    {
+      "id": "c1-04.cross.haugen.04",
+      "speaker": "haugen",
+      "text": "Bury! Burrrry! I don't know what a machine heard!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04.cross.haugen.05",
+      "speaker": "haugen",
+      "text": "I know what I said, Counsel. Bury.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04.broken.haugen.01",
+      "speaker": "haugen",
+      "text": "All right! I said burn. I didn't mean it. I've never so much as lit a barbecue I didn't have to.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-04.direct.feist.04",
+      "speaker": "feist",
+      "text": "Mrs. Haugen, where were you, and what did you hear?"
+    },
+    {
+      "id": "c1-04.direct.joyce.01",
+      "speaker": "joyce",
+      "text": "On our front step with the shovel. He said bury. I laughed, actually. It was a good line."
+    },
+    {
+      "id": "c1-04.direct.feist.05",
+      "speaker": "feist",
+      "text": "Is Leonard a violent man?"
+    },
+    {
+      "id": "c1-04.direct.joyce.02",
+      "speaker": "joyce",
+      "text": "Leonard cries at curling. No."
+    },
+    {
+      "id": "c1-04.cross.player.05",
+      "speaker": "player",
+      "text": "You've been married to him forty years. You'd want to help him."
+    },
+    {
+      "id": "c1-04.cross.joyce.01",
+      "speaker": "joyce",
+      "text": "I'd want to tell the truth. I am."
+    },
+    {
+      "id": "c1-04.cross.player.06",
+      "speaker": "player",
+      "text": "You were on the step behind him, and he was facing the street, shouting away from you?"
+    },
+    {
+      "id": "c1-04.cross.joyce.02",
+      "speaker": "joyce",
+      "text": "Behind him. Yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.cross.player.07",
+      "speaker": "player",
+      "text": "He was very angry that night, wasn't he?"
+    },
+    {
+      "id": "c1-04.cross.joyce.03",
+      "speaker": "joyce",
+      "text": "He was angry all winter. That snow.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.exhibit.player.01",
+      "speaker": "player",
+      "text": "The doorbell camera clip, Your Honour. Eleven seconds. Listen for the name."
+    },
+    {
+      "id": "c1-04.exhibit.player.02",
+      "speaker": "player",
+      "text": "Dr. Varnum's filtered version of the same clip."
+    },
+    {
+      "id": "c1-04.exhibit.player.03",
+      "speaker": "player",
+      "text": "The note left in the Bellamys' mailbox the week before."
+    },
+    {
+      "id": "c1-04.exhibit.feist.01",
+      "speaker": "feist",
+      "text": "A screenshot of the captions, Your Honour. Bury."
+    },
+    {
+      "id": "c1-04.closing.player.01",
+      "speaker": "player",
+      "text": "He admits he was shouting at Mr. Bellamy."
+    },
+    {
+      "id": "c1-04.closing.player.02",
+      "speaker": "player",
+      "text": "Anjali Bellamy heard burn, from her own kitchen."
+    },
+    {
+      "id": "c1-04.closing.player.03",
+      "speaker": "player",
+      "text": "The word ends on an n. Bury does not."
+    },
+    {
+      "id": "c1-04.closing.player.04",
+      "speaker": "player",
+      "text": "Two days before, he said he'd deal with it himself. Then he did."
+    },
+    {
+      "id": "c1-04.closing.player.05",
+      "speaker": "player",
+      "text": "A week earlier: You'll be sorry."
+    },
+    {
+      "id": "c1-04.closing.player.06",
+      "speaker": "player",
+      "text": "They took it seriously enough to empty their garage."
+    },
+    {
+      "id": "c1-04.closing.feist.01",
+      "speaker": "feist",
+      "text": "A window open a crack, in February, in the wind. Nobody heard that word clearly."
+    },
+    {
+      "id": "c1-04.closing.feist.02",
+      "speaker": "feist",
+      "text": "The officer's quote came from the complaint, the next morning."
+    },
+    {
+      "id": "c1-04.closing.feist.03",
+      "speaker": "feist",
+      "text": "The Crown's own expert says probable. The law says beyond a reasonable doubt."
+    },
+    {
+      "id": "c1-04.closing.feist.04",
+      "speaker": "feist",
+      "text": "The complainant was calling him a senile old crank the same week."
+    },
+    {
+      "id": "c1-04.closing.feist.05",
+      "speaker": "feist",
+      "text": "His wife was on the step beside him. She heard bury."
+    },
+    {
+      "id": "c1-04.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "A threat shouted at a named neighbour, after a winter of anger. I'm satisfied the word was burn and that it was meant to be taken seriously. Guilty. And for heaven's sake, both of you: a snow-clearing service."
+    },
+    {
+      "id": "c1-04.outcome.anjali.01",
+      "speaker": "anjali",
+      "text": "I don't feel like I won anything. I just want to park in my garage.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04.outcome.crake.01",
+      "speaker": "crake",
+      "text": "That was a hard one and you made it look careful, not easy. Good.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-04.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Very well. Mr. Haugen, Mr. Bellamy's property is now the far side of the moon to you. Twelve months."
+    },
+    {
+      "id": "c1-04.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Neighbour cases often end like that, and often should. Just know whether you could have proved it."
+    },
+    {
+      "id": "c1-04.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Burn or bury, in that wind, with that history on both sides: I'm left with a reasonable doubt. Not guilty. Please, both of you, a snow-clearing service.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04.outcome.bellamy.01",
+      "speaker": "bellamy",
+      "text": "So he gets to shout that at my house and nothing happens?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Two letters and a doubt. Go back over what you handed Feist, and what you prepared your witnesses to say about it."
+    }
+  ],
+  "memento": {
+    "id": "snow-shovel",
+    "name": "A tiny snow shovel",
+    "description": "A desk-sized novelty shovel that arrived at the Crown office with no note. Crake swears it wasn't her. Engraved on the handle: \"B-U-R-Y\"."
+  }
+}

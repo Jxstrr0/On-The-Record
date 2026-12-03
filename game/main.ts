@@ -11,6 +11,7 @@ import case6 from '../cases/d1-06-one-photo/case.json';
 import crown1 from '../cases/c1-01-bike-rack/case.json';
 import crown2 from '../cases/c1-02-bench-door/case.json';
 import crown3 from '../cases/c1-03-deposit/case.json';
+import crown4 from '../cases/c1-04-snowbank/case.json';
 import { docket } from './rules/docket.ts';
 import type { CaseFile } from './rules/types.ts';
 import { PlayScreen } from './ui/play.ts';
@@ -22,7 +23,7 @@ import { renderTitle } from './ui/title.ts';
 /** Each path's cases, stage 1, in the order a career plays them. */
 const PATHS: Record<CareerPath, CaseFile[]> = {
   defence: [case1, case2, case3, case4, case5, case6] as unknown as CaseFile[],
-  crown: [crown1, crown2, crown3] as unknown as CaseFile[],
+  crown: [crown1, crown2, crown3, crown4] as unknown as CaseFile[],
 };
 const ALL = [...PATHS.defence, ...PATHS.crown];
 const app = document.getElementById('app');
