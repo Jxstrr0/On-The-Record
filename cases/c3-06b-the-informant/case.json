@@ -1,0 +1,1708 @@
+{
+  "id": "c3-06b-the-informant",
+  "title": "R. v. Pratt",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Trafficking in methamphetamine; possession for the purpose of trafficking",
+    "summary": "Twice in March, a police agent wearing a wire walked into Renny Pratt's phone-repair shop on Quarter Street with $1,400 in photocopied bills and walked out with an ounce of methamphetamine. Three days after the second buy, police searched the shop and Pratt's car: $600 of the marked bills in the till, and three more ounces in a socket-set case in the trunk with a scale and baggies. The agent is Dwayne Corbett, 41, a paid source run by Det. Sgt. Wendell Hask. Hask's brief says Corbett was paid $500 a buy. Lorna Feist acts for Pratt. Twelve jurors will decide.",
+    "client": "hask",
+    "prepDays": 7,
+    "lines": [
+      "c3-06b.intake.crake.01",
+      "c3-06b.intake.player.01",
+      "c3-06b.intake.crake.02",
+      "c3-06b.intake.hask.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-06b.outcome.fairweather.01",
+      "c3-06b.outcome.hask.01",
+      "c3-06b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-06b.outcome.fairweather.02",
+      "c3-06b.outcome.hask.02",
+      "c3-06b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-06b.outcome.fairweather.03",
+      "c3-06b.outcome.hask.03",
+      "c3-06b.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-06b.outcome.fairweather.04",
+      "c3-06b.outcome.hask.04",
+      "c3-06b.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-06b.outcome.fairweather.05",
+      "c3-06b.outcome.hask.05",
+      "c3-06b.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "hask",
+      "name": "Det. Sgt. Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    },
+    {
+      "id": "corbett",
+      "name": "Dwayne Corbett",
+      "role": "the police agent, 41; Hask's paid source"
+    },
+    {
+      "id": "ferris",
+      "name": "Det. Cst. Lise Ferris",
+      "role": "Carrow Police Service, surveillance"
+    },
+    {
+      "id": "jerome",
+      "name": "Jerome Pratt",
+      "role": "the accused's cousin"
+    },
+    {
+      "id": "pratt",
+      "name": "Renny Pratt",
+      "role": "the accused, 33, runs a phone-repair shop on Quarter Street"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "ev:brief"
+    ],
+    "themes": [
+      {
+        "id": "paid-to-say-it",
+        "label": "Paid to say it",
+        "issues": [
+          "sold"
+        ],
+        "lines": [
+          "c3-06b.opening.feist.01"
+        ]
+      },
+      {
+        "id": "a-debt",
+        "label": "A debt, repaid",
+        "issues": [
+          "sold"
+        ],
+        "lines": [
+          "c3-06b.opening.feist.02"
+        ]
+      },
+      {
+        "id": "not-his-car",
+        "label": "Not only his car",
+        "issues": [
+          "stash"
+        ],
+        "lines": [
+          "c3-06b.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "sold",
+      "name": "The two sales",
+      "question": "Did Pratt sell methamphetamine to Corbett on March 4 and March 11?",
+      "start": 48
+    },
+    {
+      "id": "stash",
+      "name": "The trunk",
+      "question": "Did Pratt know about, and control, the methamphetamine in the trunk?",
+      "start": 57
+    },
+    {
+      "id": "purpose",
+      "name": "For trafficking",
+      "question": "Did he have it for the purpose of trafficking?",
+      "start": 64
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:brief"
+    ],
+    "leads": [
+      {
+        "id": "sourcefile",
+        "label": "Read Hask's source file",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Crake won't let Corbett testify until you have.",
+        "summary": "The source file is thicker than the brief. It shows $500 for each buy, as the brief says. It also shows $3,000 paid to Corbett on March 18 as \"relocation\", and a break-and-enter charge against him stayed on March 20 \"at the request of D/Sgt Hask\". And texts: March 2, Corbett to Hask: \"u said 5 grand if i get u pratt\". Hask: \"Get me Pratt.\" The file also holds the strip-search sheets: Corbett searched before each buy, nothing on him but $1,400 in photocopied bills, and searched again after with an ounce and no money.",
+        "reveals": [
+          "ev:search-sheets"
+        ],
+        "lines": [
+          "c3-06b.lead.player.01",
+          "c3-06b.lead.crake.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:agent-deal"
+          ],
+          "note": "From Det. Sgt. Hask's source file: in addition to $500 a buy, Corbett was paid $3,000 \"relocation\" on March 18 and his break-and-enter charge was stayed on March 20 at Hask's request; on March 2 Corbett texted Hask \"u said 5 grand if i get u pratt\" and Hask replied \"Get me Pratt.\""
+        }
+      },
+      {
+        "id": "wire",
+        "label": "Listen to the wire",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Corbett wore a recorder both times.",
+        "summary": "March 4, 4:13 p.m.: Corbett: \"Same as before?\" A man's voice: \"Fourteen. Count it in the back.\" Rustling, a door, forty seconds of muffled noise. March 11, 4:15 p.m.: the same voice: \"Same as last week. Fourteen. Don't come Thursdays, my cousin's here Thursdays.\" Det. Cst. Ferris, who spoke with Pratt for an hour at his arrest, knows the voice.",
+        "reveals": [
+          "ev:wire"
+        ],
+        "lines": [
+          "c3-06b.lead.player.02"
+        ]
+      },
+      {
+        "id": "ferris",
+        "label": "Talk to the surveillance officer",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Det. Cst. Ferris watched the door.",
+        "summary": "Det. Cst. Lise Ferris watched the shop from a van across Quarter Street both days. March 4: Corbett in at 4:12, out at 4:19. March 11: in at 4:14, out at 4:22. Nobody else went in or out either time. Pratt was the only one behind the counter. She can't see past the counter into the back room.",
+        "reveals": [
+          "ev:surveil"
+        ],
+        "lines": [
+          "c3-06b.lead.ferris.01"
+        ]
+      },
+      {
+        "id": "search",
+        "label": "Read the search report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The warrant went in on March 14.",
+        "summary": "The till: $600 in twenties, every serial matching the photocopies of the March 11 buy money. The trunk of Pratt's car: a socket-set case with three bags of methamphetamine, 84 grams in all, a digital scale with residue and a box of small zip bags. The drug analysis certificate confirms methamphetamine. Pratt's fingerprint is on the scale's battery cover.",
+        "reveals": [
+          "ev:search"
+        ],
+        "lines": [
+          "c3-06b.lead.player.03"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Search Pratt's phone",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Seized at the shop; there is a warrant for it.",
+        "summary": "Pratt's phone, March 1 to 14. Dozens of texts to and from repair customers. Mixed in, to four numbers: \"same price, 14 for the O\", \"come before 6\", \"not thursday\". On March 12, the day after the second buy, to one of the four: \"restocked\".",
+        "requires": [
+          "ev:search"
+        ],
+        "reveals": [
+          "ev:phone"
+        ],
+        "lines": [
+          "c3-06b.lead.player.04"
+        ]
+      },
+      {
+        "id": "car",
+        "label": "Find out who drives the car",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "It isn't registered to him.",
+        "summary": "The car is registered to Pratt's mother. Pratt drives it most days. His cousin Jerome borrows it on Tuesdays and Thursdays for work, and has his own key. Jerome says the socket set is his, \"the tools anyway\". His time sheets put his last day with the car at Tuesday, March 10; he was home with the flu on Thursday the 12th. Pratt had it every day after, including the 12th, the day of the \"restocked\" text.",
+        "reveals": [
+          "ev:car"
+        ],
+        "lines": [
+          "c3-06b.lead.player.05"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:jerome-car"
+          ],
+          "note": "The car is registered to Pratt's mother; his cousin Jerome Pratt has a key, drives it Tuesdays and Thursdays, and says the socket set in the trunk is his."
+        }
+      },
+      {
+        "id": "street",
+        "label": "Ask around Quarter Street",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "What do the neighbours say?",
+        "summary": "Everybody on Quarter Street has an opinion about Renny Pratt and nobody will sign anything. The pawnshop manager says the repair shop is \"busier after six than a phone shop ought to be\". It's gossip, and Fairweather won't let a word of it in.",
+        "reveals": [],
+        "lines": [
+          "c3-06b.lead.player.06"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-wire",
+      "label": "Play the wire recordings with a transcript as an aid",
+      "argument": "The Crown will play both recordings in full. It asks that the jury be given a transcript, prepared by a civilian transcriber and checked against the audio, as an aid to listening only, with the judge's caution that the recording, not the transcript, is the evidence.",
+      "requires": [
+        "ev:wire"
+      ],
+      "grantedLines": [
+        "c3-06b.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "c3-06b.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea on the trunk",
+    "terms": "Pratt pleads guilty to possession of methamphetamine for the purpose of trafficking, for the trunk. The two trafficking counts, and the agent, are withdrawn. A joint submission: two years less a day.",
+    "pressure": {
+      "ids": [
+        "ev:search",
+        "ev:phone",
+        "ev:wire",
+        "ev:surveil"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-06b.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "without-him",
+      "label": "Without the agent",
+      "summary": "The Crown doesn't need anyone's word: marked bills in Pratt's till, his voice on the wire, nobody else through the door, and his fingerprint on a scale in his trunk.",
+      "shift": {
+        "sold": 3,
+        "stash": 3
+      },
+      "themes": [
+        {
+          "id": "marked-bills",
+          "label": "Marked bills",
+          "issues": [
+            "sold"
+          ],
+          "lines": [
+            "c3-06b.opening.player.01"
+          ]
+        },
+        {
+          "id": "his-scale",
+          "label": "His scale",
+          "issues": [
+            "stash",
+            "purpose"
+          ],
+          "lines": [
+            "c3-06b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fourteen",
+      "label": "\"Fourteen for the O\"",
+      "summary": "Pratt's own words, on the wire and on his phone, set the price and the days.",
+      "requires": [
+        "ev:wire"
+      ],
+      "shift": {
+        "sold": 4,
+        "purpose": 3
+      },
+      "themes": [
+        {
+          "id": "on-the-wire",
+          "label": "On the wire",
+          "issues": [
+            "sold"
+          ],
+          "lines": [
+            "c3-06b.opening.player.03"
+          ]
+        },
+        {
+          "id": "not-thursday",
+          "label": "\"Not Thursday\"",
+          "issues": [
+            "purpose",
+            "stash"
+          ],
+          "lines": [
+            "c3-06b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all-of-it",
+      "label": "Here is all of it",
+      "summary": "Corbett was paid, and the jury will hear exactly how much and what Hask promised him. Then they'll hear that every word he says is backed by a search sheet, a wire and a camera van.",
+      "requires": [
+        "lead:sourcefile"
+      ],
+      "shift": {
+        "sold": 5
+      },
+      "themes": [
+        {
+          "id": "every-dollar",
+          "label": "Every dollar",
+          "issues": [
+            "sold"
+          ],
+          "lines": [
+            "c3-06b.opening.player.05"
+          ]
+        },
+        {
+          "id": "searched",
+          "label": "Searched both times",
+          "issues": [
+            "sold"
+          ],
+          "lines": [
+            "c3-06b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "corbett",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 40,
+      "requires": [
+        "lead:sourcefile"
+      ],
+      "direct": [
+        {
+          "id": "cor-buys",
+          "topic": "The buys",
+          "lines": [
+            "c3-06b.direct.player.01",
+            "c3-06b.direct.corbett.01"
+          ],
+          "effects": {
+            "sold": 9
+          }
+        },
+        {
+          "id": "cor-paid",
+          "topic": "Paid",
+          "lines": [
+            "c3-06b.direct.player.02",
+            "c3-06b.direct.corbett.02"
+          ],
+          "effects": {
+            "sold": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "cor-x-deal",
+          "kind": "impeach",
+          "topic": "Five grand",
+          "lines": [
+            "c3-06b.cross.feist.01",
+            "c3-06b.cross.corbett.01"
+          ],
+          "effects": {
+            "sold": -8
+          },
+          "composure": 15,
+          "credibility": 30,
+          "requires": [
+            "fact:agent-deal"
+          ],
+          "after": "said:cor-buys"
+        },
+        {
+          "id": "cor-x-debt",
+          "kind": "question",
+          "topic": "The debt",
+          "lines": [
+            "c3-06b.cross.feist.02",
+            "c3-06b.cross.corbett.02"
+          ],
+          "effects": {
+            "sold": -2
+          }
+        },
+        {
+          "id": "cor-x-grudge",
+          "kind": "press",
+          "topic": "A grudge",
+          "lines": [
+            "c3-06b.cross.feist.03",
+            "c3-06b.cross.corbett.03"
+          ],
+          "effects": {
+            "sold": -4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-06b.cross.corbett.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 60,
+      "requires": [
+        "lead:sourcefile"
+      ],
+      "direct": [
+        {
+          "id": "hask-searched",
+          "topic": "The search sheets",
+          "lines": [
+            "c3-06b.direct.player.03",
+            "c3-06b.direct.hask.01"
+          ],
+          "effects": {
+            "sold": 8
+          }
+        },
+        {
+          "id": "hask-file",
+          "topic": "The file",
+          "lines": [
+            "c3-06b.direct.player.04",
+            "c3-06b.direct.hask.02"
+          ],
+          "effects": {
+            "sold": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hask-x-getme",
+          "kind": "impeach",
+          "topic": "\"Get me Pratt\"",
+          "lines": [
+            "c3-06b.cross.feist.04",
+            "c3-06b.cross.hask.01"
+          ],
+          "effects": {
+            "sold": -5
+          },
+          "composure": 10,
+          "credibility": 20,
+          "requires": [
+            "fact:agent-deal"
+          ],
+          "after": "said:hask-searched"
+        },
+        {
+          "id": "hask-x-brief",
+          "kind": "question",
+          "topic": "The brief",
+          "lines": [
+            "c3-06b.cross.feist.05",
+            "c3-06b.cross.hask.02"
+          ],
+          "effects": {
+            "sold": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferris",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 70,
+      "requires": [
+        "lead:ferris"
+      ],
+      "direct": [
+        {
+          "id": "fer-door",
+          "topic": "The door",
+          "lines": [
+            "c3-06b.direct.player.05",
+            "c3-06b.direct.ferris.01"
+          ],
+          "effects": {
+            "sold": 7
+          }
+        },
+        {
+          "id": "fer-till",
+          "topic": "The till",
+          "lines": [
+            "c3-06b.direct.player.06",
+            "c3-06b.direct.ferris.02"
+          ],
+          "effects": {
+            "sold": 7
+          },
+          "requires": [
+            "ev:search"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "fer-x-back",
+          "kind": "question",
+          "topic": "The back room",
+          "lines": [
+            "c3-06b.cross.feist.06",
+            "c3-06b.cross.ferris.01"
+          ],
+          "effects": {
+            "sold": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "jerome",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 60,
+      "requires": [
+        "fact:jerome-car"
+      ],
+      "direct": [
+        {
+          "id": "jer-car",
+          "topic": "The car",
+          "lines": [
+            "c3-06b.direct.feist.01",
+            "c3-06b.direct.jerome.01"
+          ],
+          "effects": {
+            "stash": -8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "jer-x-bags",
+          "kind": "question",
+          "topic": "The bags",
+          "lines": [
+            "c3-06b.cross.player.01",
+            "c3-06b.cross.jerome.01"
+          ],
+          "effects": {
+            "stash": 5
+          }
+        },
+        {
+          "id": "jer-x-thursday",
+          "kind": "question",
+          "topic": "Thursdays",
+          "lines": [
+            "c3-06b.cross.player.02",
+            "c3-06b.cross.jerome.02"
+          ],
+          "effects": {
+            "stash": 4,
+            "purpose": 3
+          },
+          "requires": [
+            "ev:wire"
+          ]
+        },
+        {
+          "id": "jer-x-last",
+          "kind": "question",
+          "topic": "The last time",
+          "lines": [
+            "c3-06b.cross.player.03",
+            "c3-06b.cross.jerome.03"
+          ],
+          "effects": {
+            "stash": 5
+          },
+          "requires": [
+            "ev:car"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pratt",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "pra-debt",
+          "topic": "The debt",
+          "lines": [
+            "c3-06b.direct.feist.02",
+            "c3-06b.direct.pratt.01"
+          ],
+          "effects": {
+            "sold": -8
+          }
+        },
+        {
+          "id": "pra-trunk",
+          "topic": "The trunk",
+          "lines": [
+            "c3-06b.direct.feist.03",
+            "c3-06b.direct.pratt.02"
+          ],
+          "effects": {
+            "stash": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pra-x-scale",
+          "kind": "impeach",
+          "topic": "The battery cover",
+          "lines": [
+            "c3-06b.cross.player.04",
+            "c3-06b.cross.pratt.01"
+          ],
+          "effects": {
+            "stash": 9,
+            "purpose": 3
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:search"
+          ],
+          "after": "said:pra-trunk"
+        },
+        {
+          "id": "pra-x-o",
+          "kind": "impeach",
+          "topic": "\"Fourteen for the O\"",
+          "lines": [
+            "c3-06b.cross.player.05",
+            "c3-06b.cross.pratt.02"
+          ],
+          "effects": {
+            "purpose": 8,
+            "sold": 5
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:phone"
+          ],
+          "after": "said:pra-debt"
+        },
+        {
+          "id": "pra-x-back",
+          "kind": "question",
+          "topic": "Count it in the back",
+          "lines": [
+            "c3-06b.cross.player.06",
+            "c3-06b.cross.pratt.03"
+          ],
+          "effects": {
+            "sold": 4
+          }
+        },
+        {
+          "id": "pra-x-thursday",
+          "kind": "press",
+          "topic": "Not Thursdays",
+          "lines": [
+            "c3-06b.cross.player.07",
+            "c3-06b.cross.pratt.04"
+          ],
+          "effects": {
+            "purpose": 6,
+            "stash": 6,
+            "sold": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-06b.cross.pratt.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-06b.broken.pratt.01"
+        ],
+        "effects": {
+          "stash": 14,
+          "purpose": 10,
+          "sold": 8
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "brief-ex",
+      "name": "Hask's Crown brief",
+      "description": "Agent D.C. made controlled purchases from R. Pratt, Mar 4 and Mar 11, 1 oz methamphetamine each, $1,400 each in recorded funds. Agent compensated $500 per purchase.",
+      "side": "claim",
+      "through": [
+        "hask",
+        "ferris"
+      ],
+      "effects": {
+        "sold": 2
+      },
+      "requires": [
+        "ev:brief"
+      ],
+      "lines": [
+        "c3-06b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "sheets-ex",
+      "name": "The strip-search sheets",
+      "description": "Mar 4 and Mar 11, agent D. Corbett. Pre-buy: nothing found; issued $1,400 recorded funds (serials photocopied). Post-buy: 1 bag crystalline substance (approx. 28 g), no currency. Two officers sign each sheet.",
+      "side": "claim",
+      "through": [
+        "hask",
+        "corbett"
+      ],
+      "effects": {
+        "sold": 8
+      },
+      "requires": [
+        "ev:search-sheets"
+      ],
+      "lines": [
+        "c3-06b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "wire-ex",
+      "name": "The wire recordings",
+      "description": "Mar 4, 16:13 (3 min 40 s) and Mar 11, 16:15 (4 min 05 s). Male voice: \"Fourteen. Count it in the back.\" / \"Same as last week. Fourteen. Don't come Thursdays, my cousin's here Thursdays.\"",
+      "side": "claim",
+      "through": [
+        "corbett",
+        "ferris",
+        "pratt"
+      ],
+      "effects": {
+        "sold": 8,
+        "purpose": 3
+      },
+      "requires": [
+        "ev:wire"
+      ],
+      "lines": [
+        "c3-06b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "search-ex",
+      "name": "The search exhibits",
+      "description": "Mar 14. Till: $600 in $20 bills, serials matching Mar 11 recorded funds. Trunk of 2016 sedan (reg. to M. Pratt): socket-set case; 3 bags methamphetamine, 84 g total; digital scale with residue (latent print on battery cover identified to R. Pratt); box of 1x1 zip bags. Drug analysis certificate attached.",
+      "side": "claim",
+      "through": [
+        "ferris",
+        "pratt",
+        "jerome"
+      ],
+      "effects": {
+        "sold": 5,
+        "stash": 8,
+        "purpose": 6
+      },
+      "requires": [
+        "ev:search"
+      ],
+      "lines": [
+        "c3-06b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "phone-ex",
+      "name": "Pratt's text messages",
+      "description": "Mar 1 to 14, to four contacts: \"same price, 14 for the O\"; \"come before 6\"; \"not thursday\". Mar 12, to one contact: \"restocked\".",
+      "side": "claim",
+      "through": [
+        "pratt",
+        "ferris"
+      ],
+      "effects": {
+        "purpose": 8,
+        "stash": 5
+      },
+      "requires": [
+        "ev:phone"
+      ],
+      "lines": [
+        "c3-06b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "surveil-ex",
+      "name": "The surveillance log",
+      "description": "Mar 4: agent enters 16:12, exits 16:19. Mar 11: enters 16:14, exits 16:22. No other persons enter or exit during either interval. Subject Pratt alone at counter.",
+      "side": "claim",
+      "through": [
+        "ferris"
+      ],
+      "effects": {
+        "sold": 6
+      },
+      "requires": [
+        "ev:surveil"
+      ],
+      "lines": [
+        "c3-06b.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-money",
+      "party": "claim",
+      "label": "The marked money",
+      "issue": "sold",
+      "delta": 9,
+      "needs": [
+        "exhibit:search-ex"
+      ],
+      "lines": [
+        "c3-06b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-sheets",
+      "party": "claim",
+      "label": "Searched both times",
+      "issue": "sold",
+      "delta": 8,
+      "needs": [
+        "exhibit:sheets-ex"
+      ],
+      "lines": [
+        "c3-06b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-fourteen",
+      "party": "claim",
+      "label": "\"Fourteen for the O\"",
+      "issue": "purpose",
+      "delta": 8,
+      "needs": [
+        "exhibit:phone-ex"
+      ],
+      "lines": [
+        "c3-06b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-print",
+      "party": "claim",
+      "label": "Inside the scale",
+      "issue": "stash",
+      "delta": 9,
+      "needs": [
+        "impeached:pra-x-scale"
+      ],
+      "lines": [
+        "c3-06b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-thursday",
+      "party": "claim",
+      "label": "Not Thursdays",
+      "issue": "stash",
+      "delta": 6,
+      "needs": [
+        "exhibit:wire-ex"
+      ],
+      "lines": [
+        "c3-06b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-paid",
+      "party": "defence",
+      "label": "Paid to say it",
+      "issue": "sold",
+      "delta": -7,
+      "needs": [
+        "impeached:cor-x-deal"
+      ],
+      "lines": [
+        "c3-06b.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-two-keys",
+      "party": "defence",
+      "label": "Two keys",
+      "issue": "stash",
+      "delta": -6,
+      "needs": [
+        "said:jer-car"
+      ],
+      "lines": [
+        "c3-06b.closing.feist.02"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "stash"
+    ],
+    "label": "Possession of methamphetamine"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-06b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-06b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-06b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-07-second-man"
+      ],
+      "lines": [
+        "c3-06b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-06b.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-06b.recall.feist.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "workers",
+        "label": "the shift workers",
+        "size": 3,
+        "lean": 0,
+        "attention": 60,
+        "listens": [
+          "sold",
+          "stash"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "A welder, a bus driver and a meat cutter. They want to know whose hand the money was in."
+      },
+      {
+        "id": "sceptics",
+        "label": "the three who distrust the police",
+        "size": 3,
+        "lean": -2,
+        "attention": 60,
+        "listens": [
+          "sold"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A paralegal, a social worker and a man who says he's been pulled over eleven times. They watch Hask without blinking."
+      },
+      {
+        "id": "parents",
+        "label": "the parents",
+        "size": 3,
+        "lean": 2,
+        "attention": 55,
+        "listens": [
+          "purpose"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Between them, five teenagers. One of them has lost a nephew to meth."
+      },
+      {
+        "id": "young",
+        "label": "the youngest three",
+        "size": 3,
+        "lean": 0,
+        "attention": 45,
+        "listens": [
+          "stash"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A student, a gym instructor and a call-centre worker who keeps checking the clock."
+      }
+    ]
+  },
+  "memento": {
+    "id": "source-ledger",
+    "name": "A page of Hask's source ledger",
+    "description": "A photocopy of the page from Hask's source file with the $3,000 \"relocation\" entry, and a sticky note in Crake's square handwriting: \"You sent this on day one. Keep it. You'll need to remember you did.\""
+  },
+  "lines": [
+    {
+      "id": "c3-06b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fairweather, a jury, Lorna Feist, and a paid agent of Wendell Hask's. Fairweather is folksy with juries and the strictest judge in the building on disclosure. Remember that."
+    },
+    {
+      "id": "c3-06b.intake.player.01",
+      "speaker": "player",
+      "text": "The brief says five hundred a buy."
+    },
+    {
+      "id": "c3-06b.intake.crake.02",
+      "speaker": "crake",
+      "text": "The brief says what Hask wrote in it. Before you put Dwayne Corbett in a witness box, you'll read Hask's source file, every page, and anything in it about money or favours goes to Feist. If you don't want to do that, build it without him. You can. There's marked money in that till and three ounces in that trunk."
+    },
+    {
+      "id": "c3-06b.intake.hask.01",
+      "speaker": "hask",
+      "text": "Dwayne's a good source. Reliable. Five hundred a buy, like it says. I don't know what else you'd need, counsel."
+    },
+    {
+      "id": "c3-06b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "A source file has two halves: what the source told the police, and what the police gave the source. Briefs usually only have the first half."
+    },
+    {
+      "id": "c3-06b.recall.brady.01",
+      "speaker": "brady",
+      "text": "A paid agent who testifies isn't protected by informer privilege. He's a witness, and everything that bears on his credibility gets disclosed. Payments, dropped charges, promises. All of it."
+    },
+    {
+      "id": "c3-06b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Lorna Feist has cross-examined more paid sources than anyone in this province. If there's something about Corbett you don't know, she'll know it by lunch."
+    },
+    {
+      "id": "c3-06b.recall.player.01",
+      "speaker": "player",
+      "text": "Hask again. Last time it was \"I'll see what I can do\" in a cruiser, and nothing in his notes. Read the file."
+    },
+    {
+      "id": "c3-06b.recall.feist.01",
+      "speaker": "feist",
+      "text": "Counsel. I've read your disclosure. All of it. I'll say this once: thank you. Now let's begin."
+    },
+    {
+      "id": "c3-06b.recall.feist.02",
+      "speaker": "feist",
+      "text": "Counsel. A paid source and Wendell Hask. I've been looking forward to this one."
+    },
+    {
+      "id": "c3-06b.opening.feist.01",
+      "speaker": "feist",
+      "text": "Members of the jury, the Crown's case begins and ends with a man who was paid to say Renny Pratt's name. You'll want to know how much."
+    },
+    {
+      "id": "c3-06b.opening.feist.02",
+      "speaker": "feist",
+      "text": "Dwayne Corbett owed my client money for a phone and a laptop. The bills in the till are him paying it."
+    },
+    {
+      "id": "c3-06b.opening.feist.03",
+      "speaker": "feist",
+      "text": "Three people drove that car in March. The Crown will ask you to guess which one owned a socket-set case."
+    },
+    {
+      "id": "c3-06b.lead.player.01",
+      "speaker": "player",
+      "text": "Five thousand dollars and a stayed break-and-enter. \"Get me Pratt.\" None of it is in the brief, and all of it goes to Feist."
+    },
+    {
+      "id": "c3-06b.lead.crake.01",
+      "speaker": "crake",
+      "text": "Good. Write it down, send it today, and sign the cover letter yourself. Nobody upstairs will thank you. Do it anyway."
+    },
+    {
+      "id": "c3-06b.lead.player.02",
+      "speaker": "player",
+      "text": "\"Fourteen. Count it in the back.\" And Ferris knows the voice from his arrest."
+    },
+    {
+      "id": "c3-06b.lead.ferris.01",
+      "speaker": "ferris",
+      "text": "Nobody in, nobody out, both days. Just him and Pratt. What happens behind the counter, I can't tell you."
+    },
+    {
+      "id": "c3-06b.lead.player.03",
+      "speaker": "player",
+      "text": "Marked money in his till. His fingerprint under the scale's battery cover."
+    },
+    {
+      "id": "c3-06b.lead.player.04",
+      "speaker": "player",
+      "text": "\"Fourteen for the O.\" \"Not Thursday.\" Four customers who never needed a screen fixed."
+    },
+    {
+      "id": "c3-06b.lead.player.05",
+      "speaker": "player",
+      "text": "Two keys, two drivers. Feist will make a meal of the socket set."
+    },
+    {
+      "id": "c3-06b.lead.player.06",
+      "speaker": "player",
+      "text": "Gossip. Fairweather would throw it out and he'd be right to."
+    },
+    {
+      "id": "c3-06b.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "A civilian transcriber, checked against the tape, and I'll tell the jury the tape is what counts. Fine. Hand them out when it plays and collect them after."
+    },
+    {
+      "id": "c3-06b.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The muffled forty seconds have been filled in by someone guessing. The jury can listen to the tape. They don't need anybody's guesses on paper."
+    },
+    {
+      "id": "c3-06b.offer.feist.01",
+      "speaker": "feist",
+      "text": "He'll plead to the trunk. The two sales go, and so does your paid agent: Mr. Corbett never has to explain himself to a jury, and neither does Sergeant Hask. You'll know what that's worth better than I do."
+    },
+    {
+      "id": "c3-06b.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, police photocopied fourteen hundred dollars in twenties. Three days later, six hundred dollars of them were in Renny Pratt's till."
+    },
+    {
+      "id": "c3-06b.opening.player.02",
+      "speaker": "player",
+      "text": "In the trunk of the car he drives every day: three ounces, baggies, and a scale with his fingerprint inside the battery cover."
+    },
+    {
+      "id": "c3-06b.opening.player.03",
+      "speaker": "player",
+      "text": "You'll hear his voice: \"Fourteen. Count it in the back.\""
+    },
+    {
+      "id": "c3-06b.opening.player.04",
+      "speaker": "player",
+      "text": "And on his phone, to four other customers: \"Same price, fourteen for the O.\" \"Not Thursday.\""
+    },
+    {
+      "id": "c3-06b.opening.player.05",
+      "speaker": "player",
+      "text": "Dwayne Corbett was paid five thousand dollars and had a charge stayed. You'll hear every dollar of it from me before you hear it from anyone else."
+    },
+    {
+      "id": "c3-06b.opening.player.06",
+      "speaker": "player",
+      "text": "He was searched before each buy, with nothing on him but the marked money, and searched after, with an ounce and no money."
+    },
+    {
+      "id": "c3-06b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Corbett, what happened on March 4?"
+    },
+    {
+      "id": "c3-06b.direct.corbett.01",
+      "speaker": "corbett",
+      "text": "I went in, said same as before, he said fourteen and to count it in the back. I gave him the money in the back room, he gave me an ounce out of a toolbox. Same on the eleventh."
+    },
+    {
+      "id": "c3-06b.direct.player.02",
+      "speaker": "player",
+      "text": "What were you given for doing this?"
+    },
+    {
+      "id": "c3-06b.direct.corbett.02",
+      "speaker": "corbett",
+      "text": "Five hundred a buy, three thousand to move after, and my break-and-enter got stayed. I'm not doing it for my health."
+    },
+    {
+      "id": "c3-06b.cross.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Corbett, on March 2 you texted Sergeant Hask, \"u said 5 grand if i get u pratt\". Not \"if I catch a dealer\". If you get Pratt."
+    },
+    {
+      "id": "c3-06b.cross.corbett.01",
+      "speaker": "corbett",
+      "text": "That's what he said. Get me Pratt. So I got him Pratt.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-06b.cross.feist.02",
+      "speaker": "feist",
+      "text": "You owed Mr. Pratt fourteen hundred dollars for a phone and a laptop, didn't you?"
+    },
+    {
+      "id": "c3-06b.cross.corbett.02",
+      "speaker": "corbett",
+      "text": "I owed him for a screen. Two hundred bucks. I paid that in January."
+    },
+    {
+      "id": "c3-06b.cross.feist.03",
+      "speaker": "feist",
+      "text": "He threw you out of his shop in February and told everyone on Quarter Street you were a thief."
+    },
+    {
+      "id": "c3-06b.cross.corbett.03",
+      "speaker": "corbett",
+      "text": "He called me a rat! Right there on the sidewalk! So yeah, maybe I didn't mind!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06b.cross.corbett.04",
+      "speaker": "corbett",
+      "text": "I did what the sergeant asked."
+    },
+    {
+      "id": "c3-06b.direct.player.03",
+      "speaker": "player",
+      "text": "Sergeant, how was Mr. Corbett searched?"
+    },
+    {
+      "id": "c3-06b.direct.hask.01",
+      "speaker": "hask",
+      "text": "Strip-searched by two officers before and after each buy. Before: fourteen hundred in photocopied bills and nothing else. After: an ounce of methamphetamine and no money. It's all on the sheets."
+    },
+    {
+      "id": "c3-06b.direct.player.04",
+      "speaker": "player",
+      "text": "Why weren't the relocation payment and the stayed charge in your brief?"
+    },
+    {
+      "id": "c3-06b.direct.hask.02",
+      "speaker": "hask",
+      "text": "I put in the brief what bears on the buys, counsel. I'll grant you the rest is in the file. You've disclosed it. Good."
+    },
+    {
+      "id": "c3-06b.cross.feist.04",
+      "speaker": "feist",
+      "text": "\"Get me Pratt.\" Not \"get me whoever's dealing on Quarter Street\". You'd picked my client before your agent ever went in, Sergeant."
+    },
+    {
+      "id": "c3-06b.cross.hask.01",
+      "speaker": "hask",
+      "text": "I had information. I acted on it. I listen, counsel. That's all."
+    },
+    {
+      "id": "c3-06b.cross.feist.05",
+      "speaker": "feist",
+      "text": "If the Crown hadn't gone looking, this jury would never have heard about the three thousand or the stayed charge."
+    },
+    {
+      "id": "c3-06b.cross.hask.02",
+      "speaker": "hask",
+      "text": "Crowns decide what to disclose. Not sergeants."
+    },
+    {
+      "id": "c3-06b.direct.player.05",
+      "speaker": "player",
+      "text": "Detective Constable, who went in and out of the shop during the buys?"
+    },
+    {
+      "id": "c3-06b.direct.ferris.01",
+      "speaker": "ferris",
+      "text": "Corbett, in and out, seven minutes the first time, eight the second. Nobody else either way. Pratt was the only one behind the counter."
+    },
+    {
+      "id": "c3-06b.direct.player.06",
+      "speaker": "player",
+      "text": "What did you find in the till on March 14?"
+    },
+    {
+      "id": "c3-06b.direct.ferris.02",
+      "speaker": "ferris",
+      "text": "Six hundred dollars in twenties. Every serial number matched the photocopies of the March 11 buy money."
+    },
+    {
+      "id": "c3-06b.cross.feist.06",
+      "speaker": "feist",
+      "text": "You couldn't see into the back room. You don't know what changed hands there."
+    },
+    {
+      "id": "c3-06b.cross.ferris.01",
+      "speaker": "ferris",
+      "text": "No. I know what went in and what came out."
+    },
+    {
+      "id": "c3-06b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Two buys, members of the jury, in recorded money."
+    },
+    {
+      "id": "c3-06b.exhibit.player.02",
+      "speaker": "player",
+      "text": "In with the money, out with the drugs. Searched every time."
+    },
+    {
+      "id": "c3-06b.exhibit.player.03",
+      "speaker": "player",
+      "text": "\"Fourteen. Count it in the back.\""
+    },
+    {
+      "id": "c3-06b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Marked money in the till, and his fingerprint inside the scale."
+    },
+    {
+      "id": "c3-06b.exhibit.player.05",
+      "speaker": "player",
+      "text": "\"Restocked.\" The day after the second buy."
+    },
+    {
+      "id": "c3-06b.exhibit.player.06",
+      "speaker": "player",
+      "text": "Nobody else through that door."
+    },
+    {
+      "id": "c3-06b.direct.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Pratt, do you drive your aunt's car?"
+    },
+    {
+      "id": "c3-06b.direct.jerome.01",
+      "speaker": "jerome",
+      "text": "Tuesdays and Thursdays, for work. I've got my own key. That socket set's mine. I keep my tools in that trunk."
+    },
+    {
+      "id": "c3-06b.cross.player.01",
+      "speaker": "player",
+      "text": "Are the three bags of methamphetamine in your socket-set case yours?"
+    },
+    {
+      "id": "c3-06b.cross.jerome.01",
+      "speaker": "jerome",
+      "text": "No. No way. I've never seen them.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-06b.cross.player.02",
+      "speaker": "player",
+      "text": "On the wire, your cousin tells his customer, \"Don't come Thursdays, my cousin's here Thursdays.\" Why would he not want you to see?"
+    },
+    {
+      "id": "c3-06b.cross.jerome.02",
+      "speaker": "jerome",
+      "text": "I don't know. Ask him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06b.cross.player.03",
+      "speaker": "player",
+      "text": "Your time sheets say you last had the car on Tuesday, March 10, and you were home sick on the twelfth. Your cousin had it every day after, until the search on the fourteenth."
+    },
+    {
+      "id": "c3-06b.cross.jerome.03",
+      "speaker": "jerome",
+      "text": "I guess. If that's what they say."
+    },
+    {
+      "id": "c3-06b.direct.feist.02",
+      "speaker": "feist",
+      "text": "Mr. Pratt, why was Mr. Corbett giving you money?"
+    },
+    {
+      "id": "c3-06b.direct.pratt.01",
+      "speaker": "pratt",
+      "text": "He owed me fourteen hundred. A phone, a laptop, a screen. He paid me back in twenties. That's what \"fourteen, count it\" means."
+    },
+    {
+      "id": "c3-06b.direct.feist.03",
+      "speaker": "feist",
+      "text": "And the trunk?"
+    },
+    {
+      "id": "c3-06b.direct.pratt.02",
+      "speaker": "pratt",
+      "text": "Jerome drives that car. Dwayne was in it on the tenth, asking for a ride. I've never opened that socket set in my life."
+    },
+    {
+      "id": "c3-06b.cross.player.04",
+      "speaker": "player",
+      "text": "You've never opened that socket set. Your fingerprint is on the battery cover inside the scale that was in it."
+    },
+    {
+      "id": "c3-06b.cross.pratt.01",
+      "speaker": "pratt",
+      "text": "I fix electronics. I touch batteries all day. Maybe somebody brought it in.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-06b.cross.player.05",
+      "speaker": "player",
+      "text": "You told four other people \"same price, fourteen for the O\". Did they all owe you for laptops?"
+    },
+    {
+      "id": "c3-06b.cross.pratt.02",
+      "speaker": "pratt",
+      "text": "O is... it's a phone model. An O-series. Fourteen hundred for a new one.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-06b.cross.player.06",
+      "speaker": "player",
+      "text": "If it was a debt, why count it in the back room?"
+    },
+    {
+      "id": "c3-06b.cross.pratt.03",
+      "speaker": "pratt",
+      "text": "Because there were customers. It's private."
+    },
+    {
+      "id": "c3-06b.cross.player.07",
+      "speaker": "player",
+      "text": "\"Don't come Thursdays, my cousin's here Thursdays.\" Your cousin with the key to the car. You didn't want Jerome to know."
+    },
+    {
+      "id": "c3-06b.cross.pratt.04",
+      "speaker": "pratt",
+      "text": "Jerome's a good kid! He's got a job! I wasn't going to have him around any of that!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06b.cross.pratt.05",
+      "speaker": "pratt",
+      "text": "Thursdays are busy. That's all."
+    },
+    {
+      "id": "c3-06b.broken.pratt.01",
+      "speaker": "pratt",
+      "text": "It's mine. The socket set's Jerome's, the rest is mine, and Jerome doesn't know. I kept it in his set because he never opens the bottom tray. I sold to Dwayne because he had cash and I had rent. I knew he was a rat. I just didn't think he was Hask's rat.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-06b.closing.player.01",
+      "speaker": "player",
+      "text": "Six hundred dollars of photocopied money in his till. Nobody else went through that door. You don't need to like Dwayne Corbett to believe a serial number."
+    },
+    {
+      "id": "c3-06b.closing.player.02",
+      "speaker": "player",
+      "text": "Searched before, with only the money. Searched after, with an ounce and no money. Whatever you think of what he was paid, those sheets don't lie."
+    },
+    {
+      "id": "c3-06b.closing.player.03",
+      "speaker": "player",
+      "text": "Same price to four other people. \"Restocked\" the day after. That's a business."
+    },
+    {
+      "id": "c3-06b.closing.player.04",
+      "speaker": "player",
+      "text": "He says he never opened that case. His fingerprint is inside the scale that was in it."
+    },
+    {
+      "id": "c3-06b.closing.player.05",
+      "speaker": "player",
+      "text": "\"Don't come Thursdays, my cousin's here Thursdays.\" He kept it from Jerome. That's how you know it was his."
+    },
+    {
+      "id": "c3-06b.closing.feist.01",
+      "speaker": "feist",
+      "text": "\"Get me Pratt.\" Five thousand dollars and a stayed charge. Would you buy a used car from Dwayne Corbett? Then don't convict a man on him."
+    },
+    {
+      "id": "c3-06b.closing.feist.02",
+      "speaker": "feist",
+      "text": "Two keys, two drivers, and a socket set that isn't my client's. You can't be sure whose those bags were."
+    },
+    {
+      "id": "c3-06b.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Members of the jury, how do you find the accused on each count? Guilty on all three. Thank you. Mr. Pratt, I'll order a pre-sentence report. And counsel, a word, for the record: the Crown's disclosure in this case was complete and early. I notice when it is. I notice more when it isn't."
+    },
+    {
+      "id": "c3-06b.outcome.hask.01",
+      "speaker": "hask",
+      "text": "Good result, counsel. You didn't need to put my whole file in her hands, mind. I'd have done it differently.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-06b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You disclosed every dollar and won anyway. Hask will remember that you did it, and so will Fairweather. Only one of those is a problem, and it isn't Fairweather."
+    },
+    {
+      "id": "c3-06b.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The accused is convicted, though not on everything the Crown charged. I'll hear sentencing submissions."
+    },
+    {
+      "id": "c3-06b.outcome.hask.02",
+      "speaker": "hask",
+      "text": "Half a loaf. If you'd kept the source file out of it, you'd have had the whole thing.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-06b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "No, you wouldn't, and Hask knows it. Fairweather would have stayed the lot the minute it came out. A conviction you can stand behind is worth more than one you can't."
+    },
+    {
+      "id": "c3-06b.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The charges are withdrawn."
+    },
+    {
+      "id": "c3-06b.outcome.hask.03",
+      "speaker": "hask",
+      "text": "Five months of work, counsel. Gone.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-06b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "If you pulled it because of what was in that file, say so to me, in writing. If you pulled it for another reason, I'd like to hear that too."
+    },
+    {
+      "id": "c3-06b.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Members of the jury, you've told me you can't agree. I won't push you. I declare a mistrial, and I thank you."
+    },
+    {
+      "id": "c3-06b.outcome.hask.04",
+      "speaker": "hask",
+      "text": "There it is. Pay a source, tell the world what you paid him, and twelve people can't make up their minds.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-06b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "They couldn't get past Corbett. If you retry it, ask yourself whether you need him at all. The till and the trunk don't take money."
+    },
+    {
+      "id": "c3-06b.outcome.fairweather.05",
+      "speaker": "fairweather",
+      "text": "Not guilty on all counts. Mr. Pratt, you're free to go."
+    },
+    {
+      "id": "c3-06b.outcome.hask.05",
+      "speaker": "hask",
+      "text": "A drug dealer walks out the front door because you handed Lorna Feist my ledger.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-06b.outcome.crake.05",
+      "speaker": "crake",
+      "text": "He walked because the jury didn't trust the case you built on Corbett. The ledger was never optional. Don't let Hask tell you otherwise.",
+      "emotion": "stern"
+    }
+  ]
+}

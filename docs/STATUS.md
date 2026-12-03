@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 10 of 20 (slots 1 to 5) |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 12 of 20 (slots 1 to 6) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,22 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.61.0.0.** Stage 3, Crown slot 6, both juries,
+  difficulty 4. *R. v. Ashcroft* (the care home, Rao, Marr): a man with
+  dementia walks out of a memory care wing at 2:47 on a January night and
+  dies in the snow. The owner had cut nights to one aide for two wings and
+  turned the exit siren into a chime at an empty desk, over his technician's
+  written warning, then told the inspector it was "corrected". Each choice
+  was legal on its own; the case is what he was told. *R. v. Pratt* (the
+  informant, Fairweather, Feist): Hask's paid agent made two wired buys.
+  The brief says $500 a buy; the source file adds $3,000, a stayed charge
+  and "Get me Pratt." Crake won't let the agent testify until the player
+  has read the file, and everything in it goes to Feist; the till, the
+  trunk and the phone can carry the case without him. Eleven new voices
+  cast (no credits spent); Benedek and Hask return. Balance (300 runs,
+  prepared expert / average): care home 98% / 70%, informant 84% / 84%.
+  Both have hung-jury scenes; the informant has a lesser offence
+  (possession).
 - **3 December 2026, 0.60.0.0.** Stage 3, Crown slot 5, both juries,
   difficulty 4. *R. v. Ingram* (the herd, Fairweather, Marr): forty-one
   calves loaded off a widow's pasture at 3:41 a.m., tags cut out, branded
