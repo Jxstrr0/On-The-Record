@@ -1,0 +1,2407 @@
+{
+  "id": "s4-02a-the-lining",
+  "title": "R. v. Quillan",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Importing cocaine",
+    "summary": "Last March, Tessa Quillan, 31, a pastry cook at the Sallow Grand Hotel, flew home to Carrow International on the overnight flight from a week at a beach resort down south. Her navy suitcase came round the belt at 6:35 a.m. In secondary inspection a border services officer found the bag heavy, cut the back lining and found four bricks of cocaine, a little over four kilos. Her clothes were in the bag and her name was on the tag. The officer says that when the bricks came out, Tessa said, \"That's not my bag.\" The Crown says she was a courier who knew exactly what she carried. Tessa says she packed that bag herself, locked it, and never saw it again until the belt.",
+    "client": "tessa",
+    "prepDays": 7,
+    "lines": [
+      "s4-02a.intake.player.01",
+      "s4-02a.intake.tessa.01",
+      "s4-02a.intake.player.02",
+      "s4-02a.intake.tessa.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "tessa",
+      "name": "Tessa Quillan",
+      "role": "your client, 31, a pastry cook"
+    },
+    {
+      "id": "mattila",
+      "name": "Officer Leona Mattila",
+      "role": "border services officer, Carrow International"
+    },
+    {
+      "id": "iskander",
+      "name": "Dr. Pavel Iskander",
+      "role": "forensic chemist, Northmark Forensic Laboratory"
+    },
+    {
+      "id": "delahunt",
+      "name": "Det. Sgt. Cormac Delahunt",
+      "role": "Carrow Police Service, drug unit"
+    },
+    {
+      "id": "kyla",
+      "name": "Kyla Bouchard",
+      "role": "Tessa's oldest friend, a hotel front desk clerk"
+    },
+    {
+      "id": "bello",
+      "name": "Det. Cst. Ifeoma Bello",
+      "role": "Carrow Police Service, airport detail"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [],
+    "themes": [
+      {
+        "id": "four-kilos",
+        "label": "Four kilos",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "s4-02a.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "new-bag",
+        "label": "A brand-new bag",
+        "issues": [
+          "packed",
+          "knew"
+        ],
+        "lines": [
+          "s4-02a.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "first-words",
+        "label": "Her first words",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "s4-02a.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "packed",
+      "name": "In it when she checked it",
+      "question": "Was the cocaine already in the suitcase when Tessa handed it over at the check-in desk?",
+      "start": 87
+    },
+    {
+      "id": "knew",
+      "name": "She knew",
+      "question": "Did she know the drugs were there, or suspect it and deliberately choose not to find out?",
+      "start": 78
+    },
+    {
+      "id": "cocaine",
+      "name": "Cocaine, from her bag",
+      "question": "Is what the lab tested the cocaine taken from her suitcase?",
+      "start": 88
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-tessa",
+        "label": "Meet Tessa at her mother's kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She is out on bail, and she bakes when she is scared.",
+        "summary": "Tessa paid for the trip on her own card. Her old suitcase lost a wheel on her apartment stairs, so she bought the navy one three days before. On the last morning she packed it herself and closed the zips with a little brass combination lock. The desk agent weighed it and tagged it at 10:50 p.m. In secondary, when the officer cut the lining and the bricks came out, she said \"That's not my bag\", and then, she says, \"That's not how I packed it, somebody's been in it.\" The lock was gone.",
+        "reveals": [
+          "fact:packing",
+          "fact:words"
+        ],
+        "lines": [
+          "s4-02a.lead.tessa.01"
+        ]
+      },
+      {
+        "id": "airline",
+        "label": "Get the airline's check-in record",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every checked bag is weighed.",
+        "summary": "The airline's record: one bag checked at 10:52 p.m., tag ending 4471, weight 17.2 kilograms. The border service's secondary report: the same bag, 21.8 kilograms. The four bricks, with their wrapping, weigh 4.5 kilograms.",
+        "reveals": [
+          "ev:weight"
+        ],
+        "lines": [
+          "s4-02a.lead.player.01"
+        ]
+      },
+      {
+        "id": "photos",
+        "label": "Go through the secondary photos",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What's on the handle?",
+        "summary": "Photo 6: the carry handle, with a small orange dot sticker on it, the kind sold in sheets for yard-sale prices. Photo 7: the zips, closed, no lock, one pull with its loop bent open.",
+        "reveals": [
+          "ev:dot"
+        ],
+        "lines": [
+          "s4-02a.lead.player.02"
+        ]
+      },
+      {
+        "id": "ring",
+        "label": "Search the court registry for orange dots",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "ev:dot"
+        ],
+        "teaser": "Somebody else has seen that sticker.",
+        "summary": "In May, two months after Tessa's arrest, two ramp agents at Carrow International were charged with importing after a dog alerted on a bag they had pulled off the baggage line into a staff room. The agreed statement of facts: the ring marked loaded bags at the airport down south with an orange dot on the carry handle, so the Carrow end could find them on the ramp and take them before customs. The passengers whose bags they used knew nothing.",
+        "reveals": [
+          "ev:ring"
+        ],
+        "lines": [
+          "s4-02a.lead.player.03"
+        ]
+      },
+      {
+        "id": "bello",
+        "label": "Talk to the detective on the airport case",
+        "kind": "interview",
+        "days": 1,
+        "requires": [
+          "ev:ring"
+        ],
+        "teaser": "Did anyone ever ask her about March?",
+        "summary": "Det. Cst. Ifeoma Bello ran the May case. One accused's phone holds a photo sent from down south at 11:31 p.m. on the night of Tessa's flight: a navy bag's tag, \"447\" and a thumb over the last digit. The ramp agent who worked that flight's bags called in sick at 4:10 that morning. Nobody from the border service or the drug unit ever asked her about March. She'll testify.",
+        "reveals": [],
+        "lines": [
+          "s4-02a.lead.bello.01"
+        ]
+      },
+      {
+        "id": "notebook",
+        "label": "Get Officer Mattila's notebook and the secondary video log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "When was it written down?",
+        "summary": "The secondary camera has no sound. 6:52 a.m.: the lining is cut and the bricks are visible. 6:53: Officer Mattila turns to Tessa and speaks; Tessa answers for about eight seconds. 7:09: arrest, and the right to a lawyer read from a card. Officer Mattila's notebook entry, timed 10:40 a.m.: \"Subj stated 'That's not my bag.'\"",
+        "reveals": [
+          "ev:timeline"
+        ],
+        "lines": [
+          "s4-02a.lead.player.04"
+        ]
+      },
+      {
+        "id": "exchange",
+        "label": "Get Tessa's bank records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where did the cash come from?",
+        "summary": "Four days before the trip: US$1,600 bought at a Carrow bank branch, on her own account. At the resort, her bar tab and a snorkelling trip. She came home with US$1,400.",
+        "reveals": [
+          "ev:exchange"
+        ],
+        "lines": [
+          "s4-02a.lead.player.05"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Have Tessa's phone examined",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Who was texting at 6:20 in the morning?",
+        "summary": "The unsaved number that texted \"did u land?\" at 6:20 a.m. and \"text me when ur through\" belongs to her mother, who got a new phone and a new number the week before; the carrier's records confirm it. The thread deleted the night before the flight is with her ex, Keegan, asking at one in the morning for his hoodie back.",
+        "reveals": [
+          "ev:phone"
+        ],
+        "lines": [
+          "s4-02a.lead.player.06"
+        ]
+      },
+      {
+        "id": "kyla",
+        "label": "Talk to Kyla Bouchard",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She was there for all of it.",
+        "summary": "Kyla has known Tessa since grade four. She watched her pack and lock the bag on the last morning, and stood beside her at the desk when it was weighed and tagged. She also remembers that they left both bags at the bell desk for four hours that morning while they swam. She'll testify.",
+        "reveals": [],
+        "lines": [
+          "s4-02a.lead.kyla.01"
+        ]
+      },
+      {
+        "id": "prints",
+        "label": "Ask for the bricks to be tested for prints and DNA",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Somebody wrapped those bricks.",
+        "summary": "On a defence request, the lab tested the bricks, the tape and the inside of the lining. None of Tessa's fingerprints or DNA, anywhere. Two partial fingerprints on the tape, from someone else, not on file in Northmark.",
+        "reveals": [
+          "ev:prints"
+        ],
+        "lines": [
+          "s4-02a.lead.player.07"
+        ]
+      },
+      {
+        "id": "seal",
+        "label": "Read the exhibit continuity log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "From the bag to the lab, step by step.",
+        "summary": "Officer Mattila sealed the bricks in bag 0042117 at 7:31 a.m. and left them in the secondary area's temporary locker, which doesn't lock, until 1:40 p.m. The lab's intake sheet records seal 0042171.",
+        "reveals": [
+          "ev:seal"
+        ],
+        "lines": [
+          "s4-02a.lead.player.08"
+        ]
+      },
+      {
+        "id": "resort",
+        "label": "Call the resort about the bell desk",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who watched the bags?",
+        "summary": "The resort's front desk passes the call around for an hour. They have no record of who worked the bell desk that day, or how long anyone's bags sat there.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-02a.lead.player.09"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-words",
+      "label": "Keep out \"That's not my bag\"",
+      "argument": "Questions at a border are routine, and no one has a right to a lawyer for them. But at 6:52 the officer found four bricks of cocaine in Ms. Quillan's bag. From that moment she was detained in every sense that matters, and she had the right to be told she could speak to a lawyer, right away. Instead the officer asked her a question. It was sixteen minutes before she was told. The answer was taken in breach of her right to counsel, and admitting it would bring the administration of justice into disrepute.",
+      "requires": [
+        "ev:timeline",
+        "fact:words"
+      ],
+      "grantedLines": [
+        "s4-02a.motion.venn.01",
+        "s4-02a.motion.duquette.01"
+      ],
+      "deniedLines": [
+        "s4-02a.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to possession for the purpose of trafficking",
+    "terms": "Tessa pleads guilty to possession of cocaine for the purpose of trafficking. The Crown and defence jointly ask for five years.",
+    "pressure": {
+      "ids": [
+        "ev:weight",
+        "ev:ring",
+        "ev:phone",
+        "ev:prints",
+        "ev:timeline"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-02a.offer.duquette.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "someone-elses",
+      "label": "Somebody else's load",
+      "summary": "The cocaine went into her bag after she checked it, put there by people at the airport who meant to take it off the ramp in Carrow before customs.",
+      "requires": [
+        "ev:weight"
+      ],
+      "shift": {
+        "packed": -2
+      },
+      "themes": [
+        {
+          "id": "seventeen",
+          "label": "Seventeen point two",
+          "issues": [
+            "packed"
+          ],
+          "lines": [
+            "s4-02a.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-ramp",
+          "label": "The ramp",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "s4-02a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nothing-hidden",
+      "label": "Nothing to hide",
+      "summary": "She paid for everything herself, on her own card, and walked straight up to the officer and opened her own bag.",
+      "shift": {
+        "knew": -1
+      },
+      "themes": [
+        {
+          "id": "own-tips",
+          "label": "Her own tips",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "s4-02a.opening.player.03"
+          ]
+        },
+        {
+          "id": "opened-it",
+          "label": "She opened it",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "s4-02a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-how",
+      "label": "Not how she packed it",
+      "summary": "\"That's not my bag\" wasn't a lie. She'd locked it, and when it came back the lock was gone and somebody had been in the lining.",
+      "requires": [
+        "fact:words"
+      ],
+      "shift": {
+        "knew": -2
+      },
+      "themes": [
+        {
+          "id": "her-lock",
+          "label": "Her lock",
+          "issues": [
+            "packed"
+          ],
+          "lines": [
+            "s4-02a.opening.player.05"
+          ]
+        },
+        {
+          "id": "her-words",
+          "label": "What she meant",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "s4-02a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "mattila",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "mt-nervous",
+          "topic": "At the table",
+          "lines": [
+            "s4-02a.direct.duquette.01",
+            "s4-02a.direct.mattila.01"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "mt-heavy",
+          "topic": "Heavy",
+          "lines": [
+            "s4-02a.direct.duquette.02",
+            "s4-02a.direct.mattila.02"
+          ],
+          "effects": {
+            "packed": 3
+          }
+        },
+        {
+          "id": "mt-words",
+          "topic": "What she said",
+          "excludedBy": "exclude-words",
+          "lines": [
+            "s4-02a.direct.duquette.03",
+            "s4-02a.direct.mattila.03"
+          ],
+          "effects": {
+            "knew": 7
+          }
+        },
+        {
+          "id": "mt-field",
+          "topic": "The field test",
+          "lines": [
+            "s4-02a.direct.duquette.04",
+            "s4-02a.direct.mattila.04"
+          ],
+          "effects": {
+            "cocaine": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mt-x-lock",
+          "kind": "question",
+          "topic": "The lock",
+          "requires": [
+            "fact:packing"
+          ],
+          "lines": [
+            "s4-02a.cross.player.01",
+            "s4-02a.cross.mattila.01"
+          ],
+          "effects": {
+            "packed": -3
+          }
+        },
+        {
+          "id": "mt-x-dot",
+          "kind": "question",
+          "topic": "The orange dot",
+          "requires": [
+            "ev:dot"
+          ],
+          "lines": [
+            "s4-02a.cross.player.02",
+            "s4-02a.cross.mattila.02"
+          ],
+          "effects": {
+            "packed": -2
+          }
+        },
+        {
+          "id": "mt-x-notes",
+          "kind": "impeach",
+          "topic": "Four hours later",
+          "requires": [
+            "ev:timeline"
+          ],
+          "after": "said:mt-words",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-02a.cross.player.03",
+            "s4-02a.cross.mattila.03"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "mt-x-flight",
+          "kind": "question",
+          "topic": "The overnight",
+          "lines": [
+            "s4-02a.cross.player.04",
+            "s4-02a.cross.mattila.04"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-02a.broken.mattila.01"
+        ],
+        "effects": {
+          "knew": -4
+        }
+      }
+    },
+    {
+      "id": "iskander",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "is-coc",
+          "topic": "What it was",
+          "lines": [
+            "s4-02a.direct.duquette.05",
+            "s4-02a.direct.iskander.01"
+          ],
+          "effects": {
+            "cocaine": 5
+          }
+        },
+        {
+          "id": "is-wrap",
+          "topic": "How it was wrapped",
+          "lines": [
+            "s4-02a.direct.duquette.06",
+            "s4-02a.direct.iskander.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        },
+        {
+          "id": "is-purity",
+          "topic": "Purity",
+          "objection": "speculation",
+          "lines": [
+            "s4-02a.direct.duquette.07",
+            "s4-02a.direct.iskander.03"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "is-x-seal",
+          "kind": "impeach",
+          "topic": "The seal number",
+          "requires": [
+            "ev:seal"
+          ],
+          "after": "said:is-coc",
+          "composure": 15,
+          "credibility": 20,
+          "lines": [
+            "s4-02a.cross.player.05",
+            "s4-02a.cross.iskander.01"
+          ],
+          "effects": {
+            "cocaine": -4
+          }
+        },
+        {
+          "id": "is-x-prints",
+          "kind": "question",
+          "topic": "Prints and DNA",
+          "requires": [
+            "ev:prints"
+          ],
+          "lines": [
+            "s4-02a.cross.player.06",
+            "s4-02a.cross.iskander.02"
+          ],
+          "effects": {
+            "packed": -3,
+            "knew": -3
+          }
+        },
+        {
+          "id": "is-x-glue",
+          "kind": "question",
+          "topic": "The seam",
+          "lines": [
+            "s4-02a.cross.player.07",
+            "s4-02a.cross.iskander.03"
+          ],
+          "effects": {
+            "packed": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "delahunt",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "de-trust",
+          "topic": "Nobody trusts a stranger",
+          "lines": [
+            "s4-02a.direct.duquette.08",
+            "s4-02a.direct.delahunt.01"
+          ],
+          "effects": {
+            "knew": 6
+          }
+        },
+        {
+          "id": "de-pattern",
+          "topic": "The pattern",
+          "lines": [
+            "s4-02a.direct.duquette.09",
+            "s4-02a.direct.delahunt.02"
+          ],
+          "effects": {
+            "knew": 4,
+            "packed": 2
+          }
+        },
+        {
+          "id": "de-phone",
+          "topic": "The phone",
+          "lines": [
+            "s4-02a.direct.duquette.10",
+            "s4-02a.direct.delahunt.03"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "de-opinion",
+          "topic": "Did she know?",
+          "objection": "speculation",
+          "lines": [
+            "s4-02a.direct.duquette.11",
+            "s4-02a.direct.delahunt.04"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "de-x-ring",
+          "kind": "question",
+          "topic": "The ramp agents",
+          "requires": [
+            "ev:ring"
+          ],
+          "lines": [
+            "s4-02a.cross.player.08",
+            "s4-02a.cross.delahunt.01"
+          ],
+          "effects": {
+            "knew": -6,
+            "packed": -3
+          }
+        },
+        {
+          "id": "de-x-phone",
+          "kind": "impeach",
+          "topic": "The unsaved number",
+          "requires": [
+            "ev:phone"
+          ],
+          "after": "said:de-phone",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-02a.cross.player.09",
+            "s4-02a.cross.delahunt.02"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "de-x-cash",
+          "kind": "question",
+          "topic": "The cash",
+          "requires": [
+            "ev:exchange"
+          ],
+          "lines": [
+            "s4-02a.cross.player.10",
+            "s4-02a.cross.delahunt.03"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        },
+        {
+          "id": "de-x-press",
+          "kind": "press",
+          "topic": "New bag",
+          "composure": 25,
+          "holdLines": [
+            "s4-02a.cross.delahunt.04"
+          ],
+          "lines": [
+            "s4-02a.cross.player.11",
+            "s4-02a.cross.delahunt.05"
+          ],
+          "effects": {
+            "knew": -1
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-02a.broken.delahunt.01"
+        ],
+        "effects": {
+          "knew": -4,
+          "packed": -2
+        }
+      }
+    },
+    {
+      "id": "kyla",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:kyla"
+      ],
+      "direct": [
+        {
+          "id": "ky-pack",
+          "topic": "Packing",
+          "lines": [
+            "s4-02a.direct.player.01",
+            "s4-02a.direct.kyla.01"
+          ],
+          "effects": {
+            "packed": -2
+          }
+        },
+        {
+          "id": "ky-desk",
+          "topic": "The desk",
+          "lines": [
+            "s4-02a.direct.player.02",
+            "s4-02a.direct.kyla.02"
+          ],
+          "effects": {
+            "packed": -2
+          }
+        },
+        {
+          "id": "ky-never",
+          "topic": "Would she?",
+          "objection": "speculation",
+          "group": "ky-know",
+          "lines": [
+            "s4-02a.direct.player.03",
+            "s4-02a.direct.kyla.03"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "ky-years",
+          "topic": "Since grade four",
+          "group": "ky-know",
+          "lines": [
+            "s4-02a.direct.player.04",
+            "s4-02a.direct.kyla.04"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ky-x-friend",
+          "kind": "question",
+          "topic": "Best friends",
+          "lines": [
+            "s4-02a.cross.duquette.01",
+            "s4-02a.cross.kyla.01"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        },
+        {
+          "id": "ky-x-bell",
+          "kind": "question",
+          "topic": "The bell desk",
+          "lines": [
+            "s4-02a.cross.duquette.02",
+            "s4-02a.cross.kyla.02"
+          ],
+          "effects": {
+            "packed": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "bello",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:bello"
+      ],
+      "direct": [
+        {
+          "id": "be-ring",
+          "topic": "The May case",
+          "lines": [
+            "s4-02a.direct.player.05",
+            "s4-02a.direct.bello.01"
+          ],
+          "effects": {
+            "packed": -2,
+            "knew": -3
+          }
+        },
+        {
+          "id": "be-photo",
+          "topic": "The photo",
+          "lines": [
+            "s4-02a.direct.player.06",
+            "s4-02a.direct.bello.02"
+          ],
+          "effects": {
+            "packed": -4
+          }
+        },
+        {
+          "id": "be-sick",
+          "topic": "Called in sick",
+          "lines": [
+            "s4-02a.direct.player.07",
+            "s4-02a.direct.bello.03"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "be-x-digit",
+          "kind": "question",
+          "topic": "The last digit",
+          "lines": [
+            "s4-02a.cross.duquette.03",
+            "s4-02a.cross.bello.01"
+          ],
+          "effects": {
+            "packed": 5
+          }
+        },
+        {
+          "id": "be-x-knowing",
+          "kind": "question",
+          "topic": "Knowing couriers",
+          "lines": [
+            "s4-02a.cross.duquette.04",
+            "s4-02a.cross.bello.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tessa",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "te-pack",
+          "topic": "The last morning",
+          "requires": [
+            "fact:packing"
+          ],
+          "lines": [
+            "s4-02a.direct.player.08",
+            "s4-02a.direct.tessa.01"
+          ],
+          "effects": {
+            "packed": -3
+          }
+        },
+        {
+          "id": "te-words",
+          "topic": "At the table",
+          "requires": [
+            "fact:words"
+          ],
+          "lines": [
+            "s4-02a.direct.player.09",
+            "s4-02a.direct.tessa.02"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "te-cash",
+          "topic": "The cash",
+          "requires": [
+            "ev:exchange"
+          ],
+          "lines": [
+            "s4-02a.direct.player.10",
+            "s4-02a.direct.tessa.03"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        },
+        {
+          "id": "te-texts",
+          "topic": "The texts",
+          "requires": [
+            "ev:phone"
+          ],
+          "lines": [
+            "s4-02a.direct.player.11",
+            "s4-02a.direct.tessa.04"
+          ],
+          "effects": {
+            "knew": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "te-x-bag",
+          "kind": "question",
+          "topic": "A brand-new bag",
+          "lines": [
+            "s4-02a.cross.duquette.05",
+            "s4-02a.cross.tessa.01"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        },
+        {
+          "id": "te-x-lie",
+          "kind": "question",
+          "topic": "Not my bag",
+          "lines": [
+            "s4-02a.cross.duquette.06",
+            "s4-02a.cross.tessa.02"
+          ],
+          "effects": {
+            "knew": 3
+          }
+        },
+        {
+          "id": "te-x-press",
+          "kind": "press",
+          "topic": "Who paid you",
+          "composure": 30,
+          "holdLines": [
+            "s4-02a.cross.tessa.03"
+          ],
+          "lines": [
+            "s4-02a.cross.duquette.07",
+            "s4-02a.cross.tessa.04"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-02a.broken.tessa.01"
+        ],
+        "effects": {
+          "knew": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "tag-ex",
+      "name": "the bag tag",
+      "description": "The airline tag from the navy suitcase: QUILLAN/TESSA, tag number ending 4471.",
+      "side": "claim",
+      "through": [
+        "mattila",
+        "tessa",
+        "kyla"
+      ],
+      "effects": {
+        "packed": 3
+      },
+      "lines": [
+        "s4-02a.exhibit.duquette.01"
+      ]
+    },
+    {
+      "id": "bricks-ex",
+      "name": "the four bricks",
+      "description": "Four pressed bricks in carbon paper and tape, flattened to fit the back panel of the suitcase.",
+      "side": "claim",
+      "through": [
+        "iskander",
+        "mattila"
+      ],
+      "effects": {
+        "cocaine": 3,
+        "knew": 2
+      },
+      "lines": [
+        "s4-02a.exhibit.duquette.02"
+      ]
+    },
+    {
+      "id": "cert-ex",
+      "name": "the lab certificate",
+      "description": "Northmark Forensic Laboratory: cocaine hydrochloride, 4.02 kilograms, 81 per cent purity.",
+      "side": "claim",
+      "through": [
+        "iskander"
+      ],
+      "effects": {
+        "cocaine": 4
+      },
+      "lines": [
+        "s4-02a.exhibit.duquette.03"
+      ]
+    },
+    {
+      "id": "receipt-ex",
+      "name": "the suitcase receipt",
+      "description": "A navy soft-sided suitcase, bought at a Calder Heights store three days before the flight, on Tessa Quillan's card.",
+      "side": "claim",
+      "through": [
+        "delahunt",
+        "tessa",
+        "kyla"
+      ],
+      "effects": {
+        "knew": 2
+      },
+      "lines": [
+        "s4-02a.exhibit.duquette.04"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "the 6:20 texts",
+      "description": "From an unsaved number, 6:20 a.m.: \"did u land?\"; 6:41 a.m.: \"text me when ur through\".",
+      "side": "claim",
+      "through": [
+        "delahunt",
+        "tessa"
+      ],
+      "effects": {
+        "knew": 3
+      },
+      "lines": [
+        "s4-02a.exhibit.duquette.05"
+      ]
+    },
+    {
+      "id": "checkin-ex",
+      "name": "the airline check-in record",
+      "description": "One bag checked at 10:52 p.m., tag ending 4471, 17.2 kilograms. Secondary report, Carrow: 21.8 kilograms.",
+      "side": "defence",
+      "through": [
+        "mattila",
+        "kyla",
+        "tessa",
+        "iskander"
+      ],
+      "effects": {
+        "packed": -3
+      },
+      "requires": [
+        "ev:weight"
+      ],
+      "lines": [
+        "s4-02a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "dot-ex",
+      "name": "photo 6",
+      "description": "Secondary photo 6: the suitcase's carry handle, with a small orange dot sticker on it.",
+      "side": "defence",
+      "through": [
+        "mattila",
+        "bello",
+        "tessa"
+      ],
+      "effects": {
+        "packed": -2
+      },
+      "requires": [
+        "ev:dot"
+      ],
+      "lines": [
+        "s4-02a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "ring-ex",
+      "name": "the May statement of facts",
+      "description": "Agreed facts in the case of two Carrow International ramp agents: loaded bags of unknowing passengers, marked with an orange dot at the airport down south, pulled off the line before customs.",
+      "side": "defence",
+      "through": [
+        "bello",
+        "delahunt"
+      ],
+      "effects": {
+        "packed": -2,
+        "knew": -3
+      },
+      "requires": [
+        "ev:ring"
+      ],
+      "lines": [
+        "s4-02a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "prints-ex",
+      "name": "the print and DNA results",
+      "description": "No fingerprints or DNA of Tessa Quillan on the bricks, the tape or the inside of the lining. Two partial prints on the tape from an unknown person.",
+      "side": "defence",
+      "through": [
+        "iskander"
+      ],
+      "effects": {
+        "packed": -2,
+        "knew": -2
+      },
+      "requires": [
+        "ev:prints"
+      ],
+      "lines": [
+        "s4-02a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "carrier-ex",
+      "name": "her mother's phone record",
+      "description": "The carrier's record: the number that texted at 6:20 and 6:41 a.m. was activated a week earlier in the name of Tessa's mother.",
+      "side": "defence",
+      "through": [
+        "delahunt",
+        "tessa"
+      ],
+      "effects": {
+        "knew": -3
+      },
+      "requires": [
+        "ev:phone"
+      ],
+      "lines": [
+        "s4-02a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "exchange-ex",
+      "name": "the bank record",
+      "description": "Four days before the trip: US$1,600 bought at a Carrow branch from Tessa Quillan's own account.",
+      "side": "defence",
+      "through": [
+        "delahunt",
+        "tessa"
+      ],
+      "effects": {
+        "knew": -2
+      },
+      "requires": [
+        "ev:exchange"
+      ],
+      "lines": [
+        "s4-02a.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-weight",
+      "party": "defence",
+      "label": "Seventeen point two",
+      "issue": "packed",
+      "delta": -3,
+      "needs": [
+        "exhibit:checkin-ex"
+      ],
+      "lines": [
+        "s4-02a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-photo",
+      "party": "defence",
+      "label": "The photo of the tag",
+      "issue": "packed",
+      "delta": -3,
+      "needs": [
+        "said:be-photo"
+      ],
+      "lines": [
+        "s4-02a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-passengers",
+      "party": "defence",
+      "label": "Ordinary passengers",
+      "issue": "knew",
+      "delta": -3,
+      "needs": [
+        "said:de-x-ring"
+      ],
+      "lines": [
+        "s4-02a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-prints",
+      "party": "defence",
+      "label": "Not a trace",
+      "issue": "knew",
+      "delta": -2,
+      "needs": [
+        "exhibit:prints-ex"
+      ],
+      "lines": [
+        "s4-02a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-mum",
+      "party": "defence",
+      "label": "Her mum",
+      "issue": "knew",
+      "delta": -3,
+      "needs": [
+        "exhibit:carrier-ex"
+      ],
+      "lines": [
+        "s4-02a.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-seal",
+      "party": "defence",
+      "label": "Which bag?",
+      "issue": "cocaine",
+      "delta": -3,
+      "needs": [
+        "impeached:is-x-seal"
+      ],
+      "lines": [
+        "s4-02a.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-words",
+      "party": "claim",
+      "label": "The lie at the table",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "said:mt-words"
+      ],
+      "lines": [
+        "s4-02a.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "c-trust",
+      "party": "claim",
+      "label": "Nobody trusts a stranger",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "said:de-trust"
+      ],
+      "lines": [
+        "s4-02a.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "c-bell",
+      "party": "claim",
+      "label": "Four hours at the bell desk",
+      "issue": "packed",
+      "delta": 2,
+      "needs": [
+        "said:ky-x-bell"
+      ],
+      "lines": [
+        "s4-02a.closing.duquette.03"
+      ]
+    },
+    {
+      "id": "c-tag",
+      "party": "claim",
+      "label": "Her tag",
+      "issue": "packed",
+      "delta": 4,
+      "needs": [
+        "exhibit:tag-ex"
+      ],
+      "lines": [
+        "s4-02a.closing.duquette.04"
+      ]
+    },
+    {
+      "id": "c-cert",
+      "party": "claim",
+      "label": "Eighty-one per cent",
+      "issue": "cocaine",
+      "delta": 5,
+      "needs": [
+        "exhibit:cert-ex"
+      ],
+      "lines": [
+        "s4-02a.closing.duquette.05"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-02a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-02a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-02a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-02a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-02a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-02a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "s4-02a.recall.duquette.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:met"
+      ],
+      "unless": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "s4-02a.recall.duquette.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "s4-02a.recall.duquette.03"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-02a.outcome.venn.01",
+      "s4-02a.outcome.tessa.01",
+      "s4-02a.outcome.duquette.01"
+    ],
+    "partial": [
+      "s4-02a.outcome.venn.02",
+      "s4-02a.outcome.tessa.02",
+      "s4-02a.outcome.duquette.02"
+    ],
+    "loss": [
+      "s4-02a.outcome.venn.03",
+      "s4-02a.outcome.tessa.03",
+      "s4-02a.outcome.duquette.03"
+    ]
+  },
+  "jury": {
+    "blocs": [
+      {
+        "id": "flyers",
+        "label": "the three who fly for work",
+        "size": 3,
+        "lean": -1,
+        "attention": 65,
+        "listens": [
+          "packed"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've watched baggage handlers through the terminal window. They know a checked bag is out of your hands."
+      },
+      {
+        "id": "parents",
+        "label": "the four parents",
+        "size": 4,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "knew"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They'd never let their own kid fly home with a bag they hadn't checked. They wonder why she did."
+      },
+      {
+        "id": "careful",
+        "label": "the three who read the fine print",
+        "size": 3,
+        "lean": 0,
+        "attention": 75,
+        "listens": [
+          "cocaine",
+          "packed"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "An accountant, a lab tech and a records clerk. They want every number to match."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest",
+        "size": 2,
+        "lean": 1,
+        "attention": 45,
+        "listens": [
+          "knew"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They've seen the border shows on TV. Everybody on those shows says it isn't their bag."
+      }
+    ]
+  },
+  "memento": {
+    "id": "brass-lock",
+    "name": "A little brass combination lock",
+    "description": "A new one, the same kind as the lock that went missing between the airport down south and Carrow, set to 4-1-1-9. It came in a box of croissants from the Sallow Grand's kitchen, with a note: \"For your filing cabinet. Nobody gets in but you. T.\""
+  },
+  "lines": [
+    {
+      "id": "s4-02a.intake.player.01",
+      "speaker": "player",
+      "text": "Importing four kilos. If the jury believes she knew, she's looking at eight to ten years."
+    },
+    {
+      "id": "s4-02a.intake.tessa.01",
+      "speaker": "tessa",
+      "text": "I make croissants. I get up at four to make croissants. I don't even know what four kilos of anything looks like.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02a.intake.player.02",
+      "speaker": "player",
+      "text": "The Crown has to prove she knew it was there, or suspected and chose not to look. Carrying a bag isn't enough."
+    },
+    {
+      "id": "s4-02a.intake.tessa.02",
+      "speaker": "tessa",
+      "text": "My mum keeps asking if she should have driven me to the airport. Like that would have changed anything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02a.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "Four kilos of cocaine, members of the jury. Half a million dollars on the street. Nobody hands that to a stranger and hopes for the best."
+    },
+    {
+      "id": "s4-02a.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "A brand-new suitcase, bought three days before a one-week trip down south. Her suitcase. Her clothes. Her name on the tag."
+    },
+    {
+      "id": "s4-02a.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "And when those bricks came out of the lining, the first words out of her mouth were a lie: \"That's not my bag.\""
+    },
+    {
+      "id": "s4-02a.lead.tessa.01",
+      "speaker": "tessa",
+      "text": "It's my bag. My clothes, my bag. But that wasn't in it when I packed it, and my lock wasn't on it. That's what I was trying to say.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02a.lead.player.01",
+      "speaker": "player",
+      "text": "Seventeen point two at the desk down south. Twenty-one point eight in Carrow. The bricks weigh four and a half."
+    },
+    {
+      "id": "s4-02a.lead.player.02",
+      "speaker": "player",
+      "text": "An orange dot on the handle, and no lock on the zips. Tessa didn't put either of those there."
+    },
+    {
+      "id": "s4-02a.lead.player.03",
+      "speaker": "player",
+      "text": "An orange dot on the handle, so the men on the ramp in Carrow could find the bag and take it before customs. Two months after Tessa."
+    },
+    {
+      "id": "s4-02a.lead.bello.01",
+      "speaker": "bello",
+      "text": "Our man was supposed to be on the ramp when that flight came in. He called in sick at ten past four. So the bag went round the belt to whoever's name was on it."
+    },
+    {
+      "id": "s4-02a.lead.player.04",
+      "speaker": "player",
+      "text": "Eight seconds of talking. Four words in the notebook, written four hours later. And sixteen minutes before anyone told her she could call a lawyer."
+    },
+    {
+      "id": "s4-02a.lead.player.05",
+      "speaker": "player",
+      "text": "The \"courier's cash\" is holiday money, bought at a bank in Carrow four days before she left."
+    },
+    {
+      "id": "s4-02a.lead.player.06",
+      "speaker": "player",
+      "text": "The \"handler\" checking on the courier is her mother, on a new phone. The deleted thread is an ex who wants his hoodie."
+    },
+    {
+      "id": "s4-02a.lead.kyla.01",
+      "speaker": "kyla",
+      "text": "She locked it with that dumb little brass lock she's had since school trips. I made fun of her for it. Nobody could open that lock but her."
+    },
+    {
+      "id": "s4-02a.lead.player.07",
+      "speaker": "player",
+      "text": "Four bricks, the tape and the inside of the lining. Not one of her prints, and not a trace of her DNA."
+    },
+    {
+      "id": "s4-02a.lead.player.08",
+      "speaker": "player",
+      "text": "Six hours in a locker that doesn't lock, and a seal number that changes on the way to the lab."
+    },
+    {
+      "id": "s4-02a.lead.player.09",
+      "speaker": "player",
+      "text": "An hour on hold, three managers, and nobody knows who watched the bags."
+    },
+    {
+      "id": "s4-02a.motion.venn.01",
+      "speaker": "venn",
+      "text": "Once the officer found the packages, Ms. Quillan was detained and was owed her right to counsel without delay. Asking her a question first was a serious breach. The answer is excluded."
+    },
+    {
+      "id": "s4-02a.motion.duquette.01",
+      "speaker": "duquette",
+      "text": "The Crown has four kilos of cocaine, My Lord. It can spare four words."
+    },
+    {
+      "id": "s4-02a.motion.venn.02",
+      "speaker": "venn",
+      "text": "The officer's question came within a minute of the discovery, closer to a reflex than an interrogation. The answer is admitted. The jury will hear when it was written down, and that it was written down from memory."
+    },
+    {
+      "id": "s4-02a.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "Five years, Counsel, on a lesser charge. Importing four kilos after a trial is eight to ten. I'm generous in the mornings, and it's nearly lunch."
+    },
+    {
+      "id": "s4-02a.opening.player.01",
+      "speaker": "player",
+      "text": "At the desk down south, Tessa's suitcase weighed seventeen point two kilograms. In Carrow it weighed four and a half more. Those bricks went in after she let go of it."
+    },
+    {
+      "id": "s4-02a.opening.player.02",
+      "speaker": "player",
+      "text": "Somebody at that airport had a plan for that bag, and the plan was never to let Tessa see what was in it."
+    },
+    {
+      "id": "s4-02a.opening.player.03",
+      "speaker": "player",
+      "text": "Tessa paid for that trip herself, with her own money, on her own card. Nobody sent her anywhere."
+    },
+    {
+      "id": "s4-02a.opening.player.04",
+      "speaker": "player",
+      "text": "She walked up to the officer's table and unzipped that bag herself."
+    },
+    {
+      "id": "s4-02a.opening.player.05",
+      "speaker": "player",
+      "text": "Tessa locked that bag with a little brass lock she's had since school. When it came round the belt in Carrow, the lock was gone."
+    },
+    {
+      "id": "s4-02a.opening.player.06",
+      "speaker": "player",
+      "text": "\"That's not my bag.\" Said by a woman awake for twenty hours, looking at a lining somebody else had glued shut."
+    },
+    {
+      "id": "s4-02a.direct.duquette.01",
+      "speaker": "duquette",
+      "text": "Officer, how did the accused behave in secondary?"
+    },
+    {
+      "id": "s4-02a.direct.mattila.01",
+      "speaker": "mattila",
+      "text": "Nervous. She wouldn't look at me, and her hands shook when she undid the zips."
+    },
+    {
+      "id": "s4-02a.direct.duquette.02",
+      "speaker": "duquette",
+      "text": "Why did you look at the lining?"
+    },
+    {
+      "id": "s4-02a.direct.mattila.02",
+      "speaker": "mattila",
+      "text": "The bag was heavy for a week's holiday and the back panel felt stiff. I weighed it: twenty-one point eight kilograms."
+    },
+    {
+      "id": "s4-02a.direct.duquette.03",
+      "speaker": "duquette",
+      "text": "When the packages came out, what did she say?"
+    },
+    {
+      "id": "s4-02a.direct.mattila.03",
+      "speaker": "mattila",
+      "text": "She said, \"That's not my bag.\" Her clothes were in it. Her name was on the tag."
+    },
+    {
+      "id": "s4-02a.direct.duquette.04",
+      "speaker": "duquette",
+      "text": "What did you do with the packages?"
+    },
+    {
+      "id": "s4-02a.direct.mattila.04",
+      "speaker": "mattila",
+      "text": "Field-tested all four. Positive for cocaine. Then I sealed them in an exhibit bag and arrested her."
+    },
+    {
+      "id": "s4-02a.cross.player.01",
+      "speaker": "player",
+      "text": "When the bag reached your table, was there a lock on the zips?"
+    },
+    {
+      "id": "s4-02a.cross.mattila.01",
+      "speaker": "mattila",
+      "text": "No lock. The zips were closed. One pull was bent."
+    },
+    {
+      "id": "s4-02a.cross.player.02",
+      "speaker": "player",
+      "text": "Look at your own photo 6. What's on the handle?"
+    },
+    {
+      "id": "s4-02a.cross.mattila.02",
+      "speaker": "mattila",
+      "text": "A small orange sticker. I photographed it. I didn't think anything of it."
+    },
+    {
+      "id": "s4-02a.cross.player.03",
+      "speaker": "player",
+      "text": "The video shows her speaking for eight seconds. Your note, four words, was written at 10:40, four hours later. What else did she say?"
+    },
+    {
+      "id": "s4-02a.cross.mattila.03",
+      "speaker": "mattila",
+      "text": "She said more. \"Not how\", something. I wrote down the part I was sure of.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02a.cross.player.04",
+      "speaker": "player",
+      "text": "What do passengers usually look like coming off that overnight flight?"
+    },
+    {
+      "id": "s4-02a.cross.mattila.04",
+      "speaker": "mattila",
+      "text": "Rough. Most of them haven't slept. Plenty of them shake."
+    },
+    {
+      "id": "s4-02a.broken.mattila.01",
+      "speaker": "mattila",
+      "text": "I wrote down the part that sounded guilty. She kept talking. I think she said, \"That's not how I packed it.\" I didn't put that in.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02a.direct.duquette.05",
+      "speaker": "duquette",
+      "text": "Dr. Iskander, what was in the four packages?"
+    },
+    {
+      "id": "s4-02a.direct.iskander.01",
+      "speaker": "iskander",
+      "text": "Cocaine hydrochloride. Four point zero two kilograms in total, at eighty-one per cent purity."
+    },
+    {
+      "id": "s4-02a.direct.duquette.06",
+      "speaker": "duquette",
+      "text": "How were they packed?"
+    },
+    {
+      "id": "s4-02a.direct.iskander.02",
+      "speaker": "iskander",
+      "text": "Pressed bricks, wrapped in carbon paper and tape, flattened to fit a panel. Careful work, done by people who'd done it before."
+    },
+    {
+      "id": "s4-02a.direct.duquette.07",
+      "speaker": "duquette",
+      "text": "And what does eighty-one per cent tell us about the accused?"
+    },
+    {
+      "id": "s4-02a.direct.iskander.03",
+      "speaker": "iskander",
+      "text": "That it came straight from the source, uncut. Whoever carried it was close to the top."
+    },
+    {
+      "id": "s4-02a.cross.player.05",
+      "speaker": "player",
+      "text": "The officer sealed bag 0042117. Your intake sheet says 0042171. After six hours in a locker that doesn't lock. Which bag did you test?"
+    },
+    {
+      "id": "s4-02a.cross.iskander.01",
+      "speaker": "iskander",
+      "text": "Two digits transposed, in my view. A clerical slip. The weights agree within three grams."
+    },
+    {
+      "id": "s4-02a.cross.player.06",
+      "speaker": "player",
+      "text": "Did you find Ms. Quillan's prints or DNA anywhere: the bricks, the tape, the inside of the lining?"
+    },
+    {
+      "id": "s4-02a.cross.iskander.02",
+      "speaker": "iskander",
+      "text": "No. Two partial prints on the tape, from someone else, not on file here."
+    },
+    {
+      "id": "s4-02a.cross.player.07",
+      "speaker": "player",
+      "text": "How was the lining closed over the bricks?"
+    },
+    {
+      "id": "s4-02a.cross.iskander.03",
+      "speaker": "iskander",
+      "text": "Hot glue, along the back seam. The rest of the bag is factory stitching."
+    },
+    {
+      "id": "s4-02a.direct.duquette.08",
+      "speaker": "duquette",
+      "text": "Sergeant, would a trafficker put four kilos in the bag of someone who didn't know?"
+    },
+    {
+      "id": "s4-02a.direct.delahunt.01",
+      "speaker": "delahunt",
+      "text": "No. That's half a million dollars on the street. Nobody trusts that to a stranger who might leave the bag at the carousel."
+    },
+    {
+      "id": "s4-02a.direct.duquette.09",
+      "speaker": "duquette",
+      "text": "What else in this file did you recognize?"
+    },
+    {
+      "id": "s4-02a.direct.delahunt.02",
+      "speaker": "delahunt",
+      "text": "A new bag, a short trip to the coast, US cash in her purse. I've seen it in every courier file I've had."
+    },
+    {
+      "id": "s4-02a.direct.duquette.10",
+      "speaker": "duquette",
+      "text": "What did you find on her phone?"
+    },
+    {
+      "id": "s4-02a.direct.delahunt.03",
+      "speaker": "delahunt",
+      "text": "An unsaved number texting \"did u land?\" at 6:20 a.m., and a whole thread deleted the night before the flight. Handlers check in. Couriers clean up."
+    },
+    {
+      "id": "s4-02a.direct.duquette.11",
+      "speaker": "duquette",
+      "text": "In your opinion, did she know?"
+    },
+    {
+      "id": "s4-02a.direct.delahunt.04",
+      "speaker": "delahunt",
+      "text": "In my opinion, she knew."
+    },
+    {
+      "id": "s4-02a.cross.player.08",
+      "speaker": "player",
+      "text": "In May, two ramp agents at this airport were charged with pulling loaded bags off the line before customs. Whose bags were they?"
+    },
+    {
+      "id": "s4-02a.cross.delahunt.01",
+      "speaker": "delahunt",
+      "text": "Passengers' bags. Ordinary passengers, it turned out. They didn't know."
+    },
+    {
+      "id": "s4-02a.cross.player.09",
+      "speaker": "player",
+      "text": "That number is her mother's new phone. The deleted thread is her ex-boyfriend asking for his hoodie. Did you trace either?"
+    },
+    {
+      "id": "s4-02a.cross.delahunt.02",
+      "speaker": "delahunt",
+      "text": "I didn't trace the number. I should have.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02a.cross.player.10",
+      "speaker": "player",
+      "text": "Where did the US cash come from?"
+    },
+    {
+      "id": "s4-02a.cross.delahunt.03",
+      "speaker": "delahunt",
+      "text": "A bank in Carrow, four days before, on her own account. All right. Holiday money."
+    },
+    {
+      "id": "s4-02a.cross.delahunt.04",
+      "speaker": "delahunt",
+      "text": "Twenty years in the drug unit, Counsel. I know what a courier looks like."
+    },
+    {
+      "id": "s4-02a.cross.player.11",
+      "speaker": "player",
+      "text": "You decided she was a courier the moment you heard \"new bag\", didn't you?"
+    },
+    {
+      "id": "s4-02a.cross.delahunt.05",
+      "speaker": "delahunt",
+      "text": "A new bag, four kilos and a lie at the table. You'd have decided too.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-02a.broken.delahunt.01",
+      "speaker": "delahunt",
+      "text": "I've never once looked at who handles the bags. It's always the passenger, because the passenger's the one standing at the table.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-02a.direct.player.01",
+      "speaker": "player",
+      "text": "What did you see on the last morning?"
+    },
+    {
+      "id": "s4-02a.direct.kyla.01",
+      "speaker": "kyla",
+      "text": "Tessa packing. Clothes, sandals, a bottle of hot sauce for her mum wrapped in a towel. Then she locked the zips with her little brass lock."
+    },
+    {
+      "id": "s4-02a.direct.player.02",
+      "speaker": "player",
+      "text": "What happened at the check-in desk?"
+    },
+    {
+      "id": "s4-02a.direct.kyla.02",
+      "speaker": "kyla",
+      "text": "The agent weighed it, put the tag on, and it went down the belt. That's the last time either of us touched it until Carrow."
+    },
+    {
+      "id": "s4-02a.direct.player.03",
+      "speaker": "player",
+      "text": "Would Tessa ever carry drugs?"
+    },
+    {
+      "id": "s4-02a.direct.kyla.03",
+      "speaker": "kyla",
+      "text": "Never. She won't take the little shampoos from a hotel."
+    },
+    {
+      "id": "s4-02a.direct.player.04",
+      "speaker": "player",
+      "text": "How well do you know her?"
+    },
+    {
+      "id": "s4-02a.direct.kyla.04",
+      "speaker": "kyla",
+      "text": "Since grade four. She calls her mum every single day, even on holiday."
+    },
+    {
+      "id": "s4-02a.cross.duquette.01",
+      "speaker": "duquette",
+      "text": "Best friends since grade four. You'd say anything for her, wouldn't you?"
+    },
+    {
+      "id": "s4-02a.cross.kyla.01",
+      "speaker": "kyla",
+      "text": "I'd tell the truth for her. That's what I'm doing."
+    },
+    {
+      "id": "s4-02a.cross.duquette.02",
+      "speaker": "duquette",
+      "text": "Was her bag in your sight every minute that last day?"
+    },
+    {
+      "id": "s4-02a.cross.kyla.02",
+      "speaker": "kyla",
+      "text": "No. We left both bags at the bell desk for about four hours while we swam."
+    },
+    {
+      "id": "s4-02a.direct.player.05",
+      "speaker": "player",
+      "text": "Detective, what did your May investigation find?"
+    },
+    {
+      "id": "s4-02a.direct.bello.01",
+      "speaker": "bello",
+      "text": "Two ramp agents taking loaded bags off the line before customs. The bags belonged to ordinary passengers. The people down south marked them with an orange dot on the handle."
+    },
+    {
+      "id": "s4-02a.direct.player.06",
+      "speaker": "player",
+      "text": "What did you find on one accused's phone from the night of Ms. Quillan's flight?"
+    },
+    {
+      "id": "s4-02a.direct.bello.02",
+      "speaker": "bello",
+      "text": "A photo sent from down south at 11:31 p.m.: a navy suitcase's tag, \"447\", with a thumb over the last digit. Her tag ends 4471."
+    },
+    {
+      "id": "s4-02a.direct.player.07",
+      "speaker": "player",
+      "text": "Who was meant to be on the ramp when her flight came in?"
+    },
+    {
+      "id": "s4-02a.direct.bello.03",
+      "speaker": "bello",
+      "text": "One of our accused. He called in sick at ten past four that morning. So the bag went round the belt to whoever's name was on it."
+    },
+    {
+      "id": "s4-02a.cross.duquette.03",
+      "speaker": "duquette",
+      "text": "You can't see the last digit on that tag, can you?"
+    },
+    {
+      "id": "s4-02a.cross.bello.01",
+      "speaker": "bello",
+      "text": "No. Ten bags on that flight had tag numbers ending in 447 and one more digit."
+    },
+    {
+      "id": "s4-02a.cross.duquette.04",
+      "speaker": "duquette",
+      "text": "Rings like this one also use couriers who know, don't they?"
+    },
+    {
+      "id": "s4-02a.cross.bello.02",
+      "speaker": "bello",
+      "text": "Some do. Not in the files I seized."
+    },
+    {
+      "id": "s4-02a.direct.player.08",
+      "speaker": "player",
+      "text": "Tell the jury how you packed that bag."
+    },
+    {
+      "id": "s4-02a.direct.tessa.01",
+      "speaker": "tessa",
+      "text": "Myself, on the last morning. Clothes, sandals, hot sauce for my mum. I locked the zips with my brass lock. Four, one, one, nine. My grandpa gave it to me."
+    },
+    {
+      "id": "s4-02a.direct.player.09",
+      "speaker": "player",
+      "text": "What did you say when the officer cut the lining?"
+    },
+    {
+      "id": "s4-02a.direct.tessa.02",
+      "speaker": "tessa",
+      "text": "\"That's not my bag. That's not how I packed it. Somebody's been in it.\" I'd been awake for twenty hours and there was a brick in her hand.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02a.direct.player.10",
+      "speaker": "player",
+      "text": "Where did the US cash come from?"
+    },
+    {
+      "id": "s4-02a.direct.tessa.03",
+      "speaker": "tessa",
+      "text": "The bank on Tamblyn Road, four days before. I'd saved my tips since Christmas. I came home with what I didn't spend."
+    },
+    {
+      "id": "s4-02a.direct.player.11",
+      "speaker": "player",
+      "text": "Who texted you \"did u land?\""
+    },
+    {
+      "id": "s4-02a.direct.tessa.04",
+      "speaker": "tessa",
+      "text": "My mum. She'd got a new phone with a new number, and I hadn't saved it yet. And the thread I deleted was Keegan, at one in the morning, about his hoodie. I didn't want to read it on holiday."
+    },
+    {
+      "id": "s4-02a.cross.duquette.05",
+      "speaker": "duquette",
+      "text": "A brand-new suitcase, bought three days before you flew. Why?"
+    },
+    {
+      "id": "s4-02a.cross.tessa.01",
+      "speaker": "tessa",
+      "text": "My old one lost a wheel on my stairs. I bought the cheapest one that wasn't purple."
+    },
+    {
+      "id": "s4-02a.cross.duquette.06",
+      "speaker": "duquette",
+      "text": "You told the officer it wasn't your bag. It was your bag, wasn't it?"
+    },
+    {
+      "id": "s4-02a.cross.tessa.02",
+      "speaker": "tessa",
+      "text": "It was my bag. I was scared. I said it wrong."
+    },
+    {
+      "id": "s4-02a.cross.tessa.03",
+      "speaker": "tessa",
+      "text": "Nobody paid me anything. I paid for that trip myself, out of my tips.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02a.cross.duquette.07",
+      "speaker": "duquette",
+      "text": "Somebody paid you to bring that bag home, didn't they?"
+    },
+    {
+      "id": "s4-02a.cross.tessa.04",
+      "speaker": "tessa",
+      "text": "No! Nobody! I make pastry!",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-02a.broken.tessa.01",
+      "speaker": "tessa",
+      "text": "I was so tired and she was holding this brick and I just said the first thing. I lied, okay? I said it wasn't mine because I was scared of it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02a.exhibit.duquette.01",
+      "speaker": "duquette",
+      "text": "Her name. Her bag. Her tag."
+    },
+    {
+      "id": "s4-02a.exhibit.duquette.02",
+      "speaker": "duquette",
+      "text": "Hold one, members of the jury. Feel the weight of it."
+    },
+    {
+      "id": "s4-02a.exhibit.duquette.03",
+      "speaker": "duquette",
+      "text": "Eighty-one per cent pure. Straight from the source."
+    },
+    {
+      "id": "s4-02a.exhibit.duquette.04",
+      "speaker": "duquette",
+      "text": "Three days before. Brand new."
+    },
+    {
+      "id": "s4-02a.exhibit.duquette.05",
+      "speaker": "duquette",
+      "text": "\"Text me when you're through.\" Through customs, members of the jury."
+    },
+    {
+      "id": "s4-02a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Seventeen point two at the desk. Four and a half kilograms appeared on the way to Carrow."
+    },
+    {
+      "id": "s4-02a.exhibit.player.02",
+      "speaker": "player",
+      "text": "An orange dot. Somebody's marker, and not hers."
+    },
+    {
+      "id": "s4-02a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Ordinary passengers' bags, members of the jury. Marked with an orange dot."
+    },
+    {
+      "id": "s4-02a.exhibit.player.04",
+      "speaker": "player",
+      "text": "Not one trace of her. Somebody else's prints on the tape."
+    },
+    {
+      "id": "s4-02a.exhibit.player.05",
+      "speaker": "player",
+      "text": "The handler, members of the jury, is her mum."
+    },
+    {
+      "id": "s4-02a.exhibit.player.06",
+      "speaker": "player",
+      "text": "Holiday money, from her own bank, in her own name."
+    },
+    {
+      "id": "s4-02a.closing.player.01",
+      "speaker": "player",
+      "text": "Seventeen point two at the desk. Twenty-one point eight in Carrow. The cocaine went into that bag after Tessa let go of it."
+    },
+    {
+      "id": "s4-02a.closing.player.02",
+      "speaker": "player",
+      "text": "On the night she flew, a man down south photographed a navy bag's tag, 447, and sent it to the ramp in Carrow."
+    },
+    {
+      "id": "s4-02a.closing.player.03",
+      "speaker": "player",
+      "text": "The Crown's own officer told you: this airport has had loaded bags belonging to passengers who didn't know."
+    },
+    {
+      "id": "s4-02a.closing.player.04",
+      "speaker": "player",
+      "text": "If Tessa had packed those bricks, she'd be on them. She isn't. Somebody else is."
+    },
+    {
+      "id": "s4-02a.closing.player.05",
+      "speaker": "player",
+      "text": "The \"handler\" checking on the courier was her mother, on a new phone, asking if her daughter had landed."
+    },
+    {
+      "id": "s4-02a.closing.player.06",
+      "speaker": "player",
+      "text": "Six hours in a locker that doesn't lock, and a seal number that changed on the way to the lab. The Crown has to prove what it tested."
+    },
+    {
+      "id": "s4-02a.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "\"That's not my bag.\" Her clothes, her tag, her bag. An innocent woman doesn't lie in the first second."
+    },
+    {
+      "id": "s4-02a.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "Half a million dollars. Nobody puts that in the hands of a stranger who might wander off from the carousel."
+    },
+    {
+      "id": "s4-02a.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "Four hours at a resort bell desk, by her own friend's account. If anybody loaded that bag, they did it before it ever reached the airline."
+    },
+    {
+      "id": "s4-02a.closing.duquette.04",
+      "speaker": "duquette",
+      "text": "Her name was on that tag. She checked that bag and she claimed it. Everything in it came home with her."
+    },
+    {
+      "id": "s4-02a.closing.duquette.05",
+      "speaker": "duquette",
+      "text": "Four kilos of cocaine, eighty-one per cent pure, out of her suitcase and onto Dr. Iskander's bench."
+    },
+    {
+      "id": "s4-02a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Airlines weigh every checked bag at the desk and keep the number. Ask for it before anything else."
+    },
+    {
+      "id": "s4-02a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Wilful blindness means she suspected and chose not to look. Trusting your own suitcase isn't wilful blindness. Make the Crown show you the suspicion."
+    },
+    {
+      "id": "s4-02a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Duquette will hold a brick up to the jury. Give them something of yours to hold up too."
+    },
+    {
+      "id": "s4-02a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Border officers write their notes at the end of the shift. Ask when, and get the secondary video. There's always a camera."
+    },
+    {
+      "id": "s4-02a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Every drug officer says nobody trusts four kilos to an unknowing courier. Ask who else had their hands on the bag."
+    },
+    {
+      "id": "s4-02a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Duquette stacked the bricks on the rail in front of the jury box in my first drug trial with him. He'll do it again."
+    },
+    {
+      "id": "s4-02a.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. You've beaten me before. Enjoy the memory. The jury box is my living room."
+    },
+    {
+      "id": "s4-02a.recall.duquette.02",
+      "speaker": "duquette",
+      "text": "Counsel. Your own name on the door now. Let's see if it changes anything."
+    },
+    {
+      "id": "s4-02a.recall.duquette.03",
+      "speaker": "duquette",
+      "text": "Three years down the hall from you, and now you're across the aisle. I'll miss borrowing your stapler. I won't miss you."
+    },
+    {
+      "id": "s4-02a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Ms. Quillan, the jury has found you not guilty. You are free to go."
+    },
+    {
+      "id": "s4-02a.outcome.tessa.01",
+      "speaker": "tessa",
+      "text": "I have to work at four tomorrow. Is that weird? I want to go to work.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02a.outcome.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. Somebody's about to get a call from the drug unit about a ramp agent with a cold."
+    },
+    {
+      "id": "s4-02a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "The jury cannot agree, and I won't keep them any longer. I declare a mistrial. Mr. Duquette, the Crown will tell me within thirty days whether it means to try Ms. Quillan again."
+    },
+    {
+      "id": "s4-02a.outcome.tessa.02",
+      "speaker": "tessa",
+      "text": "So I wait. Again. My mum's been sleeping on my couch since March.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02a.outcome.duquette.02",
+      "speaker": "duquette",
+      "text": "Some of them believed the orange dot. I'll have to decide whether I do."
+    },
+    {
+      "id": "s4-02a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "Guilty of importing cocaine. Ms. Quillan, I'll hear sentencing submissions in three weeks. Bail is revoked."
+    },
+    {
+      "id": "s4-02a.outcome.tessa.03",
+      "speaker": "tessa",
+      "text": "Tell my mum it wasn't her fault for not driving me. Tell her that first.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-02a.outcome.duquette.03",
+      "speaker": "duquette",
+      "text": "Four kilos, Counsel. In the end the jury couldn't get past four kilos."
+    }
+  ]
+}

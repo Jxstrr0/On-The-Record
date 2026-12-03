@@ -26,7 +26,7 @@ project files (`ontherecord/menus/`).
 
 | Screen | Room and camera | Layout | State |
 | --- | --- | --- | --- |
-| Docket | Office, `desk` | Case folder: a tab per stage (plus Firm, Extras), the front page shows what needs you now or the file you tapped, file tabs below. Dock: Your desk, Your record | Done (0.70.0.0) |
+| Docket | Office, `desk` | Case folder: a tab per stage (plus Firm, Extras), the front page shows what needs you now or the file you tapped, file tabs below. Dock: Your desk, Your record | Done (0.71.0.0) |
 | Intake and investigation | Office, `desk` then `board` | Client across the desk in subtitles; the case board with Leads, Notes and File tabs and a follow sheet | Next |
 | Pretrial | Office | Theory, motion and offer as tabs | To do |
 | Trial | Courtroom | Subtitle box with a nameplate, up to four choice buttons, slim issues strip, drawers for the log, record and board | To do |
