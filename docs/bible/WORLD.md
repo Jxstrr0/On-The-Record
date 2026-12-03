@@ -1,0 +1,90 @@
+# World bible: Northmark
+
+The canon for places, institutions and the law of the game. Check here
+before naming anything; add to it in the same PR that first uses a new name.
+Names already used by other Longlight games are listed in the studio
+catalogue (`Jxstrr0/Kelbo.Website` `.github/LONGLIGHT-STUDIO.md`, section 8):
+don't reuse them.
+
+## The province
+
+**Northmark** is a fictional Canadian-style province: long winters, short
+bright summers, a capital on a big northern river, farm and mine towns out
+past the city. Money is the dollar ($). The present day; phones, dashcams and
+delivery apps are part of every case.
+
+- **Carrow**, the capital, about 400,000 people, on the **Sallow River**.
+  Winter runs November to April; minus thirty is an ordinary January night.
+  The river freezes; the city plugs in its cars.
+- Seasons matter: cold cracks glass and alibis, spring thaw floods the Flats,
+  summer brings the festival crowds and the lake-country cases.
+
+### Carrow neighbourhoods
+
+| Place | Character |
+| --- | --- |
+| **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. |
+| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street. |
+| **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. |
+| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. |
+| **Westbank** | Across the river. Hospitals, the university, the remand centre. |
+| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. |
+
+### Towns
+
+**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital),
+**Duckwater** (lake cottages, summer). Rural policing is the Northmark
+Provincial Police.
+
+## The justice system (simplified on purpose)
+
+The province is fictional so the rules can be simplified for play. Grounded,
+recognisably Canadian, never a law lesson.
+
+| Body | Role in the game |
+| --- | --- |
+| **Provincial Court of Northmark** | Stage 1 and 2. Summary and smaller matters, judge alone, suits not robes. |
+| **Court of King's Bench for Northmark** | Stage 3 and 4. Serious trials, juries from stage 3, robes. |
+| **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
+| **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
+| **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
+| **Northmark Provincial Police** | Rural policing. |
+| **Legal Aid Northmark** | Where many first clients come from. |
+| **Law Society of Northmark** | Licensing; the articling year. |
+
+All the courts sit in the **Carrow Law Courts**: one modern building of pale
+wood, stone and high glass on the river, daylight from above. An original
+Northmark coat of arms hangs behind each bench (a heron over three wavy
+lines and a sheaf, on a field of blue). No gavels.
+
+### Courtroom words
+
+Judges are "Your Honour" in Provincial Court and "Justice <Name>", "My Lord"
+or "My Lady" in King's Bench (the game uses "Justice" and "Your Honour" to
+keep it simple). The Crown is "the Crown" or "Crown counsel". The accused is
+"the accused" in court, the client in the office. Charges are fictional but
+plain: mischief, theft under $5,000, assault, impaired driving, fraud.
+
+## The firms
+
+| Firm | Where | Role |
+| --- | --- | --- |
+| **Ostrander Bell LLP** | 31st floor, Sallow Tower, Downtown | The defence path's firm, stages 1 to 3. Criminal defence and civil litigation. |
+| The player's own firm | Top floor, chosen in stage 4 | Both paths end here. Named by the player. |
+
+## The story thread
+
+One thread runs the whole career: **Detective Sergeant Wendell Hask** of the
+Carrow Police Service, a respected investigator who trained a generation of
+patrol officers to "close it on the street". Small shortcuts in stage 1
+cases (show-up identifications, notes written up later) on both paths
+belong to his habits. In stage 4 a conviction from a stage 1 case comes back
+to the Court of Appeal, and his methods are on trial. On the Crown path the
+player once relied on his work; on the defence path the player once fought
+it. Plant him lightly: a name in an officer's notes, a training slogan, never
+a villain in stage 1.
+
+## Out of scope
+
+Real laws, real section numbers, real places in Canada, real brands. No
+payroll, billing or lease screens.

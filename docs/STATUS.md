@@ -16,8 +16,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
 | Pipeline proof (headless Blender room corner, talking character) | Not started |
-| World, cast and writing bibles | Not started |
-| Case 1 script, playable in text | Not started |
+| World, cast and writing bibles | First pass: `docs/bible/` |
+| Case 1 script, playable in text | Script done: `cases/d1-01-porch-light/` (R. v. Dupuis, 147 lines). Text play next |
 
 ## Environment (checked 3 December 2026)
 
@@ -27,6 +27,14 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026.** Bibles (world, cast, writing guide), continuity ledger
+  filled in, and case 1: *R. v. Dupuis*, a mischief trial on a minus-38 night
+  in the Flats. 147 lines, about 9,800 characters. Opposing counsel now
+  paces its points across witnesses and values its weakest issue most; each
+  side gets 2 AP per witness (was 3). Bot results (400 runs): with no prep
+  every policy loses; random prep, expert 81% and average 73%; planned prep,
+  expert 86% and average 85%; button-mashing 3 to 6%; passive 0%.
 
 - **3 December 2026.** Investigation (leads, prep days, unlocks, dead ends),
   pretrial (theories, one motion, plea and settlement offers, Crown

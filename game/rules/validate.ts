@@ -240,6 +240,9 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   }
   if (c.lesser) for (const i of c.lesser.issues) if (!issues.has(i)) err(`The lesser offence names "${i}", which isn't an issue`);
 
+  needLines(c.intake.lines, 'The intake');
+  for (const [k, ids] of Object.entries(c.outcomes ?? {})) needLines(ids, `The ${k} scene`);
+
   // ---- unused lines ----
   for (const id of lineIds) if (!used.has(id)) warn(`Line "${id}" is never used`);
 

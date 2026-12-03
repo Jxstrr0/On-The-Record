@@ -5,6 +5,7 @@
 import type { Rng } from './rng.ts';
 import { GROUNDS } from './stock.ts';
 import { TUNING, type StyleTuning } from './tuning.ts';
+import { threshold } from './verdict.ts';
 import type { Effects, Ground, Party } from './types.ts';
 import type { Trial } from './trial.ts';
 
@@ -23,6 +24,28 @@ export function valueFor(party: Party, effects: Effects, scale = 1): number {
   const sign = party === 'claim' ? 1 : -1;
   let v = 0;
   for (const d of Object.values(effects)) v += d * sign * scale;
+  return v;
+}
+
+/**
+ * How much a set of effects helps a side, given where the board stands.
+ * The side with the burden must lift every issue past the bar, so it values
+ * its weakest issue most and nothing above 100. The defence needs just one
+ * issue below the bar, so it values the issue closest to falling.
+ */
+export function weightedValue(t: Trial, party: Party, effects: Effects, scale = 1): number {
+  const bar = threshold(t.c);
+  let v = 0;
+  for (const [issue, raw] of Object.entries(effects)) {
+    const p = t.state.proof[issue];
+    if (p === undefined) continue;
+    const d = raw * scale;
+    // Only the part that can actually move counts.
+    const moved = d > 0 ? Math.min(d, 100 - p) : -Math.min(-d, p);
+    const forMe = party === 'claim' ? moved : -moved;
+    const weight = party === 'claim' ? 1 + Math.max(0, bar + 10 - p) / 10 : 1 + Math.max(0, p - (bar - 25)) / 25 + Math.max(0, bar + 10 - p) / 10;
+    v += forMe * weight;
+  }
   return v;
 }
 
@@ -47,26 +70,30 @@ export function chooseOpponentAction(t: Trial, rng: Rng): OpponentMove {
   const ws = t.ws(stand);
   const w = t.witness(stand);
   // Keep a few points back for objections while the other side still has turns.
-  const reserve = s.exam === 'direct' || t.callable(t.caller as Party).length > 0 ? st.reserve : 0;
-  const budget = s.ap[me] - reserve;
+  const remaining = t.callable(t.caller as Party).length;
+  const reserve = s.exam === 'direct' || remaining > 0 ? st.reserve : 0;
+  // Spread the points over the witnesses still to come, spending what this one has used.
+  const spent = ws.spent[me] ?? 0;
+  const share = Math.ceil((s.ap[me] + spent - reserve) / (1 + remaining));
+  const budget = Math.min(s.ap[me] - reserve, share - spent);
   const options: { move: OpponentMove; value: number }[] = [];
   const objectionRisk = (g: Ground | undefined): number => (g ? 0.5 + 0.5 * st.riskTaste : 1);
 
   if (s.exam === 'direct') {
     for (const q of t.availableTestimony(stand, me)) {
       if (TUNING.cost.question > budget) continue;
-      const v = valueFor(me, q.effects, ws.credibility / 100) * objectionRisk(q.objection);
+      const v = weightedValue(t, me, q.effects, ws.credibility / 100) * objectionRisk(q.objection);
       options.push({ move: { type: 'ask', id: q.id }, value: v / TUNING.cost.question });
     }
   } else {
     for (const x of t.availableCross(stand, me)) {
       const cost = TUNING.cost[x.kind];
       if (cost > budget) continue;
-      let v = valueFor(me, x.effects, x.kind === 'question' ? ws.credibility / 100 : 1);
+      let v = weightedValue(t, me, x.effects, x.kind === 'question' ? ws.credibility / 100 : 1);
       if (x.kind === 'press') {
         const chance = ws.broken ? 1 : TUNING.press.baseChance + TUNING.press.shakenBonus * (1 - ws.composure / 100);
         v = chance * v - (1 - chance) * v * TUNING.press.backlash;
-        if (w.broken && !ws.broken && ws.composure - (x.composure ?? 25) <= 0) v += chance * valueFor(me, w.broken.effects);
+        if (w.broken && !ws.broken && ws.composure - (x.composure ?? 25) <= 0) v += chance * weightedValue(t, me, w.broken.effects);
         if (w.sympathetic) v -= TUNING.patience.bullying * (st.pressTaste > 1 ? 0.2 : 0.6);
         v *= st.pressTaste;
       }
@@ -74,7 +101,7 @@ export function chooseOpponentAction(t: Trial, rng: Rng): OpponentMove {
         const lost = Math.min(ws.credibility, x.credibility ?? 30) / 100;
         for (const tid of ws.heard) {
           const d = w.direct.find((y) => y.id === tid);
-          if (d) v += valueFor(me, d.effects) * -lost;
+          if (d) v += weightedValue(t, me, d.effects) * -lost;
         }
       }
       options.push({ move: { type: 'cross', id: x.id }, value: (v * objectionRisk(x.objection)) / cost });
@@ -82,7 +109,7 @@ export function chooseOpponentAction(t: Trial, rng: Rng): OpponentMove {
   }
   for (const e of t.availableExhibits(me)) {
     if (TUNING.cost.exhibit > budget) continue;
-    options.push({ move: { type: 'exhibit', id: e.id }, value: valueFor(me, e.effects) / TUNING.cost.exhibit });
+    options.push({ move: { type: 'exhibit', id: e.id }, value: weightedValue(t, me, e.effects) / TUNING.cost.exhibit });
   }
 
   let best: { move: OpponentMove; value: number } | null = null;
@@ -119,7 +146,7 @@ export function opponentClosing(t: Trial): string[] {
   const record = new Set(t.state.record);
   return t.c.closing
     .filter((p) => p.party === me && p.needs.every((n) => record.has(n)))
-    .sort((a, b) => valueFor(me, { [b.issue]: b.delta }) - valueFor(me, { [a.issue]: a.delta }))
+    .sort((a, b) => weightedValue(t, me, { [b.issue]: b.delta }) - weightedValue(t, me, { [a.issue]: a.delta }))
     .slice(0, Math.max(0, t.state.ap[me]))
     .map((p) => p.id);
 }

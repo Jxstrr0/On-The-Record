@@ -192,7 +192,11 @@ export interface CaseFile {
     summary: string;
     client: string; // cast id
     prepDays: number;
+    /** The intake scene: the file handed over, the first meeting. */
+    lines?: string[];
   };
+  /** Scenes after the verdict or deal, by the player's outcome. */
+  outcomes?: Partial<Record<'win' | 'partial' | 'loss', string[]>>;
   cast: CastMember[];
   /** Cast ids for the player's counsel and the other side's. */
   counsel: { player: string; opponent: string };

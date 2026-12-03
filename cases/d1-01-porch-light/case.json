@@ -1,0 +1,2051 @@
+{
+  "id": "d1-01-porch-light",
+  "title": "R. v. Dupuis",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 1,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Mischief under $5,000",
+    "summary": "Just before midnight on a January night in the Flats, someone broke the windshield of Ray Szabo's truck on Gault Street. A neighbour says she saw Tyler Dupuis, 19, do it. Police picked him up three blocks away in a red jacket.",
+    "client": "dupuis",
+    "prepDays": 4,
+    "lines": [
+      "d1-01.intake.amadi.01",
+      "d1-01.intake.amadi.02",
+      "d1-01.intake.player.01",
+      "d1-01.intake.amadi.03",
+      "d1-01.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-01.outcome.okafor.01",
+      "d1-01.outcome.dupuis.01",
+      "d1-01.outcome.amadi.01"
+    ],
+    "partial": [
+      "d1-01.outcome.amadi.02"
+    ],
+    "loss": [
+      "d1-01.outcome.okafor.02",
+      "d1-01.outcome.dupuis.02",
+      "d1-01.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "dupuis",
+      "name": "Tyler Dupuis",
+      "role": "the accused, 19, delivery driver"
+    },
+    {
+      "id": "becker",
+      "name": "Lorraine Becker",
+      "role": "neighbour across the street, 71"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "haddad",
+      "name": "Amira Haddad",
+      "role": "night dispatcher, Swiftbite Delivery"
+    },
+    {
+      "id": "szabo",
+      "name": "Ray Szabo",
+      "role": "the truck's owner"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:feud"
+    ],
+    "themes": [
+      {
+        "id": "neighbour",
+        "label": "A neighbour who knows him",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d1-01.opening.crake.01"
+        ]
+      },
+      {
+        "id": "grudge",
+        "label": "A grudge over a parking spot",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "d1-01.opening.crake.02"
+        ]
+      },
+      {
+        "id": "caught",
+        "label": "Caught nearby in the jacket",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d1-01.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "identity",
+      "name": "Identity",
+      "question": "Was it Tyler Dupuis at the truck?",
+      "start": 73
+    },
+    {
+      "id": "act",
+      "name": "The act",
+      "question": "Did the person at the truck break the windshield?",
+      "start": 79
+    },
+    {
+      "id": "intent",
+      "name": "Intent",
+      "question": "Was it done on purpose?",
+      "start": 77
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-report"
+    ],
+    "leads": [
+      {
+        "id": "meet-tyler",
+        "label": "Meet Tyler at legal aid",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Your client is nineteen and scared. He'll talk if you listen.",
+        "summary": "Tyler says he was on a delivery on Ferry Street. He admits telling Mr. Szabo he'd 'regret it' over parking. The red jacket is the Swiftbite uniform.",
+        "reveals": [
+          "fact:delivery",
+          "fact:feud",
+          "fact:uniform"
+        ],
+        "lines": [
+          "d1-01.lead.dupuis.01",
+          "d1-01.lead.player.01",
+          "d1-01.lead.dupuis.02",
+          "d1-01.lead.dupuis.03"
+        ]
+      },
+      {
+        "id": "request-gps",
+        "label": "Request Swiftbite's GPS log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The delivery app tracks every driver. Somebody has to pull the night.",
+        "summary": "Dispatcher Amira Haddad pulled the log: drop-off at 1170 Ferry Street at 11:38, next ping 11:41 still on Ferry. She'll testify.",
+        "requires": [
+          "fact:delivery"
+        ],
+        "reveals": [
+          "ev:gps"
+        ],
+        "lines": [
+          "d1-01.lead.haddad.01",
+          "d1-01.lead.haddad.02"
+        ]
+      },
+      {
+        "id": "talk-becker",
+        "label": "Visit Mrs. Becker",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The Crown's eyewitness lives across the street. She might let you in.",
+        "summary": "Mrs. Becker had her glasses off for the television. She first says 'someone in a coat', then insists it was Tyler.",
+        "reveals": [
+          "fact:tv-glasses"
+        ],
+        "lines": [
+          "d1-01.lead.becker.01",
+          "d1-01.lead.becker.02"
+        ]
+      },
+      {
+        "id": "visit-street",
+        "label": "Stand on Gault Street at night",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "See what she could see, at the hour she saw it.",
+        "summary": "Forty metres from Mrs. Becker's window to the truck, through storm glass. The Szabo porch light has been out since Christmas.",
+        "reveals": [
+          "fact:porch-light-out"
+        ],
+        "lines": [
+          "d1-01.lead.player.02"
+        ]
+      },
+      {
+        "id": "request-911",
+        "label": "Request the 911 recording",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Disclosure has the call log but not the audio.",
+        "summary": "On the call Mrs. Becker said 'a kid in a dark coat, I couldn't see his face'. Dark, not red.",
+        "reveals": [
+          "ev:911-call"
+        ],
+        "lines": [
+          "d1-01.lead.becker.03"
+        ]
+      },
+      {
+        "id": "ask-reyes",
+        "label": "Ask Constable Reyes about the identification",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "His notes say 'witness confirmed suspect at scene'. Confirmed how?",
+        "summary": "Reyes did a show-up: Tyler in handcuffs beside the cruiser, Mrs. Becker driven past. 'Sergeant Hask always said, close it on the street.'",
+        "reveals": [
+          "fact:show-up"
+        ],
+        "lines": [
+          "d1-01.lead.reyes.01",
+          "d1-01.lead.reyes.02"
+        ]
+      },
+      {
+        "id": "insurance",
+        "label": "Search the truck's insurance history",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A long shot. Insurers keep everything.",
+        "summary": "Northmark Mutual: a stone chip in the windshield, lower left, reported in November and never repaired.",
+        "reveals": [
+          "ev:chip-claim"
+        ],
+        "lines": [
+          "d1-01.lead.player.03"
+        ]
+      },
+      {
+        "id": "talk-szabo",
+        "label": "Talk to Ray Szabo",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The truck's owner. Not a Crown witness, and not a fan.",
+        "summary": "Mr. Szabo heard one loud crack at 11:40, 'like a tree splitting'. Minus thirty-eight, truck not plugged in.",
+        "reveals": [
+          "fact:minus-38"
+        ],
+        "lines": [
+          "d1-01.lead.szabo.01",
+          "d1-01.lead.szabo.02"
+        ]
+      },
+      {
+        "id": "canvass",
+        "label": "Canvass for doorbell cameras",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Every street has one camera somewhere.",
+        "summary": "One doorbell camera on the block. It faces the alley. Forty minutes of falling snow.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-01.lead.player.04"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-showup",
+      "label": "Exclude the show-up identification",
+      "argument": "Mrs. Becker was shown one young man, cuffed, beside a cruiser. That isn't an identification; it's a suggestion. Needs proof of how it was done.",
+      "requires": [
+        "fact:show-up"
+      ],
+      "grantedLines": [
+        "d1-01.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d1-01.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Peace bond: the mischief charge is withdrawn",
+    "terms": "Tyler promises to keep the peace and stay away from Mr. Szabo for a year. No criminal record.",
+    "pressure": {
+      "ids": [
+        "ev:gps",
+        "ev:911-call",
+        "ev:chip-claim",
+        "fact:show-up"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-01.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "one-glance",
+      "label": "One glance in the dark",
+      "summary": "The Crown's whole case is one look, from forty metres, at night. That isn't proof beyond a reasonable doubt.",
+      "themes": [
+        {
+          "id": "glance",
+          "label": "One glance, forty metres, at night",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d1-01.opening.player.01"
+          ]
+        },
+        {
+          "id": "no-blow",
+          "label": "Nobody saw a blow land",
+          "issues": [
+            "act",
+            "intent"
+          ],
+          "lines": [
+            "d1-01.opening.player.02"
+          ]
+        },
+        {
+          "id": "rushed",
+          "label": "A cold night and a quick arrest",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d1-01.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-man",
+      "label": "Wrong man",
+      "requires": [
+        "ev:gps"
+      ],
+      "shift": {
+        "identity": -3
+      },
+      "summary": "Tyler was on a delivery on Ferry Street, and his red jacket is a uniform two hundred drivers wear.",
+      "themes": [
+        {
+          "id": "delivery",
+          "label": "He was on a delivery",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d1-01.opening.player.04"
+          ]
+        },
+        {
+          "id": "uniform",
+          "label": "A red jacket is a uniform",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d1-01.opening.player.05"
+          ]
+        },
+        {
+          "id": "one-face",
+          "label": "The police showed her one face",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d1-01.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold-glass",
+      "label": "No crime at all",
+      "requires": [
+        "ev:chip-claim"
+      ],
+      "shift": {
+        "act": -4
+      },
+      "summary": "A chipped windshield on an unplugged truck at minus thirty-eight cracks on its own. Nobody broke anything.",
+      "themes": [
+        {
+          "id": "cold",
+          "label": "Forty below cracks glass",
+          "issues": [
+            "act"
+          ],
+          "lines": [
+            "d1-01.opening.player.07"
+          ]
+        },
+        {
+          "id": "no-blow-2",
+          "label": "Nobody saw a blow land",
+          "issues": [
+            "act",
+            "intent"
+          ],
+          "lines": [
+            "d1-01.opening.player.08"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "becker",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "becker-window",
+          "topic": "What she saw that night",
+          "effects": {
+            "identity": 3,
+            "act": 6,
+            "intent": 4
+          },
+          "lines": [
+            "d1-01.direct.crake.01",
+            "d1-01.direct.becker.01"
+          ]
+        },
+        {
+          "id": "becker-jacket",
+          "topic": "What he was wearing",
+          "effects": {
+            "identity": 6
+          },
+          "lines": [
+            "d1-01.direct.crake.02",
+            "d1-01.direct.becker.02"
+          ]
+        },
+        {
+          "id": "becker-knows",
+          "topic": "Whether she knew him",
+          "effects": {
+            "identity": 8
+          },
+          "lines": [
+            "d1-01.direct.crake.03",
+            "d1-01.direct.becker.03"
+          ]
+        },
+        {
+          "id": "becker-told",
+          "topic": "What Mr. Szabo told her",
+          "effects": {
+            "intent": 7
+          },
+          "objection": "hearsay",
+          "lines": [
+            "d1-01.direct.crake.04",
+            "d1-01.direct.becker.04"
+          ]
+        },
+        {
+          "id": "becker-points",
+          "topic": "Whether she sees him in court",
+          "effects": {
+            "identity": 7
+          },
+          "excludedBy": "exclude-showup",
+          "lines": [
+            "d1-01.direct.crake.05",
+            "d1-01.direct.becker.05"
+          ]
+        },
+        {
+          "id": "becker-why",
+          "topic": "Why she thinks he did it",
+          "effects": {
+            "intent": 5
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-01.direct.crake.06",
+            "d1-01.direct.becker.06"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "becker-distance",
+          "kind": "question",
+          "topic": "How far away she was",
+          "effects": {
+            "identity": -2
+          },
+          "lines": [
+            "d1-01.cross.player.01",
+            "d1-01.cross.becker.01"
+          ]
+        },
+        {
+          "id": "becker-light",
+          "kind": "question",
+          "topic": "The porch light",
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:porch-light-out"
+          ],
+          "lines": [
+            "d1-01.cross.player.02",
+            "d1-01.cross.becker.02"
+          ]
+        },
+        {
+          "id": "becker-blow",
+          "kind": "question",
+          "topic": "Whether she saw the blow land",
+          "effects": {
+            "act": -8,
+            "intent": -3
+          },
+          "lines": [
+            "d1-01.cross.player.03",
+            "d1-01.cross.becker.03"
+          ]
+        },
+        {
+          "id": "becker-glasses",
+          "kind": "press",
+          "topic": "Her glasses",
+          "effects": {
+            "identity": -5
+          },
+          "composure": 40,
+          "requires": [
+            "fact:tv-glasses"
+          ],
+          "lines": [
+            "d1-01.cross.player.04",
+            "d1-01.cross.becker.04"
+          ],
+          "holdLines": [
+            "d1-01.cross.becker.05"
+          ]
+        },
+        {
+          "id": "becker-911",
+          "kind": "impeach",
+          "topic": "Her 911 call said \"dark coat\"",
+          "effects": {
+            "identity": -5
+          },
+          "credibility": 35,
+          "after": "said:becker-jacket",
+          "requires": [
+            "ev:911-call"
+          ],
+          "lines": [
+            "d1-01.cross.player.05",
+            "d1-01.cross.becker.06"
+          ]
+        },
+        {
+          "id": "becker-showup",
+          "kind": "question",
+          "topic": "Where Tyler was when the officer showed her",
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:show-up"
+          ],
+          "lines": [
+            "d1-01.cross.player.06",
+            "d1-01.cross.becker.07"
+          ]
+        },
+        {
+          "id": "becker-grudge",
+          "kind": "press",
+          "topic": "Whether she likes the Dupuis family",
+          "effects": {
+            "identity": -1
+          },
+          "composure": 20,
+          "objection": "relevance",
+          "lines": [
+            "d1-01.cross.player.07",
+            "d1-01.cross.becker.08"
+          ],
+          "holdLines": [
+            "d1-01.cross.becker.09"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": -5
+        },
+        "lines": [
+          "d1-01.broken.becker.01"
+        ]
+      }
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "reyes-call",
+          "topic": "The call",
+          "effects": {
+            "act": 2
+          },
+          "lines": [
+            "d1-01.direct.crake.07",
+            "d1-01.direct.reyes.01"
+          ]
+        },
+        {
+          "id": "reyes-found",
+          "topic": "Where he found the accused",
+          "effects": {
+            "identity": 6
+          },
+          "lines": [
+            "d1-01.direct.crake.08",
+            "d1-01.direct.reyes.02"
+          ]
+        },
+        {
+          "id": "reyes-confirmed",
+          "topic": "The identification at the cruiser",
+          "effects": {
+            "identity": 7
+          },
+          "excludedBy": "exclude-showup",
+          "lines": [
+            "d1-01.direct.crake.09",
+            "d1-01.direct.reyes.03"
+          ]
+        },
+        {
+          "id": "reyes-glass",
+          "topic": "The damage",
+          "effects": {
+            "act": 6,
+            "intent": 3
+          },
+          "lines": [
+            "d1-01.direct.crake.10",
+            "d1-01.direct.reyes.04"
+          ]
+        },
+        {
+          "id": "reyes-history",
+          "topic": "What the complainant told him",
+          "effects": {
+            "intent": 8
+          },
+          "objection": "hearsay",
+          "lines": [
+            "d1-01.direct.crake.11",
+            "d1-01.direct.reyes.05"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "reyes-search",
+          "kind": "question",
+          "topic": "What he found on Tyler",
+          "effects": {
+            "identity": -2,
+            "act": -3
+          },
+          "lines": [
+            "d1-01.cross.player.08",
+            "d1-01.cross.reyes.01"
+          ]
+        },
+        {
+          "id": "reyes-dark",
+          "kind": "question",
+          "topic": "The dispatch description",
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "ev:911-call"
+          ],
+          "lines": [
+            "d1-01.cross.player.09",
+            "d1-01.cross.reyes.02"
+          ]
+        },
+        {
+          "id": "reyes-cold",
+          "kind": "question",
+          "topic": "The temperature",
+          "effects": {
+            "act": -4
+          },
+          "requires": [
+            "fact:minus-38"
+          ],
+          "lines": [
+            "d1-01.cross.player.10",
+            "d1-01.cross.reyes.03"
+          ]
+        },
+        {
+          "id": "reyes-delivery",
+          "kind": "question",
+          "topic": "Whether he checked the delivery",
+          "effects": {
+            "identity": -2
+          },
+          "requires": [
+            "fact:delivery"
+          ],
+          "lines": [
+            "d1-01.cross.player.11",
+            "d1-01.cross.reyes.04"
+          ]
+        },
+        {
+          "id": "reyes-cuffs",
+          "kind": "press",
+          "topic": "The show-up",
+          "effects": {
+            "identity": -5
+          },
+          "composure": 40,
+          "requires": [
+            "fact:show-up"
+          ],
+          "lines": [
+            "d1-01.cross.player.12",
+            "d1-01.cross.reyes.05"
+          ],
+          "holdLines": [
+            "d1-01.cross.reyes.06"
+          ]
+        },
+        {
+          "id": "reyes-chip",
+          "kind": "impeach",
+          "topic": "The stone chip on record",
+          "effects": {
+            "act": -10
+          },
+          "credibility": 25,
+          "after": "said:reyes-glass",
+          "requires": [
+            "ev:chip-claim"
+          ],
+          "lines": [
+            "d1-01.cross.player.13",
+            "d1-01.cross.reyes.07"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": -4
+        },
+        "lines": [
+          "d1-01.broken.reyes.01"
+        ]
+      }
+    },
+    {
+      "id": "haddad",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "ev:gps"
+      ],
+      "direct": [
+        {
+          "id": "haddad-job",
+          "topic": "Her job",
+          "effects": {
+            "identity": -1
+          },
+          "lines": [
+            "d1-01.direct.player.01",
+            "d1-01.direct.haddad.01"
+          ]
+        },
+        {
+          "id": "haddad-log",
+          "topic": "What the log shows at 11:38",
+          "effects": {
+            "identity": -5
+          },
+          "lines": [
+            "d1-01.direct.player.02",
+            "d1-01.direct.haddad.02"
+          ]
+        },
+        {
+          "id": "haddad-couldnt",
+          "topic": "That he couldn't have been there",
+          "effects": {
+            "identity": -7
+          },
+          "objection": "leading",
+          "group": "where",
+          "lines": [
+            "d1-01.direct.player.03",
+            "d1-01.direct.haddad.03"
+          ]
+        },
+        {
+          "id": "haddad-drive",
+          "topic": "How long from Ferry Street to Gault Street",
+          "effects": {
+            "identity": -5
+          },
+          "group": "where",
+          "lines": [
+            "d1-01.direct.player.04",
+            "d1-01.direct.haddad.04"
+          ]
+        },
+        {
+          "id": "haddad-uniform",
+          "topic": "The red jackets",
+          "effects": {
+            "identity": -3
+          },
+          "lines": [
+            "d1-01.direct.player.05",
+            "d1-01.direct.haddad.05"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "haddad-gap",
+          "kind": "question",
+          "topic": "The gap between pings",
+          "effects": {
+            "identity": 5
+          },
+          "lines": [
+            "d1-01.cross.crake.01",
+            "d1-01.cross.haddad.01"
+          ]
+        },
+        {
+          "id": "haddad-phone",
+          "kind": "press",
+          "topic": "Phone, not person",
+          "effects": {
+            "identity": 6
+          },
+          "composure": 40,
+          "lines": [
+            "d1-01.cross.crake.02",
+            "d1-01.cross.haddad.02"
+          ],
+          "holdLines": [
+            "d1-01.cross.haddad.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dupuis",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 60,
+      "requires": [
+        "lead:meet-tyler"
+      ],
+      "direct": [
+        {
+          "id": "dupuis-night",
+          "topic": "Where he was at 11:40",
+          "effects": {
+            "identity": -4
+          },
+          "lines": [
+            "d1-01.direct.player.06",
+            "d1-01.direct.dupuis.01"
+          ]
+        },
+        {
+          "id": "dupuis-jacket",
+          "topic": "Why the red jacket",
+          "effects": {
+            "identity": -4
+          },
+          "lines": [
+            "d1-01.direct.player.07",
+            "d1-01.direct.dupuis.02"
+          ]
+        },
+        {
+          "id": "dupuis-didnt-lead",
+          "topic": "That he didn't touch the truck",
+          "effects": {
+            "identity": -4
+          },
+          "objection": "leading",
+          "group": "didnt",
+          "lines": [
+            "d1-01.direct.player.08",
+            "d1-01.direct.dupuis.03"
+          ]
+        },
+        {
+          "id": "dupuis-didnt",
+          "topic": "Whether he went near the truck",
+          "effects": {
+            "identity": -2
+          },
+          "group": "didnt",
+          "lines": [
+            "d1-01.direct.player.09",
+            "d1-01.direct.dupuis.04"
+          ]
+        },
+        {
+          "id": "dupuis-feud",
+          "topic": "Him and Mr. Szabo",
+          "effects": {
+            "intent": -3
+          },
+          "lines": [
+            "d1-01.direct.player.10",
+            "d1-01.direct.dupuis.05"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dupuis-regret",
+          "kind": "press",
+          "topic": "\"You'll regret it\"",
+          "effects": {
+            "intent": 8
+          },
+          "composure": 30,
+          "requires": [
+            "fact:feud"
+          ],
+          "lines": [
+            "d1-01.cross.crake.03",
+            "d1-01.cross.dupuis.01"
+          ],
+          "holdLines": [
+            "d1-01.cross.dupuis.02"
+          ]
+        },
+        {
+          "id": "dupuis-foot",
+          "kind": "question",
+          "topic": "On foot, near Gault Street",
+          "effects": {
+            "identity": 4
+          },
+          "lines": [
+            "d1-01.cross.crake.04",
+            "d1-01.cross.dupuis.03"
+          ]
+        },
+        {
+          "id": "dupuis-alone",
+          "kind": "question",
+          "topic": "Nobody with him",
+          "effects": {
+            "identity": 4
+          },
+          "lines": [
+            "d1-01.cross.crake.05",
+            "d1-01.cross.dupuis.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "intent": 6
+        },
+        "lines": [
+          "d1-01.broken.dupuis.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "scene-photos",
+      "name": "the scene photographs",
+      "description": "Police photos of the cracked windshield, taken at 12:05 a.m.",
+      "side": "claim",
+      "through": [
+        "reyes"
+      ],
+      "effects": {
+        "act": 4
+      },
+      "lines": [
+        "d1-01.exhibit.crake.01",
+        "d1-01.exhibit.reyes.01"
+      ]
+    },
+    {
+      "id": "gps-log",
+      "name": "the Swiftbite GPS log",
+      "description": "Every ping from Tyler's phone that night, with the 11:38 drop-off on Ferry Street.",
+      "side": "defence",
+      "through": [
+        "haddad"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:gps"
+      ],
+      "lines": [
+        "d1-01.exhibit.player.01",
+        "d1-01.exhibit.haddad.01"
+      ]
+    },
+    {
+      "id": "work-jacket",
+      "name": "a Swiftbite work jacket",
+      "description": "The red jacket every Swiftbite driver wears.",
+      "side": "defence",
+      "through": [
+        "haddad",
+        "dupuis"
+      ],
+      "effects": {
+        "identity": -2
+      },
+      "requires": [
+        "fact:uniform"
+      ],
+      "lines": [
+        "d1-01.exhibit.player.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-light",
+      "party": "defence",
+      "label": "The porch light was out",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:becker-light"
+      ],
+      "lines": [
+        "d1-01.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-911",
+      "party": "defence",
+      "label": "On the night, she said 'dark coat' and 'couldn't see his face'",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "impeached:becker-911"
+      ],
+      "lines": [
+        "d1-01.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-glasses",
+      "party": "defence",
+      "label": "Her glasses were off",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:becker-glasses"
+      ],
+      "lines": [
+        "d1-01.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-showup",
+      "party": "defence",
+      "label": "She was shown one young man in handcuffs",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:becker-showup"
+      ],
+      "lines": [
+        "d1-01.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-gps",
+      "party": "defence",
+      "label": "The log puts him on Ferry Street at 11:38",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "exhibit:gps-log"
+      ],
+      "lines": [
+        "d1-01.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-uniform",
+      "party": "defence",
+      "label": "Two hundred drivers wear that jacket",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:haddad-uniform"
+      ],
+      "lines": [
+        "d1-01.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-nothing",
+      "party": "defence",
+      "label": "Nothing was found on him",
+      "issue": "identity",
+      "delta": -2,
+      "needs": [
+        "said:reyes-search"
+      ],
+      "lines": [
+        "d1-01.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-noblow",
+      "party": "defence",
+      "label": "Nobody saw a blow land",
+      "issue": "act",
+      "delta": -5,
+      "needs": [
+        "said:becker-blow"
+      ],
+      "lines": [
+        "d1-01.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-chip",
+      "party": "defence",
+      "label": "A chipped windshield cracks on its own at forty below",
+      "issue": "act",
+      "delta": -9,
+      "needs": [
+        "impeached:reyes-chip"
+      ],
+      "lines": [
+        "d1-01.closing.player.09"
+      ]
+    },
+    {
+      "id": "k-knows",
+      "party": "claim",
+      "label": "She has known him since he was a child",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:becker-knows"
+      ],
+      "lines": [
+        "d1-01.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-jacket",
+      "party": "claim",
+      "label": "The red jacket",
+      "issue": "identity",
+      "delta": 4,
+      "needs": [
+        "said:becker-jacket"
+      ],
+      "lines": [
+        "d1-01.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-found",
+      "party": "claim",
+      "label": "Found three blocks away",
+      "issue": "identity",
+      "delta": 4,
+      "needs": [
+        "said:reyes-found"
+      ],
+      "lines": [
+        "d1-01.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-regret",
+      "party": "claim",
+      "label": "He said Mr. Szabo would 'regret it'",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "said:dupuis-regret"
+      ],
+      "lines": [
+        "d1-01.closing.crake.04"
+      ]
+    },
+    {
+      "id": "k-damage",
+      "party": "claim",
+      "label": "A fresh impact point",
+      "issue": "act",
+      "delta": 5,
+      "needs": [
+        "said:reyes-glass"
+      ],
+      "lines": [
+        "d1-01.closing.crake.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-01.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Legal aid file. Mischief under five thousand. Somebody put a windshield in on Gault Street at twenty to midnight."
+    },
+    {
+      "id": "d1-01.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "The Crown says it was our client. A neighbour saw him, the police picked him up three blocks away in a red jacket."
+    },
+    {
+      "id": "d1-01.intake.player.01",
+      "speaker": "player",
+      "text": "And what does he say?"
+    },
+    {
+      "id": "d1-01.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "He says he was delivering noodles. They all say something. Your job is to find out if it's true.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-01.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Trial's Thursday, in front of Judge Okafor. Crake is prosecuting. Four days. Spend them well."
+    },
+    {
+      "id": "d1-01.lead.dupuis.01",
+      "speaker": "dupuis",
+      "text": "I didn't touch his truck. I was on a delivery, pho for some guy on Ferry Street."
+    },
+    {
+      "id": "d1-01.lead.player.01",
+      "speaker": "player",
+      "text": "Did you and Mr. Szabo ever have a problem?"
+    },
+    {
+      "id": "d1-01.lead.dupuis.02",
+      "speaker": "dupuis",
+      "text": "He parks across our driveway every night. I told him he'd regret it. I was mad. That was last week.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-01.lead.dupuis.03",
+      "speaker": "dupuis",
+      "text": "The jacket's the work jacket. Every Swiftbite driver gets one. Red, with the little lightning fork."
+    },
+    {
+      "id": "d1-01.lead.haddad.01",
+      "speaker": "haddad",
+      "text": "Every driver's phone pings us every three minutes. I can pull his night. It'll take me an hour to find the right screen."
+    },
+    {
+      "id": "d1-01.lead.haddad.02",
+      "speaker": "haddad",
+      "text": "Here. Drop-off confirmed at 1170 Ferry Street, 11:38. Next ping 11:41, still on Ferry."
+    },
+    {
+      "id": "d1-01.lead.becker.01",
+      "speaker": "becker",
+      "text": "Come in, come in, you'll freeze. I was watching the hockey highlights. Glasses off, I can't stand the glare."
+    },
+    {
+      "id": "d1-01.lead.becker.02",
+      "speaker": "becker",
+      "text": "Then this crack, like a rifle, and there's the Dupuis boy at Ray's truck. Well. Someone in a coat. It was him, I'm sure of it."
+    },
+    {
+      "id": "d1-01.lead.player.02",
+      "speaker": "player",
+      "text": "Forty metres across the road. Storm windows. And the Szabo porch light is dead."
+    },
+    {
+      "id": "d1-01.lead.becker.03",
+      "speaker": "becker",
+      "text": "Somebody's at Ray's truck, a kid in a dark coat, I couldn't see his face. Please hurry, it's so cold.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-01.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "Show-up's standard in the field. Sergeant Hask always said, close it on the street, don't drag it back to the station."
+    },
+    {
+      "id": "d1-01.lead.reyes.02",
+      "speaker": "reyes",
+      "text": "He was standing by my cruiser. Cuffed, sure, for safety. I drove her past slow and she said that's him."
+    },
+    {
+      "id": "d1-01.lead.player.03",
+      "speaker": "player",
+      "text": "Northmark Mutual. Claim on Mr. Szabo's truck, November: stone chip, windshield, lower left. Deferred repair."
+    },
+    {
+      "id": "d1-01.lead.player.04",
+      "speaker": "player",
+      "text": "One doorbell camera on the block. It faces the alley. Forty minutes of snow."
+    },
+    {
+      "id": "d1-01.lead.szabo.01",
+      "speaker": "szabo",
+      "text": "I heard it go. Loud crack, I thought a tree split. Minus thirty-eight that night, the truck wasn't plugged in."
+    },
+    {
+      "id": "d1-01.lead.szabo.02",
+      "speaker": "szabo",
+      "text": "Then Lorraine's on the phone saying the Dupuis kid smashed it. Who else would it be?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-01.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "A nineteen-year-old in handcuffs beside a police car is not a line-up, Ms. Crake. The show-up identification is excluded. Mrs. Becker may tell us what she saw that night, and nothing about what she saw at the cruiser."
+    },
+    {
+      "id": "d1-01.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "I have nothing in front of me about how this identification was done, Counsel. Motion denied."
+    },
+    {
+      "id": "d1-01.offer.crake.01",
+      "speaker": "crake",
+      "text": "Your client enters a peace bond, stays away from Mr. Szabo for a year, and I withdraw the mischief charge. No record. Offer's good until Thursday."
+    },
+    {
+      "id": "d1-01.direct.crake.01",
+      "speaker": "crake",
+      "text": "Mrs. Becker, what did you see from your window that night?"
+    },
+    {
+      "id": "d1-01.direct.becker.01",
+      "speaker": "becker",
+      "text": "A young man at Ray's truck, swinging his arm at the windshield. Then a crack, loud as a rifle."
+    },
+    {
+      "id": "d1-01.direct.crake.02",
+      "speaker": "crake",
+      "text": "What was he wearing?"
+    },
+    {
+      "id": "d1-01.direct.becker.02",
+      "speaker": "becker",
+      "text": "A red jacket. Bright red."
+    },
+    {
+      "id": "d1-01.direct.crake.03",
+      "speaker": "crake",
+      "text": "Did you recognise him?"
+    },
+    {
+      "id": "d1-01.direct.becker.03",
+      "speaker": "becker",
+      "text": "It was the Dupuis boy. I've watched him grow up on that street."
+    },
+    {
+      "id": "d1-01.direct.crake.04",
+      "speaker": "crake",
+      "text": "What did Mr. Szabo tell you the next morning?"
+    },
+    {
+      "id": "d1-01.direct.becker.04",
+      "speaker": "becker",
+      "text": "Ray said the boy had threatened him. Over the parking."
+    },
+    {
+      "id": "d1-01.direct.crake.05",
+      "speaker": "crake",
+      "text": "Do you see that young man in court today?"
+    },
+    {
+      "id": "d1-01.direct.becker.05",
+      "speaker": "becker",
+      "text": "That's him. Same as when the officer showed me."
+    },
+    {
+      "id": "d1-01.direct.crake.06",
+      "speaker": "crake",
+      "text": "Why do you think he would do that?"
+    },
+    {
+      "id": "d1-01.direct.becker.06",
+      "speaker": "becker",
+      "text": "Spite, I expect. Over that parking business."
+    },
+    {
+      "id": "d1-01.cross.player.01",
+      "speaker": "player",
+      "text": "How far is your window from Mr. Szabo's driveway?"
+    },
+    {
+      "id": "d1-01.cross.becker.01",
+      "speaker": "becker",
+      "text": "Across the street. Forty metres, I suppose. I've never measured."
+    },
+    {
+      "id": "d1-01.cross.player.02",
+      "speaker": "player",
+      "text": "Was the porch light on at the Szabo house?"
+    },
+    {
+      "id": "d1-01.cross.becker.02",
+      "speaker": "becker",
+      "text": "No. It's been out since Christmas. I keep telling Ray."
+    },
+    {
+      "id": "d1-01.cross.player.03",
+      "speaker": "player",
+      "text": "Did you see his hand actually hit the glass?"
+    },
+    {
+      "id": "d1-01.cross.becker.03",
+      "speaker": "becker",
+      "text": "I saw him swing. Then I heard the crack. Well, it was all at once."
+    },
+    {
+      "id": "d1-01.cross.player.04",
+      "speaker": "player",
+      "text": "You'd taken your glasses off for the television, hadn't you, Mrs. Becker?"
+    },
+    {
+      "id": "d1-01.cross.becker.04",
+      "speaker": "becker",
+      "text": "I... I take them off for the hockey. But I know what I saw.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-01.cross.becker.05",
+      "speaker": "becker",
+      "text": "I had them on. I always have them on at night.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-01.cross.player.05",
+      "speaker": "player",
+      "text": "On your 911 call you said, 'a kid in a dark coat, I couldn't see his face.' Dark. Not red. You couldn't see his face."
+    },
+    {
+      "id": "d1-01.cross.becker.06",
+      "speaker": "becker",
+      "text": "The street light makes everything look dark. But I knew. I knew it was him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-01.cross.player.06",
+      "speaker": "player",
+      "text": "When the officer drove you past, where was Tyler standing?"
+    },
+    {
+      "id": "d1-01.cross.becker.07",
+      "speaker": "becker",
+      "text": "Beside the police car. In handcuffs. I thought, well, there he is."
+    },
+    {
+      "id": "d1-01.cross.player.07",
+      "speaker": "player",
+      "text": "You've never liked the Dupuis family, have you?"
+    },
+    {
+      "id": "d1-01.cross.becker.08",
+      "speaker": "becker",
+      "text": "That's not fair. I bring that boy shortbread at Christmas.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-01.cross.becker.09",
+      "speaker": "becker",
+      "text": "I've known that family twenty years. Shame on you.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-01.broken.becker.01",
+      "speaker": "becker",
+      "text": "I didn't see his face. I saw a red coat by the police car and I was so sure. I wanted to be sure.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-01.direct.crake.07",
+      "speaker": "crake",
+      "text": "Constable, tell the court about the call."
+    },
+    {
+      "id": "d1-01.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "Dispatched at 11:44 p.m. to a mischief in progress, four hundred block of Gault Street."
+    },
+    {
+      "id": "d1-01.direct.crake.08",
+      "speaker": "crake",
+      "text": "Where did you find the accused?"
+    },
+    {
+      "id": "d1-01.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "Walking north on Ferry Street, three blocks away, at about 12:20. Red jacket, matching the description."
+    },
+    {
+      "id": "d1-01.direct.crake.09",
+      "speaker": "crake",
+      "text": "Did the witness identify him?"
+    },
+    {
+      "id": "d1-01.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "I drove Mrs. Becker past. She said, 'That's him.'"
+    },
+    {
+      "id": "d1-01.direct.crake.10",
+      "speaker": "crake",
+      "text": "Did you examine the damage?"
+    },
+    {
+      "id": "d1-01.direct.reyes.04",
+      "speaker": "reyes",
+      "text": "Windshield cracked right across. Impact point lower left, driver's side."
+    },
+    {
+      "id": "d1-01.direct.crake.11",
+      "speaker": "crake",
+      "text": "Did Mr. Szabo tell you about any history with the accused?"
+    },
+    {
+      "id": "d1-01.direct.reyes.05",
+      "speaker": "reyes",
+      "text": "He said the accused had threatened him over parking the week before."
+    },
+    {
+      "id": "d1-01.cross.player.08",
+      "speaker": "player",
+      "text": "Did you find anything on him? Tools, gloves, glass?"
+    },
+    {
+      "id": "d1-01.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "No. Nothing like that."
+    },
+    {
+      "id": "d1-01.cross.player.09",
+      "speaker": "player",
+      "text": "The description from dispatch was 'dark coat', wasn't it?"
+    },
+    {
+      "id": "d1-01.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "Dispatch said dark coat. Red can look dark at night."
+    },
+    {
+      "id": "d1-01.cross.player.10",
+      "speaker": "player",
+      "text": "What was the temperature that night, Constable?"
+    },
+    {
+      "id": "d1-01.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "Minus thirty-eight. Cold enough to crack teeth."
+    },
+    {
+      "id": "d1-01.cross.player.11",
+      "speaker": "player",
+      "text": "Tyler told you he was on a delivery. Did you check?"
+    },
+    {
+      "id": "d1-01.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "He did say that. I didn't follow up."
+    },
+    {
+      "id": "d1-01.cross.player.12",
+      "speaker": "player",
+      "text": "Handcuffed, beside your cruiser, under your spotlight, and you asked her if that was him. That's not an identification, is it?"
+    },
+    {
+      "id": "d1-01.cross.reyes.05",
+      "speaker": "reyes",
+      "text": "It's how we do it in the field. Sergeant Hask trained us that way.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-01.cross.reyes.06",
+      "speaker": "reyes",
+      "text": "It was done properly. By the book.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-01.cross.player.13",
+      "speaker": "player",
+      "text": "Impact point lower left. Mr. Szabo's insurer has a stone chip on record, lower left, from November. You didn't know that, did you?"
+    },
+    {
+      "id": "d1-01.cross.reyes.07",
+      "speaker": "reyes",
+      "text": "No. I wasn't aware of any chip.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-01.broken.reyes.01",
+      "speaker": "reyes",
+      "text": "Look, he matched, it was forty below and I wanted everybody inside. Maybe I closed it fast.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-01.direct.player.01",
+      "speaker": "player",
+      "text": "What do you do, Ms. Haddad?"
+    },
+    {
+      "id": "d1-01.direct.haddad.01",
+      "speaker": "haddad",
+      "text": "Night dispatcher at Swiftbite Delivery. I keep track of our drivers."
+    },
+    {
+      "id": "d1-01.direct.player.02",
+      "speaker": "player",
+      "text": "What does the log show for Tyler Dupuis at 11:38?"
+    },
+    {
+      "id": "d1-01.direct.haddad.02",
+      "speaker": "haddad",
+      "text": "Drop-off confirmed at 1170 Ferry Street, 11:38. Next ping at 11:41, still on Ferry."
+    },
+    {
+      "id": "d1-01.direct.player.03",
+      "speaker": "player",
+      "text": "So he couldn't possibly have been on Gault Street at 11:40, could he?"
+    },
+    {
+      "id": "d1-01.direct.haddad.03",
+      "speaker": "haddad",
+      "text": "No way."
+    },
+    {
+      "id": "d1-01.direct.player.04",
+      "speaker": "player",
+      "text": "How long does it take to get from 1170 Ferry Street to Gault Street?"
+    },
+    {
+      "id": "d1-01.direct.haddad.04",
+      "speaker": "haddad",
+      "text": "Six, seven minutes driving. On foot in that cold, twenty."
+    },
+    {
+      "id": "d1-01.direct.player.05",
+      "speaker": "player",
+      "text": "What do your drivers wear?"
+    },
+    {
+      "id": "d1-01.direct.haddad.05",
+      "speaker": "haddad",
+      "text": "The Swiftbite jacket. Red, with the logo. We've got about two hundred drivers in Carrow."
+    },
+    {
+      "id": "d1-01.cross.crake.01",
+      "speaker": "crake",
+      "text": "Your log pings every three minutes. Between 11:41 and 11:47, you don't know where he was?"
+    },
+    {
+      "id": "d1-01.cross.haddad.01",
+      "speaker": "haddad",
+      "text": "Not to the metre, no."
+    },
+    {
+      "id": "d1-01.cross.crake.02",
+      "speaker": "crake",
+      "text": "The app shows where his phone was. Not where he was. Isn't that right?"
+    },
+    {
+      "id": "d1-01.cross.haddad.02",
+      "speaker": "haddad",
+      "text": "That's true of anybody's phone.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-01.cross.haddad.03",
+      "speaker": "haddad",
+      "text": "Drivers don't leave their phones. It's how they get paid."
+    },
+    {
+      "id": "d1-01.direct.player.06",
+      "speaker": "player",
+      "text": "Where were you at twenty to midnight?"
+    },
+    {
+      "id": "d1-01.direct.dupuis.01",
+      "speaker": "dupuis",
+      "text": "Delivering. Pho, to Ferry Street. Then walking back to my car, because it wouldn't start, it was so cold."
+    },
+    {
+      "id": "d1-01.direct.player.07",
+      "speaker": "player",
+      "text": "Why were you wearing a red jacket?"
+    },
+    {
+      "id": "d1-01.direct.dupuis.02",
+      "speaker": "dupuis",
+      "text": "It's the work jacket. Every Swiftbite driver has one."
+    },
+    {
+      "id": "d1-01.direct.player.08",
+      "speaker": "player",
+      "text": "You never touched that truck, did you?"
+    },
+    {
+      "id": "d1-01.direct.dupuis.03",
+      "speaker": "dupuis",
+      "text": "No."
+    },
+    {
+      "id": "d1-01.direct.player.09",
+      "speaker": "player",
+      "text": "Did you go near Mr. Szabo's truck that night?"
+    },
+    {
+      "id": "d1-01.direct.dupuis.04",
+      "speaker": "dupuis",
+      "text": "No. I was on Ferry Street the whole time."
+    },
+    {
+      "id": "d1-01.direct.player.10",
+      "speaker": "player",
+      "text": "Tell the judge about you and Mr. Szabo."
+    },
+    {
+      "id": "d1-01.direct.dupuis.05",
+      "speaker": "dupuis",
+      "text": "He parks across our driveway. I lost my temper once and said he'd regret it. That's all it was.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-01.cross.crake.03",
+      "speaker": "crake",
+      "text": "You told Mr. Szabo he would 'regret it'. Your words?"
+    },
+    {
+      "id": "d1-01.cross.dupuis.01",
+      "speaker": "dupuis",
+      "text": "I was angry. I didn't mean anything by it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-01.cross.dupuis.02",
+      "speaker": "dupuis",
+      "text": "People say things. I didn't do anything.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-01.cross.crake.04",
+      "speaker": "crake",
+      "text": "Your car wouldn't start. So you were on foot, a few blocks from Gault Street, at twenty to twelve?"
+    },
+    {
+      "id": "d1-01.cross.dupuis.03",
+      "speaker": "dupuis",
+      "text": "Near Ferry. Not Gault."
+    },
+    {
+      "id": "d1-01.cross.crake.05",
+      "speaker": "crake",
+      "text": "Nobody was with you between 11:41 and 12:20?"
+    },
+    {
+      "id": "d1-01.cross.dupuis.04",
+      "speaker": "dupuis",
+      "text": "No. I was just walking. Trying not to freeze."
+    },
+    {
+      "id": "d1-01.broken.dupuis.01",
+      "speaker": "dupuis",
+      "text": "Fine, I can't stand him! But I didn't break his stupid truck!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-01.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "Constable, are these the photographs you took at the scene?"
+    },
+    {
+      "id": "d1-01.exhibit.reyes.01",
+      "speaker": "reyes",
+      "text": "They are. Taken at 12:05."
+    },
+    {
+      "id": "d1-01.exhibit.player.01",
+      "speaker": "player",
+      "text": "Ms. Haddad, is this the log you pulled for Tyler's shift?"
+    },
+    {
+      "id": "d1-01.exhibit.haddad.01",
+      "speaker": "haddad",
+      "text": "Yes. Every ping, with the times."
+    },
+    {
+      "id": "d1-01.exhibit.player.02",
+      "speaker": "player",
+      "text": "Your Honour, a Swiftbite jacket. The same one two hundred drivers in this city wear."
+    },
+    {
+      "id": "d1-01.opening.player.01",
+      "speaker": "player",
+      "text": "Your Honour, the Crown's case is one glance, across a dark street, in the middle of a January night."
+    },
+    {
+      "id": "d1-01.opening.player.02",
+      "speaker": "player",
+      "text": "And you will hear that nobody actually saw a blow land on that windshield."
+    },
+    {
+      "id": "d1-01.opening.player.03",
+      "speaker": "player",
+      "text": "It was minus thirty-eight. Everyone wanted it over quickly. That is how mistakes get made."
+    },
+    {
+      "id": "d1-01.opening.player.04",
+      "speaker": "player",
+      "text": "At 11:38 Tyler Dupuis was handing a bag of pho to a customer on Ferry Street. His phone proves it."
+    },
+    {
+      "id": "d1-01.opening.player.05",
+      "speaker": "player",
+      "text": "The red jacket everyone talks about is a work uniform. Two hundred people in this city wear it."
+    },
+    {
+      "id": "d1-01.opening.player.06",
+      "speaker": "player",
+      "text": "Mrs. Becker was shown one young man, in handcuffs, beside a police car. She was never really asked."
+    },
+    {
+      "id": "d1-01.opening.player.07",
+      "speaker": "player",
+      "text": "Your Honour, at minus thirty-eight a chipped windshield doesn't need anyone's help to crack."
+    },
+    {
+      "id": "d1-01.opening.player.08",
+      "speaker": "player",
+      "text": "Not one witness saw a hand strike that glass."
+    },
+    {
+      "id": "d1-01.opening.crake.01",
+      "speaker": "crake",
+      "text": "Your Honour, Mrs. Becker has known the accused since he was a child. She knew him the moment she saw him."
+    },
+    {
+      "id": "d1-01.opening.crake.02",
+      "speaker": "crake",
+      "text": "This was not random. The accused had a grudge, and he said so."
+    },
+    {
+      "id": "d1-01.opening.crake.03",
+      "speaker": "crake",
+      "text": "Forty minutes later he was three blocks away, in the red jacket she described."
+    },
+    {
+      "id": "d1-01.closing.player.01",
+      "speaker": "player",
+      "text": "The porch light was out. Mrs. Becker saw a shape, forty metres away, through storm glass."
+    },
+    {
+      "id": "d1-01.closing.player.02",
+      "speaker": "player",
+      "text": "On the night itself, before anyone showed her anything, she said: a dark coat, and I couldn't see his face."
+    },
+    {
+      "id": "d1-01.closing.player.03",
+      "speaker": "player",
+      "text": "She had taken her glasses off for the television. She told you so."
+    },
+    {
+      "id": "d1-01.closing.player.04",
+      "speaker": "player",
+      "text": "The only time she 'identified' Tyler, he was in handcuffs beside a police car."
+    },
+    {
+      "id": "d1-01.closing.player.05",
+      "speaker": "player",
+      "text": "At 11:38 his phone was on Ferry Street, confirming a delivery. At 11:41 it was still there."
+    },
+    {
+      "id": "d1-01.closing.player.06",
+      "speaker": "player",
+      "text": "Two hundred drivers in Carrow wear that red jacket. A red jacket is not a face."
+    },
+    {
+      "id": "d1-01.closing.player.07",
+      "speaker": "player",
+      "text": "No tools. No gloves. Not a single piece of glass on him."
+    },
+    {
+      "id": "d1-01.closing.player.08",
+      "speaker": "player",
+      "text": "Mrs. Becker heard a crack. She did not see a blow land."
+    },
+    {
+      "id": "d1-01.closing.player.09",
+      "speaker": "player",
+      "text": "A stone chip, lower left, since November. Minus thirty-eight, truck unplugged. Glass does what glass does."
+    },
+    {
+      "id": "d1-01.closing.crake.01",
+      "speaker": "crake",
+      "text": "Mrs. Becker has known this young man his whole life. She knew him."
+    },
+    {
+      "id": "d1-01.closing.crake.02",
+      "speaker": "crake",
+      "text": "She described the red jacket. The police found him in it."
+    },
+    {
+      "id": "d1-01.closing.crake.03",
+      "speaker": "crake",
+      "text": "He was found three blocks from the truck, forty minutes later."
+    },
+    {
+      "id": "d1-01.closing.crake.04",
+      "speaker": "crake",
+      "text": "He told Mr. Szabo he would regret it. A week later, he made sure of it."
+    },
+    {
+      "id": "d1-01.closing.crake.05",
+      "speaker": "crake",
+      "text": "The officer saw the impact point. Windshields do not break themselves."
+    },
+    {
+      "id": "d1-01.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "I am left with a reasonable doubt. Mr. Dupuis, you are free to go."
+    },
+    {
+      "id": "d1-01.outcome.dupuis.01",
+      "speaker": "dupuis",
+      "text": "That's it? I can go to work tomorrow?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-01.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. Go home, it's minus thirty. Tomorrow there's another file on your desk.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-01.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record for a nineteen-year-old. Some days that's the whole job."
+    },
+    {
+      "id": "d1-01.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "I find the Crown has proved its case. Mr. Dupuis, we'll set a date for sentencing.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-01.outcome.dupuis.02",
+      "speaker": "dupuis",
+      "text": "But I didn't do it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-01.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "We'll look at an appeal. And you'll look at what you missed. Both of those matter."
+    }
+  ],
+  "memento": {
+    "id": "swiftbite-fork",
+    "name": "A Swiftbite lightning-fork pin",
+    "description": "Tyler left it at reception with a note: 'For the desk. Thanks for listening.'"
+  }
+}
