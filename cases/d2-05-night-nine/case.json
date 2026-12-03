@@ -1,0 +1,1802 @@
+{
+  "id": "d2-05-night-nine",
+  "title": "R. v. Pahl",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Assault on a transit operator",
+    "summary": "On the night 9 bus at minus thirty, Elmer Pahl, 67, grabbed the driver, Bernadette Desrosiers, and shoved her against her safety screen. She hurt her shoulder. Pahl, a type 1 diabetic for forty years, remembers getting on the bus and then waking up in an ambulance. The paramedics measured his blood sugar at 2.1.",
+    "client": "pahl",
+    "prepDays": 4,
+    "lines": [
+      "d2-05.intake.amadi.01",
+      "d2-05.intake.player.01",
+      "d2-05.intake.amadi.02",
+      "d2-05.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-05.outcome.bergeron.01",
+      "d2-05.outcome.pahl.01",
+      "d2-05.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-05.outcome.bergeron.02",
+      "d2-05.outcome.pahl.02",
+      "d2-05.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-05.outcome.bergeron.03",
+      "d2-05.outcome.pahl.03",
+      "d2-05.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "pahl",
+      "name": "Elmer Pahl",
+      "role": "your client, 67, retired grain hauler, type 1 diabetic"
+    },
+    {
+      "id": "desrosiers",
+      "name": "Bernadette Desrosiers",
+      "role": "bus operator, Carrow Transit"
+    },
+    {
+      "id": "ferreira",
+      "name": "Constable Paolo Ferreira",
+      "role": "Carrow Police Service"
+    },
+    {
+      "id": "fairbairn",
+      "name": "Owen Fairbairn",
+      "role": "emergency nurse, Westbank General",
+      "recurring": true
+    },
+    {
+      "id": "rostami",
+      "name": "Dr. Hamid Rostami",
+      "role": "endocrinologist"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "ev:bus-clip",
+      "fact:alarm",
+      "fact:juice"
+    ],
+    "themes": [
+      {
+        "id": "on-video",
+        "label": "On video",
+        "issues": [
+          "act",
+          "voluntary"
+        ],
+        "lines": [
+          "d2-05.opening.crake.01"
+        ]
+      },
+      {
+        "id": "the-alarm",
+        "label": "The alarm",
+        "issues": [
+          "voluntary"
+        ],
+        "lines": [
+          "d2-05.opening.crake.02"
+        ]
+      },
+      {
+        "id": "her-shoulder",
+        "label": "Her shoulder",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "d2-05.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "act",
+      "name": "The shove",
+      "question": "Did Pahl push the driver?",
+      "start": 96
+    },
+    {
+      "id": "voluntary",
+      "name": "His own act",
+      "question": "Was it a voluntary act, by a mind in control?",
+      "start": 93
+    },
+    {
+      "id": "intent",
+      "name": "Meant it",
+      "question": "Did he mean to apply force to her?",
+      "start": 90
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:crown-file",
+      "ev:bus-clip"
+    ],
+    "leads": [
+      {
+        "id": "meet-elmer",
+        "label": "Meet Elmer at his kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Forty years of insulin, and a glucose kit on the table.",
+        "summary": "Elmer visits his wife at her care home every evening. That night the kitchen there was closed for an inspection, so he took his supper insulin for a meal that never came. He remembers getting on the night 9. Then the ambulance. His phone lives on silent in his coat at the care home; it's the rule there. There was an unopened juice box in his pocket.",
+        "reveals": [
+          "fact:no-memory",
+          "fact:missed-meal",
+          "fact:silent-phone",
+          "fact:juice"
+        ],
+        "lines": [
+          "d2-05.lead.pahl.01",
+          "d2-05.lead.pahl.02"
+        ]
+      },
+      {
+        "id": "ems",
+        "label": "Get the paramedics' run sheet",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did they find?",
+        "summary": "11:52 p.m.: blood glucose 2.1 mmol/L. \"Confused, sweating heavily, combative, not following commands.\" Glucose by IV at 11:55. At 12:05: \"Alert, oriented, distressed. Repeatedly asks whether he hurt anyone.\"",
+        "reveals": [
+          "ev:ems"
+        ],
+        "lines": [
+          "d2-05.lead.player.01"
+        ]
+      },
+      {
+        "id": "full-video",
+        "label": "Get the bus's full video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown has twelve seconds.",
+        "summary": "Four minutes, not twelve seconds. Elmer sweating at a stop at minus thirty, unbuttoning his coat, staring at nothing; standing, swaying, holding the pole with both hands. The driver looks back: \"Sir? Are you okay?\" He shuffles forward, grabs her arm as if to steady himself, shoves, and sits down on the floor.",
+        "reveals": [
+          "ev:full-video"
+        ],
+        "lines": [
+          "d2-05.lead.player.02"
+        ]
+      },
+      {
+        "id": "fairbairn",
+        "label": "Talk to the ER nurse who treated him",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Westbank General has the triage notes.",
+        "summary": "Owen Fairbairn was on nights: Elmer's sugar was still 3.4 at triage, and he wouldn't stop asking whether the bus driver was all right. \"I've seen a lot of hypos. People do things in them they'd never do. They come back and they're mortified.\"",
+        "reveals": [
+          "fact:triage"
+        ],
+        "lines": [
+          "d2-05.lead.fairbairn.01"
+        ]
+      },
+      {
+        "id": "pump",
+        "label": "Download Elmer's insulin pump",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Crake has the alarm. You need the rest.",
+        "summary": "The pump: a supper bolus at 9:40 p.m.; low-glucose alerts at 11:31 and 11:38, sent to his phone, which was on silent in his coat. Neither alert was acknowledged on the pump itself. The 11:31 alert is the one Crake will use.",
+        "requires": [
+          "fact:silent-phone"
+        ],
+        "reveals": [
+          "ev:pump",
+          "fact:not-acknowledged"
+        ],
+        "lines": [
+          "d2-05.lead.player.03"
+        ]
+      },
+      {
+        "id": "rostami",
+        "label": "Hire an endocrinologist",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Someone has to explain what 2.1 does to a brain.",
+        "summary": "Dr. Hamid Rostami: at 2.1 the brain is starved; people act without awareness or memory and can be combative. Elderly long-term diabetics often lose the early warning signs entirely. Grabbing and pushing is typical: \"the hands go looking for something to hold\".",
+        "requires": [
+          "ev:ems"
+        ],
+        "reveals": [
+          "ev:endo-report"
+        ],
+        "lines": [
+          "d2-05.lead.rostami.01"
+        ]
+      },
+      {
+        "id": "passengers",
+        "label": "Look for other passengers",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The night 9 is never empty.",
+        "summary": "One other passenger, asleep with earbuds in until the police arrived. He saw nothing and heard less.",
+        "reveals": [],
+        "lines": [
+          "d2-05.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-statement",
+      "label": "Keep out what he said at the scene",
+      "argument": "Constable Ferreira wrote down that Elmer said \"She wouldn't let me off\" at 11:50. At 11:52 his blood sugar was 2.1. A statement from a mind that wasn't working isn't voluntary, and it isn't reliable.",
+      "requires": [
+        "ev:ems"
+      ],
+      "grantedLines": [
+        "d2-05.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "d2-05.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to common assault for a conditional discharge",
+    "terms": "Elmer pleads guilty to common assault. Crake asks for a conditional discharge: carry glucose, wear a medical alert, no record after a year.",
+    "pressure": {
+      "ids": [
+        "ev:ems",
+        "ev:full-video",
+        "ev:pump",
+        "ev:endo-report"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-05.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "not-him",
+      "label": "His body, not his mind",
+      "summary": "At 2.1, Elmer's body moved without his mind. That isn't an assault.",
+      "themes": [
+        {
+          "id": "two-one",
+          "label": "Two point one",
+          "issues": [
+            "voluntary"
+          ],
+          "lines": [
+            "d2-05.opening.player.01"
+          ]
+        },
+        {
+          "id": "railing",
+          "label": "Like a railing",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-05.opening.player.02"
+          ]
+        },
+        {
+          "id": "mortified",
+          "label": "Mortified",
+          "issues": [
+            "voluntary"
+          ],
+          "lines": [
+            "d2-05.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "never-saw",
+      "label": "He never saw the alarm",
+      "requires": [
+        "ev:pump"
+      ],
+      "shift": {
+        "voluntary": -3
+      },
+      "summary": "The pump alerts went to a phone on silent at a care home. He didn't choose anything.",
+      "themes": [
+        {
+          "id": "silent",
+          "label": "On silent",
+          "issues": [
+            "voluntary"
+          ],
+          "lines": [
+            "d2-05.opening.player.04"
+          ]
+        },
+        {
+          "id": "no-supper",
+          "label": "No supper",
+          "issues": [
+            "voluntary"
+          ],
+          "lines": [
+            "d2-05.opening.player.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-science",
+      "label": "What 2.1 does",
+      "requires": [
+        "ev:endo-report"
+      ],
+      "shift": {
+        "voluntary": -3
+      },
+      "summary": "An endocrinologist explains what severe hypoglycemia does to a 67-year-old brain after forty years of diabetes.",
+      "themes": [
+        {
+          "id": "starving",
+          "label": "A starving brain",
+          "issues": [
+            "voluntary",
+            "intent"
+          ],
+          "lines": [
+            "d2-05.opening.player.06"
+          ]
+        },
+        {
+          "id": "no-warning",
+          "label": "No warning signs",
+          "issues": [
+            "voluntary"
+          ],
+          "lines": [
+            "d2-05.opening.player.07"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "desrosiers",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "des-grab",
+          "topic": "What he did",
+          "lines": [
+            "d2-05.direct.crake.01",
+            "d2-05.direct.desrosiers.01"
+          ],
+          "effects": {
+            "act": 4,
+            "intent": 5
+          }
+        },
+        {
+          "id": "des-looked",
+          "topic": "He looked at her",
+          "lines": [
+            "d2-05.direct.crake.02",
+            "d2-05.direct.desrosiers.02"
+          ],
+          "effects": {
+            "intent": 6,
+            "voluntary": 4
+          }
+        },
+        {
+          "id": "des-since",
+          "topic": "Since then",
+          "lines": [
+            "d2-05.direct.crake.03",
+            "d2-05.direct.desrosiers.03"
+          ],
+          "effects": {
+            "intent": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "des-x-okay",
+          "kind": "question",
+          "topic": "\"Are you okay?\"",
+          "lines": [
+            "d2-05.cross.player.01",
+            "d2-05.cross.desrosiers.01"
+          ],
+          "effects": {
+            "voluntary": -4
+          }
+        },
+        {
+          "id": "des-x-eyes",
+          "kind": "question",
+          "topic": "His eyes",
+          "lines": [
+            "d2-05.cross.player.02",
+            "d2-05.cross.desrosiers.02"
+          ],
+          "effects": {
+            "voluntary": -4,
+            "intent": -2
+          }
+        },
+        {
+          "id": "des-x-floor",
+          "kind": "question",
+          "topic": "Sitting on the floor",
+          "lines": [
+            "d2-05.cross.player.03",
+            "d2-05.cross.desrosiers.03"
+          ],
+          "effects": {
+            "voluntary": -3
+          }
+        },
+        {
+          "id": "des-x-press",
+          "kind": "press",
+          "topic": "You panicked",
+          "lines": [
+            "d2-05.cross.player.04",
+            "d2-05.cross.desrosiers.04"
+          ],
+          "effects": {
+            "intent": -1
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-05.cross.desrosiers.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-05.broken.desrosiers.01"
+        ],
+        "effects": {
+          "intent": -2
+        }
+      }
+    },
+    {
+      "id": "ferreira",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "fer-statement",
+          "topic": "What he said",
+          "lines": [
+            "d2-05.direct.crake.04",
+            "d2-05.direct.ferreira.01"
+          ],
+          "effects": {
+            "intent": 6,
+            "voluntary": 5
+          },
+          "excludedBy": "exclude-statement"
+        },
+        {
+          "id": "fer-scene",
+          "topic": "The scene",
+          "lines": [
+            "d2-05.direct.crake.05",
+            "d2-05.direct.ferreira.02"
+          ],
+          "effects": {
+            "act": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fer-x-sweating",
+          "kind": "question",
+          "topic": "Sweating",
+          "lines": [
+            "d2-05.cross.player.05",
+            "d2-05.cross.ferreira.01"
+          ],
+          "effects": {
+            "voluntary": -3
+          }
+        },
+        {
+          "id": "fer-x-commands",
+          "kind": "question",
+          "topic": "Not following commands",
+          "lines": [
+            "d2-05.cross.player.06",
+            "d2-05.cross.ferreira.02"
+          ],
+          "effects": {
+            "voluntary": -4
+          }
+        },
+        {
+          "id": "fer-x-ems",
+          "kind": "question",
+          "topic": "Two minutes later",
+          "lines": [
+            "d2-05.cross.player.07",
+            "d2-05.cross.ferreira.03"
+          ],
+          "effects": {
+            "voluntary": -3,
+            "intent": -2
+          },
+          "requires": [
+            "ev:ems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pahl",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "pah-supper",
+          "topic": "No supper",
+          "lines": [
+            "d2-05.direct.player.01",
+            "d2-05.direct.pahl.01"
+          ],
+          "effects": {
+            "voluntary": -4
+          },
+          "requires": [
+            "fact:missed-meal"
+          ]
+        },
+        {
+          "id": "pah-remember",
+          "topic": "What he remembers",
+          "lines": [
+            "d2-05.direct.player.02",
+            "d2-05.direct.pahl.02"
+          ],
+          "effects": {
+            "voluntary": -4,
+            "intent": -3
+          }
+        },
+        {
+          "id": "pah-phone",
+          "topic": "His phone",
+          "lines": [
+            "d2-05.direct.player.03",
+            "d2-05.direct.pahl.03"
+          ],
+          "effects": {
+            "voluntary": -4
+          },
+          "requires": [
+            "fact:silent-phone"
+          ]
+        },
+        {
+          "id": "pah-sorry",
+          "topic": "Sorry",
+          "lines": [
+            "d2-05.direct.player.04",
+            "d2-05.direct.pahl.04"
+          ],
+          "effects": {
+            "intent": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pah-x-alarm",
+          "kind": "question",
+          "topic": "The alarm",
+          "lines": [
+            "d2-05.cross.crake.01",
+            "d2-05.cross.pahl.01"
+          ],
+          "effects": {
+            "voluntary": 4
+          }
+        },
+        {
+          "id": "pah-x-juice",
+          "kind": "question",
+          "topic": "The juice box",
+          "lines": [
+            "d2-05.cross.crake.02",
+            "d2-05.cross.pahl.02"
+          ],
+          "effects": {
+            "voluntary": 5
+          },
+          "requires": [
+            "fact:juice"
+          ]
+        },
+        {
+          "id": "pah-x-forty",
+          "kind": "press",
+          "topic": "Forty years",
+          "lines": [
+            "d2-05.cross.crake.03",
+            "d2-05.cross.pahl.03"
+          ],
+          "effects": {
+            "voluntary": 6
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-05.cross.pahl.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-05.broken.pahl.01"
+        ],
+        "effects": {
+          "voluntary": 7
+        }
+      }
+    },
+    {
+      "id": "fairbairn",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:fairbairn"
+      ],
+      "direct": [
+        {
+          "id": "fai-triage",
+          "topic": "At triage",
+          "lines": [
+            "d2-05.direct.player.05",
+            "d2-05.direct.fairbairn.01"
+          ],
+          "effects": {
+            "voluntary": -4
+          }
+        },
+        {
+          "id": "fai-hypos",
+          "topic": "What hypos do",
+          "lines": [
+            "d2-05.direct.player.06",
+            "d2-05.direct.fairbairn.02"
+          ],
+          "effects": {
+            "voluntary": -4,
+            "intent": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fai-x-nurse",
+          "kind": "question",
+          "topic": "A nurse",
+          "lines": [
+            "d2-05.cross.crake.04",
+            "d2-05.cross.fairbairn.01"
+          ],
+          "effects": {
+            "voluntary": 2
+          }
+        },
+        {
+          "id": "fai-x-client",
+          "kind": "question",
+          "topic": "Their client",
+          "lines": [
+            "d2-05.cross.crake.05",
+            "d2-05.cross.fairbairn.02"
+          ],
+          "effects": {
+            "voluntary": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rostami",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "lead:rostami"
+      ],
+      "direct": [
+        {
+          "id": "ros-brain",
+          "topic": "A starving brain",
+          "lines": [
+            "d2-05.direct.player.07",
+            "d2-05.direct.rostami.01"
+          ],
+          "effects": {
+            "voluntary": -6
+          }
+        },
+        {
+          "id": "ros-warnings",
+          "topic": "No warning",
+          "lines": [
+            "d2-05.direct.player.08",
+            "d2-05.direct.rostami.02"
+          ],
+          "effects": {
+            "voluntary": -4
+          }
+        },
+        {
+          "id": "ros-hands",
+          "topic": "The hands",
+          "lines": [
+            "d2-05.direct.player.09",
+            "d2-05.direct.rostami.03"
+          ],
+          "effects": {
+            "intent": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ros-x-paid",
+          "kind": "question",
+          "topic": "Paid by the defence",
+          "lines": [
+            "d2-05.cross.crake.06",
+            "d2-05.cross.rostami.01"
+          ],
+          "effects": {
+            "voluntary": 2
+          }
+        },
+        {
+          "id": "ros-x-alarm",
+          "kind": "question",
+          "topic": "If he saw the alarm",
+          "lines": [
+            "d2-05.cross.crake.07",
+            "d2-05.cross.rostami.02"
+          ],
+          "effects": {
+            "voluntary": 3
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "clip-ex",
+      "name": "the twelve-second clip",
+      "description": "The accused grabs the operator's arm and pushes her into the screen.",
+      "side": "claim",
+      "through": [
+        "desrosiers",
+        "ferreira"
+      ],
+      "effects": {
+        "act": 3,
+        "intent": 4
+      },
+      "requires": [
+        "ev:bus-clip"
+      ],
+      "lines": [
+        "d2-05.exhibit.crake.01"
+      ]
+    },
+    {
+      "id": "pump-alert",
+      "name": "the pump alert",
+      "description": "Low-glucose alert, 11:31 p.m.",
+      "side": "claim",
+      "through": [
+        "pahl",
+        "rostami"
+      ],
+      "effects": {
+        "voluntary": 8
+      },
+      "requires": [
+        "fact:alarm"
+      ],
+      "lines": [
+        "d2-05.exhibit.crake.02"
+      ]
+    },
+    {
+      "id": "ems-ex",
+      "name": "the paramedic run sheet",
+      "description": "11:52 p.m.: glucose 2.1, confused, combative. 12:05: alert, \"repeatedly asks whether he hurt anyone.\"",
+      "side": "defence",
+      "through": [
+        "ferreira",
+        "fairbairn",
+        "rostami"
+      ],
+      "effects": {
+        "voluntary": -5
+      },
+      "requires": [
+        "ev:ems"
+      ],
+      "lines": [
+        "d2-05.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "video-ex",
+      "name": "the full bus video",
+      "description": "Four minutes: sweating at minus thirty, staring, swaying; \"Sir? Are you okay?\"; the grab; sitting on the floor.",
+      "side": "defence",
+      "through": [
+        "desrosiers",
+        "ferreira"
+      ],
+      "effects": {
+        "voluntary": -4,
+        "intent": -2
+      },
+      "requires": [
+        "ev:full-video"
+      ],
+      "lines": [
+        "d2-05.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "pump-ex",
+      "name": "the full pump log",
+      "description": "Alerts at 11:31 and 11:38 sent to his phone; neither acknowledged on the pump.",
+      "side": "defence",
+      "through": [
+        "pahl",
+        "rostami"
+      ],
+      "effects": {
+        "voluntary": -4
+      },
+      "requires": [
+        "ev:pump"
+      ],
+      "lines": [
+        "d2-05.exhibit.player.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-two-one",
+      "party": "defence",
+      "label": "Two point one",
+      "issue": "voluntary",
+      "delta": -4,
+      "needs": [
+        "exhibit:ems-ex"
+      ],
+      "lines": [
+        "d2-05.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-are-you-okay",
+      "party": "defence",
+      "label": "\"Are you okay?\"",
+      "issue": "voluntary",
+      "delta": -4,
+      "needs": [
+        "said:des-x-okay"
+      ],
+      "lines": [
+        "d2-05.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-silent",
+      "party": "defence",
+      "label": "On silent",
+      "issue": "voluntary",
+      "delta": -4,
+      "needs": [
+        "exhibit:pump-ex"
+      ],
+      "lines": [
+        "d2-05.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-railing",
+      "party": "defence",
+      "label": "Something to hold",
+      "issue": "intent",
+      "delta": -4,
+      "needs": [
+        "said:ros-hands"
+      ],
+      "lines": [
+        "d2-05.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-mortified",
+      "party": "defence",
+      "label": "Mortified",
+      "issue": "voluntary",
+      "delta": -3,
+      "needs": [
+        "said:fai-triage"
+      ],
+      "lines": [
+        "d2-05.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-marlene",
+      "party": "defence",
+      "label": "\"Marlene\"",
+      "issue": "voluntary",
+      "delta": -3,
+      "needs": [
+        "said:fer-x-commands"
+      ],
+      "lines": [
+        "d2-05.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-looked",
+      "party": "claim",
+      "label": "He looked at her",
+      "issue": "intent",
+      "delta": 5,
+      "needs": [
+        "said:des-looked"
+      ],
+      "lines": [
+        "d2-05.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-alarm",
+      "party": "claim",
+      "label": "The alarm",
+      "issue": "voluntary",
+      "delta": 8,
+      "needs": [
+        "exhibit:pump-alert"
+      ],
+      "lines": [
+        "d2-05.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-shaky",
+      "party": "claim",
+      "label": "\"I always make it home\"",
+      "issue": "voluntary",
+      "delta": 6,
+      "needs": [
+        "broken:pahl"
+      ],
+      "lines": [
+        "d2-05.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-statement",
+      "party": "claim",
+      "label": "\"She wouldn't let me off\"",
+      "issue": "intent",
+      "delta": 5,
+      "needs": [
+        "said:fer-statement"
+      ],
+      "lines": [
+        "d2-05.closing.crake.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-05.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Assault on a transit operator. It's on video, and he doesn't deny it. He just doesn't remember it."
+    },
+    {
+      "id": "d2-05.intake.player.01",
+      "speaker": "player",
+      "text": "Low blood sugar?"
+    },
+    {
+      "id": "d2-05.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Two point one when the paramedics got there. If his body moved without his mind, it isn't an assault: there's no voluntary act. Crake knows that, so she'll say he brought it on himself."
+    },
+    {
+      "id": "d2-05.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "And the driver was hurt doing her job. Bergeron's on the bench. If you go after Ms. Desrosiers, you'll lose the judge and deserve to."
+    },
+    {
+      "id": "d2-05.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "I'm left in real doubt that Mr. Pahl's body was acting on his mind. That isn't an assault in law. Not guilty. Ms. Desrosiers, I'm sorry for what happened to you; none of this says it didn't."
+    },
+    {
+      "id": "d2-05.outcome.pahl.01",
+      "speaker": "pahl",
+      "text": "I'd like to write to her. Is that allowed now? I'd like to say I'm sorry properly.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-05.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "You won it without making her the villain. Remember how that felt."
+    },
+    {
+      "id": "d2-05.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "On his plea to common assault, a conditional discharge, with a condition that he carry glucose and wear a medical alert."
+    },
+    {
+      "id": "d2-05.outcome.pahl.02",
+      "speaker": "pahl",
+      "text": "I'll wear the bracelet. I should have been wearing it anyway.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-05.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record once the conditions are done. For a man who doesn't remember, that's a fair landing."
+    },
+    {
+      "id": "d2-05.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "I find he knew his sugar was falling and chose not to deal with it. That's no defence. Guilty."
+    },
+    {
+      "id": "d2-05.outcome.pahl.03",
+      "speaker": "pahl",
+      "text": "Forty years I've managed it. One night.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Self-induced. That's where it turned. Read what you didn't answer about the alarm."
+    },
+    {
+      "id": "d2-05.opening.crake.01",
+      "speaker": "crake",
+      "text": "He grabbed her by the arm and shoved her into the screen. It's on video. He looks right at her."
+    },
+    {
+      "id": "d2-05.opening.crake.02",
+      "speaker": "crake",
+      "text": "His insulin pump warned him his sugar was falling, at eleven thirty-one. He didn't eat. Whatever happened next, he chose it."
+    },
+    {
+      "id": "d2-05.opening.crake.03",
+      "speaker": "crake",
+      "text": "Ms. Desrosiers has driven that route for nineteen years. She hasn't driven since."
+    },
+    {
+      "id": "d2-05.lead.pahl.01",
+      "speaker": "pahl",
+      "text": "I took my insulin for supper, and then there wasn't any supper. The kitchen was closed. I should have bought a sandwich. I always have a juice box. I didn't drink it."
+    },
+    {
+      "id": "d2-05.lead.pahl.02",
+      "speaker": "pahl",
+      "text": "The next thing I know there's a paramedic saying \"Elmer, Elmer\". I don't know who I hurt until they tell me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.lead.player.01",
+      "speaker": "player",
+      "text": "Two point one. Confused, combative, not following commands. Ten minutes after the glucose: \"repeatedly asks whether he hurt anyone\"."
+    },
+    {
+      "id": "d2-05.lead.player.02",
+      "speaker": "player",
+      "text": "He's sweating at minus thirty, staring at nothing. She asks if he's okay. He grabs her the way you'd grab a railing, then sits on the floor."
+    },
+    {
+      "id": "d2-05.lead.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "Three point four at triage and still asking about the driver. I've seen a hundred hypos. They come back mortified. He was mortified."
+    },
+    {
+      "id": "d2-05.lead.player.03",
+      "speaker": "player",
+      "text": "The alerts went to a phone on silent in his coat. Nobody pressed anything on the pump. He never saw them."
+    },
+    {
+      "id": "d2-05.lead.rostami.01",
+      "speaker": "rostami",
+      "text": "At two point one the brain is starving. Forty years of diabetes, his warning signs are mostly gone. The hands go looking for something to hold."
+    },
+    {
+      "id": "d2-05.lead.player.04",
+      "speaker": "player",
+      "text": "One passenger, asleep. A day gone."
+    },
+    {
+      "id": "d2-05.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Granted. Two minutes before a reading of two point one, I can't be satisfied that was an operating mind talking."
+    },
+    {
+      "id": "d2-05.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Denied. I'll hear it and decide what it's worth.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-05.offer.crake.01",
+      "speaker": "crake",
+      "text": "Common assault and a conditional discharge. He wears a bracelet, and in a year there's no record. I'm not trying to jail a diabetic. I'm trying to make sure the next driver is safe."
+    },
+    {
+      "id": "d2-05.opening.player.01",
+      "speaker": "player",
+      "text": "When the paramedics reached Elmer Pahl, his blood sugar was two point one. A brain can't run on that."
+    },
+    {
+      "id": "d2-05.opening.player.02",
+      "speaker": "player",
+      "text": "He grabbed the driver the way you'd grab a railing."
+    },
+    {
+      "id": "d2-05.opening.player.03",
+      "speaker": "player",
+      "text": "Ten minutes after the glucose, he was asking whether he'd hurt anyone. He didn't know."
+    },
+    {
+      "id": "d2-05.opening.player.04",
+      "speaker": "player",
+      "text": "The alarm the Crown relies on went to a phone on silent in his coat, because that's the rule at his wife's care home."
+    },
+    {
+      "id": "d2-05.opening.player.05",
+      "speaker": "player",
+      "text": "He took his insulin for a supper that never came. The kitchen was closed."
+    },
+    {
+      "id": "d2-05.opening.player.06",
+      "speaker": "player",
+      "text": "You'll hear from an endocrinologist what two point one does to a brain: action without awareness, and no memory after."
+    },
+    {
+      "id": "d2-05.opening.player.07",
+      "speaker": "player",
+      "text": "After forty years, the early warnings are mostly gone. He wouldn't have felt it coming."
+    },
+    {
+      "id": "d2-05.direct.crake.01",
+      "speaker": "crake",
+      "text": "What happened, Ms. Desrosiers?"
+    },
+    {
+      "id": "d2-05.direct.desrosiers.01",
+      "speaker": "desrosiers",
+      "text": "He came up behind me, grabbed my arm, and shoved me into the screen. My shoulder hit the frame.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.direct.crake.02",
+      "speaker": "crake",
+      "text": "Did he look at you?"
+    },
+    {
+      "id": "d2-05.direct.desrosiers.02",
+      "speaker": "desrosiers",
+      "text": "Right at me. Like he was angry I wouldn't open the door."
+    },
+    {
+      "id": "d2-05.direct.crake.03",
+      "speaker": "crake",
+      "text": "How has this affected you?"
+    },
+    {
+      "id": "d2-05.direct.desrosiers.03",
+      "speaker": "desrosiers",
+      "text": "I haven't driven since. Nineteen years and I can't sit in the seat.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.cross.player.01",
+      "speaker": "player",
+      "text": "Before he came forward, you asked him, \"Sir, are you okay?\" Why?"
+    },
+    {
+      "id": "d2-05.cross.desrosiers.01",
+      "speaker": "desrosiers",
+      "text": "He was sweating. At minus thirty. He looked... wrong. Grey."
+    },
+    {
+      "id": "d2-05.cross.player.02",
+      "speaker": "player",
+      "text": "When he looked at you, did he seem to know who you were, or where he was?"
+    },
+    {
+      "id": "d2-05.cross.desrosiers.02",
+      "speaker": "desrosiers",
+      "text": "I don't know. His eyes were... far away. I thought drunk."
+    },
+    {
+      "id": "d2-05.cross.player.03",
+      "speaker": "player",
+      "text": "After the push, what did he do?"
+    },
+    {
+      "id": "d2-05.cross.desrosiers.03",
+      "speaker": "desrosiers",
+      "text": "He sat down on the floor. Just sat. Like a kid."
+    },
+    {
+      "id": "d2-05.cross.player.04",
+      "speaker": "player",
+      "text": "You'd been driving nineteen years. You panicked, didn't you? You thought a confused old man was attacking you and you overreacted?"
+    },
+    {
+      "id": "d2-05.cross.desrosiers.04",
+      "speaker": "desrosiers",
+      "text": "I didn't overreact, he put me into the frame! I have a torn shoulder!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.cross.desrosiers.05",
+      "speaker": "desrosiers",
+      "text": "I didn't panic, Counsel. I got hurt.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-05.broken.desrosiers.01",
+      "speaker": "desrosiers",
+      "text": "I don't know what he meant. I just know what happened to my arm.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.direct.crake.04",
+      "speaker": "crake",
+      "text": "Did the accused say anything when you arrived?"
+    },
+    {
+      "id": "d2-05.direct.ferreira.01",
+      "speaker": "ferreira",
+      "text": "\"She wouldn't let me off.\" At eleven-fifty."
+    },
+    {
+      "id": "d2-05.direct.crake.05",
+      "speaker": "crake",
+      "text": "What did you see?"
+    },
+    {
+      "id": "d2-05.direct.ferreira.02",
+      "speaker": "ferreira",
+      "text": "The accused sitting on the bus floor, the operator holding her shoulder."
+    },
+    {
+      "id": "d2-05.cross.player.05",
+      "speaker": "player",
+      "text": "He was sweating heavily, at minus thirty, with his coat open?"
+    },
+    {
+      "id": "d2-05.cross.ferreira.01",
+      "speaker": "ferreira",
+      "text": "He was. I put it in my notes."
+    },
+    {
+      "id": "d2-05.cross.player.06",
+      "speaker": "player",
+      "text": "Did he follow your instructions?"
+    },
+    {
+      "id": "d2-05.cross.ferreira.02",
+      "speaker": "ferreira",
+      "text": "No. He kept saying \"Marlene\". His wife's name, I learned later."
+    },
+    {
+      "id": "d2-05.cross.player.07",
+      "speaker": "player",
+      "text": "Two minutes after he said those words, the paramedics measured his blood sugar at two point one."
+    },
+    {
+      "id": "d2-05.cross.ferreira.03",
+      "speaker": "ferreira",
+      "text": "I saw the reading, yes."
+    },
+    {
+      "id": "d2-05.direct.player.01",
+      "speaker": "player",
+      "text": "What did you eat that evening?"
+    },
+    {
+      "id": "d2-05.direct.pahl.01",
+      "speaker": "pahl",
+      "text": "Nothing. I took my insulin for supper at the care home, and the kitchen was closed for an inspection."
+    },
+    {
+      "id": "d2-05.direct.player.02",
+      "speaker": "player",
+      "text": "What do you remember of the bus?"
+    },
+    {
+      "id": "d2-05.direct.pahl.02",
+      "speaker": "pahl",
+      "text": "Getting on. Paying. Then a paramedic saying my name. Nothing between."
+    },
+    {
+      "id": "d2-05.direct.player.03",
+      "speaker": "player",
+      "text": "Where was your phone?"
+    },
+    {
+      "id": "d2-05.direct.pahl.03",
+      "speaker": "pahl",
+      "text": "In my coat, on silent. The care home asks. Marlene's roommate has a heart thing."
+    },
+    {
+      "id": "d2-05.direct.player.04",
+      "speaker": "player",
+      "text": "What would you say to Ms. Desrosiers?"
+    },
+    {
+      "id": "d2-05.direct.pahl.04",
+      "speaker": "pahl",
+      "text": "That I'm sorry. That I'd never. I drove a grain truck thirty years and never once raised a hand.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.cross.crake.01",
+      "speaker": "crake",
+      "text": "Your pump warned you at eleven thirty-one that your sugar was falling."
+    },
+    {
+      "id": "d2-05.cross.pahl.01",
+      "speaker": "pahl",
+      "text": "It warned my phone. My phone was in my coat."
+    },
+    {
+      "id": "d2-05.cross.crake.02",
+      "speaker": "crake",
+      "text": "You had a juice box in your pocket. You knew exactly what to do, and you didn't."
+    },
+    {
+      "id": "d2-05.cross.pahl.02",
+      "speaker": "pahl",
+      "text": "I didn't know I needed it. That's... that's the whole problem.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.cross.crake.03",
+      "speaker": "crake",
+      "text": "Forty years of this, Mr. Pahl. You know when you're going low. You felt it on that bus, didn't you? And you decided to get home first?"
+    },
+    {
+      "id": "d2-05.cross.pahl.03",
+      "speaker": "pahl",
+      "text": "I don't... maybe I felt something. I wanted to get home. I don't know!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.cross.pahl.04",
+      "speaker": "pahl",
+      "text": "After forty years I don't feel them coming anymore, Ms. Crake. That's why I have the pump.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-05.broken.pahl.01",
+      "speaker": "pahl",
+      "text": "Maybe I felt shaky at the stop. I thought I'd make it home. I always make it home.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05.direct.player.05",
+      "speaker": "player",
+      "text": "What was Mr. Pahl's condition at triage?"
+    },
+    {
+      "id": "d2-05.direct.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "Sugar still three point four. Shaky, grey, and he wouldn't stop asking if the bus driver was all right."
+    },
+    {
+      "id": "d2-05.direct.player.06",
+      "speaker": "player",
+      "text": "In your experience, how do people behave in a severe hypo?"
+    },
+    {
+      "id": "d2-05.direct.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "Like strangers to themselves. Grabbing, swinging, swearing. Then they come back and they're mortified."
+    },
+    {
+      "id": "d2-05.cross.crake.04",
+      "speaker": "crake",
+      "text": "You're a nurse, not a doctor."
+    },
+    {
+      "id": "d2-05.cross.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "I'm the one who's there at three in the morning when they come back. Yes."
+    },
+    {
+      "id": "d2-05.cross.crake.05",
+      "speaker": "crake",
+      "text": "Defence counsel's firm acted for you last year, didn't it?"
+    },
+    {
+      "id": "d2-05.cross.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "They did. Mr. Pahl's sugar was still three point four either way."
+    },
+    {
+      "id": "d2-05.direct.player.07",
+      "speaker": "player",
+      "text": "What does a blood sugar of 2.1 do?"
+    },
+    {
+      "id": "d2-05.direct.rostami.01",
+      "speaker": "rostami",
+      "text": "The brain runs on glucose. At two point one it's starving. People act without awareness, often without memory, sometimes aggressively."
+    },
+    {
+      "id": "d2-05.direct.player.08",
+      "speaker": "player",
+      "text": "Would he have felt it coming?"
+    },
+    {
+      "id": "d2-05.direct.rostami.02",
+      "speaker": "rostami",
+      "text": "After forty years, probably not. It's called hypoglycemia unawareness. The early signs fade."
+    },
+    {
+      "id": "d2-05.direct.player.09",
+      "speaker": "player",
+      "text": "Why grab and push?"
+    },
+    {
+      "id": "d2-05.direct.rostami.03",
+      "speaker": "rostami",
+      "text": "The hands go looking for something to hold. Grabbing, then pushing away. I've seen it a hundred times."
+    },
+    {
+      "id": "d2-05.cross.crake.06",
+      "speaker": "crake",
+      "text": "You're being paid by the defence, Doctor."
+    },
+    {
+      "id": "d2-05.cross.rostami.01",
+      "speaker": "rostami",
+      "text": "For my time. Not for my opinion."
+    },
+    {
+      "id": "d2-05.cross.crake.07",
+      "speaker": "crake",
+      "text": "If he'd seen the alarm at eleven thirty-one and eaten, none of this happens."
+    },
+    {
+      "id": "d2-05.cross.rostami.02",
+      "speaker": "rostami",
+      "text": "If he'd seen it, yes. Had he seen it?"
+    },
+    {
+      "id": "d2-05.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "The bus camera, Your Honour. Twelve seconds."
+    },
+    {
+      "id": "d2-05.exhibit.crake.02",
+      "speaker": "crake",
+      "text": "The pump record. Eleven thirty-one: low glucose alert."
+    },
+    {
+      "id": "d2-05.exhibit.player.01",
+      "speaker": "player",
+      "text": "The paramedics' run sheet. Two point one."
+    },
+    {
+      "id": "d2-05.exhibit.player.02",
+      "speaker": "player",
+      "text": "The whole video, Your Honour. All four minutes."
+    },
+    {
+      "id": "d2-05.exhibit.player.03",
+      "speaker": "player",
+      "text": "The full pump log. Note: not acknowledged, either time."
+    },
+    {
+      "id": "d2-05.closing.player.01",
+      "speaker": "player",
+      "text": "Two point one. A starving brain is not a guilty mind."
+    },
+    {
+      "id": "d2-05.closing.player.02",
+      "speaker": "player",
+      "text": "Even the driver saw something was wrong. She asked if he was okay."
+    },
+    {
+      "id": "d2-05.closing.player.03",
+      "speaker": "player",
+      "text": "The alarm went to a phone on silent. He never saw it."
+    },
+    {
+      "id": "d2-05.closing.player.04",
+      "speaker": "player",
+      "text": "His hands went looking for something to hold."
+    },
+    {
+      "id": "d2-05.closing.player.05",
+      "speaker": "player",
+      "text": "When his mind came back, the first thing it did was ask about her."
+    },
+    {
+      "id": "d2-05.closing.player.06",
+      "speaker": "player",
+      "text": "He was calling for his wife on a bus floor."
+    },
+    {
+      "id": "d2-05.closing.crake.01",
+      "speaker": "crake",
+      "text": "He looked right at her."
+    },
+    {
+      "id": "d2-05.closing.crake.02",
+      "speaker": "crake",
+      "text": "His pump warned him. He had juice in his pocket. He chose to go home."
+    },
+    {
+      "id": "d2-05.closing.crake.03",
+      "speaker": "crake",
+      "text": "He felt shaky and thought he'd make it home. That's a choice."
+    },
+    {
+      "id": "d2-05.closing.crake.04",
+      "speaker": "crake",
+      "text": "\"She wouldn't let me off.\" Angry, and aimed."
+    },
+    {
+      "id": "d2-05.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "Bergeron and Crake again, like the Last Call trial. You won that one by being careful with every witness. Same rule."
+    },
+    {
+      "id": "d2-05.recall.amadi.02",
+      "speaker": "amadi",
+      "text": "Bergeron and Crake, like Last Call. That one got away. This one has a driver with a torn shoulder; be gentler than you think you need to."
+    },
+    {
+      "id": "d2-05.recall.amadi.03",
+      "speaker": "amadi",
+      "text": "The ER nurse who treated him is Owen Fairbairn. Yes, that Owen. He's offered to help."
+    },
+    {
+      "id": "d2-05.recall.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "You saved me eleven thousand dollars over a pipe. I'm not here for that. But I'm glad it's you asking.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-05.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I remember a witness leaving this room upset because of you. If Ms. Desrosiers leaves upset, it had better be because of what happened on that bus.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-05.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. Congratulations on the promotion. You were gentle with witnesses in this room before. Ms. Desrosiers deserves that."
+    },
+    {
+      "id": "d2-05.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. My notes from your last trial here aren't kind. There's an injured bus driver in this one. Take care.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-05.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. I've stopped being surprised by you. I've started preparing for you instead. You'll find that worse."
+    },
+    {
+      "id": "d2-05.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. I read your last two transcripts on the weekend. I don't do that for everybody."
+    },
+    {
+      "id": "d2-05.recall.crake.03",
+      "speaker": "crake",
+      "text": "Counsel. I'm not out to jail a diabetic. I am out to beat you. Those aren't the same thing."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-03-last-call:win"
+      ],
+      "lines": [
+        "d2-05.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-03-last-call:loss"
+      ],
+      "lines": [
+        "d2-05.recall.amadi.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-04-cold-snap"
+      ],
+      "lines": [
+        "d2-05.recall.amadi.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-04-cold-snap:win"
+      ],
+      "lines": [
+        "d2-05.recall.fairbairn.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-05.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-05.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-05.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d2-05.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "unless": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d2-05.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-05.recall.crake.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "transfer-juice",
+    "name": "A Carrow Transit transfer and a juice box",
+    "description": "The transfer from the night 9, punched at 11:41 p.m., taped to an apple juice box. Elmer's note: \"I keep three now. Thank you for listening to the whole four minutes.\""
+  }
+}

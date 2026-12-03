@@ -67,6 +67,7 @@ Provincial Police.
 | **BSR Contracting** | Brock Sandvik's new renovation company; "twenty years, no complaints, fully bonded" (it isn't). | c2-03 |
 | **Ferryman Credit Union** | Credit union on Ferry Street; Dominic Fyfe does its small-business lending. | c2-03 |
 | **Bearing Tags** | Maker of small GPS trackers; accounts tied to an email and a card. | c2-04 |
+| **Carrow Transit** | The city buses. The night 9 runs from Westbank General past the care homes on the west side; operators sit behind a safety screen. | d2-05 |
 
 ## The justice system (simplified on purpose)
 

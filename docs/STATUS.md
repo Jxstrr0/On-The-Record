@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 4 of 10 (d2-01 to d2-04). Crown: 4 of 10 (c2-01 to c2-04). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 5 of 10 (d2-01 to d2-05). Crown: 4 of 10 (c2-01 to c2-04). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,16 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.27.0.0.** Stage 2, defence case 5: R. v. Pahl
+  (`d2-05-night-nine`). A 67-year-old type 1 diabetic shoved a bus driver at
+  a blood sugar of 2.1 and doesn't remember it. The act is on video; the
+  trial is about whether his mind was driving his body, and Crake's answer
+  is the pump alarm he never saw. The driver is hurt and sympathetic, and
+  pressing her backfires. Owen Fairbairn (d1-04) returns as the ER nurse.
+  Bots: no prep loses every time; planned prep wins 100% (expert) and 94%
+  (average). The run sheet and video alone lose; adding the pump log, the
+  endocrinologist or the nurse wins.
 
 - **3 December 2026, 0.26.0.0.** The vertical slice's first pass in 3D.
   - **The Provincial Court** (`art/court/provincial.py`): the bench on a

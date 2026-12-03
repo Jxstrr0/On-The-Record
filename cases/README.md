@@ -27,6 +27,7 @@ list in `game/main.ts`.
 | `c2-03-new-name` | Crown, 2 | R. v. Sandvik | Fraud over $5,000 (three renovation deposits) |
 | `d2-04-last-shift` | Defence, 2 | Bly v. Ashdown Hardware | Small claim: $1,760 for a firing |
 | `c2-04-tracker` | Crown, 2 | R. v. Fisk | Criminal harassment (a GPS tag on a car) |
+| `d2-05-night-nine` | Defence, 2 | R. v. Pahl | Assault on a transit operator |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
