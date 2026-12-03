@@ -77,7 +77,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   const fromInvestigation = new Set<string>(c.investigation.start);
   for (const l of c.investigation.leads) {
     fromInvestigation.add(`lead:${l.id}`);
-    for (const r of l.reveals) fromInvestigation.add(r);
+    for (const r of [...l.reveals, ...(l.disclose?.ids ?? [])]) fromInvestigation.add(r);
   }
   // From the trial record.
   const fromRecord = new Set<string>();
@@ -177,7 +177,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
       const need = (l.requires ?? []).map((r) => cost.get(r));
       if (need.some((n) => n === undefined)) continue;
       const total = l.days + need.reduce<number>((a, b) => a + (b as number), 0);
-      for (const r of [`lead:${l.id}`, ...l.reveals]) {
+      for (const r of [`lead:${l.id}`, ...l.reveals, ...(l.disclose?.ids ?? [])]) {
         const prev = cost.get(r);
         if (prev === undefined || total < prev) {
           cost.set(r, total);

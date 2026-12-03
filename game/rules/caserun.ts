@@ -126,7 +126,8 @@ export class CaseRun {
     const s = this.state;
     s.daysLeft -= lead.days;
     s.followed.push(lead.id);
-    for (const id of [`lead:${lead.id}`, ...lead.reveals]) if (!s.found.includes(id)) s.found.push(id);
+    // What the Crown discloses, it knows too: both sides can prepare for it.
+    for (const id of [`lead:${lead.id}`, ...lead.reveals, ...(lead.disclose?.ids ?? [])]) if (!s.found.includes(id)) s.found.push(id);
     s.notes.push({ text: lead.summary, ...(lead.lines ? { lines: lead.lines } : {}), ...(lead.disclose ? { disclosed: lead.disclose.note } : {}) });
     if (s.daysLeft <= 0 || this.availableLeads().length === 0) this.toPretrial();
     return lead;

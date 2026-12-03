@@ -62,3 +62,10 @@ people, met from the other chair. Rows here are what changes on that path.
 | Dallas Pruden | Accused, 26, car wash attendant | c1-01 | Says he bought the e-bike for $200 from a stranger. | Bitter if convicted. A possible repeat accused. |
 | Inge Brisbois | Complainant, respiratory therapist at Westbank General | c1-01 | Her bike stays in the exhibit locker until the case ends. | Grateful for a careful Crown. |
 | Nell Abbey | Eyewitness, nurse at Westbank General | c1-01 | Saw the thief from behind; picked out a man in handcuffs. | Nervous first-time witness. If the defence bullies her, the judge remembers. |
+| Ines Haldane | Defence counsel, private practice (showman) | c1-02 | Offered a peace bond "for the child's sake" (c1-02). Presses young witnesses hard. | Rival. Hates losing to a junior; calls afterwards. |
+| Judge Theodore Lisle | Provincial Court | c1-02 | Rules on character letters from absent writers (c1-02). | Starts at 45 patience. Punishes theatre from either side. |
+| Jesse Brandvold | Ice attendant at the Ironbridge rink (on the defence path, the d1-06 client) | c1-02 | Laid dry mats at the bench gates. | Friendly, plain-spoken witness. |
+| Wade Kostiuk | Accused, 44, hockey parent | c1-02 | Two earlier association suspensions (not usable in court). | Hostile. |
+| Mateo Oduya | Referee, 16 | c1-02 | Called it a "bump" that night, a shove the next day. | If bullied by the defence, the judge remembers; mails a game program (memento). |
+| Ravi Dhaliwal | Coach, Ironbridge Railers | c1-02 | Heard "I'll sort that kid out myself". Reluctant to testify against a team parent. | Uneasy. |
+| Dana Kostiuk | The accused's wife | c1-02 | Says she saw him slip, from the top row at the far end. | Loyal to Wade. |

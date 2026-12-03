@@ -244,6 +244,7 @@ export interface Lead {
   /**
    * Crown path: the Crown must disclose what it finds, so following this lead
    * also hands the defence these knowledge ids (they can use them in court).
+   * The player learns them too, so their own lines can prepare for them.
    * `note` tells the player what went over, in plain words.
    */
   disclose?: { ids: string[]; note: string };

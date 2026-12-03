@@ -14,6 +14,7 @@ list in `game/main.ts`.
 | `d1-05-warm-car` | Defence, 1 | R. v. Arcand | Care or control over the limit |
 | `d1-06-one-photo` | Defence, 1 | R. v. Brandvold | Fraud under $5,000 (forged cheques) |
 | `c1-01-bike-rack` | Crown, 1 | R. v. Pruden | Theft under $5,000 (an e-bike) |
+| `c1-02-bench-door` | Crown, 1 | R. v. Kostiuk | Assault (a minor hockey referee) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 Script sheets (line ID, character, text, emotion, voice file name) will live
