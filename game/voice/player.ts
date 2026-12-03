@@ -22,7 +22,7 @@ export function loadRecorded(): Promise<void> {
 }
 
 /** The player's voice: preset 1 until the character screen lets them choose. */
-function preset(): PlayerPreset {
+export function preset(): PlayerPreset {
   try {
     return localStorage.getItem('otr.voice') === 'p2' ? 'p2' : 'p1';
   } catch {

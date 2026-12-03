@@ -19,14 +19,21 @@ Nothing non-commercial, no-derivatives or share-alike.
 
 ## 3D, textures, audio
 
-Textures (Poly Haven, CC0). Downloaded at build time by `art/lib/kit.py`;
-the 1k colour maps end up inside `public/proof/court/corner.glb`.
+Textures and models (Poly Haven, CC0). Downloaded at build time by
+`art/lib/kit.py`; the 1k maps end up inside the room files in
+`public/proof/court/`.
 
 | Asset | Author | Link | Licence | Changes |
 | --- | --- | --- | --- | --- |
 | Ash Veneer | Poly Haven | https://polyhaven.com/a/ash_veneer | CC0 | Colour map only, 1k, tiled on the panelling, bench and witness box |
 | Plastered Wall 04 | Poly Haven | https://polyhaven.com/a/plastered_wall_04 | CC0 | Colour map only, 1k, tinted warm white |
 | Large Floor Tiles 02 | Poly Haven | https://polyhaven.com/a/large_floor_tiles_02 | CC0 | Colour map only, 1k, tinted lighter |
+| Dirty Carpet | Poly Haven | https://polyhaven.com/a/dirty_carpet | CC0 | Colour map only, 1k, tinted grey for the office floor |
+| Modern Arm Chair 01 (model) | Poly Haven | https://polyhaven.com/a/modern_arm_chair_01 | CC0 | 1k textures; triangles cut to 45%; the courtroom's counsel and clerk chairs |
+| Office Notepads (model) | Poly Haven | https://polyhaven.com/a/office_notepads | CC0 | 1k textures; scaled to 60% on the counsel tables and clerk's desk |
+| Stationery Supplies (model) | Poly Haven | https://polyhaven.com/a/stationery_supplies | CC0 | 1k textures; triangles cut to 35% |
+| Binder Notebook (model) | Poly Haven | https://polyhaven.com/a/binder_notebook | CC0 | 1k textures; triangles cut to 12% |
+| Potted Plant 04 (model) | Poly Haven | https://polyhaven.com/a/potted_plant_04 | CC0 | 1k textures; on the office desk |
 
 Characters and motion (Microsoft Rocketbox, MIT; Kelbo approved this one
 library on 5 November 2026, and on 3 December 2026 chose it for the whole
@@ -49,10 +56,19 @@ cast of this game instead of MakeHuman). Fetched at build time from a pinned com
 | Female_Adult_11 (facial version), used for Cst. Meera Natarajan | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
 | Female_Adult_14 (facial version), used for Det. Cst. Leanne Purcell | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
 | Female_Adult_06 (facial version), used for Amira Haddad | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
-| Animations f_idle_breathe_01, f_gestic_talk_neutral_01, f_gestic_listen_neutral_01 and the male takes m_idle_breathe_01, m_gestic_talk_neutral_01, m_gestic_listen_neutral_01 | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Retargeted to each avatar's rest pose; talk and listen trimmed to 10 seconds; 15 samples a second |
+| Male_Adult_08 (facial version), used for Tyler Dupuis | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
+| Female_Adult_02 (facial version), used for Lorraine Becker | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
+| Male_Adult_14 (facial version), used for the court clerk | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
+| Security_Male_01 (facial version), used for the sheriff's officer | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
+| Female_Adult_15 (facial version), used for the player's look A | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
+| Business_Male_05 (facial version), used for the player's look B | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
+| Animations f_idle_breathe_01, f_gestic_talk_neutral_01, f_gestic_listen_neutral_01, f_sit_chair_breathe_01 and the male takes m_idle_breathe_01, m_gestic_talk_neutral_01, m_gestic_listen_neutral_01, m_sit_chair_breathe_01 | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Retargeted to each avatar's rest pose; talk, listen and sit trimmed to 10 seconds; 15 samples a second |
 
 The arms of Northmark on the courtroom wall are invented for the game and
-built in code (`art/court/corner.py`).
+built in code (`art/court/corner.py`). The Provincial Court room
+(`art/court/provincial.py`) and the stage 1 office (`art/office/stage1.py`)
+are built in code too, including the building seen from the office window,
+which is a picture the script paints.
 
 ## Voice
 

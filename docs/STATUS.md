@@ -15,6 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Still to do: final-quality bake, mementos as objects, the Crown office's own look, a look picker |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -36,7 +37,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.26.0.0.** Stage 2, defence case 5: R. v. Pahl
+- **3 December 2026, 0.27.0.0.** Stage 2, defence case 5: R. v. Pahl
   (`d2-05-night-nine`). A 67-year-old type 1 diabetic shoved a bus driver at
   a blood sugar of 2.1 and doesn't remember it. The act is on video; the
   trial is about whether his mind was driving his body, and Crake's answer
@@ -45,6 +46,34 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   Bots: no prep loses every time; planned prep wins 100% (expert) and 94%
   (average). The run sheet and video alone lose; adding the pump log, the
   endocrinologist or the nurse wins.
+
+- **3 December 2026, 0.26.0.0.** The vertical slice's first pass in 3D.
+  - **The Provincial Court** (`art/court/provincial.py`): the bench on a
+    dais under the Northmark arms, the clerk's desk, the witness box, both
+    counsel tables, the bar, three gallery rows, the sheriff's chair and the
+    judge's door. Light is baked; the chairs and desk things are Poly Haven
+    models lit live. Its manifest holds where everyone stands or sits and
+    nine camera shots, framed for the phone's courtroom strip.
+  - **The trial in 3D.** Every trial now has the courtroom above the text
+    (with a "Text only" switch, remembered). Each new line plays in turn:
+    the camera cuts to whoever speaks (over counsel's shoulder during
+    cross), they talk with lip-sync and look at whoever they're answering,
+    and a recorded voice plays when there is one. Witnesses walk into the
+    box when called; the accused moves there to testify and back after.
+    The text log stays the full record. No WebGL: it quietly stays text.
+  - **Six more people**: the accused and the witness in case 1 (Dupuis and
+    Becker), the clerk, the sheriff, and two looks for the player. Everyone
+    now has a seated pose (Rocketbox's seated breathing take).
+  - **The stage 1 office** (`art/office/stage1.py`): your desk with the
+    case file, laptop and phone, the case board, the cork record wall, a
+    shelf, the door, and a window onto the city. "Go to your desk" on the
+    title opens it; tapping an object (or its button) glides the camera
+    there and shows what it holds: the next file, your career, a voicemail,
+    your record, the way back to court.
+  - **The record wall** hangs a framed result for every case on the record
+    (won in purple, partial in bronze, lost in grey).
+  - The Build 3D workflow now builds all three rooms; `tools/pack.mjs` can
+    pack just named rooms or people.
 
 - **3 December 2026, 0.25.0.0.** Crown stage 2, case 4: *R. v. Fisk*
   (`cases/c2-04-tracker/`, Judge Bergeron, Feist, difficulty 3). Criminal

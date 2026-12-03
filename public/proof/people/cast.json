@@ -83,6 +83,42 @@
       "name": "Amira Haddad",
       "role": "Night dispatcher (case 1 witness)",
       "line": "Drivers don't leave their phones. It's how they get paid."
+    },
+    {
+      "id": "dupuis",
+      "name": "Tyler Dupuis",
+      "role": "Client, 19 (case 1)",
+      "line": "No. I was on Ferry Street the whole time."
+    },
+    {
+      "id": "becker",
+      "name": "Lorraine Becker",
+      "role": "Neighbour, 71 (case 1 witness)",
+      "line": "Across the street. Forty metres, I suppose. I've never measured."
+    },
+    {
+      "id": "clerk",
+      "name": "Court clerk",
+      "role": "Provincial Court (background)",
+      "line": "All rise. Provincial Court is now in session."
+    },
+    {
+      "id": "sheriff",
+      "name": "Sheriff's officer",
+      "role": "Provincial Court (background)",
+      "line": "Phones off in the courtroom, please."
+    },
+    {
+      "id": "player_a",
+      "name": "You (preset A)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_b",
+      "name": "You (preset B)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
     }
   ]
 }

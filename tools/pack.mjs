@@ -7,7 +7,9 @@
 //   people/cast.json            who the 3D test can show (from art/people/cast.json)
 // KTX2 textures stay compressed on the phone's GPU (about a sixth of the
 // memory of a JPEG or PNG once decoded). Run after the art scripts:
-//   node tools/pack.mjs
+//   node tools/pack.mjs                     everything in art/out/tmp/raw/
+//   node tools/pack.mjs provincial dupuis   just these rooms or people
+// (Packing only what changed keeps the other files byte-for-byte the same.)
 import { copyFile, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
@@ -49,6 +51,43 @@ async function quiet(fn) {
   }
 }
 
+/** Every texture in a document to KTX2 (ETC1S). Colour maps are sRGB;
+ *  normal and roughness maps are data, so they skip the sRGB curve. */
+async function toKTX2(doc) {
+  const textures = doc.getRoot().listTextures();
+  if (!textures.length) return;
+  doc.createExtension(KHRTextureBasisu).setRequired(true);
+  const data = new Set();
+  for (const m of doc.getRoot().listMaterials()) {
+    for (const t of [m.getNormalTexture(), m.getMetallicRoughnessTexture(), m.getOcclusionTexture()]) if (t) data.add(t);
+  }
+  for (const tex of textures) {
+    const colour = !data.has(tex);
+    const ktx2 = await quiet(() =>
+      encodeToKTX2(new Uint8Array(tex.getImage()), {
+        isUASTC: false,
+        qualityLevel: 200,
+        compressionLevel: 2,
+        needSupercompression: true,
+        isPerceptual: colour,
+        isSetKTX2SRGBTransferFunc: colour,
+        generateMipmap: true,
+        imageDecoder: decodeImage,
+      }),
+    );
+    tex.setImage(ktx2).setMimeType('image/ktx2');
+  }
+}
+
+/** Props that sit in a room (chairs, papers): lit live by the game. */
+async function packProps(name) {
+  const doc = await io.read(path.join(RAW, 'court', `${name}.glb`));
+  await doc.transform(dedup(), prune({ keepExtras: true }), quantize(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
+  await toKTX2(doc);
+  await io.write(path.join(OUT, 'court', `${name}.glb`), doc);
+  return [`court/${name}.glb`];
+}
+
 async function packRoom(name) {
   const doc = await io.read(path.join(RAW, 'court', `${name}.glb`));
   await doc.transform(
@@ -59,25 +98,11 @@ async function packRoom(name) {
     quantize({ quantizeTexcoord: 14, quantizePosition: 14 }),
     meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
   );
-  const textures = doc.getRoot().listTextures();
-  if (textures.length) doc.createExtension(KHRTextureBasisu).setRequired(true);
-  for (const tex of textures) {
-    const ktx2 = await quiet(() =>
-      encodeToKTX2(new Uint8Array(tex.getImage()), {
-        isUASTC: false,
-        qualityLevel: 200,
-        compressionLevel: 2,
-        needSupercompression: true,
-        isPerceptual: true,
-        isSetKTX2SRGBTransferFunc: true,
-        generateMipmap: true,
-        imageDecoder: decodeImage,
-      }),
-    );
-    tex.setImage(ktx2).setMimeType('image/ktx2');
-  }
+  await toKTX2(doc);
   await io.write(path.join(OUT, 'court', `${name}.glb`), doc);
 
+  const manifest = JSON.parse(await readFile(path.join(RAW, 'court', `${name}.json`), 'utf8'));
+  if (!manifest.baked) throw new Error(`${name} has no baked light yet: run its script without --no-bake first`);
   const png = await readFile(path.join(RAW, 'court', `${name}_lightmap.png`));
   const lightmap = await quiet(() =>
     encodeToKTX2(new Uint8Array(png), {
@@ -95,8 +120,7 @@ async function packRoom(name) {
   );
   await writeFile(path.join(OUT, 'court', `${name}_lightmap.ktx2`), lightmap);
 
-  const manifest = JSON.parse(await readFile(path.join(RAW, 'court', `${name}.json`), 'utf8'));
-  manifest.files = { glb: `${name}.glb`, lightmap: `${name}_lightmap.ktx2` };
+  manifest.files = { ...manifest.files, glb: `${name}.glb`, lightmap: `${name}_lightmap.ktx2` };
   await writeFile(path.join(OUT, 'court', `${name}.json`), JSON.stringify(manifest, null, 2) + '\n');
   return [`court/${name}.glb`, `court/${name}_lightmap.ktx2`];
 }
@@ -116,18 +140,22 @@ async function packPerson(id) {
   return [`people/${id}.glb`];
 }
 
+const only = new Set(process.argv.slice(2));
+const wanted = (name) => only.size === 0 || only.has(name) || only.has(name.replace(/_props$/, ''));
 const written = [];
-for (const f of await readdir(path.join(RAW, 'court')).catch(() => [])) {
-  if (f.endsWith('.glb')) written.push(...(await packRoom(f.slice(0, -4))));
+for (const f of (await readdir(path.join(RAW, 'court')).catch(() => [])).filter((f) => wanted(f.replace(/\.glb$/, '')))) {
+  if (f.endsWith('_props.glb')) written.push(...(await packProps(f.slice(0, -4))));
+  else if (f.endsWith('.glb')) written.push(...(await packRoom(f.slice(0, -4))));
 }
-for (const f of await readdir(path.join(RAW, 'people')).catch(() => [])) {
+for (const f of (await readdir(path.join(RAW, 'people')).catch(() => [])).filter((f) => wanted(f.replace(/\.glb$/, '')))) {
   if (f.endsWith('.glb')) written.push(...(await packPerson(f.slice(0, -4))));
 }
 // The cast list the 3D test offers (who, role, a line to try), without the
 // build-only fields.
 const castFile = path.join(ROOT, 'art/people/cast.json');
+const packed = new Set(await readdir(path.join(OUT, 'people')).catch(() => []));
 const cast = JSON.parse(await readFile(castFile, 'utf8')).people
-  .filter((p) => written.includes(`people/${p.id}.glb`))
+  .filter((p) => packed.has(`${p.id}.glb`))
   .map(({ id, name, role, line }) => ({ id, name, role, line }));
 if (cast.length) {
   await writeFile(path.join(OUT, 'people', 'cast.json'), JSON.stringify({ people: cast }, null, 2) + '\n');

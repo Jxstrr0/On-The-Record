@@ -9,6 +9,7 @@ import { threshold } from '../rules/verdict.ts';
 import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
 import { el } from './dom.ts';
+import { CourtStage } from './court-stage.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
 import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
@@ -32,6 +33,8 @@ export class PlayScreen {
   private recordOpen = false;
   /** Set when this playthrough put the case on the career record. */
   private counted = false;
+  /** The 3D courtroom over the trial text (null outside the trial). */
+  private stage: CourtStage | null = null;
 
   /** What the judge and rival remember, for a fresh start (a saved run keeps its own). */
   private memory: Memory | undefined;
@@ -94,7 +97,11 @@ export class PlayScreen {
   }
 
   private wireBack(node: HTMLElement): void {
-    node.querySelector('.bar__back')?.addEventListener('click', () => this.onQuit());
+    node.querySelector('.bar__back')?.addEventListener('click', () => {
+      this.stage?.close();
+      this.stage = null;
+      this.onQuit();
+    });
   }
 
   private button(label: string, onClick: () => void, cls = 'btn', extra: Record<string, string | boolean | undefined> = {}): HTMLButtonElement {
@@ -104,6 +111,10 @@ export class PlayScreen {
   }
 
   render(): void {
+    if (this.run.state.stage !== 'trial' && this.stage) {
+      this.stage.close();
+      this.stage = null;
+    }
     const stage = this.run.state.stage;
     if (stage === 'intake') this.renderIntake();
     else if (stage === 'investigation') this.renderInvestigation();
@@ -343,6 +354,7 @@ export class PlayScreen {
         'div',
         { class: 'screen screen--trial' },
         this.header('Trial'),
+        this.courtStage().el,
         el('section', { class: 'board', 'aria-label': 'Issues board' }),
         el('main', { class: 'log', 'aria-live': 'polite' }),
         el('section', { class: 'actions', 'aria-label': 'Your move' }),
@@ -354,6 +366,13 @@ export class PlayScreen {
     this.drawBoard(page.querySelector('.board') as HTMLElement, t);
     this.drawLog(page.querySelector('.log') as HTMLElement, t);
     this.drawActions(page.querySelector('.actions') as HTMLElement, t);
+    this.stage?.follow(t);
+  }
+
+  private courtStage(): CourtStage {
+    this.stage?.close();
+    this.stage = new CourtStage(this.c, new Map(this.c.cast.map((m) => [m.id, m.name])));
+    return this.stage;
   }
 
   private drawBoard(node: HTMLElement, t: Trial): void {
