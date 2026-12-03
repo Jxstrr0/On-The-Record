@@ -1,0 +1,1951 @@
+{
+  "id": "c2-03-new-name",
+  "title": "R. v. Sandvik",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud over $5,000 (three renovation deposits)",
+    "summary": "Brock Sandvik, 52, registered a new company, BSR Contracting, and in one month took three deposits: $6,800 for a kitchen, $5,500 for a deck and $4,900 for a basement. No work was started and nothing was repaid. Gideon Marr says it's the same as last time: a business that failed, not a crime.",
+    "client": "sandvik",
+    "prepDays": 4,
+    "lines": [
+      "c2-03.intake.crake.01",
+      "c2-03.intake.player.01",
+      "c2-03.intake.crake.02",
+      "c2-03.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-03.outcome.okafor.01",
+      "c2-03.outcome.quintero.01",
+      "c2-03.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-03.outcome.okafor.02",
+      "c2-03.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-03.outcome.okafor.03",
+      "c2-03.outcome.quintero.02",
+      "c2-03.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-03.outcome.okafor.04",
+      "c2-03.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, a big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "sandvik",
+      "name": "Brock Sandvik",
+      "role": "the accused, 52, owner of BSR Contracting",
+      "recurring": true
+    },
+    {
+      "id": "quintero",
+      "name": "Marisol Quintero",
+      "role": "complainant, paid $6,800 for a kitchen"
+    },
+    {
+      "id": "fyfe",
+      "name": "Dominic Fyfe",
+      "role": "commercial lending officer, Ferryman Credit Union"
+    },
+    {
+      "id": "sutter",
+      "name": "Nora Sutter",
+      "role": "yard manager, Tamarack Lumber",
+      "recurring": true
+    },
+    {
+      "id": "varga",
+      "name": "Hilda Varga",
+      "role": "retired teacher; paid Sandvik a deposit in the earlier case",
+      "recurring": true
+    },
+    {
+      "id": "ormsby",
+      "name": "Clive Ormsby",
+      "role": "bookkeeper for BSR Contracting"
+    },
+    {
+      "id": "lund",
+      "name": "Faye Lund",
+      "role": "a customer whose deck he built",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:estimates",
+      "fact:tamarack-paid"
+    ],
+    "themes": [
+      {
+        "id": "failed",
+        "label": "A failed business",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "c2-03.opening.marr.01"
+        ]
+      },
+      {
+        "id": "materials",
+        "label": "Materials ordered",
+        "issues": [
+          "intent",
+          "deceit"
+        ],
+        "lines": [
+          "c2-03.opening.marr.02"
+        ]
+      },
+      {
+        "id": "estimates",
+        "label": "Estimates only",
+        "issues": [
+          "deceit"
+        ],
+        "lines": [
+          "c2-03.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "deceit",
+      "name": "The lie",
+      "question": "Did Sandvik deceive the customers to get their deposits?",
+      "start": 72
+    },
+    {
+      "id": "deprived",
+      "name": "The loss",
+      "question": "Were the customers deprived of their money?",
+      "start": 82
+    },
+    {
+      "id": "intent",
+      "name": "He knew",
+      "question": "When he took the money, did he know the work would not be done?",
+      "start": 67
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file",
+      "fact:estimates"
+    ],
+    "leads": [
+      {
+        "id": "customers",
+        "label": "Meet the three customers",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Kitchen, deck, basement.",
+        "summary": "Marisol Quintero, the Basras and Arthur Penner all got the same visit, the same handshake and the same texts: \"Crew's finishing a job in Westbank, Monday for sure.\" Three Mondays each. All three contracts say start dates are \"estimates only\".",
+        "reveals": [
+          "ev:texts",
+          "fact:mondays"
+        ],
+        "lines": [
+          "c2-03.lead.quintero.01"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Get a production order for BSR's bank account",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Where did seventeen thousand dollars go?",
+        "summary": "$17,200 in over four weeks. Out: $9,000 to Tamarack Lumber for materials, $5,900 to tax arrears and an old supplier's judgment, $1,800 in cash, $500 left. The Tamarack payment is Marr's best page, and Sandvik already knows it.",
+        "reveals": [
+          "fact:tamarack-paid",
+          "fact:old-debts"
+        ],
+        "lines": [
+          "c2-03.lead.player.01"
+        ]
+      },
+      {
+        "id": "lender",
+        "label": "Talk to the credit union",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A new company needs credit.",
+        "summary": "Dominic Fyfe at Ferryman Credit Union: BSR applied for a $30,000 operating loan and was turned down two days before the first deposit. Sandvik's personal credit was in collections and there was a tax lien. \"Insolvent on the day it opened. I told him so.\"",
+        "reveals": [
+          "ev:declined",
+          "fact:insolvent"
+        ],
+        "lines": [
+          "c2-03.lead.fyfe.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:reapply"
+          ],
+          "note": "The lender's note: Sandvik was told he could reapply in the spring with signed contracts in hand."
+        }
+      },
+      {
+        "id": "tamarack",
+        "label": "Ask Tamarack Lumber about the order",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Nora Sutter froze his last account. Did the new company shop there?",
+        "summary": "Nora Sutter: \"New company name, same face.\" BSR opened an account, ordered $9,000 of cabinets, decking and drywall, and cancelled it all two days later. The refund went to Brock Sandvik's personal card. \"He did this with us before, smaller.\"",
+        "reveals": [
+          "ev:refund"
+        ],
+        "lines": [
+          "c2-03.lead.sutter.01"
+        ]
+      },
+      {
+        "id": "scripts",
+        "label": "Compare the texts with the Varga file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "You have the old file.",
+        "summary": "The Varga texts from last time and the BSR texts this time, side by side: \"Crew's finishing a job in Westbank, Monday for sure.\" Word for word, the same three-Monday rhythm, the same \"estimates only\" contract. Enough, maybe, to let Mrs. Varga tell the court.",
+        "requires": [
+          "ev:texts"
+        ],
+        "reveals": [
+          "ev:scripts"
+        ],
+        "lines": [
+          "c2-03.lead.player.02"
+        ]
+      },
+      {
+        "id": "website",
+        "label": "Read BSR's website",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did he tell the public?",
+        "summary": "\"BSR Contracting: twenty years, no complaints, fully bonded.\" There is no bond. The twenty years are Sandvik Home Renovations, struck off the register last year.",
+        "reveals": [
+          "ev:website"
+        ],
+        "lines": [
+          "c2-03.lead.player.03"
+        ]
+      },
+      {
+        "id": "cash",
+        "label": "Trace the $1,800 in cash",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody spent it somewhere.",
+        "summary": "Three ATM withdrawals at a casino in Westbank, and nothing after. It's money gone, but the bank already showed that. A day spent.",
+        "reveals": [],
+        "lines": [
+          "c2-03.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "similar-fact",
+      "label": "Let Hilda Varga tell the court about the bathroom",
+      "argument": "Evidence that the accused did something similar before is normally kept out. But when the old conduct and the new are alike in their details, the court can hear it to show a plan. The texts are word for word.",
+      "requires": [
+        "ev:scripts"
+      ],
+      "grantedLines": [
+        "c2-03.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "c2-03.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to one count of fraud under $5,000",
+    "terms": "Sandvik pleads guilty to fraud under $5,000 on the Penner deposit, with a restitution order to all three customers over two years. The fraud over $5,000 charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:declined",
+        "ev:refund",
+        "ev:scripts",
+        "ev:website"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-03.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "three-mondays",
+      "label": "Three Mondays, three times",
+      "summary": "He took three deposits in one month, promised three Mondays each, and did nothing.",
+      "themes": [
+        {
+          "id": "monday",
+          "label": "\"Monday for sure\"",
+          "issues": [
+            "deceit"
+          ],
+          "lines": [
+            "c2-03.opening.player.01"
+          ]
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing done",
+          "issues": [
+            "deprived"
+          ],
+          "lines": [
+            "c2-03.opening.player.02"
+          ]
+        },
+        {
+          "id": "no-bond",
+          "label": "\"Fully bonded\"",
+          "issues": [
+            "deceit"
+          ],
+          "lines": [
+            "c2-03.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insolvent",
+      "label": "Insolvent on day one",
+      "requires": [
+        "ev:declined"
+      ],
+      "shift": {
+        "intent": 3
+      },
+      "summary": "Two days before the first deposit, his own credit union told him the company was insolvent. He took the money anyway.",
+      "themes": [
+        {
+          "id": "declined",
+          "label": "Declined",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "c2-03.opening.player.04"
+          ]
+        },
+        {
+          "id": "refund",
+          "label": "A refund to himself",
+          "issues": [
+            "intent",
+            "deceit"
+          ],
+          "lines": [
+            "c2-03.opening.player.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-script",
+      "label": "The same script",
+      "requires": [
+        "ev:scripts"
+      ],
+      "shift": {
+        "intent": 3
+      },
+      "summary": "He did it before, to Hilda Varga, in the same words. This was a plan, not a bad month.",
+      "themes": [
+        {
+          "id": "word-for-word",
+          "label": "Word for word",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "c2-03.opening.player.06"
+          ]
+        },
+        {
+          "id": "a-plan",
+          "label": "A plan",
+          "issues": [
+            "intent",
+            "deceit"
+          ],
+          "lines": [
+            "c2-03.opening.player.07"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "quintero",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "qui-paid",
+          "topic": "The deposit",
+          "lines": [
+            "c2-03.direct.player.01",
+            "c2-03.direct.quintero.01"
+          ],
+          "effects": {
+            "deprived": 6
+          }
+        },
+        {
+          "id": "qui-monday",
+          "topic": "\"Monday for sure\"",
+          "lines": [
+            "c2-03.direct.player.02",
+            "c2-03.direct.quintero.02"
+          ],
+          "effects": {
+            "deceit": 6
+          }
+        },
+        {
+          "id": "qui-bonded",
+          "topic": "Why she chose him",
+          "lines": [
+            "c2-03.direct.player.03",
+            "c2-03.direct.quintero.03"
+          ],
+          "effects": {
+            "deceit": 5
+          },
+          "requires": [
+            "ev:website"
+          ]
+        },
+        {
+          "id": "qui-others",
+          "topic": "What the others said",
+          "lines": [
+            "c2-03.direct.player.04",
+            "c2-03.direct.quintero.04"
+          ],
+          "effects": {
+            "deceit": 4
+          },
+          "objection": "hearsay"
+        }
+      ],
+      "cross": [
+        {
+          "id": "qui-x-estimates",
+          "kind": "question",
+          "topic": "Estimates only",
+          "lines": [
+            "c2-03.cross.marr.01",
+            "c2-03.cross.quintero.01"
+          ],
+          "effects": {
+            "deceit": -5
+          }
+        },
+        {
+          "id": "qui-x-lumber",
+          "kind": "question",
+          "topic": "The lumber",
+          "lines": [
+            "c2-03.cross.marr.02",
+            "c2-03.cross.quintero.02"
+          ],
+          "effects": {
+            "intent": -3
+          },
+          "requires": [
+            "fact:tamarack-paid"
+          ]
+        },
+        {
+          "id": "qui-x-press",
+          "kind": "press",
+          "topic": "You wanted it cheap",
+          "lines": [
+            "c2-03.cross.marr.03",
+            "c2-03.cross.quintero.03"
+          ],
+          "effects": {
+            "deceit": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-03.cross.quintero.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-03.broken.quintero.01"
+        ],
+        "effects": {
+          "deceit": -4
+        }
+      }
+    },
+    {
+      "id": "fyfe",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "lead:lender"
+      ],
+      "direct": [
+        {
+          "id": "fyf-declined",
+          "topic": "Declined",
+          "lines": [
+            "c2-03.direct.player.05",
+            "c2-03.direct.fyfe.01"
+          ],
+          "effects": {
+            "intent": 8
+          }
+        },
+        {
+          "id": "fyf-told",
+          "topic": "What he told Sandvik",
+          "lines": [
+            "c2-03.direct.player.06",
+            "c2-03.direct.fyfe.02"
+          ],
+          "effects": {
+            "intent": 5,
+            "deceit": 3
+          },
+          "requires": [
+            "fact:insolvent"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "fyf-x-reapply",
+          "kind": "question",
+          "topic": "Reapply in spring",
+          "lines": [
+            "c2-03.cross.marr.04",
+            "c2-03.cross.fyfe.01"
+          ],
+          "effects": {
+            "intent": -4
+          },
+          "requires": [
+            "fact:reapply"
+          ]
+        },
+        {
+          "id": "fyf-x-many",
+          "kind": "question",
+          "topic": "Many are declined",
+          "lines": [
+            "c2-03.cross.marr.05",
+            "c2-03.cross.fyfe.02"
+          ],
+          "effects": {
+            "intent": -3
+          }
+        },
+        {
+          "id": "fyf-x-press",
+          "kind": "press",
+          "topic": "A banker's opinion",
+          "lines": [
+            "c2-03.cross.marr.06",
+            "c2-03.cross.fyfe.03"
+          ],
+          "effects": {
+            "intent": -2
+          },
+          "composure": 25,
+          "holdLines": [
+            "c2-03.cross.fyfe.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sutter",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "requires": [
+        "lead:tamarack"
+      ],
+      "direct": [
+        {
+          "id": "sut-cancelled",
+          "topic": "Ordered and cancelled",
+          "lines": [
+            "c2-03.direct.player.07",
+            "c2-03.direct.sutter.01"
+          ],
+          "effects": {
+            "intent": 5
+          }
+        },
+        {
+          "id": "sut-card",
+          "topic": "The refund",
+          "lines": [
+            "c2-03.direct.player.08",
+            "c2-03.direct.sutter.02"
+          ],
+          "effects": {
+            "intent": 5,
+            "deprived": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sut-x-why",
+          "kind": "question",
+          "topic": "Plans change",
+          "lines": [
+            "c2-03.cross.marr.07",
+            "c2-03.cross.sutter.01"
+          ],
+          "effects": {
+            "intent": -2
+          }
+        },
+        {
+          "id": "sut-x-grudge",
+          "kind": "press",
+          "topic": "A grudge",
+          "lines": [
+            "c2-03.cross.marr.08",
+            "c2-03.cross.sutter.02"
+          ],
+          "effects": {
+            "intent": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "c2-03.cross.sutter.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varga",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 80,
+      "requires": [
+        "granted:similar-fact"
+      ],
+      "direct": [
+        {
+          "id": "var-same",
+          "topic": "The same words",
+          "lines": [
+            "c2-03.direct.player.09",
+            "c2-03.direct.varga.01"
+          ],
+          "effects": {
+            "intent": 6,
+            "deceit": 3
+          }
+        },
+        {
+          "id": "var-bathroom",
+          "topic": "The bathroom",
+          "lines": [
+            "c2-03.direct.player.10",
+            "c2-03.direct.varga.02"
+          ],
+          "effects": {
+            "intent": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "var-x-old",
+          "kind": "question",
+          "topic": "A different time",
+          "lines": [
+            "c2-03.cross.marr.09",
+            "c2-03.cross.varga.01"
+          ],
+          "effects": {
+            "intent": -2
+          }
+        },
+        {
+          "id": "var-x-press",
+          "kind": "press",
+          "topic": "You want him punished",
+          "lines": [
+            "c2-03.cross.marr.10",
+            "c2-03.cross.varga.02"
+          ],
+          "effects": {
+            "intent": -2
+          },
+          "composure": 20,
+          "holdLines": [
+            "c2-03.cross.varga.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ormsby",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "orm-lumber",
+          "topic": "The lumber order",
+          "lines": [
+            "c2-03.direct.marr.01",
+            "c2-03.direct.ormsby.01"
+          ],
+          "effects": {
+            "intent": -7
+          },
+          "requires": [
+            "fact:tamarack-paid"
+          ]
+        },
+        {
+          "id": "orm-debts",
+          "topic": "Old debts",
+          "lines": [
+            "c2-03.direct.marr.02",
+            "c2-03.direct.ormsby.02"
+          ],
+          "effects": {
+            "intent": -4,
+            "deceit": -2
+          }
+        },
+        {
+          "id": "orm-trying",
+          "topic": "He was trying",
+          "lines": [
+            "c2-03.direct.marr.03",
+            "c2-03.direct.ormsby.03"
+          ],
+          "effects": {
+            "intent": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "orm-x-refund",
+          "kind": "impeach",
+          "topic": "Cancelled, refunded to himself",
+          "lines": [
+            "c2-03.cross.player.01",
+            "c2-03.cross.ormsby.01"
+          ],
+          "effects": {
+            "intent": 8
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:refund"
+          ],
+          "after": "said:orm-lumber"
+        },
+        {
+          "id": "orm-x-declined",
+          "kind": "question",
+          "topic": "The loan",
+          "lines": [
+            "c2-03.cross.player.02",
+            "c2-03.cross.ormsby.02"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "requires": [
+            "ev:declined"
+          ]
+        },
+        {
+          "id": "orm-x-press",
+          "kind": "press",
+          "topic": "Whose debts",
+          "lines": [
+            "c2-03.cross.player.03",
+            "c2-03.cross.ormsby.03"
+          ],
+          "effects": {
+            "intent": 5,
+            "deceit": 3
+          },
+          "composure": 35,
+          "requires": [
+            "fact:old-debts"
+          ],
+          "holdLines": [
+            "c2-03.cross.ormsby.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-03.broken.ormsby.01"
+        ],
+        "effects": {
+          "intent": 8
+        }
+      }
+    },
+    {
+      "id": "lund",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "lun-deck",
+          "topic": "Her deck",
+          "lines": [
+            "c2-03.direct.marr.04",
+            "c2-03.direct.lund.01"
+          ],
+          "effects": {
+            "intent": -6
+          }
+        },
+        {
+          "id": "lun-again",
+          "topic": "Would she hire him",
+          "lines": [
+            "c2-03.direct.marr.05",
+            "c2-03.direct.lund.02"
+          ],
+          "effects": {
+            "intent": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lun-x-when",
+          "kind": "question",
+          "topic": "Last year",
+          "lines": [
+            "c2-03.cross.player.04",
+            "c2-03.cross.lund.01"
+          ],
+          "effects": {
+            "intent": 4
+          }
+        },
+        {
+          "id": "lun-x-paid",
+          "kind": "question",
+          "topic": "No deposit",
+          "lines": [
+            "c2-03.cross.player.05",
+            "c2-03.cross.lund.02"
+          ],
+          "effects": {
+            "intent": 3
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "texts-ex",
+      "name": "the customers' texts",
+      "description": "\"Crew's finishing a job in Westbank, Monday for sure,\" three Mondays each, to three customers.",
+      "side": "claim",
+      "through": [
+        "quintero"
+      ],
+      "effects": {
+        "deceit": 6
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "c2-03.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "decline-ex",
+      "name": "the loan decision",
+      "description": "Ferryman Credit Union: BSR Contracting declined, two days before the first deposit. Reasons: collections, tax lien.",
+      "side": "claim",
+      "through": [
+        "fyfe"
+      ],
+      "effects": {
+        "intent": 7
+      },
+      "requires": [
+        "ev:declined"
+      ],
+      "lines": [
+        "c2-03.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "refund-ex",
+      "name": "the Tamarack refund",
+      "description": "$9,000 order cancelled after two days; refunded to Brock Sandvik's personal card.",
+      "side": "claim",
+      "through": [
+        "sutter",
+        "ormsby"
+      ],
+      "effects": {
+        "intent": 6
+      },
+      "requires": [
+        "ev:refund"
+      ],
+      "lines": [
+        "c2-03.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "website-ex",
+      "name": "BSR's website",
+      "description": "\"Twenty years, no complaints, fully bonded.\" There is no bond.",
+      "side": "claim",
+      "through": [
+        "quintero"
+      ],
+      "effects": {
+        "deceit": 5
+      },
+      "requires": [
+        "ev:website"
+      ],
+      "lines": [
+        "c2-03.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "bank-ex",
+      "name": "BSR's bank statements",
+      "description": "$17,200 in; $9,000 to Tamarack Lumber; $5,900 to old debts; $1,800 cash.",
+      "side": "defence",
+      "through": [
+        "ormsby"
+      ],
+      "effects": {
+        "intent": -5
+      },
+      "requires": [
+        "fact:tamarack-paid"
+      ],
+      "lines": [
+        "c2-03.exhibit.marr.01"
+      ]
+    },
+    {
+      "id": "contract-ex",
+      "name": "the contract",
+      "description": "\"Start dates are estimates only,\" signed by each customer.",
+      "side": "defence",
+      "through": [
+        "quintero",
+        "ormsby"
+      ],
+      "effects": {
+        "deceit": -4
+      },
+      "requires": [
+        "fact:estimates"
+      ],
+      "lines": [
+        "c2-03.exhibit.marr.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-monday",
+      "party": "claim",
+      "label": "\"Monday for sure\"",
+      "issue": "deceit",
+      "delta": 5,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "c2-03.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-nothing",
+      "party": "claim",
+      "label": "Nothing done",
+      "issue": "deprived",
+      "delta": 6,
+      "needs": [
+        "said:qui-paid"
+      ],
+      "lines": [
+        "c2-03.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-declined",
+      "party": "claim",
+      "label": "Declined",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "exhibit:decline-ex"
+      ],
+      "lines": [
+        "c2-03.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-refund",
+      "party": "claim",
+      "label": "A refund to himself",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "exhibit:refund-ex"
+      ],
+      "lines": [
+        "c2-03.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-script",
+      "party": "claim",
+      "label": "The same script",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "said:var-same"
+      ],
+      "lines": [
+        "c2-03.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-bonded",
+      "party": "claim",
+      "label": "\"Fully bonded\"",
+      "issue": "deceit",
+      "delta": 4,
+      "needs": [
+        "exhibit:website-ex"
+      ],
+      "lines": [
+        "c2-03.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-next",
+      "party": "claim",
+      "label": "The next deposit",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "broken:ormsby"
+      ],
+      "lines": [
+        "c2-03.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-failed",
+      "party": "defence",
+      "label": "A failed business",
+      "issue": "intent",
+      "delta": -5,
+      "needs": [
+        "said:orm-trying"
+      ],
+      "lines": [
+        "c2-03.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-lumber",
+      "party": "defence",
+      "label": "Nine thousand for lumber",
+      "issue": "intent",
+      "delta": -6,
+      "needs": [
+        "exhibit:bank-ex"
+      ],
+      "lines": [
+        "c2-03.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-estimates",
+      "party": "defence",
+      "label": "Estimates only",
+      "issue": "deceit",
+      "delta": -5,
+      "needs": [
+        "exhibit:contract-ex"
+      ],
+      "lines": [
+        "c2-03.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-honest",
+      "party": "defence",
+      "label": "An honest deck",
+      "issue": "intent",
+      "delta": -3,
+      "needs": [
+        "said:lun-deck"
+      ],
+      "lines": [
+        "c2-03.closing.marr.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-03.intake.crake.01",
+      "speaker": "crake",
+      "text": "Brock Sandvik. New company, same face. Three deposits in a month, seventeen thousand two hundred dollars, not a nail driven."
+    },
+    {
+      "id": "c2-03.intake.player.01",
+      "speaker": "player",
+      "text": "The Varga bathroom."
+    },
+    {
+      "id": "c2-03.intake.crake.02",
+      "speaker": "crake",
+      "text": "The Varga bathroom. Gideon Marr again, and Judge Okafor. Marr will say a failed business is not a fraud, and he'll be right about that, as far as it goes."
+    },
+    {
+      "id": "c2-03.intake.crake.03",
+      "speaker": "crake",
+      "text": "The question is what Sandvik knew the day he took each cheque. And whether the court gets to hear about Mrs. Varga at all. That's a motion, and it's yours to win."
+    },
+    {
+      "id": "c2-03.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "The loan refused two days before the first deposit, the materials ordered and cancelled, and the same promises word for word as before. Mr. Sandvik knew. Guilty."
+    },
+    {
+      "id": "c2-03.outcome.quintero.01",
+      "speaker": "quintero",
+      "text": "Seventeen thousand dollars and three kitchens' worth of Mondays. Thank you. Really."
+    },
+    {
+      "id": "c2-03.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You proved the day he took the cheque. That's the whole case, every time."
+    },
+    {
+      "id": "c2-03.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On his plea, guilty of fraud under five thousand dollars on one count, with a restitution order to all three customers."
+    },
+    {
+      "id": "c2-03.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Everyone gets paid back on a schedule, if he keeps to it. Put a note in the file to check."
+    },
+    {
+      "id": "c2-03.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Mr. Sandvik is a poor businessman for the second time. I'm not satisfied he meant to deceive anyone when he took the money. Not guilty."
+    },
+    {
+      "id": "c2-03.outcome.quintero.02",
+      "speaker": "quintero",
+      "text": "So I can sue him. Like Mrs. Varga could have. Great.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03.outcome.crake.03",
+      "speaker": "crake",
+      "text": "A pattern isn't proof by itself. Find the day he knew, or you're just telling a story about him."
+    },
+    {
+      "id": "c2-03.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn. The complainants' civil remedies remain."
+    },
+    {
+      "id": "c2-03.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Twice now he's walked out of that room. Make sure the next file is the one that holds."
+    },
+    {
+      "id": "c2-03.opening.marr.01",
+      "speaker": "marr",
+      "text": "Most renovation companies fail, Your Honour. Failing is not a crime. Otherwise half this city's contractors would be in the cells."
+    },
+    {
+      "id": "c2-03.opening.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Sandvik spent nine thousand dollars of that money on lumber for these very jobs. A fraudster keeps the money. He spent it on the work."
+    },
+    {
+      "id": "c2-03.opening.marr.03",
+      "speaker": "marr",
+      "text": "Every contract he signed says start dates are estimates. The customers signed it too."
+    },
+    {
+      "id": "c2-03.lead.quintero.01",
+      "speaker": "quintero",
+      "text": "\"Crew's finishing a job in Westbank, Monday for sure.\" Three times. Arthur got the same text, word for word. So did the Basras."
+    },
+    {
+      "id": "c2-03.lead.player.01",
+      "speaker": "player",
+      "text": "Nine thousand to Tamarack. That's Marr's best page. The rest went to old debts and cash."
+    },
+    {
+      "id": "c2-03.lead.fyfe.01",
+      "speaker": "fyfe",
+      "text": "Declined, two days before he took the first deposit. I told him straight: with the lien and the arrears, this company is insolvent the day it opens."
+    },
+    {
+      "id": "c2-03.lead.sutter.01",
+      "speaker": "sutter",
+      "text": "Ordered nine thousand and cancelled two days later. Refund to his own card. He did the same thing with us last time, just smaller."
+    },
+    {
+      "id": "c2-03.lead.player.02",
+      "speaker": "player",
+      "text": "Word for word. \"Monday for sure.\" Same rhythm, same contract. That's not a coincidence, that's a script."
+    },
+    {
+      "id": "c2-03.lead.player.03",
+      "speaker": "player",
+      "text": "\"Fully bonded.\" There's no bond. And \"no complaints\" from a man with Mrs. Varga's file."
+    },
+    {
+      "id": "c2-03.lead.player.04",
+      "speaker": "player",
+      "text": "A casino ATM. It doesn't prove what he knew. A day gone."
+    },
+    {
+      "id": "c2-03.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "The similarity here is striking, word for word. I'll hear Mrs. Varga, on the question of what Mr. Sandvik intended, and for nothing else."
+    },
+    {
+      "id": "c2-03.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "\"He did it before\" is exactly what the rule keeps out, Crown. Show me more than that. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.offer.marr.01",
+      "speaker": "marr",
+      "text": "My client will plead to one count under five thousand and pay everyone back over two years, under a court order. It's the result the complainants actually want. I'd encourage you to ask them."
+    },
+    {
+      "id": "c2-03.opening.player.01",
+      "speaker": "player",
+      "text": "\"Crew's finishing a job in Westbank, Monday for sure.\" Three customers got that text, three times each. There was no crew and no job in Westbank."
+    },
+    {
+      "id": "c2-03.opening.player.02",
+      "speaker": "player",
+      "text": "Seventeen thousand two hundred dollars. Not a nail driven, not a dollar returned."
+    },
+    {
+      "id": "c2-03.opening.player.03",
+      "speaker": "player",
+      "text": "His website said fully bonded. There was no bond."
+    },
+    {
+      "id": "c2-03.opening.player.04",
+      "speaker": "player",
+      "text": "Two days before he took the first deposit, Ferryman Credit Union turned him down and told him why: insolvent on the day it opened."
+    },
+    {
+      "id": "c2-03.opening.player.05",
+      "speaker": "player",
+      "text": "Then he ordered nine thousand dollars of lumber, and cancelled it, and the refund went to his own card."
+    },
+    {
+      "id": "c2-03.opening.player.06",
+      "speaker": "player",
+      "text": "You'll hear the same words he used on Hilda Varga last year, for a bathroom that was never touched."
+    },
+    {
+      "id": "c2-03.opening.player.07",
+      "speaker": "player",
+      "text": "That's not a business failing twice. That's a plan working twice."
+    },
+    {
+      "id": "c2-03.direct.player.01",
+      "speaker": "player",
+      "text": "What did you pay the accused?"
+    },
+    {
+      "id": "c2-03.direct.quintero.01",
+      "speaker": "quintero",
+      "text": "Sixty-eight hundred dollars, by e-transfer, the day he measured my kitchen."
+    },
+    {
+      "id": "c2-03.direct.player.02",
+      "speaker": "player",
+      "text": "When was the work to start?"
+    },
+    {
+      "id": "c2-03.direct.quintero.02",
+      "speaker": "quintero",
+      "text": "\"Monday for sure.\" Three Mondays. The crew was always finishing a job in Westbank."
+    },
+    {
+      "id": "c2-03.direct.player.03",
+      "speaker": "player",
+      "text": "Why did you hire BSR?"
+    },
+    {
+      "id": "c2-03.direct.quintero.03",
+      "speaker": "quintero",
+      "text": "The website said twenty years, no complaints, fully bonded. I thought bonded meant safe."
+    },
+    {
+      "id": "c2-03.direct.player.04",
+      "speaker": "player",
+      "text": "What did the other customers tell you about him?"
+    },
+    {
+      "id": "c2-03.direct.quintero.04",
+      "speaker": "quintero",
+      "text": "Arthur said Brock told him the same thing about Westbank. The exact same thing."
+    },
+    {
+      "id": "c2-03.cross.marr.01",
+      "speaker": "marr",
+      "text": "Your contract says start dates are estimates only. You signed it."
+    },
+    {
+      "id": "c2-03.cross.quintero.01",
+      "speaker": "quintero",
+      "text": "I signed it. I didn't think it meant never."
+    },
+    {
+      "id": "c2-03.cross.marr.02",
+      "speaker": "marr",
+      "text": "You're aware he ordered your cabinets from Tamarack Lumber?"
+    },
+    {
+      "id": "c2-03.cross.quintero.02",
+      "speaker": "quintero",
+      "text": "No. Did he?"
+    },
+    {
+      "id": "c2-03.cross.marr.03",
+      "speaker": "marr",
+      "text": "His quote was the lowest of three, wasn't it? You chose the cheapest contractor in Carrow and you're surprised?"
+    },
+    {
+      "id": "c2-03.cross.quintero.03",
+      "speaker": "quintero",
+      "text": "I chose the one who said he was bonded! Don't make this my fault!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-03.cross.quintero.04",
+      "speaker": "quintero",
+      "text": "I chose the one who told me he was bonded, Mr. Marr.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.broken.quintero.01",
+      "speaker": "quintero",
+      "text": "Maybe I should have asked more questions. Everyone says that now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03.direct.player.05",
+      "speaker": "player",
+      "text": "What happened to BSR's loan application?"
+    },
+    {
+      "id": "c2-03.direct.fyfe.01",
+      "speaker": "fyfe",
+      "text": "Declined, two days before the first customer's deposit. Collections, a tax lien, a struck-off company."
+    },
+    {
+      "id": "c2-03.direct.player.06",
+      "speaker": "player",
+      "text": "Did you explain why?"
+    },
+    {
+      "id": "c2-03.direct.fyfe.02",
+      "speaker": "fyfe",
+      "text": "In person. I said, with these debts, this company is insolvent the day it opens. He said he had \"customers lined up\"."
+    },
+    {
+      "id": "c2-03.cross.marr.04",
+      "speaker": "marr",
+      "text": "You told him he could reapply in the spring, with signed contracts in hand. That's what the deposits were: signed contracts."
+    },
+    {
+      "id": "c2-03.cross.fyfe.01",
+      "speaker": "fyfe",
+      "text": "I told him he could reapply. I didn't tell him to spend the deposits first."
+    },
+    {
+      "id": "c2-03.cross.marr.05",
+      "speaker": "marr",
+      "text": "You decline a great many small businesses, Mr. Fyfe. Some of them succeed anyway."
+    },
+    {
+      "id": "c2-03.cross.fyfe.02",
+      "speaker": "fyfe",
+      "text": "Some do. Not usually with a tax lien."
+    },
+    {
+      "id": "c2-03.cross.marr.06",
+      "speaker": "marr",
+      "text": "\"Insolvent the day it opens.\" That's your opinion, isn't it? A banker's opinion, not a fact?"
+    },
+    {
+      "id": "c2-03.cross.fyfe.03",
+      "speaker": "fyfe",
+      "text": "It's arithmetic, Mr. Marr. I showed him the arithmetic."
+    },
+    {
+      "id": "c2-03.cross.fyfe.04",
+      "speaker": "fyfe",
+      "text": "It's the numbers, Counsel. I showed him the numbers.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.direct.player.07",
+      "speaker": "player",
+      "text": "What happened to BSR's order?"
+    },
+    {
+      "id": "c2-03.direct.sutter.01",
+      "speaker": "sutter",
+      "text": "Nine thousand dollars of cabinets, decking and drywall. Cancelled two days later, every piece."
+    },
+    {
+      "id": "c2-03.direct.player.08",
+      "speaker": "player",
+      "text": "Where did the refund go?"
+    },
+    {
+      "id": "c2-03.direct.sutter.02",
+      "speaker": "sutter",
+      "text": "To Brock Sandvik's personal card. Not the company's. He asked for that specially."
+    },
+    {
+      "id": "c2-03.cross.marr.07",
+      "speaker": "marr",
+      "text": "Customers cancel orders all the time, Ms. Sutter. Plans change."
+    },
+    {
+      "id": "c2-03.cross.sutter.01",
+      "speaker": "sutter",
+      "text": "They do. They don't usually ask for the refund on a different card."
+    },
+    {
+      "id": "c2-03.cross.marr.08",
+      "speaker": "marr",
+      "text": "You froze his old account. You don't like Mr. Sandvik, do you?"
+    },
+    {
+      "id": "c2-03.cross.sutter.02",
+      "speaker": "sutter",
+      "text": "I don't like being used as a bank. Is that a grudge? Fine. It's a grudge.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-03.cross.sutter.03",
+      "speaker": "sutter",
+      "text": "I like being paid, Counsel. That's all.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.direct.player.09",
+      "speaker": "player",
+      "text": "Mrs. Varga, what did the accused text you last year?"
+    },
+    {
+      "id": "c2-03.direct.varga.01",
+      "speaker": "varga",
+      "text": "\"Crew's finishing a job in Westbank, Monday for sure.\" Three Mondays. I kept them all; I'm a teacher."
+    },
+    {
+      "id": "c2-03.direct.player.10",
+      "speaker": "player",
+      "text": "Was the work ever done?"
+    },
+    {
+      "id": "c2-03.direct.varga.02",
+      "speaker": "varga",
+      "text": "Not a tile. I did it myself in the end, with a nice young man from the college."
+    },
+    {
+      "id": "c2-03.cross.marr.09",
+      "speaker": "marr",
+      "text": "That was a different company, last year, in different circumstances."
+    },
+    {
+      "id": "c2-03.cross.varga.01",
+      "speaker": "varga",
+      "text": "Same man. Same Westbank. Same Monday."
+    },
+    {
+      "id": "c2-03.cross.marr.10",
+      "speaker": "marr",
+      "text": "You'd like to see him punished for what happened to your bathroom. That's why you're here, isn't it, Mrs. Varga?"
+    },
+    {
+      "id": "c2-03.cross.varga.02",
+      "speaker": "varga",
+      "text": "I'm here because I was asked, young man. I'd rather be gardening.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.cross.varga.03",
+      "speaker": "varga",
+      "text": "I'm here because I was asked, young man.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.direct.marr.01",
+      "speaker": "marr",
+      "text": "What did BSR spend the deposits on?"
+    },
+    {
+      "id": "c2-03.direct.ormsby.01",
+      "speaker": "ormsby",
+      "text": "Nine thousand went straight to Tamarack for materials. For these customers' jobs."
+    },
+    {
+      "id": "c2-03.direct.marr.02",
+      "speaker": "marr",
+      "text": "And the rest?"
+    },
+    {
+      "id": "c2-03.direct.ormsby.02",
+      "speaker": "ormsby",
+      "text": "Old debts. A business has to pay its debts, or it can't trade."
+    },
+    {
+      "id": "c2-03.direct.marr.03",
+      "speaker": "marr",
+      "text": "Did Mr. Sandvik mean to do the work?"
+    },
+    {
+      "id": "c2-03.direct.ormsby.03",
+      "speaker": "ormsby",
+      "text": "He talked about nothing else. He had the jobs on a whiteboard."
+    },
+    {
+      "id": "c2-03.cross.player.01",
+      "speaker": "player",
+      "text": "The Tamarack order was cancelled two days later, and the refund went to Mr. Sandvik's personal card. Did you put that on the whiteboard?"
+    },
+    {
+      "id": "c2-03.cross.ormsby.01",
+      "speaker": "ormsby",
+      "text": "I wasn't... told about a cancellation.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03.cross.player.02",
+      "speaker": "player",
+      "text": "You knew the credit union had declined BSR before the first deposit?"
+    },
+    {
+      "id": "c2-03.cross.ormsby.02",
+      "speaker": "ormsby",
+      "text": "I knew. He said customers would carry it."
+    },
+    {
+      "id": "c2-03.cross.player.03",
+      "speaker": "player",
+      "text": "Old debts. Tax arrears and a judgment from his last company. These customers paid for kitchens, not for his last company's debts. Didn't they, Mr. Ormsby?"
+    },
+    {
+      "id": "c2-03.cross.ormsby.03",
+      "speaker": "ormsby",
+      "text": "It's... that's how cash flow works! Money is money!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03.cross.ormsby.04",
+      "speaker": "ormsby",
+      "text": "Money comes in and bills go out. That's bookkeeping, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.broken.ormsby.01",
+      "speaker": "ormsby",
+      "text": "He knew there wasn't enough. He said the next deposit would cover the last one. I wrote it down because I didn't like it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03.direct.marr.04",
+      "speaker": "marr",
+      "text": "Mrs. Lund, did Mr. Sandvik do work for you?"
+    },
+    {
+      "id": "c2-03.direct.lund.01",
+      "speaker": "lund",
+      "text": "He built my deck. Good work, on time. I'd have said honest."
+    },
+    {
+      "id": "c2-03.direct.marr.05",
+      "speaker": "marr",
+      "text": "Would you hire him again?"
+    },
+    {
+      "id": "c2-03.direct.lund.02",
+      "speaker": "lund",
+      "text": "I... would have. Before all this."
+    },
+    {
+      "id": "c2-03.cross.player.04",
+      "speaker": "player",
+      "text": "Your deck was built last year, the same month Mrs. Varga's bathroom wasn't."
+    },
+    {
+      "id": "c2-03.cross.lund.01",
+      "speaker": "lund",
+      "text": "Yes. I suppose it was."
+    },
+    {
+      "id": "c2-03.cross.player.05",
+      "speaker": "player",
+      "text": "And you paid him in full on the last day. No deposit."
+    },
+    {
+      "id": "c2-03.cross.lund.02",
+      "speaker": "lund",
+      "text": "No deposit. He said he'd trust me."
+    },
+    {
+      "id": "c2-03.exhibit.player.01",
+      "speaker": "player",
+      "text": "The texts, Your Honour. Three customers, three Mondays each, the same sentence."
+    },
+    {
+      "id": "c2-03.exhibit.player.02",
+      "speaker": "player",
+      "text": "The credit union's decision letter. Note the date."
+    },
+    {
+      "id": "c2-03.exhibit.player.03",
+      "speaker": "player",
+      "text": "Tamarack's refund slip. Personal card."
+    },
+    {
+      "id": "c2-03.exhibit.player.04",
+      "speaker": "player",
+      "text": "A printout of the website. \"Fully bonded.\""
+    },
+    {
+      "id": "c2-03.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "The bank statements, Your Honour. Nine thousand dollars, to a lumber yard, for these jobs."
+    },
+    {
+      "id": "c2-03.exhibit.marr.02",
+      "speaker": "marr",
+      "text": "The contract. Clause four: estimates only."
+    },
+    {
+      "id": "c2-03.closing.player.01",
+      "speaker": "player",
+      "text": "Three customers, three Mondays, one sentence. There was no crew."
+    },
+    {
+      "id": "c2-03.closing.player.02",
+      "speaker": "player",
+      "text": "Seventeen thousand dollars in, nothing done, nothing returned."
+    },
+    {
+      "id": "c2-03.closing.player.03",
+      "speaker": "player",
+      "text": "He was told he was insolvent two days before the first deposit."
+    },
+    {
+      "id": "c2-03.closing.player.04",
+      "speaker": "player",
+      "text": "The lumber was cancelled, and the refund went to his own card."
+    },
+    {
+      "id": "c2-03.closing.player.05",
+      "speaker": "player",
+      "text": "And he'd said every word of it before, to Mrs. Varga."
+    },
+    {
+      "id": "c2-03.closing.player.06",
+      "speaker": "player",
+      "text": "\"Fully bonded\" was a lie on its face."
+    },
+    {
+      "id": "c2-03.closing.player.07",
+      "speaker": "player",
+      "text": "His own bookkeeper: the next deposit would cover the last one."
+    },
+    {
+      "id": "c2-03.closing.marr.01",
+      "speaker": "marr",
+      "text": "A man with jobs on a whiteboard, whose business failed."
+    },
+    {
+      "id": "c2-03.closing.marr.02",
+      "speaker": "marr",
+      "text": "Nine thousand dollars, spent on materials for these customers."
+    },
+    {
+      "id": "c2-03.closing.marr.03",
+      "speaker": "marr",
+      "text": "Every customer signed: estimates only."
+    },
+    {
+      "id": "c2-03.closing.marr.04",
+      "speaker": "marr",
+      "text": "Mrs. Lund got her deck. Good work, on time."
+    },
+    {
+      "id": "c2-03.recall.crake.01",
+      "speaker": "crake",
+      "text": "You convicted him for the Varga bathroom. He did his time on paper and opened a new company three weeks later. That's your motion, right there."
+    },
+    {
+      "id": "c2-03.recall.crake.02",
+      "speaker": "crake",
+      "text": "He walked on the Varga bathroom. Okafor said bad business, not fraud. This time, find the day he knew."
+    },
+    {
+      "id": "c2-03.recall.crake.03",
+      "speaker": "crake",
+      "text": "He paid Mrs. Varga back to make the last one go away. He'll offer the same again. Ask yourself whether that's justice or a business expense."
+    },
+    {
+      "id": "c2-03.recall.varga.01",
+      "speaker": "varga",
+      "text": "Hello, dear. I brought the texts again. I also brought a lemon square, but I'm told I can't give it to the judge."
+    },
+    {
+      "id": "c2-03.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Crown, I remember a witness of yours being handled roughly. Mr. Ormsby is a bookkeeper, not a defendant.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Crown. Congratulations. You were exact in this room last time. Be exact about what this man knew and when."
+    },
+    {
+      "id": "c2-03.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Crown. Last time in this room was untidy. A fraud trial rewards tidiness.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I've adjusted my estimate of you upward. It's billable time I'd rather not spend, but there it is."
+    },
+    {
+      "id": "c2-03.recall.marr.02",
+      "speaker": "marr",
+      "text": "Crown prosecutor. Congratulations. My client is paying me to make it a short day.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-03.recall.marr.03",
+      "speaker": "marr",
+      "text": "You took my restitution offer last time. Restitution is still on the menu. It's always on my menu."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-03-deposit:win"
+      ],
+      "lines": [
+        "c2-03.recall.crake.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-03-deposit:loss"
+      ],
+      "lines": [
+        "c2-03.recall.crake.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-03-deposit:partial"
+      ],
+      "lines": [
+        "c2-03.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-03-deposit",
+        "granted:similar-fact"
+      ],
+      "lines": [
+        "c2-03.recall.varga.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-03.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-03.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-03.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-03.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-03.recall.marr.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:deal"
+      ],
+      "unless": [
+        "memory:marr:beaten",
+        "memory:marr:lost"
+      ],
+      "lines": [
+        "c2-03.recall.marr.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "bsr-magnet",
+    "name": "A BSR Contracting fridge magnet",
+    "description": "\"Twenty years, no complaints, fully bonded.\" Marisol Quintero mailed it to the Crown office with a note: \"For your fridge. Mine's still waiting for cabinets.\""
+  }
+}

@@ -114,7 +114,7 @@ export class CaseRun {
   /** Remembered scenes that play at this point (game/rules/memory.ts). */
   recallLines(at: Recall['at']): string[] {
     const mem = this.state.memory?.ids ?? [];
-    const known = (id: string): boolean => this.state.found.includes(id) || mem.includes(id);
+    const known = (id: string): boolean => this.state.found.includes(id) || mem.includes(id) || this.state.granted.some((m) => id === `granted:${m}`);
     return (this.c.recall ?? [])
       .filter((r) => r.at === at && r.requires.every(known) && !(r.unless ?? []).some(known))
       .flatMap((r) => r.lines);

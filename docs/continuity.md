@@ -81,14 +81,14 @@ people, met from the other chair. Rows here are what changes on that path.
 | Mateo Oduya | Referee, 16 | c1-02 | Called it a "bump" that night, a shove the next day. | If bullied by the defence, the judge remembers; mails a game program (memento). |
 | Ravi Dhaliwal | Coach, Ironbridge Railers | c1-02 | Heard "I'll sort that kid out myself". Reluctant to testify against a team parent. | Uneasy. |
 | Dana Kostiuk | The accused's wife | c1-02 | Says she saw him slip, from the top row at the far end. | Loyal to Wade. |
-| Gideon Marr | Defence counsel, big downtown firm (technician) | c1-03 | Offered full restitution for a withdrawal (c1-03). Bills by the six minutes. | Cool. Respects exactness; punishes vagueness. |
-| Judge Miriam Okafor | Provincial Court | c1-03 | Rules on unsworn "back-order" emails (c1-03). | Starts at 60 patience. |
+| Gideon Marr | Defence counsel, big downtown firm (technician) | c1-03 | Offered full restitution for a withdrawal (c1-03). Bills by the six minutes. Offered one count under $5,000 with restitution to all three customers (c2-03). | Cool. Respects exactness; punishes vagueness. |
+| Judge Miriam Okafor | Provincial Court | c1-03 | Rules on unsworn "back-order" emails (c1-03). Admits Hilda Varga's evidence as similar fact if the texts match word for word (c2-03). | Starts at 60 patience. |
 | Det. Cst. Leanne Purcell | Carrow Police Service, property crimes; the Crown's investigator | c1-03 | Got the production order for Sandvik's bank records. | Overworked, decent. On the defence path she showed one photo (d1-06). |
-| Brock Sandvik | Accused, 51, renovation contractor | c1-03 | Owes most lumber yards in Carrow. | Hostile; a new company under a new name. |
-| Hilda Varga | Complainant, 68, retired teacher, Calder Heights | c1-03 | Kept every "Monday" text. Leaves a pink 1979 tile (memento). | Warm to a careful Crown. |
-| Nora Sutter | Yard manager, Tamarack Lumber | c1-03 | Froze Sandvik's account in August. | Blunt, reliable. |
+| Brock Sandvik | Accused, 51, renovation contractor | c1-03 | Owes most lumber yards in Carrow. At 52 registered BSR Contracting and took three deposits in a month ($17,200); the same "Monday for sure" texts; ordered $9,000 from Tamarack and cancelled it, refund to his own card (c2-03). | Hostile; a new company under a new name. |
+| Hilda Varga | Complainant, 68, retired teacher, Calder Heights | c1-03 | Kept every "Monday" text. Leaves a pink 1979 tile (memento). Testifies in c2-03 if the similar-fact motion is granted; brings a lemon square she isn't allowed to give the judge. | Warm to a careful Crown. |
+| Nora Sutter | Yard manager, Tamarack Lumber | c1-03 | Froze Sandvik's account in August. "New company name, same face": BSR's $9,000 order cancelled after two days (c2-03). | Blunt, reliable. |
 | Gwen Pelchat | Another Sandvik customer | c1-03 | Paid $3,000 for a backsplash that never came. | Friendly. |
-| Faye Lund | A customer whose deck Sandvik built | c1-03 | Paid in full on the last day, no deposit. | Neutral; testifies for the defence. |
+| Faye Lund | A customer whose deck Sandvik built | c1-03 | Paid in full on the last day, no deposit. Testifies for the defence again in c2-03: an honest deck, no deposit taken. | Neutral; testifies for the defence. |
 | Lorna Feist | Defence counsel (grinder) | c1-01, c1-04 | Offered a peace bond for Haugen (c1-04). | Her second case against the player. |
 | Cst. Meera Natarajan | Carrow Police Service patrol, the player's witness | c1-04 | Wrote "burn" into her notes the next morning, from the complaint ("write it up once it's settled"). In c2-02 her impaired sheet is timed five minutes before the accused stepped out of the car; "unsteady on feet" ticked at the window. Says she writes at the scene now, after Haugen. | Rattled if impeached. A Hask habit the Crown inherits. |
 | Leonard Haugen | Accused, 63, retired, Bluffside Crescent | c1-04 | Three police calls about snow; "I'll deal with it myself". | Hostile; cries at curling, says his wife. |
@@ -116,3 +116,6 @@ people, met from the other chair. Rows here are what changes on that path.
 | Dr. Philippa Ashby | Accused, 52, dentist in Calder Heights | c2-02 | Blew 120 and 110 after the Bluffside School fundraiser; says mouthwash and a whitening tray. The bottle in her console was sealed; the tray was dry in the glovebox. | Composed until the seal comes out. |
 | Dr. Imogen Tolland | Toxicologist, Northmark Forensic Laboratory | c2-02 | A rinse is gone in fifteen to twenty minutes; a dental tray is untested. | Precise. A Crown expert who states her limits. |
 | Remy Okonjo | Bartender at the Bluffside School fundraiser | c2-02 | Four large reds on Dr. Ashby's tab, and an auction bottle; she tipped in toonies. | Neutral witness. |
+| Marisol Quintero | Complainant, paid BSR Contracting $6,800 for a kitchen | c2-03 | "Monday for sure", three times; hired him because the website said "fully bonded". | Angry, then grateful. Mails the BSR fridge magnet (memento). |
+| Dominic Fyfe | Commercial lending officer, Ferryman Credit Union | c2-03 | Declined BSR's loan two days before the first deposit: "insolvent the day it opens." Said Sandvik could reapply in spring. | Dry, numerical. A strong Crown witness. |
+| Clive Ormsby | Bookkeeper, BSR Contracting | c2-03 | Says $9,000 went to lumber for the jobs; if broken, Sandvik said "the next deposit would cover the last one". | Defence witness; folds when the refund comes out. |

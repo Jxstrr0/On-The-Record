@@ -194,13 +194,15 @@ export class Trial {
   knows(party: Party): Set<string> {
     // The other side knows its own brief plus whatever the player disclosed.
     const base = party === this.player ? this.prep.found : [...this.c.opponent.knows, ...(this.prep.disclosed ?? [])];
-    // Both sides remember the career so far.
-    return new Set([...base, ...(this.prep.memory?.ids ?? []), ...this.state.record]);
+    // Both sides remember the career so far, and both heard the pretrial rulings
+    // ("granted:<motion>", for a motion that lets evidence in rather than keeping it out).
+    const rulings = this.prep.granted.map((m) => `granted:${m}`);
+    return new Set([...base, ...(this.prep.memory?.ids ?? []), ...rulings, ...this.state.record]);
   }
 
   /** Does a remembered scene play? Its ids must be known to the player, its `unless` ids not. */
   recalls(r: { requires: string[]; unless?: string[] }): boolean {
-    const known = new Set([...this.prep.found, ...(this.prep.memory?.ids ?? [])]);
+    const known = new Set([...this.prep.found, ...(this.prep.memory?.ids ?? []), ...this.prep.granted.map((m) => `granted:${m}`)]);
     return r.requires.every((id) => known.has(id)) && !(r.unless ?? []).some((id) => known.has(id));
   }
 
