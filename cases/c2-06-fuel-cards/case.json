@@ -1,0 +1,1961 @@
+{
+  "id": "c2-06-fuel-cards",
+  "title": "R. v. Brennan",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft over $5,000 (fuel cards)",
+    "summary": "Over the winter, the fuel cards for two Northline Grain Terminal trucks were used 63 times at the Ironbridge Cardlock: $11,800 of diesel. Both trucks were parked in the yard all winter with their batteries out. Kent Brennan, 52, the terminal's yard foreman for eighteen years, keeps the key to the box where the cards live. His lawyer says the yard ran on loose fuel all winter, and everybody knew it.",
+    "client": "brennan",
+    "prepDays": 4,
+    "lines": [
+      "c2-06.intake.crake.01",
+      "c2-06.intake.player.01",
+      "c2-06.intake.crake.02",
+      "c2-06.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-06.outcome.okafor.01",
+      "c2-06.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-06.outcome.okafor.02",
+      "c2-06.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-06.outcome.okafor.03",
+      "c2-06.outcome.brennan.01",
+      "c2-06.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-06.outcome.okafor.04",
+      "c2-06.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "brennan",
+      "name": "Kent Brennan",
+      "role": "the accused, 52, yard foreman, Northline Grain Terminal"
+    },
+    {
+      "id": "haverstock",
+      "name": "Lorne Haverstock",
+      "role": "terminal manager, Northline Grain Terminal"
+    },
+    {
+      "id": "dunmore",
+      "name": "Hettie Dunmore",
+      "role": "site manager, Ironbridge Cardlock"
+    },
+    {
+      "id": "ostergaard",
+      "name": "Arvid Ostergaard",
+      "role": "farmer, Brennan's neighbour"
+    },
+    {
+      "id": "peake",
+      "name": "Rollie Peake",
+      "role": "night foreman, Northline Grain Terminal"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:loose-yard",
+      "fact:key-nail",
+      "fact:old-boss"
+    ],
+    "themes": [
+      {
+        "id": "loose-yard",
+        "label": "A loose yard",
+        "issues": [
+          "dishonest"
+        ],
+        "lines": [
+          "c2-06.opening.marr.01"
+        ]
+      },
+      {
+        "id": "the-nail",
+        "label": "A key on a nail",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c2-06.opening.marr.02"
+        ]
+      },
+      {
+        "id": "which-fills",
+        "label": "Which fills?",
+        "issues": [
+          "taking",
+          "identity"
+        ],
+        "lines": [
+          "c2-06.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "taking",
+      "name": "Fuel taken",
+      "question": "Was Northline's fuel taken for something other than Northline's work?",
+      "start": 64
+    },
+    {
+      "id": "identity",
+      "name": "He took it",
+      "question": "Was it Kent Brennan at the pump?",
+      "start": 66
+    },
+    {
+      "id": "dishonest",
+      "name": "Dishonestly",
+      "question": "Did he know he had no right to it, rather than following the yard's own practice?",
+      "start": 60
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:card-log"
+    ],
+    "leads": [
+      {
+        "id": "camera",
+        "label": "Get the cardlock's pump camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Ironbridge Cardlock records every fill.",
+        "summary": "Hettie Dunmore pulls the stills: on 41 of the 63 fills, a silver pickup with a black headache rack and a slip-on transfer tank in the box. On three other fills, a red pickup. The remaining 19 fills are from before the camera was replaced in December. The red pickup goes to the defence.",
+        "reveals": [
+          "ev:stills",
+          "fact:silver-pickup"
+        ],
+        "lines": [
+          "c2-06.lead.dunmore.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:red-pickup"
+          ],
+          "note": "Three of the camera fills show a different vehicle, a red pickup."
+        }
+      },
+      {
+        "id": "plate",
+        "label": "Run the silver pickup",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Whose truck has a black headache rack?",
+        "summary": "The partial plate and the rack match a silver pickup registered to Kent Brennan. Insurance photos from last spring show the same rack and the same transfer tank.",
+        "requires": [
+          "fact:silver-pickup"
+        ],
+        "reveals": [
+          "fact:his-pickup"
+        ],
+        "lines": [
+          "c2-06.lead.player.01"
+        ]
+      },
+      {
+        "id": "ostergaard",
+        "label": "Talk to Brennan's neighbours",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Where does a transfer tank full of diesel go?",
+        "summary": "Arvid Ostergaard farms the quarter next to Brennan's acreage. All winter Brennan sold him diesel at sixty cents a litre, \"leftover from work\", delivered from a transfer tank in his silver pickup. Arvid paid cash and kept a note of each delivery on his calendar.",
+        "requires": [
+          "fact:his-pickup"
+        ],
+        "reveals": [
+          "fact:sold-diesel",
+          "ev:calendar"
+        ],
+        "lines": [
+          "c2-06.lead.ostergaard.01"
+        ]
+      },
+      {
+        "id": "roster",
+        "label": "Get the yard's truck roster",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Which trucks were running this winter?",
+        "summary": "Trucks 14 and 22 were parked in the back row on November 4th, batteries pulled and stored in the shop, and didn't move until April. The yard's loaders and snow blower have their own on-site tank, filled by delivery.",
+        "reveals": [
+          "ev:roster",
+          "fact:site-tank"
+        ],
+        "lines": [
+          "c2-06.lead.player.02"
+        ]
+      },
+      {
+        "id": "haverstock",
+        "label": "Talk to the terminal manager",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "What were the rules on fuel?",
+        "summary": "Lorne Haverstock: the rule since he took over in September is a yard fuel book, signed for every jerry can, on-site use only. Brennan helped him write it. Before that, the old manager let foremen \"fuel what needs fuelling\". The card box key is supposed to be on Brennan's ring; Haverstock has the only spare, in his desk.",
+        "reveals": [
+          "fact:fuel-book-rule",
+          "fact:brennan-wrote-it",
+          "fact:old-boss-known"
+        ],
+        "lines": [
+          "c2-06.lead.haverstock.01"
+        ]
+      },
+      {
+        "id": "fuel-book",
+        "label": "Read the yard fuel book",
+        "kind": "records",
+        "days": 1,
+        "teaser": "If it was yard fuel, it's in the book.",
+        "summary": "Small fills: 20 and 40 litres, a name and a machine on every line. Brennan signed for eleven jerry cans for the loaders. Not one of the 63 cardlock fills, which run 150 to 380 litres each, is in the book.",
+        "requires": [
+          "fact:fuel-book-rule"
+        ],
+        "reveals": [
+          "ev:fuel-book"
+        ],
+        "lines": [
+          "c2-06.lead.player.03"
+        ]
+      },
+      {
+        "id": "red-pickup",
+        "label": "Find the red pickup",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Three fills, a different truck.",
+        "summary": "The red pickup is Rollie Peake's, the night foreman. He fuelled the scale-house generator three times in a January cold snap when the site tank ran dry, and signed for it in the fuel book the next morning. He'll testify for Brennan anyway: \"Everybody fuelled from the cards under the old boss.\"",
+        "requires": [
+          "fact:red-pickup"
+        ],
+        "reveals": [
+          "fact:peake-signed"
+        ],
+        "lines": [
+          "c2-06.lead.player.04"
+        ]
+      },
+      {
+        "id": "other-customers",
+        "label": "Check the cardlock's other customers",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Did anyone else fill at the same times?",
+        "summary": "Forty trucking companies use the Ironbridge Cardlock. None of them has anything to do with Northline.",
+        "reveals": [],
+        "lines": [
+          "c2-06.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-old-boss",
+      "label": "Keep out what the old manager supposedly said",
+      "argument": "Rollie Peake will tell the court the retired manager said \"fuel what needs fuelling\". The retired manager isn't being called, and the rule changed in September anyway.",
+      "requires": [
+        "fact:fuel-book-rule"
+      ],
+      "grantedLines": [
+        "c2-06.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "c2-06.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to theft under $5,000",
+    "terms": "Brennan pleads guilty to theft under $5,000 and repays $4,000 to Northline. The theft over $5,000 charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:stills",
+        "ev:fuel-book",
+        "fact:his-pickup",
+        "fact:sold-diesel"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-06.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "parked-trucks",
+      "label": "Two parked trucks",
+      "summary": "Two trucks with their batteries out bought $11,800 of diesel, and the foreman held the key.",
+      "themes": [
+        {
+          "id": "batteries-out",
+          "label": "Batteries out",
+          "issues": [
+            "taking"
+          ],
+          "lines": [
+            "c2-06.opening.player.01"
+          ]
+        },
+        {
+          "id": "his-key",
+          "label": "His key",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-06.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-book",
+      "label": "The fuel book",
+      "requires": [
+        "ev:fuel-book"
+      ],
+      "shift": {
+        "dishonest": 4
+      },
+      "summary": "The yard's fuel rule was a signed book, written by Brennan himself; none of the cardlock fills are in it.",
+      "themes": [
+        {
+          "id": "he-wrote-it",
+          "label": "He wrote the rule",
+          "issues": [
+            "dishonest"
+          ],
+          "lines": [
+            "c2-06.opening.player.03"
+          ]
+        },
+        {
+          "id": "not-in-book",
+          "label": "Not one line",
+          "issues": [
+            "dishonest",
+            "taking"
+          ],
+          "lines": [
+            "c2-06.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-tank",
+      "label": "A tank in his pickup",
+      "requires": [
+        "fact:sold-diesel"
+      ],
+      "shift": {
+        "identity": 3,
+        "dishonest": 3
+      },
+      "summary": "His own silver pickup, a transfer tank in the box, forty-one times at the pump, and a neighbour buying diesel at sixty cents a litre.",
+      "themes": [
+        {
+          "id": "forty-one",
+          "label": "Forty-one times",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-06.opening.player.05"
+          ]
+        },
+        {
+          "id": "sixty-cents",
+          "label": "Sixty cents a litre",
+          "issues": [
+            "dishonest",
+            "taking"
+          ],
+          "lines": [
+            "c2-06.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "dunmore",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "dun-fills",
+          "topic": "The fills",
+          "lines": [
+            "c2-06.direct.player.01",
+            "c2-06.direct.dunmore.01"
+          ],
+          "effects": {
+            "taking": 6
+          }
+        },
+        {
+          "id": "dun-silver",
+          "topic": "The silver pickup",
+          "lines": [
+            "c2-06.direct.player.02",
+            "c2-06.direct.dunmore.02"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "requires": [
+            "ev:stills"
+          ]
+        },
+        {
+          "id": "dun-tank",
+          "topic": "Into the tank",
+          "lines": [
+            "c2-06.direct.player.03",
+            "c2-06.direct.dunmore.03"
+          ],
+          "effects": {
+            "taking": 6
+          },
+          "requires": [
+            "ev:stills"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dun-x-red",
+          "kind": "question",
+          "topic": "The red pickup",
+          "lines": [
+            "c2-06.cross.marr.01",
+            "c2-06.cross.dunmore.01"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:red-pickup"
+          ]
+        },
+        {
+          "id": "dun-x-nineteen",
+          "kind": "question",
+          "topic": "Nineteen with no camera",
+          "lines": [
+            "c2-06.cross.marr.02",
+            "c2-06.cross.dunmore.02"
+          ],
+          "effects": {
+            "identity": -3,
+            "taking": -2
+          }
+        },
+        {
+          "id": "dun-x-face",
+          "kind": "question",
+          "topic": "No face",
+          "lines": [
+            "c2-06.cross.marr.03",
+            "c2-06.cross.dunmore.03"
+          ],
+          "effects": {
+            "identity": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "haverstock",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "hav-parked",
+          "topic": "Parked trucks",
+          "lines": [
+            "c2-06.direct.player.04",
+            "c2-06.direct.haverstock.01"
+          ],
+          "effects": {
+            "taking": 9,
+            "dishonest": 3
+          },
+          "requires": [
+            "ev:roster"
+          ]
+        },
+        {
+          "id": "hav-book",
+          "topic": "The fuel book",
+          "lines": [
+            "c2-06.direct.player.05",
+            "c2-06.direct.haverstock.02"
+          ],
+          "effects": {
+            "dishonest": 7
+          },
+          "requires": [
+            "fact:fuel-book-rule"
+          ]
+        },
+        {
+          "id": "hav-truck",
+          "topic": "Whose truck",
+          "lines": [
+            "c2-06.direct.player.06",
+            "c2-06.direct.haverstock.03"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "requires": [
+            "ev:stills"
+          ]
+        },
+        {
+          "id": "hav-key",
+          "topic": "The key",
+          "lines": [
+            "c2-06.direct.player.07",
+            "c2-06.direct.haverstock.04"
+          ],
+          "effects": {
+            "identity": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hav-x-nail",
+          "kind": "impeach",
+          "topic": "A nail in the scale house",
+          "lines": [
+            "c2-06.cross.marr.04",
+            "c2-06.cross.haverstock.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "credibility": 40,
+          "requires": [
+            "fact:key-nail"
+          ],
+          "after": "said:hav-key"
+        },
+        {
+          "id": "hav-x-old",
+          "kind": "question",
+          "topic": "The old manager",
+          "lines": [
+            "c2-06.cross.marr.05",
+            "c2-06.cross.haverstock.02"
+          ],
+          "effects": {
+            "dishonest": -4
+          },
+          "requires": [
+            "fact:old-boss"
+          ]
+        },
+        {
+          "id": "hav-x-new",
+          "kind": "press",
+          "topic": "New broom",
+          "lines": [
+            "c2-06.cross.marr.06",
+            "c2-06.cross.haverstock.03"
+          ],
+          "effects": {
+            "dishonest": -4
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-06.cross.haverstock.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ostergaard",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 70,
+      "requires": [
+        "lead:ostergaard"
+      ],
+      "direct": [
+        {
+          "id": "ost-bought",
+          "topic": "Sixty cents a litre",
+          "lines": [
+            "c2-06.direct.player.08",
+            "c2-06.direct.ostergaard.01"
+          ],
+          "effects": {
+            "dishonest": 8,
+            "taking": 5
+          }
+        },
+        {
+          "id": "ost-calendar",
+          "topic": "The calendar",
+          "lines": [
+            "c2-06.direct.player.09",
+            "c2-06.direct.ostergaard.02"
+          ],
+          "effects": {
+            "identity": 6,
+            "taking": 3
+          }
+        },
+        {
+          "id": "ost-tank",
+          "topic": "From the tank",
+          "lines": [
+            "c2-06.direct.player.10",
+            "c2-06.direct.ostergaard.03"
+          ],
+          "effects": {
+            "identity": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ost-x-asked",
+          "kind": "question",
+          "topic": "Didn't ask",
+          "lines": [
+            "c2-06.cross.marr.07",
+            "c2-06.cross.ostergaard.01"
+          ],
+          "effects": {
+            "dishonest": -3
+          }
+        },
+        {
+          "id": "ost-x-deal",
+          "kind": "press",
+          "topic": "His own deal",
+          "lines": [
+            "c2-06.cross.marr.08",
+            "c2-06.cross.ostergaard.02"
+          ],
+          "effects": {
+            "dishonest": -3,
+            "identity": -3
+          },
+          "composure": 35,
+          "holdLines": [
+            "c2-06.cross.ostergaard.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brennan",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "bre-loose",
+          "topic": "How the yard ran",
+          "lines": [
+            "c2-06.direct.marr.01",
+            "c2-06.direct.brennan.01"
+          ],
+          "effects": {
+            "dishonest": -6
+          }
+        },
+        {
+          "id": "bre-equipment",
+          "topic": "Yard equipment",
+          "lines": [
+            "c2-06.direct.marr.02",
+            "c2-06.direct.brennan.02"
+          ],
+          "effects": {
+            "taking": -6,
+            "dishonest": -5
+          }
+        },
+        {
+          "id": "bre-nail",
+          "topic": "The nail",
+          "lines": [
+            "c2-06.direct.marr.03",
+            "c2-06.direct.brennan.03"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bre-x-tank",
+          "kind": "impeach",
+          "topic": "The site tank",
+          "lines": [
+            "c2-06.cross.player.01",
+            "c2-06.cross.brennan.01"
+          ],
+          "effects": {
+            "taking": 7
+          },
+          "credibility": 35,
+          "requires": [
+            "fact:site-tank"
+          ],
+          "after": "said:bre-equipment"
+        },
+        {
+          "id": "bre-x-book",
+          "kind": "impeach",
+          "topic": "He wrote the book",
+          "lines": [
+            "c2-06.cross.player.02",
+            "c2-06.cross.brennan.02"
+          ],
+          "effects": {
+            "dishonest": 8
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:fuel-book"
+          ],
+          "after": "said:bre-loose"
+        },
+        {
+          "id": "bre-x-arvid",
+          "kind": "impeach",
+          "topic": "Sixty cents a litre",
+          "lines": [
+            "c2-06.cross.player.03",
+            "c2-06.cross.brennan.03"
+          ],
+          "effects": {
+            "dishonest": 8,
+            "taking": 6
+          },
+          "credibility": 25,
+          "requires": [
+            "fact:sold-diesel"
+          ],
+          "after": "said:bre-equipment"
+        },
+        {
+          "id": "bre-x-pickup",
+          "kind": "question",
+          "topic": "His pickup",
+          "lines": [
+            "c2-06.cross.player.04",
+            "c2-06.cross.brennan.04"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "fact:his-pickup"
+          ]
+        },
+        {
+          "id": "bre-x-press",
+          "kind": "press",
+          "topic": "Eighteen years",
+          "lines": [
+            "c2-06.cross.player.05",
+            "c2-06.cross.brennan.05"
+          ],
+          "effects": {
+            "dishonest": 6
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-06.cross.brennan.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-06.broken.brennan.01"
+        ],
+        "effects": {
+          "dishonest": 9,
+          "identity": 7,
+          "taking": 7
+        }
+      }
+    },
+    {
+      "id": "peake",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "requires": [
+        "fact:red-pickup"
+      ],
+      "direct": [
+        {
+          "id": "pea-old-boss",
+          "topic": "The old boss",
+          "lines": [
+            "c2-06.direct.marr.04",
+            "c2-06.direct.peake.01"
+          ],
+          "effects": {
+            "dishonest": -6
+          },
+          "excludedBy": "exclude-old-boss"
+        },
+        {
+          "id": "pea-everyone",
+          "topic": "Everyone did it",
+          "lines": [
+            "c2-06.direct.marr.05",
+            "c2-06.direct.peake.02"
+          ],
+          "effects": {
+            "dishonest": -5,
+            "identity": -3
+          }
+        },
+        {
+          "id": "pea-nail",
+          "topic": "The nail",
+          "lines": [
+            "c2-06.direct.marr.06",
+            "c2-06.direct.peake.03"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pea-x-signed",
+          "kind": "impeach",
+          "topic": "Signed the next morning",
+          "lines": [
+            "c2-06.cross.player.06",
+            "c2-06.cross.peake.01"
+          ],
+          "effects": {
+            "dishonest": 7
+          },
+          "credibility": 40,
+          "requires": [
+            "fact:peake-signed"
+          ],
+          "after": "said:pea-everyone"
+        },
+        {
+          "id": "pea-x-size",
+          "kind": "question",
+          "topic": "Three hundred litres",
+          "lines": [
+            "c2-06.cross.player.07",
+            "c2-06.cross.peake.02"
+          ],
+          "effects": {
+            "taking": 5
+          }
+        },
+        {
+          "id": "pea-x-friend",
+          "kind": "question",
+          "topic": "A friend",
+          "lines": [
+            "c2-06.cross.player.08",
+            "c2-06.cross.peake.03"
+          ],
+          "effects": {
+            "dishonest": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "log-ex",
+      "name": "the cardlock log",
+      "description": "63 fills on the cards for trucks 14 and 22, November 9th to March 28th, 150 to 380 litres each: $11,800.",
+      "side": "claim",
+      "through": [
+        "dunmore",
+        "haverstock"
+      ],
+      "effects": {
+        "taking": 5
+      },
+      "requires": [
+        "ev:card-log"
+      ],
+      "lines": [
+        "c2-06.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "roster-ex",
+      "name": "the truck roster",
+      "description": "Trucks 14 and 22: parked November 4th, batteries pulled; returned to service April 2nd.",
+      "side": "claim",
+      "through": [
+        "haverstock",
+        "brennan"
+      ],
+      "effects": {
+        "taking": 6
+      },
+      "requires": [
+        "ev:roster"
+      ],
+      "lines": [
+        "c2-06.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "stills-ex",
+      "name": "the pump camera stills",
+      "description": "A silver pickup with a black headache rack and a transfer tank in the box, 41 fills; a red pickup, 3 fills.",
+      "side": "claim",
+      "through": [
+        "dunmore",
+        "brennan"
+      ],
+      "effects": {
+        "identity": 6
+      },
+      "requires": [
+        "ev:stills"
+      ],
+      "lines": [
+        "c2-06.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "book-ex",
+      "name": "the yard fuel book",
+      "description": "Jerry cans of 20 and 40 litres, each signed; Brennan signed eleven times. None of the 63 cardlock fills.",
+      "side": "claim",
+      "through": [
+        "haverstock",
+        "brennan",
+        "peake"
+      ],
+      "effects": {
+        "dishonest": 6,
+        "taking": 3
+      },
+      "requires": [
+        "ev:fuel-book"
+      ],
+      "lines": [
+        "c2-06.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "calendar-ex",
+      "name": "Mr. Ostergaard's calendar",
+      "description": "26 diesel loads from \"Kent\", December to March, with litres and cash paid.",
+      "side": "claim",
+      "through": [
+        "ostergaard",
+        "brennan"
+      ],
+      "effects": {
+        "dishonest": 6,
+        "identity": 4
+      },
+      "requires": [
+        "ev:calendar"
+      ],
+      "lines": [
+        "c2-06.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-batteries",
+      "party": "claim",
+      "label": "Batteries out",
+      "issue": "taking",
+      "delta": 6,
+      "needs": [
+        "exhibit:roster-ex"
+      ],
+      "lines": [
+        "c2-06.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-site-tank",
+      "party": "claim",
+      "label": "The site tank",
+      "issue": "taking",
+      "delta": 5,
+      "needs": [
+        "impeached:bre-x-tank"
+      ],
+      "lines": [
+        "c2-06.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-his-truck",
+      "party": "claim",
+      "label": "His truck",
+      "issue": "identity",
+      "delta": 7,
+      "needs": [
+        "said:dun-silver"
+      ],
+      "lines": [
+        "c2-06.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-calendar",
+      "party": "claim",
+      "label": "Twenty-six loads",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "exhibit:calendar-ex"
+      ],
+      "lines": [
+        "c2-06.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-he-wrote-it",
+      "party": "claim",
+      "label": "He wrote the rule",
+      "issue": "dishonest",
+      "delta": 7,
+      "needs": [
+        "impeached:bre-x-book"
+      ],
+      "lines": [
+        "c2-06.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-sixty-cents",
+      "party": "claim",
+      "label": "Sixty cents a litre",
+      "issue": "dishonest",
+      "delta": 7,
+      "needs": [
+        "impeached:bre-x-arvid"
+      ],
+      "lines": [
+        "c2-06.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-peake-signed",
+      "party": "claim",
+      "label": "Even Peake signed",
+      "issue": "dishonest",
+      "delta": 5,
+      "needs": [
+        "impeached:pea-x-signed"
+      ],
+      "lines": [
+        "c2-06.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-nail",
+      "party": "defence",
+      "label": "A key on a nail",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "impeached:hav-x-nail"
+      ],
+      "lines": [
+        "c2-06.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-nineteen",
+      "party": "defence",
+      "label": "Nineteen with no camera",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:dun-x-nineteen"
+      ],
+      "lines": [
+        "c2-06.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-old-boss",
+      "party": "defence",
+      "label": "\"Fuel what needs fuelling\"",
+      "issue": "dishonest",
+      "delta": -5,
+      "needs": [
+        "said:pea-old-boss"
+      ],
+      "lines": [
+        "c2-06.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-everybody",
+      "party": "defence",
+      "label": "Everybody did",
+      "issue": "dishonest",
+      "delta": -5,
+      "needs": [
+        "said:bre-loose"
+      ],
+      "lines": [
+        "c2-06.closing.marr.04"
+      ]
+    },
+    {
+      "id": "d-no-face",
+      "party": "defence",
+      "label": "No face",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:dun-x-face"
+      ],
+      "lines": [
+        "c2-06.closing.marr.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-06.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fuel cards at the Northline grain terminal. Two parked trucks bought eleven thousand eight hundred dollars of diesel this winter. The yard foreman keeps the card box key."
+    },
+    {
+      "id": "c2-06.intake.player.01",
+      "speaker": "player",
+      "text": "Who's defending?"
+    },
+    {
+      "id": "c2-06.intake.crake.02",
+      "speaker": "crake",
+      "text": "Gideon Marr. In front of Judge Okafor. This is Marr's best kind of case: a sloppy workplace, a dozen people with keys, and a foreman who'll say he was only doing what he was told."
+    },
+    {
+      "id": "c2-06.intake.crake.03",
+      "speaker": "crake",
+      "text": "So be exact. Marr punishes vagueness. Know which fill, which truck, which camera, which day."
+    },
+    {
+      "id": "c2-06.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "Whatever the yard's habits were, they didn't include filling a transfer tank in a private pickup sixty times and selling the diesel to a neighbour. Guilty."
+    },
+    {
+      "id": "c2-06.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Every fill, every truck, every camera. Marr had nothing vague to stand on. That's how you beat him."
+    },
+    {
+      "id": "c2-06.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On Mr. Brennan's plea, guilty of theft under five thousand dollars, with restitution of four thousand to Northline."
+    },
+    {
+      "id": "c2-06.outcome.crake.02",
+      "speaker": "crake",
+      "text": "He paid back a third and pleaded to a smaller theft than he committed. Marr will call that a good morning. Make sure you could say why it was yours too."
+    },
+    {
+      "id": "c2-06.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "On this record I can't separate Mr. Brennan's fills from a yard where fuel went everywhere. Not guilty."
+    },
+    {
+      "id": "c2-06.outcome.brennan.01",
+      "speaker": "brennan",
+      "text": "Eighteen years. You think I'd risk it for diesel?",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-06.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Marr made the yard the defendant. Find where it stopped being about Brennan."
+    },
+    {
+      "id": "c2-06.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c2-06.outcome.crake.04",
+      "speaker": "crake",
+      "text": "If you couldn't put him at the pump, you couldn't. Write down what you'd need next time."
+    },
+    {
+      "id": "c2-06.opening.marr.01",
+      "speaker": "marr",
+      "text": "Northline ran its yard on spare fuel cards, Your Honour. Loaders, the snow blower, the scale-house generator. Every foreman did it. The company knew."
+    },
+    {
+      "id": "c2-06.opening.marr.02",
+      "speaker": "marr",
+      "text": "The key to the card box hung on a nail in the scale house. Anyone who walked in could take a card."
+    },
+    {
+      "id": "c2-06.opening.marr.03",
+      "speaker": "marr",
+      "text": "The Crown will say sixty-three fills. I'll ask which ones, and who, and for what. Exactly."
+    },
+    {
+      "id": "c2-06.lead.dunmore.01",
+      "speaker": "dunmore",
+      "text": "Silver pickup, black rack, a hundred-gallon transfer tank in the box. Forty-one times. And a red one, three times. I'll give you everything I've got."
+    },
+    {
+      "id": "c2-06.lead.player.01",
+      "speaker": "player",
+      "text": "Registered to Kent Brennan. His insurance photos show the rack and the tank."
+    },
+    {
+      "id": "c2-06.lead.ostergaard.01",
+      "speaker": "ostergaard",
+      "text": "Sixty cents a litre. I didn't ask. I should have asked. It's all on my calendar, every load.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06.lead.player.02",
+      "speaker": "player",
+      "text": "Fourteen and twenty-two, parked with their batteries out from November to April. And the loaders have their own tank. They don't need a card at all."
+    },
+    {
+      "id": "c2-06.lead.haverstock.01",
+      "speaker": "haverstock",
+      "text": "Brennan helped me write the fuel book. September. Every jerry can, signed for. Whatever the old boss allowed, it ended then, and he knew it better than anybody."
+    },
+    {
+      "id": "c2-06.lead.player.03",
+      "speaker": "player",
+      "text": "Twenty litres here, forty there, every line signed. Not one of the cardlock fills. They're ten times the size."
+    },
+    {
+      "id": "c2-06.lead.player.04",
+      "speaker": "player",
+      "text": "Three fills, the night the site tank ran dry. And all three are in the fuel book, signed by Peake the next morning."
+    },
+    {
+      "id": "c2-06.lead.player.05",
+      "speaker": "player",
+      "text": "Forty trucking companies. A day to prove nobody else matters."
+    },
+    {
+      "id": "c2-06.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Granted. If the defence wants the old manager's words, it can bring the old manager. Mr. Peake can say what he did, not what he was told."
+    },
+    {
+      "id": "c2-06.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "Denied. It goes to what Mr. Brennan believed. I'll weigh it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06.offer.marr.01",
+      "speaker": "marr",
+      "text": "Theft under, four thousand back to Northline. That's generous given how the yard was run, and it saves Judge Okafor a day of fuel receipts. My client would like to keep his pension."
+    },
+    {
+      "id": "c2-06.opening.player.01",
+      "speaker": "player",
+      "text": "Trucks fourteen and twenty-two sat in the back row from November to April with their batteries in the shop. Their fuel cards bought eleven thousand eight hundred dollars of diesel."
+    },
+    {
+      "id": "c2-06.opening.player.02",
+      "speaker": "player",
+      "text": "The cards live in a locked box. The yard foreman keeps the key."
+    },
+    {
+      "id": "c2-06.opening.player.03",
+      "speaker": "player",
+      "text": "In September, Northline started a fuel book: every jerry can, signed for, on-site use only. Kent Brennan helped write it."
+    },
+    {
+      "id": "c2-06.opening.player.04",
+      "speaker": "player",
+      "text": "Not one of the sixty-three fills is in that book."
+    },
+    {
+      "id": "c2-06.opening.player.05",
+      "speaker": "player",
+      "text": "Forty-one times, the cardlock's camera shows a silver pickup with a black rack and a transfer tank. It's registered to Kent Brennan."
+    },
+    {
+      "id": "c2-06.opening.player.06",
+      "speaker": "player",
+      "text": "And all winter, his neighbour bought diesel from that tank at sixty cents a litre. Cash."
+    },
+    {
+      "id": "c2-06.direct.player.01",
+      "speaker": "player",
+      "text": "What do your records show for cards 14 and 22?"
+    },
+    {
+      "id": "c2-06.direct.dunmore.01",
+      "speaker": "dunmore",
+      "text": "Sixty-three fills, November 9th to March 28th. A hundred and fifty to three hundred and eighty litres each. Eleven thousand eight hundred dollars."
+    },
+    {
+      "id": "c2-06.direct.player.02",
+      "speaker": "player",
+      "text": "What does the camera show?"
+    },
+    {
+      "id": "c2-06.direct.dunmore.02",
+      "speaker": "dunmore",
+      "text": "On forty-one of them, the same silver pickup. Black headache rack, a transfer tank in the box."
+    },
+    {
+      "id": "c2-06.direct.player.03",
+      "speaker": "player",
+      "text": "Where does the fuel go?"
+    },
+    {
+      "id": "c2-06.direct.dunmore.03",
+      "speaker": "dunmore",
+      "text": "Into the transfer tank. You can see the nozzle in the box, not the pickup's own filler."
+    },
+    {
+      "id": "c2-06.cross.marr.01",
+      "speaker": "marr",
+      "text": "Three of the fills show a different truck entirely. A red one."
+    },
+    {
+      "id": "c2-06.cross.dunmore.01",
+      "speaker": "dunmore",
+      "text": "Three. Yes. Forty-one are the silver one."
+    },
+    {
+      "id": "c2-06.cross.marr.02",
+      "speaker": "marr",
+      "text": "And nineteen fills before December, no camera at all. You can't tell this court who made those."
+    },
+    {
+      "id": "c2-06.cross.dunmore.02",
+      "speaker": "dunmore",
+      "text": "No, I can't."
+    },
+    {
+      "id": "c2-06.cross.marr.03",
+      "speaker": "marr",
+      "text": "Your camera points at the pump. It never shows a driver's face, does it?"
+    },
+    {
+      "id": "c2-06.cross.dunmore.03",
+      "speaker": "dunmore",
+      "text": "It shows the truck and the hand on the nozzle. Not faces."
+    },
+    {
+      "id": "c2-06.direct.player.04",
+      "speaker": "player",
+      "text": "Where were trucks 14 and 22 this winter, and how are the yard machines fuelled?"
+    },
+    {
+      "id": "c2-06.direct.haverstock.01",
+      "speaker": "haverstock",
+      "text": "Back row, batteries out, November to April. They didn't burn a drop. The loaders and the blower fill from our own tank on site. Nobody needs a card for yard machines."
+    },
+    {
+      "id": "c2-06.direct.player.05",
+      "speaker": "player",
+      "text": "What was the fuel rule this winter?"
+    },
+    {
+      "id": "c2-06.direct.haverstock.02",
+      "speaker": "haverstock",
+      "text": "The fuel book. Every jerry can, a name and a machine. Mr. Brennan helped me write it in September."
+    },
+    {
+      "id": "c2-06.direct.player.06",
+      "speaker": "player",
+      "text": "Do you recognize the pickup in these stills?"
+    },
+    {
+      "id": "c2-06.direct.haverstock.03",
+      "speaker": "haverstock",
+      "text": "That's Kent's. The black rack, the tank. It's parked by the scale house every shift."
+    },
+    {
+      "id": "c2-06.direct.player.07",
+      "speaker": "player",
+      "text": "Who has a key to the card box?"
+    },
+    {
+      "id": "c2-06.direct.haverstock.04",
+      "speaker": "haverstock",
+      "text": "Mr. Brennan, on his ring. I keep the only spare in my desk."
+    },
+    {
+      "id": "c2-06.cross.marr.04",
+      "speaker": "marr",
+      "text": "\"On his ring.\" You've walked into the scale house this winter and seen that key hanging on the nail by the door, haven't you, Mr. Haverstock? More than once."
+    },
+    {
+      "id": "c2-06.cross.haverstock.01",
+      "speaker": "haverstock",
+      "text": "I... once or twice. I told them to stop.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06.cross.marr.05",
+      "speaker": "marr",
+      "text": "Before you arrived, foremen fuelled whatever needed fuelling from those cards. For years."
+    },
+    {
+      "id": "c2-06.cross.haverstock.02",
+      "speaker": "haverstock",
+      "text": "Before September. Not after."
+    },
+    {
+      "id": "c2-06.cross.marr.06",
+      "speaker": "marr",
+      "text": "You arrived in September with a new book and an old foreman you wanted gone. This prosecution solved that, didn't it?"
+    },
+    {
+      "id": "c2-06.cross.haverstock.03",
+      "speaker": "haverstock",
+      "text": "That's... I never wanted him gone! I asked him to help write the book!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-06.cross.haverstock.04",
+      "speaker": "haverstock",
+      "text": "I asked him to help write the rules, Counsel. That's not how you push a man out.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06.direct.player.08",
+      "speaker": "player",
+      "text": "Did you buy diesel from Mr. Brennan?"
+    },
+    {
+      "id": "c2-06.direct.ostergaard.01",
+      "speaker": "ostergaard",
+      "text": "All winter. Sixty cents a litre, cash. He said it was leftover from work.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06.direct.player.09",
+      "speaker": "player",
+      "text": "How do you know when?"
+    },
+    {
+      "id": "c2-06.direct.ostergaard.02",
+      "speaker": "ostergaard",
+      "text": "I write every load on the calendar by the phone. Twenty-six loads. My wife makes me."
+    },
+    {
+      "id": "c2-06.direct.player.10",
+      "speaker": "player",
+      "text": "How did he deliver it?"
+    },
+    {
+      "id": "c2-06.direct.ostergaard.03",
+      "speaker": "ostergaard",
+      "text": "From the tank in his silver pickup. Straight into my bulk tank."
+    },
+    {
+      "id": "c2-06.cross.marr.07",
+      "speaker": "marr",
+      "text": "You never asked where it came from. You don't know that it was Northline's fuel."
+    },
+    {
+      "id": "c2-06.cross.ostergaard.01",
+      "speaker": "ostergaard",
+      "text": "No. I didn't ask. Nobody sells diesel for sixty cents, though.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06.cross.marr.08",
+      "speaker": "marr",
+      "text": "You're here because the police told you that you could be charged for buying stolen fuel, aren't you, Mr. Ostergaard? You'd say anything to keep your farm out of it."
+    },
+    {
+      "id": "c2-06.cross.ostergaard.02",
+      "speaker": "ostergaard",
+      "text": "They... they did say that. I'm not lying!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-06.cross.ostergaard.03",
+      "speaker": "ostergaard",
+      "text": "I wrote it on the calendar before any police ever came, sir. Look at it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06.direct.marr.01",
+      "speaker": "marr",
+      "text": "How was fuel handled at Northline?"
+    },
+    {
+      "id": "c2-06.direct.brennan.01",
+      "speaker": "brennan",
+      "text": "Eighteen years, if a machine needed fuel, you fuelled it. The cards were there for that. Everybody did."
+    },
+    {
+      "id": "c2-06.direct.marr.02",
+      "speaker": "marr",
+      "text": "What did you use the cards for?"
+    },
+    {
+      "id": "c2-06.direct.brennan.02",
+      "speaker": "brennan",
+      "text": "Yard equipment. The loaders, the blower, the generator in cold snaps. I hauled it in the tank because it's easier than jerry cans."
+    },
+    {
+      "id": "c2-06.direct.marr.03",
+      "speaker": "marr",
+      "text": "Where was the card box key?"
+    },
+    {
+      "id": "c2-06.direct.brennan.03",
+      "speaker": "brennan",
+      "text": "On the nail in the scale house half the time. Anybody could grab it."
+    },
+    {
+      "id": "c2-06.cross.player.01",
+      "speaker": "player",
+      "text": "Yard equipment. The loaders and the blower fill from Northline's own tank on site. Mr. Haverstock says nobody needs a card for them. Why would you haul diesel in?"
+    },
+    {
+      "id": "c2-06.cross.brennan.01",
+      "speaker": "brennan",
+      "text": "The site tank... ran low sometimes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06.cross.player.02",
+      "speaker": "player",
+      "text": "Everybody did. Until September, when you helped Mr. Haverstock write the fuel book. Every jerry can, signed for. You signed it eleven times. Why is not one of these sixty-three fills in it?"
+    },
+    {
+      "id": "c2-06.cross.brennan.02",
+      "speaker": "brennan",
+      "text": "Those weren't... I didn't think the big fills counted.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06.cross.player.03",
+      "speaker": "player",
+      "text": "Yard equipment. Arvid Ostergaard bought twenty-six loads of diesel from the tank in your pickup this winter, at sixty cents a litre. Is Mr. Ostergaard's bulk tank yard equipment?"
+    },
+    {
+      "id": "c2-06.cross.brennan.03",
+      "speaker": "brennan",
+      "text": "Arvid's... that was my own fuel. Some of it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-06.cross.player.04",
+      "speaker": "player",
+      "text": "The silver pickup with the black rack and the transfer tank, forty-one times at the cardlock. That's your truck."
+    },
+    {
+      "id": "c2-06.cross.brennan.04",
+      "speaker": "brennan",
+      "text": "It's my truck. Lots of people borrow it."
+    },
+    {
+      "id": "c2-06.cross.player.05",
+      "speaker": "player",
+      "text": "Eighteen years, Mr. Brennan. You knew exactly what that card box was for, and you knew exactly what Arvid's money was for, didn't you?"
+    },
+    {
+      "id": "c2-06.cross.brennan.05",
+      "speaker": "brennan",
+      "text": "The pension's not enough! You know what diesel costs out there?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-06.cross.brennan.06",
+      "speaker": "brennan",
+      "text": "I know the yard better than anybody, Counsel. That's all I know.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06.broken.brennan.01",
+      "speaker": "brennan",
+      "text": "It started with the generator. Then Arvid asked. It's just diesel. Northline's got a terminal full of money.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-06.direct.marr.04",
+      "speaker": "marr",
+      "text": "What did the previous manager tell foremen about fuel?"
+    },
+    {
+      "id": "c2-06.direct.peake.01",
+      "speaker": "peake",
+      "text": "\"Fuel what needs fuelling.\" His exact words. Twenty years of that."
+    },
+    {
+      "id": "c2-06.direct.marr.05",
+      "speaker": "marr",
+      "text": "Did you use the fuel cards yourself?"
+    },
+    {
+      "id": "c2-06.direct.peake.02",
+      "speaker": "peake",
+      "text": "Course I did. Generator, January, minus forty. So did everybody."
+    },
+    {
+      "id": "c2-06.direct.marr.06",
+      "speaker": "marr",
+      "text": "Where was the card box key?"
+    },
+    {
+      "id": "c2-06.direct.peake.03",
+      "speaker": "peake",
+      "text": "On the nail. I took it off the nail myself."
+    },
+    {
+      "id": "c2-06.cross.player.06",
+      "speaker": "player",
+      "text": "Your three fills, the night the site tank ran dry. You signed for every one of them in the fuel book the next morning. Why sign, if everybody just did it?"
+    },
+    {
+      "id": "c2-06.cross.peake.01",
+      "speaker": "peake",
+      "text": "Because that's the rule now. Since September.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06.cross.player.07",
+      "speaker": "player",
+      "text": "How much diesel does the scale-house generator hold?"
+    },
+    {
+      "id": "c2-06.cross.peake.02",
+      "speaker": "peake",
+      "text": "Sixty litres, maybe."
+    },
+    {
+      "id": "c2-06.cross.player.08",
+      "speaker": "player",
+      "text": "You and Mr. Brennan have worked together for fifteen years."
+    },
+    {
+      "id": "c2-06.cross.peake.03",
+      "speaker": "peake",
+      "text": "Sixteen. He's a good man."
+    },
+    {
+      "id": "c2-06.exhibit.player.01",
+      "speaker": "player",
+      "text": "The cardlock's log for cards fourteen and twenty-two."
+    },
+    {
+      "id": "c2-06.exhibit.player.02",
+      "speaker": "player",
+      "text": "The yard's roster. Batteries out, November to April."
+    },
+    {
+      "id": "c2-06.exhibit.player.03",
+      "speaker": "player",
+      "text": "The pump camera. Look at the rack, and the tank in the box."
+    },
+    {
+      "id": "c2-06.exhibit.player.04",
+      "speaker": "player",
+      "text": "The yard fuel book. Every line signed. Look for the cardlock fills."
+    },
+    {
+      "id": "c2-06.exhibit.player.05",
+      "speaker": "player",
+      "text": "Mr. Ostergaard's kitchen calendar. Twenty-six loads."
+    },
+    {
+      "id": "c2-06.closing.player.01",
+      "speaker": "player",
+      "text": "Two trucks with their batteries in the shop can't burn eleven thousand eight hundred dollars of diesel."
+    },
+    {
+      "id": "c2-06.closing.player.02",
+      "speaker": "player",
+      "text": "Yard machines fill from the yard's own tank. Nobody needed a card for them."
+    },
+    {
+      "id": "c2-06.closing.player.03",
+      "speaker": "player",
+      "text": "Forty-one times, his silver pickup with his tank in the box."
+    },
+    {
+      "id": "c2-06.closing.player.04",
+      "speaker": "player",
+      "text": "Twenty-six loads from Kent, on a farmer's calendar."
+    },
+    {
+      "id": "c2-06.closing.player.05",
+      "speaker": "player",
+      "text": "He helped write the fuel book, and then kept his fills out of it."
+    },
+    {
+      "id": "c2-06.closing.player.06",
+      "speaker": "player",
+      "text": "Yard practice doesn't include selling the yard's diesel to a neighbour for cash."
+    },
+    {
+      "id": "c2-06.closing.player.07",
+      "speaker": "player",
+      "text": "Even the defence's own witness signed the book for three fills."
+    },
+    {
+      "id": "c2-06.closing.marr.01",
+      "speaker": "marr",
+      "text": "The key hung on a nail. The manager saw it there himself."
+    },
+    {
+      "id": "c2-06.closing.marr.02",
+      "speaker": "marr",
+      "text": "Nineteen fills that no camera saw."
+    },
+    {
+      "id": "c2-06.closing.marr.03",
+      "speaker": "marr",
+      "text": "Twenty years of \"fuel what needs fuelling\". You don't unlearn that in a September."
+    },
+    {
+      "id": "c2-06.closing.marr.04",
+      "speaker": "marr",
+      "text": "Everyone fuelled from those cards. The company knew."
+    },
+    {
+      "id": "c2-06.closing.marr.05",
+      "speaker": "marr",
+      "text": "And the camera never shows a face."
+    },
+    {
+      "id": "c2-06.recall.crake.01",
+      "speaker": "crake",
+      "text": "You beat Marr on Sandvik by being exact about every deposit. Do it again with every litre."
+    },
+    {
+      "id": "c2-06.recall.crake.02",
+      "speaker": "crake",
+      "text": "Marr beat you on Sandvik. He found the vague spot. There will be one here too; find it first."
+    },
+    {
+      "id": "c2-06.recall.crake.03",
+      "speaker": "crake",
+      "text": "You took Marr's offer on Sandvik. He'll offer again here, lower. Know your number before he says his."
+    },
+    {
+      "id": "c2-06.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Crown, I remember a witness you pushed too hard. Mr. Ostergaard is a farmer who bought cheap diesel, not a gang boss.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Crown. You were well prepared last time. A records case rewards that. So do I."
+    },
+    {
+      "id": "c2-06.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Crown. I remember a lot of wasted time last trial. Records cases have a lot of time in them to waste. Please don't.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06.recall.marr.01",
+      "speaker": "marr",
+      "text": "Crown. I've reread your last closing. Twice. It was very exact. I've billed my client for the rereading."
+    },
+    {
+      "id": "c2-06.recall.marr.02",
+      "speaker": "marr",
+      "text": "Crown. Good to see you. I'll try to be as precise as last time."
+    },
+    {
+      "id": "c2-06.recall.marr.03",
+      "speaker": "marr",
+      "text": "You took my number last time. I've brought a smaller one."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-03-new-name:win"
+      ],
+      "lines": [
+        "c2-06.recall.crake.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-03-new-name:loss"
+      ],
+      "lines": [
+        "c2-06.recall.crake.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-03-new-name:partial"
+      ],
+      "lines": [
+        "c2-06.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-06.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-06.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-06.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-06.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-06.recall.marr.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:deal"
+      ],
+      "unless": [
+        "memory:marr:beaten",
+        "memory:marr:lost"
+      ],
+      "lines": [
+        "c2-06.recall.marr.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "fuel-card-halves",
+    "name": "A fuel card cut in half",
+    "description": "Card 14, from Lorne Haverstock, in an envelope from the Northline scale house: \"Retired. The box has a combination lock now.\""
+  }
+}

@@ -69,6 +69,8 @@ Provincial Police.
 | **Bearing Tags** | Maker of small GPS trackers; accounts tied to an email and a card. | c2-04 |
 | **Carrow Transit** | The city buses. The night 9 runs from Westbank General past the care homes on the west side; operators sit behind a safety screen. | d2-05 |
 | **Holloway Yard & Snow** | Gordon Holloway's landscaping and snow-clearing business; the crew wear dark parkas with reflective stripes. | c2-05 |
+| **Northline Grain Terminal** | Grain terminal in Ironbridge; fleet fuel cards kept in a locked box in the scale house; a yard fuel book since September. | c2-06 |
+| **Ironbridge Cardlock** | Commercial fuel station in Ironbridge; forty trucking companies; a pump camera since December. | c2-06 |
 
 ## The justice system (simplified on purpose)
 
