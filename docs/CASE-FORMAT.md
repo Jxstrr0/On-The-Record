@@ -42,6 +42,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `court` | `provincial`, `kings-bench`, `appeal` |
 | `playerParty` | `defence` or `claim` (Crown or plaintiff) |
 | `path`, `stage`, `difficulty` | `defence`/`crown`/`shared`, 1 to 4, 1 to 5 |
+| `area` | optional, stage 4: the practice area for the founder's firm, `criminal`, `corporate` or `injury`. Default: criminal for a criminal case, injury for a civil one (`docs/TRIAL-RULES.md` "Your own firm") |
 | `verdictBy` | `judge` or `jury` |
 | `intake` | `charge`, `summary`, `client` (cast id), `prepDays` |
 | `cast` | everyone who speaks: `id`, `name`, `role`, `recurring` |

@@ -17,7 +17,7 @@ const LINE_ID = /^[a-z0-9][a-z0-9.-]*$/;
 
 /** Ids the career supplies (judge and rival memory, earlier cases), not the case. */
 export const fromCareer = (id: string): boolean => id.startsWith('memory:') || id.startsWith('past:') || id.startsWith('firm:');
-const MEMORY_ID = /^(memory:[a-z0-9-]+:(met|respect|wary|bully|beaten|beaten-twice|lost|deal)|past:[a-z0-9-]+(:(win|partial|loss))?|firm:(mentor:[a-z0-9-]+|colleague:[a-z0-9-]+(:(win|partial|loss))?))$/;
+const MEMORY_ID = /^(memory:[a-z0-9-]+:(met|respect|wary|bully|beaten|beaten-twice|lost|deal)|past:[a-z0-9-]+(:(win|partial|loss))?|firm:(mentor:[a-z0-9-]+|colleague:[a-z0-9-]+(:(win|partial|loss))?|focus:(criminal|corporate|injury)|staff:[a-z0-9-]+))$/;
 
 export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Report {
   const errors: string[] = [];
@@ -76,6 +76,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   // An appeal's issues are its grounds: two to five.
   const fewest = appeal ? 2 : 3;
   if (strict && (c.issues.length < fewest || c.issues.length > 5)) err(`A ${appeal ? 'Court of Appeal file needs 2' : 'case needs 3'} to 5 ${appeal ? 'grounds' : 'issues'} (has ${c.issues.length})`);
+  if (c.area && !['criminal', 'corporate', 'injury'].includes(c.area)) err(`Unknown practice area "${c.area}"`);
   for (const i of c.issues) {
     if (i.start < 0 || i.start > 100) err(`Issue "${i.id}" starts outside 0 to 100`);
     if (i.remedy && !appeal) err(`Issue "${i.id}" has a remedy, but only a Court of Appeal ground has one`);

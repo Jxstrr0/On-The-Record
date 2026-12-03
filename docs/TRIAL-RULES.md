@@ -289,3 +289,43 @@ Stage 3 opens the firm, light (`game/rules/firm.ts`, `cases/career/firm.json`):
 
 Cases can gate scenes on `firm:mentor:<junior id>`. Everything is worked out
 from the career (its firm seed, picks and mentor), so nothing else is saved.
+
+## Your own firm
+
+Stage 4: both paths found their own defence firm (`game/rules/practice.ts`,
+`cases/career/firm.json` `practice`). The docket shows a "Your firm" card:
+
+- **Clients.** Each slot offers two clients (Kelbo, 3 December 2026). The
+  founder takes one; the firm takes the other.
+- **Delegate.** The passed client goes to the best associate already on staff
+  for its area (criminal, corporate or injury), or to a contract lawyer
+  (skill 0.6) while the firm has none. The result is rolled once from the
+  firm seed like a stage 3 colleague's, so it never changes, and cases can
+  remember it the same way (`firm:colleague:<case id>:<outcome>`).
+- **Focus.** Before the first stage 4 file the founder chooses, once, what
+  the firm is known for. Files in that area get one more prep day (the
+  referral arrives early), the firm's associates add 0.1 to their chance on
+  them, and the founder's wins in it add 2 more firm health. (The plan had
+  the focus change which files arrive; with the 16 files written as fixed
+  pairs, it shapes how the firm does with them instead.)
+- **Hire.** After each of the founder's stage 4 verdicts, the next pair stays
+  shut until the founder hires one of the four staff written in advance, or
+  nobody. Everyone hired stays and helps on every file after:
+
+| Who | Kind | What they bring |
+| --- | --- | --- |
+| Orla Ishikawa | Associate, criminal (0.85) | `second-chair` on the founder's files |
+| Obi Abara | Associate, corporate and injury (0.85) | Takes those files you pass, and wins more of them |
+| Zofia Brandao | Investigator | `prep-day` |
+| Lucien Halasz | Paralegal | `jury-reader`: the jury's and the bench's leans stay visible |
+
+  Perks add at most 2 prep days in all (a mentored junior, the investigator,
+  the focus).
+- **Firm health.** One number out of 100, starting at 40: each of the
+  founder's stage 4 results (win +8, partial +3, loss −5), each delegated
+  result (+4, +1, −3) and each hire (+2). At 65 the founder becomes a named
+  partner, at 85 managing partner. No billing screen. Tuning in
+  `TUNING.practice`.
+
+Cases can gate scenes on `firm:focus:<area>` and `firm:staff:<id>` (staff
+hired before the file's slot).

@@ -2732,6 +2732,34 @@
       "status": "cast",
       "voice": "James A. Spillane - Narrator",
       "voice_id": "JYS55IxaZjstFRi7f2Uv"
+    },
+    "ishikawa": {
+      "name": "Orla Ishikawa",
+      "direction": "Early thirties, Northmark (Canadian) English. Quick, direct, a little restless; a Legal Aid lawyer who talks fast and means it.",
+      "status": "cast",
+      "voice": "Lauren - Immersive, Gripping Narrator",
+      "voice_id": "wcxHjmDxxWpJJnP7rNHh"
+    },
+    "abara": {
+      "name": "Obi Abara",
+      "direction": "Mid-thirties, Northmark (Canadian) English. Smooth big-firm polish with a dry edge; easy confidence, never loud.",
+      "status": "cast",
+      "voice": "Easton - The Conversationalist",
+      "voice_id": "tNVtBIMx6qIDsEVlHPHg"
+    },
+    "brandao": {
+      "name": "Zofia Brandao",
+      "direction": "Early fifties, Northmark (Canadian) English. A former detective: low, a little rasp, plain words, no hurry.",
+      "status": "cast",
+      "voice": "Kate - Warm, Rich, Subtle Rasp",
+      "voice_id": "RhfmmvSZVnheoyx94YLE"
+    },
+    "halasz": {
+      "name": "Lucien Halasz",
+      "direction": "Early sixties, Northmark (Canadian) English. A retired court reporter: calm, precise, dry humour, every word placed.",
+      "status": "cast",
+      "voice": "David Baker confident calm mature male",
+      "voice_id": "fxnZk29PIJ3WKEC9MDEo"
     }
   }
 }

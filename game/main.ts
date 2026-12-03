@@ -5,8 +5,11 @@
 import stages from '../cases/career/stages.json';
 import { progress, type Review } from './rules/promotion.ts';
 import type { CaseFile } from './rules/types.ts';
+import { TUNING } from './rules/tuning.ts';
 import { CATALOG, FIRM } from './cases.ts';
 import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
+import { AREAS, canChooseFocus, chooseFocus, focusOf, hire, hired, hireable } from './rules/practice.ts';
+import type { FirmView } from './ui/docket.ts';
 import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
@@ -116,10 +119,38 @@ function docket(): void {
       if (chooseMentor(career, id, FIRM)) saveCareer(career);
       docket();
     },
+    firm: firmView(career, prog.stage),
     packs: CATALOG.packSections(career, prog.stage).filter((p) => p.cases.length),
     onHome: home,
   });
   window.scrollTo(0, 0);
+}
+
+/** Stage 4: the founder's own firm on the docket (game/rules/practice.ts); null before it opens. */
+function firmView(career: ReturnType<typeof loadCareer>, stage: number): FirmView | null {
+  const practice = FIRM.practice;
+  const health = CATALOG.health(career);
+  if (!practice || !health || stage < practice.opensAt) return null;
+  const P = TUNING.practice;
+  const focus = focusOf(career);
+  const phase = CATALOG.firmPhase(career);
+  return {
+    health,
+    nextTitle: health.value < P.named ? { title: 'Named partner', at: P.named } : health.value < P.managing ? { title: 'Managing partner', at: P.managing } : null,
+    focus: focus ? { area: focus, label: practice.focus[focus].label } : null,
+    focusChoices: canChooseFocus(career, stage, practice) ? AREAS.map((area) => ({ area, ...practice.focus[area] })) : null,
+    onChooseFocus: (area) => {
+      if (chooseFocus(career, area)) saveCareer(career);
+      docket();
+    },
+    team: hired(career, practice, CATALOG.allSlots(career.path)),
+    hiring: phase ? { slotId: phase.id, staff: hireable(career, practice) } : null,
+    staffLine: (id) => FIRM.lines.find((l) => l.id === id)?.text ?? '',
+    onHire: (slotId, staffId) => {
+      if (hire(career, slotId, staffId, practice)) saveCareer(career);
+      docket();
+    },
+  };
 }
 
 function play(caseId: string, fresh: boolean): void {
