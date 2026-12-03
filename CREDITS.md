@@ -68,7 +68,8 @@ The arms of Northmark on the courtroom wall are invented for the game and
 built in code (`art/court/corner.py`). The Provincial Court room
 (`art/court/provincial.py`) and the stage 1 office (`art/office/stage1.py`)
 are built in code too, including the building seen from the office window,
-which is a picture the script paints.
+which is a picture the script paints. So are the clients' mementos on the
+office shelves (`art/office/mementos.py`).
 
 ## Voice
 
