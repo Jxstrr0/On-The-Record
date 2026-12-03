@@ -5,5 +5,7 @@
   plays the case with every skill level and investigation strategy and prints
   win, partial and loss rates.
 
+- `shots.cjs`: screenshot tour of the text prototype (needs Playwright).
+
 The case validator lives in `game/rules/validate.ts` and runs in the tests.
 Coming: lip-sync bake and voice sheet tools.

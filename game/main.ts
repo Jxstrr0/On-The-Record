@@ -1,7 +1,24 @@
 // On the Record: the game's entry point.
-// For now it shows the title card. The text-only trial prototype and the
-// 3D scenes plug in here as they are built (see docs/STATUS.md).
+// The title card leads into the text prototype of case 1. The 3D office and
+// courtroom plug in here as they are built (see docs/STATUS.md).
+import caseData from '../cases/d1-01-porch-light/case.json';
+import type { CaseFile } from './rules/types.ts';
+import { PlayScreen } from './ui/play.ts';
+import { loadRun } from './ui/save.ts';
 import { renderTitle } from './ui/title.ts';
 
+const CASE = caseData as unknown as CaseFile;
 const app = document.getElementById('app');
-if (app) renderTitle(app, __GAME_VERSION__);
+
+function title(): void {
+  if (!app) return;
+  renderTitle(app, {
+    version: __GAME_VERSION__,
+    caseTitle: CASE.title,
+    hasSave: loadRun(CASE.id) !== null,
+    onPlay: (fresh) => new PlayScreen(app, CASE, title, fresh),
+  });
+  window.scrollTo(0, 0);
+}
+
+title();
