@@ -42,6 +42,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.66.1.0.** The things on the player's desk are
+  real models now (`art/office/desk.py`): a laptop with keys, trackpad and a
+  glowing screen, a desk phone with a handset, coiled cord and keypad, a
+  manila case file with its papers and tab, a mug, a pen and sticky notes.
+  They are lit live with the plant (`office1_props.glb`) and cast their
+  shadows into both offices' bake. The Laptop and Phone get their own camera
+  shots, and the Crown's shelf reads "What the cases left behind". Build 3D
+  can now rebuild just the offices.
 - **3 December 2026, 0.66.0.0.** The Court of Appeal hearing, stage 4's
   new court (`game/rules/panel.ts`, rules in `docs/TRIAL-RULES.md`, format
   in `docs/CASE-FORMAT.md`). It runs on the trial engine: the issues are the

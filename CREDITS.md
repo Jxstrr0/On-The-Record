@@ -71,7 +71,8 @@ built in code (`art/court/corner.py`). The Provincial Court room
 (`art/court/provincial.py`) and the stage 1 office (`art/office/stage1.py`)
 are built in code too, including the building seen from the office window,
 which is a picture the script paints. So are the clients' mementos on the
-office shelves (`art/office/mementos.py`).
+office shelves (`art/office/mementos.py`) and the things on the player's desk:
+the laptop, desk phone, case file and mug (`art/office/desk.py`).
 
 ## Voice
 
