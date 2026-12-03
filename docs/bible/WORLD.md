@@ -68,6 +68,7 @@ Provincial Police.
 | **Ferryman Credit Union** | Credit union on Ferry Street; Dominic Fyfe does its small-business lending. | c2-03 |
 | **Bearing Tags** | Maker of small GPS trackers; accounts tied to an email and a card. | c2-04 |
 | **Carrow Transit** | The city buses. The night 9 runs from Westbank General past the care homes on the west side; operators sit behind a safety screen. | d2-05 |
+| **Holloway Yard & Snow** | Gordon Holloway's landscaping and snow-clearing business; the crew wear dark parkas with reflective stripes. | c2-05 |
 
 ## The justice system (simplified on purpose)
 
@@ -81,6 +82,7 @@ recognisably Canadian, never a law lesson.
 | **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
+| **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05). |
 | **Northmark Provincial Police** | Rural policing. |
 | **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). |
 | **Legal Aid Northmark** | Where many first clients come from. |

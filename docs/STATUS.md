@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 5 of 10 (d2-01 to d2-05). Crown: 4 of 10 (c2-01 to c2-04). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 5 of 10 (d2-01 to d2-05). Crown: 5 of 10 (c2-01 to c2-05). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,18 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.28.0.0.** Crown stage 2, case 5: R. v. Holloway
+  (`c2-05-garage-fire`, Judge Lisle, Haldane, difficulty 3). Arson to
+  defraud an insurer: a garage on Gault Street burns, the owner had nearly
+  tripled his insurance and claimed a snowmobile that was in his brother-in-
+  law's shed. The defence's block heater cord is real and already disclosed;
+  the Crown has to meet it honestly (the investigator's "undetermined" first
+  note is disclosed too), and the theory that puts the cord first is the
+  strongest. A Crown motion admits the accused's recorded statement to the
+  insurer. Bots: no prep loses; planned prep wins 99% (expert) and 97%
+  (average); without the scene walk or without the padlock, most routes
+  lose.
 
 - **3 December 2026, 0.27.0.0.** Stage 2, defence case 5: R. v. Pahl
   (`d2-05-night-nine`). A 67-year-old type 1 diabetic shoved a bus driver at
