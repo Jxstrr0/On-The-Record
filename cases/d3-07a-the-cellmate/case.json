@@ -10,7 +10,7 @@
   "verdictBy": "jury",
   "intake": {
     "charge": "Second-degree murder",
-    "summary": "Just after midnight on a Saturday in June, Wes Kalinowski, 41, was stabbed once in the lot behind the Ferry Street Tavern in the Flats and died on the gravel. Earlier that night he and Danh Tran had argued at the bar over $3,000 Wes owed him. No knife, no camera, no blood on Danh. Six weeks later, a remand prisoner named Lyle Pask told Detective Sergeant Hask that Danh had confessed to him in their shared cell. Danh has been in custody since. He says he walked home along the river and went to bed.",
+    "summary": "Just after midnight on a Saturday in June, Wes Kalinowski, 41, was stabbed once in the lot behind the Ferry Street Tavern in the Flats and died on the gravel. Earlier that night he and Danh Tran had argued at the bar over $3,000 Wes owed him. No knife, no camera, no blood on Danh. He was arrested two days later on the argument and a neighbour's description of a man in a grey hoodie, and he's been in remand since. In August, a remand prisoner named Lyle Pask told Detective Sergeant Hask that Danh had confessed to him in their shared cell. Danh says he walked home along the river and went to bed.",
     "client": "tran",
     "prepDays": 6,
     "lines": [
@@ -1369,7 +1369,7 @@
     {
       "id": "d3-07a.lead.kaur.01",
       "speaker": "kaur",
-      "text": "\"At police request\" is a line I write maybe twice a year. I remember this one because the sergeant brought donuts."
+      "text": "\"At police request\" is a line I write maybe twice a year. I remember this one because the sergeant came down to ask in person. They usually phone."
     },
     {
       "id": "d3-07a.lead.odell.01",
@@ -1556,7 +1556,7 @@
     {
       "id": "d3-07a.direct.pask.01",
       "speaker": "pask",
-      "text": "He said Wes came at him in the lot, face to face, and he stuck him in the chest. Then he threw the knife in the river."
+      "text": "He said, 'Wes came at me face to face, so I stuck him in the chest. Threw the knife in the river.'"
     },
     {
       "id": "d3-07a.direct.duquette.08",
@@ -1603,12 +1603,12 @@
     {
       "id": "d3-07a.cross.player.09",
       "speaker": "player",
-      "text": "You played chess with Danh every night for a month. Did he ever talk about Wes before the night Detective Sergeant Hask visited?"
+      "text": "A month of chess with Danh, every night. When did he first mention Wes?"
     },
     {
       "id": "d3-07a.cross.pask.03",
       "speaker": "pask",
-      "text": "Not before. No."
+      "text": "The last week. The week I had his binder. That's when people get comfortable."
     },
     {
       "id": "d3-07a.cross.player.10",
@@ -1629,7 +1629,7 @@
     {
       "id": "d3-07a.broken.pask.01",
       "speaker": "pask",
-      "text": "The sergeant came on the Tuesday. He said they knew Tran did it and just needed it in words. He said my B and E would look different if I helped. I read the binder. Chest, river, face to face. I'm not proud of it. I've got a kid.",
+      "text": "The sergeant came to see me the day before they moved me. He said they knew Tran did it and just needed it in words. He said my B and E would look different if I helped. I read the binder. Chest, river, face to face. I'm not proud of it. I've got a kid.",
       "emotion": "upset"
     },
     {
@@ -1828,7 +1828,7 @@
     {
       "id": "d3-07a.closing.duquette.01",
       "speaker": "duquette",
-      "text": "\"I stuck him and threw the knife in the river.\" His words."
+      "text": "\"I stuck him. Threw the knife in the river.\" His words."
     },
     {
       "id": "d3-07a.closing.duquette.02",

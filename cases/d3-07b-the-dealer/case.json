@@ -164,13 +164,13 @@
     {
       "id": "danger",
       "name": "A dangerous act",
-      "question": "Would a reasonable person see that selling those pills risked serious harm?",
+      "question": "Would a reasonable person see that selling those pills risked bodily harm that's more than brief or trivial?",
       "start": 92
     },
     {
       "id": "cause",
       "name": "The cause",
-      "question": "Did Jory's pills contribute, more than trivially, to Noah's death?",
+      "question": "Were Jory's pills a significant contributing cause of Noah's death?",
       "start": 90
     }
   ],
@@ -549,6 +549,9 @@
             "cause": -2
           },
           "composure": 30,
+          "requires": [
+            "fact:new-stuff"
+          ],
           "holdLines": [
             "d3-07b.cross.mahoney.04"
           ]
@@ -1104,7 +1107,7 @@
     {
       "id": "d3-07b.intake.amadi.02",
       "speaker": "amadi",
-      "text": "Not in law. Causation means his pills contributed, more than trivially. Find out what else Noah took. Students rarely take one thing."
+      "text": "Not in law. His pills have to be a significant contributing cause: more than a trivial part. Find out what else Noah took. Students rarely take one thing."
     },
     {
       "id": "d3-07b.intake.boyko.01",
@@ -1150,7 +1153,7 @@
     {
       "id": "d3-07b.opening.crake.02",
       "speaker": "crake",
-      "text": "Those pills were fentanyl. On Sunday night, Noah's blood was full of it."
+      "text": "Those pills were fentanyl. On Sunday night, there was fentanyl in Noah's blood."
     },
     {
       "id": "d3-07b.opening.crake.03",
@@ -1344,7 +1347,7 @@
     {
       "id": "d3-07b.broken.mahoney.01",
       "speaker": "mahoney",
-      "text": "We had a dealer with fentanyl and a dead kid with fentanyl. The envelope was going to take six weeks at the lab. The sergeant said don't muddy it. I should have sent it anyway.",
+      "text": "We had a dealer with fentanyl and a dead kid with fentanyl. The envelope was going to take six weeks at the lab. My sergeant said don't muddy it. I should have sent it anyway.",
       "emotion": "upset"
     },
     {
@@ -1559,7 +1562,7 @@
     {
       "id": "d3-07b.outcome.boyko.01",
       "speaker": "boyko",
-      "text": "I'm going to plead to the trafficking. I'd like to do it before Noah's mum has to see me again.",
+      "text": "I'm going to plead to the trafficking. I'd like to do it before Noah's mom has to see me again.",
       "emotion": "upset"
     },
     {

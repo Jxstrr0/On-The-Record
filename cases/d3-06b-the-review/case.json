@@ -10,7 +10,7 @@
   "verdictBy": "judge",
   "intake": {
     "charge": "Defamation: a claim for $180,000",
-    "summary": "In October, Iris Bellweather's column in the Carrow Ledger gave the Ballast Room one star out of five. \"After midnight the kitchen is a health inspector's nightmare,\" she wrote. \"I watched a cook pick a fry up off the floor and put it back on a plate. The late-night perogies are frozen ones out of a microwave, at nineteen dollars.\" Nadia Kostash, the owner, says every word was false, that Iris has a grudge, and that late-night sales fell 30% the next quarter. She's suing for $180,000 with Pamela Strand. You acted for Nadia last year.",
+    "summary": "In October, Iris Bellweather's column in the Carrow Ledger gave the Ballast Room one star out of five. \"After midnight the kitchen is a health inspector's nightmare,\" she wrote. \"I watched a cook pick a fry up off the floor and put it back on a plate. The late-night perogies are frozen ones out of a microwave, at nineteen dollars.\" Nadia Kostash, the owner, says every word was false, that Iris has a grudge, and that late-night sales fell 30% the next quarter. She's suing for $180,000 with Pamela Strand. You acted for Nadia last year, on her back steps; she has consented in writing to you acting for Iris.",
     "client": "bellweather",
     "prepDays": 6,
     "lines": [
@@ -165,13 +165,13 @@
     {
       "id": "false",
       "name": "The facts",
-      "question": "Were the column's statements of fact untrue?",
+      "question": "Has Iris failed to show the column's facts were substantially true?",
       "start": 60
     },
     {
       "id": "comment",
       "name": "Honest opinion",
-      "question": "Was it more than honest opinion, fairly based, without malice?",
+      "question": "Has Iris failed to show the opinion was fair comment, or did she write it out of malice?",
       "start": 62
     },
     {
@@ -1090,17 +1090,17 @@
     {
       "id": "d3-06b.intake.amadi.01",
       "speaker": "amadi",
-      "text": "Ostrander will want to know why we're acting against a former client. The answer is that the conflicts check is clear and the Ledger pays its bills. Don't make it personal."
+      "text": "The conflicts partner looked hard at this one. Nadia's file was her back steps, not her kitchen or her books, and she signed the consent herself: 'They were fair to me.' So be fair to her. Don't use one thing you learned acting for her."
     },
     {
       "id": "d3-06b.intake.player.01",
       "speaker": "player",
-      "text": "Truth, honest opinion, and whether a column cost her $180,000. Three questions."
+      "text": "Truth and fair comment are ours to prove. Whether the column cost her $180,000 is hers."
     },
     {
       "id": "d3-06b.intake.amadi.02",
       "speaker": "amadi",
-      "text": "And a fourth Strand will ask: did Iris have it in for the place? Malice kills fair comment. Find out before Strand does."
+      "text": "And one more Strand will raise: did Iris have it in for the place? Malice kills fair comment. Find out before Strand does."
     },
     {
       "id": "d3-06b.intake.bellweather.01",
