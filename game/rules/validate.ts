@@ -273,6 +273,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     if (![...r.requires, ...(r.unless ?? [])].some(fromCareer)) warn(`${at} names no memory or past-case id, so it isn't a memory`);
   }
   for (const [k, ids] of Object.entries(c.outcomes ?? {})) needLines(ids, `The ${k} scene`);
+  if (strict && c.verdictBy === 'jury' && c.lesser && c.outcomes && !c.outcomes.hung) warn('A jury case with a lesser offence should have a hung scene (outcomes.hung), or a hung jury plays the lesser-offence scene');
 
   // ---- jury (King's Bench) ----
   if (c.verdictBy === 'jury') {

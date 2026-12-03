@@ -5,7 +5,7 @@
 import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
-import { threshold } from '../rules/verdict.ts';
+import { outcomeScene, threshold } from '../rules/verdict.ts';
 import { attentionWord, leanWord } from '../rules/jury.ts';
 import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
@@ -663,8 +663,8 @@ export class PlayScreen {
           recordNote,
         ),
         this.appealCard(),
-        // A withdrawn charge has its own scene: the partial one is written for the deal.
-        this.dialogue([...((r.via === 'withdrawn' ? this.c.outcomes?.withdrawn : this.c.outcomes?.[r.outcome]) ?? []), ...this.run.recallLines('result')]),
+        // A withdrawn charge and a hung jury have their own scenes: the partial one is written for the deal or the lesser offence.
+        this.dialogue([...outcomeScene(this.c, r.outcome, r.via, r.via === 'trial' && !!this.run.state.trial?.verdict?.jury?.hung), ...this.run.recallLines('result')]),
         el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),
         this.button('Play the case again', () => {
           clearRun();

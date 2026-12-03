@@ -49,7 +49,8 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   his tenant and her son; the "pour trail" tested negative, the phone ping
   was a robocall, and her ex had promised to burn them out (Rao, Crake, her
   first jury). Four juror blocs each, all twelve must agree, a split jury is
-  a hung jury. Planned prep with good play wins 73% in both; the back lane
+  a hung jury, with its own scene (`outcomes.hung`, new) so it doesn't play
+  the lesser-offence verdict. Planned prep with good play wins 73% in both; the back lane
   hangs about a quarter of the time, the fire rarely; no prep wins none. Twelve new voices cast.
 - **3 December 2026, 0.48.0.0.** Stage 3, slot 3 on the defence path
   (difficulty 4). *R. v. Duchene* (`d3-03a-the-inspector`): a city building

@@ -57,7 +57,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `evidence` | `id`, `name`, `description`, `side`, `through` (witness ids), `effects`, optional `requires`, `excludedBy`, `lines` |
 | `closing` | points: `id`, `party`, `label`, `issue`, `delta`, `needs`, `lines` |
 | `lesser` | optional: `issues` that alone give a partial result, and its `label` |
-| `outcomes` | line ids for the scene after the result: `win`, `partial`, `loss`, and on the Crown path `withdrawn` (plays instead of `partial` when the Crown withdraws, since `partial` is usually the deal). Write them so they fit any route the player took |
+| `outcomes` | line ids for the scene after the result: `win`, `partial`, `loss`, on the Crown path `withdrawn` (plays instead of `partial` when the Crown withdraws, since `partial` is usually the deal), and on a jury case with a lesser offence `hung` (plays instead of `partial` when the jury can't agree, since `partial` is the lesser verdict). Write them so they fit any route the player took |
 | `lines` | every scripted line: `id`, `speaker`, `text`, `emotion` |
 | `recall` | optional scenes that play only when the career remembers something: `at` (`intake`, `trial` or `result`), `requires`, optional `unless`, `lines`. Every matching scene plays, in file order, so use `unless` to keep them apart |
 | `memento` | what the case leaves in the office: `id`, `name`, `description` |

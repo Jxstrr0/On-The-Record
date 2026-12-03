@@ -31,10 +31,15 @@
       "d3-04a.outcome.achebe.02",
       "d3-04a.outcome.amadi.02"
     ],
-    "loss": [
+    "hung": [
       "d3-04a.outcome.fairweather.03",
       "d3-04a.outcome.achebe.03",
       "d3-04a.outcome.amadi.03"
+    ],
+    "loss": [
+      "d3-04a.outcome.fairweather.04",
+      "d3-04a.outcome.achebe.04",
+      "d3-04a.outcome.amadi.04"
     ]
   },
   "cast": [
@@ -1714,16 +1719,32 @@
     {
       "id": "d3-04a.outcome.fairweather.03",
       "speaker": "fairweather",
-      "text": "Guilty as charged. Mr. Achebe, you'll be remanded for a pre-sentence report."
+      "text": "Members of the jury, you've told me twice you can't agree. I won't ask a third time. I declare a mistrial, and I thank you."
     },
     {
       "id": "d3-04a.outcome.achebe.03",
+      "speaker": "achebe",
+      "text": "So nobody decided. I go back to the garage on Monday and everybody still wonders.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Duquette will want the retrial; he wanted a jury and he'll want another. Unless the doorbell clip gets to him first. Send it with a note."
+    },
+    {
+      "id": "d3-04a.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Guilty as charged. Mr. Achebe, you'll be remanded for a pre-sentence report."
+    },
+    {
+      "id": "d3-04a.outcome.achebe.04",
       "speaker": "achebe",
       "text": "I called 911 myself. I sat in my car and waited for them. I'd have run if I'd done what they said.",
       "emotion": "upset"
     },
     {
-      "id": "d3-04a.outcome.amadi.03",
+      "id": "d3-04a.outcome.amadi.04",
       "speaker": "amadi",
       "text": "The jury watched that video four times. Next time, make them watch ours five.",
       "emotion": "stern"

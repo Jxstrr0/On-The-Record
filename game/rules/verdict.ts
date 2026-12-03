@@ -88,3 +88,15 @@ export function recordPoints(difficulty: number, outcome: Outcome | 'appealWin')
 function lowerFirst(s: string): string {
   return s.charAt(0).toLowerCase() + s.slice(1);
 }
+
+/**
+ * Which outcome scene plays after a result: the withdrawn scene for a
+ * withdrawn charge, the hung scene when a jury couldn't agree (if the case
+ * has one), otherwise the scene for the player's outcome.
+ */
+export function outcomeScene(c: CaseFile, outcome: Outcome, via: string, hung: boolean): string[] {
+  const o = c.outcomes ?? {};
+  if (via === 'withdrawn') return o.withdrawn ?? [];
+  if (hung && o.hung) return o.hung;
+  return o[outcome] ?? [];
+}

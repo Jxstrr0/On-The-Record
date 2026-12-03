@@ -31,10 +31,15 @@
       "d3-04b.outcome.rasmussen.02",
       "d3-04b.outcome.amadi.02"
     ],
-    "loss": [
+    "hung": [
       "d3-04b.outcome.rao.03",
       "d3-04b.outcome.rasmussen.03",
       "d3-04b.outcome.amadi.03"
+    ],
+    "loss": [
+      "d3-04b.outcome.rao.04",
+      "d3-04b.outcome.rasmussen.04",
+      "d3-04b.outcome.amadi.04"
     ]
   },
   "cast": [
@@ -1784,32 +1789,48 @@
     {
       "id": "d3-04b.outcome.rao.02",
       "speaker": "rao",
-      "text": "The jury was unable to agree. I declare a mistrial. The Crown will advise whether it intends to proceed again."
+      "text": "On arson disregarding human life, not guilty. On the included offence of arson, guilty. Mr. Rasmussen, I'll hear submissions on sentence."
     },
     {
       "id": "d3-04b.outcome.rasmussen.02",
       "speaker": "rasmussen",
-      "text": "So I do it all again? I'm sixty-one. I don't know if I have it in me twice.",
+      "text": "They think I burned my own house and didn't know the boy was home. I knew he was home. That's what I'd have known.",
       "emotion": "upset"
     },
     {
       "id": "d3-04b.outcome.amadi.02",
       "speaker": "amadi",
-      "text": "Crake will try it again if she thinks she can win it. Give her a reason not to: send her the fire scientist's report with a note."
+      "text": "No life count: that's most of the prison gone. But it's still a conviction for something the lab says may not have been a fire anyone set. Read the charge tonight."
     },
     {
       "id": "d3-04b.outcome.rao.03",
       "speaker": "rao",
-      "text": "Guilty as charged. Mr. Rasmussen, you'll be remanded in custody pending sentence."
+      "text": "The jury was unable to agree. I declare a mistrial. The Crown will advise whether it intends to proceed again."
     },
     {
       "id": "d3-04b.outcome.rasmussen.03",
+      "speaker": "rasmussen",
+      "text": "So I do it all again? I'm sixty-one. I don't know if I have it in me twice.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-04b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Crake will try it again if she thinks she can win it. Give her a reason not to: send her the fire scientist's report with a note."
+    },
+    {
+      "id": "d3-04b.outcome.rao.04",
+      "speaker": "rao",
+      "text": "Guilty as charged. Mr. Rasmussen, you'll be remanded in custody pending sentence."
+    },
+    {
+      "id": "d3-04b.outcome.rasmussen.04",
       "speaker": "rasmussen",
       "text": "Somebody find the man in the hoodie. Somebody. Please.",
       "emotion": "upset"
     },
     {
-      "id": "d3-04b.outcome.amadi.03",
+      "id": "d3-04b.outcome.amadi.04",
       "speaker": "amadi",
       "text": "The jury looked at the floor photos and stopped listening. Next time, the lab map goes up first, and it stays up.",
       "emotion": "stern"

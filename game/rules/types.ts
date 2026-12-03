@@ -256,9 +256,11 @@ export interface CaseFile {
   /**
    * Scenes after the verdict or deal, by the player's outcome. `withdrawn`
    * plays instead of `partial` when the Crown withdraws the charge, because
-   * the partial scene is usually written for the plea deal.
+   * the partial scene is usually written for the plea deal. `hung` plays
+   * instead of `partial` when a jury can't agree, because a case with a
+   * lesser offence writes its partial scene for that verdict.
    */
-  outcomes?: Partial<Record<'win' | 'partial' | 'loss' | 'withdrawn', string[]>>;
+  outcomes?: Partial<Record<'win' | 'partial' | 'loss' | 'withdrawn' | 'hung', string[]>>;
   cast: CastMember[];
   /** Cast ids for the player's counsel and the other side's. */
   counsel: { player: string; opponent: string };
