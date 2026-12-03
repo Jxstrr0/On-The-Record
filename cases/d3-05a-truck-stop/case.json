@@ -1,0 +1,1688 @@
+{
+  "id": "d3-05a-truck-stop",
+  "title": "R. v. Mercer",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Robbery with a firearm",
+    "summary": "At 3:12 on a Tuesday morning in February, a man in a grey Junction 16 hoodie and a ball cap walked into the Junction 16 Travel Centre on Highway 6, pointed a black handgun at the night clerk, Thea Lowry, and left with $1,140 from the till and six cartons of cigarettes. Two days later she picked Lucas Mercer out of a photo lineup, run by the book: double-blind, one at a time, her confidence written down. Lucas drives a tow truck out of Greyhorn and buys his coffee there three nights a week. Police found a grey Junction 16 hoodie in his truck. The gun was never found.",
+    "client": "mercer",
+    "prepDays": 6,
+    "lines": [
+      "d3-05a.intake.amadi.01",
+      "d3-05a.intake.player.01",
+      "d3-05a.intake.amadi.02",
+      "d3-05a.intake.mercer.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-05a.outcome.venn.01",
+      "d3-05a.outcome.mercer.01",
+      "d3-05a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-05a.outcome.venn.02",
+      "d3-05a.outcome.mercer.02",
+      "d3-05a.outcome.amadi.02"
+    ],
+    "hung": [
+      "d3-05a.outcome.venn.03",
+      "d3-05a.outcome.mercer.03",
+      "d3-05a.outcome.amadi.03"
+    ],
+    "loss": [
+      "d3-05a.outcome.venn.04",
+      "d3-05a.outcome.mercer.04",
+      "d3-05a.outcome.amadi.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Senior Crown",
+      "recurring": true
+    },
+    {
+      "id": "mercer",
+      "name": "Lucas Mercer",
+      "role": "your client, 27, tow truck driver"
+    },
+    {
+      "id": "lowry",
+      "name": "Thea Lowry",
+      "role": "night clerk, Junction 16 Travel Centre"
+    },
+    {
+      "id": "leclair",
+      "name": "Cst. Bram Leclair",
+      "role": "Northmark Provincial Police, ran the photo lineup"
+    },
+    {
+      "id": "strachan",
+      "name": "Sgt. Rowan Strachan",
+      "role": "Northmark Provincial Police, investigator"
+    },
+    {
+      "id": "demir",
+      "name": "Yusuf Demir",
+      "role": "forensic video analyst"
+    },
+    {
+      "id": "synnott",
+      "name": "Marla Synnott",
+      "role": "manager, Junction 16 Travel Centre"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:regular"
+    ],
+    "themes": [
+      {
+        "id": "by-the-book",
+        "label": "By the book",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d3-05a.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "the-hoodie",
+        "label": "The hoodie in his truck",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d3-05a.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "the-gun",
+        "label": "The gun at her face",
+        "issues": [
+          "firearm",
+          "robbery"
+        ],
+        "lines": [
+          "d3-05a.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "robbery",
+      "name": "A robbery",
+      "question": "Was the clerk robbed by threat of violence?",
+      "start": 96
+    },
+    {
+      "id": "identity",
+      "name": "Lucas",
+      "question": "Was the robber Lucas Mercer?",
+      "start": 88
+    },
+    {
+      "id": "firearm",
+      "name": "A real gun",
+      "question": "Was the thing he pointed a real firearm?",
+      "start": 82
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-lucas",
+        "label": "Meet Lucas at the tow yard",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has a shift tonight.",
+        "summary": "Lucas is six foot two. He stops at Junction 16 most nights on his way to calls; Thea knows his order. He was home in Greyhorn asleep at three that Tuesday; the dispatch log has him out on a rollover at 3:40. He bought his hoodie there last summer, \"like everybody\".",
+        "reveals": [
+          "fact:tall",
+          "fact:regular"
+        ],
+        "lines": [
+          "d3-05a.lead.mercer.01"
+        ]
+      },
+      {
+        "id": "video",
+        "label": "Have a video analyst measure the robber",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "The door has a height strip.",
+        "summary": "Yusuf Demir corrects for the camera's angle using the coloured height strip on the door frame and the robber's stride: the robber stands between five foot eight and five foot ten. Lucas would reach the strip's top band; the robber doesn't.",
+        "reveals": [
+          "ev:height",
+          "fact:height"
+        ],
+        "lines": [
+          "d3-05a.lead.demir.01"
+        ]
+      },
+      {
+        "id": "loyalty",
+        "label": "Pull Lucas's coffee card",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He buys coffee there.",
+        "summary": "Lucas's rewards card shows 41 visits in the three months before the robbery, nearly all on Thea's night shift, including one at 9:15 the night before.",
+        "reveals": [
+          "ev:visits"
+        ],
+        "lines": [
+          "d3-05a.lead.player.01"
+        ]
+      },
+      {
+        "id": "manager",
+        "label": "Talk to the store manager",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who sells the hoodies?",
+        "summary": "Marla Synnott: they sold 312 grey Junction 16 hoodies last year; staff get one free. She fired the night cook, Rory Dunphy, two weeks before the robbery for taking from the till; he's about five foot nine and knew the safe is on a time lock, which the robber never asked about.",
+        "reveals": [
+          "fact:hoodies",
+          "fact:dunphy"
+        ],
+        "lines": [
+          "d3-05a.lead.synnott.01"
+        ]
+      },
+      {
+        "id": "gun",
+        "label": "Show the still frames to a firearms examiner",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "The gun was never found.",
+        "summary": "The examiner can't say it's real. The frame shows a squared slide and a seam line along the grip, which is consistent with a moulded replica and with some real pistols. \"Without the object, nobody can tell you.\"",
+        "reveals": [
+          "ev:gun-frames"
+        ],
+        "lines": [
+          "d3-05a.lead.player.02"
+        ]
+      },
+      {
+        "id": "motels",
+        "label": "Canvass the motels on Highway 6",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Where did the robber go?",
+        "summary": "Two motels, no cameras worth the name, nobody up at three.",
+        "reveals": [],
+        "lines": [
+          "d3-05a.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [],
+  "offer": {
+    "label": "Plead to robbery",
+    "terms": "Lucas pleads guilty to robbery without a firearm. The Crown asks for three years.",
+    "pressure": {
+      "ids": [
+        "ev:height",
+        "ev:visits",
+        "fact:dunphy",
+        "ev:gun-frames"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-05a.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "wrong-man",
+      "label": "She knew his face",
+      "summary": "Thea Lowry is honest and was terrified. She picked the face she sees three nights a week. The robber was shorter and knew the store.",
+      "requires": [
+        "ev:height"
+      ],
+      "shift": {
+        "identity": 4
+      },
+      "themes": [
+        {
+          "id": "regular",
+          "label": "A face she knew",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-05a.opening.player.01"
+          ]
+        },
+        {
+          "id": "five-nine",
+          "label": "Five foot nine",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-05a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-gun",
+      "label": "Nobody knows what it was",
+      "summary": "Even if the jury thinks it was Lucas, nobody can say the gun was real.",
+      "shift": {
+        "firearm": 4
+      },
+      "themes": [
+        {
+          "id": "replica",
+          "label": "Plastic or steel",
+          "issues": [
+            "firearm"
+          ],
+          "lines": [
+            "d3-05a.opening.player.03"
+          ]
+        },
+        {
+          "id": "one-look",
+          "label": "One terrified look",
+          "issues": [
+            "firearm"
+          ],
+          "lines": [
+            "d3-05a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "label": "Someone who knew the store",
+      "summary": "The robber never asked about the safe. Staff know it's on a timer. The night cook was fired two weeks before.",
+      "requires": [
+        "fact:dunphy"
+      ],
+      "shift": {
+        "identity": 3
+      },
+      "themes": [
+        {
+          "id": "safe",
+          "label": "He never asked about the safe",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-05a.opening.player.05"
+          ]
+        },
+        {
+          "id": "fired",
+          "label": "Fired two weeks before",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-05a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "lowry",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "low-gun",
+          "topic": "The gun",
+          "lines": [
+            "d3-05a.direct.achterberg.01",
+            "d3-05a.direct.lowry.01"
+          ],
+          "effects": {
+            "firearm": 6,
+            "robbery": 3
+          }
+        },
+        {
+          "id": "low-pick",
+          "topic": "The lineup",
+          "lines": [
+            "d3-05a.direct.achterberg.02",
+            "d3-05a.direct.lowry.02"
+          ],
+          "effects": {
+            "identity": 8
+          }
+        },
+        {
+          "id": "low-voice",
+          "topic": "The voice",
+          "lines": [
+            "d3-05a.direct.achterberg.03",
+            "d3-05a.direct.lowry.03"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "low-x-regular",
+          "kind": "question",
+          "topic": "Forty-one visits",
+          "lines": [
+            "d3-05a.cross.player.01",
+            "d3-05a.cross.lowry.01"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "ev:visits"
+          ]
+        },
+        {
+          "id": "low-x-hat",
+          "kind": "question",
+          "topic": "The hat",
+          "lines": [
+            "d3-05a.cross.player.02",
+            "d3-05a.cross.lowry.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:regular"
+          ]
+        },
+        {
+          "id": "low-x-gun",
+          "kind": "question",
+          "topic": "Have you held one?",
+          "lines": [
+            "d3-05a.cross.player.03",
+            "d3-05a.cross.lowry.03"
+          ],
+          "effects": {
+            "firearm": -5
+          }
+        },
+        {
+          "id": "low-x-press",
+          "kind": "press",
+          "topic": "Eighty percent",
+          "lines": [
+            "d3-05a.cross.player.04",
+            "d3-05a.cross.lowry.04"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-05a.cross.lowry.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-05a.broken.lowry.01"
+        ],
+        "effects": {
+          "identity": -8
+        }
+      }
+    },
+    {
+      "id": "leclair",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "lec-blind",
+          "topic": "Double-blind",
+          "lines": [
+            "d3-05a.direct.achterberg.04",
+            "d3-05a.direct.leclair.01"
+          ],
+          "effects": {
+            "identity": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lec-x-known",
+          "kind": "question",
+          "topic": "A face she knew",
+          "lines": [
+            "d3-05a.cross.player.05",
+            "d3-05a.cross.leclair.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:regular"
+          ]
+        },
+        {
+          "id": "lec-x-height",
+          "kind": "question",
+          "topic": "Height",
+          "lines": [
+            "d3-05a.cross.player.06",
+            "d3-05a.cross.leclair.02"
+          ],
+          "effects": {
+            "identity": -1
+          },
+          "requires": [
+            "fact:tall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strachan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "str-hoodie",
+          "topic": "The hoodie",
+          "lines": [
+            "d3-05a.direct.achterberg.05",
+            "d3-05a.direct.strachan.01"
+          ],
+          "effects": {
+            "identity": 7
+          }
+        },
+        {
+          "id": "str-near",
+          "topic": "Near enough",
+          "lines": [
+            "d3-05a.direct.achterberg.06",
+            "d3-05a.direct.strachan.02"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "str-x-312",
+          "kind": "impeach",
+          "topic": "312 hoodies",
+          "lines": [
+            "d3-05a.cross.player.07",
+            "d3-05a.cross.strachan.01"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "fact:hoodies"
+          ],
+          "after": "said:str-hoodie"
+        },
+        {
+          "id": "str-x-cash",
+          "kind": "question",
+          "topic": "Tow money",
+          "lines": [
+            "d3-05a.cross.player.08",
+            "d3-05a.cross.strachan.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:regular"
+          ]
+        },
+        {
+          "id": "str-x-dunphy",
+          "kind": "question",
+          "topic": "Rory Dunphy",
+          "lines": [
+            "d3-05a.cross.player.09",
+            "d3-05a.cross.strachan.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:dunphy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mercer",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "mer-home",
+          "topic": "Asleep",
+          "lines": [
+            "d3-05a.direct.player.01",
+            "d3-05a.direct.mercer.01"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "mer-thea",
+          "topic": "Thea",
+          "lines": [
+            "d3-05a.direct.player.02",
+            "d3-05a.direct.mercer.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:regular"
+          ]
+        },
+        {
+          "id": "mer-tall",
+          "topic": "Six-two",
+          "lines": [
+            "d3-05a.direct.player.03",
+            "d3-05a.direct.mercer.03"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:tall"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "mer-x-cash",
+          "kind": "question",
+          "topic": "The cash",
+          "lines": [
+            "d3-05a.cross.achterberg.01",
+            "d3-05a.cross.mercer.01"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        },
+        {
+          "id": "mer-x-press",
+          "kind": "press",
+          "topic": "Nobody saw you asleep",
+          "lines": [
+            "d3-05a.cross.achterberg.02",
+            "d3-05a.cross.mercer.02"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-05a.cross.mercer.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-05a.broken.mercer.01"
+        ],
+        "effects": {
+          "identity": 6
+        }
+      }
+    },
+    {
+      "id": "demir",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:video"
+      ],
+      "direct": [
+        {
+          "id": "dem-height",
+          "topic": "Five-nine",
+          "lines": [
+            "d3-05a.direct.player.04",
+            "d3-05a.direct.demir.01"
+          ],
+          "effects": {
+            "identity": -5
+          }
+        },
+        {
+          "id": "dem-stride",
+          "topic": "The stride",
+          "lines": [
+            "d3-05a.direct.player.05",
+            "d3-05a.direct.demir.02"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dem-x-boots",
+          "kind": "question",
+          "topic": "Boots",
+          "lines": [
+            "d3-05a.cross.achterberg.03",
+            "d3-05a.cross.demir.01"
+          ],
+          "effects": {
+            "identity": -1
+          }
+        },
+        {
+          "id": "dem-x-paid",
+          "kind": "question",
+          "topic": "Retained",
+          "lines": [
+            "d3-05a.cross.achterberg.04",
+            "d3-05a.cross.demir.02"
+          ],
+          "effects": {
+            "identity": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "synnott",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "requires": [
+        "lead:manager"
+      ],
+      "direct": [
+        {
+          "id": "syn-hoodies",
+          "topic": "Hoodies",
+          "lines": [
+            "d3-05a.direct.player.06",
+            "d3-05a.direct.synnott.01"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "syn-safe",
+          "topic": "The safe",
+          "lines": [
+            "d3-05a.direct.player.07",
+            "d3-05a.direct.synnott.02"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "syn-x-dunphy",
+          "kind": "question",
+          "topic": "Rory Dunphy",
+          "lines": [
+            "d3-05a.cross.achterberg.05",
+            "d3-05a.cross.synnott.01"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "height-ex",
+      "name": "the height analysis",
+      "description": "Frames 112 to 140 corrected for camera angle against the door's height strip: the robber stands 5'8\" to 5'10\". The accused measures 6'2\".",
+      "side": "defence",
+      "through": [
+        "demir",
+        "strachan"
+      ],
+      "effects": {
+        "identity": -5
+      },
+      "requires": [
+        "ev:height"
+      ],
+      "lines": [
+        "d3-05a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "visits-ex",
+      "name": "the rewards card history",
+      "description": "41 visits in 90 days, 36 of them between 9 p.m. and 5 a.m.; the last at 9:15 p.m. the night before.",
+      "side": "defence",
+      "through": [
+        "lowry",
+        "mercer"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:visits"
+      ],
+      "lines": [
+        "d3-05a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "frames-ex",
+      "name": "the gun stills",
+      "description": "Three enlarged frames of the object in the robber's hand: a squared slide and a moulding seam along the grip.",
+      "side": "defence",
+      "through": [
+        "lowry",
+        "strachan"
+      ],
+      "effects": {
+        "firearm": -6
+      },
+      "requires": [
+        "ev:gun-frames"
+      ],
+      "lines": [
+        "d3-05a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "video-ex",
+      "name": "the store video",
+      "description": "Camera 2, 3:11:48 to 3:13:05: a man in a grey Junction 16 hoodie and a dark cap points a black handgun across the counter.",
+      "side": "claim",
+      "through": [
+        "lowry",
+        "strachan"
+      ],
+      "effects": {
+        "robbery": 5,
+        "firearm": 3
+      },
+      "lines": [
+        "d3-05a.exhibit.achterberg.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-height",
+      "party": "defence",
+      "label": "The door frame",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "exhibit:height-ex"
+      ],
+      "lines": [
+        "d3-05a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-known",
+      "party": "defence",
+      "label": "A face she knew",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "said:lec-x-known"
+      ],
+      "lines": [
+        "d3-05a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-312",
+      "party": "defence",
+      "label": "312 hoodies",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "impeached:str-x-312"
+      ],
+      "lines": [
+        "d3-05a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-plastic",
+      "party": "defence",
+      "label": "Plastic or steel",
+      "issue": "firearm",
+      "delta": -6,
+      "needs": [
+        "exhibit:frames-ex"
+      ],
+      "lines": [
+        "d3-05a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-safe",
+      "party": "defence",
+      "label": "The safe",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:syn-safe"
+      ],
+      "lines": [
+        "d3-05a.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-picked",
+      "party": "claim",
+      "label": "She picked him",
+      "issue": "identity",
+      "delta": 7,
+      "needs": [
+        "said:low-pick"
+      ],
+      "lines": [
+        "d3-05a.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "c-hoodie",
+      "party": "claim",
+      "label": "The hoodie",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "said:str-hoodie"
+      ],
+      "lines": [
+        "d3-05a.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "c-barrel",
+      "party": "claim",
+      "label": "Down the barrel",
+      "issue": "firearm",
+      "delta": 6,
+      "needs": [
+        "said:low-gun"
+      ],
+      "lines": [
+        "d3-05a.closing.achterberg.03"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "robbery",
+      "identity"
+    ],
+    "label": "Robbery"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-05a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-05a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-05a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-05a.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-05a.recall.achterberg.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "drivers",
+        "label": "the three who drive Highway 6 for a living",
+        "size": 3,
+        "lean": -1,
+        "attention": 60,
+        "listens": [
+          "identity"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've all bought coffee at Junction 16. One of them owns the hoodie."
+      },
+      {
+        "id": "town",
+        "label": "the four from Greyhorn and the towns",
+        "size": 4,
+        "lean": 2,
+        "attention": 60,
+        "listens": [
+          "firearm",
+          "robbery"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They know clerks like Thea. They want somebody to answer for it."
+      },
+      {
+        "id": "hunters",
+        "label": "the three who hunt",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "firearm"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They know what a real pistol looks like, and what a picture of one doesn't tell you."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest",
+        "size": 2,
+        "lean": -2,
+        "attention": 45,
+        "listens": [
+          "identity"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They watched the video on their phones in their heads before it was played."
+      }
+    ]
+  },
+  "memento": {
+    "id": "tow-hook-keychain",
+    "name": "A tow-hook keychain",
+    "description": "A little chrome tow hook on a ring, from the yard in Greyhorn. Lucas pressed it into your hand on the courthouse steps. \"For when you're stuck,\" he said."
+  },
+  "lines": [
+    {
+      "id": "d3-05a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Achterberg built this one like a watch. The lineup is clean. Don't attack the constable; the jury will like him, and they'll be right to."
+    },
+    {
+      "id": "d3-05a.intake.player.01",
+      "speaker": "player",
+      "text": "Then I don't attack the lineup. I ask why she knew his face."
+    },
+    {
+      "id": "d3-05a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Good. And the gun. Twelve people will want to know if it was real, and nobody can show them."
+    },
+    {
+      "id": "d3-05a.intake.mercer.01",
+      "speaker": "mercer",
+      "text": "Thea knows me. She gives me the trucker refill price because she says I look like I need it. Why would I rob her with a hat on? She'd know me in a snowsuit.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-05a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "The store has a height strip on the door frame. They all do. I'll get the camera angle and the frame."
+    },
+    {
+      "id": "d3-05a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "She's seen him forty times. A face you know can turn up in a lineup for the wrong reason. There's research on it; I'll find the best of it."
+    },
+    {
+      "id": "d3-05a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Every second guy on Highway 6 owns that hoodie. They sell them at the till. Ask how many."
+    },
+    {
+      "id": "d3-05a.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I've had this one checked twice. Where you found the cracks last time, I've filled them."
+    },
+    {
+      "id": "d3-05a.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. A jury this time. They'll find the facts as dull as I do, and as convincing."
+    },
+    {
+      "id": "d3-05a.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Members of the jury, this photo lineup was done exactly as the science says it should be. Ms. Lowry picked the accused."
+    },
+    {
+      "id": "d3-05a.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Two days later, the same grey hoodie was on the seat of his tow truck."
+    },
+    {
+      "id": "d3-05a.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "She was a metre from the barrel. She'll tell you what she saw."
+    },
+    {
+      "id": "d3-05a.lead.mercer.01",
+      "speaker": "mercer",
+      "text": "Six-two in my socks. They've got a height strip on that door. Did anybody look at it?"
+    },
+    {
+      "id": "d3-05a.lead.demir.01",
+      "speaker": "demir",
+      "text": "Five-eight to five-ten, with the correction. I've done this four hundred times. Your client isn't in that range on any frame."
+    },
+    {
+      "id": "d3-05a.lead.player.01",
+      "speaker": "player",
+      "text": "Forty-one visits. She picked the face she sees three nights a week."
+    },
+    {
+      "id": "d3-05a.lead.synnott.01",
+      "speaker": "synnott",
+      "text": "Three hundred and twelve hoodies. And the robber never asked about the safe. Customers always ask about the safe. Staff know it's on a timer."
+    },
+    {
+      "id": "d3-05a.lead.player.02",
+      "speaker": "player",
+      "text": "Consistent with a replica, consistent with a real one. Nobody can tell the jury which."
+    },
+    {
+      "id": "d3-05a.lead.player.03",
+      "speaker": "player",
+      "text": "Nobody saw a thing, and the cameras face the ice machine."
+    },
+    {
+      "id": "d3-05a.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Robbery, no firearm, three years. The minimum for a firearm is four, and I will get the firearm. I make this offer once."
+    },
+    {
+      "id": "d3-05a.opening.player.01",
+      "speaker": "player",
+      "text": "Thea Lowry has served Lucas Mercer coffee forty-one times. When she looked at the lineup, his was the face she knew."
+    },
+    {
+      "id": "d3-05a.opening.player.02",
+      "speaker": "player",
+      "text": "The robber was about five foot nine. Lucas is six foot two. The door frame doesn't lie."
+    },
+    {
+      "id": "d3-05a.opening.player.03",
+      "speaker": "player",
+      "text": "No gun was found. No one can tell you if it was steel or plastic."
+    },
+    {
+      "id": "d3-05a.opening.player.04",
+      "speaker": "player",
+      "text": "Thea Lowry saw it for a minute, terrified, and had never held a gun in her life."
+    },
+    {
+      "id": "d3-05a.opening.player.05",
+      "speaker": "player",
+      "text": "Every robber asks about the safe. This one didn't, because he knew it was on a timer."
+    },
+    {
+      "id": "d3-05a.opening.player.06",
+      "speaker": "player",
+      "text": "Two weeks before, the store fired its night cook for taking from that same till."
+    },
+    {
+      "id": "d3-05a.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What did he point at you?"
+    },
+    {
+      "id": "d3-05a.direct.lowry.01",
+      "speaker": "lowry",
+      "text": "A black handgun. This close. I could see down the barrel.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05a.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What happened at the lineup?"
+    },
+    {
+      "id": "d3-05a.direct.lowry.02",
+      "speaker": "lowry",
+      "text": "The officer showed me pictures one at a time. He didn't know which one was the suspect. On the fourth one I said, that's him. Eighty percent."
+    },
+    {
+      "id": "d3-05a.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Did he speak?"
+    },
+    {
+      "id": "d3-05a.direct.lowry.03",
+      "speaker": "lowry",
+      "text": "\"Till. Now. Smokes.\" Low. I'd heard it before, I thought."
+    },
+    {
+      "id": "d3-05a.cross.player.01",
+      "speaker": "player",
+      "text": "Ms. Lowry, you've served Mr. Mercer coffee forty-one times in three months. You give him the trucker refill price."
+    },
+    {
+      "id": "d3-05a.cross.lowry.01",
+      "speaker": "lowry",
+      "text": "He's a regular. He's nice. That's why it was so...",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05a.cross.player.02",
+      "speaker": "player",
+      "text": "The robber kept his cap down and his face turned. If it had been Lucas, wouldn't you have said his name?"
+    },
+    {
+      "id": "d3-05a.cross.lowry.02",
+      "speaker": "lowry",
+      "text": "I didn't say anything. I was looking at the gun."
+    },
+    {
+      "id": "d3-05a.cross.player.03",
+      "speaker": "player",
+      "text": "Have you ever held a real handgun, Ms. Lowry?"
+    },
+    {
+      "id": "d3-05a.cross.lowry.03",
+      "speaker": "lowry",
+      "text": "No. It looked real. That's all I know."
+    },
+    {
+      "id": "d3-05a.cross.player.04",
+      "speaker": "player",
+      "text": "Eighty percent sure is one in five that it's the wrong man. Is it possible you picked the face you knew?"
+    },
+    {
+      "id": "d3-05a.cross.lowry.04",
+      "speaker": "lowry",
+      "text": "I... I don't want it to be him. I picked who I saw.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05a.cross.lowry.05",
+      "speaker": "lowry",
+      "text": "I picked who I saw."
+    },
+    {
+      "id": "d3-05a.broken.lowry.01",
+      "speaker": "lowry",
+      "text": "When I got to number four I felt relief. Like, oh, I know him. And then I thought, that's why I know him. Because it's him. I don't know anymore which feeling came first.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05a.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "How did you run the lineup?"
+    },
+    {
+      "id": "d3-05a.direct.leclair.01",
+      "speaker": "leclair",
+      "text": "I didn't know who the suspect was. Eight photos, one at a time, same instructions every time. I wrote down her words before she could think about them."
+    },
+    {
+      "id": "d3-05a.cross.player.05",
+      "speaker": "player",
+      "text": "Did anyone tell you the suspect was one of her regular customers?"
+    },
+    {
+      "id": "d3-05a.cross.leclair.01",
+      "speaker": "leclair",
+      "text": "No. If I'd known that, I'd have flagged it. A lineup tests memory of a stranger. It can't fix a face she already knew."
+    },
+    {
+      "id": "d3-05a.cross.player.06",
+      "speaker": "player",
+      "text": "Were the fillers chosen to match a five-foot-nine robber or a six-foot-two suspect?"
+    },
+    {
+      "id": "d3-05a.cross.leclair.02",
+      "speaker": "leclair",
+      "text": "Photos are head and shoulders. Height doesn't show."
+    },
+    {
+      "id": "d3-05a.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "What did you find in the accused's truck?"
+    },
+    {
+      "id": "d3-05a.direct.strachan.01",
+      "speaker": "strachan",
+      "text": "A grey Junction 16 hoodie on the passenger seat, and six hundred dollars cash in the console."
+    },
+    {
+      "id": "d3-05a.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "Where was the accused at 3:12?"
+    },
+    {
+      "id": "d3-05a.direct.strachan.02",
+      "speaker": "strachan",
+      "text": "He says home in Greyhorn, eighteen minutes away. Nobody can confirm it."
+    },
+    {
+      "id": "d3-05a.cross.player.07",
+      "speaker": "player",
+      "text": "Sergeant, the store sold three hundred and twelve of those hoodies last year, and every employee gets one."
+    },
+    {
+      "id": "d3-05a.cross.strachan.01",
+      "speaker": "strachan",
+      "text": "I didn't ask how many they sold.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-05a.cross.player.08",
+      "speaker": "player",
+      "text": "Tow drivers get paid cash at the roadside. Did you ask his dispatcher?"
+    },
+    {
+      "id": "d3-05a.cross.strachan.02",
+      "speaker": "strachan",
+      "text": "I didn't."
+    },
+    {
+      "id": "d3-05a.cross.player.09",
+      "speaker": "player",
+      "text": "The night cook fired for taking from that till two weeks before: did you speak to Rory Dunphy?"
+    },
+    {
+      "id": "d3-05a.cross.strachan.03",
+      "speaker": "strachan",
+      "text": "We had an identification."
+    },
+    {
+      "id": "d3-05a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The height analysis, members of the jury. The robber, frame by frame, against the door."
+    },
+    {
+      "id": "d3-05a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Lucas Mercer's coffee card. Forty-one visits."
+    },
+    {
+      "id": "d3-05a.exhibit.player.03",
+      "speaker": "player",
+      "text": "The object in his hand. Look at the seam on the grip."
+    },
+    {
+      "id": "d3-05a.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The store's camera. Watch her hands."
+    },
+    {
+      "id": "d3-05a.direct.player.01",
+      "speaker": "player",
+      "text": "Where were you at 3:12 that morning?"
+    },
+    {
+      "id": "d3-05a.direct.mercer.01",
+      "speaker": "mercer",
+      "text": "In bed in Greyhorn. Dispatch woke me at 3:30 for a rollover on the 6."
+    },
+    {
+      "id": "d3-05a.direct.player.02",
+      "speaker": "player",
+      "text": "How do you know Thea Lowry?"
+    },
+    {
+      "id": "d3-05a.direct.mercer.02",
+      "speaker": "mercer",
+      "text": "She's the night clerk. I'm in there three nights a week. She asks after my mom."
+    },
+    {
+      "id": "d3-05a.direct.player.03",
+      "speaker": "player",
+      "text": "How tall are you, Mr. Mercer?"
+    },
+    {
+      "id": "d3-05a.direct.mercer.03",
+      "speaker": "mercer",
+      "text": "Six foot two. Stand me against the door if you want."
+    },
+    {
+      "id": "d3-05a.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Six hundred dollars in the console, two days later."
+    },
+    {
+      "id": "d3-05a.cross.mercer.01",
+      "speaker": "mercer",
+      "text": "Cash calls. People pay the tow at the roadside."
+    },
+    {
+      "id": "d3-05a.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "No one can say you were in bed at 3:12, Mr. Mercer. Eighteen minutes from that till."
+    },
+    {
+      "id": "d3-05a.cross.mercer.02",
+      "speaker": "mercer",
+      "text": "Nobody can say anybody was in bed! That's what bed is!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-05a.cross.mercer.03",
+      "speaker": "mercer",
+      "text": "I was asleep. I live alone. That's the truth."
+    },
+    {
+      "id": "d3-05a.broken.mercer.01",
+      "speaker": "mercer",
+      "text": "I owed money. A bit. On the truck. I thought about how easy that place would be, at night, with just her. Everybody who goes in there at three in the morning has thought it. I'd never do it to her.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05a.direct.player.04",
+      "speaker": "player",
+      "text": "How tall is the robber?"
+    },
+    {
+      "id": "d3-05a.direct.demir.01",
+      "speaker": "demir",
+      "text": "Between five-eight and five-ten, correcting for the camera's tilt against the height strip on the door. Mr. Mercer is outside that range on every frame."
+    },
+    {
+      "id": "d3-05a.direct.player.05",
+      "speaker": "player",
+      "text": "Anything else?"
+    },
+    {
+      "id": "d3-05a.direct.demir.02",
+      "speaker": "demir",
+      "text": "Stride length. It agrees with the height."
+    },
+    {
+      "id": "d3-05a.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "A man can slouch, Mr. Demir. Or wear flat shoes."
+    },
+    {
+      "id": "d3-05a.cross.demir.01",
+      "speaker": "demir",
+      "text": "A man can slouch four inches for a minute and a quarter while running? I've not seen it."
+    },
+    {
+      "id": "d3-05a.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "The defence pays you."
+    },
+    {
+      "id": "d3-05a.cross.demir.02",
+      "speaker": "demir",
+      "text": "It does. Your office has used me eleven times."
+    },
+    {
+      "id": "d3-05a.direct.player.06",
+      "speaker": "player",
+      "text": "How many grey Junction 16 hoodies did you sell last year?"
+    },
+    {
+      "id": "d3-05a.direct.synnott.01",
+      "speaker": "synnott",
+      "text": "Three hundred and twelve. Plus one free to every staff member."
+    },
+    {
+      "id": "d3-05a.direct.player.07",
+      "speaker": "player",
+      "text": "What do robbers usually ask for?"
+    },
+    {
+      "id": "d3-05a.direct.synnott.02",
+      "speaker": "synnott",
+      "text": "The safe. Always. This one didn't. Staff know it's on a time lock."
+    },
+    {
+      "id": "d3-05a.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "You've no evidence Mr. Dunphy was anywhere near the store that night."
+    },
+    {
+      "id": "d3-05a.cross.synnott.01",
+      "speaker": "synnott",
+      "text": "No. I just know he knew the safe."
+    },
+    {
+      "id": "d3-05a.closing.player.01",
+      "speaker": "player",
+      "text": "The robber was five foot nine. Lucas Mercer is six foot two. The door frame doesn't lie and it doesn't forget."
+    },
+    {
+      "id": "d3-05a.closing.player.02",
+      "speaker": "player",
+      "text": "The constable told you himself: a lineup can't fix a face she already knew."
+    },
+    {
+      "id": "d3-05a.closing.player.03",
+      "speaker": "player",
+      "text": "Three hundred and twelve hoodies. The Crown found one."
+    },
+    {
+      "id": "d3-05a.closing.player.04",
+      "speaker": "player",
+      "text": "Look at the seam on that grip. Nobody can tell you whether it was steel or plastic, and the Crown has to."
+    },
+    {
+      "id": "d3-05a.closing.player.05",
+      "speaker": "player",
+      "text": "The robber never asked about the safe. Ask yourself who knew not to."
+    },
+    {
+      "id": "d3-05a.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A lineup done perfectly. She picked him."
+    },
+    {
+      "id": "d3-05a.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "The hoodie, on his seat, two days later."
+    },
+    {
+      "id": "d3-05a.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "She looked down the barrel. She knows what she saw."
+    },
+    {
+      "id": "d3-05a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Mercer, you're free to go. Members of the jury, thank you; that video will stay with you, I expect."
+    },
+    {
+      "id": "d3-05a.outcome.mercer.01",
+      "speaker": "mercer",
+      "text": "I'm going to go buy a coffee from Thea. If she'll sell me one. I don't blame her. Somebody tell her I don't blame her."
+    },
+    {
+      "id": "d3-05a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Achterberg wrote something in his notebook when the verdict came in. I'd guess it says \"height strip\". He doesn't make the same mistake twice."
+    },
+    {
+      "id": "d3-05a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "On robbery with a firearm, not guilty. On the included offence of robbery, guilty."
+    },
+    {
+      "id": "d3-05a.outcome.mercer.02",
+      "speaker": "mercer",
+      "text": "So they think it was me. Just not with a real gun.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No four-year minimum. It's an appeal file if the height evidence was strong enough. Read the charge to the jury tonight."
+    },
+    {
+      "id": "d3-05a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The jury is unable to reach a unanimous verdict. I declare a mistrial. Mr. Achterberg, you'll let the court know."
+    },
+    {
+      "id": "d3-05a.outcome.mercer.03",
+      "speaker": "mercer",
+      "text": "Thea has to do it all again. Look at the stand and point at somebody again. That's not fair to her either.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Achterberg retries what he thinks he can win. Send him the height analysis and the coffee card, and let him do the arithmetic."
+    },
+    {
+      "id": "d3-05a.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Guilty as charged. Mr. Mercer, the minimum sentence is four years. You'll be remanded pending sentence."
+    },
+    {
+      "id": "d3-05a.outcome.mercer.04",
+      "speaker": "mercer",
+      "text": "She knows me. She knows me. That's why.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-05a.outcome.amadi.04",
+      "speaker": "amadi",
+      "text": "The jury believed a clean lineup. Next time, give them a reason it couldn't be clean: a face she knew, and a door frame.",
+      "emotion": "stern"
+    }
+  ]
+}
