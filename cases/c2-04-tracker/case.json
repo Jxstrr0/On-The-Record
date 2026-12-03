@@ -1,0 +1,1985 @@
+{
+  "id": "c2-04-tracker",
+  "title": "R. v. Fisk",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Criminal harassment (a GPS tag on a car)",
+    "summary": "Mara Solberg, 27, a graduate student at the university, broke up with Trevor Fisk in February. By May he was turning up wherever she went: her gym, the lab parking lot, her sister's street. Then she found a GPS tag taped inside her car's rear wheel well. Fisk, 31, an HVAC technician, says Carrow is a small city and the tag dates from when they shared the car.",
+    "client": "fisk",
+    "prepDays": 4,
+    "lines": [
+      "c2-04.intake.crake.01",
+      "c2-04.intake.crake.02",
+      "c2-04.intake.player.01",
+      "c2-04.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-04.outcome.bergeron.01",
+      "c2-04.outcome.solberg.01",
+      "c2-04.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-04.outcome.bergeron.02",
+      "c2-04.outcome.solberg.02",
+      "c2-04.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-04.outcome.bergeron.03",
+      "c2-04.outcome.solberg.03",
+      "c2-04.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-04.outcome.bergeron.04",
+      "c2-04.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "fisk",
+      "name": "Trevor Fisk",
+      "role": "the accused, 31, HVAC technician"
+    },
+    {
+      "id": "solberg",
+      "name": "Mara Solberg",
+      "role": "the complainant, 27, graduate student"
+    },
+    {
+      "id": "whitfield",
+      "name": "Jonah Whitfield",
+      "role": "Mara's labmate"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "kucher",
+      "name": "Marcus Kucher",
+      "role": "Fisk's friend and coworker"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "fact:sent-text",
+      "fact:shared-car",
+      "fact:counselling"
+    ],
+    "themes": [
+      {
+        "id": "small-city",
+        "label": "A small city",
+        "issues": [
+          "conduct"
+        ],
+        "lines": [
+          "c2-04.opening.feist.01"
+        ]
+      },
+      {
+        "id": "our-car",
+        "label": "Their car",
+        "issues": [
+          "conduct",
+          "knew"
+        ],
+        "lines": [
+          "c2-04.opening.feist.02"
+        ]
+      },
+      {
+        "id": "miss-biscuit",
+        "label": "\"I miss Biscuit\"",
+        "issues": [
+          "fear"
+        ],
+        "lines": [
+          "c2-04.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "conduct",
+      "name": "What he did",
+      "question": "Did Fisk repeatedly follow or watch Mara Solberg?",
+      "start": 72
+    },
+    {
+      "id": "fear",
+      "name": "Her fear",
+      "question": "Did she reasonably fear for her safety?",
+      "start": 70
+    },
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did he know she was afraid, or not care?",
+      "start": 64
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file",
+      "ev:tag"
+    ],
+    "leads": [
+      {
+        "id": "meet-mara",
+        "label": "Meet Mara at the Crown office",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She found the tag herself.",
+        "summary": "Mara saw his truck at her gym four times, in the lab lot three times, and once on her sister's street at eleven at night. She found the tag with her phone's tracker alert, taped high in the rear wheel well. She admits she texted him in March, \"I miss Biscuit\", about the dog he kept. She's been seeing a counsellor since April.",
+        "reveals": [
+          "fact:sightings",
+          "fact:sent-text",
+          "fact:counselling"
+        ],
+        "lines": [
+          "c2-04.lead.solberg.01",
+          "c2-04.lead.solberg.02"
+        ]
+      },
+      {
+        "id": "prep",
+        "label": "Prepare Mara for court",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Not her answers. Her nerves.",
+        "summary": "Two hours in the empty courtroom. What a cross-examination feels like, where to look, that she can ask for a question again. You go through the hard parts together, the text about the dog and the counselling, so she can say them first and in her own words. \"I'd rather say it than have it found.\"",
+        "requires": [
+          "fact:sent-text"
+        ],
+        "reveals": [
+          "fact:prepared"
+        ],
+        "lines": [
+          "c2-04.lead.solberg.03"
+        ]
+      },
+      {
+        "id": "tag-account",
+        "label": "Get the tag company's account records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Who owns the tag, and when did it start?",
+        "summary": "Bearing Tags: registered to Trevor Fisk's email, paid on his card, activated on February 26, two weeks after Mara moved out with the car. 2,300 location pings in six weeks, and the app opened about forty times a day. The defence gets the records.",
+        "reveals": [
+          "ev:tag-account",
+          "fact:activated-after"
+        ],
+        "lines": [
+          "c2-04.lead.player.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:shared-car"
+          ],
+          "note": "The tag company's records, including that the car was jointly registered until March."
+        }
+      },
+      {
+        "id": "whitfield",
+        "label": "Talk to her labmate",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Someone at the lab noticed.",
+        "summary": "Jonah Whitfield saw Fisk's truck in the lab lot three times in May, engine running, and once walked Mara to her car because she wouldn't go alone. \"She was shaking. She thought I'd think she was being dramatic.\"",
+        "reveals": [
+          "fact:jonah-saw"
+        ],
+        "lines": [
+          "c2-04.lead.whitfield.01"
+        ]
+      },
+      {
+        "id": "warning",
+        "label": "Read Constable Reyes's report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "She went to the police in May.",
+        "summary": "Reyes took her report on May 9 and went to Fisk's door the same evening: \"Ms. Solberg is frightened of you. Stay away from her.\" He wrote it down, with the time and Fisk's answer: \"She's being dramatic.\" The tag was still pinging a week later.",
+        "reveals": [
+          "ev:warning"
+        ],
+        "lines": [
+          "c2-04.lead.reyes.01"
+        ]
+      },
+      {
+        "id": "his-texts",
+        "label": "Go through his texts to her",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did he say when he did write?",
+        "summary": "From March to May, eleven texts she never answered. \"Nice parka. Red suits you.\" (She'd bought it that morning.) \"Say hi to your sister.\" (She was at her sister's.)",
+        "requires": [
+          "fact:sightings"
+        ],
+        "reveals": [
+          "ev:his-texts"
+        ],
+        "lines": [
+          "c2-04.lead.player.02"
+        ]
+      },
+      {
+        "id": "prints",
+        "label": "Have the tag dusted for prints",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "Somebody taped it there.",
+        "summary": "Wiped, and the tape was the kind every hardware store sells. Nothing.",
+        "reveals": [],
+        "lines": [
+          "c2-04.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-counselling",
+      "label": "Keep Mara's counselling records out",
+      "argument": "The defence wants her counsellor's notes, to find a line about \"mixed feelings\". Counselling records get special protection, and the defence has shown nothing that makes them likely to matter.",
+      "requires": [
+        "fact:counselling"
+      ],
+      "grantedLines": [
+        "c2-04.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "c2-04.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a peace bond",
+    "terms": "Fisk enters a twelve-month peace bond: no contact, no tracking devices, and a hundred metres from Mara. The charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:tag-account",
+        "ev:warning",
+        "ev:his-texts",
+        "fact:jonah-saw"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-04.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "everywhere",
+      "label": "Everywhere she went",
+      "summary": "He turned up wherever she went for six weeks, and a tag in her wheel well tells you how.",
+      "themes": [
+        {
+          "id": "eight-times",
+          "label": "Eight times",
+          "issues": [
+            "conduct"
+          ],
+          "lines": [
+            "c2-04.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-tag",
+          "label": "The tag",
+          "issues": [
+            "conduct"
+          ],
+          "lines": [
+            "c2-04.opening.player.02"
+          ]
+        },
+        {
+          "id": "shaking",
+          "label": "Shaking",
+          "issues": [
+            "fear"
+          ],
+          "lines": [
+            "c2-04.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forty-looks",
+      "label": "Forty looks a day",
+      "requires": [
+        "ev:tag-account"
+      ],
+      "shift": {
+        "conduct": 3
+      },
+      "summary": "The tag was his, switched on after she left, and checked forty times a day.",
+      "themes": [
+        {
+          "id": "feb-26",
+          "label": "February twenty-sixth",
+          "issues": [
+            "conduct",
+            "knew"
+          ],
+          "lines": [
+            "c2-04.opening.player.04"
+          ]
+        },
+        {
+          "id": "forty",
+          "label": "Forty a day",
+          "issues": [
+            "conduct"
+          ],
+          "lines": [
+            "c2-04.opening.player.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-was-told",
+      "label": "He was told",
+      "requires": [
+        "ev:warning"
+      ],
+      "shift": {
+        "knew": 3
+      },
+      "summary": "A police officer told him, to his face, that she was frightened. He kept going.",
+      "themes": [
+        {
+          "id": "at-his-door",
+          "label": "At his door",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c2-04.opening.player.06"
+          ]
+        },
+        {
+          "id": "dramatic",
+          "label": "\"She's being dramatic\"",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c2-04.opening.player.07"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "solberg",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "sol-places",
+          "topic": "Where he turned up",
+          "lines": [
+            "c2-04.direct.player.01",
+            "c2-04.direct.solberg.01"
+          ],
+          "effects": {
+            "conduct": 7
+          }
+        },
+        {
+          "id": "sol-tag",
+          "topic": "Finding the tag",
+          "lines": [
+            "c2-04.direct.player.02",
+            "c2-04.direct.solberg.02"
+          ],
+          "effects": {
+            "conduct": 5,
+            "fear": 6
+          }
+        },
+        {
+          "id": "sol-changed",
+          "topic": "What changed",
+          "lines": [
+            "c2-04.direct.player.03",
+            "c2-04.direct.solberg.03"
+          ],
+          "effects": {
+            "fear": 7
+          }
+        },
+        {
+          "id": "sol-dog",
+          "topic": "The text about the dog",
+          "lines": [
+            "c2-04.direct.player.04",
+            "c2-04.direct.solberg.04"
+          ],
+          "effects": {
+            "fear": 3
+          },
+          "group": "the-dog",
+          "requires": [
+            "fact:prepared"
+          ]
+        },
+        {
+          "id": "sol-counsel",
+          "topic": "Getting help",
+          "lines": [
+            "c2-04.direct.player.05",
+            "c2-04.direct.solberg.05"
+          ],
+          "effects": {
+            "fear": 3
+          },
+          "group": "counselling",
+          "requires": [
+            "fact:prepared"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "sol-x-dog",
+          "kind": "impeach",
+          "topic": "\"I miss Biscuit\"",
+          "lines": [
+            "c2-04.cross.feist.01",
+            "c2-04.cross.solberg.01"
+          ],
+          "effects": {
+            "fear": -8,
+            "knew": -6
+          },
+          "credibility": 30,
+          "group": "the-dog",
+          "requires": [
+            "fact:sent-text"
+          ],
+          "after": "said:sol-changed"
+        },
+        {
+          "id": "sol-x-counsellor",
+          "kind": "question",
+          "topic": "Mixed feelings",
+          "lines": [
+            "c2-04.cross.feist.02",
+            "c2-04.cross.solberg.02"
+          ],
+          "effects": {
+            "fear": -5
+          },
+          "group": "counselling",
+          "requires": [
+            "fact:counselling"
+          ],
+          "excludedBy": "exclude-counselling"
+        },
+        {
+          "id": "sol-x-city",
+          "kind": "question",
+          "topic": "A small city",
+          "lines": [
+            "c2-04.cross.feist.03",
+            "c2-04.cross.solberg.03"
+          ],
+          "effects": {
+            "conduct": -3
+          }
+        },
+        {
+          "id": "sol-x-press",
+          "kind": "press",
+          "topic": "Dramatic",
+          "lines": [
+            "c2-04.cross.feist.04",
+            "c2-04.cross.solberg.04"
+          ],
+          "effects": {
+            "fear": -5,
+            "conduct": -4
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-04.cross.solberg.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-04.broken.solberg.01"
+        ],
+        "effects": {
+          "conduct": -6,
+          "fear": -4
+        }
+      }
+    },
+    {
+      "id": "whitfield",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:whitfield"
+      ],
+      "direct": [
+        {
+          "id": "whi-truck",
+          "topic": "His truck",
+          "lines": [
+            "c2-04.direct.player.06",
+            "c2-04.direct.whitfield.01"
+          ],
+          "effects": {
+            "conduct": 6
+          }
+        },
+        {
+          "id": "whi-shaking",
+          "topic": "Walking her out",
+          "lines": [
+            "c2-04.direct.player.07",
+            "c2-04.direct.whitfield.02"
+          ],
+          "effects": {
+            "fear": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "whi-x-friend",
+          "kind": "question",
+          "topic": "Her friend",
+          "lines": [
+            "c2-04.cross.feist.05",
+            "c2-04.cross.whitfield.01"
+          ],
+          "effects": {
+            "conduct": -2
+          }
+        },
+        {
+          "id": "whi-x-plate",
+          "kind": "question",
+          "topic": "The plate",
+          "lines": [
+            "c2-04.cross.feist.06",
+            "c2-04.cross.whitfield.02"
+          ],
+          "effects": {
+            "conduct": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "rey-report",
+          "topic": "The report",
+          "lines": [
+            "c2-04.direct.player.08",
+            "c2-04.direct.reyes.01"
+          ],
+          "effects": {
+            "fear": 6
+          }
+        },
+        {
+          "id": "rey-told",
+          "topic": "What he told Fisk",
+          "lines": [
+            "c2-04.direct.player.09",
+            "c2-04.direct.reyes.02"
+          ],
+          "effects": {
+            "knew": 9
+          },
+          "requires": [
+            "ev:warning"
+          ]
+        },
+        {
+          "id": "rey-answer",
+          "topic": "What Fisk said",
+          "lines": [
+            "c2-04.direct.player.10",
+            "c2-04.direct.reyes.03"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "requires": [
+            "ev:warning"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-x-hask",
+          "kind": "press",
+          "topic": "Close it on the street",
+          "lines": [
+            "c2-04.cross.feist.07",
+            "c2-04.cross.reyes.01"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c2-04.cross.reyes.02"
+          ]
+        },
+        {
+          "id": "rey-x-words",
+          "kind": "question",
+          "topic": "His exact words",
+          "lines": [
+            "c2-04.cross.feist.08",
+            "c2-04.cross.reyes.03"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "requires": [
+            "said:rey-told"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fisk",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "fis-car",
+          "topic": "Their car",
+          "lines": [
+            "c2-04.direct.feist.01",
+            "c2-04.direct.fisk.01"
+          ],
+          "effects": {
+            "conduct": -6,
+            "knew": -4
+          }
+        },
+        {
+          "id": "fis-gym",
+          "topic": "The gym",
+          "lines": [
+            "c2-04.direct.feist.02",
+            "c2-04.direct.fisk.02"
+          ],
+          "effects": {
+            "conduct": -6
+          }
+        },
+        {
+          "id": "fis-no-idea",
+          "topic": "He had no idea",
+          "lines": [
+            "c2-04.direct.feist.03",
+            "c2-04.direct.fisk.03"
+          ],
+          "effects": {
+            "knew": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fis-x-activated",
+          "kind": "impeach",
+          "topic": "February twenty-sixth",
+          "lines": [
+            "c2-04.cross.player.01",
+            "c2-04.cross.fisk.01"
+          ],
+          "effects": {
+            "conduct": 8,
+            "knew": 5
+          },
+          "credibility": 35,
+          "requires": [
+            "fact:activated-after"
+          ],
+          "after": "said:fis-car"
+        },
+        {
+          "id": "fis-x-told",
+          "kind": "impeach",
+          "topic": "At your door",
+          "lines": [
+            "c2-04.cross.player.02",
+            "c2-04.cross.fisk.02"
+          ],
+          "effects": {
+            "knew": 9
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:warning"
+          ],
+          "after": "said:fis-no-idea"
+        },
+        {
+          "id": "fis-x-parka",
+          "kind": "question",
+          "topic": "\"Nice parka\"",
+          "lines": [
+            "c2-04.cross.player.03",
+            "c2-04.cross.fisk.03"
+          ],
+          "effects": {
+            "conduct": 6,
+            "knew": 3
+          },
+          "requires": [
+            "ev:his-texts"
+          ]
+        },
+        {
+          "id": "fis-x-forty",
+          "kind": "question",
+          "topic": "Forty times a day",
+          "lines": [
+            "c2-04.cross.player.04",
+            "c2-04.cross.fisk.04"
+          ],
+          "effects": {
+            "conduct": 6
+          },
+          "requires": [
+            "ev:tag-account"
+          ]
+        },
+        {
+          "id": "fis-x-press",
+          "kind": "press",
+          "topic": "Engine running",
+          "lines": [
+            "c2-04.cross.player.05",
+            "c2-04.cross.fisk.05"
+          ],
+          "effects": {
+            "conduct": 5,
+            "knew": 4
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-04.cross.fisk.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-04.broken.fisk.01"
+        ],
+        "effects": {
+          "conduct": 8,
+          "knew": 6
+        }
+      }
+    },
+    {
+      "id": "kucher",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "kuc-gym",
+          "topic": "Their gym",
+          "lines": [
+            "c2-04.direct.feist.04",
+            "c2-04.direct.kucher.01"
+          ],
+          "effects": {
+            "conduct": -5
+          }
+        },
+        {
+          "id": "kuc-calls",
+          "topic": "Service calls",
+          "lines": [
+            "c2-04.direct.feist.05",
+            "c2-04.direct.kucher.02"
+          ],
+          "effects": {
+            "conduct": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kuc-x-sister",
+          "kind": "question",
+          "topic": "Her sister's street",
+          "lines": [
+            "c2-04.cross.player.06",
+            "c2-04.cross.kucher.01"
+          ],
+          "effects": {
+            "conduct": 4
+          }
+        },
+        {
+          "id": "kuc-x-days",
+          "kind": "question",
+          "topic": "Tuesdays and Thursdays",
+          "lines": [
+            "c2-04.cross.player.07",
+            "c2-04.cross.kucher.02"
+          ],
+          "effects": {
+            "conduct": 6,
+            "knew": 2
+          },
+          "requires": [
+            "fact:sightings"
+          ]
+        },
+        {
+          "id": "kuc-x-press",
+          "kind": "press",
+          "topic": "His friend",
+          "lines": [
+            "c2-04.cross.player.08",
+            "c2-04.cross.kucher.03"
+          ],
+          "effects": {
+            "conduct": 3
+          },
+          "composure": 35,
+          "holdLines": [
+            "c2-04.cross.kucher.04"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "tag-ex",
+      "name": "the GPS tag",
+      "description": "A small black tracker and a strip of hardware-store tape, from inside the rear wheel well of Mara Solberg's car.",
+      "side": "claim",
+      "through": [
+        "solberg",
+        "reyes"
+      ],
+      "effects": {
+        "conduct": 5
+      },
+      "requires": [
+        "ev:tag"
+      ],
+      "lines": [
+        "c2-04.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "account-ex",
+      "name": "the tag account records",
+      "description": "Registered to Trevor Fisk; activated February 26; 2,300 pings in six weeks; the app opened about forty times a day.",
+      "side": "claim",
+      "through": [
+        "fisk",
+        "reyes"
+      ],
+      "effects": {
+        "conduct": 7,
+        "knew": 3
+      },
+      "requires": [
+        "ev:tag-account"
+      ],
+      "lines": [
+        "c2-04.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "warning-ex",
+      "name": "Constable Reyes's notebook",
+      "description": "\"May 9, 19:40. Advised T. Fisk: Ms. Solberg is frightened of you, stay away from her. Reply: 'She's being dramatic.'\"",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "fisk"
+      ],
+      "effects": {
+        "knew": 7
+      },
+      "requires": [
+        "ev:warning"
+      ],
+      "lines": [
+        "c2-04.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "Fisk's texts",
+      "description": "Eleven unanswered texts, March to May, including \"Nice parka. Red suits you.\"",
+      "side": "claim",
+      "through": [
+        "solberg",
+        "fisk"
+      ],
+      "effects": {
+        "conduct": 5,
+        "fear": 3
+      },
+      "requires": [
+        "ev:his-texts"
+      ],
+      "lines": [
+        "c2-04.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "biscuit-ex",
+      "name": "the March text",
+      "description": "\"I miss Biscuit.\" From Mara Solberg to Trevor Fisk, March 14.",
+      "side": "defence",
+      "through": [
+        "solberg",
+        "fisk"
+      ],
+      "effects": {
+        "fear": -4
+      },
+      "requires": [
+        "fact:sent-text"
+      ],
+      "lines": [
+        "c2-04.exhibit.feist.01"
+      ]
+    },
+    {
+      "id": "ownership-ex",
+      "name": "the car ownership record",
+      "description": "Jointly registered to Fisk and Solberg until March 20.",
+      "side": "defence",
+      "through": [
+        "fisk",
+        "solberg"
+      ],
+      "effects": {
+        "conduct": -4
+      },
+      "requires": [
+        "fact:shared-car"
+      ],
+      "lines": [
+        "c2-04.exhibit.feist.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-eight",
+      "party": "claim",
+      "label": "Eight times",
+      "issue": "conduct",
+      "delta": 5,
+      "needs": [
+        "said:sol-places"
+      ],
+      "lines": [
+        "c2-04.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-feb",
+      "party": "claim",
+      "label": "Switched on after she left",
+      "issue": "conduct",
+      "delta": 6,
+      "needs": [
+        "exhibit:account-ex"
+      ],
+      "lines": [
+        "c2-04.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-door",
+      "party": "claim",
+      "label": "Told at his door",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "exhibit:warning-ex"
+      ],
+      "lines": [
+        "c2-04.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-parka",
+      "party": "claim",
+      "label": "The red parka",
+      "issue": "conduct",
+      "delta": 4,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "c2-04.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-life",
+      "party": "claim",
+      "label": "Under the lights",
+      "issue": "fear",
+      "delta": 5,
+      "needs": [
+        "said:sol-changed"
+      ],
+      "lines": [
+        "c2-04.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-shaking",
+      "party": "claim",
+      "label": "Shaking",
+      "issue": "fear",
+      "delta": 5,
+      "needs": [
+        "said:whi-shaking"
+      ],
+      "lines": [
+        "c2-04.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-needed",
+      "party": "claim",
+      "label": "\"I needed to know where she was\"",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "broken:fisk"
+      ],
+      "lines": [
+        "c2-04.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-biscuit",
+      "party": "defence",
+      "label": "\"I miss Biscuit\"",
+      "issue": "fear",
+      "delta": -6,
+      "needs": [
+        "impeached:sol-x-dog"
+      ],
+      "lines": [
+        "c2-04.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-our-car",
+      "party": "defence",
+      "label": "Their car",
+      "issue": "conduct",
+      "delta": -4,
+      "needs": [
+        "exhibit:ownership-ex"
+      ],
+      "lines": [
+        "c2-04.closing.feist.02"
+      ]
+    },
+    {
+      "id": "d-gym",
+      "party": "defence",
+      "label": "His gym too",
+      "issue": "conduct",
+      "delta": -4,
+      "needs": [
+        "said:kuc-gym"
+      ],
+      "lines": [
+        "c2-04.closing.feist.03"
+      ]
+    },
+    {
+      "id": "d-no-idea",
+      "party": "defence",
+      "label": "He thought they were okay",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:fis-no-idea"
+      ],
+      "lines": [
+        "c2-04.closing.feist.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-04.intake.crake.01",
+      "speaker": "crake",
+      "text": "Criminal harassment. A GPS tag in an ex-girlfriend's wheel well, and him everywhere she goes. Feist is defending, in front of Bergeron."
+    },
+    {
+      "id": "c2-04.intake.crake.02",
+      "speaker": "crake",
+      "text": "You have to prove three things: what he did, that she was afraid, and that he knew it or didn't care. The third one is the hard one."
+    },
+    {
+      "id": "c2-04.intake.player.01",
+      "speaker": "player",
+      "text": "And Feist will go after her."
+    },
+    {
+      "id": "c2-04.intake.crake.03",
+      "speaker": "crake",
+      "text": "Feist will go after her, politely and for a long time. Prepare her. Not her answers, her nerves. A witness who knows what's coming can say the truth without flinching."
+    },
+    {
+      "id": "c2-04.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "The tag was his, activated after they'd separated, and checked forty times a day. He was told to his face she was afraid. Guilty."
+    },
+    {
+      "id": "c2-04.outcome.solberg.01",
+      "speaker": "solberg",
+      "text": "I parked in the open today. In the middle of the lot. It's a stupid thing to be happy about.",
+      "emotion": "happy"
+    },
+    {
+      "id": "c2-04.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You walked her through it before Feist could. That's the job, more than any cross."
+    },
+    {
+      "id": "c2-04.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Mr. Fisk enters into a peace bond for twelve months: no contact, no tracking, and he stays a hundred metres from Ms. Solberg. The charge is withdrawn."
+    },
+    {
+      "id": "c2-04.outcome.solberg.02",
+      "speaker": "solberg",
+      "text": "So he promises. Okay. I'll keep the tag in a drawer, just in case.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A peace bond is a piece of paper she can hold. Make sure she knows how to use it."
+    },
+    {
+      "id": "c2-04.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "I accept that Ms. Solberg was frightened. I'm not satisfied beyond a reasonable doubt that Mr. Fisk knew it. Not guilty."
+    },
+    {
+      "id": "c2-04.outcome.solberg.03",
+      "speaker": "solberg",
+      "text": "He knew. Everyone knew. I told the police and the police told him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04.outcome.crake.03",
+      "speaker": "crake",
+      "text": "The third element. It's always the third element. Read where you left it unproved."
+    },
+    {
+      "id": "c2-04.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c2-04.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone her yourself, today, before she hears it from anyone else."
+    },
+    {
+      "id": "c2-04.opening.feist.01",
+      "speaker": "feist",
+      "text": "Carrow is not a big city, Your Honour. Two people who lived together for three years share a gym, a grocery store, and friends. That's not following. That's geography."
+    },
+    {
+      "id": "c2-04.opening.feist.02",
+      "speaker": "feist",
+      "text": "The tag was put on a car they owned together, for the oldest reason there is: cars get stolen."
+    },
+    {
+      "id": "c2-04.opening.feist.03",
+      "speaker": "feist",
+      "text": "And in March, Ms. Solberg texted Mr. Fisk. \"I miss Biscuit.\" The dog. Not the words of a woman afraid."
+    },
+    {
+      "id": "c2-04.lead.solberg.01",
+      "speaker": "solberg",
+      "text": "Four times at the gym. Three at the lab. Once on my sister's street at eleven at night. I don't go anywhere he doesn't."
+    },
+    {
+      "id": "c2-04.lead.solberg.02",
+      "speaker": "solberg",
+      "text": "And yes, I texted him in March. About the dog. Feist is going to make it sound like a love letter, isn't she?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04.lead.solberg.03",
+      "speaker": "solberg",
+      "text": "So I say the dog text first. Before she can. Okay. I'd rather say it than have it found."
+    },
+    {
+      "id": "c2-04.lead.player.01",
+      "speaker": "player",
+      "text": "Activated February twenty-sixth. Two weeks after she left. Forty looks a day."
+    },
+    {
+      "id": "c2-04.lead.whitfield.01",
+      "speaker": "whitfield",
+      "text": "His truck, three times, engine running. I walked her to her car once. She was shaking."
+    },
+    {
+      "id": "c2-04.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "I told him at his door. \"She's frightened of you.\" Wrote it down, time and all. He said she was being dramatic."
+    },
+    {
+      "id": "c2-04.lead.player.02",
+      "speaker": "player",
+      "text": "\"Nice parka. Red suits you.\" She bought it that morning. He wasn't guessing."
+    },
+    {
+      "id": "c2-04.lead.player.03",
+      "speaker": "player",
+      "text": "Wiped clean. A day gone."
+    },
+    {
+      "id": "c2-04.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Granted. A complainant's counselling notes are not a fishing pond, Ms. Feist."
+    },
+    {
+      "id": "c2-04.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Denied for now. I'll keep an eye on how they're used.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.offer.feist.01",
+      "speaker": "feist",
+      "text": "A peace bond gives her what she actually wants: him gone. No trial, no cross-examination about the dog. I'd think hard about whether she wants to sit in that chair."
+    },
+    {
+      "id": "c2-04.opening.player.01",
+      "speaker": "player",
+      "text": "The gym, the lab, her sister's street at eleven at night. Eight times in six weeks."
+    },
+    {
+      "id": "c2-04.opening.player.02",
+      "speaker": "player",
+      "text": "Then she found out how: a tag, taped high in her wheel well."
+    },
+    {
+      "id": "c2-04.opening.player.03",
+      "speaker": "player",
+      "text": "She stopped going anywhere alone."
+    },
+    {
+      "id": "c2-04.opening.player.04",
+      "speaker": "player",
+      "text": "The tag was activated on February twenty-sixth, two weeks after she moved out. Not for theft. For her."
+    },
+    {
+      "id": "c2-04.opening.player.05",
+      "speaker": "player",
+      "text": "He opened the app about forty times a day."
+    },
+    {
+      "id": "c2-04.opening.player.06",
+      "speaker": "player",
+      "text": "On May ninth Constable Reyes stood at his door and told him: she is frightened of you."
+    },
+    {
+      "id": "c2-04.opening.player.07",
+      "speaker": "player",
+      "text": "He said she was being dramatic. The tag kept pinging for another week."
+    },
+    {
+      "id": "c2-04.direct.player.01",
+      "speaker": "player",
+      "text": "Where did you see Mr. Fisk after you separated?"
+    },
+    {
+      "id": "c2-04.direct.solberg.01",
+      "speaker": "solberg",
+      "text": "My gym, four times. The lab lot, three. My sister's street, at eleven at night."
+    },
+    {
+      "id": "c2-04.direct.player.02",
+      "speaker": "player",
+      "text": "How did you find the tag?"
+    },
+    {
+      "id": "c2-04.direct.solberg.02",
+      "speaker": "solberg",
+      "text": "My phone said an unknown tracker was travelling with me. I found it taped inside the wheel well. I sat on the curb for an hour.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04.direct.player.03",
+      "speaker": "player",
+      "text": "How did this change your life?"
+    },
+    {
+      "id": "c2-04.direct.solberg.03",
+      "speaker": "solberg",
+      "text": "I park under lights. I take different routes. I don't go to the gym. I check the wheel wells."
+    },
+    {
+      "id": "c2-04.direct.player.04",
+      "speaker": "player",
+      "text": "Did you ever contact him after you left?"
+    },
+    {
+      "id": "c2-04.direct.solberg.04",
+      "speaker": "solberg",
+      "text": "Once, in March. \"I miss Biscuit.\" Our dog. He kept her. I missed the dog, not him."
+    },
+    {
+      "id": "c2-04.direct.player.05",
+      "speaker": "player",
+      "text": "Have you had support through this?"
+    },
+    {
+      "id": "c2-04.direct.solberg.05",
+      "speaker": "solberg",
+      "text": "I see a counsellor since April. It's helped me stop checking the wheel wells every single time."
+    },
+    {
+      "id": "c2-04.cross.feist.01",
+      "speaker": "feist",
+      "text": "\"I miss Biscuit.\" You wrote to him in March. A frightened woman writes to the man she fears?"
+    },
+    {
+      "id": "c2-04.cross.solberg.01",
+      "speaker": "solberg",
+      "text": "I... it was about the dog. It wasn't...",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04.cross.feist.02",
+      "speaker": "feist",
+      "text": "You told your counsellor you had mixed feelings about Trevor, didn't you?"
+    },
+    {
+      "id": "c2-04.cross.solberg.02",
+      "speaker": "solberg",
+      "text": "That's... how do you know what I told my counsellor?",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04.cross.feist.03",
+      "speaker": "feist",
+      "text": "Your gym is four blocks from his work. Isn't it possible he was simply there?"
+    },
+    {
+      "id": "c2-04.cross.solberg.03",
+      "speaker": "solberg",
+      "text": "Four times? With the engine running?"
+    },
+    {
+      "id": "c2-04.cross.feist.04",
+      "speaker": "feist",
+      "text": "Eight sightings in six weeks, in a city where you both lived for years. You've built this up in your mind, haven't you, Ms. Solberg? A little dramatic?"
+    },
+    {
+      "id": "c2-04.cross.solberg.04",
+      "speaker": "solberg",
+      "text": "Stop. Please. I'm not... I don't know what's real anymore!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04.cross.solberg.05",
+      "speaker": "solberg",
+      "text": "There was a tag in my car, Ms. Feist. I didn't build that up. I found it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.broken.solberg.01",
+      "speaker": "solberg",
+      "text": "Maybe I'm wrong about some of them. Maybe the gym was a coincidence. I just... I can't tell anymore.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04.direct.player.06",
+      "speaker": "player",
+      "text": "What did you see in the lab lot?"
+    },
+    {
+      "id": "c2-04.direct.whitfield.01",
+      "speaker": "whitfield",
+      "text": "Mr. Fisk's truck, three times in May, engine running, facing her car."
+    },
+    {
+      "id": "c2-04.direct.player.07",
+      "speaker": "player",
+      "text": "How was Mara?"
+    },
+    {
+      "id": "c2-04.direct.whitfield.02",
+      "speaker": "whitfield",
+      "text": "I walked her to her car once because she wouldn't go alone. She was shaking."
+    },
+    {
+      "id": "c2-04.cross.feist.05",
+      "speaker": "feist",
+      "text": "You're Ms. Solberg's friend. You'd like to help her."
+    },
+    {
+      "id": "c2-04.cross.whitfield.01",
+      "speaker": "whitfield",
+      "text": "I'd like to help her. I also saw a truck."
+    },
+    {
+      "id": "c2-04.cross.feist.06",
+      "speaker": "feist",
+      "text": "Did you write down the licence plate?"
+    },
+    {
+      "id": "c2-04.cross.whitfield.02",
+      "speaker": "whitfield",
+      "text": "No. It had his company's logo on the door."
+    },
+    {
+      "id": "c2-04.direct.player.08",
+      "speaker": "player",
+      "text": "What did Ms. Solberg report on May ninth?"
+    },
+    {
+      "id": "c2-04.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "A tag in her car and a man she couldn't get away from. She was shaking so hard she couldn't sign the form the first time."
+    },
+    {
+      "id": "c2-04.direct.player.09",
+      "speaker": "player",
+      "text": "What did you tell the accused?"
+    },
+    {
+      "id": "c2-04.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "At his door, that evening: \"Ms. Solberg is frightened of you. Stay away from her.\" I wrote down the time, 7:40."
+    },
+    {
+      "id": "c2-04.direct.player.10",
+      "speaker": "player",
+      "text": "How did he respond?"
+    },
+    {
+      "id": "c2-04.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "\"She's being dramatic.\" Then he closed the door."
+    },
+    {
+      "id": "c2-04.cross.feist.07",
+      "speaker": "feist",
+      "text": "Constable, you were trained to close things on the street. Did you decide Mr. Fisk was guilty at his front door?"
+    },
+    {
+      "id": "c2-04.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "I told him she was scared. That's not deciding. That's warning.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "I gave him a warning and I wrote it down, Counsel. Both. This time.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.cross.feist.08",
+      "speaker": "feist",
+      "text": "You didn't record him. These are your notes of what you said."
+    },
+    {
+      "id": "c2-04.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "My notes, written in the car two minutes later. Time stamped."
+    },
+    {
+      "id": "c2-04.direct.feist.01",
+      "speaker": "feist",
+      "text": "Why was there a tag on that car?"
+    },
+    {
+      "id": "c2-04.direct.fisk.01",
+      "speaker": "fisk",
+      "text": "It was our car. I put it on years ago, in case it got stolen. I forgot about it."
+    },
+    {
+      "id": "c2-04.direct.feist.02",
+      "speaker": "feist",
+      "text": "Why were you at her gym?"
+    },
+    {
+      "id": "c2-04.direct.fisk.02",
+      "speaker": "fisk",
+      "text": "It's my gym too. Has been for five years. I'm not quitting my gym."
+    },
+    {
+      "id": "c2-04.direct.feist.03",
+      "speaker": "feist",
+      "text": "Did you know she was frightened?"
+    },
+    {
+      "id": "c2-04.direct.fisk.03",
+      "speaker": "fisk",
+      "text": "No. She texted me about the dog in March. I thought we were okay."
+    },
+    {
+      "id": "c2-04.cross.player.01",
+      "speaker": "player",
+      "text": "Years ago? The tag was activated on February twenty-sixth, on your card, two weeks after she moved out."
+    },
+    {
+      "id": "c2-04.cross.fisk.01",
+      "speaker": "fisk",
+      "text": "I... reactivated it. For the car.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04.cross.player.02",
+      "speaker": "player",
+      "text": "No idea she was frightened? On May ninth a police officer stood at your door and said exactly that. You said she was being dramatic."
+    },
+    {
+      "id": "c2-04.cross.fisk.02",
+      "speaker": "fisk",
+      "text": "That's... I thought he was exaggerating. Cops exaggerate.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-04.cross.player.03",
+      "speaker": "player",
+      "text": "\"Nice parka. Red suits you.\" She'd bought it that morning. How did you know?"
+    },
+    {
+      "id": "c2-04.cross.fisk.03",
+      "speaker": "fisk",
+      "text": "I saw her. In town. It's a small city."
+    },
+    {
+      "id": "c2-04.cross.player.04",
+      "speaker": "player",
+      "text": "You opened the tag's app about forty times a day. To check on a car?"
+    },
+    {
+      "id": "c2-04.cross.fisk.04",
+      "speaker": "fisk",
+      "text": "It's a habit. I check my phone a lot."
+    },
+    {
+      "id": "c2-04.cross.player.05",
+      "speaker": "player",
+      "text": "The lab lot, three times, engine running, facing her car. What were you waiting for, Mr. Fisk?"
+    },
+    {
+      "id": "c2-04.cross.fisk.05",
+      "speaker": "fisk",
+      "text": "I wanted to talk to her! Is that a crime? I just wanted to talk!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-04.cross.fisk.06",
+      "speaker": "fisk",
+      "text": "I was on a service call nearby, Counsel. I work all over the city.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.broken.fisk.01",
+      "speaker": "fisk",
+      "text": "I just needed to know where she was. That's all. I needed to know she was okay without me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04.direct.feist.04",
+      "speaker": "feist",
+      "text": "How long has Trevor gone to that gym?"
+    },
+    {
+      "id": "c2-04.direct.kucher.01",
+      "speaker": "kucher",
+      "text": "Five years. We go together. Tuesdays and Thursdays."
+    },
+    {
+      "id": "c2-04.direct.feist.05",
+      "speaker": "feist",
+      "text": "Does Trevor's job take him near the university?"
+    },
+    {
+      "id": "c2-04.direct.kucher.02",
+      "speaker": "kucher",
+      "text": "Half our calls are in Westbank. The university's in Westbank."
+    },
+    {
+      "id": "c2-04.cross.player.06",
+      "speaker": "player",
+      "text": "Was there a service call on her sister's street at eleven at night?"
+    },
+    {
+      "id": "c2-04.cross.kucher.01",
+      "speaker": "kucher",
+      "text": "Not that I know of."
+    },
+    {
+      "id": "c2-04.cross.player.07",
+      "speaker": "player",
+      "text": "Tuesdays and Thursdays. She went on Mondays and Wednesdays. When did he change days?"
+    },
+    {
+      "id": "c2-04.cross.kucher.02",
+      "speaker": "kucher",
+      "text": "I... in March, I think. He said Mondays were quieter."
+    },
+    {
+      "id": "c2-04.cross.player.08",
+      "speaker": "player",
+      "text": "You've known him fifteen years. You'd say anything to keep him out of trouble, wouldn't you?"
+    },
+    {
+      "id": "c2-04.cross.kucher.03",
+      "speaker": "kucher",
+      "text": "I'd say the truth! The truth is we go to the gym!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-04.cross.kucher.04",
+      "speaker": "kucher",
+      "text": "I'm telling you about the gym, Counsel. That's what I know.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.exhibit.player.01",
+      "speaker": "player",
+      "text": "The tag, Your Honour, with the tape it was hidden with."
+    },
+    {
+      "id": "c2-04.exhibit.player.02",
+      "speaker": "player",
+      "text": "The tag company's records. Note the activation date."
+    },
+    {
+      "id": "c2-04.exhibit.player.03",
+      "speaker": "player",
+      "text": "Constable Reyes's notebook. May ninth, seven-forty."
+    },
+    {
+      "id": "c2-04.exhibit.player.04",
+      "speaker": "player",
+      "text": "His texts to her. Eleven, unanswered."
+    },
+    {
+      "id": "c2-04.exhibit.feist.01",
+      "speaker": "feist",
+      "text": "Ms. Solberg's own text, Your Honour. March fourteenth."
+    },
+    {
+      "id": "c2-04.exhibit.feist.02",
+      "speaker": "feist",
+      "text": "The registration. Their car, Your Honour, until the twentieth of March."
+    },
+    {
+      "id": "c2-04.closing.player.01",
+      "speaker": "player",
+      "text": "Eight times in six weeks, wherever she went."
+    },
+    {
+      "id": "c2-04.closing.player.02",
+      "speaker": "player",
+      "text": "He switched the tag on after she left and checked it forty times a day."
+    },
+    {
+      "id": "c2-04.closing.player.03",
+      "speaker": "player",
+      "text": "A police officer told him she was frightened. He kept going."
+    },
+    {
+      "id": "c2-04.closing.player.04",
+      "speaker": "player",
+      "text": "He knew what she wore the morning she bought it."
+    },
+    {
+      "id": "c2-04.closing.player.05",
+      "speaker": "player",
+      "text": "She parks under lights now, and checks her wheel wells."
+    },
+    {
+      "id": "c2-04.closing.player.06",
+      "speaker": "player",
+      "text": "Her labmate walked her to her car because she was shaking."
+    },
+    {
+      "id": "c2-04.closing.player.07",
+      "speaker": "player",
+      "text": "In his own words, he needed to know where she was."
+    },
+    {
+      "id": "c2-04.closing.feist.01",
+      "speaker": "feist",
+      "text": "She wrote to him in March. Fear doesn't write to say it misses the dog."
+    },
+    {
+      "id": "c2-04.closing.feist.02",
+      "speaker": "feist",
+      "text": "It was their car until March."
+    },
+    {
+      "id": "c2-04.closing.feist.03",
+      "speaker": "feist",
+      "text": "His gym for five years."
+    },
+    {
+      "id": "c2-04.closing.feist.04",
+      "speaker": "feist",
+      "text": "He thought they were okay. She'd written to him."
+    },
+    {
+      "id": "c2-04.recall.crake.01",
+      "speaker": "crake",
+      "text": "You beat Feist on the Haugen threat by getting one word right. This one's about one person's fear. Get her right."
+    },
+    {
+      "id": "c2-04.recall.crake.02",
+      "speaker": "crake",
+      "text": "Feist beat you on Haugen. She's patient with witnesses, and patience is what hurts them. Get there first."
+    },
+    {
+      "id": "c2-04.recall.crake.03",
+      "speaker": "crake",
+      "text": "You gave Haugen a peace bond. Feist will offer one here. Here it might even be right; decide with Mara, not for her."
+    },
+    {
+      "id": "c2-04.recall.reyes.01",
+      "speaker": "reyes",
+      "text": "I cautioned him first this time, Counsel. Then I warned him. Wrote both down, with the times. After Vantassel I always do.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Crown, I remember a witness being handled badly in this room. Not today. Not this witness, and not Mr. Fisk either.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Crown. You've been fair to witnesses in this room before. This witness will need it from everyone."
+    },
+    {
+      "id": "c2-04.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Crown. My notes from your last trial here are not kind. Let's do better by Ms. Solberg.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04.recall.feist.01",
+      "speaker": "feist",
+      "text": "Crown. We've done this before and I've lost. I'd like it on the record that I took notes."
+    },
+    {
+      "id": "c2-04.recall.feist.02",
+      "speaker": "feist",
+      "text": "Crown. I'll be gentle with your complainant. Gentle and very thorough."
+    },
+    {
+      "id": "c2-04.recall.feist.03",
+      "speaker": "feist",
+      "text": "You took my peace bond last time. I've brought you another. This one fits even better."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-04-snowbank:win"
+      ],
+      "lines": [
+        "c2-04.recall.crake.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-04-snowbank:loss"
+      ],
+      "lines": [
+        "c2-04.recall.crake.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-04-snowbank:partial"
+      ],
+      "lines": [
+        "c2-04.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-06-night-clerk"
+      ],
+      "lines": [
+        "c2-04.recall.reyes.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-04.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-04.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-04.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-04.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-04.recall.feist.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:deal"
+      ],
+      "unless": [
+        "memory:feist:beaten",
+        "memory:feist:lost"
+      ],
+      "lines": [
+        "c2-04.recall.feist.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "spare-fob",
+    "name": "Mara Solberg's spare key fob",
+    "description": "The second fob for her car, which Fisk had kept since February. Returned by court order, in an envelope with a note from Mara: \"I changed the locks anyway. Keep this one.\""
+  }
+}

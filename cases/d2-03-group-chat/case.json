@@ -1,0 +1,1853 @@
+{
+  "id": "d2-03-group-chat",
+  "title": "R. v. Mwangi",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Break and enter with intent (a garage)",
+    "summary": "Joseph Mwangi, 20, an engineering student, delivers flyers in Calder Heights. A week after the Bluffside Watch group chat posted his photo as \"the guy casing houses\", someone walked into Neil Ostlund's open garage on Bluffside Crescent at 4:10 p.m. and took a set of golf clubs. Ostlund \"recognized\" Joseph on his doorbell video.",
+    "client": "mwangi",
+    "prepDays": 4,
+    "lines": [
+      "d2-03.intake.amadi.01",
+      "d2-03.intake.amadi.02",
+      "d2-03.intake.player.01",
+      "d2-03.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-03.outcome.lisle.01",
+      "d2-03.outcome.mwangi.01",
+      "d2-03.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-03.outcome.lisle.02",
+      "d2-03.outcome.mwangi.02",
+      "d2-03.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-03.outcome.lisle.03",
+      "d2-03.outcome.mwangi.03",
+      "d2-03.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "mwangi",
+      "name": "Joseph Mwangi",
+      "role": "your client, 20, engineering student and flyer carrier"
+    },
+    {
+      "id": "ostlund",
+      "name": "Neil Ostlund",
+      "role": "homeowner, Bluffside Crescent"
+    },
+    {
+      "id": "teske",
+      "name": "Bianca Teske",
+      "role": "administrator, the Bluffside Watch group chat"
+    },
+    {
+      "id": "natarajan",
+      "name": "Constable Meera Natarajan",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "pelly",
+      "name": "Agnes Pelly",
+      "role": "Ostlund's next-door neighbour"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "ev:crown-file",
+      "ev:doorbell-clip"
+    ],
+    "themes": [
+      {
+        "id": "recognized",
+        "label": "Recognized",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d2-03.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "inside",
+        "label": "Inside the garage",
+        "issues": [
+          "entered"
+        ],
+        "lines": [
+          "d2-03.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "clubs-gone",
+        "label": "The clubs are gone",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "d2-03.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "identity",
+      "name": "Who",
+      "question": "Was it Joseph Mwangi in the garage?",
+      "start": 97
+    },
+    {
+      "id": "entered",
+      "name": "Went in",
+      "question": "Did he go into the garage?",
+      "start": 84
+    },
+    {
+      "id": "intent",
+      "name": "To steal",
+      "question": "Did he go in meaning to steal?",
+      "start": 82
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:crown-file",
+      "ev:doorbell-clip"
+    ],
+    "leads": [
+      {
+        "id": "meet-joseph",
+        "label": "Meet Joseph at the library",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has a route, a vest and a schedule.",
+        "summary": "Joseph walked his route that afternoon, in the yellow safety vest Doorstep Circulars makes every carrier wear, and he logs every drop in the company's app. He put a flyer in the Ostlunds' door handle \"around four, before the rain\". He doesn't own a bike. He knows about the group chat: \"a lady took my picture in October and said she'd 'share it with the street'.\"",
+        "reveals": [
+          "fact:vest",
+          "fact:no-bike",
+          "fact:app"
+        ],
+        "lines": [
+          "d2-03.lead.mwangi.01",
+          "d2-03.lead.mwangi.02"
+        ]
+      },
+      {
+        "id": "gps",
+        "label": "Get the flyer company's drop log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every drop is logged with a time and a location.",
+        "summary": "Doorstep Circulars' app logged a drop at 47 Bluffside Crescent at 3:52 p.m. By 4:02 Joseph's phone was two streets over on Ridgeback Close, and at 4:10, when the garage was entered, he was logging drops on Ridgeback, one every forty seconds.",
+        "requires": [
+          "fact:app"
+        ],
+        "reveals": [
+          "ev:gps"
+        ],
+        "lines": [
+          "d2-03.lead.player.01"
+        ]
+      },
+      {
+        "id": "full-video",
+        "label": "Ask for the whole doorbell video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown disclosed six seconds. The camera kept more.",
+        "summary": "Forty seconds, not six. The man in the garage wears a grey hoodie, no vest, and never shows his face. He walks out with the golf bag, puts it across the handlebars of a bike at the end of the driveway, and rides off. At 3:52, earlier on the same camera, a young man in a yellow vest tucks a flyer into the door handle and leaves without looking at the garage.",
+        "reveals": [
+          "ev:full-video",
+          "fact:bike"
+        ],
+        "lines": [
+          "d2-03.lead.player.02"
+        ]
+      },
+      {
+        "id": "chat",
+        "label": "Get the Bluffside Watch chat history",
+        "kind": "records",
+        "days": 2,
+        "teaser": "The group chat, with its edit history.",
+        "summary": "October 9, Bianca Teske posts Joseph's photo: \"Flyer kid, probably fine, just FYI.\" Two days later she edits it: \"Guy casing houses on Bluffside. Watch for him.\" After the break-in Ostlund posts the doorbell clip with \"It's HIM, the one Bianca posted.\" Nobody in the chat ever saw Joseph do anything but deliver flyers.",
+        "reveals": [
+          "ev:chat",
+          "fact:edited"
+        ],
+        "lines": [
+          "d2-03.lead.player.03"
+        ]
+      },
+      {
+        "id": "notes",
+        "label": "Read Constable Natarajan's notes",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did she write, and when?",
+        "summary": "Her description of the suspect, \"slim, 20s, grey hoodie, casing houses in the area\", is dated the morning after, and \"casing houses in the area\" is word for word from the edited chat post. She never watched the full video.",
+        "reveals": [
+          "fact:notes-from-chat"
+        ],
+        "lines": [
+          "d2-03.lead.player.04"
+        ]
+      },
+      {
+        "id": "pelly",
+        "label": "Knock on the neighbour's door",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody on that street was home.",
+        "summary": "Agnes Pelly, next door, was raking at ten past four: a man on a bike, grey hoodie, a golf bag across the handlebars, \"pedalling like the devil\". She knows the flyer boy. \"He waves. Always. This one didn't look at me.\"",
+        "reveals": [
+          "fact:pelly"
+        ],
+        "lines": [
+          "d2-03.lead.pelly.01"
+        ]
+      },
+      {
+        "id": "cameras",
+        "label": "Canvass the crescent for other cameras",
+        "kind": "records",
+        "days": 1,
+        "teaser": "More doorbells, more angles.",
+        "summary": "Six doorbells, five of them set to record only motion on their own step, one pointed at a bird feeder. Nothing useful.",
+        "reveals": [],
+        "lines": [
+          "d2-03.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-chat",
+      "label": "Keep the group chat posts out",
+      "argument": "The Crown wants to show the court that the neighbourhood called Joseph \"the guy casing houses\". None of the people who wrote that saw him do anything. It's gossip with a timestamp.",
+      "requires": [
+        "ev:chat"
+      ],
+      "grantedLines": [
+        "d2-03.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d2-03.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a peace bond",
+    "terms": "Joseph enters a peace bond for twelve months: keep the peace, stay off the Ostlunds' property. The break and enter charge is withdrawn. No criminal record, but he loses the Bluffside Crescent route.",
+    "pressure": {
+      "ids": [
+        "ev:gps",
+        "ev:full-video",
+        "fact:edited",
+        "fact:pelly"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-03.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "wrong-man",
+      "label": "The wrong man",
+      "summary": "The homeowner recognized Joseph from the group chat, not from the video. The video never shows a face.",
+      "themes": [
+        {
+          "id": "no-face",
+          "label": "No face",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-03.opening.player.01"
+          ]
+        },
+        {
+          "id": "chat-face",
+          "label": "The face from the chat",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-03.opening.player.02"
+          ]
+        },
+        {
+          "id": "a-flyer",
+          "label": "A flyer in the door",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-03.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-route",
+      "label": "Two streets away",
+      "requires": [
+        "ev:gps"
+      ],
+      "shift": {
+        "identity": -3
+      },
+      "summary": "The flyer company's own log puts Joseph two streets away, mid-route, when the garage was entered.",
+      "themes": [
+        {
+          "id": "ridgeback",
+          "label": "Ridgeback Close",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-03.opening.player.04"
+          ]
+        },
+        {
+          "id": "three-fifty-two",
+          "label": "Three fifty-two",
+          "issues": [
+            "identity",
+            "entered"
+          ],
+          "lines": [
+            "d2-03.opening.player.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-bike",
+      "label": "The man on the bike",
+      "requires": [
+        "ev:full-video"
+      ],
+      "shift": {
+        "identity": -3
+      },
+      "summary": "The man in the garage wore no vest and rode away on a bike. Joseph walks his route in a vest, and doesn't own a bike.",
+      "themes": [
+        {
+          "id": "rode-off",
+          "label": "He rode off",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-03.opening.player.06"
+          ]
+        },
+        {
+          "id": "no-vest",
+          "label": "No vest",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-03.opening.player.07"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ostlund",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ost-clubs",
+          "topic": "The clubs",
+          "lines": [
+            "d2-03.direct.achterberg.01",
+            "d2-03.direct.ostlund.01"
+          ],
+          "effects": {
+            "intent": 6,
+            "entered": 4
+          }
+        },
+        {
+          "id": "ost-knew",
+          "topic": "He knew the face",
+          "lines": [
+            "d2-03.direct.achterberg.02",
+            "d2-03.direct.ostlund.02"
+          ],
+          "effects": {
+            "identity": 6
+          }
+        },
+        {
+          "id": "ost-chat",
+          "topic": "What the street said",
+          "lines": [
+            "d2-03.direct.achterberg.03",
+            "d2-03.direct.ostlund.03"
+          ],
+          "effects": {
+            "identity": 5,
+            "intent": 4
+          },
+          "objection": "hearsay",
+          "excludedBy": "exclude-chat"
+        }
+      ],
+      "cross": [
+        {
+          "id": "ost-x-face",
+          "kind": "question",
+          "topic": "No face on the video",
+          "lines": [
+            "d2-03.cross.player.01",
+            "d2-03.cross.ostlund.01"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "ost-x-him",
+          "kind": "impeach",
+          "topic": "\"The one Bianca posted\"",
+          "lines": [
+            "d2-03.cross.player.02",
+            "d2-03.cross.ostlund.02"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:chat"
+          ],
+          "after": "said:ost-knew"
+        },
+        {
+          "id": "ost-x-vest",
+          "kind": "question",
+          "topic": "No yellow vest",
+          "lines": [
+            "d2-03.cross.player.03",
+            "d2-03.cross.ostlund.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "ev:full-video"
+          ]
+        },
+        {
+          "id": "ost-x-press",
+          "kind": "press",
+          "topic": "The build",
+          "lines": [
+            "d2-03.cross.player.04",
+            "d2-03.cross.ostlund.04"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-03.cross.ostlund.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-03.broken.ostlund.01"
+        ],
+        "effects": {
+          "identity": -5
+        }
+      }
+    },
+    {
+      "id": "teske",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "tes-photo",
+          "topic": "The photo",
+          "lines": [
+            "d2-03.direct.achterberg.04",
+            "d2-03.direct.teske.01"
+          ],
+          "effects": {
+            "identity": 3,
+            "intent": 4
+          }
+        },
+        {
+          "id": "tes-posted",
+          "topic": "What she posted",
+          "lines": [
+            "d2-03.direct.achterberg.05",
+            "d2-03.direct.teske.02"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "objection": "hearsay",
+          "excludedBy": "exclude-chat"
+        }
+      ],
+      "cross": [
+        {
+          "id": "tes-x-edited",
+          "kind": "impeach",
+          "topic": "\"Probably fine\"",
+          "lines": [
+            "d2-03.cross.player.05",
+            "d2-03.cross.teske.01"
+          ],
+          "effects": {
+            "intent": -6,
+            "identity": -4
+          },
+          "credibility": 35,
+          "requires": [
+            "fact:edited"
+          ],
+          "after": "said:tes-photo"
+        },
+        {
+          "id": "tes-x-flyer",
+          "kind": "question",
+          "topic": "Delivering flyers",
+          "lines": [
+            "d2-03.cross.player.06",
+            "d2-03.cross.teske.02"
+          ],
+          "effects": {
+            "intent": -4
+          }
+        },
+        {
+          "id": "tes-x-press",
+          "kind": "press",
+          "topic": "What changed",
+          "lines": [
+            "d2-03.cross.player.07",
+            "d2-03.cross.teske.03"
+          ],
+          "effects": {
+            "intent": -5,
+            "identity": -2
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-03.cross.teske.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-03.broken.teske.01"
+        ],
+        "effects": {
+          "intent": -6,
+          "identity": -3
+        }
+      }
+    },
+    {
+      "id": "natarajan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "nat-desc",
+          "topic": "The description",
+          "lines": [
+            "d2-03.direct.achterberg.06",
+            "d2-03.direct.natarajan.01"
+          ],
+          "effects": {
+            "identity": 5
+          }
+        },
+        {
+          "id": "nat-arrest",
+          "topic": "The arrest",
+          "lines": [
+            "d2-03.direct.achterberg.07",
+            "d2-03.direct.natarajan.02"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "nat-x-copied",
+          "kind": "impeach",
+          "topic": "Word for word",
+          "lines": [
+            "d2-03.cross.player.08",
+            "d2-03.cross.natarajan.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "credibility": 35,
+          "requires": [
+            "fact:notes-from-chat"
+          ],
+          "after": "said:nat-desc"
+        },
+        {
+          "id": "nat-x-video",
+          "kind": "question",
+          "topic": "The full video",
+          "lines": [
+            "d2-03.cross.player.09",
+            "d2-03.cross.natarajan.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "ev:full-video"
+          ]
+        },
+        {
+          "id": "nat-x-press",
+          "kind": "press",
+          "topic": "Settled",
+          "lines": [
+            "d2-03.cross.player.10",
+            "d2-03.cross.natarajan.03"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-03.cross.natarajan.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-03.broken.natarajan.01"
+        ],
+        "effects": {
+          "identity": -4
+        }
+      }
+    },
+    {
+      "id": "mwangi",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "mwa-route",
+          "topic": "The route",
+          "lines": [
+            "d2-03.direct.player.01",
+            "d2-03.direct.mwangi.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "ev:gps"
+          ]
+        },
+        {
+          "id": "mwa-vest",
+          "topic": "The vest",
+          "lines": [
+            "d2-03.direct.player.02",
+            "d2-03.direct.mwangi.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:vest"
+          ]
+        },
+        {
+          "id": "mwa-flyer",
+          "topic": "The flyer",
+          "lines": [
+            "d2-03.direct.player.03",
+            "d2-03.direct.mwangi.03"
+          ],
+          "effects": {
+            "entered": -5,
+            "intent": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mwa-x-bike",
+          "kind": "question",
+          "topic": "A bike",
+          "lines": [
+            "d2-03.cross.achterberg.01",
+            "d2-03.cross.mwangi.01"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        },
+        {
+          "id": "mwa-x-gap",
+          "kind": "question",
+          "topic": "Ten minutes",
+          "lines": [
+            "d2-03.cross.achterberg.02",
+            "d2-03.cross.mwangi.02"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "mwa-x-press",
+          "kind": "press",
+          "topic": "Every driveway",
+          "lines": [
+            "d2-03.cross.achterberg.03",
+            "d2-03.cross.mwangi.03"
+          ],
+          "effects": {
+            "identity": 4,
+            "intent": 3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-03.cross.mwangi.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pelly",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:pelly"
+      ],
+      "direct": [
+        {
+          "id": "pel-bike",
+          "topic": "The man on the bike",
+          "lines": [
+            "d2-03.direct.player.04",
+            "d2-03.direct.pelly.01"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "pel-waves",
+          "topic": "The flyer boy waves",
+          "lines": [
+            "d2-03.direct.player.05",
+            "d2-03.direct.pelly.02"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pel-x-eyes",
+          "kind": "question",
+          "topic": "Raking leaves",
+          "lines": [
+            "d2-03.cross.achterberg.04",
+            "d2-03.cross.pelly.01"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        },
+        {
+          "id": "pel-x-face",
+          "kind": "question",
+          "topic": "His face",
+          "lines": [
+            "d2-03.cross.achterberg.05",
+            "d2-03.cross.pelly.02"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "clip-ex",
+      "name": "the six-second doorbell clip",
+      "description": "A man in a grey hoodie inside the Ostlunds' garage, beside the golf bag. No face.",
+      "side": "claim",
+      "through": [
+        "ostlund",
+        "natarajan"
+      ],
+      "effects": {
+        "entered": 6,
+        "intent": 3
+      },
+      "requires": [
+        "ev:doorbell-clip"
+      ],
+      "lines": [
+        "d2-03.exhibit.achterberg.01"
+      ]
+    },
+    {
+      "id": "photo-ex",
+      "name": "Teske's photo of the accused",
+      "description": "Joseph Mwangi on Bluffside Crescent in October, in a yellow vest, a bag of flyers on his shoulder.",
+      "side": "claim",
+      "through": [
+        "teske",
+        "ostlund"
+      ],
+      "effects": {
+        "identity": 4
+      },
+      "requires": [
+        "ev:crown-file"
+      ],
+      "lines": [
+        "d2-03.exhibit.achterberg.02"
+      ]
+    },
+    {
+      "id": "full-ex",
+      "name": "the full doorbell video",
+      "description": "Forty seconds: no vest, no face, a bike at the end of the drive. And at 3:52, Joseph in his vest putting a flyer in the door.",
+      "side": "defence",
+      "through": [
+        "ostlund",
+        "natarajan",
+        "mwangi"
+      ],
+      "effects": {
+        "identity": -5
+      },
+      "requires": [
+        "ev:full-video"
+      ],
+      "lines": [
+        "d2-03.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "gps-ex",
+      "name": "the drop log",
+      "description": "Doorstep Circulars: 47 Bluffside at 3:52; Ridgeback Close from 4:02, a drop every forty seconds.",
+      "side": "defence",
+      "through": [
+        "mwangi"
+      ],
+      "effects": {
+        "identity": -5
+      },
+      "requires": [
+        "ev:gps"
+      ],
+      "lines": [
+        "d2-03.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "chat-ex",
+      "name": "the chat edit history",
+      "description": "\"Flyer kid, probably fine\" (Oct 9), edited to \"Guy casing houses\" (Oct 11). \"It's HIM, the one Bianca posted.\"",
+      "side": "defence",
+      "through": [
+        "teske",
+        "ostlund"
+      ],
+      "effects": {
+        "identity": -5,
+        "intent": -4
+      },
+      "requires": [
+        "ev:chat"
+      ],
+      "lines": [
+        "d2-03.exhibit.player.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-inside",
+      "party": "claim",
+      "label": "Inside the garage",
+      "issue": "entered",
+      "delta": 5,
+      "needs": [
+        "exhibit:clip-ex"
+      ],
+      "lines": [
+        "d2-03.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-face",
+      "party": "claim",
+      "label": "He knew the face",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "said:ost-knew"
+      ],
+      "lines": [
+        "d2-03.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-clubs",
+      "party": "claim",
+      "label": "The clubs",
+      "issue": "intent",
+      "delta": 5,
+      "needs": [
+        "said:ost-clubs"
+      ],
+      "lines": [
+        "d2-03.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-description",
+      "party": "claim",
+      "label": "The description",
+      "issue": "identity",
+      "delta": 3,
+      "needs": [
+        "said:nat-desc"
+      ],
+      "lines": [
+        "d2-03.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "d-ridgeback",
+      "party": "defence",
+      "label": "Two streets away",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "exhibit:gps-ex"
+      ],
+      "lines": [
+        "d2-03.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-bike",
+      "party": "defence",
+      "label": "He rode away",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "exhibit:full-ex"
+      ],
+      "lines": [
+        "d2-03.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-the-chat",
+      "party": "defence",
+      "label": "Recognized from the chat",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "impeached:ost-x-him"
+      ],
+      "lines": [
+        "d2-03.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-probably-fine",
+      "party": "defence",
+      "label": "\"Probably fine\"",
+      "issue": "intent",
+      "delta": -5,
+      "needs": [
+        "impeached:tes-x-edited"
+      ],
+      "lines": [
+        "d2-03.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-copied",
+      "party": "defence",
+      "label": "Copied notes",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "impeached:nat-x-copied"
+      ],
+      "lines": [
+        "d2-03.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-waves",
+      "party": "defence",
+      "label": "He waves",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:pel-waves"
+      ],
+      "lines": [
+        "d2-03.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-door",
+      "party": "defence",
+      "label": "A flyer in the door",
+      "issue": "entered",
+      "delta": -4,
+      "needs": [
+        "said:mwa-flyer"
+      ],
+      "lines": [
+        "d2-03.closing.player.07"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "identity",
+      "entered"
+    ],
+    "label": "Guilty of being unlawfully in a dwelling-house"
+  },
+  "lines": [
+    {
+      "id": "d2-03.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Break and enter with intent. A garage in Calder Heights, golf clubs, four in the afternoon. Your client delivers their flyers."
+    },
+    {
+      "id": "d2-03.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Joseph Mwangi. The neighbourhood group chat decided he was casing houses a week before anything happened. Then the homeowner \"recognized\" him on a doorbell clip."
+    },
+    {
+      "id": "d2-03.intake.player.01",
+      "speaker": "player",
+      "text": "Recognized him from the chat, or from the clip?"
+    },
+    {
+      "id": "d2-03.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "That's the case. Achterberg's prosecuting, in front of Lisle. Lisle hates hearsay, and this file is made of it."
+    },
+    {
+      "id": "d2-03.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "A group chat is not an identification. The Crown hasn't proved it was Mr. Mwangi in that garage. Not guilty."
+    },
+    {
+      "id": "d2-03.outcome.mwangi.01",
+      "speaker": "mwangi",
+      "text": "Can I still do the route? I need the route. Tuition's in January.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Write the flyer company a letter on our letterhead. Today. Then you can enjoy it."
+    },
+    {
+      "id": "d2-03.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "I'm satisfied Mr. Mwangi went into the garage. I'm not satisfied he meant to steal anything. Guilty of being unlawfully in a dwelling-house; not guilty of break and enter."
+    },
+    {
+      "id": "d2-03.outcome.mwangi.02",
+      "speaker": "mwangi",
+      "text": "I was never in there. I put a flyer in the door.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "A lesser conviction is still a conviction. Find out which piece Lisle believed, and whether it was true."
+    },
+    {
+      "id": "d2-03.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "On the homeowner's identification and the constable's notes, guilty as charged."
+    },
+    {
+      "id": "d2-03.outcome.mwangi.03",
+      "speaker": "mwangi",
+      "text": "Everybody on that street already decided. I guess now it's official.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Read the chat again. Somewhere in there is the reason the judge believed it, and you didn't take it apart."
+    },
+    {
+      "id": "d2-03.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mr. Ostlund knew the accused's face. He'd seen him on his street every week for a year."
+    },
+    {
+      "id": "d2-03.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "The doorbell camera shows a man inside the garage, by the golf bag. Not on the driveway. Inside."
+    },
+    {
+      "id": "d2-03.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "And when he left, so did a set of golf clubs. Intent doesn't get much plainer."
+    },
+    {
+      "id": "d2-03.lead.mwangi.01",
+      "speaker": "mwangi",
+      "text": "Yellow vest, every shift. They fire you if you take it off. And I walk the route. I don't even have a bike."
+    },
+    {
+      "id": "d2-03.lead.mwangi.02",
+      "speaker": "mwangi",
+      "text": "A lady took my picture in October. She said she'd share it with the street. I waved at her.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03.lead.player.01",
+      "speaker": "player",
+      "text": "Drop at forty-seven at three fifty-two. At four ten he's two streets away, a drop every forty seconds. You can't do that and carry golf clubs."
+    },
+    {
+      "id": "d2-03.lead.player.02",
+      "speaker": "player",
+      "text": "Grey hoodie, no vest, rides away on a bike. And eighteen minutes earlier, Joseph in his vest, putting a flyer in the door."
+    },
+    {
+      "id": "d2-03.lead.player.03",
+      "speaker": "player",
+      "text": "\"Flyer kid, probably fine.\" Edited two days later to \"casing houses\". And Ostlund: \"It's him, the one Bianca posted.\""
+    },
+    {
+      "id": "d2-03.lead.player.04",
+      "speaker": "player",
+      "text": "\"Casing houses in the area.\" Word for word from the chat. Written up the next morning."
+    },
+    {
+      "id": "d2-03.lead.pelly.01",
+      "speaker": "pelly",
+      "text": "The flyer boy waves. Always. This one pedalled off with a golf bag and didn't so much as look at me."
+    },
+    {
+      "id": "d2-03.lead.player.05",
+      "speaker": "player",
+      "text": "A bird feeder in high definition. A day gone."
+    },
+    {
+      "id": "d2-03.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Granted. What a neighbourhood says in its group chat is not evidence of anything except its mood."
+    },
+    {
+      "id": "d2-03.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Denied, for now. I'll hear how the posts came to be written and decide what they're worth.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A peace bond. No record, no trial, and he stays off one driveway for a year. I'd take it in his position. I'd also take it in mine."
+    },
+    {
+      "id": "d2-03.opening.player.01",
+      "speaker": "player",
+      "text": "The doorbell video never shows the man's face. Not once."
+    },
+    {
+      "id": "d2-03.opening.player.02",
+      "speaker": "player",
+      "text": "Mr. Ostlund recognized a face from a group chat, and put it on a man in a hoodie."
+    },
+    {
+      "id": "d2-03.opening.player.03",
+      "speaker": "player",
+      "text": "Joseph's job takes him up every driveway on that street. That's not casing. That's delivering."
+    },
+    {
+      "id": "d2-03.opening.player.04",
+      "speaker": "player",
+      "text": "At ten past four Joseph was on Ridgeback Close, logging a drop every forty seconds. Ask the company's computer."
+    },
+    {
+      "id": "d2-03.opening.player.05",
+      "speaker": "player",
+      "text": "He was at the Ostlunds' door at three fifty-two, in a yellow vest, for nine seconds."
+    },
+    {
+      "id": "d2-03.opening.player.06",
+      "speaker": "player",
+      "text": "The man in the garage rode away on a bicycle. Joseph doesn't own one."
+    },
+    {
+      "id": "d2-03.opening.player.07",
+      "speaker": "player",
+      "text": "And he wore no vest. Joseph can't work without his."
+    },
+    {
+      "id": "d2-03.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What was taken?"
+    },
+    {
+      "id": "d2-03.direct.ostlund.01",
+      "speaker": "ostlund",
+      "text": "My golf clubs. The whole bag, from inside the garage door."
+    },
+    {
+      "id": "d2-03.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Who did you see on the video?"
+    },
+    {
+      "id": "d2-03.direct.ostlund.02",
+      "speaker": "ostlund",
+      "text": "The accused. I've seen him on my street every week."
+    },
+    {
+      "id": "d2-03.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Had you heard anything about the accused before that day?"
+    },
+    {
+      "id": "d2-03.direct.ostlund.03",
+      "speaker": "ostlund",
+      "text": "Everybody had. The whole Watch said he was casing houses."
+    },
+    {
+      "id": "d2-03.cross.player.01",
+      "speaker": "player",
+      "text": "On your doorbell video, where is the man's face?"
+    },
+    {
+      "id": "d2-03.cross.ostlund.01",
+      "speaker": "ostlund",
+      "text": "You can't see it. The hood. But it's him. The build."
+    },
+    {
+      "id": "d2-03.cross.player.02",
+      "speaker": "player",
+      "text": "You posted the clip that night: \"It's HIM, the one Bianca posted.\" You recognized a photo from the chat, didn't you?"
+    },
+    {
+      "id": "d2-03.cross.ostlund.02",
+      "speaker": "ostlund",
+      "text": "I... I recognized him. And the photo, yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03.cross.player.03",
+      "speaker": "player",
+      "text": "The man who comes every week wears a yellow safety vest. The man in your garage?"
+    },
+    {
+      "id": "d2-03.cross.ostlund.03",
+      "speaker": "ostlund",
+      "text": "No vest. No."
+    },
+    {
+      "id": "d2-03.cross.player.04",
+      "speaker": "player",
+      "text": "The build. Slim, twenties, a hoodie. How many young men on bikes in Calder Heights fit that, Mr. Ostlund? A hundred? A thousand?"
+    },
+    {
+      "id": "d2-03.cross.ostlund.04",
+      "speaker": "ostlund",
+      "text": "I don't know how many! I know what I saw!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-03.cross.ostlund.05",
+      "speaker": "ostlund",
+      "text": "I know what I saw on my own camera, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03.broken.ostlund.01",
+      "speaker": "ostlund",
+      "text": "I didn't recognize the face. I recognized the chat. Everybody said it was him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Why did you photograph the accused in October?"
+    },
+    {
+      "id": "d2-03.direct.teske.01",
+      "speaker": "teske",
+      "text": "He was walking up every driveway. Looking at houses. I thought the street should know."
+    },
+    {
+      "id": "d2-03.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "What did you post?"
+    },
+    {
+      "id": "d2-03.direct.teske.02",
+      "speaker": "teske",
+      "text": "That he was casing houses on Bluffside. Which he was, apparently."
+    },
+    {
+      "id": "d2-03.cross.player.05",
+      "speaker": "player",
+      "text": "Your first post said \"Flyer kid, probably fine, just FYI.\" Two days later you edited it to \"casing houses\". What happened in those two days?"
+    },
+    {
+      "id": "d2-03.cross.teske.01",
+      "speaker": "teske",
+      "text": "People were... worried. I made it clearer.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03.cross.player.06",
+      "speaker": "player",
+      "text": "He was carrying a bag of flyers, wasn't he?"
+    },
+    {
+      "id": "d2-03.cross.teske.02",
+      "speaker": "teske",
+      "text": "He had a bag. Yes. Flyers."
+    },
+    {
+      "id": "d2-03.cross.player.07",
+      "speaker": "player",
+      "text": "Nothing happened on your street in those two days. Nothing was stolen. You changed \"probably fine\" to \"casing houses\" because the chat wanted a villain, didn't you?"
+    },
+    {
+      "id": "d2-03.cross.teske.03",
+      "speaker": "teske",
+      "text": "Because Gail said he looked at her garage too long! Okay? That's all!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03.cross.teske.04",
+      "speaker": "teske",
+      "text": "I made it clearer because people were worried, Counsel. That's what a watch is for.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03.broken.teske.01",
+      "speaker": "teske",
+      "text": "I never saw him do anything. He waved at me. I just... I wanted people to pay attention.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "What description did you record?"
+    },
+    {
+      "id": "d2-03.direct.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Slim male, twenties, grey hoodie. Matching the accused."
+    },
+    {
+      "id": "d2-03.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Where did you find the accused?"
+    },
+    {
+      "id": "d2-03.direct.natarajan.02",
+      "speaker": "natarajan",
+      "text": "On his route the next afternoon, two streets from the house."
+    },
+    {
+      "id": "d2-03.cross.player.08",
+      "speaker": "player",
+      "text": "\"Casing houses in the area.\" Those are Bianca Teske's words, from the edited chat post. You copied them into your notes the next morning."
+    },
+    {
+      "id": "d2-03.cross.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I... wrote it up once it was settled. That's how...",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03.cross.player.09",
+      "speaker": "player",
+      "text": "Did you watch the full forty seconds of the doorbell video?"
+    },
+    {
+      "id": "d2-03.cross.natarajan.02",
+      "speaker": "natarajan",
+      "text": "I watched the clip Mr. Ostlund sent."
+    },
+    {
+      "id": "d2-03.cross.player.10",
+      "speaker": "player",
+      "text": "Settled. You'd settled on who it was before you wrote a word. Who settled it, Constable? You, or the group chat?"
+    },
+    {
+      "id": "d2-03.cross.natarajan.03",
+      "speaker": "natarajan",
+      "text": "Sergeant Hask always said, write it up once it's settled! I did what I was taught!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03.cross.natarajan.04",
+      "speaker": "natarajan",
+      "text": "I wrote down what the complainant told me, Counsel. That's the job.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03.broken.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I took the description from the chat. I never compared it to the video. I should have.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03.direct.player.01",
+      "speaker": "player",
+      "text": "Where were you at ten past four?"
+    },
+    {
+      "id": "d2-03.direct.mwangi.01",
+      "speaker": "mwangi",
+      "text": "On Ridgeback Close. A flyer every forty seconds, that's the pace or you don't finish before dark."
+    },
+    {
+      "id": "d2-03.direct.player.02",
+      "speaker": "player",
+      "text": "What do you wear on your route?"
+    },
+    {
+      "id": "d2-03.direct.mwangi.02",
+      "speaker": "mwangi",
+      "text": "The yellow vest. Every shift. They fire you if a customer reports you without it."
+    },
+    {
+      "id": "d2-03.direct.player.03",
+      "speaker": "player",
+      "text": "What did you do at the Ostlunds' house?"
+    },
+    {
+      "id": "d2-03.direct.mwangi.03",
+      "speaker": "mwangi",
+      "text": "Put the flyer in the door handle. Nine seconds. Then the next house."
+    },
+    {
+      "id": "d2-03.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You could borrow a bike, Mr. Mwangi."
+    },
+    {
+      "id": "d2-03.cross.mwangi.01",
+      "speaker": "mwangi",
+      "text": "From who? I walk. I've walked that route for a year."
+    },
+    {
+      "id": "d2-03.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Your app logs drops. It doesn't log what you do between them."
+    },
+    {
+      "id": "d2-03.cross.mwangi.02",
+      "speaker": "mwangi",
+      "text": "Forty seconds between them. You can check."
+    },
+    {
+      "id": "d2-03.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Every driveway, every garage, every week. You'd know which ones are left open better than anyone on that street, wouldn't you?"
+    },
+    {
+      "id": "d2-03.cross.mwangi.03",
+      "speaker": "mwangi",
+      "text": "I know which ones have dogs! That's what I know!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03.cross.mwangi.04",
+      "speaker": "mwangi",
+      "text": "I know where the mailboxes are, sir. That's my job.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03.direct.player.04",
+      "speaker": "player",
+      "text": "What did you see at ten past four?"
+    },
+    {
+      "id": "d2-03.direct.pelly.01",
+      "speaker": "pelly",
+      "text": "A man on a bicycle, grey hoodie, a golf bag across the handlebars, pedalling like the devil."
+    },
+    {
+      "id": "d2-03.direct.player.05",
+      "speaker": "player",
+      "text": "Do you know the young man who delivers flyers?"
+    },
+    {
+      "id": "d2-03.direct.pelly.02",
+      "speaker": "pelly",
+      "text": "Joseph? He waves. Every week. This one didn't so much as look at me."
+    },
+    {
+      "id": "d2-03.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "You were raking leaves, Mrs. Pelly. Looking down."
+    },
+    {
+      "id": "d2-03.cross.pelly.01",
+      "speaker": "pelly",
+      "text": "I looked up when he nearly ran over my rake."
+    },
+    {
+      "id": "d2-03.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Did you see the cyclist's face?"
+    },
+    {
+      "id": "d2-03.cross.pelly.02",
+      "speaker": "pelly",
+      "text": "Not really. The hood. But Joseph would have waved."
+    },
+    {
+      "id": "d2-03.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The doorbell clip, Your Honour. Inside the garage, by the clubs."
+    },
+    {
+      "id": "d2-03.exhibit.achterberg.02",
+      "speaker": "achterberg",
+      "text": "The photograph Ms. Teske took in October."
+    },
+    {
+      "id": "d2-03.exhibit.player.01",
+      "speaker": "player",
+      "text": "The whole video, Your Honour, not six seconds of it."
+    },
+    {
+      "id": "d2-03.exhibit.player.02",
+      "speaker": "player",
+      "text": "The company's drop log. Ten past four: Ridgeback Close."
+    },
+    {
+      "id": "d2-03.exhibit.player.03",
+      "speaker": "player",
+      "text": "The chat's edit history. Before, and after."
+    },
+    {
+      "id": "d2-03.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A man inside that garage, beside the clubs."
+    },
+    {
+      "id": "d2-03.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "A homeowner who'd seen the accused every week."
+    },
+    {
+      "id": "d2-03.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "And the clubs left with him."
+    },
+    {
+      "id": "d2-03.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Slim, twenties, grey hoodie: the constable's description."
+    },
+    {
+      "id": "d2-03.closing.player.01",
+      "speaker": "player",
+      "text": "At ten past four he was on Ridgeback Close, and the company's computer says so."
+    },
+    {
+      "id": "d2-03.closing.player.02",
+      "speaker": "player",
+      "text": "The man in the garage rode away. Joseph walks."
+    },
+    {
+      "id": "d2-03.closing.player.03",
+      "speaker": "player",
+      "text": "Mr. Ostlund recognized the chat, not the man."
+    },
+    {
+      "id": "d2-03.closing.player.04",
+      "speaker": "player",
+      "text": "\"Probably fine\", until the chat wanted more."
+    },
+    {
+      "id": "d2-03.closing.player.05",
+      "speaker": "player",
+      "text": "Even the police description came from the group chat."
+    },
+    {
+      "id": "d2-03.closing.player.06",
+      "speaker": "player",
+      "text": "Joseph waves at Mrs. Pelly every week. The man on the bike didn't."
+    },
+    {
+      "id": "d2-03.closing.player.07",
+      "speaker": "player",
+      "text": "Joseph went to the door, not the garage. Nine seconds."
+    },
+    {
+      "id": "d2-03.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "Achterberg again. You beat him on the Pelletier self-checkout. He'll be precise, and he'll remember exactly how."
+    },
+    {
+      "id": "d2-03.recall.amadi.02",
+      "speaker": "amadi",
+      "text": "Achterberg beat you on Pelletier. He'll assume you're still the student who didn't read the store's report. Prove him wrong."
+    },
+    {
+      "id": "d2-03.recall.amadi.03",
+      "speaker": "amadi",
+      "text": "Pelletier took Achterberg's alternative measures. He'll offer something tidy again. Weigh it against the chat."
+    },
+    {
+      "id": "d2-03.recall.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Counsel. You caught me with copied notes on Pelletier. I'd like to say I've changed. Read them first.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel, I remember a witness being badgered in this room. Ms. Teske is foolish, not on trial.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel. You were brisk last time. I've cleared my afternoon, but I'd rather not need it."
+    },
+    {
+      "id": "d2-03.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel, my notes from your last trial here say \"wandered\". This file is full of hearsay. Don't add to it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I said I'd remember you. I'm a man of my word, unfortunately for you."
+    },
+    {
+      "id": "d2-03.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Associate now. I'll try not to make it a habit, beating you."
+    },
+    {
+      "id": "d2-03.recall.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You took my offer last time. It was a good offer. So is this one."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-02-bottom-rack:win"
+      ],
+      "lines": [
+        "d2-03.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-02-bottom-rack:loss"
+      ],
+      "lines": [
+        "d2-03.recall.amadi.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-02-bottom-rack:partial"
+      ],
+      "lines": [
+        "d2-03.recall.amadi.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-02-bottom-rack"
+      ],
+      "lines": [
+        "d2-03.recall.natarajan.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-03.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-03.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-03.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d2-03.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d2-03.recall.achterberg.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:deal"
+      ],
+      "unless": [
+        "memory:achterberg:beaten",
+        "memory:achterberg:lost"
+      ],
+      "lines": [
+        "d2-03.recall.achterberg.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "doorstep-flyer",
+    "name": "A Doorstep Circulars flyer",
+    "description": "A pizza special, folded the way Joseph folds them for door handles. On the back, in pencil: \"Ridgeback Close, 4:10. Thanks.\""
+  }
+}

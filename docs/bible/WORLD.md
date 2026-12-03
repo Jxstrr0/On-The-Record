@@ -62,6 +62,11 @@ Provincial Police.
 | **Westbank Cycle Works** | Bike shop in Westbank; the owner hides trackers in his best bikes. | c2-01 |
 | **Quarter Street Lofts** | Sixty-unit building in the Flats; one parkade, a fob log at its door. | c2-01 |
 | **Northfrost Refrigeration** | Commercial refrigeration repair; Marguerite Lacasse. | d2-02 |
+| **Doorstep Circulars** | Flyer delivery company; carriers wear yellow vests and log every drop in an app. | d2-03 |
+| **Bluffside Watch** | Calder Heights neighbourhood group chat; Bianca Teske is its administrator. | d2-03 |
+| **BSR Contracting** | Brock Sandvik's new renovation company; "twenty years, no complaints, fully bonded" (it isn't). | c2-03 |
+| **Ferryman Credit Union** | Credit union on Ferry Street; Dominic Fyfe does its small-business lending. | c2-03 |
+| **Bearing Tags** | Maker of small GPS trackers; accounts tied to an email and a card. | c2-04 |
 
 ## The justice system (simplified on purpose)
 

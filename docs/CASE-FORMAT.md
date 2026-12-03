@@ -25,7 +25,7 @@ One flat set of strings ties the case together:
 | `exhibit:<evidence id>` | that exhibit being entered |
 | `impeached:<cross id>` | that impeachment landing |
 | `broken:<witness id>` | that witness breaking |
-
+| `granted:<motion id>` | the judge granting that motion; both sides know it at trial. Use it for a motion that lets evidence in (say, similar-fact evidence), where `excludedBy` keeps evidence out |
 | `memory:<cast id>:<tag>`, `past:<case id>[:<outcome>]` | the career: what judges and rivals remember, and earlier cases (docs/TRIAL-RULES.md, "Memory") |
 
 `requires` lists ids that must all be known. Closing points use `needs`,
@@ -49,7 +49,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `opponent` | `id`, `style` (`grinder`, `showman`, `technician`), `knows` (ids it can use in cross), `themes` |
 | `issues` | 3 to 5: `id`, `name`, `question`, `start` |
 | `investigation` | `start` (ids known at intake, including disclosure) and `leads` |
-| `motions` | pretrial motions: `id`, `label`, `argument`, `requires`, lines |
+| `motions` | pretrial motions: `id`, `label`, `argument`, `requires`, lines. Most keep something out (lines and exhibits name it in `excludedBy`); one that lets something in is named as `granted:<id>` in a witness's or line's `requires` |
 | `offer` | optional plea or settlement: offered when the player found `pressure.needed` of `pressure.ids` |
 | `theories` | 2 or 3: `id`, `label`, `summary`, `themes` (2 or more), optional `shift` and `requires` |
 | `witnesses` | see below |

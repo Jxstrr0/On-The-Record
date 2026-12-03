@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.22.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Still to do: final-quality bake, mementos as objects, the Crown office's own look, a look picker |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Still to do: final-quality bake, mementos as objects, the Crown office's own look, a look picker |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 2 of 10 (d2-01, d2-02). Crown: 2 of 10 (c2-01, c2-02). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 4 of 10 (d2-01 to d2-04). Crown: 4 of 10 (c2-01 to c2-04). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -37,7 +37,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.22.0.0.** The vertical slice's first pass in 3D.
+- **3 December 2026, 0.26.0.0.** The vertical slice's first pass in 3D.
   - **The Provincial Court** (`art/court/provincial.py`): the bench on a
     dais under the Northmark arms, the clerk's desk, the witness box, both
     counsel tables, the bar, three gallery rows, the sheriff's chair and the
@@ -64,6 +64,59 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
     (won in purple, partial in bronze, lost in grey).
   - The Build 3D workflow now builds all three rooms; `tools/pack.mjs` can
     pack just named rooms or people.
+
+- **3 December 2026, 0.25.0.0.** Crown stage 2, case 4: *R. v. Fisk*
+  (`cases/c2-04-tracker/`, Judge Bergeron, Feist, difficulty 3). Criminal
+  harassment: a GPS tag in an ex-girlfriend's wheel well. Prove what he did,
+  her fear, and that he knew. A "prepare the witness" lead lets the Crown
+  raise the dog text and the counselling in direct first, which closes those
+  lines to Feist (shared `group`s); her labmate is the other way to protect
+  her fear. The tag account (activated two weeks after she left, forty looks
+  a day) and Reyes's warning at the door ("She's being dramatic"). Recall
+  scenes for Crake (by Haugen), Reyes (after Vantassel), Bergeron and Feist.
+  131 lines. Bots: planned prep 79% expert / 71% average; prepared, warning
+  and texts 82%; labmate instead of preparation 97%; tag account and warning
+  without either 0%; no prep 0%.
+
+- **3 December 2026, 0.24.0.0.** Defence stage 2, case 4: *Bly v. Ashdown
+  Hardware* (`cases/d2-04-last-shift/`, Judge Okafor, Strand, difficulty 3).
+  Kieran Bly, the self-checkout attendant from d1-02, is fired for "time
+  theft" two months after testifying, and Ashdown keeps $640 of his last
+  cheque. The player sues for the cheque and notice pay. His manager's texts
+  asking him in early, the lanes' start-up journals under attendant 0417,
+  the pay stub ($24.25 of minutes, a $616 "fraud investigation fee"), the
+  Employment Standards Code, the manager who was demoted for backing him,
+  and Tamsin Rourke's "That kid cost me". Recall scenes for Amadi and Kieran
+  (by Pelletier), Okafor, Strand and Voss. 135 lines. Bots: planned prep
+  100% expert / 94% average; the Code route 85%; the journal route 63%; no
+  prep 0%.
+
+- **3 December 2026, 0.23.0.0.** Crown stage 2, case 3: *R. v. Sandvik*
+  (`cases/c2-03-new-name/`, Judge Okafor, Marr, difficulty 3). Brock Sandvik
+  from c1-03, with a new company, three deposits in a month and the same
+  "Monday for sure" texts. The credit union refused him two days before the
+  first deposit; Tamarack shows a $9,000 materials order cancelled with the
+  refund to his own card. New rules feature: a motion can let evidence in,
+  not only keep it out. The similar-fact motion is named as
+  `granted:similar-fact`, and Hilda Varga only takes the stand if it's
+  granted (`tests/rulings.test.ts`). Recall scenes for Crake (by how the
+  Varga case ended), Varga, Okafor and Marr. Bots: planned prep 100% expert
+  and average; customers, Tamarack, texts and website 80% / 29%; credit
+  union and bank 79% / 71%; without answering the lumber order 0%; no prep
+  0%.
+
+- **3 December 2026, 0.22.0.0.** Defence stage 2, case 3: *R. v. Mwangi*
+  (`cases/d2-03-group-chat/`, Judge Lisle, Achterberg, difficulty 3). A
+  flyer carrier is "the guy casing houses" on a neighbourhood group chat; a
+  week later a garage is entered and the homeowner "recognizes" him on a
+  doorbell clip. The full video (no vest, no face, a bike), the flyer
+  company's drop log, the chat's edit history ("probably fine" to "casing
+  houses"), Natarajan's notes copied from the chat, and a neighbour who says
+  the flyer boy always waves. A lesser verdict (unlawfully in a dwelling-
+  house) if identity and entry are proved but not intent. Recall scenes for
+  Amadi and Natarajan (by Pelletier), Lisle and Achterberg. 121 lines. Bots:
+  planned prep 91% expert / 83% average; the chat route 76%; the neighbour
+  route 66%; no prep 0%.
 
 - **3 December 2026, 0.21.0.0.** Crown stage 2, case 2: *R. v. Ashby*
   (`cases/c2-02-mouthwash/`, Judge Lisle, Haldane, difficulty 2). A Calder
