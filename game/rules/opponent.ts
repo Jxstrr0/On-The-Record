@@ -16,7 +16,15 @@ export type OpponentMove =
   | { type: 'finish' };
 
 function style(t: Trial): StyleTuning {
-  return TUNING.styles[t.c.opponent.style];
+  const base = TUNING.styles[t.c.opponent.style];
+  // A rival the player has beaten before has studied them: sharper objections.
+  const n = t.prep.memory?.rivalWins ?? 0;
+  if (!n) return base;
+  return {
+    ...base,
+    objectRate: Math.min(0.95, base.objectRate + n * TUNING.memory.rivalObject),
+    accuracy: Math.min(0.98, base.accuracy + n * TUNING.memory.rivalAccuracy),
+  };
 }
 
 /** How much a set of effects helps a side (positive is good for it). */

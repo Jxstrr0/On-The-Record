@@ -2,8 +2,10 @@
 
 Every judge, rival counsel, client and staff member: what they know, and how
 they stand with the player. Updated in the same PR as every case that
-changes someone. Standing is a starting note for writers now; the game will
-track it per save once judge and rival memory arrive (stage 2).
+changes someone. Standing here is the writer's starting note; the game also
+tracks each judge's and rival's standing per save (judge and rival memory,
+0.16.0.0, docs/TRIAL-RULES.md "Memory"), and `recall` scenes in a case play
+when the career remembers something.
 
 | Character | Role | First case | What they know | Standing with the player |
 | --- | --- | --- | --- | --- |

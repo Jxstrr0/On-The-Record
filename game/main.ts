@@ -19,6 +19,7 @@ import type { CaseFile } from './rules/types.ts';
 import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
+import { memoryFor } from './rules/memory.ts';
 import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
 import { renderTitle } from './ui/title.ts';
 
@@ -38,7 +39,7 @@ function title(): void {
   const savedCase = ALL.find((c) => loadRun(c.id) !== null);
   renderTitle(app, {
     recordLine: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost · ${t.points} points` : '',
-    onCareer: () => renderCareer(app, title),
+    onCareer: () => renderCareer(app, title, ALL),
     version: __GAME_VERSION__,
     path: career.path,
     // The path can change until the first case is started.
@@ -51,7 +52,8 @@ function title(): void {
     saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
     onPlay: (caseId, fresh) => {
       const c = ALL.find((x) => x.id === caseId);
-      if (c) new PlayScreen(app, c, title, fresh);
+      // What the judge and rival remember from this career's earlier cases.
+      if (c) new PlayScreen(app, c, title, fresh, memoryFor(loadCareer(), c, ALL));
     },
   });
   window.scrollTo(0, 0);

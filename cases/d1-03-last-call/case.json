@@ -2056,6 +2056,37 @@
       "id": "d1-03.outcome.amadi.02",
       "speaker": "amadi",
       "text": "He probably was. And we didn't prove it. Read the file again tonight, start to finish."
+    },
+    {
+      "id": "d1-03.recall.crake.01",
+      "speaker": "crake",
+      "text": "Dupuis went your way. I've read your file twice since. Don't expect me to be that tired again.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03.recall.crake.02",
+      "speaker": "crake",
+      "text": "Second time across the aisle from me, Counsel. I hope you've learned to read a disclosure package."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d1-03.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "lines": [
+        "d1-03.recall.crake.02"
+      ]
     }
   ],
   "memento": {

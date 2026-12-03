@@ -6,7 +6,9 @@ import { appealGrounds, decideAppeal, type AppealGround, type AppealResult } fro
 import { Rng, type RngState } from './rng.ts';
 import { Trial, type TrialError, type TrialState } from './trial.ts';
 import { recordPoints, type Outcome } from './verdict.ts';
-import type { CaseFile, Lead, Motion, Prep, Theory } from './types.ts';
+import type { CourtNote } from './memory.ts';
+import { TUNING } from './tuning.ts';
+import type { CaseFile, Lead, Memory, Motion, Prep, Recall, Theory } from './types.ts';
 
 export type Stage = 'intake' | 'investigation' | 'pretrial' | 'trial' | 'done';
 
@@ -48,6 +50,8 @@ export interface RunState {
   result: CaseResult | null;
   /** Set once an appeal has been heard (one per case). */
   appeal?: AppealResult | null;
+  /** What the judge and opposing counsel remembered when the case opened. */
+  memory?: Memory;
 }
 
 export class CaseRun {
@@ -56,7 +60,7 @@ export class CaseRun {
   private rng: Rng;
   private trialObj: Trial | null = null;
 
-  constructor(c: CaseFile, seed: string, saved?: RunState) {
+  constructor(c: CaseFile, seed: string, saved?: RunState, memory?: Memory) {
     this.c = c;
     if (saved) {
       this.state = saved;
@@ -82,6 +86,7 @@ export class CaseRun {
       trial: null,
       errors: [],
       result: null,
+      ...(memory ? { memory } : {}),
     };
   }
 
@@ -102,7 +107,24 @@ export class CaseRun {
   // --- Investigation ---------------------------------------------------------
 
   private knows(ids: string[] | undefined): boolean {
-    return !ids || ids.every((id) => this.state.found.includes(id));
+    const mem = this.state.memory?.ids ?? [];
+    return !ids || ids.every((id) => this.state.found.includes(id) || mem.includes(id));
+  }
+
+  /** Remembered scenes that play at this point (game/rules/memory.ts). */
+  recallLines(at: Recall['at']): string[] {
+    const mem = this.state.memory?.ids ?? [];
+    const known = (id: string): boolean => this.state.found.includes(id) || mem.includes(id);
+    return (this.c.recall ?? [])
+      .filter((r) => r.at === at && r.requires.every(known) && !(r.unless ?? []).some(known))
+      .flatMap((r) => r.lines);
+  }
+
+  /** How the player behaved in front of the judge, once a trial is over. */
+  courtNote(): CourtNote | undefined {
+    const t = this.state.trial;
+    if (!t?.conduct) return undefined;
+    return { patience: Math.round(t.patience[this.c.playerParty] - t.conduct.start), bullied: t.conduct.bullied, overruled: t.conduct.overruled };
   }
 
   /** Leads that can be followed now (requirements met, not done, affordable). */
@@ -145,7 +167,9 @@ export class CaseRun {
     const offer = this.c.offer;
     if (offer) {
       const hits = offer.pressure.ids.filter((id) => s.found.includes(id)).length;
-      if (hits >= offer.pressure.needed) s.offer = 'open';
+      // A rival the player keeps beating is quicker to offer a deal.
+      const sooner = (s.memory?.rivalWins ?? 0) >= TUNING.memory.rivalDealAfter ? 1 : 0;
+      if (hits >= Math.max(1, offer.pressure.needed - sooner)) s.offer = 'open';
     }
     this.sync();
   }
@@ -209,7 +233,8 @@ export class CaseRun {
   }
 
   prep(): Prep {
-    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted], disclosed: this.disclosed() };
+    const memory = this.state.memory;
+    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted], disclosed: this.disclosed(), ...(memory ? { memory } : {}) };
   }
 
   /** Everything the player's side has had to disclose so far (Crown path). */

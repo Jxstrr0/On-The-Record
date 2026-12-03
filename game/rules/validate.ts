@@ -14,6 +14,10 @@ export interface Report {
 /** Line ids double as voice file names: lowercase letters, digits, dots and dashes. */
 const LINE_ID = /^[a-z0-9][a-z0-9.-]*$/;
 
+/** Ids the career supplies (judge and rival memory, earlier cases), not the case. */
+export const fromCareer = (id: string): boolean => id.startsWith('memory:') || id.startsWith('past:');
+const MEMORY_ID = /^(memory:[a-z0-9-]+:(met|respect|wary|bully|beaten|beaten-twice|lost|deal)|past:[a-z0-9-]+(:(win|partial|loss))?)$/;
+
 export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Report {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -94,7 +98,11 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   const playerKnows = new Set([...fromInvestigation, ...fromRecord]);
   const partyKnows = (party: 'claim' | 'defence'): Set<string> => (party === c.playerParty ? playerKnows : opponentKnows);
   const reqs = (r: Requires | undefined, known: Set<string>, where: string): void => {
-    for (const id of r ?? []) if (!known.has(id)) err(`${where} requires "${id}", which nothing in the case provides`);
+    for (const id of r ?? []) {
+      if (fromCareer(id)) {
+        if (!MEMORY_ID.test(id)) err(`${where} requires "${id}", which isn't a memory id the career can supply`);
+      } else if (!known.has(id)) err(`${where} requires "${id}", which nothing in the case provides`);
+    }
   };
   const motionIds = new Set(c.motions.map((m) => m.id));
   const excl = (m: string | undefined, where: string): void => {
@@ -174,7 +182,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   for (let pass = 0; pass < 50; pass++) {
     let changed = false;
     for (const l of leadById.values()) {
-      const need = (l.requires ?? []).map((r) => cost.get(r));
+      const need = (l.requires ?? []).map((r) => (fromCareer(r) ? 0 : cost.get(r)));
       if (need.some((n) => n === undefined)) continue;
       const total = l.days + need.reduce<number>((a, b) => a + (b as number), 0);
       for (const r of [`lead:${l.id}`, ...l.reveals, ...(l.disclose?.ids ?? [])]) {
@@ -250,6 +258,15 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   if (c.lesser) for (const i of c.lesser.issues) if (!issues.has(i)) err(`The lesser offence names "${i}", which isn't an issue`);
 
   needLines(c.intake.lines, 'The intake');
+  for (const [i, r] of (c.recall ?? []).entries()) {
+    const at = `Recall scene ${i + 1} (${r.at})`;
+    if (!['intake', 'trial', 'result'].includes(r.at)) err(`${at} plays at "${r.at}"; use intake, trial or result`);
+    if (!r.lines.length) err(`${at} has no lines`);
+    needLines(r.lines, at);
+    reqs(r.requires, fromInvestigation, at);
+    reqs(r.unless, fromInvestigation, `${at} (unless)`);
+    if (![...r.requires, ...(r.unless ?? [])].some(fromCareer)) warn(`${at} names no memory or past-case id, so it isn't a memory`);
+  }
   for (const [k, ids] of Object.entries(c.outcomes ?? {})) needLines(ids, `The ${k} scene`);
 
   // ---- unused lines ----

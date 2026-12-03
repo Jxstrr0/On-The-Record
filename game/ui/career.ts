@@ -2,13 +2,32 @@
 // save code or a backup file.
 
 import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
+import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
 import { el } from './dom.ts';
 import { loadCareer, saveCareer } from './save.ts';
 
 const OUTCOME = { win: 'Win', partial: 'Partial', loss: 'Loss' } as const;
 
-export function renderCareer(root: HTMLElement, onBack: () => void): void {
+/** Cast names for the standings list: the cases carry them. */
+function castName(cases: (CaseFacts & { cast?: { id: string; name: string }[] })[], id: string): string {
+  for (const c of cases) {
+    const m = c.cast?.find((x) => x.id === id);
+    if (m) return m.name;
+  }
+  return id;
+}
+
+export function renderCareer(root: HTMLElement, onBack: () => void, cases: (CaseFacts & { cast?: { id: string; name: string }[] })[] = []): void {
   const career = loadCareer();
+  // Who remembers you: every judge and rival met so far.
+  const known = standings(career, cases);
+  const remember = known.length
+    ? el(
+        'ul',
+        { class: 'record' },
+        ...known.map((s) => el('li', {}, el('strong', {}, castName(cases, s.id)), ` · ${s.kind === 'judge' ? 'Judge' : 'Opposing counsel'}`, el('br'), el('span', { class: 'muted' }, describeStanding(s)))),
+      )
+    : el('p', { class: 'muted' }, 'Nobody yet. Judges and opposing counsel remember how you treat them, and who wins.');
   const t = tally(career);
   const code = encodeSave(career);
 
@@ -103,6 +122,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void): void {
           el('p', {}, `${t.points} record points`),
           record,
         ),
+        el('section', { class: 'card' }, el('h2', { class: 'section' }, 'Who remembers you'), remember),
         el(
           'section',
           { class: 'card stack' },

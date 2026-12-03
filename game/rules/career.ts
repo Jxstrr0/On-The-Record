@@ -7,6 +7,7 @@
 // instead of loading half a career.
 
 import type { CaseResult, RunState } from './caserun.ts';
+import type { CourtNote } from './memory.ts';
 import { cyrb128 } from './rng.ts';
 
 export type CareerPath = 'defence' | 'crown';
@@ -20,6 +21,8 @@ export interface RecordEntry {
   points: number;
   /** The office memento this case left (win or lose). */
   memento: string;
+  /** How the player behaved in front of the judge (trials only), for judge memory. */
+  court?: CourtNote;
 }
 
 export interface SavedRun {
