@@ -252,6 +252,32 @@ export interface CaseFile {
   memento: { id: string; name: string; description: string };
 }
 
+/** The two chairs a career can sit in. */
+export type Chair = 'defence' | 'crown';
+
+/**
+ * What one chair of a shared file adds: everything only that side sees or
+ * says. Its keys replace the shared file's; `cast` is added to the shared
+ * cast, and `issueStart` sets an issue's start value for this chair only.
+ */
+export type ChairPart = Pick<CaseFile, 'playerParty' | 'intake' | 'counsel' | 'opponent' | 'investigation' | 'theories' | 'memento'> &
+  Partial<Pick<CaseFile, 'title' | 'outcomes' | 'motions' | 'offer' | 'recall' | 'judge' | 'lesser'>> & {
+    cast: CastMember[];
+    issueStart?: Record<string, number>;
+  };
+
+/**
+ * A second-chance file: one case written once and played from either chair
+ * (docs/CASE-FORMAT.md, "Shared files"). Lines asked by counsel use the
+ * party as the speaker (`claim` or `defence`); `forChair` gives them to the
+ * player or to the other side's counsel.
+ */
+export type SharedCaseFile = Omit<CaseFile, keyof ChairPart | 'path'> & {
+  path: 'shared';
+  cast: CastMember[];
+  chairs: Record<Chair, ChairPart>;
+};
+
 export type LeadKind = 'interview' | 'records' | 'scene' | 'expert';
 
 /** One thing to chase during investigation. Every lead costs prep days. */
