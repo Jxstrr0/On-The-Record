@@ -241,6 +241,12 @@ export interface Lead {
   lines?: string[];
   /** True if it leads nowhere. Writers mark these so the validator knows they're on purpose. */
   deadEnd?: boolean;
+  /**
+   * Crown path: the Crown must disclose what it finds, so following this lead
+   * also hands the defence these knowledge ids (they can use them in court).
+   * `note` tells the player what went over, in plain words.
+   */
+  disclose?: { ids: string[]; note: string };
 }
 
 export interface Motion {
@@ -273,4 +279,6 @@ export interface Prep {
   theory: string;
   /** Motion ids the judge granted before trial. */
   granted: string[];
+  /** Knowledge the player's side disclosed to the other side (Crown path). */
+  disclosed?: string[];
 }

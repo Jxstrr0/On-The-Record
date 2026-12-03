@@ -65,6 +65,15 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 purpose. Leads must cost more days in total than the case allows: the player
 can't follow everything.
 
+**Disclosure (Crown path).** The Crown must disclose what it finds. A lead
+can carry `disclose: { "ids": [...], "note": "..." }`: following it also hands
+the defence those knowledge ids, so defence cross-examination lines that
+require them become possible. `note` is what the player is told went over
+("Nell's new statement: she saw the thief mostly from behind"). Only a case
+where the player is the Crown or plaintiff may disclose; the validator warns
+when a Crown case has no disclosing lead, because investigating should cost
+the Crown something.
+
 ## Witnesses
 
 | Field | Meaning |

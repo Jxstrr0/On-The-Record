@@ -11,8 +11,9 @@ firm, to the bench.
 
 - `docs/HANDOFF.md` is the plan. `docs/STATUS.md` says what's built.
 - `cases/` holds one folder per case (`case.json`); you can edit dialogue
-  there without touching code. All six stage 1 defence cases (one civil); the title's docket
-  opens each one after the one before it is finished.
+  there without touching code. All six stage 1 defence cases (one civil) and the first
+  Crown case. A new career picks the defence or the Crown on the title; the
+  docket opens each case after the one before it is finished.
 - `VERSION` is the build number players see. Changing it on `main` makes a
   GitHub Release.
 - `CREDITS.md` lists every outside asset and its licence.

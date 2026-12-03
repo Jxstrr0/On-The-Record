@@ -1,7 +1,7 @@
 // "Your career": the record so far, and moving it between devices with a
 // save code or a backup file.
 
-import { backupFileName, decodeSave, encodeSave, tally } from '../rules/career.ts';
+import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
 import { el } from './dom.ts';
 import { loadCareer, saveCareer } from './save.ts';
 
@@ -71,6 +71,22 @@ export function renderCareer(root: HTMLElement, onBack: () => void): void {
     renderCareer(root, onBack);
   });
 
+  // ---- start over ----
+  const restart = el('button', { class: 'btn btn--quiet', type: 'button' }, 'Start a new career');
+  restart.addEventListener('click', () => {
+    const ok = window.confirm('Start a new career? Your record on this device is replaced. Copy your save code first if you want to keep it.');
+    if (!ok) return;
+    saveCareer(newCareer());
+    onBack();
+  });
+  const fresh = el(
+    'section',
+    { class: 'card stack' },
+    el('h2', { class: 'section' }, 'Start over'),
+    el('p', { class: 'muted' }, 'A new career starts with an empty record, and you can pick the defence or the Crown again.'),
+    restart,
+  );
+
   root.replaceChildren(
     el(
       'div',
@@ -107,6 +123,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void): void {
           load,
           importNote,
         ),
+        fresh,
       ),
     ),
   );

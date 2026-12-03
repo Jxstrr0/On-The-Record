@@ -176,7 +176,8 @@ export class Trial {
 
   /** What a side knows: its prep or brief, plus everything on the record. */
   knows(party: Party): Set<string> {
-    const base = party === this.player ? this.prep.found : this.c.opponent.knows;
+    // The other side knows its own brief plus whatever the player disclosed.
+    const base = party === this.player ? this.prep.found : [...this.c.opponent.knows, ...(this.prep.disclosed ?? [])];
     return new Set([...base, ...this.state.record]);
   }
 
