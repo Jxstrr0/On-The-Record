@@ -25,6 +25,7 @@ list in `game/main.ts`.
 | `c2-02-mouthwash` | Crown, 2 | R. v. Ashby | Driving over 80 (breath) |
 | `d2-03-group-chat` | Defence, 2 | R. v. Mwangi | Break and enter with intent (a garage) |
 | `c2-03-new-name` | Crown, 2 | R. v. Sandvik | Fraud over $5,000 (three renovation deposits) |
+| `d2-04-last-shift` | Defence, 2 | Bly v. Ashdown Hardware | Small claim: $1,760 for a firing |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
