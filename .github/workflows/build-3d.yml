@@ -89,6 +89,9 @@ jobs:
       - name: Stage 1 office (${{ inputs.quality }})
         run: ~/blender/blender --background --factory-startup --python art/office/stage1.py -- --quality ${{ inputs.quality }}
 
+      - name: Stage 1 Crown office (${{ inputs.quality }})
+        run: ~/blender/blender --background --factory-startup --python art/office/stage1.py -- --crown --quality ${{ inputs.quality }}
+
       - name: Office mementos
         run: ~/blender/blender --background --factory-startup --python art/office/mementos.py
 
