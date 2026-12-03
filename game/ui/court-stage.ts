@@ -9,6 +9,8 @@
 import type { Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile } from '../rules/types.ts';
 import { el } from './dom.ts';
+import { voiceKey } from '../voice/lines.ts';
+import { preset } from '../voice/player.ts';
 
 type View = import('../render/court.ts').CourtView;
 /** Mirrors Seat in render/court.ts (kept here so this file loads without three.js). */
@@ -187,7 +189,8 @@ export class CourtStage {
     const speaker = e.speaker ?? '';
     this.show(this.names.get(speaker) ?? speaker, e.text);
     const cross = this.trial?.state.exam === 'cross';
-    const done = view.speak(speaker, e.text, { ...(e.lineId ? { lineId: e.lineId } : {}), ...(e.emotion ? { emotion: e.emotion } : {}), cross });
+    const voice = e.lineId ? voiceKey(e.lineId, speaker, this.c.counsel.player, preset()) : undefined;
+    const done = view.speak(speaker, e.text, { ...(voice ? { voice } : {}), ...(e.emotion ? { emotion: e.emotion } : {}), cross });
     // Let each line breathe a moment before the next one.
     void done.then(() => window.setTimeout(() => this.next(), 350));
   }

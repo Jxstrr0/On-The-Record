@@ -89,6 +89,34 @@ export const TUNING = {
     closeCall: 3,
   },
 
+  /** Judge and rival memory (game/rules/memory.ts). */
+  memory: {
+    /** A judge's standing moves 1 point per this much patience gained or lost in a trial... */
+    patiencePerPoint: 4,
+    /** ...by at most this much per trial. */
+    maxPerCase: 5,
+    /** Added for a clean trial: no bullying, no wrong objections, patience kept. */
+    cleanTrial: 2,
+    /** Taken off a judge's standing for a trial where the player bullied a sympathetic witness. */
+    bullyPenalty: 4,
+    /** Standing at which a judge respects (or is wary of) the player. */
+    respect: 5,
+    /** A judge's standing changes their starting patience with the player by at most this much. */
+    maxPatience: 12,
+    /** A rival beaten this many times stops learning more. */
+    maxRivalWins: 3,
+    /** Per player win against them: how much more often a rival objects, and on the right ground. */
+    rivalObject: 0.05,
+    rivalAccuracy: 0.02,
+    /** A rival beaten this many times offers a deal one find sooner. */
+    rivalDealAfter: 2,
+  },
+
+  /** Promotion (game/rules/promotion.ts): the share of a stage's possible points needed to move up. */
+  promotion: {
+    share: 0.5,
+  },
+
   /** Record points = difficulty x this x the outcome's weight. */
   pointsPerDifficulty: 10,
   outcomeWeight: {

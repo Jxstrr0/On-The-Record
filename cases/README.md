@@ -19,7 +19,23 @@ list in `game/main.ts`.
 | `c1-04-snowbank` | Crown, 1 | R. v. Haugen | Uttering threats (burn, or bury?) |
 | `c1-05-bus-shelter` | Crown, 1 | R. v. Strom | Impaired driving, cannabis (who was driving?) |
 | `c1-06-night-clerk` | Crown, 1 | R. v. Vantassel | Robbery (a knife, and a question asked before the caution) |
+| `d2-01-swallow` | Defence, 2 | R. v. Lusk | Fraud under $5,000 (two forged cheques) |
+| `c2-01-bike-shop` | Crown, 2 | R. v. Pruden | Break and enter (a bike shop) |
+| `d2-02-cold-room` | Defence, 2 | Abernathy v. Rennick Holdings | Small claim: $4,400 for a dead cooler |
+| `c2-02-mouthwash` | Crown, 2 | R. v. Ashby | Driving over 80 (breath) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
-Script sheets (line ID, character, text, emotion, voice file name) will live
-beside each case.
+## Voice
+
+`voices.json` says who voices whom: one entry per character (the player has
+two, `player.p1` and `player.p2`, one per preset), with a shortlist until
+Kelbo picks. A case's script sheet, `cases/<id>/voice-sheet.csv`, is built
+from it with `node tools/voice-sheet.ts <id>`: one row per audio file, the
+exact text sent to ElevenLabs (with an audio tag such as `[worried]` from the
+line's emotion), the voice, and a credit estimate. Rebuild it whenever the
+case's lines or the casting change. Stock courtroom lines (objections,
+rulings, "I call ...") are on the sheet too, as `stock.<speaker>.<key>`, and
+are recorded once per speaker for every case they're in.
+
+Audio file names: `<line ID>.mp3`, or `<line ID>.p1.mp3` and `.p2.mp3` for the
+player's lines. Never rename a line ID once it's recorded.

@@ -7,6 +7,7 @@
 // Loaded on demand, so the text game never downloads three.js.
 
 import * as THREE from 'three';
+import { VOICE_HOST } from '../voice/lines.ts';
 import type { Emotion } from '../rules/types.ts';
 import { Person } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
@@ -14,7 +15,6 @@ import { visemeTrack, type WordTiming } from './visemes.ts';
 
 /** Recorded lines live on the studio's asset host, named by line ID
  *  (Kelbo OK'd loading voice from there on 3 December 2026). */
-const VOICE_HOST = 'https://assets.longlight.games/ontherecord/voice/';
 
 /** Someone in the room: their id in the case, the 3D person who plays them,
  *  and where they sit or stand (a mark in the room's manifest). Witnesses
@@ -165,18 +165,19 @@ export class CourtView {
 
   /** Someone says a line: cut to them, move their mouth, play the voice.
    *  Resolves when they've finished (sound and mouth). */
-  speak(castId: string, text: string, opts: { lineId?: string; emotion?: Emotion; cross?: boolean } = {}): Promise<void> {
+  /** `voice` is the recording's file key (see voiceKey in voice/lines.ts). */
+  speak(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean } = {}): Promise<void> {
     for (const p of this.people.values()) p.stop();
     this.speaker = castId;
     this.cut(this.shotFor(castId, opts.cross ?? false));
     const person = this.people.get(castId);
-    const words = opts.lineId ? this.timings.get(opts.lineId) : undefined;
+    const words = opts.voice ? this.timings.get(opts.voice) : undefined;
     if (!person || !person.body.parent) {
       // Heard, not seen: give the caption time to be read.
       const ms = visemeTrack(text, words).duration * 1000;
       return new Promise((done) => window.setTimeout(done, ms));
     }
-    const url = words && opts.lineId ? `${VOICE_HOST}${opts.lineId}.mp3` : undefined;
+    const url = words && opts.voice ? `${VOICE_HOST}${opts.voice}.mp3` : undefined;
     return new Promise((done) => {
       person.say(text, words, url, opts.emotion);
       person.onDone = done;

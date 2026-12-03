@@ -10,4 +10,11 @@
 - `proof-shots.cjs`: screenshots of the 3D test (`?proof=1`) at phone and desktop sizes.
 
 The case validator lives in `game/rules/validate.ts` and runs in the tests.
-Coming: lip-sync bake and voice sheet tools.
+- `voice-sheet.ts`: a case's voice script sheet and credit estimate.
+  `node tools/voice-sheet.ts d1-01-porch-light` writes
+  `cases/d1-01-porch-light/voice-sheet.csv` (see `cases/README.md`).
+- `voice-import.ts`: after a generation run, brings the picked takes in.
+  `node tools/voice-import.ts results.json --audio <mp3 dir> --assets ../longlight-assets`
+  checks each line's words against the script, writes their word timings to
+  `public/voice/timings.json`, copies the mp3s into the asset repo's
+  `files/ontherecord/voice/`, and prints the CREDITS.md rows. Spends nothing.

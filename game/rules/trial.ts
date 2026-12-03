@@ -8,7 +8,7 @@
 
 import { chooseOpponentAction, chooseOpponentThemes, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
 import { Rng, type RngState } from './rng.ts';
-import { GROUNDS, STOCK, stockId } from './stock.ts';
+import { GROUNDS, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, type Verdict } from './verdict.ts';
 import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, Party, Prep, Testimony, Theme, Witness } from './types.ts';
@@ -76,6 +76,16 @@ export interface TrialState {
   errors: TrialError[];
   log: TrialEvent[];
   verdict: Verdict | null;
+  /** How the player behaved in front of the judge, for judge memory (game/rules/memory.ts). */
+  conduct?: Conduct;
+}
+
+/** The player's conduct in this trial. */
+export interface Conduct {
+  /** The player's patience when the trial opened. */
+  start: number;
+  bullied: number;
+  overruled: number;
 }
 
 export type Action =
@@ -129,6 +139,9 @@ export class Trial {
     if (!theory) throw new Error(`Unknown theory "${prep.theory}"`);
     const proof: Record<string, number> = {};
     for (const issue of c.issues) proof[issue.id] = clamp(issue.start + (theory.shift?.[issue.id] ?? 0), 0, 100);
+    // The judge remembers the player from earlier cases: patience starts higher or lower.
+    const patience = { claim: c.judge.patience, defence: c.judge.patience };
+    patience[this.player] = clamp(c.judge.patience + (prep.memory?.patience ?? 0), 0, TUNING.patience.max);
     const witnesses: Record<string, WitnessState> = {};
     for (const w of c.witnesses) {
       witnesses[w.id] = { composure: w.composure, credibility: w.credibility, heard: [], used: [], closedGroups: [], broken: false, called: false, spent: {} };
@@ -140,7 +153,7 @@ export class Trial {
       phase: 'opening',
       proof,
       ap: { claim: 0, defence: 0 },
-      patience: { claim: c.judge.patience, defence: c.judge.patience },
+      patience,
       themes: { claim: [], defence: [] },
       witnesses,
       entered: [],
@@ -154,8 +167,11 @@ export class Trial {
       errors: [],
       log: [],
       verdict: null,
+      conduct: { start: patience[this.player], bullied: 0, overruled: 0 },
     };
     this.emit({ kind: 'phase', text: 'Openings' });
+    // Remembered scenes: the judge or a rival recalls an earlier case.
+    for (const r of c.recall ?? []) if (r.at === 'trial' && this.recalls(r)) for (const id of r.lines) this.line(id);
     this.state.themes[this.opponent] = chooseOpponentThemes(this, this.rng);
     this.run();
   }
@@ -178,7 +194,14 @@ export class Trial {
   knows(party: Party): Set<string> {
     // The other side knows its own brief plus whatever the player disclosed.
     const base = party === this.player ? this.prep.found : [...this.c.opponent.knows, ...(this.prep.disclosed ?? [])];
-    return new Set([...base, ...this.state.record]);
+    // Both sides remember the career so far.
+    return new Set([...base, ...(this.prep.memory?.ids ?? []), ...this.state.record]);
+  }
+
+  /** Does a remembered scene play? Its ids must be known to the player, its `unless` ids not. */
+  recalls(r: { requires: string[]; unless?: string[] }): boolean {
+    const known = new Set([...this.prep.found, ...(this.prep.memory?.ids ?? [])]);
+    return r.requires.every((id) => known.has(id)) && !(r.unless ?? []).some((id) => known.has(id));
   }
 
   witness(id: string): Witness {
@@ -543,7 +566,7 @@ export class Trial {
 
   private call(party: Party, witnessId: string): void {
     const s = this.state;
-    this.say(this.speakerFor(party), STOCK.callWitness(this.name(witnessId)), stockId(this.speakerFor(party), 'call'));
+    this.say(this.speakerFor(party), STOCK.callWitness(this.name(witnessId)), stockId(this.speakerFor(party), STOCK_KEY.call(witnessId)));
     this.ws(witnessId).called = true;
     s.stand = witnessId;
     s.exam = 'direct';
@@ -570,7 +593,7 @@ export class Trial {
     this.bumpPatience(party, banked);
     s.ap[party] = 0;
     s.rested[party] = true;
-    this.say(this.speakerFor(party), STOCK.rested(this.partyName(party)), stockId(this.speakerFor(party), 'rest'));
+    this.say(this.speakerFor(party), STOCK.rested(this.partyName(party)), stockId(this.speakerFor(party), STOCK_KEY.rest(this.partyName(party))));
     this.emit({ kind: 'note', text: `${party === this.player ? 'You rest' : 'Opposing counsel rests'}${banked ? ` (+${banked} patience)` : ''}.` });
     // A side that rests mid-examination ends it.
     if (s.stand && this.examiner === party) this.finishExam();
@@ -648,6 +671,7 @@ export class Trial {
         s.errors.push({ kind: 'good-objection-overruled', against: objector, ground, item: item.id, witness: stand });
       } else {
         this.bumpPatience(objector, -this.penalty(TUNING.patience.wrongObjection));
+        if (objector === this.player && s.conduct) s.conduct.overruled++;
       }
     }
     if (pending.kind === 'testimony') this.answerTestimony(pending.asker, stand, item as Testimony);
@@ -691,6 +715,7 @@ export class Trial {
         ws.composure = Math.max(0, ws.composure - (x.composure ?? 25));
         if (w.sympathetic) {
           this.bumpPatience(asker, -this.penalty(TUNING.patience.bullying));
+          if (asker === this.player && this.state.conduct) this.state.conduct.bullied++;
           this.emit({ kind: 'note', text: `The judge frowns: ${this.name(stand)} is a sympathetic witness.` });
         }
         if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);

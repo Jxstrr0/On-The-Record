@@ -1,0 +1,1960 @@
+{
+  "id": "c2-01-bike-shop",
+  "title": "R. v. Pruden",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Break and enter (a bike shop)",
+    "summary": "At 3 a.m. someone pried the back door of Westbank Cycle Works and took three e-bikes. The owner hides trackers in his best bikes; one pinged at 4:10 a.m. in the parkade of Quarter Street Lofts, where Dallas Pruden, 27, lives, then went dark. Constable Reyes found a pry bar and an e-bike charger in Pruden's storage locker, but no bikes.",
+    "client": "pruden",
+    "prepDays": 4,
+    "lines": [
+      "c2-01.intake.crake.01",
+      "c2-01.intake.crake.02",
+      "c2-01.intake.player.01",
+      "c2-01.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-01.outcome.bergeron.01",
+      "c2-01.outcome.tymchuk.01",
+      "c2-01.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-01.outcome.bergeron.02",
+      "c2-01.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-01.outcome.bergeron.03",
+      "c2-01.outcome.tymchuk.02",
+      "c2-01.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-01.outcome.bergeron.04",
+      "c2-01.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "pruden",
+      "name": "Dallas Pruden",
+      "role": "the accused, 27, car wash attendant",
+      "recurring": true
+    },
+    {
+      "id": "tymchuk",
+      "name": "Bohdan Tymchuk",
+      "role": "owner, Westbank Cycle Works"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "oyelaran",
+      "name": "Wes Oyelaran",
+      "role": "tool mark examiner, Carrow Police Service forensic unit"
+    },
+    {
+      "id": "mailloux",
+      "name": "Kendra Mailloux",
+      "role": "the accused's girlfriend"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "fact:sixty-units",
+      "fact:wedged"
+    ],
+    "themes": [
+      {
+        "id": "sixty-units",
+        "label": "Sixty units",
+        "issues": [
+          "bikes",
+          "who"
+        ],
+        "lines": [
+          "c2-01.opening.feist.01"
+        ]
+      },
+      {
+        "id": "any-bar",
+        "label": "Any pry bar",
+        "issues": [
+          "entry"
+        ],
+        "lines": [
+          "c2-01.opening.feist.02"
+        ]
+      },
+      {
+        "id": "his-last-file",
+        "label": "Not his last file",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c2-01.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "who",
+      "name": "Who",
+      "question": "Was Dallas Pruden the one at the back door?",
+      "start": 75
+    },
+    {
+      "id": "entry",
+      "name": "Broke in",
+      "question": "Was the back door forced?",
+      "start": 76
+    },
+    {
+      "id": "bikes",
+      "name": "The bikes",
+      "question": "Did the stolen bikes go to Pruden's?",
+      "start": 72
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file",
+      "fact:sixty-units"
+    ],
+    "leads": [
+      {
+        "id": "owner",
+        "label": "Meet the shop owner",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Bohdan Tymchuk hides trackers in his best bikes.",
+        "summary": "Bohdan Tymchuk: the back door was pried, the jamb split, three e-bikes gone, about $9,600. He hides a tracker in the frame of every bike over two thousand. Then, quietly: the back lock had been sticking for a week and he'd been wedging the door with a chair at night. He already told the defence's investigator.",
+        "reveals": [
+          "fact:trackers",
+          "fact:pried",
+          "fact:wedged"
+        ],
+        "lines": [
+          "c2-01.lead.tymchuk.01",
+          "c2-01.lead.tymchuk.02"
+        ]
+      },
+      {
+        "id": "tracker-log",
+        "label": "Get the tracker company's log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where did the tracker go?",
+        "summary": "3:07 a.m. moving east from the shop; 4:10 a.m. in the parkade of Quarter Street Lofts, then nothing: the battery was pulled or the signal was lost underground. The company's own note: accuracy forty metres, which also takes in the building next door. That goes to the defence.",
+        "requires": [
+          "fact:trackers"
+        ],
+        "reveals": [
+          "ev:tracker"
+        ],
+        "lines": [
+          "c2-01.lead.player.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:radius"
+          ],
+          "note": "The tracker company's accuracy: forty metres, enough to include the building next door."
+        }
+      },
+      {
+        "id": "locker",
+        "label": "Read Constable Reyes's search report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What was in the storage locker.",
+        "summary": "Reyes searched Pruden's storage locker with the building manager's key and Pruden's consent: an eighteen-inch flat pry bar and a Voltaro charger, no bikes. At the door Pruden told him, \"Bikes? I don't even ride anymore.\"",
+        "reveals": [
+          "ev:locker",
+          "fact:dont-ride"
+        ],
+        "lines": [
+          "c2-01.lead.reyes.01"
+        ]
+      },
+      {
+        "id": "fob",
+        "label": "Get the parkade's fob log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Quarter Street Lofts logs every fob at the parkade door.",
+        "summary": "Pruden's fob opened the parkade door at 4:12 a.m. But the building manager says Pruden's roommate, Shay Collard, uses it too: his own was cancelled for late rent. The defence gets the manager's statement.",
+        "requires": [
+          "ev:tracker"
+        ],
+        "reveals": [
+          "ev:fob"
+        ],
+        "lines": [
+          "c2-01.lead.player.02"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:shared-fob"
+          ],
+          "note": "The building manager: the roommate, Shay Collard, uses Pruden's fob."
+        }
+      },
+      {
+        "id": "listing",
+        "label": "Search the online marketplaces",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Stolen bikes get sold, and fast.",
+        "summary": "Two days after the break-in, one of the e-bikes, serial number and all, was listed for $1,100 on a buy-and-sell site. The account was new. The phone number on it is Dallas Pruden's.",
+        "requires": [
+          "fact:trackers"
+        ],
+        "reveals": [
+          "ev:listing"
+        ],
+        "lines": [
+          "c2-01.lead.player.03"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:new-account"
+          ],
+          "note": "The listing's account was made that morning; nobody called the number."
+        }
+      },
+      {
+        "id": "toolmarks",
+        "label": "Send the pry bar and the door jamb for tool mark comparison",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "The forensic unit can compare the bar with the marks in the jamb.",
+        "summary": "Wes Oyelaran: the bar's width and the chip in its blade are consistent with the marks in the jamb. Consistent, not matched: any eighteen-inch flat bar with a similar chip could do it. The defence gets the report, chip and caveat both.",
+        "requires": [
+          "ev:locker"
+        ],
+        "reveals": [
+          "ev:toolmarks"
+        ],
+        "lines": [
+          "c2-01.lead.oyelaran.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:consistent"
+          ],
+          "note": "The examiner's report: \"consistent with\", not a match; any similar bar could do it."
+        }
+      },
+      {
+        "id": "alley",
+        "label": "Pull the café's alley camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The café next to the shop has a camera on its bins.",
+        "summary": "3:02 a.m.: a man in a dark hoodie walks past the bins toward the shop's back door with something long under his arm. No face. Average height, average build.",
+        "reveals": [
+          "ev:alley"
+        ],
+        "lines": [
+          "c2-01.lead.player.04"
+        ]
+      },
+      {
+        "id": "prints",
+        "label": "Dust the back door for prints",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "Somebody had to touch it.",
+        "summary": "Gloves. The forensic unit lifted smudges and a smear of bike grease. Nothing usable.",
+        "reveals": [],
+        "lines": [
+          "c2-01.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-gossip",
+      "label": "Keep out \"everybody knows Shay sells bikes\"",
+      "argument": "The defence will have Kendra Mailloux tell the court that \"everybody in the building\" knows the roommate sells bikes. That's gossip from people who aren't here to be asked. Needs the fob log, which is where Shay comes in.",
+      "requires": [
+        "ev:fob"
+      ],
+      "grantedLines": [
+        "c2-01.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "c2-01.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to possession of stolen property",
+    "terms": "Pruden pleads guilty to possessing one stolen e-bike (the listed one) and pays restitution. The break and enter is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:listing",
+        "ev:fob",
+        "ev:toolmarks",
+        "ev:alley"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-01.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "tracker",
+      "label": "The tracker went home with him",
+      "summary": "A tracker hidden in a stolen bike went to Pruden's building, and a pry bar and a charger were in his locker.",
+      "themes": [
+        {
+          "id": "went-home",
+          "label": "It went home with him",
+          "issues": [
+            "bikes"
+          ],
+          "lines": [
+            "c2-01.opening.player.01"
+          ]
+        },
+        {
+          "id": "split-jamb",
+          "label": "A split jamb",
+          "issues": [
+            "entry"
+          ],
+          "lines": [
+            "c2-01.opening.player.02"
+          ]
+        },
+        {
+          "id": "charger",
+          "label": "\"I don't even ride\"",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c2-01.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "for-sale",
+      "label": "For sale from his phone",
+      "requires": [
+        "ev:listing"
+      ],
+      "shift": {
+        "who": 3
+      },
+      "summary": "Two days later one of the bikes was for sale, and the number on the listing was his.",
+      "themes": [
+        {
+          "id": "his-number",
+          "label": "His number",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c2-01.opening.player.04"
+          ]
+        },
+        {
+          "id": "two-minutes",
+          "label": "Two minutes apart",
+          "issues": [
+            "who",
+            "bikes"
+          ],
+          "lines": [
+            "c2-01.opening.player.05"
+          ]
+        },
+        {
+          "id": "serial",
+          "label": "The serial number",
+          "issues": [
+            "bikes"
+          ],
+          "lines": [
+            "c2-01.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-bar",
+      "label": "His bar, that door",
+      "requires": [
+        "ev:toolmarks"
+      ],
+      "shift": {
+        "entry": 3
+      },
+      "summary": "The pry bar from his locker is consistent with the marks in the jamb, chip and all.",
+      "themes": [
+        {
+          "id": "chip",
+          "label": "The chip in the blade",
+          "issues": [
+            "entry"
+          ],
+          "lines": [
+            "c2-01.opening.player.07"
+          ]
+        },
+        {
+          "id": "locker",
+          "label": "In his locker",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c2-01.opening.player.08"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "tymchuk",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "tym-door",
+          "topic": "The back door",
+          "lines": [
+            "c2-01.direct.player.01",
+            "c2-01.direct.tymchuk.01"
+          ],
+          "effects": {
+            "entry": 7
+          }
+        },
+        {
+          "id": "tym-trackers",
+          "topic": "The hidden trackers",
+          "lines": [
+            "c2-01.direct.player.02",
+            "c2-01.direct.tymchuk.02"
+          ],
+          "effects": {
+            "bikes": 4
+          }
+        },
+        {
+          "id": "tym-wedged",
+          "topic": "The sticking lock",
+          "lines": [
+            "c2-01.direct.player.03",
+            "c2-01.direct.tymchuk.03"
+          ],
+          "effects": {
+            "entry": 5
+          },
+          "requires": [
+            "fact:wedged"
+          ]
+        },
+        {
+          "id": "tym-told",
+          "topic": "What the neighbours said",
+          "lines": [
+            "c2-01.direct.player.04",
+            "c2-01.direct.tymchuk.04"
+          ],
+          "effects": {
+            "who": 4
+          },
+          "objection": "hearsay"
+        }
+      ],
+      "cross": [
+        {
+          "id": "tym-x-chair",
+          "kind": "question",
+          "topic": "A chair against the door",
+          "lines": [
+            "c2-01.cross.feist.01",
+            "c2-01.cross.tymchuk.01"
+          ],
+          "effects": {
+            "entry": -5
+          },
+          "requires": [
+            "fact:wedged"
+          ]
+        },
+        {
+          "id": "tym-x-saw",
+          "kind": "question",
+          "topic": "Nobody saw who",
+          "lines": [
+            "c2-01.cross.feist.02",
+            "c2-01.cross.tymchuk.02"
+          ],
+          "effects": {
+            "who": -3
+          }
+        },
+        {
+          "id": "tym-x-press",
+          "kind": "press",
+          "topic": "The jamb was already loose",
+          "lines": [
+            "c2-01.cross.feist.03",
+            "c2-01.cross.tymchuk.03"
+          ],
+          "effects": {
+            "entry": -6
+          },
+          "composure": 35,
+          "requires": [
+            "fact:wedged"
+          ],
+          "holdLines": [
+            "c2-01.cross.tymchuk.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-01.broken.tymchuk.01"
+        ],
+        "effects": {
+          "entry": -5
+        }
+      }
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "rey-locker",
+          "topic": "The locker",
+          "lines": [
+            "c2-01.direct.player.05",
+            "c2-01.direct.reyes.01"
+          ],
+          "effects": {
+            "who": 7,
+            "bikes": 3
+          },
+          "requires": [
+            "ev:locker"
+          ]
+        },
+        {
+          "id": "rey-ride",
+          "topic": "\"I don't even ride\"",
+          "lines": [
+            "c2-01.direct.player.06",
+            "c2-01.direct.reyes.02"
+          ],
+          "effects": {
+            "who": 7
+          },
+          "requires": [
+            "fact:dont-ride"
+          ]
+        },
+        {
+          "id": "rey-fob",
+          "topic": "The fob log",
+          "lines": [
+            "c2-01.direct.player.07",
+            "c2-01.direct.reyes.03"
+          ],
+          "effects": {
+            "who": 8,
+            "bikes": 4
+          },
+          "requires": [
+            "ev:fob"
+          ]
+        },
+        {
+          "id": "rey-listing",
+          "topic": "The listing",
+          "lines": [
+            "c2-01.direct.player.08",
+            "c2-01.direct.reyes.04"
+          ],
+          "effects": {
+            "who": 7,
+            "bikes": 5
+          },
+          "requires": [
+            "ev:listing"
+          ]
+        },
+        {
+          "id": "rey-prior",
+          "topic": "His last bike",
+          "lines": [
+            "c2-01.direct.player.09",
+            "c2-01.direct.reyes.05"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "objection": "relevance"
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-x-straight",
+          "kind": "press",
+          "topic": "Straight to Pruden",
+          "lines": [
+            "c2-01.cross.feist.04",
+            "c2-01.cross.reyes.01"
+          ],
+          "effects": {
+            "who": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "c2-01.cross.reyes.02"
+          ]
+        },
+        {
+          "id": "rey-x-fob",
+          "kind": "question",
+          "topic": "The shared fob",
+          "lines": [
+            "c2-01.cross.feist.05",
+            "c2-01.cross.reyes.03"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "requires": [
+            "fact:shared-fob"
+          ]
+        },
+        {
+          "id": "rey-x-radius",
+          "kind": "question",
+          "topic": "Forty metres",
+          "lines": [
+            "c2-01.cross.feist.06",
+            "c2-01.cross.reyes.04"
+          ],
+          "effects": {
+            "bikes": -5,
+            "who": -2
+          },
+          "requires": [
+            "fact:radius"
+          ]
+        },
+        {
+          "id": "rey-x-phone",
+          "kind": "question",
+          "topic": "Anybody can type a number",
+          "lines": [
+            "c2-01.cross.feist.07",
+            "c2-01.cross.reyes.05"
+          ],
+          "effects": {
+            "who": -3
+          },
+          "requires": [
+            "fact:new-account"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-01.broken.reyes.01"
+        ],
+        "effects": {
+          "who": -5
+        }
+      }
+    },
+    {
+      "id": "oyelaran",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "lead:toolmarks"
+      ],
+      "direct": [
+        {
+          "id": "oye-chip",
+          "topic": "The chip in the blade",
+          "lines": [
+            "c2-01.direct.player.10",
+            "c2-01.direct.oyelaran.01"
+          ],
+          "effects": {
+            "entry": 7,
+            "who": 3
+          }
+        },
+        {
+          "id": "oye-consistent",
+          "topic": "\"Consistent\"",
+          "lines": [
+            "c2-01.direct.player.11",
+            "c2-01.direct.oyelaran.02"
+          ],
+          "effects": {
+            "entry": 3
+          },
+          "requires": [
+            "fact:consistent"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "oye-x-any",
+          "kind": "question",
+          "topic": "Any bar like it",
+          "lines": [
+            "c2-01.cross.feist.08",
+            "c2-01.cross.oyelaran.01"
+          ],
+          "effects": {
+            "entry": -4,
+            "who": -3
+          },
+          "requires": [
+            "fact:consistent"
+          ]
+        },
+        {
+          "id": "oye-x-match",
+          "kind": "press",
+          "topic": "Not a match",
+          "lines": [
+            "c2-01.cross.feist.09",
+            "c2-01.cross.oyelaran.02"
+          ],
+          "effects": {
+            "who": -4
+          },
+          "composure": 25,
+          "holdLines": [
+            "c2-01.cross.oyelaran.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mailloux",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "mai-asleep",
+          "topic": "Asleep beside her",
+          "lines": [
+            "c2-01.direct.feist.01",
+            "c2-01.direct.mailloux.01"
+          ],
+          "effects": {
+            "who": -5
+          }
+        },
+        {
+          "id": "mai-shay",
+          "topic": "The roommate",
+          "lines": [
+            "c2-01.direct.feist.02",
+            "c2-01.direct.mailloux.02"
+          ],
+          "effects": {
+            "who": -4
+          }
+        },
+        {
+          "id": "mai-gossip",
+          "topic": "What the building says",
+          "lines": [
+            "c2-01.direct.feist.03",
+            "c2-01.direct.mailloux.03"
+          ],
+          "effects": {
+            "who": -6,
+            "bikes": -3
+          },
+          "objection": "hearsay",
+          "excludedBy": "exclude-gossip"
+        }
+      ],
+      "cross": [
+        {
+          "id": "mai-x-listing",
+          "kind": "impeach",
+          "topic": "His number on the listing",
+          "lines": [
+            "c2-01.cross.player.01",
+            "c2-01.cross.mailloux.01"
+          ],
+          "effects": {
+            "who": 7
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:listing"
+          ],
+          "after": "said:mai-asleep"
+        },
+        {
+          "id": "mai-x-fob",
+          "kind": "question",
+          "topic": "Where was Shay?",
+          "lines": [
+            "c2-01.cross.player.02",
+            "c2-01.cross.mailloux.02"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "requires": [
+            "ev:fob"
+          ],
+          "after": "said:mai-shay"
+        },
+        {
+          "id": "mai-x-asleep",
+          "kind": "question",
+          "topic": "She was asleep too",
+          "lines": [
+            "c2-01.cross.player.03",
+            "c2-01.cross.mailloux.03"
+          ],
+          "effects": {
+            "who": 4
+          }
+        },
+        {
+          "id": "mai-x-press",
+          "kind": "press",
+          "topic": "The charger",
+          "lines": [
+            "c2-01.cross.player.04",
+            "c2-01.cross.mailloux.04"
+          ],
+          "effects": {
+            "who": 5,
+            "bikes": 3
+          },
+          "composure": 35,
+          "holdLines": [
+            "c2-01.cross.mailloux.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-01.broken.mailloux.01"
+        ],
+        "effects": {
+          "who": 7,
+          "bikes": 5
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "tracker-map",
+      "name": "the tracker log",
+      "description": "The hidden tracker's route: east from the shop at 3:07, the Quarter Street Lofts parkade at 4:10, then nothing.",
+      "side": "claim",
+      "through": [
+        "tymchuk",
+        "reyes"
+      ],
+      "effects": {
+        "bikes": 6
+      },
+      "requires": [
+        "ev:tracker"
+      ],
+      "lines": [
+        "c2-01.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "pry-bar",
+      "name": "the pry bar",
+      "description": "Eighteen inches, flat, a chip in the blade. From the accused's storage locker.",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "oyelaran"
+      ],
+      "effects": {
+        "entry": 3,
+        "who": 3
+      },
+      "requires": [
+        "ev:locker"
+      ],
+      "lines": [
+        "c2-01.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "listing-ex",
+      "name": "the buy-and-sell listing",
+      "description": "One stolen e-bike, serial number visible, $1,100, two days after the break-in. Contact: the accused's phone number.",
+      "side": "claim",
+      "through": [
+        "reyes"
+      ],
+      "effects": {
+        "who": 6,
+        "bikes": 5
+      },
+      "requires": [
+        "ev:listing"
+      ],
+      "lines": [
+        "c2-01.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "alley-video",
+      "name": "the café's alley video",
+      "description": "A man in a dark hoodie with something long under his arm, 3:02 a.m. No face.",
+      "side": "claim",
+      "through": [
+        "tymchuk",
+        "reyes"
+      ],
+      "effects": {
+        "entry": 3,
+        "who": 2
+      },
+      "requires": [
+        "ev:alley"
+      ],
+      "lines": [
+        "c2-01.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "manager-note",
+      "name": "the building manager's statement",
+      "description": "Shay Collard has used Pruden's fob since his own was cancelled for late rent.",
+      "side": "defence",
+      "through": [
+        "reyes",
+        "mailloux"
+      ],
+      "effects": {
+        "who": -3
+      },
+      "requires": [
+        "fact:shared-fob"
+      ],
+      "lines": [
+        "c2-01.exhibit.feist.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-tracker",
+      "party": "claim",
+      "label": "It went home with him",
+      "issue": "bikes",
+      "delta": 5,
+      "needs": [
+        "exhibit:tracker-map"
+      ],
+      "lines": [
+        "c2-01.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-listing",
+      "party": "claim",
+      "label": "His number",
+      "issue": "who",
+      "delta": 6,
+      "needs": [
+        "exhibit:listing-ex"
+      ],
+      "lines": [
+        "c2-01.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-fob",
+      "party": "claim",
+      "label": "Two minutes apart",
+      "issue": "who",
+      "delta": 6,
+      "needs": [
+        "said:rey-fob"
+      ],
+      "lines": [
+        "c2-01.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-charger",
+      "party": "claim",
+      "label": "\"I don't even ride\"",
+      "issue": "who",
+      "delta": 4,
+      "needs": [
+        "said:rey-ride"
+      ],
+      "lines": [
+        "c2-01.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-chip",
+      "party": "claim",
+      "label": "The chip in the blade",
+      "issue": "entry",
+      "delta": 5,
+      "needs": [
+        "said:oye-chip"
+      ],
+      "lines": [
+        "c2-01.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-jamb",
+      "party": "claim",
+      "label": "A split jamb",
+      "issue": "entry",
+      "delta": 5,
+      "needs": [
+        "said:tym-door"
+      ],
+      "lines": [
+        "c2-01.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-parkade",
+      "party": "claim",
+      "label": "Down to the parkade",
+      "issue": "who",
+      "delta": 5,
+      "needs": [
+        "broken:mailloux"
+      ],
+      "lines": [
+        "c2-01.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-shay",
+      "party": "defence",
+      "label": "Shay has the fob",
+      "issue": "who",
+      "delta": -3,
+      "needs": [
+        "said:rey-x-fob"
+      ],
+      "lines": [
+        "c2-01.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-forty",
+      "party": "defence",
+      "label": "Forty metres",
+      "issue": "bikes",
+      "delta": -5,
+      "needs": [
+        "said:rey-x-radius"
+      ],
+      "lines": [
+        "c2-01.closing.feist.02"
+      ]
+    },
+    {
+      "id": "d-chair",
+      "party": "defence",
+      "label": "A chair, not a lock",
+      "issue": "entry",
+      "delta": -5,
+      "needs": [
+        "said:tym-x-chair"
+      ],
+      "lines": [
+        "c2-01.closing.feist.03"
+      ]
+    },
+    {
+      "id": "d-any-bar",
+      "party": "defence",
+      "label": "Any bar like it",
+      "issue": "entry",
+      "delta": -4,
+      "needs": [
+        "said:oye-x-any"
+      ],
+      "lines": [
+        "c2-01.closing.feist.04"
+      ]
+    },
+    {
+      "id": "d-asleep",
+      "party": "defence",
+      "label": "Asleep",
+      "issue": "who",
+      "delta": -3,
+      "needs": [
+        "said:mai-asleep"
+      ],
+      "lines": [
+        "c2-01.closing.feist.05"
+      ]
+    },
+    {
+      "id": "d-straight",
+      "party": "defence",
+      "label": "Straight to his door",
+      "issue": "who",
+      "delta": -3,
+      "needs": [
+        "said:rey-x-straight"
+      ],
+      "lines": [
+        "c2-01.closing.feist.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-01.intake.crake.01",
+      "speaker": "crake",
+      "text": "Your first file with your own name on the door. Break and enter: Westbank Cycle Works, three e-bikes, three in the morning."
+    },
+    {
+      "id": "c2-01.intake.crake.02",
+      "speaker": "crake",
+      "text": "The accused is Dallas Pruden."
+    },
+    {
+      "id": "c2-01.intake.player.01",
+      "speaker": "player",
+      "text": "Again."
+    },
+    {
+      "id": "c2-01.intake.crake.03",
+      "speaker": "crake",
+      "text": "Again. A tracker in one of the bikes went to his building and died there. Lorna Feist is defending, Judge Bergeron. And his last bike is nothing to do with this one. Remember that, because Feist will."
+    },
+    {
+      "id": "c2-01.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "The tracker, the listing from his own phone and a pry bar that fits the marks. I'm satisfied beyond a reasonable doubt. Guilty."
+    },
+    {
+      "id": "c2-01.outcome.tymchuk.01",
+      "speaker": "tymchuk",
+      "text": "Two of them are still out there. But I'll take this one back. It's got a dent; it's still mine."
+    },
+    {
+      "id": "c2-01.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Proved on this file, not his last one. That's how you convict a man twice and sleep."
+    },
+    {
+      "id": "c2-01.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Guilty, on his plea, of possessing stolen property. The break and enter is withdrawn."
+    },
+    {
+      "id": "c2-01.outcome.crake.02",
+      "speaker": "crake",
+      "text": "He admitted having it. Whether he opened that door is a question nobody will ever answer now. Be sure you're fine with that."
+    },
+    {
+      "id": "c2-01.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "A tracker in a sixty-unit building and a common pry bar. The Crown hasn't proved it was Mr. Pruden. Not guilty."
+    },
+    {
+      "id": "c2-01.outcome.tymchuk.02",
+      "speaker": "tymchuk",
+      "text": "So I put trackers in my bikes for nothing.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-01.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Read it again. Somewhere in there is the thing you didn't prove, and you probably assumed it because of who he is."
+    },
+    {
+      "id": "c2-01.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn. Mr. Pruden, you may go."
+    },
+    {
+      "id": "c2-01.outcome.crake.04",
+      "speaker": "crake",
+      "text": "You withdrew a case against a man you've convicted before. That takes more spine than running it. Tell the owner yourself."
+    },
+    {
+      "id": "c2-01.opening.feist.01",
+      "speaker": "feist",
+      "text": "Quarter Street Lofts has sixty units and one parkade. A tracker that dies there tells you a building, not a man."
+    },
+    {
+      "id": "c2-01.opening.feist.02",
+      "speaker": "feist",
+      "text": "The Crown has a pry bar. Ashdown sells hundreds of them. So do I, in my garage."
+    },
+    {
+      "id": "c2-01.opening.feist.03",
+      "speaker": "feist",
+      "text": "And Mr. Pruden has a past. The Crown will want you to think about it. The law says you mustn't."
+    },
+    {
+      "id": "c2-01.lead.tymchuk.01",
+      "speaker": "tymchuk",
+      "text": "Split the jamb right through. And I hide a tracker in every bike over two grand, in the seat tube, where nobody looks."
+    },
+    {
+      "id": "c2-01.lead.tymchuk.02",
+      "speaker": "tymchuk",
+      "text": "The lock had been sticking. I was wedging it with a chair. I told the other lawyer's guy already. Was that wrong?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-01.lead.player.01",
+      "speaker": "player",
+      "text": "Four-ten, Quarter Street Lofts, parkade level. Accurate to forty metres, which covers the building next door too."
+    },
+    {
+      "id": "c2-01.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "Pry bar and a Voltaro charger in his locker. He told me he doesn't even ride anymore. Then why the charger?"
+    },
+    {
+      "id": "c2-01.lead.player.02",
+      "speaker": "player",
+      "text": "His fob, four-twelve. Two minutes after the tracker."
+    },
+    {
+      "id": "c2-01.lead.player.03",
+      "speaker": "player",
+      "text": "Serial number matches. Eleven hundred dollars, two days later. And the phone number on the listing is his."
+    },
+    {
+      "id": "c2-01.lead.oyelaran.01",
+      "speaker": "oyelaran",
+      "text": "Same width, and there's a chip in the blade that shows up in the wood. I'll say consistent. I won't say matched."
+    },
+    {
+      "id": "c2-01.lead.player.04",
+      "speaker": "player",
+      "text": "Hoodie, something long under his arm, three-oh-two. No face. Could be anyone, including him."
+    },
+    {
+      "id": "c2-01.lead.player.05",
+      "speaker": "player",
+      "text": "Gloves, and bike grease. A day gone."
+    },
+    {
+      "id": "c2-01.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Ms. Mailloux can tell me what she saw. What \"everybody knows\" stays in the hallway of that building."
+    },
+    {
+      "id": "c2-01.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I don't yet know who this roommate is or why it matters, Crown. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-01.offer.feist.01",
+      "speaker": "feist",
+      "text": "He'll admit he had the bike he listed. He won't admit the door, because I'm not sure he did it, and neither are you. Possession, restitution. Think about it."
+    },
+    {
+      "id": "c2-01.opening.player.01",
+      "speaker": "player",
+      "text": "The tracker hidden in one of those bikes travelled east and stopped in the parkade under Dallas Pruden's apartment."
+    },
+    {
+      "id": "c2-01.opening.player.02",
+      "speaker": "player",
+      "text": "The back door was pried hard enough to split the jamb."
+    },
+    {
+      "id": "c2-01.opening.player.03",
+      "speaker": "player",
+      "text": "He told the police he doesn't even ride. There was an e-bike charger in his locker."
+    },
+    {
+      "id": "c2-01.opening.player.04",
+      "speaker": "player",
+      "text": "Two days after the break-in, one of those bikes was for sale. The phone number on the listing was Dallas Pruden's."
+    },
+    {
+      "id": "c2-01.opening.player.05",
+      "speaker": "player",
+      "text": "His fob opened the parkade two minutes after the tracker arrived."
+    },
+    {
+      "id": "c2-01.opening.player.06",
+      "speaker": "player",
+      "text": "Same bike, same serial number, eleven hundred dollars."
+    },
+    {
+      "id": "c2-01.opening.player.07",
+      "speaker": "player",
+      "text": "His pry bar has a chip in its blade. The same chip shows in the wood of that door."
+    },
+    {
+      "id": "c2-01.opening.player.08",
+      "speaker": "player",
+      "text": "And it was in his locker, beside an e-bike charger, the morning after."
+    },
+    {
+      "id": "c2-01.direct.player.01",
+      "speaker": "player",
+      "text": "What did you find that morning?"
+    },
+    {
+      "id": "c2-01.direct.tymchuk.01",
+      "speaker": "tymchuk",
+      "text": "The back door pried open, the jamb split right through. Three e-bikes gone."
+    },
+    {
+      "id": "c2-01.direct.player.02",
+      "speaker": "player",
+      "text": "Tell the court about the trackers."
+    },
+    {
+      "id": "c2-01.direct.tymchuk.02",
+      "speaker": "tymchuk",
+      "text": "Every bike over two thousand has one in the seat tube. The app showed me where it went. I phoned the police from the shop floor."
+    },
+    {
+      "id": "c2-01.direct.player.03",
+      "speaker": "player",
+      "text": "Was anything wrong with that door before the break-in?"
+    },
+    {
+      "id": "c2-01.direct.tymchuk.03",
+      "speaker": "tymchuk",
+      "text": "The lock stuck, so I wedged it with a chair at night. But a chair doesn't split a jamb. Somebody put a bar in it."
+    },
+    {
+      "id": "c2-01.direct.player.04",
+      "speaker": "player",
+      "text": "What did people on the street tell you about who did it?"
+    },
+    {
+      "id": "c2-01.direct.tymchuk.04",
+      "speaker": "tymchuk",
+      "text": "The café owner said it was the guy who's always hanging around the bins at night."
+    },
+    {
+      "id": "c2-01.cross.feist.01",
+      "speaker": "feist",
+      "text": "For a week your back door was held shut by a kitchen chair."
+    },
+    {
+      "id": "c2-01.cross.tymchuk.01",
+      "speaker": "tymchuk",
+      "text": "A good chair. But yes."
+    },
+    {
+      "id": "c2-01.cross.feist.02",
+      "speaker": "feist",
+      "text": "You never saw who did this."
+    },
+    {
+      "id": "c2-01.cross.tymchuk.02",
+      "speaker": "tymchuk",
+      "text": "No. I was asleep in Calder Heights."
+    },
+    {
+      "id": "c2-01.cross.feist.03",
+      "speaker": "feist",
+      "text": "A sticking lock, a week of a chair jammed under the handle. That jamb was splitting long before anybody touched it, wasn't it?"
+    },
+    {
+      "id": "c2-01.cross.tymchuk.03",
+      "speaker": "tymchuk",
+      "text": "Maybe it was loose. I don't know! I sell bikes, I'm not a carpenter.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-01.cross.tymchuk.04",
+      "speaker": "tymchuk",
+      "text": "It was loose. It wasn't split. I'd have seen split.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-01.broken.tymchuk.01",
+      "speaker": "tymchuk",
+      "text": "I don't know what was broken before. I just want my bikes.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-01.direct.player.05",
+      "speaker": "player",
+      "text": "What did you find in the accused's storage locker?"
+    },
+    {
+      "id": "c2-01.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "An eighteen-inch flat pry bar and an e-bike charger, the Voltaro kind. No bikes."
+    },
+    {
+      "id": "c2-01.direct.player.06",
+      "speaker": "player",
+      "text": "Did the accused say anything about bikes?"
+    },
+    {
+      "id": "c2-01.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "At his door he said, \"Bikes? I don't even ride anymore.\" The charger was in his locker an hour later."
+    },
+    {
+      "id": "c2-01.direct.player.07",
+      "speaker": "player",
+      "text": "What does the parkade fob log show?"
+    },
+    {
+      "id": "c2-01.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "The accused's fob opened the parkade door at four-twelve. The tracker arrived at four-ten."
+    },
+    {
+      "id": "c2-01.direct.player.08",
+      "speaker": "player",
+      "text": "What did you find online?"
+    },
+    {
+      "id": "c2-01.direct.reyes.04",
+      "speaker": "reyes",
+      "text": "One of the stolen bikes, serial number and all, for eleven hundred dollars. The phone number on the listing is the accused's."
+    },
+    {
+      "id": "c2-01.direct.player.09",
+      "speaker": "player",
+      "text": "You'd arrested the accused before, for a stolen e-bike?"
+    },
+    {
+      "id": "c2-01.direct.reyes.05",
+      "speaker": "reyes",
+      "text": "Yes. On the bridge, last year."
+    },
+    {
+      "id": "c2-01.cross.feist.04",
+      "speaker": "feist",
+      "text": "A bike shop is robbed, and the first door you knock on is Dallas Pruden's. Because you'd arrested him before?"
+    },
+    {
+      "id": "c2-01.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "Because the tracker went to his building! I... I knew the name. Yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-01.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "Because the tracker went to his building, Counsel. I'd have knocked on anyone's door.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-01.cross.feist.05",
+      "speaker": "feist",
+      "text": "The building manager told you the roommate, Shay Collard, uses that fob."
+    },
+    {
+      "id": "c2-01.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "He did. I didn't speak to Mr. Collard."
+    },
+    {
+      "id": "c2-01.cross.feist.06",
+      "speaker": "feist",
+      "text": "The tracker is accurate to forty metres. That covers the building next door, doesn't it?"
+    },
+    {
+      "id": "c2-01.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "It could, yes."
+    },
+    {
+      "id": "c2-01.cross.feist.07",
+      "speaker": "feist",
+      "text": "Anyone can type a phone number into a listing. Did you call it?"
+    },
+    {
+      "id": "c2-01.cross.reyes.05",
+      "speaker": "reyes",
+      "text": "I didn't call it. I traced the account. It was created that morning."
+    },
+    {
+      "id": "c2-01.broken.reyes.01",
+      "speaker": "reyes",
+      "text": "I saw the name and I knew where I was going. That's how I was trained. I'm not proud of it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-01.direct.player.10",
+      "speaker": "player",
+      "text": "What did you compare?"
+    },
+    {
+      "id": "c2-01.direct.oyelaran.01",
+      "speaker": "oyelaran",
+      "text": "The bar from the locker and the marks in the jamb. Same width, and the chip in the blade leaves a ridge I can see in the wood."
+    },
+    {
+      "id": "c2-01.direct.player.11",
+      "speaker": "player",
+      "text": "What does \"consistent\" mean?"
+    },
+    {
+      "id": "c2-01.direct.oyelaran.02",
+      "speaker": "oyelaran",
+      "text": "That this bar could have made those marks, and nothing I found says it didn't. I don't use stronger words than I've earned."
+    },
+    {
+      "id": "c2-01.cross.feist.08",
+      "speaker": "feist",
+      "text": "Any eighteen-inch flat bar with a similar chip could have made those marks."
+    },
+    {
+      "id": "c2-01.cross.oyelaran.01",
+      "speaker": "oyelaran",
+      "text": "A similar chip, in the same place? It's possible. I said so in my report."
+    },
+    {
+      "id": "c2-01.cross.feist.09",
+      "speaker": "feist",
+      "text": "You can't tell this court it was this bar. Can you?"
+    },
+    {
+      "id": "c2-01.cross.oyelaran.02",
+      "speaker": "oyelaran",
+      "text": "No. I can tell the court it fits."
+    },
+    {
+      "id": "c2-01.cross.oyelaran.03",
+      "speaker": "oyelaran",
+      "text": "I can tell the court what I found, Counsel. I've told it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-01.direct.feist.01",
+      "speaker": "feist",
+      "text": "Where was Dallas at three in the morning?"
+    },
+    {
+      "id": "c2-01.direct.mailloux.01",
+      "speaker": "mailloux",
+      "text": "Asleep. Next to me. He snores, so I'd know."
+    },
+    {
+      "id": "c2-01.direct.feist.02",
+      "speaker": "feist",
+      "text": "Who else uses Dallas's fob?"
+    },
+    {
+      "id": "c2-01.direct.mailloux.02",
+      "speaker": "mailloux",
+      "text": "Shay. His got cancelled. He comes and goes all night."
+    },
+    {
+      "id": "c2-01.direct.feist.03",
+      "speaker": "feist",
+      "text": "What do people in the building say about Shay?"
+    },
+    {
+      "id": "c2-01.direct.mailloux.03",
+      "speaker": "mailloux",
+      "text": "Everybody knows Shay sells bikes. Everybody."
+    },
+    {
+      "id": "c2-01.cross.player.01",
+      "speaker": "player",
+      "text": "Two days later the bike was for sale, and the number on the listing was Dallas's phone. Did Shay have Dallas's phone too?"
+    },
+    {
+      "id": "c2-01.cross.mailloux.01",
+      "speaker": "mailloux",
+      "text": "I... no. Dallas has his phone.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-01.cross.player.02",
+      "speaker": "player",
+      "text": "You say Shay uses the fob. At twelve minutes past four, where was Shay?"
+    },
+    {
+      "id": "c2-01.cross.mailloux.02",
+      "speaker": "mailloux",
+      "text": "I don't know. Out, I guess. He's always out."
+    },
+    {
+      "id": "c2-01.cross.player.03",
+      "speaker": "player",
+      "text": "At three in the morning, were you awake?"
+    },
+    {
+      "id": "c2-01.cross.mailloux.03",
+      "speaker": "mailloux",
+      "text": "No. I was asleep. But I'd have felt him get up."
+    },
+    {
+      "id": "c2-01.cross.player.04",
+      "speaker": "player",
+      "text": "He told the police he doesn't even ride anymore. Whose charger was in his locker?"
+    },
+    {
+      "id": "c2-01.cross.mailloux.04",
+      "speaker": "mailloux",
+      "text": "I don't know! Shay's? Dallas fixes things for people!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-01.cross.mailloux.05",
+      "speaker": "mailloux",
+      "text": "He fixes bikes for people. That's all it is.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-01.broken.mailloux.01",
+      "speaker": "mailloux",
+      "text": "He went down to the parkade. Around four. He said Shay needed a hand. I didn't ask with what.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-01.exhibit.player.01",
+      "speaker": "player",
+      "text": "The tracker company's log, Your Honour. Note four-ten."
+    },
+    {
+      "id": "c2-01.exhibit.player.02",
+      "speaker": "player",
+      "text": "The pry bar from the accused's storage locker."
+    },
+    {
+      "id": "c2-01.exhibit.player.03",
+      "speaker": "player",
+      "text": "The online listing. The serial number, and the phone number."
+    },
+    {
+      "id": "c2-01.exhibit.player.04",
+      "speaker": "player",
+      "text": "The alley camera from the café next door, three-oh-two."
+    },
+    {
+      "id": "c2-01.exhibit.feist.01",
+      "speaker": "feist",
+      "text": "The building manager's statement, Your Honour, which the Crown disclosed. Note who uses the fob."
+    },
+    {
+      "id": "c2-01.closing.player.01",
+      "speaker": "player",
+      "text": "The tracker went east and stopped under his apartment."
+    },
+    {
+      "id": "c2-01.closing.player.02",
+      "speaker": "player",
+      "text": "Two days later the bike was for sale, from his phone number."
+    },
+    {
+      "id": "c2-01.closing.player.03",
+      "speaker": "player",
+      "text": "His fob, two minutes after the tracker."
+    },
+    {
+      "id": "c2-01.closing.player.04",
+      "speaker": "player",
+      "text": "A man who doesn't ride, with an e-bike charger in his locker."
+    },
+    {
+      "id": "c2-01.closing.player.05",
+      "speaker": "player",
+      "text": "His bar fits those marks, chip and all."
+    },
+    {
+      "id": "c2-01.closing.player.06",
+      "speaker": "player",
+      "text": "A chair doesn't split a jamb. A bar does."
+    },
+    {
+      "id": "c2-01.closing.player.07",
+      "speaker": "player",
+      "text": "He went down to the parkade at four. His own girlfriend told you."
+    },
+    {
+      "id": "c2-01.closing.feist.01",
+      "speaker": "feist",
+      "text": "The roommate uses that fob, and nobody ever spoke to him."
+    },
+    {
+      "id": "c2-01.closing.feist.02",
+      "speaker": "feist",
+      "text": "Forty metres takes in two buildings and a hundred people."
+    },
+    {
+      "id": "c2-01.closing.feist.03",
+      "speaker": "feist",
+      "text": "For a week that door was held shut by a kitchen chair."
+    },
+    {
+      "id": "c2-01.closing.feist.04",
+      "speaker": "feist",
+      "text": "Consistent. Not matched. Any bar like it would do."
+    },
+    {
+      "id": "c2-01.closing.feist.05",
+      "speaker": "feist",
+      "text": "He was asleep beside Ms. Mailloux."
+    },
+    {
+      "id": "c2-01.closing.feist.06",
+      "speaker": "feist",
+      "text": "The constable knew the name before he knew the facts."
+    },
+    {
+      "id": "c2-01.recall.crake.01",
+      "speaker": "crake",
+      "text": "You convicted him for the hospital bike. That makes this one harder, not easier. Don't let it do your thinking."
+    },
+    {
+      "id": "c2-01.recall.crake.02",
+      "speaker": "crake",
+      "text": "He walked on the hospital bike. Feist will be counting on you wanting this one too much."
+    },
+    {
+      "id": "c2-01.recall.crake.03",
+      "speaker": "crake",
+      "text": "Last time he pleaded to possession. He'll try the same door again."
+    },
+    {
+      "id": "c2-01.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Crown, I remember a witness of yours being handled badly in this room. Mr. Tymchuk has been robbed. Treat him like it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-01.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Crown. Congratulations on the promotion. You've been fair to witnesses in this room before. I'm counting on it."
+    },
+    {
+      "id": "c2-01.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Crown. My notes from your last trial here are not kind. Let's improve on them.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-01.recall.feist.01",
+      "speaker": "feist",
+      "text": "You've had the better of me before. I'd like it noted that I don't hold grudges. I just keep very good files."
+    },
+    {
+      "id": "c2-01.recall.feist.02",
+      "speaker": "feist",
+      "text": "Crown prosecutor now. Congratulations. I'll still be here when you're Chief Crown.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-01.recall.feist.03",
+      "speaker": "feist",
+      "text": "You took my offer last time. This one's worse for you. I'm just saying."
+    },
+    {
+      "id": "c2-01.recall.pruden.01",
+      "speaker": "pruden",
+      "text": "Twice. You and that Reyes. You know other people steal bikes, right?",
+      "emotion": "angry"
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-01-bike-rack:win"
+      ],
+      "lines": [
+        "c2-01.recall.crake.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-01-bike-rack:loss"
+      ],
+      "lines": [
+        "c2-01.recall.crake.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-01-bike-rack:partial"
+      ],
+      "lines": [
+        "c2-01.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-01.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-01.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-01.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-01.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-01.recall.feist.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:deal"
+      ],
+      "unless": [
+        "memory:feist:beaten",
+        "memory:feist:lost"
+      ],
+      "lines": [
+        "c2-01.recall.feist.03"
+      ]
+    },
+    {
+      "at": "result",
+      "requires": [
+        "past:c1-01-bike-rack:win"
+      ],
+      "lines": [
+        "c2-01.recall.pruden.01"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "tracker-tag",
+    "name": "A bike tracker in an exhibit bag",
+    "description": "Bohdan Tymchuk's spare, the size of a lipstick, sealed in a property-room bag. He dropped it off with a note: \"For your next one. Seat tube.\""
+  }
+}

@@ -1817,6 +1817,69 @@
       "id": "d1-05.outcome.amadi.02",
       "speaker": "amadi",
       "text": "Care or control cases are close calls. Look at where it turned, and look hard."
+    },
+    {
+      "id": "d1-05.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "You. Good. You finished early last time. Do it again and we'll both make lunch."
+    },
+    {
+      "id": "d1-05.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel, I've had one morning of your objections already. Choose them carefully.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "I said I'd remember you. I've had the Pelletier transcript on my desk for a month.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-05.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Again, Counsel. Last time the journal didn't save you. Breath cases are kinder to me still."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d1-05.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "lines": [
+        "d1-05.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d1-05.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "lines": [
+        "d1-05.recall.achterberg.02"
+      ]
     }
   ],
   "memento": {

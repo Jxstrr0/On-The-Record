@@ -15,8 +15,10 @@ type OfficeObject = import('../render/office.ts').OfficeObject;
 
 export interface OfficeOptions {
   path: CareerPath;
+  stage: number;
   record: RecordEntry[];
-  cases: DocketEntry[];
+  /** The next case to open, if any. */
+  next: DocketEntry | null;
   saved: { caseId: string; title: string } | null;
   onPlay: (caseId: string, fresh: boolean) => void;
   onCareer: () => void;
@@ -50,7 +52,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
     el(
       'div',
       { class: 'screen screen--office' },
-      el('header', { class: 'bar' }, back, el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, 'Your desk'), el('span', { class: 'bar__step' }, opts.path === 'crown' ? 'Crown office, stage 1' : 'Ostrander Bell LLP, stage 1'))),
+      el('header', { class: 'bar' }, back, el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, 'Your desk'), el('span', { class: 'bar__step' }, `${opts.path === 'crown' ? 'Crown office' : 'Ostrander Bell LLP'}, stage ${opts.stage}`))),
       stage,
       buttons,
       sheet,
@@ -123,7 +125,7 @@ function contentFor(name: string, opts: OfficeOptions, close: () => void): (Node
     return b;
   };
   const saved = opts.saved;
-  const next = opts.cases.find((c) => c.status === 'open');
+  const next = opts.next;
   switch (name) {
     case 'casefile':
     case 'board': {
@@ -141,7 +143,7 @@ function contentFor(name: string, opts: OfficeOptions, close: () => void): (Node
           button(`Open case ${next.number}: ${next.title}`, () => play(next.id, true), 'btn btn--primary'),
         ];
       }
-      return [el('h2', { class: 'office__h' }, 'The file on your desk'), el('p', { class: 'muted' }, 'Your desk is clear: every stage 1 case is done. Stage 2 is being written.')];
+      return [el('h2', { class: 'office__h' }, 'The file on your desk'), el('p', { class: 'muted' }, 'Your desk is clear: every case written so far is done. More are being written.')];
     }
     case 'laptop':
       return [
@@ -158,15 +160,11 @@ function contentFor(name: string, opts: OfficeOptions, close: () => void): (Node
     }
     case 'record':
     case 'shelf': {
-      const done = opts.cases.filter((c) => c.status === 'done' && c.result);
+      const done = opts.record;
       return [
         el('h2', { class: 'office__h' }, name === 'record' ? 'Your record' : 'Past cases'),
         done.length
-          ? el(
-              'ul',
-              { class: 'record' },
-              ...done.map((c) => el('li', {}, el('strong', {}, `Case ${c.number}: ${c.title}`), ` · ${OUTCOME_WORD[c.result!.outcome]}`)),
-            )
+          ? el('ul', { class: 'record' }, ...done.map((e) => el('li', {}, el('strong', {}, e.title), ` · ${OUTCOME_WORD[e.outcome]}`)))
           : el('p', { class: 'muted' }, 'Nothing on the wall yet. Every verdict goes up here, win or lose.'),
       ];
     }

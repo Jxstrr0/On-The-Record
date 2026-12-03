@@ -130,3 +130,56 @@ something.
 expert, average, random and passive. Tests check that every policy reaches a
 verdict, that trials replay exactly from a seed, and that skill wins more
 often than doing nothing.
+
+## Memory: judges and rivals remember you
+
+The recurring cast keeps a standing with the player across a career
+(`game/rules/memory.ts`). Nothing extra is saved: each record entry carries a
+short note of how the player behaved in front of the judge, and standing is
+worked out from the record every time, so an appeal that changes a result
+changes the standing too. A replay of a case never counts.
+
+**Judges.** Each trial moves a judge's standing by the patience the player
+gained or lost (1 point per 4, at most 5 either way), plus 2 for a clean
+trial (no bullying, no overruled objections, patience kept), minus 4 for
+bullying a sympathetic witness. At 5 or more the judge **respects** the
+player; at −5 or less they're **wary**. The standing moves the judge's
+starting patience with the player in the next case before them, by up to 12
+points either way (patience also sets action points).
+
+**Rivals.** Opposing counsel counts the player's wins, losses and deals
+against them (an appeal win counts). A rival the player has beaten studies
+them: 5% more likely to object to an improper question and 2% more likely
+to pick the right ground, per win, up to three. A rival beaten twice offers
+its deal one find sooner.
+
+**Remembered scenes.** Both sides know memory ids, so a case can gate
+lines, leads, testimony and offers on them, and its `recall` scenes play
+after the intake, before the openings, or after the result:
+
+| Id | Means |
+| --- | --- |
+| `memory:<judge>:met`, `:respect`, `:wary`, `:bully` | Met before; respects the player; wary of them; saw them bully a witness |
+| `memory:<rival>:met`, `:beaten`, `:beaten-twice`, `:lost`, `:deal` | Met before; the player beat them (once, twice); they beat the player; the player took their deal |
+| `past:<case id>`, `past:<case id>:<win, partial or loss>` | An earlier case on the record, and how it ended |
+
+The career screen lists everyone who remembers the player and how they
+stand, in plain words. Numbers are in `TUNING.memory`.
+
+## Promotion
+
+Each stage ends in a review (`game/rules/promotion.ts`), worked out from the
+record like everything else:
+
+- **Promoted** if the stage's cases earned at least half the points they
+  could have (`TUNING.promotion.share`) **and** the last case of the stage,
+  the make-or-break, was won (an appeal win counts; a deal or a withdrawal
+  doesn't).
+- Otherwise **passed over**: the stage's second-chance files open, and once
+  both are finished (win or lose) the player is **promoted late**. The career
+  remembers late promotions; they limit the endings in stage 4.
+- Never fired. The next stage opens only once its predecessor's review lets
+  the player through, and a stage that isn't fully written yet has no review.
+
+Stage titles and the review scenes (Ostrander and Amadi on the defence path,
+Crake on the Crown path) are in `cases/career/stages.json`.

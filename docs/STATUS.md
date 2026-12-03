@@ -15,6 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.22.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Still to do: final-quality bake, mementos as objects, the Crown office's own look, a look picker |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -22,6 +23,10 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
+| Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
+| Stage 2 cases (10 per path) | Defence: 2 of 10 (d2-01, d2-02). Crown: 2 of 10 (c2-01, c2-02). Plan: `docs/bible/STAGE2.md` |
+| Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
 
@@ -31,6 +36,128 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.22.0.0.** The vertical slice's first pass in 3D.
+  - **The Provincial Court** (`art/court/provincial.py`): the bench on a
+    dais under the Northmark arms, the clerk's desk, the witness box, both
+    counsel tables, the bar, three gallery rows, the sheriff's chair and the
+    judge's door. Light is baked; the chairs and desk things are Poly Haven
+    models lit live. Its manifest holds where everyone stands or sits and
+    nine camera shots, framed for the phone's courtroom strip.
+  - **The trial in 3D.** Every trial now has the courtroom above the text
+    (with a "Text only" switch, remembered). Each new line plays in turn:
+    the camera cuts to whoever speaks (over counsel's shoulder during
+    cross), they talk with lip-sync and look at whoever they're answering,
+    and a recorded voice plays when there is one. Witnesses walk into the
+    box when called; the accused moves there to testify and back after.
+    The text log stays the full record. No WebGL: it quietly stays text.
+  - **Six more people**: the accused and the witness in case 1 (Dupuis and
+    Becker), the clerk, the sheriff, and two looks for the player. Everyone
+    now has a seated pose (Rocketbox's seated breathing take).
+  - **The stage 1 office** (`art/office/stage1.py`): your desk with the
+    case file, laptop and phone, the case board, the cork record wall, a
+    shelf, the door, and a window onto the city. "Go to your desk" on the
+    title opens it; tapping an object (or its button) glides the camera
+    there and shows what it holds: the next file, your career, a voicemail,
+    your record, the way back to court.
+  - **The record wall** hangs a framed result for every case on the record
+    (won in purple, partial in bronze, lost in grey).
+  - The Build 3D workflow now builds all three rooms; `tools/pack.mjs` can
+    pack just named rooms or people.
+
+- **3 December 2026, 0.21.0.0.** Crown stage 2, case 2: *R. v. Ashby*
+  (`cases/c2-02-mouthwash/`, Judge Lisle, Haldane, difficulty 2). A Calder
+  Heights dentist blows 120 and 110 after a school fundraiser; Haldane
+  argues mouthwash, a whitening tray and Natarajan's impaired sheet (ticked
+  before she saw her walk). The breath room video shows Amundsen watched for
+  nine minutes, not fifteen, but the second test came half an hour in. The
+  tow inventory finds the mouthwash still sealed. Leaning on the impaired
+  sheet is the trap; clean procedure wins. Recall scenes for Crake (by how
+  Strom ended), Natarajan (after Haugen), Lisle and Haldane. 125 lines.
+  Bots: planned prep 100% expert / 87% average; video, toxicologist and tow
+  sheet 97%; video, Amundsen, tow sheet and dash camera 6% (the sheet trap);
+  no prep 0%.
+
+- **3 December 2026, 0.20.0.0.** Defence stage 2, case 2: *Abernathy v.
+  Rennick Holdings* (`cases/d2-02-cold-room/`, Judge Bergeron, Strand,
+  difficulty 2), the first time the defence-path player sues. Grace
+  Abernathy's rented commissary cooler died over the August long weekend;
+  she claims the stock and the deposit Rennick kept "for the door". Issues:
+  the deposit, the compressor, the stock (at cost, not menu prices). Find
+  the lease, her freezer sheets and photos, Wozniak and Rennick's own
+  maintenance log ("Next spring. CR."), a refrigeration technician and her
+  supplier invoices. Recall scenes for Ostrander (by how the Fairbairn flood
+  ended), Grace (if the player did the Last Call case), Bergeron, Strand,
+  and Rennick if he loses to the player twice. 130 lines. Bots: planned prep
+  83% expert / 67% average (the rest partial); the log route 100% / 90%; no
+  prep 0% wins, 13% partial.
+
+- **3 December 2026, 0.19.0.0.** Crown stage 2, case 1: *R. v. Pruden*
+  (`cases/c2-01-bike-shop/`, Judge Bergeron, Feist, difficulty 2). Dallas
+  Pruden from c1-01 again, for a bike shop break-in: a hidden tracker that
+  dies in his building's parkade, a pry bar and a charger in his locker, a
+  listing with his phone number, and a roommate who shares his fob. The
+  owner's sticking lock is already known to Feist, so the Crown has to front
+  it. Recall scenes for Crake (by the c1-01 result), Bergeron and Feist, and
+  a bitter line from Pruden if he's convicted twice. 126 lines. Bots:
+  planned prep 71% expert / 74% average; the listing route 86%; the tool
+  mark route 96% expert; no prep 2%.
+
+- **3 December 2026, 0.18.0.0.** Defence stage 2, case 1: *R. v. Lusk*
+  (fraud under $5,000, difficulty 2), the first stage 2 case, with the stage
+  2 case bible (`docs/bible/STAGE2.md`: twenty premises, the cast's arcs,
+  Hask on the stand in case 7 on each path). The man with the swallow tattoo
+  from Brandvold is charged with two Ostby cheques cashed on his own
+  licence. He says the yard foreman, Bev's nephew Kyle, handed them over as
+  the three weeks' wages Bev held back. Two good routes: Kyle's texts ("cash
+  it at Bridgehead, not our bank") or the payroll register (held wages,
+  $2,120 to the dollar); a third through the yard, Kyle's matching swallow
+  and a handwriting examiner. Kyle breaks if pressed hard enough. Judge
+  Okafor and Crake; recall scenes for both, for Purcell, and for how
+  Brandvold ended. 152 lines, about 10,900 characters. Bots (300 runs): no
+  prep loses every time; cheapest-first prep wins 84% expert, 71% average;
+  random prep 69% and 52%; Lusk alone loses; Lusk and the texts 85% and 85%;
+  Lusk and the payroll 99% and 94%.
+
+- **3 December 2026, 0.17.0.0.** Promotion. The title now lists the docket
+  by stage, with a review card at the end of each: promoted if the stage
+  earned half its possible points and the make-or-break case (the stage's
+  last) was won; otherwise passed over, with two second-chance files and
+  then a late promotion. Stage 1's review plays Ostrander and Amadi's verdict
+  on the articling year (defence) or Crake's word from the Chief Crown
+  (Crown), from `cases/career/stages.json`. Stage 2 shows as being written.
+  The second-chance files aren't written yet, so for now a passed-over
+  career goes straight on, marked late.
+
+- **3 December 2026, 0.16.1.0.** The voice pipeline. `cases/voices.json`
+  says who voices whom (a three-voice shortlist per role from the free
+  ElevenLabs library until Kelbo picks; Amira Haddad stays "Hope").
+  `node tools/voice-sheet.ts <case>` writes the case's script sheet
+  (`cases/d1-01-porch-light/voice-sheet.csv`): one row per audio file, the
+  exact text with an audio tag from the line's emotion, the voice and a
+  credit estimate. Case 1 is 226 files (147 lines, the player's 47 twice,
+  and 32 stock courtroom lines) and about 14,900 credits for one take each,
+  measured with the connector's free estimates (about one credit per
+  character on every model). Stock lines that change with the case now
+  have their own ids (`stock.crake.call.becker`, `stock.player.rest.defence`).
+  `tools/voice-import.ts` brings a generation run back in: it checks the
+  words against the script, writes the timings, copies the mp3s into the
+  asset repo and prints the CREDITS rows. In the text game a recorded line
+  gets a small play button. Nothing was generated.
+
+- **3 December 2026, 0.16.0.0.** Judge and rival memory. Judges and
+  opposing counsel now remember the player across a career. A judge's
+  standing moves with how much of their patience the player kept or wasted,
+  gets a little for every clean trial and drops hard for bullying a
+  sympathetic witness; it sets their starting patience with the player in
+  the next case (up to 12 either way). A rival the player has beaten objects
+  more often and more accurately, and one beaten twice offers a deal sooner.
+  Cases can play remembered scenes (`recall`): the seven stage 1 cases where
+  a judge or rival comes back now open with a line about last time (Crake
+  after Dupuis, Okafor after a bullied witness, Haldane after the rink, and
+  so on). The career screen has a "Who remembers you" list. Nothing new is
+  saved: standing is worked out from the record. Rules in
+  `docs/TRIAL-RULES.md`.
 
 - **3 December 2026, 0.15.3.0.** The test line has sound. Kelbo chose the
   studio's asset host for voice, so the file is at

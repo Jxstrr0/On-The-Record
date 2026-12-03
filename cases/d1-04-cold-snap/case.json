@@ -2130,6 +2130,58 @@
       "id": "d1-04.outcome.amadi.03",
       "speaker": "amadi",
       "text": "We'll read the transcript. Appeals from small claims are rare. Make it count if we bring one."
+    },
+    {
+      "id": "d1-04.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel. The last time you were in my courtroom, a witness left it upset. I'll be watching how you treat the downstairs tenant.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. You were quick and clean last time. A small claims morning could use that."
+    },
+    {
+      "id": "d1-04.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel. I remember your last trial: we spent a long time going nowhere. Not today, please.",
+      "emotion": "stern"
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d1-04.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d1-04.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d1-04.recall.okafor.03"
+      ]
     }
   ],
   "memento": {

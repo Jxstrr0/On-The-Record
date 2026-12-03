@@ -152,8 +152,8 @@ export class OfficeView {
     this.frames.clear();
     const rec = this.manifest.record;
     const cols = 4;
-    const fw = 0.5;
-    const fh = 0.38;
+    const fw = 0.46;
+    const fh = 0.35;
     const gapX = (rec.width - cols * fw) / (cols + 1);
     const rows = Math.max(1, Math.ceil(frames.length / cols));
     const gapY = Math.max(0.08, (rec.height - rows * fh) / (rows + 1));
@@ -164,7 +164,9 @@ export class OfficeView {
     frames.forEach((f, i) => {
       const col = i % cols;
       const row = Math.floor(i / cols);
-      const x = -rec.width / 2 + gapX + col * (fw + gapX) + fw / 2;
+      // each row is centred on the board, so a short row doesn't hang to one side
+      const inRow = Math.min(cols, frames.length - row * cols);
+      const x = (col - (inRow - 1) / 2) * (fw + gapX);
       const y = rec.height - gapY - row * (fh + gapY) - fh / 2;
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, 0.025), this.frameMaterials(f));
       mesh.position.copy(o).addScaledVector(across, x).add(new THREE.Vector3(0, y, 0)).addScaledVector(normal, 0.0125);
@@ -192,15 +194,15 @@ export class OfficeView {
       g.lineWidth = 2;
       g.strokeRect(44, 44, w - 88, h - 88);
       g.fillStyle = f.outcome === 'win' ? '#7b3fc4' : f.outcome === 'partial' ? '#9a7444' : '#5c5f64';
-      g.font = '700 54px "Space Grotesk", system-ui, sans-serif';
+      g.font = '700 64px "Space Grotesk", system-ui, sans-serif';
       g.textAlign = 'center';
-      g.fillText(OUTCOME_TEXT[f.outcome], w / 2, 130);
+      g.fillText(OUTCOME_TEXT[f.outcome], w / 2, 128);
       g.fillStyle = '#141413';
-      g.font = '500 34px "Space Grotesk", system-ui, sans-serif';
-      wrap(g, f.title, w / 2, 192, w - 120, 40);
+      g.font = '600 44px "Space Grotesk", system-ui, sans-serif';
+      wrap(g, f.title, w / 2, 200, w - 110, 48);
       g.fillStyle = '#5c5f64';
-      g.font = '400 24px "Space Grotesk", system-ui, sans-serif';
-      wrap(g, f.label, w / 2, 290, w - 120, 28);
+      g.font = '400 28px "Space Grotesk", system-ui, sans-serif';
+      wrap(g, f.label, w / 2, 300, w - 110, 32);
     }
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;

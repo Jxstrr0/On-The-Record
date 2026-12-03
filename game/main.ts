@@ -14,32 +14,73 @@ import crown3 from '../cases/c1-03-deposit/case.json';
 import crown4 from '../cases/c1-04-snowbank/case.json';
 import crown5 from '../cases/c1-05-bus-shelter/case.json';
 import crown6 from '../cases/c1-06-night-clerk/case.json';
-import { docket } from './rules/docket.ts';
+import d2_01 from '../cases/d2-01-swallow/case.json';
+import c2_01 from '../cases/c2-01-bike-shop/case.json';
+import d2_02 from '../cases/d2-02-cold-room/case.json';
+import c2_02 from '../cases/c2-02-mouthwash/case.json';
+import stages from '../cases/career/stages.json';
+import { progress, type Review, type StagePlan } from './rules/promotion.ts';
 import type { CaseFile } from './rules/types.ts';
 import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
+import { memoryFor } from './rules/memory.ts';
 import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
 import { renderTitle } from './ui/title.ts';
+import { loadRecorded } from './voice/player.ts';
 import { renderOffice } from './ui/office-screen.ts';
 
-/** Each path's cases, stage 1, in the order a career plays them. */
-const PATHS: Record<CareerPath, CaseFile[]> = {
-  defence: [case1, case2, case3, case4, case5, case6] as unknown as CaseFile[],
-  crown: [crown1, crown2, crown3, crown4, crown5, crown6] as unknown as CaseFile[],
+// Which lines have a recording (play buttons appear once this arrives).
+void loadRecorded();
+
+/** Each path's cases by stage, in the order a career plays them. The last
+ *  case of each stage is its make-or-break. `planned` is the stage's size once
+ *  it's all written. */
+const STAGE_CASES: Record<CareerPath, { stage: number; planned: number; cases: CaseFile[] }[]> = {
+  defence: [
+    { stage: 1, planned: 6, cases: [case1, case2, case3, case4, case5, case6] as unknown as CaseFile[] },
+    { stage: 2, planned: 10, cases: [d2_01, d2_02] as unknown as CaseFile[] },
+  ],
+  crown: [
+    { stage: 1, planned: 6, cases: [crown1, crown2, crown3, crown4, crown5, crown6] as unknown as CaseFile[] },
+    { stage: 2, planned: 10, cases: [c2_01, c2_02] as unknown as CaseFile[] },
+  ],
 };
-const ALL = [...PATHS.defence, ...PATHS.crown];
+/** Second-chance files after being passed over at the end of a stage, played from either path's chair. */
+const SECOND_CHANCE: Record<number, CaseFile[]> = {};
+const PATHS: Record<CareerPath, CaseFile[]> = {
+  defence: STAGE_CASES.defence.flatMap((s) => s.cases),
+  crown: STAGE_CASES.crown.flatMap((s) => s.cases),
+};
+const ALL = [...PATHS.defence, ...PATHS.crown, ...Object.values(SECOND_CHANCE).flat()];
+
+function plans(path: CareerPath): StagePlan[] {
+  const brief = (c: CaseFile) => ({ id: c.id, title: c.title, difficulty: c.difficulty });
+  return STAGE_CASES[path].map((s) => ({ stage: s.stage, planned: s.planned, cases: s.cases.map(brief), secondChance: (SECOND_CHANCE[s.stage] ?? []).map(brief) }));
+}
+
+type StageScenes = { titles: Record<string, Record<string, string>>; reviews: Record<string, Record<string, Record<string, string[]>>>; lines: { id: string; speaker: string; text: string }[] };
+const SCENES = stages as StageScenes;
+const stageTitle = (path: CareerPath) => (stage: number): string => SCENES.titles[path]?.[String(stage)] ?? `Stage ${stage}`;
+const reviewScene = (path: CareerPath) => (r: Review, late: boolean) => {
+  const ids = SCENES.reviews[path]?.[String(r.stage)]?.[late ? 'late' : r.promoted ? 'promoted' : 'passed-over'] ?? [];
+  return ids.flatMap((id) => SCENES.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
+};
 const app = document.getElementById('app');
 
 function title(): void {
   if (!app) return;
   const career = loadCareer();
   const t = tally(career);
-  const cases = PATHS[career.path];
+  const prog = progress(career, plans(career.path));
+  if (career.stage !== prog.stage) {
+    career.stage = prog.stage;
+    saveCareer(career);
+  }
   const savedCase = ALL.find((c) => loadRun(c.id) !== null);
   renderTitle(app, {
     recordLine: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost · ${t.points} points` : '',
-    onCareer: () => renderCareer(app, title),
+    onCareer: () => renderCareer(app, title, ALL),
     version: __GAME_VERSION__,
     path: career.path,
     // The path can change until the first case is started.
@@ -48,9 +89,11 @@ function title(): void {
       if (choosePath(career, p)) saveCareer(career);
       title();
     },
-    cases: docket(career, cases),
+    progress: prog,
+    stageTitle: stageTitle(career.path),
+    reviewScene: reviewScene(career.path),
     saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
-    onPlay: (caseId, fresh) => play(caseId, fresh),
+    onPlay: play,
     onDesk: desk,
   });
   window.scrollTo(0, 0);
@@ -58,21 +101,24 @@ function title(): void {
 
 function play(caseId: string, fresh: boolean): void {
   const c = ALL.find((x) => x.id === caseId);
-  if (app && c) new PlayScreen(app, c, title, fresh);
+  // What the judge and rival remember from this career's earlier cases.
+  if (app && c) new PlayScreen(app, c, title, fresh, memoryFor(loadCareer(), c, ALL));
 }
 
 /** The 3D office: the career's home (docs/HANDOFF.md section 6). */
 function desk(): void {
   if (!app) return;
   const career = loadCareer();
+  const prog = progress(career, plans(career.path));
   const savedCase = ALL.find((c) => loadRun(c.id) !== null);
   renderOffice(app, {
     path: career.path,
+    stage: prog.stage,
     record: career.record,
-    cases: docket(career, PATHS[career.path]),
+    next: prog.next ?? null,
     saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
     onPlay: play,
-    onCareer: () => renderCareer(app, desk),
+    onCareer: () => renderCareer(app, desk, ALL),
     onBack: title,
   });
   window.scrollTo(0, 0);
