@@ -46,3 +46,19 @@ track it per save once judge and rival memory arrive (stage 2).
 | Det. Cst. Leanne Purcell | Carrow Police Service, property crimes | d1-06 | Showed one photo (a Hask habit); wrote the "admission" in her car. | If impeached, defensive, then tired. Returns. |
 | Gunnar Tollefson | Manager, Quarter Street Cash and Pawn | d1-06 | Keeps counter stills ninety days; the police never asked. | Friendly. Useful for any later store case. |
 | The man with the swallow tattoo | Unknown | d1-06 | Not on screen. Cashed the cheques. | An open thread for a later case. |
+
+## Crown path
+
+The Crown path is a separate career: the same city and many of the same
+people, met from the other chair. Rows here are what changes on that path.
+
+| Character | Role on the Crown path | First case | What they know | Standing with the player |
+| --- | --- | --- | --- | --- |
+| Fiona Crake | Crown prosecutor, the player's supervisor | c1-01 | Hands every junior her disclosure checklist; "You don't hide anything to get there." | Demanding, fair. Respects preparation and honest disclosure; leaves her checklist as the memento. |
+| Lorna Feist | Defence counsel, Legal Aid Northmark (grinder) | c1-01 | Offered a plea to possession (c1-01). Knows every officer's habits, Reyes's show-ups included. | Professional rival. Remembers a Crown who disclosed late. |
+| Judge Annette Bergeron | Provincial Court | c1-01 | Rules on the accused's own text message (c1-01). | Starts at 70 patience. Sharp with counsel who bully witnesses, the Crown's own included. |
+| Cst. Jordan Reyes | Carrow Police Service patrol, now the player's witness | c1-01 | Show-up identification at the corner; "closed it on the street"; never checked the accused's phone. | Eager to help, defensive under cross. The Crown path leans on Hask's methods. |
+| Grace Abernathy | Owner, the Midnight Perogy food truck | c1-01 | Saw Pruden ride up alone, already on the bike. | Chatty, a good witness for either side. |
+| Dallas Pruden | Accused, 26, car wash attendant | c1-01 | Says he bought the e-bike for $200 from a stranger. | Bitter if convicted. A possible repeat accused. |
+| Inge Brisbois | Complainant, respiratory therapist at Westbank General | c1-01 | Her bike stays in the exhibit locker until the case ends. | Grateful for a careful Crown. |
+| Nell Abbey | Eyewitness, nurse at Westbank General | c1-01 | Saw the thief from behind; picked out a man in handcuffs. | Nervous first-time witness. If the defence bullies her, the judge remembers. |

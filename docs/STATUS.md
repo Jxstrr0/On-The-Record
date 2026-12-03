@@ -20,7 +20,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 0 of 6 |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 1 of 6 (c1-01) |
+| Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 
 ## Environment (checked 3 December 2026)
 
@@ -30,6 +31,24 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.10.0.0.** The Crown path opens. A new career now
+  picks its path on the title (Defence or Crown) and can switch until the
+  first case starts; "Start a new career" is on the career screen. Crown
+  rules: the Crown must disclose what it finds (a lead's `disclose` hands
+  the defence knowledge it can use in court, and the case notes say what
+  went over), the Crown can withdraw a charge before trial (a partial
+  result), and the intake says "Accused". First Crown case, *R. v. Pruden*
+  (theft under $5,000, difficulty 1): an e-bike cut off the staff rack at
+  Westbank General, the accused stopped riding it forty minutes later with
+  a story about a $200 stranger. Crake is the player's supervisor, Lorna
+  Feist defends, Judge Bergeron; Reyes's show-up is now the player's
+  problem. Meeting the eyewitness or pulling the video helps, but each
+  hands the defence something (she saw him from behind; no face on
+  camera). 120 lines, about 8,400 characters. Bots (400 runs): no prep
+  loses every time; cheapest-first prep wins 82% expert, 68% average; the
+  backpack inventory route wins every time; the video and food-truck route
+  100% and 46%.
 
 - **3 December 2026, 0.9.0.0.** Case 6, *R. v. Brandvold* (defence, fraud
   under $5,000, difficulty 3), the last stage 1 defence case and the

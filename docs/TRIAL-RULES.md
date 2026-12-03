@@ -63,6 +63,18 @@ A struck improper question is used up, but a proper version of it (same
 group) can still be asked. That's the risk of leading your own witness: a
 bigger effect if it gets through, a wasted AP if it doesn't.
 
+## Playing the Crown
+
+The same rules, from the other chair. The Crown carries the burden: every
+issue must end at 75 or more. Three things differ:
+
+- **Disclosure.** What the Crown finds that could help the defence goes to
+  the defence (`disclose` on a lead). A careful Crown still investigates,
+  and prepares for what it hands over.
+- **Withdrawing.** Before trial the Crown may withdraw a charge it can't
+  prove. It counts as a partial result.
+- **Pleas.** The defence offers the plea; taking it is a partial result.
+
 ## The judge
 
 Patience starts per judge (0 to 100) and is kept separately for each counsel.

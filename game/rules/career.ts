@@ -45,6 +45,18 @@ export function newCareer(path: CareerPath = 'defence'): Career {
   return { v: 1, path, stage: 1, record: [], run: null };
 }
 
+/** A career picks its path at the start, and can switch until it has a
+ *  finished case or a case in progress. */
+export function canChoosePath(career: Career): boolean {
+  return career.record.length === 0 && career.run === null;
+}
+
+export function choosePath(career: Career, path: CareerPath): boolean {
+  if (!canChoosePath(career)) return false;
+  career.path = path;
+  return true;
+}
+
 /** Add a finished case. Returns false (and changes nothing) when the case
  *  is already on the record: replays never rewrite a career. */
 export function addToRecord(career: Career, entry: RecordEntry): boolean {

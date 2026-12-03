@@ -2,7 +2,7 @@
 
 One data file per case, read by the engine and editable without touching
 code. The format is `docs/CASE-FORMAT.md`; `tests/cases.test.ts` runs the
-validator on every case here. The play order of each path is the `CASES`
+validator on every case here. The play order of each path is the `PATHS`
 list in `game/main.ts`.
 
 | Case | Path, stage | Title | Charge |
@@ -13,6 +13,7 @@ list in `game/main.ts`.
 | `d1-04-cold-snap` | Defence, 1 | Rennick Holdings v. Fairbairn | Civil: a landlord's small claim for a burst pipe |
 | `d1-05-warm-car` | Defence, 1 | R. v. Arcand | Care or control over the limit |
 | `d1-06-one-photo` | Defence, 1 | R. v. Brandvold | Fraud under $5,000 (forged cheques) |
+| `c1-01-bike-rack` | Crown, 1 | R. v. Pruden | Theft under $5,000 (an e-bike) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 Script sheets (line ID, character, text, emotion, voice file name) will live

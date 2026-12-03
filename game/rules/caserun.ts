@@ -13,6 +13,8 @@ export type Stage = 'intake' | 'investigation' | 'pretrial' | 'trial' | 'done';
 export interface CaseNote {
   text: string;
   lines?: string[];
+  /** What following the lead disclosed to the defence (Crown path). */
+  disclosed?: string;
 }
 
 export interface RunError {
@@ -125,7 +127,7 @@ export class CaseRun {
     s.daysLeft -= lead.days;
     s.followed.push(lead.id);
     for (const id of [`lead:${lead.id}`, ...lead.reveals]) if (!s.found.includes(id)) s.found.push(id);
-    s.notes.push({ text: lead.summary, ...(lead.lines ? { lines: lead.lines } : {}) });
+    s.notes.push({ text: lead.summary, ...(lead.lines ? { lines: lead.lines } : {}), ...(lead.disclose ? { disclosed: lead.disclose.note } : {}) });
     if (s.daysLeft <= 0 || this.availableLeads().length === 0) this.toPretrial();
     return lead;
   }
@@ -206,7 +208,14 @@ export class CaseRun {
   }
 
   prep(): Prep {
-    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted] };
+    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted], disclosed: this.disclosed() };
+  }
+
+  /** Everything the player's side has had to disclose so far (Crown path). */
+  disclosed(): string[] {
+    const out = new Set<string>();
+    for (const l of this.c.investigation.leads) if (this.state.followed.includes(l.id)) for (const id of l.disclose?.ids ?? []) out.add(id);
+    return [...out];
   }
 
   startTrial(): Trial {

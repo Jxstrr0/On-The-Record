@@ -53,14 +53,21 @@ player lines short.
 | Character | Who |
 | --- | --- |
 | **Det. Sgt. Wendell Hask** | Carrow Police Service. The story thread (see WORLD.md). Trained half the patrol officers in the city. |
-| **Cst. Jordan Reyes** | Patrol constable, four years in. Decent, rushed, trained by Hask. Cases d1-01, d1-03. |
+| **Cst. Jordan Reyes** | Patrol constable, four years in. Decent, rushed, trained by Hask. Cases d1-01, d1-03; on the Crown path the player's own witness from c1-01. |
 | **Cst. Meera Natarajan** | Patrol constable. Careful on paper, writes up later from whatever report is to hand, as Hask taught; fills in "Sergeant Hask's impaired sheet" at the scene. Cases d1-02, d1-05. |
 | **Det. Cst. Leanne Purcell** | Property crimes. Forty files on her desk. Shows a witness one photo, "the way Sergeant Hask taught us". Case d1-06. |
+
+## The Crown path's office
+
+The player is a junior Crown in the Carrow office of the Northmark
+Prosecution Service (9th floor of the Carrow Law Courts). **Fiona Crake** is
+their supervisor: the same grinder the defence path faces, seen from inside.
+Achterberg and Duquette are senior colleagues down the hall.
 
 ## Rival counsel on the Crown path
 
 | Character | Style |
 | --- | --- |
-| **Lorna Feist** | Legal aid defence. Grinder. Knows every client by name. |
+| **Lorna Feist** | Legal aid defence. Grinder. Knows every client by name. First case c1-01. |
 | **Ines Haldane** | Private defence. Showman. Wins on cross. |
 | **Gideon Marr** | Big-firm defence. Technician. Bills in six-minute units, objects in three. |

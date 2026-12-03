@@ -128,7 +128,7 @@ export class PlayScreen {
           el(
             'dl',
             { class: 'facts' },
-            el('dt', {}, 'Client'),
+            el('dt', {}, c.playerParty === 'claim' && c.kind === 'criminal' ? 'Accused' : 'Client'),
             el('dd', {}, this.name(c.intake.client)),
             el('dt', {}, 'Judge'),
             el('dd', {}, this.name(c.judge.id)),
@@ -181,7 +181,15 @@ export class PlayScreen {
     const notes = s.notes
       .slice()
       .reverse()
-      .map((n) => el('article', { class: 'card note' }, this.dialogue(n.lines), el('p', { class: 'note__summary' }, n.text)));
+      .map((n) =>
+        el(
+          'article',
+          { class: 'card note' },
+          this.dialogue(n.lines),
+          el('p', { class: 'note__summary' }, n.text),
+          n.disclosed ? el('p', { class: 'note__disclosed' }, el('b', {}, 'Disclosed to the defence: '), n.disclosed) : null,
+        ),
+      );
     const page = el(
       'div',
       { class: 'screen' },
@@ -191,6 +199,9 @@ export class PlayScreen {
         { class: 'body' },
         days,
         el('p', { class: 'muted' }, 'Every lead costs prep days. There are more leads than days.'),
+        this.c.playerParty === 'claim' && this.c.kind === 'criminal'
+          ? el('p', { class: 'muted' }, 'The Crown must disclose what it finds. Anything that could help the defence goes to them too.')
+          : null,
         el('h2', { class: 'section' }, 'Leads'),
         ...(leads.length ? leads : [el('p', { class: 'muted' }, 'Nothing left you can chase in time.')]),
         tooDear.length ? el('ul', { class: 'plain' }, ...tooDear) : null,
@@ -264,6 +275,20 @@ export class PlayScreen {
           )
         : null;
     const ready = !!s.theory && s.motionRuled && s.offer !== 'open';
+    // The Crown may withdraw a charge it can't prove: an honourable partial result.
+    const withdraw = this.run.canWithdraw()
+      ? el(
+          'section',
+          { class: 'card stack' },
+          el('h2', { class: 'section' }, 'Or withdraw the charge'),
+          el('p', { class: 'muted' }, `If the case won't stand up, the Crown can withdraw it before trial. It counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
+          this.button('Withdraw the charge', () => {
+            if (!window.confirm('Withdraw the charge? The case ends here as a partial result.')) return;
+            this.run.withdraw();
+            this.render();
+          }, 'btn btn--quiet'),
+        )
+      : null;
     const page = el(
       'div',
       { class: 'screen' },
@@ -283,6 +308,7 @@ export class PlayScreen {
           this.drawn = 0;
           this.render();
         }, 'btn btn--primary', { disabled: !ready }),
+        withdraw,
       ),
     );
     page.querySelectorAll<HTMLInputElement>('input[name="theory"]').forEach((input) =>

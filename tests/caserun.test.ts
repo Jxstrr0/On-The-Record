@@ -123,3 +123,50 @@ describe('validator', () => {
     expect(r.errors.join('\n')).toMatch(/3 to 5 issues/);
   });
 });
+
+describe('Crown disclosure', () => {
+  // The same mini case played from the Crown's side: the neighbour's glasses
+  // help the defence, so finding them means handing them over.
+  const CROWN = {
+    ...MINI,
+    playerParty: 'claim' as const,
+    path: 'crown' as const,
+    investigation: {
+      ...MINI.investigation,
+      leads: MINI.investigation.leads.map((l) => (l.id === 'glasses' ? { ...l, disclose: { ids: ['fact:glasses'], note: 'Her eyesight.' } } : l)),
+    },
+  };
+
+  it('hands the defence what the Crown finds', () => {
+    const run = new CaseRun(CROWN, 's');
+    run.begin();
+    expect(run.disclosed()).toEqual([]);
+    run.follow('glasses');
+    expect(run.disclosed()).toEqual(['fact:glasses']);
+    expect(run.state.notes.at(-1)?.disclosed).toBe('Her eyesight.');
+    run.endInvestigation();
+    run.chooseTheory('wrong-man');
+    run.bringMotion(null);
+    run.declineOffer();
+    const t = run.startTrial();
+    expect(t.knows('defence').has('fact:glasses')).toBe(true);
+    expect(t.knows('claim').has('fact:glasses')).toBe(true);
+  });
+
+  it('discloses nothing for leads not followed', () => {
+    const run = new CaseRun(CROWN, 's');
+    run.begin();
+    run.follow('pal');
+    run.endInvestigation();
+    run.chooseTheory('wrong-man');
+    run.bringMotion(null);
+    run.declineOffer();
+    expect(run.startTrial().knows('defence').has('fact:glasses')).toBe(false);
+  });
+
+  it('only the Crown or plaintiff discloses', () => {
+    const bad = { ...CROWN, playerParty: 'defence' as const };
+    expect(validateCase(bad).errors.join(' ')).toMatch(/only the Crown or plaintiff discloses/);
+    expect(validateCase(CROWN).errors.join(' ')).not.toMatch(/discloses/);
+  });
+});

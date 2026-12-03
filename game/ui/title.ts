@@ -1,9 +1,15 @@
 // The title card: game name, studio lockup, the build number, and the way in.
+import type { CareerPath } from '../rules/career.ts';
 import type { DocketEntry } from '../rules/docket.ts';
 import { el } from './dom.ts';
 
 export interface TitleOptions {
   version: string;
+  /** This career's path. */
+  path: CareerPath;
+  /** The paths on offer while the career can still choose; null once it's chosen for good. */
+  paths: CareerPath[] | null;
+  onChoosePath: (path: CareerPath) => void;
   /** Every case on this career's path, in order, with what's open and done. */
   cases: DocketEntry[];
   /** The case in progress, if any. */
@@ -15,6 +21,11 @@ export interface TitleOptions {
 }
 
 const OUTCOME_WORD = { win: 'won', partial: 'partial result', loss: 'lost' } as const;
+
+const PATH_INFO: Record<CareerPath, { name: string; path: string; role: string }> = {
+  defence: { name: 'Defence', path: 'defence path', role: 'Articling student at Ostrander Bell LLP. Criminal defence and civil suits.' },
+  crown: { name: 'Crown', path: 'Crown path', role: 'Junior Crown prosecutor, Northmark Prosecution Service. You carry the burden of proof.' },
+};
 
 export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
   const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -46,6 +57,26 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
     return b;
   });
 
+  // A new career picks its path; it can switch until the first case starts.
+  const pathPicker = opts.paths
+    ? el(
+        'section',
+        { class: 'stack', 'aria-labelledby': 'path-h' },
+        el('h2', { class: 'title__docket', id: 'path-h' }, 'Choose your path'),
+        ...opts.paths.map((p) => {
+          const on = p === opts.path;
+          const b = el(
+            'button',
+            { class: `card choice${on ? ' choice--on' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false' },
+            el('span', {}, el('b', {}, `${PATH_INFO[p].name}${on ? ' (chosen)' : ''}`), el('br', {}), PATH_INFO[p].role),
+          );
+          b.addEventListener('click', () => opts.onChoosePath(p));
+          return b;
+        }),
+        el('p', { class: 'muted' }, 'You can switch until you start your first case. Both paths end with your own firm.'),
+      )
+    : null;
+
   const career = el('button', { class: 'btn btn--quiet', type: 'button' }, 'Your career: record and save code');
   career.addEventListener('click', opts.onCareer);
 
@@ -59,8 +90,9 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
       el('p', { class: 'title__status' }, 'Text prototype: the trial rules with no graphics yet. Play it to see if the trial is fun.'),
       opts.recordLine ? el('p', { class: 'title__record' }, `Your record: ${opts.recordLine}`) : null,
       el('div', { class: 'stack' }, resume, restart),
-      el('h2', { class: 'title__docket' }, 'Your docket'),
-      el('div', { class: 'stack' }, ...caseButtons, next || saved ? null : el('p', { class: 'muted' }, 'That is every stage 1 case on the defence path. The Crown path is being written next.'), career),
+      pathPicker,
+      el('h2', { class: 'title__docket' }, `Your docket: ${PATH_INFO[opts.path].name}, stage 1`),
+      el('div', { class: 'stack' }, ...caseButtons, next || saved ? null : el('p', { class: 'muted' }, `That is every stage 1 case on the ${PATH_INFO[opts.path].path} so far. More are being written.`), career),
       el('p', { class: 'title__extra' }, el('a', { href: '?proof=1' }, 'See the 3D courtroom test')),
       el(
         'footer',

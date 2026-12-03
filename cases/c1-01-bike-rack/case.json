@@ -1,0 +1,1787 @@
+{
+  "id": "c1-01-bike-rack",
+  "title": "R. v. Pruden",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 1,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft under $5,000 (an e-bike)",
+    "summary": "A $3,400 e-bike was cut off the staff rack at Westbank General at 6:12 p.m. Forty minutes later Constable Reyes stopped Dallas Pruden, 26, riding it across the bridge. A nurse identified him at the corner. He says he bought it for $200 from a stranger by a food truck.",
+    "client": "pruden",
+    "prepDays": 3,
+    "lines": [
+      "c1-01.intake.crake.01",
+      "c1-01.intake.crake.02",
+      "c1-01.intake.player.01",
+      "c1-01.intake.crake.03",
+      "c1-01.intake.crake.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-01.outcome.bergeron.01",
+      "c1-01.outcome.brisbois.01",
+      "c1-01.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-01.outcome.bergeron.02",
+      "c1-01.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-01.outcome.bergeron.03",
+      "c1-01.outcome.brisbois.02",
+      "c1-01.outcome.crake.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "pruden",
+      "name": "Dallas Pruden",
+      "role": "the accused, 26, car wash attendant"
+    },
+    {
+      "id": "brisbois",
+      "name": "Inge Brisbois",
+      "role": "the bike's owner, respiratory therapist at Westbank General"
+    },
+    {
+      "id": "abbey",
+      "name": "Nell Abbey",
+      "role": "nurse, Westbank General"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "abernathy",
+      "name": "Grace Abernathy",
+      "role": "owner, the Midnight Perogy food truck",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "fact:showup-notes"
+    ],
+    "themes": [
+      {
+        "id": "no-face",
+        "label": "Nobody saw a face",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c1-01.opening.feist.01"
+        ]
+      },
+      {
+        "id": "bought-it",
+        "label": "He bought it",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "c1-01.opening.feist.02"
+        ]
+      },
+      {
+        "id": "one-man",
+        "label": "One man in handcuffs",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c1-01.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "identity",
+      "name": "Identity",
+      "question": "Was Dallas Pruden the man who cut the lock?",
+      "start": 70
+    },
+    {
+      "id": "bike",
+      "name": "Her bike",
+      "question": "Was the bike he was riding Inge Brisbois's?",
+      "start": 72
+    },
+    {
+      "id": "knew",
+      "name": "Knowing it was stolen",
+      "question": "Did he know the bike wasn't his to take?",
+      "start": 68
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "rack-video",
+        "label": "Get the hospital's bike-rack video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Hospitals film their staff entrances. Somebody has to ask.",
+        "summary": "6:12 p.m.: a man in a red hoodie and a yellow backpack cuts a cable lock with small bolt cutters and rides off on a blue e-bike. His hood is up the whole time; no face.",
+        "reveals": [
+          "ev:rack-video"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:no-face"
+          ],
+          "note": "The video, which never shows the thief's face."
+        },
+        "lines": [
+          "c1-01.lead.player.01"
+        ]
+      },
+      {
+        "id": "inventory",
+        "label": "Read the property inventory from the arrest",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Reyes searched the backpack. The list is in the file somewhere.",
+        "summary": "Inside Pruden's yellow backpack: a red hoodie, rolled up, and a pair of small bolt cutters. Reyes listed them and never mentioned them again.",
+        "reveals": [
+          "ev:inventory"
+        ],
+        "lines": [
+          "c1-01.lead.player.02"
+        ]
+      },
+      {
+        "id": "meet-nell",
+        "label": "Meet the eyewitness, Nell Abbey",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A nurse on her break. She's never testified before.",
+        "summary": "Nell saw the thief mostly from behind: red hoodie, yellow backpack, quick with the lock. At the corner Reyes showed her one man in handcuffs beside a police car and asked, \"Is this him?\" Her new statement goes to the defence.",
+        "reveals": [
+          "fact:backpack-seen",
+          "fact:show-up"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:from-behind"
+          ],
+          "note": "Nell's new statement: she saw the thief mostly from behind."
+        },
+        "lines": [
+          "c1-01.lead.abbey.01",
+          "c1-01.lead.abbey.02"
+        ]
+      },
+      {
+        "id": "serial",
+        "label": "Check the bike's serial number with the registry",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Most e-bikes are registered. Most owners forget.",
+        "summary": "The frame's serial number matches Inge Brisbois's registration from last spring: a blue Voltaro e-bike, $3,400.",
+        "reveals": [
+          "ev:serial"
+        ],
+        "lines": [
+          "c1-01.lead.player.03"
+        ]
+      },
+      {
+        "id": "talk-reyes",
+        "label": "Ask Constable Reyes about the arrest",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He made the arrest in under an hour. He seems proud of it.",
+        "summary": "Reyes stopped Pruden two kilometres away. Pruden said he'd bought the bike for $200 from \"a guy by the food truck\" and told Reyes to check his phone: he'd texted a friend about it. Reyes didn't.",
+        "reveals": [
+          "fact:texts"
+        ],
+        "lines": [
+          "c1-01.lead.reyes.01",
+          "c1-01.lead.reyes.02"
+        ]
+      },
+      {
+        "id": "perogy-truck",
+        "label": "Ask at the Midnight Perogy truck about a bike sale",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Pruden says he bought it by \"the food truck\". There's only one that night.",
+        "requires": [
+          "fact:texts"
+        ],
+        "summary": "Grace Abernathy remembers him: he rode up alone from the bridge at 6:30, sweating, already on the bike, and bought two perogies. Nobody sold anybody a bike at her truck.",
+        "reveals": [
+          "fact:no-sale"
+        ],
+        "lines": [
+          "c1-01.lead.abernathy.01"
+        ]
+      },
+      {
+        "id": "canvass",
+        "label": "Canvass the Flats for the man who sold the bike",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "If there was a seller, somebody saw him.",
+        "summary": "Nobody saw a bike sale, and nobody admits to selling one. A day of doors.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-01.lead.player.04"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-texts",
+      "label": "Keep out the accused's own text message",
+      "argument": "The accused texted a friend that he'd bought a bike. A person's own earlier words can't be used to back up his story in court: it's his story told twice. Needs to know the texts exist.",
+      "requires": [
+        "fact:texts"
+      ],
+      "grantedLines": [
+        "c1-01.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "c1-01.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to possessing stolen property",
+    "terms": "Pruden pleads guilty to possessing stolen property under $5,000. The theft charge is withdrawn. He pays Inge Brisbois for the cut lock and gets a conditional discharge.",
+    "pressure": {
+      "ids": [
+        "ev:rack-video",
+        "ev:inventory",
+        "ev:serial",
+        "fact:no-sale"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-01.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "caught-riding",
+      "label": "Caught riding it, with a story that won't hold",
+      "summary": "Forty minutes after the theft he was riding the stolen bike, and his only answer is a seller nobody can find.",
+      "themes": [
+        {
+          "id": "forty-minutes",
+          "label": "Forty minutes later",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-01.opening.player.01"
+          ]
+        },
+        {
+          "id": "two-hundred",
+          "label": "Two hundred dollars",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c1-01.opening.player.02"
+          ]
+        },
+        {
+          "id": "her-bike",
+          "label": "It's her bike",
+          "issues": [
+            "bike"
+          ],
+          "lines": [
+            "c1-01.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-his-backpack",
+      "label": "The hoodie and the cutters were in his backpack",
+      "requires": [
+        "ev:inventory"
+      ],
+      "shift": {
+        "identity": 3
+      },
+      "summary": "The thief wore a red hoodie and used small bolt cutters. Both were rolled up in the accused's yellow backpack when he was stopped.",
+      "themes": [
+        {
+          "id": "red-hoodie",
+          "label": "The red hoodie",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-01.opening.player.04"
+          ]
+        },
+        {
+          "id": "cutters",
+          "label": "Twelve-inch bolt cutters",
+          "issues": [
+            "identity",
+            "knew"
+          ],
+          "lines": [
+            "c1-01.opening.player.05"
+          ]
+        },
+        {
+          "id": "yellow",
+          "label": "The yellow backpack",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-01.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-camera",
+      "label": "The camera saw the theft; the truck saw no sale",
+      "requires": [
+        "ev:rack-video",
+        "fact:no-sale"
+      ],
+      "shift": {
+        "knew": 3,
+        "identity": 3
+      },
+      "summary": "The hospital camera shows a man in a red hoodie and a yellow backpack cutting the lock. Eighteen minutes later he rode up to the Midnight Perogy truck alone, already on the bike. No one sold him anything.",
+      "themes": [
+        {
+          "id": "nine-seconds",
+          "label": "Nine seconds on camera",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-01.opening.player.07"
+          ]
+        },
+        {
+          "id": "no-seller",
+          "label": "No seller at the truck",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c1-01.opening.player.08"
+          ]
+        },
+        {
+          "id": "serial-match",
+          "label": "The serial number",
+          "issues": [
+            "bike"
+          ],
+          "lines": [
+            "c1-01.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "brisbois",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 70,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "ing-bike",
+          "topic": "Her bike",
+          "effects": {
+            "bike": 6
+          },
+          "lines": [
+            "c1-01.direct.player.01",
+            "c1-01.direct.brisbois.01"
+          ]
+        },
+        {
+          "id": "ing-rack",
+          "topic": "Where she left it",
+          "effects": {
+            "bike": 3
+          },
+          "lines": [
+            "c1-01.direct.player.02",
+            "c1-01.direct.brisbois.02"
+          ]
+        },
+        {
+          "id": "ing-permission",
+          "topic": "Whether anyone could take it",
+          "effects": {
+            "knew": 4
+          },
+          "lines": [
+            "c1-01.direct.player.03",
+            "c1-01.direct.brisbois.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ing-cable",
+          "kind": "question",
+          "topic": "What kind of lock",
+          "effects": {
+            "knew": -1
+          },
+          "lines": [
+            "c1-01.cross.feist.01",
+            "c1-01.cross.brisbois.01"
+          ]
+        },
+        {
+          "id": "ing-never",
+          "kind": "question",
+          "topic": "Whether she knows the accused",
+          "effects": {
+            "identity": -2
+          },
+          "lines": [
+            "c1-01.cross.feist.02",
+            "c1-01.cross.brisbois.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abbey",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "nel-saw",
+          "topic": "What she saw at the rack",
+          "effects": {
+            "identity": 5
+          },
+          "lines": [
+            "c1-01.direct.player.04",
+            "c1-01.direct.abbey.01"
+          ]
+        },
+        {
+          "id": "nel-backpack",
+          "topic": "The yellow backpack",
+          "effects": {
+            "identity": 5
+          },
+          "requires": [
+            "fact:backpack-seen"
+          ],
+          "lines": [
+            "c1-01.direct.player.05",
+            "c1-01.direct.abbey.02"
+          ]
+        },
+        {
+          "id": "nel-picked",
+          "topic": "Picking him out at the corner",
+          "effects": {
+            "identity": 7
+          },
+          "lines": [
+            "c1-01.direct.player.06",
+            "c1-01.direct.abbey.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "nel-behind",
+          "kind": "question",
+          "topic": "Seen from behind",
+          "effects": {
+            "identity": -6
+          },
+          "requires": [
+            "fact:from-behind"
+          ],
+          "lines": [
+            "c1-01.cross.feist.03",
+            "c1-01.cross.abbey.01"
+          ]
+        },
+        {
+          "id": "nel-cuffs",
+          "kind": "impeach",
+          "topic": "One man, in handcuffs, by a police car",
+          "effects": {
+            "identity": -9
+          },
+          "credibility": 30,
+          "after": "said:nel-picked",
+          "requires": [
+            "fact:showup-notes"
+          ],
+          "lines": [
+            "c1-01.cross.feist.04",
+            "c1-01.cross.abbey.02"
+          ]
+        },
+        {
+          "id": "nel-sure",
+          "kind": "press",
+          "topic": "Whether she saw his face",
+          "effects": {
+            "identity": -4
+          },
+          "composure": 40,
+          "lines": [
+            "c1-01.cross.feist.05",
+            "c1-01.cross.abbey.03"
+          ],
+          "holdLines": [
+            "c1-01.cross.abbey.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": -6
+        },
+        "lines": [
+          "c1-01.broken.abbey.01"
+        ]
+      }
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "rey-stop",
+          "topic": "Stopping the accused",
+          "effects": {
+            "identity": 5,
+            "bike": 3
+          },
+          "lines": [
+            "c1-01.direct.player.07",
+            "c1-01.direct.reyes.01"
+          ]
+        },
+        {
+          "id": "rey-bag",
+          "topic": "What was in the backpack",
+          "effects": {
+            "identity": 6,
+            "knew": 3
+          },
+          "requires": [
+            "ev:inventory"
+          ],
+          "lines": [
+            "c1-01.direct.player.08",
+            "c1-01.direct.reyes.02"
+          ]
+        },
+        {
+          "id": "rey-match",
+          "topic": "Whether he matched the video",
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "ev:rack-video"
+          ],
+          "lines": [
+            "c1-01.direct.player.09",
+            "c1-01.direct.reyes.03"
+          ]
+        },
+        {
+          "id": "rey-said",
+          "topic": "What the accused told him",
+          "effects": {
+            "knew": 3
+          },
+          "lines": [
+            "c1-01.direct.player.10",
+            "c1-01.direct.reyes.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-showup",
+          "kind": "question",
+          "topic": "How the identification was done",
+          "effects": {
+            "identity": -5
+          },
+          "lines": [
+            "c1-01.cross.feist.06",
+            "c1-01.cross.reyes.01"
+          ]
+        },
+        {
+          "id": "rey-noface",
+          "kind": "question",
+          "topic": "Whether the video shows a face",
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:no-face"
+          ],
+          "lines": [
+            "c1-01.cross.feist.07",
+            "c1-01.cross.reyes.02"
+          ]
+        },
+        {
+          "id": "rey-phone",
+          "kind": "question",
+          "topic": "Whether he checked the phone",
+          "effects": {
+            "knew": -4
+          },
+          "lines": [
+            "c1-01.cross.feist.08",
+            "c1-01.cross.reyes.03"
+          ]
+        },
+        {
+          "id": "rey-cutters",
+          "kind": "press",
+          "topic": "Why cyclists carry cutters",
+          "effects": {
+            "knew": -3
+          },
+          "composure": 40,
+          "requires": [
+            "said:rey-bag"
+          ],
+          "lines": [
+            "c1-01.cross.feist.09",
+            "c1-01.cross.reyes.04"
+          ],
+          "holdLines": [
+            "c1-01.cross.reyes.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abernathy",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:perogy-truck"
+      ],
+      "direct": [
+        {
+          "id": "gra-alone",
+          "topic": "How he arrived at the truck",
+          "effects": {
+            "knew": 7
+          },
+          "lines": [
+            "c1-01.direct.player.11",
+            "c1-01.direct.abernathy.01"
+          ]
+        },
+        {
+          "id": "gra-sale",
+          "topic": "Whether anyone sold a bike there",
+          "effects": {
+            "knew": 5
+          },
+          "lines": [
+            "c1-01.direct.player.12",
+            "c1-01.direct.abernathy.02"
+          ]
+        },
+        {
+          "id": "gra-guess",
+          "topic": "Whether she thinks he stole it",
+          "effects": {
+            "knew": 3
+          },
+          "objection": "speculation",
+          "lines": [
+            "c1-01.direct.player.13",
+            "c1-01.direct.abernathy.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "gra-busy",
+          "kind": "question",
+          "topic": "How busy she was",
+          "effects": {
+            "knew": -3
+          },
+          "lines": [
+            "c1-01.cross.feist.10",
+            "c1-01.cross.abernathy.01"
+          ]
+        },
+        {
+          "id": "gra-around",
+          "kind": "question",
+          "topic": "Whether she watched him the whole time",
+          "effects": {
+            "knew": -2
+          },
+          "lines": [
+            "c1-01.cross.feist.11",
+            "c1-01.cross.abernathy.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pruden",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "pru-bought",
+          "topic": "How he got the bike",
+          "effects": {
+            "knew": -6,
+            "identity": -3
+          },
+          "lines": [
+            "c1-01.direct.feist.01",
+            "c1-01.direct.pruden.01"
+          ]
+        },
+        {
+          "id": "pru-hoodie",
+          "topic": "The red hoodie",
+          "effects": {
+            "identity": -3
+          },
+          "lines": [
+            "c1-01.direct.feist.02",
+            "c1-01.direct.pruden.02"
+          ]
+        },
+        {
+          "id": "pru-texts",
+          "topic": "The text to his friend",
+          "effects": {
+            "knew": -5
+          },
+          "excludedBy": "exclude-texts",
+          "lines": [
+            "c1-01.direct.feist.03",
+            "c1-01.direct.pruden.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pru-price",
+          "kind": "question",
+          "topic": "Two hundred dollars",
+          "effects": {
+            "knew": 5
+          },
+          "lines": [
+            "c1-01.cross.player.01",
+            "c1-01.cross.pruden.01"
+          ]
+        },
+        {
+          "id": "pru-seller",
+          "kind": "press",
+          "topic": "Describe the seller",
+          "effects": {
+            "knew": 5
+          },
+          "composure": 35,
+          "lines": [
+            "c1-01.cross.player.02",
+            "c1-01.cross.pruden.02"
+          ],
+          "holdLines": [
+            "c1-01.cross.pruden.03"
+          ]
+        },
+        {
+          "id": "pru-cutters",
+          "kind": "impeach",
+          "topic": "The bolt cutters in his backpack",
+          "effects": {
+            "identity": 7,
+            "knew": 3
+          },
+          "credibility": 30,
+          "after": "said:pru-bought",
+          "requires": [
+            "ev:inventory"
+          ],
+          "lines": [
+            "c1-01.cross.player.03",
+            "c1-01.cross.pruden.04"
+          ]
+        },
+        {
+          "id": "pru-truck",
+          "kind": "impeach",
+          "topic": "Nobody sold anything at the truck",
+          "effects": {
+            "knew": 7
+          },
+          "credibility": 30,
+          "after": "said:pru-bought",
+          "requires": [
+            "fact:no-sale"
+          ],
+          "lines": [
+            "c1-01.cross.player.04",
+            "c1-01.cross.pruden.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 6
+        },
+        "lines": [
+          "c1-01.broken.pruden.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "video",
+      "name": "the bike-rack video",
+      "description": "6:12 p.m.: red hoodie, yellow backpack, bolt cutters, a blue e-bike. No face.",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "brisbois"
+      ],
+      "effects": {
+        "identity": 5
+      },
+      "requires": [
+        "ev:rack-video"
+      ],
+      "lines": [
+        "c1-01.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "property-list",
+      "name": "the property inventory",
+      "description": "From the accused's backpack: a red hooded sweatshirt and twelve-inch bolt cutters.",
+      "side": "claim",
+      "through": [
+        "reyes"
+      ],
+      "effects": {
+        "identity": 4,
+        "knew": 2
+      },
+      "requires": [
+        "ev:inventory"
+      ],
+      "lines": [
+        "c1-01.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "registry",
+      "name": "the registry record",
+      "description": "Serial number matches Inge Brisbois's registration: a blue Voltaro e-bike, $3,400.",
+      "side": "claim",
+      "through": [
+        "brisbois",
+        "reyes"
+      ],
+      "effects": {
+        "bike": 7
+      },
+      "requires": [
+        "ev:serial"
+      ],
+      "lines": [
+        "c1-01.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "paystub",
+      "name": "the accused's pay stub",
+      "description": "Paid $410 cash by the car wash that afternoon.",
+      "side": "defence",
+      "through": [
+        "pruden"
+      ],
+      "effects": {
+        "knew": -3
+      },
+      "lines": [
+        "c1-01.exhibit.feist.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-bridge",
+      "party": "claim",
+      "label": "On the bike forty minutes later",
+      "issue": "identity",
+      "delta": 4,
+      "needs": [
+        "said:rey-stop"
+      ],
+      "lines": [
+        "c1-01.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-bag",
+      "party": "claim",
+      "label": "The hoodie and the cutters",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:rey-bag"
+      ],
+      "lines": [
+        "c1-01.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-cutters",
+      "party": "claim",
+      "label": "No answer for the cutters",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "impeached:pru-cutters"
+      ],
+      "lines": [
+        "c1-01.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-truck",
+      "party": "claim",
+      "label": "Nobody sold it to him",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "impeached:pru-truck"
+      ],
+      "lines": [
+        "c1-01.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-price",
+      "party": "claim",
+      "label": "Two hundred dollars",
+      "issue": "knew",
+      "delta": 4,
+      "needs": [
+        "said:pru-price"
+      ],
+      "lines": [
+        "c1-01.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-serial",
+      "party": "claim",
+      "label": "Her serial number",
+      "issue": "bike",
+      "delta": 5,
+      "needs": [
+        "exhibit:registry"
+      ],
+      "lines": [
+        "c1-01.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-video",
+      "party": "claim",
+      "label": "The camera and the backpack",
+      "issue": "identity",
+      "delta": 4,
+      "needs": [
+        "said:rey-match"
+      ],
+      "lines": [
+        "c1-01.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-backpack",
+      "party": "claim",
+      "label": "The yellow backpack",
+      "issue": "identity",
+      "delta": 3,
+      "needs": [
+        "said:nel-backpack"
+      ],
+      "lines": [
+        "c1-01.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-face",
+      "party": "defence",
+      "label": "No one saw his face",
+      "issue": "identity",
+      "delta": -6,
+      "needs": [
+        "said:nel-behind"
+      ],
+      "lines": [
+        "c1-01.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-cuffs",
+      "party": "defence",
+      "label": "One man in handcuffs",
+      "issue": "identity",
+      "delta": -6,
+      "needs": [
+        "impeached:nel-cuffs"
+      ],
+      "lines": [
+        "c1-01.closing.feist.02"
+      ]
+    },
+    {
+      "id": "d-phone",
+      "party": "defence",
+      "label": "Nobody checked his phone",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:rey-phone"
+      ],
+      "lines": [
+        "c1-01.closing.feist.03"
+      ]
+    },
+    {
+      "id": "d-cash",
+      "party": "defence",
+      "label": "He had just been paid",
+      "issue": "knew",
+      "delta": -3,
+      "needs": [
+        "exhibit:paystub"
+      ],
+      "lines": [
+        "c1-01.closing.feist.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-01.intake.crake.01",
+      "speaker": "crake",
+      "text": "Your first file. Theft under five thousand: an e-bike cut off the staff rack at Westbank General. Dallas Pruden, twenty-six, stopped riding it forty minutes later."
+    },
+    {
+      "id": "c1-01.intake.crake.02",
+      "speaker": "crake",
+      "text": "Constable Reyes made the arrest. Read his notes twice. He closes things quickly, and quick isn't always finished."
+    },
+    {
+      "id": "c1-01.intake.player.01",
+      "speaker": "player",
+      "text": "And whatever we find, the defence gets too."
+    },
+    {
+      "id": "c1-01.intake.crake.03",
+      "speaker": "crake",
+      "text": "Everything that could help them, yes. That's the job. You prove it, or you don't. You don't hide anything to get there.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-01.intake.crake.04",
+      "speaker": "crake",
+      "text": "Judge Bergeron. Lorna Feist for the defence, legal aid. She knows every client's name and every officer's habits."
+    },
+    {
+      "id": "c1-01.lead.player.01",
+      "speaker": "player",
+      "text": "Six-twelve. Red hoodie, yellow backpack, bolt cutters, gone in nine seconds. Hood up the whole time. No face."
+    },
+    {
+      "id": "c1-01.lead.player.02",
+      "speaker": "player",
+      "text": "Item three: one red hooded sweatshirt. Item four: bolt cutters, twelve-inch. In his backpack. Nobody mentioned them."
+    },
+    {
+      "id": "c1-01.lead.abbey.01",
+      "speaker": "abbey",
+      "text": "I saw him from behind, mostly. The red hoodie. And this bright yellow backpack, like a school kid's."
+    },
+    {
+      "id": "c1-01.lead.abbey.02",
+      "speaker": "abbey",
+      "text": "Then the officer had a man in cuffs at the corner and asked, is this him? He had the backpack. I said yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-01.lead.player.03",
+      "speaker": "player",
+      "text": "Serial number matches. Registered to Inge Brisbois, last April. Blue Voltaro, three thousand four hundred dollars."
+    },
+    {
+      "id": "c1-01.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "Stopped him on the bridge, matched the description, brought him back, she said that's him. Closed it on the street."
+    },
+    {
+      "id": "c1-01.lead.reyes.02",
+      "speaker": "reyes",
+      "text": "He kept saying check my phone, I texted my buddy. I figured, sure you did.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-01.lead.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Blue bike, yellow backpack, rode in from the bridge all by himself. Two perogies, sour cream. Nobody sold him anything here but me."
+    },
+    {
+      "id": "c1-01.lead.player.04",
+      "speaker": "player",
+      "text": "Twenty doors, two dogs, no seller. Whoever he is, if he exists, he isn't saying."
+    },
+    {
+      "id": "c1-01.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "A text he sent himself is his own account, said twice. It doesn't make it truer. The text is excluded, Ms. Feist; your client can tell us himself."
+    },
+    {
+      "id": "c1-01.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I don't know what text you mean, Counsel. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-01.offer.feist.01",
+      "speaker": "feist",
+      "text": "He'll plead to possession. You drop the theft, he pays for the lock, conditional discharge. Dallas works nights at a car wash, Counsel; a theft record ends that."
+    },
+    {
+      "id": "c1-01.opening.player.01",
+      "speaker": "player",
+      "text": "Forty minutes after a blue e-bike was cut off the hospital rack, the accused was riding it across the bridge."
+    },
+    {
+      "id": "c1-01.opening.player.02",
+      "speaker": "player",
+      "text": "A thirty-four-hundred-dollar bike, bought for two hundred from a man with no name. Nobody believes that, and neither did he."
+    },
+    {
+      "id": "c1-01.opening.player.03",
+      "speaker": "player",
+      "text": "The bike belongs to Inge Brisbois, a respiratory therapist who came off a twelve-hour shift to an empty rack."
+    },
+    {
+      "id": "c1-01.opening.player.04",
+      "speaker": "player",
+      "text": "The thief wore a red hoodie. When Constable Reyes stopped the accused, there was a red hoodie rolled up in his backpack."
+    },
+    {
+      "id": "c1-01.opening.player.05",
+      "speaker": "player",
+      "text": "And under it, a pair of twelve-inch bolt cutters. People who buy bikes don't need bolt cutters."
+    },
+    {
+      "id": "c1-01.opening.player.06",
+      "speaker": "player",
+      "text": "The witness remembers a bright yellow backpack. So does the camera. So does the inventory."
+    },
+    {
+      "id": "c1-01.opening.player.07",
+      "speaker": "player",
+      "text": "The hospital's camera shows the theft: nine seconds, bolt cutters, red hoodie, yellow backpack."
+    },
+    {
+      "id": "c1-01.opening.player.08",
+      "speaker": "player",
+      "text": "He says he bought it at the food truck. The woman who runs the truck says he rode up alone, already on it."
+    },
+    {
+      "id": "c1-01.opening.player.09",
+      "speaker": "player",
+      "text": "The serial number on the frame matches Ms. Brisbois's registration."
+    },
+    {
+      "id": "c1-01.opening.feist.01",
+      "speaker": "feist",
+      "text": "No one saw the thief's face, Your Honour. Not the witness, not the camera."
+    },
+    {
+      "id": "c1-01.opening.feist.02",
+      "speaker": "feist",
+      "text": "Dallas bought a bike he shouldn't have trusted. That's poor judgment, not theft."
+    },
+    {
+      "id": "c1-01.opening.feist.03",
+      "speaker": "feist",
+      "text": "The only identification is a witness shown one man in handcuffs, beside a police car."
+    },
+    {
+      "id": "c1-01.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Brisbois, tell us about your bike."
+    },
+    {
+      "id": "c1-01.direct.brisbois.01",
+      "speaker": "brisbois",
+      "text": "A blue Voltaro e-bike. Three thousand four hundred dollars. I ride it to every shift."
+    },
+    {
+      "id": "c1-01.direct.player.02",
+      "speaker": "player",
+      "text": "Where did you leave it that day?"
+    },
+    {
+      "id": "c1-01.direct.brisbois.02",
+      "speaker": "brisbois",
+      "text": "The staff rack at Westbank General, cable-locked, at six in the morning. At six-thirty that night it was gone."
+    },
+    {
+      "id": "c1-01.direct.player.03",
+      "speaker": "player",
+      "text": "Did you give anyone permission to take it?"
+    },
+    {
+      "id": "c1-01.direct.brisbois.03",
+      "speaker": "brisbois",
+      "text": "No one. Ever."
+    },
+    {
+      "id": "c1-01.cross.feist.01",
+      "speaker": "feist",
+      "text": "A cable lock, not a U-lock?"
+    },
+    {
+      "id": "c1-01.cross.brisbois.01",
+      "speaker": "brisbois",
+      "text": "A cable lock. I've bought a U-lock since.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-01.cross.feist.02",
+      "speaker": "feist",
+      "text": "You've never seen Mr. Pruden before today?"
+    },
+    {
+      "id": "c1-01.cross.brisbois.02",
+      "speaker": "brisbois",
+      "text": "Never."
+    },
+    {
+      "id": "c1-01.direct.player.04",
+      "speaker": "player",
+      "text": "Ms. Abbey, what did you see at the bike rack?"
+    },
+    {
+      "id": "c1-01.direct.abbey.01",
+      "speaker": "abbey",
+      "text": "A man in a red hoodie cut a lock and rode off on a blue e-bike. Fast. He'd done it before, I thought."
+    },
+    {
+      "id": "c1-01.direct.player.05",
+      "speaker": "player",
+      "text": "Did you notice anything he was carrying?"
+    },
+    {
+      "id": "c1-01.direct.abbey.02",
+      "speaker": "abbey",
+      "text": "A bright yellow backpack. You couldn't miss it."
+    },
+    {
+      "id": "c1-01.direct.player.06",
+      "speaker": "player",
+      "text": "Did you see the man again that evening?"
+    },
+    {
+      "id": "c1-01.direct.abbey.03",
+      "speaker": "abbey",
+      "text": "The police brought him back to the corner. I said that's him."
+    },
+    {
+      "id": "c1-01.cross.feist.03",
+      "speaker": "feist",
+      "text": "You saw the thief mostly from behind, didn't you?"
+    },
+    {
+      "id": "c1-01.cross.abbey.01",
+      "speaker": "abbey",
+      "text": "Mostly. Yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-01.cross.feist.04",
+      "speaker": "feist",
+      "text": "When you said \"that's him\", he was the only man there, in handcuffs, beside a police car. What else were you going to say?"
+    },
+    {
+      "id": "c1-01.cross.abbey.02",
+      "speaker": "abbey",
+      "text": "I... He had the backpack. I suppose I recognised the backpack.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-01.cross.feist.05",
+      "speaker": "feist",
+      "text": "You never saw his face at the rack. Yes or no?"
+    },
+    {
+      "id": "c1-01.cross.abbey.03",
+      "speaker": "abbey",
+      "text": "No."
+    },
+    {
+      "id": "c1-01.cross.abbey.04",
+      "speaker": "abbey",
+      "text": "I saw enough of him. I know what I saw.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-01.broken.abbey.01",
+      "speaker": "abbey",
+      "text": "I never saw his face. I saw a hoodie and a backpack. I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-01.direct.player.07",
+      "speaker": "player",
+      "text": "Constable, where did you find the accused?"
+    },
+    {
+      "id": "c1-01.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "On the bridge, two kilometres from the hospital, riding a blue e-bike that matched the description. Forty minutes after the call."
+    },
+    {
+      "id": "c1-01.direct.player.08",
+      "speaker": "player",
+      "text": "What was in his backpack?"
+    },
+    {
+      "id": "c1-01.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "A red hooded sweatshirt, rolled up. And a pair of twelve-inch bolt cutters. I, uh, listed them.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-01.direct.player.09",
+      "speaker": "player",
+      "text": "You've seen the hospital's video. Did the man you stopped match it?"
+    },
+    {
+      "id": "c1-01.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "Same yellow backpack, same blue bike, same build. Hood down by then."
+    },
+    {
+      "id": "c1-01.direct.player.10",
+      "speaker": "player",
+      "text": "Did the accused explain the bike?"
+    },
+    {
+      "id": "c1-01.direct.reyes.04",
+      "speaker": "reyes",
+      "text": "He said he'd bought it for two hundred dollars from a guy by the food truck. He couldn't give me a name."
+    },
+    {
+      "id": "c1-01.cross.feist.06",
+      "speaker": "feist",
+      "text": "You brought the witness one man, in handcuffs, and asked if it was him?"
+    },
+    {
+      "id": "c1-01.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "That's how it's done on the street. Sergeant Hask trained us that way."
+    },
+    {
+      "id": "c1-01.cross.feist.07",
+      "speaker": "feist",
+      "text": "The hospital's video never shows the thief's face, does it, Constable?"
+    },
+    {
+      "id": "c1-01.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "No. His hood was up."
+    },
+    {
+      "id": "c1-01.cross.feist.08",
+      "speaker": "feist",
+      "text": "He asked you to check his phone. Did you?"
+    },
+    {
+      "id": "c1-01.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "No.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-01.cross.feist.09",
+      "speaker": "feist",
+      "text": "Lots of cyclists carry tools, don't they, Constable? You ride."
+    },
+    {
+      "id": "c1-01.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "Not bolt cutters."
+    },
+    {
+      "id": "c1-01.cross.reyes.05",
+      "speaker": "reyes",
+      "text": "Not twelve-inch bolt cutters, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-01.direct.player.11",
+      "speaker": "player",
+      "text": "Ms. Abernathy, how did the accused arrive at your truck?"
+    },
+    {
+      "id": "c1-01.direct.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Rode up from the bridge, by himself, already on the blue bike, sweating like he'd been racing."
+    },
+    {
+      "id": "c1-01.direct.player.12",
+      "speaker": "player",
+      "text": "Did anyone sell him a bike at your truck?"
+    },
+    {
+      "id": "c1-01.direct.abernathy.02",
+      "speaker": "abernathy",
+      "text": "Nobody sold anybody anything at my truck but me. Two perogies, sour cream."
+    },
+    {
+      "id": "c1-01.direct.player.13",
+      "speaker": "player",
+      "text": "Do you think he stole that bike?"
+    },
+    {
+      "id": "c1-01.direct.abernathy.03",
+      "speaker": "abernathy",
+      "text": "Honey, nobody sweats like that over a bike he paid for."
+    },
+    {
+      "id": "c1-01.cross.feist.10",
+      "speaker": "feist",
+      "text": "How many customers did you serve that hour?"
+    },
+    {
+      "id": "c1-01.cross.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Seventy, give or take. I still notice bikes."
+    },
+    {
+      "id": "c1-01.cross.feist.11",
+      "speaker": "feist",
+      "text": "You didn't watch him the whole time he was nearby."
+    },
+    {
+      "id": "c1-01.cross.abernathy.02",
+      "speaker": "abernathy",
+      "text": "No. I was cooking."
+    },
+    {
+      "id": "c1-01.direct.feist.01",
+      "speaker": "feist",
+      "text": "Dallas, how did you come to have that bike?"
+    },
+    {
+      "id": "c1-01.direct.pruden.01",
+      "speaker": "pruden",
+      "text": "A guy by the food truck said he needed cash, two hundred bucks. I'd just been paid."
+    },
+    {
+      "id": "c1-01.direct.feist.02",
+      "speaker": "feist",
+      "text": "Why was there a red hoodie in your bag?"
+    },
+    {
+      "id": "c1-01.direct.pruden.02",
+      "speaker": "pruden",
+      "text": "It's my work hoodie. Half the guys at the car wash have the same one."
+    },
+    {
+      "id": "c1-01.direct.feist.03",
+      "speaker": "feist",
+      "text": "Did you tell anyone about the bike that night?"
+    },
+    {
+      "id": "c1-01.direct.pruden.03",
+      "speaker": "pruden",
+      "text": "I texted my buddy: just got a sweet e-bike off a guy for two hundred."
+    },
+    {
+      "id": "c1-01.cross.player.01",
+      "speaker": "player",
+      "text": "A thirty-four-hundred-dollar e-bike, for two hundred dollars. That seemed normal to you?"
+    },
+    {
+      "id": "c1-01.cross.pruden.01",
+      "speaker": "pruden",
+      "text": "He said he needed cash.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-01.cross.player.02",
+      "speaker": "player",
+      "text": "Describe the man who sold it to you. His face, his clothes, anything."
+    },
+    {
+      "id": "c1-01.cross.pruden.02",
+      "speaker": "pruden",
+      "text": "I don't know! A guy! A ball cap, maybe!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-01.cross.pruden.03",
+      "speaker": "pruden",
+      "text": "Ball cap. Beard. It was getting dark.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-01.cross.player.03",
+      "speaker": "player",
+      "text": "If you bought the bike, why were there twelve-inch bolt cutters in your backpack?"
+    },
+    {
+      "id": "c1-01.cross.pruden.04",
+      "speaker": "pruden",
+      "text": "They're for... my storage locker. I lost the key.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-01.cross.player.04",
+      "speaker": "player",
+      "text": "Grace Abernathy runs that truck. She says you rode up alone, already on the bike. Who sold it to you?"
+    },
+    {
+      "id": "c1-01.cross.pruden.05",
+      "speaker": "pruden",
+      "text": "Maybe it was before the truck. Near it. I don't know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-01.broken.pruden.01",
+      "speaker": "pruden",
+      "text": "Okay. Nobody sold it to me. I saw it and I took it. I needed a way to work.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-01.exhibit.player.01",
+      "speaker": "player",
+      "text": "The hospital's bike-rack video, Your Honour. Six-twelve p.m."
+    },
+    {
+      "id": "c1-01.exhibit.player.02",
+      "speaker": "player",
+      "text": "Constable Reyes's property inventory from the arrest. Items three and four."
+    },
+    {
+      "id": "c1-01.exhibit.player.03",
+      "speaker": "player",
+      "text": "The bike registry record. The serial number on the frame is hers."
+    },
+    {
+      "id": "c1-01.exhibit.feist.01",
+      "speaker": "feist",
+      "text": "His pay stub from that afternoon, Your Honour. He had the cash."
+    },
+    {
+      "id": "c1-01.closing.player.01",
+      "speaker": "player",
+      "text": "Forty minutes after the theft, he was riding the bike across the bridge."
+    },
+    {
+      "id": "c1-01.closing.player.02",
+      "speaker": "player",
+      "text": "A red hoodie and bolt cutters in his backpack: the thief's clothes and the thief's tool."
+    },
+    {
+      "id": "c1-01.closing.player.03",
+      "speaker": "player",
+      "text": "He had no honest answer for the bolt cutters."
+    },
+    {
+      "id": "c1-01.closing.player.04",
+      "speaker": "player",
+      "text": "He rode up to the truck alone, already on the bike. There was no seller."
+    },
+    {
+      "id": "c1-01.closing.player.05",
+      "speaker": "player",
+      "text": "Two hundred dollars for a thirty-four-hundred-dollar bike. He knew."
+    },
+    {
+      "id": "c1-01.closing.player.06",
+      "speaker": "player",
+      "text": "The serial number proves it's her bike."
+    },
+    {
+      "id": "c1-01.closing.player.07",
+      "speaker": "player",
+      "text": "The camera filmed a yellow backpack on a blue bike. Forty minutes later, Constable Reyes stopped that backpack on that bike."
+    },
+    {
+      "id": "c1-01.closing.player.08",
+      "speaker": "player",
+      "text": "The witness, the camera and the inventory all saw the same yellow backpack."
+    },
+    {
+      "id": "c1-01.closing.feist.01",
+      "speaker": "feist",
+      "text": "The only eyewitness saw the thief from behind."
+    },
+    {
+      "id": "c1-01.closing.feist.02",
+      "speaker": "feist",
+      "text": "She identified a backpack on a man in handcuffs. That isn't identification."
+    },
+    {
+      "id": "c1-01.closing.feist.03",
+      "speaker": "feist",
+      "text": "He begged the officer to check his phone. Nobody did."
+    },
+    {
+      "id": "c1-01.closing.feist.04",
+      "speaker": "feist",
+      "text": "He'd been paid that afternoon, in cash. Buying a cheap bike is foolish, not criminal."
+    },
+    {
+      "id": "c1-01.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "The bike, the backpack, the hoodie and the cutters, and no seller anyone can find. I'm satisfied beyond a reasonable doubt. Guilty."
+    },
+    {
+      "id": "c1-01.outcome.brisbois.01",
+      "speaker": "brisbois",
+      "text": "Can I have my bike back? It's evidence, isn't it. Of course it is.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-01.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Good. You proved it with what was there, and you gave Feist everything she was owed. That's a Crown win.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-01.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Very well. The court will note the Crown's position."
+    },
+    {
+      "id": "c1-01.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Half a result can be the right result. Just make sure it's the evidence talking, not the workload."
+    },
+    {
+      "id": "c1-01.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "No one saw his face, and the identification was one man in handcuffs. I have a reasonable doubt. Mr. Pruden, you're free to go.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-01.outcome.brisbois.02",
+      "speaker": "brisbois",
+      "text": "So who took my bike?",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-01.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Read Reyes's notes again, then read your trial. Find the moment it slipped. There's always one."
+    }
+  ],
+  "memento": {
+    "id": "disclosure-list",
+    "name": "Crake's disclosure checklist",
+    "description": "A photocopied page Crake has handed every junior for fifteen years. At the bottom, in her pen, your name has been added to the list of people who have \"read it and meant it\"."
+  }
+}

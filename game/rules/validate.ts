@@ -89,7 +89,8 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     fromRecord.add(`broken:${w.id}`);
   }
   for (const e of c.evidence) fromRecord.add(`exhibit:${e.id}`);
-  const opponentKnows = new Set([...c.opponent.knows, ...fromRecord]);
+  const disclosable = c.investigation.leads.flatMap((l) => l.disclose?.ids ?? []);
+  const opponentKnows = new Set([...c.opponent.knows, ...disclosable, ...fromRecord]);
   const playerKnows = new Set([...fromInvestigation, ...fromRecord]);
   const partyKnows = (party: 'claim' | 'defence'): Set<string> => (party === c.playerParty ? playerKnows : opponentKnows);
   const reqs = (r: Requires | undefined, known: Set<string>, where: string): void => {
@@ -197,7 +198,14 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     // A lead nothing uses is a hidden dead end.
     const usedSomewhere = [`lead:${l.id}`, ...l.reveals].some((r) => required.has(r));
     if (!l.deadEnd && !usedSomewhere) warn(`${at} reveals ids nothing else uses`);
+    if (l.disclose) {
+      if (c.playerParty !== 'claim') err(`${at} discloses to the other side, but only the Crown or plaintiff discloses`);
+      if (!l.disclose.ids.length || !l.disclose.note.trim()) err(`${at} needs disclosure ids and a note`);
+      if (!l.disclose.ids.some((id) => required.has(id))) warn(`${at} discloses ids nothing uses`);
+    }
   }
+  // The Crown must disclose: a Crown case should make investigating cost something.
+  if (strict && c.path === 'crown' && !c.investigation.leads.some((l) => l.disclose)) warn('A Crown case should have at least one lead that discloses something to the defence');
   const totalDays = c.investigation.leads.reduce((a, l) => a + l.days, 0);
   if (strict && totalDays <= c.intake.prepDays) err(`There must be more leads than days (leads cost ${totalDays}, prep is ${c.intake.prepDays})`);
 

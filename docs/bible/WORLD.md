@@ -52,6 +52,7 @@ Provincial Police.
 | **Quarter Street Cash and Pawn** | Cheque casher and pawn shop on Quarter Street in the Flats; a counter camera keeps a still of every customer for ninety days. | d1-06 |
 | **Ostby Roofing** | Bev Ostby's roofing company in Ironbridge. | d1-06 |
 | **Ironbridge rink** | City of Carrow Recreation arena; early-morning ice. | d1-06 |
+| **Voltaro** | E-bike maker; a blue Voltaro costs about $3,400. | c1-01 |
 
 ## The justice system (simplified on purpose)
 
@@ -109,6 +110,7 @@ a villain in stage 1.
 | "Write it up once it's settled": notes written later from someone else's report | d1-02 (Natarajan) |
 | "The impaired sheet": a pre-printed checklist ticked at the scene | d1-05 (Natarajan) |
 | "Show them the face": one photo instead of a lineup | d1-06 (Purcell) |
+| A show-up at the corner, on the Crown's side of the file | c1-01 (Reyes) |
 
 ## Out of scope
 

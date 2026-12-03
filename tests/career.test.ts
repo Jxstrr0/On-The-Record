@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addToRecord, backupFileName, decodeSave, encodeSave, newCareer, tally, type RecordEntry } from '../game/rules/career.ts';
+import { addToRecord, backupFileName, canChoosePath, choosePath, decodeSave, encodeSave, newCareer, tally, type RecordEntry } from '../game/rules/career.ts';
 
 const entry = (caseId: string, outcome: RecordEntry['outcome'], points: number): RecordEntry => ({
   caseId,
@@ -58,5 +58,24 @@ describe('save codes', () => {
 
   it('names backup files by date', () => {
     expect(backupFileName('2026-12-03T07:40:00.000Z')).toBe('on-the-record-backup-2026-12-03.txt');
+  });
+});
+
+describe('career path', () => {
+  it('can switch path until a case is started or finished', () => {
+    const c = newCareer();
+    expect(c.path).toBe('defence');
+    expect(choosePath(c, 'crown')).toBe(true);
+    expect(c.path).toBe('crown');
+    addToRecord(c, entry('c1-01', 'win', 10));
+    expect(canChoosePath(c)).toBe(false);
+    expect(choosePath(c, 'defence')).toBe(false);
+    expect(c.path).toBe('crown');
+  });
+
+  it('is fixed while a case is in progress', () => {
+    const c = newCareer();
+    c.run = { caseId: 'c1-01', seed: 's', state: {} as never };
+    expect(canChoosePath(c)).toBe(false);
   });
 });
