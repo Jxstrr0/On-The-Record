@@ -4,6 +4,7 @@
 //   court/corner.glb            meshopt-compressed, surface textures as KTX2 (ETC1S)
 //   court/corner_lightmap.ktx2  the baked light, KTX2 (UASTC + Zstd)
 //   people/<id>.glb             meshopt-compressed, face shapes stored sparse
+//   people/cast.json            who the 3D test can show (from art/people/cast.json)
 // KTX2 textures stay compressed on the phone's GPU (about a sixth of the
 // memory of a JPEG or PNG once decoded). Run after the art scripts:
 //   node tools/pack.mjs
@@ -121,5 +122,15 @@ for (const f of await readdir(path.join(RAW, 'court')).catch(() => [])) {
 }
 for (const f of await readdir(path.join(RAW, 'people')).catch(() => [])) {
   if (f.endsWith('.glb')) written.push(...(await packPerson(f.slice(0, -4))));
+}
+// The cast list the 3D test offers (who, role, a line to try), without the
+// build-only fields.
+const castFile = path.join(ROOT, 'art/people/cast.json');
+const cast = JSON.parse(await readFile(castFile, 'utf8')).people
+  .filter((p) => written.includes(`people/${p.id}.glb`))
+  .map(({ id, name, role, line }) => ({ id, name, role, line }));
+if (cast.length) {
+  await writeFile(path.join(OUT, 'people', 'cast.json'), JSON.stringify({ people: cast }, null, 2) + '\n');
+  written.push('people/cast.json');
 }
 for (const f of written) console.log(`[pack] ${f}: ${((await stat(path.join(OUT, f))).size / 1024).toFixed(0)} KB`);

@@ -83,8 +83,8 @@ jobs:
       - name: Courtroom corner (${{ inputs.quality }})
         run: ~/blender/blender --background --factory-startup --python art/court/corner.py -- --quality ${{ inputs.quality }}
 
-      - name: Witness (Amira Haddad)
-        run: ~/blender/blender --background --factory-startup --python art/people/build.py -- --id haddad
+      - name: The cast (art/people/cast.json)
+        run: ~/blender/blender --background --factory-startup --python art/people/build.py -- --all
 
       - name: Pack (meshopt + KTX2)
         run: node tools/pack.mjs

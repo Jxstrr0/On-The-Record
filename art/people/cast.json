@@ -1,0 +1,33 @@
+{
+  "_note": "The 3D cast: game id, name, role, Rocketbox avatar (group/name), body clips (f or m) and one line to try in the 3D test. art/people/build.py --all builds every entry.",
+  "people": [
+    { "id": "okafor", "name": "Judge Miriam Okafor", "role": "Provincial Court", "avatar": "Professions/Business_Female_01", "sex": "f",
+      "line": "You've given me no reason to doubt them, Counsel. Denied. You may cross on them." },
+    { "id": "lisle", "name": "Judge Theodore Lisle", "role": "Provincial Court", "avatar": "Adults/Male_Adult_03", "sex": "m",
+      "line": "You haven't even found the man, Counsel. Denied." },
+    { "id": "bergeron", "name": "Judge Annette Bergeron", "role": "Provincial Court", "avatar": "Adults/Female_Adult_09", "sex": "f",
+      "line": "Very well. The court will note the Crown's position." },
+    { "id": "crake", "name": "Fiona Crake", "role": "Crown prosecutor", "avatar": "Professions/Business_Female_04", "sex": "f",
+      "line": "Read Reyes's notes again, then read your trial. Find the moment it slipped. There's always one." },
+    { "id": "achterberg", "name": "Desmond Achterberg", "role": "Senior Crown", "avatar": "Professions/Business_Male_07", "sex": "m",
+      "line": "She walked past every point of sale and through the doors. That is a taking, Your Honour, and a simple one." },
+    { "id": "amadi", "name": "Celeste Amadi", "role": "Senior associate, Ostrander Bell", "avatar": "Professions/Business_Female_03", "sex": "f",
+      "line": "That'll do. Go home, it's minus thirty. Tomorrow there's another file on your desk." },
+    { "id": "strand", "name": "Pamela Strand", "role": "Strand Property Law", "avatar": "Adults/Female_Adult_05", "sex": "f",
+      "line": "Every wall stained, every carpet ruined. My client is only asking to be put back where he was." },
+    { "id": "feist", "name": "Lorna Feist", "role": "Legal Aid Northmark", "avatar": "Adults/Female_Adult_07", "sex": "f",
+      "line": "The only identification is a witness shown one man in handcuffs, beside a police car." },
+    { "id": "haldane", "name": "Ines Haldane", "role": "Defence counsel", "avatar": "Adults/Female_Adult_13", "sex": "f",
+      "line": "This is a dad who drives to six a.m. practices, not a brute." },
+    { "id": "marr", "name": "Gideon Marr", "role": "Defence counsel", "avatar": "Professions/Business_Male_03", "sex": "m",
+      "line": "The contract Mrs. Varga signed says the start dates were estimates. Estimates are not lies." },
+    { "id": "reyes", "name": "Cst. Jordan Reyes", "role": "Carrow Police Service", "avatar": "Professions/Police_Male_01", "sex": "m",
+      "line": "A red hooded sweatshirt, rolled up. And a pair of twelve-inch bolt cutters. I, uh, listed them." },
+    { "id": "natarajan", "name": "Cst. Meera Natarajan", "role": "Carrow Police Service", "avatar": "Adults/Female_Adult_11", "sex": "f",
+      "line": "I wrote it up the next morning from the complaint. That's how I was taught." },
+    { "id": "purcell", "name": "Det. Cst. Leanne Purcell", "role": "Carrow Police Service", "avatar": "Adults/Female_Adult_14", "sex": "f",
+      "line": "I got the bank records, Counsel. That took more than a morning." },
+    { "id": "haddad", "name": "Amira Haddad", "role": "Night dispatcher (case 1 witness)", "avatar": "Adults/Female_Adult_06", "sex": "f",
+      "line": "Drivers don't leave their phones. It's how they get paid." }
+  ]
+}

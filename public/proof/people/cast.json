@@ -1,0 +1,88 @@
+{
+  "people": [
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court",
+      "line": "You've given me no reason to doubt them, Counsel. Denied. You may cross on them."
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court",
+      "line": "You haven't even found the man, Counsel. Denied."
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court",
+      "line": "Very well. The court will note the Crown's position."
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "line": "Read Reyes's notes again, then read your trial. Find the moment it slipped. There's always one."
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Senior Crown",
+      "line": "She walked past every point of sale and through the doors. That is a taking, Your Honour, and a simple one."
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "Senior associate, Ostrander Bell",
+      "line": "That'll do. Go home, it's minus thirty. Tomorrow there's another file on your desk."
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "Strand Property Law",
+      "line": "Every wall stained, every carpet ruined. My client is only asking to be put back where he was."
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "Legal Aid Northmark",
+      "line": "The only identification is a witness shown one man in handcuffs, beside a police car."
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "Defence counsel",
+      "line": "This is a dad who drives to six a.m. practices, not a brute."
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "Defence counsel",
+      "line": "The contract Mrs. Varga signed says the start dates were estimates. Estimates are not lies."
+    },
+    {
+      "id": "reyes",
+      "name": "Cst. Jordan Reyes",
+      "role": "Carrow Police Service",
+      "line": "A red hooded sweatshirt, rolled up. And a pair of twelve-inch bolt cutters. I, uh, listed them."
+    },
+    {
+      "id": "natarajan",
+      "name": "Cst. Meera Natarajan",
+      "role": "Carrow Police Service",
+      "line": "I wrote it up the next morning from the complaint. That's how I was taught."
+    },
+    {
+      "id": "purcell",
+      "name": "Det. Cst. Leanne Purcell",
+      "role": "Carrow Police Service",
+      "line": "I got the bank records, Counsel. That took more than a morning."
+    },
+    {
+      "id": "haddad",
+      "name": "Amira Haddad",
+      "role": "Night dispatcher (case 1 witness)",
+      "line": "Drivers don't leave their phones. It's how they get paid."
+    }
+  ]
+}

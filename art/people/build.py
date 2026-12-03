@@ -1,9 +1,11 @@
 """Build one talking character for the game from a Microsoft Rocketbox avatar
 (MIT licence, see CREDITS.md).
 
-    python3 art/people/build.py [--avatar Business_Female_01] [--id haddad]
+    python3 art/people/build.py --id okafor     one person from cast.json
+    python3 art/people/build.py --all           the whole cast in cast.json
+    python3 art/people/build.py --avatar Professions/Business_Male_01 --id test --sex m
 
-(or `blender -b -P art/people/build.py -- --id haddad`)
+(or `blender -b -P art/people/build.py -- --all`)
 
 Takes the avatar's "_facial" version (it carries 15 visemes and the 52
 ARKit face shapes), keeps only the face shapes the game drives, adds three
@@ -56,11 +58,14 @@ KEEP = [
 
 # Motion capture clips (Rocketbox Animations, in-place versions).
 # (game name, file, first frame, last frame): long takes are trimmed.
+# "{s}" is the body's clip set: "f" (female) or "m" (male) takes.
 CLIPS = [
-    ("idle", "f_idle_breathe_01", 1, 81),
-    ("talk", "f_gestic_talk_neutral_01", 1, 300),
-    ("listen", "f_gestic_listen_neutral_01", 1, 300),
+    ("idle", "{s}_idle_breathe_01", 1, 81),
+    ("talk", "{s}_gestic_talk_neutral_01", 1, 300),
+    ("listen", "{s}_gestic_listen_neutral_01", 1, 300),
 ]
+
+CAST = Path(__file__).resolve().parent / "cast.json"
 
 
 def fetch(path: str) -> Path:
@@ -84,11 +89,16 @@ def import_fbx(path: Path) -> None:
 def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
     p = argparse.ArgumentParser()
-    p.add_argument("--avatar", default="Business_Female_01")
-    p.add_argument("--group", default="Professions")
-    p.add_argument("--id", default="haddad")
+    p.add_argument("--all", action="store_true", help="build everyone in cast.json")
+    p.add_argument("--id", default="haddad", help="a cast.json id (or a new id with --avatar)")
+    p.add_argument("--avatar", help="group/name, e.g. Professions/Business_Male_01 (default: from cast.json)")
+    p.add_argument("--sex", choices=["f", "m"], help="clip set (default: from cast.json)")
     p.add_argument("--tex", type=int, default=1024, help="texture size")
     return p.parse_args(argv)
+
+
+def cast() -> list[dict]:
+    return json.loads(CAST.read_text())["people"]
 
 
 def texture(path: Path, size: int, fmt: str, colour: bool = True) -> bpy.types.Image:
@@ -154,7 +164,7 @@ def trim_shape_keys(mesh: bpy.types.Object) -> list[str]:
     return [kb.name for kb in mesh.data.shape_keys.key_blocks][1:]
 
 
-def add_clips(arm: bpy.types.Object) -> None:
+def add_clips(arm: bpy.types.Object, sex: str) -> None:
     """Import each clip on its own and retarget it onto our avatar, then
     stack the clips as NLA strips so the glTF exporter writes one animation
     per clip.
@@ -167,6 +177,7 @@ def add_clips(arm: bpy.types.Object) -> None:
     line up; only rotations move over (plus the pelvis position)."""
     ad = arm.animation_data or arm.animation_data_create()
     for name, file, first, last in CLIPS:
+        file = file.format(s=sex)
         before = set(bpy.data.objects)
         actions_before = set(bpy.data.actions)
         import_fbx(fetch(f"Assets/Animations/all_animations_max_motextr_static/{file}.max.fbx"))
@@ -259,31 +270,48 @@ def _fcurves(action: bpy.types.Action):
 def main() -> None:
     args = parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    people = {p["id"]: p for p in cast()}
+    if args.all:
+        for p in people.values():
+            build_person(p["id"], p["avatar"], p["sex"], args.tex)
+        return
+    entry = people.get(args.id, {})
+    avatar = args.avatar or entry.get("avatar")
+    sex = args.sex or entry.get("sex")
+    if not avatar or not sex:
+        raise SystemExit(f"{args.id} isn't in cast.json: pass --avatar and --sex")
+    build_person(args.id, avatar, sex, args.tex)
+
+
+def build_person(pid: str, avatar_path: str, sex: str, tex: int) -> None:
     kit.reset()
-    base = f"Assets/Avatars/{args.group}/{args.avatar}"
-    import_fbx(fetch(f"{base}/Export/{args.avatar}_facial.fbx"))
+    for a in list(bpy.data.actions):
+        bpy.data.actions.remove(a)
+    group, avatar = avatar_path.split("/")
+    base = f"Assets/Avatars/{group}/{avatar}"
+    import_fbx(fetch(f"{base}/Export/{avatar}_facial.fbx"))
     # The import also brings the original take; it isn't used.
     for a in list(bpy.data.actions):
         bpy.data.actions.remove(a)
     arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     mesh = next(o for o in bpy.data.objects if o.type == "MESH")
-    arm.name = args.id
-    mesh.name = f"{args.id}_body"
-    mesh.data.name = f"{args.id}_body"
+    arm.name = pid
+    mesh.name = f"{pid}_body"
+    mesh.data.name = f"{pid}_body"
     for o in bpy.data.objects:
         if o.animation_data:
             o.animation_data.action = None
 
-    rebuild_materials(mesh, f"{base}/Textures", args.tex)
+    rebuild_materials(mesh, f"{base}/Textures", tex)
     morphs = trim_shape_keys(mesh)
-    add_clips(arm)
-    kit.log(f"{args.id}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in CLIPS]}")
+    add_clips(arm, sex)
+    kit.log(f"{pid}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in CLIPS]}")
 
     for o in bpy.context.scene.objects:
         o.select_set(o in (arm, mesh))
     bpy.context.scene.render.fps = 30
     bpy.ops.export_scene.gltf(
-        filepath=str(OUT / f"{args.id}.glb"),
+        filepath=str(OUT / f"{pid}.glb"),
         export_format="GLB",
         use_selection=True,
         export_extras=True,
@@ -310,14 +338,14 @@ def main() -> None:
     )
     manifest = {
         "version": 1,
-        "id": args.id,
-        "source": f"Microsoft Rocketbox {args.avatar} (MIT)",
-        "glb": f"{args.id}.glb",
+        "id": pid,
+        "source": f"Microsoft Rocketbox {avatar} (MIT)",
+        "glb": f"{pid}.glb",
         "morphs": morphs,
         "clips": [c[0] for c in CLIPS],
         "bones": {"head": "Bip01 Head", "neck": "Bip01 Neck", "leftEye": "Bip01 LEye", "rightEye": "Bip01 REye"},
     }
-    (OUT / f"{args.id}.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (OUT / f"{pid}.json").write_text(json.dumps(manifest, indent=2) + "\n")
     kit.log("done")
 
 
