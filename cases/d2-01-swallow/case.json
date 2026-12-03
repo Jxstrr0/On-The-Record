@@ -1,0 +1,2238 @@
+{
+  "id": "d2-01-swallow",
+  "title": "R. v. Lusk",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud under $5,000 (two forged cheques)",
+    "summary": "Two Ostby Roofing cheques, $1,180 and $940, made out to Corey Lusk, 34, a roofer Bev Ostby fired in July, were cashed in October at Bridgehead Cash in Westbank, on his own licence. Bev says she never signed them. The counter camera shows his face and the swallow tattooed on his hand. He says the yard foreman, Bev's nephew, gave them to him as the wages he was still owed.",
+    "client": "lusk",
+    "prepDays": 4,
+    "lines": [
+      "d2-01.intake.amadi.01",
+      "d2-01.intake.amadi.02",
+      "d2-01.intake.player.01",
+      "d2-01.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-01.outcome.okafor.01",
+      "d2-01.outcome.lusk.01",
+      "d2-01.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-01.outcome.okafor.02",
+      "d2-01.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-01.outcome.okafor.03",
+      "d2-01.outcome.lusk.02",
+      "d2-01.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "lusk",
+      "name": "Corey Lusk",
+      "role": "your client, 34, roofer"
+    },
+    {
+      "id": "ostby",
+      "name": "Bev Ostby",
+      "role": "owner, Ostby Roofing",
+      "recurring": true
+    },
+    {
+      "id": "purcell",
+      "name": "Detective Constable Leanne Purcell",
+      "role": "Carrow Police Service, property crimes",
+      "recurring": true
+    },
+    {
+      "id": "kyle",
+      "name": "Kyle Ostby",
+      "role": "yard foreman, Ostby Roofing; Bev's nephew"
+    },
+    {
+      "id": "halvorsen",
+      "name": "Mitch Halvorsen",
+      "role": "roofer, fired from Ostby Roofing in July"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [],
+    "themes": [
+      {
+        "id": "not-her-hand",
+        "label": "Not her signature",
+        "issues": [
+          "forged"
+        ],
+        "lines": [
+          "d2-01.opening.crake.01"
+        ]
+      },
+      {
+        "id": "across-river",
+        "label": "Across the river",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "d2-01.opening.crake.02"
+        ]
+      },
+      {
+        "id": "paid-in-full",
+        "label": "Paid in full",
+        "issues": [
+          "dishonest"
+        ],
+        "lines": [
+          "d2-01.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "forged",
+      "name": "Forged",
+      "question": "Were the cheques forged?",
+      "start": 86
+    },
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did Lusk know they were forged?",
+      "start": 83
+    },
+    {
+      "id": "dishonest",
+      "name": "Dishonest",
+      "question": "Was it dishonest to take the money, or was he owed it?",
+      "start": 83
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:crown-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-lusk",
+        "label": "Meet Corey Lusk",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He says the foreman handed him the cheques.",
+        "summary": "Corey says Kyle Ostby, the yard foreman and Bev's nephew, met him at the Daybreak Donuts lot in October with two cheques: \"Bev says sorry. Here's your last pay.\" He was owed three weeks when he was fired. He has a theft conviction from 2016, for a stolen generator.",
+        "reveals": [
+          "fact:kyle-gave",
+          "fact:owed",
+          "fact:record"
+        ],
+        "lines": [
+          "d2-01.lead.lusk.01",
+          "d2-01.lead.lusk.02"
+        ]
+      },
+      {
+        "id": "texts",
+        "label": "Read the texts on Corey's phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "If Kyle set up the meeting, he did it somehow.",
+        "summary": "Kyle's texts, the week of the cheques: \"Got your last pay from Bev. Daybreak on Gault, 7.\" And the next morning: \"Cash it at Bridgehead, not our bank. Bev's embarrassed.\" Corey kept them.",
+        "requires": [
+          "fact:kyle-gave"
+        ],
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "d2-01.lead.player.01"
+        ]
+      },
+      {
+        "id": "payroll",
+        "label": "Get Ostby Roofing's payroll for July",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Was he really owed anything?",
+        "summary": "The payroll register shows three crew members let go on July 18, Corey and Mitch Halvorsen among them, with their last three weeks marked \"hold\". Never paid. Corey's held wages: $2,120. The two cheques add up to $2,120.",
+        "requires": [
+          "fact:owed"
+        ],
+        "reveals": [
+          "ev:payroll"
+        ],
+        "lines": [
+          "d2-01.lead.player.02"
+        ]
+      },
+      {
+        "id": "yard",
+        "label": "Visit the Ostby Roofing yard",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Ironbridge, behind the rail yards. Kyle runs it.",
+        "summary": "Kyle Ostby told you to get off the yard. He was holding a coffee in his right hand: a swallow tattooed between the thumb and finger, like Corey's. The supply orders pinned in the office trailer are signed \"B. Ostby\" in a hand that isn't Bev's.",
+        "reveals": [
+          "fact:matching-swallow",
+          "ev:supply-orders"
+        ],
+        "lines": [
+          "d2-01.lead.kyle.01",
+          "d2-01.lead.player.03"
+        ]
+      },
+      {
+        "id": "halvorsen",
+        "label": "Find Mitch Halvorsen",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Fired the same day as Corey.",
+        "summary": "Mitch got a cheque from Kyle too, $760, \"your last pay from Bev\". He never cashed it: the signature looked wrong. He still has it in his glovebox. The crew all got swallows together on a job in Duckwater, Kyle included.",
+        "requires": [
+          "lead:yard"
+        ],
+        "reveals": [
+          "ev:mitch-cheque",
+          "fact:crew-tattoo"
+        ],
+        "lines": [
+          "d2-01.lead.halvorsen.01",
+          "d2-01.lead.halvorsen.02"
+        ]
+      },
+      {
+        "id": "purcell",
+        "label": "Read Detective Constable Purcell's file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What made her arrest Corey?",
+        "summary": "Purcell ran a proper lineup this time: ten photos, one at a time. The Bridgehead teller stopped at Corey and wrote \"the bird on the hand\". Bev gave Purcell one name, Corey's. Purcell's note: \"Nephew spoken to by phone. Denies.\" Corey told her at his door that Kyle gave him the cheques.",
+        "reveals": [
+          "fact:bev-named",
+          "fact:told-purcell"
+        ],
+        "lines": [
+          "d2-01.lead.player.04"
+        ]
+      },
+      {
+        "id": "handwriting",
+        "label": "Hire a handwriting examiner",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Compare the cheques with whatever else carries that signature.",
+        "summary": "The examiner compares the cheques with Bev's real signature and with the supply orders from the yard. Her opinion: the cheques and the supply orders were very probably signed by the same hand, and it isn't Bev's.",
+        "requires": [
+          "ev:supply-orders"
+        ],
+        "reveals": [
+          "ev:handwriting"
+        ],
+        "lines": [
+          "d2-01.lead.player.05"
+        ]
+      },
+      {
+        "id": "bridgehead",
+        "label": "Ask Bridgehead Cash about the transaction",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The cash shop in Westbank.",
+        "summary": "The manager says they cash anything with matching ID and a face on camera, and they did. Nothing the Crown doesn't already have.",
+        "reveals": [],
+        "lines": [
+          "d2-01.lead.player.06"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-record",
+      "label": "Keep out Corey's 2016 conviction",
+      "argument": "The Crown wants to put Corey's old theft conviction to him. It says nothing about whether he knew these cheques were forged; it only invites the court to think he's the type. Needs the record from your meeting with him.",
+      "requires": [
+        "fact:record"
+      ],
+      "grantedLines": [
+        "d2-01.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d2-01.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to one count, with restitution",
+    "terms": "Corey pleads guilty to one count of fraud under $5,000, repays both cheques to Ostby Roofing, and gets a conditional discharge. The second count is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:texts",
+        "ev:payroll",
+        "ev:handwriting",
+        "fact:matching-swallow"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-01.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "owed",
+      "label": "He was owed it",
+      "summary": "Corey cashed cheques with his own name, his own licence and his own face, for money he believed was his.",
+      "themes": [
+        {
+          "id": "own-name",
+          "label": "His own name, his own face",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-01.opening.player.01"
+          ]
+        },
+        {
+          "id": "owed-pay",
+          "label": "Three weeks owed",
+          "issues": [
+            "dishonest"
+          ],
+          "lines": [
+            "d2-01.opening.player.02"
+          ]
+        },
+        {
+          "id": "bevs-word",
+          "label": "Only Bev's word",
+          "issues": [
+            "forged"
+          ],
+          "lines": [
+            "d2-01.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kyles-cheques",
+      "label": "Kyle's cheques",
+      "requires": [
+        "ev:texts"
+      ],
+      "shift": {
+        "knew": -3
+      },
+      "summary": "The yard foreman handed Corey the cheques as his back pay and told him where to cash them.",
+      "themes": [
+        {
+          "id": "handed-over",
+          "label": "Handed over in a parking lot",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-01.opening.player.04"
+          ]
+        },
+        {
+          "id": "not-our-bank",
+          "label": "\"Not our bank\"",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-01.opening.player.05"
+          ]
+        },
+        {
+          "id": "to-the-dollar",
+          "label": "To the dollar",
+          "issues": [
+            "dishonest"
+          ],
+          "lines": [
+            "d2-01.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-swallow",
+      "label": "The other swallow",
+      "requires": [
+        "ev:handwriting",
+        "fact:matching-swallow"
+      ],
+      "shift": {
+        "knew": -3
+      },
+      "summary": "Kyle signed his aunt's name on the supply orders and on these cheques, and he wears the same swallow as Corey.",
+      "themes": [
+        {
+          "id": "two-swallows",
+          "label": "Two swallows",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-01.opening.player.07"
+          ]
+        },
+        {
+          "id": "same-hand",
+          "label": "The same hand",
+          "issues": [
+            "forged",
+            "knew"
+          ],
+          "lines": [
+            "d2-01.opening.player.08"
+          ]
+        },
+        {
+          "id": "one-name",
+          "label": "One name, one phone call",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-01.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ostby",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "bev-sig",
+          "topic": "Her signature",
+          "lines": [
+            "d2-01.direct.crake.01",
+            "d2-01.direct.ostby.01"
+          ],
+          "effects": {
+            "forged": 5
+          }
+        },
+        {
+          "id": "bev-book",
+          "topic": "The stolen cheque book",
+          "lines": [
+            "d2-01.direct.crake.02",
+            "d2-01.direct.ostby.02"
+          ],
+          "effects": {
+            "forged": 3
+          }
+        },
+        {
+          "id": "bev-heard",
+          "topic": "What the crew said",
+          "lines": [
+            "d2-01.direct.crake.03",
+            "d2-01.direct.ostby.03"
+          ],
+          "effects": {
+            "knew": 4,
+            "dishonest": 3
+          },
+          "objection": "hearsay"
+        },
+        {
+          "id": "bev-paid",
+          "topic": "What he was owed",
+          "lines": [
+            "d2-01.direct.crake.04",
+            "d2-01.direct.ostby.04"
+          ],
+          "effects": {
+            "dishonest": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bev-x-payroll",
+          "kind": "impeach",
+          "topic": "Her own payroll",
+          "lines": [
+            "d2-01.cross.player.01",
+            "d2-01.cross.ostby.01"
+          ],
+          "effects": {
+            "dishonest": -6
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:payroll"
+          ],
+          "after": "said:bev-paid"
+        },
+        {
+          "id": "bev-x-kyle-signs",
+          "kind": "question",
+          "topic": "Who signs the supply orders",
+          "lines": [
+            "d2-01.cross.player.02",
+            "d2-01.cross.ostby.02"
+          ],
+          "effects": {
+            "forged": -3,
+            "knew": -2
+          },
+          "requires": [
+            "ev:supply-orders"
+          ]
+        },
+        {
+          "id": "bev-x-one-name",
+          "kind": "question",
+          "topic": "One name for the police",
+          "lines": [
+            "d2-01.cross.player.03",
+            "d2-01.cross.ostby.03"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "requires": [
+            "fact:bev-named"
+          ]
+        },
+        {
+          "id": "bev-x-nephew",
+          "kind": "press",
+          "topic": "Protecting Kyle",
+          "lines": [
+            "d2-01.cross.player.04",
+            "d2-01.cross.ostby.04"
+          ],
+          "effects": {
+            "knew": -6,
+            "forged": -2
+          },
+          "composure": 40,
+          "requires": [
+            "fact:matching-swallow"
+          ],
+          "holdLines": [
+            "d2-01.cross.ostby.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-01.broken.ostby.01"
+        ],
+        "effects": {
+          "knew": -6,
+          "dishonest": -5
+        }
+      }
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "pur-counter",
+          "topic": "The counter camera",
+          "lines": [
+            "d2-01.direct.crake.05",
+            "d2-01.direct.purcell.01"
+          ],
+          "effects": {
+            "forged": 1,
+            "dishonest": 3
+          }
+        },
+        {
+          "id": "pur-river",
+          "topic": "Why Bridgehead",
+          "lines": [
+            "d2-01.direct.crake.06",
+            "d2-01.direct.purcell.02"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        },
+        {
+          "id": "pur-lineup",
+          "topic": "A proper lineup",
+          "lines": [
+            "d2-01.direct.crake.07",
+            "d2-01.direct.purcell.03"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        },
+        {
+          "id": "pur-guess",
+          "topic": "Why he did it",
+          "lines": [
+            "d2-01.direct.crake.08",
+            "d2-01.direct.purcell.04"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation"
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-x-told",
+          "kind": "question",
+          "topic": "What he said at his door",
+          "lines": [
+            "d2-01.cross.player.05",
+            "d2-01.cross.purcell.01"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "pur-x-kyle",
+          "kind": "question",
+          "topic": "One phone call",
+          "lines": [
+            "d2-01.cross.player.06",
+            "d2-01.cross.purcell.02"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:told-purcell"
+          ]
+        },
+        {
+          "id": "pur-x-one-name",
+          "kind": "press",
+          "topic": "The only name she gave you",
+          "lines": [
+            "d2-01.cross.player.07",
+            "d2-01.cross.purcell.03"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "composure": 40,
+          "requires": [
+            "fact:bev-named"
+          ],
+          "holdLines": [
+            "d2-01.cross.purcell.04"
+          ]
+        },
+        {
+          "id": "pur-x-crew",
+          "kind": "question",
+          "topic": "The crew tattoo",
+          "lines": [
+            "d2-01.cross.player.08",
+            "d2-01.cross.purcell.05"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "requires": [
+            "fact:crew-tattoo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kyle",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "kyl-never",
+          "topic": "Did he give Lusk the cheques?",
+          "lines": [
+            "d2-01.direct.crake.09",
+            "d2-01.direct.kyle.01"
+          ],
+          "effects": {
+            "knew": 7
+          }
+        },
+        {
+          "id": "kyl-book",
+          "topic": "The cheque book",
+          "lines": [
+            "d2-01.direct.crake.10",
+            "d2-01.direct.kyle.02"
+          ],
+          "effects": {
+            "forged": 4
+          }
+        },
+        {
+          "id": "kyl-lead",
+          "topic": "Never signed her name",
+          "lines": [
+            "d2-01.direct.crake.11",
+            "d2-01.direct.kyle.03"
+          ],
+          "effects": {
+            "forged": 5,
+            "knew": 2
+          },
+          "objection": "leading",
+          "group": "sign"
+        },
+        {
+          "id": "kyl-sign",
+          "topic": "Signing for the company",
+          "lines": [
+            "d2-01.direct.crake.12",
+            "d2-01.direct.kyle.04"
+          ],
+          "effects": {
+            "forged": 2
+          },
+          "group": "sign"
+        }
+      ],
+      "cross": [
+        {
+          "id": "kyl-x-texts",
+          "kind": "impeach",
+          "topic": "His own texts",
+          "lines": [
+            "d2-01.cross.player.09",
+            "d2-01.cross.kyle.01"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "credibility": 40,
+          "requires": [
+            "ev:texts"
+          ],
+          "after": "said:kyl-never"
+        },
+        {
+          "id": "kyl-x-hand",
+          "kind": "impeach",
+          "topic": "The same hand",
+          "lines": [
+            "d2-01.cross.player.10",
+            "d2-01.cross.kyle.02"
+          ],
+          "effects": {
+            "forged": -2,
+            "knew": -7
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:handwriting"
+          ],
+          "after": "said:kyl-book"
+        },
+        {
+          "id": "kyl-x-swallow",
+          "kind": "question",
+          "topic": "His right hand",
+          "lines": [
+            "d2-01.cross.player.11",
+            "d2-01.cross.kyle.03"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "requires": [
+            "fact:matching-swallow"
+          ]
+        },
+        {
+          "id": "kyl-x-owed",
+          "kind": "press",
+          "topic": "Somebody had to pay them",
+          "lines": [
+            "d2-01.cross.player.12",
+            "d2-01.cross.kyle.04"
+          ],
+          "effects": {
+            "dishonest": -6,
+            "knew": -3
+          },
+          "composure": 40,
+          "requires": [
+            "fact:owed"
+          ],
+          "holdLines": [
+            "d2-01.cross.kyle.05"
+          ]
+        },
+        {
+          "id": "kyl-x-relevance",
+          "kind": "question",
+          "topic": "His own debts",
+          "lines": [
+            "d2-01.cross.player.13",
+            "d2-01.cross.kyle.06"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "objection": "relevance"
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-01.broken.kyle.01"
+        ],
+        "effects": {
+          "knew": -8,
+          "dishonest": -4,
+          "forged": 4
+        }
+      }
+    },
+    {
+      "id": "lusk",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:meet-lusk"
+      ],
+      "direct": [
+        {
+          "id": "lus-gave",
+          "topic": "Where the cheques came from",
+          "lines": [
+            "d2-01.direct.player.01",
+            "d2-01.direct.lusk.01"
+          ],
+          "effects": {
+            "knew": -6
+          }
+        },
+        {
+          "id": "lus-owed",
+          "topic": "What he was owed",
+          "lines": [
+            "d2-01.direct.player.02",
+            "d2-01.direct.lusk.02"
+          ],
+          "effects": {
+            "dishonest": -6
+          }
+        },
+        {
+          "id": "lus-own-name",
+          "topic": "His own licence",
+          "lines": [
+            "d2-01.direct.player.03",
+            "d2-01.direct.lusk.03"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "lus-lead",
+          "topic": "He had no idea",
+          "lines": [
+            "d2-01.direct.player.04",
+            "d2-01.direct.lusk.04"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "objection": "leading",
+          "group": "idea"
+        },
+        {
+          "id": "lus-idea",
+          "topic": "Did anything seem wrong?",
+          "lines": [
+            "d2-01.direct.player.05",
+            "d2-01.direct.lusk.05"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "group": "idea"
+        }
+      ],
+      "cross": [
+        {
+          "id": "lus-x-record",
+          "kind": "question",
+          "topic": "His 2016 conviction",
+          "lines": [
+            "d2-01.cross.crake.01",
+            "d2-01.cross.lusk.01"
+          ],
+          "effects": {
+            "knew": 5,
+            "dishonest": 3
+          },
+          "excludedBy": "exclude-record"
+        },
+        {
+          "id": "lus-x-bridgehead",
+          "kind": "question",
+          "topic": "Why Bridgehead",
+          "lines": [
+            "d2-01.cross.crake.02",
+            "d2-01.cross.lusk.02"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "lus-x-signature",
+          "kind": "question",
+          "topic": "The signature",
+          "lines": [
+            "d2-01.cross.crake.03",
+            "d2-01.cross.lusk.03"
+          ],
+          "effects": {
+            "knew": 3
+          }
+        },
+        {
+          "id": "lus-x-press",
+          "kind": "press",
+          "topic": "He knew",
+          "lines": [
+            "d2-01.cross.crake.04",
+            "d2-01.cross.lusk.04"
+          ],
+          "effects": {
+            "knew": 6,
+            "dishonest": 2
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-01.cross.lusk.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-01.broken.lusk.01"
+        ],
+        "effects": {
+          "knew": 7
+        }
+      }
+    },
+    {
+      "id": "halvorsen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "lead:halvorsen"
+      ],
+      "direct": [
+        {
+          "id": "hal-cheque",
+          "topic": "His own \"last pay\"",
+          "lines": [
+            "d2-01.direct.player.06",
+            "d2-01.direct.halvorsen.01"
+          ],
+          "effects": {
+            "knew": -6
+          }
+        },
+        {
+          "id": "hal-held",
+          "topic": "The crew that was let go",
+          "lines": [
+            "d2-01.direct.player.07",
+            "d2-01.direct.halvorsen.02"
+          ],
+          "effects": {
+            "dishonest": -5
+          }
+        },
+        {
+          "id": "hal-swallows",
+          "topic": "The swallows",
+          "lines": [
+            "d2-01.direct.player.08",
+            "d2-01.direct.halvorsen.03"
+          ],
+          "effects": {
+            "knew": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hal-x-wrong",
+          "kind": "question",
+          "topic": "It looked wrong to him",
+          "lines": [
+            "d2-01.cross.crake.05",
+            "d2-01.cross.halvorsen.01"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        },
+        {
+          "id": "hal-x-friend",
+          "kind": "question",
+          "topic": "Old friends",
+          "lines": [
+            "d2-01.cross.crake.06",
+            "d2-01.cross.halvorsen.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cheques",
+      "name": "the two cheques",
+      "description": "Ostby Roofing cheques for $1,180 and $940, payable to Corey Lusk, signed \"B. Ostby\".",
+      "side": "claim",
+      "through": [
+        "ostby",
+        "purcell"
+      ],
+      "effects": {
+        "forged": 4
+      },
+      "lines": [
+        "d2-01.exhibit.crake.01"
+      ]
+    },
+    {
+      "id": "counter-video",
+      "name": "the Bridgehead counter video",
+      "description": "The accused at the counter, his licence on the glass, a swallow tattoo on his right hand.",
+      "side": "claim",
+      "through": [
+        "purcell"
+      ],
+      "effects": {
+        "dishonest": 3
+      },
+      "lines": [
+        "d2-01.exhibit.crake.02"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "Kyle Ostby's texts",
+      "description": "\"Got your last pay from Bev. Daybreak on Gault, 7.\" \"Cash it at Bridgehead, not our bank.\"",
+      "side": "defence",
+      "through": [
+        "lusk",
+        "kyle"
+      ],
+      "effects": {
+        "knew": -4
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "d2-01.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "payroll-ex",
+      "name": "the July payroll register",
+      "description": "Three crew let go on July 18, their last three weeks marked \"hold\". Corey Lusk: $2,120.",
+      "side": "defence",
+      "through": [
+        "ostby",
+        "halvorsen"
+      ],
+      "effects": {
+        "dishonest": -5
+      },
+      "requires": [
+        "ev:payroll"
+      ],
+      "lines": [
+        "d2-01.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "mitch-cheque",
+      "name": "Mitch Halvorsen's uncashed cheque",
+      "description": "An Ostby Roofing cheque for $760 to Mitch Halvorsen, signed \"B. Ostby\" in the same hand. Never cashed.",
+      "side": "defence",
+      "through": [
+        "halvorsen"
+      ],
+      "effects": {
+        "knew": -4
+      },
+      "requires": [
+        "ev:mitch-cheque"
+      ],
+      "lines": [
+        "d2-01.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "supply-orders",
+      "name": "the yard supply orders",
+      "description": "Supply orders from the Ostby yard, signed \"B. Ostby\" by Kyle Ostby.",
+      "side": "defence",
+      "through": [
+        "ostby",
+        "kyle"
+      ],
+      "effects": {
+        "forged": -2,
+        "knew": -3
+      },
+      "requires": [
+        "ev:supply-orders"
+      ],
+      "lines": [
+        "d2-01.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-owed",
+      "party": "defence",
+      "label": "Owed to the dollar",
+      "issue": "dishonest",
+      "delta": -4,
+      "needs": [
+        "exhibit:payroll-ex"
+      ],
+      "lines": [
+        "d2-01.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-bev-paid",
+      "party": "defence",
+      "label": "\"Paid in full\"",
+      "issue": "dishonest",
+      "delta": -4,
+      "needs": [
+        "impeached:bev-x-payroll"
+      ],
+      "lines": [
+        "d2-01.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-texts",
+      "party": "defence",
+      "label": "\"Not our bank\"",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "d2-01.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-kyle-lied",
+      "party": "defence",
+      "label": "Kyle lied",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "impeached:kyl-x-texts"
+      ],
+      "lines": [
+        "d2-01.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-hand",
+      "party": "defence",
+      "label": "The same hand",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "impeached:kyl-x-hand"
+      ],
+      "lines": [
+        "d2-01.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-own-name",
+      "party": "defence",
+      "label": "His own face",
+      "issue": "knew",
+      "delta": -3,
+      "needs": [
+        "said:lus-own-name"
+      ],
+      "lines": [
+        "d2-01.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-mitch",
+      "party": "defence",
+      "label": "Mitch got one too",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:hal-cheque"
+      ],
+      "lines": [
+        "d2-01.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-told",
+      "party": "defence",
+      "label": "He said so at the door",
+      "issue": "knew",
+      "delta": -3,
+      "needs": [
+        "said:pur-x-told"
+      ],
+      "lines": [
+        "d2-01.closing.player.08"
+      ]
+    },
+    {
+      "id": "k-not-signed",
+      "party": "claim",
+      "label": "Not her signature",
+      "issue": "forged",
+      "delta": 5,
+      "needs": [
+        "said:bev-sig"
+      ],
+      "lines": [
+        "d2-01.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-river",
+      "party": "claim",
+      "label": "A shop that phones nobody",
+      "issue": "knew",
+      "delta": 4,
+      "needs": [
+        "said:pur-river"
+      ],
+      "lines": [
+        "d2-01.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-kyle-denies",
+      "party": "claim",
+      "label": "Kyle denies it",
+      "issue": "knew",
+      "delta": 4,
+      "needs": [
+        "said:kyl-never"
+      ],
+      "lines": [
+        "d2-01.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-wondered",
+      "party": "claim",
+      "label": "He knew",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "said:lus-x-press"
+      ],
+      "lines": [
+        "d2-01.closing.crake.04"
+      ]
+    },
+    {
+      "id": "k-paid",
+      "party": "claim",
+      "label": "Owed nothing",
+      "issue": "dishonest",
+      "delta": 4,
+      "needs": [
+        "said:bev-paid"
+      ],
+      "lines": [
+        "d2-01.closing.crake.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-01.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Your first file as an associate. Fraud under five thousand: two Ostby Roofing cheques, cashed at Bridgehead Cash in Westbank by a roofer Bev Ostby fired in July."
+    },
+    {
+      "id": "d2-01.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Corey Lusk. His name on the cheques, his licence on the counter, his face on the camera. And a swallow tattooed on his right hand."
+    },
+    {
+      "id": "d2-01.intake.player.01",
+      "speaker": "player",
+      "text": "The swallow from the Brandvold stills."
+    },
+    {
+      "id": "d2-01.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Purcell finally followed it up. He says the foreman handed him the cheques as his back pay. Judge Okafor, and Crake. I'm down the hall, not over your shoulder."
+    },
+    {
+      "id": "d2-01.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "Not guilty. Mr. Lusk, I accept that you cashed cheques you were handed as your wages, by a man you had every reason to trust. That isn't fraud. Someone at that roofing company has explaining to do, but not you."
+    },
+    {
+      "id": "d2-01.outcome.lusk.01",
+      "speaker": "lusk",
+      "text": "Bev still owes me three weeks. But I'll take this."
+    },
+    {
+      "id": "d2-01.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. Purcell was on the phone to the nephew before you'd packed your bag."
+    },
+    {
+      "id": "d2-01.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On the plea: guilty of one count. A conditional discharge, and restitution of both cheques to Ostby Roofing."
+    },
+    {
+      "id": "d2-01.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "A deal on your first file as an associate. It's an honest one. Don't let it be the habit."
+    },
+    {
+      "id": "d2-01.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Guilty. Mr. Lusk, a man who signs nothing can still know what he's cashing. I find you knew, or chose not to ask."
+    },
+    {
+      "id": "d2-01.outcome.lusk.02",
+      "speaker": "lusk",
+      "text": "So Kyle keeps roofing, and I get the record.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-01.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Appeal it or learn from it. Either way there's another file on your desk tomorrow."
+    },
+    {
+      "id": "d2-01.opening.crake.01",
+      "speaker": "crake",
+      "text": "Bev Ostby has signed every cheque her company has written for twenty years. She did not sign these two."
+    },
+    {
+      "id": "d2-01.opening.crake.02",
+      "speaker": "crake",
+      "text": "Ostby Roofing banks on Quarter Street. The accused took its cheques across the river, to a cash shop that doesn't phone anybody."
+    },
+    {
+      "id": "d2-01.opening.crake.03",
+      "speaker": "crake",
+      "text": "And he was owed nothing. He was paid to the day he was let go."
+    },
+    {
+      "id": "d2-01.lead.lusk.01",
+      "speaker": "lusk",
+      "text": "Kyle met me in the lot behind Daybreak Donuts on Gault. Two cheques. He said Bev was sorry and this was my last pay."
+    },
+    {
+      "id": "d2-01.lead.lusk.02",
+      "speaker": "lusk",
+      "text": "Three weeks, she owed me. I've got a record, a generator off a site in 2016. I'm not proud of it. I didn't do this."
+    },
+    {
+      "id": "d2-01.lead.player.01",
+      "speaker": "player",
+      "text": "\"Cash it at Bridgehead, not our bank. Bev's embarrassed.\" That's the foreman steering him across the river."
+    },
+    {
+      "id": "d2-01.lead.player.02",
+      "speaker": "player",
+      "text": "Eleven eighty and nine forty. Two thousand one hundred and twenty. Exactly what the payroll says she held back."
+    },
+    {
+      "id": "d2-01.lead.kyle.01",
+      "speaker": "kyle",
+      "text": "You're Corey's lawyer? Get off the yard.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-01.lead.player.03",
+      "speaker": "player",
+      "text": "He has the same swallow on his hand. And every supply order in that trailer is signed \"B. Ostby\" in his writing."
+    },
+    {
+      "id": "d2-01.lead.halvorsen.01",
+      "speaker": "halvorsen",
+      "text": "Kyle gave me one too. Seven sixty. The signature looked like a kid did it, so I never cashed it. It's in my glovebox."
+    },
+    {
+      "id": "d2-01.lead.halvorsen.02",
+      "speaker": "halvorsen",
+      "text": "The swallows? Whole crew got them in Duckwater, the summer we did the cottages. Kyle too."
+    },
+    {
+      "id": "d2-01.lead.player.04",
+      "speaker": "player",
+      "text": "\"Nephew spoken to by phone. Denies.\" One phone call, and the only name Bev gave her was Corey's."
+    },
+    {
+      "id": "d2-01.lead.player.05",
+      "speaker": "player",
+      "text": "Same hand on the cheques and the supply orders. Very probably. And not Bev's."
+    },
+    {
+      "id": "d2-01.lead.player.06",
+      "speaker": "player",
+      "text": "Matching ID, face on camera, cash in hand. Nothing new. A day gone."
+    },
+    {
+      "id": "d2-01.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "A generator in 2016 tells me nothing about two cheques in October. The conviction stays out, Ms. Crake."
+    },
+    {
+      "id": "d2-01.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "I don't know what conviction you mean, Counsel. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-01.offer.crake.01",
+      "speaker": "crake",
+      "text": "One count, restitution, a conditional discharge. He keeps working. I'm offering because you've found enough to make this messy, not because I think he's innocent."
+    },
+    {
+      "id": "d2-01.opening.player.01",
+      "speaker": "player",
+      "text": "Corey put his own licence on the counter and looked into the camera. Nobody forges a cheque and then does that."
+    },
+    {
+      "id": "d2-01.opening.player.02",
+      "speaker": "player",
+      "text": "He was owed three weeks' pay. He thought he was finally getting it."
+    },
+    {
+      "id": "d2-01.opening.player.03",
+      "speaker": "player",
+      "text": "And the only person who says these cheques are forged is the woman who never paid him."
+    },
+    {
+      "id": "d2-01.opening.player.04",
+      "speaker": "player",
+      "text": "Kyle Ostby, the foreman, Bev's nephew, handed Corey these cheques and called them his last pay."
+    },
+    {
+      "id": "d2-01.opening.player.05",
+      "speaker": "player",
+      "text": "Then he told Corey where to cash them: Bridgehead, not the company's bank."
+    },
+    {
+      "id": "d2-01.opening.player.06",
+      "speaker": "player",
+      "text": "Two thousand one hundred and twenty dollars. To the dollar, what Corey was owed."
+    },
+    {
+      "id": "d2-01.opening.player.07",
+      "speaker": "player",
+      "text": "The whole crew wears a swallow. So does the man who signed these cheques."
+    },
+    {
+      "id": "d2-01.opening.player.08",
+      "speaker": "player",
+      "text": "The hand on these cheques is the hand on every supply order in Kyle Ostby's trailer."
+    },
+    {
+      "id": "d2-01.opening.player.09",
+      "speaker": "player",
+      "text": "Bev gave the police one name. The police made one phone call to the nephew."
+    },
+    {
+      "id": "d2-01.direct.crake.01",
+      "speaker": "crake",
+      "text": "Did you sign either of these cheques?"
+    },
+    {
+      "id": "d2-01.direct.ostby.01",
+      "speaker": "ostby",
+      "text": "No. That's not my signature. I sign every cheque this company writes, and I didn't sign those."
+    },
+    {
+      "id": "d2-01.direct.crake.02",
+      "speaker": "crake",
+      "text": "Where was your cheque book in August?"
+    },
+    {
+      "id": "d2-01.direct.ostby.02",
+      "speaker": "ostby",
+      "text": "In my truck. Somebody took it out of my truck. I've been cancelling cheques ever since."
+    },
+    {
+      "id": "d2-01.direct.crake.03",
+      "speaker": "crake",
+      "text": "What did the crew tell you about Mr. Lusk?"
+    },
+    {
+      "id": "d2-01.direct.ostby.03",
+      "speaker": "ostby",
+      "text": "That he was bragging he'd get his money out of me one way or another."
+    },
+    {
+      "id": "d2-01.direct.crake.04",
+      "speaker": "crake",
+      "text": "When you let Mr. Lusk go, did you owe him anything?"
+    },
+    {
+      "id": "d2-01.direct.ostby.04",
+      "speaker": "ostby",
+      "text": "Not a cent. I paid every man in full the day I let them go."
+    },
+    {
+      "id": "d2-01.cross.player.01",
+      "speaker": "player",
+      "text": "Your payroll register, July eighteenth: three men let go, their last three weeks marked \"hold\". Never paid."
+    },
+    {
+      "id": "d2-01.cross.ostby.01",
+      "speaker": "ostby",
+      "text": "That was... we were short that month. I meant to pay them.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-01.cross.player.02",
+      "speaker": "player",
+      "text": "Who signs your name on the supply orders at the yard?"
+    },
+    {
+      "id": "d2-01.cross.ostby.02",
+      "speaker": "ostby",
+      "text": "Kyle does, when I'm on a roof. With my say-so. That's different."
+    },
+    {
+      "id": "d2-01.cross.player.03",
+      "speaker": "player",
+      "text": "You gave the police one name. Did you mention your nephew had your cheque book's truck keys?"
+    },
+    {
+      "id": "d2-01.cross.ostby.03",
+      "speaker": "ostby",
+      "text": "Kyle has keys to everything. He's family."
+    },
+    {
+      "id": "d2-01.cross.player.04",
+      "speaker": "player",
+      "text": "Your nephew wears the same swallow as Corey, signs your name every week, and you gave the police Corey's name instead of his."
+    },
+    {
+      "id": "d2-01.cross.ostby.04",
+      "speaker": "ostby",
+      "text": "He's my sister's boy! I... I didn't want it to be him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-01.cross.ostby.05",
+      "speaker": "ostby",
+      "text": "Kyle would never. I know my own family, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-01.broken.ostby.01",
+      "speaker": "ostby",
+      "text": "I knew those three were owed. I told Kyle I'd sort it. Maybe he sorted it. I didn't want to ask him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-01.direct.crake.05",
+      "speaker": "crake",
+      "text": "What does the Bridgehead camera show?"
+    },
+    {
+      "id": "d2-01.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "The accused at the counter, both cheques, his licence. The swallow on his right hand."
+    },
+    {
+      "id": "d2-01.direct.crake.06",
+      "speaker": "crake",
+      "text": "Where does Ostby Roofing bank?"
+    },
+    {
+      "id": "d2-01.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "Quarter Street, in the Flats. A teller there knows Bev's signature and would have phoned her. Bridgehead phones nobody."
+    },
+    {
+      "id": "d2-01.direct.crake.07",
+      "speaker": "crake",
+      "text": "How was he identified?"
+    },
+    {
+      "id": "d2-01.direct.purcell.03",
+      "speaker": "purcell",
+      "text": "Ten photos, one at a time, by an officer who didn't know the suspect. I've changed how I do it."
+    },
+    {
+      "id": "d2-01.direct.crake.08",
+      "speaker": "crake",
+      "text": "Why do you think he went to Westbank?"
+    },
+    {
+      "id": "d2-01.direct.purcell.04",
+      "speaker": "purcell",
+      "text": "Because he knew those cheques wouldn't survive a real bank."
+    },
+    {
+      "id": "d2-01.cross.player.05",
+      "speaker": "player",
+      "text": "What did Corey tell you when you arrested him?"
+    },
+    {
+      "id": "d2-01.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "That Kyle Ostby gave him the cheques as his last pay. It's in my notes."
+    },
+    {
+      "id": "d2-01.cross.player.06",
+      "speaker": "player",
+      "text": "How did you investigate Kyle Ostby?"
+    },
+    {
+      "id": "d2-01.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "I phoned him. He denied it."
+    },
+    {
+      "id": "d2-01.cross.player.07",
+      "speaker": "player",
+      "text": "Bev gave you one name and you followed it. Same as last year, isn't it? One name, one photo, done."
+    },
+    {
+      "id": "d2-01.cross.purcell.03",
+      "speaker": "purcell",
+      "text": "That's not fair. I ran a lineup. But... no. I didn't look past the name she gave me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-01.cross.purcell.04",
+      "speaker": "purcell",
+      "text": "I ran a proper lineup, Counsel. You can read it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-01.cross.player.08",
+      "speaker": "player",
+      "text": "Did you know the whole Ostby crew got swallow tattoos on the same job?"
+    },
+    {
+      "id": "d2-01.cross.purcell.05",
+      "speaker": "purcell",
+      "text": "No. Nobody told me that."
+    },
+    {
+      "id": "d2-01.direct.crake.09",
+      "speaker": "crake",
+      "text": "Did you give Mr. Lusk any cheques?"
+    },
+    {
+      "id": "d2-01.direct.kyle.01",
+      "speaker": "kyle",
+      "text": "Never. Why would I? He was gone in July."
+    },
+    {
+      "id": "d2-01.direct.crake.10",
+      "speaker": "crake",
+      "text": "Did you ever have the company cheque book?"
+    },
+    {
+      "id": "d2-01.direct.kyle.02",
+      "speaker": "kyle",
+      "text": "It lives in Bev's truck. I don't touch it."
+    },
+    {
+      "id": "d2-01.direct.crake.11",
+      "speaker": "crake",
+      "text": "You've never signed your aunt's name on a cheque, have you?"
+    },
+    {
+      "id": "d2-01.direct.kyle.03",
+      "speaker": "kyle",
+      "text": "Never."
+    },
+    {
+      "id": "d2-01.direct.crake.12",
+      "speaker": "crake",
+      "text": "Do you sign anything for the company?"
+    },
+    {
+      "id": "d2-01.direct.kyle.04",
+      "speaker": "kyle",
+      "text": "Supply orders. Bev's fine with that. Never a cheque."
+    },
+    {
+      "id": "d2-01.cross.player.09",
+      "speaker": "player",
+      "text": "\"Got your last pay from Bev. Daybreak on Gault, seven.\" And the next morning: \"Cash it at Bridgehead, not our bank.\" Your number, Mr. Ostby."
+    },
+    {
+      "id": "d2-01.cross.kyle.01",
+      "speaker": "kyle",
+      "text": "That's... those could be about anything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-01.cross.player.10",
+      "speaker": "player",
+      "text": "The handwriting examiner found the same hand on these cheques and on your supply orders. Yours."
+    },
+    {
+      "id": "d2-01.cross.kyle.02",
+      "speaker": "kyle",
+      "text": "Examiners say whatever they're paid to say.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-01.cross.player.11",
+      "speaker": "player",
+      "text": "Would you show the court your right hand?"
+    },
+    {
+      "id": "d2-01.cross.kyle.03",
+      "speaker": "kyle",
+      "text": "It's a swallow. Half the crew has one. So what?"
+    },
+    {
+      "id": "d2-01.cross.player.12",
+      "speaker": "player",
+      "text": "Bev held three men's wages and never paid them. You were the foreman. They were your crew. Somebody had to pay them, didn't they?"
+    },
+    {
+      "id": "d2-01.cross.kyle.04",
+      "speaker": "kyle",
+      "text": "She was never going to! Somebody had to!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-01.cross.kyle.05",
+      "speaker": "kyle",
+      "text": "Not my business what Bev pays. I run a yard.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-01.cross.player.13",
+      "speaker": "player",
+      "text": "You owe money on a boat in Duckwater, don't you?"
+    },
+    {
+      "id": "d2-01.cross.kyle.06",
+      "speaker": "kyle",
+      "text": "What's that got to do with anything?"
+    },
+    {
+      "id": "d2-01.broken.kyle.01",
+      "speaker": "kyle",
+      "text": "Fine! I wrote them. She was never going to pay them, so I did. Corey didn't know. None of them knew.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-01.direct.player.01",
+      "speaker": "player",
+      "text": "Where did you get these cheques?"
+    },
+    {
+      "id": "d2-01.direct.lusk.01",
+      "speaker": "lusk",
+      "text": "From Kyle, behind Daybreak Donuts on Gault. He said Bev was sorry and this was my last pay."
+    },
+    {
+      "id": "d2-01.direct.player.02",
+      "speaker": "player",
+      "text": "Were you owed anything when you were let go?"
+    },
+    {
+      "id": "d2-01.direct.lusk.02",
+      "speaker": "lusk",
+      "text": "Three weeks. She said the money was tight and she'd catch us up."
+    },
+    {
+      "id": "d2-01.direct.player.03",
+      "speaker": "player",
+      "text": "Why use your own licence?"
+    },
+    {
+      "id": "d2-01.direct.lusk.03",
+      "speaker": "lusk",
+      "text": "Because it was my pay. Who cashes a fake cheque on his own licence, looking right at the camera?"
+    },
+    {
+      "id": "d2-01.direct.player.04",
+      "speaker": "player",
+      "text": "You had no idea they were forged, did you?"
+    },
+    {
+      "id": "d2-01.direct.lusk.04",
+      "speaker": "lusk",
+      "text": "None."
+    },
+    {
+      "id": "d2-01.direct.player.05",
+      "speaker": "player",
+      "text": "Did anything about it seem wrong to you?"
+    },
+    {
+      "id": "d2-01.direct.lusk.05",
+      "speaker": "lusk",
+      "text": "Kyle said not to use our bank. I thought Bev was embarrassed. She'd have hated the teller knowing."
+    },
+    {
+      "id": "d2-01.cross.crake.01",
+      "speaker": "crake",
+      "text": "You were convicted of stealing a generator in 2016, weren't you?"
+    },
+    {
+      "id": "d2-01.cross.lusk.01",
+      "speaker": "lusk",
+      "text": "Yes. I paid for it."
+    },
+    {
+      "id": "d2-01.cross.crake.02",
+      "speaker": "crake",
+      "text": "Why Westbank? You live in the Flats, two blocks from Ostby's bank."
+    },
+    {
+      "id": "d2-01.cross.lusk.02",
+      "speaker": "lusk",
+      "text": "Kyle said Bridgehead. So I went to Bridgehead."
+    },
+    {
+      "id": "d2-01.cross.crake.03",
+      "speaker": "crake",
+      "text": "You'd been paid by Bev Ostby for four years. You knew her signature."
+    },
+    {
+      "id": "d2-01.cross.lusk.03",
+      "speaker": "lusk",
+      "text": "I looked at the number, not the name."
+    },
+    {
+      "id": "d2-01.cross.crake.04",
+      "speaker": "crake",
+      "text": "You knew Bev never signed those. You knew it the moment Kyle said \"not our bank\"."
+    },
+    {
+      "id": "d2-01.cross.lusk.04",
+      "speaker": "lusk",
+      "text": "Maybe I didn't want to know. It was my money!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-01.cross.lusk.05",
+      "speaker": "lusk",
+      "text": "I thought it was my pay. I still think it was my pay.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-01.broken.lusk.01",
+      "speaker": "lusk",
+      "text": "I wondered. All right? I wondered, and I cashed it anyway, because I'd been waiting three months.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-01.direct.player.06",
+      "speaker": "player",
+      "text": "Did Kyle Ostby ever give you a cheque?"
+    },
+    {
+      "id": "d2-01.direct.halvorsen.01",
+      "speaker": "halvorsen",
+      "text": "Seven hundred and sixty. \"Your last pay from Bev.\" Same week as Corey's."
+    },
+    {
+      "id": "d2-01.direct.player.07",
+      "speaker": "player",
+      "text": "Were you paid when you were let go?"
+    },
+    {
+      "id": "d2-01.direct.halvorsen.02",
+      "speaker": "halvorsen",
+      "text": "No. Three of us, the same day, all held back three weeks."
+    },
+    {
+      "id": "d2-01.direct.player.08",
+      "speaker": "player",
+      "text": "Who on the crew has a swallow tattoo?"
+    },
+    {
+      "id": "d2-01.direct.halvorsen.03",
+      "speaker": "halvorsen",
+      "text": "All of us. Duckwater, the summer we did the cottages. Kyle got his first."
+    },
+    {
+      "id": "d2-01.cross.crake.05",
+      "speaker": "crake",
+      "text": "You never cashed yours because it looked wrong. Why didn't it look wrong to Mr. Lusk?"
+    },
+    {
+      "id": "d2-01.cross.halvorsen.01",
+      "speaker": "halvorsen",
+      "text": "Corey needed the money more than I did. Maybe he didn't look as hard."
+    },
+    {
+      "id": "d2-01.cross.crake.06",
+      "speaker": "crake",
+      "text": "You and Mr. Lusk are good friends."
+    },
+    {
+      "id": "d2-01.cross.halvorsen.02",
+      "speaker": "halvorsen",
+      "text": "Fifteen years on roofs together. Doesn't change what Kyle gave me."
+    },
+    {
+      "id": "d2-01.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "The two cheques, Your Honour. Note the signature."
+    },
+    {
+      "id": "d2-01.exhibit.crake.02",
+      "speaker": "crake",
+      "text": "The counter video from Bridgehead Cash."
+    },
+    {
+      "id": "d2-01.exhibit.player.01",
+      "speaker": "player",
+      "text": "Kyle Ostby's texts to Corey, Your Honour, from Corey's phone."
+    },
+    {
+      "id": "d2-01.exhibit.player.02",
+      "speaker": "player",
+      "text": "Ostby Roofing's payroll register for July. Two thousand one hundred and twenty dollars, held."
+    },
+    {
+      "id": "d2-01.exhibit.player.03",
+      "speaker": "player",
+      "text": "Mr. Halvorsen's cheque. Same book, same signature, never cashed."
+    },
+    {
+      "id": "d2-01.exhibit.player.04",
+      "speaker": "player",
+      "text": "Supply orders from the yard trailer, all signed \"B. Ostby\"."
+    },
+    {
+      "id": "d2-01.closing.player.01",
+      "speaker": "player",
+      "text": "Two thousand one hundred and twenty dollars, held back in July. He cashed exactly what he was owed."
+    },
+    {
+      "id": "d2-01.closing.player.02",
+      "speaker": "player",
+      "text": "Ms. Ostby told you she paid every man in full. Her own payroll says she didn't."
+    },
+    {
+      "id": "d2-01.closing.player.03",
+      "speaker": "player",
+      "text": "Kyle Ostby told Corey where to cash them. Corey did as he was told."
+    },
+    {
+      "id": "d2-01.closing.player.04",
+      "speaker": "player",
+      "text": "Kyle Ostby told you he never gave Corey anything. His own texts say otherwise."
+    },
+    {
+      "id": "d2-01.closing.player.05",
+      "speaker": "player",
+      "text": "The hand on these cheques is Kyle's hand. Corey only cashed them."
+    },
+    {
+      "id": "d2-01.closing.player.06",
+      "speaker": "player",
+      "text": "His own name, his own licence, his own face on camera. That's a man collecting his wages."
+    },
+    {
+      "id": "d2-01.closing.player.07",
+      "speaker": "player",
+      "text": "Kyle handed out \"last pay\" to more than one man."
+    },
+    {
+      "id": "d2-01.closing.player.08",
+      "speaker": "player",
+      "text": "Corey named Kyle the day he was arrested, before he had a lawyer."
+    },
+    {
+      "id": "d2-01.closing.crake.01",
+      "speaker": "crake",
+      "text": "Bev Ostby didn't sign these cheques. Nobody disputes that."
+    },
+    {
+      "id": "d2-01.closing.crake.02",
+      "speaker": "crake",
+      "text": "He chose a cash shop across the river that wouldn't phone the one person who'd say no."
+    },
+    {
+      "id": "d2-01.closing.crake.03",
+      "speaker": "crake",
+      "text": "Kyle Ostby says he gave the accused nothing."
+    },
+    {
+      "id": "d2-01.closing.crake.04",
+      "speaker": "crake",
+      "text": "\"Maybe I didn't want to know.\" That's knowledge, Your Honour, with its eyes shut."
+    },
+    {
+      "id": "d2-01.closing.crake.05",
+      "speaker": "crake",
+      "text": "He was owed nothing, and took two thousand dollars."
+    },
+    {
+      "id": "d2-01.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "You put that swallow on the map for Brandvold. Now the man wearing it is your client. That's the job."
+    },
+    {
+      "id": "d2-01.recall.amadi.02",
+      "speaker": "amadi",
+      "text": "Brandvold was convicted on cheques from the same stolen book. Whatever this file turns up, his appeal lawyer will want to hear it. That's you."
+    },
+    {
+      "id": "d2-01.recall.amadi.03",
+      "speaker": "amadi",
+      "text": "Brandvold took Crake's deal on cheques from the same stolen book. Keep that in mind while you read this one."
+    },
+    {
+      "id": "d2-01.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel. I remember a witness leaving this room upset the last time you were in it. Bev Ostby is sixty and has had a bad year. Bear that in mind.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-01.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel, congratulations on the door. You were prepared in this room as a student; I'm assuming that hasn't changed."
+    },
+    {
+      "id": "d2-01.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel. New title, same courtroom. Let's not repeat your last morning in it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-01.recall.crake.01",
+      "speaker": "crake",
+      "text": "Associate now. I've stopped underestimating you. It's very tiring.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-01.recall.crake.02",
+      "speaker": "crake",
+      "text": "You've had the better of me before. I read that file again last night."
+    },
+    {
+      "id": "d2-01.recall.crake.03",
+      "speaker": "crake",
+      "text": "Associate. Let's see whether the title came with the preparation."
+    },
+    {
+      "id": "d2-01.recall.purcell.01",
+      "speaker": "purcell",
+      "text": "Ten photos this time, Counsel, one at a time. I read the transcript of your last cross. Twice."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-06-one-photo:win"
+      ],
+      "lines": [
+        "d2-01.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-06-one-photo:loss"
+      ],
+      "lines": [
+        "d2-01.recall.amadi.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-06-one-photo:partial"
+      ],
+      "lines": [
+        "d2-01.recall.amadi.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-01.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-01.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-01.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d2-01.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "unless": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d2-01.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-01.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-06-one-photo"
+      ],
+      "lines": [
+        "d2-01.recall.purcell.01"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "chalk-line",
+    "name": "A roofer's chalk line",
+    "description": "Corey Lusk's, blue chalk still in the reel. He left it at reception with a note: \"For snapping straight lines.\""
+  }
+}

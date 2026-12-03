@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Being written (a separate track from the 3D and voice work) |
+| Stage 2 cases (10 per path) | Defence: 1 of 10 (d2-01). Crown: 0 of 10. Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -35,6 +35,22 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.18.0.0.** Defence stage 2, case 1: *R. v. Lusk*
+  (fraud under $5,000, difficulty 2), the first stage 2 case, with the stage
+  2 case bible (`docs/bible/STAGE2.md`: twenty premises, the cast's arcs,
+  Hask on the stand in case 7 on each path). The man with the swallow tattoo
+  from Brandvold is charged with two Ostby cheques cashed on his own
+  licence. He says the yard foreman, Bev's nephew Kyle, handed them over as
+  the three weeks' wages Bev held back. Two good routes: Kyle's texts ("cash
+  it at Bridgehead, not our bank") or the payroll register (held wages,
+  $2,120 to the dollar); a third through the yard, Kyle's matching swallow
+  and a handwriting examiner. Kyle breaks if pressed hard enough. Judge
+  Okafor and Crake; recall scenes for both, for Purcell, and for how
+  Brandvold ended. 152 lines, about 10,900 characters. Bots (300 runs): no
+  prep loses every time; cheapest-first prep wins 84% expert, 71% average;
+  random prep 69% and 52%; Lusk alone loses; Lusk and the texts 85% and 85%;
+  Lusk and the payroll 99% and 94%.
 
 - **3 December 2026, 0.17.0.0.** Promotion. The title now lists the docket
   by stage, with a review card at the end of each: promoted if the stage
