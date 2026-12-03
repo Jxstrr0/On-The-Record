@@ -9,6 +9,7 @@ list in `game/main.ts`.
 | --- | --- | --- | --- |
 | `d1-01-porch-light` | Defence, 1 | R. v. Dupuis | Mischief under $5,000 |
 | `d1-02-bottom-rack` | Defence, 1 | R. v. Pelletier | Theft under $5,000 |
+| `d1-03-last-call` | Defence, 1 | R. v. Thibodeau | Assault causing bodily harm (self-defence) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 Script sheets (line ID, character, text, emotion, voice file name) will live

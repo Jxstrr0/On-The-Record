@@ -1,0 +1,2066 @@
+{
+  "id": "d1-03-last-call",
+  "title": "R. v. Thibodeau",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Assault causing bodily harm",
+    "summary": "At 1:40 on a Saturday morning, behind the Ballast Room in Old Market, line cook Marcus Thibodeau, 24, punched Shane Pruitt once. Pruitt fell, broke his nose and split his head on the curb. Marcus says Pruitt came at him first.",
+    "client": "thibodeau",
+    "prepDays": 4,
+    "lines": [
+      "d1-03.intake.amadi.01",
+      "d1-03.intake.amadi.02",
+      "d1-03.intake.player.01",
+      "d1-03.intake.amadi.03",
+      "d1-03.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-03.outcome.bergeron.01",
+      "d1-03.outcome.thibodeau.01",
+      "d1-03.outcome.amadi.01"
+    ],
+    "loss": [
+      "d1-03.outcome.bergeron.02",
+      "d1-03.outcome.thibodeau.02",
+      "d1-03.outcome.amadi.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "thibodeau",
+      "name": "Marcus Thibodeau",
+      "role": "the accused, 24, line cook at the Ballast Room"
+    },
+    {
+      "id": "pruitt",
+      "name": "Shane Pruitt",
+      "role": "the complainant, 31"
+    },
+    {
+      "id": "marangoni",
+      "name": "Teo Marangoni",
+      "role": "doorman, the Ballast Room"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "abernathy",
+      "name": "Grace Abernathy",
+      "role": "owner, the Midnight Perogy food truck"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.06
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:boxing"
+    ],
+    "themes": [
+      {
+        "id": "nose",
+        "label": "A broken nose and six stitches",
+        "issues": [
+          "proportion"
+        ],
+        "lines": [
+          "d1-03.opening.crake.01"
+        ]
+      },
+      {
+        "id": "go-inside",
+        "label": "He could have gone back inside",
+        "issues": [
+          "threat"
+        ],
+        "lines": [
+          "d1-03.opening.crake.02"
+        ]
+      },
+      {
+        "id": "boxer",
+        "label": "A trained boxer",
+        "issues": [
+          "proportion"
+        ],
+        "lines": [
+          "d1-03.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "force",
+      "name": "The punch",
+      "question": "Did Marcus Thibodeau hit Shane Pruitt on purpose?",
+      "start": 86
+    },
+    {
+      "id": "threat",
+      "name": "The threat",
+      "question": "Has the Crown shown there was no real threat to Marcus?",
+      "start": 90
+    },
+    {
+      "id": "proportion",
+      "name": "Proportion",
+      "question": "Was the punch more than the moment called for?",
+      "start": 79
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-report"
+    ],
+    "leads": [
+      {
+        "id": "meet-marcus",
+        "label": "Meet Marcus before his shift",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's back at work, on bail. The kitchen opens at four.",
+        "summary": "Shane Pruitt was thrown out of the bar at half past midnight after Marcus refused him a sandwich (the kitchen had closed). At 1:40 Marcus took the garbage out the staff door and Pruitt was right there: \"Remember me?\"",
+        "reveals": [
+          "fact:thrown-out",
+          "fact:staff-door"
+        ],
+        "lines": [
+          "d1-03.lead.thibodeau.01",
+          "d1-03.lead.player.01",
+          "d1-03.lead.thibodeau.02",
+          "d1-03.lead.thibodeau.03"
+        ]
+      },
+      {
+        "id": "bar-camera",
+        "label": "Ask the Ballast Room for its door camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Old Market bars keep cameras on the door. Some even record sound.",
+        "requires": [
+          "fact:thrown-out"
+        ],
+        "summary": "The front-door camera records sound (the owner put it in after a lawsuit). 12:31 a.m.: Pruitt, on his way out, tells the bouncer, \"Tell the cook I'll be waiting.\"",
+        "reveals": [
+          "ev:bar-video"
+        ],
+        "lines": [
+          "d1-03.lead.player.02"
+        ]
+      },
+      {
+        "id": "talk-teo",
+        "label": "Talk to the bouncer",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He walked Pruitt out. He came running when it was over.",
+        "summary": "Teo Marangoni heard Pruitt's threat and didn't call the police: the owner's rule is \"we handle it ourselves\". He saw only the end, and Marcus yelling for an ambulance.",
+        "reveals": [
+          "fact:thrown-out",
+          "fact:no-call"
+        ],
+        "lines": [
+          "d1-03.lead.marangoni.01",
+          "d1-03.lead.marangoni.02"
+        ]
+      },
+      {
+        "id": "ems",
+        "label": "Get the paramedics' report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Paramedics write down every mark on a patient. Every one.",
+        "summary": "One injury to the face (the nose), one scalp cut consistent with a fall onto the curb. Fresh scrapes across the knuckles of Pruitt's right hand. \"Patient heavily intoxicated.\"",
+        "reveals": [
+          "ev:ems"
+        ],
+        "lines": [
+          "d1-03.lead.player.03"
+        ]
+      },
+      {
+        "id": "walk-alley",
+        "label": "Walk the alley at closing time",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "See the staff door at one-forty on a Friday.",
+        "summary": "The staff door locks from the outside. At the alley's mouth, thirty metres off, a perogy truck does its best business of the week.",
+        "requires": [
+          "fact:staff-door"
+        ],
+        "reveals": [
+          "fact:truck"
+        ],
+        "lines": [
+          "d1-03.lead.player.04"
+        ]
+      },
+      {
+        "id": "find-grace",
+        "label": "Find the perogy truck's owner",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A food truck at the alley mouth has a front-row seat.",
+        "requires": [
+          "fact:truck"
+        ],
+        "summary": "Grace Abernathy watched Pruitt pace by the staff door and filmed when it kicked off: he lunges first. Her phone ran out of space just as Marcus swung.",
+        "reveals": [
+          "ev:phone-video"
+        ],
+        "lines": [
+          "d1-03.lead.abernathy.01",
+          "d1-03.lead.abernathy.02"
+        ]
+      },
+      {
+        "id": "ask-reyes",
+        "label": "Ask Constable Reyes what he wrote down",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "It's Reyes again. He might remember you.",
+        "summary": "Reyes wrote Marcus's whole statement this time: \"I hit him. He came at me. He's been waiting for me.\" He took the bouncer's name, not a statement.",
+        "reveals": [
+          "fact:full-quote",
+          "fact:no-statement"
+        ],
+        "lines": [
+          "d1-03.lead.reyes.01",
+          "d1-03.lead.reyes.02"
+        ]
+      },
+      {
+        "id": "pruitt-record",
+        "label": "Search for Shane Pruitt's history",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Men who wait by doors have usually done it before.",
+        "summary": "The court registry has nothing on him. Bar bans aren't public records.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-03.lead.player.05"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "whole-statement",
+      "label": "Make the Crown use the whole statement",
+      "argument": "The Crown wants \"I hit him\" from Marcus's statement and nothing after it. If any of a statement comes in, all of it does: \"He came at me. He's been waiting for me.\" Needs the officer's full note.",
+      "requires": [
+        "fact:full-quote"
+      ],
+      "grantedLines": [
+        "d1-03.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "d1-03.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to simple assault: conditional discharge",
+    "terms": "Marcus pleads guilty to plain assault, does twelve months' probation and an anger course, and has no conviction once it's done. He says he was in the wrong.",
+    "pressure": {
+      "ids": [
+        "ev:bar-video",
+        "ev:ems",
+        "ev:phone-video",
+        "fact:no-call"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-03.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "one-punch",
+      "label": "One punch, in fear",
+      "summary": "A man who'd been thrown out came at Marcus by the staff door. Marcus hit him once to stop him, and the curb did the rest.",
+      "themes": [
+        {
+          "id": "came-at",
+          "label": "He came at Marcus",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d1-03.opening.player.01"
+          ]
+        },
+        {
+          "id": "one-and-curb",
+          "label": "One punch and a curb",
+          "issues": [
+            "proportion"
+          ],
+          "lines": [
+            "d1-03.opening.player.02"
+          ]
+        },
+        {
+          "id": "called-help",
+          "label": "He called for help",
+          "issues": [
+            "proportion"
+          ],
+          "lines": [
+            "d1-03.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lying-in-wait",
+      "label": "He was waiting for Marcus",
+      "requires": [
+        "ev:bar-video"
+      ],
+      "shift": {
+        "threat": -2
+      },
+      "summary": "On the bar's own camera, Shane Pruitt promises to wait for \"the cook\". An hour later he's at the staff door. That isn't a man waiting for a cab.",
+      "themes": [
+        {
+          "id": "ill-be-waiting",
+          "label": "\"Tell the cook I'll be waiting\"",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d1-03.opening.player.04"
+          ]
+        },
+        {
+          "id": "no-cab",
+          "label": "Nobody waits for a cab at a staff door",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d1-03.opening.player.05"
+          ]
+        },
+        {
+          "id": "bar-knew",
+          "label": "The bar knew and did nothing",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d1-03.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-video",
+      "label": "The perogy truck saw it",
+      "requires": [
+        "ev:phone-video"
+      ],
+      "shift": {
+        "threat": -2
+      },
+      "summary": "A food-truck owner with no stake in this filmed the start: Pruitt lunges first. Marcus swings once, and the next thing anyone sees is Marcus calling for help.",
+      "themes": [
+        {
+          "id": "lunges-first",
+          "label": "On video, he lunges first",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d1-03.opening.player.07"
+          ]
+        },
+        {
+          "id": "neutral",
+          "label": "A witness with no side",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "d1-03.opening.player.08"
+          ]
+        },
+        {
+          "id": "then-help",
+          "label": "One swing, then help",
+          "issues": [
+            "proportion"
+          ],
+          "lines": [
+            "d1-03.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "pruitt",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "pru-why",
+          "topic": "Why he was in the alley",
+          "effects": {
+            "threat": 3
+          },
+          "lines": [
+            "d1-03.direct.crake.01",
+            "d1-03.direct.pruitt.01"
+          ]
+        },
+        {
+          "id": "pru-hit",
+          "topic": "What happened",
+          "effects": {
+            "force": 5,
+            "threat": 4
+          },
+          "lines": [
+            "d1-03.direct.crake.02",
+            "d1-03.direct.pruitt.02"
+          ]
+        },
+        {
+          "id": "pru-hurt",
+          "topic": "His injuries",
+          "effects": {
+            "force": 3,
+            "proportion": 6
+          },
+          "lines": [
+            "d1-03.direct.crake.03",
+            "d1-03.direct.pruitt.03"
+          ]
+        },
+        {
+          "id": "pru-heard",
+          "topic": "What the staff said about the accused",
+          "effects": {
+            "threat": 5
+          },
+          "objection": "hearsay",
+          "lines": [
+            "d1-03.direct.crake.04",
+            "d1-03.direct.pruitt.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pru-drinks",
+          "kind": "question",
+          "topic": "How much he'd had",
+          "effects": {
+            "threat": -3
+          },
+          "lines": [
+            "d1-03.cross.player.01",
+            "d1-03.cross.pruitt.01"
+          ]
+        },
+        {
+          "id": "pru-thrown",
+          "kind": "question",
+          "topic": "Why he left the bar",
+          "effects": {
+            "threat": -3
+          },
+          "requires": [
+            "fact:thrown-out"
+          ],
+          "lines": [
+            "d1-03.cross.player.02",
+            "d1-03.cross.pruitt.02"
+          ]
+        },
+        {
+          "id": "pru-waiting",
+          "kind": "impeach",
+          "topic": "On camera: \"Tell the cook I'll be waiting\"",
+          "effects": {
+            "threat": -8
+          },
+          "credibility": 35,
+          "after": "said:pru-why",
+          "requires": [
+            "ev:bar-video"
+          ],
+          "lines": [
+            "d1-03.cross.player.03",
+            "d1-03.cross.pruitt.03"
+          ]
+        },
+        {
+          "id": "pru-three",
+          "kind": "impeach",
+          "topic": "The paramedics found one blow, not three",
+          "effects": {
+            "proportion": -9
+          },
+          "credibility": 30,
+          "after": "said:pru-hit",
+          "requires": [
+            "ev:ems"
+          ],
+          "lines": [
+            "d1-03.cross.player.04",
+            "d1-03.cross.pruitt.04"
+          ]
+        },
+        {
+          "id": "pru-knuckles",
+          "kind": "press",
+          "topic": "His scraped knuckles",
+          "effects": {
+            "threat": -5
+          },
+          "composure": 40,
+          "requires": [
+            "ev:ems"
+          ],
+          "lines": [
+            "d1-03.cross.player.05",
+            "d1-03.cross.pruitt.05"
+          ],
+          "holdLines": [
+            "d1-03.cross.pruitt.06"
+          ]
+        },
+        {
+          "id": "pru-banned",
+          "kind": "press",
+          "topic": "His bar bans",
+          "effects": {
+            "threat": -1
+          },
+          "composure": 20,
+          "objection": "relevance",
+          "lines": [
+            "d1-03.cross.player.06",
+            "d1-03.cross.pruitt.07"
+          ],
+          "holdLines": [
+            "d1-03.cross.pruitt.08"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": -8
+        },
+        "lines": [
+          "d1-03.broken.pruitt.01"
+        ]
+      }
+    },
+    {
+      "id": "marangoni",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "teo-job",
+          "topic": "His job",
+          "effects": {
+            "force": 1
+          },
+          "lines": [
+            "d1-03.direct.crake.05",
+            "d1-03.direct.marangoni.01"
+          ]
+        },
+        {
+          "id": "teo-saw",
+          "topic": "What he saw at the back door",
+          "effects": {
+            "force": 5,
+            "proportion": 3
+          },
+          "lines": [
+            "d1-03.direct.crake.06",
+            "d1-03.direct.marangoni.02"
+          ]
+        },
+        {
+          "id": "teo-started",
+          "topic": "Who he thinks started it",
+          "effects": {
+            "threat": 6
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-03.direct.crake.07",
+            "d1-03.direct.marangoni.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "teo-one",
+          "kind": "question",
+          "topic": "What Marcus was doing when he got there",
+          "effects": {
+            "proportion": -4
+          },
+          "lines": [
+            "d1-03.cross.player.07",
+            "d1-03.cross.marangoni.01"
+          ]
+        },
+        {
+          "id": "teo-threat",
+          "kind": "question",
+          "topic": "What Pruitt said when he was walked out",
+          "effects": {
+            "threat": -4
+          },
+          "requires": [
+            "fact:thrown-out"
+          ],
+          "lines": [
+            "d1-03.cross.player.08",
+            "d1-03.cross.marangoni.02"
+          ]
+        },
+        {
+          "id": "teo-police",
+          "kind": "press",
+          "topic": "Why nobody called the police",
+          "effects": {
+            "threat": -3
+          },
+          "composure": 40,
+          "requires": [
+            "fact:no-call"
+          ],
+          "lines": [
+            "d1-03.cross.player.09",
+            "d1-03.cross.marangoni.03"
+          ],
+          "holdLines": [
+            "d1-03.cross.marangoni.04"
+          ]
+        },
+        {
+          "id": "teo-help",
+          "kind": "question",
+          "topic": "What Marcus did after",
+          "effects": {
+            "proportion": -3
+          },
+          "lines": [
+            "d1-03.cross.player.10",
+            "d1-03.cross.marangoni.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": -5
+        },
+        "lines": [
+          "d1-03.broken.marangoni.01"
+        ]
+      }
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "reyes-arrive",
+          "topic": "What he found",
+          "effects": {
+            "force": 2
+          },
+          "lines": [
+            "d1-03.direct.crake.08",
+            "d1-03.direct.reyes.01"
+          ]
+        },
+        {
+          "id": "reyes-admitted",
+          "topic": "Whether the accused admitted it",
+          "effects": {
+            "force": 6
+          },
+          "objection": "leading",
+          "excludedBy": "whole-statement",
+          "lines": [
+            "d1-03.direct.crake.09",
+            "d1-03.direct.reyes.02"
+          ]
+        },
+        {
+          "id": "reyes-injuries",
+          "topic": "The injuries",
+          "effects": {
+            "proportion": 5
+          },
+          "lines": [
+            "d1-03.direct.crake.10",
+            "d1-03.direct.reyes.03"
+          ]
+        },
+        {
+          "id": "reyes-told",
+          "topic": "What Mr. Pruitt told him",
+          "effects": {
+            "threat": 4
+          },
+          "objection": "hearsay",
+          "lines": [
+            "d1-03.direct.crake.11",
+            "d1-03.direct.reyes.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "reyes-full",
+          "kind": "question",
+          "topic": "Everything the accused said",
+          "effects": {
+            "threat": -5
+          },
+          "lines": [
+            "d1-03.cross.player.11",
+            "d1-03.cross.reyes.01"
+          ]
+        },
+        {
+          "id": "reyes-bouncer",
+          "kind": "question",
+          "topic": "Whether he took the bouncer's statement",
+          "effects": {
+            "threat": -3
+          },
+          "requires": [
+            "fact:no-statement"
+          ],
+          "lines": [
+            "d1-03.cross.player.12",
+            "d1-03.cross.reyes.02"
+          ]
+        },
+        {
+          "id": "reyes-drunk",
+          "kind": "question",
+          "topic": "Mr. Pruitt's condition",
+          "effects": {
+            "threat": -3
+          },
+          "lines": [
+            "d1-03.cross.player.13",
+            "d1-03.cross.reyes.03"
+          ]
+        },
+        {
+          "id": "reyes-hands",
+          "kind": "press",
+          "topic": "Whether he looked at Pruitt's hands",
+          "effects": {
+            "threat": -4
+          },
+          "composure": 40,
+          "requires": [
+            "ev:ems"
+          ],
+          "lines": [
+            "d1-03.cross.player.14",
+            "d1-03.cross.reyes.04"
+          ],
+          "holdLines": [
+            "d1-03.cross.reyes.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": -4
+        },
+        "lines": [
+          "d1-03.broken.reyes.01"
+        ]
+      }
+    },
+    {
+      "id": "thibodeau",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 65,
+      "requires": [
+        "lead:meet-marcus"
+      ],
+      "direct": [
+        {
+          "id": "mar-shift",
+          "topic": "His night",
+          "effects": {
+            "threat": -2
+          },
+          "lines": [
+            "d1-03.direct.player.01",
+            "d1-03.direct.thibodeau.01"
+          ]
+        },
+        {
+          "id": "mar-door",
+          "topic": "What happened at the staff door",
+          "effects": {
+            "threat": -6
+          },
+          "lines": [
+            "d1-03.direct.player.02",
+            "d1-03.direct.thibodeau.02"
+          ]
+        },
+        {
+          "id": "mar-punch",
+          "topic": "Why he punched",
+          "effects": {
+            "threat": -5,
+            "proportion": -3
+          },
+          "lines": [
+            "d1-03.direct.player.03",
+            "d1-03.direct.thibodeau.03"
+          ]
+        },
+        {
+          "id": "mar-once-lead",
+          "topic": "That he only hit him once",
+          "effects": {
+            "proportion": -6
+          },
+          "objection": "leading",
+          "group": "once",
+          "lines": [
+            "d1-03.direct.player.04",
+            "d1-03.direct.thibodeau.04"
+          ]
+        },
+        {
+          "id": "mar-once",
+          "topic": "How many times he hit him",
+          "effects": {
+            "proportion": -4
+          },
+          "group": "once",
+          "lines": [
+            "d1-03.direct.player.05",
+            "d1-03.direct.thibodeau.05"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "mar-inside",
+          "kind": "question",
+          "topic": "Why not go back inside",
+          "effects": {
+            "threat": 5,
+            "proportion": 2
+          },
+          "lines": [
+            "d1-03.cross.crake.01",
+            "d1-03.cross.thibodeau.01"
+          ]
+        },
+        {
+          "id": "mar-boxing",
+          "kind": "press",
+          "topic": "His boxing",
+          "effects": {
+            "proportion": 6
+          },
+          "composure": 35,
+          "requires": [
+            "fact:boxing"
+          ],
+          "lines": [
+            "d1-03.cross.crake.02",
+            "d1-03.cross.thibodeau.02"
+          ],
+          "holdLines": [
+            "d1-03.cross.thibodeau.03"
+          ]
+        },
+        {
+          "id": "mar-angry",
+          "kind": "question",
+          "topic": "Whether he was angry",
+          "effects": {
+            "threat": 3
+          },
+          "lines": [
+            "d1-03.cross.crake.03",
+            "d1-03.cross.thibodeau.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "proportion": 7
+        },
+        "lines": [
+          "d1-03.broken.thibodeau.01"
+        ]
+      }
+    },
+    {
+      "id": "abernathy",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "ev:phone-video"
+      ],
+      "direct": [
+        {
+          "id": "gra-where",
+          "topic": "Where she was",
+          "effects": {
+            "threat": -1
+          },
+          "lines": [
+            "d1-03.direct.player.06",
+            "d1-03.direct.abernathy.01"
+          ]
+        },
+        {
+          "id": "gra-saw",
+          "topic": "What she saw",
+          "effects": {
+            "threat": -5
+          },
+          "lines": [
+            "d1-03.direct.player.07",
+            "d1-03.direct.abernathy.02"
+          ]
+        },
+        {
+          "id": "gra-feel",
+          "topic": "How Marcus must have felt",
+          "effects": {
+            "threat": -3
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-03.direct.player.08",
+            "d1-03.direct.abernathy.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "gra-far",
+          "kind": "question",
+          "topic": "How far away she was",
+          "effects": {
+            "threat": 3
+          },
+          "lines": [
+            "d1-03.cross.crake.04",
+            "d1-03.cross.abernathy.01"
+          ]
+        },
+        {
+          "id": "gra-after",
+          "kind": "question",
+          "topic": "What happened after the video stops",
+          "effects": {
+            "proportion": 4
+          },
+          "lines": [
+            "d1-03.cross.crake.05",
+            "d1-03.cross.abernathy.02"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "injury-photos",
+      "name": "the injury photographs",
+      "description": "Hospital photographs of Mr. Pruitt's broken nose and stitched scalp.",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "pruitt"
+      ],
+      "effects": {
+        "proportion": 4
+      },
+      "lines": [
+        "d1-03.exhibit.crake.01"
+      ]
+    },
+    {
+      "id": "bar-video",
+      "name": "the bar's door camera",
+      "description": "12:31 a.m., with sound: Mr. Pruitt tells the bouncer, \"Tell the cook I'll be waiting.\"",
+      "side": "defence",
+      "through": [
+        "marangoni",
+        "pruitt"
+      ],
+      "effects": {
+        "threat": -3
+      },
+      "requires": [
+        "ev:bar-video"
+      ],
+      "lines": [
+        "d1-03.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "ems-report",
+      "name": "the paramedics' report",
+      "description": "One blow to the face, one scalp cut from a fall, fresh scrapes on Mr. Pruitt's right knuckles, heavily intoxicated.",
+      "side": "defence",
+      "through": [
+        "reyes",
+        "pruitt"
+      ],
+      "effects": {
+        "proportion": -4,
+        "threat": -2
+      },
+      "requires": [
+        "ev:ems"
+      ],
+      "lines": [
+        "d1-03.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "phone-video",
+      "name": "the perogy truck video",
+      "description": "Eleven seconds from Ms. Abernathy's phone: Mr. Pruitt lunges at Marcus by the staff door; it cuts off as Marcus swings.",
+      "side": "defence",
+      "through": [
+        "abernathy",
+        "thibodeau"
+      ],
+      "effects": {
+        "threat": -4
+      },
+      "requires": [
+        "ev:phone-video"
+      ],
+      "lines": [
+        "d1-03.exhibit.player.03",
+        "d1-03.exhibit.abernathy.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-waiting",
+      "party": "defence",
+      "label": "\"Tell the cook I'll be waiting\"",
+      "issue": "threat",
+      "delta": -5,
+      "needs": [
+        "impeached:pru-waiting"
+      ],
+      "lines": [
+        "d1-03.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-one",
+      "party": "defence",
+      "label": "One blow, not three and a kick",
+      "issue": "proportion",
+      "delta": -6,
+      "needs": [
+        "impeached:pru-three"
+      ],
+      "lines": [
+        "d1-03.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-knuckles",
+      "party": "defence",
+      "label": "He swung first",
+      "issue": "threat",
+      "delta": -5,
+      "needs": [
+        "said:pru-knuckles"
+      ],
+      "lines": [
+        "d1-03.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-teo",
+      "party": "defence",
+      "label": "The bouncer heard the threat",
+      "issue": "threat",
+      "delta": -4,
+      "needs": [
+        "said:teo-threat"
+      ],
+      "lines": [
+        "d1-03.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-towel",
+      "party": "defence",
+      "label": "He held a towel to the man's head",
+      "issue": "proportion",
+      "delta": -4,
+      "needs": [
+        "said:teo-help"
+      ],
+      "lines": [
+        "d1-03.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-whole",
+      "party": "defence",
+      "label": "\"He came at me. He's been waiting for me.\"",
+      "issue": "threat",
+      "delta": -4,
+      "needs": [
+        "said:reyes-full"
+      ],
+      "lines": [
+        "d1-03.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-video",
+      "party": "defence",
+      "label": "On video, Mr. Pruitt goes first",
+      "issue": "threat",
+      "delta": -5,
+      "needs": [
+        "exhibit:phone-video"
+      ],
+      "lines": [
+        "d1-03.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-ems",
+      "party": "defence",
+      "label": "The paramedics' count",
+      "issue": "proportion",
+      "delta": -4,
+      "needs": [
+        "exhibit:ems-report"
+      ],
+      "lines": [
+        "d1-03.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-once",
+      "party": "defence",
+      "label": "Once, then help",
+      "issue": "proportion",
+      "delta": -3,
+      "needs": [
+        "said:mar-once"
+      ],
+      "lines": [
+        "d1-03.closing.player.09"
+      ]
+    },
+    {
+      "id": "k-injury",
+      "party": "claim",
+      "label": "A broken nose and six stitches",
+      "issue": "proportion",
+      "delta": 5,
+      "needs": [
+        "said:pru-hurt"
+      ],
+      "lines": [
+        "d1-03.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-admit",
+      "party": "claim",
+      "label": "\"I hit him\"",
+      "issue": "force",
+      "delta": 5,
+      "needs": [
+        "said:reyes-admitted"
+      ],
+      "lines": [
+        "d1-03.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-inside",
+      "party": "claim",
+      "label": "He could have gone back inside",
+      "issue": "threat",
+      "delta": 4,
+      "needs": [
+        "said:mar-inside"
+      ],
+      "lines": [
+        "d1-03.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-boxer",
+      "party": "claim",
+      "label": "A trained boxer's punch",
+      "issue": "proportion",
+      "delta": 5,
+      "needs": [
+        "said:mar-boxing"
+      ],
+      "lines": [
+        "d1-03.closing.crake.04"
+      ]
+    },
+    {
+      "id": "k-saw",
+      "party": "claim",
+      "label": "Standing over him",
+      "issue": "force",
+      "delta": 3,
+      "needs": [
+        "said:teo-saw"
+      ],
+      "lines": [
+        "d1-03.closing.crake.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-03.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Assault causing bodily harm. Behind the Ballast Room in Old Market, twenty to two in the morning. A broken nose and six stitches."
+    },
+    {
+      "id": "d1-03.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Our client is the cook. Marcus Thibodeau, twenty-four. He says the other fellow came at him."
+    },
+    {
+      "id": "d1-03.intake.player.01",
+      "speaker": "player",
+      "text": "Does anyone else say so?"
+    },
+    {
+      "id": "d1-03.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "That's what the four days are for.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-03.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Judge Bergeron. Kind to witnesses, unkind to lawyers who aren't. Crake is prosecuting again, and she remembers people."
+    },
+    {
+      "id": "d1-03.lead.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "Kitchen closes at midnight. Guy wants a club sandwich at twelve-thirty, I say no, he loses it. Teo walks him out."
+    },
+    {
+      "id": "d1-03.lead.player.01",
+      "speaker": "player",
+      "text": "And at one-forty?"
+    },
+    {
+      "id": "d1-03.lead.thibodeau.02",
+      "speaker": "thibodeau",
+      "text": "I take the garbage out the back. He's standing right by the door. He goes, \"Remember me?\" and comes at me with his fist up.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.lead.thibodeau.03",
+      "speaker": "thibodeau",
+      "text": "I hit him once. He went down and his head hit the curb. That sound. I still hear it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03.lead.player.02",
+      "speaker": "player",
+      "text": "Twelve thirty-one. There he is at the front door, and there's the sound: \"Tell the cook I'll be waiting.\""
+    },
+    {
+      "id": "d1-03.lead.marangoni.01",
+      "speaker": "marangoni",
+      "text": "Yeah, he said tell the cook I'll be waiting. Guys say that every Friday."
+    },
+    {
+      "id": "d1-03.lead.marangoni.02",
+      "speaker": "marangoni",
+      "text": "The owner's got a rule: no cops unless somebody's bleeding. We handle it ourselves. Somebody was bleeding, so.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.lead.player.03",
+      "speaker": "player",
+      "text": "One blow to the face. One cut from the curb. No other marks. And \"abrasions, right knuckles, fresh\". He swung at something."
+    },
+    {
+      "id": "d1-03.lead.player.04",
+      "speaker": "player",
+      "text": "The staff door only locks from outside. And at the end of the alley, a food truck with a line of people. The Midnight Perogy."
+    },
+    {
+      "id": "d1-03.lead.abernathy.01",
+      "speaker": "abernathy",
+      "text": "That big fella paced by the back door for twenty minutes. I said to my nephew, somebody's getting it."
+    },
+    {
+      "id": "d1-03.lead.abernathy.02",
+      "speaker": "abernathy",
+      "text": "I got my phone up. There, see? He goes first. Then the stupid thing says storage full, right as the cook swings.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "After the last one, I write everything down now. The accused said, \"I hit him. He came at me. He's been waiting for me.\" All of it's in my book."
+    },
+    {
+      "id": "d1-03.lead.reyes.02",
+      "speaker": "reyes",
+      "text": "The bouncer? I got his name. It was a busy night, I didn't take a statement.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.lead.player.05",
+      "speaker": "player",
+      "text": "Court registry: nothing under Shane Pruitt. Whatever he's done in Old Market, nobody wrote it down."
+    },
+    {
+      "id": "d1-03.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Ms. Crake, you may not take the first three words of a sentence and leave the rest in the officer's notebook. Either the whole statement or none of it. The partial version is out."
+    },
+    {
+      "id": "d1-03.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I don't know what the rest of the statement says, Counsel, and neither, it seems, do you. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03.offer.crake.01",
+      "speaker": "crake",
+      "text": "Plain assault, conditional discharge, a year's probation and an anger course. He walks away with no record if he behaves. You prepare, so I'm offering. Don't make me regret it."
+    },
+    {
+      "id": "d1-03.opening.player.01",
+      "speaker": "player",
+      "text": "Marcus opened a door and found a man who had been thrown out an hour before, coming at him with his fist up."
+    },
+    {
+      "id": "d1-03.opening.player.02",
+      "speaker": "player",
+      "text": "One punch. The broken nose is that punch. The stitches are the curb."
+    },
+    {
+      "id": "d1-03.opening.player.03",
+      "speaker": "player",
+      "text": "And the first thing Marcus did after was shout for an ambulance and hold a towel to the man's head."
+    },
+    {
+      "id": "d1-03.opening.player.04",
+      "speaker": "player",
+      "text": "You'll hear Mr. Pruitt's own voice on the bar's camera: \"Tell the cook I'll be waiting.\" Then he waited."
+    },
+    {
+      "id": "d1-03.opening.player.05",
+      "speaker": "player",
+      "text": "Cabs pick up on the street, not by the garbage at the kitchen door."
+    },
+    {
+      "id": "d1-03.opening.player.06",
+      "speaker": "player",
+      "text": "The bar heard the threat, didn't call anyone, and sent Marcus out with the garbage."
+    },
+    {
+      "id": "d1-03.opening.player.07",
+      "speaker": "player",
+      "text": "There is video. You will watch Mr. Pruitt go at Marcus first."
+    },
+    {
+      "id": "d1-03.opening.player.08",
+      "speaker": "player",
+      "text": "It was filmed by a woman selling perogies who has never met either man."
+    },
+    {
+      "id": "d1-03.opening.player.09",
+      "speaker": "player",
+      "text": "One swing, and then Marcus calling for help. That's the whole fight."
+    },
+    {
+      "id": "d1-03.opening.crake.01",
+      "speaker": "crake",
+      "text": "Mr. Pruitt went to hospital with a broken nose and six stitches in his scalp. That is bodily harm by anyone's measure."
+    },
+    {
+      "id": "d1-03.opening.crake.02",
+      "speaker": "crake",
+      "text": "The accused had a door at his back. He chose to stay and fight."
+    },
+    {
+      "id": "d1-03.opening.crake.03",
+      "speaker": "crake",
+      "text": "He trains as a boxer three nights a week. He knew exactly what his punch would do."
+    },
+    {
+      "id": "d1-03.direct.crake.01",
+      "speaker": "crake",
+      "text": "Mr. Pruitt, why were you in the alley behind the Ballast Room?"
+    },
+    {
+      "id": "d1-03.direct.pruitt.01",
+      "speaker": "pruitt",
+      "text": "Waiting for a cab. That's where they pick you up."
+    },
+    {
+      "id": "d1-03.direct.crake.02",
+      "speaker": "crake",
+      "text": "What happened when the accused came out?"
+    },
+    {
+      "id": "d1-03.direct.pruitt.02",
+      "speaker": "pruitt",
+      "text": "He came out the door and went straight at me. Hit me three times. When I was down, he kicked me."
+    },
+    {
+      "id": "d1-03.direct.crake.03",
+      "speaker": "crake",
+      "text": "What were your injuries?"
+    },
+    {
+      "id": "d1-03.direct.pruitt.03",
+      "speaker": "pruitt",
+      "text": "Broken nose, six stitches in the back of my head. I couldn't work for two weeks."
+    },
+    {
+      "id": "d1-03.direct.crake.04",
+      "speaker": "crake",
+      "text": "What did the bar staff tell you about the accused that night?"
+    },
+    {
+      "id": "d1-03.direct.pruitt.04",
+      "speaker": "pruitt",
+      "text": "The waitress said he's got a temper. Everybody there knows it."
+    },
+    {
+      "id": "d1-03.cross.player.01",
+      "speaker": "player",
+      "text": "How many drinks had you had by one-forty?"
+    },
+    {
+      "id": "d1-03.cross.pruitt.01",
+      "speaker": "pruitt",
+      "text": "A few. Six, maybe seven. I was fine."
+    },
+    {
+      "id": "d1-03.cross.player.02",
+      "speaker": "player",
+      "text": "You didn't leave the bar for a cab at half past midnight. You were thrown out, weren't you?"
+    },
+    {
+      "id": "d1-03.cross.pruitt.02",
+      "speaker": "pruitt",
+      "text": "The bouncer asked me to leave. Over a sandwich. Over nothing.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03.cross.player.03",
+      "speaker": "player",
+      "text": "You told us you were waiting for a cab. On the bar's camera at twelve thirty-one you say, \"Tell the cook I'll be waiting.\" Which is true?"
+    },
+    {
+      "id": "d1-03.cross.pruitt.03",
+      "speaker": "pruitt",
+      "text": "I said that. I didn't mean anything by it. It's just a thing you say.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.cross.player.04",
+      "speaker": "player",
+      "text": "The paramedics found one blow to your face and a cut where your head hit the curb. Where are the other two punches and the kick?"
+    },
+    {
+      "id": "d1-03.cross.pruitt.04",
+      "speaker": "pruitt",
+      "text": "It happened fast. Maybe it was one. It felt like more.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.cross.player.05",
+      "speaker": "player",
+      "text": "The knuckles on your right hand were scraped raw that night. You swung first, didn't you?"
+    },
+    {
+      "id": "d1-03.cross.pruitt.05",
+      "speaker": "pruitt",
+      "text": "Fine, I swung. He was coming at me too.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03.cross.pruitt.06",
+      "speaker": "pruitt",
+      "text": "I hit the wall when I went down.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-03.cross.player.06",
+      "speaker": "player",
+      "text": "You're banned from three bars in Old Market, aren't you, Mr. Pruitt?"
+    },
+    {
+      "id": "d1-03.cross.pruitt.07",
+      "speaker": "pruitt",
+      "text": "Two. And that's got nothing to do with anything.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03.cross.pruitt.08",
+      "speaker": "pruitt",
+      "text": "I'm not answering that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03.broken.pruitt.01",
+      "speaker": "pruitt",
+      "text": "All right, I went at him. I was going to scare him. I didn't think a cook would actually swing.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03.direct.crake.05",
+      "speaker": "crake",
+      "text": "Mr. Marangoni, what do you do at the Ballast Room?"
+    },
+    {
+      "id": "d1-03.direct.marangoni.01",
+      "speaker": "marangoni",
+      "text": "Door. Six years. I check ID and I walk people out."
+    },
+    {
+      "id": "d1-03.direct.crake.06",
+      "speaker": "crake",
+      "text": "What did you see when you opened the back door?"
+    },
+    {
+      "id": "d1-03.direct.marangoni.02",
+      "speaker": "marangoni",
+      "text": "Marcus standing over him. Shane on the ground, bleeding from the head."
+    },
+    {
+      "id": "d1-03.direct.crake.07",
+      "speaker": "crake",
+      "text": "Who do you think started it?"
+    },
+    {
+      "id": "d1-03.direct.marangoni.03",
+      "speaker": "marangoni",
+      "text": "Marcus, probably. Cooks get wound up by close."
+    },
+    {
+      "id": "d1-03.cross.player.07",
+      "speaker": "player",
+      "text": "When you opened the door, was Marcus hitting anyone?"
+    },
+    {
+      "id": "d1-03.cross.marangoni.01",
+      "speaker": "marangoni",
+      "text": "No. He was just standing there. I saw the end, that's all."
+    },
+    {
+      "id": "d1-03.cross.player.08",
+      "speaker": "player",
+      "text": "What did Mr. Pruitt say when you walked him out at half past twelve?"
+    },
+    {
+      "id": "d1-03.cross.marangoni.02",
+      "speaker": "marangoni",
+      "text": "\"Tell the cook I'll be waiting.\" I figured it was talk."
+    },
+    {
+      "id": "d1-03.cross.player.09",
+      "speaker": "player",
+      "text": "You didn't call the police about that threat because the owner doesn't want police at the bar, did you?"
+    },
+    {
+      "id": "d1-03.cross.marangoni.03",
+      "speaker": "marangoni",
+      "text": "The owner's got a rule. We handle it ourselves. Maybe I should have called.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.cross.marangoni.04",
+      "speaker": "marangoni",
+      "text": "I do my job, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03.cross.player.10",
+      "speaker": "player",
+      "text": "What was Marcus doing when you got to him?"
+    },
+    {
+      "id": "d1-03.cross.marangoni.05",
+      "speaker": "marangoni",
+      "text": "Yelling at me to call an ambulance. Then he held a bar towel on Shane's head till they came."
+    },
+    {
+      "id": "d1-03.broken.marangoni.01",
+      "speaker": "marangoni",
+      "text": "I knew Shane was out back. I should have walked Marcus out with the garbage. I didn't.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03.direct.crake.08",
+      "speaker": "crake",
+      "text": "Constable, what did you find when you arrived?"
+    },
+    {
+      "id": "d1-03.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "One fifty-two a.m. Mr. Pruitt sitting against the dumpster with a towel on his head, lot of blood."
+    },
+    {
+      "id": "d1-03.direct.crake.09",
+      "speaker": "crake",
+      "text": "And the accused admitted to you that he hit Mr. Pruitt, didn't he?"
+    },
+    {
+      "id": "d1-03.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "He said, \"I hit him.\""
+    },
+    {
+      "id": "d1-03.direct.crake.10",
+      "speaker": "crake",
+      "text": "Describe Mr. Pruitt's injuries."
+    },
+    {
+      "id": "d1-03.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "The nose was clearly broken. A deep cut on the back of the scalp."
+    },
+    {
+      "id": "d1-03.direct.crake.11",
+      "speaker": "crake",
+      "text": "What did Mr. Pruitt tell you had happened?"
+    },
+    {
+      "id": "d1-03.direct.reyes.04",
+      "speaker": "reyes",
+      "text": "That he was attacked without warning by a man coming out of the staff door."
+    },
+    {
+      "id": "d1-03.cross.player.11",
+      "speaker": "player",
+      "text": "Read us everything the accused said, Constable, not just the first three words."
+    },
+    {
+      "id": "d1-03.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "\"I hit him. He came at me. He's been waiting for me.\""
+    },
+    {
+      "id": "d1-03.cross.player.12",
+      "speaker": "player",
+      "text": "Did you take a statement from the bouncer who walked Mr. Pruitt out?"
+    },
+    {
+      "id": "d1-03.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "I got his name. It was a busy night.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.cross.player.13",
+      "speaker": "player",
+      "text": "How would you describe Mr. Pruitt's condition?"
+    },
+    {
+      "id": "d1-03.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "Intoxicated. Strong smell of alcohol, slurring his words."
+    },
+    {
+      "id": "d1-03.cross.player.14",
+      "speaker": "player",
+      "text": "You never looked at Mr. Pruitt's hands, did you, Constable?"
+    },
+    {
+      "id": "d1-03.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "No. I didn't look at his hands.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.cross.reyes.05",
+      "speaker": "reyes",
+      "text": "I looked at the injuries I was called about.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03.broken.reyes.01",
+      "speaker": "reyes",
+      "text": "I had a man bleeding and a man saying he did it. I closed it on the street. I didn't ask anyone else anything.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03.direct.player.01",
+      "speaker": "player",
+      "text": "Tell us about your shift that night."
+    },
+    {
+      "id": "d1-03.direct.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "Ten hours on the line. Kitchen closed at midnight. A guy wanted a sandwich at twelve-thirty and I said no."
+    },
+    {
+      "id": "d1-03.direct.player.02",
+      "speaker": "player",
+      "text": "What happened when you took the garbage out?"
+    },
+    {
+      "id": "d1-03.direct.thibodeau.02",
+      "speaker": "thibodeau",
+      "text": "He was right by the door. He said \"Remember me?\" and came at me with his fist up.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.direct.player.03",
+      "speaker": "player",
+      "text": "Why did you hit him?"
+    },
+    {
+      "id": "d1-03.direct.thibodeau.03",
+      "speaker": "thibodeau",
+      "text": "I thought he was going to hit me. I hit him once. He went down and his head hit the curb."
+    },
+    {
+      "id": "d1-03.direct.player.04",
+      "speaker": "player",
+      "text": "You only hit him once, didn't you?"
+    },
+    {
+      "id": "d1-03.direct.thibodeau.04",
+      "speaker": "thibodeau",
+      "text": "Once."
+    },
+    {
+      "id": "d1-03.direct.player.05",
+      "speaker": "player",
+      "text": "How many times did you hit Mr. Pruitt?"
+    },
+    {
+      "id": "d1-03.direct.thibodeau.05",
+      "speaker": "thibodeau",
+      "text": "Once. Then I was yelling for Teo to call an ambulance."
+    },
+    {
+      "id": "d1-03.cross.crake.01",
+      "speaker": "crake",
+      "text": "The door was right behind you. Why not step back inside?"
+    },
+    {
+      "id": "d1-03.cross.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "It locks from outside. I didn't think. He was right there.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.cross.crake.02",
+      "speaker": "crake",
+      "text": "You box at the Ironbridge Athletic Club three nights a week, don't you?"
+    },
+    {
+      "id": "d1-03.cross.thibodeau.02",
+      "speaker": "thibodeau",
+      "text": "I train. It's exercise. I don't fight people.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03.cross.thibodeau.03",
+      "speaker": "thibodeau",
+      "text": "That's not why I hit him.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03.cross.crake.03",
+      "speaker": "crake",
+      "text": "You were angry at Mr. Pruitt after the sandwich business, weren't you?"
+    },
+    {
+      "id": "d1-03.cross.thibodeau.04",
+      "speaker": "thibodeau",
+      "text": "Annoyed. Not angry. It was a sandwich."
+    },
+    {
+      "id": "d1-03.broken.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "Okay. I was angry. He'd been mouthing off all night. Maybe I swung harder than I had to.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03.direct.player.06",
+      "speaker": "player",
+      "text": "Ms. Abernathy, where were you at one-forty that morning?"
+    },
+    {
+      "id": "d1-03.direct.abernathy.01",
+      "speaker": "abernathy",
+      "text": "In my truck at the end of that alley, same as every Friday. Perogies till three."
+    },
+    {
+      "id": "d1-03.direct.player.07",
+      "speaker": "player",
+      "text": "What did you see by the staff door?"
+    },
+    {
+      "id": "d1-03.direct.abernathy.02",
+      "speaker": "abernathy",
+      "text": "The big fella paced by that door for twenty minutes. When the cook came out, he went right at him."
+    },
+    {
+      "id": "d1-03.direct.player.08",
+      "speaker": "player",
+      "text": "How do you think Marcus felt in that moment?"
+    },
+    {
+      "id": "d1-03.direct.abernathy.03",
+      "speaker": "abernathy",
+      "text": "Terrified, I'd say. I would have been."
+    },
+    {
+      "id": "d1-03.cross.crake.04",
+      "speaker": "crake",
+      "text": "How far is your truck from that door?"
+    },
+    {
+      "id": "d1-03.cross.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Thirty metres. There's a light over the door, though. I could see fine."
+    },
+    {
+      "id": "d1-03.cross.crake.05",
+      "speaker": "crake",
+      "text": "Your video stops as the accused swings. You can't say what happened after, can you?"
+    },
+    {
+      "id": "d1-03.cross.abernathy.02",
+      "speaker": "abernathy",
+      "text": "Not on video. I saw one punch. I think. I was looking at my phone."
+    },
+    {
+      "id": "d1-03.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "Exhibit one, the photographs taken at Westbank General at three a.m."
+    },
+    {
+      "id": "d1-03.exhibit.player.01",
+      "speaker": "player",
+      "text": "The Ballast Room's front-door camera, twelve thirty-one a.m. Turn the sound up, please."
+    },
+    {
+      "id": "d1-03.exhibit.player.02",
+      "speaker": "player",
+      "text": "The paramedics' patient report, written in the ambulance at two-oh-five."
+    },
+    {
+      "id": "d1-03.exhibit.player.03",
+      "speaker": "player",
+      "text": "Eleven seconds of video from Ms. Abernathy's phone."
+    },
+    {
+      "id": "d1-03.exhibit.abernathy.01",
+      "speaker": "abernathy",
+      "text": "That's my truck's light on the left. And that's him going first."
+    },
+    {
+      "id": "d1-03.closing.player.01",
+      "speaker": "player",
+      "text": "Mr. Pruitt told you he was waiting for a cab. His own voice on camera says he was waiting for Marcus."
+    },
+    {
+      "id": "d1-03.closing.player.02",
+      "speaker": "player",
+      "text": "Three punches and a kick, he said. The paramedics found one blow and a curb."
+    },
+    {
+      "id": "d1-03.closing.player.03",
+      "speaker": "player",
+      "text": "His own knuckles were scraped raw, and he admitted it: he swung."
+    },
+    {
+      "id": "d1-03.closing.player.04",
+      "speaker": "player",
+      "text": "The bouncer heard it with his own ears an hour earlier: tell the cook I'll be waiting."
+    },
+    {
+      "id": "d1-03.closing.player.05",
+      "speaker": "player",
+      "text": "A man using too much force doesn't spend the next ten minutes holding a towel to the other man's head."
+    },
+    {
+      "id": "d1-03.closing.player.06",
+      "speaker": "player",
+      "text": "From the very first minute, Marcus told the officer the same thing he told you: he came at me."
+    },
+    {
+      "id": "d1-03.closing.player.07",
+      "speaker": "player",
+      "text": "You watched it. Mr. Pruitt goes first."
+    },
+    {
+      "id": "d1-03.closing.player.08",
+      "speaker": "player",
+      "text": "The paramedics counted one blow. Not a beating. One."
+    },
+    {
+      "id": "d1-03.closing.player.09",
+      "speaker": "player",
+      "text": "He hit him once, and then he shouted for an ambulance."
+    },
+    {
+      "id": "d1-03.closing.crake.01",
+      "speaker": "crake",
+      "text": "A broken nose and six stitches. Self-defence does not look like that."
+    },
+    {
+      "id": "d1-03.closing.crake.02",
+      "speaker": "crake",
+      "text": "He told the officer, in three words: I hit him."
+    },
+    {
+      "id": "d1-03.closing.crake.03",
+      "speaker": "crake",
+      "text": "He had a door at his back and he chose not to use it."
+    },
+    {
+      "id": "d1-03.closing.crake.04",
+      "speaker": "crake",
+      "text": "He trains three nights a week. He knows what his punch does to a face."
+    },
+    {
+      "id": "d1-03.closing.crake.05",
+      "speaker": "crake",
+      "text": "The bouncer found the accused standing over a bleeding man."
+    },
+    {
+      "id": "d1-03.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Mr. Thibodeau, I have a reasonable doubt about whether you acted in self-defence, and that doubt is yours. You are acquitted."
+    },
+    {
+      "id": "d1-03.outcome.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "They held my shifts. I can go back tonight.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. Crake will be in a mood. Buy her a coffee sometime. It won't help, but it's polite.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-03.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I'm satisfied the Crown has disproved self-defence beyond a reasonable doubt. Mr. Thibodeau, I find you guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03.outcome.thibodeau.02",
+      "speaker": "thibodeau",
+      "text": "He was waiting for me. He was waiting.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "He probably was. And we didn't prove it. Read the file again tonight, start to finish."
+    }
+  ],
+  "memento": {
+    "id": "ballast-apron",
+    "name": "A Ballast Room apron, signed by the kitchen",
+    "description": "Marcus dropped it off. Across the front, in marker: \"Kitchen's open for you any time. Even after midnight.\""
+  }
+}

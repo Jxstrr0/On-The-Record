@@ -20,7 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 2 of 6 (d1-01, d1-02). Crown: 0 of 6 |
+| Stage 1 cases (6 per path) | Defence: 3 of 6 (d1-01 to d1-03). Crown: 0 of 6 |
 
 ## Environment (checked 3 December 2026)
 
@@ -30,6 +30,19 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.6.0.0.** Case 3, *R. v. Thibodeau* (defence,
+  assault causing bodily harm, difficulty 2): a line cook punched a man who
+  was waiting for him by the staff door behind an Old Market bar.
+  Self-defence: the Crown must disprove the threat or show the punch went too
+  far. Judge Bergeron, Crown Crake (her second case against the player),
+  Constable Reyes returns. 8 leads; two good paths (the bar's door camera, or
+  a food-truck owner's phone video); a motion to make the Crown use the whole
+  of the client's statement. 144 lines, about 10,000 characters. Bots (400
+  runs): no prep loses every time; listed-order prep wins 83% expert, 73%
+  average; the video path wins 100% expert, 94% average.
+  Fixed: the issues board and verdict rounded 74.6 up to "75" while
+  calling it not proved; numbers now round down.
 
 - **3 December 2026, 0.5.0.0.** Case 2, *R. v. Pelletier* (defence, theft
   under $5,000, difficulty 2): a school bus driver stopped at Ashdown
