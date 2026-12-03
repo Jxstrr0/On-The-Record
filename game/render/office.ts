@@ -1,0 +1,293 @@
+// The 3D office: the career's home screen. A baked room (art/office/*.py)
+// with tappable objects (case file, laptop, phone, case board, record wall,
+// shelf, door). Tapping one glides the camera there and tells the screen
+// what was picked. The record wall hangs a framed result for every case on
+// the record.
+//
+// Loaded on demand, so the text game never downloads three.js.
+
+import * as THREE from 'three';
+import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type RoomCamera, type RoomManifest } from './room.ts';
+
+export interface OfficeObject {
+  name: string;
+  label: string;
+  at: THREE.Vector3Tuple;
+  radius: number;
+  camera: string;
+  action: string;
+}
+
+interface OfficeManifest extends RoomManifest {
+  objects: OfficeObject[];
+  record: { origin: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
+}
+
+/** One framed result on the record wall. */
+export interface Frame {
+  title: string;
+  /** "Won", "Partial result", "Lost". */
+  outcome: 'win' | 'partial' | 'loss';
+  label: string;
+  memento: string;
+}
+
+type Cam = RoomCamera & { aspect?: number };
+
+const OUTCOME_TEXT = { win: 'WON', partial: 'PARTIAL', loss: 'LOST' } as const;
+
+export class OfficeView {
+  readonly el: HTMLElement;
+  readonly objects: OfficeObject[];
+  /** Called when the player taps an object (after the camera arrives). */
+  onPick: ((o: OfficeObject) => void) | null = null;
+  private renderer: THREE.WebGLRenderer;
+  private scene = new THREE.Scene();
+  private camera = new THREE.PerspectiveCamera(45, 1, 0.05, 80);
+  private cams = new Map<string, Cam>();
+  private shot: Cam | null = null;
+  private from = { pos: new THREE.Vector3(), target: new THREE.Vector3(), fov: 45 };
+  private to = { pos: new THREE.Vector3(), target: new THREE.Vector3(), fov: 45 };
+  private glide = 1;
+  private target = new THREE.Vector3();
+  private timer = new THREE.Timer();
+  private resize: ResizeObserver;
+  private disposed = false;
+  private frames = new THREE.Group();
+  private manifest: OfficeManifest;
+  private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private pointer = new THREE.Vector2();
+  private ray = new THREE.Raycaster();
+
+  private constructor(el: HTMLElement, canvas: HTMLCanvasElement, manifest: OfficeManifest) {
+    this.el = el;
+    this.manifest = manifest;
+    this.objects = manifest.objects;
+    this.renderer = makeRenderer(canvas);
+    for (const c of manifest.cameras) this.cams.set(c.name, c);
+    this.scene.background = new THREE.Color('#b9c6d6');
+    this.scene.add(this.frames);
+    this.resize = new ResizeObserver(() => this.fit());
+    this.resize.observe(el);
+    canvas.addEventListener('click', (e) => this.tap(e));
+  }
+
+  static async open(base: string, room = 'office1'): Promise<OfficeView> {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'office__canvas';
+    const el = document.createElement('div');
+    el.className = 'office__view';
+    el.append(canvas);
+    const dir = `${base}proof/court/`;
+    const manifest = (await fetch(`${dir}${room}.json`).then((r) => {
+      if (!r.ok) throw new Error('No office');
+      return r.json();
+    })) as OfficeManifest;
+    const view = new OfficeView(el, canvas, manifest);
+    const loaders = makeLoaders(view.renderer, base);
+    const group = await loadRoom(view.renderer, loaders, dir, manifest);
+    view.scene.add(group);
+    addLiveLight(view.scene, new THREE.Vector3(0, 1, 0), view.renderer);
+    view.go('wide', true);
+    view.start();
+    return view;
+  }
+
+  /** Glide (or cut) to a named camera. */
+  go(name: string, cut = false): void {
+    const c = this.cams.get(name) ?? this.cams.get('wide');
+    if (!c) return;
+    this.shot = c;
+    this.from.pos.copy(this.camera.position);
+    this.from.target.copy(this.target);
+    this.from.fov = this.camera.fov;
+    this.to.pos.set(...c.position);
+    this.to.target.set(...c.target);
+    this.to.fov = this.fovFor(c);
+    this.glide = cut || this.reduced ? 1 : 0;
+    if (this.glide === 1) this.apply(1);
+  }
+
+  /** Pick an object by name, as if tapped (for the buttons under the view). */
+  pick(name: string): void {
+    const o = this.objects.find((x) => x.name === name);
+    if (!o) return;
+    this.go(o.camera);
+    const wait = this.reduced ? 0 : 700;
+    window.setTimeout(() => this.onPick?.(o), wait);
+  }
+
+  private tap(e: MouseEvent): void {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    this.pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    this.ray.setFromCamera(this.pointer, this.camera);
+    // nearest object whose sphere the tap passes through
+    let best: OfficeObject | null = null;
+    let bestDist = Infinity;
+    const sphere = new THREE.Sphere();
+    const hit = new THREE.Vector3();
+    for (const o of this.objects) {
+      sphere.set(new THREE.Vector3(...o.at), o.radius);
+      if (this.ray.ray.intersectSphere(sphere, hit)) {
+        const d = hit.distanceTo(this.ray.ray.origin);
+        if (d < bestDist) {
+          bestDist = d;
+          best = o;
+        }
+      }
+    }
+    if (best) this.pick(best.name);
+  }
+
+  /** Hang a frame on the record wall for every case on the record. */
+  setRecord(frames: Frame[]): void {
+    for (const m of [...this.frames.children]) {
+      const mesh = m as THREE.Mesh;
+      mesh.geometry.dispose();
+      for (const mat of mesh.material as THREE.MeshBasicMaterial[]) {
+        mat.map?.dispose();
+        mat.dispose();
+      }
+    }
+    this.frames.clear();
+    const rec = this.manifest.record;
+    const cols = 4;
+    const fw = 0.5;
+    const fh = 0.38;
+    const gapX = (rec.width - cols * fw) / (cols + 1);
+    const rows = Math.max(1, Math.ceil(frames.length / cols));
+    const gapY = Math.max(0.08, (rec.height - rows * fh) / (rows + 1));
+    // The wall faces +x in three.js: frames lie in the z-y plane.
+    const normal = new THREE.Vector3(...rec.normal);
+    const across = new THREE.Vector3(0, 0, 1).cross(normal).lengthSq() > 0.5 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(1, 0, 0);
+    const o = new THREE.Vector3(...rec.origin);
+    frames.forEach((f, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const x = -rec.width / 2 + gapX + col * (fw + gapX) + fw / 2;
+      const y = rec.height - gapY - row * (fh + gapY) - fh / 2;
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, 0.025), this.frameMaterials(f));
+      mesh.position.copy(o).addScaledVector(across, x).add(new THREE.Vector3(0, y, 0)).addScaledVector(normal, 0.0125);
+      mesh.lookAt(mesh.position.clone().add(normal));
+      // a slight hand-hung tilt
+      mesh.rotateZ(((i * 37) % 5 - 2) * 0.004);
+      this.frames.add(mesh);
+    });
+  }
+
+  private frameMaterials(f: Frame): THREE.Material[] {
+    const w = 512;
+    const h = 390;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const g = c.getContext('2d');
+    if (g) {
+      // black frame, ivory mat, the result printed like a certificate
+      g.fillStyle = '#1d1c1a';
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = '#faf9f5';
+      g.fillRect(22, 22, w - 44, h - 44);
+      g.strokeStyle = '#c9c4b8';
+      g.lineWidth = 2;
+      g.strokeRect(44, 44, w - 88, h - 88);
+      g.fillStyle = f.outcome === 'win' ? '#7b3fc4' : f.outcome === 'partial' ? '#9a7444' : '#5c5f64';
+      g.font = '700 54px "Space Grotesk", system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.fillText(OUTCOME_TEXT[f.outcome], w / 2, 130);
+      g.fillStyle = '#141413';
+      g.font = '500 34px "Space Grotesk", system-ui, sans-serif';
+      wrap(g, f.title, w / 2, 192, w - 120, 40);
+      g.fillStyle = '#5c5f64';
+      g.font = '400 24px "Space Grotesk", system-ui, sans-serif';
+      wrap(g, f.label, w / 2, 290, w - 120, 28);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    const edge = new THREE.MeshBasicMaterial({ color: '#1d1c1a' });
+    const face = new THREE.MeshBasicMaterial({ map: tex });
+    // BoxGeometry faces: +x, -x, +y, -y, +z (front), -z
+    return [edge, edge, edge, edge, face, edge];
+  }
+
+  private fovFor(c: Cam): number {
+    const w = this.el.clientWidth || 1;
+    const h = this.el.clientHeight || 1;
+    const aspect = w / h;
+    const designed = c.aspect ?? 16 / 9;
+    const v = THREE.MathUtils.degToRad(c.fov);
+    const hDesigned = 2 * Math.atan(Math.tan(v / 2) * designed);
+    const need = 2 * Math.atan(Math.tan((hDesigned * 0.8) / 2) / aspect);
+    return THREE.MathUtils.radToDeg(Math.min(Math.max(v, need), THREE.MathUtils.degToRad(80)));
+  }
+
+  private fit(): void {
+    const w = this.el.clientWidth || 1;
+    const h = this.el.clientHeight || 1;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    if (this.shot) {
+      this.to.fov = this.fovFor(this.shot);
+      if (this.glide >= 1) this.apply(1);
+    }
+    this.camera.updateProjectionMatrix();
+  }
+
+  private apply(k: number): void {
+    // ease in and out
+    const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    this.camera.position.lerpVectors(this.from.pos, this.to.pos, e);
+    this.target.lerpVectors(this.from.target, this.to.target, e);
+    this.camera.fov = this.from.fov + (this.to.fov - this.from.fov) * e;
+    this.camera.lookAt(this.target);
+    this.camera.updateProjectionMatrix();
+  }
+
+  private start(): void {
+    this.renderer.setAnimationLoop(() => {
+      if (this.disposed) return;
+      this.timer.update();
+      const dt = Math.min(this.timer.getDelta(), 0.1);
+      if (this.glide < 1) {
+        this.glide = Math.min(1, this.glide + dt / 0.8);
+        this.apply(this.glide);
+      }
+      this.renderer.render(this.scene, this.camera);
+    });
+  }
+
+  dispose(): void {
+    this.disposed = true;
+    this.renderer.setAnimationLoop(null);
+    this.resize.disconnect();
+    this.scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry.dispose();
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const m of mats as THREE.MeshBasicMaterial[]) {
+        for (const t of [m.map, m.lightMap]) t?.dispose();
+        m.dispose();
+      }
+    });
+    this.renderer.dispose();
+    this.el.remove();
+  }
+}
+
+/** Centred text, wrapped to a width, at most three lines. */
+function wrap(g: CanvasRenderingContext2D, text: string, x: number, y: number, width: number, lh: number): void {
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let line = '';
+  for (const w of words) {
+    const next = line ? `${line} ${w}` : w;
+    if (g.measureText(next).width > width && line) {
+      lines.push(line);
+      line = w;
+    } else line = next;
+  }
+  if (line) lines.push(line);
+  lines.slice(0, 3).forEach((l, i) => g.fillText(l, x, y + i * lh));
+}

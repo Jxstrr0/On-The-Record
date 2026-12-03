@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "quality": "preview",
+  "baked": true,
+  "lightmapSize": 2048,
+  "lightmapScale": 2.5,
+  "samples": 128,
+  "blender": "5.3.0",
+  "files": {
+    "glb": "provincial.glb",
+    "props": "provincial_props.glb",
+    "lightmap": "provincial_lightmap.ktx2"
+  },
+  "marks": {
+    "judge": {
+      "feet": [
+        0,
+        0.28,
+        -3.25
+      ],
+      "face": [
+        0,
+        1.5,
+        2
+      ],
+      "seated": true
+    },
+    "clerk": {
+      "feet": [
+        -1,
+        -0.42,
+        -1.55
+      ],
+      "face": [
+        -1,
+        1.2,
+        3
+      ],
+      "seated": true
+    },
+    "witness": {
+      "feet": [
+        3.85,
+        0.3,
+        -1.2
+      ],
+      "face": [
+        -0.5,
+        1.6,
+        1
+      ],
+      "seated": false
+    },
+    "crown": {
+      "feet": [
+        2,
+        0,
+        2.35
+      ],
+      "face": [
+        0,
+        2,
+        -3
+      ],
+      "seated": false
+    },
+    "crown2": {
+      "feet": [
+        3.3,
+        -0.42,
+        2.35
+      ],
+      "face": [
+        2,
+        1.5,
+        -3
+      ],
+      "seated": true
+    },
+    "defence": {
+      "feet": [
+        -2,
+        0,
+        2.35
+      ],
+      "face": [
+        0,
+        2,
+        -3
+      ],
+      "seated": false
+    },
+    "accused": {
+      "feet": [
+        -3.3,
+        -0.42,
+        2.35
+      ],
+      "face": [
+        -1,
+        1.5,
+        -3
+      ],
+      "seated": true
+    },
+    "sheriff": {
+      "feet": [
+        -4.85,
+        0,
+        -0.2
+      ],
+      "face": [
+        0,
+        1.6,
+        1
+      ],
+      "seated": false
+    }
+  },
+  "cameras": [
+    {
+      "name": "wide",
+      "position": [
+        3.2,
+        3,
+        7.2
+      ],
+      "target": [
+        -0.4,
+        1.2,
+        -2.2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "judge",
+      "position": [
+        0.35,
+        1.45,
+        0.6
+      ],
+      "target": [
+        0,
+        1.78,
+        -3.25
+      ],
+      "fov": 26
+    },
+    {
+      "name": "witness",
+      "position": [
+        -0.9,
+        1.5,
+        0.4
+      ],
+      "target": [
+        3.85,
+        1.72,
+        -1.2
+      ],
+      "fov": 22
+    },
+    {
+      "name": "crown",
+      "position": [
+        0.9,
+        1.55,
+        -1
+      ],
+      "target": [
+        2,
+        1.5,
+        2.35
+      ],
+      "fov": 28
+    },
+    {
+      "name": "defence",
+      "position": [
+        -0.9,
+        1.55,
+        -1
+      ],
+      "target": [
+        -2,
+        1.5,
+        2.35
+      ],
+      "fov": 28
+    },
+    {
+      "name": "crown_cross",
+      "position": [
+        1.3,
+        1.78,
+        3.05
+      ],
+      "target": [
+        3.85,
+        1.6,
+        -1.2
+      ],
+      "fov": 30
+    },
+    {
+      "name": "defence_cross",
+      "position": [
+        -2.7,
+        1.8,
+        3.1
+      ],
+      "target": [
+        3.85,
+        1.6,
+        -1.2
+      ],
+      "fov": 30
+    },
+    {
+      "name": "gallery",
+      "position": [
+        0.6,
+        2.4,
+        -2
+      ],
+      "target": [
+        -0.4,
+        1,
+        5.6
+      ],
+      "fov": 42
+    },
+    {
+      "name": "bench_wide",
+      "position": [
+        -3.6,
+        1.65,
+        2.9
+      ],
+      "target": [
+        1.2,
+        1.6,
+        -2.6
+      ],
+      "fov": 46
+    }
+  ]
+}

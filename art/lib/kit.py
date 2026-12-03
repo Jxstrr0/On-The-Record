@@ -43,6 +43,56 @@ def polyhaven(asset: str, res: str = "1k", kind: str = "diff") -> Path:
     return path
 
 
+def _get(url: str) -> bytes:
+    """Fetch a URL. Poly Haven's API refuses Python's default user agent."""
+    req = urllib.request.Request(url, headers={"User-Agent": "on-the-record-art-build"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def polyhaven_model(asset: str, res: str = "1k") -> Path:
+    """Download a Poly Haven model (glTF, its .bin and textures) once and
+    return the cached .gltf path. Each model used must be in CREDITS.md."""
+    import json as _json
+
+    folder = CACHE / "models" / f"{asset}_{res}"
+    gltf = folder / f"{asset}.gltf"
+    if gltf.exists():
+        return gltf
+    folder.mkdir(parents=True, exist_ok=True)
+    files = _json.loads(_get(f"https://api.polyhaven.com/files/{asset}"))["gltf"][res]["gltf"]
+    for rel, info in files.get("include", {}).items():
+        target = folder / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        log(f"downloading {info['url']}")
+        target.write_bytes(_get(info["url"]))
+    log(f"downloading {files['url']}")
+    gltf.write_bytes(_get(files["url"]))
+    return gltf
+
+
+def import_model(path: Path) -> list[bpy.types.Object]:
+    """Import a glTF file and return its mesh objects, parents applied, so
+    each can be placed on its own."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    new = [o for o in bpy.data.objects if o not in before]
+    meshes = [o for o in new if o.type == "MESH"]
+    for o in meshes:
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = mw
+    bpy.context.view_layer.update()
+    for o in new:
+        if o.type != "MESH":
+            bpy.data.objects.remove(o)
+    # Bake the transform into the mesh so placing it later starts from zero.
+    for o in meshes:
+        o.data.transform(o.matrix_world)
+        o.matrix_world = Matrix.Identity(4)
+    return meshes
+
+
 # ---------------------------------------------------------------------------
 # Scene setup
 
@@ -63,8 +113,8 @@ def hex_to_linear(h: str) -> tuple[float, float, float]:
 
 
 def make_material(name: str, spec: dict) -> bpy.types.Material:
-    """spec: color (hex), roughness, metallic, texture (Poly Haven id), tile (m),
-    kind (baked | glass | dynamic). `kind` goes to the glTF extras for the game."""
+    """spec: color (hex), roughness, metallic, texture (Poly Haven id) or image
+    (a local file), tile (m), kind (baked | glass | unlit | dynamic). `kind` goes to the glTF extras for the game."""
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -73,8 +123,10 @@ def make_material(name: str, spec: dict) -> bpy.types.Material:
     bsdf.inputs["Base Color"].default_value = (r, g, b, 1)
     bsdf.inputs["Roughness"].default_value = spec.get("roughness", 0.6)
     bsdf.inputs["Metallic"].default_value = spec.get("metallic", 0.0)
-    if "texture" in spec:
-        img = bpy.data.images.load(str(polyhaven(spec["texture"])))
+    if "texture" in spec or "image" in spec:
+        # a Poly Haven texture, or a picture made by the build script
+        src = spec["image"] if "image" in spec else polyhaven(spec["texture"])
+        img = bpy.data.images.load(str(src))
         img.colorspace_settings.name = "sRGB"
         node = nt.nodes.new("ShaderNodeTexImage")
         node.image = img

@@ -284,16 +284,68 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .prompt { margin: 0 0 0.2rem; font-weight: 500; }
 .record { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; }
 
+/* The 3D courtroom over the trial text (game/ui/court-stage.ts). */
+.stage { position: relative; height: 38svh; min-height: 12rem; background: #d9dde3; overflow: hidden; }
+.stage--off, .stage--failed { height: auto; min-height: 0; background: none; }
+.stage--failed .stage__toggle, .stage--failed .stage__caption { display: none; }
+.court, .court__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage__caption {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.5rem;
+  background: rgb(20 20 19 / 0.72);
+  color: #faf9f5;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.stage__caption:empty, .stage--off .stage__caption { display: none; }
+.stage__who { font-weight: 700; color: #e9dcff; }
+.stage__toggle { position: absolute; top: 0.5rem; right: 0.5rem; }
+.stage--off .stage__toggle { position: static; margin: 0.4rem 1rem; }
+.stage--loading::after {
+  content: 'Opening the courtroom…';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #141413;
+  font-size: 0.95rem;
+}
+
 .result--win { border-color: var(--accent); }
 .result__outcome { font-weight: 700; }
 
 @media (min-width: 900px) {
-  .screen--trial { display: grid; grid-template-columns: 1fr 24rem; grid-template-rows: auto auto 1fr; }
+  .screen--trial { display: grid; grid-template-columns: 1fr 24rem; grid-template-rows: auto auto auto 1fr; }
   .screen--trial .bar { grid-column: 1 / -1; }
-  .screen--trial .board { grid-column: 1 / -1; }
-  .screen--trial .log { grid-column: 1; }
-  .screen--trial .actions { grid-column: 2; max-height: none; border-top: 0; border-left: 1px solid var(--line); }
+  .screen--trial .board { grid-column: 1 / -1; grid-row: 2; }
+  .screen--trial .stage { grid-column: 1; grid-row: 3; height: 46svh; }
+  .screen--trial .log { grid-column: 1; grid-row: 4; }
+  .screen--trial .actions { grid-column: 2; grid-row: 3 / span 2; max-height: none; border-top: 0; border-left: 1px solid var(--line); }
 }
+
+/* ---- The 3D office (game/ui/office-screen.ts) ---- */
+.screen--office { min-height: 100svh; }
+.office__stage { position: relative; height: 52svh; min-height: 14rem; background: #b9c6d6; overflow: hidden; }
+.office__stage--failed { display: none; }
+.office__stage--loading::after {
+  content: 'Opening the office…';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #141413;
+}
+.office__view, .office__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.office__canvas { cursor: pointer; touch-action: manipulation; }
+.office__objects { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 1rem; border-bottom: 1px solid var(--line); }
+.office__sheet { padding: 0.6rem 1rem 1.2rem; display: grid; gap: 0.5rem; }
+.office__h { margin: 0.2rem 0 0; font-size: 1.05rem; }
+.office__sheet p { margin: 0; }
 
 /* ---- 3D pipeline test (?proof=1) ---- */
 .title__extra { margin: 0.25rem 0 0; font-size: 0.9rem; }

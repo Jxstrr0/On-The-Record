@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       quality:
-        description: 'preview = 1024 px lightmap, about 6 minutes; full = 2048 px, about 30 minutes'
+        description: 'preview = quicker bake, about 40 minutes for all three rooms; full = the final bake, up to about four hours'
         type: choice
         options: [preview, full]
         default: preview
@@ -39,7 +39,7 @@ jobs:
     if: github.ref != 'refs/heads/main'
     # Standard runner only: larger runners are always billed.
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,6 +83,12 @@ jobs:
       - name: Courtroom corner (${{ inputs.quality }})
         run: ~/blender/blender --background --factory-startup --python art/court/corner.py -- --quality ${{ inputs.quality }}
 
+      - name: Provincial Court (${{ inputs.quality }})
+        run: ~/blender/blender --background --factory-startup --python art/court/provincial.py -- --quality ${{ inputs.quality }}
+
+      - name: Stage 1 office (${{ inputs.quality }})
+        run: ~/blender/blender --background --factory-startup --python art/office/stage1.py -- --quality ${{ inputs.quality }}
+
       - name: The cast (art/people/cast.json)
         run: ~/blender/blender --background --factory-startup --python art/people/build.py -- --all
 
@@ -95,6 +101,7 @@ jobs:
           name: build-3d
           path: |
             art/out/court/
+            art/out/office/
             public/proof/
           retention-days: 14
 
@@ -131,7 +138,9 @@ jobs:
             rm -rf public/proof/court public/proof/people
             cp -r "$BUILD_DL/public/proof/court" "$BUILD_DL/public/proof/people" public/proof/
             cp "$BUILD_DL"/art/out/court/*.jpg art/out/court/
-            git add -A public/proof art/out/court
+            mkdir -p art/out/office
+            cp "$BUILD_DL"/art/out/office/*.jpg art/out/office/
+            git add -A public/proof art/out/court art/out/office
             if git diff --cached --quiet; then
               echo "nothing changed"
               exit 0

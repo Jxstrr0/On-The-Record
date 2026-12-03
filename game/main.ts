@@ -21,6 +21,7 @@ import { canChoosePath, choosePath, tally, type CareerPath } from './rules/caree
 import { renderCareer } from './ui/career.ts';
 import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
 import { renderTitle } from './ui/title.ts';
+import { renderOffice } from './ui/office-screen.ts';
 
 /** Each path's cases, stage 1, in the order a career plays them. */
 const PATHS: Record<CareerPath, CaseFile[]> = {
@@ -49,10 +50,30 @@ function title(): void {
     },
     cases: docket(career, cases),
     saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
-    onPlay: (caseId, fresh) => {
-      const c = ALL.find((x) => x.id === caseId);
-      if (c) new PlayScreen(app, c, title, fresh);
-    },
+    onPlay: (caseId, fresh) => play(caseId, fresh),
+    onDesk: desk,
+  });
+  window.scrollTo(0, 0);
+}
+
+function play(caseId: string, fresh: boolean): void {
+  const c = ALL.find((x) => x.id === caseId);
+  if (app && c) new PlayScreen(app, c, title, fresh);
+}
+
+/** The 3D office: the career's home (docs/HANDOFF.md section 6). */
+function desk(): void {
+  if (!app) return;
+  const career = loadCareer();
+  const savedCase = ALL.find((c) => loadRun(c.id) !== null);
+  renderOffice(app, {
+    path: career.path,
+    record: career.record,
+    cases: docket(career, PATHS[career.path]),
+    saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
+    onPlay: play,
+    onCareer: () => renderCareer(app, desk),
+    onBack: title,
   });
   window.scrollTo(0, 0);
 }
