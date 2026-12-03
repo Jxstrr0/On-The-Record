@@ -1,0 +1,546 @@
+// The text prototype: plays a whole case on the phone with no graphics.
+// Intake, investigation, pretrial, trial, verdict. The 3D office and
+// courtroom replace the backdrop later; the rules underneath stay the same.
+
+import { CaseRun } from '../rules/caserun.ts';
+import { GROUND_LABEL } from '../rules/stock.ts';
+import { TUNING } from '../rules/tuning.ts';
+import { threshold } from '../rules/verdict.ts';
+import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
+import type { CaseFile, Ground, Lead } from '../rules/types.ts';
+import { el } from './dom.ts';
+import { clearRun, loadRun, saveRun } from './save.ts';
+
+const KIND_LABEL: Record<Lead['kind'], string> = {
+  interview: 'Interview',
+  records: 'Records',
+  scene: 'Scene visit',
+  expert: 'Expert',
+};
+
+export class PlayScreen {
+  private run: CaseRun;
+  private root: HTMLElement;
+  private onQuit: () => void;
+  /** Themes or closing points ticked but not yet confirmed. */
+  private picks = new Set<string>();
+  /** How many trial log entries have been drawn already. */
+  private drawn = 0;
+  private recordOpen = false;
+
+  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false) {
+    this.root = root;
+    this.onQuit = onQuit;
+    const saved = fresh ? null : loadRun(c.id);
+    const seed = saved?.seed ?? `${c.id}-${Date.now().toString(36)}`;
+    this.run = new CaseRun(c, seed, saved?.state);
+    this.render();
+  }
+
+  private get c(): CaseFile {
+    return this.run.c;
+  }
+
+  private save(): void {
+    if (this.run.state.stage === 'done') clearRun();
+    else saveRun({ caseId: this.c.id, seed: this.run.state.seed, state: this.run.state });
+  }
+
+  private name(id: string): string {
+    if (id === this.c.counsel.player) return 'You';
+    return this.c.cast.find((m) => m.id === id)?.name ?? id;
+  }
+
+  private lineText(id: string): { speaker: string; text: string } {
+    const l = this.c.lines.find((x) => x.id === id);
+    return l ? { speaker: this.name(l.speaker), text: l.text } : { speaker: '', text: id };
+  }
+
+  private dialogue(ids: string[] | undefined): HTMLElement {
+    return el(
+      'div',
+      { class: 'talk' },
+      ...(ids ?? []).map((id) => {
+        const { speaker, text } = this.lineText(id);
+        return el('p', { class: 'talk__line' }, el('b', {}, `${speaker}: `), text);
+      }),
+    );
+  }
+
+  private header(step: string): HTMLElement {
+    return el(
+      'header',
+      { class: 'bar' },
+      el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the title' }, '‹'),
+      el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, this.c.title), el('span', { class: 'bar__step' }, step)),
+    );
+  }
+
+  private wireBack(node: HTMLElement): void {
+    node.querySelector('.bar__back')?.addEventListener('click', () => this.onQuit());
+  }
+
+  private button(label: string, onClick: () => void, cls = 'btn', extra: Record<string, string | boolean | undefined> = {}): HTMLButtonElement {
+    const b = el('button', { class: cls, type: 'button', ...extra }, label);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  render(): void {
+    const stage = this.run.state.stage;
+    if (stage === 'intake') this.renderIntake();
+    else if (stage === 'investigation') this.renderInvestigation();
+    else if (stage === 'pretrial') this.renderPretrial();
+    else if (stage === 'trial') this.renderTrial();
+    else this.renderResult();
+    this.save();
+  }
+
+  // ---- Intake ----------------------------------------------------------------
+
+  private renderIntake(): void {
+    const c = this.c;
+    const page = el(
+      'div',
+      { class: 'screen' },
+      this.header('Intake'),
+      el(
+        'main',
+        { class: 'body' },
+        el(
+          'section',
+          { class: 'card file' },
+          el('p', { class: 'kicker' }, 'Case file'),
+          el('h2', {}, c.intake.charge),
+          el('p', {}, c.intake.summary),
+          el(
+            'dl',
+            { class: 'facts' },
+            el('dt', {}, 'Client'),
+            el('dd', {}, this.name(c.intake.client)),
+            el('dt', {}, 'Judge'),
+            el('dd', {}, this.name(c.judge.id)),
+            el('dt', {}, 'Crown'),
+            el('dd', {}, this.name(c.counsel.opponent)),
+            el('dt', {}, 'Difficulty'),
+            el('dd', {}, `${c.difficulty} of 5`),
+            el('dt', {}, 'Prep'),
+            el('dd', {}, `${c.intake.prepDays} days`),
+          ),
+        ),
+        this.dialogue(c.intake.lines),
+        this.button('Open the case board', () => {
+          this.run.begin();
+          this.render();
+        }, 'btn btn--primary'),
+      ),
+    );
+    this.root.replaceChildren(page);
+    this.wireBack(page);
+    window.scrollTo(0, 0);
+  }
+
+  // ---- Investigation -----------------------------------------------------------
+
+  private renderInvestigation(): void {
+    const s = this.run.state;
+    const days = el(
+      'p',
+      { class: 'days', 'aria-label': `${s.daysLeft} of ${this.c.intake.prepDays} prep days left` },
+      ...Array.from({ length: this.c.intake.prepDays }, (_, i) => el('span', { class: i < s.daysLeft ? 'day day--left' : 'day day--used' }, i < s.daysLeft ? '◆' : '◇')),
+      el('span', { class: 'days__text' }, `${s.daysLeft} prep ${s.daysLeft === 1 ? 'day' : 'days'} left`),
+    );
+    const leads = this.run.availableLeads().map((l) =>
+      el(
+        'article',
+        { class: 'card lead' },
+        el('p', { class: 'kicker' }, `${KIND_LABEL[l.kind]} · ${l.days} ${l.days === 1 ? 'day' : 'days'}`),
+        el('h3', {}, l.label),
+        el('p', {}, l.teaser),
+        this.button('Follow this lead', () => {
+          this.run.follow(l.id);
+          this.render();
+        }),
+      ),
+    );
+    const tooDear = this.run.unaffordableLeads().map((l) =>
+      el('li', { class: 'muted' }, `${l.label} (${l.days} days: not enough time left)`),
+    );
+    const notes = s.notes
+      .slice()
+      .reverse()
+      .map((n) => el('article', { class: 'card note' }, this.dialogue(n.lines), el('p', { class: 'note__summary' }, n.text)));
+    const page = el(
+      'div',
+      { class: 'screen' },
+      this.header('Investigation'),
+      el(
+        'main',
+        { class: 'body' },
+        days,
+        el('p', { class: 'muted' }, 'Every lead costs prep days. There are more leads than days.'),
+        el('h2', { class: 'section' }, 'Leads'),
+        ...(leads.length ? leads : [el('p', { class: 'muted' }, 'Nothing left you can chase in time.')]),
+        tooDear.length ? el('ul', { class: 'plain' }, ...tooDear) : null,
+        this.button('Done investigating: go to pretrial', () => {
+          this.run.endInvestigation();
+          this.render();
+        }, 'btn btn--primary'),
+        notes.length ? el('h2', { class: 'section' }, 'Case notes') : null,
+        ...notes,
+      ),
+    );
+    this.root.replaceChildren(page);
+    this.wireBack(page);
+  }
+
+  // ---- Pretrial ------------------------------------------------------------------
+
+  private renderPretrial(): void {
+    const s = this.run.state;
+    const offer = this.c.offer;
+    const theories = this.run.availableTheories().map((t) =>
+      el(
+        'label',
+        { class: `card choice${s.theory === t.id ? ' choice--on' : ''}` },
+        el('input', { type: 'radio', name: 'theory', value: t.id, checked: s.theory === t.id }),
+        el('span', {}, el('b', {}, t.label), el('br', {}), t.summary),
+      ),
+    );
+    const motions = s.motionRuled
+      ? [el('p', { class: 'card' }, s.motion ? `${this.c.motions.find((m) => m.id === s.motion)?.label}: ${s.granted.includes(s.motion) ? 'granted' : 'denied'}.` : 'No motion brought.'), this.dialogue(this.motionLines())]
+      : [
+          ...this.run.motions().map((m) =>
+            el(
+              'article',
+              { class: 'card' },
+              el('h3', {}, m.label),
+              el('p', {}, m.argument),
+              this.button('Bring this motion', () => {
+                this.run.bringMotion(m.id);
+                this.render();
+              }),
+            ),
+          ),
+          this.button('No motion', () => {
+            this.run.bringMotion(null);
+            this.render();
+          }, 'btn btn--quiet'),
+        ];
+    const offerCard =
+      offer && s.offer === 'open'
+        ? el(
+            'article',
+            { class: 'card offer' },
+            el('p', { class: 'kicker' }, 'The Crown makes an offer'),
+            el('h3', {}, offer.label),
+            el('p', {}, offer.terms),
+            this.dialogue(offer.lines),
+            el('p', { class: 'muted' }, `Taking it counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
+            el(
+              'div',
+              { class: 'row' },
+              this.button('Take the deal', () => {
+                this.run.acceptOffer();
+                this.render();
+              }),
+              this.button('Turn it down', () => {
+                this.run.declineOffer();
+                this.render();
+              }, 'btn btn--quiet'),
+            ),
+          )
+        : null;
+    const ready = !!s.theory && s.motionRuled && s.offer !== 'open';
+    const page = el(
+      'div',
+      { class: 'screen' },
+      this.header('Pretrial'),
+      el(
+        'main',
+        { class: 'body' },
+        offerCard,
+        el('h2', { class: 'section' }, 'Theory of the case'),
+        el('p', { class: 'muted' }, 'Your theory decides which themes you can open with.'),
+        el('div', { class: 'stack', role: 'radiogroup' }, ...theories),
+        el('h2', { class: 'section' }, 'One motion'),
+        ...motions,
+        this.button(ready ? 'Go to court' : s.offer === 'open' ? 'Answer the offer first' : 'Pick a theory and decide on a motion', () => {
+          if (!ready) return;
+          this.run.startTrial();
+          this.drawn = 0;
+          this.render();
+        }, 'btn btn--primary', { disabled: !ready }),
+      ),
+    );
+    page.querySelectorAll<HTMLInputElement>('input[name="theory"]').forEach((input) =>
+      input.addEventListener('change', () => {
+        this.run.chooseTheory(input.value);
+        this.render();
+      }),
+    );
+    this.root.replaceChildren(page);
+    this.wireBack(page);
+  }
+
+  private motionLines(): string[] | undefined {
+    const s = this.run.state;
+    const m = this.c.motions.find((x) => x.id === s.motion);
+    if (!m) return undefined;
+    return s.granted.includes(m.id) ? m.grantedLines : m.deniedLines;
+  }
+
+  // ---- Trial -----------------------------------------------------------------------
+
+  private renderTrial(): void {
+    const t = this.run.trial;
+    let page = this.root.querySelector<HTMLElement>('.screen--trial');
+    if (!page) {
+      page = el(
+        'div',
+        { class: 'screen screen--trial' },
+        this.header('Trial'),
+        el('section', { class: 'board', 'aria-label': 'Issues board' }),
+        el('main', { class: 'log', 'aria-live': 'polite' }),
+        el('section', { class: 'actions', 'aria-label': 'Your move' }),
+      );
+      this.root.replaceChildren(page);
+      this.wireBack(page);
+      this.drawn = 0;
+    }
+    this.drawBoard(page.querySelector('.board') as HTMLElement, t);
+    this.drawLog(page.querySelector('.log') as HTMLElement, t);
+    this.drawActions(page.querySelector('.actions') as HTMLElement, t);
+  }
+
+  private drawBoard(node: HTMLElement, t: Trial): void {
+    const s = t.state;
+    const bar = threshold(this.c);
+    const me = t.player;
+    const meters = this.c.issues.map((i) => {
+      const p = s.proof[i.id] ?? 0;
+      const proved = p >= bar;
+      return el(
+        'div',
+        { class: `issue${proved ? ' issue--proved' : ' issue--doubt'}` },
+        el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, i.name), el('span', { class: 'issue__val' }, `${Math.round(p)} · ${proved ? 'proved' : 'doubt'}`)),
+        el(
+          'div',
+          { class: 'meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(p)), 'aria-label': `${i.name}: ${Math.round(p)}, ${proved ? 'proved' : 'reasonable doubt'}` },
+          el('span', { class: 'meter__fill', style: `width:${p}%` }),
+          el('span', { class: 'meter__bar', style: `left:${bar}%` }),
+        ),
+      );
+    });
+    const goal = me === 'defence' ? `You need any one issue below ${bar}.` : `You need every issue at ${bar} or more.`;
+    node.replaceChildren(
+      el('div', { class: 'board__issues' }, ...meters),
+      el(
+        'p',
+        { class: 'board__stats' },
+        el('span', {}, `Your AP ${Math.max(0, s.ap[me])}`),
+        el('span', {}, `Their AP ${Math.max(0, s.ap[t.opponent])}`),
+        el('span', {}, `Judge's patience ${Math.round(s.patience[me])}`),
+      ),
+      el('p', { class: 'board__goal' }, goal),
+    );
+  }
+
+  private drawLog(node: HTMLElement, t: Trial): void {
+    const log = t.state.log;
+    for (; this.drawn < log.length; this.drawn++) {
+      const e = log[this.drawn] as TrialEvent;
+      node.append(this.eventNode(e));
+    }
+    node.scrollTop = node.scrollHeight;
+  }
+
+  private eventNode(e: TrialEvent): HTMLElement {
+    switch (e.kind) {
+      case 'phase':
+        return el('h3', { class: 'log__phase' }, e.text);
+      case 'line': {
+        const mine = e.speaker === this.c.counsel.player;
+        return el('p', { class: `log__line${mine ? ' log__line--me' : ''}` }, el('b', {}, `${this.name(e.speaker ?? '')}: `), e.text);
+      }
+      case 'ruling':
+        return el('p', { class: 'log__ruling' }, e.text);
+      case 'proof': {
+        const parts = Object.entries(e.effects ?? {}).map(([id, d]) => {
+          const name = this.c.issues.find((i) => i.id === id)?.name ?? id;
+          return `${name} ${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}`;
+        });
+        return el('p', { class: 'log__proof' }, parts.join(' · '));
+      }
+      case 'verdict':
+        return el('p', { class: 'log__verdict' }, `${this.name(e.speaker ?? '')}: ${e.text}`);
+      default:
+        return el('p', { class: 'log__note' }, e.text);
+    }
+  }
+
+  private act(a: Action): void {
+    const t = this.run.trial;
+    t.act(a);
+    this.run.update();
+    this.picks.clear();
+    this.render();
+  }
+
+  private drawActions(node: HTMLElement, t: Trial): void {
+    const prompt = t.prompt;
+    const choices = t.choices();
+    const parts: (HTMLElement | null)[] = [];
+    const s = t.state;
+    const stand = s.stand ? this.name(s.stand) : '';
+    switch (prompt) {
+      case 'themes': {
+        const need = t.themeCount;
+        parts.push(el('p', { class: 'prompt' }, `Opening: pick ${need} themes. Your helpful moves on their issues count 20% more.`));
+        for (const th of t.theory.themes) {
+          const on = this.picks.has(th.id);
+          parts.push(
+            this.button(`${on ? '☑' : '☐'} ${th.label}`, () => {
+              if (on) this.picks.delete(th.id);
+              else if (this.picks.size < need) this.picks.add(th.id);
+              this.drawActions(node, t);
+            }, `btn btn--pick${on ? ' btn--on' : ''}`, { 'aria-pressed': on ? 'true' : 'false' }),
+          );
+        }
+        parts.push(this.button('Make the opening', () => this.act({ type: 'themes', ids: [...this.picks] }), 'btn btn--primary', { disabled: this.picks.size !== need }));
+        break;
+      }
+      case 'objection': {
+        parts.push(el('p', { class: 'prompt' }, 'Object before the answer? A wrong ground costs patience.'));
+        const grounds = choices.filter((c) => c.action.type === 'object');
+        if (grounds.length) {
+          parts.push(
+            el(
+              'div',
+              { class: 'grid2' },
+              ...grounds.map((c) => this.button(`${GROUND_LABEL[c.tag as Ground]} · ${c.cost} AP`, () => this.act(c.action), 'btn btn--object')),
+            ),
+          );
+        }
+        for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceButton(c));
+        break;
+      }
+      case 'call': {
+        parts.push(el('p', { class: 'prompt' }, 'Your case. Call a witness, or close your case.'));
+        for (const c of choices) parts.push(this.choiceButton(c));
+        break;
+      }
+      case 'direct':
+      case 'cross': {
+        parts.push(el('p', { class: 'prompt' }, `${prompt === 'direct' ? 'Direct examination' : 'Cross-examination'}: ${stand}${this.witnessState(t)}`));
+        for (const c of choices) parts.push(this.choiceButton(c));
+        break;
+      }
+      case 'closing': {
+        const max = Math.max(0, s.ap[t.player]);
+        parts.push(el('p', { class: 'prompt' }, `Closing: pick up to ${max} points. Only what's on the record lands; the rest backfires.`));
+        for (const c of choices) {
+          const id = (c.action as { ids: string[] }).ids[0] as string;
+          const on = this.picks.has(id);
+          parts.push(
+            this.button(`${on ? '☑' : '☐'} ${c.label}`, () => {
+              if (on) this.picks.delete(id);
+              else if (this.picks.size < max) this.picks.add(id);
+              this.drawActions(node, t);
+            }, `btn btn--pick${on ? ' btn--on' : ''}`, { 'aria-pressed': on ? 'true' : 'false' }),
+          );
+        }
+        parts.push(this.button('Close', () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary'));
+        break;
+      }
+      case 'done': {
+        parts.push(this.button('See the result', () => this.render(), 'btn btn--primary'));
+        break;
+      }
+    }
+    const recordBtn = this.button(this.recordOpen ? 'Hide the record' : `The record (${s.record.length})`, () => {
+      this.recordOpen = !this.recordOpen;
+      this.drawActions(node, t);
+    }, 'btn btn--quiet btn--small');
+    node.replaceChildren(...parts.filter((p): p is HTMLElement => !!p), recordBtn, this.recordOpen ? this.recordList(t) : el('span', {}));
+  }
+
+  private witnessState(t: Trial): string {
+    const stand = t.state.stand;
+    if (!stand) return '';
+    const ws = t.ws(stand);
+    return ` (composure ${Math.round(ws.composure)}, credibility ${Math.round(ws.credibility)})`;
+  }
+
+  private choiceButton(c: Choice): HTMLButtonElement {
+    const tag = c.tag && c.tag !== 'question' && c.tag !== 'finish' && c.tag !== 'rest' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}: ` : '';
+    const cost = c.cost ? ` · ${c.cost} AP` : '';
+    const cls = c.action.type === 'finish' || c.action.type === 'rest' || c.action.type === 'allow' ? 'btn btn--quiet' : `btn btn--${c.tag ?? 'act'}`;
+    return this.button(`${tag}${c.label}${cost}`, () => this.act(c.action), cls);
+  }
+
+  /** Plain-language list of what's on the record, for building a closing. */
+  private recordList(t: Trial): HTMLElement {
+    const items = t.state.record.map((id) => {
+      const [kind, ref] = id.split(':') as [string, string];
+      let text = id;
+      const w = this.c.witnesses.find((x) => x.direct.some((d) => d.id === ref) || x.cross.some((d) => d.id === ref));
+      const line = w?.direct.find((d) => d.id === ref) ?? w?.cross.find((d) => d.id === ref);
+      if (kind === 'said' && w && line) text = `${this.name(w.id)}: ${line.topic}`;
+      if (kind === 'impeached' && w && line) text = `${this.name(w.id)} impeached: ${line.topic}`;
+      if (kind === 'exhibit') text = `Exhibit: ${this.c.evidence.find((e) => e.id === ref)?.name ?? ref}`;
+      if (kind === 'broken') text = `${this.name(ref)} broke down`;
+      return el('li', {}, text);
+    });
+    return el('ul', { class: 'record' }, ...(items.length ? items : [el('li', { class: 'muted' }, 'Nothing yet.')]));
+  }
+
+  // ---- Result ----------------------------------------------------------------------
+
+  private renderResult(): void {
+    const s = this.run.state;
+    const r = s.result;
+    if (!r) return;
+    const outcomeLabel = { win: 'Win', partial: 'Partial', loss: 'Loss' }[r.outcome];
+    const verdict = s.trial?.verdict;
+    const bar = threshold(this.c);
+    const issues = verdict
+      ? el(
+          'ul',
+          { class: 'plain' },
+          ...this.c.issues.map((i) => {
+            const p = Math.round(s.trial?.proof[i.id] ?? 0);
+            return el('li', {}, `${i.name}: ${p} (${p >= bar ? 'proved' : 'not proved'})`);
+          }),
+        )
+      : null;
+    const page = el(
+      'div',
+      { class: 'screen' },
+      this.header('Result'),
+      el(
+        'main',
+        { class: 'body' },
+        el(
+          'section',
+          { class: `card result result--${r.outcome}` },
+          el('p', { class: 'kicker' }, r.via === 'trial' ? 'Verdict' : r.via === 'deal' ? 'Deal' : 'Withdrawn'),
+          el('h2', {}, r.label),
+          el('p', { class: 'result__outcome' }, `${outcomeLabel} · ${r.points} record points`),
+          issues,
+        ),
+        this.dialogue(this.c.outcomes?.[r.outcome]),
+        el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),
+        this.button('Play the case again', () => {
+          clearRun();
+          const fresh = new PlayScreen(this.root, this.c, this.onQuit, true);
+          void fresh;
+        }, 'btn btn--primary'),
+        this.button('Back to the title', () => this.onQuit(), 'btn btn--quiet'),
+      ),
+    );
+    this.root.replaceChildren(page);
+    this.wireBack(page);
+    window.scrollTo(0, 0);
+  }
+}

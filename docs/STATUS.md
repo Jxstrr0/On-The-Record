@@ -17,7 +17,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
 | Pipeline proof (headless Blender room corner, talking character) | Not started |
 | World, cast and writing bibles | First pass: `docs/bible/` |
-| Case 1 script, playable in text | Script done: `cases/d1-01-porch-light/` (R. v. Dupuis, 147 lines). Text play next |
+| Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 
 ## Environment (checked 3 December 2026)
 
@@ -27,6 +27,14 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.1.0.0.** Case 1 playable in text on the phone: case
+  file, case board with prep days, pretrial (offer, theory, motion), the
+  trial with the issues board (meters with a bar at 75, "proved"/"doubt"
+  words and stripes so it never relies on colour), transcript, action
+  sheet, objections, record drawer and closing picks, then the verdict,
+  outcome scene and memento. Saves on the device (`otr.run.v1`).
+  `tools/shots.cjs` takes a screenshot tour.
 
 - **3 December 2026.** Bibles (world, cast, writing guide), continuity ledger
   filled in, and case 1: *R. v. Dupuis*, a mischief trial on a minus-38 night
