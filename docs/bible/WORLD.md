@@ -64,6 +64,8 @@ Provincial Police.
 | **Northfrost Refrigeration** | Commercial refrigeration repair; Marguerite Lacasse. | d2-02 |
 | **Doorstep Circulars** | Flyer delivery company; carriers wear yellow vests and log every drop in an app. | d2-03 |
 | **Bluffside Watch** | Calder Heights neighbourhood group chat; Bianca Teske is its administrator. | d2-03 |
+| **BSR Contracting** | Brock Sandvik's new renovation company; "twenty years, no complaints, fully bonded" (it isn't). | c2-03 |
+| **Ferryman Credit Union** | Credit union on Ferry Street; Dominic Fyfe does its small-business lending. | c2-03 |
 
 ## The justice system (simplified on purpose)
 

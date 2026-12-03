@@ -94,8 +94,10 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   }
   for (const e of c.evidence) fromRecord.add(`exhibit:${e.id}`);
   const disclosable = c.investigation.leads.flatMap((l) => l.disclose?.ids ?? []);
-  const opponentKnows = new Set([...c.opponent.knows, ...disclosable, ...fromRecord]);
-  const playerKnows = new Set([...fromInvestigation, ...fromRecord]);
+  // A granted motion is known to both sides at trial ("granted:<motion>").
+  const rulings = c.motions.map((m) => `granted:${m.id}`);
+  const opponentKnows = new Set([...c.opponent.knows, ...disclosable, ...rulings, ...fromRecord]);
+  const playerKnows = new Set([...fromInvestigation, ...rulings, ...fromRecord]);
   const partyKnows = (party: 'claim' | 'defence'): Set<string> => (party === c.playerParty ? playerKnows : opponentKnows);
   const reqs = (r: Requires | undefined, known: Set<string>, where: string): void => {
     for (const id of r ?? []) {
@@ -263,8 +265,10 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     if (!['intake', 'trial', 'result'].includes(r.at)) err(`${at} plays at "${r.at}"; use intake, trial or result`);
     if (!r.lines.length) err(`${at} has no lines`);
     needLines(r.lines, at);
-    reqs(r.requires, fromInvestigation, at);
-    reqs(r.unless, fromInvestigation, `${at} (unless)`);
+    // Intake scenes play before any motion is heard, so only later scenes may name a ruling.
+    const recallKnows = r.at === 'intake' ? fromInvestigation : new Set([...fromInvestigation, ...rulings]);
+    reqs(r.requires, recallKnows, at);
+    reqs(r.unless, recallKnows, `${at} (unless)`);
     if (![...r.requires, ...(r.unless ?? [])].some(fromCareer)) warn(`${at} names no memory or past-case id, so it isn't a memory`);
   }
   for (const [k, ids] of Object.entries(c.outcomes ?? {})) needLines(ids, `The ${k} scene`);
