@@ -5,6 +5,7 @@
 
 import { el } from '../ui/dom.ts';
 import { VOICE_HOST, voiceKey, type PlayerPreset } from './lines.ts';
+import { LIBRARY_TAKES, takeKeys } from './plan.ts';
 
 const recorded = new Set<string>();
 let current: HTMLAudioElement | null = null;
@@ -43,8 +44,11 @@ export function playVoice(key: string): void {
 export function voiceButton(lineId: string | undefined, speaker: string, playerId: string): HTMLElement | null {
   if (!lineId) return null;
   const key = voiceKey(lineId, speaker, playerId, preset());
-  if (!recorded.has(key)) return null;
+  // Library lines (objections, rulings) have up to three takes; play any one
+  // that's recorded, so a line heard every trial doesn't sound canned.
+  const takes = takeKeys(key, LIBRARY_TAKES).filter((k) => recorded.has(k));
+  if (takes.length === 0) return null;
   const b = el('button', { class: 'voice-btn', type: 'button', 'aria-label': 'Play this line' }, '▶');
-  b.addEventListener('click', () => playVoice(key));
+  b.addEventListener('click', () => playVoice(takes[Math.floor(Math.random() * takes.length)]!));
   return b;
 }
