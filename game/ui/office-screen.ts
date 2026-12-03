@@ -17,6 +17,8 @@ export interface OfficeOptions {
   path: CareerPath;
   stage: number;
   record: RecordEntry[];
+  /** What clients left behind, one per finished case, in order. */
+  mementos: { id: string; name: string; description: string }[];
   /** The next case to open, if any. */
   next: DocketEntry | null;
   saved: { caseId: string; title: string } | null;
@@ -93,6 +95,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
       v.setRecord(
         opts.record.map((e) => ({ title: e.title, outcome: e.outcome, label: e.label.replace(/[.!]$/, ''), memento: e.memento })),
       );
+      void v.setMementos(opts.mementos.map((m) => m.id));
       v.onPick = (o) => show(o.name);
       addButtons(v.objects);
       show('casefile');
@@ -110,7 +113,7 @@ const FALLBACK = [
   { name: 'phone', label: 'Phone' },
   { name: 'board', label: 'Case board' },
   { name: 'record', label: 'Record wall' },
-  { name: 'shelf', label: 'Bookshelf' },
+  { name: 'shelf', label: 'Shelf' },
   { name: 'door', label: 'Door' },
 ];
 
@@ -158,11 +161,17 @@ function contentFor(name: string, opts: OfficeOptions, close: () => void): (Node
       const c = CALLER[opts.path];
       return [el('h2', { class: 'office__h' }, 'One voicemail'), el('p', {}, el('b', {}, `${c.name}: `), next || saved ? c.line : 'Nothing new. Enjoy the quiet while it lasts.')];
     }
-    case 'record':
-    case 'shelf': {
+    case 'shelf':
+      return [
+        el('h2', { class: 'office__h' }, 'What clients left behind'),
+        opts.mementos.length
+          ? el('ul', { class: 'record' }, ...opts.mementos.map((m) => el('li', {}, el('strong', {}, m.name), ` · ${m.description}`)))
+          : el('p', { class: 'muted' }, 'Empty for now. People leave things behind after a case, win or lose, and they end up here.'),
+      ];
+    case 'record': {
       const done = opts.record;
       return [
-        el('h2', { class: 'office__h' }, name === 'record' ? 'Your record' : 'Past cases'),
+        el('h2', { class: 'office__h' }, 'Your record'),
         done.length
           ? el('ul', { class: 'record' }, ...done.map((e) => el('li', {}, el('strong', {}, e.title), ` · ${OUTCOME_WORD[e.outcome]}`)))
           : el('p', { class: 'muted' }, 'Nothing on the wall yet. Every verdict goes up here, win or lose.'),

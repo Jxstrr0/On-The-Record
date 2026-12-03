@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Still to do: final-quality bake, mementos as objects, the Crown office's own look, a look picker |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). Still to do: final-quality bake, the Crown office's own look, a look picker |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -37,7 +37,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.31.0.0.** Stage 2, defence case 7: R. v. Seaborn
+- **3 December 2026, 0.32.0.0.** Stage 2, defence case 7: R. v. Seaborn
   (`d2-07-the-closer`, Judge Okafor, Crake, difficulty 4). The first time
   the player meets Det. Sgt. Wendell Hask on the stand. Danny Seaborn, 19,
   confessed to a pharmacy robbery after six hours and a promise he could go
@@ -50,6 +50,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   wins 79% (expert); watching the whole interview is the strongest route
   (about 92%); without the tape, an expert Crown usually wins on the
   confession.
+
+- **3 December 2026, 0.31.0.0.** Mementos in the office. Two wall shelves
+  went up over the low shelf by the back wall, and every finished case puts
+  its memento there, left to right in the order the cases were finished.
+  `art/office/mementos.py` builds a small model of each of the 20 mementos
+  written so far (the Swiftbite pin, Doreen's ice scraper with its bow, the
+  emergency department mug, the framed cab receipt, the rink puck, and so
+  on). A case whose memento has no model yet shows a wrapped parcel, so new
+  cases never break the shelf. The "Shelf" panel lists each memento with
+  the client's note.
 
 - **3 December 2026, 0.30.0.0.** Crown stage 2, case 6: R. v. Brennan
   (`c2-06-fuel-cards`, Judge Okafor, Marr, difficulty 4). Theft over $5,000:
