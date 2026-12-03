@@ -1689,6 +1689,83 @@
       "status": "cast",
       "voice": "Bernadette",
       "voice_id": "2otYROpSb1JJz46llGht"
+    },
+    "tran": {
+      "name": "Danh Tran",
+      "direction": "Line cook charged with murder on a cellmate's word. Quiet, tired, quick to anger when cornered.",
+      "status": "cast",
+      "voice": "Luke Nguyen",
+      "voice_id": "0ysBLnGfbLZF57uhh3lg"
+    },
+    "pask": {
+      "name": "Lyle Pask",
+      "direction": "Remand informant. Friendly, slippery, rehearsed until he isn't.",
+      "status": "cast",
+      "voice": "Alex",
+      "voice_id": "mbAdZ9cuSVX5AnlD3Fj6"
+    },
+    "thiessen": {
+      "name": "Ilse Thiessen",
+      "direction": "Older neighbour who held the victim's hand. Gentle, precise, upset.",
+      "status": "cast",
+      "voice": "Laurie",
+      "voice_id": "aGqp12Xqca77cgQYQwU9"
+    },
+    "odell": {
+      "name": "Gil Odell",
+      "direction": "Bartender at the Ferry Street Tavern. Plain-spoken, notices everything.",
+      "status": "cast",
+      "voice": "Greg",
+      "voice_id": "BnRBNgpLmN6RYIWw3eEw"
+    },
+    "benedek": {
+      "name": "Dr. Anneliese Benedek",
+      "direction": "Forensic pathologist. Clinical, careful, fair.",
+      "status": "cast",
+      "voice": "Dr. Z",
+      "voice_id": "bjxa91lX6U0w2hOEGyqf"
+    },
+    "kaur": {
+      "name": "Harjit Kaur",
+      "direction": "Correctional officer at the remand centre. Matter-of-fact, keeps good logs.",
+      "status": "cast",
+      "voice": "Megha Chopra",
+      "voice_id": "cPPrdaqOdpl4tWl2zAEb"
+    },
+    "boyko": {
+      "name": "Jory Boyko",
+      "direction": "Campus pill dealer, 23. Owns what he did, frightened of what he didn't.",
+      "status": "cast",
+      "voice": "Chris",
+      "voice_id": "q6P3kw1P5AXHe3tuLML4"
+    },
+    "banerjee": {
+      "name": "Anika Banerjee",
+      "direction": "The victim's roommate. Grieving and angry.",
+      "status": "cast",
+      "voice": "Nayna",
+      "voice_id": "Ttot4ItYXkMNozm75qc1"
+    },
+    "mahoney": {
+      "name": "Det. Cst. Paul Mahoney",
+      "direction": "Drug unit officer. Confident, then defensive.",
+      "status": "cast",
+      "voice": "American Iron",
+      "voice_id": "WvETxPcFgLjYiQz5OBEI"
+    },
+    "esterhazy": {
+      "name": "Dr. Leopold Esterhazy",
+      "direction": "Provincial lab toxicologist. Measured, answers only what he's asked.",
+      "status": "cast",
+      "voice": "Gregory",
+      "voice_id": "YsmgyqcxUvhTPbKmmlh6"
+    },
+    "achari": {
+      "name": "Dr. Meenal Achari",
+      "direction": "Defence toxicologist. Calm, exact, reads the last line.",
+      "status": "cast",
+      "voice": "Anjali",
+      "voice_id": "nNRgGlLjuPRE3GCx084M"
     }
   }
 }
