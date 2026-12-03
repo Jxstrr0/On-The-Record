@@ -1,41 +1,59 @@
-// Saving the case in progress on this device.
-// Uses only keys starting with "otr." (see CLAUDE.md) and never clears
-// anything else. Every read and write is wrapped: private windows and full
-// storage must never crash the game.
+// Saving the career on this device: the record of finished cases and the
+// case in progress, in one localStorage entry. Uses only keys starting with
+// "otr." (see CLAUDE.md) and never clears anything else. Every read and
+// write is wrapped: private windows and full storage must never crash the
+// game.
 
-import type { RunState } from '../rules/caserun.ts';
+import { newCareer, type Career, type SavedRun } from '../rules/career.ts';
 
-const KEY = 'otr.run.v1';
+export type { SavedRun } from '../rules/career.ts';
 
-export interface SavedRun {
-  caseId: string;
-  seed: string;
-  state: RunState;
-}
+const KEY = 'otr.career.v1';
+/** The text prototype's first save (a single case in progress). */
+const OLD_RUN_KEY = 'otr.run.v1';
 
-export function loadRun(caseId: string): SavedRun | null {
+export function loadCareer(): Career {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    const saved = JSON.parse(raw) as SavedRun;
-    return saved.caseId === caseId ? saved : null;
+    if (raw) {
+      const career = JSON.parse(raw) as Career;
+      if (career?.v === 1 && Array.isArray(career.record)) return career;
+    }
+    // Carry over a case started before careers existed.
+    const career = newCareer();
+    const old = localStorage.getItem(OLD_RUN_KEY);
+    if (old) {
+      career.run = JSON.parse(old) as SavedRun;
+      saveCareer(career);
+      localStorage.removeItem(OLD_RUN_KEY);
+    }
+    return career;
   } catch {
-    return null;
+    return newCareer();
   }
 }
 
-export function saveRun(run: SavedRun): void {
+export function saveCareer(career: Career): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(run));
+    localStorage.setItem(KEY, JSON.stringify(career));
   } catch {
     // Storage full or blocked: the game keeps going without a save.
   }
 }
 
+export function loadRun(caseId: string): SavedRun | null {
+  const run = loadCareer().run;
+  return run && run.caseId === caseId ? run : null;
+}
+
+export function saveRun(run: SavedRun): void {
+  const career = loadCareer();
+  career.run = run;
+  saveCareer(career);
+}
+
 export function clearRun(): void {
-  try {
-    localStorage.removeItem(KEY);
-  } catch {
-    // ignore
-  }
+  const career = loadCareer();
+  career.run = null;
+  saveCareer(career);
 }

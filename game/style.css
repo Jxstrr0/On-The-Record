@@ -381,3 +381,19 @@ html, body {
     border-radius: 12px;
   }
 }
+
+/* ---- Career and saves ---- */
+.title__record { margin: 0; font-weight: 500; }
+.code {
+  width: 100%;
+  min-height: 5.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 0.8rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+  resize: vertical;
+}
+.file { font: inherit; font-size: 0.9rem; color: var(--muted); }

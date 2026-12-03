@@ -9,7 +9,8 @@ import { threshold } from '../rules/verdict.ts';
 import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead } from '../rules/types.ts';
 import { el } from './dom.ts';
-import { clearRun, loadRun, saveRun } from './save.ts';
+import { addToRecord, onRecord } from '../rules/career.ts';
+import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
 
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
@@ -27,6 +28,8 @@ export class PlayScreen {
   /** How many trial log entries have been drawn already. */
   private drawn = 0;
   private recordOpen = false;
+  /** Set when this playthrough put the case on the career record. */
+  private counted = false;
 
   constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false) {
     this.root = root;
@@ -502,6 +505,17 @@ export class PlayScreen {
     const r = s.result;
     if (!r) return;
     const outcomeLabel = { win: 'Win', partial: 'Partial', loss: 'Loss' }[r.outcome];
+    // The first finish of a case goes on the career record; replays are practice.
+    const career = loadCareer();
+    if (!onRecord(career, this.c.id)) {
+      addToRecord(career, { caseId: this.c.id, title: this.c.title, outcome: r.outcome, label: r.label, via: r.via, points: r.points, memento: this.c.memento.name });
+      saveCareer(career);
+      this.counted = true;
+    }
+    const kept = onRecord(career, this.c.id);
+    const recordNote = this.counted
+      ? el('p', { class: 'muted' }, 'Added to your record.')
+      : el('p', { class: 'muted' }, `Practice run: your record keeps your first result (${kept?.label ?? 'earlier'}).`);
     const verdict = s.trial?.verdict;
     const bar = threshold(this.c);
     const issues = verdict
@@ -528,6 +542,7 @@ export class PlayScreen {
           el('h2', {}, r.label),
           el('p', { class: 'result__outcome' }, `${outcomeLabel} · ${r.points} record points`),
           issues,
+          recordNote,
         ),
         this.dialogue(this.c.outcomes?.[r.outcome]),
         el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),

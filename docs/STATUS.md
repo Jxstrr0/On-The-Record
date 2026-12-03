@@ -18,6 +18,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Pipeline proof (headless Blender room corner, talking character) | First pass on the live site at `?proof=1`; the voiced line waits on a quote and Kelbo's yes |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
+| Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 
 ## Environment (checked 3 December 2026)
 
@@ -27,6 +28,15 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.3.0.0.** Career record and save codes. The first
+  finish of each case goes on the record (replays are practice and never
+  rewrite it); the title shows the tally. "Your career" lists the record
+  and moves it between devices: a save code (`OTR1:` + base64url JSON + a
+  checksum that refuses damaged codes) to copy, a backup file
+  (`on-the-record-backup-YYYY-MM-DD.txt`) to download, and paste or pick a
+  file to load one. The device save is now `otr.career.v1` (holds the record
+  and the case in progress); an old `otr.run.v1` save is carried over.
 
 - **3 December 2026, 0.2.1.0.** The 3D test's files are packed by
   `tools/pack.mjs` (meshopt, sparse face shapes, KTX2): 4.4 MB down to
