@@ -24,11 +24,11 @@ delivery apps are part of every case.
 | Place | Character |
 | --- | --- |
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. The Sallow Grand Hotel (lobby locked to non-guests after midnight; an unheated parkade). |
-| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street. |
+| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street. |
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. |
 | **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School. |
 | **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre. |
-| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym). |
+| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. |
 
 ### Towns
 
@@ -49,6 +49,9 @@ Provincial Police.
 | **Strand Property Law** | Pamela Strand's firm; landlords and small businesses. | d1-04 |
 | **Wozniak Plumbing** | Plumber for Rennick's buildings. | d1-04 |
 | **The Sallow Grand Hotel** | Downtown hotel; office parties; security locks the lobby at midnight. | d1-05 |
+| **Quarter Street Cash and Pawn** | Cheque casher and pawn shop on Quarter Street in the Flats; a counter camera keeps a still of every customer for ninety days. | d1-06 |
+| **Ostby Roofing** | Bev Ostby's roofing company in Ironbridge. | d1-06 |
+| **Ironbridge rink** | City of Carrow Recreation arena; early-morning ice. | d1-06 |
 
 ## The justice system (simplified on purpose)
 
@@ -105,6 +108,7 @@ a villain in stage 1.
 | "Close it on the street": show-up identifications, no follow-up statements | d1-01, d1-03 (Reyes) |
 | "Write it up once it's settled": notes written later from someone else's report | d1-02 (Natarajan) |
 | "The impaired sheet": a pre-printed checklist ticked at the scene | d1-05 (Natarajan) |
+| "Show them the face": one photo instead of a lineup | d1-06 (Purcell) |
 
 ## Out of scope
 

@@ -60,7 +60,7 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
       opts.recordLine ? el('p', { class: 'title__record' }, `Your record: ${opts.recordLine}`) : null,
       el('div', { class: 'stack' }, resume, restart),
       el('h2', { class: 'title__docket' }, 'Your docket'),
-      el('div', { class: 'stack' }, ...caseButtons, next || saved ? null : el('p', { class: 'muted' }, 'More stage 1 cases are being written.'), career),
+      el('div', { class: 'stack' }, ...caseButtons, next || saved ? null : el('p', { class: 'muted' }, 'That is every stage 1 case on the defence path. The Crown path is being written next.'), career),
       el('p', { class: 'title__extra' }, el('a', { href: '?proof=1' }, 'See the 3D courtroom test')),
       el(
         'footer',

@@ -12,6 +12,7 @@ list in `game/main.ts`.
 | `d1-03-last-call` | Defence, 1 | R. v. Thibodeau | Assault causing bodily harm (self-defence) |
 | `d1-04-cold-snap` | Defence, 1 | Rennick Holdings v. Fairbairn | Civil: a landlord's small claim for a burst pipe |
 | `d1-05-warm-car` | Defence, 1 | R. v. Arcand | Care or control over the limit |
+| `d1-06-one-photo` | Defence, 1 | R. v. Brandvold | Fraud under $5,000 (forged cheques) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 Script sheets (line ID, character, text, emotion, voice file name) will live

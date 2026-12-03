@@ -55,6 +55,7 @@ player lines short.
 | **Det. Sgt. Wendell Hask** | Carrow Police Service. The story thread (see WORLD.md). Trained half the patrol officers in the city. |
 | **Cst. Jordan Reyes** | Patrol constable, four years in. Decent, rushed, trained by Hask. Cases d1-01, d1-03. |
 | **Cst. Meera Natarajan** | Patrol constable. Careful on paper, writes up later from whatever report is to hand, as Hask taught; fills in "Sergeant Hask's impaired sheet" at the scene. Cases d1-02, d1-05. |
+| **Det. Cst. Leanne Purcell** | Property crimes. Forty files on her desk. Shows a witness one photo, "the way Sergeant Hask taught us". Case d1-06. |
 
 ## Rival counsel on the Crown path
 
