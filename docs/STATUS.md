@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Still to do: final-quality bake |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.51.1.0). Next: polish passes on close-up props |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -41,6 +41,10 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.51.1.0.** Final-quality light bake for the Provincial
+  Court, the stage 1 office and the Crown office (full samples, denoised), in
+  place of the preview bake. The memento shelves get a third tier, and the
+  Shelf camera and tap target are reframed for the phone.
 - **3 December 2026, 0.51.0.0.** Stage 3, slot 6: two new defence files.
   *R. v. Arcuri* (the mine): a night shift manager charged with criminal
   negligence after a roof fall at the Pellam potash mine, in front of a jury
