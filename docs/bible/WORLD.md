@@ -24,10 +24,10 @@ delivery apps are part of every case.
 | Place | Character |
 | --- | --- |
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. The Sallow Grand Hotel (lobby locked to non-guests after midnight; an unheated parkade). |
-| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street, Willow Street (two-storey houses split into suites). |
+| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street, Willow Street (two-storey houses split into suites). The Ferry Street Tavern (a gravel lot out the back; the front door faces the river path). |
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. The Gantry (a bar with a back lane of dumpsters and lofts across it). The city closed the main street for eleven weeks one autumn to replace the sewer; every bar on it lost about a quarter of its business. |
 | **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
-| **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre. |
+| **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre (Westbank Remand Centre: prisoners keep their disclosure binders in their cells; every cell move is logged with a reason). Student houses; the campus rink, where pills change hands in the lot behind it. |
 | **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. |
 
 ### Towns
@@ -95,6 +95,7 @@ Provincial Police.
 | **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. | d3-06a |
 | **The Carrow Ledger** | The city's daily paper. Iris Bellweather writes its restaurant column; stars out of five. | d3-06b |
 | **City of Carrow Public Health** | Inspects every restaurant kitchen; reports are public and list "critical infractions". | d3-06b |
+| **Provincial toxicology lab** | Tests blood and seized drugs for the Crown; runs an extended panel (nitazenes included) but reports what it's asked about. A backlog of about six weeks. | d3-07b |
 | **Carrow EMS** | The city ambulance service; paramedics write a patient care report on every call and bag anything they take off a patient for police. | d3-04a |
 
 ## The justice system (simplified on purpose)

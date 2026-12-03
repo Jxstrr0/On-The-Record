@@ -1,0 +1,1914 @@
+{
+  "id": "d3-07a-the-cellmate",
+  "title": "R. v. Tran",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Second-degree murder",
+    "summary": "Just after midnight on a Saturday in June, Wes Kalinowski, 41, was stabbed once in the lot behind the Ferry Street Tavern in the Flats and died on the gravel. Earlier that night he and Danh Tran had argued at the bar over $3,000 Wes owed him. No knife, no camera, no blood on Danh. He was arrested two days later on the argument and a neighbour's description of a man in a grey hoodie, and he's been in remand since. In August, a remand prisoner named Lyle Pask told Detective Sergeant Hask that Danh had confessed to him in their shared cell. Danh says he walked home along the river and went to bed.",
+    "client": "tran",
+    "prepDays": 6,
+    "lines": [
+      "d3-07a.intake.amadi.01",
+      "d3-07a.intake.player.01",
+      "d3-07a.intake.amadi.02",
+      "d3-07a.intake.tran.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-07a.outcome.venn.01",
+      "d3-07a.outcome.tran.01",
+      "d3-07a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-07a.outcome.venn.02",
+      "d3-07a.outcome.tran.02",
+      "d3-07a.outcome.amadi.02"
+    ],
+    "hung": [
+      "d3-07a.outcome.venn.03",
+      "d3-07a.outcome.tran.03",
+      "d3-07a.outcome.amadi.03"
+    ],
+    "loss": [
+      "d3-07a.outcome.venn.04",
+      "d3-07a.outcome.tran.04",
+      "d3-07a.outcome.amadi.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown prosecutor, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "hask",
+      "name": "Det. Sgt. Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    },
+    {
+      "id": "tran",
+      "name": "Danh Tran",
+      "role": "your client, 34, line cook at a pho restaurant in the Flats"
+    },
+    {
+      "id": "pask",
+      "name": "Lyle Pask",
+      "role": "remand prisoner, the Crown's informant"
+    },
+    {
+      "id": "thiessen",
+      "name": "Ilse Thiessen",
+      "role": "neighbour on Ferry Street"
+    },
+    {
+      "id": "odell",
+      "name": "Gil Odell",
+      "role": "bartender, the Ferry Street Tavern"
+    },
+    {
+      "id": "benedek",
+      "name": "Dr. Anneliese Benedek",
+      "role": "forensic pathologist"
+    },
+    {
+      "id": "kaur",
+      "name": "Harjit Kaur",
+      "role": "correctional officer, Westbank Remand Centre"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [
+      "fact:debt"
+    ],
+    "themes": [
+      {
+        "id": "his-words",
+        "label": "In his own words",
+        "issues": [
+          "identity",
+          "intent"
+        ],
+        "lines": [
+          "d3-07a.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "the-debt",
+        "label": "Three thousand dollars",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "d3-07a.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "the-lot",
+        "label": "The lot",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d3-07a.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "identity",
+      "name": "The man in the lot",
+      "question": "Was Danh Tran the man who stabbed Wes Kalinowski?",
+      "start": 90
+    },
+    {
+      "id": "unlawful",
+      "name": "No self-defence",
+      "question": "Has the Crown disproved that the killer was defending himself?",
+      "start": 86
+    },
+    {
+      "id": "intent",
+      "name": "Murder",
+      "question": "Did the killer mean to kill, or mean to cause harm he knew was likely to kill?",
+      "start": 84
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-danh",
+        "label": "Meet Danh at the remand centre",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He plays chess now.",
+        "summary": "Danh left the tavern at 11:40, walked the river path home and was asleep by half past twelve; his phone sat on the tower that covers both his building and the lot. He's five foot six. In remand, Lyle Pask was moved into his cell in July, asked for Danh's disclosure binder \"to learn chess openings off the back pages\", and kept it for two nights. Pask left for court three days later and never came back.",
+        "reveals": [
+          "fact:walked",
+          "fact:height",
+          "fact:binder"
+        ],
+        "lines": [
+          "d3-07a.lead.tran.01"
+        ]
+      },
+      {
+        "id": "synopsis",
+        "label": "Read the Crown's first synopsis",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What was in Danh's binder?",
+        "summary": "The first police synopsis, written the morning after and given to Danh at his bail hearing, says Wes was \"stabbed in the chest\" during \"a face-to-face struggle\". The autopsy, finished a week later, found one wound in the left lower back. The synopsis was never corrected in Danh's binder.",
+        "reveals": [
+          "ev:synopsis",
+          "fact:back"
+        ],
+        "lines": [
+          "d3-07a.lead.player.01"
+        ]
+      },
+      {
+        "id": "informant",
+        "label": "Get Lyle Pask's record",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Has he done this before?",
+        "summary": "Lyle Pask has testified for the Crown twice before, in 2019 and 2022, both times about a cellmate's confession, and both times his own charges were reduced afterward. His current break and enter charges were stayed two weeks after he gave Hask his statement. The Crown's disclosure didn't mention the stay or the earlier cases.",
+        "reveals": [
+          "ev:deals"
+        ],
+        "lines": [
+          "d3-07a.lead.player.02"
+        ]
+      },
+      {
+        "id": "remand",
+        "label": "Subpoena the remand movement log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who moved him?",
+        "summary": "Pask was moved into Danh's cell on July 9, the day after Detective Sergeant Hask visited the remand centre. The reason line says \"at police request\". Officer Harjit Kaur signed it.",
+        "reveals": [
+          "ev:movement"
+        ],
+        "lines": [
+          "d3-07a.lead.kaur.01"
+        ]
+      },
+      {
+        "id": "tavern",
+        "label": "Talk to the tavern staff",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who else was there?",
+        "summary": "The bartender, Gil Odell, says Wes left about twenty minutes after Danh, out the back, with two men from the pool table nobody knew. The police took his statement but never asked who the two men were.",
+        "reveals": [
+          "fact:pool-table"
+        ],
+        "lines": [
+          "d3-07a.lead.odell.01"
+        ]
+      },
+      {
+        "id": "knife",
+        "label": "Search the river path for the knife",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Pask says the river.",
+        "summary": "Three hours along the bank with Danh's cousin and a rake. Shopping carts, a bike frame, no knife.",
+        "reveals": [],
+        "lines": [
+          "d3-07a.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-hoodie",
+      "label": "Keep out the hoodie",
+      "argument": "The warrant to search Danh's apartment was granted on Lyle Pask's statement alone. The officer's sworn information called Pask \"a source with no motive to lie\" and left out his two earlier deals and the stay of his own charges. Without that, there were no grounds. The grey hoodie found in the search should be excluded.",
+      "requires": [
+        "ev:deals"
+      ],
+      "grantedLines": [
+        "d3-07a.motion.venn.01"
+      ],
+      "deniedLines": [
+        "d3-07a.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to manslaughter",
+    "terms": "Danh pleads guilty to manslaughter. The Crown asks for six years, less the time he's spent in remand.",
+    "pressure": {
+      "ids": [
+        "ev:synopsis",
+        "ev:deals",
+        "ev:movement",
+        "fact:pool-table"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-07a.offer.duquette.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "not-him",
+      "label": "Not him",
+      "summary": "Danh walked home. The only thing that puts him in the lot is a cellmate who read his binder, got his charges stayed and has done it twice before.",
+      "requires": [
+        "ev:synopsis"
+      ],
+      "shift": {
+        "identity": -2
+      },
+      "themes": [
+        {
+          "id": "the-binder",
+          "label": "He read the binder",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-07a.opening.player.01"
+          ]
+        },
+        {
+          "id": "walked-home",
+          "label": "He walked home",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-07a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-deal",
+      "label": "Pask's deal",
+      "summary": "Lyle Pask trades confessions for his freedom. Hask arranged the cell, and the Crown kept the deal quiet.",
+      "requires": [
+        "ev:deals"
+      ],
+      "shift": {
+        "identity": -2
+      },
+      "themes": [
+        {
+          "id": "three-times",
+          "label": "Three cellmates",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-07a.opening.player.03"
+          ]
+        },
+        {
+          "id": "police-request",
+          "label": "\"At police request\"",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d3-07a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-blow",
+      "label": "One blow, no plan",
+      "summary": "Whoever did this struck once, in a drunken scuffle, and didn't mean to kill.",
+      "shift": {
+        "intent": -4
+      },
+      "themes": [
+        {
+          "id": "once",
+          "label": "Once",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d3-07a.opening.player.05"
+          ]
+        },
+        {
+          "id": "closing-time",
+          "label": "Closing time",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d3-07a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "thiessen",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "thi-saw",
+          "topic": "What she saw",
+          "lines": [
+            "d3-07a.direct.duquette.01",
+            "d3-07a.direct.thiessen.01"
+          ],
+          "effects": {
+            "identity": 5
+          }
+        },
+        {
+          "id": "thi-wes",
+          "topic": "Wes",
+          "lines": [
+            "d3-07a.direct.duquette.02",
+            "d3-07a.direct.thiessen.02"
+          ],
+          "effects": {
+            "intent": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "thi-x-tall",
+          "kind": "question",
+          "topic": "How tall",
+          "lines": [
+            "d3-07a.cross.player.01",
+            "d3-07a.cross.thiessen.01"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:height"
+          ]
+        },
+        {
+          "id": "thi-x-two",
+          "kind": "question",
+          "topic": "Just one?",
+          "lines": [
+            "d3-07a.cross.player.02",
+            "d3-07a.cross.thiessen.02"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "requires": [
+            "fact:pool-table"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "ode-argue",
+          "topic": "The argument",
+          "lines": [
+            "d3-07a.direct.duquette.03",
+            "d3-07a.direct.odell.01"
+          ],
+          "effects": {
+            "intent": 5,
+            "identity": 4
+          }
+        },
+        {
+          "id": "ode-left",
+          "topic": "He left",
+          "lines": [
+            "d3-07a.direct.duquette.04",
+            "d3-07a.direct.odell.02"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ode-x-pool",
+          "kind": "question",
+          "topic": "The pool table",
+          "lines": [
+            "d3-07a.cross.player.03",
+            "d3-07a.cross.odell.01"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:pool-table"
+          ]
+        },
+        {
+          "id": "ode-x-front",
+          "kind": "question",
+          "topic": "Out the front",
+          "lines": [
+            "d3-07a.cross.player.04",
+            "d3-07a.cross.odell.02"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "requires": [
+            "fact:walked"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benedek",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "ben-wound",
+          "topic": "The wound",
+          "lines": [
+            "d3-07a.direct.duquette.05",
+            "d3-07a.direct.benedek.01"
+          ],
+          "effects": {
+            "intent": 6,
+            "unlawful": 5
+          }
+        },
+        {
+          "id": "ben-force",
+          "topic": "Force",
+          "lines": [
+            "d3-07a.direct.duquette.06",
+            "d3-07a.direct.benedek.02"
+          ],
+          "effects": {
+            "intent": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ben-x-back",
+          "kind": "question",
+          "topic": "The back",
+          "lines": [
+            "d3-07a.cross.player.05",
+            "d3-07a.cross.benedek.01"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "requires": [
+            "fact:back"
+          ]
+        },
+        {
+          "id": "ben-x-once",
+          "kind": "question",
+          "topic": "Once",
+          "lines": [
+            "d3-07a.cross.player.06",
+            "d3-07a.cross.benedek.02"
+          ],
+          "effects": {
+            "intent": -5,
+            "unlawful": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "pask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "pas-confess",
+          "topic": "The confession",
+          "lines": [
+            "d3-07a.direct.duquette.07",
+            "d3-07a.direct.pask.01"
+          ],
+          "effects": {
+            "identity": 9,
+            "intent": 4,
+            "unlawful": -4
+          }
+        },
+        {
+          "id": "pas-dead",
+          "topic": "Wanted him dead",
+          "lines": [
+            "d3-07a.direct.duquette.08",
+            "d3-07a.direct.pask.02"
+          ],
+          "effects": {
+            "intent": 6
+          }
+        },
+        {
+          "id": "pas-nothing",
+          "topic": "Nothing for it",
+          "lines": [
+            "d3-07a.direct.duquette.09",
+            "d3-07a.direct.pask.03"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pas-x-chest",
+          "kind": "impeach",
+          "topic": "The chest",
+          "lines": [
+            "d3-07a.cross.player.07",
+            "d3-07a.cross.pask.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "ev:synopsis"
+          ],
+          "after": "said:pas-confess"
+        },
+        {
+          "id": "pas-x-deals",
+          "kind": "impeach",
+          "topic": "Three cellmates",
+          "lines": [
+            "d3-07a.cross.player.08",
+            "d3-07a.cross.pask.02"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:deals"
+          ],
+          "after": "said:pas-nothing"
+        },
+        {
+          "id": "pas-x-chess",
+          "kind": "question",
+          "topic": "Chess",
+          "lines": [
+            "d3-07a.cross.player.09",
+            "d3-07a.cross.pask.03"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "requires": [
+            "fact:binder"
+          ]
+        },
+        {
+          "id": "pas-x-press",
+          "kind": "press",
+          "topic": "Who told you",
+          "lines": [
+            "d3-07a.cross.player.10",
+            "d3-07a.cross.pask.04"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-07a.cross.pask.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-07a.broken.pask.01"
+        ],
+        "effects": {
+          "identity": -8,
+          "intent": -6
+        }
+      }
+    },
+    {
+      "id": "hask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 90,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "has-came",
+          "topic": "He came forward",
+          "lines": [
+            "d3-07a.direct.duquette.10",
+            "d3-07a.direct.hask.01"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "has-detail",
+          "topic": "The details",
+          "lines": [
+            "d3-07a.direct.duquette.11",
+            "d3-07a.direct.hask.02"
+          ],
+          "effects": {
+            "identity": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "has-x-visit",
+          "kind": "impeach",
+          "topic": "At police request",
+          "lines": [
+            "d3-07a.cross.player.11",
+            "d3-07a.cross.hask.01"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "composure": 10,
+          "credibility": 30,
+          "requires": [
+            "ev:movement"
+          ],
+          "after": "said:has-came"
+        },
+        {
+          "id": "has-x-only",
+          "kind": "question",
+          "topic": "Only the killer",
+          "lines": [
+            "d3-07a.cross.player.12",
+            "d3-07a.cross.hask.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "ev:synopsis"
+          ]
+        },
+        {
+          "id": "has-x-pool",
+          "kind": "question",
+          "topic": "The pool table",
+          "lines": [
+            "d3-07a.cross.player.13",
+            "d3-07a.cross.hask.03"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:pool-table"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kaur",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:remand"
+      ],
+      "direct": [
+        {
+          "id": "kau-move",
+          "topic": "The move",
+          "lines": [
+            "d3-07a.direct.player.01",
+            "d3-07a.direct.kaur.01"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "kau-binder",
+          "topic": "The binder",
+          "lines": [
+            "d3-07a.direct.player.02",
+            "d3-07a.direct.kaur.02"
+          ],
+          "effects": {
+            "identity": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kau-x-common",
+          "kind": "question",
+          "topic": "Common",
+          "lines": [
+            "d3-07a.cross.duquette.01",
+            "d3-07a.cross.kaur.01"
+          ],
+          "effects": {
+            "identity": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tran",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "tra-walk",
+          "topic": "The walk home",
+          "lines": [
+            "d3-07a.direct.player.03",
+            "d3-07a.direct.tran.01"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:walked"
+          ]
+        },
+        {
+          "id": "tra-binder",
+          "topic": "The binder",
+          "lines": [
+            "d3-07a.direct.player.04",
+            "d3-07a.direct.tran.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:binder"
+          ]
+        },
+        {
+          "id": "tra-money",
+          "topic": "The money",
+          "lines": [
+            "d3-07a.direct.player.05",
+            "d3-07a.direct.tran.03"
+          ],
+          "effects": {
+            "intent": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tra-x-threat",
+          "kind": "question",
+          "topic": "\"Come get it\"",
+          "lines": [
+            "d3-07a.cross.duquette.02",
+            "d3-07a.cross.tran.01"
+          ],
+          "effects": {
+            "intent": 3
+          }
+        },
+        {
+          "id": "tra-x-press",
+          "kind": "press",
+          "topic": "Alone",
+          "lines": [
+            "d3-07a.cross.duquette.03",
+            "d3-07a.cross.tran.02"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-07a.cross.tran.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-07a.broken.tran.01"
+        ],
+        "effects": {
+          "identity": 7
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "synopsis-ex",
+      "name": "the first synopsis",
+      "description": "Police synopsis, the morning after, as served on the accused: \"stabbed in the chest during a face-to-face struggle\". Never corrected.",
+      "side": "defence",
+      "through": [
+        "pask",
+        "hask",
+        "benedek"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:synopsis"
+      ],
+      "lines": [
+        "d3-07a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "deals-ex",
+      "name": "Pask's three cases",
+      "description": "2019 and 2022: a cellmate's confession, then reduced charges. 2026: a statement to Det. Sgt. Hask, then a stay of his own charges two weeks later.",
+      "side": "defence",
+      "through": [
+        "pask",
+        "hask"
+      ],
+      "effects": {
+        "identity": -3
+      },
+      "requires": [
+        "ev:deals"
+      ],
+      "lines": [
+        "d3-07a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "movement-ex",
+      "name": "the movement log",
+      "description": "Westbank Remand Centre, July 9: L. Pask to cell 2-14 (D. Tran). Reason: \"at police request\". Signed H. Kaur.",
+      "side": "defence",
+      "through": [
+        "kaur",
+        "hask"
+      ],
+      "effects": {
+        "identity": -3
+      },
+      "requires": [
+        "ev:movement"
+      ],
+      "lines": [
+        "d3-07a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "hoodie-ex",
+      "name": "the grey hoodie",
+      "description": "A grey hooded sweatshirt, size small, seized from the accused's closet. No blood found.",
+      "side": "claim",
+      "through": [
+        "hask",
+        "thiessen"
+      ],
+      "effects": {
+        "identity": 4
+      },
+      "lines": [
+        "d3-07a.exhibit.duquette.01"
+      ],
+      "excludedBy": "exclude-hoodie"
+    },
+    {
+      "id": "autopsy-ex",
+      "name": "the autopsy diagram",
+      "description": "One wound, left lower back, 11 cm, single-edged blade; renal artery severed.",
+      "side": "claim",
+      "through": [
+        "benedek"
+      ],
+      "effects": {
+        "intent": 5,
+        "unlawful": 4
+      },
+      "lines": [
+        "d3-07a.exhibit.duquette.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-chest",
+      "party": "defence",
+      "label": "\"The chest\"",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "impeached:pas-x-chest"
+      ],
+      "lines": [
+        "d3-07a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-deals",
+      "party": "defence",
+      "label": "Three cellmates",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "exhibit:deals-ex"
+      ],
+      "lines": [
+        "d3-07a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-request",
+      "party": "defence",
+      "label": "\"At police request\"",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "exhibit:movement-ex"
+      ],
+      "lines": [
+        "d3-07a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-pool",
+      "party": "defence",
+      "label": "The pool table",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:ode-x-pool"
+      ],
+      "lines": [
+        "d3-07a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-once",
+      "party": "defence",
+      "label": "One blow",
+      "issue": "intent",
+      "delta": -5,
+      "needs": [
+        "said:ben-x-once"
+      ],
+      "lines": [
+        "d3-07a.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-words",
+      "party": "claim",
+      "label": "His own words",
+      "issue": "identity",
+      "delta": 7,
+      "needs": [
+        "said:pas-confess"
+      ],
+      "lines": [
+        "d3-07a.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "c-debt",
+      "party": "claim",
+      "label": "\"Come get it\"",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "said:ode-argue"
+      ],
+      "lines": [
+        "d3-07a.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "c-back",
+      "party": "claim",
+      "label": "In the back",
+      "issue": "unlawful",
+      "delta": 5,
+      "needs": [
+        "said:ben-wound"
+      ],
+      "lines": [
+        "d3-07a.closing.duquette.03"
+      ]
+    },
+    {
+      "id": "c-deep",
+      "party": "claim",
+      "label": "Eleven centimetres",
+      "issue": "intent",
+      "delta": 5,
+      "needs": [
+        "exhibit:autopsy-ex"
+      ],
+      "lines": [
+        "d3-07a.closing.duquette.04"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "identity",
+      "unlawful"
+    ],
+    "label": "Manslaughter"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-07a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-07a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-07a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d2-07-the-closer"
+      ],
+      "lines": [
+        "d3-07a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-07a.recall.duquette.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:lost"
+      ],
+      "unless": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "d3-07a.recall.duquette.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "trades",
+        "label": "the four tradespeople",
+        "size": 4,
+        "lean": 0,
+        "attention": 60,
+        "listens": [
+          "identity"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "A plumber, two electricians and a roofer. They've all owed someone money."
+      },
+      {
+        "id": "teachers",
+        "label": "the two teachers and the librarian",
+        "size": 3,
+        "lean": -1,
+        "attention": 70,
+        "listens": [
+          "identity"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They know copied homework when they see it."
+      },
+      {
+        "id": "parents",
+        "label": "the three parents",
+        "size": 3,
+        "lean": 0,
+        "attention": 60,
+        "listens": [
+          "intent"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They watched Mrs. Thiessen describe holding his hand."
+      },
+      {
+        "id": "retirees",
+        "label": "the two retirees",
+        "size": 2,
+        "lean": 1,
+        "attention": 45,
+        "listens": [
+          "identity",
+          "intent"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They think the police mostly get it right."
+      }
+    ]
+  },
+  "memento": {
+    "id": "paper-knight",
+    "name": "A paper chess knight",
+    "description": "A knight folded from the back page of a disclosure binder, a little lopsided. \"From the remand set,\" Danh said. \"We were missing one. Keep it. I'm done with that game.\""
+  },
+  "lines": [
+    {
+      "id": "d3-07a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "A cellmate. Hask's cellmate. They always hear exactly what the file needs, in exactly the words the file uses."
+    },
+    {
+      "id": "d3-07a.intake.player.01",
+      "speaker": "player",
+      "text": "And without him?"
+    },
+    {
+      "id": "d3-07a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "An argument about money and a man who walked home alone. Duquette knows it. That's why the cellmate exists."
+    },
+    {
+      "id": "d3-07a.intake.tran.01",
+      "speaker": "tran",
+      "text": "I wanted my three thousand dollars. I didn't want him dead. Dead men don't pay. I played chess with that guy every night for a month and he never once asked me about Wes. Then one day he's gone, and now he's a witness.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-07a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Remand centres log every cell move. If Pask was put in with Danh on purpose, there'll be a line for it."
+    },
+    {
+      "id": "d3-07a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "A jailhouse informant gets a warning to the jury if we ask for it. But the warning's only as good as what we show them first."
+    },
+    {
+      "id": "d3-07a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Danh would've had his disclosure in the cell. Every remand prisoner does. What did the papers say, and could Pask read?"
+    },
+    {
+      "id": "d3-07a.recall.player.01",
+      "speaker": "player",
+      "text": "Hask again. Last time it was a six-hour interview and a detail he supplied himself. This time he's found someone else to supply it."
+    },
+    {
+      "id": "d3-07a.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. You've beaten me in front of twelve before. Murder's different. They want someone to answer."
+    },
+    {
+      "id": "d3-07a.recall.duquette.02",
+      "speaker": "duquette",
+      "text": "Counsel. Good to see you. I've got a man who heard it from his mouth. Let's see what you've got."
+    },
+    {
+      "id": "d3-07a.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "Members of the jury, you'll hear what the accused said about that night, in his own words, to the man in the bunk below him."
+    },
+    {
+      "id": "d3-07a.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "Three thousand dollars. That's what Wes Kalinowski's life was worth to the accused."
+    },
+    {
+      "id": "d3-07a.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "He left the bar angry. Twenty minutes later, Wes walked into that lot and never walked out."
+    },
+    {
+      "id": "d3-07a.lead.tran.01",
+      "speaker": "tran",
+      "text": "He had my binder two whole nights. I thought he was bored. Everybody's bored."
+    },
+    {
+      "id": "d3-07a.lead.player.01",
+      "speaker": "player",
+      "text": "\"Stabbed in the chest.\" Wrong, and only ever written in one place: the papers in Danh's cell."
+    },
+    {
+      "id": "d3-07a.lead.player.02",
+      "speaker": "player",
+      "text": "Three cellmates in seven years have confessed to Lyle Pask. Each time his own file got lighter."
+    },
+    {
+      "id": "d3-07a.lead.kaur.01",
+      "speaker": "kaur",
+      "text": "\"At police request\" is a line I write maybe twice a year. I remember this one because the sergeant came down to ask in person. They usually phone."
+    },
+    {
+      "id": "d3-07a.lead.odell.01",
+      "speaker": "odell",
+      "text": "Two guys at the pool table, nursing one beer all night, watching Wes. Wes went out back with them. I told the detective. He wrote down \"Tran\"."
+    },
+    {
+      "id": "d3-07a.lead.player.03",
+      "speaker": "player",
+      "text": "A bike frame, four shopping carts and a lot of mud. Whatever Pask says, the river isn't telling."
+    },
+    {
+      "id": "d3-07a.motion.venn.01",
+      "speaker": "venn",
+      "text": "The information left out exactly what a justice would need to weigh this source. Corrected, it doesn't support the warrant. The hoodie is excluded."
+    },
+    {
+      "id": "d3-07a.motion.venn.02",
+      "speaker": "venn",
+      "text": "The omissions are troubling, but the argument at the bar gave some grounds on its own. The warrant stands, and so does the hoodie."
+    },
+    {
+      "id": "d3-07a.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "Manslaughter, six years, credit for remand. He's home before his niece finishes school. I won't make it twice."
+    },
+    {
+      "id": "d3-07a.opening.player.01",
+      "speaker": "player",
+      "text": "The papers in Danh's cell said Wes was stabbed in the chest. That was wrong. And that's what Lyle Pask says Danh told him."
+    },
+    {
+      "id": "d3-07a.opening.player.02",
+      "speaker": "player",
+      "text": "Danh left that bar at 11:40, walked home along the river and went to bed."
+    },
+    {
+      "id": "d3-07a.opening.player.03",
+      "speaker": "player",
+      "text": "Lyle Pask has heard a cellmate confess three times in seven years. Every time, his own charges went away."
+    },
+    {
+      "id": "d3-07a.opening.player.04",
+      "speaker": "player",
+      "text": "He didn't end up in Danh's cell by accident. The log says why: \"at police request\"."
+    },
+    {
+      "id": "d3-07a.opening.player.05",
+      "speaker": "player",
+      "text": "One wound. One blow. No one planned this."
+    },
+    {
+      "id": "d3-07a.opening.player.06",
+      "speaker": "player",
+      "text": "Everyone in that lot had been drinking since supper."
+    },
+    {
+      "id": "d3-07a.direct.duquette.01",
+      "speaker": "duquette",
+      "text": "What did you see from your window, Mrs. Thiessen?"
+    },
+    {
+      "id": "d3-07a.direct.thiessen.01",
+      "speaker": "thiessen",
+      "text": "A man running out of the lot toward the river, in a grey hoodie with the hood up. Then I heard someone calling for help.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-07a.direct.duquette.02",
+      "speaker": "duquette",
+      "text": "Did you go down?"
+    },
+    {
+      "id": "d3-07a.direct.thiessen.02",
+      "speaker": "thiessen",
+      "text": "I held his hand until the ambulance came. He didn't say anything. He just kept looking at the sky.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-07a.cross.player.01",
+      "speaker": "player",
+      "text": "Mrs. Thiessen, how tall was the man you saw running?"
+    },
+    {
+      "id": "d3-07a.cross.thiessen.01",
+      "speaker": "thiessen",
+      "text": "Tall. He had to duck under the Hendersons' clothesline. Over six feet, I'd say."
+    },
+    {
+      "id": "d3-07a.cross.player.02",
+      "speaker": "player",
+      "text": "Did you see anyone else leave the lot?"
+    },
+    {
+      "id": "d3-07a.cross.thiessen.02",
+      "speaker": "thiessen",
+      "text": "A car pulled out the far side right after. I didn't see who was in it."
+    },
+    {
+      "id": "d3-07a.direct.duquette.03",
+      "speaker": "duquette",
+      "text": "Mr. Odell, what happened between the accused and Wes Kalinowski that night?"
+    },
+    {
+      "id": "d3-07a.direct.odell.01",
+      "speaker": "odell",
+      "text": "They argued about money. Danh said, \"You'll pay me if I have to come get it.\""
+    },
+    {
+      "id": "d3-07a.direct.duquette.04",
+      "speaker": "duquette",
+      "text": "When did the accused leave?"
+    },
+    {
+      "id": "d3-07a.direct.odell.02",
+      "speaker": "odell",
+      "text": "About 11:40, out the front. Slammed the door."
+    },
+    {
+      "id": "d3-07a.cross.player.03",
+      "speaker": "player",
+      "text": "Mr. Odell, who did Wes leave with?"
+    },
+    {
+      "id": "d3-07a.cross.odell.01",
+      "speaker": "odell",
+      "text": "Two guys from the pool table. Out the back, twenty minutes after Danh went out the front. I told the detective."
+    },
+    {
+      "id": "d3-07a.cross.player.04",
+      "speaker": "player",
+      "text": "The front door faces the river path. The lot is out the back."
+    },
+    {
+      "id": "d3-07a.cross.odell.02",
+      "speaker": "odell",
+      "text": "That's right."
+    },
+    {
+      "id": "d3-07a.direct.duquette.05",
+      "speaker": "duquette",
+      "text": "What killed Wes Kalinowski?"
+    },
+    {
+      "id": "d3-07a.direct.benedek.01",
+      "speaker": "benedek",
+      "text": "One stab wound, eleven centimetres deep, through the left kidney into the renal artery. Single-edged blade. He bled to death in minutes."
+    },
+    {
+      "id": "d3-07a.direct.duquette.06",
+      "speaker": "duquette",
+      "text": "How much force does that take?"
+    },
+    {
+      "id": "d3-07a.direct.benedek.02",
+      "speaker": "benedek",
+      "text": "Considerable. That's not a graze."
+    },
+    {
+      "id": "d3-07a.cross.player.05",
+      "speaker": "player",
+      "text": "Doctor, was the wound in the chest?"
+    },
+    {
+      "id": "d3-07a.cross.benedek.01",
+      "speaker": "benedek",
+      "text": "No. The left lower back. There's no chest wound at all."
+    },
+    {
+      "id": "d3-07a.cross.player.06",
+      "speaker": "player",
+      "text": "One wound. No defensive injuries. No second blow."
+    },
+    {
+      "id": "d3-07a.cross.benedek.02",
+      "speaker": "benedek",
+      "text": "Correct. One."
+    },
+    {
+      "id": "d3-07a.direct.duquette.07",
+      "speaker": "duquette",
+      "text": "Mr. Pask, what did the accused tell you?"
+    },
+    {
+      "id": "d3-07a.direct.pask.01",
+      "speaker": "pask",
+      "text": "He said, 'Wes came at me face to face, so I stuck him in the chest. Threw the knife in the river.'"
+    },
+    {
+      "id": "d3-07a.direct.duquette.08",
+      "speaker": "duquette",
+      "text": "Did he say why?"
+    },
+    {
+      "id": "d3-07a.direct.pask.02",
+      "speaker": "pask",
+      "text": "He said Wes had it coming. Said he wanted him dead for months."
+    },
+    {
+      "id": "d3-07a.direct.duquette.09",
+      "speaker": "duquette",
+      "text": "Were you promised anything for coming forward?"
+    },
+    {
+      "id": "d3-07a.direct.pask.03",
+      "speaker": "pask",
+      "text": "No, sir. I came forward because it was right."
+    },
+    {
+      "id": "d3-07a.cross.player.07",
+      "speaker": "player",
+      "text": "Mr. Pask, Wes Kalinowski was stabbed once, in the back. The only place anyone ever wrote \"chest\" was the police synopsis in Danh's binder. The binder you borrowed for two nights."
+    },
+    {
+      "id": "d3-07a.cross.pask.01",
+      "speaker": "pask",
+      "text": "He told me chest. Maybe he lied to me. People lie in there.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-07a.cross.player.08",
+      "speaker": "player",
+      "text": "In 2019 a cellmate confessed to you. In 2022, another one. Both times your charges were reduced. Two weeks after your statement here, your break and enter charges were stayed."
+    },
+    {
+      "id": "d3-07a.cross.pask.02",
+      "speaker": "pask",
+      "text": "That's... my lawyer handled that. Nobody promised me anything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-07a.cross.player.09",
+      "speaker": "player",
+      "text": "A month of chess with Danh, every night. When did he first mention Wes?"
+    },
+    {
+      "id": "d3-07a.cross.pask.03",
+      "speaker": "pask",
+      "text": "The last week. The week I had his binder. That's when people get comfortable."
+    },
+    {
+      "id": "d3-07a.cross.player.10",
+      "speaker": "player",
+      "text": "Who told you what the case needed, Mr. Pask? Danh, or the sergeant?"
+    },
+    {
+      "id": "d3-07a.cross.pask.04",
+      "speaker": "pask",
+      "text": "Danh told me! I'm not... I don't have to sit here for this.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-07a.cross.pask.05",
+      "speaker": "pask",
+      "text": "Danh told me. That's my evidence."
+    },
+    {
+      "id": "d3-07a.broken.pask.01",
+      "speaker": "pask",
+      "text": "The sergeant came to see me the day before they moved me. He said they knew Tran did it and just needed it in words. He said my B and E would look different if I helped. I read the binder. Chest, river, face to face. I'm not proud of it. I've got a kid.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-07a.direct.duquette.10",
+      "speaker": "duquette",
+      "text": "Detective Sergeant, how did Mr. Pask's information come to you?"
+    },
+    {
+      "id": "d3-07a.direct.hask.01",
+      "speaker": "hask",
+      "text": "He asked for me by name. I went and listened. That's all."
+    },
+    {
+      "id": "d3-07a.direct.duquette.11",
+      "speaker": "duquette",
+      "text": "Did his account match the evidence?"
+    },
+    {
+      "id": "d3-07a.direct.hask.02",
+      "speaker": "hask",
+      "text": "It had details only the killer would know."
+    },
+    {
+      "id": "d3-07a.cross.player.11",
+      "speaker": "player",
+      "text": "Detective Sergeant, you visited the remand centre on July 8. On July 9 Pask was moved into Danh's cell \"at police request\". Whose request?"
+    },
+    {
+      "id": "d3-07a.cross.hask.01",
+      "speaker": "hask",
+      "text": "Mine. A cell move isn't a crime, counsel. I wanted to know if he'd talk. Lots of people talk.",
+      "emotion": "calm"
+    },
+    {
+      "id": "d3-07a.cross.player.12",
+      "speaker": "player",
+      "text": "\"Details only the killer would know.\" Like the chest? The killer would know it was the back."
+    },
+    {
+      "id": "d3-07a.cross.hask.02",
+      "speaker": "hask",
+      "text": "Witnesses get details wrong."
+    },
+    {
+      "id": "d3-07a.cross.player.13",
+      "speaker": "player",
+      "text": "The bartender told you Wes left with two men from the pool table. Did you look for them?"
+    },
+    {
+      "id": "d3-07a.cross.hask.03",
+      "speaker": "hask",
+      "text": "I had the man who argued with him. I didn't need two more."
+    },
+    {
+      "id": "d3-07a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The synopsis in Danh's binder, members of the jury. \"Stabbed in the chest.\""
+    },
+    {
+      "id": "d3-07a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Three cellmates, three confessions, three better deals."
+    },
+    {
+      "id": "d3-07a.exhibit.player.03",
+      "speaker": "player",
+      "text": "The movement log. \"At police request.\""
+    },
+    {
+      "id": "d3-07a.exhibit.duquette.01",
+      "speaker": "duquette",
+      "text": "A grey hoodie, from the accused's closet."
+    },
+    {
+      "id": "d3-07a.exhibit.duquette.02",
+      "speaker": "duquette",
+      "text": "Eleven centimetres, members of the jury."
+    },
+    {
+      "id": "d3-07a.direct.player.01",
+      "speaker": "player",
+      "text": "Officer Kaur, why was Lyle Pask moved into Danh Tran's cell?"
+    },
+    {
+      "id": "d3-07a.direct.kaur.01",
+      "speaker": "kaur",
+      "text": "At police request. The sergeant asked the day before. I wrote it down because we have to."
+    },
+    {
+      "id": "d3-07a.direct.player.02",
+      "speaker": "player",
+      "text": "Do prisoners keep their disclosure in their cells?"
+    },
+    {
+      "id": "d3-07a.direct.kaur.02",
+      "speaker": "kaur",
+      "text": "Everyone does. And everyone lends everything. Books, cards, papers. There's nothing else to do."
+    },
+    {
+      "id": "d3-07a.cross.duquette.01",
+      "speaker": "duquette",
+      "text": "Police ask for cell moves for all sorts of reasons, Officer."
+    },
+    {
+      "id": "d3-07a.cross.kaur.01",
+      "speaker": "kaur",
+      "text": "Twice a year, maybe. Not all sorts."
+    },
+    {
+      "id": "d3-07a.direct.player.03",
+      "speaker": "player",
+      "text": "Where did you go when you left the tavern?"
+    },
+    {
+      "id": "d3-07a.direct.tran.01",
+      "speaker": "tran",
+      "text": "Out the front, down to the river path, home. Twenty-five minutes. I was asleep before one."
+    },
+    {
+      "id": "d3-07a.direct.player.04",
+      "speaker": "player",
+      "text": "Did you ever lend Lyle Pask anything?"
+    },
+    {
+      "id": "d3-07a.direct.tran.02",
+      "speaker": "tran",
+      "text": "My binder. He said he wanted the chess openings I'd copied on the back pages. He kept it two nights."
+    },
+    {
+      "id": "d3-07a.direct.player.05",
+      "speaker": "player",
+      "text": "Why did you want Wes alive?"
+    },
+    {
+      "id": "d3-07a.direct.tran.03",
+      "speaker": "tran",
+      "text": "Because he owed me three thousand dollars. Dead men don't pay."
+    },
+    {
+      "id": "d3-07a.cross.duquette.02",
+      "speaker": "duquette",
+      "text": "You told him, \"You'll pay me if I have to come get it.\""
+    },
+    {
+      "id": "d3-07a.cross.tran.01",
+      "speaker": "tran",
+      "text": "I said it. I meant I'd show up at his work. I've said dumber things to my brother."
+    },
+    {
+      "id": "d3-07a.cross.duquette.03",
+      "speaker": "duquette",
+      "text": "Nobody saw you on that river path. Nobody saw you get home. You were alone, angry and owed money."
+    },
+    {
+      "id": "d3-07a.cross.tran.02",
+      "speaker": "tran",
+      "text": "Yes! I was alone! That's what walking home is!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-07a.cross.tran.03",
+      "speaker": "tran",
+      "text": "I was alone, and I went home."
+    },
+    {
+      "id": "d3-07a.broken.tran.01",
+      "speaker": "tran",
+      "text": "I did go back. Not to the lot. I stood on the corner for ten minutes thinking about going in after him for my money, and then I didn't. I've never told anyone that. I thought it would sound exactly like this.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-07a.closing.player.01",
+      "speaker": "player",
+      "text": "The killer knew where the knife went in. Lyle Pask only knew what Danh's papers got wrong."
+    },
+    {
+      "id": "d3-07a.closing.player.02",
+      "speaker": "player",
+      "text": "Three cellmates in seven years. You'd be the first jury to ask why they all chose him."
+    },
+    {
+      "id": "d3-07a.closing.player.03",
+      "speaker": "player",
+      "text": "Lyle Pask didn't end up in that cell by chance. The sergeant put him there, and got what he came for."
+    },
+    {
+      "id": "d3-07a.closing.player.04",
+      "speaker": "player",
+      "text": "Wes left by the back door with two men nobody looked for. Danh left by the front."
+    },
+    {
+      "id": "d3-07a.closing.player.05",
+      "speaker": "player",
+      "text": "If you find it was Danh, and you shouldn't, it was one blow in a drunken scuffle. That isn't murder."
+    },
+    {
+      "id": "d3-07a.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "\"I stuck him. Threw the knife in the river.\" His words."
+    },
+    {
+      "id": "d3-07a.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "\"You'll pay me if I have to come get it.\" And he came."
+    },
+    {
+      "id": "d3-07a.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "Nobody defends himself by stabbing a man in the back."
+    },
+    {
+      "id": "d3-07a.closing.duquette.04",
+      "speaker": "duquette",
+      "text": "Eleven centimetres. Nobody does that by accident."
+    },
+    {
+      "id": "d3-07a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Tran, you're free to go. Members of the jury, thank you."
+    },
+    {
+      "id": "d3-07a.outcome.tran.01",
+      "speaker": "tran",
+      "text": "Five months. I learned the Sicilian Defence in there. I'd like to never use it again.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d3-07a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Duquette came over and said, quietly, that he'd be reading every Pask statement in the building tonight. That's the first time I've heard a Crown say Hask's name like a problem."
+    },
+    {
+      "id": "d3-07a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "Not guilty of second-degree murder. Guilty of manslaughter. Mr. Tran, you'll be remanded for sentencing."
+    },
+    {
+      "id": "d3-07a.outcome.tran.02",
+      "speaker": "tran",
+      "text": "They believed him a little. That's worse, somehow.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-07a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "The jury split the difference between a cellmate and a man who walked home. There's an appeal in the warning they got about Pask. We'll file it."
+    },
+    {
+      "id": "d3-07a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The jury cannot agree. I declare a mistrial. Mr. Duquette, the Crown will advise."
+    },
+    {
+      "id": "d3-07a.outcome.tran.03",
+      "speaker": "tran",
+      "text": "So I go back to the cell. Will they put somebody new in with me?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-07a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Duquette won't run Pask twice in front of a jury that's seen the binder. Ask him for bail tomorrow, and ask him for the other two cases."
+    },
+    {
+      "id": "d3-07a.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Guilty of second-degree murder. Mr. Tran, the sentence is life; I'll hear submissions on parole eligibility."
+    },
+    {
+      "id": "d3-07a.outcome.tran.04",
+      "speaker": "tran",
+      "text": "He read my binder. He read my binder and they believed him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-07a.outcome.amadi.04",
+      "speaker": "amadi",
+      "text": "The jury believed a man who'd done it twice before. Write the appeal around the warning, and around Hask's cell move. This isn't over.",
+      "emotion": "stern"
+    }
+  ]
+}
