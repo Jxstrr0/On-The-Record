@@ -33,8 +33,8 @@ delivery apps are part of every case.
 ### Towns
 
 **Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow),
-**Duckwater** (lake cottages, summer). Rural policing is the Northmark
-Provincial Police.
+**Duckwater** (lake cottages, summer; Sandbar Bay is the busiest bay on Duckwater Lake, paddleboards and a swim raft on August evenings, no speed limit outside the 10 km/h shoreline strip since council voted one down in 2024; fishing guides run the middle at 30 to 40 km/h). Rural policing is the Northmark
+Provincial Police, which has a marine unit on the lake.
 
 ### Businesses
 
@@ -95,7 +95,8 @@ Provincial Police.
 | **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. | d3-06a |
 | **The Carrow Ledger** | The city's daily paper. Iris Bellweather writes its restaurant column; stars out of five. | d3-06b |
 | **City of Carrow Public Health** | Inspects every restaurant kitchen; reports are public and list "critical infractions". | d3-06b |
-| **Provincial toxicology lab** | Tests blood and seized drugs for the Crown; runs an extended panel (nitazenes included) but reports what it's asked about. A backlog of about six weeks. | d3-07b |
+| **Carrow Golf and Country Club** | South of the river. Thursday foursomes; Hugh Ostrander plays every week with Bertram Wexford. The clubhouse hosted the Fairway Income Club's seminars. | d3-08b |
+| **Fairway Income Club** | A retirees' investment club run out of the golf club, 2020 to March of the year of d3-08b. Paid 8% a year, quarterly. A Ponzi scheme run by its treasurer, Clive Ellery: 41 members put in $6.4 million, $2.0 million went back out as "returns", the receiver (Anton Raskin) found $1.5 million; the rest went to Clive's casino accounts and a numbered company. Forged audit letters on Pruett & Hale letterhead (a real Carrow accounting firm that never audited it). Bertram Wexford was its chair. Criminal side: c3-09b. | d3-08b |
 | **Carrow EMS** | The city ambulance service; paramedics write a patient care report on every call and bag anything they take off a patient for police. | d3-04a |
 
 ## The justice system (simplified on purpose)
@@ -112,7 +113,7 @@ recognisably Canadian, never a law lesson.
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
 | **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). |
 | **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b); photo lineups run double-blind (d3-05a). |
-| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). |
+| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). |
 | **Legal Aid Northmark** | Where many first clients come from. |
 | **Law Society of Northmark** | Licensing; the articling year. |
 

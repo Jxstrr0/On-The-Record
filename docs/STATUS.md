@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 14 of 20 (slots 1 to 7). Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 16 of 20 (slots 1 to 8). Crown: 0 of 20 |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,19 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.53.0.0.** Stage 3, slot 8: two new defence files.
+  *R. v. Ahlquist* (the boat): a fishing guide looks back at a client's cap
+  for 2.6 seconds and his boat kills a paddleboarder on Duckwater Lake;
+  dangerous operation causing death, in front of a jury, and the whole case
+  is whether that was a moment or a marked departure (Rao, Achterberg).
+  *Investors v. Wexford* (the club): 38 retirees sue the chair of a golf club
+  investment club that turned out to be a Ponzi scheme; he's Hugh
+  Ostrander's Thursday golf partner and the firm's paying file (Venn, Marr).
+  Balance with planned prep and good play: the boat 80%, the club 76%.
+  Writers' fixes in the same pass: the toxicology lab in d3-07b is the
+  Northmark Forensic Laboratory (one lab, not two); the Crown path's slot 8
+  boat file becomes a dog-attack file so the two paths don't repeat each
+  other; Marr won't defend Ellery in c3-09b.
 - **3 December 2026, 0.52.0.0.** Stage 3, slot 7: two new defence files,
   both jury trials. *R. v. Tran* (the cellmate): second-degree murder on the
   word of a remand informant Hask moved into the accused's cell (Venn,

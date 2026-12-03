@@ -1,0 +1,1630 @@
+{
+  "id": "d3-08a-the-boat",
+  "title": "R. v. Ahlquist",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Dangerous operation of a vessel causing death",
+    "summary": "At 7:40 on an August evening, Leif Ahlquist was running his guide boat home across Sandbar Bay on Duckwater Lake with two clients aboard. One client's cap blew off and he shouted; Leif looked back. The boat struck Josie Whitcombe, 34, a nurse from Carrow, on a paddleboard halfway between her family's cottage and the swim raft. She died the next morning. Leif has guided on Duckwater for thirty-four years without an accident. The Crown says he was going too fast in a bay full of paddlers and looked away too long. Leif says he looked away for two seconds, and he'd give anything to have those two seconds back.",
+    "client": "ahlquist",
+    "prepDays": 6,
+    "lines": [
+      "d3-08a.intake.amadi.01",
+      "d3-08a.intake.player.01",
+      "d3-08a.intake.amadi.02",
+      "d3-08a.intake.ahlquist.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-08a.outcome.rao.01",
+      "d3-08a.outcome.ahlquist.01",
+      "d3-08a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-08a.outcome.rao.02",
+      "d3-08a.outcome.ahlquist.02",
+      "d3-08a.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-08a.outcome.rao.03",
+      "d3-08a.outcome.ahlquist.03",
+      "d3-08a.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Senior Crown",
+      "recurring": true
+    },
+    {
+      "id": "ahlquist",
+      "name": "Leif Ahlquist",
+      "role": "your client, 61, fishing guide on Duckwater Lake"
+    },
+    {
+      "id": "whitcombe",
+      "name": "Abby Whitcombe",
+      "role": "Josie Whitcombe's sister"
+    },
+    {
+      "id": "osterberg",
+      "name": "Dale Osterberg",
+      "role": "Leif's client that evening"
+    },
+    {
+      "id": "ingersoll",
+      "name": "Gordon Ingersoll",
+      "role": "cottager on Sandbar Bay"
+    },
+    {
+      "id": "moffat",
+      "name": "Cst. Rhea Moffat",
+      "role": "Northmark Provincial Police, marine unit"
+    },
+    {
+      "id": "liang",
+      "name": "Ben Liang",
+      "role": "marine accident reconstructionist"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:hat"
+    ],
+    "themes": [
+      {
+        "id": "paddlers",
+        "label": "A bay full of paddlers",
+        "issues": [
+          "manner"
+        ],
+        "lines": [
+          "d3-08a.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "looked-away",
+        "label": "He looked away",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "d3-08a.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "josie",
+        "label": "Josie",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "d3-08a.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "manner",
+      "name": "Dangerous to the public",
+      "question": "Was the boat operated in a manner dangerous to the public, given the bay, the speed and the people on the water?",
+      "start": 86
+    },
+    {
+      "id": "departure",
+      "name": "More than a moment",
+      "question": "Was it a marked departure from what a careful operator would do, and not just a moment's lapse?",
+      "start": 87
+    },
+    {
+      "id": "cause",
+      "name": "The cause",
+      "question": "Did the collision cause Josie Whitcombe's death?",
+      "start": 94
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-leif",
+        "label": "Meet Leif at his dock",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He hasn't taken the boat out since.",
+        "summary": "Leif crosses the middle of Sandbar Bay at \"normal running speed\", well off both shores. Dale Osterberg's cap blew off and Dale shouted \"my hat!\"; Leif looked back over his right shoulder and turned forward again \"two seconds, three\". Dale's son had a camera clipped to the bow rail. At the dock afterward, the constable took Leif's keys, told him to sit in the cruiser, and asked him what happened; nobody mentioned a lawyer until the next morning.",
+        "reveals": [
+          "fact:hat",
+          "fact:camera",
+          "fact:keys"
+        ],
+        "lines": [
+          "d3-08a.lead.ahlquist.01"
+        ]
+      },
+      {
+        "id": "camera",
+        "label": "Get the bow camera footage",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Petrakis was right.",
+        "summary": "The police took stills from the bow camera but never logged the full clip. At 30 frames a second, Leif's head turns away at 19:40:07 and back at 19:40:10, 78 frames: 2.6 seconds. In the last seconds before the turn, Josie's board is a thin dark line in the sun's glitter on the water, almost invisible; she's never in clear view before impact.",
+        "reveals": [
+          "ev:footage"
+        ],
+        "lines": [
+          "d3-08a.lead.player.01"
+        ]
+      },
+      {
+        "id": "track",
+        "label": "Have a reconstructionist read the chartplotter",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "How fast, and where?",
+        "summary": "Ben Liang downloads the chartplotter track: 33 km/h, steady heading, 190 metres from the nearest shore at impact, the same line Leif has run more than a thousand times this decade. With three aboard, the boat tops out at 48 km/h; the \"fifty or sixty\" from shore isn't possible. At 33 km/h, a careful operator who saw a low board in that glare at all would have had about four seconds.",
+        "reveals": [
+          "ev:track",
+          "fact:topspeed"
+        ],
+        "lines": [
+          "d3-08a.lead.liang.01"
+        ]
+      },
+      {
+        "id": "guides",
+        "label": "Ask the other guides",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "How does everyone cross Sandbar Bay?",
+        "summary": "Every guide crosses the middle of the bay at 30 to 40 km/h. The lake association asked the municipality for a speed zone in 2024; council voted it down. There are no posted limits outside the 10 km/h shoreline strip.",
+        "reveals": [
+          "fact:no-zone"
+        ],
+        "lines": [
+          "d3-08a.lead.player.02"
+        ]
+      },
+      {
+        "id": "clients",
+        "label": "Talk to Leif's clients",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "What kind of guide is he?",
+        "summary": "Dale Osterberg says Leif made both of them wear lifejackets the whole trip, slowed for every other boat, and checked the weather twice. He also says, quietly, that he's spent a year telling himself it was his hat.",
+        "reveals": [
+          "fact:careful"
+        ],
+        "lines": [
+          "d3-08a.lead.osterberg.01"
+        ]
+      },
+      {
+        "id": "marina",
+        "label": "Read the marina's incident log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Any complaints about Leif?",
+        "summary": "Thirty-four years of entries. Three about Leif: a late fuel bill, a dock line left loose, and a thank-you note from a family he towed in during a storm.",
+        "reveals": [],
+        "lines": [
+          "d3-08a.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-dock",
+      "label": "Keep out what Leif said at the dock",
+      "argument": "At the dock, Constable Moffat took Leif's keys, put him in the back of her cruiser and questioned him. He was detained. She didn't tell him he could call a lawyer until the next morning. What he said in the cruiser was taken in breach of his right to counsel and should be excluded.",
+      "requires": [
+        "fact:keys"
+      ],
+      "grantedLines": [
+        "d3-08a.motion.rao.01"
+      ],
+      "deniedLines": [
+        "d3-08a.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to dangerous operation",
+    "terms": "Leif pleads guilty to dangerous operation of a vessel, without the death. The Crown asks for a conditional sentence served at home and a three-year ban on operating a boat.",
+    "pressure": {
+      "ids": [
+        "ev:footage",
+        "ev:track",
+        "fact:no-zone",
+        "fact:careful"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-08a.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "two-seconds",
+      "label": "Two point six seconds",
+      "summary": "Leif looked back for 2.6 seconds, on the line he's always run, at an ordinary speed. That's a moment, and the law says a moment isn't a crime.",
+      "requires": [
+        "ev:footage"
+      ],
+      "shift": {
+        "departure": -2
+      },
+      "themes": [
+        {
+          "id": "frames",
+          "label": "Seventy-eight frames",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d3-08a.opening.player.01"
+          ]
+        },
+        {
+          "id": "a-moment",
+          "label": "A moment",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d3-08a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinary-line",
+      "label": "The ordinary line",
+      "summary": "Thirty-three kilometres an hour, down the middle of the bay, where every guide runs and the municipality chose not to set a limit.",
+      "requires": [
+        "ev:track"
+      ],
+      "shift": {
+        "manner": -3
+      },
+      "themes": [
+        {
+          "id": "track",
+          "label": "The track",
+          "issues": [
+            "manner"
+          ],
+          "lines": [
+            "d3-08a.opening.player.03"
+          ]
+        },
+        {
+          "id": "no-limit",
+          "label": "No limit",
+          "issues": [
+            "manner"
+          ],
+          "lines": [
+            "d3-08a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "careful-man",
+      "label": "A careful man",
+      "summary": "Thirty-four years on the water. Lifejackets on, every trip. The worst evening of a careful life is not a crime.",
+      "shift": {
+        "departure": -1,
+        "manner": -1
+      },
+      "themes": [
+        {
+          "id": "jackets",
+          "label": "Lifejackets on",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d3-08a.opening.player.05"
+          ]
+        },
+        {
+          "id": "years",
+          "label": "Thirty-four years",
+          "issues": [
+            "departure",
+            "manner"
+          ],
+          "lines": [
+            "d3-08a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "whitcombe",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "abb-raft",
+          "topic": "From the raft",
+          "lines": [
+            "d3-08a.direct.achterberg.01",
+            "d3-08a.direct.whitcombe.01"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        },
+        {
+          "id": "abb-boat",
+          "topic": "The boat",
+          "lines": [
+            "d3-08a.direct.achterberg.02",
+            "d3-08a.direct.whitcombe.02"
+          ],
+          "effects": {
+            "manner": 5,
+            "departure": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "abb-x-sun",
+          "kind": "question",
+          "topic": "The sun",
+          "lines": [
+            "d3-08a.cross.player.01",
+            "d3-08a.cross.whitcombe.01"
+          ],
+          "effects": {
+            "departure": -2
+          },
+          "requires": [
+            "ev:footage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ingersoll",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "ing-speed",
+          "topic": "Flying",
+          "lines": [
+            "d3-08a.direct.achterberg.03",
+            "d3-08a.direct.ingersoll.01"
+          ],
+          "effects": {
+            "manner": 7
+          }
+        },
+        {
+          "id": "ing-look",
+          "topic": "Never looked",
+          "lines": [
+            "d3-08a.direct.achterberg.04",
+            "d3-08a.direct.ingersoll.02"
+          ],
+          "effects": {
+            "departure": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ing-x-top",
+          "kind": "impeach",
+          "topic": "Top speed",
+          "lines": [
+            "d3-08a.cross.player.02",
+            "d3-08a.cross.ingersoll.01"
+          ],
+          "effects": {
+            "manner": -6
+          },
+          "composure": 30,
+          "credibility": 35,
+          "requires": [
+            "fact:topspeed"
+          ],
+          "after": "said:ing-speed"
+        },
+        {
+          "id": "ing-x-frames",
+          "kind": "impeach",
+          "topic": "Seventy-eight frames",
+          "lines": [
+            "d3-08a.cross.player.03",
+            "d3-08a.cross.ingersoll.02"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:footage"
+          ],
+          "after": "said:ing-look"
+        },
+        {
+          "id": "ing-x-petition",
+          "kind": "question",
+          "topic": "The petition",
+          "lines": [
+            "d3-08a.cross.player.04",
+            "d3-08a.cross.ingersoll.03"
+          ],
+          "effects": {
+            "manner": -2
+          },
+          "requires": [
+            "fact:no-zone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osterberg",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "ost-hat",
+          "topic": "The hat",
+          "lines": [
+            "d3-08a.direct.achterberg.05",
+            "d3-08a.direct.osterberg.01"
+          ],
+          "effects": {
+            "departure": 5
+          }
+        },
+        {
+          "id": "ost-long",
+          "topic": "How long",
+          "lines": [
+            "d3-08a.direct.achterberg.06",
+            "d3-08a.direct.osterberg.02"
+          ],
+          "effects": {
+            "departure": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ost-x-jackets",
+          "kind": "question",
+          "topic": "Lifejackets",
+          "lines": [
+            "d3-08a.cross.player.05",
+            "d3-08a.cross.osterberg.01"
+          ],
+          "effects": {
+            "departure": -3,
+            "manner": -1
+          },
+          "requires": [
+            "fact:careful"
+          ]
+        },
+        {
+          "id": "ost-x-press",
+          "kind": "press",
+          "topic": "Your hat",
+          "lines": [
+            "d3-08a.cross.player.06",
+            "d3-08a.cross.osterberg.02"
+          ],
+          "effects": {
+            "departure": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-08a.cross.osterberg.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-08a.broken.osterberg.01"
+        ],
+        "effects": {
+          "departure": -5
+        }
+      }
+    },
+    {
+      "id": "moffat",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "mof-said",
+          "topic": "What he said",
+          "lines": [
+            "d3-08a.direct.achterberg.07",
+            "d3-08a.direct.moffat.01"
+          ],
+          "effects": {
+            "departure": 6
+          },
+          "excludedBy": "exclude-dock"
+        },
+        {
+          "id": "mof-bay",
+          "topic": "The bay",
+          "lines": [
+            "d3-08a.direct.achterberg.08",
+            "d3-08a.direct.moffat.02"
+          ],
+          "effects": {
+            "manner": 6
+          }
+        },
+        {
+          "id": "mof-injury",
+          "topic": "The injuries",
+          "lines": [
+            "d3-08a.direct.achterberg.09",
+            "d3-08a.direct.moffat.03"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mof-x-frames",
+          "kind": "question",
+          "topic": "The full clip",
+          "lines": [
+            "d3-08a.cross.player.07",
+            "d3-08a.cross.moffat.01"
+          ],
+          "effects": {
+            "departure": -2
+          },
+          "requires": [
+            "ev:footage"
+          ]
+        },
+        {
+          "id": "mof-x-track",
+          "kind": "question",
+          "topic": "The chartplotter",
+          "lines": [
+            "d3-08a.cross.player.08",
+            "d3-08a.cross.moffat.02"
+          ],
+          "effects": {
+            "manner": -3
+          },
+          "requires": [
+            "ev:track"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liang",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:track"
+      ],
+      "direct": [
+        {
+          "id": "lia-track",
+          "topic": "The track",
+          "lines": [
+            "d3-08a.direct.player.01",
+            "d3-08a.direct.liang.01"
+          ],
+          "effects": {
+            "manner": -5
+          }
+        },
+        {
+          "id": "lia-glare",
+          "topic": "The glare",
+          "lines": [
+            "d3-08a.direct.player.02",
+            "d3-08a.direct.liang.02"
+          ],
+          "effects": {
+            "departure": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lia-x-slow",
+          "kind": "question",
+          "topic": "Slower",
+          "lines": [
+            "d3-08a.cross.achterberg.01",
+            "d3-08a.cross.liang.01"
+          ],
+          "effects": {
+            "manner": 3
+          }
+        },
+        {
+          "id": "lia-x-looking",
+          "kind": "question",
+          "topic": "Looking forward",
+          "lines": [
+            "d3-08a.cross.achterberg.02",
+            "d3-08a.cross.liang.02"
+          ],
+          "effects": {
+            "departure": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ahlquist",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "ahl-line",
+          "topic": "The line",
+          "lines": [
+            "d3-08a.direct.player.03",
+            "d3-08a.direct.ahlquist.01"
+          ],
+          "effects": {
+            "manner": -3
+          }
+        },
+        {
+          "id": "ahl-hat",
+          "topic": "The hat",
+          "lines": [
+            "d3-08a.direct.player.04",
+            "d3-08a.direct.ahlquist.02"
+          ],
+          "effects": {
+            "departure": -2
+          },
+          "requires": [
+            "fact:hat"
+          ]
+        },
+        {
+          "id": "ahl-jackets",
+          "topic": "Lifejackets",
+          "lines": [
+            "d3-08a.direct.player.05",
+            "d3-08a.direct.ahlquist.03"
+          ],
+          "effects": {
+            "departure": -2
+          },
+          "requires": [
+            "fact:careful"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ahl-x-busy",
+          "kind": "question",
+          "topic": "The busiest bay",
+          "lines": [
+            "d3-08a.cross.achterberg.03",
+            "d3-08a.cross.ahlquist.01"
+          ],
+          "effects": {
+            "manner": 4
+          }
+        },
+        {
+          "id": "ahl-x-press",
+          "kind": "press",
+          "topic": "Your eyes",
+          "lines": [
+            "d3-08a.cross.achterberg.04",
+            "d3-08a.cross.ahlquist.02"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-08a.cross.ahlquist.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-08a.broken.ahlquist.01"
+        ],
+        "effects": {
+          "departure": 8,
+          "manner": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "footage-ex",
+      "name": "the bow camera footage",
+      "description": "Full clip, 30 fps. Operator's head turned 19:40:07.2 to 19:40:09.8 (78 frames). Board visible only as a thin line in sun glare before the turn.",
+      "side": "defence",
+      "through": [
+        "moffat",
+        "osterberg",
+        "ingersoll",
+        "liang"
+      ],
+      "effects": {
+        "departure": -5
+      },
+      "requires": [
+        "ev:footage"
+      ],
+      "lines": [
+        "d3-08a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "track-ex",
+      "name": "the chartplotter track",
+      "description": "19:39 to 19:41: 33 km/h, steady heading, 190 m from the nearest shore at impact.",
+      "side": "defence",
+      "through": [
+        "liang",
+        "moffat",
+        "ingersoll"
+      ],
+      "effects": {
+        "manner": -5
+      },
+      "requires": [
+        "ev:track"
+      ],
+      "lines": [
+        "d3-08a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "stills-ex",
+      "name": "the police stills",
+      "description": "Three stills from the bow camera: the board beneath the bow; the hull; the water after.",
+      "side": "claim",
+      "through": [
+        "moffat",
+        "whitcombe"
+      ],
+      "effects": {
+        "manner": 4,
+        "cause": 3
+      },
+      "lines": [
+        "d3-08a.exhibit.achterberg.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-frames",
+      "party": "defence",
+      "label": "Seventy-eight frames",
+      "issue": "departure",
+      "delta": -5,
+      "needs": [
+        "exhibit:footage-ex"
+      ],
+      "lines": [
+        "d3-08a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-track",
+      "party": "defence",
+      "label": "Thirty-three and straight",
+      "issue": "manner",
+      "delta": -5,
+      "needs": [
+        "exhibit:track-ex"
+      ],
+      "lines": [
+        "d3-08a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-glare",
+      "party": "defence",
+      "label": "A line in the glare",
+      "issue": "departure",
+      "delta": -3,
+      "needs": [
+        "said:lia-glare"
+      ],
+      "lines": [
+        "d3-08a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-jackets",
+      "party": "defence",
+      "label": "Lifejackets on",
+      "issue": "departure",
+      "delta": -2,
+      "needs": [
+        "said:ost-x-jackets"
+      ],
+      "lines": [
+        "d3-08a.closing.player.04"
+      ]
+    },
+    {
+      "id": "c-bay",
+      "party": "claim",
+      "label": "The busiest bay",
+      "issue": "manner",
+      "delta": 6,
+      "needs": [
+        "said:mof-bay"
+      ],
+      "lines": [
+        "d3-08a.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "c-hat",
+      "party": "claim",
+      "label": "For a cap",
+      "issue": "departure",
+      "delta": 6,
+      "needs": [
+        "said:ost-hat"
+      ],
+      "lines": [
+        "d3-08a.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "c-josie",
+      "party": "claim",
+      "label": "She waved",
+      "issue": "cause",
+      "delta": 5,
+      "needs": [
+        "said:abb-raft"
+      ],
+      "lines": [
+        "d3-08a.closing.achterberg.03"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-08a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-08a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-08a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-08a.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-08a.recall.achterberg.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "cottagers",
+        "label": "the four cottagers",
+        "size": 4,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "manner"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Every one of them has a paddleboard at the dock and an opinion about fast boats."
+      },
+      {
+        "id": "locals",
+        "label": "the three from the lake towns",
+        "size": 3,
+        "lean": -2,
+        "attention": 60,
+        "listens": [
+          "departure"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They know guides. Two of them have been out with one."
+      },
+      {
+        "id": "office",
+        "label": "the three office workers from Carrow",
+        "size": 3,
+        "lean": 0,
+        "attention": 70,
+        "listens": [
+          "departure",
+          "manner"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They'll want to count the frames themselves."
+      },
+      {
+        "id": "students",
+        "label": "the two students",
+        "size": 2,
+        "lean": 0,
+        "attention": 45,
+        "listens": [
+          "manner"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They've never driven a boat."
+      }
+    ]
+  },
+  "memento": {
+    "id": "pickerel-jig",
+    "name": "A hand-tied jig",
+    "description": "A pickerel jig, yellow and white, tied by hand with a little red thread at the head. \"The Sandbar,\" Leif said. \"Best jig on the lake. I won't be using it.\""
+  },
+  "lines": [
+    {
+      "id": "d3-08a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Nobody says he meant it, and nobody says he was drunk. It's a case about two seconds, or six, and whether a good guide's worst moment is a crime."
+    },
+    {
+      "id": "d3-08a.intake.player.01",
+      "speaker": "player",
+      "text": "Is it?"
+    },
+    {
+      "id": "d3-08a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "The Supreme Court says a momentary lapse by a careful operator isn't a marked departure. The Crown will say it wasn't momentary and he wasn't careful. Find out how long, how fast and how far out."
+    },
+    {
+      "id": "d3-08a.intake.ahlquist.01",
+      "speaker": "ahlquist",
+      "text": "I've pulled four people out of that lake in thirty-four years. I've never put one in. I looked back at a hat. I'd give the rest of my life to not have looked back at that hat.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Guide boats have chartplotters, and chartplotters keep a track. Speed, heading, every few seconds. I'll ask the marina who services his."
+    },
+    {
+      "id": "d3-08a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "R. v. Beatty. A few seconds of inattention by someone otherwise driving properly isn't dangerous driving. The whole case turns on how many seconds."
+    },
+    {
+      "id": "d3-08a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Somebody on that boat will have been filming. Clients always film. The fish, the sunset, the hat."
+    },
+    {
+      "id": "d3-08a.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I've timed this one to the frame. Do try."
+    },
+    {
+      "id": "d3-08a.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. A careful man's bad evening, you'll say. I'll say a bay full of paddlers."
+    },
+    {
+      "id": "d3-08a.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Members of the jury, on a calm August evening Sandbar Bay is full of paddleboards. Every guide on that lake knows it."
+    },
+    {
+      "id": "d3-08a.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "The accused took his eyes off the water for a cap, at speed, and kept them off long enough to kill someone."
+    },
+    {
+      "id": "d3-08a.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Josie Whitcombe was paddling to the swim raft to meet her sister. She never got there."
+    },
+    {
+      "id": "d3-08a.lead.ahlquist.01",
+      "speaker": "ahlquist",
+      "text": "She took my keys and put me in the back of the car and said, \"Tell me what happened, Leif.\" So I told her. I'd have told her anyway."
+    },
+    {
+      "id": "d3-08a.lead.player.01",
+      "speaker": "player",
+      "text": "Seventy-eight frames. Two point six seconds. And before that, she's a line in the glare."
+    },
+    {
+      "id": "d3-08a.lead.liang.01",
+      "speaker": "liang",
+      "text": "Thirty-three on a steady line, right down the middle. It's the most ordinary track I've ever pulled. That's what makes it hard to look at."
+    },
+    {
+      "id": "d3-08a.lead.player.02",
+      "speaker": "player",
+      "text": "Everyone crosses there, at that speed. The lake asked for a speed zone and was told no."
+    },
+    {
+      "id": "d3-08a.lead.osterberg.01",
+      "speaker": "osterberg",
+      "text": "He made us wear the jackets even when we were fishing. Who does that? He does. It was my hat. I keep coming back to that."
+    },
+    {
+      "id": "d3-08a.lead.player.03",
+      "speaker": "player",
+      "text": "A late fuel bill and a thank-you note. Nothing the Crown can use, and nothing a jury needs."
+    },
+    {
+      "id": "d3-08a.motion.rao.01",
+      "speaker": "rao",
+      "text": "Taking the keys and putting him in the cruiser was a detention. The right to counsel came with it, and it wasn't given. The cruiser statement is excluded."
+    },
+    {
+      "id": "d3-08a.motion.rao.02",
+      "speaker": "rao",
+      "text": "The keys were taken to secure the boat, and the cruiser was the only quiet seat on a crowded dock. A constable asked a shaken man what happened before anyone knew whether a crime had been committed. He wasn't detained yet. The statement is admissible."
+    },
+    {
+      "id": "d3-08a.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Dangerous operation, no death on the count, a sentence served at home and three years off the water. It's not nothing. It's not prison."
+    },
+    {
+      "id": "d3-08a.opening.player.01",
+      "speaker": "player",
+      "text": "You'll watch the camera on the bow. Leif's head turns away for seventy-eight frames. Two point six seconds."
+    },
+    {
+      "id": "d3-08a.opening.player.02",
+      "speaker": "player",
+      "text": "Every one of you has looked away from the road for two seconds. The law doesn't call that a crime, and it shouldn't."
+    },
+    {
+      "id": "d3-08a.opening.player.03",
+      "speaker": "player",
+      "text": "The boat's own chartplotter shows thirty-three, a steady line, 190 metres from shore."
+    },
+    {
+      "id": "d3-08a.opening.player.04",
+      "speaker": "player",
+      "text": "The lake asked for a speed zone in that bay. Council said no."
+    },
+    {
+      "id": "d3-08a.opening.player.05",
+      "speaker": "player",
+      "text": "Leif made his clients wear lifejackets while they fished. That's the kind of guide he is."
+    },
+    {
+      "id": "d3-08a.opening.player.06",
+      "speaker": "player",
+      "text": "Thirty-four years on Duckwater without an accident."
+    },
+    {
+      "id": "d3-08a.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Where were you when it happened, Ms. Whitcombe?"
+    },
+    {
+      "id": "d3-08a.direct.whitcombe.01",
+      "speaker": "whitcombe",
+      "text": "On the swim raft. Josie was paddling out to meet me. I waved. She waved her paddle back.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did you see?"
+    },
+    {
+      "id": "d3-08a.direct.whitcombe.02",
+      "speaker": "whitcombe",
+      "text": "The boat coming across the bay, fast, and nobody looking. I screamed. I don't think anybody could hear me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.cross.player.01",
+      "speaker": "player",
+      "text": "Ms. Whitcombe, I'm so sorry. Where was the sun, from the raft?"
+    },
+    {
+      "id": "d3-08a.cross.whitcombe.01",
+      "speaker": "whitcombe",
+      "text": "Low. Behind Josie, over the point. I had to squint to see her myself."
+    },
+    {
+      "id": "d3-08a.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Mr. Ingersoll, how fast was the boat going?"
+    },
+    {
+      "id": "d3-08a.direct.ingersoll.01",
+      "speaker": "ingersoll",
+      "text": "Flying. Fifty, sixty. I've watched boats on that bay for twenty summers."
+    },
+    {
+      "id": "d3-08a.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Where was the operator looking?"
+    },
+    {
+      "id": "d3-08a.direct.ingersoll.02",
+      "speaker": "ingersoll",
+      "text": "Backward. A long time. Five, six seconds, I'd say. I had my binoculars on him."
+    },
+    {
+      "id": "d3-08a.cross.player.02",
+      "speaker": "player",
+      "text": "Mr. Ingersoll, with three people aboard that boat can't go faster than forty-eight. Its chartplotter shows thirty-three."
+    },
+    {
+      "id": "d3-08a.cross.ingersoll.01",
+      "speaker": "ingersoll",
+      "text": "Well, it looked fast. Everything looks fast coming at you across the water.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-08a.cross.player.03",
+      "speaker": "player",
+      "text": "The camera on the bow shows his head turned for seventy-eight frames. Two point six seconds. Not five or six."
+    },
+    {
+      "id": "d3-08a.cross.ingersoll.02",
+      "speaker": "ingersoll",
+      "text": "It felt longer. I suppose it would.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-08a.cross.player.04",
+      "speaker": "player",
+      "text": "You organized the 2024 petition for a speed zone on Sandbar Bay."
+    },
+    {
+      "id": "d3-08a.cross.ingersoll.03",
+      "speaker": "ingersoll",
+      "text": "I did. And I was right."
+    },
+    {
+      "id": "d3-08a.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Mr. Osterberg, what happened just before the collision?"
+    },
+    {
+      "id": "d3-08a.direct.osterberg.01",
+      "speaker": "osterberg",
+      "text": "My cap blew off. I yelled. Leif turned around to look for it."
+    },
+    {
+      "id": "d3-08a.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "How long was he turned around?"
+    },
+    {
+      "id": "d3-08a.direct.osterberg.02",
+      "speaker": "osterberg",
+      "text": "Long enough that I was pointing at the hat in the water and he was still looking at it."
+    },
+    {
+      "id": "d3-08a.cross.player.05",
+      "speaker": "player",
+      "text": "Mr. Osterberg, what did Leif make you wear the whole trip?"
+    },
+    {
+      "id": "d3-08a.cross.osterberg.01",
+      "speaker": "osterberg",
+      "text": "Lifejackets. Even while we fished. He slowed for every boat we passed."
+    },
+    {
+      "id": "d3-08a.cross.player.06",
+      "speaker": "player",
+      "text": "You've told yourself for a year that it was your hat. Is that why it felt longer?"
+    },
+    {
+      "id": "d3-08a.cross.osterberg.02",
+      "speaker": "osterberg",
+      "text": "I... don't do that. Don't make this about my hat.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.cross.osterberg.03",
+      "speaker": "osterberg",
+      "text": "He was turned around. That's what I saw."
+    },
+    {
+      "id": "d3-08a.broken.osterberg.01",
+      "speaker": "osterberg",
+      "text": "It was a second. Two. I've said it was longer because if it was longer it was his fault and not my stupid hat. I'm sorry, Leif. I'm so sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Constable, what did the accused tell you at the dock?"
+    },
+    {
+      "id": "d3-08a.direct.moffat.01",
+      "speaker": "moffat",
+      "text": "\"I was looking back at the hat. I never saw her.\""
+    },
+    {
+      "id": "d3-08a.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "What's Sandbar Bay like on an August evening?"
+    },
+    {
+      "id": "d3-08a.direct.moffat.02",
+      "speaker": "moffat",
+      "text": "Paddleboards, kayaks, swimmers going out to the raft. It's the busiest bay on the lake."
+    },
+    {
+      "id": "d3-08a.direct.achterberg.09",
+      "speaker": "achterberg",
+      "text": "What were Ms. Whitcombe's injuries?"
+    },
+    {
+      "id": "d3-08a.direct.moffat.03",
+      "speaker": "moffat",
+      "text": "A skull fracture from the hull. She died in hospital the next morning."
+    },
+    {
+      "id": "d3-08a.cross.player.07",
+      "speaker": "player",
+      "text": "Constable, you took stills from the bow camera. Did you ever watch the full clip and count the frames?"
+    },
+    {
+      "id": "d3-08a.cross.moffat.01",
+      "speaker": "moffat",
+      "text": "No. I took stills of the moment of impact."
+    },
+    {
+      "id": "d3-08a.cross.player.08",
+      "speaker": "player",
+      "text": "Did you download the chartplotter?"
+    },
+    {
+      "id": "d3-08a.cross.moffat.02",
+      "speaker": "moffat",
+      "text": "No. We had two eyewitnesses on speed."
+    },
+    {
+      "id": "d3-08a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The bow camera, members of the jury. Count the frames with me."
+    },
+    {
+      "id": "d3-08a.exhibit.player.02",
+      "speaker": "player",
+      "text": "The boat's own track. Thirty-three, and straight."
+    },
+    {
+      "id": "d3-08a.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The stills, members of the jury. I'm sorry for what they show."
+    },
+    {
+      "id": "d3-08a.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Liang, how fast was the boat going, and where?"
+    },
+    {
+      "id": "d3-08a.direct.liang.01",
+      "speaker": "liang",
+      "text": "Thirty-three kilometres an hour, on a steady heading, 190 metres from the nearest shore. The line he's run more than a thousand times."
+    },
+    {
+      "id": "d3-08a.direct.player.02",
+      "speaker": "player",
+      "text": "Could a careful operator have seen Ms. Whitcombe in time?"
+    },
+    {
+      "id": "d3-08a.direct.liang.02",
+      "speaker": "liang",
+      "text": "With the sun where it was, a low board was a thin line in the glitter. Even someone looking straight at her had perhaps four seconds, if he picked her out at all."
+    },
+    {
+      "id": "d3-08a.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "At ten kilometres an hour, Mr. Liang, she'd be alive."
+    },
+    {
+      "id": "d3-08a.cross.liang.01",
+      "speaker": "liang",
+      "text": "At ten, nobody guides on Duckwater. But yes."
+    },
+    {
+      "id": "d3-08a.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Four seconds is more than none. He spent 2.6 of them looking at a hat."
+    },
+    {
+      "id": "d3-08a.cross.liang.02",
+      "speaker": "liang",
+      "text": "If he'd seen her at all. That's the part nobody can tell you."
+    },
+    {
+      "id": "d3-08a.direct.player.03",
+      "speaker": "player",
+      "text": "How do you cross Sandbar Bay?"
+    },
+    {
+      "id": "d3-08a.direct.ahlquist.01",
+      "speaker": "ahlquist",
+      "text": "Down the middle, well off both shores, at running speed. Same as every guide. Same as I have since I was twenty-seven."
+    },
+    {
+      "id": "d3-08a.direct.player.04",
+      "speaker": "player",
+      "text": "What happened?"
+    },
+    {
+      "id": "d3-08a.direct.ahlquist.02",
+      "speaker": "ahlquist",
+      "text": "Dale yelled. I looked back over my shoulder to see what was wrong. I turned around again and she was under the bow.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.direct.player.05",
+      "speaker": "player",
+      "text": "Why do you make clients wear lifejackets while they fish?"
+    },
+    {
+      "id": "d3-08a.direct.ahlquist.03",
+      "speaker": "ahlquist",
+      "text": "Because I've pulled four people out of that lake who weren't wearing one."
+    },
+    {
+      "id": "d3-08a.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You knew Sandbar Bay is full of paddlers on August evenings."
+    },
+    {
+      "id": "d3-08a.cross.ahlquist.01",
+      "speaker": "ahlquist",
+      "text": "Near the shore and the raft. I stay off both. I stayed off both."
+    },
+    {
+      "id": "d3-08a.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Your boat. Your eyes. For a cap."
+    },
+    {
+      "id": "d3-08a.cross.ahlquist.02",
+      "speaker": "ahlquist",
+      "text": "Do you think I don't know that? Do you think I don't see it every time I close mine?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-08a.cross.ahlquist.03",
+      "speaker": "ahlquist",
+      "text": "I looked back for a moment. That's the truth, and it's the worst thing I've ever done."
+    },
+    {
+      "id": "d3-08a.broken.ahlquist.01",
+      "speaker": "ahlquist",
+      "text": "I'd seen something in the glare before I turned. A line. I thought it was a log, or a wake. I should have slowed for a log. Thirty-four years and I didn't slow for a log.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.closing.player.01",
+      "speaker": "player",
+      "text": "Two point six seconds. A moment. The Supreme Court of Canada has said a moment's lapse by a careful operator isn't a crime."
+    },
+    {
+      "id": "d3-08a.closing.player.02",
+      "speaker": "player",
+      "text": "Thirty-three kilometres an hour, down the middle of the bay, on the line every guide runs."
+    },
+    {
+      "id": "d3-08a.closing.player.03",
+      "speaker": "player",
+      "text": "Even looking straight ahead, a careful guide might never have seen her."
+    },
+    {
+      "id": "d3-08a.closing.player.04",
+      "speaker": "player",
+      "text": "His own client told you: lifejackets on, slowing for every boat. That's not a reckless man."
+    },
+    {
+      "id": "d3-08a.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The busiest bay on the lake, on the busiest kind of evening."
+    },
+    {
+      "id": "d3-08a.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "He took his eyes off a bay full of people for a cap."
+    },
+    {
+      "id": "d3-08a.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "She waved her paddle at her sister. That's the last thing she did."
+    },
+    {
+      "id": "d3-08a.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Not guilty. Mr. Ahlquist, you're free to go. Members of the jury, thank you for your care with this."
+    },
+    {
+      "id": "d3-08a.outcome.ahlquist.01",
+      "speaker": "ahlquist",
+      "text": "I'm selling the boat. I don't want to win this. I want her to have made it to the raft.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Abby Whitcombe was in the hall. Leif asked if he could speak to her. She said not yet. That's the most honest answer anyone gave all week."
+    },
+    {
+      "id": "d3-08a.outcome.rao.02",
+      "speaker": "rao",
+      "text": "The jury can't agree. I declare a mistrial. Mr. Achterberg, the Crown will advise."
+    },
+    {
+      "id": "d3-08a.outcome.ahlquist.02",
+      "speaker": "ahlquist",
+      "text": "Then I'll wait. I've got nothing but waiting now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Achterberg won't put the Whitcombes through it twice on a 2.6-second case. Send him the frames and the track, and give him a reason to stop."
+    },
+    {
+      "id": "d3-08a.outcome.rao.03",
+      "speaker": "rao",
+      "text": "Guilty as charged. Mr. Ahlquist, you'll be remanded for a pre-sentence report."
+    },
+    {
+      "id": "d3-08a.outcome.ahlquist.03",
+      "speaker": "ahlquist",
+      "text": "That's all right. Somebody should say it was my fault. I have been.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-08a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The jury heard a cottager and a grieving sister and stopped counting. Appeal on Beatty; the frames are the frames.",
+      "emotion": "stern"
+    }
+  ]
+}
