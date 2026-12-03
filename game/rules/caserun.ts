@@ -2,6 +2,7 @@
 // Like the trial, a CaseRun is a plain-JSON state plus pure rules, so it
 // saves, replays and runs under the balance bots.
 
+import { appealGrounds, decideAppeal, type AppealGround, type AppealResult } from './appeal.ts';
 import { Rng, type RngState } from './rng.ts';
 import { Trial, type TrialError, type TrialState } from './trial.ts';
 import { recordPoints, type Outcome } from './verdict.ts';
@@ -23,7 +24,7 @@ export interface CaseResult {
   outcome: Outcome;
   label: string;
   points: number;
-  via: 'trial' | 'deal' | 'withdrawn';
+  via: 'trial' | 'deal' | 'withdrawn' | 'appeal';
 }
 
 export interface RunState {
@@ -43,6 +44,8 @@ export interface RunState {
   trial: TrialState | null;
   errors: RunError[];
   result: CaseResult | null;
+  /** Set once an appeal has been heard (one per case). */
+  appeal?: AppealResult | null;
 }
 
 export class CaseRun {
@@ -236,6 +239,32 @@ export class CaseRun {
   /** Errors that happened in this case, for the appeal. */
   errors(): (TrialError | RunError)[] {
     return [...this.state.errors, ...(this.state.trial?.errors ?? [])];
+  }
+
+  // --- Appeal --------------------------------------------------------------------
+
+  /** A lost trial can be appealed once. */
+  canAppeal(): boolean {
+    const s = this.state;
+    return s.stage === 'done' && s.result?.via === 'trial' && s.result.outcome === 'loss' && !s.appeal && !!s.trial;
+  }
+
+  appealGrounds(): AppealGround[] {
+    if (!this.state.trial) return [];
+    return appealGrounds(this.c, this.state.trial, this.errors());
+  }
+
+  appeal(picked: string[]): AppealResult {
+    if (!this.canAppeal()) throw new Error('Nothing to appeal');
+    const result = decideAppeal(this.c, this.state.seed, this.appealGrounds(), picked);
+    this.state.appeal = result;
+    if (result.allowed) {
+      const label = this.c.kind === 'criminal' ? 'Appeal allowed. The conviction is set aside.' : 'Appeal allowed. The judgment is set aside.';
+      this.state.result = { outcome: 'win', label, points: recordPoints(this.c.difficulty, 'appealWin'), via: 'appeal' };
+    } else if (this.state.result) {
+      this.state.result = { ...this.state.result, label: `${this.state.result.label} Appeal dismissed.` };
+    }
+    return result;
   }
 
   private finish(outcome: Outcome, label: string, via: CaseResult['via']): void {
