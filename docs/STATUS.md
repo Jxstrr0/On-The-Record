@@ -67,6 +67,11 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   sheets for both. Also: a jury's lesser verdict now reads "not guilty as
   charged, but guilty of manslaughter" (it read "finds the accused
   manslaughter"). *R. v. Ellery*'s plea scene now fits a guilty plea.
+  Stage 3 review scenes for both paths (`cases/career/stages.json`):
+  the defence table votes the player equity partner and Amadi asks whose
+  name they want on the door; on the Crown side Vance offers the deputy's
+  chair, expecting a no, and Crake sends the player across the aisle.
+  Stage 4's title on both paths is Founder.
 
 - **3 December 2026, 0.64.0.0.** Stage 3, Crown slot 9, both juries,
   difficulty 5. *R. v. Corvan* (the valve, Rao, Feist): a laid-off

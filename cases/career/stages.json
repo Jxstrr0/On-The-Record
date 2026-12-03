@@ -1,8 +1,8 @@
 {
   "about": "Scenes for the end-of-stage review (game/rules/promotion.ts): promoted, passed over, and promoted late after the second-chance files. Line ids are voice file names.",
   "titles": {
-    "defence": { "1": "Articling student", "2": "Associate", "3": "Partner" },
-    "crown": { "1": "Junior Crown", "2": "Crown prosecutor", "3": "Senior Crown" }
+    "defence": { "1": "Articling student", "2": "Associate", "3": "Partner", "4": "Founder" },
+    "crown": { "1": "Junior Crown", "2": "Crown prosecutor", "3": "Senior Crown", "4": "Founder" }
   },
   "reviews": {
     "defence": {
@@ -15,6 +15,11 @@
         "promoted": ["career.d2.ostrander.01", "career.d2.amadi.01"],
         "passed-over": ["career.d2.ostrander.02", "career.d2.amadi.02"],
         "late": ["career.d2.amadi.03"]
+      },
+      "3": {
+        "promoted": ["career.d3.ostrander.01", "career.d3.amadi.01"],
+        "passed-over": ["career.d3.ostrander.02", "career.d3.amadi.02"],
+        "late": ["career.d3.amadi.03"]
       }
     },
     "crown": {
@@ -27,6 +32,11 @@
         "promoted": ["career.c2.vance.01", "career.c2.crake.01"],
         "passed-over": ["career.c2.vance.02"],
         "late": ["career.c2.vance.03"]
+      },
+      "3": {
+        "promoted": ["career.c3.vance.01", "career.c3.crake.01"],
+        "passed-over": ["career.c3.vance.02"],
+        "late": ["career.c3.vance.03"]
       }
     }
   },
@@ -48,6 +58,15 @@
     { "id": "career.c2.vance.01", "speaker": "Margot Vance", "text": "Senior Crown. King's Bench files, juries, a junior of your own, and the homicide list when there's a homicide." },
     { "id": "career.c2.crake.01", "speaker": "Fiona Crake", "text": "Twelve jurors can't see your disclosure checklist. Work as if they can." },
     { "id": "career.c2.vance.02", "speaker": "Margot Vance", "text": "Not yet. Two more files, and I'll read every page of both.", "emotion": "stern" },
-    { "id": "career.c2.vance.03", "speaker": "Margot Vance", "text": "Senior Crown. Later than I'd hoped, and better than I'd feared. Your junior starts Monday." }
+    { "id": "career.c2.vance.03", "speaker": "Margot Vance", "text": "Senior Crown. Later than I'd hoped, and better than I'd feared. Your junior starts Monday." },
+    { "id": "career.d3.ostrander.01", "speaker": "Hugh Ostrander", "text": "The table voted at four. Equity partner, with a vote. Unanimous, which has happened twice in forty years, and the other time was me." },
+    { "id": "career.d3.amadi.01", "speaker": "Celeste Amadi", "text": "They'll want you here for thirty years, and they'll pay for it. Before you sign anything, ask yourself whose name you want on the door. If it's yours, call me first." },
+    { "id": "career.d3.ostrander.02", "speaker": "Hugh Ostrander", "text": "The table voted at four. Not this year. They like the wins. They didn't like the make-or-break." },
+    { "id": "career.d3.amadi.02", "speaker": "Celeste Amadi", "text": "A vote is twelve partners having lunch. You don't need theirs to be good at this." },
+    { "id": "career.d3.amadi.03", "speaker": "Celeste Amadi", "text": "Hugh asked the table again, which he never does. Equity partner, a season late. And the other thing stands: if you ever want your own door, call me first." },
+    { "id": "career.c3.vance.01", "speaker": "Margot Vance", "text": "I've read every transcript from this year. You disclosed what hurt you, and you won anyway. The deputy's chair is yours if you want it. I don't think you do." },
+    { "id": "career.c3.crake.01", "speaker": "Fiona Crake", "text": "Go and put your own name on a door. You'll be across the aisle from me inside a year. The defence never has to disclose. Do it anyway, in your head, on every file. It's what makes you good." },
+    { "id": "career.c3.vance.02", "speaker": "Margot Vance", "text": "Not the deputy's chair, not this year. The make-or-break mattered, and the year didn't carry it." },
+    { "id": "career.c3.vance.03", "speaker": "Margot Vance", "text": "You've done the work all the same. Whatever you decide next, you'll do it with this office's respect. And I suspect you've already decided." }
   ]
 }
