@@ -91,7 +91,7 @@ export class PlayScreen {
     return el(
       'header',
       { class: 'bar' },
-      el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the title' }, '‹'),
+      el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to your docket' }, '‹'),
       el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, this.c.title), el('span', { class: 'bar__step' }, step)),
     );
   }
@@ -623,7 +623,7 @@ export class PlayScreen {
           const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory);
           void fresh;
         }, 'btn btn--primary'),
-        this.button('Back to the title', () => this.onQuit(), 'btn btn--quiet'),
+        this.button('Back to your docket', () => this.onQuit(), 'btn btn--quiet'),
       ),
     );
     this.root.replaceChildren(page);

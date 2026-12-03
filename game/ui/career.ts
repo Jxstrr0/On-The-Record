@@ -31,7 +31,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: (Case
   const t = tally(career);
   const code = encodeSave(career);
 
-  const back = el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the title' }, '‹');
+  const back = el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back' }, '‹');
   back.addEventListener('click', onBack);
 
   const record = career.record.length

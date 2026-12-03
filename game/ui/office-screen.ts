@@ -4,11 +4,12 @@
 // picked object holds: the docket on the case file, the record on the wall
 // and shelf, the career on the laptop.
 //
-// The title card stays the way in; this screen is opened from it.
+// Opened from the home screen and the docket.
 
 import type { CareerPath, RecordEntry } from '../rules/career.ts';
 import type { DocketEntry } from '../rules/docket.ts';
 import { el } from './dom.ts';
+import { settings } from '../settings.ts';
 
 type View = import('../render/office.ts').OfficeView;
 type OfficeObject = import('../render/office.ts').OfficeObject;
@@ -41,7 +42,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
     view?.dispose();
     view = null;
   };
-  const back = el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the title' }, '‹');
+  const back = el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the home screen' }, '‹');
   back.addEventListener('click', () => {
     close();
     opts.onBack();
@@ -83,6 +84,12 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
   show('casefile');
 
   void (async () => {
+    // "3D scenes" off in Settings: the buttons and sheet work on their own.
+    if (!settings.view3d) {
+      stage.classList.remove('office__stage--loading');
+      stage.classList.add('office__stage--off');
+      return;
+    }
     try {
       const { OfficeView } = await import('../render/office.ts');
       // Same room, the Crown's dressing on the Crown path.

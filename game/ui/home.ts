@@ -1,0 +1,437 @@
+// The home screen: the game's front door. The empty Provincial Court behind
+// (a still picture at once, then the live 3D room drifting slowly), the
+// title, and the menu: Continue (or Start your career), your desk, record
+// and saves, and the smaller doors (new career, load a career, settings,
+// credits, case packs). The smaller doors open as panels over the same
+// backdrop, so the room keeps drifting while you change a setting.
+//
+// Case packs (DLC after 1.0) have a panel already, so a pack only needs an
+// entry in PACKS.
+
+import { decodeSave, encodeSave, type CareerPath } from '../rules/career.ts';
+import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
+import { playVoice } from '../voice/player.ts';
+import { el } from './dom.ts';
+import { loadCareer, saveCareer } from './save.ts';
+
+type Backdrop = import('../render/backdrop.ts').Backdrop;
+
+export interface HomeCareer {
+  /** False for a brand-new career: nothing played, nothing in progress. */
+  started: boolean;
+  path: CareerPath;
+  /** "Articling student", "Crown prosecutor", ... */
+  stageTitle: string;
+  /** "2 won · 0 partial · 1 lost"; empty before the first verdict. */
+  record: string;
+  /** Finished cases on the record. */
+  finished: number;
+  saved: { caseId: string; title: string } | null;
+  next: { number: number; title: string } | null;
+}
+
+export interface HomeOptions {
+  version: string;
+  career: HomeCareer;
+  /** Resume the case in progress, or open the docket. */
+  onContinue: () => void;
+  onDesk: () => void;
+  /** The record and save code screen. */
+  onCareer: () => void;
+  /** Start a fresh career on a path (the caller saves it and opens the docket). */
+  onNewCareer: (path: CareerPath) => void;
+  /** A career was loaded from a code: show home again with it. */
+  onLoaded: () => void;
+}
+
+/** A case pack: a run of new files after 1.0 (none yet). */
+interface CasePack {
+  id: string;
+  title: string;
+  blurb: string;
+}
+const PACKS: CasePack[] = [];
+
+const PATHS: Record<CareerPath, { name: string; role: string; line: string }> = {
+  defence: {
+    name: 'Defence',
+    role: 'Articling student · Ostrander Bell LLP',
+    line: 'Criminal defence and civil suits. Celeste Amadi hands you the hard files and says “that’ll do” when you win.',
+  },
+  crown: {
+    name: 'Crown',
+    role: 'Junior Crown · Northmark Prosecution Service',
+    line: 'You carry the burden of proof, and you disclose what you find. Fiona Crake checks your work.',
+  },
+};
+
+/** A short sample for the volume setting: Judge Okafor, from the shared library. */
+const SAMPLE_LINE = 'stock.okafor.overruled';
+
+let backdrop: Backdrop | null = null;
+let backdropLoading = false;
+
+/** The live 3D backdrop is skipped on Save-Data connections and when 3D
+ *  scenes are off; the still picture stays. */
+function wantsLive(): boolean {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return settings.view3d && !conn?.saveData;
+}
+
+function stopBackdrop(): void {
+  backdrop?.dispose();
+  backdrop = null;
+}
+
+export function renderHome(root: HTMLElement, opts: HomeOptions): void {
+  const base = import.meta.env.BASE_URL;
+  const c = opts.career;
+
+  // Leaving home stops the 3D room (each screen loads its own).
+  const leave = (go: () => void) => () => {
+    stopBackdrop();
+    document.removeEventListener('keydown', onKey);
+    go();
+  };
+
+  // ---- backdrop: the still picture first, the live room over it ----
+  const still = el(
+    'picture',
+    { class: 'home__still' },
+    el('source', { media: '(max-aspect-ratio: 11/10), (max-width: 639px)', srcset: `${base}home/court-tall.webp` }),
+    el('img', { src: `${base}home/court-wide.webp`, alt: '', width: '1920', height: '1080', decoding: 'async', fetchpriority: 'high' }),
+  );
+  const stage = el('div', { class: 'home__backdrop', 'aria-hidden': 'true' }, still, el('div', { class: 'home__scrim' }));
+
+  // ---- the title ----
+  const brand = el(
+    'header',
+    { class: 'home__brand' },
+    el('p', { class: 'home__kicker' }, 'Carrow · Northmark'),
+    el(
+      'h1',
+      { class: 'wordmark', 'aria-label': 'On the Record' },
+      el('span', { class: 'wordmark__top', 'aria-hidden': 'true' }, el('span', { class: 'wordmark__dot' }), 'On the'),
+      el('span', { class: 'wordmark__main', 'aria-hidden': 'true' }, 'Record'),
+    ),
+    el('p', { class: 'home__line' }, 'Every verdict goes on your record. Your record is your career.'),
+  );
+
+  // ---- the menu ----
+  const pathName = PATHS[c.path].name;
+  const hero = c.started
+    ? menuButton(
+        'Continue',
+        [
+          `${pathName} · ${c.stageTitle}`,
+          c.saved ? `In progress: ${c.saved.title}` : c.next ? `Next: case ${c.next.number}, ${c.next.title}` : 'Your docket is clear for now.',
+        ],
+        'menu__hero',
+      )
+    : menuButton('Start your career', ['Defence or Crown: choose your chair.'], 'menu__hero');
+  hero.addEventListener('click', c.started ? leave(opts.onContinue) : () => open('path'));
+
+  const items: HTMLElement[] = [];
+  if (c.started) {
+    const desk = menuButton('Your desk', ['The office, your record wall and mementos']);
+    desk.addEventListener('click', leave(opts.onDesk));
+    const career = menuButton('Your record', [c.record ? `${c.record} · your save code` : 'Your verdicts, who remembers you, your save code']);
+    career.addEventListener('click', leave(opts.onCareer));
+    items.push(desk, career);
+  }
+
+  const small = (label: string, panel: Panel) => {
+    const b = el('button', { class: 'menu__small', type: 'button' }, label);
+    b.addEventListener('click', () => open(panel));
+    return b;
+  };
+  const more = el(
+    'div',
+    { class: 'menu__more' },
+    c.started ? small('New career', 'path') : null,
+    small('Load a career', 'load'),
+    small('Settings', 'settings'),
+    small('Credits', 'credits'),
+    small('Case packs', 'packs'),
+  );
+
+  const menu = el('nav', { class: 'home__menu', 'aria-label': 'Main menu' }, hero, ...items, more);
+  const panel = el('section', { class: 'home__panel', 'aria-live': 'polite' });
+  panel.hidden = true;
+
+  const foot = el(
+    'footer',
+    { class: 'home__foot' },
+    // The official logo file from the press kit (never redrawn or recoloured).
+    el('img', { class: 'home__logo', src: `${base}brand/longlight-logo-dark.svg`, alt: 'Longlight Interactive', width: '208', height: '67' }),
+    el('span', {}, `Build ${opts.version}`),
+    el('span', {}, `© ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
+  );
+
+  const main = el('main', { class: 'home__main' }, brand, menu, panel, foot);
+  root.replaceChildren(el('div', { class: 'home' }, stage, main));
+  window.scrollTo(0, 0);
+
+  // ---- panels ----
+  type Panel = 'path' | 'load' | 'settings' | 'credits' | 'packs';
+  let lastOpener: HTMLElement | null = null;
+
+  function open(name: Panel): void {
+    lastOpener = document.activeElement as HTMLElement | null;
+    const back = el('button', { class: 'panel__back', type: 'button' }, 'Back');
+    back.addEventListener('click', close);
+    const heading = el('h2', { class: 'panel__title', tabindex: '-1' }, PANEL_TITLES[name]);
+    panel.replaceChildren(back, heading, ...panelBody(name));
+    menu.hidden = true;
+    brand.classList.add('home__brand--small');
+    panel.hidden = false;
+    main.scrollTop = 0;
+    window.scrollTo(0, 0);
+    heading.focus();
+  }
+
+  function close(): void {
+    panel.hidden = true;
+    panel.replaceChildren();
+    menu.hidden = false;
+    brand.classList.remove('home__brand--small');
+    lastOpener?.focus();
+  }
+
+  function onKey(e: KeyboardEvent): void {
+    if (e.key === 'Escape' && !panel.hidden) close();
+  }
+  document.addEventListener('keydown', onKey);
+
+  function panelBody(name: Panel): HTMLElement[] {
+    switch (name) {
+      case 'path':
+        return pathPanel();
+      case 'load':
+        return loadPanel();
+      case 'settings':
+        return settingsPanel();
+      case 'credits':
+        return creditsPanel();
+      case 'packs':
+        return packsPanel();
+    }
+  }
+
+  function pathPanel(): HTMLElement[] {
+    const warn = c.started
+      ? el(
+          'div',
+          { class: 'panel__warn' },
+          el('p', {}, `A new career replaces the one on this device (${c.finished} finished case${c.finished === 1 ? '' : 's'}${c.saved ? ', and the case in progress' : ''}). Copy your save code first to keep it.`),
+          copyCodeButton(),
+        )
+      : el('p', { class: 'panel__note' }, 'Both paths run from your first file to your own firm. You can switch until you start your first case.');
+    const cards = (['defence', 'crown'] as const).map((p) => {
+      const info = PATHS[p];
+      const b = el(
+        'button',
+        { class: `path-card path-card--${p}`, type: 'button' },
+        el('span', { class: 'path-card__name' }, info.name),
+        el('span', { class: 'path-card__role' }, info.role),
+        el('span', { class: 'path-card__line' }, info.line),
+      );
+      b.addEventListener('click', () => {
+        if (c.started && !window.confirm(`Start a new ${info.name} career? The career on this device is replaced. This can’t be undone.`)) return;
+        leave(() => opts.onNewCareer(p))();
+      });
+      return b;
+    });
+    return [warn, el('div', { class: 'path-cards' }, ...cards)];
+  }
+
+  function copyCodeButton(): HTMLElement {
+    const note = el('span', { class: 'panel__status', role: 'status' });
+    const b = el('button', { class: 'btn btn--small', type: 'button' }, 'Copy my save code');
+    b.addEventListener('click', async () => {
+      const code = encodeSave(loadCareer());
+      try {
+        await navigator.clipboard.writeText(code);
+        note.textContent = 'Copied.';
+      } catch {
+        note.textContent = 'Copy it from Your record instead.';
+      }
+    });
+    return el('div', { class: 'row' }, b, note);
+  }
+
+  function loadPanel(): HTMLElement[] {
+    const paste = el('textarea', { class: 'code', rows: '4', 'aria-label': 'Paste a save code', placeholder: 'OTR1:…', spellcheck: 'false' }) as HTMLTextAreaElement;
+    const file = el('input', { type: 'file', accept: '.txt,text/plain', class: 'file', 'aria-label': 'Or pick a backup file' }) as HTMLInputElement;
+    const status = el('p', { class: 'panel__status', role: 'status' });
+    const load = el('button', { class: 'btn btn--primary', type: 'button' }, 'Load this career');
+    file.addEventListener('change', async () => {
+      const f = file.files?.[0];
+      if (f) paste.value = (await f.text()).trim();
+    });
+    load.addEventListener('click', () => {
+      const result = decodeSave(paste.value);
+      if (!result.ok) {
+        status.textContent = result.reason;
+        return;
+      }
+      const n = result.career.record.length;
+      if (c.started && !window.confirm(`Replace the career on this device with the one in the code (${n} finished case${n === 1 ? '' : 's'})? This can’t be undone.`)) return;
+      saveCareer(result.career);
+      leave(opts.onLoaded)();
+    });
+    return [
+      el('p', { class: 'panel__note' }, 'Playing on another device? Paste the save code from there, or pick a backup file (on-the-record-backup-….txt).'),
+      paste,
+      file,
+      load,
+      status,
+    ];
+  }
+
+  function settingsPanel(): HTMLElement[] {
+    // Voices
+    const sample = el('button', { class: 'btn btn--small', type: 'button' }, '▶ Play a sample');
+    sample.addEventListener('click', () => playVoice(SAMPLE_LINE));
+    const volume = el('input', { type: 'range', min: '0', max: '100', step: '5', class: 'slider', id: 'set-volume', value: String(Math.round(settings.volume * 100)) }) as HTMLInputElement;
+    volume.addEventListener('input', () => {
+      settings.volume = Number(volume.value) / 100;
+    });
+    const paintVoice = () => {
+      volume.disabled = !settings.sound;
+      sample.toggleAttribute('disabled', voiceVolume() === 0);
+    };
+    const voices = toggle('Voices', 'The cast speaks their key lines. Captions are always on.', () => settings.sound, (on) => {
+      settings.sound = on;
+      paintVoice();
+    });
+    paintVoice();
+
+    // Text size
+    const sizes = el(
+      'div',
+      { class: 'segmented', role: 'radiogroup', 'aria-labelledby': 'set-text' },
+      ...TEXT_SIZES.map((s) => {
+        const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(settings.textScale === s.scale), style: `font-size:${s.scale}rem` }, s.label);
+        b.addEventListener('click', () => {
+          settings.textScale = s.scale;
+          for (const o of sizes.children) o.setAttribute('aria-checked', String(o === b));
+        });
+        return b;
+      }),
+    );
+
+    // 3D scenes
+    const view3d = toggle('3D scenes', 'Off plays the whole game as text: quicker on older phones and slow connections.', () => settings.view3d, (on) => {
+      settings.view3d = on;
+      if (!on) stopBackdrop();
+      else startBackdrop(stage);
+    });
+
+    return [
+      el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title' }, 'Sound'), voices, el('div', { class: 'setting' }, el('label', { for: 'set-volume', class: 'setting__label' }, 'Voice volume'), volume), sample),
+      el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title', id: 'set-text' }, 'Text size'), sizes),
+      el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title' }, 'Display'), view3d),
+      el('p', { class: 'panel__note' }, 'How you look in court is under Your record. Settings stay on this device.'),
+    ];
+  }
+
+  function creditsPanel(): HTMLElement[] {
+    const list = el('div', { class: 'credits' }, el('p', { class: 'panel__note' }, 'Loading the credits…'));
+    void Promise.all([import('../../CREDITS.md?raw'), import('./credits-data.ts')]).then(([md, data]) => {
+      const sections = data.parseCredits(md.default);
+      list.replaceChildren(
+        ...sections.map((s) =>
+          el(
+            'section',
+            { class: 'credits__section' },
+            el('h3', { class: 'credits__title' }, s.title),
+            el(
+              'ul',
+              { class: 'credits__list' },
+              ...s.rows.map((r) => el('li', {}, el('span', { class: 'credits__name' }, r.name), r.by || r.licence ? el('span', { class: 'credits__by' }, [r.by, r.licence].filter(Boolean).join(' · ')) : null)),
+            ),
+          ),
+        ),
+      );
+    });
+    return [
+      el(
+        'div',
+        { class: 'credits__lead' },
+        el('p', { class: 'credits__game' }, 'On the Record'),
+        el('p', {}, 'A Longlight Interactive game by Kelbo.'),
+        el('p', { class: 'panel__note' }, 'Northmark, Carrow and everyone in these cases are made up. Any likeness to real people or cases is a coincidence.'),
+      ),
+      list,
+    ];
+  }
+
+  function packsPanel(): HTMLElement[] {
+    const intro = el('p', {}, 'After 1.0, new cases arrive as case packs: a run of files for both chairs that slots into your career, with new judges, rivals and mementos for the office.');
+    const list = PACKS.length
+      ? el('ul', { class: 'credits__list' }, ...PACKS.map((p) => el('li', {}, el('span', { class: 'credits__name' }, p.title), el('span', { class: 'credits__by' }, p.blurb))))
+      : el('p', { class: 'panel__note' }, 'No packs yet. The main game comes first.');
+    return [intro, list];
+  }
+
+  // ---- start the live room once the still picture is up ----
+  if (wantsLive()) startBackdrop(stage);
+}
+
+const PANEL_TITLES = {
+  path: 'Choose your chair',
+  load: 'Load a career',
+  settings: 'Settings',
+  credits: 'Credits',
+  packs: 'Case packs',
+} as const;
+
+function startBackdrop(stage: HTMLElement): void {
+  if (backdrop || backdropLoading) return;
+  backdropLoading = true;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  void import('../render/backdrop.ts')
+    .then(({ Backdrop }) => Backdrop.open(import.meta.env.BASE_URL, reduced))
+    .then((b) => {
+      backdropLoading = false;
+      // Left home (or turned 3D off) while it loaded.
+      if (!stage.isConnected || !settings.view3d) {
+        b.dispose();
+        return;
+      }
+      backdrop = b;
+      b.el.classList.add('backdrop--hidden');
+      stage.insertBefore(b.el, stage.lastElementChild);
+      b.whenDrawn(() => requestAnimationFrame(() => b.el.classList.remove('backdrop--hidden')));
+    })
+    .catch(() => {
+      // No WebGL or no room: the still picture is the backdrop.
+      backdropLoading = false;
+    });
+}
+
+/** A main-menu button: a label and a line or two under it. */
+function menuButton(label: string, lines: string[], extra = ''): HTMLButtonElement {
+  return el(
+    'button',
+    { class: `menu__item ${extra}`.trim(), type: 'button' },
+    el('span', { class: 'menu__label' }, label),
+    ...lines.map((l) => el('span', { class: 'menu__sub' }, l)),
+  );
+}
+
+/** An on/off switch with a label and a short explanation. */
+function toggle(label: string, help: string, get: () => boolean, set: (on: boolean) => void): HTMLElement {
+  const sw = el('button', { class: 'switch', type: 'button', role: 'switch', 'aria-checked': String(get()) }, el('span', { class: 'switch__knob' }));
+  const id = `sw-${label.replace(/\W+/g, '-').toLowerCase()}`;
+  sw.setAttribute('aria-labelledby', id);
+  sw.addEventListener('click', () => {
+    set(!get());
+    sw.setAttribute('aria-checked', String(get()));
+  });
+  return el('div', { class: 'setting setting--switch' }, el('div', {}, el('span', { class: 'setting__label', id }, label), el('span', { class: 'setting__help' }, help)), sw);
+}
+
+// Settings apply from the first screen on.
+applyTextScale();

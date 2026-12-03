@@ -1,11 +1,12 @@
-// The title card: game name, studio lockup, the build number, and the way in.
+// The docket: every case on this career's path, stage by stage, with the
+// review at the end of each stage and the second-chance files. Opened from
+// the home screen's Continue (game/ui/home.ts), and where a case returns to.
 import type { CareerPath } from '../rules/career.ts';
 import type { DocketEntry } from '../rules/docket.ts';
 import type { Progress, Review } from '../rules/promotion.ts';
 import { el } from './dom.ts';
 
-export interface TitleOptions {
-  version: string;
+export interface DocketOptions {
   /** This career's path. */
   path: CareerPath;
   /** The paths on offer while the career can still choose; null once it's chosen for good. */
@@ -24,6 +25,8 @@ export interface TitleOptions {
   onCareer: () => void;
   /** Open the 3D office. */
   onDesk: () => void;
+  /** Back to the home screen. */
+  onHome: () => void;
 }
 
 const OUTCOME_WORD = { win: 'won', partial: 'partial result', loss: 'lost' } as const;
@@ -33,11 +36,7 @@ const PATH_INFO: Record<CareerPath, { name: string; path: string; role: string }
   crown: { name: 'Crown', path: 'Crown path', role: 'Junior Crown prosecutor, Northmark Prosecution Service. You carry the burden of proof.' },
 };
 
-export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  // The official logo files from the press kit (never redrawn or recoloured).
-  const logo = dark ? 'brand/longlight-logo-dark.svg' : 'brand/longlight-logo-light.svg';
-
+export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
   // The case in progress comes first; then every case on the docket.
   const saved = opts.saved;
   const resume = saved ? el('button', { class: 'btn btn--primary', type: 'button' }, `Continue ${saved.title}`) : null;
@@ -131,27 +130,23 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
   const desk = el('button', { class: 'btn', type: 'button' }, 'Go to your desk (3D office)');
   desk.addEventListener('click', opts.onDesk);
 
+  const back = el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the home screen' }, '‹');
+  back.addEventListener('click', opts.onHome);
+
   root.replaceChildren(
     el(
-      'main',
-      { class: 'title' },
-      el('p', { class: 'title__kicker' }, 'Carrow · Northmark'),
-      el('h1', { class: 'title__name' }, 'On the Record'),
-      el('p', { class: 'title__line' }, 'Every verdict goes on your record. Your record is your career.'),
-      el('p', { class: 'title__status' }, 'Text prototype: the trial rules with no graphics yet. Play it to see if the trial is fun.'),
-      opts.recordLine ? el('p', { class: 'title__record' }, `Your record: ${opts.recordLine}`) : null,
-      el('div', { class: 'stack' }, resume, restart, desk),
-      pathPicker,
-      el('p', { class: 'title__docket-path' }, `Your docket: ${PATH_INFO[opts.path].name}`),
-      ...docket,
-      el('div', { class: 'stack' }, career),
-      el('p', { class: 'title__extra' }, el('a', { href: '?proof=1' }, 'See the 3D courtroom test')),
+      'div',
+      { class: 'screen' },
+      el('header', { class: 'bar' }, back, el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, 'Your docket'), el('span', { class: 'bar__step' }, `${PATH_INFO[opts.path].name} · ${opts.stageTitle(opts.progress.stage)}`))),
       el(
-        'footer',
-        { class: 'title__foot' },
-        el('img', { class: 'title__logo', src: logo, alt: 'Longlight Interactive', width: '208', height: '67' }),
-        el('p', {}, `Build ${opts.version}`),
-        el('p', {}, `© ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
+        'main',
+        { class: 'body docket' },
+        opts.recordLine ? el('p', { class: 'title__record' }, `Your record: ${opts.recordLine}`) : null,
+        el('div', { class: 'stack' }, resume, restart, desk),
+        pathPicker,
+        ...docket,
+        el('div', { class: 'stack' }, career),
+        el('p', { class: 'title__extra' }, el('a', { href: '?proof=1' }, 'See the 3D courtroom test')),
       ),
     ),
   );

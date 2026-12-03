@@ -1,7 +1,7 @@
 // On the Record: the game's entry point.
-// The title card leads into the text prototype of each path's cases.
-// The 3D office and courtroom plug in here as they are built (see
-// docs/STATUS.md).
+// The home screen (game/ui/home.ts) is the front door: Continue opens the
+// case in progress or the docket of each path's cases; the 3D office and
+// the record and saves screen hang off both (see docs/STATUS.md).
 import case1 from '../cases/d1-01-porch-light/case.json';
 import case2 from '../cases/d1-02-bottom-rack/case.json';
 import case3 from '../cases/d1-03-last-call/case.json';
@@ -41,11 +41,12 @@ import { progress, type Review, type StagePlan } from './rules/promotion.ts';
 import type { CaseFile, SharedCaseFile } from './rules/types.ts';
 import { forChair } from './rules/shared.ts';
 import { PlayScreen } from './ui/play.ts';
-import { canChoosePath, choosePath, tally, type CareerPath } from './rules/career.ts';
+import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
 import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
-import { renderTitle } from './ui/title.ts';
+import { renderDocket } from './ui/docket.ts';
+import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
 import { renderOffice } from './ui/office-screen.ts';
 
@@ -91,7 +92,43 @@ const reviewScene = (path: CareerPath) => (r: Review, late: boolean) => {
 };
 const app = document.getElementById('app');
 
-function title(): void {
+/** The case in progress on this career, if any. */
+function savedCase(path: CareerPath): { caseId: string; title: string } | null {
+  const c = all(path).find((x) => loadRun(x.id) !== null);
+  return c ? { caseId: c.id, title: c.title } : null;
+}
+
+/** The home screen: title, live courtroom, and the menu. */
+function home(): void {
+  if (!app) return;
+  const career = loadCareer();
+  const t = tally(career);
+  const prog = progress(career, plans(career.path));
+  const saved = savedCase(career.path);
+  renderHome(app, {
+    version: __GAME_VERSION__,
+    career: {
+      started: career.record.length > 0 || saved !== null,
+      path: career.path,
+      stageTitle: stageTitle(career.path)(prog.stage),
+      record: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost` : '',
+      finished: career.record.length,
+      saved,
+      next: prog.next ? { number: prog.next.number, title: prog.next.title } : null,
+    },
+    onContinue: () => (saved ? play(saved.caseId, false) : docket()),
+    onDesk: desk,
+    onCareer: () => renderCareer(app, home, all(career.path)),
+    onNewCareer: (path) => {
+      saveCareer(newCareer(path));
+      docket();
+    },
+    onLoaded: home,
+  });
+}
+
+/** The docket: every case on this career's path, stage by stage. */
+function docket(): void {
   if (!app) return;
   const career = loadCareer();
   const t = tally(career);
@@ -101,24 +138,23 @@ function title(): void {
     saveCareer(career);
   }
   const ALL = all(career.path);
-  const savedCase = ALL.find((c) => loadRun(c.id) !== null);
-  renderTitle(app, {
+  renderDocket(app, {
     recordLine: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost · ${t.points} points` : '',
-    onCareer: () => renderCareer(app, title, ALL),
-    version: __GAME_VERSION__,
+    onCareer: () => renderCareer(app, docket, ALL),
     path: career.path,
     // The path can change until the first case is started.
     paths: canChoosePath(career) && PATHS.crown.length > 0 ? ['defence', 'crown'] : null,
     onChoosePath: (p) => {
       if (choosePath(career, p)) saveCareer(career);
-      title();
+      docket();
     },
     progress: prog,
     stageTitle: stageTitle(career.path),
     reviewScene: reviewScene(career.path),
-    saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
+    saved: savedCase(career.path),
     onPlay: play,
     onDesk: desk,
+    onHome: home,
   });
   window.scrollTo(0, 0);
 }
@@ -128,7 +164,7 @@ function play(caseId: string, fresh: boolean): void {
   const ALL = all(career.path);
   const c = ALL.find((x) => x.id === caseId);
   // What the judge and rival remember from this career's earlier cases.
-  if (app && c) new PlayScreen(app, c, title, fresh, memoryFor(career, c, ALL));
+  if (app && c) new PlayScreen(app, c, docket, fresh, memoryFor(career, c, ALL));
 }
 
 /** The 3D office: the career's home (docs/HANDOFF.md section 6). */
@@ -137,17 +173,16 @@ function desk(): void {
   const career = loadCareer();
   const prog = progress(career, plans(career.path));
   const ALL = all(career.path);
-  const savedCase = ALL.find((c) => loadRun(c.id) !== null);
   renderOffice(app, {
     path: career.path,
     stage: prog.stage,
     record: career.record,
     mementos: career.record.map((e) => ALL.find((c) => c.id === e.caseId)?.memento ?? { id: e.memento, name: e.memento, description: '' }),
     next: prog.next ?? null,
-    saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
+    saved: savedCase(career.path),
     onPlay: play,
     onCareer: () => renderCareer(app, desk, ALL),
-    onBack: title,
+    onBack: home,
   });
   window.scrollTo(0, 0);
 }
@@ -156,5 +191,5 @@ function desk(): void {
 if (app && new URLSearchParams(location.search).has('proof')) {
   void import('./render/proof.ts').then((m) => m.startProof(app));
 } else {
-  title();
+  home();
 }
