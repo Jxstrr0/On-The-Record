@@ -98,6 +98,42 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: (Case
     saveCareer(newCareer());
     onBack();
   });
+  // How the player looks in the 3D courtroom (read by court-stage.ts).
+  const LOOKS = [
+    { id: 'player_a', label: 'Look A: long hair, blue shirt' },
+    { id: 'player_b', label: 'Look B: short hair, dark suit' },
+  ];
+  const currentLook = (): string => {
+    try {
+      return localStorage.getItem('otr.look') === 'player_b' ? 'player_b' : 'player_a';
+    } catch {
+      return 'player_a';
+    }
+  };
+  const lookButtons = LOOKS.map((l) => {
+    const b = el(
+      'button',
+      { class: 'look', type: 'button', 'aria-pressed': String(currentLook() === l.id) },
+      el('img', { src: `${import.meta.env.BASE_URL}looks/${l.id}.webp`, alt: '', width: '90', height: '98' }),
+      el('span', {}, l.label),
+    );
+    b.addEventListener('click', () => {
+      try {
+        localStorage.setItem('otr.look', l.id);
+      } catch {
+        // Private mode: it just won't be remembered.
+      }
+      for (const o of lookButtons) o.setAttribute('aria-pressed', String(o === b));
+    });
+    return b;
+  });
+  const looks = el(
+    'section',
+    { class: 'card stack' },
+    el('h2', { class: 'section' }, 'How you look in court'),
+    el('div', { class: 'looks' }, ...lookButtons),
+  );
+
   const fresh = el(
     'section',
     { class: 'card stack' },
@@ -123,6 +159,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: (Case
           record,
         ),
         el('section', { class: 'card' }, el('h2', { class: 'section' }, 'Who remembers you'), remember),
+        looks,
         el(
           'section',
           { class: 'card stack' },
