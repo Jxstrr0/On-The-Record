@@ -1,5 +1,5 @@
 {
-  "about": "Who voices whom (docs/HANDOFF.md section 9). One entry per character id; the player has two, one per preset (p1, p2). status: shortlist (not chosen yet; the first voice is Claude's pick), cast (Kelbo chose it), designed (a voice made for the game). voice_id values come from ElevenLabs. Script sheets are built from this file by tools/voice-sheet.ts.",
+  "about": "Who voices whom (docs/HANDOFF.md section 9). One entry per character id; the player has two, one per preset (p1, p2). status: shortlist (not chosen yet; the first voice is Claude's pick), cast (chosen: by Kelbo for case 1, by Claude from the ElevenLabs library for the rest, on Kelbo's go-ahead of 3 December 2026; swap any of them here), designed (a voice made for the game). voice_id values come from ElevenLabs. Script sheets are built from this file by tools/voice-sheet.ts.",
   "model": "eleven_v4",
   "takes": 1,
   "characters": {
@@ -226,6 +226,972 @@
       ],
       "voice": "T Buzwah",
       "voice_id": "E534d5GDlenSDUZdrsoV"
+    },
+    "bergeron": {
+      "name": "Judge Annette Bergeron",
+      "direction": "Provincial Court judge.",
+      "status": "cast",
+      "voice": "Nan - Warm Vintage Storyteller",
+      "voice_id": "jVMsZEw3hfmEAe9OUUtS"
+    },
+    "lisle": {
+      "name": "Judge Theodore Lisle",
+      "direction": "Provincial Court judge.",
+      "status": "cast",
+      "voice": "Michael - Articulate Black Male Voice",
+      "voice_id": "9xikPB50NPS24bcnfQc6"
+    },
+    "ostrander": {
+      "name": "Hugh Ostrander",
+      "direction": "Senior partner, Ostrander Bell LLP.",
+      "status": "cast",
+      "voice": "Tom",
+      "voice_id": "9CO1Vnmc0M3ePKa8DujS"
+    },
+    "feist": {
+      "name": "Lorna Feist",
+      "direction": "Defence counsel, Legal Aid Northmark.",
+      "status": "cast",
+      "voice": "Kathryn - Pro, Warm, Intelligent",
+      "voice_id": "mJ5wtH88WGlTud22bihm"
+    },
+    "haldane": {
+      "name": "Ines Haldane",
+      "direction": "Defence counsel, private practice.",
+      "status": "cast",
+      "voice": "Hollie Sue - Expressive, Warm, & Witty",
+      "voice_id": "QgAHZCKeKxsZTcp84rgh"
+    },
+    "marr": {
+      "name": "Gideon Marr",
+      "direction": "Defence counsel, a big downtown firm.",
+      "status": "cast",
+      "voice": "Eric - Smooth, Trustworthy",
+      "voice_id": "cjVigY5qzO86Huf0OWal"
+    },
+    "achterberg": {
+      "name": "Desmond Achterberg",
+      "direction": "Senior Crown prosecutor.",
+      "status": "cast",
+      "voice": "Bill - Wise, Mature, Balanced",
+      "voice_id": "pqHfZKP75CvOlQylNhV4"
+    },
+    "strand": {
+      "name": "Pamela Strand",
+      "direction": "Lawyer for the landlord, Strand Property Law.",
+      "status": "cast",
+      "voice": "Moriana - Dark, Seductive, Dangerous",
+      "voice_id": "ahuwlnygfGOZ2gufNQh7"
+    },
+    "natarajan": {
+      "name": "Constable Meera Natarajan",
+      "direction": "Carrow Police Service.",
+      "status": "cast",
+      "voice": "Nik - Friendly and informational",
+      "voice_id": "NpLMBUIyEqztA0S4OsRV"
+    },
+    "purcell": {
+      "name": "Detective Constable Leanne Purcell",
+      "direction": "Property crimes, Carrow Police Service.",
+      "status": "cast",
+      "voice": "Courtney - Friendly & Conversational",
+      "voice_id": "xd8j2LFPw16XKmJ5qeBK"
+    },
+    "abernathy": {
+      "name": "Grace Abernathy",
+      "direction": "Owner, the Midnight Perogy food truck.",
+      "status": "cast",
+      "voice": "Jessica - Engaging, textured, grounded",
+      "voice_id": "cVOjvbxC2c4mOyGcx3AH"
+    },
+    "amundsen": {
+      "name": "Constable Felix Amundsen",
+      "direction": "Qualified breath technician, Carrow Police Service.",
+      "status": "cast",
+      "voice": "Chris - Charming, Down-to-Earth",
+      "voice_id": "iP95p4xoKVk53GoZ742B"
+    },
+    "brandvold": {
+      "name": "Jesse Brandvold",
+      "direction": "Ice attendant, the Ironbridge rink.",
+      "status": "cast",
+      "voice": "Jim - Casual Guy Next Door",
+      "voice_id": "A334SjOh3NP58fm2aId7"
+    },
+    "pruden": {
+      "name": "Dallas Pruden",
+      "direction": "The accused, 26, car wash attendant.",
+      "status": "cast",
+      "voice": "Will - Relaxed Optimist",
+      "voice_id": "bIHbv24MWmeRgasZH58o"
+    },
+    "rennick": {
+      "name": "Carl Rennick",
+      "direction": "The landlord, Rennick Holdings.",
+      "status": "cast",
+      "voice": "Easton - The Salesman",
+      "voice_id": "ztjAQc9BcGw0nSxGI0uf"
+    },
+    "wozniak": {
+      "name": "Stan Wozniak",
+      "direction": "Plumber, Wozniak Plumbing.",
+      "status": "cast",
+      "voice": "Mike Deez",
+      "voice_id": "Rg4XV3qXKlY47ziGnBjL"
+    },
+    "ostby": {
+      "name": "Bev Ostby",
+      "direction": "Owner, Ostby Roofing.",
+      "status": "cast",
+      "voice": "Porter",
+      "voice_id": "fh4Z6fexOfOKioQPKJ06"
+    },
+    "brisbois": {
+      "name": "Inge Brisbois",
+      "direction": "The bike's owner, respiratory therapist at Westbank General.",
+      "status": "cast",
+      "voice": "Clara - Reassuring Care Coordinator",
+      "voice_id": "cuTixVvCOWFxeH3oGE9m"
+    },
+    "abbey": {
+      "name": "Nell Abbey",
+      "direction": "Nurse, Westbank General.",
+      "status": "cast",
+      "voice": "Katie - E-Learning & Podcast Host",
+      "voice_id": "YyRJWuwyhKdMZRRnm464"
+    },
+    "kostiuk": {
+      "name": "Wade Kostiuk",
+      "direction": "The accused, 44, hockey parent.",
+      "status": "cast",
+      "voice": "Matthew - Middle Age Californian US Man",
+      "voice_id": "fSHiJZJRjTucPUkdq8tm"
+    },
+    "oduya": {
+      "name": "Mateo Oduya",
+      "direction": "The referee, 16.",
+      "status": "cast",
+      "voice": "Yammin - Enthusiastic",
+      "voice_id": "74th2NNf9HCuFWBfw0cf"
+    },
+    "dhaliwal": {
+      "name": "Ravi Dhaliwal",
+      "direction": "Coach, Ironbridge Railers.",
+      "status": "cast",
+      "voice": "Blake Harlow - Natural & Confident",
+      "voice_id": "HwxBMON8IQX1YdoXlwdh"
+    },
+    "dana": {
+      "name": "Dana Kostiuk",
+      "direction": "The accused's wife.",
+      "status": "cast",
+      "voice": "Tiff's Voice",
+      "voice_id": "NMbEhOPNJop9OLjdn7UU"
+    },
+    "sandvik": {
+      "name": "Brock Sandvik",
+      "direction": "The accused, 51, renovation contractor.",
+      "status": "cast",
+      "voice": "Brian Mono V2",
+      "voice_id": "L5G3mobaQ2EqL4He7E0v"
+    },
+    "varga": {
+      "name": "Hilda Varga",
+      "direction": "The complainant, 68, retired teacher.",
+      "status": "cast",
+      "voice": "Gramma Sherry",
+      "voice_id": "mdpRX5ndZ28fmYwb5P0J"
+    },
+    "sutter": {
+      "name": "Nora Sutter",
+      "direction": "Yard manager, Tamarack Lumber.",
+      "status": "cast",
+      "voice": "Leslie - Confident & Friendly",
+      "voice_id": "nDLCa8dgpluumuIvnoS2"
+    },
+    "pelchat": {
+      "name": "Gwen Pelchat",
+      "direction": "Another customer.",
+      "status": "cast",
+      "voice": "Amy Ann - conversational, calm, steady",
+      "voice_id": "yVdudGMGLMywTF0cxVIw"
+    },
+    "lund": {
+      "name": "Faye Lund",
+      "direction": "A customer whose deck he built.",
+      "status": "cast",
+      "voice": "Vicki M Rodriguez",
+      "voice_id": "VmWxtEYGgb6QIzh7Bnik"
+    },
+    "haugen": {
+      "name": "Leonard Haugen",
+      "direction": "The accused, 63, retired.",
+      "status": "cast",
+      "voice": "Mark, a senior American male",
+      "voice_id": "JC5CBXLZbkEMt52L9Raa"
+    },
+    "bellamy": {
+      "name": "Curtis Bellamy",
+      "direction": "The complainant, his neighbour.",
+      "status": "cast",
+      "voice": "Nick - Deep but emotive",
+      "voice_id": "RxBN8b0BXGtpQOWiJw0Z"
+    },
+    "anjali": {
+      "name": "Anjali Bellamy",
+      "direction": "The complainant's wife.",
+      "status": "cast",
+      "voice": "Aish",
+      "voice_id": "OMnG7XW4rwAtQMlsURFp"
+    },
+    "varnum": {
+      "name": "Dr. Ilse Varnum",
+      "direction": "Forensic audio examiner.",
+      "status": "cast",
+      "voice": "Dr. Deb",
+      "voice_id": "MCi1Bk7M6CBxQ8rrMHDy"
+    },
+    "joyce": {
+      "name": "Joyce Haugen",
+      "direction": "The accused's wife.",
+      "status": "cast",
+      "voice": "Julie I",
+      "voice_id": "g12yXXabMWeFoLMzxPrF"
+    },
+    "strom": {
+      "name": "Kayla Strom",
+      "direction": "The accused, 24.",
+      "status": "cast",
+      "voice": "Christine - Calm and Friendly",
+      "voice_id": "u8qCcf2br17RVf03Ffdn"
+    },
+    "fenn": {
+      "name": "Rosalind Fenn",
+      "direction": "Night cleaner, waiting at the bus shelter.",
+      "status": "cast",
+      "voice": "Faye - Warm, Confident & Comforting",
+      "voice_id": "qY71f9HwmIHc4kJb8RLH"
+    },
+    "pankratz": {
+      "name": "Constable Mireille Pankratz",
+      "direction": "Drug recognition evaluator, Carrow Police Service.",
+      "status": "cast",
+      "voice": "Heather",
+      "voice_id": "VtW8FYyFdPfPIXvd2ECA"
+    },
+    "lindell": {
+      "name": "Kai Lindell",
+      "direction": "The accused's friend, the man who ran.",
+      "status": "cast",
+      "voice": "Sean - Warm & Friendly",
+      "voice_id": "OjbpSzYRxIC0qMQF7c0E"
+    },
+    "wierzba": {
+      "name": "Tomasz Wierzba",
+      "direction": "Night clerk, the Ferry Street Market.",
+      "status": "cast",
+      "voice": "Jerry - Calm & Friendly",
+      "voice_id": "5pDg40WMvLfzM02bSvAJ"
+    },
+    "brightwater": {
+      "name": "Detective Constable Hana Brightwater",
+      "direction": "Carrow Police Service, major crimes.",
+      "status": "cast",
+      "voice": "Lyra",
+      "voice_id": "4AgcviCJZTjIebe5INcE"
+    },
+    "ramsaran": {
+      "name": "Neha Ramsaran",
+      "direction": "Crime analyst, Carrow Police Service.",
+      "status": "cast",
+      "voice": "Mia - Confident, Sharp, Friendly",
+      "voice_id": "6M6w154nmTpnBXJmNrnz"
+    },
+    "gauthier": {
+      "name": "Lexi Gauthier",
+      "direction": "The accused's girlfriend.",
+      "status": "cast",
+      "voice": "Echo Nicole - Quirky & Upbeat",
+      "voice_id": "5x4QdiUSaIUftSeSgOMP"
+    },
+    "tymchuk": {
+      "name": "Bohdan Tymchuk",
+      "direction": "Owner, Westbank Cycle Works.",
+      "status": "cast",
+      "voice": "John Jay - Mature Midwest American Male",
+      "voice_id": "2qnbMAl08RtkidYFI0Sr"
+    },
+    "oyelaran": {
+      "name": "Wes Oyelaran",
+      "direction": "Tool mark examiner, Carrow Police Service forensic unit.",
+      "status": "cast",
+      "voice": "Ernie - Mature, Calm, Reassuring, Deep",
+      "voice_id": "ZROBHsqxfaSZO925IyeV"
+    },
+    "mailloux": {
+      "name": "Kendra Mailloux",
+      "direction": "The accused's girlfriend.",
+      "status": "cast",
+      "voice": "Julie - Calm Precision",
+      "voice_id": "MYaUHY9dHqSH3OMyhKwN"
+    },
+    "ashby": {
+      "name": "Dr. Philippa Ashby",
+      "direction": "The accused, 52, dentist.",
+      "status": "cast",
+      "voice": "Dr Jackie Demko",
+      "voice_id": "KR3F14pDaNmDXXRLUgx3"
+    },
+    "tolland": {
+      "name": "Dr. Imogen Tolland",
+      "direction": "Toxicologist, Northmark Forensic Laboratory.",
+      "status": "cast",
+      "voice": "Renez",
+      "voice_id": "VR39Vpq1UaQgIEKfD2CG"
+    },
+    "okonjo": {
+      "name": "Remy Okonjo",
+      "direction": "Bartender at the Bluffside School fundraiser.",
+      "status": "cast",
+      "voice": "Robert - Natural Texas Conversational",
+      "voice_id": "jCj7JUP0daRIatUBw9fw"
+    },
+    "pelletier": {
+      "name": "Doreen Pelletier",
+      "direction": "The accused, 58, school bus driver.",
+      "status": "cast",
+      "voice": "Tanya-Grace, compassionate & strength",
+      "voice_id": "V70PVJL8Xxnw56XCfj8l"
+    },
+    "voss": {
+      "name": "Garrett Voss",
+      "direction": "Loss prevention officer, Ashdown Hardware.",
+      "status": "cast",
+      "voice": "Callum - Husky Trickster",
+      "voice_id": "N2lVS1w4EtoT3dr4eOWO"
+    },
+    "bly": {
+      "name": "Kieran Bly",
+      "direction": "Self-checkout attendant, Ashdown Hardware, 17.",
+      "status": "cast",
+      "voice": "sain voice",
+      "voice_id": "C9y6JpOVMMkGeIUJQrau"
+    },
+    "dacosta": {
+      "name": "Len Dacosta",
+      "direction": "Self-checkout service technician.",
+      "status": "cast",
+      "voice": "Miles - AI Agent & Customer Support",
+      "voice_id": "nqaA40rgmx8bErepAi0Y"
+    },
+    "thibodeau": {
+      "name": "Marcus Thibodeau",
+      "direction": "The accused, 24, line cook at the Ballast Room.",
+      "status": "cast",
+      "voice": "Jax - Warm, Relaxed & Engaging",
+      "voice_id": "xInMwkyhGvj4ARUVz0qz"
+    },
+    "pruitt": {
+      "name": "Shane Pruitt",
+      "direction": "The complainant, 31.",
+      "status": "cast",
+      "voice": "Harry - Fierce Warrior",
+      "voice_id": "SOYHLrjzK2X1ezoPC6cr"
+    },
+    "marangoni": {
+      "name": "Teo Marangoni",
+      "direction": "Doorman, the Ballast Room.",
+      "status": "cast",
+      "voice": "Michael Warfield",
+      "voice_id": "uXHFEl01erlWtOMMjoQG"
+    },
+    "fairbairn": {
+      "name": "Owen Fairbairn",
+      "direction": "The defendant, 29, emergency nurse.",
+      "status": "cast",
+      "voice": "David Edward",
+      "voice_id": "a96jfvzb8KML3FdMDR7c"
+    },
+    "ambrose": {
+      "name": "Ruth Ambrose",
+      "direction": "Tenant downstairs, 66.",
+      "status": "cast",
+      "voice": "Grandma Santa Maria",
+      "voice_id": "A0g6t0RQc9zkMPsGNEIG"
+    },
+    "lam": {
+      "name": "Wing Lam",
+      "direction": "Master plumber.",
+      "status": "cast",
+      "voice": "Noah - Old, Experienced and Wise",
+      "voice_id": "OlQWvlX92ByiBPMvucf0"
+    },
+    "arcand": {
+      "name": "Simone Arcand",
+      "direction": "The accused, 41, accountant.",
+      "status": "cast",
+      "voice": "Ava - Casual Girl Next Door",
+      "voice_id": "acEJdA1FtEuGPjGmYhtp"
+    },
+    "pettigrew": {
+      "name": "Arlo Pettigrew",
+      "direction": "Security guard, the Sallow Grand Hotel.",
+      "status": "cast",
+      "voice": "Jacob L. - Calm Therapy & Wellness",
+      "voice_id": "MTOfKAxj4JcGczYQ0fYN"
+    },
+    "moss": {
+      "name": "Declan Moss",
+      "direction": "The accused's coworker.",
+      "status": "cast",
+      "voice": "David - Natural, warm and confident",
+      "voice_id": "tn01rH54HJnILLFkzoML"
+    },
+    "lachance": {
+      "name": "Therese Lachance",
+      "direction": "Teller, Quarter Street Cash and Pawn.",
+      "status": "cast",
+      "voice": "Elaris - bright, high, clear",
+      "voice_id": "J0KADMibqki6Kui5EyUc"
+    },
+    "tollefson": {
+      "name": "Gunnar Tollefson",
+      "direction": "Manager, Quarter Street Cash and Pawn.",
+      "status": "cast",
+      "voice": "Bill - The Friendly American Expert",
+      "voice_id": "1sQCV1vMi3xjQRQTf4xs"
+    },
+    "lusk": {
+      "name": "Corey Lusk",
+      "direction": "Your client, 34, roofer.",
+      "status": "cast",
+      "voice": "Mark Boulder",
+      "voice_id": "fzpMD3Ri4HcPz6BwgeHV"
+    },
+    "kyle": {
+      "name": "Kyle Ostby",
+      "direction": "Yard foreman, Ostby Roofing; Bev's nephew.",
+      "status": "cast",
+      "voice": "Paul - The American Storyteller",
+      "voice_id": "FQ5UEodLrlDPFJ74R9xh"
+    },
+    "halvorsen": {
+      "name": "Mitch Halvorsen",
+      "direction": "Roofer, fired from Ostby Roofing in July.",
+      "status": "cast",
+      "voice": "Brad - Phone Memos",
+      "voice_id": "SfskeM4E88r6Sug3as3P"
+    },
+    "lacasse": {
+      "name": "Marguerite Lacasse",
+      "direction": "Refrigeration technician, Northfrost Refrigeration.",
+      "status": "cast",
+      "voice": "Queen Kat",
+      "voice_id": "A0cqQbKSKNvw6IyjpQ5n"
+    },
+    "prentice": {
+      "name": "Odile Prentice",
+      "direction": "Caterer, rents the next cooler in the commissary.",
+      "status": "cast",
+      "voice": "Annend - Chipper, Precise & Genuine",
+      "voice_id": "gMQvqIOtGE56KTJqKwTs"
+    },
+    "quintero": {
+      "name": "Marisol Quintero",
+      "direction": "Complainant who paid $6,800 for a kitchen that never came. Warm, worn down, angry underneath; wants her money more than an apology.",
+      "status": "cast",
+      "voice": "Yan- Enthusiastic mom",
+      "voice_id": "Q2gzVwjdWkBzRwZglnTV"
+    },
+    "ormsby": {
+      "name": "Clive Ormsby",
+      "direction": "Bookkeeper for BSR Contracting. Precise, dry, a little prim; reads numbers like they might bite.",
+      "status": "cast",
+      "voice": "Biz Professor H.",
+      "voice_id": "kJQzNtKOEkJ2Y7ui1GTM"
+    },
+    "fyfe": {
+      "name": "Dominic Fyfe",
+      "direction": "Commercial lending officer at Ferryman Credit Union. Smooth, polite, careful not to say more than the file says.",
+      "status": "cast",
+      "voice": "Roger - Laid-Back, Casual, Resonant",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17"
+    },
+    "solberg": {
+      "name": "Mara Solberg",
+      "direction": "Graduate student, 27, the complainant. Composed and precise, frightened under it; holds steady until she can't.",
+      "status": "cast",
+      "voice": "Faye",
+      "voice_id": "Rz361fj3rspNP6fG6iXY"
+    },
+    "fisk": {
+      "name": "Trevor Fisk",
+      "direction": "HVAC technician, 31, the accused. Plain prairie voice, defensive, sure he did nothing wrong.",
+      "status": "cast",
+      "voice": "Josh Aka: Ocheck",
+      "voice_id": "1R067ag6tEY5q0t6wiUg"
+    },
+    "whitfield": {
+      "name": "Jonah Whitfield",
+      "direction": "Mara's labmate. Calm, clear, careful with facts; on her side but honest.",
+      "status": "cast",
+      "voice": "William - Calm & Clear",
+      "voice_id": "JKNMISnrKvZnf1HSuz1L"
+    },
+    "kucher": {
+      "name": "Marcus Kucher",
+      "direction": "Fisk's friend and coworker. Casual, loyal, a little out of his depth in a courtroom.",
+      "status": "cast",
+      "voice": "COLE",
+      "voice_id": "xB41vBRTxlKdI6dIvy3J"
+    },
+    "holloway": {
+      "name": "Gordon Holloway",
+      "direction": "Owner of a yard and snow business, 46, the accused. Gruff, tired, proud; money trouble he won't admit.",
+      "status": "cast",
+      "voice": "Joseph Ortman - Deep and Raspy",
+      "voice_id": "TTyZrDYo6LQowrH8mixJ"
+    },
+    "sorensen": {
+      "name": "Lt. Margit Sorensen",
+      "direction": "Fire investigator, Carrow Fire Department. Clear, professional, confident in her method until it's tested.",
+      "status": "cast",
+      "voice": "Elise Hart - Warm, Clear & Engaging",
+      "voice_id": "8fwYhwfiWkLjR4FKLHSQ"
+    },
+    "thakkar": {
+      "name": "Nadine Thakkar",
+      "direction": "Claims investigator, Northmark Mutual. Calm and exact; polite, never warm.",
+      "status": "cast",
+      "voice": "Ananya - Calm, Professional Recovery",
+      "voice_id": "Fqa11xSL4vbT7Pvt6ztS"
+    },
+    "kaminski": {
+      "name": "Walter Kaminski",
+      "direction": "Neighbour, 71. Warm, a bit raspy, chatty; sure of what he saw, less sure of when.",
+      "status": "cast",
+      "voice": "Frank Sullivan - Warm & Authentic",
+      "voice_id": "bRlp5mUWs01wX4H4oW4X"
+    },
+    "ruthven": {
+      "name": "Glen Ruthven",
+      "direction": "Holloway's brother-in-law, from Duckwater. Easygoing small-town voice, uneasy about family business.",
+      "status": "cast",
+      "voice": "Jim - Calm & Friendly",
+      "voice_id": "GwgxNQwmgtBTVysWUO5t"
+    },
+    "pruneau": {
+      "name": "Roy Pruneau",
+      "direction": "Electrical engineer, defence expert. Deep, measured, authoritative; explains wiring like a patient teacher.",
+      "status": "cast",
+      "voice": "The Doc",
+      "voice_id": "yE92kjHV7JLsMwRaRjeg"
+    },
+    "mwangi": {
+      "name": "Joseph Mwangi",
+      "direction": "Engineering student and flyer carrier, 20, the client. Polite, bright, scared and trying not to show it.",
+      "status": "cast",
+      "voice": "Kofi Safo",
+      "voice_id": "HOPZ00qUADhC9NYGfXd9"
+    },
+    "ostlund": {
+      "name": "Neil Ostlund",
+      "direction": "Homeowner on Bluffside Crescent. Confident, a touch self-important, sure he did the right thing.",
+      "status": "cast",
+      "voice": "Todd's Voice",
+      "voice_id": "hJnjPXazuWNiy9yJHeJe"
+    },
+    "teske": {
+      "name": "Bianca Teske",
+      "direction": "Administrator of the Bluffside Watch group chat. Bright and quick, a little defensive about her chat.",
+      "status": "cast",
+      "voice": "Jessica - Playful, Bright, Warm",
+      "voice_id": "cgSgspJ2msm6clMCkdW9"
+    },
+    "pelly": {
+      "name": "Agnes Pelly",
+      "direction": "Ostlund's next-door neighbour, older. Plain-spoken and kind; notices more than people think.",
+      "status": "cast",
+      "voice": "Carol - Relatable, Real, Cool, Senior",
+      "voice_id": "5u41aNhyCU6hXOcjPPv0"
+    },
+    "ostapchuk": {
+      "name": "Wendy Ostapchuk",
+      "direction": "District human resources, Ashdown Hardware. Clear, careful, corporate; reads policy like scripture.",
+      "status": "cast",
+      "voice": "Ava - Clear Warm Educator",
+      "voice_id": "Qm3vYqvY6yNUsbo2dIyn"
+    },
+    "beaulieu": {
+      "name": "Rosalind Beaulieu",
+      "direction": "Store manager, Ashdown Hardware, Calder Heights. Warm Midwestern voice, worn by the job, loyal to her staff.",
+      "status": "cast",
+      "voice": "Leslie - Believable Explainer & Podcast",
+      "voice_id": "i1BZoJ1XC4EwiHGkyHCn"
+    },
+    "rourke": {
+      "name": "Tamsin Rourke",
+      "direction": "Former loss prevention officer, Ashdown Hardware (recurring). Low, controlled, a little raspy; has seen every trick.",
+      "status": "cast",
+      "voice": "Maven – True Crime & Mystery Narrator",
+      "voice_id": "OtHu0lbpdNTqJVqaxDtR"
+    },
+    "pahl": {
+      "name": "Elmer Pahl",
+      "direction": "Retired grain hauler, 67, type 1 diabetic, the client. Gentle Canadian old-timer, embarrassed and stubborn.",
+      "status": "cast",
+      "voice": "Christopher",
+      "voice_id": "NdEhweaiOdufFIiyNPdk"
+    },
+    "desrosiers": {
+      "name": "Bernadette Desrosiers",
+      "direction": "Bus operator, Carrow Transit. Warm, steady, unflappable; tells it plain.",
+      "status": "cast",
+      "voice": "Deemah – Warm & Conversational",
+      "voice_id": "b7vGorREFN734kXdddEo"
+    },
+    "ferreira": {
+      "name": "Cst. Paolo Ferreira",
+      "direction": "Carrow Police Service. Calm and by the book; a little defensive about his read of the scene.",
+      "status": "cast",
+      "voice": "Aaron",
+      "voice_id": "klxpZfMCaLAtGF9CNaNK"
+    },
+    "rostami": {
+      "name": "Dr. Hamid Rostami",
+      "direction": "Endocrinologist. Warm, mature, patient authority; explains blood sugar so a jury gets it.",
+      "status": "cast",
+      "voice": "Dr. Eddyee Siingh - Warm and Mature",
+      "voice_id": "bbGyqGAEIg7zLT7U2n9A"
+    },
+    "brennan": {
+      "name": "Kent Brennan",
+      "direction": "The accused, 52, yard foreman at Northline Grain Terminal. Deep, weathered, world-weary; proud of thirty years' work.",
+      "status": "cast",
+      "voice": "Henry - Dark and Grizzly",
+      "voice_id": "bUIk5f5Psl7xDfeYppSR"
+    },
+    "dunmore": {
+      "name": "Hettie Dunmore",
+      "direction": "Site manager, Ironbridge Cardlock. Confident and plain-spoken; knows her pumps and her logs.",
+      "status": "cast",
+      "voice": "Everley Rhodes – VO PRO, 20+ YEARS",
+      "voice_id": "Xm5W2LBUW4LWizr18Fbd"
+    },
+    "haverstock": {
+      "name": "Lorne Haverstock",
+      "direction": "Terminal manager, Northline Grain Terminal. Deep, direct Canadian voice; a manager protecting the company.",
+      "status": "cast",
+      "voice": "Todd - Serious",
+      "voice_id": "Zg3W3ZSRu0g2ehgdwXw5"
+    },
+    "ostergaard": {
+      "name": "Arvid Ostergaard",
+      "direction": "Farmer, Brennan's neighbour. Slow, weathered, says little and means it.",
+      "status": "cast",
+      "voice": "Matthew Schmitz - Old Outlaw Cowboy",
+      "voice_id": "dWi43pgmQOjZTMYtl9lg"
+    },
+    "peake": {
+      "name": "Rollie Peake",
+      "direction": "Night foreman, Northline Grain Terminal. Calm and grounded on the surface, careful about what he admits.",
+      "status": "cast",
+      "voice": "Tom T – Deep, Calm Explainer, Grounded",
+      "voice_id": "z9ufmAxoBpIqk9CP5CTR"
+    },
+    "maki": {
+      "name": "Darcy Maki",
+      "direction": "Carrow operations manager, Swiftbite Delivery. Smooth, confident, used to being believed.",
+      "status": "cast",
+      "voice": "Mike Mills – Warm, Confident & Conversational",
+      "voice_id": "OjjbeZ9fYwwQS6wNbJCJ"
+    },
+    "brask": {
+      "name": "Joanne Brask",
+      "direction": "Payroll analyst, Swiftbite Delivery. Thoughtful and precise; follows the numbers wherever they go.",
+      "status": "cast",
+      "voice": "Jennica",
+      "voice_id": "GrGZY9w6IXhm3DAtiPXT"
+    },
+    "lindgren": {
+      "name": "Paulette Lindgren",
+      "direction": "Member services, Ferryman Credit Union. Friendly, patient, a little formal on the stand.",
+      "status": "cast",
+      "voice": "Melissa Pro Audio - Friendly & Inviting",
+      "voice_id": "uZDRJRSEwWSixdIdKiTV"
+    },
+    "tanaka": {
+      "name": "Hiro Tanaka",
+      "direction": "Software developer, defence expert. Clear and patient; makes login records make sense to a judge.",
+      "status": "cast",
+      "voice": "Jacob L. - Clear eLearning & Explainers",
+      "voice_id": "09A6pRiVqoyvb0aGCjup"
+    },
+    "seaborn": {
+      "name": "Danny Seaborn",
+      "direction": "19, dishwasher, the client. Young, scared and trying not to show it; short answers, swallows the ends of sentences.",
+      "status": "cast",
+      "voice": "Sebastian - The Financial Narrator",
+      "voice_id": "W1ZV3s1RfI1Tu5LxzSro"
+    },
+    "sarna": {
+      "name": "Imelda Sarna",
+      "direction": "Pharmacist, Heights Pharmacy. Precise and careful; says exactly what she saw and no more.",
+      "status": "cast",
+      "voice": "Meera - Gentle and Clear",
+      "voice_id": "d7QFWkpBB3ZqESRMypg1"
+    },
+    "hask": {
+      "name": "Detective Sergeant Wendell Hask",
+      "direction": "Carrow Police Service, Major Crimes. Recurring. Calm, certain, a closer; never raises his voice and never gives an inch.",
+      "status": "cast",
+      "voice": "Henry - Conversational, authoritative.",
+      "voice_id": "vwxVGHg0TrMOUQukJLDE"
+    },
+    "rhonda": {
+      "name": "Rhonda Seaborn",
+      "direction": "Danny's mother. Worn out and protective; holds it together until she can't.",
+      "status": "cast",
+      "voice": "Rachel - Clear, Calm, Narrative",
+      "voice_id": "mDYJ5aI19GeZeL0uKqb3"
+    },
+    "okoro": {
+      "name": "Isaac Okoro",
+      "direction": "The accused, 24. Quiet and guarded; keeps his answers short and his voice low, flat until he's pushed.",
+      "status": "cast",
+      "voice": "Chris",
+      "voice_id": "3l5GeO9qXiy3jQMbcFtT"
+    },
+    "morrow": {
+      "name": "Kezia Morrow",
+      "direction": "Clerk, Old Market Liquor. Down to earth and honest; still shaken by the robbery, trying hard to be fair about what she saw.",
+      "status": "cast",
+      "voice": "Lucia - Raspy & Natural",
+      "voice_id": "EkpXPRVw7LERkOks6f1W"
+    },
+    "lauzon": {
+      "name": "Cody Lauzon",
+      "direction": "The second man, 22, now a Crown witness. Prairie kid in over his head; eager to please, a little too quick with his answers.",
+      "status": "cast",
+      "voice": "Jack - Calm and Friendly Young Male",
+      "voice_id": "3LKfsHBQ3VMiSU7eAXqz"
+    },
+    "quill": {
+      "name": "Tasha Quill",
+      "direction": "The accused's girlfriend. Cool and loyal, with an edge; doesn't trust anyone in a suit.",
+      "status": "cast",
+      "voice": "Therese",
+      "voice_id": "yX1d4od5qd09pvOQx88H"
+    },
+    "sokolowski": {
+      "name": "Leah Sokolowski",
+      "direction": "The cyclist, 34, music teacher. Clear and composed, but the crash still catches in her throat.",
+      "status": "cast",
+      "voice": "Melody - Soft, Conversational, Authentic",
+      "voice_id": "Lb0YjiVdotJrGAKbDrUs"
+    },
+    "delorme": {
+      "name": "Ryan Delorme",
+      "direction": "The accused, 27, Swiftbite driver. Defensive, talks fast when he's nervous.",
+      "status": "cast",
+      "voice": "Zahid - Natural Human",
+      "voice_id": "ZgTapWdOecg7jBKw8eL5"
+    },
+    "pankiw": {
+      "name": "Sergeant Rhoda Pankiw",
+      "direction": "Carrow Police Service, collision reconstruction. Methodical expert witness; numbers first, opinions last.",
+      "status": "cast",
+      "voice": "Tatyana",
+      "voice_id": "J60xcCIM7ET7HMi7hMZu"
+    },
+    "tkachuk": {
+      "name": "Deb Tkachuk",
+      "direction": "Bus operator, Carrow Transit. Blunt, practical, prairie plain-spoken.",
+      "status": "cast",
+      "voice": "Heather Rey",
+      "voice_id": "MnUw1cSnpiLoLhpd3Hqp"
+    },
+    "vold": {
+      "name": "Hedda Vold",
+      "direction": "The complainant, 81, Calder Heights. Proud and sharp, but tires; won't be talked down to.",
+      "status": "cast",
+      "voice": "Dolly - Southern Hospitality",
+      "voice_id": "nyQ6Ftl3gFwx4EgtQvN1"
+    },
+    "arsenault": {
+      "name": "Brandon Arsenault",
+      "direction": "The accused, 23. Charming on the surface, a little too smooth.",
+      "status": "cast",
+      "voice": "Dennis",
+      "voice_id": "EqBK1nNLrKpmVBtPH5ni"
+    },
+    "evan": {
+      "name": "Evan Vold",
+      "direction": "Mrs. Vold's grandson. Protective, earnest, out of his depth in court.",
+      "status": "cast",
+      "voice": "Nero Long - Young Asian Man, Soft, Sharp",
+      "voice_id": "bqrMgHayNVZuT5JFu9fs"
+    },
+    "joelle": {
+      "name": "Joelle Arsenault",
+      "direction": "The accused's sister. Loyal and worried, keeps covering for him.",
+      "status": "cast",
+      "voice": "Samantha - Clear & Conversational",
+      "voice_id": "KVbz7a8CpMk4Pd1YNddI"
+    },
+    "vance": {
+      "name": "Margot Vance",
+      "direction": "Chief Crown Prosecutor, Carrow. Few words, all of them weighed; the boss in the gallery.",
+      "status": "cast",
+      "voice": "Christina - Natural Conversational American Female Narrator",
+      "voice_id": "X03mvPuTfprif8QBAVeJ"
+    },
+    "thorsby": {
+      "name": "Wade Thorsby",
+      "direction": "The complainant, 38. Eleven convictions and a chip on his shoulder; a poor witness telling the truth.",
+      "status": "cast",
+      "voice": "Adam - Brooding, Dark, Tough American",
+      "voice_id": "IRHApOXLvnW57QJPQH2P"
+    },
+    "kell": {
+      "name": "Constable Bryce Kell",
+      "direction": "The accused, 29, Carrow Police Service patrol. Polite, rehearsed, a cop's calm with an edge under it.",
+      "status": "cast",
+      "voice": "Jack John - Natural Customer Support Agent",
+      "voice_id": "7EzWGsX10sAS4c9m9cPf"
+    },
+    "adeyemi": {
+      "name": "Dr. Kwame Adeyemi",
+      "direction": "Emergency physician, Westbank General. Precise, unhurried, explains injuries plainly.",
+      "status": "cast",
+      "voice": "Arinze | Warm African Male Narrator",
+      "voice_id": "WRfZoHORy3E2mUMPQZ5g"
+    },
+    "kostash": {
+      "name": "Nadia Kostash",
+      "direction": "Your client, owner of the Ballast Room. Tough bar owner, dry humour, hates being sued.",
+      "status": "cast",
+      "voice": "Jessica S - Husky American Voice",
+      "voice_id": "lLgB6ZeIe84FSJa9pO1a"
+    },
+    "brodeur": {
+      "name": "Dez Brodeur",
+      "direction": "Pruitt's friend. Loud, loyal, story changes a little each telling.",
+      "status": "cast",
+      "voice": "Jarnathan - warm, confident, versatile",
+      "voice_id": "c6SfcYrb2t09NHXiT80T"
+    },
+    "dyck": {
+      "name": "Marvin Dyck",
+      "direction": "Your client, 58, City of Carrow plow operator. Quiet working man, slow to speak, shaken.",
+      "status": "cast",
+      "voice": "W. L. Oxley",
+      "voice_id": "gOkFV1JMCt0G0n9xmBwV"
+    },
+    "tetrault": {
+      "name": "Royce Tetrault",
+      "direction": "Night route supervisor, City of Carrow Roads. Covers the city first, himself second.",
+      "status": "cast",
+      "voice": "Brian - Deep, Resonant and Comforting",
+      "voice_id": "Gubgw9l4dtIoQA9YZHgx"
+    },
+    "bayliss": {
+      "name": "Colleen Bayliss",
+      "direction": "The pedestrian, 44, porter at Westbank General. Plain-spoken and hurt, not vengeful.",
+      "status": "cast",
+      "voice": "Eryn - Natural, Conversational, Authentic, Real",
+      "voice_id": "dMyQqiVXTU80dDl2eNK8"
+    },
+    "solheim": {
+      "name": "Sigrid Solheim",
+      "direction": "Engineer, defence collision expert. Exact and confident; corrects counsel politely.",
+      "status": "cast",
+      "voice": "Lauren B - Friendly & Engaging Customer Care Agent",
+      "voice_id": "3liN8q8YoeB9Hk6AboKe"
+    },
+    "calloway": {
+      "name": "Rachel Calloway",
+      "direction": "Your client, 31, emergency nurse, Westbank General. Capable and exhausted; frightened under the professionalism.",
+      "status": "cast",
+      "voice": "Eryn - Hyper Real, Conversation, Natural, Authentic",
+      "voice_id": "kdnRe2koJdOK4Ovxn2DI"
+    },
+    "sethi": {
+      "name": "Anil Sethi",
+      "direction": "Pharmacist, Westbank General. Careful and by-the-book; his records are his pride.",
+      "status": "cast",
+      "voice": "Ranbir M - Customer Support (Neutral Accent)",
+      "voice_id": "2iAXJEMO2o0PqUHzvZwQ"
+    },
+    "kask": {
+      "name": "Maureen Kask",
+      "direction": "Charge nurse, emergency department, Westbank General. Firm, protective of her unit, no patience for nonsense.",
+      "status": "cast",
+      "voice": "Melissa - Engaging and Assertive",
+      "voice_id": "kmSKIBJseYb8PpGTrhfp"
+    },
+    "pryce": {
+      "name": "Dallin Pryce",
+      "direction": "Emergency nurse, Westbank General. Friendly colleague who knows more than he wants to say.",
+      "status": "cast",
+      "voice": "Liam - Conversational South East UK",
+      "voice_id": "v7O9mv7bFwcJWzbi7zc4"
+    },
+    "ruud": {
+      "name": "Denise Ruud",
+      "direction": "The accused, 52, retired school secretary. Prim and flustered; can't believe she's in a courtroom.",
+      "status": "cast",
+      "voice": "Bennett - Friendly, Smart Narrator",
+      "voice_id": "bmAn0TLASQN7ctGBMHgN"
+    },
+    "dufresne": {
+      "name": "Grant Dufresne",
+      "direction": "The complainant, 44, strata council president. Officious, sure of himself, loves a bylaw.",
+      "status": "cast",
+      "voice": "Mark - ConvoAI",
+      "voice_id": "1SM7GgM6IMuvQlz2BwM3"
+    },
+    "vass": {
+      "name": "Shelby Vass",
+      "direction": "Building manager, Quarter Street Lofts. Brisk and organized; the fob log is her bible.",
+      "status": "cast",
+      "voice": "Jen - Calm, Confident, and Conversational",
+      "voice_id": "QLAlOeRuLwKX0skeTR7R"
+    },
+    "ashworth": {
+      "name": "Tom Ashworth",
+      "direction": "Resident, Quarter Street Lofts, walks his dog at night. Easygoing, a little rambling, honest.",
+      "status": "cast",
+      "voice": "Andrew J Griffin",
+      "voice_id": "SF9uvIlY93SJRMdV5jeP"
+    },
+    "kuzyk": {
+      "name": "Walter Kuzyk",
+      "direction": "The accused, 58, retired power lineman, curling skip. Gruff, proud, short fuse he regrets.",
+      "status": "cast",
+      "voice": "Charley",
+      "voice_id": "k11eEqQB8mytYnx5Rg6O"
+    },
+    "mawhinney": {
+      "name": "Barry Mawhinney",
+      "direction": "The complainant, 61, the other skip. Needling and self-righteous; plays the victim well.",
+      "status": "cast",
+      "voice": "John North - Warm Northerner",
+      "voice_id": "7rQX8r6PVq3gfJ8rZzyE"
+    },
+    "mendes": {
+      "name": "Carla Mendes",
+      "direction": "Manager, Carrow Granite Club. Diplomatic, tired of both skips, careful with the camera footage.",
+      "status": "cast",
+      "voice": "Turkesa- The Dynamic Narrator",
+      "voice_id": "A2YXU4WQdM14YT3hVcji"
+    },
+    "oakes": {
+      "name": "Trish Oakes",
+      "direction": "Mr. Mawhinney's vice, eleven years on his rink. Loyal but honest; won't lie for him.",
+      "status": "cast",
+      "voice": "Apple - Hip, fun, relatable & conversational narrator",
+      "voice_id": "rhKGiHCLeAC5KPBEZiUq"
     }
   }
 }

@@ -26,7 +26,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
-| Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
+| Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
 
@@ -36,6 +36,21 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.43.1.0.** Voice for the whole game, "key moments
+  only" (Kelbo's choice): the player is silent, the cast speaks on each
+  case's big beats, the rest stays as text. The rule is code
+  (`game/voice/plan.ts`): the briefing, the first lead interview, the
+  pretrial ruling, the first line of the other side's opening and closing,
+  each witness breaking and the verdict scene are recorded; recurring judges'
+  and lawyers' stock courtroom lines are a shared library with three takes
+  each (`<key>.t2`, `<key>.t3`), played at random. Recorded: the library
+  (126 takes), the key moments of 18 more cases and the briefings of
+  `d2-06` and `d2-07`, 587 files on eleven_v4, 46,239 credits, with Kelbo's go-ahead to spend this month's credits.
+  138 more characters cast in `cases/voices.json`. Every script sheet
+  (`cases/*/voice-sheet.csv`) now has a plan column. Left for next month (405 files, about 36,500 credits):
+  the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`. How it works and how to record more:
+  `docs/VOICE.md`.
 
 - **3 December 2026, 0.43.0.0.** Second-chance file 2 for stage 1: R. v.
   Kuzyk (sc1-02-coat-room), assault causing bodily harm, in front of Okafor.
