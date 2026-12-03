@@ -227,6 +227,9 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     const at = `Theory "${t.id}"`;
     if (t.themes.length < 2) err(`${at} needs at least two themes`);
     if (t.shift) effects(t.shift, at);
+    // Proof is the burden side's: the player's own theory must move it their way.
+    const helps = c.playerParty === 'claim' ? 1 : -1;
+    for (const [k, v] of Object.entries(t.shift ?? {})) if (v * helps < 0) err(`${at} shifts "${k}" by ${v}, against the player's own side (${c.playerParty === 'claim' ? 'up' : 'down'} helps)`);
     reqs(t.requires, fromInvestigation, at);
     for (const th of t.themes) {
       for (const i of th.issues) if (!issues.has(i)) err(`Theme "${th.id}" names "${i}", which isn't an issue`);

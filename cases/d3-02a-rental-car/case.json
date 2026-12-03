@@ -154,7 +154,7 @@
       "id": "knowledge",
       "name": "Knowledge",
       "question": "Did Anders know the bag held drugs, or deliberately shut his eyes to it?",
-      "start": 90
+      "start": 96
     },
     {
       "id": "control",
@@ -346,8 +346,8 @@
         "ev:lab"
       ],
       "shift": {
-        "control": 4,
-        "knowledge": 2
+        "control": -4,
+        "knowledge": -2
       },
       "themes": [
         {
@@ -381,7 +381,7 @@
         "fact:kody-runner"
       ],
       "shift": {
-        "knowledge": 3
+        "knowledge": -3
       },
       "themes": [
         {

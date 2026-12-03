@@ -41,6 +41,12 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.50.1.0.** Fix: in six stage 3 defence files (rental
+  car, inspector, back lane, upstairs, truck stop, wedding) the player's
+  theory nudged the proof the wrong way, toward the Crown, so choosing a
+  theory quietly hurt. The signs are fixed, the six files are rebalanced
+  (planned prep with good play: 80%, 79%, 100%, 79%, 75%, 98%), and the
+  validator now refuses any theory that pushes against the player's own side.
 - **3 December 2026, 0.50.0.0.** Stage 3, slot 5 on the defence path, two
   more juries. *R. v. Mercer* (`d3-05a-truck-stop`): a tow truck driver picked
   from a properly run photo lineup by a clerk who served him coffee 41 times;
