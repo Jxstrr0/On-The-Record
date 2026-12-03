@@ -103,3 +103,34 @@ Line ids are the voice file names: lowercase letters, digits, dots and
 dashes, unique within the case. Convention: `<case>.<scene>.<speaker>.<n>`,
 for example `d1-01.direct.okafor.03`. The validator checks every line is
 used, exists, and is spoken by someone in the cast.
+
+## Shared files (second chance)
+
+A second-chance file is played by a player passed over at the end of a
+stage, from their own chair: the defence path defends it, the Crown path
+prosecutes the same file. It's written once, with `"path": "shared"`, and
+`game/rules/shared.ts` (`forChair`) turns it into an ordinary case for each
+chair.
+
+- **At the top, shared by both chairs:** `id`, `title`, `kind`, `court`,
+  `stage`, `difficulty`, `verdictBy`, `cast` (the accused, the witnesses,
+  the judge), `judge`, `issues`, `witnesses`, `evidence`, `closing`,
+  optional `lesser`, and every line in `lines`.
+- **In `chairs.defence` and `chairs.crown`:** what only that side has:
+  `playerParty`, `cast` (the player, a colleague, the other side's counsel),
+  `counsel`, `intake`, `opponent` (with its own `knows` and `themes`),
+  `investigation`, `theories`, `memento`, and optionally `title`,
+  `outcomes`, `motions`, `offer`, `recall` and `judge`. `issueStart` sets an
+  issue's start for that chair only, for balance.
+- **Counsel's lines** in witnesses, evidence and closing points use the
+  party as the speaker: `claim` for the Crown's questions, `defence` for the
+  defence's. Each chair gives them to the player or to that chair's
+  opposing counsel. Line ids follow the same pattern
+  (`sc1-01.cross.defence.03`).
+- A line or witness the player's side needs must be reachable from that
+  chair's leads; what the other side needs goes in that chair's
+  `opponent.knows`.
+- Each chair is validated and balanced as its own case:
+  `tests/cases.test.ts` checks both, and `node tools/bots.ts
+  cases/<id>/case.json` runs both (`--chair crown` for one).
+- Register the file in `SECOND_CHANCE` in `game/main.ts`, by stage.

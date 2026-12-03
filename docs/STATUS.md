@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
-| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); the stage 1 files aren't written yet, so a passed-over player goes on, promoted late |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
@@ -36,6 +36,18 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.41.0.0.** Shared files for second chances. Kelbo
+  chose that a second-chance file is one case played from the player's own
+  chair: the defence path defends it, the Crown path prosecutes it. A shared
+  file (`"path": "shared"`) holds what both sides see once, and a `chairs`
+  entry for each side; `forChair` (game/rules/shared.ts, pure) turns it into
+  an ordinary case, handing counsel's lines (spoken by `claim` or `defence`)
+  to the player or to that chair's opposing counsel, and keeping only the
+  lines that chair uses. The game builds each career's second-chance files
+  from its own chair; the case tests, voice tests, voice import and balance
+  bots check every shared file from both chairs. Format: docs/CASE-
+  FORMAT.md, "Shared files". No second-chance files are registered yet.
 
 - **3 December 2026, 0.40.0.0.** Crown stage 2, case 10, the make-or-break:
   R. v. Kell (c2-10-bodycam), assault causing bodily harm by a police

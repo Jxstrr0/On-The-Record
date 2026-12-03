@@ -5,18 +5,20 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { playTrial } from '../game/rules/bots.ts';
 import { validateCase } from '../game/rules/validate.ts';
-import type { CaseFile } from '../game/rules/types.ts';
+import { expand } from '../game/rules/shared.ts';
+import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
 
 const DIR = new URL('../cases/', import.meta.url).pathname;
 const cases = readdirSync(DIR, { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(DIR, d.name, 'case.json')))
-  .map((d) => JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile);
+    // A shared (second-chance) file is checked once from each chair.
+  .flatMap((d) => expand(JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile));
 
 describe('cases', () => {
   it('finds the case folder', () => expect(Array.isArray(cases)).toBe(true));
 
   for (const c of cases) {
-    describe(c.id, () => {
+    describe(`${c.id} (${c.path})`, () => {
       it('passes the validator', () => {
         const r = validateCase(c);
         expect(r.errors).toEqual([]);

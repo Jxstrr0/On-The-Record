@@ -12,7 +12,8 @@
 // files/ontherecord/voice/, ready for a pull request there. It prints a
 // CREDITS.md row per line. Nothing here spends credits.
 import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { CaseFile } from '../game/rules/types.ts';
+import { expand } from '../game/rules/shared.ts';
+import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
 import { voiceTexts } from '../game/voice/lines.ts';
 
 interface Word {
@@ -46,7 +47,7 @@ export function plain(s: string): string {
 
 const cases = readdirSync('cases', { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(`cases/${d.name}/case.json`))
-  .map((d) => JSON.parse(readFileSync(`cases/${d.name}/case.json`, 'utf8')) as CaseFile);
+  .flatMap((d) => expand(JSON.parse(readFileSync(`cases/${d.name}/case.json`, 'utf8')) as CaseFile | SharedCaseFile));
 const texts = voiceTexts(cases);
 const results = JSON.parse(readFileSync(file, 'utf8')) as Result[];
 const timingsPath = 'public/voice/timings.json';
