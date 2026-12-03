@@ -308,6 +308,11 @@ export interface CaseFile {
   path: 'defence' | 'crown' | 'shared';
   stage: 1 | 2 | 3 | 4;
   difficulty: 1 | 2 | 3 | 4 | 5;
+  /**
+   * The practice area, for the founder's firm in stage 4 (game/rules/practice.ts).
+   * Default: criminal for a criminal case, injury for a civil one.
+   */
+  area?: 'criminal' | 'corporate' | 'injury';
   /** judge: judge alone. jury: King's Bench jury. panel: the Court of Appeal (three justices, majority). */
   verdictBy: 'judge' | 'jury' | 'panel';
   intake: {

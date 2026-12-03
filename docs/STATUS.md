@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.67.0.0). Next: stage 3 witnesses and accused, the Court of Appeal room, the stage 4 office |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.69.0.0). Next: stage 3 witnesses and accused, the Court of Appeal room, the stage 4 office |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -29,7 +29,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
 | Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
-| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Next: the firm phase, then the stage 4 cases. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
+| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Next: the stage 4 cases, slot by slot. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -42,7 +42,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.67.0.0.** The 3D rooms for stages 2 and 3. Stage 2
+- **3 December 2026, 0.69.0.0.** The 3D rooms for stages 2 and 3. Stage 2
   gets its own office ("office2", `art/office/stage2.py`): a small glass-fronted
   office off the open floor, a walnut desk, a bookcase for the mementos and the
   record wall on linen; the Crown's version ("office2c") is in government beige
@@ -59,6 +59,20 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   and Rafael Duquette; Feist and Haldane get gowns, and Haldane moves to a
   suited avatar. Build 3D now bakes each room on its own runner at the same
   time, so a full rebuild takes one to two hours instead of five.
+- **3 December 2026, 0.68.0.0.** Your own firm, stage 4's firm phase
+  (`game/rules/practice.ts`, rules in `docs/TRIAL-RULES.md` "Your own
+  firm"). The docket gets a "Your firm" card: firm health out of 100 with
+  the founder's title (Founder, Named partner at 65, Managing partner at
+  85), what the firm is known for (criminal, corporate or injury, chosen
+  once) and who's on staff. Each slot offers two clients; the one passed
+  goes to the best associate on staff for its area, or a contract lawyer.
+  After each of the founder's verdicts there's one hire from four people
+  written in advance (two associates, an investigator, a paralegal, each
+  with a perk and an interview line), or nobody, before the next pair
+  opens. Files in the focus area get a prep day more; perks add at most two.
+  Case files can tag an `area` and gate scenes on `firm:focus:<area>` and
+  `firm:staff:<id>`. Worked out from the career, so no save migration.
+
 - **3 December 2026, 0.66.1.0.** The things on the player's desk are
   real models now (`art/office/desk.py`): a laptop with keys, trackpad and a
   glowing screen, a desk phone with a handset, coiled cord and keypad, a

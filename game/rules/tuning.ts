@@ -190,6 +190,27 @@ export const TUNING = {
     partial: 0.5,
   },
 
+  /** The founder's own firm (game/rules/practice.ts), stage 4. */
+  practice: {
+    /** Firm health when the firm opens, out of 100. */
+    start: 40,
+    /** For each of the founder's own stage 4 results. */
+    mine: { win: 8, partial: 3, loss: -5 },
+    /** And a win in the firm's focus counts this much more. */
+    focusWin: 2,
+    /** For each delegated file's result. */
+    delegated: { win: 4, partial: 1, loss: -3 },
+    /** For each person on staff. */
+    hire: 2,
+    /** A delegated file in the firm's focus: added to the associate's chance of winning. */
+    focusSkill: 0.1,
+    /** Firm health that makes the founder a named partner, then managing partner. */
+    named: 65,
+    managing: 85,
+    /** Prep days a file gains from perks, at most (a junior who digs, an investigator, the focus). */
+    maxPrepDays: 2,
+  },
+
   /** Promotion (game/rules/promotion.ts): the share of a stage's possible points needed to move up. */
   promotion: {
     share: 0.5,

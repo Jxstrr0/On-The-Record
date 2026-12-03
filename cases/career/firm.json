@@ -1,5 +1,5 @@
 {
-  "about": "The firm, light (stage 3 on; game/rules/firm.ts). Each path has three juniors to mentor, each with one perk, and the colleague who takes the file the player passes in each slot. Line ids are voice file names; speakers are cast ids in cases/voices.json.",
+  "about": "The firm, light (stage 3 on; game/rules/firm.ts). Each path has three juniors to mentor, each with one perk, and the colleague who takes the file the player passes in each slot. Line ids are voice file names; speakers are cast ids in cases/voices.json. practice is the founder's own firm (stage 4 on; game/rules/practice.ts): the staff the player can hire after each verdict, the contract lawyer who takes a passed file while the firm has no associate for it, and the words for each focus.",
   "opensAt": 3,
   "colleagues": {
     "defence": { "id": "ruiz", "name": "Benedikt Ruiz", "skill": 0.9 },
@@ -65,6 +65,60 @@
     { "id": "firm.junior.petrakis.01", "speaker": "petrakis", "text": "Juror four touches her glasses when she's stopped believing someone. I'll tell you which one is four." },
     { "id": "firm.junior.saleh.01", "speaker": "saleh", "text": "I pulled records for Major Crimes for six years. I know which drawer things get left in." },
     { "id": "firm.junior.brady.01", "speaker": "brady", "text": "Your next exhibit will be in your hand before you reach for it. That's the whole job, and I'm good at it." },
-    { "id": "firm.junior.dufort.01", "speaker": "dufort", "text": "Twenty years of grade elevens. I know what bored looks like from the back of a room, and I know how to fix it." }
-  ]
+    { "id": "firm.junior.dufort.01", "speaker": "dufort", "text": "Twenty years of grade elevens. I know what bored looks like from the back of a room, and I know how to fix it." },
+    { "id": "firm.staff.ishikawa.01", "speaker": "ishikawa", "text": "Lorna Feist says I ask one question too many. She also says it's usually the one that matters. I'd like to find out which, at your firm." },
+    { "id": "firm.staff.abara.01", "speaker": "abara", "text": "Seven years of Gideon teaching me how to bury a plaintiff in paper. I'd rather spend the next seven digging them out." },
+    { "id": "firm.staff.brandao.01", "speaker": "brandao", "text": "I left Major Crimes because I didn't like how some files got closed. I'd like to spend the rest of my working life opening them." },
+    { "id": "firm.staff.halasz.01", "speaker": "halasz", "text": "Twenty-two years below the bench. I can tell you which way a judge is leaning before she knows it herself." }
+  ],
+  "practice": {
+    "opensAt": 4,
+    "contract": { "id": "contract", "name": "A contract lawyer", "skill": 0.6 },
+    "staff": [
+      {
+        "id": "ishikawa",
+        "name": "Orla Ishikawa",
+        "kind": "associate",
+        "role": "associate; five years at Legal Aid Northmark, trained by Lorna Feist",
+        "areas": ["criminal"],
+        "skill": 0.85,
+        "perk": "second-chair",
+        "pitch": "Fast on her feet in a criminal court: one more action point in every witness phase, and she takes the criminal files you pass.",
+        "lines": ["firm.staff.ishikawa.01"]
+      },
+      {
+        "id": "abara",
+        "name": "Obi Abara",
+        "kind": "associate",
+        "role": "associate; seven years in Gideon Marr's litigation group",
+        "areas": ["corporate", "injury"],
+        "skill": 0.85,
+        "pitch": "He ran civil files for the big firm across the street: he takes the corporate and injury files you pass, and wins more of them.",
+        "lines": ["firm.staff.abara.01"]
+      },
+      {
+        "id": "brandao",
+        "name": "Zofia Brandao",
+        "kind": "investigator",
+        "role": "investigator; eleven years a Carrow Police detective",
+        "perk": "prep-day",
+        "pitch": "A former detective who still knows which door to knock on: one more prep day on every file.",
+        "lines": ["firm.staff.brandao.01"]
+      },
+      {
+        "id": "halasz",
+        "name": "Lucien Halasz",
+        "kind": "paralegal",
+        "role": "paralegal; twenty-two years a court reporter at the Law Courts",
+        "perk": "jury-reader",
+        "pitch": "He has watched a courtroom from below the bench for half his life: you can always see where the jury and the bench stand.",
+        "lines": ["firm.staff.halasz.01"]
+      }
+    ],
+    "focus": {
+      "criminal": { "label": "Criminal defence", "pitch": "The firm takes the hard criminal files. Criminal files come in a day early (one more prep day), and your associates win more of them." },
+      "corporate": { "label": "Corporate litigation", "pitch": "The firm fights for businesses. Corporate files come in a day early (one more prep day), and your associates win more of them." },
+      "injury": { "label": "Personal injury", "pitch": "The firm sues for people who were hurt. Injury files come in a day early (one more prep day), and your associates win more of them." }
+    }
+  }
 }

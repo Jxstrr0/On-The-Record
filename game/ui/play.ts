@@ -435,7 +435,8 @@ export class PlayScreen {
     const jury = t.state.jury;
     const justices = t.c.panel?.justices;
     if (!jury || !justices) return null;
-    const meters = this.c.difficulty < TUNING.jury.hideMetersFrom;
+    // A paralegal who reads the room (the jury-reader perk) keeps the leans visible.
+    const meters = this.c.difficulty < TUNING.jury.hideMetersFrom || !!t.prep.perks?.includes('jury-reader');
     const ground = (id: string): string => this.c.issues.find((i) => i.id === id)?.name ?? id;
     const word = (lean: number): string => (lean >= 3 ? 'leaning to the appellant' : lean <= -3 ? 'leaning to the respondent' : 'open');
     return el(

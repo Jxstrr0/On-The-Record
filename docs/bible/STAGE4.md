@@ -12,15 +12,17 @@ follows `docs/HANDOFF.md` sections 2 and 5, and the same rules as stage 3
 | --- | --- | --- |
 | Role | Partner / Senior Crown | **Founder**, then named partner, then managing partner. Both paths now run their own defence firm. The Crown-path player's old colleagues (Crake, Duquette, Achterberg) are now across the aisle |
 | Court | King's Bench, judge or jury | King's Bench major trials (jury), then the **Court of Appeal** (three judges, no witnesses, no jury) |
-| Files | Two per slot, take one | *Open (decision card, 3 Dec):* recommended 8 slots of two files (16 written, 8 played). Choosing a client is the founder's real job |
+| Files | Two per slot, take one | **8 slots of two clients** (Kelbo, 3 December 2026): 16 written, 8 played. Choosing a client is the founder's real job; the client passed goes to an associate |
 | Writing | 20 per path | 16 **shared** files: written once and played from the defence chair on both paths. Recall scenes differ by path, because a Crown-path player relied on Hask for three stages and a defence-path player fought him |
 | Firm | Pick a file, mentor a junior | The full firm phase, one to two minutes after each verdict (below) |
 | Difficulty | 3 to 5 | 5 throughout. Slot 8 is the career's make-or-break |
 | Office | Corner office | The firm's top-floor suite (3D thread) |
 
-## The firm phase (engine work)
+## The firm phase (built, 0.68.0.0)
 
-From `docs/HANDOFF.md` section 5. After each verdict, the player gets one short screen with four choices. It is never a billing screen.
+As built: `game/rules/practice.ts`, the "Your firm" card on the docket, rules in `docs/TRIAL-RULES.md` "Your own firm". Staff: Orla Ishikawa (criminal associate, second chair), Obi Abara (corporate and injury associate), Zofia Brandao (investigator, ex-Carrow Police Major Crimes, a prep day), Lucien Halasz (paralegal, ex-court reporter, reads the room). One change from the plan below: the focus can't change which files arrive, since all 16 are written as fixed pairs, so it gives files in its area a prep day more, helps the associates on them and makes wins in it worth more firm health. Case files can tag their `area` (corporate files must; criminal and civil default to criminal and injury).
+
+The plan, from `docs/HANDOFF.md` section 5. After each verdict, the player gets one short screen with four choices. It is never a billing screen.
 
 - **Hire.** A small staff, each written in advance, voiced and with a perk: two associates, an investigator, a paralegal. Proposal: you can hire one person after each slot, and everyone who has been hired stays.
 - **Delegate.** The file the player passes in a slot goes to an associate. Their result comes from the career seed and their skill, as Duquette's and Ruiz's did in stage 3, and it feeds into firm reputation.
@@ -37,13 +39,50 @@ A new hearing type for slots 6 to 8, built on the trial engine (`game/rules/pane
 - **Fresh evidence.** One exception allows witnesses: a fresh-evidence application, the one way to bring new facts on an appeal. That fits the story thread below.
 - **The decision.** The panel can rule 3 to 0, 2 to 1 (a dissent the player can read), or 1 to 2.
 
-## Slots (proposal, pending the decision card)
+## Court of Appeal cast
 
-| Slot | Court | Shape |
+Four justices sit in rotating panels of three. The Chief Justice presides
+whenever she sits. Each one cares about something different, which is what
+the bench card shows the player (`panel.justices[].listens`).
+
+| Justice | Cares about | In court |
 | --- | --- | --- |
-| 1 to 5 | King's Bench | Major jury trials and one big civil file per pair. Former colleagues prosecute: Crake, Duquette, Achterberg |
-| 6, 7 | Court of Appeal | Appeals of other lawyers' trials, so the player learns the panel |
-| 8 | Court of Appeal | **Make-or-break: Hask's methods on trial.** A fresh-evidence appeal of an old conviction. The conviction rested on one of Reyes's corner show-up identifications from the stage 1 years, done "the way Sergeant Hask trained us". The real culprit's DNA has turned up. Hask testifies on the application. Both paths reach it, and the recall scenes differ by path |
+| **Chief Justice Margaret Strathearn** | Whether the error changed the result | Courteous, brisk, asks the last question and the hardest. Presides in slots 6 and 8 |
+| **Justice Anders Holmgren** | The jury charge, word for word | A former trial judge. Reads the transcript aloud back to counsel |
+| **Justice Ravi Kalsi** | Science and experts | A former Legal Aid lawyer. Kind to appellants, merciless to junk evidence |
+| **Justice Irina Ivanova** | Finality and the trial judge's view | A former Crown. Defers to juries unless shown why not; the likeliest dissent |
+
+## Slots
+
+All sixteen are shared files, written once and played from the defence
+chair on both paths (`path: "shared"`). Recall scenes tell the paths apart
+with `past:` ids (a defence-path player has fought these Crowns; a Crown-path
+player sat beside them). Difficulty 5 throughout. Prosecutors: Crake,
+Duquette, Achterberg. Civil opponents: Marr, Strand. Working titles and
+names, checked when each case is written.
+
+| Slot | Court | File A | File B |
+| --- | --- | --- | --- |
+| 1 | King's Bench | `s4-01a-the-antifreeze` *R. v. Arneson*: first-degree murder; a man dies of ethylene glycol poisoning and his wife is charged. The toxicologist, the timeline of his symptoms, and the life insurance (Fairweather, Crake; jury) | `s4-01b-the-waiting-room` *Sabourin v. Westbank General*: civil, medical negligence; a woman sent home from emergency with "anxiety" has a stroke the next morning. The player sues the hospital and the doctor (Rao, Marr; judge) |
+| 2 | King's Bench | `s4-02a-the-lining` *R. v. Quillan*: importing cocaine; four kilos in the lining of a suitcase at Carrow International, and a courier who says it wasn't her bag (Venn, Duquette; jury) | `s4-02b-the-terminal` *Lockhart v. Prairie Gate Grain*: civil, wrongful dismissal; a grain terminal's safety manager is fired a week after reporting dust levels. Corporate work (Fairweather, Strand; judge) |
+| 3 | King's Bench | `s4-03a-the-takeover` *R. v. Castellane*: insider trading; a mining executive's brother-in-law buys shares four days before a takeover. Phone records, a lake cabin weekend, and what was said on the dock (Rao, Achterberg; jury) | `s4-03b-the-heater` *Roebuck v. Hearthline Appliances*: civil, product liability; a space heater fire burns a seven-year-old. Did the tip-over switch fail, or was it under a blanket? (Venn, Marr; judge) |
+| 4 | King's Bench | `s4-04a-the-fever` *R. v. Ellwood*: manslaughter by failing to provide the necessaries of life; parents who treated a toddler's meningitis with home remedies for five days (Fairweather, Duquette; jury) | `s4-04b-the-brothers` *Aucoin v. Aucoin*: civil, shareholder oppression; two brothers' trucking company, and the one who froze the other out after their father died. Corporate work (Rao, Strand; judge) |
+| 5 | King's Bench | `s4-05a-no-body` *R. v. Gunnarson*: first-degree murder with no body; a woman vanishes, her husband's truck was cleaned, and her phone last pinged near the landfill (Venn, Crake; jury) | `s4-05b-the-midway` *Families v. Prairie Fair Rides*: civil; a fairground ride's arm fails at the Carrow summer fair and six riders are hurt. The operator, the inspector and the maintenance log (Fairweather, Marr; judge) |
+| 6 | Court of Appeal | `s4-06a-the-charge` *R. v. Fontenot* (appeal): a conviction for second-degree murder after a bar fight. The trial judge's charge on intoxication and intent was wrong; the remedy asked is a manslaughter verdict substituted (a partial result) or a new trial (Strathearn, Holmgren, Ivanova; Achterberg for the Crown) | `s4-06b-the-acquittal` *R. v. Mireault* (Crown appeal): the player defends an acquittal. The trial judge kept out a confession taken after a request for a lawyer was put off; the Crown says that was wrong (Strathearn, Kalsi, Ivanova; Duquette for the Crown; the player is the respondent) |
+| 7 | Court of Appeal | `s4-07a-the-pour-pattern` *R. v. Gaudry* (appeal): arson causing death, convicted on a fire investigator's "pour patterns", which newer fire science says a flashover makes on its own (Holmgren, Kalsi, Ivanova; Crake for the Crown) | `s4-07b-the-aquifer` *Corbel Resources v. Village of Merrin* (civil appeal): the firm's biggest corporate client appeals a $9.4 million judgment for a contaminated town well. The paying file (Strathearn, Holmgren, Kalsi; Strand for the town) |
+| 8 | Court of Appeal / King's Bench | **Make-or-break.** `s4-08a-the-corner` *R. v. Penhallow* (appeal, fresh evidence): eight years ago, in the stage 1 years, Darnell Penhallow was convicted of a robbery, a corner store clerk beaten, on Cst. Jordan Reyes's corner show-up, "the way Sergeant Hask trained us". He served six years. A DNA profile from the ball cap the robber dropped has now matched another man. The player asks the court to hear it; Reyes and Hask testify on the application (Strathearn, Kalsi, Ivanova; Crake for the Crown) | **Make-or-break.** `s4-08b-the-notes` *R. v. Reyes*: the same DNA hit leads the Northmark Police Review Office to charge Reyes with obstructing justice: his notes called the show-up a "spontaneous identification", and the victim now says Reyes told her "we've got him". Reyes asks the player to defend him. His defence is that he wrote what Hask taught him to write, and Hask is the witness who decides it (Venn, Achterberg; jury) |
+
+Slot 8 is the career's make-or-break whichever client is taken. File A
+frees the man Hask's method convicted; file B defends the officer who
+carried the method out. Either way Hask is on the stand where his
+reputation counts for nothing. The client passed goes to an associate, and
+the other file's result is remembered (`firm:colleague:<id>:<outcome>`).
+
+**How the paths differ in slot 8.** Defence path: the player beat (or lost
+to) Reyes's show-up in their first case (d1-01), so Reyes knows them as the
+lawyer who caught it. Crown path: the player put Reyes on the stand in their
+first case (c1-01) and relied on Hask's files for three stages; Crake, now
+across the aisle, reminds them. Both are recall scenes on `past:` ids.
 
 ## Hask in stage 4
 
@@ -54,6 +93,6 @@ On both paths, Hask's habits have been planted since stage 1. His record so far:
 
 ## Open (ask Kelbo, a few at a time)
 
-1. Stage 4's shape: 8 slots of two files, or 16 played in order (decision card sent 3 December).
+1. ~~Stage 4's shape~~: 8 slots of two clients (Kelbo, 3 December 2026).
 2. Endings: how many, and what decides them (firm health, record, late promotions).
 3. Whether the player names the firm, and whether that name appears on the 3D suite's reception wall.

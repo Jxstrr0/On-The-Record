@@ -14,6 +14,8 @@
 import type { Career, CareerPath } from './career.ts';
 import type { DocketCase, SlotInfo } from './docket.ts';
 import { colleagueResult, firmMemory, passed, picked, type FirmData, type Slot } from './firm.ts';
+import { areaOf, delegatedResult, delegateFor, firmHealth, pendingPhase, practiceIds, staffPerks, type Area, type Health } from './practice.ts';
+import type { Outcome } from './verdict.ts';
 import type { StageCase, StagePlan } from './promotion.ts';
 import { forChair, isShared } from './shared.ts';
 import type { CaseFile, Memory, SharedCaseFile } from './types.ts';
@@ -43,6 +45,17 @@ export interface PackSection {
 }
 
 type AnyFile = CaseFile | SharedCaseFile;
+
+/** A file the player passed, who took it and how they did. */
+export interface PassedFile {
+  slot: string;
+  id: string;
+  title: string;
+  stage: number;
+  area: Area;
+  by: string;
+  outcome: Outcome;
+}
 
 export class Catalog {
   private files = new Map<string, AnyFile>();
@@ -92,12 +105,59 @@ export class Catalog {
     return (this.docket.paths[path] ?? []).flatMap((s) => this.slots(path, s.stage));
   }
 
-  /** The files a colleague took because the player picked the other one. */
-  colleagueFiles(career: Career): { id: string; difficulty: number }[] {
-    return this.allSlots(career.path)
-      .map((slot) => passed(career, slot))
+  /**
+   * The files the player passed: who took each and how they did. In stage 3
+   * a colleague; from stage 4, the founder's own firm (an associate, or a
+   * contract lawyer while there's none: game/rules/practice.ts).
+   */
+  passedFiles(career: Career): PassedFile[] {
+    const path = career.path;
+    const slots = this.allSlots(path);
+    const practice = this.firm?.practice;
+    const out: PassedFile[] = [];
+    for (const slot of slots) {
+      const theirs = passed(career, slot);
+      if (!theirs) continue;
+      const c = this.need(theirs, path);
+      const area = areaOf(c);
+      if (practice && c.stage >= practice.opensAt) {
+        const who = delegateFor(career, practice, slots, slot.id, area);
+        out.push({ slot: slot.id, id: c.id, title: c.title, stage: c.stage, area, by: who.name, outcome: delegatedResult(career, { id: c.id, difficulty: c.difficulty, area }, who) });
+        continue;
+      }
+      const colleague = this.firm?.colleagues[path];
+      if (!colleague) continue;
+      out.push({ slot: slot.id, id: c.id, title: c.title, stage: c.stage, area, by: colleague.name, outcome: colleagueResult(career, c.id, c.difficulty, colleague) });
+    }
+    return out;
+  }
+
+  /** The slot a case is offered in, if it's one of a pair. */
+  slotOf(path: CareerPath, caseId: string): Slot | undefined {
+    return this.allSlots(path).find((s) => s.options.includes(caseId));
+  }
+
+  /** Stage 4: the slot whose firm phase (a hire, or nobody) is waiting, if any. */
+  firmPhase(career: Career): Slot | undefined {
+    const practice = this.firm?.practice;
+    if (!practice) return undefined;
+    const slots = this.allSlots(career.path).filter((s) => s.options.some((id) => this.need(id, career.path).stage >= practice.opensAt));
+    return pendingPhase(career, slots, practice, (slot) => picked(career, slot));
+  }
+
+  /** Stage 4: the founder's firm health and title (game/rules/practice.ts). */
+  health(career: Career): Health | undefined {
+    const practice = this.firm?.practice;
+    if (!practice) return undefined;
+    const path = career.path;
+    const mine = this.allSlots(path)
+      .map((slot) => picked(career, slot))
       .filter((id): id is string => !!id)
-      .map((id) => ({ id, difficulty: this.need(id, career.path).difficulty }));
+      .map((id) => this.need(id, path))
+      .filter((c) => c.stage >= practice.opensAt)
+      .map((c) => ({ id: c.id, area: areaOf(c) }));
+    const delegated = this.passedFiles(career).filter((f) => f.stage >= practice.opensAt);
+    return firmHealth(career, practice, mine, delegated);
   }
 
   /** Each stage of this career's path, with picked slots resolved, for game/rules/promotion.ts. */
@@ -120,12 +180,8 @@ export class Catalog {
       options: files.map((c) => ({ id: c.id, title: c.title, difficulty: c.difficulty, charge: c.intake.charge, summary: c.intake.summary })),
     };
     const mine = picked(career, slot);
-    const theirs = passed(career, slot);
-    const colleague = this.firm?.colleagues[path];
-    if (mine && theirs && colleague) {
-      const other = this.need(theirs, path);
-      info.passed = { id: other.id, title: other.title, outcome: colleagueResult(career, other.id, other.difficulty, colleague), by: colleague.name };
-    }
+    const theirs = this.passedFiles(career).find((f) => f.slot === slot.id);
+    if (mine && theirs) info.passed = { id: theirs.id, title: theirs.title, outcome: theirs.outcome, by: theirs.by };
     if (mine) {
       const c = this.need(mine, path);
       return { id: c.id, title: c.title, difficulty: c.difficulty, slot: info };
@@ -145,6 +201,15 @@ export class Catalog {
   /** The firm's part of a case's memory: the mentor's perk and ids, the colleagues' results. */
   firmMemory(career: Career, c: CaseFile): Pick<Memory, 'ids' | 'perks'> {
     if (!this.firm) return { ids: [], perks: [] };
-    return firmMemory(career, c.stage, this.firm, this.colleagueFiles(career));
+    const base = firmMemory(career, c.stage, this.firm, this.passedFiles(career));
+    const practice = this.firm.practice;
+    if (!practice || c.stage < practice.opensAt) return base;
+    // Stage 4: the staff hired before this file's slot, and the firm's focus.
+    const slots = this.allSlots(career.path);
+    const slot = this.slotOf(career.path, c.id)?.id;
+    return {
+      ids: [...base.ids, ...practiceIds(career, practice, slots, slot)],
+      perks: [...(base.perks ?? []), ...staffPerks(career, practice, slots, slot, areaOf(c))],
+    };
   }
 }
