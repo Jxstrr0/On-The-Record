@@ -1,0 +1,1767 @@
+{
+  "id": "d2-07-the-closer",
+  "title": "R. v. Seaborn",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Robbery (a pharmacy)",
+    "summary": "At 8:47 p.m. on a Tuesday in March, a man in a grey hoodie passed a note across the counter at Heights Pharmacy on Tamblyn Road: \"I have a knife. Cash and the oxy.\" He left with $640 and three bottles of pills. Nine days later, after an anonymous tip, Danny Seaborn, 19, sat in an interview room with Detective Sergeant Wendell Hask for six hours and confessed. He says he only said it so he could go home.",
+    "client": "seaborn",
+    "prepDays": 5,
+    "lines": [
+      "d2-07.intake.amadi.01",
+      "d2-07.intake.player.01",
+      "d2-07.intake.amadi.02",
+      "d2-07.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-07.outcome.okafor.01",
+      "d2-07.outcome.seaborn.01",
+      "d2-07.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-07.outcome.okafor.02",
+      "d2-07.outcome.seaborn.02",
+      "d2-07.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-07.outcome.okafor.03",
+      "d2-07.outcome.seaborn.03",
+      "d2-07.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "seaborn",
+      "name": "Danny Seaborn",
+      "role": "your client, 19, dishwasher"
+    },
+    {
+      "id": "hask",
+      "name": "Detective Sergeant Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes",
+      "recurring": true
+    },
+    {
+      "id": "sarna",
+      "name": "Imelda Sarna",
+      "role": "pharmacist, Heights Pharmacy"
+    },
+    {
+      "id": "rhonda",
+      "name": "Rhonda Seaborn",
+      "role": "Danny's mother"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "ev:confession",
+      "fact:note-knife",
+      "fact:anyone-tap"
+    ],
+    "themes": [
+      {
+        "id": "he-said-so",
+        "label": "He said so",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d2-07.opening.crake.01"
+        ]
+      },
+      {
+        "id": "the-note",
+        "label": "The note",
+        "issues": [
+          "threat"
+        ],
+        "lines": [
+          "d2-07.opening.crake.02"
+        ]
+      },
+      {
+        "id": "the-pills",
+        "label": "Cash and the oxy",
+        "issues": [
+          "taking"
+        ],
+        "lines": [
+          "d2-07.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "taking",
+      "name": "The robbery",
+      "question": "Was the pharmacy robbed?",
+      "start": 97
+    },
+    {
+      "id": "threat",
+      "name": "The threat",
+      "question": "Did the robber threaten violence?",
+      "start": 92
+    },
+    {
+      "id": "identity",
+      "name": "Danny did it",
+      "question": "Was the robber Danny Seaborn?",
+      "start": 95
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:confession"
+    ],
+    "leads": [
+      {
+        "id": "meet-danny",
+        "label": "Meet Danny at his mother's apartment",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Nineteen, and nine days of not sleeping.",
+        "summary": "Danny washes dishes at a diner in Westbank and takes the 9 bus home; that Tuesday he finished at 8:30. He's five foot seven. After five hours, Hask told him he could go home to his mom tonight if he just told the truth, \"and the truth is you did it\". So he said he did it. He didn't go home.",
+        "reveals": [
+          "fact:bus-home",
+          "fact:go-home-claim",
+          "fact:height"
+        ],
+        "lines": [
+          "d2-07.lead.seaborn.01",
+          "d2-07.lead.seaborn.02"
+        ]
+      },
+      {
+        "id": "tap",
+        "label": "Get Danny's transit card history",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He says he was on the 9 bus.",
+        "summary": "Carrow Transit: Danny's card tapped onto the 9 at the Westbank General stop at 8:44 p.m. and transferred at Downtown at 9:06. The pharmacy is twenty-five minutes away by car, on the other side of the river.",
+        "requires": [
+          "fact:bus-home"
+        ],
+        "reveals": [
+          "ev:tap"
+        ],
+        "lines": [
+          "d2-07.lead.player.01"
+        ]
+      },
+      {
+        "id": "interview",
+        "label": "Watch the whole interview",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Six hours. Amadi says watch all of it.",
+        "summary": "Hour five, 5:40: \"Your mom's in the lobby, Danny. Tell me the truth and you go home with her tonight.\" Hour six, 5:52, Hask: \"And the money went in the black gym bag, right?\" A long pause. Danny: \"Yeah. A black bag.\" Every detail in the confession appears first in Hask's questions.",
+        "reveals": [
+          "ev:interview-video",
+          "fact:go-home",
+          "fact:hask-said-bag"
+        ],
+        "lines": [
+          "d2-07.lead.player.02"
+        ]
+      },
+      {
+        "id": "store-video",
+        "label": "Get the pharmacy's camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Hask had the confession. Did he have the video?",
+        "summary": "The robber sweeps the cash and pill bottles into a blue Heights Pharmacy bag from under the counter. There is no gym bag. At the door, his head passes the height strip at six foot one.",
+        "reveals": [
+          "ev:store-video",
+          "fact:blue-bag",
+          "fact:height-strip"
+        ],
+        "lines": [
+          "d2-07.lead.player.03"
+        ]
+      },
+      {
+        "id": "sarna",
+        "label": "Talk to the pharmacist",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She was across the counter from him.",
+        "summary": "Imelda Sarna: tall, six foot or more, with a low voice, \"older than a teenager\". Nobody ever showed her a photo or a lineup. After the confession, Hask told her she wouldn't need to.",
+        "reveals": [
+          "fact:taller",
+          "fact:no-lineup"
+        ],
+        "lines": [
+          "d2-07.lead.sarna.01"
+        ]
+      },
+      {
+        "id": "patrol",
+        "label": "Read the first patrol report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where did \"a black gym bag\" come from?",
+        "summary": "Constable Reyes's report, written from a 911 call by a customer in the parking lot: \"suspect fled on foot carrying a black gym bag\". The caller was sixty metres away, in the dark. Hask read this report the morning of the interview. He watched the store video two days after it.",
+        "reveals": [
+          "ev:patrol-report",
+          "fact:video-after"
+        ],
+        "lines": [
+          "d2-07.lead.player.04"
+        ]
+      },
+      {
+        "id": "rhonda",
+        "label": "Talk to Danny's mother",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She was in the lobby for six hours.",
+        "summary": "Rhonda Seaborn waited in the police station lobby from four until ten. At about nine, Hask came out and told her, \"He'll be home with you tonight if he's sensible.\" She has a text she sent her sister at 9:04: \"Detective says Danny home tonight if he's sensible??\"",
+        "reveals": [
+          "fact:lobby",
+          "ev:rhonda-text"
+        ],
+        "lines": [
+          "d2-07.lead.rhonda.01"
+        ]
+      },
+      {
+        "id": "tip",
+        "label": "Trace the anonymous tip",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who named Danny?",
+        "summary": "The tip line keeps no caller information and no recording. A name and a street, nothing else.",
+        "reveals": [],
+        "lines": [
+          "d2-07.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-confession",
+      "label": "Keep out the confession",
+      "argument": "Danny confessed after six hours, minutes after a detective twice promised he could go home with his mother if he \"told the truth\". A confession bought with a promise isn't voluntary.",
+      "requires": [
+        "ev:interview-video"
+      ],
+      "grantedLines": [
+        "d2-07.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d2-07.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to theft under for probation",
+    "terms": "Danny pleads guilty to theft under $5,000 and gets twelve months probation. The robbery count is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:interview-video",
+        "ev:store-video",
+        "ev:tap",
+        "fact:taller"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-07.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "not-there",
+      "label": "He was on the bus",
+      "summary": "At 8:44 Danny tapped onto the 9 bus at Westbank General, across the river from the pharmacy.",
+      "themes": [
+        {
+          "id": "across-river",
+          "label": "Across the river",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-07.opening.player.01"
+          ]
+        },
+        {
+          "id": "never-been",
+          "label": "Never been up the bluff",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-07.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hasks-words",
+      "label": "Hask's words, not his",
+      "requires": [
+        "ev:interview-video"
+      ],
+      "shift": {
+        "identity": -4
+      },
+      "summary": "Every detail in the confession came from Hask first, including the one that was wrong: the black gym bag.",
+      "themes": [
+        {
+          "id": "gym-bag",
+          "label": "A black gym bag",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-07.opening.player.03"
+          ]
+        },
+        {
+          "id": "go-home",
+          "label": "\"You go home tonight\"",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-07.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taller-man",
+      "label": "A taller man",
+      "requires": [
+        "ev:store-video"
+      ],
+      "shift": {
+        "identity": -3
+      },
+      "summary": "The robber was six foot one on the store's height strip. Danny is five foot seven, and the pharmacist was never shown anyone.",
+      "themes": [
+        {
+          "id": "height-strip",
+          "label": "Six foot one",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-07.opening.player.05"
+          ]
+        },
+        {
+          "id": "no-lineup",
+          "label": "Nobody showed her",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-07.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sarna",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "sar-note",
+          "topic": "The note",
+          "lines": [
+            "d2-07.direct.crake.01",
+            "d2-07.direct.sarna.01"
+          ],
+          "effects": {
+            "threat": 5,
+            "taking": 4
+          }
+        },
+        {
+          "id": "sar-afraid",
+          "topic": "Afraid",
+          "lines": [
+            "d2-07.direct.crake.02",
+            "d2-07.direct.sarna.02"
+          ],
+          "effects": {
+            "threat": 4
+          }
+        },
+        {
+          "id": "sar-hoodie",
+          "topic": "The hoodie",
+          "lines": [
+            "d2-07.direct.crake.03",
+            "d2-07.direct.sarna.03"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sar-x-tall",
+          "kind": "question",
+          "topic": "How tall",
+          "lines": [
+            "d2-07.cross.player.01",
+            "d2-07.cross.sarna.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "requires": [
+            "fact:taller"
+          ]
+        },
+        {
+          "id": "sar-x-voice",
+          "kind": "question",
+          "topic": "His voice",
+          "lines": [
+            "d2-07.cross.player.02",
+            "d2-07.cross.sarna.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:taller"
+          ]
+        },
+        {
+          "id": "sar-x-lineup",
+          "kind": "question",
+          "topic": "Never shown anyone",
+          "lines": [
+            "d2-07.cross.player.03",
+            "d2-07.cross.sarna.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:no-lineup"
+          ]
+        },
+        {
+          "id": "sar-x-press",
+          "kind": "press",
+          "topic": "You saw a teenager",
+          "lines": [
+            "d2-07.cross.player.04",
+            "d2-07.cross.sarna.04"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-07.cross.sarna.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-07.broken.sarna.01"
+        ],
+        "effects": {
+          "identity": -2
+        }
+      }
+    },
+    {
+      "id": "hask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 90,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "has-confession",
+          "topic": "The confession",
+          "lines": [
+            "d2-07.direct.crake.04",
+            "d2-07.direct.hask.01"
+          ],
+          "effects": {
+            "identity": 10
+          },
+          "excludedBy": "exclude-confession"
+        },
+        {
+          "id": "has-method",
+          "topic": "Their own words",
+          "lines": [
+            "d2-07.direct.crake.05",
+            "d2-07.direct.hask.02"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "has-tip",
+          "topic": "The tip",
+          "lines": [
+            "d2-07.direct.crake.06",
+            "d2-07.direct.hask.03"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "has-x-bag",
+          "kind": "impeach",
+          "topic": "\"A black gym bag\"",
+          "lines": [
+            "d2-07.cross.player.05",
+            "d2-07.cross.hask.01"
+          ],
+          "effects": {
+            "identity": -8
+          },
+          "credibility": 55,
+          "requires": [
+            "ev:store-video",
+            "fact:hask-said-bag"
+          ],
+          "after": "said:has-method"
+        },
+        {
+          "id": "has-x-home",
+          "kind": "impeach",
+          "topic": "\"You go home tonight\"",
+          "lines": [
+            "d2-07.cross.player.06",
+            "d2-07.cross.hask.02"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "credibility": 60,
+          "requires": [
+            "fact:go-home"
+          ],
+          "after": "said:has-method"
+        },
+        {
+          "id": "has-x-reyes",
+          "kind": "question",
+          "topic": "Where the bag came from",
+          "lines": [
+            "d2-07.cross.player.07",
+            "d2-07.cross.hask.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "ev:patrol-report"
+          ]
+        },
+        {
+          "id": "has-x-video",
+          "kind": "question",
+          "topic": "Before the video",
+          "lines": [
+            "d2-07.cross.player.08",
+            "d2-07.cross.hask.04"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:video-after"
+          ]
+        },
+        {
+          "id": "has-x-height",
+          "kind": "question",
+          "topic": "Five foot seven",
+          "lines": [
+            "d2-07.cross.player.09",
+            "d2-07.cross.hask.05"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "requires": [
+            "fact:height-strip"
+          ]
+        },
+        {
+          "id": "has-x-press",
+          "kind": "press",
+          "topic": "You fed him",
+          "lines": [
+            "d2-07.cross.player.10",
+            "d2-07.cross.hask.06"
+          ],
+          "effects": {
+            "identity": -1
+          },
+          "composure": 20,
+          "holdLines": [
+            "d2-07.cross.hask.07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seaborn",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "sea-bus",
+          "topic": "The bus",
+          "lines": [
+            "d2-07.direct.player.01",
+            "d2-07.direct.seaborn.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:bus-home"
+          ]
+        },
+        {
+          "id": "sea-why",
+          "topic": "Why he said it",
+          "lines": [
+            "d2-07.direct.player.02",
+            "d2-07.direct.seaborn.02"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:go-home-claim"
+          ]
+        },
+        {
+          "id": "sea-never",
+          "topic": "Never been there",
+          "lines": [
+            "d2-07.direct.player.03",
+            "d2-07.direct.seaborn.03"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sea-x-record",
+          "kind": "question",
+          "topic": "A theft record",
+          "lines": [
+            "d2-07.cross.crake.01",
+            "d2-07.cross.seaborn.01"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        },
+        {
+          "id": "sea-x-card",
+          "kind": "question",
+          "topic": "Anyone can tap",
+          "lines": [
+            "d2-07.cross.crake.02",
+            "d2-07.cross.seaborn.02"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "requires": [
+            "fact:anyone-tap"
+          ]
+        },
+        {
+          "id": "sea-x-details",
+          "kind": "question",
+          "topic": "The note",
+          "lines": [
+            "d2-07.cross.crake.03",
+            "d2-07.cross.seaborn.03"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        },
+        {
+          "id": "sea-x-press",
+          "kind": "press",
+          "topic": "Grown man",
+          "lines": [
+            "d2-07.cross.crake.04",
+            "d2-07.cross.seaborn.04"
+          ],
+          "effects": {
+            "identity": 8
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-07.cross.seaborn.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-07.broken.seaborn.01"
+        ],
+        "effects": {
+          "identity": 9
+        }
+      }
+    },
+    {
+      "id": "rhonda",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "requires": [
+        "lead:rhonda"
+      ],
+      "direct": [
+        {
+          "id": "rho-lobby",
+          "topic": "The lobby",
+          "lines": [
+            "d2-07.direct.player.04",
+            "d2-07.direct.rhonda.01"
+          ],
+          "effects": {
+            "identity": -5
+          }
+        },
+        {
+          "id": "rho-text",
+          "topic": "The text",
+          "lines": [
+            "d2-07.direct.player.05",
+            "d2-07.direct.rhonda.02"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "ev:rhonda-text"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "rho-x-mother",
+          "kind": "question",
+          "topic": "His mother",
+          "lines": [
+            "d2-07.cross.crake.05",
+            "d2-07.cross.rhonda.01"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        },
+        {
+          "id": "rho-x-sensible",
+          "kind": "question",
+          "topic": "Sensible",
+          "lines": [
+            "d2-07.cross.crake.06",
+            "d2-07.cross.rhonda.02"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "confession-ex",
+      "name": "the signed confession",
+      "description": "\"I robbed the Heights Pharmacy with a note and put the money in a black bag.\" Signed D. Seaborn, 10:14 p.m.",
+      "side": "claim",
+      "through": [
+        "hask",
+        "seaborn"
+      ],
+      "effects": {
+        "identity": 8
+      },
+      "requires": [
+        "ev:confession"
+      ],
+      "lines": [
+        "d2-07.exhibit.crake.01"
+      ],
+      "excludedBy": "exclude-confession"
+    },
+    {
+      "id": "tap-ex",
+      "name": "Danny's transit card history",
+      "description": "Tapped onto the 9 at the Westbank General stop at 8:44 p.m.; transfer Downtown at 9:06.",
+      "side": "defence",
+      "through": [
+        "seaborn"
+      ],
+      "effects": {
+        "identity": -7
+      },
+      "requires": [
+        "ev:tap"
+      ],
+      "lines": [
+        "d2-07.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "store-ex",
+      "name": "the pharmacy video",
+      "description": "A blue Heights Pharmacy bag from under the counter; no gym bag. The robber passes the height strip at six foot one.",
+      "side": "defence",
+      "through": [
+        "sarna",
+        "hask"
+      ],
+      "effects": {
+        "identity": -6
+      },
+      "requires": [
+        "ev:store-video"
+      ],
+      "lines": [
+        "d2-07.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "patrol-ex",
+      "name": "the first patrol report",
+      "description": "\"Suspect fled on foot carrying a black gym bag\" (from a 911 caller in the parking lot).",
+      "side": "defence",
+      "through": [
+        "hask"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:patrol-report"
+      ],
+      "lines": [
+        "d2-07.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "text-ex",
+      "name": "Rhonda Seaborn's text",
+      "description": "9:04 p.m., to her sister: \"Detective says Danny home tonight if he's sensible??\"",
+      "side": "defence",
+      "through": [
+        "rhonda",
+        "hask"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:rhonda-text"
+      ],
+      "lines": [
+        "d2-07.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-gym-bag",
+      "party": "defence",
+      "label": "Hask's bag",
+      "issue": "identity",
+      "delta": -6,
+      "needs": [
+        "impeached:has-x-bag"
+      ],
+      "lines": [
+        "d2-07.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-go-home",
+      "party": "defence",
+      "label": "\"You go home tonight\"",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "impeached:has-x-home"
+      ],
+      "lines": [
+        "d2-07.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-bus",
+      "party": "defence",
+      "label": "On the bus",
+      "issue": "identity",
+      "delta": -6,
+      "needs": [
+        "exhibit:tap-ex"
+      ],
+      "lines": [
+        "d2-07.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-tall",
+      "party": "defence",
+      "label": "Six foot one",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "said:sar-x-tall"
+      ],
+      "lines": [
+        "d2-07.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-sensible",
+      "party": "defence",
+      "label": "\"If he's sensible\"",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "exhibit:text-ex"
+      ],
+      "lines": [
+        "d2-07.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-no-lineup",
+      "party": "defence",
+      "label": "Nobody showed her",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:sar-x-lineup"
+      ],
+      "lines": [
+        "d2-07.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-he-said",
+      "party": "claim",
+      "label": "He said so",
+      "issue": "identity",
+      "delta": 8,
+      "needs": [
+        "said:has-confession"
+      ],
+      "lines": [
+        "d2-07.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-note",
+      "party": "claim",
+      "label": "The note",
+      "issue": "threat",
+      "delta": 5,
+      "needs": [
+        "said:sar-note"
+      ],
+      "lines": [
+        "d2-07.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-record",
+      "party": "claim",
+      "label": "A theft record",
+      "issue": "identity",
+      "delta": 3,
+      "needs": [
+        "said:sea-x-record"
+      ],
+      "lines": [
+        "d2-07.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-maybe",
+      "party": "claim",
+      "label": "\"Maybe\"",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "broken:seaborn"
+      ],
+      "lines": [
+        "d2-07.closing.crake.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-07.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "A robbery at a pharmacy on Tamblyn Road, and a confession. Six hours with Wendell Hask."
+    },
+    {
+      "id": "d2-07.intake.player.01",
+      "speaker": "player",
+      "text": "Hask. The sergeant who trained Reyes and Natarajan."
+    },
+    {
+      "id": "d2-07.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "And half the city. He's respected, he's patient, and on the stand he is the most reasonable man you'll ever meet. You won't beat him by raising your voice. Nobody has."
+    },
+    {
+      "id": "d2-07.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Crake is prosecuting, and between us, she doesn't love this file. Watch all six hours. The answer is always in the tape."
+    },
+    {
+      "id": "d2-07.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "A confession that gets the one checkable detail wrong, in the officer's words first, from a young man told he could go home. A pharmacist who saw someone half a foot taller. A transit tap across the river. Not guilty."
+    },
+    {
+      "id": "d2-07.outcome.seaborn.01",
+      "speaker": "seaborn",
+      "text": "Can I go home now? Like, actually home?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Hask will be in my phone by tonight, very politely asking how you found the bag. Don't tell him."
+    },
+    {
+      "id": "d2-07.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On Mr. Seaborn's plea, theft under five thousand dollars. Probation, twelve months. The robbery count is withdrawn."
+    },
+    {
+      "id": "d2-07.outcome.seaborn.02",
+      "speaker": "seaborn",
+      "text": "So I'm guilty of something I didn't do, but less of it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "A record for a nineteen-year-old who wasn't there. Sometimes it's the right risk. Be very sure this was."
+    },
+    {
+      "id": "d2-07.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "He told the detective he did it, and the details fit well enough. Guilty."
+    },
+    {
+      "id": "d2-07.outcome.seaborn.03",
+      "speaker": "seaborn",
+      "text": "I said it because he said I could go home. I said it so I could go home.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "A confession is only as good as the six hours around it. We'll appeal on the six hours."
+    },
+    {
+      "id": "d2-07.opening.crake.01",
+      "speaker": "crake",
+      "text": "Danny Seaborn told Detective Sergeant Hask that he robbed Heights Pharmacy. He described the note, the counter and the bag."
+    },
+    {
+      "id": "d2-07.opening.crake.02",
+      "speaker": "crake",
+      "text": "\"I have a knife.\" Ms. Sarna didn't wait to see it. Nobody should have to."
+    },
+    {
+      "id": "d2-07.opening.crake.03",
+      "speaker": "crake",
+      "text": "Six hundred and forty dollars and three bottles of oxycodone left that store."
+    },
+    {
+      "id": "d2-07.lead.seaborn.01",
+      "speaker": "seaborn",
+      "text": "He said I could go home. He said my mom was in the lobby and I could go home with her if I told the truth. So I told him what he wanted.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.lead.seaborn.02",
+      "speaker": "seaborn",
+      "text": "I don't even know where Heights Pharmacy is. Calder Heights? I've never been up the bluff."
+    },
+    {
+      "id": "d2-07.lead.player.01",
+      "speaker": "player",
+      "text": "8:44 at Westbank. The robbery is at 8:47 on Tamblyn Road. That's across the river."
+    },
+    {
+      "id": "d2-07.lead.player.02",
+      "speaker": "player",
+      "text": "\"You put it in the black gym bag, right?\" Hask says it first. Danny agrees. Every detail, Hask first."
+    },
+    {
+      "id": "d2-07.lead.player.03",
+      "speaker": "player",
+      "text": "A blue pharmacy bag, from their own counter. No gym bag. And the height strip at the door says six foot one."
+    },
+    {
+      "id": "d2-07.lead.sarna.01",
+      "speaker": "sarna",
+      "text": "Tall. Taller than my husband, and he's six foot. Nobody ever showed me anyone. The detective said they had a confession, so I didn't need to."
+    },
+    {
+      "id": "d2-07.lead.player.04",
+      "speaker": "player",
+      "text": "\"Black gym bag\", from a caller sixty metres away. Hask read that before the interview, and watched the store video two days after it."
+    },
+    {
+      "id": "d2-07.lead.rhonda.01",
+      "speaker": "rhonda",
+      "text": "He came out, so kind, and said Danny would be home tonight if he was sensible. I texted my sister. I thought sensible meant honest.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.lead.player.05",
+      "speaker": "player",
+      "text": "No recording, no number. A day to learn the tip is a ghost."
+    },
+    {
+      "id": "d2-07.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Granted. \"Tell me and you go home\", to a nineteen-year-old at hour five, is an inducement. The statement is excluded."
+    },
+    {
+      "id": "d2-07.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "Denied. I'm not persuaded the promise caused the confession. Its weight is another matter.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07.offer.crake.01",
+      "speaker": "crake",
+      "text": "Theft under, probation, no jail. I'll be honest with you: I've watched the tape too. This is the best I'm allowed to do without admitting I shouldn't be here."
+    },
+    {
+      "id": "d2-07.opening.player.01",
+      "speaker": "player",
+      "text": "Three minutes before the robbery, Danny Seaborn's transit card tapped onto the 9 bus at Westbank General. That's across the river."
+    },
+    {
+      "id": "d2-07.opening.player.02",
+      "speaker": "player",
+      "text": "He'd never been to Heights Pharmacy in his life."
+    },
+    {
+      "id": "d2-07.opening.player.03",
+      "speaker": "player",
+      "text": "The confession says the money went into a black gym bag. The store video shows a blue pharmacy bag. The words \"black gym bag\" were Detective Sergeant Hask's, at hour six."
+    },
+    {
+      "id": "d2-07.opening.player.04",
+      "speaker": "player",
+      "text": "At hour five, Danny was told he could go home with his mother if he told the truth. Then the truth was whatever got him home."
+    },
+    {
+      "id": "d2-07.opening.player.05",
+      "speaker": "player",
+      "text": "The robber's head passed the pharmacy's height strip at six foot one. Danny is five foot seven."
+    },
+    {
+      "id": "d2-07.opening.player.06",
+      "speaker": "player",
+      "text": "And the pharmacist who stood across the counter from him was never shown a photo, a lineup, anything."
+    },
+    {
+      "id": "d2-07.direct.crake.01",
+      "speaker": "crake",
+      "text": "What happened at 8:47 that night?"
+    },
+    {
+      "id": "d2-07.direct.sarna.01",
+      "speaker": "sarna",
+      "text": "A man slid a note across the counter. \"I have a knife. Cash and the oxy.\" I gave him everything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07.direct.crake.02",
+      "speaker": "crake",
+      "text": "Did you see a knife?"
+    },
+    {
+      "id": "d2-07.direct.sarna.02",
+      "speaker": "sarna",
+      "text": "I didn't look. I wasn't going to make him show me."
+    },
+    {
+      "id": "d2-07.direct.crake.03",
+      "speaker": "crake",
+      "text": "What was he wearing?"
+    },
+    {
+      "id": "d2-07.direct.sarna.03",
+      "speaker": "sarna",
+      "text": "A grey hoodie, hood up. Jeans."
+    },
+    {
+      "id": "d2-07.cross.player.01",
+      "speaker": "player",
+      "text": "How tall was the man across your counter?"
+    },
+    {
+      "id": "d2-07.cross.sarna.01",
+      "speaker": "sarna",
+      "text": "Tall. Six foot at least. Taller than my husband."
+    },
+    {
+      "id": "d2-07.cross.player.02",
+      "speaker": "player",
+      "text": "Did he say anything?"
+    },
+    {
+      "id": "d2-07.cross.sarna.02",
+      "speaker": "sarna",
+      "text": "\"Hurry up.\" A low voice. A man's voice, not a boy's."
+    },
+    {
+      "id": "d2-07.cross.player.03",
+      "speaker": "player",
+      "text": "Did anyone ever show you a photograph, or a lineup?"
+    },
+    {
+      "id": "d2-07.cross.sarna.03",
+      "speaker": "sarna",
+      "text": "No. The detective said there was a confession, so I didn't need to."
+    },
+    {
+      "id": "d2-07.cross.player.04",
+      "speaker": "player",
+      "text": "You've never seen Danny Seaborn before today, have you? You'd say anything to have this over."
+    },
+    {
+      "id": "d2-07.cross.sarna.04",
+      "speaker": "sarna",
+      "text": "I... no. I don't know. Please don't...",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.cross.sarna.05",
+      "speaker": "sarna",
+      "text": "I've told you what I saw, Counsel. A tall man.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07.broken.sarna.01",
+      "speaker": "sarna",
+      "text": "I don't know who it was. I just want to stop dreaming about it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.direct.crake.04",
+      "speaker": "crake",
+      "text": "What did Mr. Seaborn tell you?"
+    },
+    {
+      "id": "d2-07.direct.hask.01",
+      "speaker": "hask",
+      "text": "That he robbed Heights Pharmacy with a note, took the cash and the pills, and put them in a bag. He cried afterwards. They often do. It's relief."
+    },
+    {
+      "id": "d2-07.direct.crake.05",
+      "speaker": "crake",
+      "text": "How do you conduct an interview?"
+    },
+    {
+      "id": "d2-07.direct.hask.02",
+      "speaker": "hask",
+      "text": "Patiently. I let a young man tell it in his own words, in his own time. A fast case is a kind case, for everyone."
+    },
+    {
+      "id": "d2-07.direct.crake.06",
+      "speaker": "crake",
+      "text": "How did Mr. Seaborn come to your attention?"
+    },
+    {
+      "id": "d2-07.direct.hask.03",
+      "speaker": "hask",
+      "text": "A tip, with his name and his street. It matched a young man with a theft record. He fit."
+    },
+    {
+      "id": "d2-07.cross.player.05",
+      "speaker": "player",
+      "text": "His own words. At 5:52, it's you who says \"the money went in the black gym bag, right?\" Danny says \"yeah\". The store video shows a blue pharmacy bag. Whose words were those, Sergeant?"
+    },
+    {
+      "id": "d2-07.cross.hask.01",
+      "speaker": "hask",
+      "text": "Mine, it seems. And he agreed with them. I'd have expected him to correct me, if I was wrong."
+    },
+    {
+      "id": "d2-07.cross.player.06",
+      "speaker": "player",
+      "text": "In his own time. At 5:40 you told him his mother was in the lobby and he could go home with her tonight if he told the truth. At 9 p.m. you told her the same. Did he go home?"
+    },
+    {
+      "id": "d2-07.cross.hask.02",
+      "speaker": "hask",
+      "text": "He didn't. I don't make those decisions. I'd call that encouragement, not a promise."
+    },
+    {
+      "id": "d2-07.cross.player.07",
+      "speaker": "player",
+      "text": "Before the interview, where had you read the words \"black gym bag\"?"
+    },
+    {
+      "id": "d2-07.cross.hask.03",
+      "speaker": "hask",
+      "text": "Constable Reyes's report, I expect. From the 911 call. Yes, I read it that morning."
+    },
+    {
+      "id": "d2-07.cross.player.08",
+      "speaker": "player",
+      "text": "When did you first watch the store's video?"
+    },
+    {
+      "id": "d2-07.cross.hask.04",
+      "speaker": "hask",
+      "text": "Two days after the interview. We had a confession. There was no hurry."
+    },
+    {
+      "id": "d2-07.cross.player.09",
+      "speaker": "player",
+      "text": "Did you know the height strip put the robber at six foot one? Danny is five foot seven."
+    },
+    {
+      "id": "d2-07.cross.hask.05",
+      "speaker": "hask",
+      "text": "Height strips are rough. People slouch, people wear boots."
+    },
+    {
+      "id": "d2-07.cross.player.10",
+      "speaker": "player",
+      "text": "You fed him every detail, Sergeant, for six hours, until he said yes to all of them!"
+    },
+    {
+      "id": "d2-07.cross.hask.06",
+      "speaker": "hask",
+      "text": "Counsel, I understand why you'd want that to be true. It isn't how I work."
+    },
+    {
+      "id": "d2-07.cross.hask.07",
+      "speaker": "hask",
+      "text": "I've done this for twenty-six years, Counsel. I listen. That's all."
+    },
+    {
+      "id": "d2-07.direct.player.01",
+      "speaker": "player",
+      "text": "Where were you at 8:47 that night?"
+    },
+    {
+      "id": "d2-07.direct.seaborn.01",
+      "speaker": "seaborn",
+      "text": "On the 9 bus. I got off work at eight thirty and caught it at the hospital stop."
+    },
+    {
+      "id": "d2-07.direct.player.02",
+      "speaker": "player",
+      "text": "Why did you tell the detective you did it?"
+    },
+    {
+      "id": "d2-07.direct.seaborn.02",
+      "speaker": "seaborn",
+      "text": "He said I could go home. My mom was in the lobby. I'd been there six hours.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.direct.player.03",
+      "speaker": "player",
+      "text": "Have you ever been to Heights Pharmacy?"
+    },
+    {
+      "id": "d2-07.direct.seaborn.03",
+      "speaker": "seaborn",
+      "text": "I've never been up the bluff. I don't have a car."
+    },
+    {
+      "id": "d2-07.cross.crake.01",
+      "speaker": "crake",
+      "text": "You have a theft conviction, Mr. Seaborn. Shoplifting, at seventeen."
+    },
+    {
+      "id": "d2-07.cross.seaborn.01",
+      "speaker": "seaborn",
+      "text": "Deodorant. I was seventeen.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07.cross.crake.02",
+      "speaker": "crake",
+      "text": "Anyone holding your transit card can tap it. You'd lend it to a friend, wouldn't you?"
+    },
+    {
+      "id": "d2-07.cross.seaborn.02",
+      "speaker": "seaborn",
+      "text": "I wouldn't. It's got my whole month on it."
+    },
+    {
+      "id": "d2-07.cross.crake.03",
+      "speaker": "crake",
+      "text": "You told the detective about the note. How did you know about a note?"
+    },
+    {
+      "id": "d2-07.cross.seaborn.03",
+      "speaker": "seaborn",
+      "text": "He told me. He read it to me. Three times.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.cross.crake.04",
+      "speaker": "crake",
+      "text": "You're a grown man. Nobody forced you to say anything. You said it because it was true, didn't you?"
+    },
+    {
+      "id": "d2-07.cross.seaborn.04",
+      "speaker": "seaborn",
+      "text": "I just wanted to go home! I don't know! Maybe!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.cross.seaborn.05",
+      "speaker": "seaborn",
+      "text": "I said it because he said I could leave. I've never even been there.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07.broken.seaborn.01",
+      "speaker": "seaborn",
+      "text": "I don't know anymore. He said it so many times I could see it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07.direct.player.04",
+      "speaker": "player",
+      "text": "What did Detective Sergeant Hask tell you that night?"
+    },
+    {
+      "id": "d2-07.direct.rhonda.01",
+      "speaker": "rhonda",
+      "text": "That Danny would be home with me tonight if he was sensible. He was so kind about it."
+    },
+    {
+      "id": "d2-07.direct.player.05",
+      "speaker": "player",
+      "text": "Did you tell anyone at the time?"
+    },
+    {
+      "id": "d2-07.direct.rhonda.02",
+      "speaker": "rhonda",
+      "text": "My sister. 9:04. \"Detective says Danny home tonight if he's sensible??\" Two question marks, because I didn't understand."
+    },
+    {
+      "id": "d2-07.cross.crake.05",
+      "speaker": "crake",
+      "text": "You're his mother. You'd say anything to bring him home."
+    },
+    {
+      "id": "d2-07.cross.rhonda.01",
+      "speaker": "rhonda",
+      "text": "I'd say what happened. I wrote it down before any lawyer."
+    },
+    {
+      "id": "d2-07.cross.crake.06",
+      "speaker": "crake",
+      "text": "\"If he's sensible.\" That could just mean if he cooperates."
+    },
+    {
+      "id": "d2-07.cross.rhonda.02",
+      "speaker": "rhonda",
+      "text": "It could. It meant he'd come home. He didn't."
+    },
+    {
+      "id": "d2-07.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "Mr. Seaborn's signed statement, Your Honour."
+    },
+    {
+      "id": "d2-07.exhibit.player.01",
+      "speaker": "player",
+      "text": "Carrow Transit's record. Eight forty-four, Westbank General."
+    },
+    {
+      "id": "d2-07.exhibit.player.02",
+      "speaker": "player",
+      "text": "The store's camera. Watch the bag, then watch the height strip."
+    },
+    {
+      "id": "d2-07.exhibit.player.03",
+      "speaker": "player",
+      "text": "Constable Reyes's report. The only place \"black gym bag\" appears before the interview."
+    },
+    {
+      "id": "d2-07.exhibit.player.04",
+      "speaker": "player",
+      "text": "Ms. Seaborn's text, sent from the police lobby."
+    },
+    {
+      "id": "d2-07.closing.player.01",
+      "speaker": "player",
+      "text": "The one detail anyone could check was wrong, and it was the sergeant's word, not Danny's."
+    },
+    {
+      "id": "d2-07.closing.player.02",
+      "speaker": "player",
+      "text": "He was promised home. He said what got him there."
+    },
+    {
+      "id": "d2-07.closing.player.03",
+      "speaker": "player",
+      "text": "At 8:44 his card was on a bus across the river."
+    },
+    {
+      "id": "d2-07.closing.player.04",
+      "speaker": "player",
+      "text": "The pharmacist saw a tall man. Danny is five foot seven."
+    },
+    {
+      "id": "d2-07.closing.player.05",
+      "speaker": "player",
+      "text": "His mother wrote it down at 9:04."
+    },
+    {
+      "id": "d2-07.closing.player.06",
+      "speaker": "player",
+      "text": "Nobody ever showed the only eyewitness a face."
+    },
+    {
+      "id": "d2-07.closing.crake.01",
+      "speaker": "crake",
+      "text": "He told an experienced detective that he did it."
+    },
+    {
+      "id": "d2-07.closing.crake.02",
+      "speaker": "crake",
+      "text": "\"I have a knife.\" That's a threat whether or not she saw it."
+    },
+    {
+      "id": "d2-07.closing.crake.03",
+      "speaker": "crake",
+      "text": "A young man with a theft record, named by a tip."
+    },
+    {
+      "id": "d2-07.closing.crake.04",
+      "speaker": "crake",
+      "text": "Even here, he couldn't say he didn't."
+    },
+    {
+      "id": "d2-07.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "Remember Reyes's show-up in the Dupuis file? \"Close it on the street\". That was Hask's training. This is Hask himself."
+    },
+    {
+      "id": "d2-07.recall.amadi.02",
+      "speaker": "amadi",
+      "text": "Purcell's one photo in Brandvold, \"the way Sergeant Hask taught us\". You've been cross-examining his students for a year. Today it's the teacher."
+    },
+    {
+      "id": "d2-07.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel, I remember you badgering a witness. Ms. Sarna was robbed. Be careful with her.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. You were exact last time. Today a respected officer is on the stand; exactness is the only respectful way to disagree with him."
+    },
+    {
+      "id": "d2-07.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel. I remember wasted time. A six-hour interview has a lot of it in it. Show me only the minutes that matter.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. For once I won't mind much if you win. Don't tell anyone I said so."
+    },
+    {
+      "id": "d2-07.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. I've watched all six hours too. Let's both do our jobs properly."
+    },
+    {
+      "id": "d2-07.recall.crake.03",
+      "speaker": "crake",
+      "text": "Counsel. You lost to me last time on preparation. Watch the tape. I mean it."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-01-porch-light"
+      ],
+      "lines": [
+        "d2-07.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-06-one-photo"
+      ],
+      "lines": [
+        "d2-07.recall.amadi.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-07.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-07.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-07.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d2-07.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "unless": [
+        "memory:crake:beaten-twice"
+      ],
+      "lines": [
+        "d2-07.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-07.recall.crake.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "interview-clock",
+    "name": "The interview room's clock, photographed at hour six",
+    "description": "A print of the frame from the interview video at 5:52:14, the clock on the wall above Danny's head. On the back, in Rhonda Seaborn's handwriting: \"Thank you for watching all of it.\""
+  }
+}
