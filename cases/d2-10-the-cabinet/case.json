@@ -1,0 +1,1862 @@
+{
+  "id": "d2-10-the-cabinet",
+  "title": "R. v. Calloway",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft of hydromorphone from a hospital cabinet",
+    "summary": "Over six weeks last winter, fourteen vials of hydromorphone came out of the emergency department's locked medication cabinets at Westbank General under Rachel Calloway's badge and PIN, and none of them was ever charted to a patient. The hospital pharmacist's audit flagged her; the charge nurse reported her; she was suspended and charged. Rachel, 31, an emergency nurse for seven years, says badges get left in the cabinets on busy nights, and she never took anything.",
+    "client": "calloway",
+    "prepDays": 6,
+    "lines": [
+      "d2-10.intake.amadi.01",
+      "d2-10.intake.ostrander.01",
+      "d2-10.intake.player.01",
+      "d2-10.intake.amadi.02"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-10.outcome.okafor.01",
+      "d2-10.outcome.calloway.01",
+      "d2-10.outcome.ostrander.01"
+    ],
+    "partial": [
+      "d2-10.outcome.okafor.02",
+      "d2-10.outcome.calloway.02",
+      "d2-10.outcome.ostrander.02"
+    ],
+    "loss": [
+      "d2-10.outcome.okafor.03",
+      "d2-10.outcome.calloway.03",
+      "d2-10.outcome.ostrander.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "ostrander",
+      "name": "Hugh Ostrander",
+      "role": "senior partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "calloway",
+      "name": "Rachel Calloway",
+      "role": "your client, 31, emergency nurse, Westbank General"
+    },
+    {
+      "id": "sethi",
+      "name": "Anil Sethi",
+      "role": "pharmacist, Westbank General"
+    },
+    {
+      "id": "kask",
+      "name": "Maureen Kask",
+      "role": "charge nurse, emergency department, Westbank General"
+    },
+    {
+      "id": "pryce",
+      "name": "Dallin Pryce",
+      "role": "emergency nurse, Westbank General"
+    },
+    {
+      "id": "fairbairn",
+      "name": "Owen Fairbairn",
+      "role": "emergency nurse, Westbank General",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "ev:audit",
+      "fact:her-pin",
+      "fact:cosigned"
+    ],
+    "themes": [
+      {
+        "id": "her-pin",
+        "label": "Her badge, her PIN",
+        "issues": [
+          "hands"
+        ],
+        "lines": [
+          "d2-10.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "never-charted",
+        "label": "Never charted",
+        "issues": [
+          "taking"
+        ],
+        "lines": [
+          "d2-10.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "the-audit",
+        "label": "The audit",
+        "issues": [
+          "left"
+        ],
+        "lines": [
+          "d2-10.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "hands",
+      "name": "Whose hands",
+      "question": "Was it Rachel Calloway, and not someone using her badge, who took the vials out?",
+      "start": 94
+    },
+    {
+      "id": "taking",
+      "name": "The taking",
+      "question": "Were the vials taken for no patient, rather than wasted or returned the way nurses really do it?",
+      "start": 92
+    },
+    {
+      "id": "left",
+      "name": "Anything left",
+      "question": "Did any hydromorphone actually leave the cabinet and the hospital?",
+      "start": 92
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:audit"
+    ],
+    "leads": [
+      {
+        "id": "meet-rachel",
+        "label": "Meet Rachel at a coffee shop off the ward",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Suspended, and still checking her phone for the schedule.",
+        "summary": "Rachel has worked nights in emergency for seven years. On busy nights nurses leave their badge in the cabinet reader so the next person can pull a med without logging in again; she's done it and seen it every shift. Her PIN is four digits typed on a keypad in a crowded alcove. Two months before the audit, she filed a written complaint about short staffing that named the charge nurse.",
+        "reveals": [
+          "fact:badge-left",
+          "fact:complaint"
+        ],
+        "lines": [
+          "d2-10.lead.calloway.01"
+        ]
+      },
+      {
+        "id": "fairbairn",
+        "label": "Talk to Owen Fairbairn",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He works the same floor.",
+        "summary": "Owen Fairbairn: badges live in the readers on a bad night, and waste is \"co-signed in name only\": at the end of a shift somebody asks, \"Can you co-sign my waste?\" and you tap your badge without watching. \"If that's theft, the whole department's a gang.\"",
+        "reveals": [
+          "fact:culture",
+          "fact:blind-cosign"
+        ],
+        "lines": [
+          "d2-10.lead.fairbairn.01"
+        ]
+      },
+      {
+        "id": "full-log",
+        "label": "Get the cabinet's full access log",
+        "kind": "records",
+        "days": 2,
+        "teaser": "The audit is a summary. What does the log say?",
+        "summary": "Five thousand lines. Nine of the fourteen withdrawals happened while Rachel's badge sat logged in for more than ten minutes without a logout. On four of them, her badge opened the cabinet in Pod A and then, less than forty seconds later, the cabinet in Pod C, ninety metres away through two locked doors. Nobody walks that in forty seconds. Someone else had her session open.",
+        "reveals": [
+          "ev:full-log",
+          "fact:two-pods"
+        ],
+        "lines": [
+          "d2-10.lead.player.01"
+        ]
+      },
+      {
+        "id": "ehr",
+        "label": "Get her charting times",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where was she when the vials came out?",
+        "summary": "The hospital's charting system logs every keystroke session. At three of the fourteen withdrawals, Rachel was logged into a workstation in Trauma Bay 1, charting a resuscitation, at the far end of the department from the cabinet.",
+        "reveals": [
+          "ev:ehr"
+        ],
+        "lines": [
+          "d2-10.lead.player.02"
+        ]
+      },
+      {
+        "id": "cosigns",
+        "label": "Read the waste co-signatures",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who witnessed the waste?",
+        "summary": "Eleven of the fourteen vials were logged as \"wasted\" or \"returned\", each with a second nurse's co-signature. Ten of those eleven were co-signed by the same nurse, Dallin Pryce, nearly all within five minutes of the end of his shift. The pharmacist's audit never looked at who co-signed.",
+        "reveals": [
+          "ev:cosign-list",
+          "fact:pryce"
+        ],
+        "lines": [
+          "d2-10.lead.player.03"
+        ]
+      },
+      {
+        "id": "return-bin",
+        "label": "Check the pharmacy's return bin log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Did the vials actually go missing?",
+        "summary": "Pharmacy keeps a paper log for the return bin, where unopened vials go back. Six of the fourteen \"uncharted\" vials match unopened returns by lot number, logged on paper the next morning and never entered in the cabinet's computer. The month-end physical count for hydromorphone balanced in two of the six weeks.",
+        "reveals": [
+          "ev:returns",
+          "fact:counts-balanced"
+        ],
+        "lines": [
+          "d2-10.lead.player.04"
+        ]
+      },
+      {
+        "id": "hair-test",
+        "label": "Arrange a hair test",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "Ninety days of history.",
+        "summary": "An independent lab tests three centimetres of Rachel's hair, about ninety days. Negative for hydromorphone and every other opioid.",
+        "reveals": [
+          "ev:hair-test"
+        ],
+        "lines": [
+          "d2-10.lead.player.05"
+        ]
+      },
+      {
+        "id": "patients",
+        "label": "Track down the patients from those nights",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Maybe someone remembers.",
+        "summary": "The hospital won't release names without a court order, and the two patients who answered a letter remember pain and a nice nurse. Neither knows which.",
+        "reveals": [],
+        "lines": [
+          "d2-10.lead.player.06"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-rumour",
+      "label": "Keep out the \"everybody knew\" talk",
+      "argument": "Achterberg will ask the charge nurse what staff were saying about Ms. Calloway. Hallway talk isn't evidence of anything, and this charge nurse was named in Ms. Calloway's written complaint two months before she reported her.",
+      "requires": [
+        "fact:complaint"
+      ],
+      "grantedLines": [
+        "d2-10.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d2-10.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to theft under for a conditional discharge",
+    "terms": "Calloway pleads guilty to theft under $5,000 and gets a conditional discharge. She reports herself to the College of Nurses.",
+    "pressure": {
+      "ids": [
+        "ev:full-log",
+        "ev:returns",
+        "ev:cosign-list",
+        "ev:hair-test"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-10.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "careful-nurse",
+      "label": "The most careful nurse on nights",
+      "summary": "Seven years, no complaints, and a department where badges live in the readers.",
+      "themes": [
+        {
+          "id": "seven-years",
+          "label": "Seven years",
+          "issues": [
+            "hands"
+          ],
+          "lines": [
+            "d2-10.opening.player.01"
+          ]
+        },
+        {
+          "id": "in-the-reader",
+          "label": "In the reader",
+          "issues": [
+            "hands"
+          ],
+          "lines": [
+            "d2-10.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "who-signed",
+      "label": "Who co-signed",
+      "requires": [
+        "ev:cosign-list"
+      ],
+      "shift": {
+        "hands": -3
+      },
+      "summary": "Ten of eleven wastes were witnessed by the same nurse, at the end of his shifts, and nobody ever asked him.",
+      "themes": [
+        {
+          "id": "same-name",
+          "label": "The same name",
+          "issues": [
+            "hands"
+          ],
+          "lines": [
+            "d2-10.opening.player.03"
+          ]
+        },
+        {
+          "id": "in-name-only",
+          "label": "In name only",
+          "issues": [
+            "left",
+            "hands"
+          ],
+          "lines": [
+            "d2-10.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-log",
+      "label": "Read the log, not the audit",
+      "requires": [
+        "ev:full-log"
+      ],
+      "shift": {
+        "hands": -3
+      },
+      "summary": "The audit is a summary. The log shows her badge in two pods at once, and six vials back in the return bin.",
+      "themes": [
+        {
+          "id": "two-pods",
+          "label": "Two places at once",
+          "issues": [
+            "hands"
+          ],
+          "lines": [
+            "d2-10.opening.player.05"
+          ]
+        },
+        {
+          "id": "came-back",
+          "label": "They came back",
+          "issues": [
+            "left",
+            "taking"
+          ],
+          "lines": [
+            "d2-10.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sethi",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "set-audit",
+          "topic": "The audit",
+          "lines": [
+            "d2-10.direct.achterberg.01",
+            "d2-10.direct.sethi.01"
+          ],
+          "effects": {
+            "taking": 6,
+            "hands": 4
+          }
+        },
+        {
+          "id": "set-pattern",
+          "topic": "The pattern",
+          "lines": [
+            "d2-10.direct.achterberg.02",
+            "d2-10.direct.sethi.02"
+          ],
+          "effects": {
+            "taking": 5,
+            "left": 4
+          }
+        },
+        {
+          "id": "set-pin",
+          "topic": "The PIN",
+          "lines": [
+            "d2-10.direct.achterberg.03",
+            "d2-10.direct.sethi.03"
+          ],
+          "effects": {
+            "hands": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "set-x-log",
+          "kind": "impeach",
+          "topic": "A summary",
+          "lines": [
+            "d2-10.cross.player.01",
+            "d2-10.cross.sethi.01"
+          ],
+          "effects": {
+            "hands": -7
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:full-log"
+          ],
+          "after": "said:set-audit"
+        },
+        {
+          "id": "set-x-returns",
+          "kind": "impeach",
+          "topic": "The return bin",
+          "lines": [
+            "d2-10.cross.player.02",
+            "d2-10.cross.sethi.02"
+          ],
+          "effects": {
+            "left": -5,
+            "taking": -3
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:returns"
+          ],
+          "after": "said:set-audit"
+        },
+        {
+          "id": "set-x-cosign",
+          "kind": "question",
+          "topic": "The co-signer",
+          "lines": [
+            "d2-10.cross.player.03",
+            "d2-10.cross.sethi.03"
+          ],
+          "effects": {
+            "taking": -4
+          },
+          "requires": [
+            "ev:cosign-list"
+          ]
+        },
+        {
+          "id": "set-x-session",
+          "kind": "question",
+          "topic": "Left logged in",
+          "lines": [
+            "d2-10.cross.player.04",
+            "d2-10.cross.sethi.04"
+          ],
+          "effects": {
+            "hands": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "kas-report",
+          "topic": "The report",
+          "lines": [
+            "d2-10.direct.achterberg.04",
+            "d2-10.direct.kask.01"
+          ],
+          "effects": {
+            "taking": 5,
+            "hands": 4
+          }
+        },
+        {
+          "id": "kas-rumour",
+          "topic": "\"Everybody knew\"",
+          "lines": [
+            "d2-10.direct.achterberg.05",
+            "d2-10.direct.kask.02"
+          ],
+          "effects": {
+            "taking": 5,
+            "left": 4
+          },
+          "excludedBy": "exclude-rumour"
+        },
+        {
+          "id": "kas-rules",
+          "topic": "The rules",
+          "lines": [
+            "d2-10.direct.achterberg.06",
+            "d2-10.direct.kask.03"
+          ],
+          "effects": {
+            "taking": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kas-x-complaint",
+          "kind": "impeach",
+          "topic": "The complaint",
+          "lines": [
+            "d2-10.cross.player.05",
+            "d2-10.cross.kask.01"
+          ],
+          "effects": {
+            "hands": -4,
+            "taking": -3
+          },
+          "credibility": 40,
+          "requires": [
+            "fact:complaint"
+          ],
+          "after": "said:kas-report"
+        },
+        {
+          "id": "kas-x-readers",
+          "kind": "question",
+          "topic": "Badges in the readers",
+          "lines": [
+            "d2-10.cross.player.06",
+            "d2-10.cross.kask.02"
+          ],
+          "effects": {
+            "hands": -4
+          },
+          "requires": [
+            "fact:badge-left"
+          ]
+        },
+        {
+          "id": "kas-x-press",
+          "kind": "press",
+          "topic": "Her own floor",
+          "lines": [
+            "d2-10.cross.player.07",
+            "d2-10.cross.kask.03"
+          ],
+          "effects": {
+            "taking": -3
+          },
+          "composure": 45,
+          "holdLines": [
+            "d2-10.cross.kask.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pryce",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "pry-cosign",
+          "topic": "He co-signed",
+          "lines": [
+            "d2-10.direct.achterberg.07",
+            "d2-10.direct.pryce.01"
+          ],
+          "effects": {
+            "taking": 5
+          }
+        },
+        {
+          "id": "pry-saw",
+          "topic": "What he saw",
+          "lines": [
+            "d2-10.direct.achterberg.08",
+            "d2-10.direct.pryce.02"
+          ],
+          "effects": {
+            "taking": 6,
+            "left": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pry-x-ten",
+          "kind": "impeach",
+          "topic": "Ten of eleven",
+          "lines": [
+            "d2-10.cross.player.08",
+            "d2-10.cross.pryce.01"
+          ],
+          "effects": {
+            "taking": -6,
+            "hands": -4
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:cosign-list"
+          ],
+          "after": "said:pry-cosign"
+        },
+        {
+          "id": "pry-x-pods",
+          "kind": "question",
+          "topic": "Pod C",
+          "lines": [
+            "d2-10.cross.player.09",
+            "d2-10.cross.pryce.02"
+          ],
+          "effects": {
+            "hands": -5
+          },
+          "requires": [
+            "fact:two-pods"
+          ]
+        },
+        {
+          "id": "pry-x-press",
+          "kind": "press",
+          "topic": "Her session",
+          "lines": [
+            "d2-10.cross.player.10",
+            "d2-10.cross.pryce.03"
+          ],
+          "effects": {
+            "hands": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-10.cross.pryce.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calloway",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "cal-never",
+          "topic": "Never",
+          "lines": [
+            "d2-10.direct.player.01",
+            "d2-10.direct.calloway.01"
+          ],
+          "effects": {
+            "taking": -4,
+            "hands": -3
+          }
+        },
+        {
+          "id": "cal-reader",
+          "topic": "In the reader",
+          "lines": [
+            "d2-10.direct.player.02",
+            "d2-10.direct.calloway.02"
+          ],
+          "effects": {
+            "hands": -4
+          },
+          "requires": [
+            "fact:badge-left"
+          ]
+        },
+        {
+          "id": "cal-trauma",
+          "topic": "In Trauma Bay 1",
+          "lines": [
+            "d2-10.direct.player.03",
+            "d2-10.direct.calloway.03"
+          ],
+          "effects": {
+            "hands": -6
+          },
+          "requires": [
+            "ev:ehr"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "cal-x-left",
+          "kind": "question",
+          "topic": "Her own badge",
+          "lines": [
+            "d2-10.cross.achterberg.01",
+            "d2-10.cross.calloway.01"
+          ],
+          "effects": {
+            "hands": 5
+          }
+        },
+        {
+          "id": "cal-x-tired",
+          "kind": "press",
+          "topic": "Tired",
+          "lines": [
+            "d2-10.cross.achterberg.02",
+            "d2-10.cross.calloway.02"
+          ],
+          "effects": {
+            "taking": 5
+          },
+          "composure": 45,
+          "holdLines": [
+            "d2-10.cross.calloway.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-10.broken.calloway.01"
+        ],
+        "effects": {
+          "taking": 8,
+          "hands": 5
+        }
+      }
+    },
+    {
+      "id": "fairbairn",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 80,
+      "requires": [
+        "lead:fairbairn"
+      ],
+      "direct": [
+        {
+          "id": "fai-readers",
+          "topic": "The readers",
+          "lines": [
+            "d2-10.direct.player.04",
+            "d2-10.direct.fairbairn.01"
+          ],
+          "effects": {
+            "hands": -4
+          }
+        },
+        {
+          "id": "fai-cosign",
+          "topic": "In name only",
+          "lines": [
+            "d2-10.direct.player.05",
+            "d2-10.direct.fairbairn.02"
+          ],
+          "effects": {
+            "taking": -4
+          },
+          "requires": [
+            "fact:blind-cosign"
+          ]
+        },
+        {
+          "id": "fai-rachel",
+          "topic": "Rachel",
+          "lines": [
+            "d2-10.direct.player.06",
+            "d2-10.direct.fairbairn.03"
+          ],
+          "effects": {
+            "taking": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fai-x-friend",
+          "kind": "question",
+          "topic": "A friend",
+          "lines": [
+            "d2-10.cross.achterberg.03",
+            "d2-10.cross.fairbairn.01"
+          ],
+          "effects": {
+            "taking": 3
+          }
+        },
+        {
+          "id": "fai-x-rules",
+          "kind": "question",
+          "topic": "Breaking rules",
+          "lines": [
+            "d2-10.cross.achterberg.04",
+            "d2-10.cross.fairbairn.02"
+          ],
+          "effects": {
+            "hands": 3
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "audit-ex",
+      "name": "the pharmacist's audit",
+      "description": "Fourteen 2 mg hydromorphone vials withdrawn under Rachel Calloway's badge and PIN over six weeks; none charted to a patient.",
+      "side": "claim",
+      "through": [
+        "sethi",
+        "kask",
+        "calloway"
+      ],
+      "effects": {
+        "taking": 4,
+        "hands": 3
+      },
+      "requires": [
+        "ev:audit"
+      ],
+      "lines": [
+        "d2-10.exhibit.achterberg.01"
+      ]
+    },
+    {
+      "id": "log-ex",
+      "name": "the full cabinet log",
+      "description": "Nine withdrawals during sessions left open over ten minutes; four times, Pod A then Pod C within forty seconds, ninety metres apart.",
+      "side": "defence",
+      "through": [
+        "sethi",
+        "pryce",
+        "calloway"
+      ],
+      "effects": {
+        "hands": -5
+      },
+      "requires": [
+        "ev:full-log"
+      ],
+      "lines": [
+        "d2-10.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "ehr-ex",
+      "name": "the charting log",
+      "description": "At three of the fourteen withdrawals, Calloway was logged in at a Trauma Bay 1 workstation, charting a resuscitation.",
+      "side": "defence",
+      "through": [
+        "calloway",
+        "kask"
+      ],
+      "effects": {
+        "hands": -4
+      },
+      "requires": [
+        "ev:ehr"
+      ],
+      "lines": [
+        "d2-10.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "cosign-ex",
+      "name": "the waste co-signatures",
+      "description": "Eleven of fourteen logged as wasted or returned; ten co-signed by Dallin Pryce, mostly in the last five minutes of his shift.",
+      "side": "defence",
+      "through": [
+        "pryce",
+        "sethi",
+        "kask"
+      ],
+      "effects": {
+        "taking": -4,
+        "hands": -2
+      },
+      "requires": [
+        "ev:cosign-list"
+      ],
+      "lines": [
+        "d2-10.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "returns-ex",
+      "name": "the return bin log",
+      "description": "Six of the fourteen vials matched to unopened returns by lot number, logged on paper the next morning; two monthly counts balanced.",
+      "side": "defence",
+      "through": [
+        "sethi",
+        "kask"
+      ],
+      "effects": {
+        "left": -4,
+        "taking": -2
+      },
+      "requires": [
+        "ev:returns"
+      ],
+      "lines": [
+        "d2-10.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "hair-ex",
+      "name": "the hair test",
+      "description": "Ninety days of hair: negative for hydromorphone and all opioids.",
+      "side": "defence",
+      "through": [
+        "calloway",
+        "kask"
+      ],
+      "effects": {
+        "left": -4,
+        "taking": -2
+      },
+      "requires": [
+        "ev:hair-test"
+      ],
+      "lines": [
+        "d2-10.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-two-pods",
+      "party": "defence",
+      "label": "Two places at once",
+      "issue": "hands",
+      "delta": -6,
+      "needs": [
+        "impeached:set-x-log"
+      ],
+      "lines": [
+        "d2-10.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-came-back",
+      "party": "defence",
+      "label": "They came back",
+      "issue": "left",
+      "delta": -4,
+      "needs": [
+        "impeached:set-x-returns"
+      ],
+      "lines": [
+        "d2-10.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-trauma",
+      "party": "defence",
+      "label": "Trauma Bay 1",
+      "issue": "hands",
+      "delta": -4,
+      "needs": [
+        "said:cal-trauma"
+      ],
+      "lines": [
+        "d2-10.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-co-signer",
+      "party": "defence",
+      "label": "The co-signer",
+      "issue": "taking",
+      "delta": -5,
+      "needs": [
+        "impeached:pry-x-ten"
+      ],
+      "lines": [
+        "d2-10.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-negative",
+      "party": "defence",
+      "label": "Negative",
+      "issue": "left",
+      "delta": -4,
+      "needs": [
+        "exhibit:hair-ex"
+      ],
+      "lines": [
+        "d2-10.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-the-floor",
+      "party": "defence",
+      "label": "The floor",
+      "issue": "hands",
+      "delta": -4,
+      "needs": [
+        "said:fai-readers"
+      ],
+      "lines": [
+        "d2-10.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-her-pin",
+      "party": "claim",
+      "label": "Her PIN",
+      "issue": "hands",
+      "delta": 6,
+      "needs": [
+        "said:set-pin"
+      ],
+      "lines": [
+        "d2-10.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-fourteen",
+      "party": "claim",
+      "label": "Fourteen vials",
+      "issue": "taking",
+      "delta": 6,
+      "needs": [
+        "said:set-pattern"
+      ],
+      "lines": [
+        "d2-10.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-admitted",
+      "party": "claim",
+      "label": "She left it there",
+      "issue": "hands",
+      "delta": 5,
+      "needs": [
+        "said:cal-x-left"
+      ],
+      "lines": [
+        "d2-10.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-pryce",
+      "party": "claim",
+      "label": "\"She'd say she wasted it\"",
+      "issue": "taking",
+      "delta": 5,
+      "needs": [
+        "said:pry-saw"
+      ],
+      "lines": [
+        "d2-10.closing.achterberg.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-10.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "An emergency nurse, a narcotics cabinet and a pharmacist's audit. Fourteen vials of hydromorphone under her badge and PIN."
+    },
+    {
+      "id": "d2-10.intake.ostrander.01",
+      "speaker": "ostrander",
+      "text": "And this is the file I'll be watching. I'll be in Judge Okafor's gallery on the day. Don't look at me."
+    },
+    {
+      "id": "d2-10.intake.player.01",
+      "speaker": "player",
+      "text": "Who's prosecuting?"
+    },
+    {
+      "id": "d2-10.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Achterberg, with an audit spreadsheet and a smile. The audit is a summary of a log. Get the log. And talk to Owen Fairbairn: he works that floor."
+    },
+    {
+      "id": "d2-10.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "On this record I can't say whose hands were on that badge, I can't say the vials weren't returned, and I'm not even sure anything left the cabinet. Not guilty."
+    },
+    {
+      "id": "d2-10.outcome.calloway.01",
+      "speaker": "calloway",
+      "text": "Seven years. I'd like to go back to work. I'd like to go back on nights.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-10.outcome.ostrander.01",
+      "speaker": "ostrander",
+      "text": "I came to see whether you could carry a file with a career on it. You carried two. Come and see me Monday about the office with the window."
+    },
+    {
+      "id": "d2-10.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On Ms. Calloway's plea, guilty of theft under five thousand dollars. A conditional discharge, and she reports herself to the College of Nurses."
+    },
+    {
+      "id": "d2-10.outcome.calloway.02",
+      "speaker": "calloway",
+      "text": "So I keep my record clean if I give up my licence for a year. That's the deal.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-10.outcome.ostrander.02",
+      "speaker": "ostrander",
+      "text": "A discharge is a soft landing. It isn't a win, and this was the file that needed one. We'll talk."
+    },
+    {
+      "id": "d2-10.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Her badge, her PIN, fourteen vials nobody can account for. Guilty."
+    },
+    {
+      "id": "d2-10.outcome.calloway.03",
+      "speaker": "calloway",
+      "text": "I didn't. I didn't. Somebody used my badge and you all just let them.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-10.outcome.ostrander.03",
+      "speaker": "ostrander",
+      "text": "The audit was a summary. Did you ever read the log it summarized? That's the question I'll be asking at the partners' meeting."
+    },
+    {
+      "id": "d2-10.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A badge in the reader and a four-digit PIN that only Ms. Calloway knew, Your Honour. Fourteen times."
+    },
+    {
+      "id": "d2-10.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Fourteen vials of hydromorphone, and not one charted to a patient. Not one."
+    },
+    {
+      "id": "d2-10.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "The hospital's own pharmacist counted them. Forty-two milligrams of a narcotic left that cabinet and went nowhere a patient could find it."
+    },
+    {
+      "id": "d2-10.lead.calloway.01",
+      "speaker": "calloway",
+      "text": "You leave it in the reader during a code. Everybody does. Four seconds is a long time when someone's crashing. And I complained about Maureen's staffing in writing. Two months later, this.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-10.lead.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "Co-sign my waste? Sure. Tap. Nobody watches. Rachel's the most careful nurse on nights. If they can do it to her, they can do it to any of us.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-10.lead.player.01",
+      "speaker": "player",
+      "text": "Pod A, then Pod C, thirty-eight seconds later. Ninety metres, two locked doors. That wasn't one person."
+    },
+    {
+      "id": "d2-10.lead.player.02",
+      "speaker": "player",
+      "text": "Three of the fourteen. She was typing a trauma note at the other end of the department."
+    },
+    {
+      "id": "d2-10.lead.player.03",
+      "speaker": "player",
+      "text": "Ten of eleven, the same co-signer. Dallin Pryce, at the end of his shifts. The audit never asked who he was."
+    },
+    {
+      "id": "d2-10.lead.player.04",
+      "speaker": "player",
+      "text": "Six of the fourteen came back, by lot number. On paper. The computer never heard about it."
+    },
+    {
+      "id": "d2-10.lead.player.05",
+      "speaker": "player",
+      "text": "Negative. Ninety days, every opioid."
+    },
+    {
+      "id": "d2-10.lead.player.06",
+      "speaker": "player",
+      "text": "A nice nurse. Which one, nobody knows. A day gone."
+    },
+    {
+      "id": "d2-10.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Granted. What staff said in the hallway stays in the hallway. Ms. Kask can tell me what she saw."
+    },
+    {
+      "id": "d2-10.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "Denied. It goes to why she reported. I'll weigh it, and the complaint with it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-10.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Theft under, a conditional discharge, and she reports herself to the College. No conviction if she behaves. Mr. Ostrander will be in the gallery, I hear. A sensible plea is nothing to be embarrassed about."
+    },
+    {
+      "id": "d2-10.opening.player.01",
+      "speaker": "player",
+      "text": "Rachel Calloway has worked nights in emergency for seven years, Your Honour. Not one complaint about her care."
+    },
+    {
+      "id": "d2-10.opening.player.02",
+      "speaker": "player",
+      "text": "And on a bad night in that department, a nurse's badge sits in the cabinet reader for anyone to use."
+    },
+    {
+      "id": "d2-10.opening.player.03",
+      "speaker": "player",
+      "text": "Ten of the eleven wastes have the same co-signature. Not Rachel Calloway's."
+    },
+    {
+      "id": "d2-10.opening.player.04",
+      "speaker": "player",
+      "text": "In that department, \"co-sign my waste\" means tap your badge on the way out the door. Nobody can tell you where those vials went, or whose hands they were in."
+    },
+    {
+      "id": "d2-10.opening.player.05",
+      "speaker": "player",
+      "text": "Four times, her badge opened a cabinet in Pod A and then one in Pod C, ninety metres away, thirty-eight seconds later."
+    },
+    {
+      "id": "d2-10.opening.player.06",
+      "speaker": "player",
+      "text": "And six of the fourteen missing vials went back into the pharmacy's return bin, unopened, by lot number."
+    },
+    {
+      "id": "d2-10.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What did your audit find?"
+    },
+    {
+      "id": "d2-10.direct.sethi.01",
+      "speaker": "sethi",
+      "text": "Fourteen two-milligram vials of hydromorphone withdrawn under Ms. Calloway's badge and PIN over six weeks, none charted to a patient."
+    },
+    {
+      "id": "d2-10.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "How unusual is that?"
+    },
+    {
+      "id": "d2-10.direct.sethi.02",
+      "speaker": "sethi",
+      "text": "The department average is one uncharted vial per nurse per quarter. Fourteen in six weeks is the highest I've seen."
+    },
+    {
+      "id": "d2-10.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Who knows a nurse's PIN?"
+    },
+    {
+      "id": "d2-10.direct.sethi.03",
+      "speaker": "sethi",
+      "text": "Only the nurse. They set it themselves."
+    },
+    {
+      "id": "d2-10.cross.player.01",
+      "speaker": "player",
+      "text": "Fourteen vials, her badge. Your audit is a summary of the cabinet's log. Did you read the log itself, Mr. Sethi? Because four times her badge opened Pod A and then Pod C thirty-eight seconds later, ninety metres away."
+    },
+    {
+      "id": "d2-10.cross.sethi.01",
+      "speaker": "sethi",
+      "text": "I... ran the report by badge. I didn't map the pods. That isn't possible on foot, no.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-10.cross.player.02",
+      "speaker": "player",
+      "text": "None charted, so none accounted for. Six of those fourteen vials match unopened returns in your own pharmacy's paper bin log, by lot number. Did your audit check the paper log?"
+    },
+    {
+      "id": "d2-10.cross.sethi.02",
+      "speaker": "sethi",
+      "text": "The paper log... isn't in the system. No. It didn't.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-10.cross.player.03",
+      "speaker": "player",
+      "text": "Eleven of the fourteen were logged as wasted or returned, with a co-signature. Did your audit look at who co-signed?"
+    },
+    {
+      "id": "d2-10.cross.sethi.03",
+      "speaker": "sethi",
+      "text": "No. The audit is by withdrawing badge."
+    },
+    {
+      "id": "d2-10.cross.player.04",
+      "speaker": "player",
+      "text": "Can your system tell whether the person standing at the cabinet was the person whose badge was in it?"
+    },
+    {
+      "id": "d2-10.cross.sethi.04",
+      "speaker": "sethi",
+      "text": "No. It knows the badge. It doesn't know the hand."
+    },
+    {
+      "id": "d2-10.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Why did you report Ms. Calloway?"
+    },
+    {
+      "id": "d2-10.direct.kask.01",
+      "speaker": "kask",
+      "text": "The pharmacy flagged her and I'd noticed she was tired, short with patients, in the med room more than she needed to be."
+    },
+    {
+      "id": "d2-10.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Had other staff raised concerns?"
+    },
+    {
+      "id": "d2-10.direct.kask.02",
+      "speaker": "kask",
+      "text": "Everybody knew. People said she'd been using for months."
+    },
+    {
+      "id": "d2-10.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "What are the rules for badges and waste?"
+    },
+    {
+      "id": "d2-10.direct.kask.03",
+      "speaker": "kask",
+      "text": "Log out every time. Waste in front of a witness, both of you watching. It's in every orientation."
+    },
+    {
+      "id": "d2-10.cross.player.05",
+      "speaker": "player",
+      "text": "You reported her because the pharmacy flagged her. Two months before that, Ms. Calloway put a written complaint about your staffing on the director's desk, with your name on it. You knew about that complaint when you reported her, didn't you?"
+    },
+    {
+      "id": "d2-10.cross.kask.01",
+      "speaker": "kask",
+      "text": "That has nothing to do with this.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-10.cross.player.06",
+      "speaker": "player",
+      "text": "Log out every time. On a busy night in your department, how many badges are sitting in the cabinet readers?"
+    },
+    {
+      "id": "d2-10.cross.kask.02",
+      "speaker": "kask",
+      "text": "Some. On a bad night. It's not allowed.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-10.cross.player.07",
+      "speaker": "player",
+      "text": "It's your department, Ms. Kask. Badges in the readers, waste signed without watching. If vials went missing, it happened on your watch, didn't it?"
+    },
+    {
+      "id": "d2-10.cross.kask.03",
+      "speaker": "kask",
+      "text": "Don't you dare put this on me! I run that floor with half the staff I need!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-10.cross.kask.04",
+      "speaker": "kask",
+      "text": "I report what the pharmacy flags, Counsel. That's my job.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-10.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Did you co-sign waste for Ms. Calloway?"
+    },
+    {
+      "id": "d2-10.direct.pryce.01",
+      "speaker": "pryce",
+      "text": "Sometimes. She'd ask at the end of a shift. I trusted her."
+    },
+    {
+      "id": "d2-10.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "Did you watch her waste the hydromorphone?"
+    },
+    {
+      "id": "d2-10.direct.pryce.02",
+      "speaker": "pryce",
+      "text": "Not always, honestly. She'd say she'd wasted it and I'd sign."
+    },
+    {
+      "id": "d2-10.cross.player.08",
+      "speaker": "player",
+      "text": "Sometimes. Ten of the eleven wastes under her badge were co-signed by you, nearly all in the five minutes before your own shift ended. Was it her asking you, Mr. Pryce, or you asking her?"
+    },
+    {
+      "id": "d2-10.cross.pryce.01",
+      "speaker": "pryce",
+      "text": "I... it was just how it works. End of shift.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-10.cross.player.09",
+      "speaker": "player",
+      "text": "Where were you working on the nights her badge opened Pod C thirty-eight seconds after Pod A?"
+    },
+    {
+      "id": "d2-10.cross.pryce.02",
+      "speaker": "pryce",
+      "text": "Pod C. I'm usually in C.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-10.cross.player.10",
+      "speaker": "player",
+      "text": "Her badge sat logged in for ten minutes at a time while she ran codes. You knew that. Everyone knew that."
+    },
+    {
+      "id": "d2-10.cross.pryce.03",
+      "speaker": "pryce",
+      "text": "Everybody uses an open session! That doesn't mean anything!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-10.cross.pryce.04",
+      "speaker": "pryce",
+      "text": "I co-signed what I was asked to co-sign, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-10.direct.player.01",
+      "speaker": "player",
+      "text": "Did you take hydromorphone from that cabinet for yourself or anyone else?"
+    },
+    {
+      "id": "d2-10.direct.calloway.01",
+      "speaker": "calloway",
+      "text": "Never. Not one vial. I've given it to hundreds of people in pain. I've never taken one."
+    },
+    {
+      "id": "d2-10.direct.player.02",
+      "speaker": "player",
+      "text": "What happens to badges on a busy night?"
+    },
+    {
+      "id": "d2-10.direct.calloway.02",
+      "speaker": "calloway",
+      "text": "They stay in the reader. During a code you grab what you need, and the next nurse grabs what she needs. Everybody does it. I did it."
+    },
+    {
+      "id": "d2-10.direct.player.03",
+      "speaker": "player",
+      "text": "Where were you at 2:14 a.m. on January 9th?"
+    },
+    {
+      "id": "d2-10.direct.calloway.03",
+      "speaker": "calloway",
+      "text": "Trauma Bay 1, charting a resuscitation. The record shows my login. I was at the other end of the department."
+    },
+    {
+      "id": "d2-10.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You admit you left your badge in the reader. Against the rules. Every time someone used it, you made it possible."
+    },
+    {
+      "id": "d2-10.cross.calloway.01",
+      "speaker": "calloway",
+      "text": "I made it possible to save someone's life faster. Yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-10.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Doubles, nights, a staffing complaint, no sleep. People in that state reach for relief, Ms. Calloway. You did."
+    },
+    {
+      "id": "d2-10.cross.calloway.02",
+      "speaker": "calloway",
+      "text": "I reached for coffee! That's all I ever reached for!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-10.cross.calloway.03",
+      "speaker": "calloway",
+      "text": "I've been tired for seven years, Mr. Achterberg. I've never been a thief.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-10.broken.calloway.01",
+      "speaker": "calloway",
+      "text": "I don't know anymore. Maybe I signed things I shouldn't have. I just wanted the night to end.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-10.direct.player.04",
+      "speaker": "player",
+      "text": "How are badges used in the department on a bad night?"
+    },
+    {
+      "id": "d2-10.direct.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "They live in the readers. Two, three at a time. Nobody logs out during a code. Nobody."
+    },
+    {
+      "id": "d2-10.direct.player.05",
+      "speaker": "player",
+      "text": "How is waste co-signed?"
+    },
+    {
+      "id": "d2-10.direct.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "\"Can you co-sign my waste?\" Tap. Usually at the end of a shift, usually without looking. I've done it. I'm not proud."
+    },
+    {
+      "id": "d2-10.direct.player.06",
+      "speaker": "player",
+      "text": "What kind of nurse is Rachel Calloway?"
+    },
+    {
+      "id": "d2-10.direct.fairbairn.03",
+      "speaker": "fairbairn",
+      "text": "The kind you want when it's your mother on the stretcher. The most careful nurse on nights."
+    },
+    {
+      "id": "d2-10.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Ms. Calloway is a friend of yours."
+    },
+    {
+      "id": "d2-10.cross.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "She's a colleague. On nights, that's the same thing."
+    },
+    {
+      "id": "d2-10.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "So the whole department breaks the narcotics rules every shift, and you're proud to tell the court so."
+    },
+    {
+      "id": "d2-10.cross.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "Not proud. Honest. You asked.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-10.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The pharmacist's audit."
+    },
+    {
+      "id": "d2-10.exhibit.player.01",
+      "speaker": "player",
+      "text": "The full log. Look at the pods and the seconds."
+    },
+    {
+      "id": "d2-10.exhibit.player.02",
+      "speaker": "player",
+      "text": "Her charting sessions. Trauma Bay 1."
+    },
+    {
+      "id": "d2-10.exhibit.player.03",
+      "speaker": "player",
+      "text": "The co-signatures. Read the second name."
+    },
+    {
+      "id": "d2-10.exhibit.player.04",
+      "speaker": "player",
+      "text": "The pharmacy's paper return log, by lot number."
+    },
+    {
+      "id": "d2-10.exhibit.player.05",
+      "speaker": "player",
+      "text": "An independent hair test. Ninety days."
+    },
+    {
+      "id": "d2-10.closing.player.01",
+      "speaker": "player",
+      "text": "Her badge was in Pod A and Pod C thirty-eight seconds apart. She wasn't."
+    },
+    {
+      "id": "d2-10.closing.player.02",
+      "speaker": "player",
+      "text": "Six vials went back into the return bin, unopened. The audit never looked."
+    },
+    {
+      "id": "d2-10.closing.player.03",
+      "speaker": "player",
+      "text": "Three times, she was charting a resuscitation at the other end of the department."
+    },
+    {
+      "id": "d2-10.closing.player.04",
+      "speaker": "player",
+      "text": "Ten of eleven wastes, one co-signer, end of his shift. Nobody asked him a thing."
+    },
+    {
+      "id": "d2-10.closing.player.05",
+      "speaker": "player",
+      "text": "Ninety days of hair, and not a trace."
+    },
+    {
+      "id": "d2-10.closing.player.06",
+      "speaker": "player",
+      "text": "On that floor, a badge in the reader belongs to whoever is standing there."
+    },
+    {
+      "id": "d2-10.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Her badge and a PIN only she knew."
+    },
+    {
+      "id": "d2-10.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Fourteen in six weeks. The highest the pharmacist has ever seen."
+    },
+    {
+      "id": "d2-10.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "She admits she left her badge in the reader, against every rule."
+    },
+    {
+      "id": "d2-10.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Her own co-signer says she told him it was wasted, and he took her word."
+    },
+    {
+      "id": "d2-10.recall.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "You kept me from paying eleven thousand dollars over a frozen pipe. Rachel's the best nurse I know. Whatever you need from the floor, I'll get it."
+    },
+    {
+      "id": "d2-10.recall.fairbairn.02",
+      "speaker": "fairbairn",
+      "text": "We lost the pipe case, and I'm still paying it off. I don't hold it against you. Rachel needs you more than I did."
+    },
+    {
+      "id": "d2-10.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "Remember Haddad: a summary spreadsheet, a log nobody read. Achterberg hasn't changed his habits. Neither should you."
+    },
+    {
+      "id": "d2-10.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel, I remember you bullying a witness. Hospital staff are tired enough without that. I'll be watching.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-10.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. You've been careful in this room before. A nurse's career is in it today. Be careful again."
+    },
+    {
+      "id": "d2-10.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel. I remember time wasted last trial. Mr. Ostrander is in my gallery, and so is a nurse's livelihood. Don't waste either.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-10.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. Twice. I read your files now before I read my own. Today I've read the log too."
+    },
+    {
+      "id": "d2-10.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. You beat me once with a log I hadn't read. I've read this one. Mostly."
+    },
+    {
+      "id": "d2-10.recall.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Counsel. Last time the paper won. I've brought more paper."
+    },
+    {
+      "id": "d2-10.recall.achterberg.04",
+      "speaker": "achterberg",
+      "text": "You took my offer last time. Mr. Ostrander will be watching whether you take this one."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-04-cold-snap:win"
+      ],
+      "lines": [
+        "d2-10.recall.fairbairn.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-04-cold-snap:loss"
+      ],
+      "unless": [
+        "past:d1-04-cold-snap:win"
+      ],
+      "lines": [
+        "d2-10.recall.fairbairn.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d2-06-tip-jar:win"
+      ],
+      "lines": [
+        "d2-10.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-10.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-10.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-10.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten-twice"
+      ],
+      "lines": [
+        "d2-10.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "unless": [
+        "memory:achterberg:beaten-twice"
+      ],
+      "lines": [
+        "d2-10.recall.achterberg.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d2-10.recall.achterberg.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:deal"
+      ],
+      "unless": [
+        "memory:achterberg:beaten",
+        "memory:achterberg:lost"
+      ],
+      "lines": [
+        "d2-10.recall.achterberg.04"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "lanyard",
+    "name": "A Westbank General lanyard",
+    "description": "Rachel Calloway's old badge lanyard, the clip worn smooth, with her new badge photo tucked behind it: \"Back on nights. Logging out every time. Thank you.\""
+  }
+}

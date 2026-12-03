@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 9 of 10 (d2-01 to d2-09). Crown: 9 of 10 (c2-01 to c2-09). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 9 of 10 (c2-01 to c2-09). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,26 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.38.0.0.** Defence stage 2, case 10, the make-or-
+  break: R. v. Calloway (d2-10-the-cabinet), in front of Okafor with
+  Achterberg prosecuting and Hugh Ostrander in the gallery, difficulty 5.
+  Fourteen vials of hydromorphone came out of Westbank General's emergency
+  cabinets under nurse Rachel Calloway's badge and PIN and were never
+  charted. Three issues: whose hands, the taking, and whether anything left
+  at all. The pharmacist's audit is a summary; the win is in the full
+  cabinet log (her badge opens Pod A and then Pod C, ninety metres away,
+  thirty-eight seconds later) plus either her charting times (she was in
+  Trauma Bay 1) or the co-signatures (ten of eleven wastes signed by one
+  nurse, Dallin Pryce, who works Pod C). The paper return-bin log puts six
+  vials back by lot number; a hair test is negative; Owen Fairbairn explains
+  the floor. A defence motion keeps out hallway talk from a charge nurse
+  named in Calloway's staffing complaint. Offer: theft under, a conditional
+  discharge and self-reporting to the College of Nurses. Balance (bots, 300
+  runs, defence effects at 75%): no prep loses; planned prep (which skips
+  the two-day log) wins 16% (expert); the log with her charting times or the
+  co-signatures wins 100%; the return-bin route alone about 26%. Stage 2 on
+  the defence path is complete.
 
 - **3 December 2026, 0.37.0.0.** Crown stage 2, case 9: R. v. Arsenault
   (c2-09-grandson), fraud over $5,000, in front of Lisle with Marr
