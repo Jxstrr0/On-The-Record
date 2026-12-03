@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 3 of 10 (d2-01 to d2-03). Crown: 3 of 10 (c2-01 to c2-03). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 4 of 10 (d2-01 to d2-04). Crown: 3 of 10 (c2-01 to c2-03). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -35,6 +35,19 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.24.0.0.** Defence stage 2, case 4: *Bly v. Ashdown
+  Hardware* (`cases/d2-04-last-shift/`, Judge Okafor, Strand, difficulty 3).
+  Kieran Bly, the self-checkout attendant from d1-02, is fired for "time
+  theft" two months after testifying, and Ashdown keeps $640 of his last
+  cheque. The player sues for the cheque and notice pay. His manager's texts
+  asking him in early, the lanes' start-up journals under attendant 0417,
+  the pay stub ($24.25 of minutes, a $616 "fraud investigation fee"), the
+  Employment Standards Code, the manager who was demoted for backing him,
+  and Tamsin Rourke's "That kid cost me". Recall scenes for Amadi and Kieran
+  (by Pelletier), Okafor, Strand and Voss. 135 lines. Bots: planned prep
+  100% expert / 94% average; the Code route 85%; the journal route 63%; no
+  prep 0%.
 
 - **3 December 2026, 0.23.0.0.** Crown stage 2, case 3: *R. v. Sandvik*
   (`cases/c2-03-new-name/`, Judge Okafor, Marr, difficulty 3). Brock Sandvik

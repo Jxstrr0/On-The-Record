@@ -20,6 +20,7 @@ import d2_02 from '../cases/d2-02-cold-room/case.json';
 import c2_02 from '../cases/c2-02-mouthwash/case.json';
 import d2_03 from '../cases/d2-03-group-chat/case.json';
 import c2_03 from '../cases/c2-03-new-name/case.json';
+import d2_04 from '../cases/d2-04-last-shift/case.json';
 import stages from '../cases/career/stages.json';
 import { progress, type Review, type StagePlan } from './rules/promotion.ts';
 import type { CaseFile } from './rules/types.ts';
@@ -40,7 +41,7 @@ void loadRecorded();
 const STAGE_CASES: Record<CareerPath, { stage: number; planned: number; cases: CaseFile[] }[]> = {
   defence: [
     { stage: 1, planned: 6, cases: [case1, case2, case3, case4, case5, case6] as unknown as CaseFile[] },
-    { stage: 2, planned: 10, cases: [d2_01, d2_02, d2_03] as unknown as CaseFile[] },
+    { stage: 2, planned: 10, cases: [d2_01, d2_02, d2_03, d2_04] as unknown as CaseFile[] },
   ],
   crown: [
     { stage: 1, planned: 6, cases: [crown1, crown2, crown3, crown4, crown5, crown6] as unknown as CaseFile[] },

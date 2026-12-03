@@ -1,0 +1,2011 @@
+{
+  "id": "d2-04-last-shift",
+  "title": "Bly v. Ashdown Hardware",
+  "kind": "civil",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Small claim: $1,760 for a firing",
+    "summary": "Kieran Bly, now 18, watched the self-checkouts at Ashdown Hardware in Calder Heights for fourteen months. Two months after he testified in the Pelletier case, Ashdown fired him for \"time theft\" (clocking in a few minutes early) and kept his final cheque, $640, \"to recover the stolen time\". He sues for the cheque and two weeks' notice pay, $1,120. He has to prove each part on the balance of probabilities.",
+    "client": "bly",
+    "prepDays": 4,
+    "lines": [
+      "d2-04.intake.amadi.01",
+      "d2-04.intake.player.01",
+      "d2-04.intake.amadi.02",
+      "d2-04.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-04.outcome.okafor.01",
+      "d2-04.outcome.bly.01",
+      "d2-04.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-04.outcome.okafor.02",
+      "d2-04.outcome.bly.02",
+      "d2-04.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-04.outcome.okafor.03",
+      "d2-04.outcome.bly.03",
+      "d2-04.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "lawyer for Ashdown Hardware, Strand Property Law",
+      "recurring": true
+    },
+    {
+      "id": "bly",
+      "name": "Kieran Bly",
+      "role": "your client, 18, former self-checkout attendant",
+      "recurring": true
+    },
+    {
+      "id": "beaulieu",
+      "name": "Rosalind Beaulieu",
+      "role": "store manager, Ashdown Hardware, Calder Heights"
+    },
+    {
+      "id": "dacosta",
+      "name": "Len Dacosta",
+      "role": "self-checkout service technician",
+      "recurring": true
+    },
+    {
+      "id": "rourke",
+      "name": "Tamsin Rourke",
+      "role": "former loss prevention officer, Ashdown Hardware",
+      "recurring": true
+    },
+    {
+      "id": "voss",
+      "name": "Garrett Voss",
+      "role": "loss prevention officer, Ashdown Hardware",
+      "recurring": true
+    },
+    {
+      "id": "ostapchuk",
+      "name": "Wendy Ostapchuk",
+      "role": "district human resources, Ashdown Hardware"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:handbook"
+    ],
+    "themes": [
+      {
+        "id": "fourteen-times",
+        "label": "Fourteen times",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "d2-04.opening.strand.01"
+        ]
+      },
+      {
+        "id": "signed-it",
+        "label": "He signed the handbook",
+        "issues": [
+          "cause",
+          "wages"
+        ],
+        "lines": [
+          "d2-04.opening.strand.02"
+        ]
+      },
+      {
+        "id": "seasonal",
+        "label": "Seasonal staff",
+        "issues": [
+          "notice"
+        ],
+        "lines": [
+          "d2-04.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "cause",
+      "name": "The firing",
+      "question": "Was Kieran fired without just cause?",
+      "start": 47
+    },
+    {
+      "id": "notice",
+      "name": "Notice pay",
+      "question": "Is Kieran owed two weeks' notice pay?",
+      "start": 45
+    },
+    {
+      "id": "wages",
+      "name": "The last cheque",
+      "question": "Must Ashdown pay the $640 it kept?",
+      "start": 48
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:termination-letter"
+    ],
+    "leads": [
+      {
+        "id": "meet-kieran",
+        "label": "Meet Kieran at the bus loop",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He kept his phone, his stubs and his grudge.",
+        "summary": "Kieran clocked in early on Saturdays because Rosalind Beaulieu, the store manager, asked him to: the lanes take ten minutes to boot and the store opens at eight. He has her texts. His last pay stub shows a $640 \"time recovery\" deduction he never agreed to. He worked fourteen months, every Saturday, and two summers full-time.",
+        "reveals": [
+          "ev:boot-texts",
+          "fact:stub",
+          "fact:fourteen-months"
+        ],
+        "lines": [
+          "d2-04.lead.bly.01",
+          "d2-04.lead.bly.02"
+        ]
+      },
+      {
+        "id": "stub",
+        "label": "Get Kieran's pay records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What exactly did they keep?",
+        "summary": "The final stub: \"Time recovery, $640.\" No signed authorization anywhere in his file. The early minutes they call stolen add up to 97 minutes over fourteen Saturdays, which at his wage is $24.25. The rest of the $640 is a \"fraud investigation fee\".",
+        "requires": [
+          "fact:stub"
+        ],
+        "reveals": [
+          "ev:stub",
+          "fact:no-consent"
+        ],
+        "lines": [
+          "d2-04.lead.player.01"
+        ]
+      },
+      {
+        "id": "boot-log",
+        "label": "Ask Len Dacosta for the lanes' boot logs",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Every self-checkout writes its own journal.",
+        "summary": "Len Dacosta pulls the start-up journals: on every one of the fourteen Saturdays, all eight lanes were powered on and booted within two minutes of Kieran's punch, under attendant 0417. He was early to do the store's work.",
+        "reveals": [
+          "ev:boot-log"
+        ],
+        "lines": [
+          "d2-04.lead.dacosta.01"
+        ]
+      },
+      {
+        "id": "manager",
+        "label": "Talk to the store manager",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Last time she wouldn't talk. She's been demoted since.",
+        "summary": "Rosalind Beaulieu, moved to the garden centre since: she asked Kieran to come in early and approved every punch on her screen. The \"time theft\" file was started by Garrett Voss two weeks after the Pelletier trial, \"on his own initiative\". She'll say so under subpoena.",
+        "reveals": [
+          "fact:approved",
+          "fact:voss-started"
+        ],
+        "lines": [
+          "d2-04.lead.beaulieu.01"
+        ]
+      },
+      {
+        "id": "rourke",
+        "label": "Find Tamsin Rourke",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She quit loss prevention. She might know why Voss cares.",
+        "summary": "Tamsin Rourke works at a pharmacy now. After the Pelletier trial, Voss lost his apprehension bonus for that quarter, and he told her: \"That kid cost me. I'll find something.\"",
+        "reveals": [
+          "fact:voss-grudge"
+        ],
+        "lines": [
+          "d2-04.lead.rourke.01"
+        ]
+      },
+      {
+        "id": "code",
+        "label": "Read the Employment Standards Code",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What's he owed, by law?",
+        "summary": "Northmark's Employment Standards Code: after a year, two weeks' notice or pay instead, part-time or not. No deductions from wages without the employee's written consent. \"Seasonal\" means a job that ends with the season, not a Saturday shift held for fourteen months.",
+        "reveals": [
+          "fact:code"
+        ],
+        "lines": [
+          "d2-04.lead.player.02"
+        ]
+      },
+      {
+        "id": "union",
+        "label": "Ask about a union grievance",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Some stores are unionized.",
+        "summary": "Not this one. Ashdown has no union, and never has. A day learning there's no one else to call.",
+        "reveals": [],
+        "lines": [
+          "d2-04.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-concerns",
+      "label": "Keep out the anonymous \"staff concerns\" memo",
+      "argument": "Ashdown's HR file has a typed page of \"concerns raised by staff\" about Kieran, with no names. Nobody who wrote any of it is coming to court.",
+      "requires": [
+        "fact:approved"
+      ],
+      "grantedLines": [
+        "d2-04.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d2-04.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle: the $640 back, and a release",
+    "terms": "Ashdown pays the $640 it kept. No notice pay. Kieran signs a release and a promise not to discuss it publicly.",
+    "pressure": {
+      "ids": [
+        "ev:boot-log",
+        "ev:stub",
+        "fact:approved",
+        "fact:voss-grudge"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-04.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "asked-to",
+      "label": "He was asked to come early",
+      "summary": "Kieran came in early because his manager asked him to, to boot the store's lanes.",
+      "themes": [
+        {
+          "id": "boot",
+          "label": "Boot the lanes",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-04.opening.player.01"
+          ]
+        },
+        {
+          "id": "their-money",
+          "label": "Their money, his wages",
+          "issues": [
+            "wages"
+          ],
+          "lines": [
+            "d2-04.opening.player.02"
+          ]
+        },
+        {
+          "id": "a-year",
+          "label": "More than a year",
+          "issues": [
+            "notice"
+          ],
+          "lines": [
+            "d2-04.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payback",
+      "label": "Payback for Pelletier",
+      "requires": [
+        "fact:voss-grudge"
+      ],
+      "shift": {
+        "cause": 3
+      },
+      "summary": "Garrett Voss started the file two weeks after Kieran's testimony cost him his bonus.",
+      "themes": [
+        {
+          "id": "two-weeks",
+          "label": "Two weeks after the trial",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-04.opening.player.04"
+          ]
+        },
+        {
+          "id": "cost-me",
+          "label": "\"That kid cost me\"",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-04.opening.player.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-machines",
+      "label": "The machines remember",
+      "requires": [
+        "ev:boot-log"
+      ],
+      "shift": {
+        "cause": 3
+      },
+      "summary": "The self-checkout journals show the lanes booting under his number within two minutes of every early punch.",
+      "themes": [
+        {
+          "id": "journal",
+          "label": "Attendant 0417",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-04.opening.player.06"
+          ]
+        },
+        {
+          "id": "twenty-four",
+          "label": "Twenty-four dollars",
+          "issues": [
+            "wages"
+          ],
+          "lines": [
+            "d2-04.opening.player.07"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "bly",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "bly-asked",
+          "topic": "Why he came early",
+          "lines": [
+            "d2-04.direct.player.01",
+            "d2-04.direct.bly.01"
+          ],
+          "effects": {
+            "cause": 6
+          }
+        },
+        {
+          "id": "bly-texts",
+          "topic": "The texts",
+          "lines": [
+            "d2-04.direct.player.02",
+            "d2-04.direct.bly.02"
+          ],
+          "effects": {
+            "cause": 6
+          },
+          "requires": [
+            "ev:boot-texts"
+          ]
+        },
+        {
+          "id": "bly-cheque",
+          "topic": "The last cheque",
+          "lines": [
+            "d2-04.direct.player.03",
+            "d2-04.direct.bly.03"
+          ],
+          "effects": {
+            "wages": 7
+          },
+          "requires": [
+            "fact:stub"
+          ]
+        },
+        {
+          "id": "bly-months",
+          "topic": "Fourteen months",
+          "lines": [
+            "d2-04.direct.player.04",
+            "d2-04.direct.bly.04"
+          ],
+          "effects": {
+            "notice": 8
+          },
+          "requires": [
+            "fact:fourteen-months"
+          ]
+        },
+        {
+          "id": "bly-heard",
+          "topic": "What the staff said",
+          "lines": [
+            "d2-04.direct.player.05",
+            "d2-04.direct.bly.05"
+          ],
+          "effects": {
+            "cause": 4
+          },
+          "objection": "hearsay"
+        }
+      ],
+      "cross": [
+        {
+          "id": "bly-x-handbook",
+          "kind": "question",
+          "topic": "The handbook",
+          "lines": [
+            "d2-04.cross.strand.01",
+            "d2-04.cross.bly.01"
+          ],
+          "effects": {
+            "cause": -5
+          }
+        },
+        {
+          "id": "bly-x-written",
+          "kind": "question",
+          "topic": "Written approval",
+          "lines": [
+            "d2-04.cross.strand.02",
+            "d2-04.cross.bly.02"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        },
+        {
+          "id": "bly-x-press",
+          "kind": "press",
+          "topic": "Saturday money",
+          "lines": [
+            "d2-04.cross.strand.03",
+            "d2-04.cross.bly.03"
+          ],
+          "effects": {
+            "cause": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-04.cross.bly.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-04.broken.bly.01"
+        ],
+        "effects": {
+          "cause": -5
+        }
+      }
+    },
+    {
+      "id": "beaulieu",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 75,
+      "requires": [
+        "lead:manager"
+      ],
+      "direct": [
+        {
+          "id": "bea-asked",
+          "topic": "She asked him",
+          "lines": [
+            "d2-04.direct.player.06",
+            "d2-04.direct.beaulieu.01"
+          ],
+          "effects": {
+            "cause": 8
+          }
+        },
+        {
+          "id": "bea-approved",
+          "topic": "She approved the punches",
+          "lines": [
+            "d2-04.direct.player.07",
+            "d2-04.direct.beaulieu.02"
+          ],
+          "effects": {
+            "cause": 6,
+            "wages": 3
+          }
+        },
+        {
+          "id": "bea-voss",
+          "topic": "Who started the file",
+          "lines": [
+            "d2-04.direct.player.08",
+            "d2-04.direct.beaulieu.03"
+          ],
+          "effects": {
+            "cause": 6
+          },
+          "requires": [
+            "fact:voss-started"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "bea-x-policy",
+          "kind": "question",
+          "topic": "Written approval",
+          "lines": [
+            "d2-04.cross.strand.04",
+            "d2-04.cross.beaulieu.01"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        },
+        {
+          "id": "bea-x-demoted",
+          "kind": "press",
+          "topic": "A demoted manager",
+          "lines": [
+            "d2-04.cross.strand.05",
+            "d2-04.cross.beaulieu.02"
+          ],
+          "effects": {
+            "cause": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-04.cross.beaulieu.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dacosta",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "lead:boot-log"
+      ],
+      "direct": [
+        {
+          "id": "dac-boot",
+          "topic": "The boot journals",
+          "lines": [
+            "d2-04.direct.player.09",
+            "d2-04.direct.dacosta.01"
+          ],
+          "effects": {
+            "cause": 10
+          }
+        },
+        {
+          "id": "dac-ten",
+          "topic": "Ten minutes",
+          "lines": [
+            "d2-04.direct.player.10",
+            "d2-04.direct.dacosta.02"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dac-x-after",
+          "kind": "question",
+          "topic": "After booting",
+          "lines": [
+            "d2-04.cross.strand.06",
+            "d2-04.cross.dacosta.01"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rourke",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "requires": [
+        "lead:rourke"
+      ],
+      "direct": [
+        {
+          "id": "rou-bonus",
+          "topic": "The bonus",
+          "lines": [
+            "d2-04.direct.player.11",
+            "d2-04.direct.rourke.01"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        },
+        {
+          "id": "rou-said",
+          "topic": "What Voss said",
+          "lines": [
+            "d2-04.direct.player.12",
+            "d2-04.direct.rourke.02"
+          ],
+          "effects": {
+            "cause": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rou-x-quit",
+          "kind": "question",
+          "topic": "She quit",
+          "lines": [
+            "d2-04.cross.strand.07",
+            "d2-04.cross.rourke.01"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        },
+        {
+          "id": "rou-x-press",
+          "kind": "press",
+          "topic": "Just talk",
+          "lines": [
+            "d2-04.cross.strand.08",
+            "d2-04.cross.rourke.02"
+          ],
+          "effects": {
+            "cause": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "d2-04.cross.rourke.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voss",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "vos-file",
+          "topic": "The file",
+          "lines": [
+            "d2-04.direct.strand.01",
+            "d2-04.direct.voss.01"
+          ],
+          "effects": {
+            "cause": -7,
+            "wages": -3
+          }
+        },
+        {
+          "id": "vos-routine",
+          "topic": "A routine audit",
+          "lines": [
+            "d2-04.direct.strand.02",
+            "d2-04.direct.voss.02"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        },
+        {
+          "id": "vos-concerns",
+          "topic": "Staff concerns",
+          "lines": [
+            "d2-04.direct.strand.03",
+            "d2-04.direct.voss.03"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "hearsay",
+          "excludedBy": "exclude-concerns"
+        }
+      ],
+      "cross": [
+        {
+          "id": "vos-x-two-weeks",
+          "kind": "impeach",
+          "topic": "Two weeks after the trial",
+          "lines": [
+            "d2-04.cross.player.01",
+            "d2-04.cross.voss.01"
+          ],
+          "effects": {
+            "cause": 8
+          },
+          "credibility": 35,
+          "requires": [
+            "fact:voss-started"
+          ],
+          "after": "said:vos-routine"
+        },
+        {
+          "id": "vos-x-cost",
+          "kind": "impeach",
+          "topic": "\"That kid cost me\"",
+          "lines": [
+            "d2-04.cross.player.02",
+            "d2-04.cross.voss.02"
+          ],
+          "effects": {
+            "cause": 7
+          },
+          "credibility": 30,
+          "requires": [
+            "fact:voss-grudge"
+          ],
+          "after": "said:vos-file"
+        },
+        {
+          "id": "vos-x-boot",
+          "kind": "question",
+          "topic": "Booting the lanes",
+          "lines": [
+            "d2-04.cross.player.03",
+            "d2-04.cross.voss.03"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        },
+        {
+          "id": "vos-x-press",
+          "kind": "press",
+          "topic": "Forty dollars",
+          "lines": [
+            "d2-04.cross.player.04",
+            "d2-04.cross.voss.04"
+          ],
+          "effects": {
+            "cause": 5
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-04.cross.voss.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-04.broken.voss.01"
+        ],
+        "effects": {
+          "cause": 8
+        }
+      }
+    },
+    {
+      "id": "ostapchuk",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "ost-policy",
+          "topic": "The policy",
+          "lines": [
+            "d2-04.direct.strand.04",
+            "d2-04.direct.ostapchuk.01"
+          ],
+          "effects": {
+            "cause": -6
+          }
+        },
+        {
+          "id": "ost-recover",
+          "topic": "Recovering overpayments",
+          "lines": [
+            "d2-04.direct.strand.05",
+            "d2-04.direct.ostapchuk.02"
+          ],
+          "effects": {
+            "wages": -6
+          }
+        },
+        {
+          "id": "ost-seasonal",
+          "topic": "Seasonal staff",
+          "lines": [
+            "d2-04.direct.strand.06",
+            "d2-04.direct.ostapchuk.03"
+          ],
+          "effects": {
+            "notice": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ost-x-code",
+          "kind": "impeach",
+          "topic": "The Code says otherwise",
+          "lines": [
+            "d2-04.cross.player.05",
+            "d2-04.cross.ostapchuk.01"
+          ],
+          "effects": {
+            "wages": 7,
+            "notice": 6
+          },
+          "credibility": 35,
+          "requires": [
+            "fact:code"
+          ],
+          "after": "said:ost-recover"
+        },
+        {
+          "id": "ost-x-fee",
+          "kind": "question",
+          "topic": "An investigation fee",
+          "lines": [
+            "d2-04.cross.player.06",
+            "d2-04.cross.ostapchuk.02"
+          ],
+          "effects": {
+            "wages": 6
+          },
+          "requires": [
+            "ev:stub"
+          ]
+        },
+        {
+          "id": "ost-x-season",
+          "kind": "question",
+          "topic": "Which season",
+          "lines": [
+            "d2-04.cross.player.07",
+            "d2-04.cross.ostapchuk.03"
+          ],
+          "effects": {
+            "notice": 5
+          },
+          "requires": [
+            "fact:fourteen-months"
+          ]
+        },
+        {
+          "id": "ost-x-press",
+          "kind": "press",
+          "topic": "Standard",
+          "lines": [
+            "d2-04.cross.player.08",
+            "d2-04.cross.ostapchuk.04"
+          ],
+          "effects": {
+            "wages": 5
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-04.cross.ostapchuk.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-04.broken.ostapchuk.01"
+        ],
+        "effects": {
+          "wages": 6,
+          "notice": 3
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "texts-ex",
+      "name": "the manager's texts",
+      "description": "\"Can you come at 7:50 and boot the lanes? Thx.\" Fourteen Fridays, from Rosalind Beaulieu.",
+      "side": "claim",
+      "through": [
+        "bly",
+        "beaulieu"
+      ],
+      "effects": {
+        "cause": 7
+      },
+      "requires": [
+        "ev:boot-texts"
+      ],
+      "lines": [
+        "d2-04.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "journal-ex",
+      "name": "the boot journals",
+      "description": "All eight lanes booted under attendant 0417 within two minutes of each early punch.",
+      "side": "claim",
+      "through": [
+        "dacosta"
+      ],
+      "effects": {
+        "cause": 8
+      },
+      "requires": [
+        "ev:boot-log"
+      ],
+      "lines": [
+        "d2-04.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "stub-ex",
+      "name": "the final pay stub",
+      "description": "\"Time recovery, $640.\" Ninety-seven minutes at his wage is $24.25.",
+      "side": "claim",
+      "through": [
+        "bly",
+        "ostapchuk"
+      ],
+      "effects": {
+        "wages": 7
+      },
+      "requires": [
+        "ev:stub"
+      ],
+      "lines": [
+        "d2-04.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "letter-ex",
+      "name": "the termination letter",
+      "description": "\"Dismissed for cause: time theft.\" Signed by district HR, no notice given.",
+      "side": "claim",
+      "through": [
+        "bly",
+        "ostapchuk"
+      ],
+      "effects": {
+        "notice": 4
+      },
+      "requires": [
+        "ev:termination-letter"
+      ],
+      "lines": [
+        "d2-04.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "handbook-ex",
+      "name": "the signed handbook",
+      "description": "Page 12: no early punches without written approval from district. Page 14: overpayments recovered from final pay. Signed at 16.",
+      "side": "defence",
+      "through": [
+        "bly",
+        "ostapchuk"
+      ],
+      "effects": {
+        "cause": -5,
+        "wages": -4
+      },
+      "requires": [
+        "fact:handbook"
+      ],
+      "lines": [
+        "d2-04.exhibit.strand.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-asked",
+      "party": "claim",
+      "label": "He was asked",
+      "issue": "cause",
+      "delta": 6,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "d2-04.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-0417",
+      "party": "claim",
+      "label": "Attendant 0417",
+      "issue": "cause",
+      "delta": 6,
+      "needs": [
+        "exhibit:journal-ex"
+      ],
+      "lines": [
+        "d2-04.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-cost-me",
+      "party": "claim",
+      "label": "\"That kid cost me\"",
+      "issue": "cause",
+      "delta": 5,
+      "needs": [
+        "impeached:vos-x-cost"
+      ],
+      "lines": [
+        "d2-04.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-consent",
+      "party": "claim",
+      "label": "No consent",
+      "issue": "wages",
+      "delta": 6,
+      "needs": [
+        "impeached:ost-x-code"
+      ],
+      "lines": [
+        "d2-04.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-fee",
+      "party": "claim",
+      "label": "Twenty-four dollars",
+      "issue": "wages",
+      "delta": 5,
+      "needs": [
+        "exhibit:stub-ex"
+      ],
+      "lines": [
+        "d2-04.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-a-year",
+      "party": "claim",
+      "label": "More than a year",
+      "issue": "notice",
+      "delta": 6,
+      "needs": [
+        "said:bly-months"
+      ],
+      "lines": [
+        "d2-04.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-fourteen",
+      "party": "defence",
+      "label": "Fourteen times",
+      "issue": "cause",
+      "delta": -5,
+      "needs": [
+        "said:vos-file"
+      ],
+      "lines": [
+        "d2-04.closing.strand.01"
+      ]
+    },
+    {
+      "id": "d-signed",
+      "party": "defence",
+      "label": "He signed it",
+      "issue": "cause",
+      "delta": -5,
+      "needs": [
+        "exhibit:handbook-ex"
+      ],
+      "lines": [
+        "d2-04.closing.strand.02"
+      ]
+    },
+    {
+      "id": "d-seasonal",
+      "party": "defence",
+      "label": "Seasonal",
+      "issue": "notice",
+      "delta": -5,
+      "needs": [
+        "said:ost-seasonal"
+      ],
+      "lines": [
+        "d2-04.closing.strand.03"
+      ]
+    },
+    {
+      "id": "d-recover",
+      "party": "defence",
+      "label": "Recovered, as agreed",
+      "issue": "wages",
+      "delta": -5,
+      "needs": [
+        "said:ost-recover"
+      ],
+      "lines": [
+        "d2-04.closing.strand.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-04.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Kieran Bly phoned the office. He asked for you by name."
+    },
+    {
+      "id": "d2-04.intake.player.01",
+      "speaker": "player",
+      "text": "The self-checkout attendant. Attendant 0417."
+    },
+    {
+      "id": "d2-04.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Two months after he testified, Ashdown fired him for clocking in early and kept his last cheque. Garrett Voss built the file. Pamela Strand acts for Ashdown, Judge Okafor."
+    },
+    {
+      "id": "d2-04.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "It's seventeen hundred dollars. To an eighteen-year-old it's rent and the first month of college. Take it as seriously as a murder."
+    },
+    {
+      "id": "d2-04.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "Mr. Bly came in early because his manager asked him to, the store kept his wages without his consent, and it fired him without cause. Judgment for the plaintiff: $1,760 and his costs."
+    },
+    {
+      "id": "d2-04.outcome.bly.01",
+      "speaker": "bly",
+      "text": "So I'm not a thief. Can that go on something? Like, officially?",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-04.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "It's on the judgment. Print him a copy. Print him two."
+    },
+    {
+      "id": "d2-04.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "Judgment for the plaintiff in part. Ashdown pays what was proved; the rest of the claim is dismissed."
+    },
+    {
+      "id": "d2-04.outcome.bly.02",
+      "speaker": "bly",
+      "text": "Some of it. Okay. I'll take the part that says they were wrong.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-04.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Find the piece Okafor didn't believe. With an employer, it's usually the paperwork."
+    },
+    {
+      "id": "d2-04.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "On this evidence the plaintiff hasn't shown the dismissal was wrongful, or that the deduction was improper. The claim is dismissed."
+    },
+    {
+      "id": "d2-04.outcome.bly.03",
+      "speaker": "bly",
+      "text": "Okay. So they win again. Cool.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "He trusted us twice now. Read the time clock again until you see what we missed."
+    },
+    {
+      "id": "d2-04.opening.strand.01",
+      "speaker": "strand",
+      "text": "Fourteen times, Your Honour, this young man clocked in before his shift. Minutes here, minutes there. It adds up, and it isn't his to take."
+    },
+    {
+      "id": "d2-04.opening.strand.02",
+      "speaker": "strand",
+      "text": "He signed the handbook. Page twelve: no early punches without written approval. Page fourteen: overpayments will be recovered."
+    },
+    {
+      "id": "d2-04.opening.strand.03",
+      "speaker": "strand",
+      "text": "And he was seasonal staff. Saturdays. Seasonal staff are owed no notice at all."
+    },
+    {
+      "id": "d2-04.lead.bly.01",
+      "speaker": "bly",
+      "text": "Rosalind texted me. \"Can you come at 7:50 and boot the lanes? Thx.\" Every Saturday. I have them all."
+    },
+    {
+      "id": "d2-04.lead.bly.02",
+      "speaker": "bly",
+      "text": "Then two months after the trial, Voss has a file on me. Fourteen early punches. Like, yeah. I was booting his lanes.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04.lead.player.01",
+      "speaker": "player",
+      "text": "Ninety-seven minutes, twenty-four dollars and change. They kept six hundred and forty. The rest is a \"fraud investigation fee\"."
+    },
+    {
+      "id": "d2-04.lead.dacosta.01",
+      "speaker": "dacosta",
+      "text": "Fourteen Saturdays, eight lanes, booted by 0417 within two minutes of his punch. The machines don't lie. They're too dumb to."
+    },
+    {
+      "id": "d2-04.lead.beaulieu.01",
+      "speaker": "beaulieu",
+      "text": "I asked him. I approved every one. Garrett started that file two weeks after the Pelletier trial. I said it was nonsense. Now I sell geraniums."
+    },
+    {
+      "id": "d2-04.lead.rourke.01",
+      "speaker": "rourke",
+      "text": "He lost his bonus over Pelletier. He said, \"That kid cost me. I'll find something.\" And he did, I guess."
+    },
+    {
+      "id": "d2-04.lead.player.02",
+      "speaker": "player",
+      "text": "Two weeks after a year, part-time or not. No deductions without written consent. And Saturdays aren't a season."
+    },
+    {
+      "id": "d2-04.lead.player.03",
+      "speaker": "player",
+      "text": "No union. Just us. A day gone."
+    },
+    {
+      "id": "d2-04.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Granted. Anonymous concerns are concerns, Ms. Strand, not evidence. Bring the people or leave the page."
+    },
+    {
+      "id": "d2-04.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "Denied. I'll hear it and weigh it accordingly.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.offer.strand.01",
+      "speaker": "strand",
+      "text": "Ashdown is a generous employer. Six hundred and forty dollars, today, and everyone moves on. Tell the boy it's a bargain. It is."
+    },
+    {
+      "id": "d2-04.opening.player.01",
+      "speaker": "player",
+      "text": "Kieran came in early on Saturdays because his manager asked him to. Somebody has to turn on the self-checkouts."
+    },
+    {
+      "id": "d2-04.opening.player.02",
+      "speaker": "player",
+      "text": "Then Ashdown kept his last cheque, without asking him."
+    },
+    {
+      "id": "d2-04.opening.player.03",
+      "speaker": "player",
+      "text": "He worked there fourteen months. The law says two weeks' notice."
+    },
+    {
+      "id": "d2-04.opening.player.04",
+      "speaker": "player",
+      "text": "Two weeks after Kieran testified in the Pelletier trial, Garrett Voss opened a file on him."
+    },
+    {
+      "id": "d2-04.opening.player.05",
+      "speaker": "player",
+      "text": "\"That kid cost me. I'll find something.\" He found ninety-seven minutes."
+    },
+    {
+      "id": "d2-04.opening.player.06",
+      "speaker": "player",
+      "text": "Every early punch is followed, within two minutes, by eight lanes booting under attendant 0417. Kieran's number."
+    },
+    {
+      "id": "d2-04.opening.player.07",
+      "speaker": "player",
+      "text": "The minutes they call stolen are worth twenty-four dollars. They kept six hundred and forty."
+    },
+    {
+      "id": "d2-04.direct.player.01",
+      "speaker": "player",
+      "text": "Why did you clock in early on Saturdays?"
+    },
+    {
+      "id": "d2-04.direct.bly.01",
+      "speaker": "bly",
+      "text": "Rosalind asked me to. The lanes take ten minutes to boot and the doors open at eight."
+    },
+    {
+      "id": "d2-04.direct.player.02",
+      "speaker": "player",
+      "text": "How did she ask you?"
+    },
+    {
+      "id": "d2-04.direct.bly.02",
+      "speaker": "bly",
+      "text": "Texts. \"Can you come at 7:50 and boot the lanes? Thx.\" Every Friday night."
+    },
+    {
+      "id": "d2-04.direct.player.03",
+      "speaker": "player",
+      "text": "Did you agree to any deduction from your pay?"
+    },
+    {
+      "id": "d2-04.direct.bly.03",
+      "speaker": "bly",
+      "text": "No. I found out when the stub said minus six forty. I thought it was a typo."
+    },
+    {
+      "id": "d2-04.direct.player.04",
+      "speaker": "player",
+      "text": "How long did you work at Ashdown?"
+    },
+    {
+      "id": "d2-04.direct.bly.04",
+      "speaker": "bly",
+      "text": "Fourteen months. Every Saturday, and full-time two summers."
+    },
+    {
+      "id": "d2-04.direct.player.05",
+      "speaker": "player",
+      "text": "What did other staff say about why you were fired?"
+    },
+    {
+      "id": "d2-04.direct.bly.05",
+      "speaker": "bly",
+      "text": "Everybody said it was because of the trial. Everybody."
+    },
+    {
+      "id": "d2-04.cross.strand.01",
+      "speaker": "strand",
+      "text": "You signed the handbook. Page twelve: no early punches without written approval."
+    },
+    {
+      "id": "d2-04.cross.bly.01",
+      "speaker": "bly",
+      "text": "I signed it when I was sixteen. I didn't read page twelve."
+    },
+    {
+      "id": "d2-04.cross.strand.02",
+      "speaker": "strand",
+      "text": "A text from a manager isn't written approval, is it?"
+    },
+    {
+      "id": "d2-04.cross.bly.02",
+      "speaker": "bly",
+      "text": "It's... written. It's literally written."
+    },
+    {
+      "id": "d2-04.cross.strand.03",
+      "speaker": "strand",
+      "text": "Ten minutes early, fourteen times, paid at the full rate. Easy money, wasn't it? Nobody would notice a teenager's few minutes?"
+    },
+    {
+      "id": "d2-04.cross.bly.03",
+      "speaker": "bly",
+      "text": "I wasn't stealing! I was turning on your machines! Ask the machines!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-04.cross.bly.04",
+      "speaker": "bly",
+      "text": "I was turning on your lanes, Ms. Strand. Somebody had to.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.broken.bly.01",
+      "speaker": "bly",
+      "text": "Maybe sometimes I sat in the break room for a minute first. I don't know. I was sixteen.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04.direct.player.06",
+      "speaker": "player",
+      "text": "Did you ask Kieran to come in early?"
+    },
+    {
+      "id": "d2-04.direct.beaulieu.01",
+      "speaker": "beaulieu",
+      "text": "Every Saturday. The lanes take ten minutes to boot and he was the only one who knew how."
+    },
+    {
+      "id": "d2-04.direct.player.07",
+      "speaker": "player",
+      "text": "Did you approve his early punches?"
+    },
+    {
+      "id": "d2-04.direct.beaulieu.02",
+      "speaker": "beaulieu",
+      "text": "On my screen, every Monday. Fourteen times. It says approved, R.B."
+    },
+    {
+      "id": "d2-04.direct.player.08",
+      "speaker": "player",
+      "text": "Who started the time theft file?"
+    },
+    {
+      "id": "d2-04.direct.beaulieu.03",
+      "speaker": "beaulieu",
+      "text": "Garrett Voss. Two weeks after the Pelletier trial. I told district it was nonsense."
+    },
+    {
+      "id": "d2-04.cross.strand.04",
+      "speaker": "strand",
+      "text": "Ashdown's policy requires written approval from district, not a text from a store manager."
+    },
+    {
+      "id": "d2-04.cross.beaulieu.01",
+      "speaker": "beaulieu",
+      "text": "Nobody at district has ever approved anything for a Saturday in their lives."
+    },
+    {
+      "id": "d2-04.cross.strand.05",
+      "speaker": "strand",
+      "text": "You were moved to the garden centre after this. You're angry at Ashdown, aren't you, Ms. Beaulieu?"
+    },
+    {
+      "id": "d2-04.cross.beaulieu.02",
+      "speaker": "beaulieu",
+      "text": "I'm angry they fired a good kid for doing what I asked! Yes!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-04.cross.beaulieu.03",
+      "speaker": "beaulieu",
+      "text": "I'm telling you what I asked him to do, Counsel. That's all.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.direct.player.09",
+      "speaker": "player",
+      "text": "What do the self-checkout journals show on those Saturdays?"
+    },
+    {
+      "id": "d2-04.direct.dacosta.01",
+      "speaker": "dacosta",
+      "text": "All eight lanes powered on and booted by attendant 0417, within two minutes of his punch. Fourteen out of fourteen."
+    },
+    {
+      "id": "d2-04.direct.player.10",
+      "speaker": "player",
+      "text": "How long does a boot take?"
+    },
+    {
+      "id": "d2-04.direct.dacosta.02",
+      "speaker": "dacosta",
+      "text": "Eight to ten minutes for a bank of eight. You can't open at eight unless someone's there at ten to."
+    },
+    {
+      "id": "d2-04.cross.strand.06",
+      "speaker": "strand",
+      "text": "The journal shows when the lanes booted. Not what he did for the rest of those minutes."
+    },
+    {
+      "id": "d2-04.cross.dacosta.01",
+      "speaker": "dacosta",
+      "text": "That's true. The machines don't watch the break room."
+    },
+    {
+      "id": "d2-04.direct.player.11",
+      "speaker": "player",
+      "text": "What happened to Mr. Voss's bonus after the Pelletier trial?"
+    },
+    {
+      "id": "d2-04.direct.rourke.01",
+      "speaker": "rourke",
+      "text": "He lost it that quarter. It's paid per signed admission that sticks."
+    },
+    {
+      "id": "d2-04.direct.player.12",
+      "speaker": "player",
+      "text": "What did Mr. Voss say about Kieran?"
+    },
+    {
+      "id": "d2-04.direct.rourke.02",
+      "speaker": "rourke",
+      "text": "\"That kid cost me. I'll find something.\" In the LP office, the week after."
+    },
+    {
+      "id": "d2-04.cross.strand.07",
+      "speaker": "strand",
+      "text": "You quit Ashdown on bad terms, Ms. Rourke."
+    },
+    {
+      "id": "d2-04.cross.rourke.01",
+      "speaker": "rourke",
+      "text": "I quit because of how loss prevention was run. That's not bad terms. That's taste."
+    },
+    {
+      "id": "d2-04.cross.strand.08",
+      "speaker": "strand",
+      "text": "\"I'll find something.\" Men say things in offices. It's just talk, isn't it?"
+    },
+    {
+      "id": "d2-04.cross.rourke.02",
+      "speaker": "rourke",
+      "text": "Then he went and found something. Two weeks later.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.cross.rourke.03",
+      "speaker": "rourke",
+      "text": "He said it, and then he did it, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.direct.strand.01",
+      "speaker": "strand",
+      "text": "What did your investigation find?"
+    },
+    {
+      "id": "d2-04.direct.voss.01",
+      "speaker": "voss",
+      "text": "Fourteen unauthorized early punches. Ninety-seven minutes paid for nothing."
+    },
+    {
+      "id": "d2-04.direct.strand.02",
+      "speaker": "strand",
+      "text": "Why did you look at Mr. Bly's punches?"
+    },
+    {
+      "id": "d2-04.direct.voss.02",
+      "speaker": "voss",
+      "text": "Routine audit. I look at everybody's punches."
+    },
+    {
+      "id": "d2-04.direct.strand.03",
+      "speaker": "strand",
+      "text": "Had anyone raised concerns about Mr. Bly?"
+    },
+    {
+      "id": "d2-04.direct.voss.03",
+      "speaker": "voss",
+      "text": "Several staff. It's in the HR memo."
+    },
+    {
+      "id": "d2-04.cross.player.01",
+      "speaker": "player",
+      "text": "A routine audit. You opened this file two weeks after Kieran testified that your report left him out. Who else did you audit that month, Mr. Voss?"
+    },
+    {
+      "id": "d2-04.cross.voss.01",
+      "speaker": "voss",
+      "text": "I... that month it was just him.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-04.cross.player.02",
+      "speaker": "player",
+      "text": "\"That kid cost me. I'll find something.\" Your words, to Tamsin Rourke, the week after the Pelletier trial."
+    },
+    {
+      "id": "d2-04.cross.voss.02",
+      "speaker": "voss",
+      "text": "Tamsin always had it in for me.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-04.cross.player.03",
+      "speaker": "player",
+      "text": "Did you check what Kieran was doing in those early minutes?"
+    },
+    {
+      "id": "d2-04.cross.voss.03",
+      "speaker": "voss",
+      "text": "It's not my job to check why people steal time."
+    },
+    {
+      "id": "d2-04.cross.player.04",
+      "speaker": "player",
+      "text": "Forty dollars a signed admission. How much did the Pelletier verdict cost you, Mr. Voss?"
+    },
+    {
+      "id": "d2-04.cross.voss.04",
+      "speaker": "voss",
+      "text": "That's got nothing to do with this! He's a thief, I'm paid to catch thieves!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-04.cross.voss.05",
+      "speaker": "voss",
+      "text": "I'm paid to protect the store, Counsel. I protected it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.broken.voss.01",
+      "speaker": "voss",
+      "text": "He made me look like an idiot in court. So I looked. Everybody punches early. I looked at him.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-04.direct.strand.04",
+      "speaker": "strand",
+      "text": "What does Ashdown's policy say about early punches?"
+    },
+    {
+      "id": "d2-04.direct.ostapchuk.01",
+      "speaker": "ostapchuk",
+      "text": "No early punches without written approval from district. It's in the handbook every employee signs."
+    },
+    {
+      "id": "d2-04.direct.strand.05",
+      "speaker": "strand",
+      "text": "And the deduction?"
+    },
+    {
+      "id": "d2-04.direct.ostapchuk.02",
+      "speaker": "ostapchuk",
+      "text": "Page fourteen: overpayments may be recovered from final pay. He signed it."
+    },
+    {
+      "id": "d2-04.direct.strand.06",
+      "speaker": "strand",
+      "text": "What category of employee was Mr. Bly?"
+    },
+    {
+      "id": "d2-04.direct.ostapchuk.03",
+      "speaker": "ostapchuk",
+      "text": "Seasonal part-time. Seasonal staff aren't owed notice under our policy."
+    },
+    {
+      "id": "d2-04.cross.player.05",
+      "speaker": "player",
+      "text": "Your handbook isn't the law. The Employment Standards Code says two weeks after a year, part-time or not, and no deductions without written consent. Did Kieran give written consent?"
+    },
+    {
+      "id": "d2-04.cross.ostapchuk.01",
+      "speaker": "ostapchuk",
+      "text": "He signed the handbook.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-04.cross.player.06",
+      "speaker": "player",
+      "text": "Ninety-seven minutes is twenty-four dollars. What's the other six hundred and sixteen?"
+    },
+    {
+      "id": "d2-04.cross.ostapchuk.02",
+      "speaker": "ostapchuk",
+      "text": "A fraud investigation fee. It's standard."
+    },
+    {
+      "id": "d2-04.cross.player.07",
+      "speaker": "player",
+      "text": "Fourteen months of Saturdays and two summers full-time. Which season was that?"
+    },
+    {
+      "id": "d2-04.cross.ostapchuk.03",
+      "speaker": "ostapchuk",
+      "text": "It's how the position is coded."
+    },
+    {
+      "id": "d2-04.cross.player.08",
+      "speaker": "player",
+      "text": "A fraud investigation fee, taken from an eighteen-year-old's last cheque, without asking. Standard where, Ms. Ostapchuk?"
+    },
+    {
+      "id": "d2-04.cross.ostapchuk.04",
+      "speaker": "ostapchuk",
+      "text": "I don't write the policies! I apply them!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04.cross.ostapchuk.05",
+      "speaker": "ostapchuk",
+      "text": "It's Ashdown's policy, Counsel. I applied it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.broken.ostapchuk.01",
+      "speaker": "ostapchuk",
+      "text": "Legal never looked at the fee. I asked once. Nobody answered.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04.exhibit.player.01",
+      "speaker": "player",
+      "text": "The texts, Your Honour. Fourteen Friday nights."
+    },
+    {
+      "id": "d2-04.exhibit.player.02",
+      "speaker": "player",
+      "text": "The self-checkout start-up journals. Attendant 0417."
+    },
+    {
+      "id": "d2-04.exhibit.player.03",
+      "speaker": "player",
+      "text": "Kieran's last pay stub. Note the deduction."
+    },
+    {
+      "id": "d2-04.exhibit.player.04",
+      "speaker": "player",
+      "text": "The termination letter. No notice, no pay instead."
+    },
+    {
+      "id": "d2-04.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "The handbook, Your Honour, signed by the plaintiff. Pages twelve and fourteen."
+    },
+    {
+      "id": "d2-04.closing.player.01",
+      "speaker": "player",
+      "text": "His manager asked him to come early, in writing, fourteen times."
+    },
+    {
+      "id": "d2-04.closing.player.02",
+      "speaker": "player",
+      "text": "And the machines show him doing exactly what she asked."
+    },
+    {
+      "id": "d2-04.closing.player.03",
+      "speaker": "player",
+      "text": "This file was payback, and Mr. Voss said so."
+    },
+    {
+      "id": "d2-04.closing.player.04",
+      "speaker": "player",
+      "text": "No written consent, no deduction. That's the Code."
+    },
+    {
+      "id": "d2-04.closing.player.05",
+      "speaker": "player",
+      "text": "Twenty-four dollars of minutes, six hundred and forty dollars taken."
+    },
+    {
+      "id": "d2-04.closing.player.06",
+      "speaker": "player",
+      "text": "Fourteen months. Two weeks' notice is the law."
+    },
+    {
+      "id": "d2-04.closing.strand.01",
+      "speaker": "strand",
+      "text": "Fourteen unauthorized punches."
+    },
+    {
+      "id": "d2-04.closing.strand.02",
+      "speaker": "strand",
+      "text": "He signed the handbook. He agreed to its terms."
+    },
+    {
+      "id": "d2-04.closing.strand.03",
+      "speaker": "strand",
+      "text": "Seasonal staff are owed no notice."
+    },
+    {
+      "id": "d2-04.closing.strand.04",
+      "speaker": "strand",
+      "text": "Overpayments recovered, exactly as page fourteen says."
+    },
+    {
+      "id": "d2-04.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "You won Pelletier on his void, and he's the one who paid for it. Keep that in mind when you think about settling."
+    },
+    {
+      "id": "d2-04.recall.amadi.02",
+      "speaker": "amadi",
+      "text": "Pelletier was convicted anyway, and he still lost his job for testifying. That's two things you owe him."
+    },
+    {
+      "id": "d2-04.recall.bly.01",
+      "speaker": "bly",
+      "text": "You were nice to me on the stand. Like, nobody's nice to the self-checkout guy. So I called you."
+    },
+    {
+      "id": "d2-04.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel, I remember a witness of yours being badgered in this room. Whoever does it this time, I'll stop it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. Congratulations on the door. You were exact in this room before. Employment cases reward exactness."
+    },
+    {
+      "id": "d2-04.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel. Last time in this room was untidy. This is a small claim with a young man's name on it. Be tidy.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04.recall.strand.01",
+      "speaker": "strand",
+      "text": "You again. I've stopped writing the letters. I keep them in a drawer now. It's quite a full drawer.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-04.recall.strand.02",
+      "speaker": "strand",
+      "text": "Counsel. I've been told to be civil. I'm being civil. Look at me being civil.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-04.recall.strand.03",
+      "speaker": "strand",
+      "text": "Plaintiff's counsel again. You'll get used to losing those. Everybody does.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-04.recall.voss.01",
+      "speaker": "voss",
+      "text": "Counsel. Different case. I've read the journal this time.",
+      "emotion": "stern"
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-02-bottom-rack:win"
+      ],
+      "lines": [
+        "d2-04.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-02-bottom-rack:loss"
+      ],
+      "lines": [
+        "d2-04.recall.amadi.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-02-bottom-rack"
+      ],
+      "lines": [
+        "d2-04.recall.bly.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-04.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-04.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-04.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten-twice"
+      ],
+      "lines": [
+        "d2-04.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "unless": [
+        "memory:strand:beaten-twice"
+      ],
+      "lines": [
+        "d2-04.recall.strand.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:lost"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-04.recall.strand.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-02-bottom-rack"
+      ],
+      "lines": [
+        "d2-04.recall.voss.01"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "ashdown-apron",
+    "name": "An Ashdown apron, signed",
+    "description": "Orange, with a name tag that says KIERAN, signed in marker by the whole Saturday self-checkout crew. Rosalind Beaulieu wrote the biggest: \"BOOT THE LANES.\""
+  }
+}
