@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 6 of 10 (d2-01 to d2-06). Crown: 5 of 10 (c2-01 to c2-05). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 6 of 10 (d2-01 to d2-06). Crown: 6 of 10 (c2-01 to c2-06). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,17 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.30.0.0.** Crown stage 2, case 6: R. v. Brennan
+  (`c2-06-fuel-cards`, Judge Okafor, Marr, difficulty 4). Theft over $5,000:
+  two parked grain-terminal trucks bought $11,800 of diesel on their fuel
+  cards over a winter. Marr's ground is a loose yard, a key on a nail and
+  fills no camera saw; the Crown has to be exact. The trail runs from the
+  pump camera to the foreman's own pickup to a neighbour who bought the
+  diesel at sixty cents a litre; the yard fuel book he helped write answers
+  "everybody did". A Crown motion keeps out a retired manager's words unless
+  he's called. Bots: no prep loses; planned prep wins 100% (expert) and 97%
+  (average); without tying the pickup to Brennan, the case usually fails.
 
 - **3 December 2026, 0.29.0.0.** Stage 2, defence case 6: R. v. Haddad
   (`d2-06-tip-jar`, Judge Lisle, Achterberg, difficulty 4). Amira Haddad,

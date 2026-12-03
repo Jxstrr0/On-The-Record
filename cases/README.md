@@ -30,6 +30,7 @@ list in `game/main.ts`.
 | `d2-05-night-nine` | Defence, 2 | R. v. Pahl | Assault on a transit operator |
 | `c2-05-garage-fire` | Crown, 2 | R. v. Holloway | Arson to defraud an insurer |
 | `d2-06-tip-jar` | Defence, 2 | R. v. Haddad | Theft under $5,000 (drivers' tips) |
+| `c2-06-fuel-cards` | Crown, 2 | R. v. Brennan | Theft over $5,000 (fuel cards) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
