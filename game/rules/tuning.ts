@@ -1,0 +1,101 @@
+// Every tuning number for the trial, in one place.
+// These are starting values from docs/HANDOFF.md section 4, to be tuned with
+// the balance bots (tools/bots.ts). Change them here, never inline.
+
+import type { CounselStyle, CrossKind } from './types';
+
+export const TUNING = {
+  /** Proof needed to decide an issue for the side carrying the burden. */
+  threshold: {
+    criminal: 75, // beyond reasonable doubt
+    civil: 50, // balance of probabilities
+  },
+
+  /** Action-point cost of each action. */
+  cost: {
+    question: 1,
+    press: 2,
+    impeach: 2,
+    exhibit: 1,
+    object: 1,
+    recess: 3,
+    rest: 0,
+    closingPoint: 1,
+  } satisfies Record<CrossKind | 'exhibit' | 'object' | 'recess' | 'rest' | 'closingPoint', number>,
+
+  /** Action points each side gets per phase. */
+  ap: {
+    caseBase: 3, // per side, per witness phase
+    perWitness: 3, // plus this for each witness in the phase
+    closing: 3,
+    /** Patience above or below 50 adds or removes 1 AP per this many points. */
+    patienceStep: 20,
+  },
+
+  patience: {
+    max: 100,
+    /** Lost for an objection the judge overrules (scaled up by strictness). */
+    wrongObjection: 5,
+    /** Gained when an objection is sustained. */
+    goodObjection: 1,
+    /** Lost for a question that moves nothing. */
+    wastedQuestion: 2,
+    /** Lost when a press fails and the witness holds firm. */
+    failedPress: 2,
+    /** Lost for pressing a sympathetic witness hard (bullying). */
+    bullying: 6,
+    /** Lost for a closing point that isn't on the record. */
+    unprovenPoint: 5,
+    /** Gained per unspent AP when resting early. */
+    restPerAP: 2,
+    /** Strictness 1 multiplies penalties by this much (strictness 0 by 1). */
+    strictScale: 1.6,
+  },
+
+  press: {
+    /** Chance a press lands on a fully composed witness... */
+    baseChance: 0.6,
+    /** ...rising by this much as their composure drops to zero. */
+    shakenBonus: 0.35,
+    /** Share of the effect that swings the other way when a press fails. */
+    backlash: 0.25,
+  },
+
+  /** A chosen theme multiplies a side's own helpful effects on its issues. */
+  themeBonus: 1.2,
+  /** Share of a closing point's delta that swings back when it isn't proved. */
+  unprovenBackfire: 0.5,
+  /** Recess restores this much composure to the witness on the stand. */
+  recessComposure: 40,
+
+  /** Opposing counsel behaviour by style. */
+  styles: {
+    grinder: { objectRate: 0.6, accuracy: 0.85, frivolous: 0.02, riskTaste: 0.2, pressTaste: 0.8, reserve: 1 },
+    showman: { objectRate: 0.4, accuracy: 0.75, frivolous: 0.05, riskTaste: 0.7, pressTaste: 1.4, reserve: 1 },
+    technician: { objectRate: 0.85, accuracy: 0.95, frivolous: 0.01, riskTaste: 0.1, pressTaste: 0.9, reserve: 2 },
+  } satisfies Record<CounselStyle, StyleTuning>,
+
+  /** Record points = difficulty x this x the outcome's weight. */
+  pointsPerDifficulty: 10,
+  outcomeWeight: {
+    win: 1,
+    appealWin: 0.6,
+    partial: 0.4,
+    loss: 0,
+  },
+} as const;
+
+export interface StyleTuning {
+  /** Chance of objecting to an improper question. */
+  objectRate: number;
+  /** Chance of naming the right ground when objecting. */
+  accuracy: number;
+  /** Chance of objecting to a proper question anyway. */
+  frivolous: number;
+  /** 0 to 1: willingness to ask improper questions for a bigger effect. */
+  riskTaste: number;
+  /** Multiplier on how much they like pressing. */
+  pressTaste: number;
+  /** AP held back for objections during the other side's turns. */
+  reserve: number;
+}

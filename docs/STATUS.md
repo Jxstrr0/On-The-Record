@@ -11,9 +11,9 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Step | State |
 | --- | --- |
 | Repo layout, checks, Pages deploy | Done (0.0.1.0) |
-| Custom domain ontherecord.longlight.games | DNS line proposed in longlight-assets |
+| Custom domain ontherecord.longlight.games | DNS live (longlight-assets #107); waiting on GitHub's HTTPS certificate |
 | Lombard visual review | Not started |
-| Rules engine core (trial, issues board, actions) | Not started |
+| Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Not started |
 | Pipeline proof (headless Blender room corner, talking character) | Not started |
 | World, cast and writing bibles | Not started |
@@ -27,6 +27,12 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026.** Trial engine: case file types, action-point rounds,
+  objections, press and impeach, composure and credibility, recess, rest,
+  closing from the record, judge patience and appealable errors, opposing
+  counsel with three styles, judge-alone verdicts, record points, balance
+  bots, 20 engine tests.
 
 - **3 December 2026, 0.0.1.0.** Repo set up: Vite + TypeScript + three.js,
   title card in the Longlight brand, seeded RNG with a purity test, repo check

@@ -1,0 +1,841 @@
+// The trial engine: action-point rounds on an issues board.
+// See docs/HANDOFF.md section 4 and docs/TRIAL-RULES.md.
+//
+// A Trial holds one case, the player's prep and a plain-JSON state (so it can
+// be saved and replayed). The player acts through `act()`; opposing counsel
+// acts on its own inside `run()` until the player has a decision to make.
+// `choices()` lists what the player can do right now.
+
+import { chooseOpponentAction, chooseOpponentThemes, opponentClosing, opponentObjects, opponentRecesses } from './opponent';
+import { Rng, type RngState } from './rng';
+import { GROUNDS, STOCK, stockId } from './stock';
+import { TUNING } from './tuning';
+import { decideVerdict, type Verdict } from './verdict';
+import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, Party, Prep, Testimony, Theme, Witness } from './types';
+
+export type Phase = 'opening' | 'claim-case' | 'defence-case' | 'closing' | 'verdict';
+
+export interface WitnessState {
+  composure: number;
+  credibility: number;
+  /** Testimony ids heard (answered). */
+  heard: string[];
+  /** Testimony and cross line ids used up (answered or struck). */
+  used: string[];
+  closedGroups: string[];
+  broken: boolean;
+  called: boolean;
+}
+
+/** A question waiting for the other side to object or let it go. */
+export interface Pending {
+  asker: Party;
+  kind: 'testimony' | 'cross';
+  id: string;
+}
+
+export interface TrialError {
+  kind: 'good-objection-overruled';
+  /** The side the error hurt. */
+  against: Party;
+  ground: Ground;
+  item: string;
+  witness: string;
+}
+
+export interface TrialEvent {
+  kind: 'line' | 'ruling' | 'proof' | 'phase' | 'note' | 'verdict';
+  text: string;
+  speaker?: string;
+  lineId?: string;
+  emotion?: Emotion;
+  effects?: Effects;
+}
+
+export interface TrialState {
+  caseId: string;
+  seed: string;
+  rng: RngState;
+  phase: Phase;
+  proof: Record<string, number>;
+  ap: Record<Party, number>;
+  patience: Record<Party, number>;
+  themes: Record<Party, string[]>;
+  witnesses: Record<string, WitnessState>;
+  entered: string[];
+  /** Everything established in court, as knowledge ids. */
+  record: string[];
+  recessUsed: Record<Party, boolean>;
+  rested: Record<Party, boolean>;
+  stand: string | null;
+  exam: 'direct' | 'cross' | null;
+  pending: Pending | null;
+  closed: Record<Party, boolean>;
+  errors: TrialError[];
+  log: TrialEvent[];
+  verdict: Verdict | null;
+}
+
+export type Action =
+  | { type: 'themes'; ids: string[] }
+  | { type: 'call'; witness: string }
+  | { type: 'ask'; id: string }
+  | { type: 'cross'; id: string }
+  | { type: 'exhibit'; id: string }
+  | { type: 'object'; ground: Ground }
+  | { type: 'allow' }
+  | { type: 'recess' }
+  | { type: 'finish' }
+  | { type: 'rest' }
+  | { type: 'close'; ids: string[] };
+
+export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'done';
+
+export interface Choice {
+  action: Action;
+  label: string;
+  cost: number;
+  /** Extra detail for the interface, such as the cross kind or the ground. */
+  tag?: string;
+}
+
+const other = (p: Party): Party => (p === 'claim' ? 'defence' : 'claim');
+const clamp = (n: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, n));
+
+export class Trial {
+  readonly c: CaseFile;
+  readonly prep: Prep;
+  readonly player: Party;
+  readonly opponent: Party;
+  state: TrialState;
+  private rng: Rng;
+  private lines: Map<string, CaseFile['lines'][number]>;
+
+  constructor(c: CaseFile, prep: Prep, seed: string, saved?: TrialState) {
+    this.c = c;
+    this.prep = prep;
+    this.player = c.playerParty;
+    this.opponent = other(c.playerParty);
+    this.lines = new Map(c.lines.map((l) => [l.id, l]));
+    if (saved) {
+      this.state = saved;
+      this.rng = new Rng(saved.rng);
+      return;
+    }
+    this.rng = new Rng(`${seed}::trial`);
+    const theory = c.theories.find((t) => t.id === prep.theory);
+    if (!theory) throw new Error(`Unknown theory "${prep.theory}"`);
+    const proof: Record<string, number> = {};
+    for (const issue of c.issues) proof[issue.id] = clamp(issue.start + (theory.shift?.[issue.id] ?? 0), 0, 100);
+    const witnesses: Record<string, WitnessState> = {};
+    for (const w of c.witnesses) {
+      witnesses[w.id] = { composure: w.composure, credibility: w.credibility, heard: [], used: [], closedGroups: [], broken: false, called: false };
+    }
+    this.state = {
+      caseId: c.id,
+      seed,
+      rng: this.rng.save(),
+      phase: 'opening',
+      proof,
+      ap: { claim: 0, defence: 0 },
+      patience: { claim: c.judge.patience, defence: c.judge.patience },
+      themes: { claim: [], defence: [] },
+      witnesses,
+      entered: [],
+      record: [],
+      recessUsed: { claim: false, defence: false },
+      rested: { claim: false, defence: false },
+      stand: null,
+      exam: null,
+      pending: null,
+      closed: { claim: false, defence: false },
+      errors: [],
+      log: [],
+      verdict: null,
+    };
+    this.emit({ kind: 'phase', text: 'Openings' });
+    this.state.themes[this.opponent] = chooseOpponentThemes(this, this.rng);
+    this.run();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Queries (used by the interface, the opponent and the bots)
+
+  get theory() {
+    const t = this.c.theories.find((x) => x.id === this.prep.theory);
+    if (!t) throw new Error('theory missing');
+    return t;
+  }
+
+  themesFor(party: Party): Theme[] {
+    const pool = party === this.player ? this.theory.themes : this.c.opponent.themes;
+    return pool.filter((t) => this.state.themes[party].includes(t.id));
+  }
+
+  /** What a side knows: its prep or brief, plus everything on the record. */
+  knows(party: Party): Set<string> {
+    const base = party === this.player ? this.prep.found : this.c.opponent.knows;
+    return new Set([...base, ...this.state.record]);
+  }
+
+  witness(id: string): Witness {
+    const w = this.c.witnesses.find((x) => x.id === id);
+    if (!w) throw new Error(`Unknown witness "${id}"`);
+    return w;
+  }
+
+  ws(id: string): WitnessState {
+    const s = this.state.witnesses[id];
+    if (!s) throw new Error(`No state for witness "${id}"`);
+    return s;
+  }
+
+  name(castId: string): string {
+    return this.c.cast.find((m) => m.id === castId)?.name ?? castId;
+  }
+
+  speakerFor(party: Party): string {
+    return party === this.player ? this.c.counsel.player : this.c.counsel.opponent;
+  }
+
+  /** Which side calls witnesses in the current phase. */
+  get caller(): Party | null {
+    if (this.state.phase === 'claim-case') return 'claim';
+    if (this.state.phase === 'defence-case') return 'defence';
+    return null;
+  }
+
+  /** Who is examining the witness on the stand right now. */
+  get examiner(): Party | null {
+    const caller = this.caller;
+    if (!caller || !this.state.exam) return null;
+    return this.state.exam === 'direct' ? caller : other(caller);
+  }
+
+  private meets(req: string[] | undefined, party: Party): boolean {
+    if (!req || req.length === 0) return true;
+    const known = this.knows(party);
+    return req.every((r) => known.has(r));
+  }
+
+  private excluded(motion: string | undefined): boolean {
+    return motion !== undefined && this.prep.granted.includes(motion);
+  }
+
+  /** Witnesses a side may still call this phase, in file order. */
+  callable(party: Party): Witness[] {
+    return this.c.witnesses.filter((w) => w.calledBy === party && !this.ws(w.id).called && this.meets(w.requires, party));
+  }
+
+  availableTestimony(witnessId: string, party: Party): Testimony[] {
+    const w = this.witness(witnessId);
+    const s = this.ws(witnessId);
+    return w.direct.filter(
+      (t) =>
+        !s.used.includes(t.id) &&
+        !(t.group && s.closedGroups.includes(t.group)) &&
+        !this.excluded(t.excludedBy) &&
+        this.meets(t.requires, party),
+    );
+  }
+
+  availableCross(witnessId: string, party: Party): CrossLine[] {
+    const w = this.witness(witnessId);
+    const s = this.ws(witnessId);
+    return w.cross.filter(
+      (x) =>
+        !s.used.includes(x.id) &&
+        !(x.group && s.closedGroups.includes(x.group)) &&
+        !this.excluded(x.excludedBy) &&
+        this.meets(x.requires, party) &&
+        (x.kind !== 'impeach' || !x.after || this.state.record.includes(x.after)) &&
+        TUNING.cost[x.kind] <= this.state.ap[party],
+    );
+  }
+
+  availableExhibits(party: Party): Evidence[] {
+    const stand = this.state.stand;
+    if (!stand) return [];
+    return this.c.evidence.filter(
+      (e) =>
+        e.side === party &&
+        e.through.includes(stand) &&
+        !this.state.entered.includes(e.id) &&
+        !this.excluded(e.excludedBy) &&
+        this.meets(e.requires, party) &&
+        TUNING.cost.exhibit <= this.state.ap[party],
+    );
+  }
+
+  canRecess(party: Party): boolean {
+    const stand = this.state.stand;
+    return (
+      !!stand &&
+      !this.state.recessUsed[party] &&
+      this.state.ap[party] >= TUNING.cost.recess &&
+      this.witness(stand).calledBy === party &&
+      !this.ws(stand).broken
+    );
+  }
+
+  /** What the player has to decide now. */
+  get prompt(): Prompt {
+    const s = this.state;
+    if (s.verdict) return 'done';
+    if (s.pending) return 'objection';
+    if (s.phase === 'opening') return 'themes';
+    if (s.phase === 'closing') return 'closing';
+    if (!s.stand) return 'call';
+    return s.exam === 'direct' ? 'direct' : 'cross';
+  }
+
+  /** Every action the player can take right now. */
+  choices(): Choice[] {
+    const s = this.state;
+    const p = this.player;
+    const out: Choice[] = [];
+    switch (this.prompt) {
+      case 'themes': {
+        // The interface offers the theory's themes; `themes` takes two ids.
+        for (const t of this.theory.themes) out.push({ action: { type: 'themes', ids: [t.id] }, label: t.label, cost: 0 });
+        break;
+      }
+      case 'call': {
+        for (const w of this.callable(p)) out.push({ action: { type: 'call', witness: w.id }, label: `Call ${this.name(w.id)}`, cost: 0 });
+        out.push({ action: { type: 'rest' }, label: 'Close your case', cost: 0 });
+        break;
+      }
+      case 'direct':
+      case 'cross': {
+        const stand = s.stand as string;
+        if (s.exam === 'direct') {
+          for (const t of this.availableTestimony(stand, p)) {
+            if (TUNING.cost.question <= s.ap[p]) out.push({ action: { type: 'ask', id: t.id }, label: t.topic, cost: TUNING.cost.question, tag: 'question' });
+          }
+        } else {
+          for (const x of this.availableCross(stand, p)) out.push({ action: { type: 'cross', id: x.id }, label: x.topic, cost: TUNING.cost[x.kind], tag: x.kind });
+        }
+        for (const e of this.availableExhibits(p)) out.push({ action: { type: 'exhibit', id: e.id }, label: `Enter ${e.name}`, cost: TUNING.cost.exhibit, tag: 'exhibit' });
+        if (this.canRecess(p)) out.push({ action: { type: 'recess' }, label: 'Ask for a recess', cost: TUNING.cost.recess, tag: 'recess' });
+        out.push({ action: { type: 'finish' }, label: 'Nothing further for this witness', cost: 0, tag: 'finish' });
+        out.push({ action: { type: 'rest' }, label: 'Rest for this phase', cost: 0, tag: 'rest' });
+        break;
+      }
+      case 'objection': {
+        if (s.ap[p] >= TUNING.cost.object) {
+          for (const g of GROUNDS) out.push({ action: { type: 'object', ground: g }, label: `Object: ${g}`, cost: TUNING.cost.object, tag: g });
+        }
+        if (this.canRecess(p)) out.push({ action: { type: 'recess' }, label: 'Ask for a recess', cost: TUNING.cost.recess, tag: 'recess' });
+        out.push({ action: { type: 'allow' }, label: 'Let it go', cost: 0 });
+        break;
+      }
+      case 'closing': {
+        for (const pt of this.c.closing.filter((x) => x.party === p)) out.push({ action: { type: 'close', ids: [pt.id] }, label: pt.label, cost: TUNING.cost.closingPoint });
+        break;
+      }
+      case 'done':
+        break;
+    }
+    return out;
+  }
+
+  /** Number of themes the player picks in the opening. */
+  get themeCount(): number {
+    return Math.min(2, this.theory.themes.length);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Player actions
+
+  act(action: Action): void {
+    const s = this.state;
+    const p = this.player;
+    const prompt = this.prompt;
+    switch (action.type) {
+      case 'themes': {
+        if (prompt !== 'themes') throw new Error('Not choosing themes now');
+        const ids = [...new Set(action.ids)];
+        if (ids.length !== this.themeCount || !ids.every((id) => this.theory.themes.some((t) => t.id === id))) {
+          throw new Error(`Pick ${this.themeCount} themes from the theory`);
+        }
+        s.themes[p] = ids;
+        this.openings();
+        break;
+      }
+      case 'call': {
+        if (prompt !== 'call') throw new Error('Not calling witnesses now');
+        if (!this.callable(p).some((w) => w.id === action.witness)) throw new Error('That witness cannot be called');
+        this.call(p, action.witness);
+        break;
+      }
+      case 'ask': {
+        if (prompt !== 'direct') throw new Error('Not in direct examination');
+        const t = this.availableTestimony(s.stand as string, p).find((x) => x.id === action.id);
+        if (!t || s.ap[p] < TUNING.cost.question) throw new Error('That question is not available');
+        this.askBegin(p, 'testimony', t.id);
+        break;
+      }
+      case 'cross': {
+        if (prompt !== 'cross') throw new Error('Not in cross-examination');
+        const x = this.availableCross(s.stand as string, p).find((y) => y.id === action.id);
+        if (!x) throw new Error('That line is not available');
+        this.askBegin(p, 'cross', x.id);
+        break;
+      }
+      case 'exhibit': {
+        if (prompt !== 'direct' && prompt !== 'cross') throw new Error('No witness to enter it through');
+        const e = this.availableExhibits(p).find((x) => x.id === action.id);
+        if (!e) throw new Error('That exhibit is not available');
+        this.enterExhibit(p, e);
+        break;
+      }
+      case 'object':
+      case 'allow': {
+        if (prompt !== 'objection' || !s.pending) throw new Error('Nothing to object to');
+        if (action.type === 'object' && s.ap[p] < TUNING.cost.object) throw new Error('Not enough action points');
+        const pending = s.pending;
+        s.pending = null;
+        this.askResolve(pending, action.type === 'object' ? action.ground : null);
+        break;
+      }
+      case 'recess': {
+        if (!this.canRecess(p)) throw new Error('No recess available');
+        this.recess(p);
+        break;
+      }
+      case 'finish': {
+        if (prompt !== 'direct' && prompt !== 'cross') throw new Error('No examination to finish');
+        this.say(this.speakerFor(p), STOCK.noFurther, stockId(this.speakerFor(p), 'noFurther'));
+        this.finishExam();
+        break;
+      }
+      case 'rest': {
+        if (prompt !== 'call' && prompt !== 'direct' && prompt !== 'cross') throw new Error('Nothing to rest from');
+        this.rest(p);
+        break;
+      }
+      case 'close': {
+        if (prompt !== 'closing') throw new Error('Not in closing');
+        const max = Math.max(0, s.ap[p]);
+        const ids = [...new Set(action.ids)];
+        if (ids.length > max) throw new Error(`You can make ${max} points`);
+        if (!ids.every((id) => this.c.closing.some((pt) => pt.id === id && pt.party === p))) throw new Error('Unknown closing point');
+        this.close(p, ids);
+        break;
+      }
+    }
+    this.run();
+  }
+
+  // ---------------------------------------------------------------------------
+  // The flow: runs opposing counsel until the player has a decision.
+
+  private run(): void {
+    const s = this.state;
+    for (let guard = 0; guard < 10000; guard++) {
+      if (s.verdict || s.pending) return this.sync();
+      if (s.phase === 'opening') {
+        if (s.themes[this.player].length === 0) return this.sync();
+        this.startCasePhase('claim-case');
+        continue;
+      }
+      if (s.phase === 'closing') {
+        // The defence closes first, then the side carrying the burden.
+        let progressed = false;
+        for (const party of ['defence', 'claim'] as Party[]) {
+          if (s.closed[party]) continue;
+          if (party === this.player) return this.sync();
+          this.close(party, opponentClosing(this));
+          progressed = true;
+          break;
+        }
+        if (progressed) continue;
+        this.finishTrial();
+        continue;
+      }
+      const caller = this.caller;
+      if (!caller) return this.sync();
+      if (!s.stand) {
+        if (s.rested[caller] || this.callable(caller).length === 0) {
+          this.startCasePhase(s.phase === 'claim-case' ? 'defence-case' : 'closing');
+          continue;
+        }
+        if (caller === this.player) return this.sync();
+        const next = this.callable(caller)[0] as Witness;
+        this.call(caller, next.id);
+        continue;
+      }
+      const examiner = this.examiner as Party;
+      if (s.rested[examiner] || s.ap[examiner] < TUNING.cost.question) {
+        this.finishExam();
+        continue;
+      }
+      if (examiner === this.player) return this.sync();
+      const move = chooseOpponentAction(this, this.rng);
+      if (move.type === 'finish') {
+        this.say(this.speakerFor(examiner), STOCK.noFurther, stockId(this.speakerFor(examiner), 'noFurther'));
+        this.finishExam();
+      } else if (move.type === 'exhibit') {
+        const e = this.c.evidence.find((x) => x.id === move.id) as Evidence;
+        this.enterExhibit(examiner, e);
+      } else {
+        this.askBegin(examiner, move.type === 'ask' ? 'testimony' : 'cross', move.id);
+      }
+    }
+    throw new Error('Trial flow did not settle');
+  }
+
+  private sync(): void {
+    this.state.rng = this.rng.save();
+  }
+
+  private startCasePhase(phase: Phase): void {
+    const s = this.state;
+    s.phase = phase;
+    s.stand = null;
+    s.exam = null;
+    s.rested = { claim: false, defence: false };
+    if (phase === 'closing') {
+      this.emit({ kind: 'phase', text: 'Closing arguments' });
+      for (const party of ['claim', 'defence'] as Party[]) s.ap[party] = this.budget(TUNING.ap.closing, party, 'closing');
+      return;
+    }
+    const caller: Party = phase === 'claim-case' ? 'claim' : 'defence';
+    const n = this.callable(caller).length;
+    const label = this.caseLabel(caller);
+    this.emit({ kind: 'phase', text: label });
+    for (const party of ['claim', 'defence'] as Party[]) {
+      s.ap[party] = this.budget(TUNING.ap.caseBase + TUNING.ap.perWitness * n, party, 'case');
+    }
+  }
+
+  partyName(party: Party): string {
+    if (party === 'claim') return this.c.kind === 'criminal' ? 'The Crown' : 'The plaintiff';
+    return this.c.kind === 'criminal' ? 'The defence' : 'The defendant';
+  }
+
+  caseLabel(party: Party): string {
+    if (party === 'claim') return this.c.kind === 'criminal' ? "The Crown's case" : "The plaintiff's case";
+    return this.c.kind === 'criminal' ? "The defence's case" : "The defendant's case";
+  }
+
+  private budget(base: number, party: Party, phase: 'case' | 'closing'): number {
+    const override = this.c.ap?.[phase];
+    const b = override ?? base;
+    const mod = Math.trunc((this.state.patience[party] - 50) / TUNING.ap.patienceStep);
+    return Math.max(phase === 'closing' ? 1 : 2, b + mod);
+  }
+
+  private openings(): void {
+    for (const party of ['claim', 'defence'] as Party[]) {
+      for (const theme of this.themesFor(party)) {
+        if (theme.lines?.length) for (const id of theme.lines) this.line(id);
+        else this.say(this.speakerFor(party), `Your Honour, keep one thing in mind: ${theme.label}.`);
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Actions shared by both sides
+
+  private call(party: Party, witnessId: string): void {
+    const s = this.state;
+    this.say(this.speakerFor(party), STOCK.callWitness(this.name(witnessId)), stockId(this.speakerFor(party), 'call'));
+    this.ws(witnessId).called = true;
+    s.stand = witnessId;
+    s.exam = 'direct';
+  }
+
+  private finishExam(): void {
+    const s = this.state;
+    if (s.exam === 'direct') {
+      s.exam = 'cross';
+      const crosser = this.examiner as Party;
+      if (s.rested[crosser] || s.ap[crosser] < TUNING.cost.question) {
+        s.stand = null;
+        s.exam = null;
+      }
+      return;
+    }
+    s.stand = null;
+    s.exam = null;
+  }
+
+  private rest(party: Party): void {
+    const s = this.state;
+    const banked = Math.max(0, s.ap[party]) * TUNING.patience.restPerAP;
+    this.bumpPatience(party, banked);
+    s.ap[party] = 0;
+    s.rested[party] = true;
+    this.say(this.speakerFor(party), STOCK.rested(this.partyName(party)), stockId(this.speakerFor(party), 'rest'));
+    this.emit({ kind: 'note', text: `${party === this.player ? 'You rest' : 'Opposing counsel rests'}${banked ? ` (+${banked} patience)` : ''}.` });
+    // A side that rests mid-examination ends it.
+    if (s.stand && this.examiner === party) this.finishExam();
+  }
+
+  private recess(party: Party): void {
+    const s = this.state;
+    const stand = s.stand as string;
+    s.ap[party] -= TUNING.cost.recess;
+    s.recessUsed[party] = true;
+    const ws = this.ws(stand);
+    ws.composure = Math.min(this.witness(stand).composure, ws.composure + TUNING.recessComposure);
+    this.say(this.c.judge.id, STOCK.recess, stockId(this.c.judge.id, 'recess'));
+    this.emit({ kind: 'note', text: `${this.name(stand)} steadies (composure ${Math.round(ws.composure)}).` });
+  }
+
+  private askBegin(asker: Party, kind: 'testimony' | 'cross', id: string): void {
+    const s = this.state;
+    const stand = s.stand as string;
+    const item = kind === 'testimony' ? this.findTestimony(stand, id) : this.findCross(stand, id);
+    const cost = kind === 'testimony' ? TUNING.cost.question : TUNING.cost[(item as CrossLine).kind];
+    s.ap[asker] -= cost;
+    const [question] = item.lines;
+    if (question) this.line(question);
+    const objector = other(asker);
+    const pending: Pending = { asker, kind, id };
+    if (objector === this.player) {
+      if (s.ap[objector] >= TUNING.cost.object || this.canRecess(objector)) {
+        s.pending = pending;
+        return;
+      }
+      this.askResolve(pending, null);
+      return;
+    }
+    const ground = s.ap[objector] >= TUNING.cost.object ? opponentObjects(this, item.objection, this.rng) : null;
+    this.askResolve(pending, ground);
+  }
+
+  private findTestimony(witnessId: string, id: string): Testimony {
+    const t = this.witness(witnessId).direct.find((x) => x.id === id);
+    if (!t) throw new Error(`Unknown testimony "${id}"`);
+    return t;
+  }
+
+  private findCross(witnessId: string, id: string): CrossLine {
+    const x = this.witness(witnessId).cross.find((y) => y.id === id);
+    if (!x) throw new Error(`Unknown cross line "${id}"`);
+    return x;
+  }
+
+  private askResolve(pending: Pending, ground: Ground | null): void {
+    const s = this.state;
+    const stand = s.stand as string;
+    const item = pending.kind === 'testimony' ? this.findTestimony(stand, pending.id) : this.findCross(stand, pending.id);
+    const ws = this.ws(stand);
+    if (ground) {
+      const objector = other(pending.asker);
+      s.ap[objector] -= TUNING.cost.object;
+      const speaker = this.speakerFor(objector);
+      this.say(speaker, STOCK.object(ground), stockId(speaker, `object.${ground}`));
+      const right = item.objection === ground;
+      const judgeErrs = right && this.rng.chance(this.c.judge.errorRate);
+      if (right && !judgeErrs) {
+        this.say(this.c.judge.id, STOCK.sustained, stockId(this.c.judge.id, 'sustained'), 'stern');
+        this.bumpPatience(objector, TUNING.patience.goodObjection);
+        ws.used.push(item.id); // struck: it can't be asked again, but a proper version can
+        this.emit({ kind: 'ruling', text: 'Sustained' });
+        return;
+      }
+      this.say(this.c.judge.id, STOCK.overruled, stockId(this.c.judge.id, 'overruled'));
+      this.emit({ kind: 'ruling', text: 'Overruled' });
+      if (judgeErrs) {
+        s.errors.push({ kind: 'good-objection-overruled', against: objector, ground, item: item.id, witness: stand });
+      } else {
+        this.bumpPatience(objector, -this.penalty(TUNING.patience.wrongObjection));
+      }
+    }
+    if (pending.kind === 'testimony') this.answerTestimony(pending.asker, stand, item as Testimony);
+    else this.answerCross(pending.asker, stand, item as CrossLine);
+    // The side whose witness was just crossed may call a recess.
+    if (pending.kind === 'cross' && pending.asker === this.player && !s.verdict) {
+      const owner = this.opponent;
+      if (this.canRecess(owner) && opponentRecesses(this)) this.recess(owner);
+    }
+  }
+
+  private answerTestimony(asker: Party, stand: string, t: Testimony): void {
+    const ws = this.ws(stand);
+    for (const id of t.lines.slice(1)) this.line(id);
+    ws.used.push(t.id);
+    ws.heard.push(t.id);
+    if (t.group) ws.closedGroups.push(t.group);
+    this.addRecord(`said:${t.id}`);
+    const moved = this.applyEffects(t.effects, asker, ws.credibility / 100);
+    if (moved < 0.5) this.wasted(asker);
+  }
+
+  private answerCross(asker: Party, stand: string, x: CrossLine): void {
+    const w = this.witness(stand);
+    const ws = this.ws(stand);
+    ws.used.push(x.id);
+    if (x.group) ws.closedGroups.push(x.group);
+    if (x.kind === 'question') {
+      for (const id of x.lines.slice(1)) this.line(id);
+      this.addRecord(`said:${x.id}`);
+      const moved = this.applyEffects(x.effects, asker, ws.credibility / 100);
+      if (moved < 0.5) this.wasted(asker);
+      return;
+    }
+    if (x.kind === 'press') {
+      const chance = TUNING.press.baseChance + TUNING.press.shakenBonus * (1 - ws.composure / 100);
+      if (ws.broken || this.rng.chance(chance)) {
+        for (const id of x.lines.slice(1)) this.line(id);
+        this.addRecord(`said:${x.id}`);
+        this.applyEffects(x.effects, asker, 1);
+        ws.composure = Math.max(0, ws.composure - (x.composure ?? 25));
+        if (w.sympathetic) {
+          this.bumpPatience(asker, -this.penalty(TUNING.patience.bullying));
+          this.emit({ kind: 'note', text: `The judge frowns: ${this.name(stand)} is a sympathetic witness.` });
+        }
+        if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);
+      } else {
+        if (x.holdLines?.length) for (const id of x.holdLines) this.line(id);
+        else this.say(stand, STOCK.hold, stockId(stand, 'hold'));
+        this.emit({ kind: 'note', text: `${this.name(stand)} holds firm.` });
+        const back: Effects = {};
+        for (const [k, v] of Object.entries(x.effects)) back[k] = -v * TUNING.press.backlash;
+        this.applyEffects(back, null, 1);
+        this.bumpPatience(asker, -this.penalty(TUNING.patience.failedPress));
+        ws.composure = Math.max(0, ws.composure - Math.round((x.composure ?? 25) / 3));
+      }
+      return;
+    }
+    // Impeach: confront the witness with a prior statement or an exhibit.
+    for (const id of x.lines.slice(1)) this.line(id);
+    this.addRecord(`impeached:${x.id}`);
+    this.applyEffects(x.effects, asker, 1);
+    const lost = Math.min(ws.credibility, x.credibility ?? 30);
+    ws.credibility -= lost;
+    ws.composure = Math.max(0, ws.composure - (x.composure ?? 10));
+    // Lost credibility takes back part of what they said earlier.
+    const retro: Effects = {};
+    for (const tid of ws.heard) {
+      const t = w.direct.find((d) => d.id === tid);
+      if (!t) continue;
+      for (const [k, v] of Object.entries(t.effects)) retro[k] = (retro[k] ?? 0) - (v * lost) / 100;
+    }
+    if (Object.keys(retro).length) this.applyEffects(retro, asker, 1, false);
+    this.emit({ kind: 'note', text: `${this.name(stand)}'s credibility drops to ${Math.round(ws.credibility)}.` });
+    if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);
+  }
+
+  private breakWitness(asker: Party, stand: string): void {
+    const w = this.witness(stand);
+    const ws = this.ws(stand);
+    ws.broken = true;
+    this.addRecord(`broken:${stand}`);
+    this.emit({ kind: 'note', text: `${this.name(stand)} breaks down.` });
+    if (w.broken) {
+      for (const id of w.broken.lines) this.line(id);
+      this.applyEffects(w.broken.effects, asker, 1);
+    }
+  }
+
+  private enterExhibit(party: Party, e: Evidence): void {
+    const s = this.state;
+    s.ap[party] -= TUNING.cost.exhibit;
+    s.entered.push(e.id);
+    this.addRecord(`exhibit:${e.id}`);
+    if (e.lines?.length) for (const id of e.lines) this.line(id);
+    else this.say(this.speakerFor(party), `I'd like to enter ${e.name} as an exhibit.`);
+    this.emit({ kind: 'note', text: `${e.name} is entered as an exhibit.` });
+    this.applyEffects(e.effects, party, 1);
+  }
+
+  private close(party: Party, ids: string[]): void {
+    const s = this.state;
+    const themeIssues = new Set(this.themesFor(party).flatMap((t) => t.issues));
+    for (const id of ids) {
+      const pt = this.c.closing.find((x) => x.id === id && x.party === party);
+      if (!pt) continue;
+      s.ap[party] -= TUNING.cost.closingPoint;
+      if (pt.lines?.length) for (const lid of pt.lines) this.line(lid);
+      else this.say(this.speakerFor(party), pt.label);
+      const proved = pt.needs.every((n) => s.record.includes(n));
+      if (proved) {
+        const bonus = themeIssues.has(pt.issue) ? TUNING.themeBonus : 1;
+        this.applyEffects({ [pt.issue]: pt.delta * bonus }, null, 1);
+      } else {
+        this.emit({ kind: 'note', text: `"${pt.label}" isn't on the record. It backfires.` });
+        this.applyEffects({ [pt.issue]: -pt.delta * TUNING.unprovenBackfire }, null, 1);
+        this.bumpPatience(party, -this.penalty(TUNING.patience.unprovenPoint));
+      }
+    }
+    s.closed[party] = true;
+  }
+
+  private finishTrial(): void {
+    const s = this.state;
+    s.phase = 'verdict';
+    s.verdict = decideVerdict(this.c, s.proof);
+    this.emit({ kind: 'phase', text: 'Verdict' });
+    this.emit({ kind: 'verdict', text: s.verdict.label, speaker: this.c.judge.id });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Bookkeeping
+
+  /**
+   * Apply proof changes. `cause` gets its theme bonus on effects that help it.
+   * Returns the total amount of proof that moved.
+   */
+  private applyEffects(effects: Effects, cause: Party | null, scale: number, useThemes = true): number {
+    const s = this.state;
+    const themeIssues = cause && useThemes ? new Set(this.themesFor(cause).flatMap((t) => t.issues)) : new Set<string>();
+    const applied: Effects = {};
+    let total = 0;
+    for (const [issue, raw] of Object.entries(effects)) {
+      if (!(issue in s.proof)) continue;
+      let d = raw * scale;
+      const helps = cause !== null && (cause === 'claim' ? d > 0 : d < 0);
+      if (helps && themeIssues.has(issue)) d *= TUNING.themeBonus;
+      const before = s.proof[issue] as number;
+      const after = clamp(Math.round((before + d) * 10) / 10, 0, 100);
+      s.proof[issue] = after;
+      if (after !== before) {
+        applied[issue] = Math.round((after - before) * 10) / 10;
+        total += Math.abs(after - before);
+      }
+    }
+    if (total > 0) this.emit({ kind: 'proof', text: '', effects: applied });
+    return total;
+  }
+
+  private wasted(party: Party): void {
+    this.bumpPatience(party, -this.penalty(TUNING.patience.wastedQuestion));
+  }
+
+  private penalty(base: number): number {
+    return Math.round(base * (1 + (TUNING.patience.strictScale - 1) * this.c.judge.strictness));
+  }
+
+  private bumpPatience(party: Party, delta: number): void {
+    const s = this.state;
+    const before = s.patience[party];
+    s.patience[party] = clamp(before + delta, 0, TUNING.patience.max);
+    // A judge who has run out of patience cuts counsel off for the phase.
+    if (s.patience[party] <= 0 && before > 0) {
+      s.ap[party] = 0;
+      this.say(this.c.judge.id, STOCK.cutOff, stockId(this.c.judge.id, 'cutOff'), 'angry');
+    }
+  }
+
+  private addRecord(id: string): void {
+    if (!this.state.record.includes(id)) this.state.record.push(id);
+  }
+
+  private line(id: string): void {
+    const l = this.lines.get(id);
+    if (!l) throw new Error(`Missing script line "${id}"`);
+    this.emit({ kind: 'line', text: l.text, speaker: l.speaker, lineId: l.id, ...(l.emotion ? { emotion: l.emotion } : {}) });
+  }
+
+  private say(speaker: string, text: string, lineId?: string, emotion?: Emotion): void {
+    this.emit({ kind: 'line', text, speaker, ...(lineId ? { lineId } : {}), ...(emotion ? { emotion } : {}) });
+  }
+
+  private emit(e: TrialEvent): void {
+    this.state.log.push(e);
+  }
+}
