@@ -1,0 +1,1827 @@
+{
+  "id": "d1-05-warm-car",
+  "title": "R. v. Arcand",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Care or control of a vehicle over the legal limit",
+    "summary": "After her office party at the Sallow Grand Hotel, Simone Arcand, 41, was found asleep in the driver's seat of her running car in the hotel parkade at minus thirty-four. Two breath tests put her over the limit. She never drove; she says she was waiting for a cab.",
+    "client": "arcand",
+    "prepDays": 4,
+    "lines": [
+      "d1-05.intake.amadi.01",
+      "d1-05.intake.amadi.02",
+      "d1-05.intake.player.01",
+      "d1-05.intake.amadi.03",
+      "d1-05.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-05.outcome.lisle.01",
+      "d1-05.outcome.arcand.01",
+      "d1-05.outcome.amadi.01"
+    ],
+    "loss": [
+      "d1-05.outcome.lisle.02",
+      "d1-05.outcome.arcand.02",
+      "d1-05.outcome.amadi.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "arcand",
+      "name": "Simone Arcand",
+      "role": "the accused, 41, accountant"
+    },
+    {
+      "id": "pettigrew",
+      "name": "Arlo Pettigrew",
+      "role": "security guard, the Sallow Grand Hotel"
+    },
+    {
+      "id": "natarajan",
+      "name": "Constable Meera Natarajan",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "amundsen",
+      "name": "Constable Felix Amundsen",
+      "role": "qualified breath technician, Carrow Police Service"
+    },
+    {
+      "id": "moss",
+      "name": "Declan Moss",
+      "role": "the accused's coworker"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [],
+    "themes": [
+      {
+        "id": "drivers-seat",
+        "label": "Driver's seat, engine running",
+        "issues": [
+          "control"
+        ],
+        "lines": [
+          "d1-05.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "twice",
+        "label": "Over the limit, twice",
+        "issues": [
+          "impaired"
+        ],
+        "lines": [
+          "d1-05.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "one-shift",
+        "label": "One shift of the gears from the road",
+        "issues": [
+          "control"
+        ],
+        "lines": [
+          "d1-05.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "control",
+      "name": "Care or control",
+      "question": "Was there a real risk Simone Arcand would drive?",
+      "start": 85
+    },
+    {
+      "id": "impaired",
+      "name": "Over the limit",
+      "question": "Was she over the legal limit while in the car?",
+      "start": 84
+    },
+    {
+      "id": "procedure",
+      "name": "The breath tests",
+      "question": "Were the breath tests done properly?",
+      "start": 88
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-report"
+    ],
+    "leads": [
+      {
+        "id": "meet-simone",
+        "label": "Meet Simone at her office",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She's been suspended from driving. She takes the bus now and hates it.",
+        "summary": "Simone booked a cab at 11:42 (a 50-minute wait at minus thirty-four), found the lobby locked, and went to her car to wait warm. The back seat was full of file boxes, so she reclined the driver's seat. A coworker, Declan Moss, walked her to the parkade.",
+        "reveals": [
+          "fact:cab",
+          "fact:boxes",
+          "fact:declan"
+        ],
+        "lines": [
+          "d1-05.lead.arcand.01",
+          "d1-05.lead.arcand.02",
+          "d1-05.lead.arcand.03"
+        ]
+      },
+      {
+        "id": "cab-records",
+        "label": "Get the cab company's booking record",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Ride apps keep every booking, and every note a customer types.",
+        "requires": [
+          "fact:cab"
+        ],
+        "summary": "Booked 11:42 p.m. Driver assigned 12:31, arrived 12:44 (the police were already there). Customer's note to the driver: \"I'm in my car, silver Civic, parkade level 2.\"",
+        "reveals": [
+          "ev:cab-log"
+        ],
+        "lines": [
+          "d1-05.lead.player.01"
+        ]
+      },
+      {
+        "id": "talk-declan",
+        "label": "Talk to Declan Moss",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The coworker who walked her out. He feels terrible about it.",
+        "requires": [
+          "fact:declan"
+        ],
+        "summary": "Declan saw the cab booking on her phone at the parkade door. She said, \"I'll wait in the car, it's warm.\" He'll testify.",
+        "reveals": [
+          "fact:declan-saw"
+        ],
+        "lines": [
+          "d1-05.lead.moss.01"
+        ]
+      },
+      {
+        "id": "breath-video",
+        "label": "Request the breath room's video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The breath room has a camera with a clock in the corner.",
+        "summary": "Simone arrives in the breath room at 1:01 a.m. She hiccups at 1:04. The first sample is taken at 1:07: six minutes after she arrived, not fifteen.",
+        "reveals": [
+          "ev:breath-video"
+        ],
+        "lines": [
+          "d1-05.lead.player.02"
+        ]
+      },
+      {
+        "id": "calibration",
+        "label": "Ask for the breath instrument's maintenance records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Machines drift. Somebody is supposed to check them.",
+        "summary": "Calibrated on schedule, every check in range. The machine was fine.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-05.lead.player.03"
+        ]
+      },
+      {
+        "id": "visit-parkade",
+        "label": "Stand in the parkade at midnight",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "See what her choices were at that hour, in that cold.",
+        "summary": "The parkade is unheated and open to the wind. At midnight the hotel locks its lobby doors to everyone but guests with a key card. The nearest open business is a twenty-minute walk.",
+        "reveals": [
+          "fact:lobby-locked"
+        ],
+        "lines": [
+          "d1-05.lead.player.04"
+        ]
+      },
+      {
+        "id": "ask-guard",
+        "label": "Ask the hotel's security guard what he saw",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He knocked on her window. His report is two lines long.",
+        "summary": "Arlo Pettigrew's written report says she \"reached toward the door\" when he knocked. The window button is on the door.",
+        "reveals": [
+          "fact:window-button"
+        ],
+        "lines": [
+          "d1-05.lead.pettigrew.01",
+          "d1-05.lead.player.05"
+        ]
+      },
+      {
+        "id": "ask-natarajan",
+        "label": "Ask Constable Natarajan about her notes",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "You've read her notes before. They were very tidy.",
+        "summary": "Her impairment \"observations\" are a pre-printed checklist with every box ticked, including \"unsteady on feet\". She ticked it at the car, before Simone stood up.",
+        "reveals": [
+          "fact:checklist"
+        ],
+        "lines": [
+          "d1-05.lead.natarajan.01",
+          "d1-05.lead.natarajan.02"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-breath",
+      "label": "Exclude the breath results",
+      "argument": "A breath technician must watch the subject for fifteen minutes so that alcohol in the mouth (from a burp or a hiccup) can't push the reading up. The room's own video shows six minutes and a hiccup. Needs the video.",
+      "requires": [
+        "ev:breath-video"
+      ],
+      "grantedLines": [
+        "d1-05.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d1-05.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to careless driving: a provincial ticket",
+    "terms": "The criminal charge is withdrawn. Simone pays a $575 fine under the provincial traffic act and takes six demerit points. No criminal record.",
+    "pressure": {
+      "ids": [
+        "ev:cab-log",
+        "ev:breath-video",
+        "fact:lobby-locked",
+        "fact:declan-saw"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-05.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "waiting-warm",
+      "label": "Waiting for a cab where it was warm",
+      "summary": "Simone did the responsible thing: she booked a cab. Then she sat somewhere warm at minus thirty-four and fell asleep. Asleep in a parked car isn't a real risk of driving.",
+      "themes": [
+        {
+          "id": "thirty-four",
+          "label": "Thirty-four below",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d1-05.opening.player.01"
+          ]
+        },
+        {
+          "id": "called-cab",
+          "label": "She called a cab",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d1-05.opening.player.02"
+          ]
+        },
+        {
+          "id": "asleep",
+          "label": "Asleep isn't driving",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d1-05.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cab-coming",
+      "label": "The cab was on its way",
+      "requires": [
+        "ev:cab-log"
+      ],
+      "shift": {
+        "control": -3
+      },
+      "summary": "The cab company's own record shows the booking, the fifty-minute wait, and her note to the driver: \"I'm in my car, silver Civic.\" There was never a plan to drive.",
+      "themes": [
+        {
+          "id": "silver-civic",
+          "label": "\"I'm in my car, silver Civic\"",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d1-05.opening.player.04"
+          ]
+        },
+        {
+          "id": "fifty-minutes",
+          "label": "Fifty minutes at minus thirty-four",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d1-05.opening.player.05"
+          ]
+        },
+        {
+          "id": "locked-out",
+          "label": "The lobby was locked",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d1-05.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bad-test",
+      "label": "The breath tests can't be trusted",
+      "requires": [
+        "ev:breath-video"
+      ],
+      "shift": {
+        "procedure": -3
+      },
+      "summary": "The breath room's own video shows six minutes of observation instead of fifteen, and a hiccup three minutes before the first sample. The readings may be measuring her mouth, not her blood.",
+      "themes": [
+        {
+          "id": "six-minutes",
+          "label": "Six minutes, not fifteen",
+          "issues": [
+            "procedure"
+          ],
+          "lines": [
+            "d1-05.opening.player.07"
+          ]
+        },
+        {
+          "id": "hiccup",
+          "label": "A hiccup at 1:04",
+          "issues": [
+            "procedure",
+            "impaired"
+          ],
+          "lines": [
+            "d1-05.opening.player.08"
+          ]
+        },
+        {
+          "id": "tick-boxes",
+          "label": "Ticked boxes aren't observations",
+          "issues": [
+            "impaired"
+          ],
+          "lines": [
+            "d1-05.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "pettigrew",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "pet-saw",
+          "topic": "What he saw in the parkade",
+          "effects": {
+            "control": 4
+          },
+          "lines": [
+            "d1-05.direct.achterberg.01",
+            "d1-05.direct.pettigrew.01"
+          ]
+        },
+        {
+          "id": "pet-gear",
+          "topic": "What she did when he knocked",
+          "effects": {
+            "control": 6
+          },
+          "lines": [
+            "d1-05.direct.achterberg.02",
+            "d1-05.direct.pettigrew.02"
+          ]
+        },
+        {
+          "id": "pet-desk",
+          "topic": "What the front desk told him",
+          "effects": {
+            "impaired": 4
+          },
+          "objection": "hearsay",
+          "lines": [
+            "d1-05.direct.achterberg.03",
+            "d1-05.direct.pettigrew.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pet-asleep",
+          "kind": "question",
+          "topic": "What she was doing when he found her",
+          "effects": {
+            "control": -3
+          },
+          "lines": [
+            "d1-05.cross.player.01",
+            "d1-05.cross.pettigrew.01"
+          ]
+        },
+        {
+          "id": "pet-lights",
+          "kind": "question",
+          "topic": "Which lights were on",
+          "effects": {
+            "control": -2
+          },
+          "lines": [
+            "d1-05.cross.player.02",
+            "d1-05.cross.pettigrew.02"
+          ]
+        },
+        {
+          "id": "pet-door",
+          "kind": "impeach",
+          "topic": "His report says \"toward the door\"",
+          "effects": {
+            "control": -8
+          },
+          "credibility": 30,
+          "after": "said:pet-gear",
+          "requires": [
+            "fact:window-button"
+          ],
+          "lines": [
+            "d1-05.cross.player.03",
+            "d1-05.cross.pettigrew.03"
+          ]
+        },
+        {
+          "id": "pet-lobby",
+          "kind": "question",
+          "topic": "Whether the lobby was open to her",
+          "effects": {
+            "control": -4
+          },
+          "requires": [
+            "fact:lobby-locked"
+          ],
+          "lines": [
+            "d1-05.cross.player.04",
+            "d1-05.cross.pettigrew.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "control": -6
+        },
+        "lines": [
+          "d1-05.broken.pettigrew.01"
+        ]
+      }
+    },
+    {
+      "id": "natarajan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "nat-found",
+          "topic": "How she found the accused",
+          "effects": {
+            "control": 5
+          },
+          "lines": [
+            "d1-05.direct.achterberg.04",
+            "d1-05.direct.natarajan.01"
+          ]
+        },
+        {
+          "id": "nat-signs",
+          "topic": "Signs of impairment",
+          "effects": {
+            "impaired": 5
+          },
+          "lines": [
+            "d1-05.direct.achterberg.05",
+            "d1-05.direct.natarajan.02"
+          ]
+        },
+        {
+          "id": "nat-admit",
+          "topic": "Whether she admitted drinking and driving",
+          "effects": {
+            "control": 5,
+            "impaired": 3
+          },
+          "objection": "leading",
+          "lines": [
+            "d1-05.direct.achterberg.06",
+            "d1-05.direct.natarajan.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "nat-cab",
+          "kind": "question",
+          "topic": "What she said about getting home",
+          "effects": {
+            "control": -5
+          },
+          "lines": [
+            "d1-05.cross.player.05",
+            "d1-05.cross.natarajan.01"
+          ]
+        },
+        {
+          "id": "nat-sheet",
+          "kind": "impeach",
+          "topic": "A pre-printed sheet, ticked before she stood up",
+          "effects": {
+            "impaired": -7
+          },
+          "credibility": 30,
+          "after": "said:nat-signs",
+          "requires": [
+            "fact:checklist"
+          ],
+          "lines": [
+            "d1-05.cross.player.06",
+            "d1-05.cross.natarajan.02"
+          ]
+        },
+        {
+          "id": "nat-boxes",
+          "kind": "question",
+          "topic": "What was in the back seat",
+          "effects": {
+            "control": -3
+          },
+          "requires": [
+            "fact:boxes"
+          ],
+          "lines": [
+            "d1-05.cross.player.07",
+            "d1-05.cross.natarajan.03"
+          ]
+        },
+        {
+          "id": "nat-handover",
+          "kind": "press",
+          "topic": "When she handed Simone to the technician",
+          "effects": {
+            "procedure": -3
+          },
+          "composure": 40,
+          "requires": [
+            "ev:breath-video"
+          ],
+          "lines": [
+            "d1-05.cross.player.08",
+            "d1-05.cross.natarajan.04"
+          ],
+          "holdLines": [
+            "d1-05.cross.natarajan.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "impaired": -5
+        },
+        "lines": [
+          "d1-05.broken.natarajan.01"
+        ]
+      }
+    },
+    {
+      "id": "amundsen",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "amu-who",
+          "topic": "His qualifications",
+          "effects": {
+            "procedure": 2
+          },
+          "lines": [
+            "d1-05.direct.achterberg.07",
+            "d1-05.direct.amundsen.01"
+          ]
+        },
+        {
+          "id": "amu-results",
+          "topic": "The readings",
+          "effects": {
+            "impaired": 8
+          },
+          "excludedBy": "exclude-breath",
+          "lines": [
+            "d1-05.direct.achterberg.08",
+            "d1-05.direct.amundsen.02"
+          ]
+        },
+        {
+          "id": "amu-watch",
+          "topic": "The observation period",
+          "effects": {
+            "procedure": 5
+          },
+          "lines": [
+            "d1-05.direct.achterberg.09",
+            "d1-05.direct.amundsen.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "amu-why",
+          "kind": "question",
+          "topic": "Why fifteen minutes",
+          "effects": {
+            "procedure": -4
+          },
+          "lines": [
+            "d1-05.cross.player.09",
+            "d1-05.cross.amundsen.01"
+          ]
+        },
+        {
+          "id": "amu-six",
+          "kind": "impeach",
+          "topic": "The video shows six minutes and a hiccup",
+          "effects": {
+            "procedure": -9
+          },
+          "credibility": 35,
+          "after": "said:amu-watch",
+          "requires": [
+            "ev:breath-video"
+          ],
+          "lines": [
+            "d1-05.cross.player.10",
+            "d1-05.cross.amundsen.02"
+          ]
+        },
+        {
+          "id": "amu-earlier",
+          "kind": "question",
+          "topic": "Her level at 11:45",
+          "effects": {
+            "impaired": -3
+          },
+          "lines": [
+            "d1-05.cross.player.11",
+            "d1-05.cross.amundsen.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcand",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 65,
+      "requires": [
+        "lead:meet-simone"
+      ],
+      "direct": [
+        {
+          "id": "sim-party",
+          "topic": "The party",
+          "effects": {
+            "impaired": -1
+          },
+          "lines": [
+            "d1-05.direct.player.01",
+            "d1-05.direct.arcand.01"
+          ]
+        },
+        {
+          "id": "sim-cab",
+          "topic": "How she planned to get home",
+          "effects": {
+            "control": -6
+          },
+          "lines": [
+            "d1-05.direct.player.02",
+            "d1-05.direct.arcand.02"
+          ]
+        },
+        {
+          "id": "sim-car",
+          "topic": "Why she sat in the car",
+          "effects": {
+            "control": -5
+          },
+          "lines": [
+            "d1-05.direct.player.03",
+            "d1-05.direct.arcand.03"
+          ]
+        },
+        {
+          "id": "sim-never-lead",
+          "topic": "That she never meant to drive",
+          "effects": {
+            "control": -6
+          },
+          "objection": "leading",
+          "group": "drive",
+          "lines": [
+            "d1-05.direct.player.04",
+            "d1-05.direct.arcand.04"
+          ]
+        },
+        {
+          "id": "sim-never",
+          "topic": "Whether she meant to drive",
+          "effects": {
+            "control": -4
+          },
+          "group": "drive",
+          "lines": [
+            "d1-05.direct.player.05",
+            "d1-05.direct.arcand.05"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "sim-key",
+          "kind": "question",
+          "topic": "The key and the engine",
+          "effects": {
+            "control": 5
+          },
+          "lines": [
+            "d1-05.cross.achterberg.01",
+            "d1-05.cross.arcand.01"
+          ]
+        },
+        {
+          "id": "sim-wine",
+          "kind": "question",
+          "topic": "How much she drank",
+          "effects": {
+            "impaired": 4
+          },
+          "lines": [
+            "d1-05.cross.achterberg.02",
+            "d1-05.cross.arcand.02"
+          ]
+        },
+        {
+          "id": "sim-later",
+          "kind": "press",
+          "topic": "Whether she'd have driven later",
+          "effects": {
+            "control": 6
+          },
+          "composure": 35,
+          "lines": [
+            "d1-05.cross.achterberg.03",
+            "d1-05.cross.arcand.03"
+          ],
+          "holdLines": [
+            "d1-05.cross.arcand.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "control": 6
+        },
+        "lines": [
+          "d1-05.broken.arcand.01"
+        ]
+      }
+    },
+    {
+      "id": "moss",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "lead:talk-declan"
+      ],
+      "direct": [
+        {
+          "id": "dec-who",
+          "topic": "How he knows Simone",
+          "effects": {
+            "control": -1
+          },
+          "lines": [
+            "d1-05.direct.player.06",
+            "d1-05.direct.moss.01"
+          ]
+        },
+        {
+          "id": "dec-door",
+          "topic": "What she said at the parkade door",
+          "effects": {
+            "control": -5
+          },
+          "lines": [
+            "d1-05.direct.player.07",
+            "d1-05.direct.moss.02"
+          ]
+        },
+        {
+          "id": "dec-think",
+          "topic": "Whether he thinks she meant to drive",
+          "effects": {
+            "control": -3
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-05.direct.player.08",
+            "d1-05.direct.moss.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dec-drunk",
+          "kind": "question",
+          "topic": "Whether she was drunk",
+          "effects": {
+            "impaired": 3
+          },
+          "lines": [
+            "d1-05.cross.achterberg.04",
+            "d1-05.cross.moss.01"
+          ]
+        },
+        {
+          "id": "dec-left",
+          "kind": "question",
+          "topic": "Why he didn't wait with her",
+          "effects": {
+            "control": 3
+          },
+          "lines": [
+            "d1-05.cross.achterberg.05",
+            "d1-05.cross.moss.02"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "certificate",
+      "name": "the breath certificate",
+      "description": "The technician's certificate: 120 mg at 1:07 a.m., 110 mg at 1:29 a.m.",
+      "side": "claim",
+      "through": [
+        "amundsen"
+      ],
+      "effects": {
+        "impaired": 5
+      },
+      "excludedBy": "exclude-breath",
+      "lines": [
+        "d1-05.exhibit.achterberg.01"
+      ]
+    },
+    {
+      "id": "cab-booking",
+      "name": "the cab booking record",
+      "description": "Booked 11:42 p.m.; note to driver: \"I'm in my car, silver Civic, parkade level 2.\"",
+      "side": "defence",
+      "through": [
+        "arcand",
+        "natarajan"
+      ],
+      "effects": {
+        "control": -5
+      },
+      "requires": [
+        "ev:cab-log"
+      ],
+      "lines": [
+        "d1-05.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "room-video",
+      "name": "the breath room video",
+      "description": "Arrival 1:01, a hiccup at 1:04, first sample 1:07.",
+      "side": "defence",
+      "through": [
+        "amundsen",
+        "natarajan"
+      ],
+      "effects": {
+        "procedure": -5
+      },
+      "requires": [
+        "ev:breath-video"
+      ],
+      "lines": [
+        "d1-05.exhibit.player.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-door",
+      "party": "defence",
+      "label": "Toward the door, not the gearshift",
+      "issue": "control",
+      "delta": -6,
+      "needs": [
+        "impeached:pet-door"
+      ],
+      "lines": [
+        "d1-05.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-cab",
+      "party": "defence",
+      "label": "She told the officer about the cab",
+      "issue": "control",
+      "delta": -4,
+      "needs": [
+        "said:nat-cab"
+      ],
+      "lines": [
+        "d1-05.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-booking",
+      "party": "defence",
+      "label": "\"I'm in my car, silver Civic\"",
+      "issue": "control",
+      "delta": -5,
+      "needs": [
+        "exhibit:cab-booking"
+      ],
+      "lines": [
+        "d1-05.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-lobby",
+      "party": "defence",
+      "label": "The lobby was locked",
+      "issue": "control",
+      "delta": -3,
+      "needs": [
+        "said:pet-lobby"
+      ],
+      "lines": [
+        "d1-05.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-six",
+      "party": "defence",
+      "label": "Six minutes, not fifteen",
+      "issue": "procedure",
+      "delta": -6,
+      "needs": [
+        "impeached:amu-six"
+      ],
+      "lines": [
+        "d1-05.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-sheet",
+      "party": "defence",
+      "label": "Ticks on a sheet",
+      "issue": "impaired",
+      "delta": -5,
+      "needs": [
+        "impeached:nat-sheet"
+      ],
+      "lines": [
+        "d1-05.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-asleep",
+      "party": "defence",
+      "label": "Asleep, seat back, headlights off",
+      "issue": "control",
+      "delta": -3,
+      "needs": [
+        "said:pet-asleep"
+      ],
+      "lines": [
+        "d1-05.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-declan",
+      "party": "defence",
+      "label": "She told Declan she'd wait in the car",
+      "issue": "control",
+      "delta": -4,
+      "needs": [
+        "said:dec-door"
+      ],
+      "lines": [
+        "d1-05.closing.player.08"
+      ]
+    },
+    {
+      "id": "k-seat",
+      "party": "claim",
+      "label": "Driver's seat, engine running",
+      "issue": "control",
+      "delta": 4,
+      "needs": [
+        "said:nat-found"
+      ],
+      "lines": [
+        "d1-05.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-readings",
+      "party": "claim",
+      "label": "One hundred and twenty, one hundred and ten",
+      "issue": "impaired",
+      "delta": 6,
+      "needs": [
+        "said:amu-results"
+      ],
+      "lines": [
+        "d1-05.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-gear",
+      "party": "claim",
+      "label": "She reached for the gearshift",
+      "issue": "control",
+      "delta": 4,
+      "needs": [
+        "said:pet-gear"
+      ],
+      "lines": [
+        "d1-05.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-later",
+      "party": "claim",
+      "label": "She can't say she wouldn't have driven",
+      "issue": "control",
+      "delta": 5,
+      "needs": [
+        "said:sim-later"
+      ],
+      "lines": [
+        "d1-05.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "k-wine",
+      "party": "claim",
+      "label": "Five or six glasses",
+      "issue": "impaired",
+      "delta": 3,
+      "needs": [
+        "said:sim-wine"
+      ],
+      "lines": [
+        "d1-05.closing.achterberg.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-05.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Over eighty, care or control. Simone Arcand, forty-one, an accountant. Found asleep at the wheel of her running car in the Sallow Grand's parkade after her office party."
+    },
+    {
+      "id": "d1-05.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "She never drove an inch. In this province that doesn't matter by itself. Driver's seat, engine on, over the limit: the Crown says that's enough."
+    },
+    {
+      "id": "d1-05.intake.player.01",
+      "speaker": "player",
+      "text": "Unless there was no real risk she'd drive."
+    },
+    {
+      "id": "d1-05.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Or unless the breath tests are no good. Find out which.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-05.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Judge Lisle again, and Achterberg again. He loves a breath case. Every form, every minute."
+    },
+    {
+      "id": "d1-05.lead.arcand.01",
+      "speaker": "arcand",
+      "text": "I knew I'd had too much. I booked a cab. Fifty minutes, it said. It was minus thirty-four."
+    },
+    {
+      "id": "d1-05.lead.arcand.02",
+      "speaker": "arcand",
+      "text": "The hotel had locked the lobby. So I went to my car to wait where it was warm. The back seat was full of year-end files, so I tipped the front seat back.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05.lead.arcand.03",
+      "speaker": "arcand",
+      "text": "Declan walked me to the parkade door. Ask him. I showed him the app."
+    },
+    {
+      "id": "d1-05.lead.player.01",
+      "speaker": "player",
+      "text": "Eleven forty-two, booked. Note to the driver: \"I'm in my car, silver Civic, parkade level two.\" The cab showed up at twelve forty-four, to a police car."
+    },
+    {
+      "id": "d1-05.lead.moss.01",
+      "speaker": "moss",
+      "text": "She held up her phone and said, I'll wait in the car, it's warm. I said text me when you're home. She never did, because she was in the back of a police car.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05.lead.player.02",
+      "speaker": "player",
+      "text": "One-oh-one, she walks in. One-oh-four, a hiccup. One-oh-seven, first sample. Six minutes, not fifteen."
+    },
+    {
+      "id": "d1-05.lead.player.03",
+      "speaker": "player",
+      "text": "Checked monthly, every reading in range. The machine was fine. Whatever went wrong, it wasn't the box."
+    },
+    {
+      "id": "d1-05.lead.player.04",
+      "speaker": "player",
+      "text": "Unheated, open at both ends. And the lobby door: \"Guests only after midnight, key card required.\" Nowhere warm to wait but the car."
+    },
+    {
+      "id": "d1-05.lead.pettigrew.01",
+      "speaker": "pettigrew",
+      "text": "I knocked, she woke up, she reached toward the door. I figured she was going to open it or something."
+    },
+    {
+      "id": "d1-05.lead.player.05",
+      "speaker": "player",
+      "text": "Toward the door. Where the window button is."
+    },
+    {
+      "id": "d1-05.lead.natarajan.01",
+      "speaker": "natarajan",
+      "text": "It's the impaired sheet. Sergeant Hask made it years ago, we all use it. Odour, speech, eyes, balance. Tick, tick, tick."
+    },
+    {
+      "id": "d1-05.lead.natarajan.02",
+      "speaker": "natarajan",
+      "text": "I filled it out at the car. She was sitting down, sure. You can tell.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Six minutes is not fifteen, Mr. Achterberg, and a hiccup is exactly what the fifteen are for. The breath results are excluded. Let's get on with it."
+    },
+    {
+      "id": "d1-05.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "You have nothing but the technician's word against your suspicion, Counsel. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Careless driving under the traffic act. Five hundred and seventy-five dollars, six points, no record. I'd take it, Counsel. Judge Lisle doesn't like breath cases going long."
+    },
+    {
+      "id": "d1-05.opening.player.01",
+      "speaker": "player",
+      "text": "It was minus thirty-four that night. A car with the heater on was the only warm place Simone had."
+    },
+    {
+      "id": "d1-05.opening.player.02",
+      "speaker": "player",
+      "text": "She knew she'd had too much, so she called a cab. That is what we ask people to do."
+    },
+    {
+      "id": "d1-05.opening.player.03",
+      "speaker": "player",
+      "text": "She was asleep with the seat tipped back. Nobody sleeping is about to drive anywhere."
+    },
+    {
+      "id": "d1-05.opening.player.04",
+      "speaker": "player",
+      "text": "At eleven forty-two she typed a note to her cab driver: \"I'm in my car, silver Civic, parkade level two.\""
+    },
+    {
+      "id": "d1-05.opening.player.05",
+      "speaker": "player",
+      "text": "The cab said fifty minutes. Nobody waits fifty minutes outside at thirty-four below."
+    },
+    {
+      "id": "d1-05.opening.player.06",
+      "speaker": "player",
+      "text": "The hotel locked its doors at midnight. The car was the waiting room she had."
+    },
+    {
+      "id": "d1-05.opening.player.07",
+      "speaker": "player",
+      "text": "The rule is fifteen minutes of watching before the first breath. The video shows six."
+    },
+    {
+      "id": "d1-05.opening.player.08",
+      "speaker": "player",
+      "text": "At one-oh-four, Ms. Arcand hiccups. Three minutes later, she blows. That's exactly what the fifteen minutes are for."
+    },
+    {
+      "id": "d1-05.opening.player.09",
+      "speaker": "player",
+      "text": "And the officer's \"observations\" are a printed sheet of ticks, filled in before Ms. Arcand ever stood up."
+    },
+    {
+      "id": "d1-05.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The accused was in the driver's seat, key in the ignition, engine running. The law presumes care or control, and so should the court."
+    },
+    {
+      "id": "d1-05.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Two breath samples, one hundred and twenty and one hundred and ten. The limit is eighty."
+    },
+    {
+      "id": "d1-05.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "She was one shift of the gears from the street. That is the risk Parliament had in mind."
+    },
+    {
+      "id": "d1-05.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mr. Pettigrew, what did you see on parkade level two?"
+    },
+    {
+      "id": "d1-05.direct.pettigrew.01",
+      "speaker": "pettigrew",
+      "text": "A silver Civic, engine running, forty minutes. Woman slumped in the driver's seat."
+    },
+    {
+      "id": "d1-05.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did she do when you knocked on the window?"
+    },
+    {
+      "id": "d1-05.direct.pettigrew.02",
+      "speaker": "pettigrew",
+      "text": "She woke up and reached for the gearshift."
+    },
+    {
+      "id": "d1-05.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "What did the front desk tell you about her?"
+    },
+    {
+      "id": "d1-05.direct.pettigrew.03",
+      "speaker": "pettigrew",
+      "text": "The clerk said she'd been at the bar all night, knocking them back."
+    },
+    {
+      "id": "d1-05.cross.player.01",
+      "speaker": "player",
+      "text": "When you first looked in, what was she doing?"
+    },
+    {
+      "id": "d1-05.cross.pettigrew.01",
+      "speaker": "pettigrew",
+      "text": "Sleeping. Seat tipped right back."
+    },
+    {
+      "id": "d1-05.cross.player.02",
+      "speaker": "player",
+      "text": "Were the headlights on?"
+    },
+    {
+      "id": "d1-05.cross.pettigrew.02",
+      "speaker": "pettigrew",
+      "text": "No, actually. Just the dome light."
+    },
+    {
+      "id": "d1-05.cross.player.03",
+      "speaker": "player",
+      "text": "Your written report says she \"reached toward the door\". Today it's the gearshift. Which is it?"
+    },
+    {
+      "id": "d1-05.cross.pettigrew.03",
+      "speaker": "pettigrew",
+      "text": "The door. Toward the door. It was dark. The window button's on the door, I guess.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05.cross.player.04",
+      "speaker": "player",
+      "text": "At midnight, could Ms. Arcand have waited in the hotel lobby?"
+    },
+    {
+      "id": "d1-05.cross.pettigrew.04",
+      "speaker": "pettigrew",
+      "text": "No. We lock it to non-guests at midnight. Policy."
+    },
+    {
+      "id": "d1-05.broken.pettigrew.01",
+      "speaker": "pettigrew",
+      "text": "She never touched the gearshift. She rolled the window down to talk to me. Gearshift just sounded better.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Constable, how did you find the accused?"
+    },
+    {
+      "id": "d1-05.direct.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Engine running, key in the ignition, the accused in the driver's seat."
+    },
+    {
+      "id": "d1-05.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Did you observe signs of impairment?"
+    },
+    {
+      "id": "d1-05.direct.natarajan.02",
+      "speaker": "natarajan",
+      "text": "Strong odour of alcohol, slurred speech, red and watery eyes, unsteady on her feet."
+    },
+    {
+      "id": "d1-05.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "And she told you she'd been drinking and was about to drive home, didn't she?"
+    },
+    {
+      "id": "d1-05.direct.natarajan.03",
+      "speaker": "natarajan",
+      "text": "She said she'd been drinking."
+    },
+    {
+      "id": "d1-05.cross.player.05",
+      "speaker": "player",
+      "text": "What did Ms. Arcand tell you about how she was getting home?"
+    },
+    {
+      "id": "d1-05.cross.natarajan.01",
+      "speaker": "natarajan",
+      "text": "That she'd called a cab and was waiting for it. She showed me her phone."
+    },
+    {
+      "id": "d1-05.cross.player.06",
+      "speaker": "player",
+      "text": "Your \"observations\" are a printed sheet with every box ticked, including \"unsteady on her feet\", filled in while she sat in the car. Did you see her stand before you ticked it?"
+    },
+    {
+      "id": "d1-05.cross.natarajan.02",
+      "speaker": "natarajan",
+      "text": "It's Sergeant Hask's sheet. We tick it at the scene. She was sitting, yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05.cross.player.07",
+      "speaker": "player",
+      "text": "What was in the back seat of the car?"
+    },
+    {
+      "id": "d1-05.cross.natarajan.03",
+      "speaker": "natarajan",
+      "text": "Banker's boxes. Files. Full to the roof."
+    },
+    {
+      "id": "d1-05.cross.player.08",
+      "speaker": "player",
+      "text": "You walked her into the breath room at one-oh-one, not a minute before, didn't you?"
+    },
+    {
+      "id": "d1-05.cross.natarajan.04",
+      "speaker": "natarajan",
+      "text": "About then. Yes."
+    },
+    {
+      "id": "d1-05.cross.natarajan.05",
+      "speaker": "natarajan",
+      "text": "I don't have the exact minute in front of me, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05.broken.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I didn't see her walk until the station. I ticked unsteady because everyone's unsteady. It's on the sheet.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Constable Amundsen, what is your role?"
+    },
+    {
+      "id": "d1-05.direct.amundsen.01",
+      "speaker": "amundsen",
+      "text": "Qualified breath technician. Eight years, about two thousand tests."
+    },
+    {
+      "id": "d1-05.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "What were the accused's readings?"
+    },
+    {
+      "id": "d1-05.direct.amundsen.02",
+      "speaker": "amundsen",
+      "text": "First sample at one-oh-seven, one hundred and twenty milligrams. Second at one twenty-nine, one hundred and ten. The limit is eighty."
+    },
+    {
+      "id": "d1-05.direct.achterberg.09",
+      "speaker": "achterberg",
+      "text": "Did you observe the accused before the first sample?"
+    },
+    {
+      "id": "d1-05.direct.amundsen.03",
+      "speaker": "amundsen",
+      "text": "For fifteen minutes, as required."
+    },
+    {
+      "id": "d1-05.cross.player.09",
+      "speaker": "player",
+      "text": "Why must you watch for fifteen minutes?"
+    },
+    {
+      "id": "d1-05.cross.amundsen.01",
+      "speaker": "amundsen",
+      "text": "So any alcohol in the mouth clears. A burp or a hiccup can bring some up and push the reading high."
+    },
+    {
+      "id": "d1-05.cross.player.10",
+      "speaker": "player",
+      "text": "The room's video shows her arriving at one-oh-one, a hiccup at one-oh-four, and your first sample at one-oh-seven. Where are the fifteen minutes?"
+    },
+    {
+      "id": "d1-05.cross.amundsen.02",
+      "speaker": "amundsen",
+      "text": "I count from when the arresting officer calls ahead. That's how we've always done it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05.cross.player.11",
+      "speaker": "player",
+      "text": "Your samples were taken more than an hour after she was found. What was her level at eleven forty-five?"
+    },
+    {
+      "id": "d1-05.cross.amundsen.03",
+      "speaker": "amundsen",
+      "text": "I can't say exactly. If she was still absorbing, it could have been lower."
+    },
+    {
+      "id": "d1-05.direct.player.01",
+      "speaker": "player",
+      "text": "Tell us about the party."
+    },
+    {
+      "id": "d1-05.direct.arcand.01",
+      "speaker": "arcand",
+      "text": "Our year-end. I had more wine than I should have, and I knew it."
+    },
+    {
+      "id": "d1-05.direct.player.02",
+      "speaker": "player",
+      "text": "How did you plan to get home?"
+    },
+    {
+      "id": "d1-05.direct.arcand.02",
+      "speaker": "arcand",
+      "text": "I booked a cab at eleven forty-two. It said fifty minutes. It was minus thirty-four."
+    },
+    {
+      "id": "d1-05.direct.player.03",
+      "speaker": "player",
+      "text": "Why did you go to your car?"
+    },
+    {
+      "id": "d1-05.direct.arcand.03",
+      "speaker": "arcand",
+      "text": "The lobby was locked. I went to wait where it was warm. The back was full of files, so I sat in front and put the seat back.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05.direct.player.04",
+      "speaker": "player",
+      "text": "You never intended to drive, did you?"
+    },
+    {
+      "id": "d1-05.direct.arcand.04",
+      "speaker": "arcand",
+      "text": "Never."
+    },
+    {
+      "id": "d1-05.direct.player.05",
+      "speaker": "player",
+      "text": "Did you mean to drive that night?"
+    },
+    {
+      "id": "d1-05.direct.arcand.05",
+      "speaker": "arcand",
+      "text": "No. I'd paid for the cab. I was going to sleep till it came."
+    },
+    {
+      "id": "d1-05.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You put the key in the ignition and started the engine?"
+    },
+    {
+      "id": "d1-05.cross.arcand.01",
+      "speaker": "arcand",
+      "text": "For the heat. Yes."
+    },
+    {
+      "id": "d1-05.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "How many glasses of wine?"
+    },
+    {
+      "id": "d1-05.cross.arcand.02",
+      "speaker": "arcand",
+      "text": "Five. Maybe six."
+    },
+    {
+      "id": "d1-05.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "If the cab hadn't come, you'd have driven yourself home after a nap, wouldn't you?"
+    },
+    {
+      "id": "d1-05.cross.arcand.03",
+      "speaker": "arcand",
+      "text": "No! I don't know what I'd have done at three in the morning. Not that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05.cross.arcand.04",
+      "speaker": "arcand",
+      "text": "No. Never. I'd have called another cab.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05.broken.arcand.01",
+      "speaker": "arcand",
+      "text": "Maybe, if the cab never came. I don't know. I don't know what I'd have done.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05.direct.player.06",
+      "speaker": "player",
+      "text": "How do you know Ms. Arcand?"
+    },
+    {
+      "id": "d1-05.direct.moss.01",
+      "speaker": "moss",
+      "text": "We work together. Six years, same floor."
+    },
+    {
+      "id": "d1-05.direct.player.07",
+      "speaker": "player",
+      "text": "What happened at the parkade door?"
+    },
+    {
+      "id": "d1-05.direct.moss.02",
+      "speaker": "moss",
+      "text": "She held up the cab app and said, \"I'll wait in the car, it's warm.\" I said text me when you're home."
+    },
+    {
+      "id": "d1-05.direct.player.08",
+      "speaker": "player",
+      "text": "Do you think she ever meant to drive?"
+    },
+    {
+      "id": "d1-05.direct.moss.03",
+      "speaker": "moss",
+      "text": "No way. Simone's the one who takes everyone else's keys."
+    },
+    {
+      "id": "d1-05.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "She was drunk, wasn't she, Mr. Moss?"
+    },
+    {
+      "id": "d1-05.cross.moss.01",
+      "speaker": "moss",
+      "text": "Tipsy. We all were."
+    },
+    {
+      "id": "d1-05.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "You didn't wait with her to make sure she got in the cab."
+    },
+    {
+      "id": "d1-05.cross.moss.02",
+      "speaker": "moss",
+      "text": "No. I got my own. I wish I had.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The certificate of the qualified technician, Your Honour, page one."
+    },
+    {
+      "id": "d1-05.exhibit.player.01",
+      "speaker": "player",
+      "text": "The cab company's record of the booking, with the note she typed to the driver."
+    },
+    {
+      "id": "d1-05.exhibit.player.02",
+      "speaker": "player",
+      "text": "The breath room video. Please watch the clock in the corner."
+    },
+    {
+      "id": "d1-05.closing.player.01",
+      "speaker": "player",
+      "text": "The guard's own report says she reached toward the door, where the window button is. The gearshift came later, in court."
+    },
+    {
+      "id": "d1-05.closing.player.02",
+      "speaker": "player",
+      "text": "The first thing she told the officer was that she was waiting for a cab, and she showed her the phone."
+    },
+    {
+      "id": "d1-05.closing.player.03",
+      "speaker": "player",
+      "text": "Her note to the cab driver says it all: I'm in my car. Come and get me."
+    },
+    {
+      "id": "d1-05.closing.player.04",
+      "speaker": "player",
+      "text": "The hotel locked her out at midnight. The car was the only warm place left."
+    },
+    {
+      "id": "d1-05.closing.player.05",
+      "speaker": "player",
+      "text": "The technician swore fifteen minutes. The video shows six, and a hiccup in the middle."
+    },
+    {
+      "id": "d1-05.closing.player.06",
+      "speaker": "player",
+      "text": "The signs of impairment are ticks on a form, filled in before anyone saw her stand."
+    },
+    {
+      "id": "d1-05.closing.player.07",
+      "speaker": "player",
+      "text": "Asleep, seat back, headlights off. That is a woman waiting, not a woman about to drive."
+    },
+    {
+      "id": "d1-05.closing.player.08",
+      "speaker": "player",
+      "text": "Before any of this, she told Declan exactly what she was going to do: wait in the car where it was warm."
+    },
+    {
+      "id": "d1-05.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Driver's seat, key in the ignition, engine running. Care or control."
+    },
+    {
+      "id": "d1-05.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Both samples were far over the limit."
+    },
+    {
+      "id": "d1-05.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Woken up, her first move was toward the gearshift."
+    },
+    {
+      "id": "d1-05.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "She couldn't tell you what she'd have done at three in the morning. That is the risk."
+    },
+    {
+      "id": "d1-05.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Five or six glasses of wine, by her own count."
+    },
+    {
+      "id": "d1-05.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "I have a reasonable doubt. Ms. Arcand, you're acquitted. Take a cab home today, please."
+    },
+    {
+      "id": "d1-05.outcome.arcand.01",
+      "speaker": "arcand",
+      "text": "I did take a cab. That's the whole point.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. A win in front of Lisle, and he still doesn't know your name. Keep it that way.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-05.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "The presumption hasn't been displaced and the readings stand. Guilty. A one-year driving prohibition is the minimum.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05.outcome.arcand.02",
+      "speaker": "arcand",
+      "text": "I called a cab. I did everything right and I still lose my licence.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Care or control cases are close calls. Look at where it turned, and look hard."
+    }
+  ],
+  "memento": {
+    "id": "cab-receipt",
+    "name": "A framed cab receipt",
+    "description": "Simone had the receipt for the cab that arrived to a police car framed. Engraved on the frame: \"Booked 11:42 p.m. Worth every penny.\""
+  }
+}

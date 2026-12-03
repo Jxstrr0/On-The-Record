@@ -6,6 +6,7 @@ import case1 from '../cases/d1-01-porch-light/case.json';
 import case2 from '../cases/d1-02-bottom-rack/case.json';
 import case3 from '../cases/d1-03-last-call/case.json';
 import case4 from '../cases/d1-04-cold-snap/case.json';
+import case5 from '../cases/d1-05-warm-car/case.json';
 import { docket } from './rules/docket.ts';
 import type { CaseFile } from './rules/types.ts';
 import { PlayScreen } from './ui/play.ts';
@@ -15,7 +16,7 @@ import { loadCareer, loadRun } from './ui/save.ts';
 import { renderTitle } from './ui/title.ts';
 
 /** The defence path, stage 1, in the order a career plays it. */
-const CASES = [case1, case2, case3, case4] as unknown as CaseFile[];
+const CASES = [case1, case2, case3, case4, case5] as unknown as CaseFile[];
 const app = document.getElementById('app');
 
 function title(): void {
