@@ -1,0 +1,1791 @@
+{
+  "id": "c3-09a-the-valve",
+  "title": "R. v. Corvan",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Mischief endangering life",
+    "summary": "Prairieline Gas Transmission's Sallow Creek compressor station sits in a field thirty kilometres east of Carrow and runs itself at night, with one operator driving between stations. At 2:41 on a November morning that operator, Ike Rautio, 58, opened the door of the unit 2 compressor building and the air caught fire. He got out with burns to his face and both hands. Someone had switched off the building's gas alarm from the local panel at 2:04 and opened a padlocked manual bypass valve on the fuel gas line at 2:07. The panel login was Silas Corvan's. He was the station's instrument technician for eleven years until Prairieline laid him off in September. He says he was asleep at home, half the techs used his login, and that valve has a history.",
+    "client": "rautio",
+    "prepDays": 7,
+    "lines": [
+      "c3-09a.intake.crake.01",
+      "c3-09a.intake.player.01",
+      "c3-09a.intake.crake.02",
+      "c3-09a.intake.rautio.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-09a.outcome.rao.01",
+      "c3-09a.outcome.rautio.01",
+      "c3-09a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-09a.outcome.rao.02",
+      "c3-09a.outcome.rautio.02",
+      "c3-09a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-09a.outcome.rao.03",
+      "c3-09a.outcome.rautio.03",
+      "c3-09a.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-09a.outcome.rao.04",
+      "c3-09a.outcome.rautio.04",
+      "c3-09a.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-09a.outcome.rao.05",
+      "c3-09a.outcome.rautio.05",
+      "c3-09a.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "rautio",
+      "name": "Ike Rautio",
+      "role": "roving station operator, Prairieline Gas Transmission"
+    },
+    {
+      "id": "sood",
+      "name": "Priyanka Sood",
+      "role": "area supervisor, Prairieline Gas Transmission"
+    },
+    {
+      "id": "brisebois",
+      "name": "Noel Brisebois",
+      "role": "instrument technician, Prairieline"
+    },
+    {
+      "id": "kusch",
+      "name": "Marta Kusch",
+      "role": "fire and explosion investigator"
+    },
+    {
+      "id": "dhillon",
+      "name": "Cst. Amrit Dhillon",
+      "role": "Carrow Police Service, digital forensics",
+      "recurring": true
+    },
+    {
+      "id": "tanis",
+      "name": "Tanis Corvan",
+      "role": "Silas Corvan's wife"
+    },
+    {
+      "id": "corvan",
+      "name": "Silas Corvan",
+      "role": "the accused, 44, laid-off instrument technician"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "ev:report",
+      "fact:shared-login",
+      "fact:uncommanded"
+    ],
+    "themes": [
+      {
+        "id": "everyones-login",
+        "label": "Everyone's login",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-09a.opening.feist.01"
+        ]
+      },
+      {
+        "id": "the-valve-history",
+        "label": "A valve with a history",
+        "issues": [
+          "wilful",
+          "who"
+        ],
+        "lines": [
+          "c3-09a.opening.feist.02"
+        ]
+      },
+      {
+        "id": "laid-off",
+        "label": "Laid off, not a criminal",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-09a.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "who",
+      "name": "It was him",
+      "question": "Was it Silas Corvan who switched off the alarm and opened the valve?",
+      "start": 48
+    },
+    {
+      "id": "wilful",
+      "name": "On purpose",
+      "question": "Did he do it on purpose, knowing it would probably cause danger, or not caring?",
+      "start": 50
+    },
+    {
+      "id": "danger",
+      "name": "Real danger to life",
+      "question": "Did it actually endanger someone's life?",
+      "start": 68
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:report"
+    ],
+    "leads": [
+      {
+        "id": "scada",
+        "label": "Pull the station's control log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every alarm and valve is logged.",
+        "summary": "The station's control log. 2:04:12: gas detection for unit 2 building inhibited from the local panel, login SCORVAN. 2:07:40: fuel gas line pressure drops; the manual bypass has no position sensor, but the flow meter shows gas moving through it. 2:41:05: fire alarm, unit 2. The SCORVAN account was never disabled after he was laid off.",
+        "reveals": [
+          "ev:scada"
+        ],
+        "lines": [
+          "c3-09a.lead.player.01"
+        ]
+      },
+      {
+        "id": "sood",
+        "label": "Talk to the area supervisor",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Priyanka Sood ran his exit.",
+        "summary": "Priyanka Sood did Corvan's exit checklist on September 22. Badge: returned. Laptop: returned. Keys: \"Lost, will look.\" His ring had the padlock key for every manual valve at Sallow Creek. Prairieline never changed the padlocks. When he left he said to her, \"You'll call me the first time something goes sideways out there.\"",
+        "reveals": [
+          "ev:keys"
+        ],
+        "lines": [
+          "c3-09a.lead.sood.01"
+        ]
+      },
+      {
+        "id": "brisebois",
+        "label": "Talk to the technician who replaced him",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Noel Brisebois worked beside him.",
+        "summary": "Noel Brisebois has Corvan's texts. October 30: \"Let's see how they run it without the guy who knows where everything is.\" November 16: \"Bet you're finding out what an unfired heater smells like.\" Brisebois also admits that for years most of the techs used Corvan's panel login, because it had full rights and theirs didn't.",
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "c3-09a.lead.player.02"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:shared-login"
+          ],
+          "note": "From Noel Brisebois's statement: for years, most technicians at Sallow Creek used Silas Corvan's panel login (SCORVAN) because it had full rights."
+        }
+      },
+      {
+        "id": "workorders",
+        "label": "Read the unit 2 maintenance file",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Has anything failed before?",
+        "summary": "Two work orders this year, March and August: \"uncommanded opening\" of the unit 2 blowdown valve, an actuated valve on a different line, both traced to a faulty solenoid, which was replaced in August. The fuel gas bypass is a manual handwheel valve: fourteen turns to open, no actuator, padlocked shut.",
+        "reveals": [
+          "ev:workorders"
+        ],
+        "lines": [
+          "c3-09a.lead.player.03"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:uncommanded"
+          ],
+          "note": "From the unit 2 maintenance file: two \"uncommanded opening\" work orders this year (March and August) on the unit 2 blowdown valve; solenoid replaced in August."
+        }
+      },
+      {
+        "id": "gate",
+        "label": "Get the gate camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "One road in.",
+        "summary": "The gate camera: 1:58 a.m., a grey pickup with a ladder rack comes in through the side gate on the technicians' keypad code, which hadn't been changed in four years. Plate unreadable in the glare. 2:22 a.m., it leaves. Corvan drives a grey pickup with a ladder rack. So do two other people at Prairieline.",
+        "reveals": [
+          "ev:gate"
+        ],
+        "lines": [
+          "c3-09a.lead.player.04"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Get his phone records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Where was his phone?",
+        "summary": "Cst. Dhillon's report: Corvan's phone connected to the tower by his house every night for three months. On the night of November 18 it went off the network at 1:31 a.m. and came back at 3:18 a.m., the only gap in those three months. In the week before, his phone searched \"gas detector inhibit time limit\".",
+        "reveals": [
+          "ev:phone"
+        ],
+        "lines": [
+          "c3-09a.lead.player.05"
+        ]
+      },
+      {
+        "id": "kusch",
+        "label": "Read the fire investigation",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What lit it?",
+        "summary": "Marta Kusch found the bypass valve fully open, fourteen turns, the padlock hanging open on its hasp with no tool marks: opened with a key. The building's gas concentration was in the explosive range at the door. Ignition: the electric door opener's motor as Rautio pressed the button. With the alarm working, the building would have alarmed and the vents opened within ninety seconds of the gas.",
+        "reveals": [
+          "ev:fire"
+        ],
+        "lines": [
+          "c3-09a.lead.kusch.01"
+        ]
+      },
+      {
+        "id": "contractors",
+        "label": "Check the contract crew",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Anyone else on site?",
+        "summary": "The contract maintenance crew left at 6:10 p.m.; the gate log and all four of their phones put them in Carrow by seven. None had a key to the padlocks; Prairieline was still waiting on a new set.",
+        "reveals": [],
+        "lines": [
+          "c3-09a.lead.player.06"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "view",
+      "label": "Take the jury to the station",
+      "argument": "The Crown applies for the jury to view the unit 2 building at Sallow Creek with the station shut down, so they can see the local panel, the walk to the valve, and the fourteen turns it takes to open a padlocked manual valve. No evidence will be given at the view; it will help the jury understand the evidence they've heard.",
+      "requires": [
+        "ev:fire",
+        "ev:scada"
+      ],
+      "grantedLines": [
+        "c3-09a.motion.rao.01"
+      ],
+      "deniedLines": [
+        "c3-09a.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to mischief",
+    "terms": "Corvan pleads guilty to mischief over $5,000. A joint submission: two years less a day, followed by three years' probation, no contact with any Prairieline site, and restitution for the building. The danger to life is read into the facts but not the charge.",
+    "pressure": {
+      "ids": [
+        "ev:scada",
+        "ev:keys",
+        "ev:phone",
+        "ev:fire"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-09a.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "his-hands",
+      "label": "His key, his login, his walk",
+      "summary": "Only someone with a key to the padlock and a reason to switch off the alarm could have done this. He kept the key, and he was the reason.",
+      "requires": [
+        "ev:keys"
+      ],
+      "shift": {
+        "who": 4
+      },
+      "themes": [
+        {
+          "id": "the-key",
+          "label": "Keys: lost, will look",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-09a.opening.player.01"
+          ]
+        },
+        {
+          "id": "three-minutes",
+          "label": "Three and a half minutes",
+          "issues": [
+            "who",
+            "wilful"
+          ],
+          "lines": [
+            "c3-09a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-alarm",
+      "label": "He switched off the alarm first",
+      "summary": "Nobody opens a gas line in a closed building by accident after switching off the alarm that would have saved the next man through the door.",
+      "shift": {
+        "wilful": 3
+      },
+      "themes": [
+        {
+          "id": "alarm-first",
+          "label": "Alarm first",
+          "issues": [
+            "wilful"
+          ],
+          "lines": [
+            "c3-09a.opening.player.03"
+          ]
+        },
+        {
+          "id": "ike",
+          "label": "The next man through the door",
+          "issues": [
+            "danger",
+            "wilful"
+          ],
+          "lines": [
+            "c3-09a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-dark-phone",
+      "label": "The only dark night",
+      "summary": "In three months his phone went off the network once: from 1:31 to 3:18 on the night of the fire. The week before, he searched how long a gas alarm stays off.",
+      "requires": [
+        "ev:phone"
+      ],
+      "shift": {
+        "who": 3,
+        "wilful": 2
+      },
+      "themes": [
+        {
+          "id": "dark-night",
+          "label": "One dark night",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-09a.opening.player.05"
+          ]
+        },
+        {
+          "id": "the-search",
+          "label": "How long it stays off",
+          "issues": [
+            "wilful"
+          ],
+          "lines": [
+            "c3-09a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "rautio",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "rau-door",
+          "topic": "The door",
+          "lines": [
+            "c3-09a.direct.player.01",
+            "c3-09a.direct.rautio.01"
+          ],
+          "effects": {
+            "danger": 8
+          }
+        },
+        {
+          "id": "rau-silas",
+          "topic": "Silas",
+          "lines": [
+            "c3-09a.direct.player.02",
+            "c3-09a.direct.rautio.02"
+          ],
+          "effects": {
+            "who": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rau-x-nice",
+          "kind": "question",
+          "topic": "A good man",
+          "lines": [
+            "c3-09a.cross.feist.01",
+            "c3-09a.cross.rautio.01"
+          ],
+          "effects": {
+            "who": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sood",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "requires": [
+        "lead:sood"
+      ],
+      "direct": [
+        {
+          "id": "soo-keys",
+          "topic": "Lost, will look",
+          "lines": [
+            "c3-09a.direct.player.03",
+            "c3-09a.direct.sood.01"
+          ],
+          "effects": {
+            "who": 8
+          }
+        },
+        {
+          "id": "soo-sideways",
+          "topic": "Something goes sideways",
+          "lines": [
+            "c3-09a.direct.player.04",
+            "c3-09a.direct.sood.02"
+          ],
+          "effects": {
+            "who": 3,
+            "wilful": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "soo-x-locks",
+          "kind": "question",
+          "topic": "Never changed",
+          "lines": [
+            "c3-09a.cross.feist.02",
+            "c3-09a.cross.sood.01"
+          ],
+          "effects": {
+            "who": -2
+          }
+        },
+        {
+          "id": "soo-x-history",
+          "kind": "impeach",
+          "topic": "Opened on their own",
+          "lines": [
+            "c3-09a.cross.feist.03",
+            "c3-09a.cross.sood.02"
+          ],
+          "effects": {
+            "who": -3
+          },
+          "composure": 5,
+          "credibility": 5,
+          "requires": [
+            "fact:uncommanded"
+          ],
+          "after": "said:soo-keys"
+        }
+      ]
+    },
+    {
+      "id": "dhillon",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "requires": [
+        "lead:phone"
+      ],
+      "direct": [
+        {
+          "id": "dhi-dark",
+          "topic": "One dark night",
+          "lines": [
+            "c3-09a.direct.player.05",
+            "c3-09a.direct.dhillon.01"
+          ],
+          "effects": {
+            "who": 8
+          }
+        },
+        {
+          "id": "dhi-search",
+          "topic": "The search",
+          "lines": [
+            "c3-09a.direct.player.06",
+            "c3-09a.direct.dhillon.02"
+          ],
+          "effects": {
+            "wilful": 7,
+            "who": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dhi-x-off",
+          "kind": "question",
+          "topic": "Phones die",
+          "lines": [
+            "c3-09a.cross.feist.04",
+            "c3-09a.cross.dhillon.01"
+          ],
+          "effects": {
+            "who": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kusch",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 75,
+      "requires": [
+        "lead:kusch"
+      ],
+      "direct": [
+        {
+          "id": "kus-turns",
+          "topic": "Fourteen turns",
+          "lines": [
+            "c3-09a.direct.player.07",
+            "c3-09a.direct.kusch.01"
+          ],
+          "effects": {
+            "who": 4,
+            "wilful": 7
+          }
+        },
+        {
+          "id": "kus-alarm",
+          "topic": "If the alarm had worked",
+          "lines": [
+            "c3-09a.direct.player.08",
+            "c3-09a.direct.kusch.02"
+          ],
+          "effects": {
+            "danger": 6,
+            "wilful": 5
+          }
+        },
+        {
+          "id": "kus-history",
+          "topic": "The other valve",
+          "lines": [
+            "c3-09a.direct.player.09",
+            "c3-09a.direct.kusch.03"
+          ],
+          "effects": {
+            "who": 4,
+            "wilful": 4
+          },
+          "requires": [
+            "ev:workorders"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kus-x-who",
+          "kind": "question",
+          "topic": "Whose hand",
+          "lines": [
+            "c3-09a.cross.feist.05",
+            "c3-09a.cross.kusch.01"
+          ],
+          "effects": {
+            "who": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "brisebois",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "requires": [
+        "lead:brisebois"
+      ],
+      "direct": [
+        {
+          "id": "bri-texts",
+          "topic": "The texts",
+          "lines": [
+            "c3-09a.direct.player.10",
+            "c3-09a.direct.brisebois.01"
+          ],
+          "effects": {
+            "who": 6,
+            "wilful": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bri-x-login",
+          "kind": "impeach",
+          "topic": "Everyone's login",
+          "lines": [
+            "c3-09a.cross.feist.06",
+            "c3-09a.cross.brisebois.01"
+          ],
+          "effects": {
+            "who": -6
+          },
+          "composure": 5,
+          "credibility": 10,
+          "requires": [
+            "fact:shared-login"
+          ],
+          "after": "said:bri-texts"
+        }
+      ]
+    },
+    {
+      "id": "tanis",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "tan-asleep",
+          "topic": "Asleep",
+          "lines": [
+            "c3-09a.direct.feist.01",
+            "c3-09a.direct.tanis.01"
+          ],
+          "effects": {
+            "who": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tan-x-sleep",
+          "kind": "question",
+          "topic": "Asleep yourself",
+          "lines": [
+            "c3-09a.cross.player.01",
+            "c3-09a.cross.tanis.01"
+          ],
+          "effects": {
+            "who": 5
+          }
+        },
+        {
+          "id": "tan-x-truck",
+          "kind": "question",
+          "topic": "The truck",
+          "lines": [
+            "c3-09a.cross.player.02",
+            "c3-09a.cross.tanis.02"
+          ],
+          "effects": {
+            "who": 3
+          },
+          "requires": [
+            "ev:gate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corvan",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "cor-home",
+          "topic": "At home",
+          "lines": [
+            "c3-09a.direct.feist.02",
+            "c3-09a.direct.corvan.01"
+          ],
+          "effects": {
+            "who": -8
+          }
+        },
+        {
+          "id": "cor-ike",
+          "topic": "Ike",
+          "lines": [
+            "c3-09a.direct.feist.03",
+            "c3-09a.direct.corvan.02"
+          ],
+          "effects": {
+            "wilful": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "cor-x-dark",
+          "kind": "impeach",
+          "topic": "Ninety-two nights",
+          "lines": [
+            "c3-09a.cross.player.03",
+            "c3-09a.cross.corvan.01"
+          ],
+          "effects": {
+            "who": 9
+          },
+          "composure": 20,
+          "credibility": 35,
+          "requires": [
+            "ev:phone"
+          ],
+          "after": "said:cor-home"
+        },
+        {
+          "id": "cor-x-keys",
+          "kind": "impeach",
+          "topic": "Lost, will look",
+          "lines": [
+            "c3-09a.cross.player.04",
+            "c3-09a.cross.corvan.02"
+          ],
+          "effects": {
+            "who": 7
+          },
+          "composure": 15,
+          "credibility": 25,
+          "requires": [
+            "ev:keys"
+          ],
+          "after": "said:cor-home"
+        },
+        {
+          "id": "cor-x-search",
+          "kind": "question",
+          "topic": "Inhibit time limit",
+          "lines": [
+            "c3-09a.cross.player.05",
+            "c3-09a.cross.corvan.03"
+          ],
+          "effects": {
+            "wilful": 6
+          },
+          "requires": [
+            "ev:phone"
+          ]
+        },
+        {
+          "id": "cor-x-press",
+          "kind": "press",
+          "topic": "The guy who knows",
+          "lines": [
+            "c3-09a.cross.player.06",
+            "c3-09a.cross.corvan.04"
+          ],
+          "effects": {
+            "who": 6,
+            "wilful": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-09a.cross.corvan.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-09a.broken.corvan.01"
+        ],
+        "effects": {
+          "who": 14,
+          "wilful": 9
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "scada-ex",
+      "name": "The station control log",
+      "description": "Sallow Creek, Nov 18. 02:04:12 Unit 2 bldg gas detection INHIBITED, local panel, user SCORVAN. 02:07:40 fuel gas flow through bypass (meter FT-214). 02:41:05 FIRE ALARM unit 2. User SCORVAN: active; not disabled after Sept 22.",
+      "side": "claim",
+      "through": [
+        "sood",
+        "brisebois",
+        "kusch",
+        "corvan"
+      ],
+      "effects": {
+        "who": 6,
+        "wilful": 5
+      },
+      "requires": [
+        "ev:scada"
+      ],
+      "lines": [
+        "c3-09a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "exit-ex",
+      "name": "The exit checklist",
+      "description": "Prairieline exit checklist, S. Corvan, Sept 22. Badge: returned. Laptop: returned. Keys (ring 7, manual valve padlocks, Sallow Creek): \"Lost, will look.\" Signed S. Corvan / P. Sood.",
+      "side": "claim",
+      "through": [
+        "sood",
+        "corvan"
+      ],
+      "effects": {
+        "who": 7
+      },
+      "requires": [
+        "ev:keys"
+      ],
+      "lines": [
+        "c3-09a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "Corvan's texts to Brisebois",
+      "description": "Oct 30: \"Let's see how they run it without the guy who knows where everything is.\" Nov 16: \"Bet you're finding out what an unfired heater smells like.\"",
+      "side": "claim",
+      "through": [
+        "brisebois",
+        "corvan"
+      ],
+      "effects": {
+        "who": 5,
+        "wilful": 5
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "c3-09a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "phone-ex",
+      "name": "Cst. Dhillon's phone report",
+      "description": "S. Corvan mobile: on network nightly, tower CRW-0412 (near residence), Aug 18 to Nov 17. Nov 18: off network 01:31 to 03:18. Search history Nov 13: \"gas detector inhibit time limit\".",
+      "side": "claim",
+      "through": [
+        "dhillon",
+        "corvan",
+        "tanis"
+      ],
+      "effects": {
+        "who": 7,
+        "wilful": 4
+      },
+      "requires": [
+        "ev:phone"
+      ],
+      "lines": [
+        "c3-09a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "view-ex",
+      "name": "The view of unit 2",
+      "description": "Jury view, unit 2 building, Sallow Creek (station shut down). Local panel by the east door; forty metres to the fuel gas bypass; handwheel, fourteen turns; padlock and hasp.",
+      "side": "claim",
+      "through": [
+        "kusch"
+      ],
+      "effects": {
+        "who": 2,
+        "wilful": 5
+      },
+      "requires": [
+        "granted:view"
+      ],
+      "lines": [
+        "c3-09a.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-key",
+      "party": "claim",
+      "label": "Lost, will look",
+      "issue": "who",
+      "delta": 8,
+      "needs": [
+        "exhibit:exit-ex"
+      ],
+      "lines": [
+        "c3-09a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-dark",
+      "party": "claim",
+      "label": "The only dark night",
+      "issue": "who",
+      "delta": 8,
+      "needs": [
+        "exhibit:phone-ex"
+      ],
+      "lines": [
+        "c3-09a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-order",
+      "party": "claim",
+      "label": "Alarm first, then gas",
+      "issue": "wilful",
+      "delta": 9,
+      "needs": [
+        "exhibit:scada-ex"
+      ],
+      "lines": [
+        "c3-09a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-ike",
+      "party": "claim",
+      "label": "Ike's hands",
+      "issue": "danger",
+      "delta": 7,
+      "needs": [
+        "said:rau-door"
+      ],
+      "lines": [
+        "c3-09a.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-turns",
+      "party": "claim",
+      "label": "Fourteen turns",
+      "issue": "wilful",
+      "delta": 6,
+      "needs": [
+        "said:kus-turns"
+      ],
+      "lines": [
+        "c3-09a.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-login",
+      "party": "defence",
+      "label": "Everyone's login",
+      "issue": "who",
+      "delta": -8,
+      "needs": [
+        "impeached:bri-x-login"
+      ],
+      "lines": [
+        "c3-09a.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-friend",
+      "party": "defence",
+      "label": "He would never hurt Ike",
+      "issue": "wilful",
+      "delta": -5,
+      "needs": [
+        "said:cor-ike"
+      ],
+      "lines": [
+        "c3-09a.closing.feist.02"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "who",
+      "wilful"
+    ],
+    "label": "Mischief"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-09a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-09a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-09a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c3-08a-the-dogs"
+      ],
+      "lines": [
+        "c3-09a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-09a.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-09a.recall.feist.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "trades",
+        "label": "the trades",
+        "size": 4,
+        "lean": 0,
+        "attention": 60,
+        "listens": [
+          "wilful",
+          "who"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "A pipefitter, an electrician, a millwright and a lineman. They know what a padlock on a valve means."
+      },
+      {
+        "id": "laidoff",
+        "label": "the ones who were laid off",
+        "size": 3,
+        "lean": 0,
+        "attention": 55,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Three jurors who have lost a job to a contractor. They watched Corvan describe the box for his desk and nodded."
+      },
+      {
+        "id": "careful",
+        "label": "the careful three",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A bookkeeper, a pharmacist and a retired insurance adjuster. They want to know why the company never changed anything."
+      },
+      {
+        "id": "young",
+        "label": "the youngest two",
+        "size": 2,
+        "lean": 0,
+        "attention": 50,
+        "listens": [
+          "danger"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A server and a student, who have never been inside an industrial building."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-padlock",
+    "name": "The old padlock",
+    "description": "A brass padlock from the Sallow Creek valves, cut off when Prairieline finally changed them all, delivered in a plastic bag with a card from Ike Rautio, written by his wife because he can't hold a pen yet: \"New locks on every valve. Ike says thank you for the walk to the wheel.\""
+  },
+  "lines": [
+    {
+      "id": "c3-09a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Mischief endangering life: he wilfully interfered with property, and it actually put someone's life in danger. Wilfully covers reckless. The danger part is Ike's face. The fight is who, and whether he meant it."
+    },
+    {
+      "id": "c3-09a.intake.player.01",
+      "speaker": "player",
+      "text": "His login, his grudge, a padlock somebody had a key to."
+    },
+    {
+      "id": "c3-09a.intake.crake.02",
+      "speaker": "crake",
+      "text": "And Lorna Feist, who'll make twelve people feel sorry for a man who lost his job, and then ask them which tech typed the password. You'll need more than a login."
+    },
+    {
+      "id": "c3-09a.intake.rautio.01",
+      "speaker": "rautio",
+      "text": "I've opened that door four hundred times. I smelled it a half second before. That's all I got. A half second.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Every company keeps an exit checklist. Badge, laptop, keys. Find out what he didn't hand back."
+    },
+    {
+      "id": "c3-09a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Mischief endangering life needs actual danger, not just risk, and wilful includes knowing the act will probably cause the damage and doing it anyway. If he didn't mean the fire, it's enough that he knew what an open gas line in a closed building does."
+    },
+    {
+      "id": "c3-09a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "The jury won't understand a compressor station from a diagram. If you can, take them there."
+    },
+    {
+      "id": "c3-09a.recall.player.01",
+      "speaker": "player",
+      "text": "Last time, the question was which dogs. This time it's which technician. Same answer: what can only one of them have done."
+    },
+    {
+      "id": "c3-09a.recall.feist.01",
+      "speaker": "feist",
+      "text": "Counsel. You beat me on a camera last time. There's no camera inside that building."
+    },
+    {
+      "id": "c3-09a.recall.feist.02",
+      "speaker": "feist",
+      "text": "Counsel. I hope you like gas engineering. We'll be here a while."
+    },
+    {
+      "id": "c3-09a.opening.feist.01",
+      "speaker": "feist",
+      "text": "Members of the jury, Silas Corvan's panel login had full rights, so half the technicians at that station used it. A login is not a person."
+    },
+    {
+      "id": "c3-09a.opening.feist.02",
+      "speaker": "feist",
+      "text": "Twice this year, valves on unit 2 opened on their own. Prairieline wrote it up both times and fixed neither."
+    },
+    {
+      "id": "c3-09a.opening.feist.03",
+      "speaker": "feist",
+      "text": "Silas was angry about losing his job. So would you be. Being angry isn't evidence of anything."
+    },
+    {
+      "id": "c3-09a.lead.player.01",
+      "speaker": "player",
+      "text": "Alarm off at 2:04, gas moving at 2:07, his login. Three and a half minutes from the panel to the valve. Exactly how long it takes to walk it."
+    },
+    {
+      "id": "c3-09a.lead.sood.01",
+      "speaker": "sood",
+      "text": "I should have changed the locks. I should have killed his login. I had a list. It was on the list.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09a.lead.player.02",
+      "speaker": "player",
+      "text": "The texts are bad for him. The login is bad for me. Feist gets both, today."
+    },
+    {
+      "id": "c3-09a.lead.player.03",
+      "speaker": "player",
+      "text": "A different valve, with a motor, fixed in August. The bypass has a handwheel and a padlock. It doesn't open itself."
+    },
+    {
+      "id": "c3-09a.lead.player.04",
+      "speaker": "player",
+      "text": "Same truck as his, and as two others. In at 1:58, out at 2:22."
+    },
+    {
+      "id": "c3-09a.lead.player.05",
+      "speaker": "player",
+      "text": "The only night in three months his phone went dark, and the week before, he looked up how long an alarm stays off."
+    },
+    {
+      "id": "c3-09a.lead.kusch.01",
+      "speaker": "kusch",
+      "text": "Fourteen turns, by hand, and a key in that padlock. Valves don't do that on their own."
+    },
+    {
+      "id": "c3-09a.lead.player.06",
+      "speaker": "player",
+      "text": "Gone by six, no keys. Not the contractors."
+    },
+    {
+      "id": "c3-09a.motion.rao.01",
+      "speaker": "rao",
+      "text": "A view will help the jury understand a building none of them has been in. Prairieline will shut the station down for the morning. No evidence at the site, no questions, a bus there and back. Granted."
+    },
+    {
+      "id": "c3-09a.motion.rao.02",
+      "speaker": "rao",
+      "text": "Photographs and a good diagram will do. I won't take twelve people to a gas station in a field in November."
+    },
+    {
+      "id": "c3-09a.offer.feist.01",
+      "speaker": "feist",
+      "text": "He'll plead to mischief. Two less a day, probation, and he never goes near a compressor station again. Ike doesn't have to testify, and nobody has to explain gas detection to a jury."
+    },
+    {
+      "id": "c3-09a.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, when Silas Corvan was laid off he handed back his badge and his laptop. His keys, he said, were lost. One of them opened that padlock."
+    },
+    {
+      "id": "c3-09a.opening.player.02",
+      "speaker": "player",
+      "text": "The alarm went off at 2:04. Gas moved at 2:07. That's the walk from the panel to the valve, for a man who knew exactly where both were."
+    },
+    {
+      "id": "c3-09a.opening.player.03",
+      "speaker": "player",
+      "text": "First, the alarm. Then the gas. The order tells you everything about what he meant."
+    },
+    {
+      "id": "c3-09a.opening.player.04",
+      "speaker": "player",
+      "text": "Ike Rautio opened that door four hundred times. The four hundred and first, it caught fire."
+    },
+    {
+      "id": "c3-09a.opening.player.05",
+      "speaker": "player",
+      "text": "Ninety-two nights his phone sat on the tower by his house. One night it went dark. That one."
+    },
+    {
+      "id": "c3-09a.opening.player.06",
+      "speaker": "player",
+      "text": "Five days before, he looked up how long a gas detector stays inhibited."
+    },
+    {
+      "id": "c3-09a.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Rautio, what happened when you got to unit 2?"
+    },
+    {
+      "id": "c3-09a.direct.rautio.01",
+      "speaker": "rautio",
+      "text": "No alarm on my tablet, nothing. I pressed the door button and smelled it, half a second, and then the air was on fire. I got out on my knees. My hands were... I don't look at my hands much now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.direct.player.02",
+      "speaker": "player",
+      "text": "Did you know Mr. Corvan?"
+    },
+    {
+      "id": "c3-09a.direct.rautio.02",
+      "speaker": "rautio",
+      "text": "Eleven years. Best tech we had. He knew every valve in that station by feel. In the dark."
+    },
+    {
+      "id": "c3-09a.cross.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Rautio, Silas was your friend. He never once did anything at that station to put anyone in danger."
+    },
+    {
+      "id": "c3-09a.cross.rautio.01",
+      "speaker": "rautio",
+      "text": "Not before. No.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.direct.player.03",
+      "speaker": "player",
+      "text": "Ms. Sood, what did Mr. Corvan hand back when he left?"
+    },
+    {
+      "id": "c3-09a.direct.sood.01",
+      "speaker": "sood",
+      "text": "Badge and laptop. For keys he wrote \"lost, will look\". His ring had the key for every manual valve padlock at Sallow Creek. We never changed the padlocks."
+    },
+    {
+      "id": "c3-09a.direct.player.04",
+      "speaker": "player",
+      "text": "Did he say anything as he left?"
+    },
+    {
+      "id": "c3-09a.direct.sood.02",
+      "speaker": "sood",
+      "text": "\"You'll call me the first time something goes sideways out there.\" He was smiling. I didn't like the smile."
+    },
+    {
+      "id": "c3-09a.cross.feist.02",
+      "speaker": "feist",
+      "text": "Your company never changed the padlocks, never changed the gate code and never disabled his login. Anyone could have walked into that station."
+    },
+    {
+      "id": "c3-09a.cross.sood.01",
+      "speaker": "sood",
+      "text": "Anyone with a key to those padlocks. That's not anyone.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09a.cross.feist.03",
+      "speaker": "feist",
+      "text": "Ms. Sood, twice this year valves on unit 2 opened on their own. Your company wrote it up both times."
+    },
+    {
+      "id": "c3-09a.cross.sood.02",
+      "speaker": "sood",
+      "text": "The blowdown valve, with a bad solenoid, fixed in August. Not the bypass. The bypass has a handwheel.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09a.direct.player.05",
+      "speaker": "player",
+      "text": "Constable Dhillon, where was Mr. Corvan's phone that night?"
+    },
+    {
+      "id": "c3-09a.direct.dhillon.01",
+      "speaker": "dhillon",
+      "text": "Every night for three months it sat on the tower near his house. On November 18 it left the network at 1:31 a.m. and came back at 3:18. It's the only gap in ninety-two nights."
+    },
+    {
+      "id": "c3-09a.direct.player.06",
+      "speaker": "player",
+      "text": "Anything else on the phone?"
+    },
+    {
+      "id": "c3-09a.direct.dhillon.02",
+      "speaker": "dhillon",
+      "text": "On November 13, a search: \"gas detector inhibit time limit\"."
+    },
+    {
+      "id": "c3-09a.cross.feist.04",
+      "speaker": "feist",
+      "text": "Constable, phones get switched off. Batteries die. People put them in airplane mode to sleep."
+    },
+    {
+      "id": "c3-09a.cross.dhillon.01",
+      "speaker": "dhillon",
+      "text": "They do. His never had, in ninety-two nights."
+    },
+    {
+      "id": "c3-09a.direct.player.07",
+      "speaker": "player",
+      "text": "Ms. Kusch, how was the bypass valve opened?"
+    },
+    {
+      "id": "c3-09a.direct.kusch.01",
+      "speaker": "kusch",
+      "text": "By hand. It's a handwheel, fourteen full turns from shut to open, no motor. The padlock was hanging open on the hasp with no tool marks. Someone used a key and turned that wheel fourteen times."
+    },
+    {
+      "id": "c3-09a.direct.player.08",
+      "speaker": "player",
+      "text": "What would have happened if the gas alarm had been on?"
+    },
+    {
+      "id": "c3-09a.direct.kusch.02",
+      "speaker": "kusch",
+      "text": "The building would have alarmed and the vents opened within ninety seconds. No explosive mixture at the door. Mr. Rautio's tablet would have told him not to go in."
+    },
+    {
+      "id": "c3-09a.direct.player.09",
+      "speaker": "player",
+      "text": "The defence says valves on unit 2 opened on their own this year."
+    },
+    {
+      "id": "c3-09a.direct.kusch.03",
+      "speaker": "kusch",
+      "text": "The blowdown valve did, twice. It has a motor and a solenoid, and it's on a different line. The bypass has a handwheel and a padlock. It cannot open itself."
+    },
+    {
+      "id": "c3-09a.cross.feist.05",
+      "speaker": "feist",
+      "text": "Ms. Kusch, nothing you found tells this jury whose hand turned that wheel."
+    },
+    {
+      "id": "c3-09a.cross.kusch.01",
+      "speaker": "kusch",
+      "text": "No. Only that it was a hand, and a key."
+    },
+    {
+      "id": "c3-09a.direct.player.10",
+      "speaker": "player",
+      "text": "Mr. Brisebois, what did Mr. Corvan text you in the weeks before?"
+    },
+    {
+      "id": "c3-09a.direct.brisebois.01",
+      "speaker": "brisebois",
+      "text": "October 30: \"Let's see how they run it without the guy who knows where everything is.\" November 16: \"Bet you're finding out what an unfired heater smells like.\""
+    },
+    {
+      "id": "c3-09a.cross.feist.06",
+      "speaker": "feist",
+      "text": "Mr. Brisebois, you used Silas's login on that panel. So did most of the techs, for years."
+    },
+    {
+      "id": "c3-09a.cross.brisebois.01",
+      "speaker": "brisebois",
+      "text": "We did. His had full rights and ours didn't. I'd have used it that night if I'd been there. I wasn't.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09a.exhibit.player.01",
+      "speaker": "player",
+      "text": "2:04, the alarm. 2:07, the gas."
+    },
+    {
+      "id": "c3-09a.exhibit.player.02",
+      "speaker": "player",
+      "text": "\"Lost, will look.\" In his handwriting."
+    },
+    {
+      "id": "c3-09a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Two days before."
+    },
+    {
+      "id": "c3-09a.exhibit.player.04",
+      "speaker": "player",
+      "text": "Ninety-two nights, one gap."
+    },
+    {
+      "id": "c3-09a.exhibit.player.05",
+      "speaker": "player",
+      "text": "You stood there. You saw the wheel."
+    },
+    {
+      "id": "c3-09a.direct.feist.01",
+      "speaker": "feist",
+      "text": "Mrs. Corvan, where was Silas that night?"
+    },
+    {
+      "id": "c3-09a.direct.tanis.01",
+      "speaker": "tanis",
+      "text": "Beside me. In bed. He went up at eleven and I went up at half past and he was there in the morning."
+    },
+    {
+      "id": "c3-09a.cross.player.01",
+      "speaker": "player",
+      "text": "Mrs. Corvan, you were asleep yourself between, say, one and three in the morning."
+    },
+    {
+      "id": "c3-09a.cross.tanis.01",
+      "speaker": "tanis",
+      "text": "Yes. I sleep hard. I take something.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09a.cross.player.02",
+      "speaker": "player",
+      "text": "Where does Silas park his grey pickup?"
+    },
+    {
+      "id": "c3-09a.cross.tanis.02",
+      "speaker": "tanis",
+      "text": "On the street. Not the garage. I wouldn't hear it."
+    },
+    {
+      "id": "c3-09a.direct.feist.02",
+      "speaker": "feist",
+      "text": "Silas, where were you?"
+    },
+    {
+      "id": "c3-09a.direct.corvan.01",
+      "speaker": "corvan",
+      "text": "Home in bed. I put my phone off at night since the layoff, because I can't stand seeing the station group chat."
+    },
+    {
+      "id": "c3-09a.direct.feist.03",
+      "speaker": "feist",
+      "text": "What do you say to Ike Rautio?"
+    },
+    {
+      "id": "c3-09a.direct.corvan.02",
+      "speaker": "corvan",
+      "text": "That I'd never hurt him. Never. I trained half the people at that station. Ike brought soup to my house when my dad died.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.cross.player.03",
+      "speaker": "player",
+      "text": "You say you turn your phone off every night since the layoff. In ninety-two nights it was off once: 1:31 to 3:18, the night of the fire."
+    },
+    {
+      "id": "c3-09a.cross.corvan.01",
+      "speaker": "corvan",
+      "text": "I... most nights. I forget sometimes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09a.cross.player.04",
+      "speaker": "player",
+      "text": "\"Lost, will look.\" Did you look?"
+    },
+    {
+      "id": "c3-09a.cross.corvan.02",
+      "speaker": "corvan",
+      "text": "They're somewhere. In the garage, maybe.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09a.cross.player.05",
+      "speaker": "player",
+      "text": "Five days before, you searched \"gas detector inhibit time limit\". Why?"
+    },
+    {
+      "id": "c3-09a.cross.corvan.03",
+      "speaker": "corvan",
+      "text": "Habit. I'm a tech. I look things up."
+    },
+    {
+      "id": "c3-09a.cross.player.06",
+      "speaker": "player",
+      "text": "\"Let's see how they run it without the guy who knows where everything is.\" You wanted them to need you. You wanted the phone to ring."
+    },
+    {
+      "id": "c3-09a.cross.corvan.04",
+      "speaker": "corvan",
+      "text": "Eleven years and they gave me a box for my desk! Yes, I wanted them to need me!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-09a.cross.corvan.05",
+      "speaker": "corvan",
+      "text": "I was home."
+    },
+    {
+      "id": "c3-09a.broken.corvan.01",
+      "speaker": "corvan",
+      "text": "I wanted an alarm at four in the morning and a call that said, Silas, we don't know what's wrong. I switched the detector off so it wouldn't vent before they noticed the pressure. I thought the morning crew would find it, not Ike on rounds. I forgot about the rounds. Eleven years and I forgot about Ike.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.closing.player.01",
+      "speaker": "player",
+      "text": "Whoever opened that valve had a key to its padlock. Silas Corvan wrote \"lost, will look\" next to his, and never looked."
+    },
+    {
+      "id": "c3-09a.closing.player.02",
+      "speaker": "player",
+      "text": "Ninety-two nights his phone sat by his bed. One night it went dark, from 1:31 to 3:18. The fire alarm was at 2:41."
+    },
+    {
+      "id": "c3-09a.closing.player.03",
+      "speaker": "player",
+      "text": "Nobody switches off a gas alarm and then turns a padlocked valve fourteen times by accident. He knew exactly what he was doing, and exactly what that alarm was there to stop."
+    },
+    {
+      "id": "c3-09a.closing.player.04",
+      "speaker": "player",
+      "text": "Actual danger to life. You've seen Ike Rautio's hands."
+    },
+    {
+      "id": "c3-09a.closing.player.05",
+      "speaker": "player",
+      "text": "Fourteen turns, by hand. Every one a choice."
+    },
+    {
+      "id": "c3-09a.closing.feist.01",
+      "speaker": "feist",
+      "text": "His login was everybody's login. The truck was one of three. There's no camera inside that building and no fingerprint on that wheel. You can't be sure it was Silas."
+    },
+    {
+      "id": "c3-09a.closing.feist.02",
+      "speaker": "feist",
+      "text": "Ike brought soup to his house when his father died. Whatever happened at Sallow Creek, Silas Corvan never meant to hurt anybody."
+    },
+    {
+      "id": "c3-09a.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Members of the jury, on the charge of mischief endangering life, how do you find the accused? Guilty. Thank you. Mr. Corvan, I'll hear sentencing submissions. I'll want to hear from Mr. Rautio, if he wishes."
+    },
+    {
+      "id": "c3-09a.outcome.rautio.01",
+      "speaker": "rautio",
+      "text": "I'm not happy. I thought I would be. He was my friend for eleven years. But somebody had to say it out loud.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Feist gave them the company's mistakes and a shared login, and you gave them a key, a phone and fourteen turns. That's how you prove a hand you can't see."
+    },
+    {
+      "id": "c3-09a.outcome.rao.02",
+      "speaker": "rao",
+      "text": "The jury finds the accused not guilty of mischief endangering life, and guilty of mischief. I'll hear submissions."
+    },
+    {
+      "id": "c3-09a.outcome.rautio.02",
+      "speaker": "rautio",
+      "text": "Not endangering life. Tell my hands.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-09a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "They believed it was him and couldn't get to what he meant. He switched the alarm off first. That should have been enough."
+    },
+    {
+      "id": "c3-09a.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-09a.outcome.rautio.03",
+      "speaker": "rautio",
+      "text": "So that's it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Give me the reason in writing, and then go and give it to Ike in person.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-09a.outcome.rao.04",
+      "speaker": "rao",
+      "text": "Members of the jury, you tell me you are deadlocked. I declare a mistrial. Thank you for your service."
+    },
+    {
+      "id": "c3-09a.outcome.rautio.04",
+      "speaker": "rautio",
+      "text": "Some of them felt sorry for him. I feel sorry for him. I still can't hold a coffee.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "The shared login got into the careful ones. If you retry it, put the key and the phone in front of the login, every time."
+    },
+    {
+      "id": "c3-09a.outcome.rao.05",
+      "speaker": "rao",
+      "text": "Not guilty. Mr. Corvan, you're free to go."
+    },
+    {
+      "id": "c3-09a.outcome.rautio.05",
+      "speaker": "rautio",
+      "text": "Eleven years I trusted him with my life out there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09a.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Feist made it a company that left every door open. You needed it to be the one man who had the key.",
+      "emotion": "stern"
+    }
+  ]
+}

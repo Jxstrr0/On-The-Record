@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 16 of 20 (slots 1 to 8) |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 18 of 20 (slots 1 to 9) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -40,6 +40,31 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.64.0.0.** Stage 3, Crown slot 9, both juries,
+  difficulty 5. *R. v. Corvan* (the valve, Rao, Feist): a laid-off
+  instrument technician's login switches off a gas alarm at a compressor
+  station and a padlocked bypass valve opens; the night operator, his old
+  friend, is burned at the door. Mischief endangering life: who (his login
+  was everyone's login, which the Crown discloses, so the case rests on
+  the keys he never returned and the only night in ninety-two his phone
+  went dark), on purpose (the alarm first, then fourteen turns by hand,
+  after the valve history is disclosed and answered), and real danger.
+  The motion is a jury view of the building; lesser offence mischief.
+  Planned expert bots win 97%, average 93% (500 runs). *R. v. Ellery* (the
+  club, Fairweather, Haldane): the criminal side of d3-08b. The Fairway
+  Income Club's treasurer goes on trial for fraud over $5,000. Deceit (the
+  recording of his "safe as a GIC" pitch, sixteen signed newsletters, and
+  five audit letters on a letterhead retired the year he left the firm,
+  two signed by a dead man), loss (every return was the next member's
+  savings) and knowledge (he alone signed for every transfer, sixteen
+  quarters running). Haldane runs "Bertram knew" off the chair's finder's
+  fees and a 2023 payment, both disclosed by the Crown, and "real houses,
+  bad year" off $410,000 in second mortgages. The motion admits the
+  casino records to trace the money, with a warning against character
+  reasoning; without it the youngest jurors hang the jury about half the
+  time. Planned expert bots win 94%, average 94% (500 runs). Ten new
+  voices cast from the free list; voice sheets for both. Crown: 18 of 20.
 
 - **3 December 2026, 0.63.0.0.** Stage 3, Crown slot 8, both juries,
   difficulty 5. *R. v. Moreland* (the dogs, Fairweather, Marr): two big
