@@ -812,3 +812,286 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .slot__passed { margin: 0.1rem 0 0; font-size: 0.85rem; }
 .firm__health { overflow: visible; }
 .firm__health .meter__fill { border-radius: 5px; background: var(--accent-2); }
+
+/* ---- The set: menus over a 3D room (game/ui/scene.ts) ----
+   Screens on the set don't scroll as pages: they are glass panels over
+   the room the moment happens in. Like the home screen, they always use
+   the dark, after-hours look whatever the device theme, because the room
+   behind is daylit. */
+.set {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* the plain set (3D off, or no WebGL): a dim office at night */
+  background:
+    radial-gradient(120% 80% at 30% 20%, rgb(123 63 196 / 0.18), transparent 60%),
+    radial-gradient(90% 70% at 80% 90%, rgb(217 119 87 / 0.12), transparent 60%),
+    #1f1d1a;
+}
+.set .office__view { opacity: 0; transition: opacity 0.9s ease; }
+.set--ready .office__view { opacity: 1; }
+.set__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(20 20 19 / 0.6) 0%, rgb(20 20 19 / 0) 18%, rgb(20 20 19 / 0) 40%, rgb(20 20 19 / 0.55) 100%);
+}
+html.has-set, html.has-set body { background: #1f1d1a; }
+html.has-set #app { position: relative; z-index: 1; }
+
+.screen--set {
+  --glass: rgb(22 21 19 / 0.82);
+  --glass-edge: rgb(250 249 245 / 0.14);
+  --set-text: var(--ll-ivory);
+  --set-muted: #c9c4ba;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--set-text);
+  color-scheme: dark;
+  gap: 0.5rem;
+  padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+}
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+/* the gap the room shows through */
+.set__window { flex: 1 1 auto; min-height: 3rem; }
+
+/* the top bar on the set */
+.hud { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; flex: none; }
+.hud__back {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--glass-edge);
+  background: rgb(250 249 245 / 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.hud__back:hover { border-color: var(--ll-lilac); }
+.hud__title { display: grid; min-width: 0; }
+.hud__name { margin: 0; font-size: 1rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud__sub { font-size: 0.8rem; color: var(--set-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud__pill {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  background: rgb(250 249 245 / 0.07);
+  white-space: nowrap;
+}
+
+/* the dock of big buttons at the bottom */
+.dock { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5rem; flex: none; }
+.dock__btn {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  min-height: 44px;
+  padding: 0.5rem 0.4rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 12px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dock__btn:hover { border-color: var(--ll-lilac); }
+.dock__icon { font-size: 1.05rem; line-height: 1; color: var(--ll-lilac); }
+
+/* ---- The docket as a case folder (game/ui/docket.ts) ---- */
+.folder {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.5rem 0.5rem;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+.folder__tabs { display: flex; gap: 0.2rem; overflow-x: auto; scrollbar-width: none; flex: none; margin-bottom: -0.5rem; }
+.folder__tab {
+  flex: none;
+  min-height: 2.25rem;
+  min-width: 2.6rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--glass-edge);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: rgb(250 249 245 / 0.05);
+  color: var(--set-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.folder__tab--locked { opacity: 0.6; }
+.folder__tab--on { background: #e9dcb8; border-color: #e9dcb8; color: var(--ll-slate); opacity: 1; }
+/* the manila front page */
+.folder__front {
+  --manila-ink: #4b463c;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.85rem;
+  border-radius: 0 12px 12px 12px;
+  background: linear-gradient(180deg, #ece0bf, #dfcfa6);
+  color: var(--ll-slate);
+}
+.folder__front .kicker { color: #9a3f22; margin: 0; font-weight: 700; }
+.folder__title { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+.folder__sub { margin: 0; color: var(--manila-ink); font-size: 0.92rem; line-height: 1.4; }
+.folder__sub b { color: var(--ll-slate); }
+.folder__note { margin: 0; color: #5d564a; font-size: 0.85rem; }
+.folder__meta { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.8rem; margin: 0.1rem 0 0; font-size: 0.86rem; }
+.folder__meta dt { color: #6b6457; }
+.folder__meta dd { margin: 0; font-weight: 600; }
+.folder__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
+.folder__actions .btn { flex: 1 1 10rem; margin: 0; }
+.folder__front .btn { background: rgb(20 20 19 / 0.06); border-color: rgb(20 20 19 / 0.25); color: var(--ll-slate); text-align: center; }
+.folder__front .btn--primary { background: var(--ll-slate); border-color: var(--ll-slate); color: var(--ll-ivory); }
+.folder__front .btn--primary:hover { background: #2b2a26; }
+.folder__front .btn--quiet { background: transparent; color: #5d564a; }
+.folder__front :focus-visible { outline-color: var(--ll-purple); }
+.folder__link {
+  justify-self: start;
+  border: 0;
+  padding: 0.2rem 0;
+  background: none;
+  color: var(--ll-purple);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* the stamp on a finished file: never colour alone, the word is the stamp */
+.folder__stamp {
+  justify-self: start;
+  margin: 0.1rem 0;
+  padding: 0.05rem 0.6rem;
+  border: 2.5px solid currentColor;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+.folder__stamp--win { color: var(--ll-purple); }
+.folder__stamp--partial { color: #8a5d22; }
+.folder__stamp--loss { color: #55585d; }
+/* two files (or juniors, or hires) side by side */
+.folder__pair { display: grid; gap: 0.45rem; }
+.folder__option {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgb(20 20 19 / 0.22);
+  border-radius: 10px;
+  background: rgb(250 249 245 / 0.55);
+  color: var(--ll-slate);
+  font: inherit;
+  cursor: pointer;
+}
+.folder__option:hover:not(:disabled) { border-color: var(--ll-purple); background: rgb(250 249 245 / 0.8); }
+.folder__option:disabled { opacity: 0.6; cursor: not-allowed; }
+.folder__opt-title { font-weight: 700; }
+.folder__opt-charge { font-size: 0.8rem; color: #9a3f22; font-weight: 600; }
+.folder__opt-sum { font-size: 0.84rem; color: var(--manila-ink); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.folder__opt-sum--full, .docket .folder__opt-sum--full { display: block; -webkit-line-clamp: none; }
+.folder__opt-more { font-size: 0.78rem; font-weight: 700; color: var(--ll-purple); }
+.folder__quote { margin: 0; font-style: italic; color: var(--ll-slate); font-size: 0.92rem; }
+.folder__talk { display: grid; gap: 0.35rem; font-size: 0.88rem; }
+.folder__talk p { margin: 0; }
+.folder__front .firm__health { background: rgb(20 20 19 / 0.15); }
+/* the file tabs under the front page */
+.folder__files {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.35rem;
+  max-height: 9.6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.folder__file {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0;
+  min-height: 3rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  background: rgb(250 249 245 / 0.06);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.folder__file b { font-size: 0.85rem; }
+.folder__file span { font-size: 0.75rem; color: var(--set-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.folder__file:hover { border-color: var(--ll-lilac); }
+.folder__file--now { border-color: var(--ll-clay); background: rgb(217 119 87 / 0.16); }
+.folder__file--now span { color: #f0a084; }
+.folder__file--locked { opacity: 0.55; }
+.folder__file--unwritten { opacity: 0.35; border-style: dashed; cursor: default; }
+.folder__file--review { border-style: dashed; }
+.folder__file--on { outline: 2px solid #e9dcb8; outline-offset: -1px; }
+.folder__mini {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.35rem;
+  padding: 0 0.25rem;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font-style: normal;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+.folder__mini--win { color: var(--ll-lilac); }
+.folder__mini--partial { color: #e0b46a; }
+.folder__mini--loss { color: #a9acb1; }
+
+/* wide screens: the room on the left, the folder in a column on the right */
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .screen--set { padding: 1rem 1.25rem 1.25rem; gap: 0.75rem; }
+  .docket {
+    display: grid;
+    grid-template-columns: 1fr minmax(26rem, 35rem);
+    grid-template-rows: auto minmax(0, max-content) auto 1fr;
+  }
+  .docket .hud { grid-column: 1 / -1; }
+  .docket .set__window { grid-column: 1; grid-row: 2 / 5; }
+  .docket .folder { grid-column: 2; grid-row: 2; }
+  .docket .dock { grid-column: 2; grid-row: 3; }
+  .folder__opt-sum { -webkit-line-clamp: 4; }
+  .folder__files { max-height: 14rem; }
+  .folder__pair { grid-template-columns: 1fr 1fr; }
+  .folder__pair--three { grid-template-columns: 1fr 1fr 1fr; }
+}
