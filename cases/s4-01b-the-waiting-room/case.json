@@ -1,0 +1,2076 @@
+{
+  "id": "s4-01b-the-waiting-room",
+  "title": "Sabourin v. Westbank General",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: medical negligence, a stroke sent home as anxiety",
+    "summary": "Manon Sabourin, 41, drove a Carrow school bus for twenty-two years without an accident. Last March, at 10:30 on a Tuesday night, the kitchen tipped sideways: she saw double for a minute and walked into the door frame. Her husband Denis drove her to Westbank General. Triage wrote \"vertigo, anxious, hx anxiety\" and put her in the waiting room. Dr. Owain Thackeray saw her at 3:10 a.m. and sent her home at 3:40 with inner-ear vertigo. At 8:40 the next morning Denis found her on the bathroom floor, unable to speak. It was a stroke, from a torn artery in her neck. She walks with a cane, her speech is slow, and she will never drive a bus again. She sues the hospital and the doctor for about $1.6 million, and has to prove it on the balance of probabilities.",
+    "client": "sabourin",
+    "prepDays": 7,
+    "lines": [
+      "s4-01b.intake.player.01",
+      "s4-01b.intake.sabourin.01",
+      "s4-01b.intake.player.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "counsel for Westbank General and Dr. Thackeray",
+      "recurring": true
+    },
+    {
+      "id": "sabourin",
+      "name": "Manon Sabourin",
+      "role": "your client, 41, a school bus driver"
+    },
+    {
+      "id": "denis",
+      "name": "Denis Sabourin",
+      "role": "Manon's husband, an electrician"
+    },
+    {
+      "id": "rahimi",
+      "name": "Dr. Farida Rahimi",
+      "role": "emergency physician, your expert on the standard of care"
+    },
+    {
+      "id": "boateng",
+      "name": "Dr. Ama Boateng",
+      "role": "stroke neurologist, your expert on what proper care would have done"
+    },
+    {
+      "id": "ebbels",
+      "name": "Tracy Ebbels",
+      "role": "triage nurse, Westbank General"
+    },
+    {
+      "id": "thackeray",
+      "name": "Dr. Owain Thackeray",
+      "role": "emergency physician, Westbank General; a defendant"
+    },
+    {
+      "id": "thursby",
+      "name": "Dr. Malcolm Thursby",
+      "role": "chief of neurology, Westbank General"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [],
+    "themes": [
+      {
+        "id": "inner-ear",
+        "label": "The inner ear",
+        "issues": [
+          "doctor"
+        ],
+        "lines": [
+          "s4-01b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "forty-eight",
+        "label": "Forty-eight patients",
+        "issues": [
+          "triage"
+        ],
+        "lines": [
+          "s4-01b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "still-work",
+        "label": "She can still work",
+        "issues": [
+          "career"
+        ],
+        "lines": [
+          "s4-01b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "triage",
+      "name": "The hospital",
+      "question": "Did Westbank General's triage fall below the standard, and cost Manon care that would probably have helped?",
+      "start": 44
+    },
+    {
+      "id": "doctor",
+      "name": "The doctor",
+      "question": "Did Dr. Thackeray fall below the standard by sending her home, when admitting her would probably have prevented or lessened the stroke?",
+      "start": 38
+    },
+    {
+      "id": "career",
+      "name": "A lost career",
+      "question": "Has she lost her working life, about $1.1 million, and not just a few years of it?",
+      "start": 44
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-manon",
+        "label": "Sit down with Manon and Denis",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She chooses her words slowly now.",
+        "summary": "Two days before, Manon slipped on the ice at the bus yard and caught herself on a mirror arm; her neck had ached since. At 10:30 on the Tuesday night the kitchen tipped, she saw double for about a minute and walked into the door frame. She told the triage nurse she was scared, and that her neck hurt. She remembers telling the doctor about her neck too.",
+        "reveals": [
+          "fact:onset",
+          "fact:neck"
+        ],
+        "lines": [
+          "s4-01b.lead.sabourin.01"
+        ]
+      },
+      {
+        "id": "chart",
+        "label": "Get the emergency chart",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did they write down?",
+        "summary": "Triage, 10:58 p.m.: level 4 of 5, \"vertigo, anxious, hx anxiety\", vital signs normal. Seen 3:10 a.m. by Dr. Thackeray: \"Neuro grossly normal, gait steady. Peripheral vertigo.\" An anti-nausea drug, home at 3:40 a.m. Nothing about her neck. No imaging.",
+        "reveals": [
+          "ev:chart"
+        ],
+        "lines": [
+          "s4-01b.lead.player.01"
+        ]
+      },
+      {
+        "id": "audit",
+        "label": "Ask for the chart's audit trail",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "ev:chart"
+        ],
+        "teaser": "Who typed what, and when?",
+        "summary": "The electronic chart logs every keystroke. Dr. Thackeray's note was signed at 3:38 a.m. as \"Neuro grossly normal. Peripheral vertigo.\" The words \"gait steady\" were added at 10:41 a.m., marked as a late entry, an hour after Manon came back by ambulance.",
+        "reveals": [
+          "ev:audit"
+        ],
+        "lines": [
+          "s4-01b.lead.player.02"
+        ]
+      },
+      {
+        "id": "policy",
+        "label": "Find the hospital's triage policy",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "ev:chart"
+        ],
+        "teaser": "They must have a rule for dizziness.",
+        "summary": "Westbank General's emergency triage policy, revised two years ago: dizziness with new double vision, trouble walking or neck pain calls for a stroke screen that checks balance and eyes, triage level 2, and a call to the physician within fifteen minutes.",
+        "reveals": [
+          "ev:policy"
+        ],
+        "lines": [
+          "s4-01b.lead.player.03"
+        ]
+      },
+      {
+        "id": "family-doctor",
+        "label": "Read her family doctor's file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where did \"hx anxiety\" come from?",
+        "summary": "One prescription for anxiety, six years ago, for three months after her mother died. Nothing since. It's still on her medication history at the hospital, which is where triage would have read it.",
+        "reveals": [
+          "fact:old-anxiety"
+        ],
+        "lines": [
+          "s4-01b.lead.player.04"
+        ]
+      },
+      {
+        "id": "denis",
+        "label": "Talk to Denis on his own",
+        "kind": "interview",
+        "days": 1,
+        "requires": [
+          "fact:onset"
+        ],
+        "teaser": "He was in the room.",
+        "summary": "Denis was in the cubicle at three in the morning. He heard Manon tell the doctor her neck had hurt since she fell; the doctor said she'd \"probably slept on it funny\" and kept typing. He went to move the car for ten minutes. At 8:40 he found her on the bathroom floor.",
+        "reveals": [
+          "fact:denis-heard"
+        ],
+        "lines": [
+          "s4-01b.lead.denis.01"
+        ]
+      },
+      {
+        "id": "rahimi",
+        "label": "Retain an emergency medicine expert",
+        "kind": "expert",
+        "days": 2,
+        "requires": [
+          "ev:chart"
+        ],
+        "teaser": "What should a careful ER doctor have done?",
+        "summary": "Dr. Farida Rahimi, twenty years in emergency medicine in another province, reviews the chart: sudden vertigo with double vision and trouble walking, in a woman with fresh neck pain after a fall, must be treated as a possible stroke. That means the eye movement tests that tell the inner ear from the brain, watching her walk, and usually a CT angiogram. She'll testify.",
+        "reveals": [
+          "ev:rahimi"
+        ],
+        "lines": [
+          "s4-01b.lead.rahimi.01"
+        ]
+      },
+      {
+        "id": "boateng",
+        "label": "Retain a stroke neurologist",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Would it have made a difference?",
+        "summary": "Dr. Ama Boateng reviews the MRI: a tear in the left vertebral artery, the likeliest cause her fall, and a small stroke from the night before the big one. Admitted, Manon would have been on a blood thinner with checks every hour; more likely than not the big stroke doesn't happen, and if it does, the clot comes out by nine. She'll testify.",
+        "reveals": [
+          "ev:boateng"
+        ],
+        "lines": [
+          "s4-01b.lead.boateng.01"
+        ]
+      },
+      {
+        "id": "thursby",
+        "label": "Look into the hospital's neurologist",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who is their expert?",
+        "summary": "Dr. Malcolm Thursby, the defence's expert, is chief of neurology at Westbank General. On the morning of the stroke he was the neurologist who saw Manon in emergency and decided against clot retrieval.",
+        "reveals": [
+          "ev:thursby"
+        ],
+        "lines": [
+          "s4-01b.lead.player.05"
+        ]
+      },
+      {
+        "id": "job",
+        "label": "Get her work and licence records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What did the job pay, and can she go back?",
+        "summary": "Carrow Public Schools transportation: twenty-two years on Route 14 and the Calder Heights runs, no preventable accidents, a safe-driving pin every year. After the stroke the provincial licensing office cancelled her school bus licence on medical grounds. She was four years from a full pension.",
+        "reveals": [
+          "ev:job"
+        ],
+        "lines": [
+          "s4-01b.lead.player.06"
+        ]
+      },
+      {
+        "id": "complaints",
+        "label": "Ask patient relations for other complaints",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Has this happened before?",
+        "summary": "Patient relations won't release other patients' complaints, and a court won't order them for this. Privacy, and nothing that would prove Manon's case anyway.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-01b.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-thursby",
+      "label": "Keep out Dr. Thursby's opinion",
+      "argument": "An expert's duty is to the court, and he must be able to give a fair and objective opinion. Dr. Thursby is chief of neurology at the defendant hospital, and he treated Mrs. Sabourin on the morning of her stroke and decided against clot retrieval. He can tell the court what he saw and did. He cannot be the independent expert on whether his own hospital, and his own decision, made any difference.",
+      "requires": [
+        "ev:thursby"
+      ],
+      "grantedLines": [
+        "s4-01b.motion.rao.01",
+        "s4-01b.motion.marr.01"
+      ],
+      "deniedLines": [
+        "s4-01b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle for $650,000",
+    "terms": "The hospital's and Dr. Thackeray's insurers pay Manon $650,000 and her costs, with no admission of liability.",
+    "pressure": {
+      "ids": [
+        "ev:audit",
+        "ev:policy",
+        "ev:boateng",
+        "fact:denis-heard"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-01b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "own-rule",
+      "label": "Their own rule",
+      "summary": "The hospital wrote down exactly what to do with dizziness, double vision and neck pain. It didn't do it.",
+      "requires": [
+        "ev:policy"
+      ],
+      "shift": {
+        "triage": 3
+      },
+      "themes": [
+        {
+          "id": "level-two",
+          "label": "Level 2",
+          "issues": [
+            "triage"
+          ],
+          "lines": [
+            "s4-01b.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-label",
+          "label": "\"Anxious\"",
+          "issues": [
+            "triage",
+            "doctor"
+          ],
+          "lines": [
+            "s4-01b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "never-walked",
+      "label": "He never watched her walk",
+      "summary": "The one test that would have caught it wasn't done. \"Gait steady\" was typed the next morning, after she came back.",
+      "requires": [
+        "ev:audit"
+      ],
+      "shift": {
+        "doctor": 3
+      },
+      "themes": [
+        {
+          "id": "late-entry",
+          "label": "10:41 a.m.",
+          "issues": [
+            "doctor"
+          ],
+          "lines": [
+            "s4-01b.opening.player.03"
+          ]
+        },
+        {
+          "id": "her-neck",
+          "label": "Her neck",
+          "issues": [
+            "doctor"
+          ],
+          "lines": [
+            "s4-01b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-warning",
+      "label": "The warning",
+      "summary": "The night was a warning stroke. Admitted, she'd have been protected and watched, and the big one probably never comes.",
+      "shift": {
+        "doctor": 1,
+        "triage": 1
+      },
+      "themes": [
+        {
+          "id": "one-minute",
+          "label": "One minute of double vision",
+          "issues": [
+            "doctor"
+          ],
+          "lines": [
+            "s4-01b.opening.player.05"
+          ]
+        },
+        {
+          "id": "route-14",
+          "label": "Route 14",
+          "issues": [
+            "career"
+          ],
+          "lines": [
+            "s4-01b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sabourin",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "sa-night",
+          "topic": "That night",
+          "requires": [
+            "fact:onset"
+          ],
+          "lines": [
+            "s4-01b.direct.player.01",
+            "s4-01b.direct.sabourin.01"
+          ],
+          "effects": {
+            "triage": 3,
+            "doctor": 2
+          }
+        },
+        {
+          "id": "sa-neck",
+          "topic": "Her neck",
+          "requires": [
+            "fact:neck"
+          ],
+          "lines": [
+            "s4-01b.direct.player.02",
+            "s4-01b.direct.sabourin.02"
+          ],
+          "effects": {
+            "doctor": 4,
+            "triage": 2
+          }
+        },
+        {
+          "id": "sa-lost",
+          "topic": "What she has lost",
+          "lines": [
+            "s4-01b.direct.player.03",
+            "s4-01b.direct.sabourin.03"
+          ],
+          "effects": {
+            "career": 5
+          }
+        },
+        {
+          "id": "sa-dispatch",
+          "topic": "The dispatch desk",
+          "requires": [
+            "ev:job"
+          ],
+          "lines": [
+            "s4-01b.direct.player.04",
+            "s4-01b.direct.sabourin.04"
+          ],
+          "effects": {
+            "career": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sa-x-anxious",
+          "kind": "question",
+          "topic": "Anxious",
+          "lines": [
+            "s4-01b.cross.marr.01",
+            "s4-01b.cross.sabourin.01"
+          ],
+          "effects": {
+            "triage": -3
+          }
+        },
+        {
+          "id": "sa-x-walked",
+          "kind": "question",
+          "topic": "To the car",
+          "lines": [
+            "s4-01b.cross.marr.02",
+            "s4-01b.cross.sabourin.02"
+          ],
+          "effects": {
+            "doctor": -2
+          }
+        },
+        {
+          "id": "sa-x-press",
+          "kind": "press",
+          "topic": "The sheet",
+          "composure": 25,
+          "holdLines": [
+            "s4-01b.cross.sabourin.03"
+          ],
+          "lines": [
+            "s4-01b.cross.marr.03",
+            "s4-01b.cross.sabourin.04"
+          ],
+          "effects": {
+            "doctor": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "denis",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "requires": [
+        "lead:denis"
+      ],
+      "direct": [
+        {
+          "id": "de-room",
+          "topic": "In the cubicle",
+          "lines": [
+            "s4-01b.direct.player.05",
+            "s4-01b.direct.denis.01"
+          ],
+          "effects": {
+            "doctor": 5
+          }
+        },
+        {
+          "id": "de-morning",
+          "topic": "The morning",
+          "lines": [
+            "s4-01b.direct.player.06",
+            "s4-01b.direct.denis.02"
+          ],
+          "effects": {
+            "career": 3,
+            "doctor": 1
+          }
+        },
+        {
+          "id": "de-nurses",
+          "topic": "What the nurses said",
+          "objection": "hearsay",
+          "lines": [
+            "s4-01b.direct.player.07",
+            "s4-01b.direct.denis.03"
+          ],
+          "effects": {
+            "doctor": 3,
+            "triage": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "de-x-car",
+          "kind": "question",
+          "topic": "Moving the car",
+          "lines": [
+            "s4-01b.cross.marr.04",
+            "s4-01b.cross.denis.01"
+          ],
+          "effects": {
+            "doctor": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rahimi",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 80,
+      "requires": [
+        "lead:rahimi"
+      ],
+      "direct": [
+        {
+          "id": "ra-standard",
+          "topic": "The standard",
+          "lines": [
+            "s4-01b.direct.player.08",
+            "s4-01b.direct.rahimi.01"
+          ],
+          "effects": {
+            "doctor": 7
+          }
+        },
+        {
+          "id": "ra-triage",
+          "topic": "Triage",
+          "requires": [
+            "ev:policy"
+          ],
+          "lines": [
+            "s4-01b.direct.player.09",
+            "s4-01b.direct.rahimi.02"
+          ],
+          "effects": {
+            "triage": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ra-x-most",
+          "kind": "question",
+          "topic": "Most dizziness",
+          "lines": [
+            "s4-01b.cross.marr.05",
+            "s4-01b.cross.rahimi.01"
+          ],
+          "effects": {
+            "doctor": -2
+          }
+        },
+        {
+          "id": "ra-x-busy",
+          "kind": "question",
+          "topic": "A full department",
+          "lines": [
+            "s4-01b.cross.marr.06",
+            "s4-01b.cross.rahimi.02"
+          ],
+          "effects": {
+            "doctor": -2,
+            "triage": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "boateng",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:boateng"
+      ],
+      "direct": [
+        {
+          "id": "bo-tear",
+          "topic": "The torn artery",
+          "lines": [
+            "s4-01b.direct.player.10",
+            "s4-01b.direct.boateng.01"
+          ],
+          "effects": {
+            "doctor": 3,
+            "triage": 2
+          }
+        },
+        {
+          "id": "bo-ward",
+          "topic": "On a ward",
+          "lines": [
+            "s4-01b.direct.player.11",
+            "s4-01b.direct.boateng.02"
+          ],
+          "effects": {
+            "doctor": 6,
+            "triage": 5,
+            "career": 2
+          }
+        },
+        {
+          "id": "bo-work",
+          "topic": "Can she work?",
+          "lines": [
+            "s4-01b.direct.player.12",
+            "s4-01b.direct.boateng.03"
+          ],
+          "effects": {
+            "career": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bo-x-cant",
+          "kind": "question",
+          "topic": "Probably",
+          "lines": [
+            "s4-01b.cross.marr.07",
+            "s4-01b.cross.boateng.01"
+          ],
+          "effects": {
+            "doctor": -3,
+            "triage": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ebbels",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "eb-triage",
+          "topic": "At triage",
+          "lines": [
+            "s4-01b.direct.marr.01",
+            "s4-01b.direct.ebbels.01"
+          ],
+          "effects": {
+            "triage": -5
+          }
+        },
+        {
+          "id": "eb-night",
+          "topic": "The night",
+          "lines": [
+            "s4-01b.direct.marr.02",
+            "s4-01b.direct.ebbels.02"
+          ],
+          "effects": {
+            "triage": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "eb-x-policy",
+          "kind": "impeach",
+          "topic": "The policy",
+          "requires": [
+            "ev:policy"
+          ],
+          "after": "said:eb-triage",
+          "composure": 25,
+          "credibility": 30,
+          "lines": [
+            "s4-01b.cross.player.01",
+            "s4-01b.cross.ebbels.01"
+          ],
+          "effects": {
+            "triage": 7
+          }
+        },
+        {
+          "id": "eb-x-history",
+          "kind": "question",
+          "topic": "\"Hx anxiety\"",
+          "requires": [
+            "fact:old-anxiety"
+          ],
+          "lines": [
+            "s4-01b.cross.player.02",
+            "s4-01b.cross.ebbels.02"
+          ],
+          "effects": {
+            "triage": 3,
+            "doctor": 1
+          }
+        },
+        {
+          "id": "eb-x-neck",
+          "kind": "question",
+          "topic": "Her neck",
+          "requires": [
+            "fact:neck"
+          ],
+          "lines": [
+            "s4-01b.cross.player.03",
+            "s4-01b.cross.ebbels.03"
+          ],
+          "effects": {
+            "triage": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "thackeray",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "th-exam",
+          "topic": "My exam",
+          "lines": [
+            "s4-01b.direct.marr.03",
+            "s4-01b.direct.thackeray.01"
+          ],
+          "effects": {
+            "doctor": -6
+          }
+        },
+        {
+          "id": "th-record",
+          "topic": "Fourteen years",
+          "objection": "leading",
+          "lines": [
+            "s4-01b.direct.marr.04",
+            "s4-01b.direct.thackeray.02"
+          ],
+          "effects": {
+            "doctor": -3
+          }
+        },
+        {
+          "id": "th-shift",
+          "topic": "The shift",
+          "lines": [
+            "s4-01b.direct.marr.05",
+            "s4-01b.direct.thackeray.03"
+          ],
+          "effects": {
+            "doctor": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "th-x-gait",
+          "kind": "impeach",
+          "topic": "10:41 a.m.",
+          "requires": [
+            "ev:audit"
+          ],
+          "after": "said:th-exam",
+          "composure": 25,
+          "credibility": 35,
+          "lines": [
+            "s4-01b.cross.player.04",
+            "s4-01b.cross.thackeray.01"
+          ],
+          "effects": {
+            "doctor": 7
+          }
+        },
+        {
+          "id": "th-x-neck",
+          "kind": "question",
+          "topic": "Her neck",
+          "requires": [
+            "fact:denis-heard"
+          ],
+          "lines": [
+            "s4-01b.cross.player.05",
+            "s4-01b.cross.thackeray.02"
+          ],
+          "effects": {
+            "doctor": 4
+          }
+        },
+        {
+          "id": "th-x-press",
+          "kind": "press",
+          "topic": "The eye tests",
+          "composure": 30,
+          "holdLines": [
+            "s4-01b.cross.thackeray.03"
+          ],
+          "lines": [
+            "s4-01b.cross.player.06",
+            "s4-01b.cross.thackeray.04"
+          ],
+          "effects": {
+            "doctor": 2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-01b.broken.thackeray.01"
+        ],
+        "effects": {
+          "doctor": 6
+        }
+      }
+    },
+    {
+      "id": "thursby",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "tu-late",
+          "topic": "Too late anyway",
+          "excludedBy": "exclude-thursby",
+          "lines": [
+            "s4-01b.direct.marr.06",
+            "s4-01b.direct.thursby.01"
+          ],
+          "effects": {
+            "doctor": -6,
+            "triage": -5
+          }
+        },
+        {
+          "id": "tu-saw",
+          "topic": "That morning",
+          "lines": [
+            "s4-01b.direct.marr.07",
+            "s4-01b.direct.thursby.02"
+          ],
+          "effects": {
+            "career": -1,
+            "doctor": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tu-x-ward",
+          "kind": "question",
+          "topic": "On a ward",
+          "requires": [
+            "ev:boateng"
+          ],
+          "lines": [
+            "s4-01b.cross.player.07",
+            "s4-01b.cross.thursby.01"
+          ],
+          "effects": {
+            "doctor": 4,
+            "triage": 3
+          }
+        },
+        {
+          "id": "tu-x-chief",
+          "kind": "question",
+          "topic": "Whose hospital",
+          "requires": [
+            "ev:thursby"
+          ],
+          "lines": [
+            "s4-01b.cross.player.08",
+            "s4-01b.cross.thursby.02"
+          ],
+          "effects": {
+            "doctor": 2,
+            "triage": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "chart-ex",
+      "name": "the emergency chart",
+      "description": "Triage 10:58 p.m., level 4: \"vertigo, anxious, hx anxiety\". Seen 3:10 a.m.: \"Neuro grossly normal, gait steady. Peripheral vertigo.\" Home 3:40 a.m. No imaging.",
+      "side": "claim",
+      "through": [
+        "ebbels",
+        "thackeray",
+        "rahimi"
+      ],
+      "effects": {
+        "triage": 2,
+        "doctor": 2
+      },
+      "requires": [
+        "ev:chart"
+      ],
+      "lines": [
+        "s4-01b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "policy-ex",
+      "name": "the triage policy",
+      "description": "Westbank General emergency triage: dizziness with new double vision, trouble walking or neck pain: stroke screen (balance and eyes), level 2, physician within 15 minutes.",
+      "side": "claim",
+      "through": [
+        "ebbels",
+        "rahimi",
+        "thackeray"
+      ],
+      "effects": {
+        "triage": 4
+      },
+      "requires": [
+        "ev:policy"
+      ],
+      "lines": [
+        "s4-01b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "audit-ex",
+      "name": "the chart's audit trail",
+      "description": "Note signed 3:38 a.m.: \"Neuro grossly normal. Peripheral vertigo.\" Added 10:41 a.m., late entry, Dr. O. Thackeray: \"gait steady\".",
+      "side": "claim",
+      "through": [
+        "thackeray",
+        "rahimi",
+        "ebbels"
+      ],
+      "effects": {
+        "doctor": 4
+      },
+      "requires": [
+        "ev:audit"
+      ],
+      "lines": [
+        "s4-01b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "mri-ex",
+      "name": "the MRI report",
+      "description": "Left vertebral artery dissection; established infarcts in the cerebellum and brainstem; a small older infarct consistent with the evening before.",
+      "side": "claim",
+      "through": [
+        "boateng",
+        "thursby",
+        "rahimi"
+      ],
+      "effects": {
+        "doctor": 2,
+        "career": 1
+      },
+      "requires": [
+        "lead:boateng"
+      ],
+      "lines": [
+        "s4-01b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "job-ex",
+      "name": "her employment record",
+      "description": "Carrow Public Schools transportation: twenty-two years, no preventable accidents. Medically unfit to hold a school bus licence.",
+      "side": "claim",
+      "through": [
+        "sabourin",
+        "denis"
+      ],
+      "effects": {
+        "career": 3
+      },
+      "requires": [
+        "ev:job"
+      ],
+      "lines": [
+        "s4-01b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "census-ex",
+      "name": "the department census",
+      "description": "11 p.m. to 4 a.m.: 48 patients, 31 beds, 2 physicians. 160 per cent of capacity.",
+      "side": "defence",
+      "through": [
+        "ebbels",
+        "thackeray",
+        "rahimi"
+      ],
+      "effects": {
+        "triage": -3,
+        "doctor": -2
+      },
+      "lines": [
+        "s4-01b.exhibit.marr.01"
+      ]
+    },
+    {
+      "id": "discharge-ex",
+      "name": "the discharge sheet",
+      "description": "\"Return to emergency immediately for new weakness, trouble speaking or worsening symptoms.\" Signed: M. Sabourin, 3:40 a.m.",
+      "side": "defence",
+      "through": [
+        "sabourin",
+        "thackeray",
+        "denis"
+      ],
+      "effects": {
+        "doctor": -3
+      },
+      "lines": [
+        "s4-01b.exhibit.marr.02"
+      ]
+    },
+    {
+      "id": "voc-ex",
+      "name": "the vocational report",
+      "description": "Defence vocational assessor: fit for sedentary work such as bus dispatch, about 60 per cent of her former income.",
+      "side": "defence",
+      "through": [
+        "sabourin",
+        "boateng"
+      ],
+      "effects": {
+        "career": -3
+      },
+      "lines": [
+        "s4-01b.exhibit.marr.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-rule",
+      "party": "claim",
+      "label": "Their own rule",
+      "issue": "triage",
+      "delta": 4,
+      "needs": [
+        "exhibit:policy-ex"
+      ],
+      "lines": [
+        "s4-01b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-gait",
+      "party": "claim",
+      "label": "Gait steady",
+      "issue": "doctor",
+      "delta": 4,
+      "needs": [
+        "impeached:th-x-gait"
+      ],
+      "lines": [
+        "s4-01b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-neck",
+      "party": "claim",
+      "label": "Her neck",
+      "issue": "doctor",
+      "delta": 3,
+      "needs": [
+        "said:de-room"
+      ],
+      "lines": [
+        "s4-01b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-ward",
+      "party": "claim",
+      "label": "On a ward",
+      "issue": "doctor",
+      "delta": 3,
+      "needs": [
+        "said:bo-ward"
+      ],
+      "lines": [
+        "s4-01b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-route",
+      "party": "claim",
+      "label": "Route 14",
+      "issue": "career",
+      "delta": 3,
+      "needs": [
+        "said:sa-lost"
+      ],
+      "lines": [
+        "s4-01b.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-window",
+      "party": "defence",
+      "label": "Too late anyway",
+      "issue": "doctor",
+      "delta": -4,
+      "needs": [
+        "said:tu-late"
+      ],
+      "lines": [
+        "s4-01b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "c-busy",
+      "party": "defence",
+      "label": "Forty-eight patients",
+      "issue": "triage",
+      "delta": -4,
+      "needs": [
+        "exhibit:census-ex"
+      ],
+      "lines": [
+        "s4-01b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "c-signed",
+      "party": "defence",
+      "label": "Come back",
+      "issue": "doctor",
+      "delta": -3,
+      "needs": [
+        "exhibit:discharge-ex"
+      ],
+      "lines": [
+        "s4-01b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "c-dispatch",
+      "party": "defence",
+      "label": "Dispatch",
+      "issue": "career",
+      "delta": -3,
+      "needs": [
+        "exhibit:voc-ex"
+      ],
+      "lines": [
+        "s4-01b.closing.marr.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-01b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-01b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-01b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-01b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-01b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-01b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d3-10b-the-hoist"
+      ],
+      "lines": [
+        "s4-01b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-03-deposit"
+      ],
+      "lines": [
+        "s4-01b.recall.marr.02"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-01b.outcome.rao.01",
+      "s4-01b.outcome.sabourin.01",
+      "s4-01b.outcome.marr.01"
+    ],
+    "partial": [
+      "s4-01b.outcome.rao.02",
+      "s4-01b.outcome.sabourin.02",
+      "s4-01b.outcome.marr.02"
+    ],
+    "loss": [
+      "s4-01b.outcome.rao.03",
+      "s4-01b.outcome.sabourin.03",
+      "s4-01b.outcome.marr.03"
+    ]
+  },
+  "memento": {
+    "id": "route-card",
+    "name": "A laminated route card",
+    "description": "Route 14, Calder Heights, 7:05 a.m.: the card Manon kept clipped to her sun visor for twenty-two years, every stop in her own printing. \"Somebody else drives it now,\" she said. \"You keep the card.\""
+  },
+  "lines": [
+    {
+      "id": "s4-01b.intake.player.01",
+      "speaker": "player",
+      "text": "A hospital and an emergency doctor. Their insurer will hire the best."
+    },
+    {
+      "id": "s4-01b.intake.sabourin.01",
+      "speaker": "sabourin",
+      "text": "I said my neck hurt. I said it to the nurse and I said it to him. I'm slower now. Please don't let them talk faster than me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.intake.player.02",
+      "speaker": "player",
+      "text": "Two things to prove. That they fell short of what a careful hospital and doctor would do, and that doing it right would probably have spared her."
+    },
+    {
+      "id": "s4-01b.opening.marr.01",
+      "speaker": "marr",
+      "text": "Nine dizzy patients in ten have an inner-ear problem, My Lady. Dr. Thackeray examined her and made the common diagnosis."
+    },
+    {
+      "id": "s4-01b.opening.marr.02",
+      "speaker": "marr",
+      "text": "That night two doctors and a handful of nurses had forty-eight patients and thirty-one beds. Nobody was idle, and nobody was careless."
+    },
+    {
+      "id": "s4-01b.opening.marr.03",
+      "speaker": "marr",
+      "text": "Mrs. Sabourin has suffered a terrible loss. She has not lost the ability to work, and the damages must reflect that."
+    },
+    {
+      "id": "s4-01b.lead.sabourin.01",
+      "speaker": "sabourin",
+      "text": "The nurse asked if I was anxious. I said I was scared. Who isn't scared when the kitchen tips over?",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.lead.player.01",
+      "speaker": "player",
+      "text": "Five hours from the door to home, and not one picture of her head or her neck."
+    },
+    {
+      "id": "s4-01b.lead.player.02",
+      "speaker": "player",
+      "text": "\"Gait steady\", typed at 10:41 the next morning. An hour after she came back on a stretcher."
+    },
+    {
+      "id": "s4-01b.lead.player.03",
+      "speaker": "player",
+      "text": "Dizziness, double vision, neck pain. Their own rule says level 2 and a doctor in fifteen minutes. She waited four hours."
+    },
+    {
+      "id": "s4-01b.lead.player.04",
+      "speaker": "player",
+      "text": "Three months of pills six years ago, when her mother died. That's the \"history of anxiety\"."
+    },
+    {
+      "id": "s4-01b.lead.denis.01",
+      "speaker": "denis",
+      "text": "She said it plain as I'm saying it to you. Neck's been sore since I fell. He said she probably slept on it funny. He never looked up.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-01b.lead.rahimi.01",
+      "speaker": "rahimi",
+      "text": "\"Neuro grossly normal\" isn't an exam for dizziness. It's what you write when you haven't done one."
+    },
+    {
+      "id": "s4-01b.lead.boateng.01",
+      "speaker": "boateng",
+      "text": "The night was the warning. On a ward, we'd have heard it."
+    },
+    {
+      "id": "s4-01b.lead.player.05",
+      "speaker": "player",
+      "text": "Their independent expert runs neurology at the hospital we're suing, and he treated her that morning."
+    },
+    {
+      "id": "s4-01b.lead.player.06",
+      "speaker": "player",
+      "text": "Twenty-two safe-driving pins, and four years short of her pension."
+    },
+    {
+      "id": "s4-01b.lead.player.07",
+      "speaker": "player",
+      "text": "Other people's complaints. Private, and not her case anyway."
+    },
+    {
+      "id": "s4-01b.motion.rao.01",
+      "speaker": "rao",
+      "text": "Dr. Thursby may give evidence of what he observed and did that morning, as a treating physician. He will not give opinion evidence on what earlier care would have changed. He is too close to it to be the court's expert on it."
+    },
+    {
+      "id": "s4-01b.motion.marr.01",
+      "speaker": "marr",
+      "text": "My Lady. We'll proceed without the opinion."
+    },
+    {
+      "id": "s4-01b.motion.rao.02",
+      "speaker": "rao",
+      "text": "His connection to the hospital goes to weight, not admissibility. I'll hear him, and I'll keep in mind whose hospital it is."
+    },
+    {
+      "id": "s4-01b.offer.marr.01",
+      "speaker": "marr",
+      "text": "Six hundred and fifty thousand, and costs. No admission. It's a real number, Counsel, and it's real money she gets this year instead of after an appeal."
+    },
+    {
+      "id": "s4-01b.opening.player.01",
+      "speaker": "player",
+      "text": "Westbank General's own policy says a patient like Manon is level 2, with a doctor in fifteen minutes. She got level 4 and four hours."
+    },
+    {
+      "id": "s4-01b.opening.player.02",
+      "speaker": "player",
+      "text": "She said she was scared. Someone wrote \"anxious\", and everyone after that read the label instead of the patient."
+    },
+    {
+      "id": "s4-01b.opening.player.03",
+      "speaker": "player",
+      "text": "Two words in that chart were typed an hour after she came back on a stretcher. \"Gait steady.\""
+    },
+    {
+      "id": "s4-01b.opening.player.04",
+      "speaker": "player",
+      "text": "She told him her neck hurt. Nobody looked at her neck until it was too late."
+    },
+    {
+      "id": "s4-01b.opening.player.05",
+      "speaker": "player",
+      "text": "For one minute at 10:30 on a Tuesday night, Manon Sabourin's brain sent her a warning."
+    },
+    {
+      "id": "s4-01b.opening.player.06",
+      "speaker": "player",
+      "text": "For twenty-two years she drove Route 14 without a single accident. She'll never drive it again."
+    },
+    {
+      "id": "s4-01b.direct.player.01",
+      "speaker": "player",
+      "text": "Tell the court what happened at 10:30 that night."
+    },
+    {
+      "id": "s4-01b.direct.sabourin.01",
+      "speaker": "sabourin",
+      "text": "I was unloading the dishwasher. The kitchen tipped sideways and there were two of everything. I walked into the door frame trying to get to Denis."
+    },
+    {
+      "id": "s4-01b.direct.player.02",
+      "speaker": "player",
+      "text": "What did you tell the hospital about your neck?"
+    },
+    {
+      "id": "s4-01b.direct.sabourin.02",
+      "speaker": "sabourin",
+      "text": "That I'd slipped at the bus yard two days before and it had hurt ever since. I told the nurse. I told the doctor."
+    },
+    {
+      "id": "s4-01b.direct.player.03",
+      "speaker": "player",
+      "text": "What has the stroke taken from you?"
+    },
+    {
+      "id": "s4-01b.direct.sabourin.03",
+      "speaker": "sabourin",
+      "text": "Twenty-two years driving kids, and I knew every one of their names. Now I can't drive myself to the store.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.direct.player.04",
+      "speaker": "player",
+      "text": "Did you try the dispatch job they offered?"
+    },
+    {
+      "id": "s4-01b.direct.sabourin.04",
+      "speaker": "sabourin",
+      "text": "For a week. By eleven every morning the radio turned into noise and the screen swam. I went home and slept till supper."
+    },
+    {
+      "id": "s4-01b.cross.marr.01",
+      "speaker": "marr",
+      "text": "You told the triage nurse you were anxious, didn't you?"
+    },
+    {
+      "id": "s4-01b.cross.sabourin.01",
+      "speaker": "sabourin",
+      "text": "I told her I was scared. She's the one who wrote anxious."
+    },
+    {
+      "id": "s4-01b.cross.marr.02",
+      "speaker": "marr",
+      "text": "At 3:40 you walked out to the car on your own feet, didn't you?"
+    },
+    {
+      "id": "s4-01b.cross.sabourin.02",
+      "speaker": "sabourin",
+      "text": "With my hand on the wall the whole way. Nobody was watching."
+    },
+    {
+      "id": "s4-01b.cross.sabourin.03",
+      "speaker": "sabourin",
+      "text": "I signed what they put in front of me at four in the morning. I wanted to go home and sleep."
+    },
+    {
+      "id": "s4-01b.cross.marr.03",
+      "speaker": "marr",
+      "text": "You signed a sheet telling you to come straight back if anything changed, and you went to bed instead, didn't you?"
+    },
+    {
+      "id": "s4-01b.cross.sabourin.04",
+      "speaker": "sabourin",
+      "text": "I was asleep! How do you come back from asleep?",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.direct.player.05",
+      "speaker": "player",
+      "text": "What did Manon tell the doctor about her neck?"
+    },
+    {
+      "id": "s4-01b.direct.denis.01",
+      "speaker": "denis",
+      "text": "That it had been sore since she fell. He said she'd probably slept on it funny, and he kept typing."
+    },
+    {
+      "id": "s4-01b.direct.player.06",
+      "speaker": "player",
+      "text": "What did you find at 8:40 the next morning?"
+    },
+    {
+      "id": "s4-01b.direct.denis.02",
+      "speaker": "denis",
+      "text": "Manon on the bathroom floor, looking at me, trying to say my name. She couldn't.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.direct.player.07",
+      "speaker": "player",
+      "text": "What did the other nurses tell you about Dr. Thackeray that night?"
+    },
+    {
+      "id": "s4-01b.direct.denis.03",
+      "speaker": "denis",
+      "text": "One of them said he was on his twelfth hour and they'd been short all week."
+    },
+    {
+      "id": "s4-01b.cross.marr.04",
+      "speaker": "marr",
+      "text": "You left the cubicle for part of the examination, didn't you?"
+    },
+    {
+      "id": "s4-01b.cross.denis.01",
+      "speaker": "denis",
+      "text": "Ten minutes, to move the car before I got a ticket. I was there for the neck."
+    },
+    {
+      "id": "s4-01b.direct.player.08",
+      "speaker": "player",
+      "text": "What would a careful emergency physician have done with Mrs. Sabourin?"
+    },
+    {
+      "id": "s4-01b.direct.rahimi.01",
+      "speaker": "rahimi",
+      "text": "Treated it as a stroke until proven otherwise. The eye-movement tests that tell the inner ear from the brain, watched her walk, and in most departments, a CT angiogram of the neck."
+    },
+    {
+      "id": "s4-01b.direct.player.09",
+      "speaker": "player",
+      "text": "And at triage?"
+    },
+    {
+      "id": "s4-01b.direct.rahimi.02",
+      "speaker": "rahimi",
+      "text": "Their own policy calls for a stroke screen and level 2. She got level 4 and a four-hour wait. That's not a judgement call; that's the rule not being followed."
+    },
+    {
+      "id": "s4-01b.cross.marr.05",
+      "speaker": "marr",
+      "text": "Most dizziness in an emergency department is the inner ear, isn't it?"
+    },
+    {
+      "id": "s4-01b.cross.rahimi.01",
+      "speaker": "rahimi",
+      "text": "Most, yes. Most chest pain isn't a heart attack either. That's why we test."
+    },
+    {
+      "id": "s4-01b.cross.marr.06",
+      "speaker": "marr",
+      "text": "You've worked a night with forty-eight patients and two doctors?"
+    },
+    {
+      "id": "s4-01b.cross.rahimi.02",
+      "speaker": "rahimi",
+      "text": "Many. It's hard. The standard doesn't drop because the waiting room is full; the hospital has to staff it."
+    },
+    {
+      "id": "s4-01b.direct.player.10",
+      "speaker": "player",
+      "text": "What happened inside Mrs. Sabourin's neck?"
+    },
+    {
+      "id": "s4-01b.direct.boateng.01",
+      "speaker": "boateng",
+      "text": "Her fall tore the inner lining of an artery that feeds the back of the brain. A clot formed at the tear. The night of the double vision, a small piece broke off. That was a stroke, a small one."
+    },
+    {
+      "id": "s4-01b.direct.player.11",
+      "speaker": "player",
+      "text": "What would admitting her that night have done?"
+    },
+    {
+      "id": "s4-01b.direct.boateng.02",
+      "speaker": "boateng",
+      "text": "A blood thinner, and a nurse checking her every hour. More likely than not the big stroke never happens. And if it starts at eight in the morning on a ward, the clot is out by nine."
+    },
+    {
+      "id": "s4-01b.direct.player.12",
+      "speaker": "player",
+      "text": "Can Mrs. Sabourin do a dispatch job?"
+    },
+    {
+      "id": "s4-01b.direct.boateng.03",
+      "speaker": "boateng",
+      "text": "On paper, yes. In practice, a stroke at the back of the brain leaves people exhausted by noise and screens. Two hours, perhaps. Not eight."
+    },
+    {
+      "id": "s4-01b.cross.marr.07",
+      "speaker": "marr",
+      "text": "You can't tell the court she would have been spared, can you?"
+    },
+    {
+      "id": "s4-01b.cross.boateng.01",
+      "speaker": "boateng",
+      "text": "No one can say would. I said probably. That's the test, isn't it?"
+    },
+    {
+      "id": "s4-01b.direct.marr.01",
+      "speaker": "marr",
+      "text": "How did Mrs. Sabourin present at triage?"
+    },
+    {
+      "id": "s4-01b.direct.ebbels.01",
+      "speaker": "ebbels",
+      "text": "Walking, talking, normal vital signs. Dizzy and upset. She had a history of anxiety on file."
+    },
+    {
+      "id": "s4-01b.direct.marr.02",
+      "speaker": "marr",
+      "text": "What was the department like that night?"
+    },
+    {
+      "id": "s4-01b.direct.ebbels.02",
+      "speaker": "ebbels",
+      "text": "Forty-eight patients, two doctors, people on chairs in the hallway. I triaged a hundred and ten people that shift."
+    },
+    {
+      "id": "s4-01b.cross.player.01",
+      "speaker": "player",
+      "text": "Your policy says dizziness with double vision or neck pain means a stroke screen and level 2. Did you do the screen?"
+    },
+    {
+      "id": "s4-01b.cross.ebbels.01",
+      "speaker": "ebbels",
+      "text": "No. She'd said she was anxious, and it was on her history. I didn't do it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-01b.cross.player.02",
+      "speaker": "player",
+      "text": "Did Mrs. Sabourin tell you she had anxiety, or did you read it off a prescription from six years ago?"
+    },
+    {
+      "id": "s4-01b.cross.ebbels.02",
+      "speaker": "ebbels",
+      "text": "It was on her medication history. I might have asked her about it. I don't remember her saying it first."
+    },
+    {
+      "id": "s4-01b.cross.player.03",
+      "speaker": "player",
+      "text": "Did she mention her neck to you?"
+    },
+    {
+      "id": "s4-01b.cross.ebbels.03",
+      "speaker": "ebbels",
+      "text": "She might have. There's no box for it on the screen unless you go looking."
+    },
+    {
+      "id": "s4-01b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Dr. Thackeray, how did you examine Mrs. Sabourin?"
+    },
+    {
+      "id": "s4-01b.direct.thackeray.01",
+      "speaker": "thackeray",
+      "text": "Eyes, strength, coordination, reflexes. Gait steady, as I charted. Everything pointed to the inner ear."
+    },
+    {
+      "id": "s4-01b.direct.marr.04",
+      "speaker": "marr",
+      "text": "You've never had a single complaint in fourteen years of emergency medicine, have you?"
+    },
+    {
+      "id": "s4-01b.direct.thackeray.02",
+      "speaker": "thackeray",
+      "text": "Not one."
+    },
+    {
+      "id": "s4-01b.direct.marr.05",
+      "speaker": "marr",
+      "text": "What else was happening in the department?"
+    },
+    {
+      "id": "s4-01b.direct.thackeray.03",
+      "speaker": "thackeray",
+      "text": "Two cardiac arrests and a child with sepsis in the hour before I saw her. I saw her as soon as there was a doctor to see her."
+    },
+    {
+      "id": "s4-01b.cross.player.04",
+      "speaker": "player",
+      "text": "The audit trail says \"gait steady\" was typed at 10:41 the next morning, after she came back by ambulance. When did you watch her walk?"
+    },
+    {
+      "id": "s4-01b.cross.thackeray.01",
+      "speaker": "thackeray",
+      "text": "I remembered her walking to the door. I added it from memory. I shouldn't have done it then.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-01b.cross.player.05",
+      "speaker": "player",
+      "text": "She told you her neck had hurt since a fall. Did you examine her neck?"
+    },
+    {
+      "id": "s4-01b.cross.thackeray.02",
+      "speaker": "thackeray",
+      "text": "I don't remember her mentioning it. If she did, I didn't take it as part of this."
+    },
+    {
+      "id": "s4-01b.cross.thackeray.03",
+      "speaker": "thackeray",
+      "text": "I did a full neurological examination, counsel."
+    },
+    {
+      "id": "s4-01b.cross.player.06",
+      "speaker": "player",
+      "text": "You didn't do the eye-movement tests that tell the inner ear from a stroke, did you?"
+    },
+    {
+      "id": "s4-01b.cross.thackeray.04",
+      "speaker": "thackeray",
+      "text": "There were forty-eight people out there! I did what the night allowed!",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-01b.broken.thackeray.01",
+      "speaker": "thackeray",
+      "text": "No. I didn't do them. I was eleven hours in and she looked like the four inner ears I'd sent home that week. I should have walked her down the hall myself.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.direct.marr.06",
+      "speaker": "marr",
+      "text": "Would admitting her that night have changed the outcome?"
+    },
+    {
+      "id": "s4-01b.direct.thursby.01",
+      "speaker": "thursby",
+      "text": "In my opinion, no. She was outside the window for clot-dissolving drugs by the time she was seen, and the major stroke could not have been predicted."
+    },
+    {
+      "id": "s4-01b.direct.marr.07",
+      "speaker": "marr",
+      "text": "What did you see when she came back?"
+    },
+    {
+      "id": "s4-01b.direct.thursby.02",
+      "speaker": "thursby",
+      "text": "A large stroke at the back of the brain, already established. I judged clot retrieval wouldn't help by then."
+    },
+    {
+      "id": "s4-01b.cross.player.07",
+      "speaker": "player",
+      "text": "If she'd been on your ward when the stroke began at eight, could your team have retrieved that clot?"
+    },
+    {
+      "id": "s4-01b.cross.thursby.01",
+      "speaker": "thursby",
+      "text": "It's possible. We retrieve clots up to a day out in the right patient. On a ward we'd have known the right time."
+    },
+    {
+      "id": "s4-01b.cross.player.08",
+      "speaker": "player",
+      "text": "You run neurology at the hospital being sued, and you treated her that morning?"
+    },
+    {
+      "id": "s4-01b.cross.thursby.02",
+      "speaker": "thursby",
+      "text": "Yes. I'm still capable of being objective."
+    },
+    {
+      "id": "s4-01b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Five hours in the building. Read what's missing."
+    },
+    {
+      "id": "s4-01b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The hospital's own rule, My Lady. Paragraph four."
+    },
+    {
+      "id": "s4-01b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Two words, typed at 10:41 the next morning."
+    },
+    {
+      "id": "s4-01b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The tear, the big stroke, and the small one the night before."
+    },
+    {
+      "id": "s4-01b.exhibit.player.05",
+      "speaker": "player",
+      "text": "Twenty-two years. Not one preventable accident."
+    },
+    {
+      "id": "s4-01b.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "Forty-eight patients, My Lady, and two doctors."
+    },
+    {
+      "id": "s4-01b.exhibit.marr.02",
+      "speaker": "marr",
+      "text": "Signed by the plaintiff. Come back if anything changes."
+    },
+    {
+      "id": "s4-01b.exhibit.marr.03",
+      "speaker": "marr",
+      "text": "She can work, My Lady. Her own employer has a dispatch desk."
+    },
+    {
+      "id": "s4-01b.closing.player.01",
+      "speaker": "player",
+      "text": "The hospital wrote its own rule for a patient exactly like Manon, and broke it."
+    },
+    {
+      "id": "s4-01b.closing.player.02",
+      "speaker": "player",
+      "text": "Nobody watched her walk. \"Gait steady\" was written after she came back unable to speak."
+    },
+    {
+      "id": "s4-01b.closing.player.03",
+      "speaker": "player",
+      "text": "She told him her neck hurt, and he told her she'd slept on it funny."
+    },
+    {
+      "id": "s4-01b.closing.player.04",
+      "speaker": "player",
+      "text": "Admitted, on a blood thinner, checked every hour: more likely than not, no big stroke. That's the test, and it's met."
+    },
+    {
+      "id": "s4-01b.closing.player.05",
+      "speaker": "player",
+      "text": "She didn't lose a job. She lost the only work she ever wanted, and the road to it."
+    },
+    {
+      "id": "s4-01b.closing.marr.01",
+      "speaker": "marr",
+      "text": "By the time any doctor saw her, the window had closed. Negligence that changes nothing is not negligence the law compensates."
+    },
+    {
+      "id": "s4-01b.closing.marr.02",
+      "speaker": "marr",
+      "text": "The standard is a reasonable hospital on that night, My Lady, not an empty one."
+    },
+    {
+      "id": "s4-01b.closing.marr.03",
+      "speaker": "marr",
+      "text": "She was told in writing to come back if anything changed."
+    },
+    {
+      "id": "s4-01b.closing.marr.04",
+      "speaker": "marr",
+      "text": "She can work at a dispatch desk. Damages for a working life she still has would be a windfall."
+    },
+    {
+      "id": "s4-01b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Hospital charts keep an audit trail: who typed what, and when. Ask for it with the chart, or they'll send you the printout."
+    },
+    {
+      "id": "s4-01b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Falling short isn't enough. You have to prove proper care would probably have made a difference. Find a stroke neurologist who'll say what admission would have done."
+    },
+    {
+      "id": "s4-01b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Justice Rao likes clean exhibits. If the hospital wrote down a rule, put the page in front of her and read it out."
+    },
+    {
+      "id": "s4-01b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "At the Crown we always asked who wrote a note, and when. A late entry tells you what somebody wishes they'd done."
+    },
+    {
+      "id": "s4-01b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Find out who their expert is. If he works at the hospital you're suing, that's worth a motion."
+    },
+    {
+      "id": "s4-01b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Marr will be gentle with her. He'll make the doctor a tired hero. Let him, then show the judge the chart."
+    },
+    {
+      "id": "s4-01b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Last time I sued your client, Counsel. Now you're suing mine. The bar is a small town."
+    },
+    {
+      "id": "s4-01b.recall.marr.02",
+      "speaker": "marr",
+      "text": "We first met over a renovation deposit, when you were a junior Crown. Now you send invoices. Welcome to my side of the street."
+    },
+    {
+      "id": "s4-01b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Judgment for Mrs. Sabourin against both defendants. The hospital failed to follow its own triage policy, and Dr. Thackeray failed to examine her for the stroke she was having. Damages as claimed, including her lost career."
+    },
+    {
+      "id": "s4-01b.outcome.sabourin.01",
+      "speaker": "sabourin",
+      "text": "I want them to change the screen. So the next nurse has a box for it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.outcome.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. A clean win. I'll be telling my clients not to waste their money appealing it."
+    },
+    {
+      "id": "s4-01b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "Judgment for Mrs. Sabourin, in part. I've found against the defendants on some of what was alleged, but not all of it, and the damages reflect that."
+    },
+    {
+      "id": "s4-01b.outcome.sabourin.02",
+      "speaker": "sabourin",
+      "text": "Part of it. They believe part of it. I'll take it. I'm tired.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.outcome.marr.02",
+      "speaker": "marr",
+      "text": "A split decision, Counsel. Neither of us got everything. In my experience that usually means the judge got it right."
+    },
+    {
+      "id": "s4-01b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The claim is dismissed. I have great sympathy for Mrs. Sabourin, but sympathy is not proof, and the plaintiff has not proved her case on the balance of probabilities."
+    },
+    {
+      "id": "s4-01b.outcome.sabourin.03",
+      "speaker": "sabourin",
+      "text": "So it was my inner ear. That's what they'll write.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-01b.outcome.marr.03",
+      "speaker": "marr",
+      "text": "Counsel. For what it's worth, I'd have hated to be the one telling her."
+    }
+  ]
+}

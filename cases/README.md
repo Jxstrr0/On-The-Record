@@ -44,6 +44,8 @@ scenes in `career/stages.json`. Extra packs of files go in `packs/`.
 | `c2-10-bodycam` | Crown, 2 | R. v. Kell | Assault causing bodily harm, by a police officer |
 | `sc1-01-parkade` | Second chance, 1 (either chair) | R. v. Ruud | Mischief under $5,000 (a keyed truck) |
 | `sc1-02-coat-room` | Second chance, 1 (either chair) | R. v. Kuzyk | Assault causing bodily harm (a shove at a curling club) |
+| `s4-01a-the-antifreeze` | Shared, 4 (defence chair, both paths) | R. v. Arneson | First-degree murder (ethylene glycol poisoning; jury) |
+| `s4-01b-the-waiting-room` | Shared, 4 (plaintiff, both paths) | Sabourin v. Westbank General | Medical negligence (a missed stroke) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
