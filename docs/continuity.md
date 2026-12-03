@@ -19,9 +19,9 @@ when the career remembers something.
 | Lorraine Becker | Neighbour, 71 | d1-01 | Sure it was Tyler; less sure after cross. | If bullied, she tells the street. A small future witness. |
 | Ray Szabo | Truck owner | d1-01 | Blames Tyler regardless of the verdict. | Hostile. |
 | Amira Haddad | Swiftbite night dispatcher | d1-01 | Pulled the GPS log; testified. | Friendly. Could help with records in later cases. |
-| Judge Theodore Lisle | Provincial Court | d1-02, d1-05 | Wants it done by lunch. Rules on the back-office statement (d1-02) and the breath results (d1-05). | Starts at 45 patience, strictness 0.8. Punishes theatrics and wasted questions; respects a quick, clean cross. |
-| Desmond Achterberg | Senior Crown (technician) | d1-02, d1-05 | Offered alternative measures (d1-02) and a careless-driving ticket (d1-05). Loves a breath case. | Cool and exact. "Will remember you" after a defence win, which is mostly a compliment. |
-| Cst. Meera Natarajan | Carrow Police Service patrol | d1-02, d1-05 | Wrote her notes two days later from the store's report (d1-02); ticks "Sergeant Hask's impaired sheet" at the scene (d1-05). | If impeached on the copied notes, she's rattled, not hostile. A second Hask habit for stage 4. |
+| Judge Theodore Lisle | Provincial Court | d1-02, d1-05 | Wants it done by lunch. Rules on the back-office statement (d1-02) and the breath results (d1-05). "What a neighbourhood says in its group chat is not evidence of anything except its mood" (d2-03). | Starts at 45 patience, strictness 0.8. Punishes theatrics and wasted questions; respects a quick, clean cross. |
+| Desmond Achterberg | Senior Crown (technician) | d1-02, d1-05 | Offered alternative measures (d1-02) and a careless-driving ticket (d1-05). Loves a breath case. Offered a peace bond for Mwangi (d2-03). | Cool and exact. "Will remember you" after a defence win, which is mostly a compliment. |
+| Cst. Meera Natarajan | Carrow Police Service patrol | d1-02, d1-05 | Wrote her notes two days later from the store's report (d1-02); ticks "Sergeant Hask's impaired sheet" at the scene (d1-05). In d2-03 her suspect description, "casing houses in the area", is copied word for word from an edited group chat post, written up "once it was settled". | If impeached on the copied notes, she's rattled, not hostile. A second Hask habit for stage 4. |
 | Doreen Pelletier | Client, 58, school bus driver (route 14) | d1-02 | Grateful if acquitted; leaves the ice scraper (memento). A conviction costs her the bus job. | Could return as a character witness or a juror-style cameo. |
 | Garrett Voss | Loss prevention, Ashdown Hardware | d1-02 | Earns $40 per signed admission; hid the attendant from his report. | Hostile if impeached. A repeat witness for other store cases. |
 | Kieran Bly | Self-checkout attendant, 17 | d1-02 | Voided the heater line without knowing what it was. Afraid for his first job. | If treated gently, grateful; if bullied, the judge remembers. |
@@ -54,6 +54,10 @@ when the career remembers something.
 | Mitch Halvorsen | Roofer, fired with Lusk | d2-01 | Got a $760 "last pay" cheque from Kyle and never cashed it. The whole crew got swallows in Duckwater. | Friendly, plain-spoken. |
 | Marguerite Lacasse | Refrigeration technician, Northfrost Refrigeration | d2-02 | The commissary compressor (2009) "died of old age"; concedes a door propped for hours would overwork any compressor. | Plain-spoken expert. Will testify for whoever pays, and says the same thing either way. |
 | Odile Prentice | Caterer, rents the next cooler in the Ferry Street commissary | d2-02 | Saw Grace's door propped with a red milk crate. Rennick replaced her own compressor in June, after she complained in writing. | Testifies for Rennick. Exaggerates, folds when pressed. |
+| Joseph Mwangi | Client, 20, engineering student; delivers flyers for Doorstep Circulars | d2-03 | Walks his Calder Heights route in a yellow vest, logging every drop; owns no bike. Posted as "the guy casing houses" on the Bluffside Watch chat. | Polite, scared for his tuition. Leaves a folded flyer as the memento. |
+| Neil Ostlund | Homeowner, Bluffside Crescent | d2-03 | Lost his golf clubs from his open garage; "recognized" Joseph from the chat photo, not the video. | Defensive, then ashamed. |
+| Bianca Teske | Administrator, the Bluffside Watch group chat | d2-03 | Posted Joseph's photo as "Flyer kid, probably fine", then edited it to "casing houses". | Means well; wanted the street to pay attention. |
+| Agnes Pelly | Ostlund's next-door neighbour | d2-03 | Saw a cyclist with a golf bag at 4:10; the flyer boy "always waves". | Sharp-eyed, kind. A good witness. |
 
 ## Crown path
 

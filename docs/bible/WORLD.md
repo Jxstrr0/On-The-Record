@@ -62,6 +62,8 @@ Provincial Police.
 | **Westbank Cycle Works** | Bike shop in Westbank; the owner hides trackers in his best bikes. | c2-01 |
 | **Quarter Street Lofts** | Sixty-unit building in the Flats; one parkade, a fob log at its door. | c2-01 |
 | **Northfrost Refrigeration** | Commercial refrigeration repair; Marguerite Lacasse. | d2-02 |
+| **Doorstep Circulars** | Flyer delivery company; carriers wear yellow vests and log every drop in an app. | d2-03 |
+| **Bluffside Watch** | Calder Heights neighbourhood group chat; Bianca Teske is its administrator. | d2-03 |
 
 ## The justice system (simplified on purpose)
 
