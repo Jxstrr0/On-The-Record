@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 12 of 20 (slots 1 to 6) |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 14 of 20 (slots 1 to 7) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,27 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.62.0.0.** Stage 3, Crown slot 7, both juries,
+  difficulty 5 (proof meters hidden). *R. v. Lisowski* (Mr. Big, Venn,
+  Haldane): a woman killed at a gravel pit and burned in her car; two years
+  later Hask's unit spends eight months and $14,000 making her ex-boyfriend
+  a gangster's friend, stages a beating in front of him, and writes "remind
+  him of the debtor" into the hotel-suite script. The confession is
+  presumed inadmissible; it is worth something only because he told the
+  boss where he threw her phone, and divers found it there. The player can
+  bring it in or build the case on the mine gate, the diesel and her last
+  text (wins about two times in three without it). Kept different from
+  d3-10a: the police leaned on him with a threat, not a fed detail.
+  *R. v. Carvalho* (one punch, Rao, Feist): a drive-through line on Gault
+  Street, "take your shot", a punch a second after the man dropped his
+  hands and turned, a concrete wheel stop, a refused ambulance, a blood
+  thinner, and a door frame at home. Unlawful-act manslaughter: consent
+  and self-defence, objective danger, and a chain of causation the refusal
+  doesn't break. Kept different from d1-03 (a bar fight) and c2-10.
+  Nine new voices cast (no credits spent); Benedek, Holm and Lou return.
+  Balance (500 runs, prepared expert / average): Mr. Big 96% / 92%, one
+  punch 100% / 84%. Both have hung-jury scenes and lesser offences
+  (manslaughter; assault causing bodily harm).
 - **3 December 2026, 0.61.0.0.** Stage 3, Crown slot 6, both juries,
   difficulty 4. *R. v. Ashcroft* (the care home, Rao, Marr): a man with
   dementia walks out of a memory care wing at 2:47 on a January night and
