@@ -25,10 +25,10 @@ delivery apps are part of every case.
 | --- | --- |
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. |
 | **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street. |
-| **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. |
+| **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. |
 | **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School. |
-| **Westbank** | Across the river. Hospitals, the university, the remand centre. |
-| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. |
+| **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre. |
+| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym). |
 
 ### Towns
 
@@ -43,6 +43,8 @@ Provincial Police.
 | **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork. | d1-01 |
 | **Northmark Mutual** | Car and home insurer. | d1-01 |
 | **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
+| **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule is "no police unless somebody's bleeding". | d1-03 |
+| **Midnight Perogy** | Food truck, Fridays till three. | d1-03 |
 
 ## The justice system (simplified on purpose)
 

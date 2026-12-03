@@ -11,7 +11,7 @@ firm, to the bench.
 
 - `docs/HANDOFF.md` is the plan. `docs/STATUS.md` says what's built.
 - `cases/` holds one folder per case (`case.json`); you can edit dialogue
-  there without touching code. Two defence cases so far; the title's docket
+  there without touching code. Three defence cases so far; the title's docket
   opens each one after the one before it is finished.
 - `VERSION` is the build number players see. Changing it on `main` makes a
   GitHub Release.

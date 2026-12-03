@@ -326,13 +326,15 @@ export class PlayScreen {
     const meters = this.c.issues.map((i) => {
       const p = s.proof[i.id] ?? 0;
       const proved = p >= bar;
+      // Round down so the number never contradicts the label (74.6 is "74 · doubt").
+      const shown = Math.floor(p);
       return el(
         'div',
         { class: `issue${proved ? ' issue--proved' : ' issue--doubt'}` },
-        el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, i.name), el('span', { class: 'issue__val' }, `${Math.round(p)} · ${proved ? 'proved' : 'doubt'}`)),
+        el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, i.name), el('span', { class: 'issue__val' }, `${shown} · ${proved ? 'proved' : 'doubt'}`)),
         el(
           'div',
-          { class: 'meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(p)), 'aria-label': `${i.name}: ${Math.round(p)}, ${proved ? 'proved' : 'reasonable doubt'}` },
+          { class: 'meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(shown), 'aria-label': `${i.name}: ${shown}, ${proved ? 'proved' : 'reasonable doubt'}` },
           el('span', { class: 'meter__fill', style: `width:${p}%` }),
           el('span', { class: 'meter__bar', style: `left:${bar}%` }),
         ),
@@ -527,8 +529,10 @@ export class PlayScreen {
           'ul',
           { class: 'plain' },
           ...this.c.issues.map((i) => {
-            const p = Math.round(s.trial?.proof[i.id] ?? 0);
-            return el('li', {}, `${i.name}: ${p} (${p >= bar ? 'proved' : 'not proved'})`);
+            // Round down, so a 74.6 shows as 74 and never reads "75, not proved".
+            const p = Math.floor(s.trial?.proof[i.id] ?? 0);
+            const proved = verdict.proved[i.id] ?? p >= bar;
+            return el('li', {}, `${i.name}: ${p} (${proved ? 'proved' : 'not proved'})`);
           }),
         )
       : null;
