@@ -40,7 +40,8 @@
   "clips": [
     "idle",
     "talk",
-    "listen"
+    "listen",
+    "sit"
   ],
   "bones": {
     "head": "Bip01 Head",

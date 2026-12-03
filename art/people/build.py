@@ -63,6 +63,9 @@ CLIPS = [
     ("idle", "{s}_idle_breathe_01", 1, 81),
     ("talk", "{s}_gestic_talk_neutral_01", 1, 300),
     ("listen", "{s}_gestic_listen_neutral_01", 1, 300),
+    # seated (judge, clerk, people at counsel tables); the game uses it for
+    # everything a seated person does
+    ("sit", "{s}_sit_chair_breathe_01", 1, 300),
 ]
 
 CAST = Path(__file__).resolve().parent / "cast.json"
@@ -184,6 +187,8 @@ def add_clips(arm: bpy.types.Object, sex: str) -> None:
         new_objects = [o for o in bpy.data.objects if o not in before]
         source = next(o for o in new_objects if o.type == "ARMATURE")
         clip_action = next(a for a in bpy.data.actions if a not in actions_before)
+        # some takes are shorter than the range asked for
+        last = min(last, int(clip_action.frame_range[1]))
         action = retarget(source, clip_action, arm, name, first, last)
         for o in new_objects:
             bpy.data.objects.remove(o, do_unlink=True)

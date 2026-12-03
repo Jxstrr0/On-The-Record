@@ -32,6 +32,7 @@ import { memoryFor } from './rules/memory.ts';
 import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
 import { renderTitle } from './ui/title.ts';
 import { loadRecorded } from './voice/player.ts';
+import { renderOffice } from './ui/office-screen.ts';
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
@@ -96,11 +97,33 @@ function title(): void {
     stageTitle: stageTitle(career.path),
     reviewScene: reviewScene(career.path),
     saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
-    onPlay: (caseId, fresh) => {
-      const c = ALL.find((x) => x.id === caseId);
-      // What the judge and rival remember from this career's earlier cases.
-      if (c) new PlayScreen(app, c, title, fresh, memoryFor(loadCareer(), c, ALL));
-    },
+    onPlay: play,
+    onDesk: desk,
+  });
+  window.scrollTo(0, 0);
+}
+
+function play(caseId: string, fresh: boolean): void {
+  const c = ALL.find((x) => x.id === caseId);
+  // What the judge and rival remember from this career's earlier cases.
+  if (app && c) new PlayScreen(app, c, title, fresh, memoryFor(loadCareer(), c, ALL));
+}
+
+/** The 3D office: the career's home (docs/HANDOFF.md section 6). */
+function desk(): void {
+  if (!app) return;
+  const career = loadCareer();
+  const prog = progress(career, plans(career.path));
+  const savedCase = ALL.find((c) => loadRun(c.id) !== null);
+  renderOffice(app, {
+    path: career.path,
+    stage: prog.stage,
+    record: career.record,
+    next: prog.next ?? null,
+    saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
+    onPlay: play,
+    onCareer: () => renderCareer(app, desk, ALL),
+    onBack: title,
   });
   window.scrollTo(0, 0);
 }

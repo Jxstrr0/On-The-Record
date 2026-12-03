@@ -22,6 +22,8 @@ export interface TitleOptions {
   recordLine: string;
   onPlay: (caseId: string, fresh: boolean) => void;
   onCareer: () => void;
+  /** Open the 3D office. */
+  onDesk: () => void;
 }
 
 const OUTCOME_WORD = { win: 'won', partial: 'partial result', loss: 'lost' } as const;
@@ -126,6 +128,8 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
 
   const career = el('button', { class: 'btn btn--quiet', type: 'button' }, 'Your career: record and save code');
   career.addEventListener('click', opts.onCareer);
+  const desk = el('button', { class: 'btn', type: 'button' }, 'Go to your desk (3D office)');
+  desk.addEventListener('click', opts.onDesk);
 
   root.replaceChildren(
     el(
@@ -136,7 +140,7 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
       el('p', { class: 'title__line' }, 'Every verdict goes on your record. Your record is your career.'),
       el('p', { class: 'title__status' }, 'Text prototype: the trial rules with no graphics yet. Play it to see if the trial is fun.'),
       opts.recordLine ? el('p', { class: 'title__record' }, `Your record: ${opts.recordLine}`) : null,
-      el('div', { class: 'stack' }, resume, restart),
+      el('div', { class: 'stack' }, resume, restart, desk),
       pathPicker,
       el('p', { class: 'title__docket-path' }, `Your docket: ${PATH_INFO[opts.path].name}`),
       ...docket,

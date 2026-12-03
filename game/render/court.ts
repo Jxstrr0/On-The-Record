@@ -1,0 +1,282 @@
+// The 3D courtroom for a trial: the baked Provincial Court room, the people
+// in it at their marks, and a camera that cuts to whoever is speaking, like
+// television coverage of a hearing.
+//
+// The trial screen (game/ui/play.ts) owns the rules and the text. It tells
+// this view who is on the stand and who says what; this view only shows it.
+// Loaded on demand, so the text game never downloads three.js.
+
+import * as THREE from 'three';
+import { VOICE_HOST } from '../voice/lines.ts';
+import type { Emotion } from '../rules/types.ts';
+import { Person } from './person.ts';
+import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
+import { visemeTrack, type WordTiming } from './visemes.ts';
+
+/** Recorded lines live on the studio's asset host, named by line ID
+ *  (Kelbo OK'd loading voice from there on 3 December 2026). */
+
+/** Someone in the room: their id in the case, the 3D person who plays them,
+ *  and where they sit or stand (a mark in the room's manifest). Witnesses
+ *  use the mark "witness" and only appear while on the stand. */
+export interface Seat {
+  castId: string;
+  person: string;
+  mark: string;
+}
+
+export interface CourtOptions {
+  base: string;
+  room?: string;
+  seats: Seat[];
+  /** The case's judge and the two counsel (cast ids). */
+  judge: string;
+  counsel: { crown: string; defence: string };
+}
+
+type Cam = RoomCamera & { aspect?: number };
+
+export class CourtView {
+  readonly el: HTMLElement;
+  private renderer: THREE.WebGLRenderer;
+  private scene = new THREE.Scene();
+  private camera = new THREE.PerspectiveCamera(40, 1, 0.05, 60);
+  private target = new THREE.Vector3();
+  private cams = new Map<string, Cam>();
+  private shot: Cam | null = null;
+  private marks: Record<string, Mark>;
+  private people = new Map<string, Person>();
+  private pending = new Map<string, Promise<Person | null>>();
+  private seats: Map<string, Seat>;
+  private opts: CourtOptions;
+  private loaders: ReturnType<typeof makeLoaders>;
+  private timings = new Map<string, WordTiming[]>();
+  private stand: string | null = null;
+  private speaker: string | null = null;
+  private timer = new THREE.Timer();
+  private resize: ResizeObserver;
+  private disposed = false;
+  private tmp = new THREE.Vector3();
+
+  private constructor(el: HTMLElement, canvas: HTMLCanvasElement, opts: CourtOptions, manifest: RoomManifest) {
+    this.el = el;
+    this.opts = opts;
+    this.seats = new Map(opts.seats.map((s) => [s.castId, s]));
+    this.renderer = makeRenderer(canvas);
+    this.loaders = makeLoaders(this.renderer, opts.base);
+    this.marks = manifest.marks ?? {};
+    for (const c of manifest.cameras) this.cams.set(c.name, c);
+    this.scene.background = new THREE.Color('#d9dde3');
+    const w = this.marks.witness?.feet ?? [0, 0, 0];
+    addLiveLight(this.scene, new THREE.Vector3(...w), this.renderer);
+    this.resize = new ResizeObserver(() => this.fit());
+    this.resize.observe(el);
+  }
+
+  /** Build the view. Resolves once the room and the people always in it
+   *  (judge, counsel, accused) are loaded. Rejects if WebGL or the files
+   *  aren't available; the caller then stays text-only. */
+  static async open(opts: CourtOptions): Promise<CourtView> {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'court__canvas';
+    const el = document.createElement('div');
+    el.className = 'court';
+    el.append(canvas);
+    const dir = `${opts.base}proof/court/`;
+    const room = opts.room ?? 'provincial';
+    const manifest = (await fetch(`${dir}${room}.json`).then((r) => {
+      if (!r.ok) throw new Error('No courtroom');
+      return r.json();
+    })) as RoomManifest;
+    const view = new CourtView(el, canvas, opts, manifest);
+    const [group] = await Promise.all([
+      loadRoom(view.renderer, view.loaders, dir, manifest),
+      view.loadTimings(),
+      ...opts.seats.filter((s) => s.mark !== 'witness').map((s) => view.bring(s.castId)),
+    ]);
+    view.scene.add(group);
+    view.cut('wide');
+    view.start();
+    return view;
+  }
+
+  private async loadTimings(): Promise<void> {
+    try {
+      const t = (await fetch(`${this.opts.base}voice/timings.json`).then((r) => r.json())) as {
+        lines: Record<string, { words: WordTiming[] }>;
+      };
+      for (const [id, line] of Object.entries(t.lines)) this.timings.set(id, line.words);
+    } catch {
+      // No recorded lines: every line uses guessed timing.
+    }
+  }
+
+  /** Load someone's 3D person (once) and put them at their mark. */
+  private bring(castId: string): Promise<Person | null> {
+    const have = this.pending.get(castId);
+    if (have) return have;
+    const seat = this.seats.get(castId);
+    if (!seat) return Promise.resolve(null);
+    const p = Person.load(this.loaders.loader, `${this.opts.base}proof/`, seat.person)
+      .then((person) => {
+        if (this.disposed) {
+          person.dispose();
+          return null;
+        }
+        const mark = this.marks[seat.mark];
+        if (mark) person.place(mark.feet, mark.face, mark.seated);
+        this.people.set(castId, person);
+        // Witnesses wait outside until called.
+        if (seat.mark !== 'witness' || this.stand === castId) this.scene.add(person.body);
+        return person;
+      })
+      .catch(() => null);
+    this.pending.set(castId, p);
+    return p;
+  }
+
+  /** Load every witness in the background so calling one is instant. */
+  preload(): void {
+    for (const s of this.seats.values()) if (s.mark === 'witness') void this.bring(s.castId);
+  }
+
+  /** Put a witness in the box (or empty it with null). Someone who sits in
+   *  the room (the accused, testifying) walks to the box and back. */
+  setStand(castId: string | null): void {
+    if (castId === this.stand) return;
+    const oldId = this.stand;
+    const old = oldId ? this.people.get(oldId) : undefined;
+    if (old && oldId) {
+      old.stop();
+      const seat = this.seats.get(oldId);
+      const home = seat ? this.marks[seat.mark] : undefined;
+      if (seat && seat.mark !== 'witness' && home) old.place(home.feet, home.face, home.seated);
+      else old.body.removeFromParent();
+    }
+    this.stand = castId;
+    if (!castId) return;
+    void this.bring(castId).then((p) => {
+      if (!p || this.stand !== castId) return;
+      const box = this.marks.witness;
+      if (box) p.place(box.feet, box.face, false);
+      this.scene.add(p.body);
+    });
+  }
+
+  /** Someone says a line: cut to them, move their mouth, play the voice.
+   *  Resolves when they've finished (sound and mouth). */
+  /** `voice` is the recording's file key (see voiceKey in voice/lines.ts). */
+  speak(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean } = {}): Promise<void> {
+    for (const p of this.people.values()) p.stop();
+    this.speaker = castId;
+    this.cut(this.shotFor(castId, opts.cross ?? false));
+    const person = this.people.get(castId);
+    const words = opts.voice ? this.timings.get(opts.voice) : undefined;
+    if (!person || !person.body.parent) {
+      // Heard, not seen: give the caption time to be read.
+      const ms = visemeTrack(text, words).duration * 1000;
+      return new Promise((done) => window.setTimeout(done, ms));
+    }
+    const url = words && opts.voice ? `${VOICE_HOST}${opts.voice}.mp3` : undefined;
+    return new Promise((done) => {
+      person.say(text, words, url, opts.emotion);
+      person.onDone = done;
+    });
+  }
+
+  /** The camera for a speaker. Counsel are seen face-on during direct and
+   *  over their shoulder at the witness during cross. */
+  private shotFor(castId: string, cross: boolean): string {
+    if (castId === this.opts.judge) return 'judge';
+    if (castId === this.stand) return 'witness';
+    const side = castId === this.opts.counsel.crown ? 'crown' : castId === this.opts.counsel.defence ? 'defence' : null;
+    if (side) return this.stand && cross ? `${side}_cross` : side;
+    return 'bench_wide';
+  }
+
+  /** Cut to a named camera. */
+  cut(name: string): void {
+    const c = this.cams.get(name) ?? this.cams.get('wide');
+    if (!c) return;
+    this.shot = c;
+    this.camera.position.set(...c.position);
+    this.target.set(...c.target);
+    this.camera.lookAt(this.target);
+    this.fit();
+  }
+
+  /** Size the canvas, and widen the lens on a tall phone screen so a shot
+   *  framed for a wide screen still shows most of what it should. */
+  private fit(): void {
+    const w = this.el.clientWidth || 1;
+    const h = this.el.clientHeight || 1;
+    this.renderer.setSize(w, h, false);
+    const aspect = w / h;
+    this.camera.aspect = aspect;
+    const c = this.shot;
+    if (c) {
+      const designed = c.aspect ?? 16 / 9;
+      const v = THREE.MathUtils.degToRad(c.fov);
+      // keep at least 80% of the designed horizontal view
+      const hDesigned = 2 * Math.atan(Math.tan(v / 2) * designed);
+      const need = 2 * Math.atan(Math.tan((hDesigned * 0.8) / 2) / aspect);
+      this.camera.fov = THREE.MathUtils.radToDeg(Math.min(Math.max(v, need), THREE.MathUtils.degToRad(75)));
+    }
+    this.camera.updateProjectionMatrix();
+  }
+
+  /** Who each person looks at: the speaker, or the witness, or the judge. */
+  private aimEyes(): void {
+    const judge = this.people.get(this.opts.judge);
+    const stand = this.stand ? this.people.get(this.stand) : undefined;
+    const speaker = this.speaker ? this.people.get(this.speaker) : undefined;
+    for (const [id, p] of this.people) {
+      if (!p.body.parent) continue;
+      let look: Person | undefined;
+      if (speaker && speaker !== p) look = speaker;
+      else if (id === this.stand) look = this.people.get(this.questioner() ?? '') ?? judge;
+      else look = stand ?? judge;
+      if (!look || look === p) {
+        p.lookAt = null;
+        continue;
+      }
+      p.lookAt = (p.lookAt ?? new THREE.Vector3()).copy(look.headPosition(this.tmp));
+    }
+  }
+
+  /** The counsel who last spoke, as the witness's questioner. */
+  private lastCounsel: string | null = null;
+  private questioner(): string | null {
+    if (this.speaker === this.opts.counsel.crown || this.speaker === this.opts.counsel.defence) this.lastCounsel = this.speaker;
+    return this.lastCounsel;
+  }
+
+  private start(): void {
+    this.renderer.setAnimationLoop(() => {
+      if (this.disposed) return;
+      this.timer.update();
+      const dt = Math.min(this.timer.getDelta(), 0.1);
+      this.aimEyes();
+      for (const p of this.people.values()) if (p.body.parent) p.update(dt);
+      this.renderer.render(this.scene, this.camera);
+    });
+  }
+
+  dispose(): void {
+    this.disposed = true;
+    this.renderer.setAnimationLoop(null);
+    this.resize.disconnect();
+    for (const p of this.people.values()) p.dispose();
+    this.people.clear();
+    this.scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry.dispose();
+      const m = mesh.material as THREE.MeshBasicMaterial;
+      for (const t of [m.map, m.lightMap]) t?.dispose();
+      m.dispose();
+    });
+    this.renderer.dispose();
+    this.el.remove();
+  }
+}
