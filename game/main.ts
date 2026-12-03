@@ -35,6 +35,7 @@ import c2_09 from '../cases/c2-09-grandson/case.json';
 import d2_10 from '../cases/d2-10-the-cabinet/case.json';
 import c2_10 from '../cases/c2-10-bodycam/case.json';
 import sc1_01 from '../cases/sc1-01-parkade/case.json';
+import sc1_02 from '../cases/sc1-02-coat-room/case.json';
 import stages from '../cases/career/stages.json';
 import { progress, type Review, type StagePlan } from './rules/promotion.ts';
 import type { CaseFile, SharedCaseFile } from './rules/types.ts';
@@ -66,7 +67,7 @@ const STAGE_CASES: Record<CareerPath, { stage: number; planned: number; cases: C
 };
 /** Second-chance files after being passed over at the end of a stage: shared files, played from the career's own chair. */
 const SECOND_CHANCE: Record<number, SharedCaseFile[]> = {
-  1: [sc1_01 as unknown as SharedCaseFile],
+  1: [sc1_01, sc1_02] as unknown as SharedCaseFile[],
 };
 const secondChance = (path: CareerPath, stage: number): CaseFile[] => (SECOND_CHANCE[stage] ?? []).map((f) => forChair(f, path));
 const PATHS: Record<CareerPath, CaseFile[]> = {

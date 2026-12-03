@@ -40,6 +40,7 @@ list in `game/main.ts`.
 | `d2-10-the-cabinet` | Defence, 2 | R. v. Calloway | Theft of hydromorphone from a hospital cabinet |
 | `c2-10-bodycam` | Crown, 2 | R. v. Kell | Assault causing bodily harm, by a police officer |
 | `sc1-01-parkade` | Second chance, 1 (either chair) | R. v. Ruud | Mischief under $5,000 (a keyed truck) |
+| `sc1-02-coat-room` | Second chance, 1 (either chair) | R. v. Kuzyk | Assault causing bodily harm (a shove at a curling club) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
