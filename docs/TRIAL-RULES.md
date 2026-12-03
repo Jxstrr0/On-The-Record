@@ -165,3 +165,21 @@ after the intake, before the openings, or after the result:
 
 The career screen lists everyone who remembers the player and how they
 stand, in plain words. Numbers are in `TUNING.memory`.
+
+## Promotion
+
+Each stage ends in a review (`game/rules/promotion.ts`), worked out from the
+record like everything else:
+
+- **Promoted** if the stage's cases earned at least half the points they
+  could have (`TUNING.promotion.share`) **and** the last case of the stage,
+  the make-or-break, was won (an appeal win counts; a deal or a withdrawal
+  doesn't).
+- Otherwise **passed over**: the stage's second-chance files open, and once
+  both are finished (win or lose) the player is **promoted late**. The career
+  remembers late promotions; they limit the endings in stage 4.
+- Never fired. The next stage opens only once its predecessor's review lets
+  the player through, and a stage that isn't fully written yet has no review.
+
+Stage titles and the review scenes (Ostrander and Amadi on the defence path,
+Crake on the Crown path) are in `cases/career/stages.json`.

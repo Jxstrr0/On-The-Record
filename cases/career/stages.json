@@ -1,0 +1,34 @@
+{
+  "about": "Scenes for the end-of-stage review (game/rules/promotion.ts): promoted, passed over, and promoted late after the second-chance files. Line ids are voice file names.",
+  "titles": {
+    "defence": { "1": "Articling student", "2": "Associate", "3": "Partner" },
+    "crown": { "1": "Junior Crown", "2": "Crown prosecutor", "3": "Senior Crown" }
+  },
+  "reviews": {
+    "defence": {
+      "1": {
+        "promoted": ["career.d1.ostrander.01", "career.d1.amadi.01"],
+        "passed-over": ["career.d1.ostrander.02", "career.d1.amadi.02"],
+        "late": ["career.d1.amadi.03"]
+      }
+    },
+    "crown": {
+      "1": {
+        "promoted": ["career.c1.crake.01", "career.c1.crake.02"],
+        "passed-over": ["career.c1.crake.03"],
+        "late": ["career.c1.crake.04"]
+      }
+    }
+  },
+  "lines": [
+    { "id": "career.d1.ostrander.01", "speaker": "Hugh Ostrander", "text": "Celeste tells me you dig. I read the Brandvold transcript on the plane. We'd like to keep you. Associate, from Monday." },
+    { "id": "career.d1.amadi.01", "speaker": "Celeste Amadi", "text": "You get a door now. A small one. The files get bigger, and nobody reads them over your shoulder. That'll do." },
+    { "id": "career.d1.ostrander.02", "speaker": "Hugh Ostrander", "text": "We won't be hiring you back as an associate this year. Not yet. Celeste argued for you, which I gather is rare." },
+    { "id": "career.d1.amadi.02", "speaker": "Celeste Amadi", "text": "Two more files, on your own, with me watching. Do them properly and we'll have this conversation again.", "emotion": "stern" },
+    { "id": "career.d1.amadi.03", "speaker": "Celeste Amadi", "text": "That'll do. Associate, a little late. Nobody remembers the date but you, so stop looking at the calendar." },
+    { "id": "career.c1.crake.01", "speaker": "Fiona Crake", "text": "The Chief Crown signed it this morning. Crown prosecutor: your own files, and your name on a door." },
+    { "id": "career.c1.crake.02", "speaker": "Fiona Crake", "text": "I'm down the hall if you need me. Try not to need me." },
+    { "id": "career.c1.crake.03", "speaker": "Fiona Crake", "text": "The Chief Crown wants another look before she signs. Two more files, and I won't be holding your hand on either.", "emotion": "stern" },
+    { "id": "career.c1.crake.04", "speaker": "Fiona Crake", "text": "Signed. Crown prosecutor, a season late. Get your name on the door before anybody changes their mind." }
+  ]
+}

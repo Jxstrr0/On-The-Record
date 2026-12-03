@@ -1,6 +1,7 @@
 // The title card: game name, studio lockup, the build number, and the way in.
 import type { CareerPath } from '../rules/career.ts';
 import type { DocketEntry } from '../rules/docket.ts';
+import type { Progress, Review } from '../rules/promotion.ts';
 import { el } from './dom.ts';
 
 export interface TitleOptions {
@@ -10,8 +11,11 @@ export interface TitleOptions {
   /** The paths on offer while the career can still choose; null once it's chosen for good. */
   paths: CareerPath[] | null;
   onChoosePath: (path: CareerPath) => void;
-  /** Every case on this career's path, in order, with what's open and done. */
-  cases: DocketEntry[];
+  /** Every stage on this career's path: its cases, the reviews between, second-chance files. */
+  progress: Progress;
+  /** Stage titles ("Associate") and the review scenes, as speaker and text. */
+  stageTitle: (stage: number) => string;
+  reviewScene: (review: Review, late: boolean) => { speaker: string; text: string }[];
   /** The case in progress, if any. */
   saved: { caseId: string; title: string } | null;
   /** Finished cases so far, e.g. "1 won · 0 partial · 0 lost · 100 points"; empty for a new career. */
@@ -39,14 +43,16 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
   const restart = saved ? el('button', { class: 'btn btn--quiet', type: 'button' }, `Start ${saved.title} over`) : null;
   restart?.addEventListener('click', () => opts.onPlay(saved!.caseId, true));
 
-  const next = opts.cases.find((c) => c.status === 'open');
-  const caseButtons = opts.cases.map((c) => {
+  const next = opts.progress.next;
+  const caseButton = (c: DocketEntry, firstLocked: string): HTMLElement => {
     const isNext = !saved && c === next;
     const label =
       c.status === 'done' && c.result
         ? `Case ${c.number}: ${c.title} · ${OUTCOME_WORD[c.result.outcome]} (play again for practice)`
         : c.status === 'locked'
-          ? `Case ${c.number}: opens when case ${c.number - 1} is finished`
+          ? c.number === 1
+            ? `Case 1: ${firstLocked}`
+            : `Case ${c.number}: opens when case ${c.number - 1} is finished`
           : `Play case ${c.number}: ${c.title}`;
     const b = el('button', { class: isNext ? 'btn btn--primary' : 'btn', type: 'button', disabled: c.status === 'locked' }, label);
     b.addEventListener('click', () => {
@@ -55,6 +61,47 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
       opts.onPlay(c.id, saved?.caseId === c.id ? false : true);
     });
     return b;
+  };
+
+  // The docket: each stage's cases, the review at the end of each stage, and
+  // the second-chance files after being passed over.
+  const docket = opts.progress.sections.map((sec) => {
+    if (sec.kind === 'stage') {
+      const unwritten = sec.planned - sec.entries.length;
+      const prev = sec.stage - 1;
+      return el(
+        'section',
+        { class: 'stack' },
+        el('h2', { class: 'title__docket' }, `Stage ${sec.stage}: ${opts.stageTitle(sec.stage)}`),
+        ...sec.entries.map((c) => caseButton(c, `opens after your stage ${prev} review`)),
+        unwritten > 0 ? el('p', { class: 'muted' }, `${sec.entries.length ? `${unwritten} more ${unwritten === 1 ? 'case is' : 'cases are'}` : `All ${sec.planned} cases are`} being written.`) : null,
+      );
+    }
+    if (sec.kind === 'second-chance') {
+      return el(
+        'section',
+        { class: 'stack' },
+        el('h3', { class: 'title__docket' }, 'Second-chance files'),
+        ...sec.entries.map((c) => caseButton(c, '')),
+      );
+    }
+    const r = sec.review;
+    const late = !r.promoted && opts.progress.late.includes(r.stage);
+    const why = r.promoted
+      ? `Promoted: ${opts.stageTitle(r.stage + 1)}.`
+      : late
+        ? `Promoted late, after the second-chance files: ${opts.stageTitle(r.stage + 1)}.`
+        : `Passed over${r.short && r.lostMakeOrBreak ? ': short of points, and the make-or-break case was lost' : r.short ? ': short of points' : ': the make-or-break case was lost'}.`;
+    const scene = opts.reviewScene(r, false);
+    const lateScene = late ? opts.reviewScene(r, true) : [];
+    return el(
+      'section',
+      { class: `card result result--${r.promoted ? 'win' : late ? 'partial' : 'loss'}` },
+      el('p', { class: 'kicker' }, `Stage ${r.stage} review`),
+      el('h3', {}, why),
+      el('p', { class: 'muted' }, `${r.points} of ${r.max} points (${r.threshold} needed). Make-or-break: ${r.makeOrBreak.title}, ${OUTCOME_WORD[r.result.outcome]}.`),
+      el('div', { class: 'talk' }, ...[...scene, ...lateScene].map((l) => el('p', { class: 'talk__line' }, el('b', {}, `${l.speaker}: `), l.text))),
+    );
   });
 
   // A new career picks its path; it can switch until the first case starts.
@@ -91,8 +138,9 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
       opts.recordLine ? el('p', { class: 'title__record' }, `Your record: ${opts.recordLine}`) : null,
       el('div', { class: 'stack' }, resume, restart),
       pathPicker,
-      el('h2', { class: 'title__docket' }, `Your docket: ${PATH_INFO[opts.path].name}, stage 1`),
-      el('div', { class: 'stack' }, ...caseButtons, next || saved ? null : el('p', { class: 'muted' }, `That is every stage 1 case on the ${PATH_INFO[opts.path].path}. Stage 2 is being written.`), career),
+      el('p', { class: 'title__docket-path' }, `Your docket: ${PATH_INFO[opts.path].name}`),
+      ...docket,
+      el('div', { class: 'stack' }, career),
       el('p', { class: 'title__extra' }, el('a', { href: '?proof=1' }, 'See the 3D courtroom test')),
       el(
         'footer',

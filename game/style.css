@@ -413,3 +413,4 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 }
 .file { font: inherit; font-size: 0.9rem; color: var(--muted); }
 .title__docket { margin: 1rem 0 0; font-size: 1rem; color: var(--muted); font-weight: 500; }
+.title__docket-path { margin: 1.25rem 0 0; font-weight: 600; }
