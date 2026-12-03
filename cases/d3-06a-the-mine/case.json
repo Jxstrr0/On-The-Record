@@ -1,0 +1,1667 @@
+{
+  "id": "d3-06a-the-mine",
+  "title": "R. v. Arcuri",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Criminal negligence causing death",
+    "summary": "At 2:20 on a March morning, 900 metres under Pellam, a slab of roof came down in room 14-7 of the Northbrook Potash mine and killed Kristof Banda, 31, a mining machine operator. The day before, the mine's ground control engineer had flagged room 14-7 for extra bolting. Silvio Arcuri, the night shift manager, sent the crew in to cut it anyway. Northbrook pleaded guilty to safety charges and paid $1.2 million. The Crown has charged Silvio personally. Twenty-eight years underground; never a lost-time injury on his shift until that night.",
+    "client": "arcuri",
+    "prepDays": 6,
+    "lines": [
+      "d3-06a.intake.amadi.01",
+      "d3-06a.intake.player.01",
+      "d3-06a.intake.amadi.02",
+      "d3-06a.intake.arcuri.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-06a.outcome.venn.01",
+      "d3-06a.outcome.arcuri.01",
+      "d3-06a.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-06a.outcome.venn.02",
+      "d3-06a.outcome.arcuri.02",
+      "d3-06a.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-06a.outcome.venn.03",
+      "d3-06a.outcome.arcuri.03",
+      "d3-06a.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Senior Crown",
+      "recurring": true
+    },
+    {
+      "id": "arcuri",
+      "name": "Silvio Arcuri",
+      "role": "your client, 52, night shift manager, Northbrook Potash"
+    },
+    {
+      "id": "kosik",
+      "name": "Renata Kosik",
+      "role": "continuous miner helper, on the crew that night"
+    },
+    {
+      "id": "holt",
+      "name": "Dr. Lena Holt",
+      "role": "ground control engineer, Northbrook Potash"
+    },
+    {
+      "id": "corwin",
+      "name": "Hal Corwin",
+      "role": "mines inspector, Northmark Occupational Safety"
+    },
+    {
+      "id": "asante",
+      "name": "Prof. Edwin Asante",
+      "role": "rock mechanics engineer"
+    },
+    {
+      "id": "lapointe",
+      "name": "Benoit Lapointe",
+      "role": "scaler and bolter, Northbrook Potash"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:no-excuses"
+    ],
+    "themes": [
+      {
+        "id": "the-flag",
+        "label": "Flagged the day before",
+        "issues": [
+          "knew",
+          "departure"
+        ],
+        "lines": [
+          "d3-06a.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "no-excuses",
+        "label": "\"No excuses\"",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "d3-06a.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "one-room",
+        "label": "One room",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "d3-06a.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did Silvio know room 14-7 had been flagged?",
+      "start": 85
+    },
+    {
+      "id": "departure",
+      "name": "A marked departure",
+      "question": "Was sending the crew in a marked and substantial departure from what a careful manager would do?",
+      "start": 86
+    },
+    {
+      "id": "cause",
+      "name": "The cause",
+      "question": "Did his order cause Kristof's death?",
+      "start": 92
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-silvio",
+        "label": "Meet Silvio at his kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has the shift reports in a shoebox.",
+        "summary": "The lineup board at shift start showed 14-7 as \"cut, normal ground\". Nobody told him about a flag. He walked 14-7 at midnight with the scaler, Benoit Lapointe, who had scaled and sounded the back and signed it off. The \"no excuses\" text was about the cutting machine's broken conveyor, which the mechanics kept promising to fix.",
+        "reveals": [
+          "fact:board",
+          "fact:conveyor"
+        ],
+        "lines": [
+          "d3-06a.lead.arcuri.01"
+        ]
+      },
+      {
+        "id": "handover",
+        "label": "Read the shift handover sheets",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who passed what to whom?",
+        "summary": "Dr. Holt's flag went by email at 4:55 p.m. to the day shift manager and the general foreman. It isn't on the day-to-night handover sheet, and room 14-7 is marked \"cut, normal ground\" in the day manager's handwriting.",
+        "reveals": [
+          "ev:handover",
+          "fact:email-day"
+        ],
+        "lines": [
+          "d3-06a.lead.player.01"
+        ]
+      },
+      {
+        "id": "scaling",
+        "label": "Pull the scaling log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Benoit Lapointe signed something.",
+        "summary": "Room 14-7, scaled and sounded 12:40 to 1:10 a.m. by Benoit Lapointe; bolted to the mine standard, 1.8-metre bolts on a 1.2-metre pattern; \"good ring, no drummy\". Signed and countersigned by Silvio after his walk.",
+        "reveals": [
+          "ev:scaling"
+        ],
+        "lines": [
+          "d3-06a.lead.player.02"
+        ]
+      },
+      {
+        "id": "rock",
+        "label": "Have a rock mechanics engineer read the fall",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Where did the slab come from?",
+        "summary": "Prof. Edwin Asante: the slab parted along a clay seam 2.6 metres up, above the tips of any standard bolt. The extra bolting Dr. Holt asked for used the same 1.8-metre bolts on a tighter pattern; it wouldn't have reached the seam. Core logs from 2019 showed the seam; the company's ground control plan never called for longer bolts.",
+        "reveals": [
+          "ev:clay",
+          "fact:clay"
+        ],
+        "lines": [
+          "d3-06a.lead.asante.01"
+        ]
+      },
+      {
+        "id": "company",
+        "label": "Read the company's guilty plea",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Northbrook paid $1.2 million.",
+        "summary": "Northbrook admitted it had no system for passing ground control flags to night shift and hadn't acted on the 2019 core logs. The agreed facts don't mention Silvio.",
+        "reveals": [
+          "fact:plea"
+        ],
+        "lines": [
+          "d3-06a.lead.player.03"
+        ]
+      },
+      {
+        "id": "union",
+        "label": "Ask at the union hall",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The local knows everyone.",
+        "summary": "Everyone liked Kristof. Everyone likes Silvio. Nobody will say a word about the company in front of anyone else.",
+        "reveals": [],
+        "lines": [
+          "d3-06a.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [],
+  "offer": {
+    "label": "Plead to an occupational safety offence",
+    "terms": "Silvio pleads guilty to failing, as a supervisor, to ensure the safety of a worker under the Occupational Safety Act. The Crown withdraws the criminal charge and asks for a $25,000 fine.",
+    "pressure": {
+      "ids": [
+        "ev:handover",
+        "ev:scaling",
+        "ev:clay",
+        "fact:plea"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-06a.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "never-told",
+      "label": "Never told",
+      "summary": "The flag went to the day shift. The handover said normal ground. Silvio did what a careful manager does: he walked the room with the scaler.",
+      "requires": [
+        "ev:handover"
+      ],
+      "shift": {
+        "knew": -4
+      },
+      "themes": [
+        {
+          "id": "handover",
+          "label": "\"Normal ground\"",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-06a.opening.player.01"
+          ]
+        },
+        {
+          "id": "walked-it",
+          "label": "He walked it",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d3-06a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "above-bolts",
+      "label": "Above the bolts",
+      "summary": "The roof came down from a clay seam above any bolt anyone had asked for. Nothing Silvio could have ordered would have held it.",
+      "requires": [
+        "ev:clay"
+      ],
+      "shift": {
+        "cause": -4
+      },
+      "themes": [
+        {
+          "id": "seam",
+          "label": "The seam",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d3-06a.opening.player.03"
+          ]
+        },
+        {
+          "id": "same-bolts",
+          "label": "The same bolts",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d3-06a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-company",
+      "label": "The company's failure",
+      "summary": "The company paid for this and the Crown wanted a person. Silvio was the last man standing.",
+      "shift": {
+        "knew": -2,
+        "departure": -2
+      },
+      "themes": [
+        {
+          "id": "no-system",
+          "label": "The company paid",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-06a.opening.player.05"
+          ]
+        },
+        {
+          "id": "last-man",
+          "label": "The last man standing",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d3-06a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "kosik",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "kos-fall",
+          "topic": "The fall",
+          "lines": [
+            "d3-06a.direct.achterberg.01",
+            "d3-06a.direct.kosik.01"
+          ],
+          "effects": {
+            "cause": 6
+          }
+        },
+        {
+          "id": "kos-order",
+          "topic": "The order",
+          "lines": [
+            "d3-06a.direct.achterberg.02",
+            "d3-06a.direct.kosik.02"
+          ],
+          "effects": {
+            "knew": 3,
+            "departure": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kos-x-walked",
+          "kind": "question",
+          "topic": "He walked it",
+          "lines": [
+            "d3-06a.cross.player.01",
+            "d3-06a.cross.kosik.01"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "requires": [
+            "fact:board"
+          ]
+        },
+        {
+          "id": "kos-x-refuse",
+          "kind": "question",
+          "topic": "The right to refuse",
+          "lines": [
+            "d3-06a.cross.player.02",
+            "d3-06a.cross.kosik.02"
+          ],
+          "effects": {
+            "departure": -4
+          }
+        },
+        {
+          "id": "kos-x-press",
+          "kind": "press",
+          "topic": "The noise",
+          "lines": [
+            "d3-06a.cross.player.03",
+            "d3-06a.cross.kosik.03"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-06a.cross.kosik.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-06a.broken.kosik.01"
+        ],
+        "effects": {
+          "departure": -8,
+          "cause": -4
+        }
+      }
+    },
+    {
+      "id": "holt",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "hol-flag",
+          "topic": "The flag",
+          "lines": [
+            "d3-06a.direct.achterberg.03",
+            "d3-06a.direct.holt.01"
+          ],
+          "effects": {
+            "knew": 4,
+            "departure": 6
+          }
+        },
+        {
+          "id": "hol-would",
+          "topic": "Would it have held?",
+          "lines": [
+            "d3-06a.direct.achterberg.04",
+            "d3-06a.direct.holt.02"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hol-x-email",
+          "kind": "question",
+          "topic": "Who you told",
+          "lines": [
+            "d3-06a.cross.player.04",
+            "d3-06a.cross.holt.01"
+          ],
+          "effects": {
+            "knew": -7
+          },
+          "requires": [
+            "fact:email-day"
+          ]
+        },
+        {
+          "id": "hol-x-length",
+          "kind": "impeach",
+          "topic": "The same bolts",
+          "lines": [
+            "d3-06a.cross.player.05",
+            "d3-06a.cross.holt.02"
+          ],
+          "effects": {
+            "cause": -9
+          },
+          "composure": 30,
+          "credibility": 40,
+          "requires": [
+            "ev:clay"
+          ],
+          "after": "said:hol-would"
+        }
+      ]
+    },
+    {
+      "id": "corwin",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "cor-last",
+          "topic": "The last line",
+          "lines": [
+            "d3-06a.direct.achterberg.05",
+            "d3-06a.direct.corwin.01"
+          ],
+          "effects": {
+            "departure": 6
+          }
+        },
+        {
+          "id": "cor-text",
+          "topic": "\"No excuses\"",
+          "lines": [
+            "d3-06a.direct.achterberg.06",
+            "d3-06a.direct.corwin.02"
+          ],
+          "effects": {
+            "departure": 6,
+            "knew": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "cor-x-conveyor",
+          "kind": "question",
+          "topic": "The conveyor",
+          "lines": [
+            "d3-06a.cross.player.06",
+            "d3-06a.cross.corwin.01"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "requires": [
+            "fact:conveyor"
+          ]
+        },
+        {
+          "id": "cor-x-plea",
+          "kind": "impeach",
+          "topic": "No system",
+          "lines": [
+            "d3-06a.cross.player.07",
+            "d3-06a.cross.corwin.02"
+          ],
+          "effects": {
+            "knew": -6,
+            "departure": -2
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "fact:plea"
+          ],
+          "after": "said:cor-last"
+        },
+        {
+          "id": "cor-x-sheet",
+          "kind": "question",
+          "topic": "Normal ground",
+          "lines": [
+            "d3-06a.cross.player.08",
+            "d3-06a.cross.corwin.03"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "ev:handover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcuri",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "arc-board",
+          "topic": "The board",
+          "lines": [
+            "d3-06a.direct.player.01",
+            "d3-06a.direct.arcuri.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "fact:board"
+          ]
+        },
+        {
+          "id": "arc-walk",
+          "topic": "The walk",
+          "lines": [
+            "d3-06a.direct.player.02",
+            "d3-06a.direct.arcuri.02"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "requires": [
+            "fact:board"
+          ]
+        },
+        {
+          "id": "arc-conveyor",
+          "topic": "\"No excuses\"",
+          "lines": [
+            "d3-06a.direct.player.03",
+            "d3-06a.direct.arcuri.03"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "requires": [
+            "fact:conveyor"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "arc-x-pressure",
+          "kind": "question",
+          "topic": "Production",
+          "lines": [
+            "d3-06a.cross.achterberg.01",
+            "d3-06a.cross.arcuri.01"
+          ],
+          "effects": {
+            "departure": 3
+          }
+        },
+        {
+          "id": "arc-x-press",
+          "kind": "press",
+          "topic": "Your room, your call",
+          "lines": [
+            "d3-06a.cross.achterberg.02",
+            "d3-06a.cross.arcuri.02"
+          ],
+          "effects": {
+            "departure": 5,
+            "cause": 3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-06a.cross.arcuri.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-06a.broken.arcuri.01"
+        ],
+        "effects": {
+          "knew": 6
+        }
+      }
+    },
+    {
+      "id": "asante",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:rock"
+      ],
+      "direct": [
+        {
+          "id": "asa-seam",
+          "topic": "The seam",
+          "lines": [
+            "d3-06a.direct.player.04",
+            "d3-06a.direct.asante.01"
+          ],
+          "effects": {
+            "cause": -8
+          }
+        },
+        {
+          "id": "asa-extra",
+          "topic": "Extra bolts",
+          "lines": [
+            "d3-06a.direct.player.05",
+            "d3-06a.direct.asante.02"
+          ],
+          "effects": {
+            "cause": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "asa-x-stop",
+          "kind": "question",
+          "topic": "Stopping",
+          "lines": [
+            "d3-06a.cross.achterberg.03",
+            "d3-06a.cross.asante.01"
+          ],
+          "effects": {
+            "cause": 2
+          }
+        },
+        {
+          "id": "asa-x-paid",
+          "kind": "question",
+          "topic": "Retained",
+          "lines": [
+            "d3-06a.cross.achterberg.04",
+            "d3-06a.cross.asante.02"
+          ],
+          "effects": {
+            "cause": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lapointe",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "lead:scaling"
+      ],
+      "direct": [
+        {
+          "id": "lap-ring",
+          "topic": "Good ring",
+          "lines": [
+            "d3-06a.direct.player.06",
+            "d3-06a.direct.lapointe.01"
+          ],
+          "effects": {
+            "departure": -6
+          }
+        },
+        {
+          "id": "lap-silvio",
+          "topic": "Silvio",
+          "lines": [
+            "d3-06a.direct.player.07",
+            "d3-06a.direct.lapointe.02"
+          ],
+          "effects": {
+            "departure": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lap-x-above",
+          "kind": "question",
+          "topic": "Above the bar",
+          "lines": [
+            "d3-06a.cross.achterberg.05",
+            "d3-06a.cross.lapointe.01"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "handover-ex",
+      "name": "the handover sheet",
+      "description": "Day to night, 6:00 p.m.: \"14-7: cut, normal ground.\" No mention of the ground control flag.",
+      "side": "defence",
+      "through": [
+        "corwin",
+        "holt",
+        "arcuri"
+      ],
+      "effects": {
+        "knew": -7
+      },
+      "requires": [
+        "ev:handover"
+      ],
+      "lines": [
+        "d3-06a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "scaling-ex",
+      "name": "the scaling log",
+      "description": "14-7 scaled and sounded 12:40 to 1:10 a.m.; \"good ring, no drummy\"; bolted to standard; signed B. Lapointe, countersigned S. Arcuri.",
+      "side": "defence",
+      "through": [
+        "lapointe",
+        "arcuri",
+        "kosik"
+      ],
+      "effects": {
+        "departure": -6
+      },
+      "requires": [
+        "ev:scaling"
+      ],
+      "lines": [
+        "d3-06a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "clay-ex",
+      "name": "the rock mechanics report",
+      "description": "The fall parted along a clay seam 2.6 m above the back, beyond 1.8 m bolts on any pattern. The seam appears in 2019 core logs.",
+      "side": "defence",
+      "through": [
+        "asante",
+        "holt"
+      ],
+      "effects": {
+        "cause": -8
+      },
+      "requires": [
+        "ev:clay"
+      ],
+      "lines": [
+        "d3-06a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "flag-ex",
+      "name": "Dr. Holt's flag",
+      "description": "4:55 p.m. email: \"14-7: convergence up 40%, sag at mid-room. Extra bolting before further cutting.\"",
+      "side": "claim",
+      "through": [
+        "holt",
+        "corwin"
+      ],
+      "effects": {
+        "knew": 3,
+        "departure": 5
+      },
+      "lines": [
+        "d3-06a.exhibit.achterberg.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-sheet",
+      "party": "defence",
+      "label": "\"Normal ground\"",
+      "issue": "knew",
+      "delta": -6,
+      "needs": [
+        "exhibit:handover-ex"
+      ],
+      "lines": [
+        "d3-06a.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-email",
+      "party": "defence",
+      "label": "Sent to the day shift",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:hol-x-email"
+      ],
+      "lines": [
+        "d3-06a.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-ring",
+      "party": "defence",
+      "label": "Good ring",
+      "issue": "departure",
+      "delta": -6,
+      "needs": [
+        "exhibit:scaling-ex"
+      ],
+      "lines": [
+        "d3-06a.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-seam",
+      "party": "defence",
+      "label": "Above the bolts",
+      "issue": "cause",
+      "delta": -7,
+      "needs": [
+        "exhibit:clay-ex"
+      ],
+      "lines": [
+        "d3-06a.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-holt",
+      "party": "defence",
+      "label": "The engineer agreed",
+      "issue": "cause",
+      "delta": -6,
+      "needs": [
+        "impeached:hol-x-length"
+      ],
+      "lines": [
+        "d3-06a.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-flag",
+      "party": "claim",
+      "label": "The flag",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:flag-ex"
+      ],
+      "lines": [
+        "d3-06a.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "c-text",
+      "party": "claim",
+      "label": "\"No excuses\"",
+      "issue": "departure",
+      "delta": 6,
+      "needs": [
+        "said:cor-text"
+      ],
+      "lines": [
+        "d3-06a.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "c-last",
+      "party": "claim",
+      "label": "The last line",
+      "issue": "departure",
+      "delta": 5,
+      "needs": [
+        "said:cor-last"
+      ],
+      "lines": [
+        "d3-06a.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "c-crack",
+      "party": "claim",
+      "label": "A crack like a rifle",
+      "issue": "cause",
+      "delta": 5,
+      "needs": [
+        "said:kos-fall"
+      ],
+      "lines": [
+        "d3-06a.closing.achterberg.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-06a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-06a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-06a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-06a.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-06a.recall.achterberg.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "miners",
+        "label": "the three who work underground",
+        "size": 3,
+        "lean": -2,
+        "attention": 65,
+        "listens": [
+          "departure"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've been handed a board that was wrong. They've walked a room with a scaler."
+      },
+      {
+        "id": "town",
+        "label": "the four from Pellam",
+        "size": 4,
+        "lean": 0,
+        "attention": 60,
+        "listens": [
+          "cause"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Kristof coached their kids. They'll be at his memorial game in the spring."
+      },
+      {
+        "id": "office",
+        "label": "the accountant, the clerk and the nurse",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "knew"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They want to know who was sent what, and when."
+      },
+      {
+        "id": "retirees",
+        "label": "the two retirees",
+        "size": 2,
+        "lean": 1,
+        "attention": 45,
+        "listens": [
+          "departure"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They remember when a mine death meant a company, not a man."
+      }
+    ]
+  },
+  "memento": {
+    "id": "miners-tag",
+    "name": "A brass miner's tag",
+    "description": "A brass check tag stamped 4417, worn smooth. Every miner hangs one on the board going down and takes it back coming up. \"I'm not going back down,\" Silvio said. \"I'd like it to be somewhere that isn't a drawer.\""
+  },
+  "lines": [
+    {
+      "id": "d3-06a.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "The company wrote a cheque. The Crown wants a person. Achterberg will give the jury a flag, an order and a body, in that order."
+    },
+    {
+      "id": "d3-06a.intake.player.01",
+      "speaker": "player",
+      "text": "Did he know about the flag?"
+    },
+    {
+      "id": "d3-06a.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "That's the first question. The second is whether it would have mattered. Pellam is a small town, and Kristof Banda coached half its hockey teams. The jury will know."
+    },
+    {
+      "id": "d3-06a.intake.arcuri.01",
+      "speaker": "arcuri",
+      "text": "I walked 14-7 at midnight myself. The scaler had sounded it. If I'd heard one bad note in that back I'd have pulled them out with my own hands. I've buried two friends from that mine. I don't send people into a room I think will fall.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Mines keep a handover sheet between shifts. If the flag isn't on it, he never saw it. I'll get the sheets for the whole week."
+    },
+    {
+      "id": "d3-06a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Criminal negligence is a marked and substantial departure. Not a mistake. A jury needs that explained twice, gently."
+    },
+    {
+      "id": "d3-06a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Half that jury pool works at the mine or married someone who does. They'll know what a shift manager can and can't see from the board."
+    },
+    {
+      "id": "d3-06a.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. This time I have the engineer, the order and the inspector. Do try."
+    },
+    {
+      "id": "d3-06a.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. A sad file. I'll be thorough and you'll be sympathetic, and the jury will choose between us."
+    },
+    {
+      "id": "d3-06a.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Members of the jury, the day before Kristof Banda died, the mine's own engineer flagged room 14-7 as unsafe without extra bolts."
+    },
+    {
+      "id": "d3-06a.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "At 11:40 that night, the accused texted his foreman: \"Need 14-7 cut tonight. No excuses.\""
+    },
+    {
+      "id": "d3-06a.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "There were other rooms to cut. He chose that one."
+    },
+    {
+      "id": "d3-06a.lead.arcuri.01",
+      "speaker": "arcuri",
+      "text": "\"No excuses\" was for the mechanics. Three shifts that conveyor had been down. Ask the foreman what he thought it meant."
+    },
+    {
+      "id": "d3-06a.lead.player.01",
+      "speaker": "player",
+      "text": "Flagged at 4:55, to the day manager. The handover sheet says \"normal ground\". Nobody handed it over."
+    },
+    {
+      "id": "d3-06a.lead.player.02",
+      "speaker": "player",
+      "text": "\"Good ring, no drummy.\" The scaler sounded it, and Silvio walked it with him."
+    },
+    {
+      "id": "d3-06a.lead.asante.01",
+      "speaker": "asante",
+      "text": "The roof came down from above the bolts. Her extra bolts would have been the same length, closer together, and every one of them would have come down with it."
+    },
+    {
+      "id": "d3-06a.lead.player.03",
+      "speaker": "player",
+      "text": "The company admitted there was no system to get flags to night shift. That's the Crown's case, admitted by somebody else."
+    },
+    {
+      "id": "d3-06a.lead.player.04",
+      "speaker": "player",
+      "text": "A room full of men who all agree it's a shame and won't say anything else."
+    },
+    {
+      "id": "d3-06a.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A safety act plea, a fine, no criminal record. It's the most I can do without saying the charge was a mistake, which I won't."
+    },
+    {
+      "id": "d3-06a.opening.player.01",
+      "speaker": "player",
+      "text": "The sheet the day shift handed Silvio said room 14-7 was normal ground."
+    },
+    {
+      "id": "d3-06a.opening.player.02",
+      "speaker": "player",
+      "text": "At midnight, Silvio walked into room 14-7 himself, with the scaler, and listened to the roof."
+    },
+    {
+      "id": "d3-06a.opening.player.03",
+      "speaker": "player",
+      "text": "The roof parted 2.6 metres up, along a clay seam the company had known about since 2019."
+    },
+    {
+      "id": "d3-06a.opening.player.04",
+      "speaker": "player",
+      "text": "The extra bolting the engineer wanted used the same bolts, closer together. They'd have come down too."
+    },
+    {
+      "id": "d3-06a.opening.player.05",
+      "speaker": "player",
+      "text": "Northbrook pleaded guilty and paid. This is about a man, and what he was told."
+    },
+    {
+      "id": "d3-06a.opening.player.06",
+      "speaker": "player",
+      "text": "The company wrote a cheque. Silvio is here because somebody has to be."
+    },
+    {
+      "id": "d3-06a.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What happened at 2:20?"
+    },
+    {
+      "id": "d3-06a.direct.kosik.01",
+      "speaker": "kosik",
+      "text": "Kristof was at the miner controls. There was a crack like a rifle, and then dust, and then I couldn't see him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06a.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Who sent the crew into 14-7?"
+    },
+    {
+      "id": "d3-06a.direct.kosik.02",
+      "speaker": "kosik",
+      "text": "Silvio. He said, \"Cut 14-7 tonight, it's sounded.\""
+    },
+    {
+      "id": "d3-06a.cross.player.01",
+      "speaker": "player",
+      "text": "Ms. Kosik, did you see Mr. Arcuri walk room 14-7 with the scaler before the crew went in?"
+    },
+    {
+      "id": "d3-06a.cross.kosik.01",
+      "speaker": "kosik",
+      "text": "Yes. He always does. Did."
+    },
+    {
+      "id": "d3-06a.cross.player.02",
+      "speaker": "player",
+      "text": "Every miner has the right to refuse unsafe work. Did anyone on the crew think 14-7 was unsafe?"
+    },
+    {
+      "id": "d3-06a.cross.kosik.02",
+      "speaker": "kosik",
+      "text": "No. Nobody refused."
+    },
+    {
+      "id": "d3-06a.cross.player.03",
+      "speaker": "player",
+      "text": "Before the crack, Ms. Kosik, did you hear anything from the roof?"
+    },
+    {
+      "id": "d3-06a.cross.kosik.03",
+      "speaker": "kosik",
+      "text": "I don't... You hear the roof all the time down there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06a.cross.kosik.04",
+      "speaker": "kosik",
+      "text": "You hear the roof all the time."
+    },
+    {
+      "id": "d3-06a.broken.kosik.01",
+      "speaker": "kosik",
+      "text": "It talked. About twenty minutes before. A pop, then a little trickle of salt. I looked at Kristof and he shrugged and I shrugged. We could have stopped. Any of us could have stopped. I keep thinking Silvio's in that chair for my shrug.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06a.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "What did you do about room 14-7?"
+    },
+    {
+      "id": "d3-06a.direct.holt.01",
+      "speaker": "holt",
+      "text": "I flagged it for extra bolting before any more cutting. Convergence readings were up and the back was sagging."
+    },
+    {
+      "id": "d3-06a.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Would extra bolting have prevented this fall?"
+    },
+    {
+      "id": "d3-06a.direct.holt.02",
+      "speaker": "holt",
+      "text": "It's what I'd recommend. It's what the standard calls for."
+    },
+    {
+      "id": "d3-06a.cross.player.04",
+      "speaker": "player",
+      "text": "Doctor, who did your 4:55 email go to?"
+    },
+    {
+      "id": "d3-06a.cross.holt.01",
+      "speaker": "holt",
+      "text": "The day shift manager and the general foreman. Not the night manager. I assumed it would be handed over."
+    },
+    {
+      "id": "d3-06a.cross.player.05",
+      "speaker": "player",
+      "text": "Your extra bolting used the same 1.8-metre bolts on a tighter pattern. The roof parted at 2.6 metres, along the clay seam in the 2019 cores."
+    },
+    {
+      "id": "d3-06a.cross.holt.02",
+      "speaker": "holt",
+      "text": "I... yes. The bolts I specified wouldn't have reached the seam. I didn't have the 2019 cores in front of me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-06a.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Who decides whether a room is cut on night shift?"
+    },
+    {
+      "id": "d3-06a.direct.corwin.01",
+      "speaker": "corwin",
+      "text": "The shift manager. He's the last line between that roof and the crew."
+    },
+    {
+      "id": "d3-06a.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "What did you find on the accused's phone?"
+    },
+    {
+      "id": "d3-06a.direct.corwin.02",
+      "speaker": "corwin",
+      "text": "A text at 11:40 to the general foreman: \"Need 14-7 cut tonight. No excuses.\""
+    },
+    {
+      "id": "d3-06a.cross.player.06",
+      "speaker": "player",
+      "text": "Mr. Corwin, did you ask the foreman what \"no excuses\" was about? The conveyor on that machine had been down three shifts."
+    },
+    {
+      "id": "d3-06a.cross.corwin.01",
+      "speaker": "corwin",
+      "text": "I didn't ask. I read it as written."
+    },
+    {
+      "id": "d3-06a.cross.player.07",
+      "speaker": "player",
+      "text": "Northbrook admitted, in writing, that it had no system for getting ground control flags to night shift. Your office drafted those facts."
+    },
+    {
+      "id": "d3-06a.cross.corwin.02",
+      "speaker": "corwin",
+      "text": "We did. That's the company's failure. It doesn't excuse him.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-06a.cross.player.08",
+      "speaker": "player",
+      "text": "What did the handover sheet say about 14-7?"
+    },
+    {
+      "id": "d3-06a.cross.corwin.03",
+      "speaker": "corwin",
+      "text": "\"Cut, normal ground.\""
+    },
+    {
+      "id": "d3-06a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The handover sheet, members of the jury. Read the line for 14-7."
+    },
+    {
+      "id": "d3-06a.exhibit.player.02",
+      "speaker": "player",
+      "text": "The scaling log. \"Good ring.\""
+    },
+    {
+      "id": "d3-06a.exhibit.player.03",
+      "speaker": "player",
+      "text": "The seam, members of the jury. Two point six metres up. The bolts stop at one point eight."
+    },
+    {
+      "id": "d3-06a.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The flag. \"Before further cutting.\""
+    },
+    {
+      "id": "d3-06a.direct.player.01",
+      "speaker": "player",
+      "text": "What did you know about 14-7 when your shift began?"
+    },
+    {
+      "id": "d3-06a.direct.arcuri.01",
+      "speaker": "arcuri",
+      "text": "The board said cut, normal ground. That's what I was handed."
+    },
+    {
+      "id": "d3-06a.direct.player.02",
+      "speaker": "player",
+      "text": "What did you do before the crew went in?"
+    },
+    {
+      "id": "d3-06a.direct.arcuri.02",
+      "speaker": "arcuri",
+      "text": "Walked it with Benoit. He sounded the back with his bar, every metre. Good ring. I signed after him."
+    },
+    {
+      "id": "d3-06a.direct.player.03",
+      "speaker": "player",
+      "text": "What did \"no excuses\" mean?"
+    },
+    {
+      "id": "d3-06a.direct.arcuri.03",
+      "speaker": "arcuri",
+      "text": "It meant fix the conveyor. Three shifts the mechanics said tomorrow."
+    },
+    {
+      "id": "d3-06a.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Your shift was behind on tonnage that month."
+    },
+    {
+      "id": "d3-06a.cross.arcuri.01",
+      "speaker": "arcuri",
+      "text": "Every shift is behind on tonnage every month."
+    },
+    {
+      "id": "d3-06a.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Your shift, your room, your order. Kristof Banda went where you sent him."
+    },
+    {
+      "id": "d3-06a.cross.arcuri.02",
+      "speaker": "arcuri",
+      "text": "Don't you think I know that? I carried him out!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-06a.cross.arcuri.03",
+      "speaker": "arcuri",
+      "text": "I sent him into a room that had been sounded and signed. I'd do it again with what I knew."
+    },
+    {
+      "id": "d3-06a.broken.arcuri.01",
+      "speaker": "arcuri",
+      "text": "I didn't read my email that night. I never do on nights, the board's the board. If I'd opened it... I don't know if the day manager sent it to me. I've never been brave enough to look.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06a.direct.player.04",
+      "speaker": "player",
+      "text": "Where did the roof part?"
+    },
+    {
+      "id": "d3-06a.direct.asante.01",
+      "speaker": "asante",
+      "text": "Along a clay seam 2.6 metres up. Standard bolts are 1.8. The slab came down with the bolts still in it."
+    },
+    {
+      "id": "d3-06a.direct.player.05",
+      "speaker": "player",
+      "text": "Would the extra bolting Dr. Holt asked for have held it?"
+    },
+    {
+      "id": "d3-06a.direct.asante.02",
+      "speaker": "asante",
+      "text": "No. Same length, tighter pattern. It would have changed how many bolts came down, not whether."
+    },
+    {
+      "id": "d3-06a.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "If no one had cut in 14-7 that night, Professor, no one would have been under that roof."
+    },
+    {
+      "id": "d3-06a.cross.asante.01",
+      "speaker": "asante",
+      "text": "That's true of every room in every mine on every night."
+    },
+    {
+      "id": "d3-06a.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "The defence retained you."
+    },
+    {
+      "id": "d3-06a.cross.asante.02",
+      "speaker": "asante",
+      "text": "And the 2019 core logs were the company's."
+    },
+    {
+      "id": "d3-06a.direct.player.06",
+      "speaker": "player",
+      "text": "What did you find when you sounded 14-7?"
+    },
+    {
+      "id": "d3-06a.direct.lapointe.01",
+      "speaker": "lapointe",
+      "text": "Good ring. Solid. If it's drummy you hear it, a dull thud, and I'd have barred it down. It rang."
+    },
+    {
+      "id": "d3-06a.direct.player.07",
+      "speaker": "player",
+      "text": "Did Mr. Arcuri walk it with you?"
+    },
+    {
+      "id": "d3-06a.direct.lapointe.02",
+      "speaker": "lapointe",
+      "text": "Every metre. He always does. He's the only one who does."
+    },
+    {
+      "id": "d3-06a.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Your scaling bar tells you about the first few inches, Mr. Lapointe. Not two and a half metres up."
+    },
+    {
+      "id": "d3-06a.cross.lapointe.01",
+      "speaker": "lapointe",
+      "text": "No. Nobody's bar does. That's what the engineers are for."
+    },
+    {
+      "id": "d3-06a.closing.player.01",
+      "speaker": "player",
+      "text": "The sheet Silvio was handed said normal ground. You can't be reckless about a danger nobody told you existed."
+    },
+    {
+      "id": "d3-06a.closing.player.02",
+      "speaker": "player",
+      "text": "The flag went to the day manager and the foreman. Not to Silvio."
+    },
+    {
+      "id": "d3-06a.closing.player.03",
+      "speaker": "player",
+      "text": "He walked it. The scaler sounded it. \"Good ring, no drummy.\" That's not a marked departure. That's the job, done."
+    },
+    {
+      "id": "d3-06a.closing.player.04",
+      "speaker": "player",
+      "text": "The roof came down from above every bolt anyone had asked for."
+    },
+    {
+      "id": "d3-06a.closing.player.05",
+      "speaker": "player",
+      "text": "The Crown's own engineer told you her bolts wouldn't have reached the seam."
+    },
+    {
+      "id": "d3-06a.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "\"Extra bolting before further cutting.\" It was written down the day before."
+    },
+    {
+      "id": "d3-06a.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "\"Need 14-7 cut tonight. No excuses.\" Read it as written."
+    },
+    {
+      "id": "d3-06a.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "He was the last line between that roof and Kristof Banda."
+    },
+    {
+      "id": "d3-06a.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "A crack like a rifle, and then he was gone."
+    },
+    {
+      "id": "d3-06a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Arcuri, you're free to go. Members of the jury, you've had a hard few weeks. Thank you."
+    },
+    {
+      "id": "d3-06a.outcome.arcuri.01",
+      "speaker": "arcuri",
+      "text": "I'm going to the memorial game in April. If the Bandas don't want me there, I'll stand outside the rink.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06a.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Achterberg asked me in the hall whether the company would ever be charged for the cores. He knew the answer. He wanted to hear someone say it."
+    },
+    {
+      "id": "d3-06a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "The jury can't agree. A mistrial. Mr. Achterberg, you'll advise whether the Crown proceeds."
+    },
+    {
+      "id": "d3-06a.outcome.arcuri.02",
+      "speaker": "arcuri",
+      "text": "So it hangs over me. Like that roof did.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06a.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Achterberg won't retry a mine manager in Pellam twice. Send him the handover sheet and the seam, and let him find his own reason to stop."
+    },
+    {
+      "id": "d3-06a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "Guilty as charged. Mr. Arcuri, you'll be remanded for a pre-sentence report."
+    },
+    {
+      "id": "d3-06a.outcome.arcuri.03",
+      "speaker": "arcuri",
+      "text": "Twenty-eight years. I'd have pulled them out with my hands.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06a.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The jury needed someone to answer for Kristof, and the company wasn't in the room. Next time, make the company sit in the room.",
+      "emotion": "stern"
+    }
+  ]
+}
