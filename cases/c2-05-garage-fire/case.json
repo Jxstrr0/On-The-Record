@@ -1,0 +1,2181 @@
+{
+  "id": "c2-05-garage-fire",
+  "title": "R. v. Holloway",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Arson to defraud an insurer",
+    "summary": "At 2:20 a.m. on a minus-twenty night in February, the detached garage behind Gordon Holloway's house on Gault Street in the Flats burned to the slab. Holloway, 46, runs Holloway Yard & Snow, a landscaping and snow-clearing business. In October he nearly tripled the contents coverage on the garage with Northmark Mutual. Four days after the fire he claimed $91,000. His lawyer says it was a block heater cord.",
+    "client": "holloway",
+    "prepDays": 4,
+    "lines": [
+      "c2-05.intake.crake.01",
+      "c2-05.intake.player.01",
+      "c2-05.intake.crake.02",
+      "c2-05.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-05.outcome.lisle.01",
+      "c2-05.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-05.outcome.lisle.02",
+      "c2-05.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-05.outcome.lisle.03",
+      "c2-05.outcome.holloway.01",
+      "c2-05.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-05.outcome.lisle.04",
+      "c2-05.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "holloway",
+      "name": "Gordon Holloway",
+      "role": "the accused, 46, owner of Holloway Yard & Snow"
+    },
+    {
+      "id": "sorensen",
+      "name": "Lieutenant Margit Sorensen",
+      "role": "fire investigator, Carrow Fire Department"
+    },
+    {
+      "id": "kaminski",
+      "name": "Walter Kaminski",
+      "role": "neighbour across the back lane, 71"
+    },
+    {
+      "id": "thakkar",
+      "name": "Nadine Thakkar",
+      "role": "claims investigator, Northmark Mutual"
+    },
+    {
+      "id": "ruthven",
+      "name": "Glen Ruthven",
+      "role": "Holloway's brother-in-law, Duckwater"
+    },
+    {
+      "id": "pruneau",
+      "name": "Roy Pruneau",
+      "role": "electrical engineer, defence expert"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "fact:arc-beads",
+      "fact:taped-cord",
+      "fact:crew-parkas"
+    ],
+    "themes": [
+      {
+        "id": "the-cord",
+        "label": "A frayed cord",
+        "issues": [
+          "set"
+        ],
+        "lines": [
+          "c2-05.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "a-parka",
+        "label": "Anyone in a parka",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c2-05.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "prudent",
+        "label": "A prudent man",
+        "issues": [
+          "defraud"
+        ],
+        "lines": [
+          "c2-05.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "set",
+      "name": "Set on purpose",
+      "question": "Was the fire deliberately set?",
+      "start": 66
+    },
+    {
+      "id": "identity",
+      "name": "He set it",
+      "question": "Did Gordon Holloway set it?",
+      "start": 62
+    },
+    {
+      "id": "defraud",
+      "name": "For the insurance",
+      "question": "Did he set it to defraud Northmark Mutual?",
+      "start": 70
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:fire-report",
+      "fact:arc-beads",
+      "ev:claim"
+    ],
+    "leads": [
+      {
+        "id": "scene",
+        "label": "Walk the scene with the fire investigator",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Lieutenant Sorensen wrote the report. What did she leave out of it?",
+        "summary": "Margit Sorensen's origin is the back corner, under the workbench, low and deep, the far end of the garage from the outlet. The extension cord was plugged in at the wall and coiled on the floor with nothing on the other end: the truck was parked on the street. Its arc beads run from the far end back toward the wall, where fire reached it. Her first note, before the lab result, said \"cause undetermined\". That goes to the defence.",
+        "reveals": [
+          "fact:origin",
+          "fact:no-load",
+          "fact:arc-map"
+        ],
+        "lines": [
+          "c2-05.lead.sorensen.01",
+          "c2-05.lead.sorensen.02"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:undetermined"
+          ],
+          "note": "Lieutenant Sorensen's first note: \"cause undetermined, pending lab\"."
+        }
+      },
+      {
+        "id": "adjuster",
+        "label": "Call Northmark Mutual's claims investigator",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The police file has the policy and the claim. The insurer has more.",
+        "summary": "Nadine Thakkar: the \"new equipment\" Holloway insured in October came with no receipts. The $91,000 claim includes a $14,000 snowmobile. In his recorded statement he said he padlocks the side door every night and keeps the only key on his own ring.",
+        "reveals": [
+          "fact:only-key",
+          "fact:sled-claimed"
+        ],
+        "lines": [
+          "c2-05.lead.thakkar.01"
+        ]
+      },
+      {
+        "id": "padlock",
+        "label": "Look at the padlock in the exhibit locker",
+        "kind": "records",
+        "days": 1,
+        "teaser": "It came off the side door.",
+        "summary": "A brass padlock, melted and blackened, still hanging on the hasp of the side door. The shackle is open. It wasn't cut or forced.",
+        "requires": [
+          "fact:only-key"
+        ],
+        "reveals": [
+          "ev:padlock"
+        ],
+        "lines": [
+          "c2-05.lead.player.01"
+        ]
+      },
+      {
+        "id": "lane",
+        "label": "Canvass the back lane for cameras",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody on that lane has a camera.",
+        "summary": "Walter Kaminski's car, parked facing the lane, has a parking-mode dashcam. 2:09 a.m.: a figure in a dark parka with reflective stripes comes up the lane and goes in the garage's side door. 2:12: out again, walking toward Holloway's house. 2:20: a glow in the garage window. Holloway's truck is on the street out front all night.",
+        "reveals": [
+          "ev:dashcam"
+        ],
+        "lines": [
+          "c2-05.lead.kaminski.01"
+        ]
+      },
+      {
+        "id": "sled",
+        "label": "Find the snowmobile",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He claimed it burned.",
+        "summary": "Glen Ruthven, Holloway's brother-in-law in Duckwater, has had it in his shed since the end of October. Gordon towed it out himself, \"for the January trip to the lake\". The trip never happened. Glen didn't know about the fire until the police called.",
+        "requires": [
+          "fact:sled-claimed"
+        ],
+        "reveals": [
+          "fact:sled-moved"
+        ],
+        "lines": [
+          "c2-05.lead.ruthven.01"
+        ]
+      },
+      {
+        "id": "lab",
+        "label": "Get the lab result on the debris",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Sorensen sent floor debris to the Northmark Forensic Laboratory.",
+        "summary": "Gasoline in the debris from under the workbench. None in the control sample by the door. Holloway kept two cans of gas for the snowblower; both were found on the front shelf, caps on, and they hadn't burst.",
+        "reveals": [
+          "ev:lab",
+          "fact:cans-front"
+        ],
+        "lines": [
+          "c2-05.lead.player.02"
+        ]
+      },
+      {
+        "id": "books",
+        "label": "Get the business's bank records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "How was Holloway Yard & Snow doing?",
+        "summary": "Three payments behind on the loan for two skid steers, and a demand letter from the lender dated October 3rd. A dry autumn and a late first snow.",
+        "reveals": [
+          "ev:demand-letter"
+        ],
+        "lines": [
+          "c2-05.lead.player.03"
+        ]
+      },
+      {
+        "id": "teenagers",
+        "label": "Look into the teenagers on the lane",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Haldane will say somebody else did it.",
+        "summary": "Kaminski's wiper-blade thieves are two fourteen-year-olds from three doors down, and on the night of the fire they were at a hockey tournament in Greyhorn.",
+        "reveals": [],
+        "lines": [
+          "c2-05.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-statement",
+      "label": "Admit Holloway's recorded statement to the insurer",
+      "argument": "Haldane says Holloway only spoke to Northmark Mutual because his policy obliged him to. But an insurer isn't a person in authority, and the statement was recorded, start to finish.",
+      "requires": [
+        "fact:only-key"
+      ],
+      "grantedLines": [
+        "c2-05.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c2-05.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to mischief over $5,000",
+    "terms": "Holloway pleads guilty to mischief over $5,000 and withdraws his insurance claim. The arson charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "fact:no-load",
+        "ev:dashcam",
+        "fact:sled-moved",
+        "ev:padlock"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-05.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "set-for-money",
+      "label": "Set for the money",
+      "summary": "Gasoline at the origin, insurance tripled in October, and a $91,000 claim four days later.",
+      "themes": [
+        {
+          "id": "gasoline",
+          "label": "Gasoline under the bench",
+          "issues": [
+            "set"
+          ],
+          "lines": [
+            "c2-05.opening.player.01"
+          ]
+        },
+        {
+          "id": "october",
+          "label": "October",
+          "issues": [
+            "defraud"
+          ],
+          "lines": [
+            "c2-05.opening.player.02"
+          ]
+        },
+        {
+          "id": "his-garage",
+          "label": "His garage",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-05.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-key",
+      "label": "The man with the key",
+      "requires": [
+        "ev:dashcam"
+      ],
+      "shift": {
+        "identity": 4
+      },
+      "summary": "Someone went in the side door at 2:09 with a key. Only Holloway had one, and the snowmobile he claimed was in Duckwater.",
+      "themes": [
+        {
+          "id": "two-oh-nine",
+          "label": "Nine minutes past two",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-05.opening.player.04"
+          ]
+        },
+        {
+          "id": "only-key",
+          "label": "The only key",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-05.opening.player.05"
+          ]
+        },
+        {
+          "id": "the-sled",
+          "label": "The snowmobile",
+          "issues": [
+            "defraud"
+          ],
+          "lines": [
+            "c2-05.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cord-honestly",
+      "label": "The cord, honestly",
+      "requires": [
+        "fact:arc-map"
+      ],
+      "shift": {
+        "set": 4
+      },
+      "summary": "Put the cord in front of the judge first: it had nothing on the end, and the fire reached it last.",
+      "themes": [
+        {
+          "id": "nothing-on-end",
+          "label": "Nothing on the end",
+          "issues": [
+            "set"
+          ],
+          "lines": [
+            "c2-05.opening.player.07"
+          ]
+        },
+        {
+          "id": "fire-came-to-it",
+          "label": "The fire came to it",
+          "issues": [
+            "set"
+          ],
+          "lines": [
+            "c2-05.opening.player.08"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sorensen",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "sor-origin",
+          "topic": "Where it started",
+          "lines": [
+            "c2-05.direct.player.01",
+            "c2-05.direct.sorensen.01"
+          ],
+          "effects": {
+            "set": 6
+          }
+        },
+        {
+          "id": "sor-gas",
+          "topic": "The debris",
+          "lines": [
+            "c2-05.direct.player.02",
+            "c2-05.direct.sorensen.02"
+          ],
+          "effects": {
+            "set": 7
+          },
+          "requires": [
+            "ev:lab"
+          ]
+        },
+        {
+          "id": "sor-no-load",
+          "topic": "Nothing on the end",
+          "lines": [
+            "c2-05.direct.player.03",
+            "c2-05.direct.sorensen.03"
+          ],
+          "effects": {
+            "set": 8
+          },
+          "requires": [
+            "fact:no-load"
+          ]
+        },
+        {
+          "id": "sor-arcs",
+          "topic": "Which way the arcs ran",
+          "lines": [
+            "c2-05.direct.player.04",
+            "c2-05.direct.sorensen.04"
+          ],
+          "effects": {
+            "set": 7
+          },
+          "requires": [
+            "fact:arc-map"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "sor-x-undetermined",
+          "kind": "impeach",
+          "topic": "\"Cause undetermined\"",
+          "lines": [
+            "c2-05.cross.haldane.01",
+            "c2-05.cross.sorensen.01"
+          ],
+          "effects": {
+            "set": -4
+          },
+          "credibility": 55,
+          "requires": [
+            "fact:undetermined"
+          ],
+          "after": "said:sor-origin"
+        },
+        {
+          "id": "sor-x-beads",
+          "kind": "question",
+          "topic": "Arc beads",
+          "lines": [
+            "c2-05.cross.haldane.02",
+            "c2-05.cross.sorensen.02"
+          ],
+          "effects": {
+            "set": -4
+          }
+        },
+        {
+          "id": "sor-x-tape",
+          "kind": "question",
+          "topic": "Electrical tape",
+          "lines": [
+            "c2-05.cross.haldane.03",
+            "c2-05.cross.sorensen.03"
+          ],
+          "effects": {
+            "set": -3
+          },
+          "requires": [
+            "fact:taped-cord"
+          ]
+        },
+        {
+          "id": "sor-x-press",
+          "kind": "press",
+          "topic": "Theory first",
+          "lines": [
+            "c2-05.cross.haldane.04",
+            "c2-05.cross.sorensen.04"
+          ],
+          "effects": {
+            "set": -5
+          },
+          "composure": 45,
+          "holdLines": [
+            "c2-05.cross.sorensen.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-05.broken.sorensen.01"
+        ],
+        "effects": {
+          "set": -5
+        }
+      }
+    },
+    {
+      "id": "thakkar",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "tha-october",
+          "topic": "October",
+          "lines": [
+            "c2-05.direct.player.05",
+            "c2-05.direct.thakkar.01"
+          ],
+          "effects": {
+            "defraud": 7
+          }
+        },
+        {
+          "id": "tha-claim",
+          "topic": "The claim",
+          "lines": [
+            "c2-05.direct.player.06",
+            "c2-05.direct.thakkar.02"
+          ],
+          "effects": {
+            "defraud": 6
+          }
+        },
+        {
+          "id": "tha-key",
+          "topic": "The only key",
+          "lines": [
+            "c2-05.direct.player.07",
+            "c2-05.direct.thakkar.03"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "requires": [
+            "granted:admit-statement"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "tha-x-industry",
+          "kind": "question",
+          "topic": "Insurers deny claims",
+          "lines": [
+            "c2-05.cross.haldane.05",
+            "c2-05.cross.thakkar.01"
+          ],
+          "effects": {
+            "defraud": -3
+          }
+        },
+        {
+          "id": "tha-x-agent",
+          "kind": "question",
+          "topic": "The agent suggested it",
+          "lines": [
+            "c2-05.cross.haldane.06",
+            "c2-05.cross.thakkar.02"
+          ],
+          "effects": {
+            "defraud": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kaminski",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "kam-camera",
+          "topic": "The camera",
+          "lines": [
+            "c2-05.direct.player.08",
+            "c2-05.direct.kaminski.01"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "requires": [
+            "ev:dashcam"
+          ]
+        },
+        {
+          "id": "kam-glow",
+          "topic": "The glow",
+          "lines": [
+            "c2-05.direct.player.09",
+            "c2-05.direct.kaminski.02"
+          ],
+          "effects": {
+            "set": 4,
+            "identity": 3
+          },
+          "requires": [
+            "ev:dashcam"
+          ]
+        },
+        {
+          "id": "kam-truck",
+          "topic": "The truck",
+          "lines": [
+            "c2-05.direct.player.10",
+            "c2-05.direct.kaminski.03"
+          ],
+          "effects": {
+            "set": 4
+          },
+          "requires": [
+            "ev:dashcam"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kam-x-parkas",
+          "kind": "question",
+          "topic": "Crew parkas",
+          "lines": [
+            "c2-05.cross.haldane.07",
+            "c2-05.cross.kaminski.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:crew-parkas"
+          ]
+        },
+        {
+          "id": "kam-x-teens",
+          "kind": "question",
+          "topic": "The teenagers",
+          "lines": [
+            "c2-05.cross.haldane.08",
+            "c2-05.cross.kaminski.02"
+          ],
+          "effects": {
+            "identity": -2
+          }
+        },
+        {
+          "id": "kam-x-press",
+          "kind": "press",
+          "topic": "Seventy-one",
+          "lines": [
+            "c2-05.cross.haldane.09",
+            "c2-05.cross.kaminski.03"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-05.cross.kaminski.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruthven",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 70,
+      "requires": [
+        "lead:sled"
+      ],
+      "direct": [
+        {
+          "id": "rut-shed",
+          "topic": "In his shed",
+          "lines": [
+            "c2-05.direct.player.11",
+            "c2-05.direct.ruthven.01"
+          ],
+          "effects": {
+            "defraud": 8
+          }
+        },
+        {
+          "id": "rut-trip",
+          "topic": "The lake trip",
+          "lines": [
+            "c2-05.direct.player.12",
+            "c2-05.direct.ruthven.02"
+          ],
+          "effects": {
+            "defraud": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rut-x-family",
+          "kind": "question",
+          "topic": "Family",
+          "lines": [
+            "c2-05.cross.haldane.10",
+            "c2-05.cross.ruthven.01"
+          ],
+          "effects": {
+            "defraud": -2
+          }
+        },
+        {
+          "id": "rut-x-mistake",
+          "kind": "question",
+          "topic": "An honest mistake",
+          "lines": [
+            "c2-05.cross.haldane.11",
+            "c2-05.cross.ruthven.02"
+          ],
+          "effects": {
+            "defraud": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "holloway",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "hol-asleep",
+          "topic": "Asleep",
+          "lines": [
+            "c2-05.direct.haldane.01",
+            "c2-05.direct.holloway.01"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "hol-locked",
+          "topic": "Locked every night",
+          "lines": [
+            "c2-05.direct.haldane.02",
+            "c2-05.direct.holloway.02"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "hol-cord",
+          "topic": "The cord",
+          "lines": [
+            "c2-05.direct.haldane.03",
+            "c2-05.direct.holloway.03"
+          ],
+          "effects": {
+            "set": -4
+          }
+        },
+        {
+          "id": "hol-cover",
+          "topic": "The coverage",
+          "lines": [
+            "c2-05.direct.haldane.04",
+            "c2-05.direct.holloway.04"
+          ],
+          "effects": {
+            "defraud": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hol-x-padlock",
+          "kind": "impeach",
+          "topic": "Opened, not cut",
+          "lines": [
+            "c2-05.cross.player.01",
+            "c2-05.cross.holloway.01"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:padlock"
+          ],
+          "after": "said:hol-locked"
+        },
+        {
+          "id": "hol-x-street",
+          "kind": "impeach",
+          "topic": "The truck was on the street",
+          "lines": [
+            "c2-05.cross.player.02",
+            "c2-05.cross.holloway.02"
+          ],
+          "effects": {
+            "set": 7
+          },
+          "credibility": 30,
+          "requires": [
+            "fact:no-load"
+          ],
+          "after": "said:hol-cord"
+        },
+        {
+          "id": "hol-x-sled",
+          "kind": "impeach",
+          "topic": "The snowmobile",
+          "lines": [
+            "c2-05.cross.player.03",
+            "c2-05.cross.holloway.03"
+          ],
+          "effects": {
+            "defraud": 8
+          },
+          "credibility": 25,
+          "requires": [
+            "fact:sled-moved"
+          ],
+          "after": "said:hol-cover"
+        },
+        {
+          "id": "hol-x-letter",
+          "kind": "question",
+          "topic": "October third",
+          "lines": [
+            "c2-05.cross.player.04",
+            "c2-05.cross.holloway.04"
+          ],
+          "effects": {
+            "defraud": 5
+          },
+          "requires": [
+            "ev:demand-letter"
+          ]
+        },
+        {
+          "id": "hol-x-press",
+          "kind": "press",
+          "topic": "Two in the morning",
+          "lines": [
+            "c2-05.cross.player.05",
+            "c2-05.cross.holloway.05"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-05.cross.holloway.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-05.broken.holloway.01"
+        ],
+        "effects": {
+          "set": 8,
+          "identity": 8,
+          "defraud": 8
+        }
+      }
+    },
+    {
+      "id": "pruneau",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "pru-cord",
+          "topic": "An indoor cord",
+          "lines": [
+            "c2-05.direct.haldane.05",
+            "c2-05.direct.pruneau.01"
+          ],
+          "effects": {
+            "set": -5
+          }
+        },
+        {
+          "id": "pru-beads",
+          "topic": "The beads",
+          "lines": [
+            "c2-05.direct.haldane.06",
+            "c2-05.direct.pruneau.02"
+          ],
+          "effects": {
+            "set": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pru-x-load",
+          "kind": "question",
+          "topic": "Nothing on the end",
+          "lines": [
+            "c2-05.cross.player.06",
+            "c2-05.cross.pruneau.01"
+          ],
+          "effects": {
+            "set": 6
+          },
+          "requires": [
+            "fact:no-load"
+          ]
+        },
+        {
+          "id": "pru-x-map",
+          "kind": "impeach",
+          "topic": "Did you read the arc map?",
+          "lines": [
+            "c2-05.cross.player.07",
+            "c2-05.cross.pruneau.02"
+          ],
+          "effects": {
+            "set": 6
+          },
+          "credibility": 40,
+          "requires": [
+            "fact:arc-map"
+          ],
+          "after": "said:pru-beads"
+        },
+        {
+          "id": "pru-x-press",
+          "kind": "press",
+          "topic": "A dozen fires",
+          "lines": [
+            "c2-05.cross.player.08",
+            "c2-05.cross.pruneau.03"
+          ],
+          "effects": {
+            "set": 4
+          },
+          "composure": 40,
+          "holdLines": [
+            "c2-05.cross.pruneau.04"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "report-ex",
+      "name": "the fire investigator's report",
+      "description": "Origin: back corner, under the workbench. Cause: incendiary.",
+      "side": "claim",
+      "through": [
+        "sorensen"
+      ],
+      "effects": {
+        "set": 5
+      },
+      "requires": [
+        "ev:fire-report"
+      ],
+      "lines": [
+        "c2-05.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "lab-ex",
+      "name": "the lab result",
+      "description": "Gasoline in the debris under the workbench; none in the control sample by the door.",
+      "side": "claim",
+      "through": [
+        "sorensen"
+      ],
+      "effects": {
+        "set": 6
+      },
+      "requires": [
+        "ev:lab"
+      ],
+      "lines": [
+        "c2-05.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "dashcam-ex",
+      "name": "Mr. Kaminski's dashcam",
+      "description": "2:09 a.m.: a figure in a striped parka enters the side door; 2:12: leaves toward the house; 2:20: a glow.",
+      "side": "claim",
+      "through": [
+        "kaminski",
+        "holloway"
+      ],
+      "effects": {
+        "identity": 6
+      },
+      "requires": [
+        "ev:dashcam"
+      ],
+      "lines": [
+        "c2-05.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "padlock-ex",
+      "name": "the padlock",
+      "description": "Brass, melted, still on the hasp. The shackle is open; not cut or forced.",
+      "side": "claim",
+      "through": [
+        "sorensen",
+        "holloway"
+      ],
+      "effects": {
+        "identity": 6
+      },
+      "requires": [
+        "ev:padlock"
+      ],
+      "lines": [
+        "c2-05.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "claim-ex",
+      "name": "the insurance claim",
+      "description": "October: contents coverage $35,000 to $95,000. February: a $91,000 claim, including a $14,000 snowmobile.",
+      "side": "claim",
+      "through": [
+        "thakkar",
+        "holloway"
+      ],
+      "effects": {
+        "defraud": 6
+      },
+      "requires": [
+        "ev:claim"
+      ],
+      "lines": [
+        "c2-05.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "letter-ex",
+      "name": "the demand letter",
+      "description": "The lender's demand on the skid steer loan, dated October 3rd.",
+      "side": "claim",
+      "through": [
+        "holloway"
+      ],
+      "effects": {
+        "defraud": 5
+      },
+      "requires": [
+        "ev:demand-letter"
+      ],
+      "lines": [
+        "c2-05.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "cord-ex",
+      "name": "the extension cord",
+      "description": "Twenty-five feet, indoor-rated, patched with electrical tape; arc beads along its length.",
+      "side": "defence",
+      "through": [
+        "sorensen",
+        "pruneau",
+        "holloway"
+      ],
+      "effects": {
+        "set": -5
+      },
+      "requires": [
+        "fact:taped-cord"
+      ],
+      "lines": [
+        "c2-05.exhibit.haldane.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-no-load",
+      "party": "claim",
+      "label": "Nothing on the end",
+      "issue": "set",
+      "delta": 7,
+      "needs": [
+        "said:sor-no-load"
+      ],
+      "lines": [
+        "c2-05.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-arcs",
+      "party": "claim",
+      "label": "The fire came to it",
+      "issue": "set",
+      "delta": 6,
+      "needs": [
+        "said:sor-arcs"
+      ],
+      "lines": [
+        "c2-05.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-gas",
+      "party": "claim",
+      "label": "Gasoline under the bench",
+      "issue": "set",
+      "delta": 6,
+      "needs": [
+        "exhibit:lab-ex"
+      ],
+      "lines": [
+        "c2-05.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-key",
+      "party": "claim",
+      "label": "Opened with a key",
+      "issue": "identity",
+      "delta": 7,
+      "needs": [
+        "impeached:hol-x-padlock"
+      ],
+      "lines": [
+        "c2-05.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-door",
+      "party": "claim",
+      "label": "Nine minutes past two",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "said:kam-camera"
+      ],
+      "lines": [
+        "c2-05.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-sled",
+      "party": "claim",
+      "label": "The snowmobile",
+      "issue": "defraud",
+      "delta": 7,
+      "needs": [
+        "impeached:hol-x-sled"
+      ],
+      "lines": [
+        "c2-05.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-october",
+      "party": "claim",
+      "label": "October",
+      "issue": "defraud",
+      "delta": 5,
+      "needs": [
+        "exhibit:claim-ex"
+      ],
+      "lines": [
+        "c2-05.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-cord",
+      "party": "defence",
+      "label": "The cord",
+      "issue": "set",
+      "delta": -6,
+      "needs": [
+        "exhibit:cord-ex"
+      ],
+      "lines": [
+        "c2-05.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-undetermined",
+      "party": "defence",
+      "label": "\"Undetermined\"",
+      "issue": "set",
+      "delta": -5,
+      "needs": [
+        "impeached:sor-x-undetermined"
+      ],
+      "lines": [
+        "c2-05.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-parkas",
+      "party": "defence",
+      "label": "Six parkas",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "said:kam-x-parkas"
+      ],
+      "lines": [
+        "c2-05.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-cant-exclude",
+      "party": "defence",
+      "label": "Can't exclude it",
+      "issue": "set",
+      "delta": -5,
+      "needs": [
+        "said:pru-beads"
+      ],
+      "lines": [
+        "c2-05.closing.haldane.04"
+      ]
+    },
+    {
+      "id": "d-agent",
+      "party": "defence",
+      "label": "The agent suggested it",
+      "issue": "defraud",
+      "delta": -4,
+      "needs": [
+        "said:tha-x-agent"
+      ],
+      "lines": [
+        "c2-05.closing.haldane.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-05.intake.crake.01",
+      "speaker": "crake",
+      "text": "A garage fire on Gault Street. The owner raised his insurance in October and claimed ninety-one thousand dollars four days after it burned. Ines Haldane is defending, in front of Judge Lisle."
+    },
+    {
+      "id": "c2-05.intake.player.01",
+      "speaker": "player",
+      "text": "And the defence?"
+    },
+    {
+      "id": "c2-05.intake.crake.02",
+      "speaker": "crake",
+      "text": "A frayed extension cord plugged in for the truck's block heater. The fire investigator found arcing on it. That part is real, and Haldane already has it."
+    },
+    {
+      "id": "c2-05.intake.crake.03",
+      "speaker": "crake",
+      "text": "So you don't argue around the cord. Find out what it can and can't explain, and tell Lisle honestly. An arson case you win by hiding the cord is one you lose on appeal."
+    },
+    {
+      "id": "c2-05.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "A cord with nothing on the end doesn't start a fire at the other end of a garage. Mr. Holloway set it, for the insurance. Guilty."
+    },
+    {
+      "id": "c2-05.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You put the cord in front of him yourself and then took it apart. That's how an arson conviction survives an appeal."
+    },
+    {
+      "id": "c2-05.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On Mr. Holloway's plea, guilty of mischief over five thousand dollars. He withdraws the insurance claim, and the arson count is withdrawn."
+    },
+    {
+      "id": "c2-05.outcome.crake.02",
+      "speaker": "crake",
+      "text": "No payout and a record. Not nothing. Be sure it was the case talking you into it and not Haldane."
+    },
+    {
+      "id": "c2-05.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "I can't rule out the cord, so I can't be sure the fire was set at all. Not guilty."
+    },
+    {
+      "id": "c2-05.outcome.holloway.01",
+      "speaker": "holloway",
+      "text": "Thank you, Your Honour. Now maybe Northmark Mutual will pay what it owes me.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-05.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Northmark Mutual will fight him in civil court for years. Find where the cord won it."
+    },
+    {
+      "id": "c2-05.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Mr. Holloway, you're free to go."
+    },
+    {
+      "id": "c2-05.outcome.crake.04",
+      "speaker": "crake",
+      "text": "If you couldn't rule out the cord, withdrawing was the honest thing. I'd rather you do it than Lisle."
+    },
+    {
+      "id": "c2-05.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "A twenty-five-foot indoor extension cord, Your Honour, patched with electrical tape, lying on a frozen concrete floor. The Crown's own investigator found it arcing. That's your fire."
+    },
+    {
+      "id": "c2-05.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "A shape in a parka, at night, on a neighbour's car camera. Half of Carrow owns that parka."
+    },
+    {
+      "id": "c2-05.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "And a businessman who insured his tools properly. Since when is that a crime?"
+    },
+    {
+      "id": "c2-05.lead.sorensen.01",
+      "speaker": "sorensen",
+      "text": "A cord with nothing plugged into it draws nothing. It can't heat up. It arcs where the fire gets to it, and this one arced from the far end back. The fire came to the cord, not from it."
+    },
+    {
+      "id": "c2-05.lead.sorensen.02",
+      "speaker": "sorensen",
+      "text": "My first note says undetermined. I wrote it before the lab came back. Give it to them; I'll explain it."
+    },
+    {
+      "id": "c2-05.lead.thakkar.01",
+      "speaker": "thakkar",
+      "text": "He nearly tripled the coverage in October. No receipts for the new equipment. And he claimed the sled. Fourteen thousand dollars."
+    },
+    {
+      "id": "c2-05.lead.player.01",
+      "speaker": "player",
+      "text": "Open, not cut. Whoever went in that door at nine minutes past two had a key."
+    },
+    {
+      "id": "c2-05.lead.kaminski.01",
+      "speaker": "kaminski",
+      "text": "I bought the camera for the teenagers who kept stealing my wiper blades. I never thought it'd catch anything but them."
+    },
+    {
+      "id": "c2-05.lead.ruthven.01",
+      "speaker": "ruthven",
+      "text": "It's in my shed. Gordie dropped it off in October, for the lake trip. He never said it was burned up. Why would he say it was burned up?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.lead.player.02",
+      "speaker": "player",
+      "text": "Gasoline under the workbench. The gas cans were on the front shelf with their caps on. The gas at the origin didn't come out of them."
+    },
+    {
+      "id": "c2-05.lead.player.03",
+      "speaker": "player",
+      "text": "October third, a demand letter. Two weeks later he triples his insurance."
+    },
+    {
+      "id": "c2-05.lead.player.04",
+      "speaker": "player",
+      "text": "Two kids at a tournament in Greyhorn. A day to rule out what Haldane hadn't even said yet."
+    },
+    {
+      "id": "c2-05.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Granted. An insurance adjuster isn't the police. He chose what to say to her, and it's on tape."
+    },
+    {
+      "id": "c2-05.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Denied. I'm not satisfied on this record. Prove your locks some other way.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Mischief over five thousand. He drops the claim, Northmark Mutual keeps its money, and nobody spends a week arguing about arc beads in front of Theodore Lisle. Which, I promise you, he would hate."
+    },
+    {
+      "id": "c2-05.opening.player.01",
+      "speaker": "player",
+      "text": "The lab found gasoline in the debris under the workbench, where the fire started."
+    },
+    {
+      "id": "c2-05.opening.player.02",
+      "speaker": "player",
+      "text": "In October, Mr. Holloway nearly tripled his insurance on that garage."
+    },
+    {
+      "id": "c2-05.opening.player.03",
+      "speaker": "player",
+      "text": "It was his garage, behind his house, and he was home."
+    },
+    {
+      "id": "c2-05.opening.player.04",
+      "speaker": "player",
+      "text": "At nine minutes past two, someone walked up the lane and in the side door. At twenty past, the garage was burning."
+    },
+    {
+      "id": "c2-05.opening.player.05",
+      "speaker": "player",
+      "text": "The padlock wasn't cut. It was opened. Mr. Holloway told his insurer he had the only key."
+    },
+    {
+      "id": "c2-05.opening.player.06",
+      "speaker": "player",
+      "text": "And he claimed fourteen thousand dollars for a snowmobile that was sitting in his brother-in-law's shed in Duckwater."
+    },
+    {
+      "id": "c2-05.opening.player.07",
+      "speaker": "player",
+      "text": "You'll hear about an extension cord. The Crown will show it to you first. It was plugged into the wall with nothing on the other end."
+    },
+    {
+      "id": "c2-05.opening.player.08",
+      "speaker": "player",
+      "text": "And it arced from the far end back, the way a cord does when a fire reaches it."
+    },
+    {
+      "id": "c2-05.direct.player.01",
+      "speaker": "player",
+      "text": "Where did the fire start?"
+    },
+    {
+      "id": "c2-05.direct.sorensen.01",
+      "speaker": "sorensen",
+      "text": "The back corner, under the workbench. Lowest and deepest burn in the building. The far end from the outlet."
+    },
+    {
+      "id": "c2-05.direct.player.02",
+      "speaker": "player",
+      "text": "What did the lab find there?"
+    },
+    {
+      "id": "c2-05.direct.sorensen.02",
+      "speaker": "sorensen",
+      "text": "Gasoline in the debris under the bench. None in my control sample by the door."
+    },
+    {
+      "id": "c2-05.direct.player.03",
+      "speaker": "player",
+      "text": "Tell the court about the extension cord."
+    },
+    {
+      "id": "c2-05.direct.sorensen.03",
+      "speaker": "sorensen",
+      "text": "Plugged in at the wall, coiled on the floor, nothing on the other end. The truck was out on the street. A cord with no load draws no current. It can't overheat."
+    },
+    {
+      "id": "c2-05.direct.player.04",
+      "speaker": "player",
+      "text": "What about the arcing Ms. Haldane will ask about?"
+    },
+    {
+      "id": "c2-05.direct.sorensen.04",
+      "speaker": "sorensen",
+      "text": "It's real. And it runs from the far end of the cord back toward the wall. That's what a live cord does when a fire reaches it. The fire came to the cord."
+    },
+    {
+      "id": "c2-05.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Your own first note, Lieutenant: \"cause undetermined\". Your words. When did you decide it was arson? When the police asked you to?"
+    },
+    {
+      "id": "c2-05.cross.sorensen.01",
+      "speaker": "sorensen",
+      "text": "When the lab came back with gasoline under the bench. Before that, it was undetermined. That's what the word is for."
+    },
+    {
+      "id": "c2-05.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "You found arc beads on that cord. Arcing is how electrical fires start, isn't it?"
+    },
+    {
+      "id": "c2-05.cross.sorensen.02",
+      "speaker": "sorensen",
+      "text": "It's how some start. It's also what happens to a cord a fire reaches. You have to read which."
+    },
+    {
+      "id": "c2-05.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "An indoor cord, patched with electrical tape, on a frozen floor. You'd never allow that in your own garage."
+    },
+    {
+      "id": "c2-05.cross.sorensen.03",
+      "speaker": "sorensen",
+      "text": "I wouldn't. It's still a cord with nothing plugged into it."
+    },
+    {
+      "id": "c2-05.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "You decided it was arson the moment you heard about the insurance, didn't you, Lieutenant? And you've been reading the ashes to fit ever since!"
+    },
+    {
+      "id": "c2-05.cross.sorensen.04",
+      "speaker": "sorensen",
+      "text": "I... I heard about the insurance before the lab, yes. That's not what I based it on.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.cross.sorensen.05",
+      "speaker": "sorensen",
+      "text": "I didn't know about the insurance until the lab result was on my desk, Counsel. Check the dates.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05.broken.sorensen.01",
+      "speaker": "sorensen",
+      "text": "Maybe I can't rule out every cord in the building. I can rule out that one.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.direct.player.05",
+      "speaker": "player",
+      "text": "What changed on the policy in October?"
+    },
+    {
+      "id": "c2-05.direct.thakkar.01",
+      "speaker": "thakkar",
+      "text": "Contents coverage on the garage went from thirty-five thousand to ninety-five. \"New equipment.\" We asked for receipts and never got any."
+    },
+    {
+      "id": "c2-05.direct.player.06",
+      "speaker": "player",
+      "text": "What did he claim?"
+    },
+    {
+      "id": "c2-05.direct.thakkar.02",
+      "speaker": "thakkar",
+      "text": "Ninety-one thousand dollars, four days after the fire. Including a snowmobile, fourteen thousand."
+    },
+    {
+      "id": "c2-05.direct.player.07",
+      "speaker": "player",
+      "text": "What did he tell you about the side door?"
+    },
+    {
+      "id": "c2-05.direct.thakkar.03",
+      "speaker": "thakkar",
+      "text": "That he padlocks it every night and keeps the only key on his own ring. It's in his recorded statement."
+    },
+    {
+      "id": "c2-05.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Northmark Mutual saves ninety-one thousand dollars if my client is convicted, doesn't it?"
+    },
+    {
+      "id": "c2-05.cross.thakkar.01",
+      "speaker": "thakkar",
+      "text": "We'd save it if the claim was false. That's rather the point."
+    },
+    {
+      "id": "c2-05.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "It was your own agent who told him he was underinsured, wasn't it?"
+    },
+    {
+      "id": "c2-05.cross.thakkar.02",
+      "speaker": "thakkar",
+      "text": "The agent reviewed his coverage, yes. Mr. Holloway chose the number."
+    },
+    {
+      "id": "c2-05.direct.player.08",
+      "speaker": "player",
+      "text": "What does your car's camera show at 2:09 a.m.?"
+    },
+    {
+      "id": "c2-05.direct.kaminski.01",
+      "speaker": "kaminski",
+      "text": "Somebody in a dark parka with the shiny stripes, coming up the lane, going in the side door of Gordie's garage. Out again three minutes later, walking toward his house."
+    },
+    {
+      "id": "c2-05.direct.player.09",
+      "speaker": "player",
+      "text": "And then?"
+    },
+    {
+      "id": "c2-05.direct.kaminski.02",
+      "speaker": "kaminski",
+      "text": "Eight minutes later, an orange light in his garage window. I woke up to the sirens."
+    },
+    {
+      "id": "c2-05.direct.player.10",
+      "speaker": "player",
+      "text": "Where was Mr. Holloway's truck that night?"
+    },
+    {
+      "id": "c2-05.direct.kaminski.03",
+      "speaker": "kaminski",
+      "text": "Out front, on the street. Where it always is in winter. He plugs it into the house."
+    },
+    {
+      "id": "c2-05.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Holloway Yard & Snow gives that parka to every member of its crew. Six of them. You couldn't say which one that was."
+    },
+    {
+      "id": "c2-05.cross.kaminski.01",
+      "speaker": "kaminski",
+      "text": "No. I couldn't see a face."
+    },
+    {
+      "id": "c2-05.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "You bought that camera because of people creeping around the lane at night."
+    },
+    {
+      "id": "c2-05.cross.kaminski.02",
+      "speaker": "kaminski",
+      "text": "Kids taking wiper blades. They don't go in garages."
+    },
+    {
+      "id": "c2-05.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "You're seventy-one, Mr. Kaminski, and you were asleep. Everything you know, you got from a camera you can barely work, isn't that right?"
+    },
+    {
+      "id": "c2-05.cross.kaminski.03",
+      "speaker": "kaminski",
+      "text": "My grandson set it up! I... maybe I don't know how it works.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05.cross.kaminski.04",
+      "speaker": "kaminski",
+      "text": "I don't have to know how it works, Counsel. It's on the tape.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05.direct.player.11",
+      "speaker": "player",
+      "text": "Where is Mr. Holloway's snowmobile?"
+    },
+    {
+      "id": "c2-05.direct.ruthven.01",
+      "speaker": "ruthven",
+      "text": "In my shed in Duckwater. Since the end of October.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.direct.player.12",
+      "speaker": "player",
+      "text": "Why did he bring it to you?"
+    },
+    {
+      "id": "c2-05.direct.ruthven.02",
+      "speaker": "ruthven",
+      "text": "For a January trip to the lake. We never went. He stopped calling about it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "You and Gordon haven't always got along, have you, Mr. Ruthven?"
+    },
+    {
+      "id": "c2-05.cross.ruthven.01",
+      "speaker": "ruthven",
+      "text": "We get along fine. It's my sister's husband. I didn't ask to be here.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05.cross.haldane.11",
+      "speaker": "haldane",
+      "text": "A man whose garage just burned down fills in a long form. He forgets one sled is in Duckwater. That happens, doesn't it?"
+    },
+    {
+      "id": "c2-05.cross.ruthven.02",
+      "speaker": "ruthven",
+      "text": "I suppose it could. He towed it out himself, though."
+    },
+    {
+      "id": "c2-05.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Where were you at two in the morning?"
+    },
+    {
+      "id": "c2-05.direct.holloway.01",
+      "speaker": "holloway",
+      "text": "In bed. I'm up at four when it snows. I heard the sirens like everybody else."
+    },
+    {
+      "id": "c2-05.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Was the garage locked?"
+    },
+    {
+      "id": "c2-05.direct.holloway.02",
+      "speaker": "holloway",
+      "text": "Padlocked. Every night. Somebody must have got in."
+    },
+    {
+      "id": "c2-05.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Tell the court about the extension cord."
+    },
+    {
+      "id": "c2-05.direct.holloway.03",
+      "speaker": "holloway",
+      "text": "I run it to the truck for the block heater. It's old, I taped it. I should've thrown it out.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Why did you raise your insurance?"
+    },
+    {
+      "id": "c2-05.direct.holloway.04",
+      "speaker": "holloway",
+      "text": "The agent said I was underinsured. I've got good tools in there. Had."
+    },
+    {
+      "id": "c2-05.cross.player.01",
+      "speaker": "player",
+      "text": "Padlocked every night. The padlock was found on the hasp, open. Not cut, not forced. Opened, with a key. Whose key, Mr. Holloway?"
+    },
+    {
+      "id": "c2-05.cross.holloway.01",
+      "speaker": "holloway",
+      "text": "I... maybe I forgot that night.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.cross.player.02",
+      "speaker": "player",
+      "text": "Your truck was on the street all night, plugged into the house. What was on the end of the cord in the garage?"
+    },
+    {
+      "id": "c2-05.cross.holloway.02",
+      "speaker": "holloway",
+      "text": "Nothing. I guess. I don't know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.cross.player.03",
+      "speaker": "player",
+      "text": "Good tools in there. And a snowmobile, fourteen thousand dollars, on your claim. It's in Glen Ruthven's shed in Duckwater. You towed it there yourself in October."
+    },
+    {
+      "id": "c2-05.cross.holloway.03",
+      "speaker": "holloway",
+      "text": "That was... a mistake on the form. I was upset.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05.cross.player.04",
+      "speaker": "player",
+      "text": "Your lender sent you a demand letter on October third. Two weeks later, you nearly tripled your insurance."
+    },
+    {
+      "id": "c2-05.cross.holloway.04",
+      "speaker": "holloway",
+      "text": "Business is business. Snow comes late some years."
+    },
+    {
+      "id": "c2-05.cross.player.05",
+      "speaker": "player",
+      "text": "Nobody else had a key. Nobody else had a reason. You went out to that garage at nine minutes past two, didn't you, Mr. Holloway?"
+    },
+    {
+      "id": "c2-05.cross.holloway.05",
+      "speaker": "holloway",
+      "text": "I didn't... I just went to check the heater! It was cold! I didn't light anything!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05.cross.holloway.06",
+      "speaker": "holloway",
+      "text": "I was in bed, Counsel. Ask my wife.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05.broken.holloway.01",
+      "speaker": "holloway",
+      "text": "The lender was going to take the skid steers. I thought it'd look like the cord. Everybody says the cord.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05.direct.haldane.05",
+      "speaker": "haldane",
+      "text": "What do you make of the cord?"
+    },
+    {
+      "id": "c2-05.direct.pruneau.01",
+      "speaker": "pruneau",
+      "text": "An indoor-rated cord, patched with tape, in a minus-twenty garage. Cold insulation cracks. I've seen a dozen garage fires start exactly that way."
+    },
+    {
+      "id": "c2-05.direct.haldane.06",
+      "speaker": "haldane",
+      "text": "And the arc beads?"
+    },
+    {
+      "id": "c2-05.direct.pruneau.02",
+      "speaker": "pruneau",
+      "text": "Evidence of electrical activity at the time of the fire. I can't exclude the cord as the cause."
+    },
+    {
+      "id": "c2-05.cross.player.06",
+      "speaker": "player",
+      "text": "Mr. Pruneau, what was plugged into the far end of the cord?"
+    },
+    {
+      "id": "c2-05.cross.pruneau.01",
+      "speaker": "pruneau",
+      "text": "My understanding is... nothing."
+    },
+    {
+      "id": "c2-05.cross.player.07",
+      "speaker": "player",
+      "text": "You can't exclude the cord. Did you look at where along it the beads are? From the far end back toward the wall?"
+    },
+    {
+      "id": "c2-05.cross.pruneau.02",
+      "speaker": "pruneau",
+      "text": "I didn't do an arc map. I was asked about the cord's condition.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.cross.player.08",
+      "speaker": "player",
+      "text": "A dozen garage fires. How many of them started at the other end of the building from the cord, Mr. Pruneau? Any?"
+    },
+    {
+      "id": "c2-05.cross.pruneau.03",
+      "speaker": "pruneau",
+      "text": "I'd... I'd have to check my files.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05.cross.pruneau.04",
+      "speaker": "pruneau",
+      "text": "I said what I was asked to say, Counsel. The cord can't be excluded.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05.exhibit.player.01",
+      "speaker": "player",
+      "text": "Lieutenant Sorensen's report, Your Honour."
+    },
+    {
+      "id": "c2-05.exhibit.player.02",
+      "speaker": "player",
+      "text": "The laboratory's result on the debris. Gasoline."
+    },
+    {
+      "id": "c2-05.exhibit.player.03",
+      "speaker": "player",
+      "text": "The camera in Mr. Kaminski's car. Watch the side door at nine minutes past two."
+    },
+    {
+      "id": "c2-05.exhibit.player.04",
+      "speaker": "player",
+      "text": "The padlock from the side door. Open."
+    },
+    {
+      "id": "c2-05.exhibit.player.05",
+      "speaker": "player",
+      "text": "The policy change and the claim."
+    },
+    {
+      "id": "c2-05.exhibit.player.06",
+      "speaker": "player",
+      "text": "A demand letter, October the third."
+    },
+    {
+      "id": "c2-05.exhibit.haldane.01",
+      "speaker": "haldane",
+      "text": "The cord, Your Honour. Look at the tape."
+    },
+    {
+      "id": "c2-05.closing.player.01",
+      "speaker": "player",
+      "text": "A cord with nothing on the end draws nothing. It can't start a fire."
+    },
+    {
+      "id": "c2-05.closing.player.02",
+      "speaker": "player",
+      "text": "And it arced from the far end back. The fire came to the cord."
+    },
+    {
+      "id": "c2-05.closing.player.03",
+      "speaker": "player",
+      "text": "Gasoline under the workbench, and both cans capped on the front shelf."
+    },
+    {
+      "id": "c2-05.closing.player.04",
+      "speaker": "player",
+      "text": "The padlock was opened, and he had the only key."
+    },
+    {
+      "id": "c2-05.closing.player.05",
+      "speaker": "player",
+      "text": "Someone walked up the lane and in that side door at nine minutes past two, and walked back to his house."
+    },
+    {
+      "id": "c2-05.closing.player.06",
+      "speaker": "player",
+      "text": "He claimed fourteen thousand dollars for a snowmobile in Duckwater."
+    },
+    {
+      "id": "c2-05.closing.player.07",
+      "speaker": "player",
+      "text": "A demand letter, then the insurance nearly tripled, then the fire."
+    },
+    {
+      "id": "c2-05.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "A taped indoor cord in a frozen garage, with arc beads on it. That's a fire."
+    },
+    {
+      "id": "c2-05.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "The investigator's own first word was \"undetermined\"."
+    },
+    {
+      "id": "c2-05.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "Six men own that parka. The camera never saw a face."
+    },
+    {
+      "id": "c2-05.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "An engineer can't exclude the cord. Neither can you, Your Honour."
+    },
+    {
+      "id": "c2-05.closing.haldane.05",
+      "speaker": "haldane",
+      "text": "The insurer's own agent told him to raise it."
+    },
+    {
+      "id": "c2-05.recall.crake.01",
+      "speaker": "crake",
+      "text": "Haldane and Lisle again, like Ashby. You beat her on a minute in a breath room. Arson is the same: one fact, read honestly."
+    },
+    {
+      "id": "c2-05.recall.crake.02",
+      "speaker": "crake",
+      "text": "Haldane and Lisle again. She beat you on Ashby by making a small doubt sound big. The cord is her small doubt. Measure it."
+    },
+    {
+      "id": "c2-05.recall.crake.03",
+      "speaker": "crake",
+      "text": "You took Haldane's plea on Ashby. She'll offer one here too. Decide first what the cord is worth."
+    },
+    {
+      "id": "c2-05.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Crown, I remember you raising your voice at a witness. Mr. Kaminski is seventy-one. Don't.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Crown. You were brisk last time. Arson cases are not brisk. Be brisk anyway."
+    },
+    {
+      "id": "c2-05.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Crown. Last time, my notes say \"wandered\". There's a lot of ash in this one to wander through. Don't.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "You again. I've stopped calling you afterwards. Now I call you before.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-05.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Ah, the Crown who lost to me. Don't worry. Everybody loses to me eventually.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-05.recall.haldane.03",
+      "speaker": "haldane",
+      "text": "You took my deal last time. Lovely to work with you. I've brought another."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-02-mouthwash:win"
+      ],
+      "lines": [
+        "c2-05.recall.crake.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-02-mouthwash:loss"
+      ],
+      "lines": [
+        "c2-05.recall.crake.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-02-mouthwash:partial"
+      ],
+      "lines": [
+        "c2-05.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-05.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-05.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-05.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-05.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-05.recall.haldane.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:deal"
+      ],
+      "unless": [
+        "memory:haldane:beaten",
+        "memory:haldane:lost"
+      ],
+      "lines": [
+        "c2-05.recall.haldane.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "melted-padlock",
+    "name": "A melted padlock",
+    "description": "Released from the exhibit locker after the appeal period, with Lieutenant Sorensen's tag still on the shackle: \"OPEN. NOT CUT.\""
+  }
+}

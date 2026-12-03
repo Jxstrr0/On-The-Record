@@ -28,6 +28,7 @@ list in `game/main.ts`.
 | `d2-04-last-shift` | Defence, 2 | Bly v. Ashdown Hardware | Small claim: $1,760 for a firing |
 | `c2-04-tracker` | Crown, 2 | R. v. Fisk | Criminal harassment (a GPS tag on a car) |
 | `d2-05-night-nine` | Defence, 2 | R. v. Pahl | Assault on a transit operator |
+| `c2-05-garage-fire` | Crown, 2 | R. v. Holloway | Arson to defraud an insurer |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
