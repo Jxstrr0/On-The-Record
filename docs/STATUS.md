@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 8 of 10 (d2-01 to d2-08). Crown: 7 of 10 (c2-01 to c2-07). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 9 of 10 (d2-01 to d2-09). Crown: 9 of 10 (c2-01 to c2-09). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,57 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.37.0.0.** Crown stage 2, case 9: R. v. Arsenault
+  (c2-09-grandson), fraud over $5,000, in front of Lisle with Marr
+  defending, difficulty 4. "Grandma, it's me, I'm in jail": Hedda Vold, 81,
+  handed $9,000 in a boot box to a courier at her door. Identity is agreed;
+  the trial is about what Brandon Arsenault knew. Marr says he answered a
+  job ad and was "just the driver" (the Crown must disclose that Mrs. Vold
+  says he said so). The Crown can find the second phone in his glove box
+  (ages beside every address and "make them say BAIL"), the other two doors
+  that afternoon, his ride-app log (logged off, and the app never handles
+  cash), his pay (ten percent of the takings every Friday), the ad itself
+  ("no questions") and the real grandson's time card. A Crown motion admits
+  the other two doors. Offer: possession of proceeds and repayment. Balance
+  (bots, 300 runs): no prep loses; planned prep wins 94% (expert) and 50%
+  (average); the phone route about 80%; the money route about 46%; phone and
+  money together 100%.
+
+- **3 December 2026, 0.36.0.0.** Defence stage 2, case 9: R. v. Dyck
+  (d2-09-whiteout), dangerous driving causing bodily harm, in front of Lisle
+  with Crake prosecuting, difficulty 4. A city plow operator on his
+  fourteenth hour hit Colleen Bayliss, a hospital porter crossing mid-block
+  on Bridge Road in a whiteout. Crake keeps it simple: tired, too fast,
+  never saw her. The defence finds the night she can't keep simple: the
+  plow's own controller log (31 km/h and braking, not the GPS's 38), the
+  radio log where Dyck said "I'm done" at hour twelve and his supervisor
+  said "Negative", the airport's weather record (the city pulled its own
+  buses), and an engineer who sat in the cab: a person appears at 22 metres
+  and a plow needs 30 to stop. Ms. Bayliss is honest and doesn't want him
+  jailed. A defence motion keeps out a remark from an operator nobody
+  called. Offer: careless driving and a fine. Balance (bots, 300 runs,
+  defence effects at 80%): no prep loses; planned prep wins 100%; the radio
+  route about 79%; the engineer's route about 85%; the radio log with the
+  engineer 100%.
+
+- **3 December 2026, 0.35.0.0.** Crown stage 2, case 8: R. v. Delorme
+  (c2-08-cyclist), dangerous driving causing bodily harm, in front of
+  Bergeron with Feist defending, difficulty 4. A Swiftbite driver went
+  through the light at Gault and Quarter and hit Leah Sokolowski, a music
+  teacher on her bike. Feist puts the app on trial: three "running late"
+  messages in four minutes. The case is about marked departure, not the
+  crash. Amira Haddad pulls the GPS (71 in a 50) and the app's tap log (he
+  accepted a fourth order four seconds before impact); the city's signal log
+  shows 2.6 seconds of red; the bus camera shows her lights; the bus
+  operator saw his face lit blue from below; the reconstruction shows he
+  braked only after. Swiftbite's own handbook says to pull over, so the
+  Crown can give Feist the app and still win. Two disclosures: the corner
+  street light was out, and the bus operator's dislike of delivery drivers.
+  A Crown motion keeps out other drivers' crashes. Offer: careless driving.
+  Balance (bots, 300 runs): no prep loses; planned prep wins 100% (expert)
+  and 95% (average); the app log with the handbook about 81%; the eyewitness
+  route without the app log about 29%; the app log alone usually loses.
 
 - **3 December 2026, 0.34.1.0.** The 3D courtroom picks one of the
   recorded takes for objections and rulings (`.t2`, `.t3`), the way the text
