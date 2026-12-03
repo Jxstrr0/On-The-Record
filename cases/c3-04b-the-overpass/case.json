@@ -1,0 +1,1696 @@
+{
+  "id": "c3-04b-the-overpass",
+  "title": "R. v. Petit",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Criminal negligence causing bodily harm",
+    "summary": "At 10:40 on a Friday night in March, a 4.2-kilogram rock came off the Coulee Road overpass on Highway 6, at the east edge of Carrow, and through the windshield of Wanda Haskett's pickup as she drove home from a back shift at the Pellam mine. It broke her jaw and her cheekbone, and she went into the ditch. Three teenagers ran from the overpass: Mason Petit, 18, Ty Rasko, 17, and Callie Delisle, 16. Ty has pleaded guilty in youth court to mischief and says Mason carried the rock up from the ramp and let it go. Mason, the only adult, is charged here, and says it was Ty and that he told him not to. Twelve jurors will decide.",
+    "client": "haskett",
+    "prepDays": 6,
+    "lines": [
+      "c3-04b.intake.crake.01",
+      "c3-04b.intake.player.01",
+      "c3-04b.intake.crake.02",
+      "c3-04b.intake.haskett.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-04b.outcome.rao.01",
+      "c3-04b.outcome.haskett.01",
+      "c3-04b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-04b.outcome.rao.02",
+      "c3-04b.outcome.haskett.02",
+      "c3-04b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-04b.outcome.rao.03",
+      "c3-04b.outcome.haskett.03",
+      "c3-04b.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-04b.outcome.rao.04",
+      "c3-04b.outcome.haskett.04",
+      "c3-04b.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-04b.outcome.rao.05",
+      "c3-04b.outcome.haskett.05",
+      "c3-04b.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "haskett",
+      "name": "Wanda Haskett",
+      "role": "the complainant, 44, hoist operator at the Pellam mine"
+    },
+    {
+      "id": "rasko",
+      "name": "Ty Rasko",
+      "role": "17, one of the three on the overpass"
+    },
+    {
+      "id": "delisle",
+      "name": "Callie Delisle",
+      "role": "16, one of the three on the overpass"
+    },
+    {
+      "id": "vickery",
+      "name": "Cst. Tobias Vickery",
+      "role": "Carrow Police Service, traffic",
+      "recurring": true
+    },
+    {
+      "id": "petit",
+      "name": "Mason Petit",
+      "role": "the accused, 18"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "ev:rock",
+      "fact:ty-deal"
+    ],
+    "themes": [
+      {
+        "id": "the-deal",
+        "label": "Ty's deal",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-04b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "he-said-dont",
+        "label": "\"Don't\"",
+        "issues": [
+          "who",
+          "reckless"
+        ],
+        "lines": [
+          "c3-04b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "kids",
+        "label": "Three scared kids",
+        "issues": [
+          "reckless"
+        ],
+        "lines": [
+          "c3-04b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "who",
+      "name": "His part",
+      "question": "Did Mason drop the rock himself, or help and encourage the one who did?",
+      "start": 40
+    },
+    {
+      "id": "reckless",
+      "name": "Reckless disregard",
+      "question": "Was it wanton or reckless disregard for the lives and safety of drivers below?",
+      "start": 53
+    },
+    {
+      "id": "harm",
+      "name": "Bodily harm",
+      "question": "Did the rock cause Wanda Haskett bodily harm?",
+      "start": 74
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:rock"
+    ],
+    "leads": [
+      {
+        "id": "haskett",
+        "label": "Meet Wanda Haskett",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She saw the overpass as she came under it.",
+        "summary": "Wanda's jaw is still wired. She writes her answers on a whiteboard and points. Three figures at the rail as her headlights came up the slope. The one in the middle, in a white puffy jacket, leaning out over the rail with both arms down. Then the windshield. She spent eleven days in Westbank General and can't go back underground until her jaw heals.",
+        "reveals": [
+          "ev:haskett"
+        ],
+        "lines": [
+          "c3-04b.lead.haskett.01"
+        ]
+      },
+      {
+        "id": "rasko",
+        "label": "Interview Ty Rasko with his lawyer",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has already pleaded guilty in youth court.",
+        "summary": "Ty, with his lawyer, gives the same account he gave the police the night after. Mason carried the rock up from the riprap on the ramp, \"for the big one\". Mason counted down, \"three, two\", and let it go over the rail as the pickup came under. Ty had dropped snowballs and a chunk of ice earlier. He doesn't hide that his own plea to mischief came with a joint submission for probation, made after he gave the police this statement.",
+        "reveals": [
+          "ev:rasko"
+        ],
+        "lines": [
+          "c3-04b.lead.rasko.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:ty-deal"
+          ],
+          "note": "Ty Rasko pleaded guilty in youth court to mischief, on a joint submission for probation, after giving police a statement naming Mason Petit."
+        }
+      },
+      {
+        "id": "delisle",
+        "label": "Try to talk to Callie Delisle",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Sixteen, and with her mother.",
+        "summary": "Callie won't say who let go. \"I was looking at my phone.\" She admits she was filming, and that she deleted the video at the gas station afterwards, \"because Mase said delete it, delete it now\". Her mother adds, unprompted, that Callie hasn't slept properly since.",
+        "reveals": [
+          "ev:delisle"
+        ],
+        "lines": [
+          "c3-04b.lead.delisle.01"
+        ]
+      },
+      {
+        "id": "video",
+        "label": "Recover Callie's deleted video",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A warrant and a forensic extraction.",
+        "summary": "The phone extraction recovers the deleted clip: 19 seconds, 22:39:41 to 22:40:00, location on the Coulee Road overpass. Mostly the rail and the dark. Audio: Ty's voice, \"Mase, do the big one\"; then Mason's voice, \"Wait for a truck. Wait. Three, two...\"; a scrape; a bang far below; Callie screaming. At 22:39:57, a white sleeve over the rail in the corner of the frame.",
+        "reveals": [
+          "ev:video"
+        ],
+        "lines": [
+          "c3-04b.lead.player.01"
+        ]
+      },
+      {
+        "id": "jacket",
+        "label": "Have the white jacket examined",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Seized at Mason's house that night.",
+        "summary": "Cst. Vickery seized Mason's white puffer jacket from the front hall at 1 a.m. The forearms of both sleeves are scuffed grey with the same crushed granite dust as the riprap on the ramp, and the right cuff has a tear with grit in it. Ty's black jacket and Callie's parka are clean.",
+        "reveals": [
+          "ev:jacket"
+        ],
+        "lines": [
+          "c3-04b.lead.vickery.01"
+        ]
+      },
+      {
+        "id": "truckers",
+        "label": "Pull the earlier 911 calls",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Was this the first thing they dropped?",
+        "summary": "Two 911 calls before the rock: at 10:18 a trucker reported a snowball and something hard hitting his cab under the Coulee Road overpass, \"kids on the bridge\"; at 10:31 another reported a chunk of ice off his hood. A patrol car was dispatched at 10:33 and was still four minutes out at 10:40.",
+        "reveals": [
+          "ev:calls"
+        ],
+        "lines": [
+          "c3-04b.lead.player.02"
+        ]
+      },
+      {
+        "id": "camera",
+        "label": "Ask Highways for the interchange camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "There is a traffic camera at the ramp.",
+        "summary": "The province's interchange camera is live only, for the road-conditions website. Nothing is recorded.",
+        "reveals": [],
+        "lines": [
+          "c3-04b.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-video",
+      "label": "Admit the recovered video",
+      "argument": "The clip was recovered from Callie Delisle's phone under a warrant. The extraction report shows the file's creation time, 22:39:41, its location on the Coulee Road overpass, and that it was deleted at 22:51, eleven minutes later, at the gas station. Callie will say she filmed it and deleted it, and why. The Crown asks that it be admitted, with a transcript of the audio as an aid.",
+      "requires": [
+        "ev:video"
+      ],
+      "grantedLines": [
+        "c3-04b.motion.rao.01"
+      ],
+      "deniedLines": [
+        "c3-04b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to mischief endangering life",
+    "terms": "Mason pleads guilty to mischief endangering life. A joint submission of a conditional sentence of eighteen months served at home, a curfew, 240 hours of community service and $6,000 in restitution to Wanda Haskett for her lost wages. The criminal negligence charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:video",
+        "ev:jacket",
+        "ev:rasko",
+        "ev:calls"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-04b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-big-one",
+      "label": "\"The big one\"",
+      "summary": "Mason carried a four-kilogram rock up from the ramp, waited for a vehicle and counted it down. Whether his hand or Ty's let go, he's guilty: he did it, or he made sure it got done.",
+      "shift": {
+        "who": 4
+      },
+      "themes": [
+        {
+          "id": "either-way",
+          "label": "Either way",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-04b.opening.player.01"
+          ]
+        },
+        {
+          "id": "wait-for-a-truck",
+          "label": "\"Wait for a truck\"",
+          "issues": [
+            "reckless"
+          ],
+          "lines": [
+            "c3-04b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twenty-minutes",
+      "label": "Twenty minutes",
+      "summary": "This wasn't one stupid second. Two truckers called 911 about the same overpass before the rock. It was twenty minutes of escalating, ending with the heaviest thing they could carry.",
+      "requires": [
+        "ev:calls"
+      ],
+      "shift": {
+        "reckless": 4
+      },
+      "themes": [
+        {
+          "id": "snowball-ice-rock",
+          "label": "Snowball, ice, rock",
+          "issues": [
+            "reckless"
+          ],
+          "lines": [
+            "c3-04b.opening.player.03"
+          ]
+        },
+        {
+          "id": "two-calls",
+          "label": "Two warnings",
+          "issues": [
+            "reckless"
+          ],
+          "lines": [
+            "c3-04b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-sleeves",
+      "label": "Both sleeves",
+      "summary": "Wanda saw a white jacket leaning over the rail. Only one of the three wore white, and both its sleeves are ground with dust from the rock pile.",
+      "requires": [
+        "ev:jacket"
+      ],
+      "shift": {
+        "who": 5
+      },
+      "themes": [
+        {
+          "id": "white-coat",
+          "label": "The white coat",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-04b.opening.player.05"
+          ]
+        },
+        {
+          "id": "ground-in",
+          "label": "Ground in",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-04b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "haskett",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "has-saw",
+          "topic": "What she saw",
+          "lines": [
+            "c3-04b.direct.player.01",
+            "c3-04b.direct.haskett.01"
+          ],
+          "effects": {
+            "who": 6,
+            "reckless": 2
+          }
+        },
+        {
+          "id": "has-hurt",
+          "topic": "Her injuries",
+          "lines": [
+            "c3-04b.direct.player.02",
+            "c3-04b.direct.haskett.02"
+          ],
+          "effects": {
+            "harm": 9,
+            "reckless": 1
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "has-x-dark",
+          "kind": "question",
+          "topic": "In the dark",
+          "lines": [
+            "c3-04b.cross.haldane.01",
+            "c3-04b.cross.haskett.01"
+          ],
+          "effects": {
+            "who": -3
+          }
+        },
+        {
+          "id": "has-x-press",
+          "kind": "press",
+          "topic": "Couldn't see faces",
+          "lines": [
+            "c3-04b.cross.haldane.02",
+            "c3-04b.cross.haskett.02"
+          ],
+          "effects": {
+            "who": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-04b.cross.haskett.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rasko",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 45,
+      "requires": [
+        "lead:rasko"
+      ],
+      "direct": [
+        {
+          "id": "ras-carried",
+          "topic": "The rock",
+          "lines": [
+            "c3-04b.direct.player.03",
+            "c3-04b.direct.rasko.01"
+          ],
+          "effects": {
+            "who": 8
+          }
+        },
+        {
+          "id": "ras-count",
+          "topic": "The countdown",
+          "lines": [
+            "c3-04b.direct.player.04",
+            "c3-04b.direct.rasko.02"
+          ],
+          "effects": {
+            "who": 9,
+            "reckless": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ras-x-deal",
+          "kind": "impeach",
+          "topic": "His deal",
+          "lines": [
+            "c3-04b.cross.haldane.03",
+            "c3-04b.cross.rasko.01"
+          ],
+          "effects": {
+            "who": -8
+          },
+          "composure": 20,
+          "credibility": 25,
+          "requires": [
+            "fact:ty-deal"
+          ],
+          "after": "said:ras-carried"
+        },
+        {
+          "id": "ras-x-big-one",
+          "kind": "press",
+          "topic": "Whose idea",
+          "lines": [
+            "c3-04b.cross.haldane.04",
+            "c3-04b.cross.rasko.02"
+          ],
+          "effects": {
+            "who": -3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-04b.cross.rasko.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delisle",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 35,
+      "credibility": 70,
+      "requires": [
+        "lead:delisle"
+      ],
+      "direct": [
+        {
+          "id": "del-filmed",
+          "topic": "Filming",
+          "lines": [
+            "c3-04b.direct.player.05",
+            "c3-04b.direct.delisle.01"
+          ],
+          "effects": {
+            "who": 2
+          }
+        },
+        {
+          "id": "del-delete",
+          "topic": "Delete it",
+          "lines": [
+            "c3-04b.direct.player.06",
+            "c3-04b.direct.delisle.02"
+          ],
+          "effects": {
+            "who": 6,
+            "reckless": 1
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "del-x-press",
+          "kind": "press",
+          "topic": "Protecting Ty",
+          "lines": [
+            "c3-04b.cross.haldane.05",
+            "c3-04b.cross.delisle.01"
+          ],
+          "effects": {
+            "who": -3
+          },
+          "composure": 25,
+          "holdLines": [
+            "c3-04b.cross.delisle.02"
+          ]
+        },
+        {
+          "id": "del-x-screen",
+          "kind": "question",
+          "topic": "Looking at the screen",
+          "lines": [
+            "c3-04b.cross.haldane.06",
+            "c3-04b.cross.delisle.03"
+          ],
+          "effects": {
+            "who": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "vickery",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "vic-scene",
+          "topic": "The scene",
+          "lines": [
+            "c3-04b.direct.player.07",
+            "c3-04b.direct.vickery.01"
+          ],
+          "effects": {
+            "harm": 5,
+            "reckless": 3
+          }
+        },
+        {
+          "id": "vic-jacket",
+          "topic": "The jacket",
+          "lines": [
+            "c3-04b.direct.player.08",
+            "c3-04b.direct.vickery.02"
+          ],
+          "effects": {
+            "who": 8
+          },
+          "requires": [
+            "ev:jacket"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "vic-x-sure",
+          "kind": "question",
+          "topic": "Sure of himself",
+          "lines": [
+            "c3-04b.cross.haldane.07",
+            "c3-04b.cross.vickery.01"
+          ],
+          "effects": {
+            "who": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "petit",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "pet-dont",
+          "topic": "\"Don't\"",
+          "lines": [
+            "c3-04b.direct.haldane.01",
+            "c3-04b.direct.petit.01"
+          ],
+          "effects": {
+            "who": -8
+          }
+        },
+        {
+          "id": "pet-dust",
+          "topic": "His sleeves",
+          "lines": [
+            "c3-04b.direct.haldane.02",
+            "c3-04b.direct.petit.02"
+          ],
+          "effects": {
+            "who": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pet-x-count",
+          "kind": "impeach",
+          "topic": "Three, two",
+          "lines": [
+            "c3-04b.cross.player.01",
+            "c3-04b.cross.petit.01"
+          ],
+          "effects": {
+            "who": 10,
+            "reckless": 3
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "granted:admit-video"
+          ],
+          "after": "said:pet-dont"
+        },
+        {
+          "id": "pet-x-delete",
+          "kind": "impeach",
+          "topic": "Delete it",
+          "lines": [
+            "c3-04b.cross.player.02",
+            "c3-04b.cross.petit.02"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "composure": 20,
+          "credibility": 25,
+          "requires": [
+            "ev:delisle"
+          ],
+          "after": "said:pet-dont"
+        },
+        {
+          "id": "pet-x-sleeves",
+          "kind": "question",
+          "topic": "Sitting on rocks",
+          "lines": [
+            "c3-04b.cross.player.03",
+            "c3-04b.cross.petit.03"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "requires": [
+            "ev:jacket"
+          ]
+        },
+        {
+          "id": "pet-x-trucks",
+          "kind": "question",
+          "topic": "Twenty minutes",
+          "lines": [
+            "c3-04b.cross.player.04",
+            "c3-04b.cross.petit.04"
+          ],
+          "effects": {
+            "reckless": 3
+          },
+          "requires": [
+            "ev:calls"
+          ]
+        },
+        {
+          "id": "pet-x-press",
+          "kind": "press",
+          "topic": "Wait for a truck",
+          "lines": [
+            "c3-04b.cross.player.05",
+            "c3-04b.cross.petit.05"
+          ],
+          "effects": {
+            "reckless": 4,
+            "who": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-04b.cross.petit.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-04b.broken.petit.01"
+        ],
+        "effects": {
+          "who": 14,
+          "reckless": 6
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "rock-ex",
+      "name": "The rock",
+      "description": "Granite, 4.2 kg, from the riprap on the Coulee Road on-ramp; found on the passenger floor of the complainant's pickup.",
+      "side": "claim",
+      "through": [
+        "vickery",
+        "haskett"
+      ],
+      "effects": {
+        "reckless": 4,
+        "harm": 3
+      },
+      "requires": [
+        "ev:rock"
+      ],
+      "lines": [
+        "c3-04b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "video-ex",
+      "name": "The recovered video",
+      "description": "19 s, 22:39:41 to 22:40:00, Coulee Road overpass. Audio transcript: \"Mase, do the big one.\" / \"Wait for a truck. Wait. Three, two...\" [scrape] [impact below] [scream]. 22:39:57: a white sleeve over the rail, frame left. Deleted 22:51.",
+      "side": "claim",
+      "through": [
+        "delisle",
+        "rasko",
+        "petit"
+      ],
+      "effects": {
+        "who": 10,
+        "reckless": 5
+      },
+      "requires": [
+        "granted:admit-video"
+      ],
+      "lines": [
+        "c3-04b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "jacket-ex",
+      "name": "Mason Petit's white jacket",
+      "description": "White puffer jacket seized 01:05. Both forearms abraded with crushed granite consistent with the ramp riprap; right cuff torn with embedded grit. Comparison jackets (Rasko, Delisle): no granite.",
+      "side": "claim",
+      "through": [
+        "vickery",
+        "petit"
+      ],
+      "effects": {
+        "who": 9
+      },
+      "requires": [
+        "ev:jacket"
+      ],
+      "lines": [
+        "c3-04b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "calls-ex",
+      "name": "The two earlier 911 calls",
+      "description": "22:18: trucker, eastbound, \"snowball and something hard off my cab, kids on the Coulee Road bridge\". 22:31: second trucker, \"chunk of ice off my hood, same bridge\". Patrol dispatched 22:33.",
+      "side": "claim",
+      "through": [
+        "vickery",
+        "rasko"
+      ],
+      "effects": {
+        "reckless": 6
+      },
+      "requires": [
+        "ev:calls"
+      ],
+      "lines": [
+        "c3-04b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "whiteboard-ex",
+      "name": "Wanda Haskett's note",
+      "description": "Whiteboard page photographed in emergency, in her writing: \"3 on bridge. WHITE COAT middle leaning over. Both arms.\"",
+      "side": "claim",
+      "through": [
+        "haskett",
+        "vickery"
+      ],
+      "effects": {
+        "who": 6
+      },
+      "requires": [
+        "ev:haskett"
+      ],
+      "lines": [
+        "c3-04b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "scholarship-ex",
+      "name": "The scholarship letter",
+      "description": "University athletics letter to Mason Petit, February: an athletic scholarship for the men's hockey team, conditional on \"good standing\".",
+      "side": "defence",
+      "through": [
+        "petit"
+      ],
+      "effects": {
+        "reckless": -3
+      },
+      "lines": [
+        "c3-04b.exhibit.haldane.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-either",
+      "party": "claim",
+      "label": "Either way",
+      "issue": "who",
+      "delta": 9,
+      "needs": [
+        "said:ras-count"
+      ],
+      "lines": [
+        "c3-04b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-voice",
+      "party": "claim",
+      "label": "\"Wait for a truck\"",
+      "issue": "who",
+      "delta": 10,
+      "needs": [
+        "exhibit:video-ex"
+      ],
+      "lines": [
+        "c3-04b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-sleeves",
+      "party": "claim",
+      "label": "Both sleeves",
+      "issue": "who",
+      "delta": 7,
+      "needs": [
+        "exhibit:jacket-ex"
+      ],
+      "lines": [
+        "c3-04b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-warned",
+      "party": "claim",
+      "label": "Warned twice",
+      "issue": "reckless",
+      "delta": 6,
+      "needs": [
+        "exhibit:calls-ex"
+      ],
+      "lines": [
+        "c3-04b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-jaw",
+      "party": "claim",
+      "label": "Wired shut",
+      "issue": "harm",
+      "delta": 6,
+      "needs": [
+        "said:has-hurt"
+      ],
+      "lines": [
+        "c3-04b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-deal",
+      "party": "defence",
+      "label": "Ty's deal",
+      "issue": "who",
+      "delta": -7,
+      "needs": [
+        "impeached:ras-x-deal"
+      ],
+      "lines": [
+        "c3-04b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-dont",
+      "party": "defence",
+      "label": "\"Don't\"",
+      "issue": "who",
+      "delta": -5,
+      "needs": [
+        "said:pet-dont"
+      ],
+      "lines": [
+        "c3-04b.closing.haldane.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-04b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-04b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-04b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-08-cyclist"
+      ],
+      "lines": [
+        "c3-04b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-04b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-04b.recall.haldane.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "parents",
+        "label": "the parents of teenagers",
+        "size": 4,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "reckless"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Between them, seven teenagers at home. They keep glancing at Callie's mother in the gallery."
+      },
+      {
+        "id": "drivers",
+        "label": "the two truckers and the courier",
+        "size": 3,
+        "lean": 2,
+        "attention": 55,
+        "listens": [
+          "reckless",
+          "harm"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They all drive Highway 6 at night. One of them has had an egg off an overpass."
+      },
+      {
+        "id": "elders",
+        "label": "the retired teacher, the pastor and the hairdresser",
+        "size": 3,
+        "lean": -1,
+        "attention": 60,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They've known a great many boys like Mason, and a great many like Ty."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest jurors",
+        "size": 2,
+        "lean": -2,
+        "attention": 50,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "Twenty and twenty-three. Not long ago it could have been them on a bridge."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-whiteboard",
+    "name": "Wanda Haskett's whiteboard",
+    "description": "The little dry-erase board she used for eight weeks with her jaw wired, wiped clean except for one line in her handwriting: \"You listened. Most people just talk louder.\""
+  },
+  "lines": [
+    {
+      "id": "c3-04b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Rao, a jury, and Ines Haldane. Three kids on a bridge and every one of them blames another. Haldane will make it a story about which boy's hand was on the rock, because if the jury can't say, she thinks they'll acquit."
+    },
+    {
+      "id": "c3-04b.intake.player.01",
+      "speaker": "player",
+      "text": "They don't have to say whose hand. If he carried it up there and counted it down, he's guilty either way."
+    },
+    {
+      "id": "c3-04b.intake.crake.02",
+      "speaker": "crake",
+      "text": "That's right, and Rao will tell them so if you ask her to. A jury needn't agree on whether he dropped it or helped the boy who did. But you still have to prove one or the other to all twelve, and your best witness to it has his own deal."
+    },
+    {
+      "id": "c3-04b.intake.haskett.01",
+      "speaker": "haskett",
+      "text": "I saw them. Three of them on the rail, one in a white coat leaning right out. Then my face was full of glass. I don't care which one. I care that they waited for me.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Three teenagers and one phone between them that was filming, I'd bet. Kids film everything. Deleted doesn't mean gone."
+    },
+    {
+      "id": "c3-04b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Criminal negligence is wanton or reckless disregard for the lives or safety of others: a marked and substantial departure from what a reasonable person would do. Dropping a rock on a highway at night is the textbook. Who did it is the case."
+    },
+    {
+      "id": "c3-04b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "There will be a sixteen-year-old girl in the witness box. If you bully her, the jury will hate you. If Haldane does, they'll hate her. Let Haldane go first."
+    },
+    {
+      "id": "c3-04b.recall.player.01",
+      "speaker": "player",
+      "text": "Another driver hurt through a windshield. Delorme never meant it either. Neither of them gets to say it was an accident."
+    },
+    {
+      "id": "c3-04b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "A jury, counsel. Twelve people who were all eighteen once. You might want to remember that."
+    },
+    {
+      "id": "c3-04b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "You again. I've got a boy with a scholarship to lose, and you've got a boy with a deal. Shall we?"
+    },
+    {
+      "id": "c3-04b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Members of the jury, the Crown's star witness is a boy who got probation in youth court in exchange for one sentence: \"It was Mason.\""
+    },
+    {
+      "id": "c3-04b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Mason Petit told Ty Rasko not to do it. He'll tell you so himself."
+    },
+    {
+      "id": "c3-04b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "Three teenagers doing something stupid on a Friday night. Stupid isn't the same as criminal."
+    },
+    {
+      "id": "c3-04b.lead.haskett.01",
+      "speaker": "haskett",
+      "text": "White coat. Middle. Both arms over the rail. I wrote it down for the officer before they took me into surgery.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.lead.rasko.01",
+      "speaker": "rasko",
+      "text": "I threw ice. I'm not saying I didn't. I didn't carry that rock up there and I didn't let go of it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04b.lead.delisle.01",
+      "speaker": "delisle",
+      "text": "He said delete it, so I deleted it. I didn't think. I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04b.lead.player.01",
+      "speaker": "player",
+      "text": "\"Wait for a truck. Three, two.\" In his voice. And a white sleeve over the rail."
+    },
+    {
+      "id": "c3-04b.lead.vickery.01",
+      "speaker": "vickery",
+      "text": "Both sleeves, ground in. You get that carrying a rock against your chest. You don't get it watching somebody else carry one."
+    },
+    {
+      "id": "c3-04b.lead.player.02",
+      "speaker": "player",
+      "text": "Twenty minutes of practice. Two truckers called it in. Then the big one."
+    },
+    {
+      "id": "c3-04b.lead.player.03",
+      "speaker": "player",
+      "text": "A camera on the ramp that records nothing. Every interchange in the province, apparently."
+    },
+    {
+      "id": "c3-04b.motion.rao.01",
+      "speaker": "rao",
+      "text": "The extraction and Ms. Delisle together are enough to show it's what the Crown says it is. Admitted. The jury will decide whose voice is whose, and I'll tell them so."
+    },
+    {
+      "id": "c3-04b.motion.rao.02",
+      "speaker": "rao",
+      "text": "Without Ms. Delisle confirming she made it, I'm not satisfied the clip is what it purports to be. It stays out."
+    },
+    {
+      "id": "c3-04b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Mischief endangering life. He serves it at home, a curfew, community service, and six thousand dollars for Ms. Haskett's lost wages. He's eighteen, counsel. A jury might send him home with nothing. This way she gets paid and he gets a record."
+    },
+    {
+      "id": "c3-04b.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, you don't have to decide whose fingers were last on that rock. Mason Petit carried it, waited for a truck and counted it down."
+    },
+    {
+      "id": "c3-04b.opening.player.02",
+      "speaker": "player",
+      "text": "They didn't drop it on an empty road. They waited for someone to be under it."
+    },
+    {
+      "id": "c3-04b.opening.player.03",
+      "speaker": "player",
+      "text": "A snowball at 10:18. A chunk of ice at 10:31. A four-kilogram rock at 10:40."
+    },
+    {
+      "id": "c3-04b.opening.player.04",
+      "speaker": "player",
+      "text": "Two drivers called 911 before Wanda Haskett came under that bridge. Every bang on a truck cab was a warning, and they kept going."
+    },
+    {
+      "id": "c3-04b.opening.player.05",
+      "speaker": "player",
+      "text": "Wanda Haskett saw the one in the white coat, in the middle, both arms over the rail."
+    },
+    {
+      "id": "c3-04b.opening.player.06",
+      "speaker": "player",
+      "text": "Mason's was the only white coat on that bridge, and both its sleeves are scuffed with granite from the ramp."
+    },
+    {
+      "id": "c3-04b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Haskett, what did you see as you came up to the overpass?"
+    },
+    {
+      "id": "c3-04b.direct.haskett.01",
+      "speaker": "haskett",
+      "text": "Three of them at the rail. The one in the middle in a white puffy coat, leaning right out, both arms down. Then glass.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.direct.player.02",
+      "speaker": "player",
+      "text": "What happened to you?"
+    },
+    {
+      "id": "c3-04b.direct.haskett.02",
+      "speaker": "haskett",
+      "text": "Broken jaw, broken cheekbone. Eleven days in Westbank General. Wired shut for eight weeks. I still can't go back underground.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Ms. Haskett, it was dark, you were doing a hundred, and you saw them for perhaps two seconds."
+    },
+    {
+      "id": "c3-04b.cross.haskett.01",
+      "speaker": "haskett",
+      "text": "Two seconds is a long time with your headlights on a white coat."
+    },
+    {
+      "id": "c3-04b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "You can't tell this jury whose hands those were. You couldn't see a single face."
+    },
+    {
+      "id": "c3-04b.cross.haskett.02",
+      "speaker": "haskett",
+      "text": "I could see where they were waiting! Right over my lane!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.cross.haskett.03",
+      "speaker": "haskett",
+      "text": "I saw a white coat. That's what I saw."
+    },
+    {
+      "id": "c3-04b.direct.player.03",
+      "speaker": "player",
+      "text": "Ty, where did the rock come from?"
+    },
+    {
+      "id": "c3-04b.direct.rasko.01",
+      "speaker": "rasko",
+      "text": "The pile of big rocks on the ramp. Mason went down and carried it up. He said, \"This is the big one.\""
+    },
+    {
+      "id": "c3-04b.direct.player.04",
+      "speaker": "player",
+      "text": "What happened when the pickup came?"
+    },
+    {
+      "id": "c3-04b.direct.rasko.02",
+      "speaker": "rasko",
+      "text": "He said wait for a truck. Then he said three, two, and let it go. I heard it hit.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "Ty, you said \"It was Mason\" to the police, and two months later you got probation in youth court."
+    },
+    {
+      "id": "c3-04b.cross.rasko.01",
+      "speaker": "rasko",
+      "text": "I pleaded guilty to what I did. The ice. My lawyer did the rest.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "\"Mase, do the big one.\" That's you, Ty. You wanted the big one."
+    },
+    {
+      "id": "c3-04b.cross.rasko.02",
+      "speaker": "rasko",
+      "text": "I was joking! I didn't think he'd actually do it!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04b.cross.rasko.03",
+      "speaker": "rasko",
+      "text": "I said it. He's the one who carried it up."
+    },
+    {
+      "id": "c3-04b.direct.player.05",
+      "speaker": "player",
+      "text": "Callie, were you filming that night?"
+    },
+    {
+      "id": "c3-04b.direct.delisle.01",
+      "speaker": "delisle",
+      "text": "Yeah. I film everything. I wasn't really looking. I was looking at the screen.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04b.direct.player.06",
+      "speaker": "player",
+      "text": "What happened to the video?"
+    },
+    {
+      "id": "c3-04b.direct.delisle.02",
+      "speaker": "delisle",
+      "text": "At the gas station after. Mase grabbed my arm and said delete it, delete it now. So I did.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Callie, Ty's your friend. You'd say anything to keep him out of trouble, wouldn't you?"
+    },
+    {
+      "id": "c3-04b.cross.delisle.01",
+      "speaker": "delisle",
+      "text": "I don't know! I don't want to be here! I just want it to not have happened!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04b.cross.delisle.02",
+      "speaker": "delisle",
+      "text": "Mase told me to delete it. That's what happened."
+    },
+    {
+      "id": "c3-04b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "You told the officer you weren't looking. You don't know whose hands let go."
+    },
+    {
+      "id": "c3-04b.cross.delisle.03",
+      "speaker": "delisle",
+      "text": "I don't. I only know who told me to delete it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04b.direct.player.07",
+      "speaker": "player",
+      "text": "Constable, what did you find?"
+    },
+    {
+      "id": "c3-04b.direct.vickery.01",
+      "speaker": "vickery",
+      "text": "A pickup in the ditch on the eastbound side, windshield caved in on the driver's side, a granite rock of 4.2 kilos on the passenger floor. The riprap on the ramp below the overpass had a fresh gap at the top."
+    },
+    {
+      "id": "c3-04b.direct.player.08",
+      "speaker": "player",
+      "text": "What did you see on Mason's jacket?"
+    },
+    {
+      "id": "c3-04b.direct.vickery.02",
+      "speaker": "vickery",
+      "text": "Both forearms scuffed grey with crushed granite, ground in, and a torn right cuff with grit in it. The other two jackets were clean."
+    },
+    {
+      "id": "c3-04b.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Constable, you decided it was Mason at the house at one in the morning, before anyone had looked at Ty's jacket in a lab."
+    },
+    {
+      "id": "c3-04b.cross.vickery.01",
+      "speaker": "vickery",
+      "text": "I seized all three jackets that night. His was the one with the rock on it."
+    },
+    {
+      "id": "c3-04b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Four point two kilograms, members of the jury. Feel the weight of it."
+    },
+    {
+      "id": "c3-04b.exhibit.player.02",
+      "speaker": "player",
+      "text": "\"Wait for a truck.\" Listen to whose voice it is."
+    },
+    {
+      "id": "c3-04b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Both sleeves, members of the jury. Ground in."
+    },
+    {
+      "id": "c3-04b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Twenty-two minutes of warnings, members of the jury."
+    },
+    {
+      "id": "c3-04b.exhibit.player.05",
+      "speaker": "player",
+      "text": "Written with a broken jaw, before surgery. \"White coat. Middle.\""
+    },
+    {
+      "id": "c3-04b.exhibit.haldane.01",
+      "speaker": "haldane",
+      "text": "A young man with every reason not to throw his life off a bridge."
+    },
+    {
+      "id": "c3-04b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mason, who dropped the rock?"
+    },
+    {
+      "id": "c3-04b.direct.petit.01",
+      "speaker": "petit",
+      "text": "Ty. He was on the rail with it. I said don't, man, don't. He let go anyway.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "How did your jacket get dirty?"
+    },
+    {
+      "id": "c3-04b.direct.petit.02",
+      "speaker": "petit",
+      "text": "I was sitting on the rock pile earlier. Leaning on it. We were all down there."
+    },
+    {
+      "id": "c3-04b.cross.player.01",
+      "speaker": "player",
+      "text": "You told this jury you said \"don't\". On Callie's video, a voice says \"Wait for a truck. Three, two.\" Whose voice is that?"
+    },
+    {
+      "id": "c3-04b.cross.petit.01",
+      "speaker": "petit",
+      "text": "I... I was joking around. Everyone was counting.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04b.cross.player.02",
+      "speaker": "player",
+      "text": "If it was Ty, why did you grab Callie's arm at the gas station and tell her to delete the video?"
+    },
+    {
+      "id": "c3-04b.cross.petit.02",
+      "speaker": "petit",
+      "text": "Because we were all going to be in trouble. I was scared.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04b.cross.player.03",
+      "speaker": "player",
+      "text": "You were sitting on the rock pile, and the granite is ground into the forearms of both sleeves. Not the back, not the seat."
+    },
+    {
+      "id": "c3-04b.cross.petit.03",
+      "speaker": "petit",
+      "text": "I don't know how it gets on a jacket."
+    },
+    {
+      "id": "c3-04b.cross.player.04",
+      "speaker": "player",
+      "text": "Two truckers called 911 about your bridge before Wanda Haskett came under it. Snowballs, then ice."
+    },
+    {
+      "id": "c3-04b.cross.petit.04",
+      "speaker": "petit",
+      "text": "That was Ty and Callie, mostly. I was on my phone."
+    },
+    {
+      "id": "c3-04b.cross.player.05",
+      "speaker": "player",
+      "text": "You didn't drop it on an empty road, Mason. You waited until somebody was under it."
+    },
+    {
+      "id": "c3-04b.cross.petit.05",
+      "speaker": "petit",
+      "text": "I didn't think it would go through! I thought it'd bounce off the hood!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04b.cross.petit.06",
+      "speaker": "petit",
+      "text": "It was Ty. I said don't."
+    },
+    {
+      "id": "c3-04b.broken.petit.01",
+      "speaker": "petit",
+      "text": "I carried it up. Ty said do the big one, and I wanted to see what it'd do. I counted. I don't know if it was my hand or his last, we both had it on the rail. I told Callie to delete it because I knew what it looked like. It looked like what it was.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04b.closing.player.01",
+      "speaker": "player",
+      "text": "Her Ladyship will tell you that you don't have to agree whose hand let go. If he carried it up and counted it down, he's guilty either way."
+    },
+    {
+      "id": "c3-04b.closing.player.02",
+      "speaker": "player",
+      "text": "\"Wait for a truck. Three, two.\" That's not a boy saying don't."
+    },
+    {
+      "id": "c3-04b.closing.player.03",
+      "speaker": "player",
+      "text": "The man who carried that rock up the ramp wore it on his sleeves. Only one jacket did."
+    },
+    {
+      "id": "c3-04b.closing.player.04",
+      "speaker": "player",
+      "text": "Snowball, ice, rock. Twenty-two minutes of getting heavier. That is reckless disregard, and it has a timeline."
+    },
+    {
+      "id": "c3-04b.closing.player.05",
+      "speaker": "player",
+      "text": "A broken jaw, a broken cheekbone, and a woman who still can't go back to work."
+    },
+    {
+      "id": "c3-04b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "Every word of the Crown's case about my client's hands comes from a boy who bought his probation with them."
+    },
+    {
+      "id": "c3-04b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "Mason told you he said don't. The Crown's case needs you to be sure he's lying. Are you?"
+    },
+    {
+      "id": "c3-04b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Members of the jury, on the charge of criminal negligence causing bodily harm, how do you find the accused? Guilty. Thank you. Mr. Petit, I'll order a pre-sentence report."
+    },
+    {
+      "id": "c3-04b.outcome.haskett.01",
+      "speaker": "haskett",
+      "text": "Good. Now he can go to work every day with a face that doesn't hurt. Lucky him.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You never asked the jury to pick a hand. You gave them a rock, a countdown and two sleeves, and let them see he was in it all the way. That's how you try a case with three people in it."
+    },
+    {
+      "id": "c3-04b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "On Mr. Petit's plea, guilty of mischief endangering life. I accept the joint submission: a conditional sentence of eighteen months, with the terms filed, and restitution of six thousand dollars to Ms. Haskett."
+    },
+    {
+      "id": "c3-04b.outcome.haskett.02",
+      "speaker": "haskett",
+      "text": "Six thousand dollars and a curfew. I'll take the money. I'd rather have my jaw.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A record, her wages and a curfew, and nobody had to put a sixteen-year-old in the box. Haldane will call it a win. So can you, if you mean it."
+    },
+    {
+      "id": "c3-04b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-04b.outcome.haskett.03",
+      "speaker": "haskett",
+      "text": "So the boy with the deal is the only one who did anything. Great.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Tell Ms. Haskett yourself. Bring a whiteboard."
+    },
+    {
+      "id": "c3-04b.outcome.rao.04",
+      "speaker": "rao",
+      "text": "Members of the jury, you've told me you can't reach a unanimous verdict, and I'm satisfied you've tried. I declare a mistrial. Thank you."
+    },
+    {
+      "id": "c3-04b.outcome.haskett.04",
+      "speaker": "haskett",
+      "text": "So I come back and do it all again. With my jaw.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Some of them couldn't get past whose hand. Decide whether a second jury would, and decide soon. Callie Delisle won't get any easier to put in that box."
+    },
+    {
+      "id": "c3-04b.outcome.rao.05",
+      "speaker": "rao",
+      "text": "Not guilty. Mr. Petit, you're free to go."
+    },
+    {
+      "id": "c3-04b.outcome.haskett.05",
+      "speaker": "haskett",
+      "text": "Somebody dropped it. One of them got probation and one of them got nothing. Tell me how that works.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04b.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Haldane made it a fight over whose hand. You needed them to stop caring whose hand.",
+      "emotion": "stern"
+    }
+  ]
+}

@@ -32,7 +32,7 @@ delivery apps are part of every case.
 
 ### Towns
 
-**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow; the Linden Grain elevator; gravel grid roads with unsigned corners, such as Range Road 219 at Township Road 352, eleven kilometres west, c3-03b),
+**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow, which leaves the city under the Coulee Road overpass, riprap on its ramps, c3-04b; the Linden Grain elevator; gravel grid roads with unsigned corners, such as Range Road 219 at Township Road 352, eleven kilometres west, c3-03b),
 **Duckwater** (lake cottages, summer; Sandbar Bay is the busiest bay on Duckwater Lake, paddleboards and a swim raft on August evenings, no speed limit outside the 10 km/h shoreline strip since council voted one down in 2024; fishing guides run the middle at 30 to 40 km/h). Rural policing is the Northmark
 Provincial Police, which has a marine unit on the lake.
 
@@ -93,6 +93,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Somers Physio & Sport** | Meredith Somers's physiotherapy clinic in Westbank; a paper appointment book beside the scheduling screen; billing software that logs every login, time and internet address; closed after the charges. | c3-03a |
 | **Borealis Group Benefits** | Group health benefits insurer; runs the Carrow Transit workers' plan. Pays claims by direct deposit; its system checks that a claim is filled in, not that the patient was there. Plan booklet doesn't define "treatment". | c3-03a |
 | **Linden Grain** | The grain elevator at Greyhorn; every load weighed in and out on a scale ticket with time and gross weight; open late at harvest. | c3-03b |
+| **The Harbison** | Six-storey walk-up on Ferry Street in the Flats, across from Ferry Street Market (whose outside camera covers its side door and lot); front and back stairwells, no elevator; both lobby cameras dead since spring; managed by Ross Kinney. | c3-04a |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
