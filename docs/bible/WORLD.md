@@ -40,7 +40,7 @@ Provincial Police.
 
 | Name | What | First case |
 | --- | --- | --- |
-| **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork. | d1-01 |
+| **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork (managers wear navy fleeces). Carrow office on Gault Street; drivers' tips are pooled by a script only an administrator can change (d2-06). | d1-01 |
 | **Northmark Mutual** | Car and home insurer. | d1-01 |
 | **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
 | **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule is "no police unless somebody's bleeding". | d1-03 |

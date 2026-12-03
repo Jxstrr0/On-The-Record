@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 5 of 10 (d2-01 to d2-05). Crown: 5 of 10 (c2-01 to c2-05). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 6 of 10 (d2-01 to d2-06). Crown: 5 of 10 (c2-01 to c2-05). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,18 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.29.0.0.** Stage 2, defence case 6: R. v. Haddad
+  (`d2-06-tip-jar`, Judge Lisle, Achterberg, difficulty 4). Amira Haddad,
+  the Swiftbite dispatcher from d1-01, is charged with taking $4,100 of
+  drivers' tips through an account in her name. The records say otherwise:
+  the account was opened with the copy of her licence from her own personnel
+  file, the tip rule was changed under the manager's login, his fob is in
+  the building every night, and she is the one who reported the shortfall.
+  Tyler Dupuis returns as a witness. A defence motion keeps out the payroll
+  analyst's login summary. Bots: no prep loses; planned prep wins 100%; the
+  developer's reading of the change log is the strongest single route;
+  Amira's word and her email alone are not enough.
 
 - **3 December 2026, 0.28.1.0.** Case 1 is voiced. 138 lines of *R. v.
   Dupuis* recorded on ElevenLabs eleven_v4, one take each, about 9,000

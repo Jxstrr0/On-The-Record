@@ -29,6 +29,7 @@ list in `game/main.ts`.
 | `c2-04-tracker` | Crown, 2 | R. v. Fisk | Criminal harassment (a GPS tag on a car) |
 | `d2-05-night-nine` | Defence, 2 | R. v. Pahl | Assault on a transit operator |
 | `c2-05-garage-fire` | Crown, 2 | R. v. Holloway | Arson to defraud an insurer |
+| `d2-06-tip-jar` | Defence, 2 | R. v. Haddad | Theft under $5,000 (drivers' tips) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
