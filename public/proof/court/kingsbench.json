@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "quality": "preview",
+  "quality": "full",
   "baked": true,
   "lightmapSize": 2048,
-  "lightmapScale": 4,
-  "samples": 128,
+  "lightmapScale": 4.25,
+  "samples": 512,
   "blender": "5.3.0",
   "files": {
     "glb": "kingsbench.glb",
