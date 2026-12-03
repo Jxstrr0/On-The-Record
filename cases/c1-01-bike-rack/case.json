@@ -35,6 +35,10 @@
       "c1-01.outcome.bergeron.03",
       "c1-01.outcome.brisbois.02",
       "c1-01.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-01.outcome.bergeron.04",
+      "c1-01.outcome.crake.04"
     ]
   },
   "cast": [
@@ -1777,6 +1781,16 @@
       "id": "c1-01.outcome.crake.03",
       "speaker": "crake",
       "text": "Read Reyes's notes again, then read your trial. Find the moment it slipped. There's always one."
+    },
+    {
+      "id": "c1-01.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "The Crown withdraws the charge. Mr. Pruden, you're free to go."
+    },
+    {
+      "id": "c1-01.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Better to withdraw than to run a case that shouldn't be run. Just be sure that's what this was, and tell Inge Brisbois yourself."
     }
   ],
   "memento": {

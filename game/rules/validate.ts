@@ -206,6 +206,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   }
   // The Crown must disclose: a Crown case should make investigating cost something.
   if (strict && c.path === 'crown' && !c.investigation.leads.some((l) => l.disclose)) warn('A Crown case should have at least one lead that discloses something to the defence');
+  if (strict && c.path === 'crown' && c.outcomes && !c.outcomes.withdrawn) warn('A Crown case should have a withdrawn scene (outcomes.withdrawn), or withdrawing plays no scene');
   const totalDays = c.investigation.leads.reduce((a, l) => a + l.days, 0);
   if (strict && totalDays <= c.intake.prepDays) err(`There must be more leads than days (leads cost ${totalDays}, prep is ${c.intake.prepDays})`);
 

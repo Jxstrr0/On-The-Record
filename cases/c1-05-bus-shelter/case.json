@@ -1,0 +1,1702 @@
+{
+  "id": "c1-05-bus-shelter",
+  "title": "R. v. Strom",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Impaired driving (cannabis)",
+    "summary": "At 2 a.m. a car went through a red light on Gault Street in the Flats and into a bus shelter. Police found its owner, Kayla Strom, 24, in the passenger seat with a head wound. She says her friend Kai Lindell was driving and ran. A drug evaluator found her impaired by cannabis; a blood test found THC.",
+    "client": "strom",
+    "prepDays": 4,
+    "lines": [
+      "c1-05.intake.crake.01",
+      "c1-05.intake.crake.02",
+      "c1-05.intake.player.01",
+      "c1-05.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-05.outcome.lisle.01",
+      "c1-05.outcome.fenn.01",
+      "c1-05.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-05.outcome.lisle.02",
+      "c1-05.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-05.outcome.lisle.03",
+      "c1-05.outcome.fenn.02",
+      "c1-05.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-05.outcome.lisle.04",
+      "c1-05.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "strom",
+      "name": "Kayla Strom",
+      "role": "the accused, 24"
+    },
+    {
+      "id": "fenn",
+      "name": "Rosalind Fenn",
+      "role": "night cleaner, waiting at the bus shelter"
+    },
+    {
+      "id": "pankratz",
+      "name": "Constable Mireille Pankratz",
+      "role": "drug recognition evaluator, Carrow Police Service"
+    },
+    {
+      "id": "lindell",
+      "name": "Kai Lindell",
+      "role": "the accused's friend, the man who ran"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [],
+    "themes": [
+      {
+        "id": "kai-drove",
+        "label": "Kai drove, Kai ran",
+        "issues": [
+          "driver"
+        ],
+        "lines": [
+          "c1-05.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "black-ice",
+        "label": "Black ice",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "c1-05.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "hallway",
+        "label": "A hallway is not a lab",
+        "issues": [
+          "impaired"
+        ],
+        "lines": [
+          "c1-05.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "driver",
+      "name": "The driver",
+      "question": "Was Kayla Strom driving?",
+      "start": 64
+    },
+    {
+      "id": "impaired",
+      "name": "Impaired",
+      "question": "Was her ability to drive impaired by cannabis?",
+      "start": 72
+    },
+    {
+      "id": "cause",
+      "name": "Not the road",
+      "question": "Was the crash down to her driving, not the road?",
+      "start": 76
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "shelter-witness",
+        "label": "Talk to the woman waiting at the shelter",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A night cleaner, waiting for the last bus. She jumped clear.",
+        "summary": "Rosalind Fenn saw a woman climb out of the driver's door holding her head, then get back in on the passenger side. A man ran from the car toward the Flats. Her 911 call, made while she was shaking, said \"a guy ran off from the driver's side\". The call goes to the defence.",
+        "reveals": [
+          "fact:saw-woman"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:call-said-guy"
+          ],
+          "note": "Rosalind's 911 call: \"a guy ran off from the driver's side\"."
+        },
+        "lines": [
+          "c1-05.lead.fenn.01",
+          "c1-05.lead.fenn.02"
+        ]
+      },
+      {
+        "id": "impound",
+        "label": "Look at the car in the impound lot",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Nobody has touched it since the tow.",
+        "summary": "The driver's seat is pushed all the way forward and the mirrors are angled low. Kayla is five foot two. Kai Lindell, by his licence, is six foot one.",
+        "reveals": [
+          "fact:seat-forward"
+        ],
+        "lines": [
+          "c1-05.lead.player.01"
+        ]
+      },
+      {
+        "id": "evaluator",
+        "label": "Meet the drug recognition evaluator",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The officer who ran the twelve-step evaluation at the station.",
+        "summary": "Constable Mireille Pankratz found dilated pupils, eyelid tremors, poor balance and no convergence, and called it cannabis impairment; the blood test later found THC. Her report shows the eye exam was done in a station hallway, not the dark room. That goes to the defence.",
+        "reveals": [
+          "ev:evaluation"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:hallway"
+          ],
+          "note": "The evaluator's report: the eye exam was done in a hallway, not the dark room."
+        },
+        "lines": [
+          "c1-05.lead.pankratz.01",
+          "c1-05.lead.pankratz.02"
+        ]
+      },
+      {
+        "id": "road-log",
+        "label": "Check the city's road maintenance log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Black ice is the oldest defence in Carrow.",
+        "summary": "A sander did Gault Street at 12:50 a.m. The nearest weather station read minus fourteen and dry. No other car slid there all night.",
+        "reveals": [
+          "fact:sanded"
+        ],
+        "lines": [
+          "c1-05.lead.player.03"
+        ]
+      },
+      {
+        "id": "car-log",
+        "label": "Get the car's connected-app log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "New cars remember who drove them.",
+        "summary": "At 1:41 a.m. the car loaded the driver profile \"Kayla\" from key fob 1, hers, and moved the seat to her saved position. The maker's note, which goes to the defence: anyone holding that fob loads her profile.",
+        "reveals": [
+          "ev:car-log"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:any-fob"
+          ],
+          "note": "The maker's note: anyone holding her key loads her driver profile."
+        },
+        "lines": [
+          "c1-05.lead.player.02"
+        ]
+      },
+      {
+        "id": "find-kai",
+        "label": "Find Kai Lindell",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The man who ran. Police have been looking for him anyway.",
+        "requires": [
+          "fact:saw-woman"
+        ],
+        "summary": "Kai, picked up on an old warrant, says Kayla drove: \"I ran because of the warrant, not because I was driving.\" He's a poor witness with every reason to blame her.",
+        "reveals": [
+          "fact:kai-says"
+        ],
+        "lines": [
+          "c1-05.lead.lindell.01"
+        ]
+      },
+      {
+        "id": "tox-expert",
+        "label": "Hire a toxicologist for the THC level",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "What does seven nanograms actually mean?",
+        "summary": "Not much, on its own: THC levels don't track impairment reliably. The toxicologist won't go further than \"consistent with recent use\". Two days for nothing new.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-05.lead.player.04"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-statement",
+      "label": "Keep out Kai's \"confession\" text",
+      "argument": "The defence has a screenshot of a text from Kai to someone else that night saying \"I crashed it lol\". Kai is coming to testify, so they can ask him. The screenshot itself, from a phone nobody can identify, is hearsay. Needs Kai found.",
+      "requires": [
+        "fact:kai-says"
+      ],
+      "grantedLines": [
+        "c1-05.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c1-05.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to careless driving",
+    "terms": "The criminal charge is withdrawn. Strom pleads to careless driving under the traffic act, pays a fine and the bus shelter's repair, and takes six demerit points. No criminal record.",
+    "pressure": {
+      "ids": [
+        "ev:car-log",
+        "fact:seat-forward",
+        "fact:saw-woman",
+        "ev:evaluation"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-05.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "her-car",
+      "label": "Her car, her seat, her crash",
+      "summary": "It was her car, her seat was set for her, and the friend who supposedly drove is the one who ran.",
+      "themes": [
+        {
+          "id": "her-car",
+          "label": "Her car",
+          "issues": [
+            "driver"
+          ],
+          "lines": [
+            "c1-05.opening.player.01"
+          ]
+        },
+        {
+          "id": "red-light",
+          "label": "Through a red light",
+          "issues": [
+            "impaired"
+          ],
+          "lines": [
+            "c1-05.opening.player.02"
+          ]
+        },
+        {
+          "id": "no-ice",
+          "label": "No ice that night",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "c1-05.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seat-and-log",
+      "label": "The seat, the log, the witness",
+      "requires": [
+        "fact:seat-forward",
+        "ev:car-log"
+      ],
+      "shift": {
+        "driver": 3
+      },
+      "summary": "The car loaded her driver profile at 1:41 and moved the seat to her setting, so far forward a six-foot man couldn't drive it. A witness saw her climb out of the driver's door.",
+      "themes": [
+        {
+          "id": "profile",
+          "label": "Profile: Kayla",
+          "issues": [
+            "driver"
+          ],
+          "lines": [
+            "c1-05.opening.player.04"
+          ]
+        },
+        {
+          "id": "knees",
+          "label": "No room for his knees",
+          "issues": [
+            "driver"
+          ],
+          "lines": [
+            "c1-05.opening.player.05"
+          ]
+        },
+        {
+          "id": "driver-door",
+          "label": "Out of the driver's door",
+          "issues": [
+            "driver"
+          ],
+          "lines": [
+            "c1-05.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impaired",
+      "label": "Impaired, on a dry road",
+      "requires": [
+        "ev:evaluation",
+        "fact:sanded"
+      ],
+      "shift": {
+        "impaired": 3
+      },
+      "summary": "A trained evaluator found every sign of cannabis impairment, and the road was sanded and dry. The drug, not the weather, put that car in the shelter.",
+      "themes": [
+        {
+          "id": "signs",
+          "label": "Every sign of impairment",
+          "issues": [
+            "impaired"
+          ],
+          "lines": [
+            "c1-05.opening.player.07"
+          ]
+        },
+        {
+          "id": "sanded",
+          "label": "Sanded and dry",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "c1-05.opening.player.08"
+          ]
+        },
+        {
+          "id": "no-other-car",
+          "label": "No other car slid",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "c1-05.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "fenn",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "requires": [
+        "lead:shelter-witness"
+      ],
+      "direct": [
+        {
+          "id": "ros-crash",
+          "topic": "The crash",
+          "effects": {
+            "impaired": 4,
+            "cause": 2
+          },
+          "lines": [
+            "c1-05.direct.player.01",
+            "c1-05.direct.fenn.01"
+          ]
+        },
+        {
+          "id": "ros-door",
+          "topic": "Who got out of the driver's door",
+          "effects": {
+            "driver": 8
+          },
+          "lines": [
+            "c1-05.direct.player.02",
+            "c1-05.direct.fenn.02"
+          ]
+        },
+        {
+          "id": "ros-call",
+          "topic": "What she said on the 911 call",
+          "effects": {
+            "driver": 4
+          },
+          "requires": [
+            "fact:call-said-guy"
+          ],
+          "lines": [
+            "c1-05.direct.player.03",
+            "c1-05.direct.fenn.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ros-guy",
+          "kind": "impeach",
+          "topic": "\"A guy ran off from the driver's side\"",
+          "effects": {
+            "driver": -5
+          },
+          "credibility": 25,
+          "after": "said:ros-door",
+          "requires": [
+            "fact:call-said-guy"
+          ],
+          "lines": [
+            "c1-05.cross.haldane.01",
+            "c1-05.cross.fenn.01"
+          ]
+        },
+        {
+          "id": "ros-dark",
+          "kind": "question",
+          "topic": "The light at two a.m.",
+          "effects": {
+            "driver": -3
+          },
+          "lines": [
+            "c1-05.cross.haldane.02",
+            "c1-05.cross.fenn.02"
+          ]
+        },
+        {
+          "id": "ros-press",
+          "kind": "press",
+          "topic": "Whether she was in shock",
+          "effects": {
+            "driver": -4
+          },
+          "composure": 40,
+          "lines": [
+            "c1-05.cross.haldane.03",
+            "c1-05.cross.fenn.03"
+          ],
+          "holdLines": [
+            "c1-05.cross.fenn.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "driver": -6
+        },
+        "lines": [
+          "c1-05.broken.fenn.01"
+        ]
+      }
+    },
+    {
+      "id": "pankratz",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "mir-signs",
+          "topic": "What the evaluation found",
+          "effects": {
+            "impaired": 7
+          },
+          "requires": [
+            "ev:evaluation"
+          ],
+          "lines": [
+            "c1-05.direct.player.04",
+            "c1-05.direct.pankratz.01"
+          ]
+        },
+        {
+          "id": "mir-said",
+          "topic": "What the accused said at the scene",
+          "effects": {
+            "driver": 3
+          },
+          "lines": [
+            "c1-05.direct.player.05",
+            "c1-05.direct.pankratz.02"
+          ]
+        },
+        {
+          "id": "mir-road",
+          "topic": "The road surface",
+          "effects": {
+            "cause": 3
+          },
+          "lines": [
+            "c1-05.direct.player.06",
+            "c1-05.direct.pankratz.03"
+          ]
+        },
+        {
+          "id": "mir-hallway",
+          "topic": "Why the hallway",
+          "effects": {
+            "impaired": 3
+          },
+          "requires": [
+            "fact:hallway"
+          ],
+          "lines": [
+            "c1-05.direct.player.07",
+            "c1-05.direct.pankratz.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "mir-hall-x",
+          "kind": "question",
+          "topic": "The hallway",
+          "effects": {
+            "impaired": -5
+          },
+          "requires": [
+            "fact:hallway"
+          ],
+          "lines": [
+            "c1-05.cross.haldane.04",
+            "c1-05.cross.pankratz.01"
+          ]
+        },
+        {
+          "id": "mir-fob",
+          "kind": "question",
+          "topic": "A key fob is not a hand",
+          "effects": {
+            "driver": -4
+          },
+          "requires": [
+            "fact:any-fob"
+          ],
+          "lines": [
+            "c1-05.cross.haldane.05",
+            "c1-05.cross.pankratz.02"
+          ]
+        },
+        {
+          "id": "mir-head",
+          "kind": "question",
+          "topic": "The head wound",
+          "effects": {
+            "impaired": -4
+          },
+          "lines": [
+            "c1-05.cross.haldane.06",
+            "c1-05.cross.pankratz.03"
+          ]
+        },
+        {
+          "id": "mir-thc",
+          "kind": "press",
+          "topic": "What THC levels prove",
+          "effects": {
+            "impaired": -3
+          },
+          "composure": 40,
+          "lines": [
+            "c1-05.cross.haldane.07",
+            "c1-05.cross.pankratz.04"
+          ],
+          "holdLines": [
+            "c1-05.cross.pankratz.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lindell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 40,
+      "credibility": 50,
+      "requires": [
+        "lead:find-kai"
+      ],
+      "direct": [
+        {
+          "id": "kai-drove",
+          "topic": "Who was driving",
+          "effects": {
+            "driver": 6
+          },
+          "lines": [
+            "c1-05.direct.player.08",
+            "c1-05.direct.lindell.01"
+          ]
+        },
+        {
+          "id": "kai-fob",
+          "topic": "Whose key",
+          "effects": {
+            "driver": 3
+          },
+          "requires": [
+            "fact:any-fob"
+          ],
+          "lines": [
+            "c1-05.direct.player.09",
+            "c1-05.direct.lindell.02"
+          ]
+        },
+        {
+          "id": "kai-ran",
+          "topic": "Why he ran",
+          "effects": {
+            "driver": 2
+          },
+          "lines": [
+            "c1-05.direct.player.10",
+            "c1-05.direct.lindell.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kai-blame",
+          "kind": "question",
+          "topic": "Every reason to blame her",
+          "effects": {
+            "driver": -5
+          },
+          "lines": [
+            "c1-05.cross.haldane.08",
+            "c1-05.cross.lindell.01"
+          ]
+        },
+        {
+          "id": "kai-smoked",
+          "kind": "question",
+          "topic": "What he smoked",
+          "effects": {
+            "driver": -2
+          },
+          "lines": [
+            "c1-05.cross.haldane.09",
+            "c1-05.cross.lindell.02"
+          ]
+        },
+        {
+          "id": "kai-press",
+          "kind": "press",
+          "topic": "\"I crashed it lol\"",
+          "effects": {
+            "driver": -6
+          },
+          "composure": 30,
+          "lines": [
+            "c1-05.cross.haldane.10",
+            "c1-05.cross.lindell.03"
+          ],
+          "holdLines": [
+            "c1-05.cross.lindell.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "driver": -6
+        },
+        "lines": [
+          "c1-05.broken.lindell.01"
+        ]
+      }
+    },
+    {
+      "id": "strom",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "kay-kai",
+          "topic": "Who was driving",
+          "effects": {
+            "driver": -7
+          },
+          "lines": [
+            "c1-05.direct.haldane.01",
+            "c1-05.direct.strom.01"
+          ]
+        },
+        {
+          "id": "kay-ice",
+          "topic": "The slide",
+          "effects": {
+            "cause": -5
+          },
+          "lines": [
+            "c1-05.direct.haldane.02",
+            "c1-05.direct.strom.02"
+          ]
+        },
+        {
+          "id": "kay-head",
+          "topic": "Her head",
+          "effects": {
+            "impaired": -3
+          },
+          "lines": [
+            "c1-05.direct.haldane.03",
+            "c1-05.direct.strom.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kay-seat",
+          "kind": "impeach",
+          "topic": "The seat set for her",
+          "effects": {
+            "driver": 7
+          },
+          "credibility": 30,
+          "after": "said:kay-kai",
+          "requires": [
+            "fact:seat-forward"
+          ],
+          "lines": [
+            "c1-05.cross.player.01",
+            "c1-05.cross.strom.01"
+          ]
+        },
+        {
+          "id": "kay-log",
+          "kind": "impeach",
+          "topic": "Her profile, loaded at 1:41",
+          "effects": {
+            "driver": 6
+          },
+          "credibility": 25,
+          "after": "said:kay-kai",
+          "requires": [
+            "ev:car-log"
+          ],
+          "lines": [
+            "c1-05.cross.player.02",
+            "c1-05.cross.strom.02"
+          ]
+        },
+        {
+          "id": "kay-sanded",
+          "kind": "question",
+          "topic": "The road was sanded",
+          "effects": {
+            "cause": 5
+          },
+          "requires": [
+            "fact:sanded"
+          ],
+          "lines": [
+            "c1-05.cross.player.03",
+            "c1-05.cross.strom.03"
+          ]
+        },
+        {
+          "id": "kay-swap",
+          "kind": "press",
+          "topic": "Swapping seats",
+          "effects": {
+            "driver": 5
+          },
+          "composure": 35,
+          "lines": [
+            "c1-05.cross.player.04",
+            "c1-05.cross.strom.04"
+          ],
+          "holdLines": [
+            "c1-05.cross.strom.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "driver": 7
+        },
+        "lines": [
+          "c1-05.broken.strom.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "app-log",
+      "name": "the car's app log",
+      "description": "1:41 a.m.: driver profile \"Kayla\" loaded from her key fob; seat moved to her setting.",
+      "side": "claim",
+      "through": [
+        "pankratz",
+        "lindell"
+      ],
+      "effects": {
+        "driver": 5
+      },
+      "requires": [
+        "ev:car-log"
+      ],
+      "lines": [
+        "c1-05.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "eval-report",
+      "name": "the evaluator's report",
+      "description": "The twelve-step drug evaluation: cannabis impairment.",
+      "side": "claim",
+      "through": [
+        "pankratz"
+      ],
+      "effects": {
+        "impaired": 5
+      },
+      "requires": [
+        "ev:evaluation"
+      ],
+      "lines": [
+        "c1-05.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "sanding-log",
+      "name": "the city sanding log",
+      "description": "Gault Street sanded at 12:50 a.m.; minus fourteen and dry; no other incidents.",
+      "side": "claim",
+      "through": [
+        "pankratz"
+      ],
+      "effects": {
+        "cause": 5
+      },
+      "requires": [
+        "fact:sanded"
+      ],
+      "lines": [
+        "c1-05.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "screenshot",
+      "name": "the \"I crashed it\" screenshot",
+      "description": "A screenshot of a text from Kai: \"I crashed it lol\".",
+      "side": "defence",
+      "through": [
+        "lindell",
+        "strom"
+      ],
+      "effects": {
+        "driver": -5
+      },
+      "excludedBy": "exclude-statement",
+      "lines": [
+        "c1-05.exhibit.haldane.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-door",
+      "party": "claim",
+      "label": "Out of the driver's door",
+      "issue": "driver",
+      "delta": 6,
+      "needs": [
+        "said:ros-door"
+      ],
+      "lines": [
+        "c1-05.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-seat",
+      "party": "claim",
+      "label": "Her seat, her setting",
+      "issue": "driver",
+      "delta": 5,
+      "needs": [
+        "impeached:kay-seat"
+      ],
+      "lines": [
+        "c1-05.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-log",
+      "party": "claim",
+      "label": "Profile: Kayla",
+      "issue": "driver",
+      "delta": 4,
+      "needs": [
+        "exhibit:app-log"
+      ],
+      "lines": [
+        "c1-05.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-kai",
+      "party": "claim",
+      "label": "Kai says she drove",
+      "issue": "driver",
+      "delta": 3,
+      "needs": [
+        "said:kai-drove"
+      ],
+      "lines": [
+        "c1-05.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-signs",
+      "party": "claim",
+      "label": "Every sign of impairment",
+      "issue": "impaired",
+      "delta": 6,
+      "needs": [
+        "said:mir-signs"
+      ],
+      "lines": [
+        "c1-05.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-red",
+      "party": "claim",
+      "label": "Through a red light",
+      "issue": "impaired",
+      "delta": 3,
+      "needs": [
+        "said:ros-crash"
+      ],
+      "lines": [
+        "c1-05.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-sanded",
+      "party": "claim",
+      "label": "Sanded and dry",
+      "issue": "cause",
+      "delta": 5,
+      "needs": [
+        "said:kay-sanded"
+      ],
+      "lines": [
+        "c1-05.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-guy",
+      "party": "defence",
+      "label": "\"A guy ran off from the driver's side\"",
+      "issue": "driver",
+      "delta": -4,
+      "needs": [
+        "impeached:ros-guy"
+      ],
+      "lines": [
+        "c1-05.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-blame",
+      "party": "defence",
+      "label": "Kai had every reason to blame her",
+      "issue": "driver",
+      "delta": -4,
+      "needs": [
+        "said:kai-blame"
+      ],
+      "lines": [
+        "c1-05.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-hallway",
+      "party": "defence",
+      "label": "A hallway, a head wound",
+      "issue": "impaired",
+      "delta": -5,
+      "needs": [
+        "said:mir-hall-x"
+      ],
+      "lines": [
+        "c1-05.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-slid",
+      "party": "defence",
+      "label": "They slid",
+      "issue": "cause",
+      "delta": -3,
+      "needs": [
+        "said:kay-ice"
+      ],
+      "lines": [
+        "c1-05.closing.haldane.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-05.intake.crake.01",
+      "speaker": "crake",
+      "text": "Impaired driving, by cannabis. Two a.m., a car slides through a red light on Gault Street and into a bus shelter. Nobody hurt, thank God. Kayla Strom, twenty-four, is in the passenger seat with a cut on her head when police arrive."
+    },
+    {
+      "id": "c1-05.intake.crake.02",
+      "speaker": "crake",
+      "text": "She says her friend Kai was driving and ran off. The blood test shows THC. The drug evaluator says she was impaired."
+    },
+    {
+      "id": "c1-05.intake.player.01",
+      "speaker": "player",
+      "text": "So first I have to prove she was driving at all."
+    },
+    {
+      "id": "c1-05.intake.crake.03",
+      "speaker": "crake",
+      "text": "First, and hardest. Then that the drug, not the road, put that car in the shelter. Haldane again, and Judge Lisle. Haldane remembers losing to juniors.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.lead.fenn.01",
+      "speaker": "fenn",
+      "text": "The girl got out the driver's door holding her head. Then she walked round and got back in the other side. The fella just ran."
+    },
+    {
+      "id": "c1-05.lead.fenn.02",
+      "speaker": "fenn",
+      "text": "On the phone I said the guy ran from the driver's side. I meant he ran past it. I was shaking like a leaf.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05.lead.player.01",
+      "speaker": "player",
+      "text": "Seat all the way forward. Mirrors tipped low. A six-foot-one man couldn't get his knees under that wheel."
+    },
+    {
+      "id": "c1-05.lead.player.02",
+      "speaker": "player",
+      "text": "One forty-one a.m. Profile: Kayla. Seat to her position. Whoever had her key in his pocket would get the same. Haldane will say exactly that."
+    },
+    {
+      "id": "c1-05.lead.pankratz.01",
+      "speaker": "pankratz",
+      "text": "Pupils huge, eyelids fluttering, she couldn't stand on one foot for three seconds. Classic cannabis."
+    },
+    {
+      "id": "c1-05.lead.pankratz.02",
+      "speaker": "pankratz",
+      "text": "The dark room was in use, so I did the eyes in the hallway. The defence will chew on that.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05.lead.player.03",
+      "speaker": "player",
+      "text": "Sanded at twelve-fifty, minus fourteen and dry. No black ice, and no other car in trouble all night."
+    },
+    {
+      "id": "c1-05.lead.lindell.01",
+      "speaker": "lindell",
+      "text": "She drove. It's her car. I ran because I had a warrant, okay? Not because I was driving."
+    },
+    {
+      "id": "c1-05.lead.player.04",
+      "speaker": "player",
+      "text": "Consistent with recent use. That's all anyone honest can say about a number. Two days gone."
+    },
+    {
+      "id": "c1-05.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "A screenshot of a text, from a phone nobody can put in court, about a man who's sitting outside. Ask him, Ms. Haldane. The screenshot is excluded."
+    },
+    {
+      "id": "c1-05.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "You haven't even found the man, Counsel. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Careless driving, Counsel. She pays for the shelter, she takes the points, and nobody has to explain to Judge Lisle what a nanogram is. Generous of me, I know."
+    },
+    {
+      "id": "c1-05.opening.player.01",
+      "speaker": "player",
+      "text": "The car is Kayla Strom's. Her key was in it. She was in it, bleeding, when police arrived."
+    },
+    {
+      "id": "c1-05.opening.player.02",
+      "speaker": "player",
+      "text": "It went through a red light at two in the morning and into a bus shelter."
+    },
+    {
+      "id": "c1-05.opening.player.03",
+      "speaker": "player",
+      "text": "The road had been sanded an hour earlier. The car didn't slide. It was driven."
+    },
+    {
+      "id": "c1-05.opening.player.04",
+      "speaker": "player",
+      "text": "At 1:41 a.m. the car loaded the driver profile called Kayla."
+    },
+    {
+      "id": "c1-05.opening.player.05",
+      "speaker": "player",
+      "text": "It moved the seat so far forward that Kai Lindell, at six foot one, could not have fit behind the wheel."
+    },
+    {
+      "id": "c1-05.opening.player.06",
+      "speaker": "player",
+      "text": "And a woman at the bus shelter watched her climb out of the driver's door, then walk round to the other side."
+    },
+    {
+      "id": "c1-05.opening.player.07",
+      "speaker": "player",
+      "text": "Dilated pupils, eyelid tremors, no balance: a trained evaluator found every sign."
+    },
+    {
+      "id": "c1-05.opening.player.08",
+      "speaker": "player",
+      "text": "The city sanded Gault Street at twelve-fifty. Minus fourteen and dry."
+    },
+    {
+      "id": "c1-05.opening.player.09",
+      "speaker": "player",
+      "text": "No other car had any trouble on that street all night."
+    },
+    {
+      "id": "c1-05.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Innocent people don't run, Your Honour. Kai Lindell ran. Kayla stayed, bleeding, in the passenger seat."
+    },
+    {
+      "id": "c1-05.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Gault Street in February. Ask anyone in the Flats about that corner."
+    },
+    {
+      "id": "c1-05.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "And the so-called drug evaluation was done in a station hallway, under fluorescent lights, on a woman with a head wound."
+    },
+    {
+      "id": "c1-05.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Fenn, what did you see?"
+    },
+    {
+      "id": "c1-05.direct.fenn.01",
+      "speaker": "fenn",
+      "text": "The light was red and it didn't even slow down. I jumped clear and it went right through the shelter glass."
+    },
+    {
+      "id": "c1-05.direct.player.02",
+      "speaker": "player",
+      "text": "Who got out of the car, and from which door?"
+    },
+    {
+      "id": "c1-05.direct.fenn.02",
+      "speaker": "fenn",
+      "text": "The girl. Out the driver's door, holding her head. Then she walked round and got in the other side."
+    },
+    {
+      "id": "c1-05.direct.player.03",
+      "speaker": "player",
+      "text": "On your 911 call you said a man ran \"from the driver's side\". What did you mean?"
+    },
+    {
+      "id": "c1-05.direct.fenn.03",
+      "speaker": "fenn",
+      "text": "He ran past the driver's side. Round the front. I was shaking so hard I could barely hold the phone.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Two minutes after the crash, on a recorded line, you said, quote, \"a guy ran off from the driver's side\". Today it's the girl. Which is it?"
+    },
+    {
+      "id": "c1-05.cross.fenn.01",
+      "speaker": "fenn",
+      "text": "I said that. I meant past it. I know what I saw after.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "It was two in the morning. The shelter light was smashed."
+    },
+    {
+      "id": "c1-05.cross.fenn.02",
+      "speaker": "fenn",
+      "text": "There's a streetlight right there."
+    },
+    {
+      "id": "c1-05.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "A car had just missed you by inches. You were in shock, weren't you? You can't be sure of anything you saw."
+    },
+    {
+      "id": "c1-05.cross.fenn.03",
+      "speaker": "fenn",
+      "text": "I'm sure I nearly died! Of course I was shaking!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.cross.fenn.04",
+      "speaker": "fenn",
+      "text": "I clean offices at night. I notice who comes out of which door.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.broken.fenn.01",
+      "speaker": "fenn",
+      "text": "I don't know. A girl, a guy, doors. It was all so fast. I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.direct.player.04",
+      "speaker": "player",
+      "text": "Constable, what did your evaluation find?"
+    },
+    {
+      "id": "c1-05.direct.pankratz.01",
+      "speaker": "pankratz",
+      "text": "Dilated pupils, eyelid tremors, poor balance, no convergence. In my opinion, impaired by cannabis."
+    },
+    {
+      "id": "c1-05.direct.player.05",
+      "speaker": "player",
+      "text": "Did the accused say anything about the car?"
+    },
+    {
+      "id": "c1-05.direct.pankratz.02",
+      "speaker": "pankratz",
+      "text": "\"It's my car, but I wasn't driving.\" Then she asked if her insurance would cover the shelter."
+    },
+    {
+      "id": "c1-05.direct.player.06",
+      "speaker": "player",
+      "text": "What was the road like when you arrived?"
+    },
+    {
+      "id": "c1-05.direct.pankratz.03",
+      "speaker": "pankratz",
+      "text": "Bare and sanded. I walked the intersection. My boots never slipped once."
+    },
+    {
+      "id": "c1-05.direct.player.07",
+      "speaker": "player",
+      "text": "Your report says the eye exam was done in a hallway. Does that change your opinion?"
+    },
+    {
+      "id": "c1-05.direct.pankratz.04",
+      "speaker": "pankratz",
+      "text": "No. The hallway was dimmed and her pupils were still huge. Dark only makes them bigger. I'd rather have had the room, but it doesn't help her."
+    },
+    {
+      "id": "c1-05.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "The eye examination is meant to be done in a dark room. You did it in a hallway."
+    },
+    {
+      "id": "c1-05.cross.pankratz.01",
+      "speaker": "pankratz",
+      "text": "The dark room was in use. Yes."
+    },
+    {
+      "id": "c1-05.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Officer, the car's log shows which key was in the car. It doesn't show whose hand was on the wheel, does it?"
+    },
+    {
+      "id": "c1-05.cross.pankratz.02",
+      "speaker": "pankratz",
+      "text": "It shows her profile. Not her hand, no."
+    },
+    {
+      "id": "c1-05.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "She had just hit her head hard enough to bleed. A head injury affects balance and pupils, doesn't it?"
+    },
+    {
+      "id": "c1-05.cross.pankratz.03",
+      "speaker": "pankratz",
+      "text": "It can. I considered it."
+    },
+    {
+      "id": "c1-05.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Seven nanograms. You can't tell this court what that means for her driving, can you?"
+    },
+    {
+      "id": "c1-05.cross.pankratz.04",
+      "speaker": "pankratz",
+      "text": "The number alone, no. That's why we do the evaluation."
+    },
+    {
+      "id": "c1-05.cross.pankratz.05",
+      "speaker": "pankratz",
+      "text": "I testify to what I saw, Counsel, not to a number.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Lindell, who was driving that night?"
+    },
+    {
+      "id": "c1-05.direct.lindell.01",
+      "speaker": "lindell",
+      "text": "Kayla. It's her car. She always drives it."
+    },
+    {
+      "id": "c1-05.direct.player.09",
+      "speaker": "player",
+      "text": "Did you have her key that night?"
+    },
+    {
+      "id": "c1-05.direct.lindell.02",
+      "speaker": "lindell",
+      "text": "No. She keeps it on her lanyard with her work pass. She had it in her hand when she got out."
+    },
+    {
+      "id": "c1-05.direct.player.10",
+      "speaker": "player",
+      "text": "Why did you run?"
+    },
+    {
+      "id": "c1-05.direct.lindell.03",
+      "speaker": "lindell",
+      "text": "I had a warrant. Unpaid fines. I panicked.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "If you were driving, you'd be the one charged. You've every reason to say it was her."
+    },
+    {
+      "id": "c1-05.cross.lindell.01",
+      "speaker": "lindell",
+      "text": "I know how it looks."
+    },
+    {
+      "id": "c1-05.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "You were smoking too that night, Mr. Lindell?"
+    },
+    {
+      "id": "c1-05.cross.lindell.02",
+      "speaker": "lindell",
+      "text": "Some. Yeah."
+    },
+    {
+      "id": "c1-05.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "At 2:20 that morning you texted a friend, \"I crashed it lol\". Did you write that?"
+    },
+    {
+      "id": "c1-05.cross.lindell.03",
+      "speaker": "lindell",
+      "text": "It was a joke! Like, we crashed! Not me!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.cross.lindell.04",
+      "speaker": "lindell",
+      "text": "We crashed. I was in the car. That's all it means.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.broken.lindell.01",
+      "speaker": "lindell",
+      "text": "I don't remember who drove, okay? We swapped at the gas station, maybe. I was baked. I don't know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Kayla, who was driving your car that night?"
+    },
+    {
+      "id": "c1-05.direct.strom.01",
+      "speaker": "strom",
+      "text": "Kai. I'd had some, so I gave him my keys. That's the responsible thing, right?"
+    },
+    {
+      "id": "c1-05.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "What happened at the light?"
+    },
+    {
+      "id": "c1-05.direct.strom.02",
+      "speaker": "strom",
+      "text": "We just slid. He hit the brakes and nothing happened."
+    },
+    {
+      "id": "c1-05.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "How did you feel at the station?"
+    },
+    {
+      "id": "c1-05.direct.strom.03",
+      "speaker": "strom",
+      "text": "My head was pounding. I could barely stand. I'd just hit the windshield.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.cross.player.01",
+      "speaker": "player",
+      "text": "The driver's seat was all the way forward, mirrors low: your setting. Kai is six foot one. How did he drive it?"
+    },
+    {
+      "id": "c1-05.cross.strom.01",
+      "speaker": "strom",
+      "text": "He... maybe he didn't fix it. He drives weird.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05.cross.player.02",
+      "speaker": "player",
+      "text": "At 1:41 your car loaded the driver profile called Kayla. Who loaded it?"
+    },
+    {
+      "id": "c1-05.cross.strom.02",
+      "speaker": "strom",
+      "text": "He had my key. It does that automatically.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.cross.player.03",
+      "speaker": "player",
+      "text": "The city sanded that street an hour before. What did you slide on?"
+    },
+    {
+      "id": "c1-05.cross.strom.03",
+      "speaker": "strom",
+      "text": "It felt slippery.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05.cross.player.04",
+      "speaker": "player",
+      "text": "You climbed out of the driver's door and walked round to the passenger side before police came, didn't you?"
+    },
+    {
+      "id": "c1-05.cross.strom.04",
+      "speaker": "strom",
+      "text": "No! I got out to see if anyone was hurt!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.cross.strom.05",
+      "speaker": "strom",
+      "text": "I never moved seats. I was in the passenger seat the whole time.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.broken.strom.01",
+      "speaker": "strom",
+      "text": "Okay. I was driving. Kai said get in the other seat, they'll never know. I'm so stupid.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.exhibit.player.01",
+      "speaker": "player",
+      "text": "The car's connected-app log, Your Honour. One forty-one a.m."
+    },
+    {
+      "id": "c1-05.exhibit.player.02",
+      "speaker": "player",
+      "text": "Constable Pankratz's evaluation report."
+    },
+    {
+      "id": "c1-05.exhibit.player.03",
+      "speaker": "player",
+      "text": "The city's maintenance log for Gault Street, Your Honour. Sanded at twelve-fifty."
+    },
+    {
+      "id": "c1-05.exhibit.haldane.01",
+      "speaker": "haldane",
+      "text": "A text from Mr. Lindell at two-twenty that morning, Your Honour. I crashed it, l-o-l."
+    },
+    {
+      "id": "c1-05.closing.player.01",
+      "speaker": "player",
+      "text": "An independent witness saw her climb out of the driver's door."
+    },
+    {
+      "id": "c1-05.closing.player.02",
+      "speaker": "player",
+      "text": "No six-foot man drove that car with the seat where hers was."
+    },
+    {
+      "id": "c1-05.closing.player.03",
+      "speaker": "player",
+      "text": "The car itself says Kayla, at 1:41."
+    },
+    {
+      "id": "c1-05.closing.player.04",
+      "speaker": "player",
+      "text": "Kai Lindell, whatever else he is, says she drove."
+    },
+    {
+      "id": "c1-05.closing.player.05",
+      "speaker": "player",
+      "text": "A trained evaluator found every sign of cannabis impairment."
+    },
+    {
+      "id": "c1-05.closing.player.06",
+      "speaker": "player",
+      "text": "The car didn't slow for a red light. That is impaired driving."
+    },
+    {
+      "id": "c1-05.closing.player.07",
+      "speaker": "player",
+      "text": "There was no ice. There was a driver who couldn't drive."
+    },
+    {
+      "id": "c1-05.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "On the 911 call, minutes after, the witness said a guy ran from the driver's side."
+    },
+    {
+      "id": "c1-05.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "The only person who says she drove is the man who ran."
+    },
+    {
+      "id": "c1-05.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "An eye exam in a hallway, on a woman with a fresh head wound."
+    },
+    {
+      "id": "c1-05.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "February, Gault Street, a red light. Cars slide."
+    },
+    {
+      "id": "c1-05.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "She was driving, and she was impaired. Guilty. A one-year prohibition, Ms. Strom, and a fine. Take the bus. Not that bus shelter, please."
+    },
+    {
+      "id": "c1-05.outcome.fenn.01",
+      "speaker": "fenn",
+      "text": "Will they fix the shelter? I still have to wait there every night.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Two hard questions, both answered. Haldane will tell everyone the judge was tired. He wasn't.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-05.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "Very well. Careless driving it is. Ms. Strom, pay for the glass."
+    },
+    {
+      "id": "c1-05.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Careless driving and a repaired shelter. Not nothing. Ask yourself whether you'd have proved who drove."
+    },
+    {
+      "id": "c1-05.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "Who drove, whether she was impaired, whether the road did it: the Crown has to prove all three beyond a reasonable doubt. It hasn't. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05.outcome.fenn.02",
+      "speaker": "fenn",
+      "text": "So somebody nearly killed me and nobody did it?",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Three questions, and Haldane only needed one. Look at which one, then at the four days: what you followed, and what you handed her."
+    },
+    {
+      "id": "c1-05.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Ms. Strom, you may go. Somebody, please, pay for that glass."
+    },
+    {
+      "id": "c1-05.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Who drove is a hard question. Withdrawing is allowed. Guessing isn't. Make sure you knew which one this was."
+    }
+  ],
+  "memento": {
+    "id": "shelter-glass",
+    "name": "A square of bus shelter glass",
+    "description": "The city replaced the shelter and Rosalind Fenn saved a piece of the old safety glass, set in resin as a paperweight. Taped underneath: \"Still waiting for the bus. Thanks for listening.\""
+  }
+}

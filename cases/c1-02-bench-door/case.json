@@ -34,6 +34,10 @@
       "c1-02.outcome.lisle.03",
       "c1-02.outcome.oduya.02",
       "c1-02.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-02.outcome.lisle.04",
+      "c1-02.outcome.crake.04"
     ]
   },
   "cast": [
@@ -1725,6 +1729,16 @@
       "id": "c1-02.outcome.crake.03",
       "speaker": "crake",
       "text": "Read the cross of that boy again. Then read what you gave her to cross him with, and ask whether you prepared him for it."
+    },
+    {
+      "id": "c1-02.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Mr. Kostiuk, you may go. Keep to the stands."
+    },
+    {
+      "id": "c1-02.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Mateo will hear about this from his coach. Make sure you can tell him why."
     }
   ],
   "memento": {

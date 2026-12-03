@@ -20,7 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 4 of 6 (c1-01 to c1-04) |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 5 of 6 (c1-01 to c1-05) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 
 ## Environment (checked 3 December 2026)
@@ -31,6 +31,25 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.14.0.0.** Crown case 5, *R. v. Strom* (impaired
+  driving by cannabis, difficulty 3): at 2 a.m. a car ran a red light on
+  Gault Street and went through a bus shelter. Its owner, Kayla Strom, was
+  in the passenger seat; she says her friend Kai drove and ran. The Crown
+  has to prove who drove before anything else. The car's app log loaded her
+  driver profile and seat (but anyone with her key would get the same, and
+  the defence is told so); the seat is too far forward for a six-foot-one
+  man; the woman at the shelter saw her climb out of the driver's door,
+  though her 911 call said "a guy ran off from the driver's side". Then
+  impairment (the evaluator did the eye exam in a hallway) and black ice
+  (the city sanded the street an hour before). Kai himself is a trap: he
+  says she drove, but under cross he falls apart. Ines Haldane again, Judge
+  Lisle. 112 lines. Bots (400 runs): no prep loses every time; the planned
+  prep (witness, car, evaluator, road log) wins 82% expert, 80% average;
+  seat, app log, evaluator and road log wins 100% and 96%; skipping the road
+  log loses almost every time. Withdrawing a Crown charge now plays its own
+  short scene (`outcomes.withdrawn`, written for all five Crown cases)
+  instead of the deal's lines.
 
 - **3 December 2026, 0.13.0.0.** Crown case 4, *R. v. Haugen* (uttering
   threats, difficulty 3): after a winter of snow blown onto his driveway, a

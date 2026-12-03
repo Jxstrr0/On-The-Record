@@ -84,3 +84,8 @@ people, met from the other chair. Rows here are what changes on that path.
 | Anjali Bellamy | Curtis's wife | c1-04 | Heard "burn" from the kitchen sink. | Frightened; sympathetic. |
 | Dr. Ilse Varnum | Forensic audio examiner | c1-04 | Rates findings "probable", never "certain", with wind. | An expert the Crown can call again. |
 | Joyce Haugen | The accused's wife | c1-04 | Heard "bury" from the step behind him. | Loyal, funny. |
+| Ines Haldane | Defence counsel (showman) | c1-02, c1-05 | Offered careless driving for Strom (c1-05). | Her second case against the player. |
+| Kayla Strom | Accused, 24 | c1-05 | Says her friend drove her car into the Gault Street bus shelter; her key loads her seat. | Defensive; breaks if pressed on swapping seats. |
+| Rosalind Fenn | Night cleaner, waiting at the shelter | c1-05 | Saw a woman leave the driver's door; her 911 call said "a guy ran off from the driver's side". | Shaken, stubborn. Saves a square of the old glass (memento). |
+| Cst. Mireille Pankratz | Carrow Police Service, drug recognition evaluator | c1-05 | Did the eye exam in a hallway because the dark room was in use. | Steady expert; concedes fairly. |
+| Kai Lindell | The accused's friend, the man who ran | c1-05 | Had a warrant for unpaid fines; texted "I crashed it lol". | Poor witness for either side. |

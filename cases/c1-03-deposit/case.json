@@ -34,6 +34,10 @@
       "c1-03.outcome.okafor.03",
       "c1-03.outcome.varga.02",
       "c1-03.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-03.outcome.okafor.04",
+      "c1-03.outcome.crake.04"
     ]
   },
   "cast": [
@@ -1778,6 +1782,16 @@
       "id": "c1-03.outcome.crake.03",
       "speaker": "crake",
       "text": "The line between a bad business and a fraud is the day he took the cheque. Find where you didn't hold him to that day."
+    },
+    {
+      "id": "c1-03.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn, Mr. Sandvik. Mrs. Varga's civil remedies remain open to her."
+    },
+    {
+      "id": "c1-03.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Withdrawing is honest when the file can't hold. Ask yourself whether this one couldn't."
     }
   ],
   "memento": {

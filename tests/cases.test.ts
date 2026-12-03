@@ -22,6 +22,10 @@ describe('cases', () => {
         expect(r.errors).toEqual([]);
       });
 
+      if (c.path === 'crown') {
+        it('has a scene for a withdrawn charge', () => expect(c.outcomes?.withdrawn?.length).toBeGreaterThan(0));
+      }
+
       it('plays to a verdict for every policy, with and without prep', () => {
         const allFound = [...new Set([...c.investigation.start, ...c.investigation.leads.flatMap((l) => [`lead:${l.id}`, ...l.reveals])])];
         for (const found of [c.investigation.start, allFound]) {
