@@ -71,6 +71,7 @@ Provincial Police.
 | **Holloway Yard & Snow** | Gordon Holloway's landscaping and snow-clearing business; the crew wear dark parkas with reflective stripes. | c2-05 |
 | **Northline Grain Terminal** | Grain terminal in Ironbridge; fleet fuel cards kept in a locked box in the scale house; a yard fuel book since September. | c2-06 |
 | **Ironbridge Cardlock** | Commercial fuel station in Ironbridge; forty trucking companies; a pump camera since December. | c2-06 |
+| **Heights Pharmacy** | Pharmacy in the Tamblyn Road strip, Calder Heights; a height strip on the door frame and a camera over the counter. | d2-07 |
 
 ## The justice system (simplified on purpose)
 
@@ -133,6 +134,7 @@ a villain in stage 1.
 | A show-up at the corner, on the Crown's side of the file | c1-01 (Reyes) |
 | Notes written up next morning from the complaint, on the Crown's side | c1-04 (Natarajan) |
 | "Get the knife before the lawyer": a question before the caution | c1-06 (Reyes) |
+| "The closer": a long interview where the detective supplies the details and the suspect agrees to them | d2-07 (Hask himself, on the stand) |
 
 ## Out of scope
 

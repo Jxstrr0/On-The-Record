@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 6 of 10 (d2-01 to d2-06). Crown: 6 of 10 (c2-01 to c2-06). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 7 of 10 (d2-01 to d2-07). Crown: 6 of 10 (c2-01 to c2-06). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,20 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.32.0.0.** Stage 2, defence case 7: R. v. Seaborn
+  (`d2-07-the-closer`, Judge Okafor, Crake, difficulty 4). The first time
+  the player meets Det. Sgt. Wendell Hask on the stand. Danny Seaborn, 19,
+  confessed to a pharmacy robbery after six hours and a promise he could go
+  home. The win is in the tape: the confession's one checkable detail, a
+  "black gym bag", is Hask's word first, taken from Reyes's patrol report,
+  and the store video shows a blue pharmacy bag. A transit tap across the
+  river and a pharmacist who saw a man half a foot taller back it up. A
+  defence motion can exclude the confession. Hask is unshakeable under
+  pressure; only the record moves him. Bots: no prep loses; planned prep
+  wins 79% (expert); watching the whole interview is the strongest route
+  (about 92%); without the tape, an expert Crown usually wins on the
+  confession.
 
 - **3 December 2026, 0.31.0.0.** Mementos in the office. Two wall shelves
   went up over the low shelf by the back wall, and every finished case puts
