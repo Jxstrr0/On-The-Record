@@ -3019,6 +3019,97 @@
       "status": "cast",
       "voice": "Johnny B - Mature Male Calm Confident",
       "voice_id": "iAQ8JnVyb6JWIhvcjWww"
+    },
+    "saskia": {
+      "name": "Saskia Ellwood",
+      "direction": "28, rural mother whose toddler died. Quiet, hollowed out, precise about every dose; breaks only when accused of not caring.",
+      "status": "cast",
+      "voice": "Bella - Audio Narrator",
+      "voice_id": "Es9DmDuTNSfa60vVA9IW"
+    },
+    "len": {
+      "name": "Len Ellwood",
+      "direction": "30s mine camp electrician, Finn's father. Soft-spoken, wrecked, loyal to his wife even as a Crown witness.",
+      "status": "cast",
+      "voice": "Jesse - Meditative",
+      "voice_id": "FaG6vXmRf2PiAxlu3Q0a"
+    },
+    "rezaei": {
+      "name": "Dr. Kamran Rezaei",
+      "direction": "Walk-in family doctor. Careful, decent, haunted by the visit; precise about his chart.",
+      "status": "cast",
+      "voice": "Hassan (Pro) - Warm and patient",
+      "voice_id": "5Yw8sqIxc8Sv0gojWE8K"
+    },
+    "ostrowski": {
+      "name": "Bogdan Ostrowski",
+      "direction": "Rural paramedic. Calm, factual, gentle; has seen too many of these.",
+      "status": "cast",
+      "voice": "Darren - Calm, Friendly, Warm",
+      "voice_id": "RsXetBHLXZRomMp6rUSS"
+    },
+    "mabry": {
+      "name": "Dr. Celestine Mabry",
+      "direction": "Pediatric emergency physician, Crown expert. Clear, confident, concedes limits honestly.",
+      "status": "cast",
+      "voice": "Hoa - Warm, Natural & Engaging Narrator",
+      "voice_id": "AzE4gnPtOs5n9KxfDW3S"
+    },
+    "nyquist": {
+      "name": "Dr. Halvard Nyquist",
+      "direction": "Pediatric infectious disease specialist, defence expert. Measured, dry, exact.",
+      "status": "cast",
+      "voice": "Paul - Calm Narrator",
+      "voice_id": "2SszH5VRrjeTGigWx8wN"
+    },
+    "opal": {
+      "name": "Opal Ellwood",
+      "direction": "60s farm grandmother. Plain-spoken, stubborn, protective; takes the blame on herself.",
+      "status": "cast",
+      "voice": "Tracey",
+      "voice_id": "qjp4kzsgwYkuXxJbJWe6"
+    },
+    "remi": {
+      "name": "Rémi Aucoin",
+      "direction": "47, pushed out of the family trucking company. Warm, hot-tempered about his father, hurt more than greedy.",
+      "status": "cast",
+      "voice": "Sam",
+      "voice_id": "BroHmiCX2szmUe0WizC2"
+    },
+    "gaetan": {
+      "name": "Gaétan Aucoin",
+      "direction": "52, president of the family trucking company. Controlled, defensive, resentful underneath.",
+      "status": "cast",
+      "voice": "Jeff - Narrator",
+      "voice_id": "ZeuXau4q92a8oJSHpjqc"
+    },
+    "belisle": {
+      "name": "Normand Belisle",
+      "direction": "60s shop foreman. Gruff, loyal, plain; worried about his job.",
+      "status": "cast",
+      "voice": "A. Michael Smith - iDJMic",
+      "voice_id": "zkCkKsx7qYkGkDcNCB8P"
+    },
+    "lakhani": {
+      "name": "Ravinder Lakhani",
+      "direction": "Chartered business valuator. Crisp, numbers-first, quietly sharp.",
+      "status": "cast",
+      "voice": "Naresh - Calm and Corporate",
+      "voice_id": "G1tMVdtOVUvL9lIAiw4J"
+    },
+    "thorburn": {
+      "name": "Ellis Thorburn",
+      "direction": "Chartered business valuator for the defence. Smooth, professional, stays inside his instructions.",
+      "status": "cast",
+      "voice": "Brian McManaman",
+      "voice_id": "7JKSHBXJND62BxGKvDdb"
+    },
+    "thibert": {
+      "name": "Huguette Thibert",
+      "direction": "Company controller. Careful, uneasy, honest when pressed.",
+      "status": "cast",
+      "voice": "Celeste AI Voice",
+      "voice_id": "lMRfimH7rGFj8Yqv5VoP"
     }
   }
 }

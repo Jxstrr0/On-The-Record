@@ -118,7 +118,7 @@ Provincial Police, which has a marine unit on the lake.
 | **City of Carrow Building Inspections** | Inspectors under a chief building official; a gift policy (nothing over $200) signed every year; email kept seven years. | d3-03a |
 | **Prairie Tire & Lube** | Tire shop; receipts name who paid. | d3-03a |
 | **Northline Rail** | Freight railway serving the Northline Grain Terminal; unit grain trains at 70 km/h; event recorders on every locomotive; whistle posts a quarter-mile before public crossings. | d3-03b |
-| **Northmark Transport** | The province's transport regulator; reviews level crossings. | d3-03b |
+| **Northmark Transport** | The province's transport regulator; reviews level crossings. Audits carriers' safety records; a rating can go to "conditional" and be restored after a follow-up (s4-04b). | d3-03b, s4-04b |
 | **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. | d3-05a |
 | **Greyhorn community hall** | Hall weddings with drink tickets, five per guest, and a bartender who watches the best man. | d3-05b |
 | **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. Every badge in and out is logged; the north gate has no guard after 10 p.m.; the shop keeps a sign-out sheet for fuel cans (c3-07a). | d3-06a |
@@ -137,6 +137,10 @@ Provincial Police, which has a marine unit on the lake.
 | **Northmark Securities Commission** | The province's securities regulator. Its investigators run trading analyses after every big announcement and "request" interviews by letter, with a summons as the next step. | s4-03a |
 | **Sallow Securities** | Retail brokerage downtown; advisers keep a dated note of every client call; every order and change kept to the second. Hamish Pryor is an adviser there. | s4-03a |
 | **Hearthline Appliances** | Maker of small heaters and fans. The Snug 1500 space heater (sold at Ashdown Hardware) has a tip-over switch; in 2023 its plunger changed from rev A to rev B, glass-filled nylon, as a running change with no recall, after an engineering memo that rev A could stick on carpet (3 in 20). About 90,000 rev A heaters are still in homes. | s4-03b |
+| **Greyhorn Medical Clinic** | Family practice in Greyhorn with walk-in hours; a printed "Fever in young children" sheet for parents. Dr. Kamran Rezaei works there. | s4-04a |
+| **Greyhorn EMS** | The ambulance service for Greyhorn and the farms around it; paramedics write a patient care report on every call. About twenty minutes to an acreage off the grid roads. | s4-04a |
+| **Aucoin Transport** | Trucking company founded by Hervé Aucoin in 1979 with one truck: 38 tractors and about 70 trailers out of a yard in Ironbridge; grain and flatbed hauls. Estate freeze in 2016 (Class A voting to Gaétan, Class B non-voting to Rémi, equal in value). Albert Fong has been its accountant for thirty years. | s4-04b |
+| **Lacombe Leasing** | Incorporated the day after Rémi Aucoin was fired; sole director Danielle Lacombe, Gaétan Aucoin's wife. Bought fourteen Aucoin tractors at book value and leased them back above market. | s4-04b |
 
 ## The justice system (simplified on purpose)
 
