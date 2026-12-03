@@ -7,3 +7,4 @@ audio/
 *.blend1
 art/out/tmp/
 shots/
+__pycache__/

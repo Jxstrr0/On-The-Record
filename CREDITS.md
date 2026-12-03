@@ -19,7 +19,26 @@ Nothing non-commercial, no-derivatives or share-alike.
 
 ## 3D, textures, audio
 
-None yet.
+Textures (Poly Haven, CC0). Downloaded at build time by `art/lib/kit.py`;
+the 1k colour maps end up inside `public/proof/court/corner.glb`.
+
+| Asset | Author | Link | Licence | Changes |
+| --- | --- | --- | --- | --- |
+| Ash Veneer | Poly Haven | https://polyhaven.com/a/ash_veneer | CC0 | Colour map only, 1k, tiled on the panelling, bench and witness box |
+| Plastered Wall 04 | Poly Haven | https://polyhaven.com/a/plastered_wall_04 | CC0 | Colour map only, 1k, tinted warm white |
+| Large Floor Tiles 02 | Poly Haven | https://polyhaven.com/a/large_floor_tiles_02 | CC0 | Colour map only, 1k, tinted lighter |
+
+Characters and motion (Microsoft Rocketbox, MIT; Kelbo approved this one
+library on 5 November 2026). Fetched at build time from a pinned commit by
+`art/people/build.py`.
+
+| Asset | Author | Link | Licence | Changes |
+| --- | --- | --- | --- | --- |
+| Business_Female_01 (facial version), used for Amira Haddad in the 3D test | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
+| Animations f_idle_breathe_01, f_gestic_talk_neutral_01, f_gestic_listen_neutral_01 | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Retargeted to the avatar's rest pose; talk and listen trimmed to 10 seconds; 15 samples a second |
+
+The arms of Northmark on the courtroom wall are invented for the game and
+built in code (`art/court/corner.py`).
 
 ## Code
 

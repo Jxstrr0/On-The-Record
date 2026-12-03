@@ -1,0 +1,322 @@
+"""Build one talking character for the game from a Microsoft Rocketbox avatar
+(MIT licence, see CREDITS.md).
+
+    python3 art/people/build.py [--avatar Business_Female_01] [--id haddad]
+
+(or `blender -b -P art/people/build.py -- --id haddad`)
+
+Takes the avatar's "_facial" version (it carries 15 visemes and the 52
+ARKit face shapes), keeps only the face shapes the game drives, adds three
+motion-capture clips from the same library (idle, talk, listen), shrinks
+the textures, and writes:
+
+    public/proof/people/<id>.glb
+    public/proof/people/<id>.json   morph target names the game uses
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix, Quaternion, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+import kit  # noqa: E402
+
+ROOT = kit.ART.parent
+OUT = ROOT / "public" / "proof" / "people"
+
+# Pinned to one commit of github.com/microsoft/Microsoft-Rocketbox so a
+# rebuild always gets the same files.
+ROCKETBOX = "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/"
+
+# Face shapes the game drives. Everything else (about 150 more) is dropped
+# to keep the file small.
+KEEP = [
+    # visemes (Oculus set): the mouth shapes for speech
+    "AA_VI_00_Sil", "AA_VI_01_PP", "AA_VI_02_FF", "AA_VI_03_TH", "AA_VI_04_DD",
+    "AA_VI_05_KK", "AA_VI_06_CH", "AA_VI_07_SS", "AA_VI_08_nn", "AA_VI_09_RR",
+    "AA_VI_10_aa", "AA_VI_11_E", "AA_VI_12_I", "AA_VI_13_O", "AA_VI_14_U",
+    # blinks and expressions (ARKit names)
+    "AK_09_EyeBlinkLeft", "AK_10_EyeBlinkRight",
+    "AK_01_BrowDownLeft", "AK_02_BrowDownRight", "AK_03_BrowInnerUp",
+    "AK_04_BrowOuterUpLeft", "AK_05_BrowOuterUpRight",
+    "AK_19_EyeSquintLeft", "AK_20_EyeSquintRight", "AK_21_EyeWideLeft", "AK_22_EyeWideRight",
+    "AK_30_MouthFrownLeft", "AK_31_MouthFrownRight", "AK_44_MouthSmileLeft", "AK_45_MouthSmileRight",
+    "AK_36_MouthPressLeft", "AK_37_MouthPressRight",
+]
+
+# Motion capture clips (Rocketbox Animations, in-place versions).
+# (game name, file, first frame, last frame): long takes are trimmed.
+CLIPS = [
+    ("idle", "f_idle_breathe_01", 1, 81),
+    ("talk", "f_gestic_talk_neutral_01", 1, 300),
+    ("listen", "f_gestic_listen_neutral_01", 1, 300),
+]
+
+
+def fetch(path: str) -> Path:
+    """Download a Rocketbox file once into the git-ignored cache."""
+    local = kit.CACHE / "rocketbox" / path
+    if not local.exists():
+        local.parent.mkdir(parents=True, exist_ok=True)
+        kit.log(f"downloading {path}")
+        with urllib.request.urlopen(ROCKETBOX + path, timeout=120) as r:
+            local.write_bytes(r.read())
+    return local
+
+
+def import_fbx(path: Path) -> None:
+    try:
+        bpy.ops.wm.fbx_import(filepath=str(path))
+    except AttributeError:
+        bpy.ops.import_scene.fbx(filepath=str(path))
+
+
+def parse_args() -> argparse.Namespace:
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
+    p = argparse.ArgumentParser()
+    p.add_argument("--avatar", default="Business_Female_01")
+    p.add_argument("--group", default="Professions")
+    p.add_argument("--id", default="haddad")
+    p.add_argument("--tex", type=int, default=1024, help="texture size")
+    return p.parse_args(argv)
+
+
+def texture(path: Path, size: int, fmt: str, colour: bool = True) -> bpy.types.Image:
+    """Load a Rocketbox TGA, shrink it and re-save it as JPEG or PNG so the
+    glTF carries a small file."""
+    img = bpy.data.images.load(str(path))
+    if img.size[0] > size:
+        img.scale(size, size)
+    ext = "jpg" if fmt == "JPEG" else "png"
+    out = kit.CACHE / "people" / f"{path.stem}_{size}.{ext}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.filepath_raw = str(out)
+    img.file_format = fmt
+    img.save()
+    small = bpy.data.images.load(str(out))
+    small.colorspace_settings.name = "sRGB" if colour else "Non-Color"
+    return small
+
+
+def rebuild_materials(mesh: bpy.types.Object, tex_dir: str, size: int) -> None:
+    """Replace the imported materials (their texture paths point at the
+    original artist's D: drive) with clean ones the glTF exporter understands."""
+    for i, old in enumerate(mesh.data.materials):
+        prefix = old.name  # e.g. f014_body, f014_head, f014_opacity
+        mat = bpy.data.materials.new(prefix)
+        mat.use_nodes = True
+        nt = mat.node_tree
+        bsdf = nt.nodes["Principled BSDF"]
+        bsdf.inputs["Roughness"].default_value = 0.6
+        if prefix.endswith("_opacity"):
+            # eyelashes, brows and hair cards: colour and coverage in one PNG
+            img = texture(fetch(f"{tex_dir}/{prefix}_color.tga"), size, "PNG")
+            node = nt.nodes.new("ShaderNodeTexImage")
+            node.image = img
+            nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
+            nt.links.new(node.outputs["Alpha"], bsdf.inputs["Alpha"])
+            mat["kind"] = "cutout"
+        else:
+            img = texture(fetch(f"{tex_dir}/{prefix}_color.tga"), size, "JPEG")
+            node = nt.nodes.new("ShaderNodeTexImage")
+            node.image = img
+            nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
+            nimg = texture(fetch(f"{tex_dir}/{prefix}_normal.tga"), size, "JPEG", colour=False)
+            nnode = nt.nodes.new("ShaderNodeTexImage")
+            nnode.image = nimg
+            nmap = nt.nodes.new("ShaderNodeNormalMap")
+            nt.links.new(nnode.outputs["Color"], nmap.inputs["Color"])
+            nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+            mat["kind"] = "skin" if prefix.endswith("_head") else "cloth"
+        mesh.data.materials[i] = mat
+        bpy.data.materials.remove(old)
+        mat.name = prefix
+
+
+def trim_shape_keys(mesh: bpy.types.Object) -> list[str]:
+    keys = mesh.data.shape_keys.key_blocks
+    missing = [k for k in KEEP if k not in keys]
+    if missing:
+        raise SystemExit(f"avatar lacks face shapes: {missing}")
+    for kb in list(keys):
+        if kb.name != keys[0].name and kb.name not in KEEP:
+            mesh.shape_key_remove(kb)
+    return [kb.name for kb in mesh.data.shape_keys.key_blocks][1:]
+
+
+def add_clips(arm: bpy.types.Object) -> None:
+    """Import each clip on its own and retarget it onto our avatar, then
+    stack the clips as NLA strips so the glTF exporter writes one animation
+    per clip.
+
+    The clip files store each bone's motion relative to *their own* rest
+    pose, which isn't the avatar's (the avatar rests in an A-pose), so the
+    keys can't just be copied. For every bone we rebuild its pose relative
+    to its parent in the clip's skeleton and express that against the
+    avatar's rest instead. The skeletons are the same Biped, so bone frames
+    line up; only rotations move over (plus the pelvis position)."""
+    ad = arm.animation_data or arm.animation_data_create()
+    for name, file, first, last in CLIPS:
+        before = set(bpy.data.objects)
+        actions_before = set(bpy.data.actions)
+        import_fbx(fetch(f"Assets/Animations/all_animations_max_motextr_static/{file}.max.fbx"))
+        new_objects = [o for o in bpy.data.objects if o not in before]
+        source = next(o for o in new_objects if o.type == "ARMATURE")
+        clip_action = next(a for a in bpy.data.actions if a not in actions_before)
+        action = retarget(source, clip_action, arm, name, first, last)
+        for o in new_objects:
+            bpy.data.objects.remove(o, do_unlink=True)
+        bpy.data.actions.remove(clip_action)
+        track = ad.nla_tracks.new()
+        track.name = name
+        strip = track.strips.new(name, int(first), action)
+        if hasattr(strip, "action_slot") and action.slots:
+            strip.action_slot = action.slots[0]
+        track.mute = True
+    ad.action = None
+
+
+def _parent_relative(bone: bpy.types.Bone) -> Matrix:
+    """A bone's rest transform relative to its parent's rest."""
+    if bone.parent:
+        return bone.parent.matrix_local.inverted() @ bone.matrix_local
+    return bone.matrix_local.copy()
+
+
+def retarget(source: bpy.types.Object, clip: bpy.types.Action, target: bpy.types.Object, name: str, first: int, last: int) -> bpy.types.Action:
+    curves: dict[tuple[str, str], list] = {}
+    for fc in _fcurves(clip):
+        if not fc.data_path.startswith('pose.bones["'):
+            continue
+        bone = fc.data_path.split('"')[1]
+        prop = fc.data_path.rsplit(".", 1)[1]
+        curves.setdefault((bone, prop), [None] * 4)[fc.array_index] = fc
+    root = "Bip01 Pelvis"
+    frames = list(range(first, last + 1))
+    action = bpy.data.actions.new(name)
+    action.use_fake_user = True
+    ad = target.animation_data or target.animation_data_create()
+    ad.action = action  # gives the action a slot for this armature
+    for bone in target.data.bones:
+        src = source.data.bones.get(bone.name)
+        rot_fc = curves.get((bone.name, "rotation_quaternion"))
+        if src is None or rot_fc is None or None in rot_fc:
+            continue
+        loc_fc = curves.get((bone.name, "location"))
+        rest_src = _parent_relative(src)
+        rest_dst_inv = _parent_relative(bone).inverted()
+        quats, locs = [], []
+        for f in frames:
+            q = Quaternion([c.evaluate(f) for c in rot_fc])
+            basis = q.to_matrix().to_4x4()
+            if bone.name == root and loc_fc and None not in loc_fc:
+                basis.translation = Vector([c.evaluate(f) for c in loc_fc])
+            m = rest_dst_inv @ rest_src @ basis
+            quats.append(m.to_quaternion())
+            locs.append(m.translation.copy())
+        # keep each quaternion on the same side as the last, so the game's
+        # interpolation never takes the long way round
+        for i in range(1, len(quats)):
+            if quats[i].dot(quats[i - 1]) < 0:
+                quats[i].negate()
+        path = f'pose.bones["{bone.name}"]'
+        _write(action, target, f"{path}.rotation_quaternion", frames, [[q[i] for q in quats] for i in range(4)], bone.name)
+        if bone.name == root:
+            _write(action, target, f"{path}.location", frames, [[v[i] for v in locs] for i in range(3)], bone.name)
+    ad.action = None
+    return action
+
+
+def _write(action: bpy.types.Action, target: bpy.types.Object, path: str, frames: list[int], channels: list[list[float]], group: str) -> None:
+    for index, values in enumerate(channels):
+        fc = action.fcurve_ensure_for_datablock(target, path, index=index, group_name=group)
+        fc.keyframe_points.add(len(frames))
+        co = [x for pair in zip(frames, values) for x in pair]
+        fc.keyframe_points.foreach_set("co", co)
+        fc.update()
+
+
+def _fcurves(action: bpy.types.Action):
+    if hasattr(action, "layers") and action.layers:
+        for layer in action.layers:
+            for strip in layer.strips:
+                for bag in strip.channelbags:
+                    yield from bag.fcurves
+    else:
+        yield from action.fcurves
+
+
+def main() -> None:
+    args = parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    kit.reset()
+    base = f"Assets/Avatars/{args.group}/{args.avatar}"
+    import_fbx(fetch(f"{base}/Export/{args.avatar}_facial.fbx"))
+    # The import also brings the original take; it isn't used.
+    for a in list(bpy.data.actions):
+        bpy.data.actions.remove(a)
+    arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    mesh = next(o for o in bpy.data.objects if o.type == "MESH")
+    arm.name = args.id
+    mesh.name = f"{args.id}_body"
+    mesh.data.name = f"{args.id}_body"
+    for o in bpy.data.objects:
+        if o.animation_data:
+            o.animation_data.action = None
+
+    rebuild_materials(mesh, f"{base}/Textures", args.tex)
+    morphs = trim_shape_keys(mesh)
+    add_clips(arm)
+    kit.log(f"{args.id}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in CLIPS]}")
+
+    for o in bpy.context.scene.objects:
+        o.select_set(o in (arm, mesh))
+    bpy.context.scene.render.fps = 30
+    bpy.ops.export_scene.gltf(
+        filepath=str(OUT / f"{args.id}.glb"),
+        export_format="GLB",
+        use_selection=True,
+        export_extras=True,
+        # WebP (EXT_texture_webp) keeps the hair cards' transparency at a
+        # fraction of PNG's size; three.js reads it on every current browser.
+        export_image_format="WEBP",
+        export_image_quality=80,
+        export_texcoords=True,
+        export_normals=True,
+        export_tangents=False,
+        export_materials="EXPORT",
+        export_skins=True,
+        export_morph=True,
+        export_morph_normal=False,
+        export_morph_tangent=False,
+        export_animations=True,
+        export_animation_mode="NLA_TRACKS",
+        export_optimize_animation_size=True,
+        export_force_sampling=True,
+        export_frame_step=2,  # 15 samples a second; the game interpolates
+        export_cameras=False,
+        export_lights=False,
+        export_yup=True,
+    )
+    manifest = {
+        "version": 1,
+        "id": args.id,
+        "source": f"Microsoft Rocketbox {args.avatar} (MIT)",
+        "glb": f"{args.id}.glb",
+        "morphs": morphs,
+        "clips": [c[0] for c in CLIPS],
+        "bones": {"head": "Bip01 Head", "neck": "Bip01 Neck", "leftEye": "Bip01 LEye", "rightEye": "Bip01 REye"},
+    }
+    (OUT / f"{args.id}.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    kit.log("done")
+
+
+if __name__ == "__main__":
+    main()

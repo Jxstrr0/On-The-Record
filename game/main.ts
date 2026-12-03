@@ -21,4 +21,9 @@ function title(): void {
   window.scrollTo(0, 0);
 }
 
-title();
+// ?proof=1 opens the 3D pipeline test instead (loaded only when asked for).
+if (app && new URLSearchParams(location.search).has('proof')) {
+  void import('./render/proof.ts').then((m) => m.startProof(app));
+} else {
+  title();
+}

@@ -292,3 +292,92 @@ html, body {
   .screen--trial .log { grid-column: 1; }
   .screen--trial .actions { grid-column: 2; max-height: none; border-top: 0; border-left: 1px solid var(--line); }
 }
+
+/* ---- 3D pipeline test (?proof=1) ---- */
+.title__extra { margin: 0.25rem 0 0; font-size: 0.9rem; }
+.title__extra a { color: var(--accent-2); }
+.proof {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--bg);
+}
+.proof__canvas {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.proof__top {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: start;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: max(0.5rem, env(safe-area-inset-top)) 0.75rem 0;
+  pointer-events: none;
+}
+.proof__top > * { pointer-events: auto; }
+.proof__top .btn {
+  width: auto;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  color: var(--text);
+  backdrop-filter: blur(6px);
+}
+.proof__fps {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  color: var(--muted);
+}
+.proof__sheet {
+  grid-row: 2;
+  grid-column: 1;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+}
+.proof__sheet .btn--primary { margin-top: 0; }
+.proof__cams { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.chip {
+  min-height: 36px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { border-color: var(--accent-2); outline: 1px solid var(--accent-2); font-weight: 700; }
+.proof__line { min-height: 3.6rem; }
+.proof__speaker {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.proof__subtitle { margin: 0.15rem 0 0; font-size: 1.05rem; }
+.proof__note, .proof__status { margin: 0; color: var(--muted); font-size: 0.8rem; }
+@media (min-width: 900px) {
+  .proof__sheet {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    width: 24rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+}
