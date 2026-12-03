@@ -1,0 +1,1932 @@
+{
+  "id": "d2-06-tip-jar",
+  "title": "R. v. Haddad",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft under $5,000 (drivers' tips)",
+    "summary": "Between February and April, $4,100 in Swiftbite drivers' tips went into an account at Ferryman Credit Union in the name of Amira Haddad, the night dispatcher. Swiftbite's Carrow manager, Darcy Maki, reported her to police in April. The account was logged into from the Swiftbite office during night shifts, and Amira works nights. She says she has never seen the account.",
+    "client": "haddad",
+    "prepDays": 4,
+    "lines": [
+      "d2-06.intake.amadi.01",
+      "d2-06.intake.player.01",
+      "d2-06.intake.amadi.02",
+      "d2-06.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-06.outcome.lisle.01",
+      "d2-06.outcome.haddad.01",
+      "d2-06.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-06.outcome.lisle.02",
+      "d2-06.outcome.haddad.02",
+      "d2-06.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-06.outcome.lisle.03",
+      "d2-06.outcome.haddad.03",
+      "d2-06.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "haddad",
+      "name": "Amira Haddad",
+      "role": "your client, night dispatcher, Swiftbite Delivery",
+      "recurring": true
+    },
+    {
+      "id": "maki",
+      "name": "Darcy Maki",
+      "role": "Carrow operations manager, Swiftbite Delivery"
+    },
+    {
+      "id": "brask",
+      "name": "Joanne Brask",
+      "role": "payroll analyst, Swiftbite Delivery"
+    },
+    {
+      "id": "dupuis",
+      "name": "Tyler Dupuis",
+      "role": "Swiftbite driver",
+      "recurring": true
+    },
+    {
+      "id": "lindgren",
+      "name": "Paulette Lindgren",
+      "role": "member services, Ferryman Credit Union"
+    },
+    {
+      "id": "tanaka",
+      "name": "Hiro Tanaka",
+      "role": "software developer, defence expert"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "ev:crown-file",
+      "fact:office-logins"
+    ],
+    "themes": [
+      {
+        "id": "her-name",
+        "label": "Her name",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d2-06.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "night-shifts",
+        "label": "Night shifts",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "d2-06.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "the-drivers",
+        "label": "The drivers' money",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "d2-06.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "taking",
+      "name": "Tips taken",
+      "question": "Were the drivers' tips taken?",
+      "start": 96
+    },
+    {
+      "id": "identity",
+      "name": "She took them",
+      "question": "Did Amira Haddad take them?",
+      "start": 95
+    },
+    {
+      "id": "intent",
+      "name": "Dishonestly",
+      "question": "Did she take them dishonestly, knowing they were the drivers' money?",
+      "start": 93
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:crown-file",
+      "fact:office-logins"
+    ],
+    "leads": [
+      {
+        "id": "meet-amira",
+        "label": "Meet Amira on her night off",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She asked for you by name.",
+        "summary": "Amira has never opened an account at Ferryman; she banks at the same place she has since high school. In March she noticed the drivers' tips looked light and emailed head office. Two weeks later Darcy Maki called her into his office with the police.",
+        "reveals": [
+          "fact:never-opened",
+          "fact:her-email-claim"
+        ],
+        "lines": [
+          "d2-06.lead.haddad.01",
+          "d2-06.lead.haddad.02"
+        ]
+      },
+      {
+        "id": "tyler",
+        "label": "Find Tyler Dupuis",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The drivers know what happened to their tips.",
+        "summary": "Tyler drives days now. At the January drivers' meeting, Darcy Maki announced a \"staff party fund\": a bit of every tip \"set aside automatically\" for a summer barbecue. No barbecue was ever booked. Amira was the one who showed drivers how to check their tips line by line.",
+        "reveals": [
+          "fact:party-fund",
+          "fact:helped-drivers"
+        ],
+        "lines": [
+          "d2-06.lead.dupuis.01"
+        ]
+      },
+      {
+        "id": "her-email",
+        "label": "Get Amira's email to head office",
+        "kind": "records",
+        "days": 1,
+        "teaser": "If she flagged it, there will be a record.",
+        "summary": "March 9th, Amira to Swiftbite head office: \"Drivers' tips in Carrow look about 8% low since February. Can someone check the pooling?\" Head office forwarded it to Darcy Maki to \"look into\". He reported Amira to police on March 23rd.",
+        "requires": [
+          "fact:her-email-claim"
+        ],
+        "reveals": [
+          "ev:her-email"
+        ],
+        "lines": [
+          "d2-06.lead.player.01"
+        ]
+      },
+      {
+        "id": "opening",
+        "label": "Subpoena Ferryman's account-opening file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who opened the account, and how?",
+        "summary": "Opened online on February 1st. The ID is a scan of Amira's driver's licence, with a corner of a stamp across it: SWIFTBITE HR, RECEIVED. The mailing address for the debit card is the Swiftbite office, not her apartment.",
+        "reveals": [
+          "ev:opening",
+          "fact:hr-scan",
+          "fact:office-address"
+        ],
+        "lines": [
+          "d2-06.lead.player.02"
+        ]
+      },
+      {
+        "id": "fobs",
+        "label": "Get the office's door fob log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who else was in the building on those nights?",
+        "summary": "Of the thirty-one night logins, Amira was on shift for twenty-two. For all thirty-one, Darcy Maki's fob opened the back door within the hour before.",
+        "reveals": [
+          "ev:fobs"
+        ],
+        "lines": [
+          "d2-06.lead.player.03"
+        ]
+      },
+      {
+        "id": "script",
+        "label": "Hire a developer to read the tip script",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Someone changed where the tips went.",
+        "summary": "Hiro Tanaka reads Swiftbite's change log: on February 2nd, the day after the account opened, the tip-pooling rule was edited to send 8% to a \"staff events\" account ending 4471. The edit was made under Darcy Maki's administrator login. Dispatchers can't edit pooling rules at all.",
+        "reveals": [
+          "ev:change-log",
+          "fact:dispatch-cant"
+        ],
+        "lines": [
+          "d2-06.lead.tanaka.01"
+        ]
+      },
+      {
+        "id": "atm",
+        "label": "Ask Ferryman for the ATM stills",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody took the cash out.",
+        "summary": "Ferryman keeps ATM stills for ninety days, so only the last withdrawal survives: April 4th, $400, at the Ironbridge branch. A man in a ball cap and a navy Swiftbite operations fleece. No face.",
+        "requires": [
+          "ev:opening"
+        ],
+        "reveals": [
+          "ev:atm-still"
+        ],
+        "lines": [
+          "d2-06.lead.player.04"
+        ]
+      },
+      {
+        "id": "chat",
+        "label": "Read the drivers' group chat",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Two hundred drivers talk to each other.",
+        "summary": "Three months of complaints about slow tips, and a lot of theories, none of them about Amira. Nothing a court will hear.",
+        "reveals": [],
+        "lines": [
+          "d2-06.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-summary",
+      "label": "Keep out Swiftbite's login summary",
+      "argument": "Joanne Brask's spreadsheet of \"thirty-one logins\" summarizes network records nobody has produced. Without the records underneath it, it's her opinion of what they say.",
+      "requires": [
+        "ev:fobs"
+      ],
+      "grantedLines": [
+        "d2-06.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d2-06.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to theft under for a conditional discharge",
+    "terms": "Amira pleads guilty to theft under $5,000, repays the $4,100 to the drivers, and gets a conditional discharge: no record after a year.",
+    "pressure": {
+      "ids": [
+        "ev:opening",
+        "ev:change-log",
+        "ev:fobs",
+        "ev:her-email"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-06.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "not-hers",
+      "label": "Not her account",
+      "summary": "Amira never opened the account; someone used the copy of her licence from her own personnel file.",
+      "themes": [
+        {
+          "id": "hr-stamp",
+          "label": "The HR stamp",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-06.opening.player.01"
+          ]
+        },
+        {
+          "id": "mailed-office",
+          "label": "Mailed to the office",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-06.opening.player.02"
+          ]
+        },
+        {
+          "id": "she-reported",
+          "label": "She reported it",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-06.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-manager",
+      "label": "The manager's script",
+      "requires": [
+        "ev:change-log"
+      ],
+      "shift": {
+        "identity": -4
+      },
+      "summary": "The tips were redirected by an edit under Darcy Maki's login, the day after the account opened, announced as a party fund.",
+      "themes": [
+        {
+          "id": "feb-two",
+          "label": "February second",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-06.opening.player.04"
+          ]
+        },
+        {
+          "id": "party-fund",
+          "label": "A party fund",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-06.opening.player.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "every-night",
+      "label": "Every one of those nights",
+      "requires": [
+        "ev:fobs"
+      ],
+      "shift": {
+        "identity": -3
+      },
+      "summary": "Darcy Maki's fob opened the office door before every one of the thirty-one logins. Amira was on shift for only twenty-two.",
+      "themes": [
+        {
+          "id": "thirty-one",
+          "label": "Thirty-one out of thirty-one",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-06.opening.player.06"
+          ]
+        },
+        {
+          "id": "nine-nights",
+          "label": "Nine nights off",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "d2-06.opening.player.07"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "maki",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "mak-found",
+          "topic": "What he found",
+          "lines": [
+            "d2-06.direct.achterberg.01",
+            "d2-06.direct.maki.01"
+          ],
+          "effects": {
+            "identity": 6,
+            "taking": 3
+          }
+        },
+        {
+          "id": "mak-no-fund",
+          "topic": "No party fund",
+          "lines": [
+            "d2-06.direct.achterberg.02",
+            "d2-06.direct.maki.02"
+          ],
+          "effects": {
+            "intent": 6
+          }
+        },
+        {
+          "id": "mak-script",
+          "topic": "Who sets the pooling",
+          "lines": [
+            "d2-06.direct.achterberg.03",
+            "d2-06.direct.maki.03"
+          ],
+          "effects": {
+            "identity": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mak-x-fund",
+          "kind": "impeach",
+          "topic": "\"A party fund\"",
+          "lines": [
+            "d2-06.cross.player.01",
+            "d2-06.cross.maki.01"
+          ],
+          "effects": {
+            "intent": -5
+          },
+          "credibility": 35,
+          "requires": [
+            "fact:party-fund"
+          ],
+          "after": "said:mak-no-fund"
+        },
+        {
+          "id": "mak-x-login",
+          "kind": "impeach",
+          "topic": "Your login",
+          "lines": [
+            "d2-06.cross.player.02",
+            "d2-06.cross.maki.02"
+          ],
+          "effects": {
+            "identity": -8
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:change-log"
+          ],
+          "after": "said:mak-script"
+        },
+        {
+          "id": "mak-x-email",
+          "kind": "question",
+          "topic": "Her email",
+          "lines": [
+            "d2-06.cross.player.03",
+            "d2-06.cross.maki.03"
+          ],
+          "effects": {
+            "intent": -4,
+            "identity": -2
+          },
+          "requires": [
+            "ev:her-email"
+          ]
+        },
+        {
+          "id": "mak-x-press",
+          "kind": "press",
+          "topic": "His fob",
+          "lines": [
+            "d2-06.cross.player.04",
+            "d2-06.cross.maki.04"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "composure": 40,
+          "requires": [
+            "ev:fobs"
+          ],
+          "holdLines": [
+            "d2-06.cross.maki.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-06.broken.maki.01"
+        ],
+        "effects": {
+          "identity": -7,
+          "intent": -6
+        }
+      }
+    },
+    {
+      "id": "brask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "bra-trace",
+          "topic": "The trace",
+          "lines": [
+            "d2-06.direct.achterberg.04",
+            "d2-06.direct.brask.01"
+          ],
+          "effects": {
+            "taking": 4
+          }
+        },
+        {
+          "id": "bra-logins",
+          "topic": "The logins",
+          "lines": [
+            "d2-06.direct.achterberg.05",
+            "d2-06.direct.brask.02"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "excludedBy": "exclude-summary"
+        },
+        {
+          "id": "bra-name",
+          "topic": "Whose account",
+          "lines": [
+            "d2-06.direct.achterberg.06",
+            "d2-06.direct.brask.03"
+          ],
+          "effects": {
+            "identity": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bra-x-shifts",
+          "kind": "question",
+          "topic": "Her shifts",
+          "lines": [
+            "d2-06.cross.player.05",
+            "d2-06.cross.brask.01"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "bra-x-others",
+          "kind": "question",
+          "topic": "Who else",
+          "lines": [
+            "d2-06.cross.player.06",
+            "d2-06.cross.brask.02"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "bra-x-fobs",
+          "kind": "impeach",
+          "topic": "Nine nights off",
+          "lines": [
+            "d2-06.cross.player.07",
+            "d2-06.cross.brask.03"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "credibility": 40,
+          "requires": [
+            "ev:fobs"
+          ],
+          "after": "said:bra-logins"
+        }
+      ]
+    },
+    {
+      "id": "haddad",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "had-never",
+          "topic": "Never opened it",
+          "lines": [
+            "d2-06.direct.player.01",
+            "d2-06.direct.haddad.01"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "had-email",
+          "topic": "She told head office",
+          "lines": [
+            "d2-06.direct.player.02",
+            "d2-06.direct.haddad.02"
+          ],
+          "effects": {
+            "intent": -4,
+            "identity": -2
+          },
+          "requires": [
+            "fact:her-email-claim"
+          ]
+        },
+        {
+          "id": "had-drivers",
+          "topic": "Showing the drivers",
+          "lines": [
+            "d2-06.direct.player.03",
+            "d2-06.direct.haddad.03"
+          ],
+          "effects": {
+            "intent": -3
+          },
+          "requires": [
+            "fact:helped-drivers"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "had-x-nights",
+          "kind": "question",
+          "topic": "Night shifts",
+          "lines": [
+            "d2-06.cross.achterberg.01",
+            "d2-06.cross.haddad.01"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "had-x-licence",
+          "kind": "question",
+          "topic": "Her licence",
+          "lines": [
+            "d2-06.cross.achterberg.02",
+            "d2-06.cross.haddad.02"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        },
+        {
+          "id": "had-x-press",
+          "kind": "press",
+          "topic": "Too clever",
+          "lines": [
+            "d2-06.cross.achterberg.03",
+            "d2-06.cross.haddad.03"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-06.cross.haddad.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-06.broken.haddad.01"
+        ],
+        "effects": {
+          "identity": 6
+        }
+      }
+    },
+    {
+      "id": "dupuis",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:tyler"
+      ],
+      "direct": [
+        {
+          "id": "dup-meeting",
+          "topic": "The January meeting",
+          "lines": [
+            "d2-06.direct.player.04",
+            "d2-06.direct.dupuis.01"
+          ],
+          "effects": {
+            "intent": -4,
+            "identity": -3
+          }
+        },
+        {
+          "id": "dup-amira",
+          "topic": "What Amira did",
+          "lines": [
+            "d2-06.direct.player.05",
+            "d2-06.direct.dupuis.02"
+          ],
+          "effects": {
+            "intent": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dup-x-friend",
+          "kind": "question",
+          "topic": "A friend",
+          "lines": [
+            "d2-06.cross.achterberg.04",
+            "d2-06.cross.dupuis.01"
+          ],
+          "effects": {
+            "intent": 2
+          }
+        },
+        {
+          "id": "dup-x-exact",
+          "kind": "question",
+          "topic": "Exact words",
+          "lines": [
+            "d2-06.cross.achterberg.05",
+            "d2-06.cross.dupuis.02"
+          ],
+          "effects": {
+            "intent": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lindgren",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "requires": [
+        "lead:opening"
+      ],
+      "direct": [
+        {
+          "id": "lin-opening",
+          "topic": "How it was opened",
+          "lines": [
+            "d2-06.direct.player.06",
+            "d2-06.direct.lindgren.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "ev:opening"
+          ]
+        },
+        {
+          "id": "lin-atm",
+          "topic": "The ATM still",
+          "lines": [
+            "d2-06.direct.player.07",
+            "d2-06.direct.lindgren.02"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "ev:atm-still"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "lin-x-face",
+          "kind": "question",
+          "topic": "No face",
+          "lines": [
+            "d2-06.cross.achterberg.06",
+            "d2-06.cross.lindgren.01"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        },
+        {
+          "id": "lin-x-one",
+          "kind": "question",
+          "topic": "One withdrawal",
+          "lines": [
+            "d2-06.cross.achterberg.07",
+            "d2-06.cross.lindgren.02"
+          ],
+          "effects": {
+            "identity": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tanaka",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "lead:script"
+      ],
+      "direct": [
+        {
+          "id": "tan-edit",
+          "topic": "The edit",
+          "lines": [
+            "d2-06.direct.player.08",
+            "d2-06.direct.tanaka.01"
+          ],
+          "effects": {
+            "identity": -8
+          }
+        },
+        {
+          "id": "tan-dispatch",
+          "topic": "Dispatch can't",
+          "lines": [
+            "d2-06.direct.player.09",
+            "d2-06.direct.tanaka.02"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tan-x-password",
+          "kind": "question",
+          "topic": "A shared password",
+          "lines": [
+            "d2-06.cross.achterberg.08",
+            "d2-06.cross.tanaka.01"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "tan-x-paid",
+          "kind": "question",
+          "topic": "Paid by the defence",
+          "lines": [
+            "d2-06.cross.achterberg.09",
+            "d2-06.cross.tanaka.02"
+          ],
+          "effects": {
+            "identity": 1
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "statement-ex",
+      "name": "the account statement",
+      "description": "Account 4471, Ferryman Credit Union, in the name of Amira Haddad: $4,100 in from Swiftbite, February to April.",
+      "side": "claim",
+      "through": [
+        "brask",
+        "lindgren"
+      ],
+      "effects": {
+        "taking": 4,
+        "identity": 4
+      },
+      "requires": [
+        "ev:crown-file"
+      ],
+      "lines": [
+        "d2-06.exhibit.achterberg.01"
+      ]
+    },
+    {
+      "id": "opening-ex",
+      "name": "the account-opening file",
+      "description": "A scan of Amira's licence with a SWIFTBITE HR, RECEIVED stamp; the card mailed to the Swiftbite office.",
+      "side": "defence",
+      "through": [
+        "lindgren",
+        "brask",
+        "maki"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:opening"
+      ],
+      "lines": [
+        "d2-06.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "change-ex",
+      "name": "the change log",
+      "description": "February 2nd, 11:40 p.m.: tip pooling edited to send 8% to account 4471. User: D. Maki (administrator).",
+      "side": "defence",
+      "through": [
+        "tanaka",
+        "maki"
+      ],
+      "effects": {
+        "identity": -5
+      },
+      "requires": [
+        "ev:change-log"
+      ],
+      "lines": [
+        "d2-06.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "fobs-ex",
+      "name": "the door fob log",
+      "description": "Darcy Maki's fob at the back door within the hour before all 31 logins; Amira on shift for 22.",
+      "side": "defence",
+      "through": [
+        "brask",
+        "maki"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:fobs"
+      ],
+      "lines": [
+        "d2-06.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "email-ex",
+      "name": "Amira's email to head office",
+      "description": "March 9th: \"Drivers' tips in Carrow look about 8% low since February. Can someone check the pooling?\"",
+      "side": "defence",
+      "through": [
+        "haddad",
+        "maki"
+      ],
+      "effects": {
+        "intent": -6,
+        "identity": -1
+      },
+      "requires": [
+        "ev:her-email"
+      ],
+      "lines": [
+        "d2-06.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "atm-ex",
+      "name": "the ATM still",
+      "description": "April 4th, Ironbridge branch: a man in a ball cap and a navy Swiftbite operations fleece.",
+      "side": "defence",
+      "through": [
+        "lindgren",
+        "maki"
+      ],
+      "effects": {
+        "identity": -4
+      },
+      "requires": [
+        "ev:atm-still"
+      ],
+      "lines": [
+        "d2-06.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-hr-stamp",
+      "party": "defence",
+      "label": "The HR stamp",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "exhibit:opening-ex"
+      ],
+      "lines": [
+        "d2-06.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-login",
+      "party": "defence",
+      "label": "Maki's login",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "impeached:mak-x-login"
+      ],
+      "lines": [
+        "d2-06.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-party",
+      "party": "defence",
+      "label": "A party fund",
+      "issue": "intent",
+      "delta": -4,
+      "needs": [
+        "impeached:mak-x-fund"
+      ],
+      "lines": [
+        "d2-06.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-thirty-one",
+      "party": "defence",
+      "label": "Thirty-one out of thirty-one",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "exhibit:fobs-ex"
+      ],
+      "lines": [
+        "d2-06.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-she-reported",
+      "party": "defence",
+      "label": "She reported it",
+      "issue": "intent",
+      "delta": -5,
+      "needs": [
+        "exhibit:email-ex"
+      ],
+      "lines": [
+        "d2-06.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-fleece",
+      "party": "defence",
+      "label": "An operations fleece",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:lin-atm"
+      ],
+      "lines": [
+        "d2-06.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-name",
+      "party": "claim",
+      "label": "Her name",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:bra-name"
+      ],
+      "lines": [
+        "d2-06.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-nights",
+      "party": "claim",
+      "label": "Night logins",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:bra-logins"
+      ],
+      "lines": [
+        "d2-06.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-no-fund",
+      "party": "claim",
+      "label": "No fund",
+      "issue": "intent",
+      "delta": 5,
+      "needs": [
+        "said:mak-no-fund"
+      ],
+      "lines": [
+        "d2-06.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-password",
+      "party": "claim",
+      "label": "Anyone with a password",
+      "issue": "identity",
+      "delta": 4,
+      "needs": [
+        "said:tan-x-password"
+      ],
+      "lines": [
+        "d2-06.closing.achterberg.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-06.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "The Swiftbite dispatcher. Four thousand one hundred dollars of drivers' tips, in an account with her name on it."
+    },
+    {
+      "id": "d2-06.intake.player.01",
+      "speaker": "player",
+      "text": "Amira Haddad? She helped us find the GPS log on our very first file."
+    },
+    {
+      "id": "d2-06.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "She remembers. She asked for you. Achterberg has the bank records, the office logins and a manager who found it all. Judge Lisle, who wants it done by lunch."
+    },
+    {
+      "id": "d2-06.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "A records case in front of Lisle. Every question you ask has to land on a document. Bring the documents."
+    },
+    {
+      "id": "d2-06.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "An account opened with a copy of her licence from her own personnel file, mailed to an office she doesn't manage, fed by a script changed under someone else's login. I have a doubt, and it isn't a small one. Not guilty."
+    },
+    {
+      "id": "d2-06.outcome.haddad.01",
+      "speaker": "haddad",
+      "text": "I'm going to go and tell the drivers. They should hear it from me.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-06.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Somebody at Swiftbite is about to have a very long week. Not our client."
+    },
+    {
+      "id": "d2-06.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On her plea, a conditional discharge, with restitution of four thousand one hundred dollars to the drivers."
+    },
+    {
+      "id": "d2-06.outcome.haddad.02",
+      "speaker": "haddad",
+      "text": "I'll pay it. I'd rather the drivers got paid than wait for Swiftbite to do it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record, in time. But she paid back money she says she never had. Make sure that was her choice and not your nerve."
+    },
+    {
+      "id": "d2-06.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "Her name, her shifts, her office. I'm satisfied. Guilty."
+    },
+    {
+      "id": "d2-06.outcome.haddad.03",
+      "speaker": "haddad",
+      "text": "I'm the one who told head office the tips were low.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-06.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Then the jury of one never heard it properly. Find where."
+    },
+    {
+      "id": "d2-06.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "An account in the accused's name, Your Honour, at an address she knows, with her licence on file."
+    },
+    {
+      "id": "d2-06.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Thirty-one logins, all from the Swiftbite office network, all between ten at night and four in the morning. The accused's shift."
+    },
+    {
+      "id": "d2-06.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Four thousand one hundred dollars that belonged to delivery drivers, at eight percent of every tip."
+    },
+    {
+      "id": "d2-06.lead.haddad.01",
+      "speaker": "haddad",
+      "text": "I told head office the tips looked wrong. Me. In March. And two weeks later I'm the thief.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-06.lead.haddad.02",
+      "speaker": "haddad",
+      "text": "I don't even know where Ferryman is. Ferry Street, I suppose."
+    },
+    {
+      "id": "d2-06.lead.dupuis.01",
+      "speaker": "dupuis",
+      "text": "Maki said it right at the meeting. A party fund. Automatic. Nobody voted on it. Amira's the one who showed us how to check the numbers."
+    },
+    {
+      "id": "d2-06.lead.player.01",
+      "speaker": "player",
+      "text": "March ninth she reports the shortfall. Head office sends it to Maki. Two weeks later, Maki reports her."
+    },
+    {
+      "id": "d2-06.lead.player.02",
+      "speaker": "player",
+      "text": "Her licence, but it's the copy from her personnel file. There's an HR stamp across the corner. And the card was mailed to the office."
+    },
+    {
+      "id": "d2-06.lead.player.03",
+      "speaker": "player",
+      "text": "Thirty-one logins. Maki's fob is in the building for every single one. Amira for twenty-two."
+    },
+    {
+      "id": "d2-06.lead.tanaka.01",
+      "speaker": "tanaka",
+      "text": "February second, eleven forty at night. Maki's admin login. Dispatch accounts don't even have the menu."
+    },
+    {
+      "id": "d2-06.lead.player.04",
+      "speaker": "player",
+      "text": "A man. Navy operations fleece. Dispatchers wear the red jackets."
+    },
+    {
+      "id": "d2-06.lead.player.05",
+      "speaker": "player",
+      "text": "Two hundred drivers with theories. A day gone."
+    },
+    {
+      "id": "d2-06.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Granted. If the Crown wants to tell me what the network records say, it can bring the network records. The spreadsheet stays out."
+    },
+    {
+      "id": "d2-06.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Denied. I'll hear it. Cross-examine on it if you like. Briefly.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-06.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A conditional discharge and restitution. She keeps her clean record and the drivers get their money this month instead of next year. I'd call that a reasonable morning's work."
+    },
+    {
+      "id": "d2-06.opening.player.01",
+      "speaker": "player",
+      "text": "The licence on that account has a stamp across the corner: Swiftbite HR, received. It came out of her personnel file."
+    },
+    {
+      "id": "d2-06.opening.player.02",
+      "speaker": "player",
+      "text": "And the bank card went to the Swiftbite office, not to Amira's home."
+    },
+    {
+      "id": "d2-06.opening.player.03",
+      "speaker": "player",
+      "text": "Amira is the one who told head office the tips were short."
+    },
+    {
+      "id": "d2-06.opening.player.04",
+      "speaker": "player",
+      "text": "On February second, the tip rules were changed to send eight percent to that account. The change was made under Darcy Maki's login. Dispatchers can't change those rules at all."
+    },
+    {
+      "id": "d2-06.opening.player.05",
+      "speaker": "player",
+      "text": "Mr. Maki told the drivers it was a party fund. There was never a party."
+    },
+    {
+      "id": "d2-06.opening.player.06",
+      "speaker": "player",
+      "text": "The Crown counts thirty-one logins from the office. Mr. Maki's fob opened the back door before every one of them."
+    },
+    {
+      "id": "d2-06.opening.player.07",
+      "speaker": "player",
+      "text": "For nine of them, Amira wasn't even at work."
+    },
+    {
+      "id": "d2-06.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "How did you discover the account?"
+    },
+    {
+      "id": "d2-06.direct.maki.01",
+      "speaker": "maki",
+      "text": "Payroll flagged a staff events account getting eight percent of tips. I checked who it belonged to. It was Amira's."
+    },
+    {
+      "id": "d2-06.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Was there any staff fund at Swiftbite Carrow?"
+    },
+    {
+      "id": "d2-06.direct.maki.02",
+      "speaker": "maki",
+      "text": "No. Nothing like that was ever approved."
+    },
+    {
+      "id": "d2-06.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Who configures the tip pooling?"
+    },
+    {
+      "id": "d2-06.direct.maki.03",
+      "speaker": "maki",
+      "text": "Dispatch handles day-to-day settings. I don't touch the script."
+    },
+    {
+      "id": "d2-06.cross.player.01",
+      "speaker": "player",
+      "text": "At the January drivers' meeting, you told every driver in the room that a bit of each tip would go to a staff party fund, \"set aside automatically\"."
+    },
+    {
+      "id": "d2-06.cross.maki.01",
+      "speaker": "maki",
+      "text": "I... I may have floated the idea of a barbecue.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06.cross.player.02",
+      "speaker": "player",
+      "text": "\"I don't touch the script.\" The change that sent eight percent to that account was made on February second at eleven forty at night, under your administrator login. Dispatch accounts can't make that change."
+    },
+    {
+      "id": "d2-06.cross.maki.02",
+      "speaker": "maki",
+      "text": "Other people could have known my password.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06.cross.player.03",
+      "speaker": "player",
+      "text": "On March ninth, Amira told head office the tips were short. They asked you to look into it. Two weeks later you reported her."
+    },
+    {
+      "id": "d2-06.cross.maki.03",
+      "speaker": "maki",
+      "text": "I looked into it. It led to her."
+    },
+    {
+      "id": "d2-06.cross.player.04",
+      "speaker": "player",
+      "text": "Your fob opened that back door before every one of those thirty-one logins, Mr. Maki. Every one. What were you doing at the office at midnight?"
+    },
+    {
+      "id": "d2-06.cross.maki.04",
+      "speaker": "maki",
+      "text": "I work late! I... that's my building, I can be in it!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-06.cross.maki.05",
+      "speaker": "maki",
+      "text": "I manage the office, Counsel. Of course I'm in it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-06.broken.maki.01",
+      "speaker": "maki",
+      "text": "It was going to be for a party. At first. Then the van payments...",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-06.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Where did the tips go?"
+    },
+    {
+      "id": "d2-06.direct.brask.01",
+      "speaker": "brask",
+      "text": "Eight percent of every Carrow tip from February 2nd to April 10th, to an account ending 4471 at Ferryman Credit Union. Four thousand one hundred dollars."
+    },
+    {
+      "id": "d2-06.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Where was the account accessed from?"
+    },
+    {
+      "id": "d2-06.direct.brask.02",
+      "speaker": "brask",
+      "text": "Thirty-one online banking logins from the Swiftbite office network, between ten p.m. and four a.m."
+    },
+    {
+      "id": "d2-06.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "Whose name is on the account?"
+    },
+    {
+      "id": "d2-06.direct.brask.03",
+      "speaker": "brask",
+      "text": "Amira Haddad's."
+    },
+    {
+      "id": "d2-06.cross.player.05",
+      "speaker": "player",
+      "text": "Did you check those thirty-one logins against Amira's schedule?"
+    },
+    {
+      "id": "d2-06.cross.brask.01",
+      "speaker": "brask",
+      "text": "Not each one. They were night logins. She works nights."
+    },
+    {
+      "id": "d2-06.cross.player.06",
+      "speaker": "player",
+      "text": "Who else uses the office network at night?"
+    },
+    {
+      "id": "d2-06.cross.brask.02",
+      "speaker": "brask",
+      "text": "Anyone in the building. Cleaners, managers. It's one network."
+    },
+    {
+      "id": "d2-06.cross.player.07",
+      "speaker": "player",
+      "text": "Nine of those thirty-one logins were on nights Amira didn't work. And Darcy Maki's fob is at the back door before all thirty-one. Did anyone show you the fob log?"
+    },
+    {
+      "id": "d2-06.cross.brask.03",
+      "speaker": "brask",
+      "text": "No. Nobody did.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06.direct.player.01",
+      "speaker": "player",
+      "text": "Did you open an account at Ferryman Credit Union?"
+    },
+    {
+      "id": "d2-06.direct.haddad.01",
+      "speaker": "haddad",
+      "text": "No. I've banked at the same place since high school. I'd never heard of account 4471 until the police said it."
+    },
+    {
+      "id": "d2-06.direct.player.02",
+      "speaker": "player",
+      "text": "What did you do when the tips looked wrong?"
+    },
+    {
+      "id": "d2-06.direct.haddad.02",
+      "speaker": "haddad",
+      "text": "I emailed head office. March ninth. I said someone should check the pooling."
+    },
+    {
+      "id": "d2-06.direct.player.03",
+      "speaker": "player",
+      "text": "What did you do for the drivers?"
+    },
+    {
+      "id": "d2-06.direct.haddad.03",
+      "speaker": "haddad",
+      "text": "I showed them how to check their tips line by line. If I was stealing them, why would I do that?"
+    },
+    {
+      "id": "d2-06.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You work nights. The logins are at night. You had the office to yourself."
+    },
+    {
+      "id": "d2-06.cross.haddad.01",
+      "speaker": "haddad",
+      "text": "I had the dispatch desk. And forty drivers on the radio."
+    },
+    {
+      "id": "d2-06.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "The account was opened with your driver's licence."
+    },
+    {
+      "id": "d2-06.cross.haddad.02",
+      "speaker": "haddad",
+      "text": "A copy of it. I gave Swiftbite a copy when I was hired."
+    },
+    {
+      "id": "d2-06.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "And the email to head office: a clever way to look innocent once you knew payroll would notice. Isn't that right?"
+    },
+    {
+      "id": "d2-06.cross.haddad.03",
+      "speaker": "haddad",
+      "text": "Clever? I... I don't know how to make you believe me!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-06.cross.haddad.04",
+      "speaker": "haddad",
+      "text": "If I was clever, Mr. Achterberg, I wouldn't have used my own name.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-06.broken.haddad.01",
+      "speaker": "haddad",
+      "text": "I don't know. Maybe I signed something. They hand you so many forms.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-06.direct.player.04",
+      "speaker": "player",
+      "text": "What did Darcy Maki say at the January drivers' meeting?"
+    },
+    {
+      "id": "d2-06.direct.dupuis.01",
+      "speaker": "dupuis",
+      "text": "A party fund. A bit of every tip, set aside automatically, for a barbecue. Nobody voted. There was no barbecue."
+    },
+    {
+      "id": "d2-06.direct.player.05",
+      "speaker": "player",
+      "text": "What did Amira do when the tips looked low?"
+    },
+    {
+      "id": "d2-06.direct.dupuis.02",
+      "speaker": "dupuis",
+      "text": "She sat with us at the end of her shift and showed us how to check every line. Me, and like ten other guys."
+    },
+    {
+      "id": "d2-06.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Ms. Haddad testified for you once, didn't she, Mr. Dupuis? You owe her."
+    },
+    {
+      "id": "d2-06.cross.dupuis.01",
+      "speaker": "dupuis",
+      "text": "She told the truth for me. That's what I'm doing."
+    },
+    {
+      "id": "d2-06.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "You can't give us Mr. Maki's exact words, ten months later."
+    },
+    {
+      "id": "d2-06.cross.dupuis.02",
+      "speaker": "dupuis",
+      "text": "\"Set aside automatically.\" Those ones I remember. Everybody laughed."
+    },
+    {
+      "id": "d2-06.direct.player.06",
+      "speaker": "player",
+      "text": "How was account 4471 opened?"
+    },
+    {
+      "id": "d2-06.direct.lindgren.01",
+      "speaker": "lindgren",
+      "text": "Online, February 1st. The ID uploaded was a scan of a driver's licence with an HR stamp on the corner. The card was mailed to the Swiftbite office on Gault Street."
+    },
+    {
+      "id": "d2-06.direct.player.07",
+      "speaker": "player",
+      "text": "What does the last ATM withdrawal show?"
+    },
+    {
+      "id": "d2-06.direct.lindgren.02",
+      "speaker": "lindgren",
+      "text": "April 4th, Ironbridge branch, four hundred dollars. A man in a ball cap and a navy fleece with a Swiftbite logo."
+    },
+    {
+      "id": "d2-06.cross.achterberg.06",
+      "speaker": "achterberg",
+      "text": "No face in that still."
+    },
+    {
+      "id": "d2-06.cross.lindgren.01",
+      "speaker": "lindgren",
+      "text": "No face. A man, though."
+    },
+    {
+      "id": "d2-06.cross.achterberg.07",
+      "speaker": "achterberg",
+      "text": "One withdrawal of dozens. Anyone could have used her card once."
+    },
+    {
+      "id": "d2-06.cross.lindgren.02",
+      "speaker": "lindgren",
+      "text": "The card went to the office, sir, not to her."
+    },
+    {
+      "id": "d2-06.direct.player.08",
+      "speaker": "player",
+      "text": "Who changed the tip-pooling rule?"
+    },
+    {
+      "id": "d2-06.direct.tanaka.01",
+      "speaker": "tanaka",
+      "text": "The change log says Darcy Maki's administrator account, February 2nd at 11:40 p.m. Eight percent to \"staff events\", account ending 4471."
+    },
+    {
+      "id": "d2-06.direct.player.09",
+      "speaker": "player",
+      "text": "Could a dispatcher have made that change?"
+    },
+    {
+      "id": "d2-06.direct.tanaka.02",
+      "speaker": "tanaka",
+      "text": "No. Dispatch accounts don't have the pooling menu at all. I checked the permissions table."
+    },
+    {
+      "id": "d2-06.cross.achterberg.08",
+      "speaker": "achterberg",
+      "text": "If someone knew Mr. Maki's password, the log would look exactly the same."
+    },
+    {
+      "id": "d2-06.cross.tanaka.01",
+      "speaker": "tanaka",
+      "text": "It would. The log records the account, not the fingers."
+    },
+    {
+      "id": "d2-06.cross.achterberg.09",
+      "speaker": "achterberg",
+      "text": "You're paid by the defence, Mr. Tanaka."
+    },
+    {
+      "id": "d2-06.cross.tanaka.02",
+      "speaker": "tanaka",
+      "text": "For reading a log. Anyone can read it. I'd invite the Crown to."
+    },
+    {
+      "id": "d2-06.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The account statement, Your Honour. Note the name."
+    },
+    {
+      "id": "d2-06.exhibit.player.01",
+      "speaker": "player",
+      "text": "The opening file. Look at the corner of the licence."
+    },
+    {
+      "id": "d2-06.exhibit.player.02",
+      "speaker": "player",
+      "text": "Swiftbite's own change log. February second."
+    },
+    {
+      "id": "d2-06.exhibit.player.03",
+      "speaker": "player",
+      "text": "The building's fob log, Your Honour. Thirty-one nights."
+    },
+    {
+      "id": "d2-06.exhibit.player.04",
+      "speaker": "player",
+      "text": "Amira's email. March ninth. Two weeks before she was reported."
+    },
+    {
+      "id": "d2-06.exhibit.player.05",
+      "speaker": "player",
+      "text": "The last ATM withdrawal. A man in an operations fleece."
+    },
+    {
+      "id": "d2-06.closing.player.01",
+      "speaker": "player",
+      "text": "Her licence came out of her own personnel file, and the card went to the office."
+    },
+    {
+      "id": "d2-06.closing.player.02",
+      "speaker": "player",
+      "text": "The rule was changed under Darcy Maki's login. The man who said he never touches the script."
+    },
+    {
+      "id": "d2-06.closing.player.03",
+      "speaker": "player",
+      "text": "He told the drivers it was a party fund."
+    },
+    {
+      "id": "d2-06.closing.player.04",
+      "speaker": "player",
+      "text": "His fob, every night. Hers, twenty-two."
+    },
+    {
+      "id": "d2-06.closing.player.05",
+      "speaker": "player",
+      "text": "Thieves don't email head office asking someone to check."
+    },
+    {
+      "id": "d2-06.closing.player.06",
+      "speaker": "player",
+      "text": "The man at the ATM wore a manager's fleece."
+    },
+    {
+      "id": "d2-06.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Her name is on the account."
+    },
+    {
+      "id": "d2-06.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Logins at night, from her office, on her shift."
+    },
+    {
+      "id": "d2-06.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "There was no staff fund. The money had nowhere honest to go."
+    },
+    {
+      "id": "d2-06.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "And a log that records an account, not the fingers on the keyboard."
+    },
+    {
+      "id": "d2-06.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "Amira's GPS log won your first trial. She hasn't forgotten, and neither has Tyler Dupuis."
+    },
+    {
+      "id": "d2-06.recall.amadi.02",
+      "speaker": "amadi",
+      "text": "Amira testified on your first file, and you lost it anyway. She asked for you regardless. Don't make her regret it."
+    },
+    {
+      "id": "d2-06.recall.dupuis.01",
+      "speaker": "dupuis",
+      "text": "You got me off for a windshield I didn't break. Now get her off for tips she didn't take.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-06.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel, I remember you badgering a witness in this room. I haven't forgotten, and I won't be giving you the benefit of any doubt about it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-06.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel. Last time you were quick and you were right. I'd like both again."
+    },
+    {
+      "id": "d2-06.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. Last time you wandered. Today you will not wander.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-06.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. You beat me last time. I've brought every document this time, in order, with tabs."
+    },
+    {
+      "id": "d2-06.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. Twice now. I've started to think of you as a standing appointment."
+    },
+    {
+      "id": "d2-06.recall.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Counsel. Last time went my way. This time I brought even more paper."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-01-porch-light:win"
+      ],
+      "lines": [
+        "d2-06.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-01-porch-light:loss"
+      ],
+      "lines": [
+        "d2-06.recall.amadi.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-01-porch-light:win"
+      ],
+      "lines": [
+        "d2-06.recall.dupuis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-06.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-06.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-06.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "unless": [
+        "memory:achterberg:beaten-twice"
+      ],
+      "lines": [
+        "d2-06.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten-twice"
+      ],
+      "lines": [
+        "d2-06.recall.achterberg.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d2-06.recall.achterberg.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "dispatch-headset",
+    "name": "A Swiftbite dispatch headset",
+    "description": "Amira's old one, the foam worn through on the left ear. A strip of tape on the band in her handwriting: \"FOR THE LAWYER WHO CHECKED THE LOGS.\""
+  }
+}
