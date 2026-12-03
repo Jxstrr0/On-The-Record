@@ -106,12 +106,12 @@ DESK_TOP = 0.73
 DESK = {"x": (-1.0, 0.6), "y": (0.0, 0.75)}
 RUIZ = {"x": (-1.0, 0.6), "y": (0.8, 1.55)}
 
-# The memento shelves by the back wall, over the low shelf: two wall shelves
+# The memento shelves by the back wall, over the low shelf: three wall shelves
 # of six places each, plus three on top of the low shelf, filled in the order
 # the cases were finished, left to right as seen from the room
 # (art/office/mementos.py makes the models).
 SHELF_X = (1.9, 3.3)
-SHELF_TIERS = (1.22, 1.58)
+SHELF_TIERS = (1.22, 1.58, 1.94)
 MEMENTO_SLOTS = (
     [((3.3 - 0.12 - i * 0.232), Y0 + 0.12, z + 0.025) for z in SHELF_TIERS for i in range(6)]
     + [(x, Y0 + 0.2, 0.84) for x in (2.54, 2.28, 2.02)]
@@ -132,7 +132,7 @@ CAMERAS = [
     _cam("desk", (-0.25, -0.75, 1.55), (-0.25, 0.4, 0.74), 50, (900, 1000)),
     _cam("board", (0.3, -0.8, 1.4), (-2.3, -0.6, 1.3), 46, (900, 1000)),
     _cam("record", (-1.8, -1.7, 1.6), (X0, -1.7, 1.55), 52, (900, 1000)),
-    _cam("shelf", (2.6, -1.8, 1.45), (2.6, -3.5, 1.32), 50, (900, 1000)),
+    _cam("shelf", (2.6, -1.7, 1.55), (2.6, -3.5, 1.45), 52, (900, 1000)),
     _cam("window", (-0.2, -0.6, 1.5), (0.3, 12.0, 3.0), 54, (900, 1000)),
     _cam("door", (1.2, -1.0, 1.6), (X0, 1.5, 1.2), 50, (900, 1000)),
 ]
@@ -145,7 +145,7 @@ OBJECTS = [
     {"name": "phone", "label": "Phone", "at": (-0.85, 0.5, DESK_TOP + 0.05), "radius": 0.15, "camera": "desk", "action": "phone"},
     {"name": "board", "label": "Case board", "at": (-2.3, -0.6, 1.3), "radius": 0.7, "camera": "board", "action": "board"},
     {"name": "record", "label": "Record wall", "at": (X0, -1.7, 1.55), "radius": 1.0, "camera": "record", "action": "record"},
-    {"name": "shelf", "label": "Shelf", "at": (2.6, -3.3, 1.05), "radius": 0.8, "camera": "shelf", "action": "shelf"},
+    {"name": "shelf", "label": "Shelf", "at": (2.6, -3.3, 1.35), "radius": 0.9, "camera": "shelf", "action": "shelf"},
     {"name": "door", "label": "Door", "at": (X0, 1.5, 1.1), "radius": 0.7, "camera": "door", "action": "court"},
 ]
 
@@ -384,7 +384,7 @@ def build_shelf(b: kit.Builder) -> None:
             x += w + 0.004
     # a banker's box on top
     banker_box(b, 2.95, Y0 + 0.22, 0.84, 90)
-    # two wall shelves for the mementos, on steel brackets
+    # three wall shelves for the mementos, on steel brackets
     for z in SHELF_TIERS:
         b.box("ash", SHELF_X, (Y0 + 0.002, Y0 + 0.24), (z, z + 0.025))
         for x in (SHELF_X[0] + 0.15, SHELF_X[1] - 0.15):
