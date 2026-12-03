@@ -32,7 +32,7 @@ delivery apps are part of every case.
 
 ### Towns
 
-**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital),
+**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow),
 **Duckwater** (lake cottages, summer). Rural policing is the Northmark
 Provincial Police.
 
@@ -83,6 +83,8 @@ Provincial Police.
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
 | **Comfort at Home Care** | Home care agency; live-in caregivers; no gifts over $100, warnings in writing. | d3-01b |
+| **Ironbridge Cold Storage** | Refrigerated warehouse in Ironbridge; a flat roof coated silver in 2019, twelve skylights and all; an incident log nobody reads. | d3-02b |
+| **Silverline Coatings** | Roof coating contractor; invoices list everything it covered. | d3-02b |
 
 ## The justice system (simplified on purpose)
 

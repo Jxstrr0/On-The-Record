@@ -1297,6 +1297,83 @@
       "status": "cast",
       "voice": "Linda – Gentle Mom Storytime Voice",
       "voice_id": "0mLOQqwA3kovxF1ID7z6"
+    },
+    "duquette": {
+      "name": "Rafael Duquette",
+      "direction": "Crown at King's Bench (stage 3 on). A showman: plays to the jury box, warm and dangerous, enjoys himself. The Crown path's colleague.",
+      "status": "cast",
+      "voice": "Jae",
+      "voice_id": "quYBSltBVe10Ud9I6q9p"
+    },
+    "fairweather": {
+      "name": "Justice Colm Fairweather",
+      "direction": "King's Bench justice. Folksy, unhurried, kind to juries; a sudden edge on disclosure.",
+      "status": "cast",
+      "voice": "Bestfield",
+      "voice_id": "HH6Geddqgxuyy8tMZxuB"
+    },
+    "nyberg": {
+      "name": "Anders Nyberg",
+      "direction": "Apprentice electrician, 26. Polite, frightened, honest to a fault.",
+      "status": "cast",
+      "voice": "Isaac - Friendly, Kind & Conversational",
+      "voice_id": "IwvKQ5U1T8fo4Tj8CVZm"
+    },
+    "vickery": {
+      "name": "Cst. Tobias Vickery",
+      "direction": "Carrow Police traffic constable. Sure of himself; defensive when his own video is played.",
+      "status": "cast",
+      "voice": "Steve - Calm & Deep",
+      "voice_id": "lwEXiqfwr8LVieZr4gv0"
+    },
+    "beaudry": {
+      "name": "Det. Sgt. Rhonda Beaudry",
+      "direction": "Carrow Police drug section, the Crown's expert. Brisk, experienced, fair when pinned.",
+      "status": "cast",
+      "voice": "Nicola",
+      "voice_id": "BCSReyfiy8gGm10bXPSD"
+    },
+    "morin": {
+      "name": "Shaye Morin",
+      "direction": "Kody Lantz's ex, 25. Bitter about him, protective of the drivers he used.",
+      "status": "cast",
+      "voice": "Brittney - Conversational and Fun",
+      "voice_id": "BBGL1mJ66fANrjWTOM5c"
+    },
+    "hartwell": {
+      "name": "Wes Hartwell",
+      "direction": "Roofer, 44, now on a cane. Plain, proud; anger close to the surface.",
+      "status": "cast",
+      "voice": "Greg Belanger",
+      "voice_id": "xkjEupUimaDJL8C1opjh"
+    },
+    "tremblay": {
+      "name": "Nico Tremblay",
+      "direction": "Roofer's helper, 22. Loyal, nervous in a suit.",
+      "status": "cast",
+      "voice": "Jordan – Confident Male Social Creator",
+      "voice_id": "eqHvv2T6LnwyvBtloclR"
+    },
+    "mehta": {
+      "name": "Arjun Mehta",
+      "direction": "Refrigeration technician. Matter-of-fact; tells it once, exactly.",
+      "status": "cast",
+      "voice": "Shahid - Indian American Accent",
+      "voice_id": "K7dgBrqKg5sD1PZ5Nm1d"
+    },
+    "huxley": {
+      "name": "Ted Huxley",
+      "direction": "Facility manager, Ironbridge Cold Storage. Harried middle manager; covers for the owner until he can't.",
+      "status": "cast",
+      "voice": "Anthony - Customer Service and Podcast",
+      "voice_id": "LarzfwpmN5DivSRuH80W"
+    },
+    "esposito": {
+      "name": "Marion Esposito",
+      "direction": "Roofing safety consultant, the defence expert. Crisp, technical, honest when cornered.",
+      "status": "cast",
+      "voice": "Angela",
+      "voice_id": "Ld7ghgU0YfBCvWCKsFaM"
     }
   }
 }

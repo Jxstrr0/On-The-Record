@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 2 of 20 (slot 1: `d3-01a-bridge-deck`, `d3-01b-the-will`). Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 4 of 20 (slots 1 and 2). Crown: 0 of 20 |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,15 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.47.0.0.** Stage 3, slot 2 on the defence path.
+  *R. v. Nyberg* (`d3-02a-rental-car`): an apprentice electrician stopped
+  on Highway 6 with 412 fentanyl pills in the trunk of his cousin's rental;
+  did he know, or choose not to? A right-to-counsel motion, a blind-courier
+  defence (Fairweather, Duquette). *Hartwell v. Ironbridge Cold Storage*
+  (`d3-02b-skylight`): a roofer who fell through a skylight painted the same
+  silver as the roof; the owner ordered it, logged a near miss, and never
+  marked them; the roofer wasn't tied off (Venn, Strand). Planned prep with
+  good play wins 80% and 78%; no prep wins none. Eleven new voices cast.
 - **3 December 2026, 0.46.0.0.** Stage 3, slot 1 on the defence path: the
   first pair of King's Bench files. *R. v. Kerekes* (`d3-01a-bridge-deck`):
   a site foreman charged with criminal negligence after a labourer fell from
