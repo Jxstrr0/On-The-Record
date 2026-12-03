@@ -1,0 +1,34 @@
+# Status
+
+Where On the Record stands. Newest first. The plan is `docs/HANDOFF.md`;
+build stages are its section 11.
+
+## Current stage: 1 (pipeline proof) and 2 (bibles and first case), in parallel
+
+The handoff's working order (section 14): repo layout, Lombard review, pipeline
+proof, bibles and case file format, then the rules engine and case 1 in text.
+
+| Step | State |
+| --- | --- |
+| Repo layout, checks, Pages deploy | Done (0.0.1.0) |
+| Custom domain ontherecord.longlight.games | DNS line proposed in longlight-assets |
+| Lombard visual review | Not started |
+| Rules engine core (trial, issues board, actions) | Not started |
+| Case file format and validator | Not started |
+| Pipeline proof (headless Blender room corner, talking character) | Not started |
+| World, cast and writing bibles | Not started |
+| Case 1 script, playable in text | Not started |
+
+## Environment (checked 3 December 2026)
+
+Claude cloud workspace: 4 CPU cores, about 15 GB memory, no GPU. `bpy` 5.3.0
+installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
+`ambientcg.com` and `extensions.blender.org` answer. MPFB headless not yet
+proven.
+
+## Log
+
+- **3 December 2026, 0.0.1.0.** Repo set up: Vite + TypeScript + three.js,
+  title card in the Longlight brand, seeded RNG with a purity test, repo check
+  (privacy shapes, VERSION, credits), Check and deploy workflow, Release
+  workflow.

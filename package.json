@@ -1,0 +1,25 @@
+{
+  "name": "on-the-record",
+  "private": true,
+  "version": "0.0.1",
+  "description": "On the Record, a courtroom career game by Longlight Interactive. Players see the four-number version in VERSION.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test && node tools/check-repo.mjs && npm run build"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
+  }
+}

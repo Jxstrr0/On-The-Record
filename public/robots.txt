@@ -1,0 +1,4 @@
+# On the Record is unreleased: nothing public until 1.0.
+# Please don't index the work-in-progress builds.
+User-agent: *
+Disallow: /

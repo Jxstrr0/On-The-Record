@@ -1,0 +1,32 @@
+# Release: when VERSION changes on main, publish a GitHub Release v<VERSION>,
+# so the studio site can show the game's newest version later.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.head_commit.message }}
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          if gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v$v already exists"; exit 0
+          fi
+          first_line="$(printf '%s\n' "$TITLE" | head -n1)"
+          gh release create "v$v" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "v$v: $first_line" --notes "Build $v. See docs/STATUS.md for what changed."
