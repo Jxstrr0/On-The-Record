@@ -42,7 +42,7 @@ Provincial Police, which has a marine unit on the lake.
 | --- | --- | --- |
 | **Swiftbite Delivery** | Food delivery app; red jackets with a lightning fork (managers wear navy fleeces). Carrow office on Gault Street; drivers' tips are pooled by a script only an administrator can change (d2-06). The app sends "running late" messages in threes and logs every tap; the driver handbook says to pull over to accept orders (c2-08). | d1-01 |
 | **Northmark Mutual** | Car and home insurer. | d1-01 |
-| **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
+| **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. Sells Hearthline space heaters; keeps returns records for ninety days, with no reasons noted (s4-03b). | d1-02, s4-03b |
 | **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule was "no police unless somebody's bleeding" until the Thibodeau trial; now staff call the police for anyone who won't leave, and the back steps have a salt log. | d1-03, d2-08 |
 | **Midnight Perogy** | Food truck, Fridays till three. | d1-03 |
 | **Rennick Holdings** | Carl Rennick's rental company; a fourplex on Ferry Street in the Flats, and the old bakery building on Ferry Street with a basement commissary of rented walk-in coolers (d2-02). | d1-04 |
@@ -102,7 +102,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Pratt's phone repair** | One-counter phone and laptop repair shop on Quarter Street in the Flats, with a back room. | c3-06b |
 | **The pit road and the Range Road 236 culvert** | A gravel pit off Township Road 368 near Pellam, where couples park; north of it, a big culvert where Range Road 236 crosses the creek, silt on the north side. | c3-07a |
 | **Juniper Lane** | A gravel lane where Calder Heights gives way to acreages along the creek; children ride it home from school. A landscaping yard behind a six-foot fence, doorbell cameras across the lane, a creek path where loose dogs get reported. | c3-08a |
-| **Kinsella Lake** | A fishing lake four hours north of Carrow up Highway 9; cabins reached by boat in summer. The provincial police marine unit patrols it. | c3-08b |
+| **Kinsella Lake** | A fishing lake four hours north of Carrow up Highway 9; cabins reached by boat in summer. The provincial police marine unit patrols it. The Castellane and Ekholm families share a cabin there over long weekends, with a dock (s4-03a). | c3-08b, s4-03a |
 | **Sallow Creek compressor station** | Prairieline Gas Transmission's station in a field thirty kilometres east of Carrow; runs itself at night with one roving operator. Unit 2 building: local panel by the east door, fuel gas bypass forty metres away (handwheel, fourteen turns, padlocked). Side gate on a technicians' keypad code. | c3-09a |
 | **Sallow River Casino** | Carrow's casino, with a high-limit room and player cards that log every visit. Clive Ellery lost $1.6 million there. | c3-09b |
 | **Kerrigan's rooming house** | Nine rooms on Willow Street in the Flats; a shared kitchen; an office by the front door with the rent book, a cash box and a brass doorstop. Stair light out since Christmas. | c3-10a |
@@ -132,6 +132,11 @@ Provincial Police, which has a marine unit on the lake.
 | **Carrow Public Schools transportation** | Runs the city's school buses from a yard in Ironbridge; safe-driving pins every year; a dispatch desk. | s4-01b |
 | **Carrow International Airport** | The city's airport. Border services officers run primary and secondary inspection; the secondary area has cameras with no sound and a temporary exhibit locker that doesn't lock. Ramp agents move bags from planes to the belts. In May of the year of s4-02a, two ramp agents were charged with pulling loaded bags of unknowing passengers off the line before customs; the ring marked those bags with an orange dot on the carry handle at the airport down south. | s4-02a |
 | **Prairie Gate Grain** | Grain company with a terminal in Ironbridge beside the rail yards: bins, a conveyor gallery across their tops, bucket elevators. A housekeeping rule of one-eighth of an inch of dust. Lockout sheets kept in a binder in the millwright shop, with columns for who isolated, who verified at the machine and the safety manager's review the next morning. Badge readers log every entry. | s4-02b |
+| **Larkspur Nickel** | Publicly traded junior mining company; an exploration camp up north (the Fennimore property) reached by helicopter. Drill results go out in a news release before the market opens. Its vice-president of exploration is Lars Ekholm. Taken over by Ironstone Mining at $2.05 a share the Saturday after Labour Day in the year of s4-03a. | s4-03a |
+| **Ironstone Mining** | Larger mining company; made a confidential offer for Larkspur on the Thursday before Labour Day; its helicopters carry the company's colours. | s4-03a |
+| **Northmark Securities Commission** | The province's securities regulator. Its investigators run trading analyses after every big announcement and "request" interviews by letter, with a summons as the next step. | s4-03a |
+| **Sallow Securities** | Retail brokerage downtown; advisers keep a dated note of every client call; every order and change kept to the second. Hamish Pryor is an adviser there. | s4-03a |
+| **Hearthline Appliances** | Maker of small heaters and fans. The Snug 1500 space heater (sold at Ashdown Hardware) has a tip-over switch; in 2023 its plunger changed from rev A to rev B, glass-filled nylon, as a running change with no recall, after an engineering memo that rev A could stick on carpet (3 in 20). About 90,000 rev A heaters are still in homes. | s4-03b |
 
 ## The justice system (simplified on purpose)
 
@@ -145,7 +150,7 @@ recognisably Canadian, never a law lesson.
 | **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit, a property crimes unit. Licence plate readers on the main arteries (Tamblyn Road among them, d3-09b). |
-| **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). |
+| **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). The first crew's captain writes a run report that night (s4-03b). |
 | **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b) and, under a warrant, truck engine modules (c3-03b); photo lineups run double-blind (d3-05a). |
 | **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). |
 | **Legal Aid Northmark** | Where many first clients come from. |

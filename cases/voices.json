@@ -2928,6 +2928,97 @@
       "status": "cast",
       "voice": "Ted X - Crisp, Modern Commercial & Ad",
       "voice_id": "zmoKyttV2mYY9o24linz"
+    },
+    "jasper": {
+      "name": "Jasper Castellane",
+      "direction": "46, runs a flooring company. Blunt, plain-spoken, a little sheepish; exasperated rather than angry. Prairie working man.",
+      "status": "cast",
+      "voice": "Michael Bruce Currie",
+      "voice_id": "mycxnd6Gvc2p91rd00BI"
+    },
+    "ekholm": {
+      "name": "Lars Ekholm",
+      "direction": "40s, mining geologist and executive. Careful, nervous, guilty; chooses words slowly and hedges.",
+      "status": "cast",
+      "voice": "Aaron - Educational",
+      "voice_id": "D7u5tN2bpWtEVjAD7c1M"
+    },
+    "pryor": {
+      "name": "Hamish Pryor",
+      "direction": "30s investment adviser. Breezy, salesy, a little too casual for court.",
+      "status": "cast",
+      "voice": "Dovvy west coast Canada/USA",
+      "voice_id": "19RpI2OM42MzPGEGlFzN"
+    },
+    "sokol": {
+      "name": "Dagny Sokol",
+      "direction": "Securities commission investigator. Precise, even, numbers-first; never raises her voice.",
+      "status": "cast",
+      "voice": "Founder lisa",
+      "voice_id": "iOI1VnXusP7XCIaXVIgU"
+    },
+    "isla": {
+      "name": "Isla Ekholm",
+      "direction": "17. Nervous, honest, a bit mumbly; does not want to be there.",
+      "status": "cast",
+      "voice": "Sweet Ivy",
+      "voice_id": "EapfDLltFBB0FczFoInh"
+    },
+    "oduro": {
+      "name": "Dr. Verity Oduro",
+      "direction": "Finance professor. Warm, lucid, a born explainer; concedes points cleanly.",
+      "status": "cast",
+      "voice": "AmaraUg - Calm and Educative",
+      "voice_id": "haNz8LA7av3gVYwpvWKM"
+    },
+    "maeve": {
+      "name": "Maeve Castellane",
+      "direction": "40s, Jasper's wife and Lars's sister. Dry, loyal, hurt; steady under pressure.",
+      "status": "cast",
+      "voice": "Katie - Expressive Audiobook Storyteller",
+      "voice_id": "IJxm2BPzAbIAYPy6kY6Q"
+    },
+    "greer": {
+      "name": "Greer Roebuck",
+      "direction": "32, care aide and single mother. Exhausted, raw, fierce about her daughter; close to tears but never performs them.",
+      "status": "cast",
+      "voice": "Maryanne",
+      "voice_id": "wGkDFmrqhadewOUJsHKq"
+    },
+    "rusk": {
+      "name": "Fintan Rusk",
+      "direction": "50s former quality technician. Plain, a little bitter, very sure of his numbers.",
+      "status": "cast",
+      "voice": "Russell Brooks Thriller Author",
+      "voice_id": "2HZvcbm9kkULApl6zrY5"
+    },
+    "wojcik": {
+      "name": "Dr. Kasimir Wojcik",
+      "direction": "Electrical engineer, plaintiff expert. Methodical, quietly pointed; likes a clean analogy.",
+      "status": "cast",
+      "voice": "Brett - Clear Articulate Intelligent",
+      "voice_id": "TY47BljSFObJQm1lZS1E"
+    },
+    "quenneville": {
+      "name": "Dr. Merritt Quenneville",
+      "direction": "Hearthline engineering expert. Polished, confident, careful to stay inside his report.",
+      "status": "cast",
+      "voice": "Owen - Calm, Trustworthy Narrator",
+      "voice_id": "83MXTnoLsr3jX4Sl4gL4"
+    },
+    "klassen": {
+      "name": "Dorothea Klassen",
+      "direction": "Vice-president of product safety. Corporate, controlled, clipped; cracks only when cornered.",
+      "status": "cast",
+      "voice": "Carri Wohlwend",
+      "voice_id": "qlNCLpOu84haTheeDPY3"
+    },
+    "voth": {
+      "name": "Capt. Emrys Voth",
+      "direction": "Fire captain, 50s. Gruff, honest, practical; sticks to what he saw.",
+      "status": "cast",
+      "voice": "Johnny B - Mature Male Calm Confident",
+      "voice_id": "iAQ8JnVyb6JWIhvcjWww"
     }
   }
 }
