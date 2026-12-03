@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 6 of 20 (slots 1 to 3) |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 8 of 20 (slots 1 to 4) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,22 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.59.0.0.** Stage 3, Crown slot 4: the Crown's first
+  juries, difficulty 4. *R. v. Dobrev* (the stairwell, Venn, Feist): a letter
+  carrier struck with a lug wrench in his building's back stairwell named his
+  neighbour on video three days later, and his brain injury has been taking
+  his memory ever since. The Crown asks to admit the hospital video for its
+  truth (necessary, and reliable if the chart shows he was clear), then
+  builds around the gap: "the bar" said before anyone suggested it, a store
+  camera, the empty jack kit and a 6:14 text. Feist answers with the
+  neighbour who said "5B" first. *R. v. Petit* (the overpass, Rao, Haldane):
+  three teenagers, a rock off a Highway 6 overpass, a hoist operator's jaw
+  broken. The jury needn't agree whose hand let go if he carried it up and
+  counted it down; a deleted phone video, granite on his sleeves and two
+  earlier 911 calls carry it, against the co-accused's youth-court deal.
+  Nine new voices cast (no credits spent); Holm, Brightwater, Gagnon and
+  Vickery return. Balance (300 runs, prepared expert / average): stairwell
+  93% / 85%, overpass 86% / 75%. Each has a hung-jury scene.
 - **3 December 2026, 0.58.0.0.** Stage 3, Crown slot 3, both judge alone,
   difficulty 4. *R. v. Somers* (the clinic): a physiotherapist billed a
   transit workers' benefits plan for visits that never happened, fourteen

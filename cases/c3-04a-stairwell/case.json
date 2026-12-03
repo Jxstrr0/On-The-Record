@@ -1,0 +1,1859 @@
+{
+  "id": "c3-04a-stairwell",
+  "title": "R. v. Dobrev",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Aggravated assault",
+    "summary": "At about 6:05 on a February morning, Gareth Fennell, 52, a letter carrier on his way to work, was struck on the head in the back stairwell of the Harbison, a six-storey walk-up on Ferry Street in the Flats. A neighbour found him minutes later between the third and fourth floors with a fractured skull. Three days later, in Westbank General, he told Det. Cst. Brightwater on video that the man who hit him with a steel bar was Nik Dobrev from 5B, who had been served an eviction notice the day before after Gareth's complaints. That was ten months ago. Gareth's brain injury has been taking his memory with it ever since. At the preliminary inquiry he thought it was Dobrev. Today he remembers locking his door and nothing after. Dobrev, 31, says he was leaving for work. Twelve jurors will decide.",
+    "client": "glenda",
+    "prepDays": 7,
+    "lines": [
+      "c3-04a.intake.crake.01",
+      "c3-04a.intake.player.01",
+      "c3-04a.intake.crake.02",
+      "c3-04a.intake.glenda.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-04a.outcome.venn.01",
+      "c3-04a.outcome.glenda.01",
+      "c3-04a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-04a.outcome.venn.02",
+      "c3-04a.outcome.glenda.02",
+      "c3-04a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-04a.outcome.venn.03",
+      "c3-04a.outcome.glenda.03",
+      "c3-04a.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-04a.outcome.venn.04",
+      "c3-04a.outcome.glenda.04",
+      "c3-04a.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-04a.outcome.venn.05",
+      "c3-04a.outcome.glenda.05",
+      "c3-04a.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "fennell",
+      "name": "Gareth Fennell",
+      "role": "the complainant, 52, letter carrier"
+    },
+    {
+      "id": "glenda",
+      "name": "Glenda Fennell",
+      "role": "Gareth's sister"
+    },
+    {
+      "id": "holm",
+      "name": "Seamus Holm",
+      "role": "paramedic, Carrow EMS",
+      "recurring": true
+    },
+    {
+      "id": "brightwater",
+      "name": "Det. Cst. Hana Brightwater",
+      "role": "Carrow Police Service, major crimes",
+      "recurring": true
+    },
+    {
+      "id": "gagnon",
+      "name": "Cst. Josée Gagnon",
+      "role": "Carrow Police Service, forensic identification",
+      "recurring": true
+    },
+    {
+      "id": "kinney",
+      "name": "Ross Kinney",
+      "role": "property manager, the Harbison"
+    },
+    {
+      "id": "lumsden",
+      "name": "Odette Lumsden",
+      "role": "tenant of 4A, the Harbison, 70"
+    },
+    {
+      "id": "dobrev",
+      "name": "Nik Dobrev",
+      "role": "the accused, 31, tenant of 5B"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "ev:video",
+      "fact:neighbour-said"
+    ],
+    "themes": [
+      {
+        "id": "memory",
+        "label": "A memory that keeps changing",
+        "issues": [
+          "word"
+        ],
+        "lines": [
+          "c3-04a.opening.feist.01"
+        ]
+      },
+      {
+        "id": "everyone-knew",
+        "label": "Everybody knew about 5B",
+        "issues": [
+          "word",
+          "who"
+        ],
+        "lines": [
+          "c3-04a.opening.feist.02"
+        ]
+      },
+      {
+        "id": "half-the-flats",
+        "label": "Half the Flats owns that hoodie",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-04a.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "who",
+      "name": "Who",
+      "question": "Was the man in the stairwell Nik Dobrev?",
+      "start": 41
+    },
+    {
+      "id": "word",
+      "name": "His own words",
+      "question": "Can the jury rely on what Gareth said before his memory went?",
+      "start": 39
+    },
+    {
+      "id": "harm",
+      "name": "Endangered his life",
+      "question": "Did the attack wound him or endanger his life, not just hurt him?",
+      "start": 66
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:video"
+    ],
+    "leads": [
+      {
+        "id": "fennell",
+        "label": "Visit Gareth and his sister",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Glenda kept a notebook.",
+        "summary": "Gareth is polite, slow and frightened of the gaps. He remembers locking his door. Glenda's notebook has an entry for every visit since February. March 2: \"Nik. 5B. The bar. Grey hoodie, the hockey one.\" April: \"Says it was in the stairs. Thinks it was Nik.\" June: \"Doesn't know.\" Every entry is dated, and none of them reads like coaching.",
+        "reveals": [
+          "ev:notebook"
+        ],
+        "lines": [
+          "c3-04a.lead.fennell.01"
+        ]
+      },
+      {
+        "id": "chart",
+        "label": "Pull the hospital chart",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What state was he in when he spoke on video?",
+        "summary": "Westbank General: a depressed skull fracture and a bleed on the brain, surgery that night, \"life-threatening on arrival\". On day 3, at 9:30, an hour before the video: \"Alert, oriented to person, place and time. Last pain medication 04:00.\" The surgeon's note on day 40: delayed memory loss after the injury is expected and may worsen.",
+        "reveals": [
+          "ev:chart"
+        ],
+        "lines": [
+          "c3-04a.lead.player.01"
+        ]
+      },
+      {
+        "id": "holm",
+        "label": "Talk to the paramedic",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Seamus Holm took Gareth to Westbank General.",
+        "summary": "Seamus Holm's run sheet has Gareth's words at 6:16 in quotation marks: \"Five B. The bar.\" He's honest about what came first. A woman in a housecoat on the landing above, Odette Lumsden from 4A, was saying \"It's that one from 5B, I bet, it's that one\" before Gareth said a word. \"The bar\" was his own.",
+        "reveals": [
+          "ev:runsheet"
+        ],
+        "lines": [
+          "c3-04a.lead.holm.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:neighbour-said"
+          ],
+          "note": "Seamus Holm's run sheet: Odette Lumsden said \"It's that one from 5B, I bet\" on the landing before Gareth Fennell said \"Five B. The bar.\""
+        }
+      },
+      {
+        "id": "market",
+        "label": "Get the corner store's camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Ferry Street Market looks across at the Harbison.",
+        "summary": "Ferry Street Market's outside camera covers the Harbison's side door and lot. At 6:09 a man in a grey Ironbridge Railers hoodie, hood up, comes out of the side door fast, carrying something long in his right hand, and gets into a silver hatchback registered to Nik Dobrev. It leaves at 6:10. The front door, which Dobrev usually uses, is out of the camera's view.",
+        "reveals": [
+          "ev:camera"
+        ],
+        "lines": [
+          "c3-04a.lead.player.02"
+        ]
+      },
+      {
+        "id": "iron",
+        "label": "Get forensic identification on the bar",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Cst. Gagnon searched the dumpsters.",
+        "summary": "Cst. Gagnon found a lug wrench in the Harbison's dumpster at noon: Gareth's blood on the bent end, no usable prints. Under a warrant, the spare tire well of Dobrev's hatchback has its jack and the bag it came in, and no lug wrench. The wrench in the dumpster is the same maker's pattern, stamped with the part number for that car's kit.",
+        "reveals": [
+          "ev:wrench"
+        ],
+        "lines": [
+          "c3-04a.lead.gagnon.01"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Get Dobrev's phone",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A production order for that morning.",
+        "summary": "At 6:14, four minutes after the car left, Dobrev texted his brother Stoyan: \"Rat in 4C is done calling Kinney.\" Stoyan: \"what did u do.\" No answer. Gareth lives in 4C. The car wash's scheduling app on his phone shows his shift that day started at 9:00.",
+        "reveals": [
+          "ev:phone"
+        ],
+        "lines": [
+          "c3-04a.lead.player.03"
+        ]
+      },
+      {
+        "id": "kinney",
+        "label": "Interview the property manager",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Ross Kinney served the eviction notice.",
+        "summary": "Ross Kinney served Dobrev a two-month notice the day before, after Gareth's third complaint about traffic in and out of 5B at night. Kinney is candid about Gareth too: \"He complained about everybody. The lights, the smell, the dryer. He's the building's hall monitor.\" Dobrev told Kinney at the door, \"Tell 4C he'll be sorry.\"",
+        "reveals": [
+          "ev:eviction"
+        ],
+        "lines": [
+          "c3-04a.lead.kinney.01"
+        ]
+      },
+      {
+        "id": "lobby",
+        "label": "Check the Harbison's own cameras",
+        "kind": "records",
+        "days": 1,
+        "teaser": "There are two in the lobby.",
+        "summary": "Both lobby cameras have been dead since the spring before. Kinney asked the owners for new ones twice. Nothing recorded.",
+        "reveals": [],
+        "lines": [
+          "c3-04a.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-video",
+      "label": "Admit Gareth Fennell's hospital statement for its truth",
+      "argument": "Mr. Fennell can no longer remember the attack, through no fault of anyone's but the attacker's, so his statement is necessary. It's reliable enough to go to the jury: it was recorded on video, start to finish; Det. Cst. Brightwater asked open questions and never suggested a name; the chart shows he was alert and oriented and had had no pain medication for five and a half hours; and the defence can cross-examine him on whatever he does remember.",
+      "requires": [
+        "ev:chart"
+      ],
+      "grantedLines": [
+        "c3-04a.motion.venn.01"
+      ],
+      "deniedLines": [
+        "c3-04a.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to assault causing bodily harm",
+    "terms": "Dobrev pleads guilty to assault causing bodily harm. A joint submission of eighteen months in jail and three years' probation with no contact with Gareth Fennell or the Harbison. The aggravated assault charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:camera",
+        "ev:wrench",
+        "ev:phone",
+        "ev:eviction"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-04a.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-bar",
+      "label": "\"The bar\"",
+      "summary": "On the landing, with a neighbour saying \"5B\", Gareth said something nobody else did: \"the bar\". The bar was a lug wrench, and it came out of Nik Dobrev's car.",
+      "shift": {
+        "word": 4
+      },
+      "themes": [
+        {
+          "id": "his-own-words",
+          "label": "Words nobody gave him",
+          "issues": [
+            "word"
+          ],
+          "lines": [
+            "c3-04a.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-right-wrench",
+          "label": "The right wrench",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-04a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "done-calling",
+      "label": "Done calling",
+      "summary": "Gareth complained, Dobrev got an eviction notice, said 4C would be sorry, and four minutes after he drove away texted his brother that the rat in 4C was done calling.",
+      "requires": [
+        "ev:phone"
+      ],
+      "shift": {
+        "who": 5
+      },
+      "themes": [
+        {
+          "id": "he-said-sorry",
+          "label": "\"He'll be sorry\"",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-04a.opening.player.03"
+          ]
+        },
+        {
+          "id": "four-minutes",
+          "label": "Four minutes later",
+          "issues": [
+            "who",
+            "word"
+          ],
+          "lines": [
+            "c3-04a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-notebook",
+      "label": "Glenda's notebook",
+      "summary": "Gareth's memory didn't change because anybody fed him. It faded the way his surgeon said it would, and his sister wrote down every step of it.",
+      "requires": [
+        "ev:notebook"
+      ],
+      "shift": {
+        "word": 4
+      },
+      "themes": [
+        {
+          "id": "march-second",
+          "label": "March 2",
+          "issues": [
+            "word"
+          ],
+          "lines": [
+            "c3-04a.opening.player.05"
+          ]
+        },
+        {
+          "id": "it-faded",
+          "label": "It faded",
+          "issues": [
+            "word"
+          ],
+          "lines": [
+            "c3-04a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "fennell",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "fen-door",
+          "topic": "That morning",
+          "lines": [
+            "c3-04a.direct.player.01",
+            "c3-04a.direct.fennell.01"
+          ],
+          "effects": {
+            "harm": 4,
+            "word": 2
+          }
+        },
+        {
+          "id": "fen-before",
+          "topic": "Before",
+          "lines": [
+            "c3-04a.direct.player.02",
+            "c3-04a.direct.fennell.02"
+          ],
+          "effects": {
+            "word": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fen-x-complaints",
+          "kind": "question",
+          "topic": "Complaints",
+          "lines": [
+            "c3-04a.cross.feist.01",
+            "c3-04a.cross.fennell.01"
+          ],
+          "effects": {
+            "word": -3
+          }
+        },
+        {
+          "id": "fen-x-pressed",
+          "kind": "press",
+          "topic": "Can't remember",
+          "lines": [
+            "c3-04a.cross.feist.02",
+            "c3-04a.cross.fennell.02"
+          ],
+          "effects": {
+            "word": -4
+          },
+          "composure": 25,
+          "holdLines": [
+            "c3-04a.cross.fennell.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holm",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:holm"
+      ],
+      "direct": [
+        {
+          "id": "hol-words",
+          "topic": "What he said",
+          "lines": [
+            "c3-04a.direct.player.03",
+            "c3-04a.direct.holm.01"
+          ],
+          "effects": {
+            "word": 6,
+            "who": 2
+          }
+        },
+        {
+          "id": "hol-injury",
+          "topic": "The injury",
+          "lines": [
+            "c3-04a.direct.player.04",
+            "c3-04a.direct.holm.02"
+          ],
+          "effects": {
+            "harm": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hol-x-lumsden",
+          "kind": "impeach",
+          "topic": "She said it first",
+          "lines": [
+            "c3-04a.cross.feist.03",
+            "c3-04a.cross.holm.01"
+          ],
+          "effects": {
+            "word": -6,
+            "who": -2
+          },
+          "composure": 15,
+          "credibility": 15,
+          "requires": [
+            "fact:neighbour-said"
+          ],
+          "after": "said:hol-words"
+        }
+      ]
+    },
+    {
+      "id": "brightwater",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "bri-how",
+          "topic": "How she asked",
+          "lines": [
+            "c3-04a.direct.player.05",
+            "c3-04a.direct.brightwater.01"
+          ],
+          "effects": {
+            "word": 5
+          }
+        },
+        {
+          "id": "bri-said",
+          "topic": "What he said",
+          "lines": [
+            "c3-04a.direct.player.06",
+            "c3-04a.direct.brightwater.02"
+          ],
+          "effects": {
+            "word": 9,
+            "who": 8
+          },
+          "requires": [
+            "granted:admit-video"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "bri-x-landing",
+          "kind": "impeach",
+          "topic": "The landing",
+          "lines": [
+            "c3-04a.cross.feist.04",
+            "c3-04a.cross.brightwater.01"
+          ],
+          "effects": {
+            "word": -4
+          },
+          "composure": 10,
+          "credibility": 10,
+          "requires": [
+            "fact:neighbour-said"
+          ],
+          "after": "said:bri-how"
+        },
+        {
+          "id": "bri-x-drugs",
+          "kind": "question",
+          "topic": "In hospital",
+          "lines": [
+            "c3-04a.cross.feist.05",
+            "c3-04a.cross.brightwater.02"
+          ],
+          "effects": {
+            "word": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "gagnon",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:iron"
+      ],
+      "direct": [
+        {
+          "id": "gag-wrench",
+          "topic": "The wrench",
+          "lines": [
+            "c3-04a.direct.player.07",
+            "c3-04a.direct.gagnon.01"
+          ],
+          "effects": {
+            "who": 9
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "gag-x-prints",
+          "kind": "question",
+          "topic": "No prints",
+          "lines": [
+            "c3-04a.cross.feist.06",
+            "c3-04a.cross.gagnon.01"
+          ],
+          "effects": {
+            "who": -3
+          }
+        },
+        {
+          "id": "gag-x-common",
+          "kind": "question",
+          "topic": "Common part",
+          "lines": [
+            "c3-04a.cross.feist.07",
+            "c3-04a.cross.gagnon.02"
+          ],
+          "effects": {
+            "who": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kinney",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "requires": [
+        "lead:kinney"
+      ],
+      "direct": [
+        {
+          "id": "kin-notice",
+          "topic": "The notice",
+          "lines": [
+            "c3-04a.direct.player.08",
+            "c3-04a.direct.kinney.01"
+          ],
+          "effects": {
+            "who": 8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kin-x-monitor",
+          "kind": "question",
+          "topic": "Hall monitor",
+          "lines": [
+            "c3-04a.cross.feist.08",
+            "c3-04a.cross.kinney.01"
+          ],
+          "effects": {
+            "who": -3,
+            "word": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lumsden",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "lum-said",
+          "topic": "What she said",
+          "lines": [
+            "c3-04a.direct.feist.01",
+            "c3-04a.direct.lumsden.01"
+          ],
+          "effects": {
+            "word": -6,
+            "who": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lum-x-voice",
+          "kind": "question",
+          "topic": "What she heard",
+          "lines": [
+            "c3-04a.cross.player.01",
+            "c3-04a.cross.lumsden.01"
+          ],
+          "effects": {
+            "who": 5,
+            "word": 5
+          }
+        },
+        {
+          "id": "lum-x-bar",
+          "kind": "question",
+          "topic": "The bar",
+          "lines": [
+            "c3-04a.cross.player.02",
+            "c3-04a.cross.lumsden.02"
+          ],
+          "effects": {
+            "word": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "dobrev",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "dob-work",
+          "topic": "Going to work",
+          "lines": [
+            "c3-04a.direct.feist.02",
+            "c3-04a.direct.dobrev.01"
+          ],
+          "effects": {
+            "who": -7
+          }
+        },
+        {
+          "id": "dob-wrench",
+          "topic": "The wrench",
+          "lines": [
+            "c3-04a.direct.feist.03",
+            "c3-04a.direct.dobrev.02"
+          ],
+          "effects": {
+            "who": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dob-x-door",
+          "kind": "impeach",
+          "topic": "The side door",
+          "lines": [
+            "c3-04a.cross.player.03",
+            "c3-04a.cross.dobrev.01"
+          ],
+          "effects": {
+            "who": 9
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:camera"
+          ],
+          "after": "said:dob-work"
+        },
+        {
+          "id": "dob-x-shift",
+          "kind": "impeach",
+          "topic": "Nine o'clock",
+          "lines": [
+            "c3-04a.cross.player.04",
+            "c3-04a.cross.dobrev.02"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "composure": 20,
+          "credibility": 20,
+          "requires": [
+            "ev:phone"
+          ],
+          "after": "said:dob-work"
+        },
+        {
+          "id": "dob-x-text",
+          "kind": "question",
+          "topic": "Done calling",
+          "lines": [
+            "c3-04a.cross.player.05",
+            "c3-04a.cross.dobrev.03"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "requires": [
+            "ev:phone"
+          ]
+        },
+        {
+          "id": "dob-x-sorry",
+          "kind": "question",
+          "topic": "He'll be sorry",
+          "lines": [
+            "c3-04a.cross.player.06",
+            "c3-04a.cross.dobrev.04"
+          ],
+          "effects": {
+            "who": 4
+          },
+          "requires": [
+            "ev:eviction"
+          ]
+        },
+        {
+          "id": "dob-x-press",
+          "kind": "press",
+          "topic": "Ten months",
+          "lines": [
+            "c3-04a.cross.player.07",
+            "c3-04a.cross.dobrev.05"
+          ],
+          "effects": {
+            "who": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-04a.cross.dobrev.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-04a.broken.dobrev.01"
+        ],
+        "effects": {
+          "who": 14,
+          "word": 6,
+          "harm": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "video-ex",
+      "name": "Gareth Fennell's hospital statement",
+      "description": "Video, 22 minutes, day 3, 10:31 a.m. Q: \"Tell me what happened.\" A: \"... a grey hoodie, the hockey one ... it was Nik. 5B. He said 'You had to keep calling' and he swung a bar at me.\" No name suggested.",
+      "side": "claim",
+      "through": [
+        "brightwater",
+        "fennell"
+      ],
+      "effects": {
+        "word": 8,
+        "who": 6
+      },
+      "requires": [
+        "granted:admit-video"
+      ],
+      "lines": [
+        "c3-04a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "runsheet-ex",
+      "name": "The paramedic's run sheet",
+      "description": "Carrow EMS, 06:16: pt states \"Five B. The bar.\" Depressed skull fx L parietal, unequal pupils, otorrhea. Priority: life-threatening.",
+      "side": "claim",
+      "through": [
+        "holm"
+      ],
+      "effects": {
+        "word": 4,
+        "harm": 5
+      },
+      "requires": [
+        "ev:runsheet"
+      ],
+      "lines": [
+        "c3-04a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "camera-ex",
+      "name": "Ferry Street Market camera",
+      "description": "06:09:12: a man in a grey Ironbridge Railers hoodie, hood up, leaves the Harbison's side door carrying a long object in his right hand. 06:09:40: enters a silver hatchback (plate registered to N. Dobrev). 06:10:05: vehicle leaves.",
+      "side": "claim",
+      "through": [
+        "dobrev",
+        "kinney"
+      ],
+      "effects": {
+        "who": 8
+      },
+      "requires": [
+        "ev:camera"
+      ],
+      "lines": [
+        "c3-04a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "wrench-ex",
+      "name": "The lug wrench and the empty kit",
+      "description": "Lug wrench from the Harbison dumpster, Fennell's blood on the bent end, part number matching the jack kit of the accused's hatchback. The kit from the accused's car: jack and bag, no wrench.",
+      "side": "claim",
+      "through": [
+        "gagnon",
+        "dobrev"
+      ],
+      "effects": {
+        "who": 8
+      },
+      "requires": [
+        "ev:wrench"
+      ],
+      "lines": [
+        "c3-04a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "text-ex",
+      "name": "The 6:14 text",
+      "description": "N. Dobrev to Stoyan Dobrev, 06:14: \"Rat in 4C is done calling Kinney.\" 06:15: \"what did u do.\" No reply.",
+      "side": "claim",
+      "through": [
+        "dobrev"
+      ],
+      "effects": {
+        "who": 9
+      },
+      "requires": [
+        "ev:phone"
+      ],
+      "lines": [
+        "c3-04a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "notebook-ex",
+      "name": "Glenda Fennell's notebook",
+      "description": "Dated entries, Feb 28 to Nov. March 2: \"Nik. 5B. The bar. Grey hoodie, the hockey one.\" April 18: \"Says the stairs. Thinks it was Nik.\" June 9: \"Doesn't know.\"",
+      "side": "claim",
+      "through": [
+        "fennell",
+        "brightwater"
+      ],
+      "effects": {
+        "word": 6
+      },
+      "requires": [
+        "ev:notebook"
+      ],
+      "lines": [
+        "c3-04a.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "chart-ex",
+      "name": "The hospital chart",
+      "description": "Depressed skull fracture, subdural bleed; surgery; \"life-threatening on arrival\". Day 3, 09:30: \"Alert, oriented x3. Last analgesia 04:00.\" Day 40: \"Delayed memory loss expected; may progress.\"",
+      "side": "claim",
+      "through": [
+        "fennell",
+        "brightwater"
+      ],
+      "effects": {
+        "harm": 8,
+        "word": 4
+      },
+      "requires": [
+        "ev:chart"
+      ],
+      "lines": [
+        "c3-04a.exhibit.player.07"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-bar",
+      "party": "claim",
+      "label": "\"The bar\"",
+      "issue": "word",
+      "delta": 8,
+      "needs": [
+        "said:hol-words"
+      ],
+      "lines": [
+        "c3-04a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-video",
+      "party": "claim",
+      "label": "Three days after",
+      "issue": "word",
+      "delta": 9,
+      "needs": [
+        "exhibit:video-ex"
+      ],
+      "lines": [
+        "c3-04a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-kit",
+      "party": "claim",
+      "label": "The empty kit",
+      "issue": "who",
+      "delta": 9,
+      "needs": [
+        "exhibit:wrench-ex"
+      ],
+      "lines": [
+        "c3-04a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-done",
+      "party": "claim",
+      "label": "Done calling",
+      "issue": "who",
+      "delta": 9,
+      "needs": [
+        "exhibit:text-ex"
+      ],
+      "lines": [
+        "c3-04a.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-life",
+      "party": "claim",
+      "label": "Life-threatening",
+      "issue": "harm",
+      "delta": 6,
+      "needs": [
+        "exhibit:chart-ex"
+      ],
+      "lines": [
+        "c3-04a.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-landing",
+      "party": "defence",
+      "label": "Everybody said 5B",
+      "issue": "word",
+      "delta": -6,
+      "needs": [
+        "said:lum-said"
+      ],
+      "lines": [
+        "c3-04a.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-hoodie",
+      "party": "defence",
+      "label": "Half the Flats",
+      "issue": "who",
+      "delta": -5,
+      "needs": [
+        "impeached:hol-x-lumsden"
+      ],
+      "lines": [
+        "c3-04a.closing.feist.02"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "who",
+      "word"
+    ],
+    "label": "Assault causing bodily harm"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-04a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-04a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-04a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-07-second-man"
+      ],
+      "lines": [
+        "c3-04a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-04a.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-04a.recall.feist.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "tenants",
+        "label": "the four tenants from the Flats",
+        "size": 4,
+        "lean": -2,
+        "attention": 55,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "Two of them have had a neighbour like Gareth. One of them has had a neighbour like Nik."
+      },
+      {
+        "id": "retirees",
+        "label": "the retirees in the front row",
+        "size": 3,
+        "lean": 1,
+        "attention": 70,
+        "listens": [
+          "word",
+          "harm"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "A retired nurse, a retired mechanic and a retired grain buyer. They watch Gareth more than they watch the lawyers."
+      },
+      {
+        "id": "office",
+        "label": "the office workers from downtown",
+        "size": 3,
+        "lean": 0,
+        "attention": 55,
+        "listens": [
+          "who"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "An actuary, a payroll clerk and a bank teller. They want the timeline on paper."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest jurors",
+        "size": 2,
+        "lean": -1,
+        "attention": 45,
+        "listens": [
+          "word"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A welding apprentice and a dental hygienist. They drift during the chart and sit up for the video."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-notebook",
+    "name": "A page from Glenda's notebook",
+    "description": "A photocopy of the March 2 entry, in Glenda Fennell's careful hand: \"Nik. 5B. The bar. Grey hoodie, the hockey one.\" Clipped to it, a postcard Gareth wrote you himself, slowly: \"Thank you for remembering for me.\""
+  },
+  "lines": [
+    {
+      "id": "c3-04a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Venn, a jury, and Lorna Feist. Your first jury. Feist will be polite to your complainant and she'll take him apart anyway, because there's nothing left in him to take apart. That's the case."
+    },
+    {
+      "id": "c3-04a.intake.player.01",
+      "speaker": "player",
+      "text": "He can't remember. The video can."
+    },
+    {
+      "id": "c3-04a.intake.crake.02",
+      "speaker": "crake",
+      "text": "If Venn lets the video in. A statement from a man with a fractured skull, on a hospital ward, about the neighbour he'd been fighting with. You'll need to show it was necessary and that it's reliable enough to go to a jury. Then you'll need everything else, because twelve people won't convict on a video alone."
+    },
+    {
+      "id": "c3-04a.intake.glenda.01",
+      "speaker": "glenda",
+      "text": "In March he could tell you the colour of the man's hoodie. In June he could tell you it was the stairs. Now he asks me every week why his head hurts. I wrote it all down. I didn't know what else to do.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "The hospital chart will say whether he was on anything when Brightwater talked to him. If the nurse wrote down that he was clear, that's half your argument for the video."
+    },
+    {
+      "id": "c3-04a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Hearsay can go in for its truth if it's necessary and reliable. Necessary is easy: he can't remember. Reliable is the fight. Video, no leading questions, and something outside it that backs it up."
+    },
+    {
+      "id": "c3-04a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "A jury will watch that video and then look at him. Don't let Feist make them feel they're being asked to choose between the man on the screen and the man in the chair. They're the same man."
+    },
+    {
+      "id": "c3-04a.recall.player.01",
+      "speaker": "player",
+      "text": "Brightwater again. She writes down a witness's words exactly, and she doesn't feed them anything. In this file that might be what saves it."
+    },
+    {
+      "id": "c3-04a.recall.feist.01",
+      "speaker": "feist",
+      "text": "King's Bench and twelve jurors. I hope you've been practising your patience, counsel. They'll need you to have some."
+    },
+    {
+      "id": "c3-04a.recall.feist.02",
+      "speaker": "feist",
+      "text": "Counsel. Your complainant deserves better than what happened to him. My client deserves better than a guess."
+    },
+    {
+      "id": "c3-04a.opening.feist.01",
+      "speaker": "feist",
+      "text": "Members of the jury, Mr. Fennell's memory has changed every time anyone has asked him. You'll be asked to pick one version, from the day he was most badly hurt."
+    },
+    {
+      "id": "c3-04a.opening.feist.02",
+      "speaker": "feist",
+      "text": "By the time he named my client, everyone in that building had been saying \"5B\" for a day."
+    },
+    {
+      "id": "c3-04a.opening.feist.03",
+      "speaker": "feist",
+      "text": "A grey Railers hoodie. You've probably got one in your own closet."
+    },
+    {
+      "id": "c3-04a.lead.fennell.01",
+      "speaker": "fennell",
+      "text": "I'm sorry. I know I used to know. Glenda says I used to know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.lead.player.01",
+      "speaker": "player",
+      "text": "Oriented, nothing since four, an hour before the camera went on. And a surgeon who says the memory loss was coming."
+    },
+    {
+      "id": "c3-04a.lead.holm.01",
+      "speaker": "holm",
+      "text": "I wrote down what he said. I'll tell you she said it first, because she did. But nobody up there said anything about a bar."
+    },
+    {
+      "id": "c3-04a.lead.player.02",
+      "speaker": "player",
+      "text": "The side door, at a run, something long in his hand. And his car."
+    },
+    {
+      "id": "c3-04a.lead.gagnon.01",
+      "speaker": "gagnon",
+      "text": "Same part number as his car's kit, and his kit's empty. I can't tell you it's his wrench. I can tell you it's the right wrench."
+    },
+    {
+      "id": "c3-04a.lead.player.03",
+      "speaker": "player",
+      "text": "\"Rat in 4C is done calling Kinney.\" Four minutes after he drove off."
+    },
+    {
+      "id": "c3-04a.lead.kinney.01",
+      "speaker": "kinney",
+      "text": "Gareth complained about everybody. Only one of them told me 4C would be sorry."
+    },
+    {
+      "id": "c3-04a.lead.player.04",
+      "speaker": "player",
+      "text": "Two cameras, and neither of them has worked since spring."
+    },
+    {
+      "id": "c3-04a.motion.venn.01",
+      "speaker": "venn",
+      "text": "Necessity isn't in doubt. On reliability: I've watched it. Open questions, no name offered, a man the chart says was clear. Whatever the paramedic heard on the landing goes to weight, and Ms. Feist can make that point to the jury. The statement is admitted, with a caution I'll give them about how to treat it."
+    },
+    {
+      "id": "c3-04a.motion.venn.02",
+      "speaker": "venn",
+      "text": "Necessity isn't in doubt. But without more about his condition that morning, I'm not satisfied it's reliable enough to go to a jury for its truth. It stays out."
+    },
+    {
+      "id": "c3-04a.offer.feist.01",
+      "speaker": "feist",
+      "text": "Bodily harm, eighteen months and three years' probation, and he never sets foot on Ferry Street again. Gareth doesn't have to sit in that chair and fail to remember in front of twelve strangers. I'd take that if I were his sister."
+    },
+    {
+      "id": "c3-04a.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, a neighbour said \"5B\" on that landing. Nobody said \"the bar\". Gareth did."
+    },
+    {
+      "id": "c3-04a.opening.player.02",
+      "speaker": "player",
+      "text": "The bar was a lug wrench. The one in the dumpster has his blood on it, and the one in Nik Dobrev's car is missing."
+    },
+    {
+      "id": "c3-04a.opening.player.03",
+      "speaker": "player",
+      "text": "The day before, Nik Dobrev told the property manager that the man in 4C would be sorry."
+    },
+    {
+      "id": "c3-04a.opening.player.04",
+      "speaker": "player",
+      "text": "Four minutes after his car left the lot, he texted his brother: \"Rat in 4C is done calling Kinney.\""
+    },
+    {
+      "id": "c3-04a.opening.player.05",
+      "speaker": "player",
+      "text": "On March 2, Gareth's sister wrote down what he told her: \"Nik. 5B. The bar. Grey hoodie, the hockey one.\""
+    },
+    {
+      "id": "c3-04a.opening.player.06",
+      "speaker": "player",
+      "text": "His memory didn't change its story. It faded, exactly the way his surgeon said it would."
+    },
+    {
+      "id": "c3-04a.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Fennell, what do you remember about that morning?"
+    },
+    {
+      "id": "c3-04a.direct.fennell.01",
+      "speaker": "fennell",
+      "text": "Locking my door. My bag. The stairwell smelled like paint. Then a nurse called Precious asking me what year it was.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.direct.player.02",
+      "speaker": "player",
+      "text": "Did you used to remember more?"
+    },
+    {
+      "id": "c3-04a.direct.fennell.02",
+      "speaker": "fennell",
+      "text": "Glenda says I did. I believe her. I just can't find it anymore.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.cross.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Fennell, you'd complained to the property manager about Mr. Dobrev three times."
+    },
+    {
+      "id": "c3-04a.cross.fennell.01",
+      "speaker": "fennell",
+      "text": "I complain about everybody. I complain about the lights."
+    },
+    {
+      "id": "c3-04a.cross.feist.02",
+      "speaker": "feist",
+      "text": "So you can't tell this jury who hit you. You can't tell them anything about that stairwell at all."
+    },
+    {
+      "id": "c3-04a.cross.fennell.02",
+      "speaker": "fennell",
+      "text": "No. No, I can't. I'm sorry. I'm trying.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.cross.fennell.03",
+      "speaker": "fennell",
+      "text": "I can't. That's the truth. I wish it wasn't."
+    },
+    {
+      "id": "c3-04a.direct.player.03",
+      "speaker": "player",
+      "text": "Mr. Holm, what did Mr. Fennell say on the landing?"
+    },
+    {
+      "id": "c3-04a.direct.holm.01",
+      "speaker": "holm",
+      "text": "At 6:16: \"Five B. The bar.\" I wrote it in quotation marks on the run sheet."
+    },
+    {
+      "id": "c3-04a.direct.player.04",
+      "speaker": "player",
+      "text": "What was his condition?"
+    },
+    {
+      "id": "c3-04a.direct.holm.02",
+      "speaker": "holm",
+      "text": "Depressed fracture on the left side of his head, blood from the ear, pupils unequal. I called it in as life-threatening."
+    },
+    {
+      "id": "c3-04a.cross.feist.03",
+      "speaker": "feist",
+      "text": "Before Mr. Fennell said \"Five B\", the woman from 4A was standing over him saying \"It's that one from 5B, I bet.\""
+    },
+    {
+      "id": "c3-04a.cross.holm.01",
+      "speaker": "holm",
+      "text": "She was. I've never said otherwise. Nobody said \"the bar\" but him."
+    },
+    {
+      "id": "c3-04a.direct.player.05",
+      "speaker": "player",
+      "text": "Detective, how did you question Mr. Fennell in hospital?"
+    },
+    {
+      "id": "c3-04a.direct.brightwater.01",
+      "speaker": "brightwater",
+      "text": "On video, start to finish. I asked him to tell me what happened. I didn't say a name. I asked what the man looked like before I asked who it was."
+    },
+    {
+      "id": "c3-04a.direct.player.06",
+      "speaker": "player",
+      "text": "What did he tell you?"
+    },
+    {
+      "id": "c3-04a.direct.brightwater.02",
+      "speaker": "brightwater",
+      "text": "That it was Nik Dobrev from 5B, in a grey hockey hoodie, with a steel bar, and that he said \"You had to keep calling\" before he swung."
+    },
+    {
+      "id": "c3-04a.cross.feist.04",
+      "speaker": "feist",
+      "text": "Detective, you didn't know when you took that statement that a neighbour had said \"5B\" over him while he lay on the stairs."
+    },
+    {
+      "id": "c3-04a.cross.brightwater.01",
+      "speaker": "brightwater",
+      "text": "I didn't, not then. It's why I asked what the man looked like before I asked who. He described the hoodie first."
+    },
+    {
+      "id": "c3-04a.cross.feist.05",
+      "speaker": "feist",
+      "text": "He was three days out of brain surgery."
+    },
+    {
+      "id": "c3-04a.cross.brightwater.02",
+      "speaker": "brightwater",
+      "text": "He was. I asked the nurse before I went in. She said he was clear that morning, and he was."
+    },
+    {
+      "id": "c3-04a.direct.player.07",
+      "speaker": "player",
+      "text": "Constable, what did you find?"
+    },
+    {
+      "id": "c3-04a.direct.gagnon.01",
+      "speaker": "gagnon",
+      "text": "A lug wrench in the Harbison's dumpster with Mr. Fennell's blood on the bent end. Stamped with the part number for the jack kit in Mr. Dobrev's car. His kit has the jack and the bag, and no wrench."
+    },
+    {
+      "id": "c3-04a.cross.feist.06",
+      "speaker": "feist",
+      "text": "No fingerprints on that wrench, Constable. Not my client's, not anyone's."
+    },
+    {
+      "id": "c3-04a.cross.gagnon.01",
+      "speaker": "gagnon",
+      "text": "None usable. It had been in a dumpster in February."
+    },
+    {
+      "id": "c3-04a.cross.feist.07",
+      "speaker": "feist",
+      "text": "That car is one of the most common hatchbacks in the province. How many of those kits are missing a wrench?"
+    },
+    {
+      "id": "c3-04a.cross.gagnon.02",
+      "speaker": "gagnon",
+      "text": "I couldn't tell you. I can tell you how many of them were parked behind the Harbison that morning with one missing."
+    },
+    {
+      "id": "c3-04a.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Kinney, what happened the day before?"
+    },
+    {
+      "id": "c3-04a.direct.kinney.01",
+      "speaker": "kinney",
+      "text": "I served Mr. Dobrev two months' notice. He read it at the door and said, \"Tell 4C he'll be sorry.\""
+    },
+    {
+      "id": "c3-04a.cross.feist.08",
+      "speaker": "feist",
+      "text": "Mr. Fennell complained about everybody in that building, didn't he?"
+    },
+    {
+      "id": "c3-04a.cross.kinney.01",
+      "speaker": "kinney",
+      "text": "Everybody. The dryer, the smell, the lights. He was the building's hall monitor."
+    },
+    {
+      "id": "c3-04a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Gareth Fennell, members of the jury, three days after, in his own words."
+    },
+    {
+      "id": "c3-04a.exhibit.player.02",
+      "speaker": "player",
+      "text": "\"The bar.\" In quotation marks, at 6:16."
+    },
+    {
+      "id": "c3-04a.exhibit.player.03",
+      "speaker": "player",
+      "text": "His car, members of the jury, nine minutes after six."
+    },
+    {
+      "id": "c3-04a.exhibit.player.04",
+      "speaker": "player",
+      "text": "The wrench, and the kit it came out of."
+    },
+    {
+      "id": "c3-04a.exhibit.player.05",
+      "speaker": "player",
+      "text": "\"Done calling.\" Four minutes after he drove away."
+    },
+    {
+      "id": "c3-04a.exhibit.player.06",
+      "speaker": "player",
+      "text": "March, April, June. A memory going out like a tide."
+    },
+    {
+      "id": "c3-04a.exhibit.player.07",
+      "speaker": "player",
+      "text": "Life-threatening on arrival, members of the jury. And clear on the morning he spoke."
+    },
+    {
+      "id": "c3-04a.direct.feist.01",
+      "speaker": "feist",
+      "text": "Mrs. Lumsden, what did you say on the landing?"
+    },
+    {
+      "id": "c3-04a.direct.lumsden.01",
+      "speaker": "lumsden",
+      "text": "I said it was that one from 5B. Everybody knew about the notice. It was the first thing in my head. I never saw anybody.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04a.cross.player.01",
+      "speaker": "player",
+      "text": "Mrs. Lumsden, before you came out, did you hear anything in the stairwell?"
+    },
+    {
+      "id": "c3-04a.cross.lumsden.01",
+      "speaker": "lumsden",
+      "text": "Shouting. A man. \"You had to keep calling.\" Then a sound like a pipe dropped on concrete.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04a.cross.player.02",
+      "speaker": "player",
+      "text": "Did you say anything about a bar?"
+    },
+    {
+      "id": "c3-04a.cross.lumsden.02",
+      "speaker": "lumsden",
+      "text": "No. I didn't know about any bar. That was Gareth."
+    },
+    {
+      "id": "c3-04a.direct.feist.02",
+      "speaker": "feist",
+      "text": "Mr. Dobrev, where were you going at six that morning?"
+    },
+    {
+      "id": "c3-04a.direct.dobrev.01",
+      "speaker": "dobrev",
+      "text": "Work. The car wash on Tamblyn. I went down the front stairs, out the front, got in my car. I never went near the back stairs."
+    },
+    {
+      "id": "c3-04a.direct.feist.03",
+      "speaker": "feist",
+      "text": "What happened to your lug wrench?"
+    },
+    {
+      "id": "c3-04a.direct.dobrev.02",
+      "speaker": "dobrev",
+      "text": "Lent it to a guy in the lot in the summer. Flat tire. Never got it back."
+    },
+    {
+      "id": "c3-04a.cross.player.03",
+      "speaker": "player",
+      "text": "You told this jury you went out the front. The store camera shows a man in your hoodie coming out the side door at 6:09 and getting into your car."
+    },
+    {
+      "id": "c3-04a.cross.dobrev.01",
+      "speaker": "dobrev",
+      "text": "I... maybe the side. I go out both. It's the same lot.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-04a.cross.player.04",
+      "speaker": "player",
+      "text": "Your shift that day started at nine. You left at six-ten."
+    },
+    {
+      "id": "c3-04a.cross.dobrev.02",
+      "speaker": "dobrev",
+      "text": "I like to get coffee. Is that a crime?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04a.cross.player.05",
+      "speaker": "player",
+      "text": "\"Rat in 4C is done calling Kinney.\" You sent that at 6:14. What did you mean?"
+    },
+    {
+      "id": "c3-04a.cross.dobrev.03",
+      "speaker": "dobrev",
+      "text": "That I was moving out. He got what he wanted. He was done."
+    },
+    {
+      "id": "c3-04a.cross.player.06",
+      "speaker": "player",
+      "text": "The day before, you told Mr. Kinney, \"Tell 4C he'll be sorry.\""
+    },
+    {
+      "id": "c3-04a.cross.dobrev.04",
+      "speaker": "dobrev",
+      "text": "I was angry. I was getting kicked out of my home. People say things."
+    },
+    {
+      "id": "c3-04a.cross.player.07",
+      "speaker": "player",
+      "text": "Ten months, Mr. Dobrev. You've watched his memory go, and you've been counting on it."
+    },
+    {
+      "id": "c3-04a.cross.dobrev.05",
+      "speaker": "dobrev",
+      "text": "You think I wanted this? You think I wanted any of this?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-04a.cross.dobrev.06",
+      "speaker": "dobrev",
+      "text": "I went to work. That's all I did."
+    },
+    {
+      "id": "c3-04a.broken.dobrev.01",
+      "speaker": "dobrev",
+      "text": "He wasn't supposed to be on the stairs yet. I just wanted to scare him, wave it at him. He said, \"I'll call them again,\" and I swung. I heard his head hit the step and I ran. I put it in the bin on the way to the car.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.closing.player.01",
+      "speaker": "player",
+      "text": "A neighbour said \"5B\". Nobody said \"the bar\". Gareth did, at 6:16, with a fractured skull, and the bar was in the dumpster by noon."
+    },
+    {
+      "id": "c3-04a.closing.player.02",
+      "speaker": "player",
+      "text": "Watch the video again. Nobody gave him that name. He described the hoodie before anyone asked who."
+    },
+    {
+      "id": "c3-04a.closing.player.03",
+      "speaker": "player",
+      "text": "The wrench in the dumpster came out of a kit like his, and his kit is the one that's empty."
+    },
+    {
+      "id": "c3-04a.closing.player.04",
+      "speaker": "player",
+      "text": "Four minutes after he drove away, he told his brother the rat in 4C was done calling. He knew, because he'd made sure of it."
+    },
+    {
+      "id": "c3-04a.closing.player.05",
+      "speaker": "player",
+      "text": "A depressed skull fracture and a bleed on the brain. That is a life endangered, and a man who is still paying for it."
+    },
+    {
+      "id": "c3-04a.closing.feist.01",
+      "speaker": "feist",
+      "text": "Mrs. Lumsden said \"5B\" over him before he said a word. Everything that came after came from her."
+    },
+    {
+      "id": "c3-04a.closing.feist.02",
+      "speaker": "feist",
+      "text": "A grey hoodie, a common car, a common wrench, no prints. That's a description of a lot of men, not of one."
+    },
+    {
+      "id": "c3-04a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Members of the jury, on the charge of aggravated assault, how do you find the accused? Guilty. Thank you. Mr. Dobrev, you'll be remanded for a pre-sentence report."
+    },
+    {
+      "id": "c3-04a.outcome.glenda.01",
+      "speaker": "glenda",
+      "text": "I'll tell him tonight. He'll ask me again next week. I'll tell him again.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "A complainant who couldn't tell them anything, and twelve people believed him anyway. That's what the other evidence is for. You built the case around the gap instead of pretending it wasn't there."
+    },
+    {
+      "id": "c3-04a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "The verdict is not guilty of aggravated assault, guilty of assault causing bodily harm. I'll hear submissions on sentence."
+    },
+    {
+      "id": "c3-04a.outcome.glenda.02",
+      "speaker": "glenda",
+      "text": "Bodily harm. He can't read a whole page anymore. But all right. All right.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A conviction for what he did, if not for all of what it did. You'll be at sentencing with that chart. Make the judge read it."
+    },
+    {
+      "id": "c3-04a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-04a.outcome.glenda.03",
+      "speaker": "glenda",
+      "text": "So he forgot, and that's the end of it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Go and see Glenda yourself. And keep that notebook somewhere safe."
+    },
+    {
+      "id": "c3-04a.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Members of the jury, you've told me you can't agree, and I accept that you've tried. I declare a mistrial. Thank you for your service."
+    },
+    {
+      "id": "c3-04a.outcome.glenda.04",
+      "speaker": "glenda",
+      "text": "So we do it again? He'll remember even less next time.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Decide quickly whether to retry. Every month you wait, your complainant is a worse witness and their client is a better one."
+    },
+    {
+      "id": "c3-04a.outcome.venn.05",
+      "speaker": "venn",
+      "text": "Not guilty. Mr. Dobrev, you're free to go."
+    },
+    {
+      "id": "c3-04a.outcome.glenda.05",
+      "speaker": "glenda",
+      "text": "He asked me this morning whether he'd done something wrong. I said no. I said somebody did something to him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-04a.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Feist made it a story about a landing and a nosy neighbour. You needed the jury to hear \"the bar\" until they were sick of it.",
+      "emotion": "stern"
+    }
+  ]
+}

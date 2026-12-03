@@ -2228,6 +2228,69 @@
       "status": "cast",
       "voice": "Brian Scott",
       "voice_id": "nDMm8uCyjyUSJ3LIO1oD"
+    },
+    "fennell": {
+      "name": "Gareth Fennell",
+      "direction": "52, letter carrier with a brain injury; polite, slow, apologetic about the gaps. Never play it for pity.",
+      "status": "cast",
+      "voice": "Elias",
+      "voice_id": "3QVvVdqGS5CuBZBQGuar"
+    },
+    "glenda": {
+      "name": "Glenda Fennell",
+      "direction": "Gareth's older sister; tired, exact, protective; keeps a notebook.",
+      "status": "cast",
+      "voice": "Jeanne",
+      "voice_id": "rIbQ0U88JKgqGROSrElE"
+    },
+    "kinney": {
+      "name": "Ross Kinney",
+      "direction": "Property manager; brisk, candid, a little world-weary about tenants.",
+      "status": "cast",
+      "voice": "Michael",
+      "voice_id": "qfvcNEsagSiZ5izE2aXS"
+    },
+    "lumsden": {
+      "name": "Odette Lumsden",
+      "direction": "70, German-born tenant of 4A; chatty, anxious, honest about what she said first.",
+      "status": "cast",
+      "voice": "Ilona",
+      "voice_id": "SDm2FQORi7Hju7z9CyTa"
+    },
+    "dobrev": {
+      "name": "Nik Dobrev",
+      "direction": "31, tenant of 5B; sullen, defensive, quick to anger; breaks quietly.",
+      "status": "cast",
+      "voice": "Kenny P",
+      "voice_id": "11mTCySXpsQ4LnXRqaqE"
+    },
+    "haskett": {
+      "name": "Wanda Haskett",
+      "direction": "44, hoist operator at the Pellam mine; blunt, angry, unsentimental. Her jaw was wired; let a little stiffness into it.",
+      "status": "cast",
+      "voice": "Karen D",
+      "voice_id": "Ek5r3nH4XIzrHbsiiNnj"
+    },
+    "rasko": {
+      "name": "Ty Rasko",
+      "direction": "17; nervous, defensive, trying to sound older than he is.",
+      "status": "cast",
+      "voice": "Mike",
+      "voice_id": "7CNf3qGnSywkTCH8fhs2"
+    },
+    "delisle": {
+      "name": "Callie Delisle",
+      "direction": "16; frightened, tearful, wants to be anywhere else.",
+      "status": "cast",
+      "voice": "Tay Tay",
+      "voice_id": "rvOgQY9lHZvloNdOfTSw"
+    },
+    "petit": {
+      "name": "Mason Petit",
+      "direction": "18; confident hockey player who unravels; scared underneath.",
+      "status": "cast",
+      "voice": "Noah",
+      "voice_id": "eZm9vdjYgL9PZKtf7XMM"
     }
   }
 }
