@@ -926,6 +926,34 @@
       "status": "cast",
       "voice": "Jacob L. - Clear eLearning & Explainers",
       "voice_id": "09A6pRiVqoyvb0aGCjup"
+    },
+    "seaborn": {
+      "name": "Danny Seaborn",
+      "direction": "19, dishwasher, the client. Young, scared and trying not to show it; short answers, swallows the ends of sentences.",
+      "status": "cast",
+      "voice": "Sebastian - The Financial Narrator",
+      "voice_id": "W1ZV3s1RfI1Tu5LxzSro"
+    },
+    "sarna": {
+      "name": "Imelda Sarna",
+      "direction": "Pharmacist, Heights Pharmacy. Precise and careful; says exactly what she saw and no more.",
+      "status": "cast",
+      "voice": "Meera - Gentle and Clear",
+      "voice_id": "d7QFWkpBB3ZqESRMypg1"
+    },
+    "hask": {
+      "name": "Detective Sergeant Wendell Hask",
+      "direction": "Carrow Police Service, Major Crimes. Recurring. Calm, certain, a closer; never raises his voice and never gives an inch.",
+      "status": "cast",
+      "voice": "Henry - Conversational, authoritative.",
+      "voice_id": "vwxVGHg0TrMOUQukJLDE"
+    },
+    "rhonda": {
+      "name": "Rhonda Seaborn",
+      "direction": "Danny's mother. Worn out and protective; holds it together until she can't.",
+      "status": "cast",
+      "voice": "Rachel - Clear, Calm, Narrative",
+      "voice_id": "mDYJ5aI19GeZeL0uKqb3"
     }
   }
 }
