@@ -112,6 +112,72 @@ export const TUNING = {
     rivalDealAfter: 2,
   },
 
+  /** Juries (game/rules/jury.ts), King's Bench from stage 3. */
+  jury: {
+    /** Jurors on a criminal jury. Every one must agree. */
+    criminalSize: 12,
+    /** A bloc paying no attention at all still takes in this share of what moves... */
+    hearFloor: 0.4,
+    /** ...and a bloc listening for an issue takes in a little more of it. */
+    listenBonus: 1.15,
+    attention: {
+      min: 10,
+      max: 100,
+      /** Every question answered (restless blocs lose this much again). */
+      question: -1,
+      /** A question that moves nothing. */
+      wasted: -2,
+      /** An exhibit entered (practical blocs gain `practical` more). */
+      exhibit: 5,
+      practical: 3,
+      /** An impeachment that lands. */
+      impeach: 6,
+      /** A press that lands. */
+      press: 3,
+      /** A witness breaking down. */
+      broken: 8,
+      /** An objection the judge overrules as wrong. */
+      overruled: -2,
+      /** A recess: a break and some air. */
+      recess: 15,
+      /** Each unused AP when a side rests early. */
+      restPerAP: 1,
+      /** An opening theme on an issue the bloc listens for. */
+      theme: 6,
+      /** Above this a bloc leans in; below `drifting` it shifts in its seats. */
+      leaning: 70,
+      drifting: 35,
+    },
+    lean: {
+      /** A bloc's lean never passes this, either way. */
+      max: 12,
+      /** An opening theme on an issue the bloc listens for, toward that side. */
+      theme: 1.5,
+      /** Pressing a sympathetic witness hard, against the side that did it (soft blocs: twice). */
+      bullying: 3,
+      /** A press that fails, against the side that tried it. */
+      failedPress: 1,
+      /** An impeachment that lands, toward the side that made it (sceptical blocs: twice). */
+      impeach: 1,
+      /** A proved closing point on an issue the bloc listens for. */
+      closingPoint: 1,
+      /** A closing point that isn't on the record, against the side that made it. */
+      unproven: 2,
+    },
+    /** From this difficulty the jury's meters are hidden: read them from the jurors. */
+    hideMetersFrom: 4,
+    /** The jury-reader perk: every bloc starts this much more attentive. */
+    readerAttention: 10,
+  },
+
+  /** The firm (game/rules/firm.ts): stage 3's file choices and mentored junior. */
+  firm: {
+    /** A colleague's chance of winning a file of difficulty d is skill - d x perDifficulty. */
+    perDifficulty: 0.12,
+    /** Chance a file the colleague doesn't win ends in a deal or partial rather than a loss. */
+    partial: 0.5,
+  },
+
   /** Promotion (game/rules/promotion.ts): the share of a stage's possible points needed to move up. */
   promotion: {
     share: 0.5,

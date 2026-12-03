@@ -11,9 +11,15 @@ import { caseVoiceLines, lineIdOf, PLAYER_PRESETS, voiceKey, voiceTexts } from '
 import { baseKeyOf, planCase, takeKeys, takesFor } from '../game/voice/plan.ts';
 
 const DIR = new URL('../cases/', import.meta.url).pathname;
-const cases = readdirSync(DIR, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && existsSync(join(DIR, d.name, 'case.json')))
-  .flatMap((d) => expand(JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile));
+// Every case folder in cases/, and in each pack of extra files in packs/<pack>/.
+const PACKS = new URL('../packs/', import.meta.url).pathname;
+const caseDirs = [
+  DIR,
+  ...(existsSync(PACKS) ? readdirSync(PACKS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join(PACKS, d.name)) : []),
+].flatMap((dir) => readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(dir, d.name, 'case.json'))).map((d) => join(dir, d.name)));
+const cases = caseDirs
+  .map((d) => ({ name: d }))
+  .flatMap((d) => expand(JSON.parse(readFileSync(join(d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile));
 
 describe('voice lines', () => {
   it('names player files per preset and maps them back', () => {

@@ -27,6 +27,7 @@ One flat set of strings ties the case together:
 | `broken:<witness id>` | that witness breaking |
 | `granted:<motion id>` | the judge granting that motion; both sides know it at trial. Use it for a motion that lets evidence in (say, similar-fact evidence), where `excludedBy` keeps evidence out |
 | `memory:<cast id>:<tag>`, `past:<case id>[:<outcome>]` | the career: what judges and rivals remember, and earlier cases (docs/TRIAL-RULES.md, "Memory") |
+| `firm:mentor:<junior id>`, `firm:colleague:<case id>[:<outcome>]` | stage 3 on: the junior the player mentors, and how the colleague did with a file the player passed (docs/TRIAL-RULES.md, "The firm") |
 
 `requires` lists ids that must all be known. Closing points use `needs`,
 which may only list record ids (`said:`, `exhibit:`, `impeached:`,
@@ -60,6 +61,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `lines` | every scripted line: `id`, `speaker`, `text`, `emotion` |
 | `recall` | optional scenes that play only when the career remembers something: `at` (`intake`, `trial` or `result`), `requires`, optional `unless`, `lines`. Every matching scene plays, in file order, so use `unless` to keep them apart |
 | `memento` | what the case leaves in the office: `id`, `name`, `description` |
+| `jury` | King's Bench criminal trials with `"verdictBy": "jury"`: the blocs (see "Jury" below) |
 
 ## Leads
 
@@ -136,4 +138,40 @@ chair.
 - Each chair is validated and balanced as its own case:
   `tests/cases.test.ts` checks both, and `node tools/bots.ts
   cases/<id>/case.json` runs both (`--chair crown` for one).
-- Register the file in `SECOND_CHANCE` in `game/main.ts`, by stage.
+- List the file under its stage in `secondChance` in `cases/career/docket.json`.
+
+## Jury
+
+A King's Bench criminal case with `"verdictBy": "jury"` and `"court":
+"kings-bench"` writes its own jury: `jury.blocs`, three or four groups of
+jurors who hear the trial the same way (docs/TRIAL-RULES.md, "Juries").
+Civil trials stay judge alone.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | short and unique in the case (not `all`) |
+| `label` | how they read in the log: "the two farmers from past Greyhorn" (lower case; the game capitalises it at the start of a line) |
+| `size` | jurors in the bloc; a case's blocs add up to 12 |
+| `lean` | where they start, in proof points: positive toward the Crown, negative toward the defence. Keep it between −4 and 4; the most it can ever reach is 12 |
+| `attention` | 10 to 100 at the start: how much of each move they take in |
+| `listens` | issue ids they pay most attention to: they take in a little more of each move on those, and a theme on one of them wakes them up and wins them a little |
+| `traits` | any of `soft` (bullying a sympathetic witness costs twice as much), `practical` (exhibits hold them), `sceptical` (impeachments move them further), `restless` (they drift faster) |
+| `description` | optional: a line for the jury box card |
+
+Write the blocs for the case: who would really be on a Carrow jury for it,
+and what they'd listen for. `docs/bible/STAGE3.md` has the house rules.
+
+## The docket, file pairs and packs
+
+`cases/career/docket.json` holds each path's stages in play order. A stage
+entry is a case id, or a pair `["d3-01a-...", "d3-01b-..."]`: a slot that
+offers two files (stage 3 on). The player takes one and a colleague takes the
+other; both files of a pair share the slot's difficulty. Write each file of a
+pair so it stands alone: the player may never see its partner.
+
+**Packs** (extra files, the way a DLC pack ships) live in
+`packs/<pack id>/`: a `pack.json` (`id`, `title`, `description`, `opensAt` a
+career stage, `cases` in play order) and one folder per case in the usual
+format. Pack cases appear in their own section once the career reaches
+`opensAt`, go on the record, and sit outside the stage reviews. A pack case
+can be a path case or a shared file. See `packs/README.md`.

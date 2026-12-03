@@ -144,3 +144,19 @@ export const MINI: CaseFile = {
 
 export const FULL_PREP = { found: ['fact:glasses', 'ev:statement', 'lead:pal', 'ev:receipt'], theory: 'wrong-man', granted: [] };
 export const EMPTY_PREP = { found: [], theory: 'wrong-man', granted: [] };
+
+/** The same case at King's Bench, before a jury of three blocs. */
+export const MINI_JURY: CaseFile = {
+  ...MINI,
+  id: 'test-mini-jury',
+  court: 'kings-bench',
+  stage: 3,
+  verdictBy: 'jury',
+  jury: {
+    blocs: [
+      { id: 'front', label: 'the retirees in the front row', size: 4, lean: 2, attention: 70, listens: ['identity'], traits: ['soft'] },
+      { id: 'middle', label: 'the office workers', size: 5, lean: 0, attention: 55, listens: ['intent'], traits: ['practical'] },
+      { id: 'back', label: 'the students in the back row', size: 3, lean: -2, attention: 40, listens: ['identity'], traits: ['restless', 'sceptical'] },
+    ],
+  },
+};

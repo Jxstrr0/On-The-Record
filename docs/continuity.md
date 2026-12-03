@@ -196,3 +196,21 @@ Both careers meet the same people, so nothing here may contradict either path.
 | Carla Mendes | Manager, Carrow Granite Club | sc1-02 | Runs the bar and its camera; heard "cheat" and a bang. Has asked the board twice to move the coat room bench. Sends the Crown memento: the final's score card, "hogged" in the eighth end. | Helpful, tired of both skips. |
 | Trish Oakes | Mawhinney's vice for eleven years | sc1-02 | Saw Mawhinney hold his broom "like a spear" and jab Kuzyk after "come here and say that to my face". Told the constable that night only "I think Barry raised his broom." | Reluctant, honest. Still on his rink. |
 | Judge Miriam Okafor / Desmond Achterberg / Gideon Marr | Judge / Crown / defence counsel | sc1-02 | Okafor heard R. v. Kuzyk; keeps out the accused's March broom warning or the complainant's 2019 suspension, whichever side asks. Achterberg prosecutes the defence player; Marr defends against the Crown player. Both offer a peace bond and a year out of the club bar. | As on each path. |
+
+## The firm (stage 3 on)
+
+The juniors the player can mentor and the colleagues who take the files the
+player passes (`cases/career/firm.json`, docs/bible/STAGE3.md). Only the
+mentored junior appears in later cases, through `firm:mentor:<id>` scenes.
+
+| Character | Role | First appears | What they know | Standing with the player |
+| --- | --- | --- | --- | --- |
+| Odessa Kwan | First-year associate, Ostrander Bell (defence junior; prep-day) | Stage 3 start | Ten years a paralegal; knows the registry clerk who answers on the first ring. | Mentored, if chosen. |
+| Jun Takeda | First-year associate, Ostrander Bell (defence junior; second-chair) | Stage 3 start | A moot court finalist; has the next question on the table first. | Mentored, if chosen. |
+| Sloane Petrakis | First-year associate, Ostrander Bell (defence junior; jury-reader) | Stage 3 start | Two summers as a King's Bench clerk; knows which juror touches her glasses. | Mentored, if chosen. |
+| Benedikt Ruiz | Senior associate, Ostrander Bell; the defence path's colleague | Stage 1 (articling) | Takes the file the player passes in each stage 3 slot. | Friendly rival; keeps score. |
+| Noor Saleh | Junior Crown (Crown junior; prep-day) | Stage 3 start | Pulled records for Major Crimes for six years. | Mentored, if chosen. |
+| Rhys Brady | Junior Crown (Crown junior; second-chair) | Stage 3 start | Argued every moot his school entered. | Mentored, if chosen. |
+| Beatrix Dufort | Junior Crown (Crown junior; jury-reader) | Stage 3 start | Taught high school drama for twenty years before law school. | Mentored, if chosen. |
+| Rafael Duquette | Crown, King's Bench; the Crown path's colleague, the defence path's showman opponent | Stage 3 | Takes the file the player passes on the Crown path; prosecutes the player on the defence path. | Colleague or rival, by path. |
+| Margot Vance | Chief Crown Prosecutor | c2-10 | Promotes the Crown player to Senior Crown at the stage 2 review. | Watching. |

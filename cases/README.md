@@ -2,8 +2,11 @@
 
 One data file per case, read by the engine and editable without touching
 code. The format is `docs/CASE-FORMAT.md`; `tests/cases.test.ts` runs the
-validator on every case here. The play order of each path is the `PATHS`
-list in `game/main.ts`.
+validator on every case here. The play order of each path, the stage 3 file
+pairs and the second-chance files are in `career/docket.json`; adding a case
+never needs a code change (the game loads every `cases/*/case.json`). The
+firm's juniors and colleagues are in `career/firm.json`, the stage review
+scenes in `career/stages.json`. Extra packs of files go in `packs/`.
 
 | Case | Path, stage | Title | Charge |
 | --- | --- | --- | --- |
