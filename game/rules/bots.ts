@@ -8,7 +8,7 @@
 //   random  - any legal action.
 //   passive - lets everything go and asks nothing: the floor.
 
-import { valueFor } from './opponent.ts';
+import { weightedValue } from './opponent.ts';
 import { Rng } from './rng.ts';
 import { TUNING } from './tuning.ts';
 import { Trial, type Action, type Choice } from './trial.ts';
@@ -42,7 +42,7 @@ export function botAction(t: Trial, policy: Policy, rng: Rng, themes?: string[])
       if (policy === 'random') return { type: 'close', ids: mine.filter(() => rng.chance(0.5)).slice(0, max).map((x) => x.id) };
       const proved = mine.filter((x) => x.needs.every((n) => s.record.includes(n)));
       const pool = policy === 'expert' ? proved : mine.filter((x) => proved.includes(x) || rng.chance(0.25));
-      pool.sort((a, b) => valueFor(p, { [b.issue]: b.delta }) - valueFor(p, { [a.issue]: a.delta }));
+      pool.sort((a, b) => weightedValue(t, p, { [b.issue]: b.delta }) - weightedValue(t, p, { [a.issue]: a.delta }));
       return { type: 'close', ids: pool.slice(0, max).map((x) => x.id) };
     }
     case 'objection': {
@@ -94,23 +94,23 @@ function scoreChoice(t: Trial, c: Choice, policy: Policy): number {
     const q = w.direct.find((x) => x.id === a.id);
     if (!q) return 0;
     const risk = q.objection ? (policy === 'expert' ? 0.4 : 0.7) : 1;
-    return valueFor(p, q.effects, ws.credibility / 100) * risk;
+    return weightedValue(t, p, q.effects, ws.credibility / 100) * risk;
   }
   if (a.type === 'cross') {
     const x = w.cross.find((y) => y.id === a.id);
     if (!x) return 0;
-    let v = valueFor(p, x.effects, x.kind === 'question' ? ws.credibility / 100 : 1);
+    let v = weightedValue(t, p, x.effects, x.kind === 'question' ? ws.credibility / 100 : 1);
     if (x.kind === 'press') {
       const chance = ws.broken ? 1 : TUNING.press.baseChance + TUNING.press.shakenBonus * (1 - ws.composure / 100);
       v = chance * v - (1 - chance) * v * TUNING.press.backlash;
-      if (w.broken && !ws.broken && ws.composure - (x.composure ?? 25) <= 0) v += chance * valueFor(p, w.broken.effects);
+      if (w.broken && !ws.broken && ws.composure - (x.composure ?? 25) <= 0) v += chance * weightedValue(t, p, w.broken.effects);
       if (w.sympathetic) v -= TUNING.patience.bullying * 0.5;
     }
     if (x.kind === 'impeach') {
       const lost = Math.min(ws.credibility, x.credibility ?? 30) / 100;
       for (const tid of ws.heard) {
         const d = w.direct.find((y) => y.id === tid);
-        if (d) v -= valueFor(p, d.effects) * lost;
+        if (d) v -= weightedValue(t, p, d.effects) * lost;
       }
     }
     if (x.objection) v *= policy === 'expert' ? 0.4 : 0.7;
@@ -118,7 +118,7 @@ function scoreChoice(t: Trial, c: Choice, policy: Policy): number {
   }
   if (a.type === 'exhibit') {
     const e = t.c.evidence.find((x) => x.id === a.id);
-    return e ? valueFor(p, e.effects) : 0;
+    return e ? weightedValue(t, p, e.effects) : 0;
   }
   return 0;
 }

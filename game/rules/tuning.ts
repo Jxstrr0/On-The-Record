@@ -26,7 +26,7 @@ export const TUNING = {
   /** Action points each side gets per phase. */
   ap: {
     caseBase: 3, // per side, per witness phase
-    perWitness: 3, // plus this for each witness in the phase
+    perWitness: 2, // plus this for each witness in the phase
     closing: 3,
     /** Patience above or below 50 adds or removes 1 AP per this many points. */
     patienceStep: 20,

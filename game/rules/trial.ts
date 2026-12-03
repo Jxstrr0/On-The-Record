@@ -25,6 +25,8 @@ export interface WitnessState {
   closedGroups: string[];
   broken: boolean;
   called: boolean;
+  /** AP each side has spent on this witness (opposing counsel paces itself with it). */
+  spent: Partial<Record<Party, number>>;
 }
 
 /** A question waiting for the other side to object or let it go. */
@@ -129,7 +131,7 @@ export class Trial {
     for (const issue of c.issues) proof[issue.id] = clamp(issue.start + (theory.shift?.[issue.id] ?? 0), 0, 100);
     const witnesses: Record<string, WitnessState> = {};
     for (const w of c.witnesses) {
-      witnesses[w.id] = { composure: w.composure, credibility: w.credibility, heard: [], used: [], closedGroups: [], broken: false, called: false };
+      witnesses[w.id] = { composure: w.composure, credibility: w.credibility, heard: [], used: [], closedGroups: [], broken: false, called: false, spent: {} };
     }
     this.state = {
       caseId: c.id,
@@ -590,6 +592,8 @@ export class Trial {
     const item = kind === 'testimony' ? this.findTestimony(stand, id) : this.findCross(stand, id);
     const cost = kind === 'testimony' ? TUNING.cost.question : TUNING.cost[(item as CrossLine).kind];
     s.ap[asker] -= cost;
+    const spent = this.ws(stand).spent;
+    spent[asker] = (spent[asker] ?? 0) + cost;
     const [question] = item.lines;
     if (question) this.line(question);
     const objector = other(asker);
@@ -735,6 +739,10 @@ export class Trial {
   private enterExhibit(party: Party, e: Evidence): void {
     const s = this.state;
     s.ap[party] -= TUNING.cost.exhibit;
+    if (s.stand) {
+      const spent = this.ws(s.stand).spent;
+      spent[party] = (spent[party] ?? 0) + TUNING.cost.exhibit;
+    }
     s.entered.push(e.id);
     this.addRecord(`exhibit:${e.id}`);
     if (e.lines?.length) for (const id of e.lines) this.line(id);

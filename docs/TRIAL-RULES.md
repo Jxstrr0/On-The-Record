@@ -41,7 +41,7 @@ plus the shift from the theory the player picked in pretrial.
 
 ## Action points
 
-Each side gets its own action points (AP) per phase: 3 plus 3 per witness in
+Each side gets its own action points (AP) per phase: 3 plus 2 per witness in
 a witness phase, 3 in closing. A patient judge gives more: every 20 points of
 patience above 50 adds 1 AP, every 20 below takes 1 away.
 
@@ -81,7 +81,9 @@ Same rules, same costs, own AP. Styles:
 | Showman | 40% | 75% | high | much more |
 | Technician | 85% | 95% | very low | about even |
 
-It keeps an AP or two back for objections, never closes on a point it didn't
+It spreads its points across the witnesses still to come, values its weakest
+issue most (or, for the defence, the issue closest to falling), keeps an AP
+or two back for objections, never closes on a point it didn't
 prove, and calls a recess to protect a shaken witness who is hiding
 something.
 
