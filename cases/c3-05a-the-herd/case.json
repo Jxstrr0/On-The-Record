@@ -1,0 +1,1758 @@
+{
+  "id": "c3-05a-the-herd",
+  "title": "R. v. Ingram",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Theft over $5,000",
+    "summary": "Some time between October 8 and 11, forty-one weaned calves disappeared from Barb Hovland's north quarter, thirty kilometres north of Greyhorn. On October 10, forty-one calves went through the Kestrel Auction Mart, 240 kilometres west, consigned by her neighbour Dalton Ingram. The brand inspector at the sale didn't like the fresh brands or the empty tag holes in their ears, and held the $92,300 in proceeds. Ingram, 49, admits they were Hovland calves. He says Barb's husband Gus, who died in May, promised him that fall's calves for two winters of unpaid hay, so they were his to take. Twelve jurors will decide.",
+    "client": "hovland",
+    "prepDays": 7,
+    "lines": [
+      "c3-05a.intake.crake.01",
+      "c3-05a.intake.player.01",
+      "c3-05a.intake.crake.02",
+      "c3-05a.intake.hovland.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-05a.outcome.fairweather.01",
+      "c3-05a.outcome.hovland.01",
+      "c3-05a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-05a.outcome.fairweather.02",
+      "c3-05a.outcome.hovland.02",
+      "c3-05a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-05a.outcome.fairweather.03",
+      "c3-05a.outcome.hovland.03",
+      "c3-05a.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-05a.outcome.fairweather.04",
+      "c3-05a.outcome.hovland.04",
+      "c3-05a.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-05a.outcome.fairweather.05",
+      "c3-05a.outcome.hovland.05",
+      "c3-05a.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "hovland",
+      "name": "Barb Hovland",
+      "role": "the complainant, 66, cow-calf rancher north of Greyhorn"
+    },
+    {
+      "id": "ostapovich",
+      "name": "Ruben Ostapovich",
+      "role": "brand inspector, Northmark Livestock Inspection"
+    },
+    {
+      "id": "holtby",
+      "name": "Cst. Paige Holtby",
+      "role": "Northmark Provincial Police, Greyhorn detachment",
+      "recurring": true
+    },
+    {
+      "id": "meunier",
+      "name": "Denny Meunier",
+      "role": "cattle-liner driver"
+    },
+    {
+      "id": "baptiste",
+      "name": "Wilmer Baptiste",
+      "role": "retired farmer, the coffee row at the Greyhorn café"
+    },
+    {
+      "id": "ingram",
+      "name": "Dalton Ingram",
+      "role": "the accused, 49, rancher and cattle hauler"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "ev:sale",
+      "fact:gus-deal"
+    ],
+    "themes": [
+      {
+        "id": "the-handshake",
+        "label": "A handshake with Gus",
+        "issues": [
+          "right"
+        ],
+        "lines": [
+          "c3-05a.opening.marr.01"
+        ]
+      },
+      {
+        "id": "open-sale",
+        "label": "Sold under his own name",
+        "issues": [
+          "right"
+        ],
+        "lines": [
+          "c3-05a.opening.marr.02"
+        ]
+      },
+      {
+        "id": "no-paperwork",
+        "label": "Calves, not paperwork",
+        "issues": [
+          "theirs"
+        ],
+        "lines": [
+          "c3-05a.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "theirs",
+      "name": "Hovland calves",
+      "question": "Were the forty-one calves sold at Kestrel Barb Hovland's?",
+      "start": 58
+    },
+    {
+      "id": "took",
+      "name": "Taken from her",
+      "question": "Did Ingram take them from her pasture without her consent?",
+      "start": 61
+    },
+    {
+      "id": "right",
+      "name": "No honest claim",
+      "question": "Did Ingram know he had no right to them, rather than honestly believe Gus's promise gave him one?",
+      "start": 44
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:sale"
+    ],
+    "leads": [
+      {
+        "id": "hovland",
+        "label": "Visit Barb Hovland",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The home quarter north of Greyhorn.",
+        "summary": "Barb has the spring branding tally in Gus's handwriting: 41 calves, Lazy H on the left hip, registry tags in. She also has a letter Dalton Ingram sent her in July, two months after the funeral: an invoice for $38,000 of hay, \"payable within 60 days or I will see a lawyer.\" No word in it about calves. She paid $10,000 in August and said the rest would come after the fall sale.",
+        "reveals": [
+          "ev:tally",
+          "ev:letter"
+        ],
+        "lines": [
+          "c3-05a.lead.hovland.01"
+        ]
+      },
+      {
+        "id": "ostapovich",
+        "label": "Talk to the brand inspector",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Ruben Ostapovich held the money at Kestrel.",
+        "summary": "Ruben Ostapovich inspected the load at Kestrel. Every calf carried a fresh Bar DI brand on the right hip, a week old at most, and an older healed Lazy H on the left hip that the manifest didn't mention. Both ears had fresh, clean holes where registry tags had been cut out. Ingram's manifest said \"raised by consignor\". Ostapovich held the proceeds and phoned the Greyhorn detachment.",
+        "reveals": [
+          "ev:inspection"
+        ],
+        "lines": [
+          "c3-05a.lead.ostapovich.01"
+        ]
+      },
+      {
+        "id": "dna",
+        "label": "Order parentage DNA on the calves",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Hair samples from the held calves and Barb's cows.",
+        "summary": "The livestock genetics lab compared hair samples from the forty-one calves held at Kestrel with Barb's forty-four cows. Thirty-nine calves match a Hovland cow as dam; two samples failed. The report is signed by the lab's analyst, and notice was served to the defence in time to use it without calling her.",
+        "reveals": [
+          "ev:dna"
+        ],
+        "lines": [
+          "c3-05a.lead.player.01"
+        ]
+      },
+      {
+        "id": "meunier",
+        "label": "Find the trucker",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who hauled forty-one calves 240 kilometres?",
+        "summary": "Denny Meunier hauled them in his liner. Ingram booked him for a 3:30 a.m. pickup at \"the Hovland corrals\" and wanted to be at Kestrel for the morning sale. Denny asked why the rush, and why Hovland's yard. Ingram said, \"They're mine now. Gus and me had a deal for the hay.\" Denny thought it was strange to load at night but it was none of his business.",
+        "reveals": [
+          "ev:meunier"
+        ],
+        "lines": [
+          "c3-05a.lead.meunier.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:gus-deal"
+          ],
+          "note": "Denny Meunier's statement: at the loading Ingram told him, \"They're mine now. Gus and me had a deal for the hay.\""
+        }
+      },
+      {
+        "id": "dashcam",
+        "label": "Get the liner's dashcam",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Denny's company keeps the footage.",
+        "summary": "Under a production order, the liner's dashcam: 3:41 a.m., October 10, backing up to a loading chute with HOVLAND painted on the boards. Ingram, with a headlamp, works the gate. At 3:58, with the load on, he pulls the cut chain off the pasture gate and throws it in his truck box. No yard light comes on at the house, a kilometre away.",
+        "reveals": [
+          "ev:dashcam"
+        ],
+        "lines": [
+          "c3-05a.lead.player.02"
+        ]
+      },
+      {
+        "id": "search",
+        "label": "Search Ingram's yard",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Cst. Holtby has a warrant.",
+        "summary": "In Ingram's burn barrel, Cst. Holtby finds the melted remains of registry ear tags. Thirty-four still have readable numbers. All thirty-four were registered to the Hovland place at birth. In his shop: a Bar DI branding iron, used recently, and a pair of bolt cutters.",
+        "reveals": [
+          "ev:tags"
+        ],
+        "lines": [
+          "c3-05a.lead.holtby.01"
+        ]
+      },
+      {
+        "id": "fence",
+        "label": "Walk the north quarter",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Could the calves have strayed?",
+        "summary": "Cst. Holtby walked every mile of fence on the north quarter. No breaks, no down wire. The gate chain was cut clean with bolt cutters and is missing. Barb's padlock was found in the grass beside the post.",
+        "reveals": [
+          "ev:gate"
+        ],
+        "lines": [
+          "c3-05a.lead.holtby.02"
+        ]
+      },
+      {
+        "id": "coffee",
+        "label": "Ask around the Greyhorn café",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Did Gus ever talk about the hay?",
+        "summary": "The coffee row remembers Gus. Two of them say he grumbled about owing Dalton for hay and said he'd \"square up in the fall\". Nobody heard what with. They also say Dalton has been short of money since his own calves went cheap last year. It cuts both ways and proves nothing on its own.",
+        "reveals": [],
+        "lines": [
+          "c3-05a.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-dna",
+      "label": "Admit the parentage DNA report without calling the analyst",
+      "argument": "The Crown served the lab's signed parentage report and notice of intention to produce it on the defence five weeks before trial. The defence hasn't asked to cross-examine the analyst. The Crown asks that the report be admitted on its own.",
+      "requires": [
+        "ev:dna"
+      ],
+      "grantedLines": [
+        "c3-05a.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "c3-05a.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea with a conditional sentence",
+    "terms": "Ingram pleads guilty to theft over $5,000. A joint submission: a conditional sentence of two years less a day served in the community, and the $92,300 held at Kestrel released to Barb Hovland. His hay claim goes to civil court.",
+    "pressure": {
+      "ids": [
+        "ev:dashcam",
+        "ev:tags",
+        "ev:letter",
+        "ev:inspection"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-05a.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "four-in-the-morning",
+      "label": "Four in the morning",
+      "summary": "Ingram didn't take the calves like a man collecting a debt. He took them in the dark, cut the gate chain, cut out the tags, put his own brand on them and sold them 240 kilometres away.",
+      "shift": {
+        "right": 3
+      },
+      "themes": [
+        {
+          "id": "in-the-dark",
+          "label": "In the dark",
+          "issues": [
+            "took",
+            "right"
+          ],
+          "lines": [
+            "c3-05a.opening.player.01"
+          ]
+        },
+        {
+          "id": "cut-and-branded",
+          "label": "Cut out and branded over",
+          "issues": [
+            "right",
+            "theirs"
+          ],
+          "lines": [
+            "c3-05a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-hay-bill",
+      "label": "The hay bill",
+      "summary": "In July, Ingram sent Barb a bill for every dollar of the hay, and threatened a lawyer. No man sends a bill for a debt he believes has already been paid in calves.",
+      "requires": [
+        "ev:letter"
+      ],
+      "shift": {
+        "right": 3
+      },
+      "themes": [
+        {
+          "id": "sixty-days",
+          "label": "\"Payable within 60 days\"",
+          "issues": [
+            "right"
+          ],
+          "lines": [
+            "c3-05a.opening.player.03"
+          ]
+        },
+        {
+          "id": "she-paid",
+          "label": "She paid him",
+          "issues": [
+            "right"
+          ],
+          "lines": [
+            "c3-05a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-his-barrel",
+      "label": "In his burn barrel",
+      "summary": "Thirty-four Hovland registry tags, melted in Ingram's own burn barrel. You don't burn the evidence of a deal you think is honest.",
+      "requires": [
+        "ev:tags"
+      ],
+      "shift": {
+        "right": 3,
+        "theirs": 2
+      },
+      "themes": [
+        {
+          "id": "thirty-four",
+          "label": "Thirty-four tags",
+          "issues": [
+            "theirs",
+            "right"
+          ],
+          "lines": [
+            "c3-05a.opening.player.05"
+          ]
+        },
+        {
+          "id": "dont-burn",
+          "label": "You don't burn honest paperwork",
+          "issues": [
+            "right"
+          ],
+          "lines": [
+            "c3-05a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "hovland",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "hov-tally",
+          "topic": "The calves",
+          "lines": [
+            "c3-05a.direct.player.01",
+            "c3-05a.direct.hovland.01"
+          ],
+          "effects": {
+            "theirs": 6
+          }
+        },
+        {
+          "id": "hov-gus",
+          "topic": "Gus",
+          "lines": [
+            "c3-05a.direct.player.02",
+            "c3-05a.direct.hovland.02"
+          ],
+          "effects": {
+            "right": 3,
+            "took": 4
+          }
+        },
+        {
+          "id": "hov-letter",
+          "topic": "The letter",
+          "lines": [
+            "c3-05a.direct.player.03",
+            "c3-05a.direct.hovland.03"
+          ],
+          "effects": {
+            "right": 5
+          },
+          "requires": [
+            "ev:letter"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "hov-x-debt",
+          "kind": "question",
+          "topic": "The debt",
+          "lines": [
+            "c3-05a.cross.marr.01",
+            "c3-05a.cross.hovland.01"
+          ],
+          "effects": {
+            "right": -3
+          }
+        },
+        {
+          "id": "hov-x-supper",
+          "kind": "press",
+          "topic": "At supper",
+          "lines": [
+            "c3-05a.cross.marr.02",
+            "c3-05a.cross.hovland.02"
+          ],
+          "effects": {
+            "right": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-05a.cross.hovland.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ostapovich",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:ostapovich"
+      ],
+      "direct": [
+        {
+          "id": "ost-brands",
+          "topic": "Two brands",
+          "lines": [
+            "c3-05a.direct.player.04",
+            "c3-05a.direct.ostapovich.01"
+          ],
+          "effects": {
+            "theirs": 6,
+            "right": 3
+          }
+        },
+        {
+          "id": "ost-ears",
+          "topic": "The ears",
+          "lines": [
+            "c3-05a.direct.player.05",
+            "c3-05a.direct.ostapovich.02"
+          ],
+          "effects": {
+            "theirs": 3,
+            "right": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ost-x-public",
+          "kind": "question",
+          "topic": "A public sale",
+          "lines": [
+            "c3-05a.cross.marr.03",
+            "c3-05a.cross.ostapovich.01"
+          ],
+          "effects": {
+            "right": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "holtby",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "hol-gate",
+          "topic": "The gate",
+          "lines": [
+            "c3-05a.direct.player.06",
+            "c3-05a.direct.holtby.01"
+          ],
+          "effects": {
+            "took": 7
+          },
+          "requires": [
+            "ev:gate"
+          ]
+        },
+        {
+          "id": "hol-barrel",
+          "topic": "The burn barrel",
+          "lines": [
+            "c3-05a.direct.player.07",
+            "c3-05a.direct.holtby.02"
+          ],
+          "effects": {
+            "theirs": 5,
+            "right": 4
+          },
+          "requires": [
+            "ev:tags"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "hol-x-strays",
+          "kind": "question",
+          "topic": "Strays",
+          "lines": [
+            "c3-05a.cross.marr.04",
+            "c3-05a.cross.holtby.01"
+          ],
+          "effects": {
+            "took": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "meunier",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "requires": [
+        "lead:meunier"
+      ],
+      "direct": [
+        {
+          "id": "meu-booked",
+          "topic": "The booking",
+          "lines": [
+            "c3-05a.direct.player.08",
+            "c3-05a.direct.meunier.01"
+          ],
+          "effects": {
+            "took": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "meu-x-deal",
+          "kind": "impeach",
+          "topic": "He said there was a deal",
+          "lines": [
+            "c3-05a.cross.marr.05",
+            "c3-05a.cross.meunier.01"
+          ],
+          "effects": {
+            "right": -7
+          },
+          "composure": 15,
+          "credibility": 10,
+          "requires": [
+            "fact:gus-deal"
+          ],
+          "after": "said:meu-booked"
+        },
+        {
+          "id": "meu-x-business",
+          "kind": "question",
+          "topic": "None of his business",
+          "lines": [
+            "c3-05a.cross.marr.06",
+            "c3-05a.cross.meunier.02"
+          ],
+          "effects": {
+            "right": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "baptiste",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "bap-square",
+          "topic": "Square up",
+          "lines": [
+            "c3-05a.direct.marr.01",
+            "c3-05a.direct.baptiste.01"
+          ],
+          "effects": {
+            "right": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bap-x-which",
+          "kind": "question",
+          "topic": "Which calves",
+          "lines": [
+            "c3-05a.cross.player.01",
+            "c3-05a.cross.baptiste.01"
+          ],
+          "effects": {
+            "right": 3
+          }
+        },
+        {
+          "id": "bap-x-night",
+          "kind": "question",
+          "topic": "At night",
+          "lines": [
+            "c3-05a.cross.player.02",
+            "c3-05a.cross.baptiste.02"
+          ],
+          "effects": {
+            "right": 3,
+            "took": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "ingram",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "ing-deal",
+          "topic": "The deal",
+          "lines": [
+            "c3-05a.direct.marr.02",
+            "c3-05a.direct.ingram.01"
+          ],
+          "effects": {
+            "right": -9
+          }
+        },
+        {
+          "id": "ing-early",
+          "topic": "Early",
+          "lines": [
+            "c3-05a.direct.marr.03",
+            "c3-05a.direct.ingram.02"
+          ],
+          "effects": {
+            "right": -4,
+            "took": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ing-x-bill",
+          "kind": "impeach",
+          "topic": "The bill",
+          "lines": [
+            "c3-05a.cross.player.03",
+            "c3-05a.cross.ingram.01"
+          ],
+          "effects": {
+            "right": 7
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:letter"
+          ],
+          "after": "said:ing-deal"
+        },
+        {
+          "id": "ing-x-tags",
+          "kind": "impeach",
+          "topic": "The burn barrel",
+          "lines": [
+            "c3-05a.cross.player.04",
+            "c3-05a.cross.ingram.02"
+          ],
+          "effects": {
+            "right": 5,
+            "theirs": 3
+          },
+          "composure": 25,
+          "credibility": 30,
+          "requires": [
+            "ev:tags"
+          ],
+          "after": "said:ing-deal"
+        },
+        {
+          "id": "ing-x-chain",
+          "kind": "question",
+          "topic": "The chain",
+          "lines": [
+            "c3-05a.cross.player.05",
+            "c3-05a.cross.ingram.03"
+          ],
+          "effects": {
+            "took": 6,
+            "right": 3
+          },
+          "requires": [
+            "ev:dashcam"
+          ]
+        },
+        {
+          "id": "ing-x-manifest",
+          "kind": "question",
+          "topic": "Raised by consignor",
+          "lines": [
+            "c3-05a.cross.player.06",
+            "c3-05a.cross.ingram.04"
+          ],
+          "effects": {
+            "right": 3
+          }
+        },
+        {
+          "id": "ing-x-press",
+          "kind": "press",
+          "topic": "Tell Barb",
+          "lines": [
+            "c3-05a.cross.player.07",
+            "c3-05a.cross.ingram.05"
+          ],
+          "effects": {
+            "right": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-05a.cross.ingram.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-05a.broken.ingram.01"
+        ],
+        "effects": {
+          "right": 8,
+          "took": 5
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "sale-ex",
+      "name": "The Kestrel sale manifest",
+      "description": "Consignor: D. Ingram. 41 head, weaned calves, brand Bar DI right hip. \"Raised by consignor.\" Proceeds $92,300, held by inspector, October 10.",
+      "side": "claim",
+      "through": [
+        "ostapovich",
+        "ingram"
+      ],
+      "effects": {
+        "theirs": 3,
+        "right": 3
+      },
+      "requires": [
+        "ev:sale"
+      ],
+      "lines": [
+        "c3-05a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "dashcam-ex",
+      "name": "The liner's dashcam",
+      "description": "Oct 10, 03:41: backing to a loading chute painted HOVLAND. Accused at the gate with a headlamp. 03:58: removes a cut chain from the pasture gate, throws it in his truck box.",
+      "side": "claim",
+      "through": [
+        "meunier",
+        "holtby",
+        "ingram"
+      ],
+      "effects": {
+        "took": 9,
+        "right": 3
+      },
+      "requires": [
+        "ev:dashcam"
+      ],
+      "lines": [
+        "c3-05a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "tags-ex",
+      "name": "The burned ear tags",
+      "description": "From the accused's burn barrel: melted registry tags; 34 legible, all registered at birth to the Hovland place. Bar DI branding iron (recent use); bolt cutters.",
+      "side": "claim",
+      "through": [
+        "holtby",
+        "ingram"
+      ],
+      "effects": {
+        "theirs": 6,
+        "right": 4
+      },
+      "requires": [
+        "ev:tags"
+      ],
+      "lines": [
+        "c3-05a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "dna-ex",
+      "name": "The parentage DNA report",
+      "description": "41 calves held at Kestrel compared with 44 Hovland cows: 39 calves matched to a Hovland dam; 2 samples failed; 0 excluded.",
+      "side": "claim",
+      "through": [
+        "ostapovich",
+        "hovland"
+      ],
+      "effects": {
+        "theirs": 7
+      },
+      "requires": [
+        "granted:admit-dna"
+      ],
+      "lines": [
+        "c3-05a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "letter-ex",
+      "name": "Ingram's July letter",
+      "description": "To B. Hovland, July 22: \"Invoice for hay supplied to G. Hovland, two winters, $38,000. Payable within 60 days or I will see a lawyer.\" Bank record: cheque from B. Hovland, $10,000, deposited August 19.",
+      "side": "claim",
+      "through": [
+        "hovland",
+        "ingram"
+      ],
+      "effects": {
+        "right": 6
+      },
+      "requires": [
+        "ev:letter"
+      ],
+      "lines": [
+        "c3-05a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "tally-ex",
+      "name": "Gus Hovland's branding tally",
+      "description": "On the back of a vet bill, in pencil: \"Branded May 4: 41 calves, 22 str 19 hfr, Lazy H LH, tags in.\" Signed G.H.",
+      "side": "claim",
+      "through": [
+        "hovland"
+      ],
+      "effects": {
+        "theirs": 4
+      },
+      "requires": [
+        "ev:tally"
+      ],
+      "lines": [
+        "c3-05a.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-dark",
+      "party": "claim",
+      "label": "Four in the morning",
+      "issue": "right",
+      "delta": 6,
+      "needs": [
+        "exhibit:dashcam-ex"
+      ],
+      "lines": [
+        "c3-05a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-bill",
+      "party": "claim",
+      "label": "The hay bill",
+      "issue": "right",
+      "delta": 7,
+      "needs": [
+        "exhibit:letter-ex"
+      ],
+      "lines": [
+        "c3-05a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-burned",
+      "party": "claim",
+      "label": "Burned",
+      "issue": "right",
+      "delta": 5,
+      "needs": [
+        "exhibit:tags-ex"
+      ],
+      "lines": [
+        "c3-05a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-dams",
+      "party": "claim",
+      "label": "Their mothers",
+      "issue": "theirs",
+      "delta": 6,
+      "needs": [
+        "exhibit:dna-ex"
+      ],
+      "lines": [
+        "c3-05a.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-chain",
+      "party": "claim",
+      "label": "The chain",
+      "issue": "took",
+      "delta": 7,
+      "needs": [
+        "said:hol-gate"
+      ],
+      "lines": [
+        "c3-05a.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-handshake",
+      "party": "defence",
+      "label": "A handshake",
+      "issue": "right",
+      "delta": -7,
+      "needs": [
+        "said:bap-square"
+      ],
+      "lines": [
+        "c3-05a.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-openly",
+      "party": "defence",
+      "label": "Under his own name",
+      "issue": "right",
+      "delta": -5,
+      "needs": [
+        "impeached:meu-x-deal"
+      ],
+      "lines": [
+        "c3-05a.closing.marr.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-05a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-05a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-05a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-06-fuel-cards"
+      ],
+      "lines": [
+        "c3-05a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-05a.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-05a.recall.marr.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "farmers",
+        "label": "the three farmers from past Greyhorn",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "right",
+          "theirs"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "A grain farmer, a rancher's wife and a man who's sold calves at Kestrel himself. They know what a handshake deal is worth, and what a fresh brand looks like."
+      },
+      {
+        "id": "retirees",
+        "label": "the retirees from town",
+        "size": 3,
+        "lean": 1,
+        "attention": 65,
+        "listens": [
+          "took"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "A retired postmaster, a retired nurse and a widower. They watch Barb Hovland the whole time she's on the stand."
+      },
+      {
+        "id": "trades",
+        "label": "the tradespeople",
+        "size": 3,
+        "lean": -1,
+        "attention": 55,
+        "listens": [
+          "right"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "An electrician, a mechanic and a man who installs grain bins. Each of them has been owed money and not been paid."
+      },
+      {
+        "id": "young",
+        "label": "the three youngest jurors",
+        "size": 3,
+        "lean": -1,
+        "attention": 45,
+        "listens": [
+          "theirs"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A cashier, a lab tech and a welding apprentice. They've never been closer to a cow than a hamburger."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-tally",
+    "name": "Gus Hovland's branding tally",
+    "description": "A photocopy of the vet bill with Gus's pencil count on the back: \"41 calves, Lazy H LH, tags in.\" Barb sent it with a note: \"For your wall. He'd want somebody to have kept count.\""
+  },
+  "lines": [
+    {
+      "id": "c3-05a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fairweather, a jury drawn from farm country, and Gideon Marr. Marr will put on his good boots and tell twelve people a dead man made a handshake deal over hay. Juries out there know a lot of handshake deals."
+    },
+    {
+      "id": "c3-05a.intake.player.01",
+      "speaker": "player",
+      "text": "It doesn't matter whether Gus made a deal. It matters whether Ingram honestly believed he had one."
+    },
+    {
+      "id": "c3-05a.intake.crake.02",
+      "speaker": "crake",
+      "text": "That's colour of right, and the Crown has to disprove it. Not that he was right. That he didn't honestly think so. So look at what he did, not what he says. Honest men don't usually do it at four in the morning."
+    },
+    {
+      "id": "c3-05a.intake.hovland.01",
+      "speaker": "hovland",
+      "text": "Gus never promised anybody anything without telling me. Forty years. He'd have told me at supper.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Every calf has a registry ear tag from birth. If somebody cut them out, the tags went somewhere. People burn them. People don't always burn them well."
+    },
+    {
+      "id": "c3-05a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Colour of right is an honest belief in a legal right to the property. It can be unreasonable and still be a defence, if it's honest. So you disprove it with conduct: secrecy, disguise, lies."
+    },
+    {
+      "id": "c3-05a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Half of that jury will have sold calves. They'll know what a brand is supposed to look like better than you do. Let the inspector explain it, and don't pretend you knew."
+    },
+    {
+      "id": "c3-05a.recall.player.01",
+      "speaker": "player",
+      "text": "Marr again. Last time it was \"a loose yard\". This time it'll be a loose handshake."
+    },
+    {
+      "id": "c3-05a.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I hope you like farm juries. They are very hard to fool. I intend to tell them the truth."
+    },
+    {
+      "id": "c3-05a.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. A dead man's word against a widow's memory. You'll find juries are kind to both."
+    },
+    {
+      "id": "c3-05a.opening.marr.01",
+      "speaker": "marr",
+      "text": "Members of the jury, Gus Hovland owed my client thirty-eight thousand dollars for hay, and he told people he'd square up in calves. My client believed him. That is the whole of this case."
+    },
+    {
+      "id": "c3-05a.opening.marr.02",
+      "speaker": "marr",
+      "text": "He sold them at a public auction, under his own name, with his own brand. Thieves don't sign the paperwork."
+    },
+    {
+      "id": "c3-05a.opening.marr.03",
+      "speaker": "marr",
+      "text": "The Crown will show you DNA and ear tags. My client has never said they weren't Hovland calves. He says they were his to take."
+    },
+    {
+      "id": "c3-05a.lead.hovland.01",
+      "speaker": "hovland",
+      "text": "If the calves were his already, why was he sending me a bill for the hay?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05a.lead.ostapovich.01",
+      "speaker": "ostapovich",
+      "text": "A new brand on one hip and an old one on the other is a story I've heard before. It never ends with \"raised by consignor\"."
+    },
+    {
+      "id": "c3-05a.lead.player.01",
+      "speaker": "player",
+      "text": "Thirty-nine of forty-one matched to her cows. The other two samples just failed."
+    },
+    {
+      "id": "c3-05a.lead.meunier.01",
+      "speaker": "meunier",
+      "text": "He said Gus and him had a deal. I don't load at three in the morning for people with deals, usually. But a load's a load."
+    },
+    {
+      "id": "c3-05a.lead.player.02",
+      "speaker": "player",
+      "text": "HOVLAND on the chute, a headlamp, and a cut chain going into his truck box."
+    },
+    {
+      "id": "c3-05a.lead.holtby.01",
+      "speaker": "holtby",
+      "text": "Thirty-four readable tags in his burn barrel. All Hovland. People don't usually burn things they think are theirs."
+    },
+    {
+      "id": "c3-05a.lead.holtby.02",
+      "speaker": "holtby",
+      "text": "Not one break in the wire. Somebody cut the chain and took it with him."
+    },
+    {
+      "id": "c3-05a.lead.player.03",
+      "speaker": "player",
+      "text": "\"Square up in the fall.\" With what, nobody heard. Marr will have found the one who says calves."
+    },
+    {
+      "id": "c3-05a.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Notice was served in good time and nobody's asked for the analyst. The report's in. It's a short report, which I appreciate."
+    },
+    {
+      "id": "c3-05a.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "Defence counsel says the notice went to the wrong office and he never saw it, and I'm not going to admit a report on paper over that. If you want the DNA, bring me the analyst. You haven't, so it stays out."
+    },
+    {
+      "id": "c3-05a.offer.marr.01",
+      "speaker": "marr",
+      "text": "A plea to the charge as laid. He serves it at home, Mrs. Hovland gets every dollar from the sale, and the hay goes to a civil judge where it belongs. Nobody has to call a dead man a liar in front of his widow."
+    },
+    {
+      "id": "c3-05a.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, if those calves were his, why did he come for them at four in the morning with bolt cutters?"
+    },
+    {
+      "id": "c3-05a.opening.player.02",
+      "speaker": "player",
+      "text": "He cut the registry tags out of every ear, and put his brand on the other hip."
+    },
+    {
+      "id": "c3-05a.opening.player.03",
+      "speaker": "player",
+      "text": "Two months after Gus Hovland's funeral, Dalton Ingram sent his widow a bill for thirty-eight thousand dollars. Not a word about calves."
+    },
+    {
+      "id": "c3-05a.opening.player.04",
+      "speaker": "player",
+      "text": "She paid him ten thousand dollars of it in August. He cashed the cheque."
+    },
+    {
+      "id": "c3-05a.opening.player.05",
+      "speaker": "player",
+      "text": "Police found thirty-four Hovland ear tags in his burn barrel."
+    },
+    {
+      "id": "c3-05a.opening.player.06",
+      "speaker": "player",
+      "text": "Nobody burns the paperwork for a deal he believes in."
+    },
+    {
+      "id": "c3-05a.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Hovland, how many calves did you brand last spring?"
+    },
+    {
+      "id": "c3-05a.direct.hovland.01",
+      "speaker": "hovland",
+      "text": "Forty-one. Lazy H on the left hip, tags in both ears. Gus wrote the tally on the back of the vet bill, like every year."
+    },
+    {
+      "id": "c3-05a.direct.player.02",
+      "speaker": "player",
+      "text": "Did Gus ever tell you he'd promised the calves to anyone?"
+    },
+    {
+      "id": "c3-05a.direct.hovland.02",
+      "speaker": "hovland",
+      "text": "Never. Forty years, he never sold a calf without telling me at supper. Those calves were going to pay for this winter.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05a.direct.player.03",
+      "speaker": "player",
+      "text": "What did Mr. Ingram send you in July?"
+    },
+    {
+      "id": "c3-05a.direct.hovland.03",
+      "speaker": "hovland",
+      "text": "A bill for thirty-eight thousand dollars of hay. Sixty days or a lawyer. I paid him ten thousand in August."
+    },
+    {
+      "id": "c3-05a.cross.marr.01",
+      "speaker": "marr",
+      "text": "Mrs. Hovland, your husband did owe Mr. Ingram for two winters of hay, didn't he?"
+    },
+    {
+      "id": "c3-05a.cross.hovland.01",
+      "speaker": "hovland",
+      "text": "He did. We were going to pay him. We'd paid him ten of it."
+    },
+    {
+      "id": "c3-05a.cross.marr.02",
+      "speaker": "marr",
+      "text": "You can't know every word your husband said at the coffee shop, Mrs. Hovland. You weren't there."
+    },
+    {
+      "id": "c3-05a.cross.hovland.02",
+      "speaker": "hovland",
+      "text": "I was there for forty years of suppers! Don't you tell me what my husband did with our calves!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05a.cross.hovland.03",
+      "speaker": "hovland",
+      "text": "He'd have told me. That's all I can tell you."
+    },
+    {
+      "id": "c3-05a.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Ostapovich, what did you see at Kestrel?"
+    },
+    {
+      "id": "c3-05a.direct.ostapovich.01",
+      "speaker": "ostapovich",
+      "text": "Forty-one calves with a fresh Bar DI on the right hip, a week old at most, and a healed Lazy H on the left. The manifest said \"raised by consignor\"."
+    },
+    {
+      "id": "c3-05a.direct.player.05",
+      "speaker": "player",
+      "text": "And their ears?"
+    },
+    {
+      "id": "c3-05a.direct.ostapovich.02",
+      "speaker": "ostapovich",
+      "text": "Fresh clean holes in both ears where registry tags had been cut out. Every calf."
+    },
+    {
+      "id": "c3-05a.cross.marr.03",
+      "speaker": "marr",
+      "text": "My client brought them to a public auction, with an inspector standing there, under his own name. That's not how a thief behaves, is it?"
+    },
+    {
+      "id": "c3-05a.cross.ostapovich.01",
+      "speaker": "ostapovich",
+      "text": "Two hundred and forty kilometres from home, at the one sale where nobody knows Gus Hovland's brand. Some do it exactly like that."
+    },
+    {
+      "id": "c3-05a.direct.player.06",
+      "speaker": "player",
+      "text": "Constable, what did you find at the north quarter?"
+    },
+    {
+      "id": "c3-05a.direct.holtby.01",
+      "speaker": "holtby",
+      "text": "No breaks in the fence anywhere. The gate chain cut clean and gone, the padlock in the grass by the post."
+    },
+    {
+      "id": "c3-05a.direct.player.07",
+      "speaker": "player",
+      "text": "What did the search of Mr. Ingram's yard turn up?"
+    },
+    {
+      "id": "c3-05a.direct.holtby.02",
+      "speaker": "holtby",
+      "text": "Melted registry tags in his burn barrel, thirty-four readable, all registered to the Hovland place. A Bar DI iron used recently, and bolt cutters."
+    },
+    {
+      "id": "c3-05a.cross.marr.04",
+      "speaker": "marr",
+      "text": "Calves get through fences all the time out there, Constable."
+    },
+    {
+      "id": "c3-05a.cross.holtby.01",
+      "speaker": "holtby",
+      "text": "They do. They don't cut the chain on the way out."
+    },
+    {
+      "id": "c3-05a.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Meunier, where were you told to pick up the calves?"
+    },
+    {
+      "id": "c3-05a.direct.meunier.01",
+      "speaker": "meunier",
+      "text": "The Hovland corrals, 3:30 in the morning, to make the Kestrel sale. He worked the gate himself with a headlamp."
+    },
+    {
+      "id": "c3-05a.cross.marr.05",
+      "speaker": "marr",
+      "text": "Mr. Meunier, at the corrals that night my client told you, \"Gus and me had a deal for the hay.\""
+    },
+    {
+      "id": "c3-05a.cross.meunier.01",
+      "speaker": "meunier",
+      "text": "He did say that. Those words."
+    },
+    {
+      "id": "c3-05a.cross.marr.06",
+      "speaker": "marr",
+      "text": "You've hauled at night before. Farmers load early to make a sale."
+    },
+    {
+      "id": "c3-05a.cross.meunier.02",
+      "speaker": "meunier",
+      "text": "Early, sure. Not usually with the house lights off a kilometre away."
+    },
+    {
+      "id": "c3-05a.exhibit.player.01",
+      "speaker": "player",
+      "text": "\"Raised by consignor.\" In his own hand."
+    },
+    {
+      "id": "c3-05a.exhibit.player.02",
+      "speaker": "player",
+      "text": "HOVLAND on the chute, members of the jury, and the chain going into his truck."
+    },
+    {
+      "id": "c3-05a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Thirty-four tags, every one of them Hovland, in his burn barrel."
+    },
+    {
+      "id": "c3-05a.exhibit.player.04",
+      "speaker": "player",
+      "text": "Thirty-nine calves, members of the jury, and every one with a mother on Barb Hovland's place."
+    },
+    {
+      "id": "c3-05a.exhibit.player.05",
+      "speaker": "player",
+      "text": "A bill for the hay, members of the jury, and not one word about calves."
+    },
+    {
+      "id": "c3-05a.exhibit.player.06",
+      "speaker": "player",
+      "text": "Gus Hovland's own count. Forty-one."
+    },
+    {
+      "id": "c3-05a.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Baptiste, what did Gus Hovland say about the hay?"
+    },
+    {
+      "id": "c3-05a.direct.baptiste.01",
+      "speaker": "baptiste",
+      "text": "At coffee in March, he said he owed Dalton for hay and he'd square up with him in calves in the fall. I remember because Gus didn't complain about money much."
+    },
+    {
+      "id": "c3-05a.cross.player.01",
+      "speaker": "player",
+      "text": "Did Gus say how many calves? Or that Dalton could take them himself, without asking Barb?"
+    },
+    {
+      "id": "c3-05a.cross.baptiste.01",
+      "speaker": "baptiste",
+      "text": "No. Just \"in calves, in the fall\". Gus would've hauled them over himself, I'd think."
+    },
+    {
+      "id": "c3-05a.cross.player.02",
+      "speaker": "player",
+      "text": "Would Gus have wanted his calves loaded off his widow's place at four in the morning with the chain cut?"
+    },
+    {
+      "id": "c3-05a.cross.baptiste.02",
+      "speaker": "baptiste",
+      "text": "No. No, he wouldn't. Not like that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05a.direct.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Ingram, why did you take the calves?"
+    },
+    {
+      "id": "c3-05a.direct.ingram.01",
+      "speaker": "ingram",
+      "text": "Because Gus promised them to me for the hay, in March, at my kitchen table. I was owed. I took what I was owed."
+    },
+    {
+      "id": "c3-05a.direct.marr.03",
+      "speaker": "marr",
+      "text": "Why so early in the morning?"
+    },
+    {
+      "id": "c3-05a.direct.ingram.02",
+      "speaker": "ingram",
+      "text": "To make the Kestrel sale. Kestrel pays better than Greyhorn. Everybody knows that."
+    },
+    {
+      "id": "c3-05a.cross.player.03",
+      "speaker": "player",
+      "text": "You told this jury Gus promised you the calves in March. In July you sent his widow a bill for every dollar of the hay, and cashed her cheque for ten thousand in August."
+    },
+    {
+      "id": "c3-05a.cross.ingram.01",
+      "speaker": "ingram",
+      "text": "I... the bill was for the rest. In case the calves didn't cover it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-05a.cross.player.04",
+      "speaker": "player",
+      "text": "If they were yours, why are thirty-four Hovland tags melted in your burn barrel?"
+    },
+    {
+      "id": "c3-05a.cross.ingram.02",
+      "speaker": "ingram",
+      "text": "You can't sell calves with somebody else's tags in. I was just doing it right.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-05a.cross.player.05",
+      "speaker": "player",
+      "text": "You cut Barb Hovland's gate chain and took it with you."
+    },
+    {
+      "id": "c3-05a.cross.ingram.03",
+      "speaker": "ingram",
+      "text": "I didn't have a key. What was I going to do, phone her at three in the morning?"
+    },
+    {
+      "id": "c3-05a.cross.player.06",
+      "speaker": "player",
+      "text": "Your manifest says \"raised by consignor\". You didn't raise one of those calves."
+    },
+    {
+      "id": "c3-05a.cross.ingram.04",
+      "speaker": "ingram",
+      "text": "That's just the box you tick."
+    },
+    {
+      "id": "c3-05a.cross.player.07",
+      "speaker": "player",
+      "text": "You've known Barb Hovland twenty years. If you honestly believed Gus gave you those calves, why not knock on her door and say so?"
+    },
+    {
+      "id": "c3-05a.cross.ingram.05",
+      "speaker": "ingram",
+      "text": "Because she'd have said no! She'd have said Gus never told her, and then where would I be?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05a.cross.ingram.06",
+      "speaker": "ingram",
+      "text": "Gus and me had a deal."
+    },
+    {
+      "id": "c3-05a.broken.ingram.01",
+      "speaker": "ingram",
+      "text": "Gus said he'd square up in the fall. That's all he said. Then he died, and my calves went cheap, and the bank was phoning. I sent her the bill and she paid ten and I thought, she'll never pay the rest. So I took them. I told myself it was the deal. It wasn't a deal. It was me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05a.closing.player.01",
+      "speaker": "player",
+      "text": "A man who believes he owns something doesn't fetch it at four in the morning with bolt cutters and a headlamp."
+    },
+    {
+      "id": "c3-05a.closing.player.02",
+      "speaker": "player",
+      "text": "In July he billed her for the hay. In August he cashed her cheque. In October he took the calves. You can't believe both that the calves were payment and that she still owed him every dollar."
+    },
+    {
+      "id": "c3-05a.closing.player.03",
+      "speaker": "player",
+      "text": "He cut out the tags, burned them and branded the other hip. Honest belief leaves a paper trail. This left ashes."
+    },
+    {
+      "id": "c3-05a.closing.player.04",
+      "speaker": "player",
+      "text": "Thirty-nine calves with mothers on the Hovland place. They were hers."
+    },
+    {
+      "id": "c3-05a.closing.player.05",
+      "speaker": "player",
+      "text": "No break in the fence. A cut chain. Those calves didn't stray, they were taken."
+    },
+    {
+      "id": "c3-05a.closing.marr.01",
+      "speaker": "marr",
+      "text": "Gus Hovland said he'd square up in calves. A man who heard that and believed it isn't a thief, even if he was wrong about how to collect."
+    },
+    {
+      "id": "c3-05a.closing.marr.02",
+      "speaker": "marr",
+      "text": "He told the trucker about the deal that very night. Thieves don't explain themselves to witnesses."
+    },
+    {
+      "id": "c3-05a.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Members of the jury, on the charge of theft over five thousand dollars, how do you find the accused? Guilty. Thank you. Mr. Ingram, I'll order a pre-sentence report. The proceeds held at Kestrel will be released to Mrs. Hovland."
+    },
+    {
+      "id": "c3-05a.outcome.hovland.01",
+      "speaker": "hovland",
+      "text": "Gus would have hated every minute of this. He'd have been glad, though. He'd have said thank you, and then he'd have gone and checked the gate.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You never called Gus a liar, and you never had to. You let the jury watch what Ingram did and ask whether an honest man does that. Twelve of them said no."
+    },
+    {
+      "id": "c3-05a.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "On Mr. Ingram's plea, guilty of theft over five thousand dollars. I accept the joint submission: a conditional sentence of two years less a day, on the terms filed. The proceeds held at Kestrel are released to Mrs. Hovland."
+    },
+    {
+      "id": "c3-05a.outcome.hovland.02",
+      "speaker": "hovland",
+      "text": "My money back, and he does his time watching television. Well. The money will see us through the winter.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A conviction, every dollar back, and nobody stood in a courtroom arguing about what a dead man said at a kitchen table. That's a good result. Don't let anyone tell you it isn't."
+    },
+    {
+      "id": "c3-05a.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-05a.outcome.hovland.03",
+      "speaker": "hovland",
+      "text": "So he takes forty-one calves at night and the courts send it to a civil lawyer.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-05a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Drive out and tell her yourself. It's a long drive. Use it to think about why."
+    },
+    {
+      "id": "c3-05a.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Members of the jury, you've told me you can't agree, and I won't press you further. I declare a mistrial. Thank you for your time."
+    },
+    {
+      "id": "c3-05a.outcome.hovland.04",
+      "speaker": "hovland",
+      "text": "So some of them believed him. About Gus. That's the part I can't stand.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "A handshake with a dead man was enough for some of them. If you retry it, put the hay bill in front of them before Marr says the word \"deal\"."
+    },
+    {
+      "id": "c3-05a.outcome.fairweather.05",
+      "speaker": "fairweather",
+      "text": "Not guilty. Mr. Ingram, you're free to go. The question of the proceeds is for another court."
+    },
+    {
+      "id": "c3-05a.outcome.hovland.05",
+      "speaker": "hovland",
+      "text": "He told them Gus gave him our calves, and they believed him. Gus can't even say he didn't.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-05a.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Marr made it about a dead man's word. You needed it to be about a live man's conduct.",
+      "emotion": "stern"
+    }
+  ]
+}
