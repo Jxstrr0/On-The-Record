@@ -1,0 +1,1985 @@
+{
+  "id": "d2-02-cold-room",
+  "title": "Abernathy v. Rennick Holdings",
+  "kind": "civil",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Small claim: $4,400 for a dead cooler",
+    "summary": "Grace Abernathy, who runs the Midnight Perogy food truck, rents a walk-in cooler in the basement commissary of Rennick Holdings' old bakery building on Ferry Street. Over the August long weekend the cooler's compressor died and $2,900 of perogies spoiled. When she moved out, Carl Rennick kept her $1,500 deposit \"for the door\". This time you're suing: she has to prove each part on the balance of probabilities.",
+    "client": "abernathy",
+    "prepDays": 4,
+    "lines": [
+      "d2-02.intake.ostrander.01",
+      "d2-02.intake.ostrander.02",
+      "d2-02.intake.player.01",
+      "d2-02.intake.ostrander.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-02.outcome.bergeron.01",
+      "d2-02.outcome.abernathy.01",
+      "d2-02.outcome.ostrander.01"
+    ],
+    "partial": [
+      "d2-02.outcome.bergeron.02",
+      "d2-02.outcome.abernathy.02",
+      "d2-02.outcome.ostrander.02"
+    ],
+    "loss": [
+      "d2-02.outcome.bergeron.03",
+      "d2-02.outcome.abernathy.03",
+      "d2-02.outcome.ostrander.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "ostrander",
+      "name": "Hugh Ostrander",
+      "role": "senior partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "lawyer for the landlord, Strand Property Law",
+      "recurring": true
+    },
+    {
+      "id": "abernathy",
+      "name": "Grace Abernathy",
+      "role": "your client, owner of the Midnight Perogy food truck",
+      "recurring": true
+    },
+    {
+      "id": "rennick",
+      "name": "Carl Rennick",
+      "role": "the landlord, Rennick Holdings",
+      "recurring": true
+    },
+    {
+      "id": "wozniak",
+      "name": "Stan Wozniak",
+      "role": "plumber, Wozniak Plumbing; Rennick's handyman",
+      "recurring": true
+    },
+    {
+      "id": "lacasse",
+      "name": "Marguerite Lacasse",
+      "role": "refrigeration technician, Northfrost Refrigeration"
+    },
+    {
+      "id": "prentice",
+      "name": "Odile Prentice",
+      "role": "caterer, rents the next cooler in the commissary"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:crate"
+    ],
+    "themes": [
+      {
+        "id": "milk-crate",
+        "label": "The milk crate",
+        "issues": [
+          "compressor"
+        ],
+        "lines": [
+          "d2-02.opening.strand.01"
+        ]
+      },
+      {
+        "id": "menu-prices",
+        "label": "Menu prices",
+        "issues": [
+          "stock"
+        ],
+        "lines": [
+          "d2-02.opening.strand.02"
+        ]
+      },
+      {
+        "id": "the-door",
+        "label": "The door",
+        "issues": [
+          "deposit"
+        ],
+        "lines": [
+          "d2-02.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "deposit",
+      "name": "The deposit",
+      "question": "Must Rennick return the $1,500 deposit?",
+      "start": 44
+    },
+    {
+      "id": "compressor",
+      "name": "The compressor",
+      "question": "Does Rennick answer for the compressor that died?",
+      "start": 39
+    },
+    {
+      "id": "stock",
+      "name": "The stock",
+      "question": "Was $2,900 of stock lost, at what it cost her?",
+      "start": 46
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:demand-letter"
+    ],
+    "leads": [
+      {
+        "id": "meet-grace",
+        "label": "Meet Grace at the truck",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She keeps everything, in a shoebox.",
+        "summary": "Grace Abernathy keeps daily freezer sheets, every bag counted, and she photographs everything \"for the insurance I can't afford\". She props the cooler door with a milk crate while she loads, \"ten minutes, tops\", and Odile Prentice next door has made remarks about it.",
+        "reveals": [
+          "ev:sheets",
+          "fact:crate",
+          "fact:photographs"
+        ],
+        "lines": [
+          "d2-02.lead.abernathy.01",
+          "d2-02.lead.abernathy.02"
+        ]
+      },
+      {
+        "id": "lease",
+        "label": "Read the lease",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who has to fix what.",
+        "summary": "Clause 9: the landlord maintains \"all fixed equipment, including refrigeration\". Clause 14: the deposit comes back less damage \"beyond ordinary wear and tear\". Nothing about milk crates.",
+        "reveals": [
+          "ev:lease"
+        ],
+        "lines": [
+          "d2-02.lead.player.01"
+        ]
+      },
+      {
+        "id": "photos",
+        "label": "Go through Grace's phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "She photographs everything.",
+        "summary": "Move-in day, March: the cooler door's top hinge already cracked and wrapped in duct tape. And the long weekend: the thermometer on the cooler at 14 degrees, bags sweating on the shelves. The photos are served on Strand with the claim.",
+        "requires": [
+          "fact:photographs"
+        ],
+        "reveals": [
+          "ev:move-in",
+          "ev:thermometer"
+        ],
+        "lines": [
+          "d2-02.lead.player.02"
+        ]
+      },
+      {
+        "id": "wozniak",
+        "label": "Talk to Stan Wozniak",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Rennick's handyman. Honest, last time.",
+        "summary": "Stan Wozniak does the plumbing for all Rennick's buildings \"and whatever else Carl's too cheap to call someone for\". He looked at that compressor in September: short-cycling, worn out. He told Rennick to replace it before winter and wrote it in the building log, which Rennick keeps.",
+        "reveals": [
+          "fact:told-rennick"
+        ],
+        "lines": [
+          "d2-02.lead.wozniak.01"
+        ]
+      },
+      {
+        "id": "maint-log",
+        "label": "Demand Rennick's maintenance log",
+        "kind": "records",
+        "days": 2,
+        "teaser": "The building log is his document, and the court can make him produce it.",
+        "summary": "It takes a demand letter and a deadline, but the log arrives. September 12, in Wozniak's hand: \"Walk-in #2 compressor short-cycling. Replace before winter.\" Beside it, in Rennick's: \"Next spring. CR.\" And April, before Grace moved in: \"#2 door hinge cracked, taped.\"",
+        "requires": [
+          "fact:told-rennick"
+        ],
+        "reveals": [
+          "ev:maint-log"
+        ],
+        "lines": [
+          "d2-02.lead.player.03"
+        ]
+      },
+      {
+        "id": "tech",
+        "label": "Hire a refrigeration technician",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Someone has to look at the dead compressor before Rennick throws it out.",
+        "summary": "Marguerite Lacasse of Northfrost Refrigeration: the original 2009 compressor, windings burned out, bearings worn. \"It died of old age.\" Her report goes to Strand, and so does its honest line: a door propped open for hours would overwork any compressor.",
+        "reveals": [
+          "ev:tech-report"
+        ],
+        "lines": [
+          "d2-02.lead.lacasse.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:door-load"
+          ],
+          "note": "The technician's report: a door propped open for hours would overwork any compressor."
+        }
+      },
+      {
+        "id": "invoices",
+        "label": "Find Grace's supplier invoices",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The sheets say what she had. The invoices say what it cost.",
+        "summary": "Flour, potatoes, cheddar, onions, all bought in the ten days before the long weekend. Ingredients alone: $1,240. With her own wages for the rolling, at the rate her accountant uses, the stock comes to $2,860.",
+        "requires": [
+          "ev:sheets"
+        ],
+        "reveals": [
+          "ev:invoices"
+        ],
+        "lines": [
+          "d2-02.lead.player.04"
+        ]
+      },
+      {
+        "id": "outage",
+        "label": "Check for a power outage that weekend",
+        "kind": "records",
+        "days": 1,
+        "teaser": "If the power went out, it might be nobody's fault.",
+        "summary": "The utility's records: no outage on Ferry Street all weekend. Rennick never claimed one. A day spent proving something nobody said.",
+        "reveals": [],
+        "lines": [
+          "d2-02.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-tenants",
+      "label": "Keep out \"the other tenants say she always leaves it open\"",
+      "argument": "Odile Prentice will tell the court what the other commissary tenants say about Grace's door. They aren't coming to court to be asked. She can say what she saw herself.",
+      "requires": [
+        "fact:crate"
+      ],
+      "grantedLines": [
+        "d2-02.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "d2-02.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle: the deposit back and $600",
+    "terms": "Rennick returns the $1,500 deposit and pays $600 toward the stock. Both sides sign a release. No judgment, no admission.",
+    "pressure": {
+      "ids": [
+        "ev:maint-log",
+        "ev:tech-report",
+        "ev:move-in",
+        "ev:invoices"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-02.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "his-equipment",
+      "label": "His cooler, his job",
+      "summary": "The lease made the cooler Rennick's to maintain, it died on his watch, and he kept the deposit to cover a door that was his problem too.",
+      "themes": [
+        {
+          "id": "clause-nine",
+          "label": "Clause nine",
+          "issues": [
+            "compressor"
+          ],
+          "lines": [
+            "d2-02.opening.player.01"
+          ]
+        },
+        {
+          "id": "long-weekend",
+          "label": "The long weekend",
+          "issues": [
+            "stock"
+          ],
+          "lines": [
+            "d2-02.opening.player.02"
+          ]
+        },
+        {
+          "id": "for-the-door",
+          "label": "\"For the door\"",
+          "issues": [
+            "deposit"
+          ],
+          "lines": [
+            "d2-02.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-was-told",
+      "label": "Told in September",
+      "requires": [
+        "ev:maint-log"
+      ],
+      "shift": {
+        "compressor": 3
+      },
+      "summary": "Rennick's own handyman told him the compressor was failing in September. Rennick wrote \"next spring\".",
+      "themes": [
+        {
+          "id": "next-spring",
+          "label": "\"Next spring\"",
+          "issues": [
+            "compressor"
+          ],
+          "lines": [
+            "d2-02.opening.player.04"
+          ]
+        },
+        {
+          "id": "his-log",
+          "label": "His own log",
+          "issues": [
+            "compressor",
+            "deposit"
+          ],
+          "lines": [
+            "d2-02.opening.player.05"
+          ]
+        },
+        {
+          "id": "counted",
+          "label": "Every bag counted",
+          "issues": [
+            "stock"
+          ],
+          "lines": [
+            "d2-02.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taped-already",
+      "label": "Taped before she came",
+      "requires": [
+        "ev:move-in"
+      ],
+      "shift": {
+        "deposit": 3
+      },
+      "summary": "The hinge Rennick blames on Grace was cracked and taped before she moved in.",
+      "themes": [
+        {
+          "id": "duct-tape",
+          "label": "Duct tape in March",
+          "issues": [
+            "deposit"
+          ],
+          "lines": [
+            "d2-02.opening.player.07"
+          ]
+        },
+        {
+          "id": "old-age",
+          "label": "Died of old age",
+          "issues": [
+            "compressor"
+          ],
+          "lines": [
+            "d2-02.opening.player.08"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "abernathy",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "abe-sheets",
+          "topic": "The freezer sheets",
+          "lines": [
+            "d2-02.direct.player.01",
+            "d2-02.direct.abernathy.01"
+          ],
+          "effects": {
+            "stock": 7
+          },
+          "requires": [
+            "ev:sheets"
+          ]
+        },
+        {
+          "id": "abe-found",
+          "topic": "Tuesday morning",
+          "lines": [
+            "d2-02.direct.player.02",
+            "d2-02.direct.abernathy.02"
+          ],
+          "effects": {
+            "stock": 5,
+            "compressor": 3
+          }
+        },
+        {
+          "id": "abe-asked",
+          "topic": "Asking for repairs",
+          "lines": [
+            "d2-02.direct.player.03",
+            "d2-02.direct.abernathy.03"
+          ],
+          "effects": {
+            "compressor": 6
+          }
+        },
+        {
+          "id": "abe-hinge",
+          "topic": "The hinge",
+          "lines": [
+            "d2-02.direct.player.04",
+            "d2-02.direct.abernathy.04"
+          ],
+          "effects": {
+            "deposit": 7
+          },
+          "requires": [
+            "ev:move-in"
+          ]
+        },
+        {
+          "id": "abe-prentice",
+          "topic": "What Odile told her",
+          "lines": [
+            "d2-02.direct.player.05",
+            "d2-02.direct.abernathy.05"
+          ],
+          "effects": {
+            "compressor": 4
+          },
+          "objection": "hearsay"
+        }
+      ],
+      "cross": [
+        {
+          "id": "abe-x-crate",
+          "kind": "question",
+          "topic": "The milk crate",
+          "lines": [
+            "d2-02.cross.strand.01",
+            "d2-02.cross.abernathy.01"
+          ],
+          "effects": {
+            "compressor": -5
+          }
+        },
+        {
+          "id": "abe-x-menu",
+          "kind": "question",
+          "topic": "Menu prices",
+          "lines": [
+            "d2-02.cross.strand.02",
+            "d2-02.cross.abernathy.02"
+          ],
+          "effects": {
+            "stock": -5
+          }
+        },
+        {
+          "id": "abe-x-press",
+          "kind": "press",
+          "topic": "All afternoon",
+          "lines": [
+            "d2-02.cross.strand.03",
+            "d2-02.cross.abernathy.03"
+          ],
+          "effects": {
+            "compressor": -6
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-02.cross.abernathy.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-02.broken.abernathy.01"
+        ],
+        "effects": {
+          "compressor": -6
+        }
+      }
+    },
+    {
+      "id": "wozniak",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "woz-cycling",
+          "topic": "Short-cycling",
+          "lines": [
+            "d2-02.direct.player.06",
+            "d2-02.direct.wozniak.01"
+          ],
+          "effects": {
+            "compressor": 6
+          }
+        },
+        {
+          "id": "woz-told",
+          "topic": "What he told Rennick",
+          "lines": [
+            "d2-02.direct.player.07",
+            "d2-02.direct.wozniak.02"
+          ],
+          "effects": {
+            "compressor": 6
+          },
+          "requires": [
+            "ev:maint-log"
+          ]
+        },
+        {
+          "id": "woz-hinge",
+          "topic": "The hinge in April",
+          "lines": [
+            "d2-02.direct.player.08",
+            "d2-02.direct.wozniak.03"
+          ],
+          "effects": {
+            "deposit": 7
+          },
+          "requires": [
+            "ev:maint-log"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "woz-x-plumber",
+          "kind": "question",
+          "topic": "A plumber",
+          "lines": [
+            "d2-02.cross.strand.04",
+            "d2-02.cross.wozniak.01"
+          ],
+          "effects": {
+            "compressor": -3
+          }
+        },
+        {
+          "id": "woz-x-door",
+          "kind": "question",
+          "topic": "Doors left open",
+          "lines": [
+            "d2-02.cross.strand.05",
+            "d2-02.cross.wozniak.02"
+          ],
+          "effects": {
+            "compressor": -4
+          },
+          "requires": [
+            "fact:crate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lacasse",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "lead:tech"
+      ],
+      "direct": [
+        {
+          "id": "lac-age",
+          "topic": "Died of old age",
+          "lines": [
+            "d2-02.direct.player.09",
+            "d2-02.direct.lacasse.01"
+          ],
+          "effects": {
+            "compressor": 7
+          }
+        },
+        {
+          "id": "lac-temp",
+          "topic": "How fast it warms",
+          "lines": [
+            "d2-02.direct.player.10",
+            "d2-02.direct.lacasse.02"
+          ],
+          "effects": {
+            "stock": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lac-x-load",
+          "kind": "question",
+          "topic": "The propped door",
+          "lines": [
+            "d2-02.cross.strand.06",
+            "d2-02.cross.lacasse.01"
+          ],
+          "effects": {
+            "compressor": -5
+          },
+          "requires": [
+            "fact:door-load"
+          ]
+        },
+        {
+          "id": "lac-x-press",
+          "kind": "press",
+          "topic": "Can't rule it out",
+          "lines": [
+            "d2-02.cross.strand.07",
+            "d2-02.cross.lacasse.02"
+          ],
+          "effects": {
+            "compressor": -3
+          },
+          "composure": 25,
+          "holdLines": [
+            "d2-02.cross.lacasse.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rennick",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "ren-door",
+          "topic": "The door",
+          "lines": [
+            "d2-02.direct.strand.01",
+            "d2-02.direct.rennick.01"
+          ],
+          "effects": {
+            "deposit": -6
+          }
+        },
+        {
+          "id": "ren-crate",
+          "topic": "The crate",
+          "lines": [
+            "d2-02.direct.strand.02",
+            "d2-02.direct.rennick.02"
+          ],
+          "effects": {
+            "compressor": -6
+          }
+        },
+        {
+          "id": "ren-cost",
+          "topic": "What perogies cost",
+          "lines": [
+            "d2-02.direct.strand.03",
+            "d2-02.direct.rennick.03"
+          ],
+          "effects": {
+            "stock": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ren-x-told",
+          "kind": "impeach",
+          "topic": "\"Next spring\"",
+          "lines": [
+            "d2-02.cross.player.01",
+            "d2-02.cross.rennick.01"
+          ],
+          "effects": {
+            "compressor": 6
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:maint-log"
+          ],
+          "after": "said:ren-crate"
+        },
+        {
+          "id": "ren-x-taped",
+          "kind": "impeach",
+          "topic": "Taped in April",
+          "lines": [
+            "d2-02.cross.player.02",
+            "d2-02.cross.rennick.02"
+          ],
+          "effects": {
+            "deposit": 7
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:maint-log"
+          ],
+          "after": "said:ren-door"
+        },
+        {
+          "id": "ren-x-lease",
+          "kind": "question",
+          "topic": "Clause nine",
+          "lines": [
+            "d2-02.cross.player.03",
+            "d2-02.cross.rennick.03"
+          ],
+          "effects": {
+            "compressor": 5
+          },
+          "requires": [
+            "ev:lease"
+          ]
+        },
+        {
+          "id": "ren-x-press",
+          "kind": "press",
+          "topic": "Every time",
+          "lines": [
+            "d2-02.cross.player.04",
+            "d2-02.cross.rennick.04"
+          ],
+          "effects": {
+            "compressor": 5,
+            "stock": 3
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-02.cross.rennick.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-02.broken.rennick.01"
+        ],
+        "effects": {
+          "compressor": 7
+        }
+      }
+    },
+    {
+      "id": "prentice",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "pre-saw",
+          "topic": "What she saw",
+          "lines": [
+            "d2-02.direct.strand.04",
+            "d2-02.direct.prentice.01"
+          ],
+          "effects": {
+            "compressor": -6
+          }
+        },
+        {
+          "id": "pre-tenants",
+          "topic": "What the tenants say",
+          "lines": [
+            "d2-02.direct.strand.05",
+            "d2-02.direct.prentice.02"
+          ],
+          "effects": {
+            "compressor": -5
+          },
+          "objection": "hearsay",
+          "excludedBy": "exclude-tenants"
+        }
+      ],
+      "cross": [
+        {
+          "id": "pre-x-own",
+          "kind": "question",
+          "topic": "Her own cooler",
+          "lines": [
+            "d2-02.cross.player.05",
+            "d2-02.cross.prentice.01"
+          ],
+          "effects": {
+            "compressor": 6
+          },
+          "requires": [
+            "fact:crate"
+          ]
+        },
+        {
+          "id": "pre-x-minutes",
+          "kind": "question",
+          "topic": "How long",
+          "lines": [
+            "d2-02.cross.player.06",
+            "d2-02.cross.prentice.02"
+          ],
+          "effects": {
+            "compressor": 3
+          }
+        },
+        {
+          "id": "pre-x-press",
+          "kind": "press",
+          "topic": "Most afternoons",
+          "lines": [
+            "d2-02.cross.player.07",
+            "d2-02.cross.prentice.03"
+          ],
+          "effects": {
+            "compressor": 5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-02.cross.prentice.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d2-02.broken.prentice.01"
+        ],
+        "effects": {
+          "compressor": 5
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "lease-ex",
+      "name": "the lease",
+      "description": "Clause 9: the landlord maintains all fixed equipment, including refrigeration. Clause 14: the deposit, less damage beyond ordinary wear and tear.",
+      "side": "claim",
+      "through": [
+        "abernathy",
+        "rennick"
+      ],
+      "effects": {
+        "compressor": 5,
+        "deposit": 3
+      },
+      "requires": [
+        "ev:lease"
+      ],
+      "lines": [
+        "d2-02.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "sheets-ex",
+      "name": "the freezer sheets",
+      "description": "A hundred and sixty bags counted on the Friday night before the long weekend, in Grace Abernathy's hand.",
+      "side": "claim",
+      "through": [
+        "abernathy"
+      ],
+      "effects": {
+        "stock": 5
+      },
+      "requires": [
+        "ev:sheets"
+      ],
+      "lines": [
+        "d2-02.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "move-in-ex",
+      "name": "the move-in photo",
+      "description": "March: the cooler door's top hinge, cracked and wrapped in duct tape.",
+      "side": "claim",
+      "through": [
+        "abernathy",
+        "wozniak",
+        "rennick"
+      ],
+      "effects": {
+        "deposit": 7
+      },
+      "requires": [
+        "ev:move-in"
+      ],
+      "lines": [
+        "d2-02.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "log-ex",
+      "name": "the maintenance log",
+      "description": "\"Walk-in #2 compressor short-cycling. Replace before winter.\" \"Next spring. CR.\" And April: \"#2 door hinge cracked, taped.\"",
+      "side": "claim",
+      "through": [
+        "wozniak",
+        "rennick"
+      ],
+      "effects": {
+        "compressor": 5,
+        "deposit": 3
+      },
+      "requires": [
+        "ev:maint-log"
+      ],
+      "lines": [
+        "d2-02.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "invoices-ex",
+      "name": "the supplier invoices",
+      "description": "Ingredients bought in the ten days before the long weekend: $1,240; with her labour at her accountant's rate, $2,860.",
+      "side": "claim",
+      "through": [
+        "abernathy"
+      ],
+      "effects": {
+        "stock": 6
+      },
+      "requires": [
+        "ev:invoices"
+      ],
+      "lines": [
+        "d2-02.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "door-photo",
+      "name": "Rennick's photo of the door",
+      "description": "The cooler door hanging from its bottom hinge, taken the day Grace Abernathy moved out.",
+      "side": "defence",
+      "through": [
+        "rennick",
+        "abernathy"
+      ],
+      "effects": {
+        "deposit": -4
+      },
+      "lines": [
+        "d2-02.exhibit.strand.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-clause",
+      "party": "claim",
+      "label": "Clause nine",
+      "issue": "compressor",
+      "delta": 5,
+      "needs": [
+        "exhibit:lease-ex"
+      ],
+      "lines": [
+        "d2-02.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-spring",
+      "party": "claim",
+      "label": "\"Next spring\"",
+      "issue": "compressor",
+      "delta": 6,
+      "needs": [
+        "exhibit:log-ex"
+      ],
+      "lines": [
+        "d2-02.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-age",
+      "party": "claim",
+      "label": "Old age",
+      "issue": "compressor",
+      "delta": 5,
+      "needs": [
+        "said:lac-age"
+      ],
+      "lines": [
+        "d2-02.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-counted",
+      "party": "claim",
+      "label": "Every bag",
+      "issue": "stock",
+      "delta": 5,
+      "needs": [
+        "exhibit:sheets-ex"
+      ],
+      "lines": [
+        "d2-02.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-cost",
+      "party": "claim",
+      "label": "What it cost her",
+      "issue": "stock",
+      "delta": 5,
+      "needs": [
+        "exhibit:invoices-ex"
+      ],
+      "lines": [
+        "d2-02.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-taped",
+      "party": "claim",
+      "label": "Taped in March",
+      "issue": "deposit",
+      "delta": 6,
+      "needs": [
+        "exhibit:move-in-ex"
+      ],
+      "lines": [
+        "d2-02.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-lake",
+      "party": "claim",
+      "label": "At the lake",
+      "issue": "compressor",
+      "delta": 4,
+      "needs": [
+        "broken:rennick"
+      ],
+      "lines": [
+        "d2-02.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-crate",
+      "party": "defence",
+      "label": "The milk crate",
+      "issue": "compressor",
+      "delta": -5,
+      "needs": [
+        "said:abe-x-crate"
+      ],
+      "lines": [
+        "d2-02.closing.strand.01"
+      ]
+    },
+    {
+      "id": "d-hours",
+      "party": "defence",
+      "label": "For hours",
+      "issue": "compressor",
+      "delta": -4,
+      "needs": [
+        "said:lac-x-load"
+      ],
+      "lines": [
+        "d2-02.closing.strand.02"
+      ]
+    },
+    {
+      "id": "d-menu",
+      "party": "defence",
+      "label": "Menu prices",
+      "issue": "stock",
+      "delta": -5,
+      "needs": [
+        "said:abe-x-menu"
+      ],
+      "lines": [
+        "d2-02.closing.strand.03"
+      ]
+    },
+    {
+      "id": "d-one-hinge",
+      "party": "defence",
+      "label": "One hinge",
+      "issue": "deposit",
+      "delta": -4,
+      "needs": [
+        "exhibit:door-photo"
+      ],
+      "lines": [
+        "d2-02.closing.strand.04"
+      ]
+    },
+    {
+      "id": "d-afternoons",
+      "party": "defence",
+      "label": "Most afternoons",
+      "issue": "compressor",
+      "delta": -4,
+      "needs": [
+        "said:pre-saw"
+      ],
+      "lines": [
+        "d2-02.closing.strand.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-02.intake.ostrander.01",
+      "speaker": "ostrander",
+      "text": "Paying civil work, as promised. Grace Abernathy, the perogy truck. She's suing her landlord for a dead cooler and a deposit."
+    },
+    {
+      "id": "d2-02.intake.ostrander.02",
+      "speaker": "ostrander",
+      "text": "The landlord is Carl Rennick, and Pamela Strand acts for him. Judge Bergeron."
+    },
+    {
+      "id": "d2-02.intake.player.01",
+      "speaker": "player",
+      "text": "So this time we carry the burden."
+    },
+    {
+      "id": "d2-02.intake.ostrander.03",
+      "speaker": "ostrander",
+      "text": "This time you do. More likely than not, on every dollar. Strand will make each one feel like a mortgage."
+    },
+    {
+      "id": "d2-02.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "The compressor was the landlord's to maintain, he was told it was failing and he waited. The stock is proved by Ms. Abernathy's own sheets, and the hinge was broken before she arrived. Judgment for the plaintiff: $4,400 and her costs."
+    },
+    {
+      "id": "d2-02.outcome.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Forty-four hundred dollars. That's a new freezer for the truck. That's January!",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-02.outcome.ostrander.01",
+      "speaker": "ostrander",
+      "text": "A plaintiff's win is a cheque, not a speech. Send the letter before lunch."
+    },
+    {
+      "id": "d2-02.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Judgment for the plaintiff in part. Mr. Rennick pays what was proved, and the rest of the claim is dismissed."
+    },
+    {
+      "id": "d2-02.outcome.abernathy.02",
+      "speaker": "abernathy",
+      "text": "So I get some of it back. I'll take some. Some is perogies."
+    },
+    {
+      "id": "d2-02.outcome.ostrander.02",
+      "speaker": "ostrander",
+      "text": "Look at which dollar you didn't prove. That's the one Strand will go after next time."
+    },
+    {
+      "id": "d2-02.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "On this evidence I can't say it's more likely than not that the landlord is responsible. The claim is dismissed."
+    },
+    {
+      "id": "d2-02.outcome.abernathy.03",
+      "speaker": "abernathy",
+      "text": "So I lose the stock and the deposit. Okay. Okay.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-02.outcome.ostrander.03",
+      "speaker": "ostrander",
+      "text": "When we sue, there's nobody else to blame for the gaps. Read Strand's closing twice."
+    },
+    {
+      "id": "d2-02.opening.strand.01",
+      "speaker": "strand",
+      "text": "Ms. Abernathy propped that cooler door open with a milk crate. Every day. Coolers don't love that, Your Honour. Nobody's would."
+    },
+    {
+      "id": "d2-02.opening.strand.02",
+      "speaker": "strand",
+      "text": "Twenty-nine hundred dollars of perogies? At menu prices, perhaps. The law pays what things cost, not what they'd sell for at two in the morning."
+    },
+    {
+      "id": "d2-02.opening.strand.03",
+      "speaker": "strand",
+      "text": "And the door. A cooler door, hanging off one hinge when she left. That's what a deposit is for."
+    },
+    {
+      "id": "d2-02.lead.abernathy.01",
+      "speaker": "abernathy",
+      "text": "I count every bag, every night. Sheets in a shoebox. And yes, I prop the door with a crate when I'm loading. Ten minutes!"
+    },
+    {
+      "id": "d2-02.lead.abernathy.02",
+      "speaker": "abernathy",
+      "text": "Odile next door says it like I leave it open all day. I don't.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02.lead.player.01",
+      "speaker": "player",
+      "text": "Clause nine: refrigeration is his. Clause fourteen: the deposit, less damage beyond wear and tear."
+    },
+    {
+      "id": "d2-02.lead.player.02",
+      "speaker": "player",
+      "text": "March, move-in day. The top hinge, cracked, wrapped in duct tape. Before she ever touched it."
+    },
+    {
+      "id": "d2-02.lead.wozniak.01",
+      "speaker": "wozniak",
+      "text": "Short-cycling. I told Carl, replace it before winter. He said spring. I wrote it in the log. I always write it in the log."
+    },
+    {
+      "id": "d2-02.lead.player.03",
+      "speaker": "player",
+      "text": "\"Replace before winter.\" And in his own hand: \"Next spring.\" He was told."
+    },
+    {
+      "id": "d2-02.lead.lacasse.01",
+      "speaker": "lacasse",
+      "text": "Original unit, 2009. Windings cooked, bearings shot. It died of old age. A propped door doesn't help, but it didn't do this."
+    },
+    {
+      "id": "d2-02.lead.player.04",
+      "speaker": "player",
+      "text": "Twelve-forty in ingredients, plus her hours at her accountant's rate. Twenty-eight sixty. Not menu prices."
+    },
+    {
+      "id": "d2-02.lead.player.05",
+      "speaker": "player",
+      "text": "No outage. Nobody said there was one. A day gone."
+    },
+    {
+      "id": "d2-02.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Ms. Prentice may tell me what she saw. What the other tenants say, they can come and say themselves."
+    },
+    {
+      "id": "d2-02.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Denied, Counsel. I'll decide what it's worth when I hear it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02.offer.strand.01",
+      "speaker": "strand",
+      "text": "My client is feeling generous, which is rare, so do write it down. The deposit back and six hundred dollars for the perogies. A bargain, Counsel, and it leaves with me."
+    },
+    {
+      "id": "d2-02.opening.player.01",
+      "speaker": "player",
+      "text": "Clause nine of the lease. The landlord maintains all fixed equipment, including refrigeration. That cooler was his."
+    },
+    {
+      "id": "d2-02.opening.player.02",
+      "speaker": "player",
+      "text": "It died on the August long weekend, full of a month's stock."
+    },
+    {
+      "id": "d2-02.opening.player.03",
+      "speaker": "player",
+      "text": "And then he kept her deposit, \"for the door\"."
+    },
+    {
+      "id": "d2-02.opening.player.04",
+      "speaker": "player",
+      "text": "In September his handyman wrote: replace before winter. Beside it, in Mr. Rennick's own hand: next spring."
+    },
+    {
+      "id": "d2-02.opening.player.05",
+      "speaker": "player",
+      "text": "Everything you need is in the landlord's own maintenance log."
+    },
+    {
+      "id": "d2-02.opening.player.06",
+      "speaker": "player",
+      "text": "And Ms. Abernathy counted every bag, every night."
+    },
+    {
+      "id": "d2-02.opening.player.07",
+      "speaker": "player",
+      "text": "On move-in day the top hinge was already cracked and wrapped in duct tape. She photographed it."
+    },
+    {
+      "id": "d2-02.opening.player.08",
+      "speaker": "player",
+      "text": "The compressor was fifteen years old, and it died of it."
+    },
+    {
+      "id": "d2-02.direct.player.01",
+      "speaker": "player",
+      "text": "How do you know what was in the cooler?"
+    },
+    {
+      "id": "d2-02.direct.abernathy.01",
+      "speaker": "abernathy",
+      "text": "I count it every night. Every bag, on a sheet. Friday night: a hundred and sixty bags."
+    },
+    {
+      "id": "d2-02.direct.player.02",
+      "speaker": "player",
+      "text": "What did you find after the long weekend?"
+    },
+    {
+      "id": "d2-02.direct.abernathy.02",
+      "speaker": "abernathy",
+      "text": "Warm air and wet bags. It smelled like a basement full of potatoes. Because it was.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-02.direct.player.03",
+      "speaker": "player",
+      "text": "Had you complained about the cooler before?"
+    },
+    {
+      "id": "d2-02.direct.abernathy.03",
+      "speaker": "abernathy",
+      "text": "In July. It kept clicking on and off. I told Carl in the hallway. He said it was \"settling\"."
+    },
+    {
+      "id": "d2-02.direct.player.04",
+      "speaker": "player",
+      "text": "What state was the cooler door in when you moved in?"
+    },
+    {
+      "id": "d2-02.direct.abernathy.04",
+      "speaker": "abernathy",
+      "text": "Taped. The top hinge was taped. I took a picture because I take pictures of everything."
+    },
+    {
+      "id": "d2-02.direct.player.05",
+      "speaker": "player",
+      "text": "Did anyone else notice the cooler acting up?"
+    },
+    {
+      "id": "d2-02.direct.abernathy.05",
+      "speaker": "abernathy",
+      "text": "Odile told me the caterer before me lost a whole wedding to that cooler."
+    },
+    {
+      "id": "d2-02.cross.strand.01",
+      "speaker": "strand",
+      "text": "You propped that cooler door open with a milk crate."
+    },
+    {
+      "id": "d2-02.cross.abernathy.01",
+      "speaker": "abernathy",
+      "text": "When I'm loading. Ten minutes."
+    },
+    {
+      "id": "d2-02.cross.strand.02",
+      "speaker": "strand",
+      "text": "Twenty-nine hundred dollars is what you'd sell them for, isn't it?"
+    },
+    {
+      "id": "d2-02.cross.abernathy.02",
+      "speaker": "abernathy",
+      "text": "It's... it's what they're worth to me."
+    },
+    {
+      "id": "d2-02.cross.strand.03",
+      "speaker": "strand",
+      "text": "Ten minutes? Or all afternoon while you chatted with your customers on the ramp? Hm? Which was it?"
+    },
+    {
+      "id": "d2-02.cross.abernathy.03",
+      "speaker": "abernathy",
+      "text": "Sometimes longer! I don't time it! I'm one person!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-02.cross.abernathy.04",
+      "speaker": "abernathy",
+      "text": "Ten minutes, Ms. Strand. I'd have lost my stock long before August otherwise.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02.broken.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Okay, sometimes it was open an hour. I didn't think a cooler could... I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-02.direct.player.06",
+      "speaker": "player",
+      "text": "What did you find when you looked at that compressor in September?"
+    },
+    {
+      "id": "d2-02.direct.wozniak.01",
+      "speaker": "wozniak",
+      "text": "Short-cycling. On, off, on, off. That's a compressor on its way out."
+    },
+    {
+      "id": "d2-02.direct.player.07",
+      "speaker": "player",
+      "text": "What did you tell Mr. Rennick?"
+    },
+    {
+      "id": "d2-02.direct.wozniak.02",
+      "speaker": "wozniak",
+      "text": "Replace it before winter. He said spring. I wrote it down. I always write it down."
+    },
+    {
+      "id": "d2-02.direct.player.08",
+      "speaker": "player",
+      "text": "When did you first see the cooler door's hinge?"
+    },
+    {
+      "id": "d2-02.direct.wozniak.03",
+      "speaker": "wozniak",
+      "text": "April. Cracked. I taped it, because Carl said a new hinge was forty dollars."
+    },
+    {
+      "id": "d2-02.cross.strand.04",
+      "speaker": "strand",
+      "text": "You're a plumber, Mr. Wozniak. Not a refrigeration technician."
+    },
+    {
+      "id": "d2-02.cross.wozniak.01",
+      "speaker": "wozniak",
+      "text": "That's right. I'm a plumber who's heard a lot of compressors."
+    },
+    {
+      "id": "d2-02.cross.strand.05",
+      "speaker": "strand",
+      "text": "Did you ever see that cooler door propped open?"
+    },
+    {
+      "id": "d2-02.cross.wozniak.02",
+      "speaker": "wozniak",
+      "text": "With a crate. Couple of times. She was loading."
+    },
+    {
+      "id": "d2-02.direct.player.09",
+      "speaker": "player",
+      "text": "Why did the compressor fail?"
+    },
+    {
+      "id": "d2-02.direct.lacasse.01",
+      "speaker": "lacasse",
+      "text": "Age. The unit's from 2009. The windings burned out and the bearings are worn. It died of old age."
+    },
+    {
+      "id": "d2-02.direct.player.10",
+      "speaker": "player",
+      "text": "How long before the stock was lost?"
+    },
+    {
+      "id": "d2-02.direct.lacasse.02",
+      "speaker": "lacasse",
+      "text": "A walk-in with a dead compressor passes four degrees inside a day in August. Over a long weekend, everything in it is gone."
+    },
+    {
+      "id": "d2-02.cross.strand.06",
+      "speaker": "strand",
+      "text": "A door propped open for hours would overwork that compressor."
+    },
+    {
+      "id": "d2-02.cross.lacasse.01",
+      "speaker": "lacasse",
+      "text": "For hours, yes. It would shorten its life."
+    },
+    {
+      "id": "d2-02.cross.strand.07",
+      "speaker": "strand",
+      "text": "So you can't rule out that Ms. Abernathy's milk crate killed it, can you?"
+    },
+    {
+      "id": "d2-02.cross.lacasse.02",
+      "speaker": "lacasse",
+      "text": "I can't rule out a lot of things. I can tell you what I found, and it was old age."
+    },
+    {
+      "id": "d2-02.cross.lacasse.03",
+      "speaker": "lacasse",
+      "text": "I found burned windings in a fifteen-year-old unit, Counsel. That's what killed it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02.direct.strand.01",
+      "speaker": "strand",
+      "text": "What state was the cooler door in when Ms. Abernathy left?"
+    },
+    {
+      "id": "d2-02.direct.rennick.01",
+      "speaker": "rennick",
+      "text": "Hanging off one hinge. You could see daylight round it."
+    },
+    {
+      "id": "d2-02.direct.strand.02",
+      "speaker": "strand",
+      "text": "Did you ever see the door propped?"
+    },
+    {
+      "id": "d2-02.direct.rennick.02",
+      "speaker": "rennick",
+      "text": "Every time I went down there. Milk crate, wide open, cold air pouring out."
+    },
+    {
+      "id": "d2-02.direct.strand.03",
+      "speaker": "strand",
+      "text": "What do you say about the twenty-nine hundred dollars?"
+    },
+    {
+      "id": "d2-02.direct.rennick.03",
+      "speaker": "rennick",
+      "text": "Flour and potatoes. I've bought flour. It's not twenty-nine hundred dollars."
+    },
+    {
+      "id": "d2-02.cross.player.01",
+      "speaker": "player",
+      "text": "\"Replace before winter.\" And beside it, in your handwriting: \"Next spring. CR.\" Those are your initials?"
+    },
+    {
+      "id": "d2-02.cross.rennick.01",
+      "speaker": "rennick",
+      "text": "That's... a compressor costs four thousand dollars!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-02.cross.player.02",
+      "speaker": "player",
+      "text": "Your own log, April: \"door hinge cracked, taped.\" A month before she moved in."
+    },
+    {
+      "id": "d2-02.cross.rennick.02",
+      "speaker": "rennick",
+      "text": "Taped is fixed. Taped was fine.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02.cross.player.03",
+      "speaker": "player",
+      "text": "Clause nine of your lease: the landlord maintains all fixed equipment, including refrigeration."
+    },
+    {
+      "id": "d2-02.cross.rennick.03",
+      "speaker": "rennick",
+      "text": "My lawyer wrote that."
+    },
+    {
+      "id": "d2-02.cross.player.04",
+      "speaker": "player",
+      "text": "Every time you went down there? How often is that, Mr. Rennick? You didn't go down there all weekend when it died, did you?"
+    },
+    {
+      "id": "d2-02.cross.rennick.04",
+      "speaker": "rennick",
+      "text": "It was a long weekend! I was at the lake! I'm not a babysitter for coolers!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-02.cross.rennick.05",
+      "speaker": "rennick",
+      "text": "I go down when I'm called. Nobody called.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02.broken.rennick.01",
+      "speaker": "rennick",
+      "text": "Fine. Stan told me. I figured it'd make it to spring. They usually do.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-02.direct.strand.04",
+      "speaker": "strand",
+      "text": "Ms. Prentice, did you see Ms. Abernathy's cooler door propped open?"
+    },
+    {
+      "id": "d2-02.direct.prentice.01",
+      "speaker": "prentice",
+      "text": "Most afternoons. With a red milk crate. I could feel it in the hallway."
+    },
+    {
+      "id": "d2-02.direct.strand.05",
+      "speaker": "strand",
+      "text": "Is that a common observation in the commissary?"
+    },
+    {
+      "id": "d2-02.direct.prentice.02",
+      "speaker": "prentice",
+      "text": "Everybody down there says she leaves it open. Everybody."
+    },
+    {
+      "id": "d2-02.cross.player.05",
+      "speaker": "player",
+      "text": "Your cooler is the same age, from the same installer?"
+    },
+    {
+      "id": "d2-02.cross.prentice.01",
+      "speaker": "prentice",
+      "text": "Yes. Mr. Rennick replaced my compressor in June. After I complained in writing."
+    },
+    {
+      "id": "d2-02.cross.player.06",
+      "speaker": "player",
+      "text": "Did you time how long the door stood open?"
+    },
+    {
+      "id": "d2-02.cross.prentice.02",
+      "speaker": "prentice",
+      "text": "No. I have a business to run too."
+    },
+    {
+      "id": "d2-02.cross.player.07",
+      "speaker": "player",
+      "text": "Most afternoons, you said. You're in the commissary most afternoons? Or are you out catering?"
+    },
+    {
+      "id": "d2-02.cross.prentice.03",
+      "speaker": "prentice",
+      "text": "I... Tuesdays and Thursdays. Mostly. Fine, some afternoons.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02.cross.prentice.04",
+      "speaker": "prentice",
+      "text": "Enough afternoons to know, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02.broken.prentice.01",
+      "speaker": "prentice",
+      "text": "Fine. I saw it twice. Maybe three times. It was loading.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02.exhibit.player.01",
+      "speaker": "player",
+      "text": "The lease, Your Honour. Clauses nine and fourteen."
+    },
+    {
+      "id": "d2-02.exhibit.player.02",
+      "speaker": "player",
+      "text": "Ms. Abernathy's freezer sheets. Friday night, a hundred and sixty bags."
+    },
+    {
+      "id": "d2-02.exhibit.player.03",
+      "speaker": "player",
+      "text": "Move-in day. The hinge, and the duct tape."
+    },
+    {
+      "id": "d2-02.exhibit.player.04",
+      "speaker": "player",
+      "text": "The landlord's own maintenance log. September twelfth."
+    },
+    {
+      "id": "d2-02.exhibit.player.05",
+      "speaker": "player",
+      "text": "The supplier invoices, Your Honour. What the stock cost her, not what it sells for."
+    },
+    {
+      "id": "d2-02.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "My client's photograph of the door, the day she left. One hinge, Your Honour. One."
+    },
+    {
+      "id": "d2-02.closing.player.01",
+      "speaker": "player",
+      "text": "The lease made the cooler his to maintain."
+    },
+    {
+      "id": "d2-02.closing.player.02",
+      "speaker": "player",
+      "text": "He was told in September and he wrote \"next spring\"."
+    },
+    {
+      "id": "d2-02.closing.player.03",
+      "speaker": "player",
+      "text": "It was fifteen years old, and it died of it."
+    },
+    {
+      "id": "d2-02.closing.player.04",
+      "speaker": "player",
+      "text": "She counted every bag, every night."
+    },
+    {
+      "id": "d2-02.closing.player.05",
+      "speaker": "player",
+      "text": "And the invoices show what they cost her, not what they'd sell for."
+    },
+    {
+      "id": "d2-02.closing.player.06",
+      "speaker": "player",
+      "text": "The hinge was taped before she ever opened that door."
+    },
+    {
+      "id": "d2-02.closing.player.07",
+      "speaker": "player",
+      "text": "Mr. Rennick figured it'd make it to spring. It didn't."
+    },
+    {
+      "id": "d2-02.closing.strand.01",
+      "speaker": "strand",
+      "text": "She propped it open with a milk crate. By her own account."
+    },
+    {
+      "id": "d2-02.closing.strand.02",
+      "speaker": "strand",
+      "text": "Her own expert says an open door overworks a compressor."
+    },
+    {
+      "id": "d2-02.closing.strand.03",
+      "speaker": "strand",
+      "text": "Twenty-nine hundred is what perogies sell for, not what they cost."
+    },
+    {
+      "id": "d2-02.closing.strand.04",
+      "speaker": "strand",
+      "text": "The door left on one hinge. That's what a deposit is for."
+    },
+    {
+      "id": "d2-02.closing.strand.05",
+      "speaker": "strand",
+      "text": "Ms. Prentice felt the cold in the hallway, most afternoons."
+    },
+    {
+      "id": "d2-02.recall.ostrander.01",
+      "speaker": "ostrander",
+      "text": "You beat Rennick on the Fairbairn flood. He hasn't forgotten, and Strand has your name on a sticky note."
+    },
+    {
+      "id": "d2-02.recall.ostrander.02",
+      "speaker": "ostrander",
+      "text": "Rennick won the Fairbairn flood against you. He'll walk in thinking he owns the room. Let him."
+    },
+    {
+      "id": "d2-02.recall.ostrander.03",
+      "speaker": "ostrander",
+      "text": "The Fairbairn flood split down the middle. This time it's your client's money on the table, not his."
+    },
+    {
+      "id": "d2-02.recall.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Wait, you're the lawyer from the Last Call thing! I filmed that! Small city.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-02.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I remember a witness being handled badly in this room. Mr. Rennick is not a punching bag, whatever he did with the compressor.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. Congratulations on the promotion. You argued well in this room last time. Plaintiff's side suits you, we'll see."
+    },
+    {
+      "id": "d2-02.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Counsel. My notes from your last trial here aren't kind. This is a small claim; let's keep it small and careful.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02.recall.strand.01",
+      "speaker": "strand",
+      "text": "Counsel! Suing people now. How the worm turns. I still have the letter I wrote you after the Fairbairn matter. I never sent it. I may yet.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-02.recall.strand.02",
+      "speaker": "strand",
+      "text": "Oh, it's you. Associate, is it? I'll try to remember.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-02.recall.strand.03",
+      "speaker": "strand",
+      "text": "You settled with me last time. Very sensible. I'd like to encourage that habit."
+    },
+    {
+      "id": "d2-02.recall.rennick.01",
+      "speaker": "rennick",
+      "text": "Twice. Twice, with you. I'm writing \"no lawyers\" into every lease I've got.",
+      "emotion": "angry"
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-04-cold-snap:win"
+      ],
+      "lines": [
+        "d2-02.recall.ostrander.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-04-cold-snap:loss"
+      ],
+      "lines": [
+        "d2-02.recall.ostrander.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-04-cold-snap:partial"
+      ],
+      "lines": [
+        "d2-02.recall.ostrander.03"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d1-03-last-call"
+      ],
+      "lines": [
+        "d2-02.recall.abernathy.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-02.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-02.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-02.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-02.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:lost"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-02.recall.strand.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:deal"
+      ],
+      "unless": [
+        "memory:strand:beaten",
+        "memory:strand:lost"
+      ],
+      "lines": [
+        "d2-02.recall.strand.03"
+      ]
+    },
+    {
+      "at": "result",
+      "requires": [
+        "past:d1-04-cold-snap:win"
+      ],
+      "lines": [
+        "d2-02.recall.rennick.01"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "punch-card",
+    "name": "A Midnight Perogy punch card, full",
+    "description": "Ten stamps, every one a little perogy. Grace wrote on the back: \"The eleventh dozen is on me, forever.\""
+  }
+}

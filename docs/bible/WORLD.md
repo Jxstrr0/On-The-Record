@@ -45,7 +45,7 @@ Provincial Police.
 | **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
 | **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule is "no police unless somebody's bleeding". | d1-03 |
 | **Midnight Perogy** | Food truck, Fridays till three. | d1-03 |
-| **Rennick Holdings** | Carl Rennick's rental company; a fourplex on Ferry Street in the Flats. | d1-04 |
+| **Rennick Holdings** | Carl Rennick's rental company; a fourplex on Ferry Street in the Flats, and the old bakery building on Ferry Street with a basement commissary of rented walk-in coolers (d2-02). | d1-04 |
 | **Strand Property Law** | Pamela Strand's firm; landlords and small businesses. | d1-04 |
 | **Wozniak Plumbing** | Plumber for Rennick's buildings. | d1-04 |
 | **The Sallow Grand Hotel** | Downtown hotel; office parties; security locks the lobby at midnight. | d1-05 |
@@ -61,6 +61,7 @@ Provincial Police.
 | **Daybreak Donuts** | Coffee and doughnut shop on Gault Street; the parking lot where Kyle Ostby hands out cheques. | d2-01 |
 | **Westbank Cycle Works** | Bike shop in Westbank; the owner hides trackers in his best bikes. | c2-01 |
 | **Quarter Street Lofts** | Sixty-unit building in the Flats; one parkade, a fob log at its door. | c2-01 |
+| **Northfrost Refrigeration** | Commercial refrigeration repair; Marguerite Lacasse. | d2-02 |
 
 ## The justice system (simplified on purpose)
 
