@@ -6,7 +6,7 @@ import type { Rng } from './rng.ts';
 import { GROUNDS } from './stock.ts';
 import { TUNING, type StyleTuning } from './tuning.ts';
 import { threshold } from './verdict.ts';
-import type { Effects, Ground, Party } from './types.ts';
+import type { Effects, Ground, PanelAnswer, PanelQuestion, Party } from './types.ts';
 import type { Trial } from './trial.ts';
 
 export type OpponentMove =
@@ -40,6 +40,9 @@ export function valueFor(party: Party, effects: Effects, scale = 1): number {
  * The side with the burden must lift every issue past the bar, so it values
  * its weakest issue most and nothing above 100. The defence needs just one
  * issue below the bar, so it values the issue closest to falling.
+ * At the Court of Appeal it's the other way round: the appellant needs just
+ * one ground past the bar and the respondent must hold every one below it,
+ * so both value the grounds that are already close.
  */
 export function weightedValue(t: Trial, party: Party, effects: Effects, scale = 1): number {
   const bar = threshold(t.c);
@@ -51,7 +54,9 @@ export function weightedValue(t: Trial, party: Party, effects: Effects, scale = 
     // Only the part that can actually move counts.
     const moved = d > 0 ? Math.min(d, 100 - p) : -Math.min(-d, p);
     const forMe = party === 'claim' ? moved : -moved;
-    const weight = party === 'claim' ? 1 + Math.max(0, bar + 10 - p) / 10 : 1 + Math.max(0, p - (bar - 25)) / 25 + Math.max(0, bar + 10 - p) / 10;
+    const weight = t.panel
+      ? 1 + Math.max(0, p - (bar - 25)) / 25
+      : party === 'claim' ? 1 + Math.max(0, bar + 10 - p) / 10 : 1 + Math.max(0, p - (bar - 25)) / 25 + Math.max(0, bar + 10 - p) / 10;
     v += forMe * weight;
   }
   return v;
@@ -151,10 +156,20 @@ export function opponentRecesses(t: Trial): boolean {
 /** Opposing counsel's closing: the strongest points it actually proved. */
 export function opponentClosing(t: Trial): string[] {
   const me = t.opponent;
-  const record = new Set(t.state.record);
   return t.c.closing
-    .filter((p) => p.party === me && p.needs.every((n) => record.has(n)))
+    .filter((p) => p.party === me && t.supported(me, p.needs))
     .sort((a, b) => weightedValue(t, me, { [b.issue]: b.delta }) - weightedValue(t, me, { [a.issue]: a.delta }))
     .slice(0, Math.max(0, t.state.ap[me]))
     .map((p) => p.id);
+}
+
+/** Opposing counsel answers a question from the bench: the best answer it can support. */
+export function opponentAnswer(t: Trial, q: PanelQuestion): PanelAnswer {
+  const me = t.opponent;
+  const held = q.answers.filter((a) => t.supported(me, a.needs));
+  const pool = held.length ? held : q.answers;
+  const score = (a: PanelAnswer): number => weightedValue(t, me, a.effects) + (a.sway ?? 0);
+  const best = [...pool].sort((a, b) => score(b) - score(a))[0];
+  if (!best) throw new Error(`Question "${q.id}" has no answers`);
+  return best;
 }

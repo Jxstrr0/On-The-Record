@@ -1,0 +1,1646 @@
+{
+  "id": "d3-09b-the-tunnel",
+  "title": "R. v. Kavanagh",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Break and enter, and theft over $5,000",
+    "summary": "Over the Easter long weekend, a crew rented the empty unit next to Basaraba Jewellers on the Tamblyn Road strip, cut a crawl hole through the block wall behind the safe room, and took $380,000 in rings, watches and loose stones. At 4:10 on Easter Monday morning, a white Kavanagh Haul cube van backed up to the empty unit's rear door and left twenty minutes later with three men and forty contractor bags of \"renovation debris\". Two of the men were caught a week later with the stones. Nolan Kavanagh drove the van. He's charged as a party to all of it. He says he was hired to haul drywall.",
+    "client": "kavanagh",
+    "prepDays": 6,
+    "lines": [
+      "d3-09b.intake.amadi.01",
+      "d3-09b.intake.player.01",
+      "d3-09b.intake.amadi.02",
+      "d3-09b.intake.kavanagh.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-09b.outcome.rao.01",
+      "d3-09b.outcome.kavanagh.01",
+      "d3-09b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-09b.outcome.rao.02",
+      "d3-09b.outcome.kavanagh.02",
+      "d3-09b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-09b.outcome.rao.03",
+      "d3-09b.outcome.kavanagh.03",
+      "d3-09b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Senior Crown",
+      "recurring": true
+    },
+    {
+      "id": "kavanagh",
+      "name": "Nolan Kavanagh",
+      "role": "your client, 38, owner and only driver of Kavanagh Haul"
+    },
+    {
+      "id": "basaraba",
+      "name": "Teodor Basaraba",
+      "role": "owner, Basaraba Jewellers"
+    },
+    {
+      "id": "shaw",
+      "name": "Det. Cst. Farrah Shaw",
+      "role": "Carrow Police Service, property crimes"
+    },
+    {
+      "id": "rennert",
+      "name": "Gail Rennert",
+      "role": "property manager, the Tamblyn Road strip"
+    },
+    {
+      "id": "mulvaney",
+      "name": "Brent Mulvaney",
+      "role": "one of the crew, serving his sentence"
+    },
+    {
+      "id": "holowka",
+      "name": "Reg Holowka",
+      "role": "owner of another Carrow moving company"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:glovebox"
+    ],
+    "themes": [
+      {
+        "id": "four-am",
+        "label": "Four in the morning",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "d3-09b.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "cash",
+        "label": "Two thousand in cash",
+        "issues": [
+          "knew",
+          "purpose"
+        ],
+        "lines": [
+          "d3-09b.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "van",
+        "label": "The van",
+        "issues": [
+          "there"
+        ],
+        "lines": [
+          "d3-09b.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "there",
+      "name": "His van",
+      "question": "Did Nolan's van carry the crew and the stolen goods away from the strip?",
+      "start": 94
+    },
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did Nolan know the crew had broken in and stolen, or deliberately shut his eyes to it?",
+      "start": 86
+    },
+    {
+      "id": "purpose",
+      "name": "To help them",
+      "question": "Did he drive for the purpose of helping them carry it out?",
+      "start": 88
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-nolan",
+        "label": "Meet Nolan at his yard",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has a filing cabinet.",
+        "summary": "Nolan runs Kavanagh Haul alone: one cube van, an online ad, a filing cabinet. A man who called himself \"Rick\" booked a debris run on the business line nine days ahead and paid cash at the door. Nolan stayed in the cab while the crew loaded; the lease, Rick said, meant the unit had to be cleared before seven. The van was parked in a shared storage yard; the police got the yard owner to open it with his spare key, and searched the glovebox without a warrant.",
+        "reveals": [
+          "fact:booked",
+          "fact:glovebox",
+          "fact:cab"
+        ],
+        "lines": [
+          "d3-09b.lead.kavanagh.01"
+        ]
+      },
+      {
+        "id": "files",
+        "label": "Go through Kavanagh Haul's files",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Petrakis was right.",
+        "summary": "A booking in Nolan's day book nine days before Easter, in the same pen as the jobs on either side: \"Unit 4, Tamblyn strip, debris, 4 AM Mon, Rick, cash $2,000 (40+ bags, after-hrs).\" A written receipt, carbon copy kept. And eleven other after-hours mall debris runs in the past two years, four of them cash.",
+        "reveals": [
+          "ev:invoice"
+        ],
+        "lines": [
+          "d3-09b.lead.player.01"
+        ]
+      },
+      {
+        "id": "lease",
+        "label": "Get the lease for the empty unit",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Kwan thinks it matters.",
+        "summary": "Gail Rennert's standard lease for the strip, clause 14: \"Construction and demolition shall take place only between 10 p.m. and 7 a.m. All debris shall be removed from the premises before 7 a.m.\" The crew signed a three-week renovation lease for unit 4 under a numbered company.",
+        "reveals": [
+          "ev:lease"
+        ],
+        "lines": [
+          "d3-09b.lead.player.02"
+        ]
+      },
+      {
+        "id": "movers",
+        "label": "Ask another mover",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "What does a normal job look like?",
+        "summary": "Reg Holowka has run a moving company for twenty-two years. After-hours mall debris runs are routine because of the leases. Contractors pay cash \"all the time, because half of them don't pull permits\". Forty bags at four a.m. is $1,200 to $1,500 from him; $2,000 is high, \"but not crazy for a holiday Monday\".",
+        "reveals": [
+          "ev:practice"
+        ],
+        "lines": [
+          "d3-09b.lead.holowka.01"
+        ]
+      },
+      {
+        "id": "crew",
+        "label": "Visit Brent Mulvaney in custody",
+        "kind": "interview",
+        "days": 2,
+        "teaser": "One of the two men caught.",
+        "summary": "Mulvaney pleaded guilty and got six years. He won't name the third man, the one who called himself Rick. He will say the driver was found online, told it was a reno, and kept in the cab \"on purpose, so he couldn't say anything if he got picked up\". He'll testify if subpoenaed.",
+        "reveals": [
+          "ev:mulvaney"
+        ],
+        "lines": [
+          "d3-09b.lead.mulvaney.01"
+        ]
+      },
+      {
+        "id": "camera",
+        "label": "Get the jeweller's rear camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What does the back lot show?",
+        "summary": "Basaraba's rear camera catches the edge of unit 4's door. 4:10 the van backs in. The driver's door never opens. The crew loads bags for eighteen minutes. At 4:26 one bag splits on the tailgate; a man bends to scoop something up. The cab window faces the other way.",
+        "reveals": [
+          "ev:camera",
+          "fact:split"
+        ],
+        "lines": [
+          "d3-09b.lead.player.03"
+        ]
+      },
+      {
+        "id": "tenants",
+        "label": "Ask the other tenants",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Did anyone see the crew?",
+        "summary": "The pizza place, the vape shop and a tax preparer. All closed for Easter. Nobody saw anybody.",
+        "reveals": [],
+        "lines": [
+          "d3-09b.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-glovebox",
+      "label": "Keep out what was found in the glovebox",
+      "argument": "The police had no warrant for Nolan's van. They asked the owner of the storage yard to open it with a spare key, and searched the locked glovebox. A yard owner can't consent away a man's privacy in his own locked glovebox. The note they found there was taken in an unreasonable search, in breach of his Charter rights, and should be excluded.",
+      "requires": [
+        "fact:glovebox"
+      ],
+      "grantedLines": [
+        "d3-09b.motion.rao.01"
+      ],
+      "deniedLines": [
+        "d3-09b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Give a statement",
+    "terms": "The Crown stays the charges if Nolan gives a sworn statement about the man who hired him and agrees to testify if \"Rick\" is ever charged.",
+    "pressure": {
+      "ids": [
+        "ev:invoice",
+        "ev:lease",
+        "ev:practice",
+        "ev:mulvaney"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-09b.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "a-real-job",
+      "label": "A real job",
+      "summary": "Nolan was hired, booked and paid like any other job. He wrote it down nine days ahead, in his own book, with the landlord's own hours.",
+      "requires": [
+        "ev:invoice"
+      ],
+      "shift": {
+        "knew": -2
+      },
+      "themes": [
+        {
+          "id": "day-book",
+          "label": "The day book",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-09b.opening.player.01"
+          ]
+        },
+        {
+          "id": "clause-14",
+          "label": "Clause 14",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-09b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cover",
+      "label": "The cover",
+      "summary": "The crew picked Nolan because he was real. A legitimate mover with his name on the van was their disguise, and they made sure he never saw what was in the bags.",
+      "requires": [
+        "ev:mulvaney"
+      ],
+      "shift": {
+        "knew": -1,
+        "purpose": -1
+      },
+      "themes": [
+        {
+          "id": "picked",
+          "label": "Picked for his name",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-09b.opening.player.03"
+          ]
+        },
+        {
+          "id": "cab",
+          "label": "Kept in the cab",
+          "issues": [
+            "knew",
+            "purpose"
+          ],
+          "lines": [
+            "d3-09b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phone-number",
+      "label": "His phone number",
+      "summary": "Nobody drives a getaway in a van with his own name and phone number painted on the side.",
+      "shift": {
+        "knew": -1
+      },
+      "themes": [
+        {
+          "id": "painted",
+          "label": "Painted on the side",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-09b.opening.player.05"
+          ]
+        },
+        {
+          "id": "another-way",
+          "label": "Another explanation",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d3-09b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "basaraba",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "bas-loss",
+          "topic": "What was taken",
+          "lines": [
+            "d3-09b.direct.achterberg.01",
+            "d3-09b.direct.basaraba.01"
+          ],
+          "effects": {
+            "there": 3,
+            "purpose": 2
+          }
+        },
+        {
+          "id": "bas-hole",
+          "topic": "The hole",
+          "lines": [
+            "d3-09b.direct.achterberg.02",
+            "d3-09b.direct.basaraba.02"
+          ],
+          "effects": {
+            "there": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bas-x-camera",
+          "kind": "question",
+          "topic": "Your camera",
+          "lines": [
+            "d3-09b.cross.player.01",
+            "d3-09b.cross.basaraba.01"
+          ],
+          "effects": {
+            "knew": -2,
+            "purpose": -2
+          },
+          "requires": [
+            "ev:camera"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shaw",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "sha-plate",
+          "topic": "The plate",
+          "lines": [
+            "d3-09b.direct.achterberg.03",
+            "d3-09b.direct.shaw.01"
+          ],
+          "effects": {
+            "there": 5
+          }
+        },
+        {
+          "id": "sha-note",
+          "topic": "The glovebox",
+          "lines": [
+            "d3-09b.direct.achterberg.04",
+            "d3-09b.direct.shaw.02"
+          ],
+          "effects": {
+            "knew": 7
+          },
+          "excludedBy": "exclude-glovebox"
+        },
+        {
+          "id": "sha-cash",
+          "topic": "The cash",
+          "lines": [
+            "d3-09b.direct.achterberg.05",
+            "d3-09b.direct.shaw.03"
+          ],
+          "effects": {
+            "knew": 4,
+            "purpose": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sha-x-book",
+          "kind": "impeach",
+          "topic": "The day book",
+          "lines": [
+            "d3-09b.cross.player.02",
+            "d3-09b.cross.shaw.01"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "composure": 30,
+          "credibility": 35,
+          "requires": [
+            "ev:invoice"
+          ],
+          "after": "said:sha-cash"
+        },
+        {
+          "id": "sha-x-name",
+          "kind": "question",
+          "topic": "The name on the van",
+          "lines": [
+            "d3-09b.cross.player.03",
+            "d3-09b.cross.shaw.02"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        },
+        {
+          "id": "sha-x-press",
+          "kind": "press",
+          "topic": "Rick",
+          "lines": [
+            "d3-09b.cross.player.04",
+            "d3-09b.cross.shaw.03"
+          ],
+          "effects": {
+            "knew": -1
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-09b.cross.shaw.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-09b.broken.shaw.01"
+        ],
+        "effects": {
+          "knew": -2,
+          "purpose": -3
+        }
+      }
+    },
+    {
+      "id": "rennert",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "ren-lease",
+          "topic": "The lease",
+          "lines": [
+            "d3-09b.direct.achterberg.06",
+            "d3-09b.direct.rennert.01"
+          ],
+          "effects": {
+            "there": 2
+          }
+        },
+        {
+          "id": "ren-noise",
+          "topic": "No work",
+          "lines": [
+            "d3-09b.direct.achterberg.07",
+            "d3-09b.direct.rennert.02"
+          ],
+          "effects": {
+            "knew": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ren-x-clause",
+          "kind": "question",
+          "topic": "Clause 14",
+          "lines": [
+            "d3-09b.cross.player.05",
+            "d3-09b.cross.rennert.01"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "requires": [
+            "ev:lease"
+          ]
+        },
+        {
+          "id": "ren-x-common",
+          "kind": "question",
+          "topic": "Other movers",
+          "lines": [
+            "d3-09b.cross.player.06",
+            "d3-09b.cross.rennert.02"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "requires": [
+            "ev:lease"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holowka",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:movers"
+      ],
+      "direct": [
+        {
+          "id": "hol-normal",
+          "topic": "A normal job",
+          "lines": [
+            "d3-09b.direct.player.01",
+            "d3-09b.direct.holowka.01"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        },
+        {
+          "id": "hol-cash",
+          "topic": "Cash",
+          "lines": [
+            "d3-09b.direct.player.02",
+            "d3-09b.direct.holowka.02"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hol-x-price",
+          "kind": "question",
+          "topic": "Two thousand",
+          "lines": [
+            "d3-09b.cross.achterberg.01",
+            "d3-09b.cross.holowka.01"
+          ],
+          "effects": {
+            "knew": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "mulvaney",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 45,
+      "requires": [
+        "lead:crew"
+      ],
+      "direct": [
+        {
+          "id": "mul-picked",
+          "topic": "Why him",
+          "lines": [
+            "d3-09b.direct.player.03",
+            "d3-09b.direct.mulvaney.01"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        },
+        {
+          "id": "mul-cab",
+          "topic": "In the cab",
+          "lines": [
+            "d3-09b.direct.player.04",
+            "d3-09b.direct.mulvaney.02"
+          ],
+          "effects": {
+            "knew": -2,
+            "purpose": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mul-x-loyal",
+          "kind": "question",
+          "topic": "Loyalty",
+          "lines": [
+            "d3-09b.cross.achterberg.02",
+            "d3-09b.cross.mulvaney.01"
+          ],
+          "effects": {
+            "knew": 3
+          }
+        },
+        {
+          "id": "mul-x-record",
+          "kind": "question",
+          "topic": "Your record",
+          "lines": [
+            "d3-09b.cross.achterberg.03",
+            "d3-09b.cross.mulvaney.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kavanagh",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "kav-book",
+          "topic": "The booking",
+          "lines": [
+            "d3-09b.direct.player.05",
+            "d3-09b.direct.kavanagh.01"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "requires": [
+            "fact:booked"
+          ]
+        },
+        {
+          "id": "kav-cab",
+          "topic": "In the cab",
+          "lines": [
+            "d3-09b.direct.player.06",
+            "d3-09b.direct.kavanagh.02"
+          ],
+          "effects": {
+            "knew": -2,
+            "purpose": -2
+          },
+          "requires": [
+            "fact:cab"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kav-x-note",
+          "kind": "question",
+          "topic": "\"Don't call this number\"",
+          "lines": [
+            "d3-09b.cross.achterberg.04",
+            "d3-09b.cross.kavanagh.01"
+          ],
+          "effects": {
+            "knew": 3
+          },
+          "excludedBy": "exclude-glovebox"
+        },
+        {
+          "id": "kav-x-press",
+          "kind": "press",
+          "topic": "The bag",
+          "lines": [
+            "d3-09b.cross.achterberg.05",
+            "d3-09b.cross.kavanagh.02"
+          ],
+          "effects": {
+            "knew": 5,
+            "purpose": 3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-09b.cross.kavanagh.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-09b.broken.kavanagh.01"
+        ],
+        "effects": {
+          "knew": 9,
+          "purpose": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "plate-ex",
+      "name": "the plate reader hit",
+      "description": "Tamblyn Road plate reader, Easter Monday 4:31:07 a.m.: Kavanagh Haul cube van, northbound.",
+      "side": "claim",
+      "through": [
+        "shaw",
+        "kavanagh"
+      ],
+      "effects": {
+        "there": 4
+      },
+      "lines": [
+        "d3-09b.exhibit.achterberg.01"
+      ]
+    },
+    {
+      "id": "note-ex",
+      "name": "the glovebox note",
+      "description": "Block capitals on lined paper: \"UNIT 4 BACK DOOR. 4 AM. BIG VAN. DON'T BE LATE. DON'T CALL THIS NUMBER.\"",
+      "side": "claim",
+      "through": [
+        "shaw",
+        "kavanagh"
+      ],
+      "effects": {
+        "knew": 6
+      },
+      "lines": [
+        "d3-09b.exhibit.achterberg.02"
+      ],
+      "excludedBy": "exclude-glovebox"
+    },
+    {
+      "id": "book-ex",
+      "name": "the Kavanagh Haul day book",
+      "description": "Entry nine days before Easter: \"Unit 4, Tamblyn strip, debris, 4 AM Mon, Rick, cash $2,000 (40+ bags, after-hrs).\" Same pen as the entries around it.",
+      "side": "defence",
+      "through": [
+        "kavanagh",
+        "shaw"
+      ],
+      "effects": {
+        "knew": -2
+      },
+      "requires": [
+        "ev:invoice"
+      ],
+      "lines": [
+        "d3-09b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "lease-ex",
+      "name": "clause 14 of the lease",
+      "description": "\"Construction and demolition shall take place only between 10 p.m. and 7 a.m. All debris shall be removed from the premises before 7 a.m.\"",
+      "side": "defence",
+      "through": [
+        "rennert",
+        "kavanagh",
+        "holowka"
+      ],
+      "effects": {
+        "knew": -2
+      },
+      "requires": [
+        "ev:lease"
+      ],
+      "lines": [
+        "d3-09b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "camera-ex",
+      "name": "the jeweller's rear camera",
+      "description": "4:10 van backs in; driver's door never opens; 18 minutes of loading; 4:26 a bag splits on the tailgate.",
+      "side": "defence",
+      "through": [
+        "basaraba",
+        "shaw",
+        "kavanagh"
+      ],
+      "effects": {
+        "knew": -2,
+        "purpose": -2
+      },
+      "requires": [
+        "ev:camera"
+      ],
+      "lines": [
+        "d3-09b.exhibit.player.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-book",
+      "party": "defence",
+      "label": "Nine days ahead",
+      "issue": "knew",
+      "delta": -2,
+      "needs": [
+        "exhibit:book-ex"
+      ],
+      "lines": [
+        "d3-09b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-clause",
+      "party": "defence",
+      "label": "The landlord set the hour",
+      "issue": "knew",
+      "delta": -2,
+      "needs": [
+        "exhibit:lease-ex"
+      ],
+      "lines": [
+        "d3-09b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-cover",
+      "party": "defence",
+      "label": "Keep him stupid",
+      "issue": "knew",
+      "delta": -2,
+      "needs": [
+        "said:mul-cab"
+      ],
+      "lines": [
+        "d3-09b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-door",
+      "party": "defence",
+      "label": "The door never opens",
+      "issue": "purpose",
+      "delta": -3,
+      "needs": [
+        "exhibit:camera-ex"
+      ],
+      "lines": [
+        "d3-09b.closing.player.04"
+      ]
+    },
+    {
+      "id": "c-cash",
+      "party": "claim",
+      "label": "Two thousand",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "said:sha-cash"
+      ],
+      "lines": [
+        "d3-09b.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "c-note",
+      "party": "claim",
+      "label": "Don't call this number",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:note-ex"
+      ],
+      "lines": [
+        "d3-09b.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "c-van",
+      "party": "claim",
+      "label": "His van",
+      "issue": "purpose",
+      "delta": 4,
+      "needs": [
+        "exhibit:plate-ex"
+      ],
+      "lines": [
+        "d3-09b.closing.achterberg.03"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-09b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-09b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-09b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-09b.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d3-09b.recall.achterberg.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "owners",
+        "label": "the four small business owners",
+        "size": 4,
+        "lean": -1,
+        "attention": 65,
+        "listens": [
+          "knew"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've all paid cash for something they didn't ask too many questions about."
+      },
+      {
+        "id": "retail",
+        "label": "the three retail workers",
+        "size": 3,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "knew",
+          "purpose"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Two of them have been robbed at work."
+      },
+      {
+        "id": "office",
+        "label": "the three office workers",
+        "size": 3,
+        "lean": 0,
+        "attention": 70,
+        "listens": [
+          "knew"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They'll read the day book entry with a ruler."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest",
+        "size": 2,
+        "lean": 0,
+        "attention": 50,
+        "listens": [
+          "knew"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They think the phone number on the van settles it."
+      }
+    ]
+  },
+  "memento": {
+    "id": "moving-blanket",
+    "name": "A moving blanket",
+    "description": "A folded blue moving blanket stencilled KAVANAGH HAUL in white. \"Every office needs one,\" Nolan said. \"For the next time someone hands you something heavy and tells you not to look.\""
+  },
+  "lines": [
+    {
+      "id": "d3-09b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Nobody says Nolan touched the wall or the safe. The Crown says he was the getaway, and he knew it."
+    },
+    {
+      "id": "d3-09b.intake.player.01",
+      "speaker": "player",
+      "text": "A man who drives a van with his name on the side."
+    },
+    {
+      "id": "d3-09b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "That's your best fact. To be a party he has to have known what they were doing and meant to help. Find the paper that a burglar wouldn't keep, and find out what a mover thinks a four a.m. cash job looks like."
+    },
+    {
+      "id": "d3-09b.intake.kavanagh.01",
+      "speaker": "kavanagh",
+      "text": "It's my name on the van. It's my phone number on the van. Who robs a jewellery store in a truck with his phone number on it?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-09b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Strip mall leases make renovators work after hours. Landlords hate drywall dust in a nail salon at noon. Get the lease for that unit."
+    },
+    {
+      "id": "d3-09b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "In a case built on circumstances, if there's a reasonable explanation other than guilt, the jury has to acquit. Give them one, and give it to them on paper."
+    },
+    {
+      "id": "d3-09b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Jurors trust a business. Show them the ad, the invoices, the hundred other jobs. Make him a mover before Achterberg makes him a driver."
+    },
+    {
+      "id": "d3-09b.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. Four in the morning, cash, and a note that says don't call. Make that ordinary for me."
+    },
+    {
+      "id": "d3-09b.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. It's a getaway with a phone number on it. I'll grant you that's unusual."
+    },
+    {
+      "id": "d3-09b.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Members of the jury, honest work doesn't usually start at ten past four on Easter Monday."
+    },
+    {
+      "id": "d3-09b.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "The accused was paid two thousand dollars in cash for a twenty-minute job. Ask yourselves what he was being paid for."
+    },
+    {
+      "id": "d3-09b.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "His van carried the crew and the jewellery away. That isn't in dispute."
+    },
+    {
+      "id": "d3-09b.lead.kavanagh.01",
+      "speaker": "kavanagh",
+      "text": "He said it was a reno. Drywall, old flooring, a sink. Four a.m. because of the lease. I've done a dozen of those."
+    },
+    {
+      "id": "d3-09b.lead.player.01",
+      "speaker": "player",
+      "text": "A burglar doesn't write the job in his day book and keep the carbon."
+    },
+    {
+      "id": "d3-09b.lead.player.02",
+      "speaker": "player",
+      "text": "Between ten at night and seven in the morning. The landlord wrote the four a.m. part."
+    },
+    {
+      "id": "d3-09b.lead.holowka.01",
+      "speaker": "holowka",
+      "text": "Cash, four a.m., no questions about the permit. That's not a heist. That's Tuesday."
+    },
+    {
+      "id": "d3-09b.lead.mulvaney.01",
+      "speaker": "mulvaney",
+      "text": "Rick picked him because he looked legit. That was the whole point of him. A guy with a real van and his name on it."
+    },
+    {
+      "id": "d3-09b.lead.player.03",
+      "speaker": "player",
+      "text": "He never gets out. But a bag splits on the tailgate, and somebody in that cab could have heard it."
+    },
+    {
+      "id": "d3-09b.lead.player.04",
+      "speaker": "player",
+      "text": "Closed for Easter, every one of them."
+    },
+    {
+      "id": "d3-09b.motion.rao.01",
+      "speaker": "rao",
+      "text": "A landlord with a spare key is not the owner of what's locked inside. The glovebox search was unreasonable, the police had time to get a warrant and didn't, and the note is excluded."
+    },
+    {
+      "id": "d3-09b.motion.rao.02",
+      "speaker": "rao",
+      "text": "The van was parked in a shared yard, with the yard owner's key, and the police acted in good faith. I find the breach, if there was one, at the low end. The note is admitted."
+    },
+    {
+      "id": "d3-09b.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A stay, for a statement about Rick. I think your client is either the unluckiest mover in Carrow or a very good actor. I'd settle for useful."
+    },
+    {
+      "id": "d3-09b.opening.player.01",
+      "speaker": "player",
+      "text": "You'll see Nolan's day book. The job is written nine days ahead, between a piano and a basement clean-out."
+    },
+    {
+      "id": "d3-09b.opening.player.02",
+      "speaker": "player",
+      "text": "The landlord's lease says debris out before seven a.m. That's why it was four."
+    },
+    {
+      "id": "d3-09b.opening.player.03",
+      "speaker": "player",
+      "text": "The crew didn't need a getaway driver. They needed a real mover, so the van would look like exactly what it was."
+    },
+    {
+      "id": "d3-09b.opening.player.04",
+      "speaker": "player",
+      "text": "One of the crew will tell you they kept Nolan in the cab on purpose, so he'd know nothing."
+    },
+    {
+      "id": "d3-09b.opening.player.05",
+      "speaker": "player",
+      "text": "Kavanagh Haul, and a phone number, in letters a foot high."
+    },
+    {
+      "id": "d3-09b.opening.player.06",
+      "speaker": "player",
+      "text": "The judge will tell you: if there's a reasonable explanation other than guilt, you must acquit."
+    },
+    {
+      "id": "d3-09b.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mr. Basaraba, what was taken?"
+    },
+    {
+      "id": "d3-09b.direct.basaraba.01",
+      "speaker": "basaraba",
+      "text": "Three hundred and eighty thousand dollars at cost. My father's watches from the old country. Customers' rings in for sizing. Thirty-one years.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09b.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "How did they get in?"
+    },
+    {
+      "id": "d3-09b.direct.basaraba.02",
+      "speaker": "basaraba",
+      "text": "Through the wall behind my safe room. A hole you could crawl through. I came in on Tuesday and there was dust on everything."
+    },
+    {
+      "id": "d3-09b.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Basaraba, I'm sorry for your loss. Your rear camera shows the van. Did the driver ever get out?"
+    },
+    {
+      "id": "d3-09b.cross.basaraba.01",
+      "speaker": "basaraba",
+      "text": "No. I watched it twenty times. He sat there."
+    },
+    {
+      "id": "d3-09b.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Detective, how did you identify the van?"
+    },
+    {
+      "id": "d3-09b.direct.shaw.01",
+      "speaker": "shaw",
+      "text": "The licence plate reader on Tamblyn Road at 4:31 a.m. Registered to the accused's company."
+    },
+    {
+      "id": "d3-09b.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "What did you find in the van?"
+    },
+    {
+      "id": "d3-09b.direct.shaw.02",
+      "speaker": "shaw",
+      "text": "A note in the glovebox, in block capitals. \"UNIT 4 BACK DOOR. 4 AM. BIG VAN. DON'T BE LATE. DON'T CALL THIS NUMBER.\""
+    },
+    {
+      "id": "d3-09b.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Did the accused say how much he was paid?"
+    },
+    {
+      "id": "d3-09b.direct.shaw.03",
+      "speaker": "shaw",
+      "text": "Two thousand dollars, cash, in fifties. For about twenty minutes' work."
+    },
+    {
+      "id": "d3-09b.cross.player.02",
+      "speaker": "player",
+      "text": "Detective, you seized Nolan's day book. The job is written there nine days before Easter, between a piano and a basement clean-out. Did you mention that in your report?"
+    },
+    {
+      "id": "d3-09b.cross.shaw.01",
+      "speaker": "shaw",
+      "text": "It's in the exhibit list. I... didn't think it was significant. He could have written it any time.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-09b.cross.player.03",
+      "speaker": "player",
+      "text": "In your years in property crimes, how many getaway vehicles had the driver's name and phone number painted on the side?"
+    },
+    {
+      "id": "d3-09b.cross.shaw.02",
+      "speaker": "shaw",
+      "text": "This would be the first."
+    },
+    {
+      "id": "d3-09b.cross.player.04",
+      "speaker": "player",
+      "text": "You never found Rick. You found the man whose name was on the van, and stopped."
+    },
+    {
+      "id": "d3-09b.cross.shaw.03",
+      "speaker": "shaw",
+      "text": "We found two of the crew and the stones. That's not stopping.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-09b.cross.shaw.04",
+      "speaker": "shaw",
+      "text": "The investigation is ongoing."
+    },
+    {
+      "id": "d3-09b.broken.shaw.01",
+      "speaker": "shaw",
+      "text": "We had a phone number for Rick. Burner. Dead the day after. The van was the only thing with a name on it, and my inspector wanted a third name. So the van got charged.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09b.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "Ms. Rennert, who rented unit 4?"
+    },
+    {
+      "id": "d3-09b.direct.rennert.01",
+      "speaker": "rennert",
+      "text": "A numbered company, for a three-week renovation. They paid the first month in a bank draft and never answered the phone again."
+    },
+    {
+      "id": "d3-09b.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Did you see any renovation going on?"
+    },
+    {
+      "id": "d3-09b.direct.rennert.02",
+      "speaker": "rennert",
+      "text": "Paper over the windows. That's all anyone ever saw."
+    },
+    {
+      "id": "d3-09b.cross.player.05",
+      "speaker": "player",
+      "text": "Ms. Rennert, clause 14 of your lease. When must renovation debris be taken out?"
+    },
+    {
+      "id": "d3-09b.cross.rennert.01",
+      "speaker": "rennert",
+      "text": "Between ten at night and seven in the morning. The other tenants complained about dust."
+    },
+    {
+      "id": "d3-09b.cross.player.06",
+      "speaker": "player",
+      "text": "How often do haulers come to the back of your strip before dawn?"
+    },
+    {
+      "id": "d3-09b.cross.rennert.02",
+      "speaker": "rennert",
+      "text": "Every time somebody renovates. I get the camera alerts at four in the morning all the time."
+    },
+    {
+      "id": "d3-09b.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "His van, members of the jury, at 4:31 in the morning."
+    },
+    {
+      "id": "d3-09b.exhibit.achterberg.02",
+      "speaker": "achterberg",
+      "text": "\"Don't call this number.\" Who writes that to a mover?"
+    },
+    {
+      "id": "d3-09b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The day book, members of the jury. Nine days ahead, between a piano and a basement."
+    },
+    {
+      "id": "d3-09b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Clause 14. The landlord set the hour."
+    },
+    {
+      "id": "d3-09b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Watch the driver's door. It never opens."
+    },
+    {
+      "id": "d3-09b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Holowka, is a four a.m. debris run from a strip mall unusual?"
+    },
+    {
+      "id": "d3-09b.direct.holowka.01",
+      "speaker": "holowka",
+      "text": "No. The leases make them after hours. I did two last month."
+    },
+    {
+      "id": "d3-09b.direct.player.02",
+      "speaker": "player",
+      "text": "And cash?"
+    },
+    {
+      "id": "d3-09b.direct.holowka.02",
+      "speaker": "holowka",
+      "text": "Contractors pay cash all the time. Half of them don't pull permits and don't want a paper trail with the city."
+    },
+    {
+      "id": "d3-09b.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What would you charge for forty bags at four a.m., Mr. Holowka?"
+    },
+    {
+      "id": "d3-09b.cross.holowka.01",
+      "speaker": "holowka",
+      "text": "Twelve, fifteen hundred. Two is high. Holiday Monday, maybe."
+    },
+    {
+      "id": "d3-09b.direct.player.03",
+      "speaker": "player",
+      "text": "Mr. Mulvaney, why was Nolan Kavanagh hired?"
+    },
+    {
+      "id": "d3-09b.direct.mulvaney.01",
+      "speaker": "mulvaney",
+      "text": "Because he was real. A real van, a real name. If a cop drove by, it looked like a reno. That was the point of him."
+    },
+    {
+      "id": "d3-09b.direct.player.04",
+      "speaker": "player",
+      "text": "Did anyone tell him what was in the bags?"
+    },
+    {
+      "id": "d3-09b.direct.mulvaney.02",
+      "speaker": "mulvaney",
+      "text": "No. Rick said keep him in the cab and keep him stupid. So we did."
+    },
+    {
+      "id": "d3-09b.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "You won't name Rick, Mr. Mulvaney, but you'll come here and clear the driver."
+    },
+    {
+      "id": "d3-09b.cross.mulvaney.01",
+      "speaker": "mulvaney",
+      "text": "Rick's not my business. The driver's not my business either. I'm just telling you what happened."
+    },
+    {
+      "id": "d3-09b.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Six convictions for theft and break and enter. Why should this jury believe a word?"
+    },
+    {
+      "id": "d3-09b.cross.mulvaney.02",
+      "speaker": "mulvaney",
+      "text": "Because I've got nothing to gain. I already got my six years."
+    },
+    {
+      "id": "d3-09b.direct.player.05",
+      "speaker": "player",
+      "text": "How was the job booked?"
+    },
+    {
+      "id": "d3-09b.direct.kavanagh.01",
+      "speaker": "kavanagh",
+      "text": "On the business line, nine days ahead. I wrote it in my book like every other job."
+    },
+    {
+      "id": "d3-09b.direct.player.06",
+      "speaker": "player",
+      "text": "Did you help load?"
+    },
+    {
+      "id": "d3-09b.direct.kavanagh.02",
+      "speaker": "kavanagh",
+      "text": "No. Rick said his guys would load and I should stay with the van. Some clients are like that. Fine by me."
+    },
+    {
+      "id": "d3-09b.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "\"Don't call this number.\" You didn't think that was odd?"
+    },
+    {
+      "id": "d3-09b.cross.kavanagh.01",
+      "speaker": "kavanagh",
+      "text": "I thought he didn't want me phoning at midnight to ask about the sink."
+    },
+    {
+      "id": "d3-09b.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "A bag split on your tailgate at 4:26, Mr. Kavanagh. Eighteen inches behind your head. And you drove away."
+    },
+    {
+      "id": "d3-09b.cross.kavanagh.02",
+      "speaker": "kavanagh",
+      "text": "I heard a bag split. Bags split! That's what drywall does!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-09b.cross.kavanagh.03",
+      "speaker": "kavanagh",
+      "text": "I heard a bag split. I didn't see what was in it."
+    },
+    {
+      "id": "d3-09b.broken.kavanagh.01",
+      "speaker": "kavanagh",
+      "text": "It didn't sound like drywall. It sounded like coins. I looked in the mirror and one of them was looking right at me, and he said, \"Drive.\" So I drove. I told myself it was nothing for nine months.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09b.closing.player.01",
+      "speaker": "player",
+      "text": "A man planning a burglary doesn't write it in his day book nine days ahead and keep the carbon."
+    },
+    {
+      "id": "d3-09b.closing.player.02",
+      "speaker": "player",
+      "text": "Four a.m. wasn't a getaway hour. It was clause 14."
+    },
+    {
+      "id": "d3-09b.closing.player.03",
+      "speaker": "player",
+      "text": "\"Keep him in the cab and keep him stupid.\" That's the crew's plan, from a man who was in it."
+    },
+    {
+      "id": "d3-09b.closing.player.04",
+      "speaker": "player",
+      "text": "Eighteen minutes, and the driver's door never opens."
+    },
+    {
+      "id": "d3-09b.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Two thousand dollars for twenty minutes. Nobody pays that for drywall."
+    },
+    {
+      "id": "d3-09b.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "\"Don't call this number.\" He kept the note. He didn't call. He knew why."
+    },
+    {
+      "id": "d3-09b.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Without that van, the stones stay on Tamblyn Road."
+    },
+    {
+      "id": "d3-09b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Not guilty on both counts. Mr. Kavanagh, you're free to go. Members of the jury, thank you."
+    },
+    {
+      "id": "d3-09b.outcome.kavanagh.01",
+      "speaker": "kavanagh",
+      "text": "I'm painting over the phone number. I'm kidding. I'm not kidding. I don't know.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d3-09b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Basaraba stopped Nolan in the hall and asked if he does commercial moves. He's relocating. You can't make that up."
+    },
+    {
+      "id": "d3-09b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "The jury can't agree. I declare a mistrial. Mr. Achterberg, the Crown will advise."
+    },
+    {
+      "id": "d3-09b.outcome.kavanagh.02",
+      "speaker": "kavanagh",
+      "text": "Nine months of this already. My van's been in their lot the whole time.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-09b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Achterberg's offer was a stay for a statement about Rick. Nolan can give him a voice and a burner number. Take it before the second jury."
+    },
+    {
+      "id": "d3-09b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "Guilty on both counts. Mr. Kavanagh, you'll be remanded for a pre-sentence report."
+    },
+    {
+      "id": "d3-09b.outcome.kavanagh.03",
+      "speaker": "kavanagh",
+      "text": "They're going to take the van. That's the business. That's everything.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-09b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The jury heard \"two thousand in cash\" and never let go of it. Appeal on the circumstantial evidence charge: the day book was a reasonable explanation and the charge barely said so.",
+      "emotion": "stern"
+    }
+  ]
+}

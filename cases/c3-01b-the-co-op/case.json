@@ -1,0 +1,1514 @@
+{
+  "id": "c3-01b-the-co-op",
+  "title": "R. v. Lavallee",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud over $5,000",
+    "summary": "For thirty-one years Rosalie Lavallee kept the books at the Greyhorn Co-op: the grocery, the hardware, the cardlock and the farm supply counter. Last spring the Co-op's new auditor found $186,400 paid over six years to \"RL Custom Ag\", a business name registered to Rosalie, for fencing and spraying on members' land that nobody remembers. Rosalie says the old general manager, Cliff Sopko, set it up in 2019 to pay her for the second bookkeeper's job after the board cut it, and that she carried on after he died because nobody told her to stop. Cliff died in February 2024. The members' dividend was cut to nothing last year.",
+    "client": "halberg",
+    "prepDays": 6,
+    "lines": [
+      "c3-01b.intake.crake.01",
+      "c3-01b.intake.crake.02",
+      "c3-01b.intake.player.01",
+      "c3-01b.intake.crake.03",
+      "c3-01b.intake.halberg.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-01b.outcome.rao.01",
+      "c3-01b.outcome.halberg.01",
+      "c3-01b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-01b.outcome.rao.02",
+      "c3-01b.outcome.halberg.02",
+      "c3-01b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-01b.outcome.rao.03",
+      "c3-01b.outcome.halberg.03",
+      "c3-01b.outcome.crake.03"
+    ],
+    "loss": [
+      "c3-01b.outcome.rao.04",
+      "c3-01b.outcome.lavallee.01",
+      "c3-01b.outcome.halberg.04",
+      "c3-01b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "halberg",
+      "name": "Nils Halberg",
+      "role": "board chair, the Greyhorn Co-op"
+    },
+    {
+      "id": "haines",
+      "name": "Colette Haines",
+      "role": "chartered accountant, the Co-op's new auditor"
+    },
+    {
+      "id": "lavallee",
+      "name": "Rosalie Lavallee",
+      "role": "the accused, 61, the Co-op's bookkeeper for thirty-one years"
+    },
+    {
+      "id": "sopko",
+      "name": "Arlene Sopko",
+      "role": "Cliff Sopko's widow"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "ev:invoices"
+    ],
+    "themes": [
+      {
+        "id": "cliffs-idea",
+        "label": "Cliff's idea",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "c3-01b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "two-jobs",
+        "label": "Two jobs",
+        "issues": [
+          "dishonest"
+        ],
+        "lines": [
+          "c3-01b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "audited",
+        "label": "Audited every year",
+        "issues": [
+          "dishonest",
+          "knew"
+        ],
+        "lines": [
+          "c3-01b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "invoices",
+      "name": "The invoices",
+      "question": "Were the RL Custom Ag invoices for work that was never done?",
+      "start": 66
+    },
+    {
+      "id": "dishonest",
+      "name": "Dishonest",
+      "question": "Would a reasonable person see paying herself this way as dishonest?",
+      "start": 57
+    },
+    {
+      "id": "knew",
+      "name": "She knew",
+      "question": "Did Rosalie Lavallee know she had no right to the money?",
+      "start": 38
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:invoices"
+    ],
+    "leads": [
+      {
+        "id": "haines",
+        "label": "Meet the auditor",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Seventy-one invoices.",
+        "summary": "Colette Haines walks you through it: 71 invoices, \"fencing\" or \"spraying\", each naming a member's land. Every one approved with Cliff Sopko's initials until February 2024. After he died, twelve more, larger, approved with the general manager's signature stamp, which lived in Rosalie's desk drawer. The amounts went from about $25,000 a year to $52,000.",
+        "reveals": [
+          "fact:stamp"
+        ],
+        "lines": [
+          "c3-01b.lead.haines.01"
+        ]
+      },
+      {
+        "id": "members",
+        "label": "Ask the members named on the invoices",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who got fenced?",
+        "summary": "Every member you reach says the same thing: no fencing, no spraying, nobody from \"RL Custom Ag\" ever on their land. Nils Halberg, the board chair, is on nine invoices for fencing his home quarter.",
+        "reveals": [
+          "ev:halberg"
+        ],
+        "lines": [
+          "c3-01b.lead.halberg.01"
+        ]
+      },
+      {
+        "id": "minutes",
+        "label": "Read the board minutes",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who took the minutes?",
+        "summary": "June 2019: \"Bookkeeper's request for salary review declined. GM to look at duties.\" The minutes are typed and initialled by the recording secretary: R. Lavallee. A month later the first RL Custom Ag invoice was paid.",
+        "reveals": [
+          "ev:minutes"
+        ],
+        "lines": [
+          "c3-01b.lead.player.01"
+        ]
+      },
+      {
+        "id": "bylaws",
+        "label": "Read the Co-op's bylaws",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who sets pay?",
+        "summary": "Bylaw 7.3: \"Salaries and wages shall be set by the Board. No officer may authorize payment to an employee except through the payroll.\" Rosalie printed the bylaws for every new board member's binder.",
+        "reveals": [
+          "ev:bylaws"
+        ],
+        "lines": [
+          "c3-01b.lead.player.02"
+        ]
+      },
+      {
+        "id": "daybook",
+        "label": "Ask Arlene Sopko for Cliff's daybooks",
+        "kind": "interview",
+        "days": 2,
+        "teaser": "Gently.",
+        "summary": "Arlene hands over a box of daybooks. July 2019: \"R. extra, our arrangement, Custom Ag. Board later.\" December 2023: \"Talk to R. Wind down Custom Ag by spring. Can't carry it past the audit.\" He died eight weeks later. Both entries go to the defence.",
+        "reveals": [
+          "ev:daybook"
+        ],
+        "lines": [
+          "c3-01b.lead.sopko.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:arrangement"
+          ],
+          "note": "Cliff Sopko's daybook, July 2019: \"R. extra, our arrangement, Custom Ag. Board later.\""
+        }
+      },
+      {
+        "id": "bank",
+        "label": "Get Rosalie's bank and tax records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A production order.",
+        "summary": "Every payment went to Rosalie's household account. She reported it to the tax department each year as business income from \"fencing and custom spraying\", with expenses for fence posts and fuel. Most of it paid down the farm's line of credit; $38,000 went on a motorhome in 2024.",
+        "reveals": [
+          "ev:bank"
+        ],
+        "lines": [
+          "c3-01b.lead.player.03"
+        ]
+      },
+      {
+        "id": "staff",
+        "label": "Talk to the Co-op staff",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Did anyone notice?",
+        "summary": "The till staff and the hardware counter love Rosalie. She brought cinnamon buns every Friday. Nobody ever saw the books but her.",
+        "reveals": [],
+        "lines": [
+          "c3-01b.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-daybook",
+      "label": "Admit Cliff Sopko's daybooks",
+      "argument": "Cliff Sopko is dead, so the only way to hear what he knew is his daybook. The entries were written in the ordinary course of running the Co-op, by hand, on the day, with no reason to lie. The Crown relies on December 2023: he meant to wind the arrangement down. The defence will rely on July 2019. The court should have both.",
+      "requires": [
+        "ev:daybook"
+      ],
+      "grantedLines": [
+        "c3-01b.motion.rao.01"
+      ],
+      "deniedLines": [
+        "c3-01b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea on the later payments",
+    "terms": "Rosalie pleads guilty to fraud over $5,000 on the $52,000 paid after Cliff Sopko's death, sells the motorhome to repay $60,000, and the Crown asks for a sentence served at home.",
+    "pressure": {
+      "ids": [
+        "ev:bylaws",
+        "ev:bank",
+        "ev:daybook",
+        "ev:minutes"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c3-01b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "fencing",
+      "label": "Dressed up as fencing",
+      "summary": "People who think they're owed a raise ask for it on the payroll. Rosalie invented fencing jobs on members' land so nobody would see her pay.",
+      "shift": {
+        "dishonest": 3
+      },
+      "themes": [
+        {
+          "id": "nine-invoices",
+          "label": "Nine invoices",
+          "issues": [
+            "invoices"
+          ],
+          "lines": [
+            "c3-01b.opening.player.01"
+          ]
+        },
+        {
+          "id": "not-payroll",
+          "label": "Not on the payroll",
+          "issues": [
+            "dishonest"
+          ],
+          "lines": [
+            "c3-01b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "declined",
+      "label": "\"Declined\"",
+      "summary": "The board said no, in minutes she typed herself, under a bylaw she put in every binder. A month later she paid herself anyway.",
+      "requires": [
+        "ev:minutes"
+      ],
+      "shift": {
+        "knew": 4
+      },
+      "themes": [
+        {
+          "id": "she-typed-it",
+          "label": "She typed it",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c3-01b.opening.player.03"
+          ]
+        },
+        {
+          "id": "payroll-only",
+          "label": "Payroll only",
+          "issues": [
+            "knew",
+            "dishonest"
+          ],
+          "lines": [
+            "c3-01b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-stamp",
+      "label": "After the funeral",
+      "summary": "Whatever Cliff Sopko promised, he died, and the payments doubled. She approved them herself with a dead man's signature stamp.",
+      "requires": [
+        "ev:bank"
+      ],
+      "shift": {
+        "knew": 4
+      },
+      "themes": [
+        {
+          "id": "stamp",
+          "label": "A dead man's stamp",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c3-01b.opening.player.05"
+          ]
+        },
+        {
+          "id": "doubled",
+          "label": "Doubled",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c3-01b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "haines",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "hai-found",
+          "topic": "What she found",
+          "lines": [
+            "c3-01b.direct.player.01",
+            "c3-01b.direct.haines.01"
+          ],
+          "effects": {
+            "invoices": 8,
+            "dishonest": 3
+          }
+        },
+        {
+          "id": "hai-stamp",
+          "topic": "The stamp",
+          "lines": [
+            "c3-01b.direct.player.02",
+            "c3-01b.direct.haines.02"
+          ],
+          "effects": {
+            "knew": 7,
+            "dishonest": 3
+          },
+          "requires": [
+            "fact:stamp"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "hai-x-audited",
+          "kind": "question",
+          "topic": "Audited",
+          "lines": [
+            "c3-01b.cross.marr.01",
+            "c3-01b.cross.haines.01"
+          ],
+          "effects": {
+            "dishonest": -3
+          }
+        },
+        {
+          "id": "hai-x-initials",
+          "kind": "question",
+          "topic": "Cliff's initials",
+          "lines": [
+            "c3-01b.cross.marr.02",
+            "c3-01b.cross.haines.02"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "hai-x-arrangement",
+          "kind": "question",
+          "topic": "Our arrangement",
+          "lines": [
+            "c3-01b.cross.marr.03",
+            "c3-01b.cross.haines.03"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:arrangement",
+            "granted:admit-daybook"
+          ]
+        },
+        {
+          "id": "hai-x-press",
+          "kind": "press",
+          "topic": "Two jobs",
+          "lines": [
+            "c3-01b.cross.marr.04",
+            "c3-01b.cross.haines.04"
+          ],
+          "effects": {
+            "dishonest": -2
+          },
+          "composure": 25,
+          "holdLines": [
+            "c3-01b.cross.haines.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "halberg",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 85,
+      "requires": [
+        "lead:members"
+      ],
+      "direct": [
+        {
+          "id": "hal-fence",
+          "topic": "His fence",
+          "lines": [
+            "c3-01b.direct.player.03",
+            "c3-01b.direct.halberg.01"
+          ],
+          "effects": {
+            "invoices": 7
+          }
+        },
+        {
+          "id": "hal-board",
+          "topic": "The board",
+          "lines": [
+            "c3-01b.direct.player.04",
+            "c3-01b.direct.halberg.02"
+          ],
+          "effects": {
+            "dishonest": 5,
+            "knew": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hal-x-cut",
+          "kind": "question",
+          "topic": "Cut the position",
+          "lines": [
+            "c3-01b.cross.marr.05",
+            "c3-01b.cross.halberg.01"
+          ],
+          "effects": {
+            "dishonest": -3
+          }
+        },
+        {
+          "id": "hal-x-press",
+          "kind": "press",
+          "topic": "Furniture",
+          "lines": [
+            "c3-01b.cross.marr.06",
+            "c3-01b.cross.halberg.02"
+          ],
+          "effects": {
+            "dishonest": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-01b.cross.halberg.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sopko",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "sop-cliff",
+          "topic": "Cliff",
+          "lines": [
+            "c3-01b.direct.marr.01",
+            "c3-01b.direct.sopko.01"
+          ],
+          "effects": {
+            "knew": -4,
+            "dishonest": -2
+          }
+        },
+        {
+          "id": "sop-arrangement",
+          "topic": "Our arrangement",
+          "lines": [
+            "c3-01b.direct.marr.02",
+            "c3-01b.direct.sopko.02"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "requires": [
+            "fact:arrangement",
+            "granted:admit-daybook"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "sop-x-wind",
+          "kind": "question",
+          "topic": "Wind down",
+          "lines": [
+            "c3-01b.cross.player.01",
+            "c3-01b.cross.sopko.01"
+          ],
+          "effects": {
+            "knew": 6,
+            "dishonest": 3
+          },
+          "requires": [
+            "granted:admit-daybook"
+          ]
+        },
+        {
+          "id": "sop-x-board",
+          "kind": "question",
+          "topic": "The board",
+          "lines": [
+            "c3-01b.cross.player.02",
+            "c3-01b.cross.sopko.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lavallee",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "lav-cliff",
+          "topic": "What Cliff said",
+          "lines": [
+            "c3-01b.direct.marr.03",
+            "c3-01b.direct.lavallee.01"
+          ],
+          "effects": {
+            "knew": -8
+          }
+        },
+        {
+          "id": "lav-after",
+          "topic": "After he died",
+          "lines": [
+            "c3-01b.direct.marr.04",
+            "c3-01b.direct.lavallee.02"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lav-x-minutes",
+          "kind": "impeach",
+          "topic": "\"Declined\"",
+          "lines": [
+            "c3-01b.cross.player.03",
+            "c3-01b.cross.lavallee.01"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:minutes"
+          ],
+          "after": "said:lav-cliff"
+        },
+        {
+          "id": "lav-x-fence",
+          "kind": "impeach",
+          "topic": "Fence posts",
+          "lines": [
+            "c3-01b.cross.player.04",
+            "c3-01b.cross.lavallee.02"
+          ],
+          "effects": {
+            "knew": 8,
+            "dishonest": 4
+          },
+          "composure": 30,
+          "credibility": 40,
+          "requires": [
+            "ev:bank"
+          ],
+          "after": "said:lav-cliff"
+        },
+        {
+          "id": "lav-x-stamp",
+          "kind": "question",
+          "topic": "The stamp",
+          "lines": [
+            "c3-01b.cross.player.05",
+            "c3-01b.cross.lavallee.03"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "requires": [
+            "fact:stamp"
+          ]
+        },
+        {
+          "id": "lav-x-press",
+          "kind": "press",
+          "topic": "Doubled",
+          "lines": [
+            "c3-01b.cross.player.06",
+            "c3-01b.cross.lavallee.04"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-01b.cross.lavallee.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-01b.broken.lavallee.01"
+        ],
+        "effects": {
+          "knew": 12,
+          "dishonest": 5
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "invoices-ex",
+      "name": "the RL Custom Ag invoices",
+      "description": "71 invoices, 2019 to 2025, $186,400. \"Fencing, N. Halberg home quarter\" (nine times), \"custom spraying\", others. Initialled C.S. to February 2024; GM signature stamp after.",
+      "side": "claim",
+      "through": [
+        "haines",
+        "halberg",
+        "lavallee"
+      ],
+      "effects": {
+        "invoices": 7
+      },
+      "lines": [
+        "c3-01b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "minutes-ex",
+      "name": "the June 2019 board minutes",
+      "description": "\"Bookkeeper's request for salary review declined. GM to look at duties.\" Recording secretary: R. Lavallee.",
+      "side": "claim",
+      "through": [
+        "halberg",
+        "lavallee",
+        "haines"
+      ],
+      "effects": {
+        "knew": 6,
+        "dishonest": 3
+      },
+      "requires": [
+        "ev:minutes"
+      ],
+      "lines": [
+        "c3-01b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "bylaws-ex",
+      "name": "bylaw 7.3",
+      "description": "\"Salaries and wages shall be set by the Board. No officer may authorize payment to an employee except through the payroll.\"",
+      "side": "claim",
+      "through": [
+        "halberg",
+        "haines",
+        "lavallee"
+      ],
+      "effects": {
+        "dishonest": 5,
+        "knew": 4
+      },
+      "requires": [
+        "ev:bylaws"
+      ],
+      "lines": [
+        "c3-01b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "tax-ex",
+      "name": "Rosalie's tax returns",
+      "description": "2019 to 2024: business income, RL Custom Ag, \"fencing and custom spraying\"; expenses claimed for fence posts, wire and fuel.",
+      "side": "claim",
+      "through": [
+        "lavallee",
+        "haines"
+      ],
+      "effects": {
+        "knew": 8,
+        "dishonest": 4
+      },
+      "requires": [
+        "ev:bank"
+      ],
+      "lines": [
+        "c3-01b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "daybook-ex",
+      "name": "Cliff Sopko's daybooks",
+      "description": "July 2019: \"R. extra, our arrangement, Custom Ag. Board later.\" December 2023: \"Talk to R. Wind down Custom Ag by spring. Can't carry it past the audit.\"",
+      "side": "claim",
+      "through": [
+        "sopko",
+        "lavallee",
+        "haines"
+      ],
+      "effects": {
+        "knew": 3
+      },
+      "requires": [
+        "granted:admit-daybook"
+      ],
+      "lines": [
+        "c3-01b.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-posts",
+      "party": "claim",
+      "label": "Fence posts",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "exhibit:tax-ex"
+      ],
+      "lines": [
+        "c3-01b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-declined",
+      "party": "claim",
+      "label": "\"Declined\"",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:minutes-ex"
+      ],
+      "lines": [
+        "c3-01b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-halberg",
+      "party": "claim",
+      "label": "Mr. Halberg's fence",
+      "issue": "invoices",
+      "delta": 5,
+      "needs": [
+        "said:hal-fence"
+      ],
+      "lines": [
+        "c3-01b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-payroll",
+      "party": "claim",
+      "label": "Through the payroll",
+      "issue": "dishonest",
+      "delta": 6,
+      "needs": [
+        "exhibit:bylaws-ex"
+      ],
+      "lines": [
+        "c3-01b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-cliff",
+      "party": "defence",
+      "label": "Cliff's word",
+      "issue": "knew",
+      "delta": -6,
+      "needs": [
+        "said:lav-cliff"
+      ],
+      "lines": [
+        "c3-01b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-audited",
+      "party": "defence",
+      "label": "Audited",
+      "issue": "dishonest",
+      "delta": -4,
+      "needs": [
+        "said:hai-x-audited"
+      ],
+      "lines": [
+        "c3-01b.closing.marr.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-01b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-01b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-01b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-06-fuel-cards"
+      ],
+      "lines": [
+        "c3-01b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-01b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-01b.recall.marr.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "co-op-cap",
+    "name": "A Greyhorn Co-op cap",
+    "description": "A green Greyhorn Co-op ball cap, left at the Crown office's front desk by Nils Halberg with a note: \"For the one who read the bylaws.\""
+  },
+  "lines": [
+    {
+      "id": "c3-01b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Half of Greyhorn thinks Rosalie Lavallee hung the moon. The other half got no dividend cheque. Rao will be fair to both halves."
+    },
+    {
+      "id": "c3-01b.intake.crake.02",
+      "speaker": "crake",
+      "text": "The invoices are fake; Marr won't fight that. He'll fight what she believed. If Cliff Sopko told her she was owed it, she may not have been dishonest at all. That's your trial."
+    },
+    {
+      "id": "c3-01b.intake.player.01",
+      "speaker": "player",
+      "text": "And Sopko's dead."
+    },
+    {
+      "id": "c3-01b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Which makes him the most useful witness Marr has ever had. He can't be cross-examined."
+    },
+    {
+      "id": "c3-01b.intake.halberg.01",
+      "speaker": "halberg",
+      "text": "Rosalie did my mother's taxes for free the year Dad died. I'm on nine of those invoices for fencing my own home quarter. I built every foot of that fence myself, in 1998.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Dead men keep daybooks. Ask the widow, gently, before Marr does."
+    },
+    {
+      "id": "c3-01b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Fraud needs a dishonest act and a person who knew what she was doing. An honest belief she was entitled to the money can answer that, even a mistaken one. The less reasonable the belief, the harder it is to believe she really held it."
+    },
+    {
+      "id": "c3-01b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Rao has no jury to win over, but Ms. Lavallee will cry on the stand. Let her. Ask your next question kindly."
+    },
+    {
+      "id": "c3-01b.recall.player.01",
+      "speaker": "player",
+      "text": "Another set of books kept by the one person they were meant to check."
+    },
+    {
+      "id": "c3-01b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. King's Bench suits you. I'll try not to."
+    },
+    {
+      "id": "c3-01b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. A thirty-one-year employee and a dead manager. I like my side of the room today."
+    },
+    {
+      "id": "c3-01b.opening.marr.01",
+      "speaker": "marr",
+      "text": "My Lady, every dollar was approved by the general manager, in his own hand, for five years."
+    },
+    {
+      "id": "c3-01b.opening.marr.02",
+      "speaker": "marr",
+      "text": "Mrs. Lavallee did two people's work for the price of one, and the man who ran the Co-op knew it."
+    },
+    {
+      "id": "c3-01b.opening.marr.03",
+      "speaker": "marr",
+      "text": "The Co-op's outside auditors signed off on these books five years running. Nobody hid anything."
+    },
+    {
+      "id": "c3-01b.lead.haines.01",
+      "speaker": "haines",
+      "text": "After his funeral, the stamp kept working. That's what I can't get past."
+    },
+    {
+      "id": "c3-01b.lead.halberg.01",
+      "speaker": "halberg",
+      "text": "Nine invoices. For a fence I built with my father. She used my name because she knew I'd never check."
+    },
+    {
+      "id": "c3-01b.lead.player.01",
+      "speaker": "player",
+      "text": "\"Declined.\" She typed the word herself. A month later, the first invoice."
+    },
+    {
+      "id": "c3-01b.lead.player.02",
+      "speaker": "player",
+      "text": "\"Except through the payroll.\" Cliff Sopko couldn't give her a raise on his own, and she put that rule in every binder."
+    },
+    {
+      "id": "c3-01b.lead.sopko.01",
+      "speaker": "sopko",
+      "text": "Cliff thought the world of Rosalie. He said the board treated her like furniture. I don't know what's in those books. I never read them. Take them.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01b.lead.player.03",
+      "speaker": "player",
+      "text": "She told the tax department she earned it fencing. And she claimed the fence posts."
+    },
+    {
+      "id": "c3-01b.lead.player.04",
+      "speaker": "player",
+      "text": "Cinnamon buns every Friday, and nobody else ever saw the books."
+    },
+    {
+      "id": "c3-01b.motion.rao.01",
+      "speaker": "rao",
+      "text": "He is unavailable, and a manager's daily notebook kept for his own use is about as reliable as hearsay gets. Both entries are admitted, and both sides may use them."
+    },
+    {
+      "id": "c3-01b.motion.rao.02",
+      "speaker": "rao",
+      "text": "Fragments in a dead man's shorthand. I'm not satisfied they're reliable enough. Neither side will rely on the daybooks."
+    },
+    {
+      "id": "c3-01b.offer.marr.01",
+      "speaker": "marr",
+      "text": "The money after Cliff died, she'll own. The money before, she had his word for. Sixty thousand back to the Co-op this year, instead of nothing after an appeal. Mr. Halberg's board may like that better than you think."
+    },
+    {
+      "id": "c3-01b.opening.player.01",
+      "speaker": "player",
+      "text": "My Lady, Nils Halberg built his fence in 1998. He's on nine invoices for it."
+    },
+    {
+      "id": "c3-01b.opening.player.02",
+      "speaker": "player",
+      "text": "If this was pay, it would be on the payroll. It was on fake invoices instead."
+    },
+    {
+      "id": "c3-01b.opening.player.03",
+      "speaker": "player",
+      "text": "\"Declined.\" The accused typed that word in the minutes herself."
+    },
+    {
+      "id": "c3-01b.opening.player.04",
+      "speaker": "player",
+      "text": "The bylaws say pay goes through the payroll. She printed them for every board member."
+    },
+    {
+      "id": "c3-01b.opening.player.05",
+      "speaker": "player",
+      "text": "After Cliff Sopko's funeral, his signature stamp approved twelve more invoices."
+    },
+    {
+      "id": "c3-01b.opening.player.06",
+      "speaker": "player",
+      "text": "Twenty-five thousand a year while he was alive. Fifty-two thousand after."
+    },
+    {
+      "id": "c3-01b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Haines, what did you find?"
+    },
+    {
+      "id": "c3-01b.direct.haines.01",
+      "speaker": "haines",
+      "text": "Seventy-one invoices from RL Custom Ag, $186,400 over six years, for fencing and spraying. The business name is registered to Mrs. Lavallee. None of the work was done."
+    },
+    {
+      "id": "c3-01b.direct.player.02",
+      "speaker": "player",
+      "text": "Who approved the invoices after Mr. Sopko died?"
+    },
+    {
+      "id": "c3-01b.direct.haines.02",
+      "speaker": "haines",
+      "text": "The general manager's signature stamp. It was kept in Mrs. Lavallee's desk. Twelve invoices, and they got bigger."
+    },
+    {
+      "id": "c3-01b.cross.marr.01",
+      "speaker": "marr",
+      "text": "The Co-op's outside auditors signed off on these books every year from 2019 to 2023, didn't they?"
+    },
+    {
+      "id": "c3-01b.cross.haines.01",
+      "speaker": "haines",
+      "text": "They sampled. Nobody sampled RL Custom Ag. That's not the same as approving it."
+    },
+    {
+      "id": "c3-01b.cross.marr.02",
+      "speaker": "marr",
+      "text": "And until February 2024, every one of these invoices carries Cliff Sopko's initials, in his own hand?"
+    },
+    {
+      "id": "c3-01b.cross.haines.02",
+      "speaker": "haines",
+      "text": "Yes. His initials, in his hand."
+    },
+    {
+      "id": "c3-01b.cross.marr.03",
+      "speaker": "marr",
+      "text": "You've read Mr. Sopko's daybook, Ms. Haines. July 2019: \"R. extra, our arrangement, Custom Ag.\""
+    },
+    {
+      "id": "c3-01b.cross.haines.03",
+      "speaker": "haines",
+      "text": "I've read it. An arrangement between two employees isn't a board approval."
+    },
+    {
+      "id": "c3-01b.cross.marr.04",
+      "speaker": "marr",
+      "text": "You've met Mrs. Lavallee. Two people's work for one salary, for five years. Is that what an honest employer looks like, Ms. Haines?"
+    },
+    {
+      "id": "c3-01b.cross.haines.04",
+      "speaker": "haines",
+      "text": "I'm an auditor, not her union. The board decides pay.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01b.cross.haines.05",
+      "speaker": "haines",
+      "text": "The board decides pay. That's in the bylaws."
+    },
+    {
+      "id": "c3-01b.direct.player.03",
+      "speaker": "player",
+      "text": "Mr. Halberg, did RL Custom Ag ever fence your land?"
+    },
+    {
+      "id": "c3-01b.direct.halberg.01",
+      "speaker": "halberg",
+      "text": "No. I built that fence with my father in 1998. Nine invoices say somebody fenced it again. Nobody did."
+    },
+    {
+      "id": "c3-01b.direct.player.04",
+      "speaker": "player",
+      "text": "Did the board ever approve paying Mrs. Lavallee anything outside her salary?"
+    },
+    {
+      "id": "c3-01b.direct.halberg.02",
+      "speaker": "halberg",
+      "text": "Never. We said no in 2019 because we were losing money on the cardlock. We'd have found it for her in a better year. She knew that."
+    },
+    {
+      "id": "c3-01b.cross.marr.05",
+      "speaker": "marr",
+      "text": "And when you cut the second bookkeeper, who did her work?"
+    },
+    {
+      "id": "c3-01b.cross.halberg.01",
+      "speaker": "halberg",
+      "text": "Rosalie did. I know she did. That's why this hurts.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01b.cross.marr.06",
+      "speaker": "marr",
+      "text": "Cliff Sopko said your board treated her like furniture. Fair, Mr. Halberg?"
+    },
+    {
+      "id": "c3-01b.cross.halberg.02",
+      "speaker": "halberg",
+      "text": "Cliff said a lot of things. He's not here to say them.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01b.cross.halberg.03",
+      "speaker": "halberg",
+      "text": "We paid her what we could. We told her so."
+    },
+    {
+      "id": "c3-01b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Seventy-one invoices, my Lady. Nine for Mr. Halberg's fence."
+    },
+    {
+      "id": "c3-01b.exhibit.player.02",
+      "speaker": "player",
+      "text": "\"Declined.\" Initialled R.L."
+    },
+    {
+      "id": "c3-01b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Except through the payroll."
+    },
+    {
+      "id": "c3-01b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Fence posts, my Lady. She claimed the fence posts."
+    },
+    {
+      "id": "c3-01b.exhibit.player.05",
+      "speaker": "player",
+      "text": "\"Can't carry it past the audit.\" He knew it couldn't stand daylight. So did she."
+    },
+    {
+      "id": "c3-01b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mrs. Sopko, what did your husband say about Rosalie?"
+    },
+    {
+      "id": "c3-01b.direct.sopko.01",
+      "speaker": "sopko",
+      "text": "That she was the only reason the Co-op ran, and the board paid her like a summer student. He said he'd look after her. He said that more than once.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01b.direct.marr.02",
+      "speaker": "marr",
+      "text": "And his daybook, July 2019?"
+    },
+    {
+      "id": "c3-01b.direct.sopko.02",
+      "speaker": "sopko",
+      "text": "\"Our arrangement.\" That was Cliff. If he said it was arranged, it was arranged."
+    },
+    {
+      "id": "c3-01b.cross.player.01",
+      "speaker": "player",
+      "text": "Mrs. Sopko, I'm sorry to ask. In December 2023 he wrote, \"Wind down Custom Ag by spring. Can't carry it past the audit.\""
+    },
+    {
+      "id": "c3-01b.cross.sopko.01",
+      "speaker": "sopko",
+      "text": "Yes. I read it after you took the box. I wish I hadn't.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01b.cross.player.02",
+      "speaker": "player",
+      "text": "Did Cliff ever tell you the board had agreed?"
+    },
+    {
+      "id": "c3-01b.cross.sopko.02",
+      "speaker": "sopko",
+      "text": "No. He said the board would come around. They usually did, for Cliff."
+    },
+    {
+      "id": "c3-01b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Rosalie, why did you set up RL Custom Ag?"
+    },
+    {
+      "id": "c3-01b.direct.lavallee.01",
+      "speaker": "lavallee",
+      "text": "Cliff told me to. He said the board would never pay me for the second job, but he could, through a business name, and he'd square it with the board after the cardlock turned around. I trusted him for twenty-six years.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Why didn't you stop when he died?"
+    },
+    {
+      "id": "c3-01b.direct.lavallee.02",
+      "speaker": "lavallee",
+      "text": "Nobody told me to. I was doing three jobs by then, mine and the second bookkeeper's and half of his. I thought it was still ours, his arrangement.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01b.cross.player.03",
+      "speaker": "player",
+      "text": "You typed the board minutes in June 2019. \"Salary review declined.\" A month later you paid yourself the first invoice."
+    },
+    {
+      "id": "c3-01b.cross.lavallee.01",
+      "speaker": "lavallee",
+      "text": "Cliff said the board would come around. He said that's how it was done.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01b.cross.player.04",
+      "speaker": "player",
+      "text": "If this was pay, why did you tell the tax department you earned it fencing, and claim the fence posts?"
+    },
+    {
+      "id": "c3-01b.cross.lavallee.02",
+      "speaker": "lavallee",
+      "text": "Because... that's what the invoices said. I had to put something.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01b.cross.player.05",
+      "speaker": "player",
+      "text": "After Mr. Sopko's funeral, who put his signature stamp on twelve more invoices?"
+    },
+    {
+      "id": "c3-01b.cross.lavallee.03",
+      "speaker": "lavallee",
+      "text": "I did. It was in my drawer. I did his paperwork for years."
+    },
+    {
+      "id": "c3-01b.cross.player.06",
+      "speaker": "player",
+      "text": "When he was alive, twenty-five thousand a year. When he was dead, fifty-two. Who decided you'd earned the raise, Mrs. Lavallee?"
+    },
+    {
+      "id": "c3-01b.cross.lavallee.04",
+      "speaker": "lavallee",
+      "text": "I did three jobs! Somebody had to see it!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01b.cross.lavallee.05",
+      "speaker": "lavallee",
+      "text": "I thought it was his arrangement. I still think so."
+    },
+    {
+      "id": "c3-01b.broken.lavallee.01",
+      "speaker": "lavallee",
+      "text": "I knew Cliff couldn't do it. I knew the day he said it. I typed the bylaws. But I'd done two jobs for four years and I thought, who's going to miss it? And when he died I kept going, because stopping would have looked like I knew.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01b.closing.player.01",
+      "speaker": "player",
+      "text": "An honest belief you're owed wages doesn't claim fence posts on its tax return."
+    },
+    {
+      "id": "c3-01b.closing.player.02",
+      "speaker": "player",
+      "text": "She typed \"declined\" in June. She paid herself in July."
+    },
+    {
+      "id": "c3-01b.closing.player.03",
+      "speaker": "player",
+      "text": "Nine invoices for a fence built in 1998."
+    },
+    {
+      "id": "c3-01b.closing.player.04",
+      "speaker": "player",
+      "text": "A reasonable person in her chair knew where pay comes from: the payroll, set by the board. Not invoices for work nobody did."
+    },
+    {
+      "id": "c3-01b.closing.marr.01",
+      "speaker": "marr",
+      "text": "She did what the general manager told her, for the work she was actually doing. That's a mistake, my Lady. It isn't a fraud."
+    },
+    {
+      "id": "c3-01b.closing.marr.02",
+      "speaker": "marr",
+      "text": "Five clean audits. Nothing was hidden that anyone looked for."
+    },
+    {
+      "id": "c3-01b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "I accept that Mr. Sopko encouraged this. I don't accept that Mrs. Lavallee believed she was entitled to the money. She recorded the board's refusal herself, disguised the payments as fencing, reported them as fencing, and doubled them with a dead man's stamp. Guilty of fraud over five thousand dollars."
+    },
+    {
+      "id": "c3-01b.outcome.halberg.01",
+      "speaker": "halberg",
+      "text": "I don't feel like I won anything. I'll still say hello to her at the post office. I just won't let her near the books.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You never once made her a villain, and Rao never once doubted the fence posts. That's how you try a sympathetic accused."
+    },
+    {
+      "id": "c3-01b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "On her plea, Mrs. Lavallee is guilty of fraud over five thousand dollars on the payments after February 2024. I'll hear sentencing submissions with the restitution order."
+    },
+    {
+      "id": "c3-01b.outcome.halberg.02",
+      "speaker": "halberg",
+      "text": "Sixty thousand back before seeding. The board voted to take it. We need the money more than the verdict.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A plea that pays the Co-op back. Rao will give her a sentence at home. The town will argue about it at the post office for a year. Good."
+    },
+    {
+      "id": "c3-01b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-01b.outcome.halberg.03",
+      "speaker": "halberg",
+      "text": "So the money's just gone. And she's still on the volunteer list for the fall supper.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Withdrawn. If you couldn't prove what she knew, that's honest. Drive out to Greyhorn and tell the board in person."
+    },
+    {
+      "id": "c3-01b.outcome.rao.04",
+      "speaker": "rao",
+      "text": "Mr. Sopko set this up, approved it for five years, and is not here to explain it. I'm left with a reasonable doubt whether Mrs. Lavallee knew she had no right to the money. Not guilty."
+    },
+    {
+      "id": "c3-01b.outcome.lavallee.01",
+      "speaker": "lavallee",
+      "text": "Thank you, my Lady. I'm so sorry, Nils.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01b.outcome.halberg.04",
+      "speaker": "halberg",
+      "text": "She says sorry and keeps a hundred and eighty-six thousand dollars.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "A dead man's word beat a live woman's tax return. Next time, start your cross with the fence posts.",
+      "emotion": "stern"
+    }
+  ]
+}

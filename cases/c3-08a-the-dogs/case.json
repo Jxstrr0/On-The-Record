@@ -1,0 +1,1722 @@
+{
+  "id": "c3-08a-the-dogs",
+  "title": "R. v. Moreland",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Criminal negligence causing bodily harm",
+    "summary": "At 3:53 on a Tuesday afternoon in October, Mila Kowalchuk, 9, was riding her bike home from school along Juniper Lane, where Calder Heights gives way to acreages along the creek, when two big brindle mastiff crosses came at her and pulled her off it. A neighbour beat them off with a snow shovel. Mila has forty-one stitches in her right arm and her cheek, a torn tendon, and two more surgeries ahead. The dogs, Moose and Kodiak, belong to Garrick Moreland, 51, who runs a landscaping yard on the lane. In June animal control warned him in writing. In August one of his dogs bit a meter reader. In September a neighbour taped a note to his gate about the latch. Moreland says his dogs were in the yard all afternoon, and that two other dogs have been running loose by the creek all fall.",
+    "client": "siobhan",
+    "prepDays": 7,
+    "lines": [
+      "c3-08a.intake.crake.01",
+      "c3-08a.intake.player.01",
+      "c3-08a.intake.crake.02",
+      "c3-08a.intake.siobhan.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-08a.outcome.fairweather.01",
+      "c3-08a.outcome.siobhan.01",
+      "c3-08a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-08a.outcome.fairweather.02",
+      "c3-08a.outcome.siobhan.02",
+      "c3-08a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-08a.outcome.fairweather.03",
+      "c3-08a.outcome.siobhan.03",
+      "c3-08a.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-08a.outcome.fairweather.04",
+      "c3-08a.outcome.siobhan.04",
+      "c3-08a.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-08a.outcome.fairweather.05",
+      "c3-08a.outcome.siobhan.05",
+      "c3-08a.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "siobhan",
+      "name": "Siobhan Kowalchuk",
+      "role": "Mila Kowalchuk's mother"
+    },
+    {
+      "id": "lasko",
+      "name": "Mort Lasko",
+      "role": "retired, lives across Juniper Lane"
+    },
+    {
+      "id": "coutu",
+      "name": "Renée Coutu",
+      "role": "animal control officer, City of Carrow"
+    },
+    {
+      "id": "ncube",
+      "name": "Thandi Ncube",
+      "role": "utility meter reader"
+    },
+    {
+      "id": "lachlan",
+      "name": "Dr. Saoirse Lachlan",
+      "role": "forensic geneticist, animal DNA"
+    },
+    {
+      "id": "adeyemi",
+      "name": "Dr. Kwame Adeyemi",
+      "role": "emergency physician, Westbank General",
+      "recurring": true
+    },
+    {
+      "id": "ashgrove",
+      "name": "Neville Ashgrove",
+      "role": "dog behaviour consultant, for the defence"
+    },
+    {
+      "id": "moreland",
+      "name": "Garrick Moreland",
+      "role": "the accused, 51, landscaper"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "ev:report",
+      "fact:creek-dogs"
+    ],
+    "themes": [
+      {
+        "id": "creek-dogs",
+        "label": "The creek dogs",
+        "issues": [
+          "dogs"
+        ],
+        "lines": [
+          "c3-08a.opening.marr.01"
+        ]
+      },
+      {
+        "id": "in-the-yard",
+        "label": "In the yard",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "c3-08a.opening.marr.02"
+        ]
+      },
+      {
+        "id": "gentle-dogs",
+        "label": "Gentle dogs",
+        "issues": [
+          "disregard"
+        ],
+        "lines": [
+          "c3-08a.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "dogs",
+      "name": "His dogs",
+      "question": "Were the dogs that attacked Mila Garrick Moreland's dogs?",
+      "start": 48
+    },
+    {
+      "id": "departure",
+      "name": "A marked departure",
+      "question": "Was the way he kept them a marked and substantial departure from what a reasonable owner would do?",
+      "start": 46
+    },
+    {
+      "id": "disregard",
+      "name": "Reckless disregard",
+      "question": "Did it show a wanton or reckless disregard for other people's safety?",
+      "start": 44
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:report"
+    ],
+    "leads": [
+      {
+        "id": "bylaw",
+        "label": "Pull the animal control file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every complaint on Juniper Lane.",
+        "summary": "Officer Renée Coutu's file. June 4: both dogs charged a jogger at the gate; written warning: \"Secure fencing and a self-closing, self-latching gate are required.\" August 19: a meter reader bitten on the hand by the dog with the white blaze, Moose; a dangerous dog hearing set for November 6. The same file holds three calls, September 12 to October 9, about a pair of brown dogs loose along the creek path, never caught.",
+        "reveals": [
+          "ev:bylaw"
+        ],
+        "lines": [
+          "c3-08a.lead.player.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:creek-dogs"
+          ],
+          "note": "From the animal control file: three calls between September 12 and October 9 about two brown dogs loose along the creek path, not caught at the time."
+        }
+      },
+      {
+        "id": "lasko",
+        "label": "Talk to the man with the shovel",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Mort Lasko beat them off.",
+        "summary": "Mort Lasko, 70, lives across the lane. He heard Mila scream, grabbed the snow shovel off his step and hit the bigger dog until both let go. He knows them: Moose has a white blaze on his chest. In September he taped a note to Moreland's gate: \"Your gate's held shut with a bungee cord. Your dogs are getting out. There are kids on this lane.\" Police found the note folded in Moreland's truck visor.",
+        "reveals": [
+          "ev:lasko"
+        ],
+        "lines": [
+          "c3-08a.lead.lasko.01"
+        ]
+      },
+      {
+        "id": "doorbell",
+        "label": "Find the doorbell camera across the lane",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Calder Heights has cameras.",
+        "summary": "A doorbell camera on the house beside Lasko's faces Moreland's gate. 3:52:10: the right half of the gate sags against a bungee cord; the larger dog shoulders through the gap, then the second. Both are brindle. 3:52:40: off frame, a child screams. 3:54:05: Moreland walks out of his shop, sees the gate, and runs.",
+        "reveals": [
+          "ev:doorbell"
+        ],
+        "lines": [
+          "c3-08a.lead.player.02"
+        ]
+      },
+      {
+        "id": "dna",
+        "label": "Swab for dog DNA",
+        "kind": "records",
+        "days": 2,
+        "teaser": "The dogs left saliva on her sleeve.",
+        "summary": "Dr. Saoirse Lachlan's report: saliva from Mila's jacket sleeve and bike glove gives two canine DNA profiles. One matches Moose and one matches Kodiak, swabbed when animal control seized them that evening. A brown dog caught by the creek a week later is excluded from both stains.",
+        "reveals": [
+          "ev:dna"
+        ],
+        "lines": [
+          "c3-08a.lead.lachlan.01"
+        ]
+      },
+      {
+        "id": "ncube",
+        "label": "Find the meter reader",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Bitten in August.",
+        "summary": "Thandi Ncube reads gas meters. On August 19 Moose bit her right hand through her glove at Moreland's side gate. Moreland gave her three hundred dollars cash from his wallet and said, \"He's never done that before. Let's not make it a thing.\" She reported it to animal control anyway.",
+        "reveals": [
+          "ev:ncube"
+        ],
+        "lines": [
+          "c3-08a.lead.ncube.01"
+        ]
+      },
+      {
+        "id": "er",
+        "label": "Get the hospital records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Mila's injuries.",
+        "summary": "Dr. Adeyemi's notes: puncture wounds to the right forearm and cheek from two different bite patterns; a torn flexor tendon; forty-one stitches. A plastic surgeon will operate twice more. She may not get full grip back in her right hand.",
+        "reveals": [
+          "ev:er"
+        ],
+        "lines": [
+          "c3-08a.lead.player.03"
+        ]
+      },
+      {
+        "id": "other",
+        "label": "Ask around about other dogs on the lane",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Anyone else with big dogs?",
+        "summary": "Four houses on the lane have dogs: a beagle, two labs and a very old poodle. Nobody else on Juniper Lane owns anything close to Moreland's size.",
+        "reveals": [],
+        "lines": [
+          "c3-08a.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-priors",
+      "label": "Admit the June charge and the August bite",
+      "argument": "The Crown applies to admit the June 4 incident at the gate and the August 19 bite on the meter reader. They are not offered to show Mr. Moreland is a bad man, but to show what he knew about his dogs and how obvious the risk was when he held his gate shut with a bungee cord. Criminal negligence asks what a reasonable person would have done with that knowledge.",
+      "requires": [
+        "ev:bylaw"
+      ],
+      "grantedLines": [
+        "c3-08a.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "c3-08a.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to criminal negligence",
+    "terms": "Moreland pleads guilty to criminal negligence causing bodily harm. A joint submission: an eighteen-month conditional sentence, a ten-year ban on owning dogs, both dogs surrendered, and $25,000 toward Mila's care.",
+    "pressure": {
+      "ids": [
+        "ev:dna",
+        "ev:doorbell",
+        "ev:bylaw",
+        "ev:lasko"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-08a.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "three-warnings",
+      "label": "Told three times",
+      "summary": "He was warned in writing in June, his dog bit someone in August, and a neighbour left a note on his gate in September. He bought a bungee cord.",
+      "requires": [
+        "ev:bylaw"
+      ],
+      "shift": {
+        "disregard": 4
+      },
+      "themes": [
+        {
+          "id": "in-writing",
+          "label": "In writing",
+          "issues": [
+            "disregard"
+          ],
+          "lines": [
+            "c3-08a.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-note",
+          "label": "The note in his visor",
+          "issues": [
+            "disregard",
+            "departure"
+          ],
+          "lines": [
+            "c3-08a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-bungee",
+      "label": "A bungee cord",
+      "summary": "Every reasonable owner of two big dogs keeps the gate shut. His was held with a bungee cord, and the camera shows them squeezing through.",
+      "requires": [
+        "ev:doorbell"
+      ],
+      "shift": {
+        "departure": 4
+      },
+      "themes": [
+        {
+          "id": "the-gap",
+          "label": "The gap",
+          "issues": [
+            "departure",
+            "dogs"
+          ],
+          "lines": [
+            "c3-08a.opening.player.03"
+          ]
+        },
+        {
+          "id": "he-ran",
+          "label": "He ran",
+          "issues": [
+            "dogs"
+          ],
+          "lines": [
+            "c3-08a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-lane",
+      "label": "A lane full of kids",
+      "summary": "Two big dogs that barked at every child on the lane, behind a gate everybody knew was broken, on the road kids ride home from school.",
+      "shift": {
+        "departure": 2
+      },
+      "themes": [
+        {
+          "id": "every-day",
+          "label": "Every day",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "c3-08a.opening.player.05"
+          ]
+        },
+        {
+          "id": "forty-one",
+          "label": "Forty-one stitches",
+          "issues": [
+            "disregard"
+          ],
+          "lines": [
+            "c3-08a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "siobhan",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "sio-lane",
+          "topic": "The lane",
+          "lines": [
+            "c3-08a.direct.player.01",
+            "c3-08a.direct.siobhan.01"
+          ],
+          "effects": {
+            "departure": 3
+          }
+        },
+        {
+          "id": "sio-now",
+          "topic": "Now",
+          "lines": [
+            "c3-08a.direct.player.02",
+            "c3-08a.direct.siobhan.02"
+          ],
+          "effects": {
+            "disregard": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sio-x-never",
+          "kind": "question",
+          "topic": "Never complained",
+          "lines": [
+            "c3-08a.cross.marr.01",
+            "c3-08a.cross.siobhan.01"
+          ],
+          "effects": {
+            "disregard": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lasko",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:lasko"
+      ],
+      "direct": [
+        {
+          "id": "las-shovel",
+          "topic": "The shovel",
+          "lines": [
+            "c3-08a.direct.player.03",
+            "c3-08a.direct.lasko.01"
+          ],
+          "effects": {
+            "dogs": 8
+          }
+        },
+        {
+          "id": "las-note",
+          "topic": "The note",
+          "lines": [
+            "c3-08a.direct.player.04",
+            "c3-08a.direct.lasko.02"
+          ],
+          "effects": {
+            "departure": 6,
+            "disregard": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "las-x-creek",
+          "kind": "impeach",
+          "topic": "The creek dogs",
+          "lines": [
+            "c3-08a.cross.marr.02",
+            "c3-08a.cross.lasko.01"
+          ],
+          "effects": {
+            "dogs": -4
+          },
+          "composure": 5,
+          "credibility": 10,
+          "requires": [
+            "fact:creek-dogs"
+          ],
+          "after": "said:las-shovel"
+        }
+      ]
+    },
+    {
+      "id": "coutu",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "requires": [
+        "lead:bylaw"
+      ],
+      "direct": [
+        {
+          "id": "cou-letter",
+          "topic": "The June letter",
+          "lines": [
+            "c3-08a.direct.player.05",
+            "c3-08a.direct.coutu.01"
+          ],
+          "effects": {
+            "disregard": 6
+          }
+        },
+        {
+          "id": "cou-hearing",
+          "topic": "The hearing",
+          "lines": [
+            "c3-08a.direct.player.06",
+            "c3-08a.direct.coutu.02"
+          ],
+          "effects": {
+            "departure": 3,
+            "disregard": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "cou-x-charge",
+          "kind": "question",
+          "topic": "Charging, not biting",
+          "lines": [
+            "c3-08a.cross.marr.03",
+            "c3-08a.cross.coutu.01"
+          ],
+          "effects": {
+            "disregard": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ncube",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "granted:admit-priors",
+        "lead:ncube"
+      ],
+      "direct": [
+        {
+          "id": "ncu-bite",
+          "topic": "August 19",
+          "lines": [
+            "c3-08a.direct.player.07",
+            "c3-08a.direct.ncube.01"
+          ],
+          "effects": {
+            "disregard": 7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ncu-x-yard",
+          "kind": "question",
+          "topic": "In his yard",
+          "lines": [
+            "c3-08a.cross.marr.04",
+            "c3-08a.cross.ncube.01"
+          ],
+          "effects": {
+            "disregard": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lachlan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 75,
+      "requires": [
+        "lead:dna"
+      ],
+      "direct": [
+        {
+          "id": "lac-match",
+          "topic": "Two profiles",
+          "lines": [
+            "c3-08a.direct.player.08",
+            "c3-08a.direct.lachlan.01"
+          ],
+          "effects": {
+            "dogs": 10
+          }
+        },
+        {
+          "id": "lac-creek",
+          "topic": "The creek dog",
+          "lines": [
+            "c3-08a.direct.player.09",
+            "c3-08a.direct.lachlan.02"
+          ],
+          "effects": {
+            "dogs": 5
+          },
+          "requires": [
+            "fact:creek-dogs"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "lac-x-fence",
+          "kind": "question",
+          "topic": "Through the fence",
+          "lines": [
+            "c3-08a.cross.marr.05",
+            "c3-08a.cross.lachlan.01"
+          ],
+          "effects": {
+            "dogs": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "adeyemi",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "requires": [
+        "lead:er"
+      ],
+      "direct": [
+        {
+          "id": "ade-bites",
+          "topic": "Two dogs",
+          "lines": [
+            "c3-08a.direct.player.10",
+            "c3-08a.direct.adeyemi.01"
+          ],
+          "effects": {
+            "dogs": 3,
+            "disregard": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ade-x-which",
+          "kind": "question",
+          "topic": "Which dog",
+          "lines": [
+            "c3-08a.cross.marr.06",
+            "c3-08a.cross.adeyemi.01"
+          ],
+          "effects": {
+            "dogs": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ashgrove",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "ash-gentle",
+          "topic": "Calm dogs",
+          "lines": [
+            "c3-08a.direct.marr.01",
+            "c3-08a.direct.ashgrove.01"
+          ],
+          "effects": {
+            "disregard": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ash-x-kennel",
+          "kind": "question",
+          "topic": "In a kennel",
+          "lines": [
+            "c3-08a.cross.player.01",
+            "c3-08a.cross.ashgrove.01"
+          ],
+          "effects": {
+            "disregard": 3
+          }
+        },
+        {
+          "id": "ash-x-bite",
+          "kind": "impeach",
+          "topic": "The meter reader",
+          "lines": [
+            "c3-08a.cross.player.02",
+            "c3-08a.cross.ashgrove.02"
+          ],
+          "effects": {
+            "disregard": 7
+          },
+          "composure": 15,
+          "credibility": 30,
+          "requires": [
+            "ev:ncube"
+          ],
+          "after": "said:ash-gentle"
+        }
+      ]
+    },
+    {
+      "id": "moreland",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "mor-yard",
+          "topic": "In the yard",
+          "lines": [
+            "c3-08a.direct.marr.02",
+            "c3-08a.direct.moreland.01"
+          ],
+          "effects": {
+            "dogs": -7,
+            "departure": -5
+          }
+        },
+        {
+          "id": "mor-gentle",
+          "topic": "Family dogs",
+          "lines": [
+            "c3-08a.direct.marr.03",
+            "c3-08a.direct.moreland.02"
+          ],
+          "effects": {
+            "disregard": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mor-x-bungee",
+          "kind": "impeach",
+          "topic": "The bungee cord",
+          "lines": [
+            "c3-08a.cross.player.03",
+            "c3-08a.cross.moreland.01"
+          ],
+          "effects": {
+            "dogs": 8,
+            "departure": 7
+          },
+          "composure": 20,
+          "credibility": 35,
+          "requires": [
+            "ev:doorbell"
+          ],
+          "after": "said:mor-yard"
+        },
+        {
+          "id": "mor-x-cash",
+          "kind": "impeach",
+          "topic": "Three hundred dollars",
+          "lines": [
+            "c3-08a.cross.player.04",
+            "c3-08a.cross.moreland.02"
+          ],
+          "effects": {
+            "disregard": 7
+          },
+          "composure": 15,
+          "credibility": 25,
+          "requires": [
+            "granted:admit-priors"
+          ],
+          "after": "said:mor-gentle"
+        },
+        {
+          "id": "mor-x-letter",
+          "kind": "question",
+          "topic": "Self-closing",
+          "lines": [
+            "c3-08a.cross.player.05",
+            "c3-08a.cross.moreland.03"
+          ],
+          "effects": {
+            "departure": 5,
+            "disregard": 3
+          },
+          "requires": [
+            "ev:bylaw"
+          ]
+        },
+        {
+          "id": "mor-x-press",
+          "kind": "press",
+          "topic": "Four hundred dollars",
+          "lines": [
+            "c3-08a.cross.player.06",
+            "c3-08a.cross.moreland.04"
+          ],
+          "effects": {
+            "departure": 6
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-08a.cross.moreland.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-08a.broken.moreland.01"
+        ],
+        "effects": {
+          "departure": 10,
+          "disregard": 10,
+          "dogs": 6
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "dna-ex",
+      "name": "Dr. Lachlan's DNA report",
+      "description": "Canine saliva, jacket sleeve (R) and bike glove (R): two profiles. Profile A matches MOOSE; profile B matches KODIAK (random match probability < 1 in 10 million each). Brown dog seized at creek path, Oct 21: excluded from both.",
+      "side": "claim",
+      "through": [
+        "lachlan"
+      ],
+      "effects": {
+        "dogs": 9
+      },
+      "requires": [
+        "ev:dna"
+      ],
+      "lines": [
+        "c3-08a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "doorbell-ex",
+      "name": "The doorbell camera",
+      "description": "Camera on 15 Juniper Lane, facing the Moreland gate. 15:52:10 gate (R half) sags against bungee cord; large brindle dog pushes through gap, second follows. 15:52:40 child's scream (off frame). 15:54:05 G. Moreland exits shop, runs.",
+      "side": "claim",
+      "through": [
+        "lasko",
+        "moreland",
+        "ashgrove"
+      ],
+      "effects": {
+        "dogs": 8,
+        "departure": 5
+      },
+      "requires": [
+        "ev:doorbell"
+      ],
+      "lines": [
+        "c3-08a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "letter-ex",
+      "name": "The June warning letter",
+      "description": "City of Carrow Animal Control, June 4, to G. Moreland: \"Both dogs charged a pedestrian at your gate. Secure fencing and a self-closing, self-latching gate are required.\" Signed as received: G. Moreland.",
+      "side": "claim",
+      "through": [
+        "coutu",
+        "moreland"
+      ],
+      "effects": {
+        "disregard": 6
+      },
+      "requires": [
+        "ev:bylaw"
+      ],
+      "lines": [
+        "c3-08a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "note-ex",
+      "name": "Lasko's note",
+      "description": "Handwritten, found folded in the visor of G. Moreland's truck: \"Your gate's held shut with a bungee cord. Your dogs are getting out. There are kids on this lane. — M. Lasko, across the lane.\"",
+      "side": "claim",
+      "through": [
+        "lasko",
+        "moreland"
+      ],
+      "effects": {
+        "departure": 5,
+        "disregard": 4
+      },
+      "requires": [
+        "ev:lasko"
+      ],
+      "lines": [
+        "c3-08a.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-dna",
+      "party": "claim",
+      "label": "On her sleeve",
+      "issue": "dogs",
+      "delta": 9,
+      "needs": [
+        "exhibit:dna-ex"
+      ],
+      "lines": [
+        "c3-08a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-bungee",
+      "party": "claim",
+      "label": "A bungee cord",
+      "issue": "departure",
+      "delta": 9,
+      "needs": [
+        "exhibit:doorbell-ex"
+      ],
+      "lines": [
+        "c3-08a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-told",
+      "party": "claim",
+      "label": "Told, and told, and told",
+      "issue": "disregard",
+      "delta": 9,
+      "needs": [
+        "exhibit:letter-ex"
+      ],
+      "lines": [
+        "c3-08a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-visor",
+      "party": "claim",
+      "label": "The note in his visor",
+      "issue": "disregard",
+      "delta": 6,
+      "needs": [
+        "exhibit:note-ex"
+      ],
+      "lines": [
+        "c3-08a.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-creek",
+      "party": "defence",
+      "label": "Somebody's dogs",
+      "issue": "dogs",
+      "delta": -7,
+      "needs": [
+        "said:mor-yard"
+      ],
+      "lines": [
+        "c3-08a.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-gentle",
+      "party": "defence",
+      "label": "Out of character",
+      "issue": "disregard",
+      "delta": -6,
+      "needs": [
+        "said:ash-gentle"
+      ],
+      "lines": [
+        "c3-08a.closing.marr.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-08a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-08a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-08a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c3-06a-care-home"
+      ],
+      "lines": [
+        "c3-08a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-08a.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-08a.recall.marr.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "owners",
+        "label": "the dog owners",
+        "size": 4,
+        "lean": -1,
+        "attention": 60,
+        "listens": [
+          "departure"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "Four of them own dogs, one of them two big ones. Every one has a gate that doesn't quite catch."
+      },
+      {
+        "id": "parents",
+        "label": "the parents",
+        "size": 3,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "disregard"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Three parents of children who ride bikes. They looked at the photographs of Mila's arm and then didn't."
+      },
+      {
+        "id": "detail",
+        "label": "the detail people",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "dogs"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "An accountant, a lab technician and a retired surveyor. They want to know which dogs."
+      },
+      {
+        "id": "young",
+        "label": "the youngest two",
+        "size": 2,
+        "lean": 0,
+        "attention": 45,
+        "listens": [
+          "departure"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A student and a bartender, both renters, neither with a dog or a gate."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-drawing",
+    "name": "Mila's drawing",
+    "description": "Crayon on a sheet of school paper, delivered by her mother: Mila on a new bike in a purple helmet, riding a lane full of flowers, and far in the corner, two very small dogs behind a very tall gate. Across the top: \"THANK YOU FOR FIXING THE GATE.\""
+  },
+  "lines": [
+    {
+      "id": "c3-08a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Criminal negligence, so you need a marked and substantial departure from what a reasonable owner would do, and a wanton or reckless disregard for other people's safety. Not a bad gate. A man who'd been told, three times, and did nothing a reasonable person would."
+    },
+    {
+      "id": "c3-08a.intake.player.01",
+      "speaker": "player",
+      "text": "And first, that they were his dogs."
+    },
+    {
+      "id": "c3-08a.intake.crake.02",
+      "speaker": "crake",
+      "text": "Gideon Marr will make you prove which dog bit which sleeve. He bills by the six minutes and he'll use every one. Get the DNA if there's DNA."
+    },
+    {
+      "id": "c3-08a.intake.siobhan.01",
+      "speaker": "siobhan",
+      "text": "She rode that lane every day. Those dogs barked at every kid who went by, all summer. Everybody knew. Everybody.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-08a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Animal control keeps a file on every complaint. Every one. Get the whole file, including the parts that don't help you."
+    },
+    {
+      "id": "c3-08a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Criminal negligence is measured against a reasonable person, not what he says he was thinking. But the warnings matter: they show the risk was obvious, and that he knew it."
+    },
+    {
+      "id": "c3-08a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Half that jury will own a dog. They'll be thinking about their own back gate. Show them what he was told, in writing, and what he did about it."
+    },
+    {
+      "id": "c3-08a.recall.player.01",
+      "speaker": "player",
+      "text": "Criminal negligence again. Last time it was a care home that knew its door alarm was a chime at an empty desk. This time it's a gate, and a man who knew."
+    },
+    {
+      "id": "c3-08a.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. You beat me last time on a document I should have seen coming. I've read every page of the animal control file this time. Twice."
+    },
+    {
+      "id": "c3-08a.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. Shall we begin? My client's meter is running, I'm afraid."
+    },
+    {
+      "id": "c3-08a.opening.marr.01",
+      "speaker": "marr",
+      "text": "Members of the jury, two loose dogs were reported along that creek three times this fall. Nobody ever caught them. The Crown has to prove these were Mr. Moreland's dogs, not somebody's."
+    },
+    {
+      "id": "c3-08a.opening.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Moreland fixed his latch in September. His dogs were behind a six-foot fence. Fences are not criminal."
+    },
+    {
+      "id": "c3-08a.opening.marr.03",
+      "speaker": "marr",
+      "text": "You'll hear from a man who has assessed four thousand dogs. He'll tell you these two are calm, social animals."
+    },
+    {
+      "id": "c3-08a.lead.player.01",
+      "speaker": "player",
+      "text": "Two warnings and a hearing date, and three calls about other dogs. Marr gets all of it, today."
+    },
+    {
+      "id": "c3-08a.lead.lasko.01",
+      "speaker": "lasko",
+      "text": "I've walked past those dogs every day for two years. I know whose dogs they are. I wrote him a note. A note!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-08a.lead.player.02",
+      "speaker": "player",
+      "text": "A bungee cord, a gap, two brindle dogs. And Moreland running out of his shop two minutes later."
+    },
+    {
+      "id": "c3-08a.lead.lachlan.01",
+      "speaker": "lachlan",
+      "text": "Two profiles, two dogs, both his. And the creek dog they caught isn't on that jacket."
+    },
+    {
+      "id": "c3-08a.lead.ncube.01",
+      "speaker": "ncube",
+      "text": "Three hundred dollars and 'let's not make it a thing.' I've still got the scar."
+    },
+    {
+      "id": "c3-08a.lead.player.03",
+      "speaker": "player",
+      "text": "Two bite patterns. Two dogs. She's nine."
+    },
+    {
+      "id": "c3-08a.lead.player.04",
+      "speaker": "player",
+      "text": "A beagle, two labs and a poodle. Nothing like Moose and Kodiak."
+    },
+    {
+      "id": "c3-08a.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "These go to the very thing the jury must decide: how obvious the risk was, and what he'd been told. They're admitted for that purpose, and I'll tell the jury they may not reason that he's the sort of man who'd let it happen."
+    },
+    {
+      "id": "c3-08a.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The written warning stands on its own, and the Crown may prove it. The bite is too close to saying these dogs are vicious, so he must be guilty. It stays out."
+    },
+    {
+      "id": "c3-08a.offer.marr.01",
+      "speaker": "marr",
+      "text": "My client will plead. Eighteen months served in the community, no dogs for ten years, the dogs surrendered, and a sum toward the child's care that I believe is generous. Mila never has to come to court."
+    },
+    {
+      "id": "c3-08a.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, in June the City told Garrick Moreland in writing: a self-closing, self-latching gate. In September, his gate was held shut with a bungee cord."
+    },
+    {
+      "id": "c3-08a.opening.player.02",
+      "speaker": "player",
+      "text": "\"There are kids on this lane.\" A neighbour wrote that on a note and taped it to his gate. Police found it folded in his truck."
+    },
+    {
+      "id": "c3-08a.opening.player.03",
+      "speaker": "player",
+      "text": "At 3:52 a doorbell camera across the lane shows his gate sag on a bungee cord and two brindle dogs push through the gap."
+    },
+    {
+      "id": "c3-08a.opening.player.04",
+      "speaker": "player",
+      "text": "Two minutes later, Garrick Moreland comes out of his shop, sees the gate, and runs. He knew whose dogs those were."
+    },
+    {
+      "id": "c3-08a.opening.player.05",
+      "speaker": "player",
+      "text": "Mila rode Juniper Lane home every day. So did a dozen other children. Everyone on that lane knew about those dogs."
+    },
+    {
+      "id": "c3-08a.opening.player.06",
+      "speaker": "player",
+      "text": "She's nine. She has forty-one stitches and two more surgeries ahead, and she may never grip a handlebar properly again."
+    },
+    {
+      "id": "c3-08a.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Kowalchuk, how did Mila get home from school?"
+    },
+    {
+      "id": "c3-08a.direct.siobhan.01",
+      "speaker": "siobhan",
+      "text": "Her bike, down Juniper Lane. It's three minutes. We let her because it's a lane, not a road. All summer the kids rode past those dogs going crazy at the gate. Mila used to pedal faster past that yard.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08a.direct.player.02",
+      "speaker": "player",
+      "text": "How is she now?"
+    },
+    {
+      "id": "c3-08a.direct.siobhan.02",
+      "speaker": "siobhan",
+      "text": "She won't go near the bike. She sleeps in our room. She asks if her face will look the same.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08a.cross.marr.01",
+      "speaker": "marr",
+      "text": "Mrs. Kowalchuk, you never once complained to Mr. Moreland, or to the City, about his dogs."
+    },
+    {
+      "id": "c3-08a.cross.siobhan.01",
+      "speaker": "siobhan",
+      "text": "No. I thought a fence was a fence."
+    },
+    {
+      "id": "c3-08a.direct.player.03",
+      "speaker": "player",
+      "text": "Mr. Lasko, what did you see?"
+    },
+    {
+      "id": "c3-08a.direct.lasko.01",
+      "speaker": "lasko",
+      "text": "Two dogs on the little girl, dragging her off her bike by the arm. I hit the big one across the back with my shovel until he let go. Moose. White blaze on his chest. I've walked past him every day for two years.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-08a.direct.player.04",
+      "speaker": "player",
+      "text": "Had you ever said anything to Mr. Moreland about his gate?"
+    },
+    {
+      "id": "c3-08a.direct.lasko.02",
+      "speaker": "lasko",
+      "text": "I wrote him a note in September and taped it on the gate. \"Your gate's held shut with a bungee cord. Your dogs are getting out. There are kids on this lane.\" The next day the note was gone and the bungee was still there."
+    },
+    {
+      "id": "c3-08a.cross.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Lasko, two loose dogs were reported along the creek three times this fall. You saw these dogs for a few seconds, swinging a shovel, with a child screaming."
+    },
+    {
+      "id": "c3-08a.cross.lasko.01",
+      "speaker": "lasko",
+      "text": "I've seen those two by the creek. Brown, and half the size. These were Moose and Kodiak."
+    },
+    {
+      "id": "c3-08a.direct.player.05",
+      "speaker": "player",
+      "text": "Officer Coutu, what did you tell Mr. Moreland in June?"
+    },
+    {
+      "id": "c3-08a.direct.coutu.01",
+      "speaker": "coutu",
+      "text": "Both dogs had charged a jogger at his gate. I gave him a written warning: secure fencing and a self-closing, self-latching gate, required. He signed for it. He said he'd get on it."
+    },
+    {
+      "id": "c3-08a.direct.player.06",
+      "speaker": "player",
+      "text": "And in August?"
+    },
+    {
+      "id": "c3-08a.direct.coutu.02",
+      "speaker": "coutu",
+      "text": "After the bite I set a dangerous dog hearing for November 6. I told him until then the dogs were to be secured or muzzled off his property, without exception."
+    },
+    {
+      "id": "c3-08a.cross.marr.03",
+      "speaker": "marr",
+      "text": "Officer, in June the dogs charged a jogger. They didn't touch him."
+    },
+    {
+      "id": "c3-08a.cross.coutu.01",
+      "speaker": "coutu",
+      "text": "They didn't touch him because he climbed onto a car."
+    },
+    {
+      "id": "c3-08a.direct.player.07",
+      "speaker": "player",
+      "text": "Ms. Ncube, what happened at Mr. Moreland's side gate?"
+    },
+    {
+      "id": "c3-08a.direct.ncube.01",
+      "speaker": "ncube",
+      "text": "The dog with the white chest came through the gate and bit my hand through my glove. Mr. Moreland pulled him off, gave me three hundred dollars out of his wallet and said, \"He's never done that before. Let's not make it a thing.\""
+    },
+    {
+      "id": "c3-08a.cross.marr.04",
+      "speaker": "marr",
+      "text": "You walked into Mr. Moreland's yard, Ms. Ncube. A dog defending its own yard is not a dog loose on a lane."
+    },
+    {
+      "id": "c3-08a.cross.ncube.01",
+      "speaker": "ncube",
+      "text": "I walked to the meter, like I do at every house. The gate was open."
+    },
+    {
+      "id": "c3-08a.direct.player.08",
+      "speaker": "player",
+      "text": "Dr. Lachlan, what did you find on Mila's jacket?"
+    },
+    {
+      "id": "c3-08a.direct.lachlan.01",
+      "speaker": "lachlan",
+      "text": "Canine saliva on the sleeve and the bike glove, giving two DNA profiles. One matches Moose, one matches Kodiak. The chance of an unrelated dog matching either is less than one in ten million."
+    },
+    {
+      "id": "c3-08a.direct.player.09",
+      "speaker": "player",
+      "text": "Did you test any other dog?"
+    },
+    {
+      "id": "c3-08a.direct.lachlan.02",
+      "speaker": "lachlan",
+      "text": "A brown dog animal control caught by the creek a week later, one of the pair from those calls. Excluded from both stains."
+    },
+    {
+      "id": "c3-08a.cross.marr.05",
+      "speaker": "marr",
+      "text": "Doctor, if a child had petted these dogs through a fence that week, their saliva could be on her sleeve without any attack at all."
+    },
+    {
+      "id": "c3-08a.cross.lachlan.01",
+      "speaker": "lachlan",
+      "text": "On a sleeve, possibly. Not soaked into the cuff of a bike glove, around the bite holes."
+    },
+    {
+      "id": "c3-08a.direct.player.10",
+      "speaker": "player",
+      "text": "Dr. Adeyemi, what were Mila's injuries?"
+    },
+    {
+      "id": "c3-08a.direct.adeyemi.01",
+      "speaker": "adeyemi",
+      "text": "Deep punctures in the right forearm and the cheek from two different bite patterns, two different jaws. A torn flexor tendon. Forty-one stitches. She'll need two more operations, and she may not get her full grip back."
+    },
+    {
+      "id": "c3-08a.cross.marr.06",
+      "speaker": "marr",
+      "text": "Doctor, you can't tell the jury which dogs made those jaws."
+    },
+    {
+      "id": "c3-08a.cross.adeyemi.01",
+      "speaker": "adeyemi",
+      "text": "No. Only that they were big, and there were two."
+    },
+    {
+      "id": "c3-08a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Moose and Kodiak, on her sleeve and in her glove."
+    },
+    {
+      "id": "c3-08a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Watch the gate, and then watch the bungee cord."
+    },
+    {
+      "id": "c3-08a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Self-closing. Self-latching. Signed as received."
+    },
+    {
+      "id": "c3-08a.exhibit.player.04",
+      "speaker": "player",
+      "text": "He kept it. In his visor. Every day he drove past that gate with it over his head."
+    },
+    {
+      "id": "c3-08a.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Ashgrove, you assessed both dogs. What did you find?"
+    },
+    {
+      "id": "c3-08a.direct.ashgrove.01",
+      "speaker": "ashgrove",
+      "text": "Two calm, social animals. No aggression to strangers, to other dogs, or to food being taken away. An attack like this is entirely out of character for them. Something provoked it."
+    },
+    {
+      "id": "c3-08a.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Ashgrove, you met these dogs in a city kennel, two weeks after they were seized. You never saw them at that gate, with children going by."
+    },
+    {
+      "id": "c3-08a.cross.ashgrove.01",
+      "speaker": "ashgrove",
+      "text": "That's right. I assess dogs where they are."
+    },
+    {
+      "id": "c3-08a.cross.player.02",
+      "speaker": "player",
+      "text": "Did anyone tell you that in August Moose bit a meter reader's hand through her glove?"
+    },
+    {
+      "id": "c3-08a.cross.ashgrove.02",
+      "speaker": "ashgrove",
+      "text": "No. Nobody told me that. That would have changed my report.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-08a.direct.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Moreland, where were your dogs that afternoon?"
+    },
+    {
+      "id": "c3-08a.direct.moreland.01",
+      "speaker": "moreland",
+      "text": "In the yard, behind a six-foot fence. I fixed the latch in September. I don't know how they got out, if it was even them."
+    },
+    {
+      "id": "c3-08a.direct.marr.03",
+      "speaker": "marr",
+      "text": "What are they like?"
+    },
+    {
+      "id": "c3-08a.direct.moreland.02",
+      "speaker": "moreland",
+      "text": "Moose sleeps on the couch with my grandkids. Kodiak's scared of the vacuum. They bark. Big dogs bark.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08a.cross.player.03",
+      "speaker": "player",
+      "text": "You fixed the latch in September. At 3:52 the doorbell camera shows your gate held by a bungee cord, and your two dogs squeezing through the gap."
+    },
+    {
+      "id": "c3-08a.cross.moreland.01",
+      "speaker": "moreland",
+      "text": "The part was on order. The bungee was just till it came.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-08a.cross.player.04",
+      "speaker": "player",
+      "text": "In August your dog bit a meter reader, and you gave her three hundred dollars and said, \"Let's not make it a thing.\""
+    },
+    {
+      "id": "c3-08a.cross.moreland.02",
+      "speaker": "moreland",
+      "text": "I was trying to do right by her.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-08a.cross.player.05",
+      "speaker": "player",
+      "text": "In June the City told you in writing: a self-closing, self-latching gate. You signed for it. What did you buy?"
+    },
+    {
+      "id": "c3-08a.cross.moreland.03",
+      "speaker": "moreland",
+      "text": "I meant to do the gate. It's a busy season."
+    },
+    {
+      "id": "c3-08a.cross.player.06",
+      "speaker": "player",
+      "text": "A self-closing gate costs about four hundred dollars. You run a landscaping company. You build gates for a living."
+    },
+    {
+      "id": "c3-08a.cross.moreland.04",
+      "speaker": "moreland",
+      "text": "I build them for customers! I didn't have time to build my own!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-08a.cross.moreland.05",
+      "speaker": "moreland",
+      "text": "I meant to get to it."
+    },
+    {
+      "id": "c3-08a.broken.moreland.01",
+      "speaker": "moreland",
+      "text": "The latch broke in August. I put the bungee on it and ordered the part, and when it came it was the wrong one, and I never sent it back. Mort's note was in my visor. I read it most days. I kept thinking, they've never hurt a kid. They've never hurt a kid. Now they have.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08a.closing.player.01",
+      "speaker": "player",
+      "text": "Moose and Kodiak are on Mila's sleeve and soaked into her glove, around the bite holes. The creek dog isn't. There were no other dogs."
+    },
+    {
+      "id": "c3-08a.closing.player.02",
+      "speaker": "player",
+      "text": "A reasonable man who owns two dogs like that, on a lane where children ride home from school, fixes his gate. He doesn't hold it shut with a bungee cord for two months."
+    },
+    {
+      "id": "c3-08a.closing.player.03",
+      "speaker": "player",
+      "text": "In June, in writing. In August, a bite. In September, a note. He wasn't careless. He was told, and he decided it could wait."
+    },
+    {
+      "id": "c3-08a.closing.player.04",
+      "speaker": "player",
+      "text": "\"There are kids on this lane.\" He kept that note over his head in his truck. He drove past the bungee cord every day."
+    },
+    {
+      "id": "c3-08a.closing.marr.01",
+      "speaker": "marr",
+      "text": "Two loose dogs by the creek, all fall, never caught. A frightened old man with a shovel. If you're not sure these were Mr. Moreland's dogs, you must acquit."
+    },
+    {
+      "id": "c3-08a.closing.marr.02",
+      "speaker": "marr",
+      "text": "An expert who has assessed four thousand dogs tells you these two are calm. Criminal negligence is not a bad latch. It's a man who doesn't care. Mr. Moreland cared."
+    },
+    {
+      "id": "c3-08a.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Members of the jury, on the charge of criminal negligence causing bodily harm, how do you find the accused? Guilty. Thank you. I'll hear submissions on sentence, and on an order prohibiting Mr. Moreland from owning animals."
+    },
+    {
+      "id": "c3-08a.outcome.siobhan.01",
+      "speaker": "siobhan",
+      "text": "I'm going to tell Mila it wasn't her fault for riding past. That a grown-up was supposed to fix the gate. She keeps asking.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Marr made you prove which dog. You did, and then you made it about the note in the visor. That's the case. A man who was told."
+    },
+    {
+      "id": "c3-08a.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The jury has returned its verdict."
+    },
+    {
+      "id": "c3-08a.outcome.siobhan.02",
+      "speaker": "siobhan",
+      "text": "I don't understand what that means for Mila."
+    },
+    {
+      "id": "c3-08a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Sit down with her mother and explain it slowly. Then come and see me."
+    },
+    {
+      "id": "c3-08a.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-08a.outcome.siobhan.03",
+      "speaker": "siobhan",
+      "text": "So a bungee cord is fine. Good to know.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-08a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "There are regulatory charges. Tell me you're laying those, at least.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-08a.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Members of the jury, you tell me you are unable to agree, and that further time won't help. I declare a mistrial. Thank you for your service."
+    },
+    {
+      "id": "c3-08a.outcome.siobhan.04",
+      "speaker": "siobhan",
+      "text": "Some of them think it's just a bad gate. It's her arm.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "The dog owners saw their own back gates. If you retry it, start with the letter he signed and the note he kept."
+    },
+    {
+      "id": "c3-08a.outcome.fairweather.05",
+      "speaker": "fairweather",
+      "text": "Not guilty. Mr. Moreland, you're free to go."
+    },
+    {
+      "id": "c3-08a.outcome.siobhan.05",
+      "speaker": "siobhan",
+      "text": "He gets his life back. She doesn't get her hand back.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-08a.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Marr turned it into a bad latch. You needed it to be a man who'd been told, three times.",
+      "emotion": "stern"
+    }
+  ]
+}

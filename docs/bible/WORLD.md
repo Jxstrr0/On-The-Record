@@ -24,17 +24,17 @@ delivery apps are part of every case.
 | Place | Character |
 | --- | --- |
 | **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. The Sallow Grand Hotel (lobby locked to non-guests after midnight; an unheated parkade). |
-| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street, Willow Street (two-storey houses split into suites). The Ferry Street Tavern (a gravel lot out the back; the front door faces the river path). |
+| **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street, Quarter Street, Willow Street (two-storey houses split into suites). Lantern House, a 64-bed men's shelter (one overnight worker on the floor since a funding cut; a dormitory with a fire extinguisher by the door). The Ferry Street Tavern (a gravel lot out the back; the front door faces the river path). |
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. The Gantry (a bar with a back lane of dumpsters and lofts across it). The city closed the main street for eleven weeks one autumn to replace the sewer; every bar on it lost about a quarter of its business. |
-| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
+| **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Ridgeview Close (new houses, c3-02b). Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School; Bluffside Crescent. |
 | **Westbank** | Across the river. Hospitals (Westbank General), the university, the remand centre (Westbank Remand Centre: prisoners keep their disclosure binders in their cells; every cell move is logged with a reason). Student houses; the campus rink, where pills change hands in the lot behind it. |
-| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. |
+| **Ironbridge** | Rail yards, grain terminals, light industry. Workplace and injury cases. The Ironbridge Athletic Club (boxing gym); the city's Ironbridge rink. The rail bridge over the river, with a gap in its fence where people cut across to the Flats (d3-10a). |
 
 ### Towns
 
-**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow),
-**Duckwater** (lake cottages, summer). Rural policing is the Northmark
-Provincial Police.
+**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow, which leaves the city under the Coulee Road overpass, riprap on its ramps, c3-04b; the Linden Grain elevator; gravel grid roads with unsigned corners, such as Range Road 219 at Township Road 352, eleven kilometres west, c3-03b),
+**Duckwater** (lake cottages, summer; Sandbar Bay is the busiest bay on Duckwater Lake, paddleboards and a swim raft on August evenings, no speed limit outside the 10 km/h shoreline strip since council voted one down in 2024; fishing guides run the middle at 30 to 40 km/h). Rural policing is the Northmark
+Provincial Police, which has a marine unit on the lake.
 
 ### Businesses
 
@@ -58,7 +58,7 @@ Provincial Police.
 | **Ironbridge Railers** | Minor hockey club at the Ironbridge rink; the city streams every game from the rafters. | c1-02 |
 | **Ferry Street Market** | Corner store in the Flats, open till one; two cameras, a lottery machine, one night clerk. | c1-06 |
 | **Bridgehead Cash** | Cheque casher in Westbank; cashes anything with matching ID, phones nobody. | d2-01 |
-| **Daybreak Donuts** | Coffee and doughnut shop on Gault Street; the parking lot where Kyle Ostby hands out cheques. | d2-01 |
+| **Daybreak Donuts** | Coffee and doughnut shop on Gault Street; the parking lot where Kyle Ostby hands out cheques. The drive-through line backs onto Gault on Saturday mornings; concrete wheel stops along the lot edge, a roof camera over the lane (no sound), loyalty cards with twelve stamps for a free dozen (c3-07b). | d2-01 |
 | **Westbank Cycle Works** | Bike shop in Westbank; the owner hides trackers in his best bikes. | c2-01 |
 | **Quarter Street Lofts** | Sixty-unit building in the Flats; one parkade, a fob log at its door. | c2-01 |
 | **Northfrost Refrigeration** | Commercial refrigeration repair; Marguerite Lacasse. | d2-02 |
@@ -71,6 +71,8 @@ Provincial Police.
 | **Holloway Yard & Snow** | Gordon Holloway's landscaping and snow-clearing business; the crew wear dark parkas with reflective stripes. | c2-05 |
 | **Northline Grain Terminal** | Grain terminal in Ironbridge; fleet fuel cards kept in a locked box in the scale house; a yard fuel book since September. | c2-06 |
 | **Ironbridge Cardlock** | Commercial fuel station in Ironbridge; forty trucking companies; a pump camera since December. | c2-06 |
+| **Basaraba Jewellers** | In the Tamblyn Road strip since the 1990s; a safe room against the back wall, a rear camera that catches the edge of the next unit's door. Broken into over an Easter long weekend through a crawl hole from unit 4. The strip's lease (clause 14) allows renovation only between 10 p.m. and 7 a.m. | d3-09b |
+| **Kavanagh Haul** | One white cube van with the name and phone number on the side; one driver, Nolan Kavanagh. | d3-09b |
 | **Heights Pharmacy** | Pharmacy in the Tamblyn Road strip, Calder Heights; a height strip on the door frame and a camera over the counter. | d2-07 |
 | **Old Market Liquor** | Liquor store in Old Market; one till, a door camera; robbed at 10:51 on a Saturday night in January. | c2-07 |
 | **City of Carrow Roads** | The city's snow plows: a twelve-hour rule for operators, night route supervisors, and a controller in each plow that logs speed, blade and wing every second; no dash cameras. | d2-09 |
@@ -79,6 +81,33 @@ Provincial Police.
 | **Quarter Street Lofts** | Condo building on Quarter Street with an underground parkade: fob log, a camera on the parkade door, numbered stalls (12 by the door, 41 at the far end), and a strata council that fines residents. | sc1-01 |
 | **Carrow Granite Club** | Six-sheet curling club with a bar and a camera on the coat room door; a fall bonspiel; a discipline book kept by the manager; a coat room bench at knee height right inside the door. | sc1-02 |
 | **Corrigan Civil** | Bridge and road contractor; the Ninth Street bridge rehab. Pleaded guilty to failing to maintain fall protection and paid $180,000 (d3-01a). | d3-01a |
+| **Corrigan Developments** | Condominium developer run by Vivian Corrigan; sister company to her uncle's Corrigan Civil. Building the Meridian; Ostrander Bell's biggest client. | d3-10b |
+| **The Meridian** | Corrigan Developments' 32-storey condominium tower on Riverside Drive downtown; a bus shelter by the sidewalk hoarding. The top of its material hoist fell in a May windstorm (d3-10b). | d3-10b |
+| **Talbot Hoist Rentals** | Was the province's biggest hoist rental company: erected, inspected and ran its hoists (monthly visual tie-in checks, quarterly dye tests, park the car below 60 km/h of wind). Paid its insurance limit after the Meridian and went under. | d3-10b |
+| **Demchuk Transport** | One truck, one owner-driver, a yard and a bungalow on an acreage at the edge of Ironbridge off Range Road 30; a yard barbecue every summer. | c3-01a |
+| **Breck Coin & Stamp** | Coin shop in Old Market; photographs every seller and keeps a purchase book. | c3-01a |
+| **The Greyhorn Co-op** | Grocery, hardware, cardlock and farm supply counter in Greyhorn; a member-elected board sets all pay (bylaw 7.3: "except through the payroll"); members' dividend cut to nothing after the Lavallee fraud. | c3-01b |
+| **Coupler Road shop bays** | A strip of six rented shop bays in Ironbridge, across from the Northline Grain Terminal; owned by Maurice Tessier; two cameras that point at bays 1 and 2. Bay 6 (no window, a back door) was Garnet Fab & Weld's. | c3-02a |
+| **Okonkwo Electric** | Marcy Okonkwo's one-truck electrical business in Calder Heights; every tool engraved OKONKWO ELEC. | c3-02a |
+| **Moberly Concrete** | Merle Moberly's driveway and slab company: four finishers, a white pickup with a lumber rack and an amber strobe bar, an account at Tamarack Lumber. | c3-02b |
+| **Somers Physio & Sport** | Meredith Somers's physiotherapy clinic in Westbank; a paper appointment book beside the scheduling screen; billing software that logs every login, time and internet address; closed after the charges. | c3-03a |
+| **Borealis Group Benefits** | Group health benefits insurer; runs the Carrow Transit workers' plan. Pays claims by direct deposit; its system checks that a claim is filled in, not that the patient was there. Plan booklet doesn't define "treatment". | c3-03a |
+| **Linden Grain** | The grain elevator at Greyhorn; every load weighed in and out on a scale ticket with time and gross weight; open late at harvest. | c3-03b |
+| **The Harbison** | Six-storey walk-up on Ferry Street in the Flats, across from Ferry Street Market (whose outside camera covers its side door and lot); front and back stairwells, no elevator; both lobby cameras dead since spring; managed by Ross Kinney. | c3-04a |
+| **Kestrel Auction Mart** | Livestock auction in Kestrel, a ranch town about 240 kilometres west of Greyhorn; a provincial brand inspector checks every load at the ring and can hold the proceeds. | c3-05a |
+| **Northmark Livestock Inspection** | The province's brand inspectors; every calf carries a registry ear tag from birth, and brands are on file. | c3-05a |
+| **The Ferry Street Tavern** | Old bar at the top of the Ferry Street landing in the Flats, its door facing the river path; pool table, a till that logs every drink, Gil Odell behind the bar for thirty years. | d3-07a, c3-05b |
+| **The Sallow river trail** | Groomed every winter by a volunteer trail club: a classic ski track and a snowmobile lane four metres apart with reflector wands between, crossing at the Ferry Street landing; club speed limit 30 km/h near the landings. Ice-fishing shacks below the rail bridge. | c3-05b |
+| **Willowbend Lodge** | 64-bed private care home on the west side of Carrow, begun in its owner's mother's house; two wings (Birch, memory care, 18 residents; Spruce) joined by a long hallway; an access system logs every exit door. | c3-06a |
+| **Pratt's phone repair** | One-counter phone and laptop repair shop on Quarter Street in the Flats, with a back room. | c3-06b |
+| **The pit road and the Range Road 236 culvert** | A gravel pit off Township Road 368 near Pellam, where couples park; north of it, a big culvert where Range Road 236 crosses the creek, silt on the north side. | c3-07a |
+| **Juniper Lane** | A gravel lane where Calder Heights gives way to acreages along the creek; children ride it home from school. A landscaping yard behind a six-foot fence, doorbell cameras across the lane, a creek path where loose dogs get reported. | c3-08a |
+| **Kinsella Lake** | A fishing lake four hours north of Carrow up Highway 9; cabins reached by boat in summer. The provincial police marine unit patrols it. | c3-08b |
+| **Sallow Creek compressor station** | Prairieline Gas Transmission's station in a field thirty kilometres east of Carrow; runs itself at night with one roving operator. Unit 2 building: local panel by the east door, fuel gas bypass forty metres away (handwheel, fourteen turns, padlocked). Side gate on a technicians' keypad code. | c3-09a |
+| **Sallow River Casino** | Carrow's casino, with a high-limit room and player cards that log every visit. Clive Ellery lost $1.6 million there. | c3-09b |
+| **Kerrigan's rooming house** | Nine rooms on Willow Street in the Flats; a shared kitchen; an office by the front door with the rent book, a cash box and a brass doorstop. Stair light out since Christmas. | c3-10a |
+| **Larch Avenue** | A street in the Flats with a signalled crosswalk; a snow route, so no parking from midnight to six. The Larch Avenue Bakery's overnight baker takes the trash out the back at two. | c3-10b |
+| **Northmark Police Review Office** | The province's civilian office that investigates serious incidents involving police; seizes notebooks and cruiser data. | c3-10b |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
@@ -92,10 +121,11 @@ Provincial Police.
 | **Northmark Transport** | The province's transport regulator; reviews level crossings. | d3-03b |
 | **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. | d3-05a |
 | **Greyhorn community hall** | Hall weddings with drink tickets, five per guest, and a bartender who watches the best man. | d3-05b |
-| **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. | d3-06a |
+| **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. Every badge in and out is logged; the north gate has no guard after 10 p.m.; the shop keeps a sign-out sheet for fuel cans (c3-07a). | d3-06a |
 | **The Carrow Ledger** | The city's daily paper. Iris Bellweather writes its restaurant column; stars out of five. | d3-06b |
 | **City of Carrow Public Health** | Inspects every restaurant kitchen; reports are public and list "critical infractions". | d3-06b |
-| **Provincial toxicology lab** | Tests blood and seized drugs for the Crown; runs an extended panel (nitazenes included) but reports what it's asked about. A backlog of about six weeks. | d3-07b |
+| **Carrow Golf and Country Club** | South of the river. Thursday foursomes; Hugh Ostrander plays every week with Bertram Wexford. The clubhouse hosted the Fairway Income Club's seminars. | d3-08b |
+| **Fairway Income Club** | A retirees' investment club run out of the golf club, 2020 to March of the year of d3-08b. Paid 8% a year, quarterly. A Ponzi scheme run by its treasurer, Clive Ellery: 41 members put in $6.4 million, $2.0 million went back out as "returns", the receiver (Anton Raskin) found $1.5 million; the rest went to Clive's casino accounts and a numbered company. Forged audit letters on Pruett & Hale letterhead (a real Carrow accounting firm that never audited it). Bertram Wexford was its chair. Criminal side (c3-09b): the casino is the Sallow River Casino ($1.6 million); the numbered company is 1189403 Northmark Ltd. ($1.3 million, of which $410,000 went into eleven second mortgages through broker Ivo Dunsmore); seminars in the clubhouse's Birch Room, second Tuesday of each quarter; sixteen quarterly newsletters signed by Clive. | d3-08b, c3-09b |
 | **Carrow EMS** | The city ambulance service; paramedics write a patient care report on every call and bag anything they take off a patient for police. | d3-04a |
 
 ## The justice system (simplified on purpose)
@@ -109,10 +139,10 @@ recognisably Canadian, never a law lesson.
 | **Court of King's Bench for Northmark** | Stage 3 and 4. Serious trials, juries from stage 3, robes. |
 | **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
-| **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit. |
+| **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit, a property crimes unit. Licence plate readers on the main arteries (Tamblyn Road among them, d3-09b). |
 | **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). |
-| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b); photo lineups run double-blind (d3-05a). |
-| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). |
+| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b) and, under a warrant, truck engine modules (c3-03b); photo lineups run double-blind (d3-05a). |
+| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). |
 | **Legal Aid Northmark** | Where many first clients come from. |
 | **Law Society of Northmark** | Licensing; the articling year. |
 
@@ -162,6 +192,8 @@ a villain in stage 1.
 | "The closer": a long interview where the detective supplies the details and the suspect agrees to them | d2-07 (Hask himself, on the stand) |
 | "A deal for the second man": a promise in the cruiser, kept out of the notebook | c2-07 (Hask, on the Crown's side) |
 | "Close it on the street" gone too far: a knee on a cuffed man, a body camera switched off | c2-10 (Kell, a constable Hask trained) |
+| "The cellmate": an informant moved into the accused's cell "at police request" | d3-07a (Hask) |
+| "Mr. Big": a five-month undercover operation that scripts the detail it later calls the one only the killer knew | d3-10a (Hask's unit) |
 
 ## Out of scope
 

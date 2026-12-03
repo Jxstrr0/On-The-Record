@@ -1766,6 +1766,972 @@
       "status": "cast",
       "voice": "Anjali",
       "voice_id": "nNRgGlLjuPRE3GCx084M"
+    },
+    "ahlquist": {
+      "name": "Leif Ahlquist",
+      "direction": "Fishing guide, 61, thirty-four years on Duckwater. Quiet, weathered, carrying it.",
+      "status": "cast",
+      "voice": "Alden",
+      "voice_id": "S9V0fuqWOqX0i8Kb8ctu"
+    },
+    "whitcombe": {
+      "name": "Abby Whitcombe",
+      "direction": "The victim's sister, watched from the swim raft. Grieving, clear.",
+      "status": "cast",
+      "voice": "Allison",
+      "voice_id": "5PRck20KwgjnuRwGS7v0"
+    },
+    "osterberg": {
+      "name": "Dale Osterberg",
+      "direction": "Leif's client that evening. Friendly, guilty about his hat.",
+      "status": "cast",
+      "voice": "David",
+      "voice_id": "TqOasn6BO225ydKxXhaK"
+    },
+    "ingersoll": {
+      "name": "Gordon Ingersoll",
+      "direction": "Retired cottager with binoculars and a petition. Sure of himself, a little gruff.",
+      "status": "cast",
+      "voice": "Mister Gruff",
+      "voice_id": "mSOmKHC6GZcZbSTGlqHO"
+    },
+    "moffat": {
+      "name": "Cst. Rhea Moffat",
+      "direction": "Provincial police marine officer. Steady, a little defensive about her file.",
+      "status": "cast",
+      "voice": "Blue",
+      "voice_id": "YGWwh1G8pUwWmJyCCpma"
+    },
+    "liang": {
+      "name": "Ben Liang",
+      "direction": "Marine accident reconstructionist. Plain, careful, kind.",
+      "status": "cast",
+      "voice": "Ryan",
+      "voice_id": "k4y7oH3fGzflgF9qzAPE"
+    },
+    "wexford": {
+      "name": "Bertram Wexford",
+      "direction": "Retired car dealer, 68, chair of the investment club. Hearty, proud, defensive.",
+      "status": "cast",
+      "voice": "Rusty Malone",
+      "voice_id": "507tTFX0IPtqFzGd1CAL"
+    },
+    "sobczak": {
+      "name": "Helen Sobczak",
+      "direction": "Retired teacher, 74, lost her savings. Gentle, wounded.",
+      "status": "cast",
+      "voice": "Linda",
+      "voice_id": "prqcFePeALHihEWRj5ll"
+    },
+    "tolliver": {
+      "name": "Ray Tolliver",
+      "direction": "Retired farmer, 71, a club member. Blunt, a little unsure on details.",
+      "status": "cast",
+      "voice": "Grandpa Dave",
+      "voice_id": "W6LGAzr52MjJazvXqoXq"
+    },
+    "raskin": {
+      "name": "Anton Raskin",
+      "direction": "Court-appointed receiver. Precise, neutral.",
+      "status": "cast",
+      "voice": "Charles",
+      "voice_id": "JsrIJzhkegmrtozsL1wV"
+    },
+    "lavigne": {
+      "name": "Dr. Celia Lavigne",
+      "direction": "Forensic document examiner. Exact, faintly amused.",
+      "status": "cast",
+      "voice": "Cathy",
+      "voice_id": "PpiKXaqIckkQiEfMzlEJ"
+    },
+    "wiebe": {
+      "name": "Curtis Wiebe",
+      "direction": "Night support worker, 29. Decent, worn out, frightened of what he did.",
+      "status": "cast",
+      "voice": "Diego",
+      "voice_id": "bzJeEp3MF2SS8KECamtH"
+    },
+    "fenwick": {
+      "name": "Walt Fenwick",
+      "direction": "Shelter resident, 72. Plain-spoken, grateful, a little shaky.",
+      "status": "cast",
+      "voice": "Dusty Miller",
+      "voice_id": "iZ6BlQ9w8LYVdZKD58my"
+    },
+    "sandhu": {
+      "name": "Priya Sandhu",
+      "direction": "Shelter support worker. Honest, haunted, defensive when pushed.",
+      "status": "cast",
+      "voice": "Ash",
+      "voice_id": "2dDzpDuNxZQVoXv3ZTep"
+    },
+    "kincaid": {
+      "name": "Ruth Kincaid",
+      "direction": "Shelter executive director. Polished, protective of the shelter, cornered on the budget.",
+      "status": "cast",
+      "voice": "Tiffany",
+      "voice_id": "6fLd3vCll0LutxnciLI8"
+    },
+    "vukovic": {
+      "name": "Mile Vukovic",
+      "direction": "Retired use-of-force instructor. Calm, candid about his own past teaching.",
+      "status": "cast",
+      "voice": "Yuli",
+      "voice_id": "uRelcyofiaung47J1a7j"
+    },
+    "kavanagh": {
+      "name": "Nolan Kavanagh",
+      "direction": "One-van mover, 38. Easygoing until cornered, then indignant.",
+      "status": "cast",
+      "voice": "Christopher the Calm",
+      "voice_id": "ZVPrW2QqxPdgNjLNyOqn"
+    },
+    "basaraba": {
+      "name": "Teodor Basaraba",
+      "direction": "Jeweller, 60s, thirty-one years on Tamblyn Road. Wounded, precise, fair.",
+      "status": "cast",
+      "voice": "Viktor",
+      "voice_id": "Xh5OictnmgRO4dff7pLm"
+    },
+    "shaw": {
+      "name": "Det. Cst. Farrah Shaw",
+      "direction": "Property crimes detective. Composed, defensive about the file.",
+      "status": "cast",
+      "voice": "Lola",
+      "voice_id": "MQCqYs9QBU817XwwHCTz"
+    },
+    "rennert": {
+      "name": "Gail Rennert",
+      "direction": "Strip mall property manager. Brisk, practical, a little put upon.",
+      "status": "cast",
+      "voice": "Mimi",
+      "voice_id": "WFQEclDmwA91uPmOpB1Z"
+    },
+    "mulvaney": {
+      "name": "Brent Mulvaney",
+      "direction": "One of the crew, serving six years. Flat, unbothered, oddly honest.",
+      "status": "cast",
+      "voice": "Seth",
+      "voice_id": "s5QOPhggDAWPUtASLvqh"
+    },
+    "holowka": {
+      "name": "Reg Holowka",
+      "direction": "Mover, 22 years in the business. Matter-of-fact, amused.",
+      "status": "cast",
+      "voice": "Tony",
+      "voice_id": "iYRG51hXsf7WMZejCznl"
+    },
+    "faraday": {
+      "name": "Garrett Faraday",
+      "direction": "Laid-off grain terminal worker, 30. Soft-spoken, lonely, raw.",
+      "status": "cast",
+      "voice": "Soap",
+      "voice_id": "oWrodqVzuce4T1h9q677"
+    },
+    "lindqvist": {
+      "name": "Dawn Lindqvist",
+      "direction": "The victim's mother. Worn by grief, scrupulously fair.",
+      "status": "cast",
+      "voice": "Simone",
+      "voice_id": "4jTQ1AHQa8pGUOeRIiC8"
+    },
+    "lou": {
+      "name": "\"Lou\"",
+      "direction": "Undercover officer who played the crime boss. Calm, deliberate, sure of the technique.",
+      "status": "cast",
+      "voice": "Romulus II",
+      "voice_id": "7lJ2JuXZKHyck5zlS7XQ"
+    },
+    "gagnon": {
+      "name": "Cst. Josée Gagnon",
+      "direction": "Forensic identification officer. Precise, a little indignant nobody asked her.",
+      "status": "cast",
+      "voice": "Myriam",
+      "voice_id": "I7qs7sGMuqqIuJ1AE3eT"
+    },
+    "corrigan": {
+      "name": "Vivian Corrigan",
+      "direction": "Fifties. Chief executive of a family building firm. Composed and exact in public; the grief shows in what she leaves out. Never pleads.",
+      "status": "cast",
+      "voice": "Sloane - Bold and Polished",
+      "voice_id": "m8AHWg36LJTQWKmfeGVv"
+    },
+    "marchand": {
+      "name": "Paul Marchand",
+      "direction": "Late fifties. A father whose daughter was killed waiting for a bus. Quiet, plain, holds steady until he cannot. No theatrics.",
+      "status": "cast",
+      "voice": "Vincent W. Davis Voice",
+      "voice_id": "rMxoUiufNLar6QLKTnA2"
+    },
+    "halloran": {
+      "name": "Wade Halloran",
+      "direction": "Fifties. Construction project manager, twenty-odd years of sites. Blunt, defensive, used to winning arguments by volume.",
+      "status": "cast",
+      "voice": "Mike - Multi Trade Expert",
+      "voice_id": "kSSJYNGo5Kev6qgwVloV"
+    },
+    "sadowski": {
+      "name": "Morley Sadowski",
+      "direction": "Forties. Hoist inspector for a rental firm that has gone under. Practical and decent, eaten up by guilt; flat until it cracks.",
+      "status": "cast",
+      "voice": "Jacob W",
+      "voice_id": "v82xy7WSjbCKV7oNbzBU"
+    },
+    "kasprzak": {
+      "name": "Dr. Oren Kasprzak",
+      "direction": "Fifties. Structural engineer, metal fatigue. Calm, precise, likes a plain image (tree rings). Unbothered by cross.",
+      "status": "cast",
+      "voice": "Jacob L. - Instructional & Tutorial",
+      "voice_id": "1WymfzrdYH9uWAjj0Q15"
+    },
+    "saleh": {
+      "name": "Noor Saleh",
+      "direction": "Late twenties. Junior Crown; six years pulling records for Major Crimes before law school. Quick, dry, a step ahead on paper.",
+      "status": "cast",
+      "voice": "Emma - Wry, Gritty Hero",
+      "voice_id": "dmWfLQZJq7wNPv9WmtiM"
+    },
+    "brady": {
+      "name": "Rhys Brady",
+      "direction": "Mid twenties. Junior Crown and former moot champion. Crisp, eager, a little pleased with himself; always has the case name ready.",
+      "status": "cast",
+      "voice": "Reynie - Carefree & Casual",
+      "voice_id": "fA7Cs1rkCn0rD5GN1Bmv"
+    },
+    "dufort": {
+      "name": "Beatrix Dufort",
+      "direction": "About fifty. Junior Crown after twenty years teaching high school drama. Warm, observant, knows when a room is bored.",
+      "status": "cast",
+      "voice": "Elizabeth - Hearfelt Storyteller, Warm",
+      "voice_id": "N0jieEJqw6VqtLxcLm5e"
+    },
+    "demchuk": {
+      "name": "Russ Demchuk",
+      "direction": "Fifty-seven. Owner-driver of one truck. Gruff, blunt, angry about the coins more than the face; not polished.",
+      "status": "cast",
+      "voice": "Bill Adams - Wise and Motivational American Storyteller",
+      "voice_id": "V2bPluzT7MuirpucVAKH"
+    },
+    "breck": {
+      "name": "Hollis Breck",
+      "direction": "Sixties. Coin shop owner in Old Market. Dry, unimpressed, has seen every kind of seller.",
+      "status": "cast",
+      "voice": "Rick - Raspy Narrator",
+      "voice_id": "wcATjh8zBDfepqUbl99V"
+    },
+    "kenzie": {
+      "name": "Kenzie Lemay",
+      "direction": "Early twenties. Hosted the party. Chatty, a bit scattered, sure of the one thing she saw.",
+      "status": "cast",
+      "voice": "Kymmiee - Bubbly & Friendly",
+      "voice_id": "KHDywVwjZ97ShJLe4NCr"
+    },
+    "prokop": {
+      "name": "Dylan Prokop",
+      "direction": "Twenty-four. Sullen and nervous; talks fast when cornered, small when caught.",
+      "status": "cast",
+      "voice": "Zane - Dynamic and Expressive",
+      "voice_id": "GSvNDZsT0i8NKI79rH7K"
+    },
+    "shaylene": {
+      "name": "Shaylene Voight",
+      "direction": "Early twenties. Loyal girlfriend, defensive, frightened underneath.",
+      "status": "cast",
+      "voice": "Mia - Deep Raspy California Girl",
+      "voice_id": "qjuLAJDfQb9pT33FphKb"
+    },
+    "halberg": {
+      "name": "Nils Halberg",
+      "direction": "Sixties. Farmer and Co-op board chair. Plain, steady, hurt more than angry.",
+      "status": "cast",
+      "voice": "Dean - Business Owner",
+      "voice_id": "Fz9DTenaCNLwUrd0tLaf"
+    },
+    "haines": {
+      "name": "Colette Haines",
+      "direction": "Forties. Chartered accountant and the Co-op new auditor. Calm and exact; never overstates a number.",
+      "status": "cast",
+      "voice": "Jaclyn - Warm, calm, and Friendly",
+      "voice_id": "LBOJbcBrsiZW1iaIi2LI"
+    },
+    "lavallee": {
+      "name": "Rosalie Lavallee",
+      "direction": "Sixty-one. Small-town bookkeeper for thirty-one years. Warm, proud, tearful when pressed; never raises her voice until she does.",
+      "status": "cast",
+      "voice": "Grandma Muffins Oxley",
+      "voice_id": "vFLqXa8bgbofGarf6fZh"
+    },
+    "sopko": {
+      "name": "Arlene Sopko",
+      "direction": "Seventies. A widow loyal to her late husband. Gentle, slow, sad.",
+      "status": "cast",
+      "voice": "Maria Moody | Grandmotherly Storykeeper",
+      "voice_id": "wGcFBfKz5yUQqhqr0mVy"
+    },
+    "engstrom": {
+      "name": "Cst. Liv Engstrom",
+      "direction": "Young patrol officer; careful, honest, still turning that night over",
+      "status": "cast",
+      "voice": "Lara",
+      "voice_id": "vChnJZ1Cu89g2XXumPfT"
+    },
+    "okonkwo": {
+      "name": "Marcy Okonkwo",
+      "direction": "Electrician in her forties; dry, blunt, furious about her tools",
+      "status": "cast",
+      "voice": "Hazel X",
+      "voice_id": "YyqkX0AHv8W5D1vxG9lR"
+    },
+    "petrosyan": {
+      "name": "Ivan Petrosyan",
+      "direction": "Night security guard; matter-of-fact, a light accent",
+      "status": "cast",
+      "voice": "Mihai",
+      "voice_id": "14iWUINMs4HQDhlTdS7G"
+    },
+    "tessier": {
+      "name": "Maurice Tessier",
+      "direction": "Older landlord; plain, a little rueful",
+      "status": "cast",
+      "voice": "DR Parr",
+      "voice_id": "QTsFt9OpsJoyxbXFpdFz"
+    },
+    "garnet": {
+      "name": "Darren Garnet",
+      "direction": "Welder, 38; low, guarded, cracks under pressure",
+      "status": "cast",
+      "voice": "Andrew",
+      "voice_id": "0d69w251mkAsBeYT9IKf"
+    },
+    "olynyk": {
+      "name": "Sid Olynyk",
+      "direction": "Farm equipment repairman; loyal, gruff, out of his depth",
+      "status": "cast",
+      "voice": "Carl Runk",
+      "voice_id": "lpML4vQfXdU7oWsn2Cdt"
+    },
+    "annika": {
+      "name": "Annika Vandersteen",
+      "direction": "Respiratory therapist, 39; organized, frightened, honest about her own part",
+      "status": "cast",
+      "voice": "Stacy",
+      "voice_id": "lAaEXiMr0SpoeuXVOpl6"
+    },
+    "nate": {
+      "name": "Nate Vandersteen",
+      "direction": "Her husband; quiet, steady",
+      "status": "cast",
+      "voice": "Mike",
+      "voice_id": "zfc8CJQpe8Kqyl0vvCzo"
+    },
+    "moberly": {
+      "name": "Merle Moberly",
+      "direction": "Concrete contractor, 54; deep and raspy, aggrieved, a temper he calls honesty",
+      "status": "cast",
+      "voice": "Chuck Miller",
+      "voice_id": "HIGUfNOdjuWQwwapnTRW"
+    },
+    "teagan": {
+      "name": "Teagan Hrycak",
+      "direction": "Former finisher, late twenties; guilty, direct",
+      "status": "cast",
+      "voice": "Katie",
+      "voice_id": "UrdIUsVuyr5QSUJdS5hu"
+    },
+    "iwasiw": {
+      "name": "Orest Iwasiw",
+      "direction": "Ready-mix salesman, sixties; friendly, protective of an old customer",
+      "status": "cast",
+      "voice": "J Thomas",
+      "voice_id": "f5gk6ENs9vgDBvfkTj7e"
+    },
+    "arbuckle": {
+      "name": "Hazel Arbuckle",
+      "direction": "Structural engineer; precise, unbothered by whose side she helps",
+      "status": "cast",
+      "voice": "Melanie",
+      "voice_id": "h2OBoQqre8SPfGehinER"
+    },
+    "lacroix": {
+      "name": "Pearl Lacroix",
+      "direction": "61, Carrow Transit night operator; blunt, funny, furious. Strong and steady, never frail.",
+      "status": "cast",
+      "voice": "Empress J",
+      "voice_id": "MHPwHxLx0nmGIb5Jnbly"
+    },
+    "kostecki": {
+      "name": "Danica Kostecki",
+      "direction": "Insurance investigator; precise, unbothered, concedes what is true without fuss.",
+      "status": "cast",
+      "voice": "Ava",
+      "voice_id": "W6QQpE0tIPOUkyt8U1TY"
+    },
+    "unger": {
+      "name": "Brynn Unger",
+      "direction": "Clinic front desk manager; friendly, nervous, honest about the sticky note; snaps when blamed.",
+      "status": "cast",
+      "voice": "Renee",
+      "voice_id": "MzOfqWznEBrx0YdgkhYb"
+    },
+    "friesen": {
+      "name": "Iona Friesen",
+      "direction": "Physiotherapist who quit; quiet, principled, a little shaky; firm on what she refused to sign.",
+      "status": "cast",
+      "voice": "Ann",
+      "voice_id": "KuxZAbM0WbTCYX0qE3BU"
+    },
+    "haugland": {
+      "name": "Det. Cst. Ingrid Haugland",
+      "direction": "Financial crimes detective; calm, dry, numbers first.",
+      "status": "cast",
+      "voice": "Kate",
+      "voice_id": "xVQH621DS3eyBYrseRt5"
+    },
+    "somers": {
+      "name": "Meredith Somers",
+      "direction": "46, English-born physiotherapist and clinic owner; warm and polished in direct, brittle under cross.",
+      "status": "cast",
+      "voice": "Catherine",
+      "voice_id": "lrivmCHEM3HUU4GFbeDS"
+    },
+    "dorrance": {
+      "name": "Arnie Dorrance",
+      "direction": "72, a grateful patient; cheerful, loyal, deflates when he learns what was billed.",
+      "status": "cast",
+      "voice": "Jolly old Mike",
+      "voice_id": "uZs6JatxmZWaaC4yPR1Z"
+    },
+    "corbin": {
+      "name": "Corbin Burkhart",
+      "direction": "47, Elsie Burkhart's husband; quiet, worn, plain words; grief kept low.",
+      "status": "cast",
+      "voice": "Shaun",
+      "voice_id": "hoMAhBZrdt9jiEdz5r8f"
+    },
+    "nygaard": {
+      "name": "Halvor Nygaard",
+      "direction": "Grain farmer on the combine; plain-spoken, guilty about his own dust.",
+      "status": "cast",
+      "voice": "Lowell",
+      "voice_id": "XxGp0QgHUscY6yYqUxAi"
+    },
+    "mackie": {
+      "name": "Wyatt Mackie",
+      "direction": "23, hired man; earnest, rattled, loyal to the family and sick about it.",
+      "status": "cast",
+      "voice": "Beckett",
+      "voice_id": "Yx76MIe4nojBeYLI2e3U"
+    },
+    "penfold": {
+      "name": "Gord Penfold",
+      "direction": "56, grain farmer; proud, tired, decent; breaks into the truth.",
+      "status": "cast",
+      "voice": "Brian Scott",
+      "voice_id": "nDMm8uCyjyUSJ3LIO1oD"
+    },
+    "fennell": {
+      "name": "Gareth Fennell",
+      "direction": "52, letter carrier with a brain injury; polite, slow, apologetic about the gaps. Never play it for pity.",
+      "status": "cast",
+      "voice": "Elias",
+      "voice_id": "3QVvVdqGS5CuBZBQGuar"
+    },
+    "glenda": {
+      "name": "Glenda Fennell",
+      "direction": "Gareth's older sister; tired, exact, protective; keeps a notebook.",
+      "status": "cast",
+      "voice": "Jeanne",
+      "voice_id": "rIbQ0U88JKgqGROSrElE"
+    },
+    "kinney": {
+      "name": "Ross Kinney",
+      "direction": "Property manager; brisk, candid, a little world-weary about tenants.",
+      "status": "cast",
+      "voice": "Michael",
+      "voice_id": "qfvcNEsagSiZ5izE2aXS"
+    },
+    "lumsden": {
+      "name": "Odette Lumsden",
+      "direction": "70, German-born tenant of 4A; chatty, anxious, honest about what she said first.",
+      "status": "cast",
+      "voice": "Ilona",
+      "voice_id": "SDm2FQORi7Hju7z9CyTa"
+    },
+    "dobrev": {
+      "name": "Nik Dobrev",
+      "direction": "31, tenant of 5B; sullen, defensive, quick to anger; breaks quietly.",
+      "status": "cast",
+      "voice": "Kenny P",
+      "voice_id": "11mTCySXpsQ4LnXRqaqE"
+    },
+    "haskett": {
+      "name": "Wanda Haskett",
+      "direction": "44, hoist operator at the Pellam mine; blunt, angry, unsentimental. Her jaw was wired; let a little stiffness into it.",
+      "status": "cast",
+      "voice": "Karen D",
+      "voice_id": "Ek5r3nH4XIzrHbsiiNnj"
+    },
+    "rasko": {
+      "name": "Ty Rasko",
+      "direction": "17; nervous, defensive, trying to sound older than he is.",
+      "status": "cast",
+      "voice": "Mike",
+      "voice_id": "7CNf3qGnSywkTCH8fhs2"
+    },
+    "delisle": {
+      "name": "Callie Delisle",
+      "direction": "16; frightened, tearful, wants to be anywhere else.",
+      "status": "cast",
+      "voice": "Tay Tay",
+      "voice_id": "rvOgQY9lHZvloNdOfTSw"
+    },
+    "petit": {
+      "name": "Mason Petit",
+      "direction": "18; confident hockey player who unravels; scared underneath.",
+      "status": "cast",
+      "voice": "Noah",
+      "voice_id": "eZm9vdjYgL9PZKtf7XMM"
+    },
+    "hovland": {
+      "name": "Barb Hovland",
+      "direction": "66, cow-calf rancher and widow; plain prairie speech, proud, angry under the grief",
+      "status": "cast",
+      "voice": "Gentle Mara",
+      "voice_id": "3cb1kceDIYlJwnoZWqaw"
+    },
+    "ostapovich": {
+      "name": "Ruben Ostapovich",
+      "direction": "brand inspector; calm, exact, has seen every trick at a sale ring",
+      "status": "cast",
+      "voice": "Timothy- Calm and Friendly",
+      "voice_id": "ChQqMZXF8WJq1B4JTpTv"
+    },
+    "meunier": {
+      "name": "Denny Meunier",
+      "direction": "cattle-liner driver; unhurried, a load is a load",
+      "status": "cast",
+      "voice": "Albert Bellows midwest trucker narrator",
+      "voice_id": "py1hFZJmmpGQEahpRuaE"
+    },
+    "baptiste": {
+      "name": "Wilmer Baptiste",
+      "direction": "retired farmer from the café coffee row; warm, slow, honest when pushed",
+      "status": "cast",
+      "voice": "Seafarer’s Wisdom - Warm American Male Narrator ",
+      "voice_id": "rZbZnXAJrO5SpeFzEHvF"
+    },
+    "ingram": {
+      "name": "Dalton Ingram",
+      "direction": "49, rancher and hauler; stubborn, money-scared, breaks into shame; keep the drawl light, prairie not southern",
+      "status": "cast",
+      "voice": "Rich",
+      "voice_id": "ZPQIhmOU6dxcnhcAjNkS"
+    },
+    "ainsley": {
+      "name": "Ainsley Brandt",
+      "direction": "39, piano teacher; gentle, tired, brave about the walker",
+      "status": "cast",
+      "voice": "Pixie - soft, natural, expressive",
+      "voice_id": "NtG1l6Rz3id7jdKO8IIf"
+    },
+    "theo": {
+      "name": "Theo Brandt",
+      "direction": "41, city arborist; steady until he talks about the rider looking back",
+      "status": "cast",
+      "voice": "Nate - Natural, Warm, Podcast Voice",
+      "voice_id": "Ifu36BnEjjIY932etsqk"
+    },
+    "dombrowski": {
+      "name": "Kip Dombrowski",
+      "direction": "the ice-shack friend; ashamed of his first lie, careful now",
+      "status": "cast",
+      "voice": "Cole - Calm, conversational",
+      "voice_id": "p4obTiHKLtDPScKL6P2f"
+    },
+    "lavoie": {
+      "name": "Ruthanne Lavoie",
+      "direction": "volunteer groomer; dry, a little put-upon, scrupulously fair",
+      "status": "cast",
+      "voice": "Marie - Warm & Expressive",
+      "voice_id": "Bv9P233zucGXSrswwl5g"
+    },
+    "mazur": {
+      "name": "Kurtis Mazur",
+      "direction": "36, auto-body painter; defensive, then cracks",
+      "status": "cast",
+      "voice": "Patrick - Natural Conversation Warm, Informative, Bold",
+      "voice_id": "AGTpoPSOpNvf1FxnDhdR"
+    },
+    "gisele": {
+      "name": "Gisele Fallis",
+      "direction": "Ernest Fallis's daughter, 50s; controlled grief, flashes of anger",
+      "status": "cast",
+      "voice": "Lucy - Friendly, Relaxed, Thoughtful",
+      "voice_id": "r5iFzIytiA1rzjhWFCjW"
+    },
+    "delacruz": {
+      "name": "Rosa Delacruz",
+      "direction": "night care aide, nine years on nights; tired, honest, guilt she carries openly",
+      "status": "cast",
+      "voice": "Alexandra",
+      "voice_id": "nTflam7bIlitYMWOnGXR"
+    },
+    "hargrove": {
+      "name": "Corinne Hargrove",
+      "direction": "former director of care; precise, quietly devastated she was right",
+      "status": "cast",
+      "voice": "Marie Callahasin - Warm, Grounded",
+      "voice_id": "L98c1yZIIK3on1wizQ55"
+    },
+    "grier": {
+      "name": "Cal Grier",
+      "direction": "alarm technician; plain, a little defensive, careful about his paperwork",
+      "status": "cast",
+      "voice": "Jerry B. - Hyper-Real Conversational Voice",
+      "voice_id": "1t1EeRixsJrKbiF1zwM6"
+    },
+    "sato": {
+      "name": "Delphine Sato",
+      "direction": "provincial care home inspector; crisp, procedural, a cold edge at \"Corrected\"",
+      "status": "cast",
+      "voice": "Jenifer- Professional, Approachable",
+      "voice_id": "cKLbkUTUBoxzpe6oCPbr"
+    },
+    "wendt": {
+      "name": "Martin Wendt",
+      "direction": "staffing consultant for the defence; smooth, then honest when cornered",
+      "status": "cast",
+      "voice": "Erik – Warm Conversational Explainer",
+      "voice_id": "tf59EoAildbGPLDoM2v8"
+    },
+    "ashcroft": {
+      "name": "Lionel Ashcroft",
+      "direction": "58, care home owner; reasonable, wounded, breaks into shame",
+      "status": "cast",
+      "voice": "James Adelaide - Grounded & Confident",
+      "voice_id": "pAsk6bF7z6dgt9LtmIaQ"
+    },
+    "corbett": {
+      "name": "Dwayne Corbett",
+      "direction": "paid police agent, 41; mouthy, defensive, quick to anger",
+      "status": "cast",
+      "voice": "Will - Neutral Energetic Everyman Voice",
+      "voice_id": "9rDVEB1kFor5yQ8AOjMo"
+    },
+    "ferris": {
+      "name": "Det. Cst. Lise Ferris",
+      "direction": "surveillance officer; flat, exact, says only what she saw",
+      "status": "cast",
+      "voice": "Kiora - Authentic, Natural Conversation",
+      "voice_id": "hGQkZQUA5RiOXIw7P9iO"
+    },
+    "jerome": {
+      "name": "Jerome Pratt",
+      "direction": "the accused's cousin, early 20s; loyal, nervous",
+      "status": "cast",
+      "voice": "Joel - Smooth & Natural",
+      "voice_id": "G7bJ0cnNDezf2z9EA3FB"
+    },
+    "pratt": {
+      "name": "Renny Pratt",
+      "direction": "33, phone-repair shop owner; glib, then cornered, then honest",
+      "status": "cast",
+      "voice": "Jeremy - Casual Guy Next Door",
+      "voice_id": "5gaEGrWSk4v20HMfIhgC"
+    },
+    "kerri": {
+      "name": "Kerri Mackinnon",
+      "direction": "Mid-thirties, Northmark (Canadian) English, small-town. Two years of grief worn down to anger; flat and hard until the last text, where it cracks.",
+      "status": "cast",
+      "voice": "OD | Natural Human Voice",
+      "voice_id": "xLEEybnShiXZ6FEQi1Pc"
+    },
+    "dube": {
+      "name": "Yvonne Dube",
+      "direction": "Fifties, Northmark (Canadian) English. Mine shift supervisor: blunt, practical, a little defensive about the log she never checked.",
+      "status": "cast",
+      "voice": "DEE",
+      "voice_id": "ttT1aKNcSNj2AQl3tOWf"
+    },
+    "ostrom": {
+      "name": "Marty Ostrom",
+      "direction": "Forties, Northmark (Canadian) English. Night-shift miner, loyal to his co-worker; easygoing until the times stop adding up.",
+      "status": "cast",
+      "voice": "Jesse - Warm, Grounded Storyteller",
+      "voice_id": "h2xIjZ55vV0VPubOhQSe"
+    },
+    "lisowski": {
+      "name": "Emmett Lisowski",
+      "direction": "Mid-thirties, Northmark (Canadian) English. Mine electrician; quiet, flat and careful, then wounded pride, then a confession that comes out low and even.",
+      "status": "cast",
+      "voice": "Kevin - Casual Narrator",
+      "voice_id": "XPyRRscAXpWFjaq4vM8d"
+    },
+    "dorrie": {
+      "name": "Dorrie Pinder",
+      "direction": "Mid-forties, Northmark (Canadian) English. Warm and plain-spoken; grief kept tidy until she talks about four o clock.",
+      "status": "cast",
+      "voice": "Karyn Marie",
+      "voice_id": "Bei7gfuiSf1d6MzqSagA"
+    },
+    "jaycee": {
+      "name": "Jaycee Romanow",
+      "direction": "Nineteen, Northmark (Canadian) English. Nervous, honest, a little defensive about the clip she posted.",
+      "status": "cast",
+      "voice": "Kate -  Surprised & Excited",
+      "voice_id": "bshPAWYM9E3kueiqa6gJ"
+    },
+    "teodora": {
+      "name": "Teodora Vandal",
+      "direction": "Forties, Northmark (Canadian) English. Doughnut shop manager: brisk, organized, proud the footage was never touched.",
+      "status": "cast",
+      "voice": "West Coast Claire - Polished, fun, 40s",
+      "voice_id": "Njyal6YaZP7toPqE0LDG"
+    },
+    "marisol": {
+      "name": "Marisol Sousa",
+      "direction": "Mid-twenties, Northmark (Canadian) English. Frightened for her boyfriend; quick and upset, honest when pinned.",
+      "status": "cast",
+      "voice": "Mira - warm and natural",
+      "voice_id": "9XELrPIyVsbmAjCB3Bwh"
+    },
+    "tiago": {
+      "name": "Tiago Carvalho",
+      "direction": "Twenty-four, Northmark (Canadian) English. Apprentice roofer with no record; polite, scared, then a flash of wounded pride, then shame.",
+      "status": "cast",
+      "voice": "Yohanna - Warm American English",
+      "voice_id": "2clQal1n7cysOIoRt0KL"
+    },
+    "siobhan": {
+      "name": "Siobhan Kowalchuk",
+      "direction": "Early forties, Northmark (Canadian) English. A mother holding herself together by being angry; breaks on what Mila asks her at night.",
+      "status": "cast",
+      "voice": "Michele D",
+      "voice_id": "aKOin2rqDjrG5Ejekwnt"
+    },
+    "lasko": {
+      "name": "Mort Lasko",
+      "direction": "Seventy, Northmark (Canadian) English. Retired and stubborn, a deep worn voice; furious that his note did nothing.",
+      "status": "cast",
+      "voice": "Michael – Warm, Deep & Expressive",
+      "voice_id": "z6zqEwo6ZfPIjLgH6K2P"
+    },
+    "coutu": {
+      "name": "Renée Coutu",
+      "direction": "Forties, Northmark (Canadian) English. Animal control officer: matter-of-fact, by the book, quietly angry.",
+      "status": "cast",
+      "voice": "Isabelle - Articulate & Trustworthy",
+      "voice_id": "GxGSne3qX4QsbtuEIkbJ"
+    },
+    "ncube": {
+      "name": "Thandi Ncube",
+      "direction": "Thirties, Northmark (Canadian) English. Meter reader; plain and direct, still annoyed about the cash.",
+      "status": "cast",
+      "voice": "Desiree - Warm Storyteller",
+      "voice_id": "HvylbcEdW4ILK4GRwetV"
+    },
+    "lachlan": {
+      "name": "Dr. Saoirse Lachlan",
+      "direction": "Forties, Northmark (Canadian) English. Forensic geneticist; precise, patient, enjoys a clean result.",
+      "status": "cast",
+      "voice": "Teresa - Warm, Professional, Mature",
+      "voice_id": "97MUwI5fHRUgXQsT9gD2"
+    },
+    "ashgrove": {
+      "name": "Neville Ashgrove",
+      "direction": "Fifties, Northmark (Canadian) English. Dog behaviour consultant for the defence; confident and calm, rattled when he learns what he was not told.",
+      "status": "cast",
+      "voice": "Ozan HQ",
+      "voice_id": "iYnQ14RgWV81X5vESex8"
+    },
+    "moreland": {
+      "name": "Garrick Moreland",
+      "direction": "Fifty-one, Northmark (Canadian) English, a little country. Landscaper; gruff and defensive, then worn down to guilt.",
+      "status": "cast",
+      "voice": "Keith - Deep Narrative",
+      "voice_id": "CewhvnRwu3MeHkSSHtha"
+    },
+    "vesna": {
+      "name": "Vesna Galloway",
+      "direction": "Mid-thirties, Northmark (Canadian) English. Poppy's mother: steady, exhausted, angry underneath; fair to Everett even now.",
+      "status": "cast",
+      "voice": "Emma- Warm Narrator/ Visual Story-teller",
+      "voice_id": "Gdj2QBsAjgQnu3rwg2ZN"
+    },
+    "dhillon": {
+      "name": "Cst. Amrit Dhillon",
+      "direction": "Thirties, Northmark (Canadian) English. Digital forensics officer; plain, exact, no flourish.",
+      "status": "cast",
+      "voice": "Hamza - Crisp Realism",
+      "voice_id": "AAJWYEpCefVnAEBg8ZkO"
+    },
+    "tessaro": {
+      "name": "Hélène Tessaro",
+      "direction": "Fifties, Northmark (Canadian) English. Child protection worker; calm, careful, will not be rushed.",
+      "status": "cast",
+      "voice": "Nora - Soft, Calm, Motherly Narrator",
+      "voice_id": "6ooyygnh6gmgrYeRdEjq"
+    },
+    "poppy": {
+      "name": "Poppy Galloway",
+      "direction": "Eight years old, Northmark (Canadian) English. Small, bright and matter-of-fact; loved the lake. Audition this voice young before any lines are made; if no library voice reads as eight, a designed voice needs Kelbo's yes first.",
+      "status": "cast",
+      "voice": "Bloom - Soft, Sweet & Feminine",
+      "voice_id": "lx89UDneDIMTZMGHnvS1"
+    },
+    "bryn": {
+      "name": "Bryn Galloway",
+      "direction": "Forties, Northmark (Canadian) English. Everett's sister; loyal and a little raspy, unsure once the questions get specific.",
+      "status": "cast",
+      "voice": "Carol Ibex",
+      "voice_id": "n4rZe2CaL1gbt48SlxBC"
+    },
+    "everett": {
+      "name": "Everett Galloway",
+      "direction": "Late thirties, Northmark (Canadian) English. Heavy-equipment operator; earnest, wounded, self-righteous, then honest.",
+      "status": "cast",
+      "voice": "Roaming Parks - Expressive Narrator",
+      "voice_id": "Hi6oWB3tMcfAzi309iAU"
+    },
+    "rautio": {
+      "name": "Ike Rautio",
+      "direction": "Roving station operator, 58, burned in the unit 2 fire. Plain, low, slow; a man who does not look at his hands much now. Fond of Silas despite everything.",
+      "status": "cast",
+      "voice": "Dan",
+      "voice_id": "NmWWSgYYgaEMRaJ4Zp0i"
+    },
+    "sood": {
+      "name": "Priyanka Sood",
+      "direction": "Area supervisor, Prairieline. Competent and guilty: she had the list and did not finish it. Quick, precise, worried.",
+      "status": "cast",
+      "voice": "Sri's Voice",
+      "voice_id": "Nnxlhkwt7L1cYF8crHSV"
+    },
+    "brisebois": {
+      "name": "Noel Brisebois",
+      "direction": "Instrument technician who replaced Silas. Easygoing, honest, uncomfortable testifying against a friend.",
+      "status": "cast",
+      "voice": "Brian Passero",
+      "voice_id": "aZhgemhLHEcv7NhGZ9M8"
+    },
+    "kusch": {
+      "name": "Marta Kusch",
+      "direction": "Fire and explosion investigator. Exact, unhurried, a little dry; counts turns on a handwheel.",
+      "status": "cast",
+      "voice": "Monika Warm European Voice",
+      "voice_id": "snl4RHEZMZ3TmkimqSR1"
+    },
+    "tanis": {
+      "name": "Tanis Corvan",
+      "direction": "Silas Corvan's wife. Loyal, tired, frightened; sleeps hard and knows it.",
+      "status": "cast",
+      "voice": "Gina R",
+      "voice_id": "gJFt7zrGgrfoyPkPWZFy"
+    },
+    "corvan": {
+      "name": "Silas Corvan",
+      "direction": "Accused, 44, laid-off instrument technician. Proud, bitter, wounded; quick to anger about the layoff, quiet about Ike.",
+      "status": "cast",
+      "voice": "Paul Meyers",
+      "voice_id": "VH1BH390vLleq7eM09Ms"
+    },
+    "hartle": {
+      "name": "Joan Hartle",
+      "direction": "Retired club member and widow who recorded the 2022 seminar for her husband in hospital. Gentle, dry, steady until she talks about him.",
+      "status": "cast",
+      "voice": "1stSandyVoice",
+      "voice_id": "xtD8kz4biDGy4pHifOPU"
+    },
+    "pruett": {
+      "name": "Margery Pruett",
+      "direction": "Managing partner, Pruett & Hale. Crisp, professional, quietly furious that her late father's signature was used.",
+      "status": "cast",
+      "voice": "Delmecia 1",
+      "voice_id": "zARxM4O2BK7OKMuYBV5T"
+    },
+    "dunsmore": {
+      "name": "Ivo Dunsmore",
+      "direction": "Mortgage broker, defence witness. Smooth, salesman-friendly, careful to say he warned everyone in writing.",
+      "status": "cast",
+      "voice": "Mike W- confident, smooth, charismatic",
+      "voice_id": "PeBp0Rr6ERdGp7q7ZHZI"
+    },
+    "ellery": {
+      "name": "Clive Ellery",
+      "direction": "Accused, 61, treasurer of the Fairway Income Club. A practised seminar voice, warm and reassuring, that frays into a tired, cornered man.",
+      "status": "cast",
+      "voice": "JP's Voice-Professional Steady Confident",
+      "voice_id": "V8xfa4oJ6gPSz4yfnJns"
+    },
+    "vesey": {
+      "name": "Ottilie Vesey",
+      "direction": "Tenant across the hall, 70. Precise about what she heard and honest about what she did not; fond of the landlord and not sentimental about him.",
+      "status": "cast",
+      "voice": "Cathy- Relaxed and motherly",
+      "voice_id": "oCPWCqvWZNZ2Enj4auIw"
+    },
+    "marlowe": {
+      "name": "Fenella Marlowe",
+      "direction": "Gerrit Quist's girlfriend. Loyal, frightened, done covering for him; flat and quiet when she tells the truth.",
+      "status": "cast",
+      "voice": "Jenn - Warm, Relaxing & Clear",
+      "voice_id": "B1EOMeBEnOu1tAALeWgv"
+    },
+    "corliss": {
+      "name": "Dr. Ingeborg Corliss",
+      "direction": "Forensic biologist at the provincial lab. Exact and fair; says what the stain can and cannot tell you.",
+      "status": "cast",
+      "voice": "Crystal Erickson",
+      "voice_id": "0SPbwsQMh0YMtHHFcLu7"
+    },
+    "thibault": {
+      "name": "Cosmo Thibault",
+      "direction": "Second-floor tenant and defence witness. Friendly, beery, sure of himself until the details come up.",
+      "status": "cast",
+      "voice": "Big E",
+      "voice_id": "HQGPWHDpDHVQkuYefgzx"
+    },
+    "quist": {
+      "name": "Gerrit Quist",
+      "direction": "Accused, 31, roofer on probation. Quick-tempered and scared; swings from sullen to shouting.",
+      "status": "cast",
+      "voice": "TheRealAtlas",
+      "voice_id": "xJO9fExbibUJlTefqOy7"
+    },
+    "lumley": {
+      "name": "Hester Lumley",
+      "direction": "Overnight baker at Daybreak Donuts, 58. Plain-spoken, grieving, angry at herself for signing.",
+      "status": "cast",
+      "voice": "Maly",
+      "voice_id": "jIcFMvTDcWn32x1PVfi0"
+    },
+    "haverty": {
+      "name": "Wren Haverty",
+      "direction": "Investigator, Northmark Police Review Office. Dry, careful, trusts machines and notebooks over memories.",
+      "status": "cast",
+      "voice": "Nicola",
+      "voice_id": "z5qaXwSY3kxWLk1ziZOr"
+    },
+    "yarrow": {
+      "name": "Cst. Tegan Yarrow",
+      "direction": "Constable, 26, who drove the cruiser. Devastated and determined not to lie about anything else.",
+      "status": "cast",
+      "voice": "Rachel - Young Energetic American Female",
+      "voice_id": "Ob4ZnSpxG4ZUg3rhlUCa"
+    },
+    "stroud": {
+      "name": "S/Sgt. Garvin Stroud",
+      "direction": "Retired staff sergeant, defence witness. Old-school, loyal, honest when asked straight.",
+      "status": "cast",
+      "voice": "Charles - Entertaining Podcast Teacher",
+      "voice_id": "W8PNteB6IWqKXhrbt1CY"
+    },
+    "merriman": {
+      "name": "Sgt. Glenn Merriman",
+      "direction": "Accused, 52, night shift patrol sergeant. Calm, paternal command voice that cracks into self-pity.",
+      "status": "cast",
+      "voice": "James A. Spillane - Narrator",
+      "voice_id": "JYS55IxaZjstFRi7f2Uv"
     }
   }
 }

@@ -28,7 +28,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 14 of 20 (slots 1 to 7). Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
+| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Next: the firm phase, then the stage 4 cases. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,7 +42,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.52.3.0.** The things on the player's desk are
+- **3 December 2026, 0.66.1.0.** The things on the player's desk are
   real models now (`art/office/desk.py`): a laptop with keys, trackpad and a
   glowing screen, a desk phone with a handset, coiled cord and keypad, a
   manila case file with its papers and tab, a mug, a pen and sticky notes.
@@ -49,6 +50,245 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   shadows into both offices' bake. The Laptop and Phone get their own camera
   shots, and the Crown's shelf reads "What the cases left behind". Build 3D
   can now rebuild just the offices.
+- **3 December 2026, 0.66.0.0.** The Court of Appeal hearing, stage 4's
+  new court (`game/rules/panel.ts`, rules in `docs/TRIAL-RULES.md`, format
+  in `docs/CASE-FORMAT.md`). It runs on the trial engine: the issues are the
+  grounds of appeal, investigation is reading the record, the theory is the
+  factum's lead argument and the one motion is usually the fresh-evidence
+  application, the only way a witness is heard. Three justices sit like
+  jury blocs of one who never stop listening, each with the grounds they
+  care about and a lean. During the submissions a justice can stop counsel
+  with a question; an answer the record supports sways that justice, one it
+  doesn't backfires. Each justice allows the appeal if any ground reaches
+  60 on their own board; two of three decide, the order is an acquittal, a
+  new trial or a substituted result, and a split court reads the dissent.
+  The hearing screen shows the bench and the votes. Also fixed: a jury bloc
+  of one juror now reads "The student leans in" instead of "lean in".
+- **3 December 2026, 0.65.0.0.** Stage 3, Crown slot 10, the make-or-break,
+  both juries, difficulty 5, with the Chief Crown, Margot Vance, in the
+  gallery. The Crown path now has all 20 stage 3 files. *R. v. Quist* (the
+  other suspect, Venn, Haldane): an evicted roofer is charged with
+  second-degree murder after his landlord is beaten to death with a brass
+  doorstop. Hask's tidy brief leaves out a Crime Stoppers tip naming another
+  man, marked "NFA". The player finds it only by asking for the whole
+  occurrence file, which also holds the $640 in twenties, so disclosing it
+  is the price of the case. Haldane gets "the man in the tip". The Crown
+  can answer it by having Purcell follow the tip up: the loan was repaid in
+  July. The motion is a voluntariness voir dire on Quist's lie, which was
+  told before Hask's "I can talk to the Crown". Issues: who, caused,
+  intent; lesser offence manslaughter. Planned expert bots win 86%,
+  average 69% (500 runs), the hardest file in the stage on purpose.
+  *R. v. Merriman* (the sergeant, Rao, Marr): a police cruiser with no
+  lights kills a young man walking home on Larch Avenue. The patrol
+  sergeant who sent it ("I don't care how") types the only civilian
+  witness's words at 4:40, changes them at 4:52, and has her sign without
+  her glasses. Obstructing justice: changed, meant, and mattered. The
+  Crown discloses the witness's 2022 complaint and the driver's plea
+  deal. The motion admits her 911 call as a spontaneous statement.
+  Planned expert bots win 100%, average 93% (500 runs); without the call,
+  about four in five. Ten new voices cast from the free list, voice
+  sheets for both. Also: a jury's lesser verdict now reads "not guilty as
+  charged, but guilty of manslaughter" (it read "finds the accused
+  manslaughter"). *R. v. Ellery*'s plea scene now fits a guilty plea.
+  Stage 3 review scenes for both paths (`cases/career/stages.json`):
+  the defence table votes the player equity partner and Amadi asks whose
+  name they want on the door; on the Crown side Vance offers the deputy's
+  chair, expecting a no, and Crake sends the player across the aisle.
+  Stage 4's title on both paths is Founder.
+
+- **3 December 2026, 0.64.0.0.** Stage 3, Crown slot 9, both juries,
+  difficulty 5. *R. v. Corvan* (the valve, Rao, Feist): a laid-off
+  instrument technician's login switches off a gas alarm at a compressor
+  station and a padlocked bypass valve opens; the night operator, his old
+  friend, is burned at the door. Mischief endangering life: who (his login
+  was everyone's login, which the Crown discloses, so the case rests on
+  the keys he never returned and the only night in ninety-two his phone
+  went dark), on purpose (the alarm first, then fourteen turns by hand,
+  after the valve history is disclosed and answered), and real danger.
+  The motion is a jury view of the building; lesser offence mischief.
+  Planned expert bots win 97%, average 93% (500 runs). *R. v. Ellery* (the
+  club, Fairweather, Haldane): the criminal side of d3-08b. The Fairway
+  Income Club's treasurer goes on trial for fraud over $5,000. Deceit (the
+  recording of his "safe as a GIC" pitch, sixteen signed newsletters, and
+  five audit letters on a letterhead retired the year he left the firm,
+  two signed by a dead man), loss (every return was the next member's
+  savings) and knowledge (he alone signed for every transfer, sixteen
+  quarters running). Haldane runs "Bertram knew" off the chair's finder's
+  fees and a 2023 payment, both disclosed by the Crown, and "real houses,
+  bad year" off $410,000 in second mortgages. The motion admits the
+  casino records to trace the money, with a warning against character
+  reasoning; without it the youngest jurors hang the jury about half the
+  time. Planned expert bots win 94%, average 94% (500 runs). Ten new
+  voices cast from the free list; voice sheets for both. Crown: 18 of 20.
+
+- **3 December 2026, 0.63.0.0.** Stage 3, Crown slot 8, both juries,
+  difficulty 5. *R. v. Moreland* (the dogs, Fairweather, Marr): two big
+  dogs pull a nine-year-old off her bike on a lane. Their owner had a
+  written warning in June, a bite in August he paid off in cash, and a
+  neighbour's note in his visor, and held his gate shut with a bungee cord.
+  Criminal negligence: which dogs (canine DNA against two loose dogs from
+  the animal control file, which the Crown discloses), a marked and
+  substantial departure, and reckless disregard. *R. v. Galloway* (lake
+  country, Venn, Haldane): a father keeps his daughter nine days past a
+  weekend at a lake cabin. The custody order and consent are easy; the
+  case is the imminent-harm defence, which the Crown must disprove: the
+  ex-boyfriend who bruised her in May had moved out in June, and child
+  protection gave the father the duty counsel number. Poppy, eight, can
+  testify from a side room by video. Thirteen new voices cast (no credits
+  spent; Poppy's voice is marked for an audition before any lines are
+  made); Adeyemi and Moffat return. Balance (500 runs, prepared expert /
+  average): dogs 83% / 85%, lake country 86% / 85%. Both have hung-jury
+  scenes; neither has a lesser offence the law would allow.
+- **3 December 2026, 0.62.0.0.** Stage 3, Crown slot 7, both juries,
+  difficulty 5 (proof meters hidden). *R. v. Lisowski* (Mr. Big, Venn,
+  Haldane): a woman killed at a gravel pit and burned in her car; two years
+  later Hask's unit spends eight months and $14,000 making her ex-boyfriend
+  a gangster's friend, stages a beating in front of him, and writes "remind
+  him of the debtor" into the hotel-suite script. The confession is
+  presumed inadmissible; it is worth something only because he told the
+  boss where he threw her phone, and divers found it there. The player can
+  bring it in or build the case on the mine gate, the diesel and her last
+  text (wins about two times in three without it). Kept different from
+  d3-10a: the police leaned on him with a threat, not a fed detail.
+  *R. v. Carvalho* (one punch, Rao, Feist): a drive-through line on Gault
+  Street, "take your shot", a punch a second after the man dropped his
+  hands and turned, a concrete wheel stop, a refused ambulance, a blood
+  thinner, and a door frame at home. Unlawful-act manslaughter: consent
+  and self-defence, objective danger, and a chain of causation the refusal
+  doesn't break. Kept different from d1-03 (a bar fight) and c2-10.
+  Nine new voices cast (no credits spent); Benedek, Holm and Lou return.
+  Balance (500 runs, prepared expert / average): Mr. Big 96% / 92%, one
+  punch 100% / 84%. Both have hung-jury scenes and lesser offences
+  (manslaughter; assault causing bodily harm).
+- **3 December 2026, 0.61.0.0.** Stage 3, Crown slot 6, both juries,
+  difficulty 4. *R. v. Ashcroft* (the care home, Rao, Marr): a man with
+  dementia walks out of a memory care wing at 2:47 on a January night and
+  dies in the snow. The owner had cut nights to one aide for two wings and
+  turned the exit siren into a chime at an empty desk, over his technician's
+  written warning, then told the inspector it was "corrected". Each choice
+  was legal on its own; the case is what he was told. *R. v. Pratt* (the
+  informant, Fairweather, Feist): Hask's paid agent made two wired buys.
+  The brief says $500 a buy; the source file adds $3,000, a stayed charge
+  and "Get me Pratt." Crake won't let the agent testify until the player
+  has read the file, and everything in it goes to Feist; the till, the
+  trunk and the phone can carry the case without him. Eleven new voices
+  cast (no credits spent); Benedek and Hask return. Balance (300 runs,
+  prepared expert / average): care home 98% / 70%, informant 84% / 84%.
+  Both have hung-jury scenes; the informant has a lesser offence
+  (possession).
+- **3 December 2026, 0.60.0.0.** Stage 3, Crown slot 5, both juries,
+  difficulty 4. *R. v. Ingram* (the herd, Fairweather, Marr): forty-one
+  calves loaded off a widow's pasture at 3:41 a.m., tags cut out, branded
+  over and sold 240 kilometres away. The neighbour admits they were hers and
+  says her late husband promised them for two winters of hay. Colour of
+  right: the Crown needn't prove he was wrong, only that he didn't honestly
+  believe it, so it proves conduct: a cut chain on the dashcam, burned tags,
+  and his own July bill for every dollar of the hay. *R. v. Mazur* (the
+  river, Venn, Haldane): a snowmobile hits a skier in the Sallow river track
+  at night and rides on; eleven minutes later the rider downs a double rye
+  "for the shock". Crake lays impaired, not over eighty, to keep the
+  after-drinking exception out of it; the twelve-pack, the friend's ice
+  shack and Dr. Tolland taking the rye out of the readings carry it. Ten new
+  voices cast (no credits spent); Holtby, Odell, Reyes and Tolland return.
+  Balance (300 runs, prepared expert / average): herd 100% / 77%, river
+  90% / 90%. Both have hung-jury scenes; the river has a lesser offence
+  (impaired operation).
+- **3 December 2026, 0.59.0.0.** Stage 3, Crown slot 4: the Crown's first
+  juries, difficulty 4. *R. v. Dobrev* (the stairwell, Venn, Feist): a letter
+  carrier struck with a lug wrench in his building's back stairwell named his
+  neighbour on video three days later, and his brain injury has been taking
+  his memory ever since. The Crown asks to admit the hospital video for its
+  truth (necessary, and reliable if the chart shows he was clear), then
+  builds around the gap: "the bar" said before anyone suggested it, a store
+  camera, the empty jack kit and a 6:14 text. Feist answers with the
+  neighbour who said "5B" first. *R. v. Petit* (the overpass, Rao, Haldane):
+  three teenagers, a rock off a Highway 6 overpass, a hoist operator's jaw
+  broken. The jury needn't agree whose hand let go if he carried it up and
+  counted it down; a deleted phone video, granite on his sleeves and two
+  earlier 911 calls carry it, against the co-accused's youth-court deal.
+  Nine new voices cast (no credits spent); Holm, Brightwater, Gagnon and
+  Vickery return. Balance (300 runs, prepared expert / average): stairwell
+  93% / 85%, overpass 86% / 75%. Each has a hung-jury scene.
+- **3 December 2026, 0.58.0.0.** Stage 3, Crown slot 3, both judge alone,
+  difficulty 4. *R. v. Somers* (the clinic): a physiotherapist billed a
+  transit workers' benefits plan for visits that never happened, fourteen
+  of them while the complainant was in hospital. The Crown proves the
+  $38,600 in a sample of sixty files rather than the insurer's $212,000
+  projection, then shows the false claims went in under the owner's own
+  login, at night, from her house; Marr argues the projection, a password
+  on a sticky note and "treatment by telephone". *R. v. Penfold* (grid
+  road): a tired farmer held 94 km/h on cruise control into a combine's
+  dust at an unsigned corner and killed a home-care aide coming from his
+  right. The question is careless or dangerous: two other drivers slowed
+  to a walk, he'd fallen asleep at supper, texted "Eyes like sand" and
+  turned down the hired man's offer to drive, and ran the truck three
+  tonnes over all day. Haldane argues the victim's own speed (true, and
+  not a defence). 11 new voices cast (no credits spent); Cpl. Mbeki and
+  Niall Ivey return from the defence path. Balance (300 runs, prepared
+  expert / average): clinic 86% / 70%, grid road 97% / 75%.
+- **3 December 2026, 0.57.0.0.** Stage 3, Crown slot 2, both judge alone.
+  *R. v. Garnet* (the garage): a welder found grinding the hidden number
+  off a pickup stolen forty minutes earlier, two more stolen vehicles in
+  the bay; the Crown has to justify police going in without a warrant when
+  the grinder started again after they knocked, then prove he knew
+  (Fairweather, Haldane). *R. v. Moberly* (the debt): a concrete
+  contractor who is probably owed most of his $18,500 texts about the
+  homeowner's children and leaves a voicemail naming where she parks; the
+  Crown has to say he may be right about the money and it doesn't matter
+  (Venn, Feist). Balance with planned prep and good play: 92% and 97%.
+- **3 December 2026, 0.56.0.0.** Stage 3 on the Crown path begins: the
+  player is a Senior Crown at King's Bench. Slot 1, both judge alone.
+  *R. v. Prokop* (the home invasion): a trucker hit with a flashlight and
+  made to open his late father's coin safe; the fight is identity and
+  whether the accused's "bought them at a party" story could be true,
+  against a first officer's "six one, maybe more" (Venn, Feist). *R. v.
+  Lavallee* (the co-op): a beloved small-town bookkeeper paid herself
+  $186,400 as fencing invoices; the fight is what she believed, with a dead
+  manager's daybook that cuts both ways (Rao, Marr). Balance with planned
+  prep and good play: 90% and 82%. Three Crown files in the stage 3 plan
+  get new stories so they don't repeat other cases (STAGE3.md): slot 2a
+  is now a chop shop, 4b a rock off an overpass, 5a a stolen herd.
+- **3 December 2026, 0.55.0.0.** Stage 3, slot 10, the make-or-break: two
+  new defence files, and the partners vote on the player at four o'clock on
+  verdict day. *R. v. Faraday* (Mr. Big, a jury): second-degree murder on a
+  confession to an undercover "crime boss" after five months of paid
+  friendship; the fight is whether the confession goes in at all, with the
+  operation's own script ("Plant method. Gauge reaction."), a kitchen with
+  no blood in it and the newspaper that printed every other detail (Venn,
+  Duquette; Hask's unit). *Marchand v. Corrigan Developments* (the hoist):
+  the firm's biggest client sued by two families after a construction hoist
+  fell on a bus shelter; the fight is who controlled the hoist, what the
+  developer knew and whether the postponed inspection mattered, with the
+  rental contract, the hoist inspector's "Monday's fine" and an engineer's
+  ten weeks of fatigue cracks (Rao, Marr). Balance with planned prep and
+  good play: Mr. Big 76% (manslaughter as the lesser verdict), the hoist
+  83%. The defence path's stage 3 cases are complete.
+- **3 December 2026, 0.54.0.0.** Stage 3, slot 9: two new defence files,
+  both jury trials. *R. v. Wiebe* (the shelter): manslaughter after a night
+  worker at a men's shelter held a man face down until police came; the
+  fight is self-defence and defence of a 72-year-old resident, the shelter's
+  own log ("appeared unresponsive; on release, bit") and the training slide
+  that taught the hold (Fairweather, Duquette). *R. v. Kavanagh* (the
+  tunnel): a one-van mover charged as the getaway driver in a jewellery
+  store break-in; the fight is what he knew, with his day book, the strip
+  mall's after-hours lease and a crew member who says they kept him "in the
+  cab and stupid" (Rao, Achterberg). Balance with planned prep and good
+  play: the shelter 79% (assault as the lesser verdict), the tunnel 86%.
+  Game text in slots 8 and 9 no longer names real cases or section numbers
+  (WORLD.md, "Out of scope").
+- **3 December 2026, 0.53.0.0.** Stage 3, slot 8: two new defence files.
+  *R. v. Ahlquist* (the boat): a fishing guide looks back at a client's cap
+  for 2.6 seconds and his boat kills a paddleboarder on Duckwater Lake;
+  dangerous operation causing death, in front of a jury, and the whole case
+  is whether that was a moment or a marked departure (Rao, Achterberg).
+  *Investors v. Wexford* (the club): 38 retirees sue the chair of a golf club
+  investment club that turned out to be a Ponzi scheme; he's Hugh
+  Ostrander's Thursday golf partner and the firm's paying file (Venn, Marr).
+  Balance with planned prep and good play: the boat 80%, the club 76%.
+  Writers' fixes in the same pass: the toxicology lab in d3-07b is the
+  Northmark Forensic Laboratory (one lab, not two); the Crown path's slot 8
+  boat file becomes a dog-attack file so the two paths don't repeat each
+  other; Marr won't defend Ellery in c3-09b.
 - **3 December 2026, 0.52.2.0.** The home screen's two still pictures
   (`public/home/court-wide.webp`, `court-tall.webp`) are re-rendered from the
   final-quality courtroom bake, from the same shots as the live backdrop.

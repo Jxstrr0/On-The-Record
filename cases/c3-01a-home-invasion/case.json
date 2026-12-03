@@ -1,0 +1,1825 @@
+{
+  "id": "c3-01a-home-invasion",
+  "title": "R. v. Prokop",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Break and enter of a dwelling, and robbery",
+    "summary": "At ten past one on a Thursday morning in March, a man in a black balaclava forced the back door of Russ Demchuk's bungalow on the edge of Ironbridge. Russ, 57, owns and drives one truck; he was meant to be in Winnipeg, but the load fell through and he was asleep downstairs. The man hit him across the face with a steel flashlight, said \"You know the combination, Russ\", and made him open the safe. He left with Russ's late father's silver dollar collection, six albums, and $2,300 in cash. Nine days later Dylan Prokop, 24, sold three of the dollars at a coin shop in Old Market, with his own ID. Two summers ago he washed trucks in Russ's yard.",
+    "client": "demchuk",
+    "prepDays": 6,
+    "lines": [
+      "c3-01a.intake.crake.01",
+      "c3-01a.intake.crake.02",
+      "c3-01a.intake.player.01",
+      "c3-01a.intake.crake.03",
+      "c3-01a.intake.demchuk.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-01a.outcome.venn.01",
+      "c3-01a.outcome.demchuk.01",
+      "c3-01a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-01a.outcome.venn.02",
+      "c3-01a.outcome.demchuk.02",
+      "c3-01a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-01a.outcome.venn.03",
+      "c3-01a.outcome.demchuk.03",
+      "c3-01a.outcome.crake.03"
+    ],
+    "loss": [
+      "c3-01a.outcome.venn.04",
+      "c3-01a.outcome.prokop.01",
+      "c3-01a.outcome.demchuk.04",
+      "c3-01a.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "demchuk",
+      "name": "Russ Demchuk",
+      "role": "the complainant, 57, owner-driver, Demchuk Transport"
+    },
+    {
+      "id": "reyes",
+      "name": "Cst. Jordan Reyes",
+      "role": "Carrow Police Service patrol",
+      "recurring": true
+    },
+    {
+      "id": "brightwater",
+      "name": "Det. Cst. Hana Brightwater",
+      "role": "Carrow Police Service, major crimes",
+      "recurring": true
+    },
+    {
+      "id": "breck",
+      "name": "Hollis Breck",
+      "role": "owner, Breck Coin & Stamp, Old Market"
+    },
+    {
+      "id": "kenzie",
+      "name": "Kenzie Lemay",
+      "role": "hosted a party on Quarter Street"
+    },
+    {
+      "id": "prokop",
+      "name": "Dylan Prokop",
+      "role": "the accused, 24"
+    },
+    {
+      "id": "shaylene",
+      "name": "Shaylene Voight",
+      "role": "Dylan Prokop's girlfriend"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "ev:reyes-report",
+      "fact:height"
+    ],
+    "themes": [
+      {
+        "id": "balaclava",
+        "label": "A balaclava",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c3-01a.opening.feist.01"
+        ]
+      },
+      {
+        "id": "bought-them",
+        "label": "Bought at a party",
+        "issues": [
+          "coins"
+        ],
+        "lines": [
+          "c3-01a.opening.feist.02"
+        ]
+      },
+      {
+        "id": "six-one",
+        "label": "Six foot one",
+        "issues": [
+          "identity",
+          "force"
+        ],
+        "lines": [
+          "c3-01a.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "identity",
+      "name": "Who was in the house",
+      "question": "Was Dylan Prokop part of the break-in at Russ Demchuk's house?",
+      "start": 49
+    },
+    {
+      "id": "coins",
+      "name": "The party story",
+      "question": "Has the Crown shown that Prokop's story, buying the coins at a party, can't reasonably be true?",
+      "start": 51
+    },
+    {
+      "id": "force",
+      "name": "The flashlight",
+      "question": "Did the intruder use violence on Russ Demchuk to get into the safe?",
+      "start": 65
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:reyes-report"
+    ],
+    "leads": [
+      {
+        "id": "russ",
+        "label": "Meet Russ Demchuk at the yard",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has a new deadbolt and an old dog.",
+        "summary": "Russ walks you through it. He woke to the back door going, got as far as the bottom of the stairs, and the flashlight came out of the dark. He was on the floor after that, looking up. The man knew his name and knew there was a safe. Russ showed the yard crew his dad's best dollar once, two summers ago, at a barbecue. Dylan Prokop was on the crew. He also tells you what he told the second detective and not the first officer: the man \"didn't seem big once he was standing over me. Just loud.\"",
+        "reveals": [
+          "fact:knew-name",
+          "fact:barbecue"
+        ],
+        "lines": [
+          "c3-01a.lead.demchuk.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:not-big"
+          ],
+          "note": "Russ's new statement: the man \"didn't seem big once he was standing over me\"."
+        }
+      },
+      {
+        "id": "shop",
+        "label": "Get Breck Coin & Stamp's purchase book",
+        "kind": "records",
+        "days": 1,
+        "teaser": "One sale, or more?",
+        "summary": "Hollis Breck photographs every seller and writes down every coin. Dylan Prokop sold three silver dollars on the Saturday, nine days after the break-in, for $210. Each was in a flip with a date in pencil in an old man's hand. He came back the next Thursday with four more; Breck had seen the police bulletin by then, told him to come back tomorrow, and called the police. Prokop didn't come back.",
+        "reveals": [
+          "ev:sale"
+        ],
+        "lines": [
+          "c3-01a.lead.breck.01"
+        ]
+      },
+      {
+        "id": "party",
+        "label": "Find the party",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A party on Quarter Street, he says.",
+        "summary": "Kenzie Lemay hosted it, the Friday after the break-in. Dylan was there. He didn't buy anything; he arrived with a coin album under his arm and showed people the dollars, \"from my grandpa\". Nobody was selling anything out of a backpack. \"It was a birthday party. There was a cake shaped like a frog.\"",
+        "reveals": [
+          "ev:party"
+        ],
+        "lines": [
+          "c3-01a.lead.kenzie.01"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Get Prokop's phone records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A production order, two days.",
+        "summary": "Prokop's phone went off the network at 12:31 a.m. and came back at 2:47 a.m., at a tower in Ironbridge two kilometres from Russ's yard. His girlfriend's apartment, where he says he slept, is in Westbank, across the river.",
+        "reveals": [
+          "ev:phone"
+        ],
+        "lines": [
+          "c3-01a.lead.player.01"
+        ]
+      },
+      {
+        "id": "medical",
+        "label": "Read Russ's hospital chart",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Eleven stitches and what else?",
+        "summary": "A laceration above the left eye, eleven stitches; a concussion; a straight bruise across the cheekbone \"consistent with a linear object\". No other injuries: nothing from a fall down stairs.",
+        "reveals": [
+          "ev:chart"
+        ],
+        "lines": [
+          "c3-01a.lead.player.02"
+        ]
+      },
+      {
+        "id": "flashlight",
+        "label": "Ask forensic identification about the flashlight",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Did they find one?",
+        "summary": "A black steel flashlight was found in the ditch on Range Road 30, 600 metres from Russ's lane, two days later. Blood on the lens ring is Russ's. No fingerprints; the intruder wore gloves. It was sold at Ashdown Hardware, one of thousands.",
+        "reveals": [
+          "ev:flashlight"
+        ],
+        "lines": [
+          "c3-01a.lead.player.03"
+        ]
+      },
+      {
+        "id": "canvass",
+        "label": "Canvass the neighbours",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Acreages, far apart.",
+        "summary": "The nearest neighbour is half a kilometre away and was asleep. A grain truck went by on Range Road 30 at about half past one. Nobody saw a car.",
+        "reveals": [],
+        "lines": [
+          "c3-01a.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-sale",
+      "label": "Admit the later visit to the coin shop",
+      "argument": "Prokop came back to Breck Coin & Stamp with four more of the dollars five days after the first sale, and left when told to come back tomorrow. It shows he had more of the collection than he says he bought at the party, and that he knew to stay away once questions were asked. It goes to the coins, not to his character.",
+      "requires": [
+        "ev:sale"
+      ],
+      "grantedLines": [
+        "c3-01a.motion.venn.01"
+      ],
+      "deniedLines": [
+        "c3-01a.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to possession",
+    "terms": "Prokop pleads guilty to possession of stolen property over $5,000 and tells the police where the rest of the albums are. The break and enter and the robbery are withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:sale",
+        "ev:party",
+        "ev:phone",
+        "ev:chart"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c3-01a.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "he-knew",
+      "label": "He knew",
+      "summary": "The man in the house knew Russ's name, knew about the safe and knew what was in it. Dylan Prokop was at the barbecue when Russ showed off his father's dollars.",
+      "shift": {
+        "identity": 4
+      },
+      "themes": [
+        {
+          "id": "your-name",
+          "label": "\"You know the combination, Russ\"",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c3-01a.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-barbecue",
+          "label": "The barbecue",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c3-01a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grandpa",
+      "label": "His grandpa's coins",
+      "summary": "Prokop has told two stories about the same coins: at the party, his grandfather left them to him; to the police, he bought them at the party.",
+      "requires": [
+        "ev:party"
+      ],
+      "shift": {
+        "coins": 5
+      },
+      "themes": [
+        {
+          "id": "two-stories",
+          "label": "Two stories",
+          "issues": [
+            "coins"
+          ],
+          "lines": [
+            "c3-01a.opening.player.03"
+          ]
+        },
+        {
+          "id": "dark-phone",
+          "label": "Two hours dark",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c3-01a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-flashlight",
+      "label": "The flashlight",
+      "summary": "The man hit Russ across the face with a steel flashlight to make him open his safe.",
+      "requires": [
+        "ev:chart"
+      ],
+      "shift": {
+        "force": 2
+      },
+      "themes": [
+        {
+          "id": "a-straight-bruise",
+          "label": "A straight bruise",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "c3-01a.opening.player.05"
+          ]
+        },
+        {
+          "id": "in-the-ditch",
+          "label": "In the ditch",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "c3-01a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "demchuk",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "dem-night",
+          "topic": "That night",
+          "lines": [
+            "c3-01a.direct.player.01",
+            "c3-01a.direct.demchuk.01"
+          ],
+          "effects": {
+            "force": 4
+          }
+        },
+        {
+          "id": "dem-name",
+          "topic": "What he said",
+          "lines": [
+            "c3-01a.direct.player.02",
+            "c3-01a.direct.demchuk.02"
+          ],
+          "effects": {
+            "identity": 8,
+            "force": 3
+          }
+        },
+        {
+          "id": "dem-height",
+          "topic": "How tall",
+          "lines": [
+            "c3-01a.direct.player.03",
+            "c3-01a.direct.demchuk.03"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "requires": [
+            "fact:not-big"
+          ]
+        },
+        {
+          "id": "dem-bbq",
+          "topic": "The barbecue",
+          "lines": [
+            "c3-01a.direct.player.04",
+            "c3-01a.direct.demchuk.04"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "fact:barbecue"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dem-x-dark",
+          "kind": "question",
+          "topic": "The dark",
+          "lines": [
+            "c3-01a.cross.feist.01",
+            "c3-01a.cross.demchuk.01"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "dem-x-sixone",
+          "kind": "impeach",
+          "topic": "Six foot one",
+          "lines": [
+            "c3-01a.cross.feist.02",
+            "c3-01a.cross.demchuk.02"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "composure": 20,
+          "credibility": 25,
+          "requires": [
+            "ev:reyes-report"
+          ],
+          "after": "said:dem-night"
+        },
+        {
+          "id": "dem-x-press",
+          "kind": "press",
+          "topic": "Anyone",
+          "lines": [
+            "c3-01a.cross.feist.03",
+            "c3-01a.cross.demchuk.03"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-01a.cross.demchuk.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-01a.broken.demchuk.01"
+        ],
+        "effects": {
+          "identity": -3
+        }
+      }
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "rey-scene",
+          "topic": "The scene",
+          "lines": [
+            "c3-01a.direct.player.05",
+            "c3-01a.direct.reyes.01"
+          ],
+          "effects": {
+            "force": 2
+          }
+        },
+        {
+          "id": "rey-height",
+          "topic": "The height",
+          "lines": [
+            "c3-01a.direct.player.06",
+            "c3-01a.direct.reyes.02"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-x-sixone",
+          "kind": "question",
+          "topic": "His words",
+          "lines": [
+            "c3-01a.cross.feist.04",
+            "c3-01a.cross.reyes.01"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "rey-x-press",
+          "kind": "press",
+          "topic": "Close it on the street",
+          "lines": [
+            "c3-01a.cross.feist.05",
+            "c3-01a.cross.reyes.02"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-01a.cross.reyes.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breck",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:shop"
+      ],
+      "direct": [
+        {
+          "id": "bre-sale",
+          "topic": "The sale",
+          "lines": [
+            "c3-01a.direct.player.07",
+            "c3-01a.direct.breck.01"
+          ],
+          "effects": {
+            "coins": 6,
+            "identity": 4
+          }
+        },
+        {
+          "id": "bre-back",
+          "topic": "He came back",
+          "lines": [
+            "c3-01a.direct.player.08",
+            "c3-01a.direct.breck.02"
+          ],
+          "effects": {
+            "coins": 6,
+            "identity": 4
+          },
+          "requires": [
+            "granted:admit-sale"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "bre-x-own",
+          "kind": "question",
+          "topic": "His own name",
+          "lines": [
+            "c3-01a.cross.feist.06",
+            "c3-01a.cross.breck.01"
+          ],
+          "effects": {
+            "coins": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "kenzie",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 70,
+      "requires": [
+        "lead:party"
+      ],
+      "direct": [
+        {
+          "id": "ken-album",
+          "topic": "The album",
+          "lines": [
+            "c3-01a.direct.player.09",
+            "c3-01a.direct.kenzie.01"
+          ],
+          "effects": {
+            "coins": 10
+          }
+        },
+        {
+          "id": "ken-selling",
+          "topic": "Anyone selling?",
+          "lines": [
+            "c3-01a.direct.player.10",
+            "c3-01a.direct.kenzie.02"
+          ],
+          "effects": {
+            "coins": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ken-x-drunk",
+          "kind": "question",
+          "topic": "Drinking",
+          "lines": [
+            "c3-01a.cross.feist.07",
+            "c3-01a.cross.kenzie.01"
+          ],
+          "effects": {
+            "coins": -3
+          }
+        },
+        {
+          "id": "ken-x-press",
+          "kind": "press",
+          "topic": "All night",
+          "lines": [
+            "c3-01a.cross.feist.08",
+            "c3-01a.cross.kenzie.02"
+          ],
+          "effects": {
+            "coins": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-01a.cross.kenzie.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brightwater",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "bri-arrest",
+          "topic": "The arrest",
+          "lines": [
+            "c3-01a.direct.player.11",
+            "c3-01a.direct.brightwater.01"
+          ],
+          "effects": {
+            "coins": 4
+          }
+        },
+        {
+          "id": "bri-search",
+          "topic": "The search",
+          "lines": [
+            "c3-01a.direct.player.12",
+            "c3-01a.direct.brightwater.02"
+          ],
+          "effects": {
+            "identity": -1
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bri-x-nothing",
+          "kind": "question",
+          "topic": "Nothing",
+          "lines": [
+            "c3-01a.cross.feist.09",
+            "c3-01a.cross.brightwater.01"
+          ],
+          "effects": {
+            "identity": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "shaylene",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "sha-asleep",
+          "topic": "Asleep",
+          "lines": [
+            "c3-01a.direct.feist.01",
+            "c3-01a.direct.shaylene.01"
+          ],
+          "effects": {
+            "identity": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sha-x-phone",
+          "kind": "question",
+          "topic": "His phone",
+          "lines": [
+            "c3-01a.cross.player.01",
+            "c3-01a.cross.shaylene.01"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "ev:phone"
+          ]
+        },
+        {
+          "id": "sha-x-press",
+          "kind": "press",
+          "topic": "All night",
+          "lines": [
+            "c3-01a.cross.player.02",
+            "c3-01a.cross.shaylene.02"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-01a.cross.shaylene.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-01a.broken.shaylene.01"
+        ],
+        "effects": {
+          "identity": 14
+        }
+      }
+    },
+    {
+      "id": "prokop",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "pro-party",
+          "topic": "The party",
+          "lines": [
+            "c3-01a.direct.feist.02",
+            "c3-01a.direct.prokop.01"
+          ],
+          "effects": {
+            "coins": -6
+          }
+        },
+        {
+          "id": "pro-ironbridge",
+          "topic": "Ironbridge",
+          "lines": [
+            "c3-01a.direct.feist.03",
+            "c3-01a.direct.prokop.02"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pro-x-grandpa",
+          "kind": "impeach",
+          "topic": "Your grandpa",
+          "lines": [
+            "c3-01a.cross.player.03",
+            "c3-01a.cross.prokop.01"
+          ],
+          "effects": {
+            "coins": 9
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:party"
+          ],
+          "after": "said:pro-party"
+        },
+        {
+          "id": "pro-x-four",
+          "kind": "impeach",
+          "topic": "Four more",
+          "lines": [
+            "c3-01a.cross.player.04",
+            "c3-01a.cross.prokop.02"
+          ],
+          "effects": {
+            "coins": 8,
+            "identity": 3
+          },
+          "composure": 25,
+          "credibility": 30,
+          "requires": [
+            "granted:admit-sale"
+          ],
+          "after": "said:pro-party"
+        },
+        {
+          "id": "pro-x-bbq",
+          "kind": "question",
+          "topic": "The barbecue",
+          "lines": [
+            "c3-01a.cross.player.05",
+            "c3-01a.cross.prokop.03"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "requires": [
+            "fact:barbecue"
+          ]
+        },
+        {
+          "id": "pro-x-press",
+          "kind": "press",
+          "topic": "A hundred dollars",
+          "lines": [
+            "c3-01a.cross.player.06",
+            "c3-01a.cross.prokop.04"
+          ],
+          "effects": {
+            "coins": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-01a.cross.prokop.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-01a.broken.prokop.01"
+        ],
+        "effects": {
+          "identity": 6,
+          "force": 2
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "report-ex",
+      "name": "Reyes's report",
+      "description": "1:40 a.m.: \"Complainant describes suspect as male, black balaclava, six one maybe more, loud voice.\"",
+      "side": "defence",
+      "through": [
+        "reyes",
+        "demchuk",
+        "brightwater"
+      ],
+      "effects": {
+        "identity": -3
+      },
+      "lines": [
+        "c3-01a.exhibit.feist.01"
+      ]
+    },
+    {
+      "id": "book-ex",
+      "name": "Breck Coin & Stamp's purchase book",
+      "description": "Saturday: D. Prokop, three silver dollars in pencil-dated flips, $210, licence and photo attached. Thursday: \"Same seller, 4 more, same flips. Told to return Fri. Called CPS.\"",
+      "side": "claim",
+      "through": [
+        "breck",
+        "brightwater",
+        "prokop"
+      ],
+      "effects": {
+        "coins": 8,
+        "identity": 4
+      },
+      "requires": [
+        "ev:sale"
+      ],
+      "lines": [
+        "c3-01a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "phone-ex",
+      "name": "Prokop's phone records",
+      "description": "Off the network 12:31 a.m.; back on 2:47 a.m. at the Ironbridge Yard tower, 2 km from the Demchuk property. The Westbank tower that serves Ms. Voight's apartment: no contact all night.",
+      "side": "claim",
+      "through": [
+        "brightwater",
+        "prokop",
+        "shaylene"
+      ],
+      "effects": {
+        "identity": 10
+      },
+      "requires": [
+        "ev:phone"
+      ],
+      "lines": [
+        "c3-01a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "chart-ex",
+      "name": "Russ Demchuk's hospital chart",
+      "description": "Laceration above left eye, 11 sutures. Concussion. Linear contusion across left zygoma, \"consistent with a linear object\". No other injuries.",
+      "side": "claim",
+      "through": [
+        "demchuk",
+        "brightwater"
+      ],
+      "effects": {
+        "force": 5
+      },
+      "requires": [
+        "ev:chart"
+      ],
+      "lines": [
+        "c3-01a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "torch-ex",
+      "name": "the flashlight from the ditch",
+      "description": "Black steel flashlight, Ashdown Hardware stock, found on Range Road 30, 600 m from the Demchuk lane. Blood on the lens ring: Russ Demchuk's. No fingerprints.",
+      "side": "claim",
+      "through": [
+        "brightwater",
+        "demchuk"
+      ],
+      "effects": {
+        "force": 4
+      },
+      "requires": [
+        "ev:flashlight"
+      ],
+      "lines": [
+        "c3-01a.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-name",
+      "party": "claim",
+      "label": "\"Russ\"",
+      "issue": "identity",
+      "delta": 8,
+      "needs": [
+        "said:dem-name"
+      ],
+      "lines": [
+        "c3-01a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-dark",
+      "party": "claim",
+      "label": "Two hours dark",
+      "issue": "identity",
+      "delta": 9,
+      "needs": [
+        "exhibit:phone-ex"
+      ],
+      "lines": [
+        "c3-01a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-grandpa",
+      "party": "claim",
+      "label": "Two stories",
+      "issue": "coins",
+      "delta": 9,
+      "needs": [
+        "impeached:pro-x-grandpa"
+      ],
+      "lines": [
+        "c3-01a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-straight",
+      "party": "claim",
+      "label": "A straight bruise",
+      "issue": "force",
+      "delta": 4,
+      "needs": [
+        "exhibit:chart-ex"
+      ],
+      "lines": [
+        "c3-01a.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-sixone",
+      "party": "defence",
+      "label": "Six foot one",
+      "issue": "identity",
+      "delta": -6,
+      "needs": [
+        "exhibit:report-ex"
+      ],
+      "lines": [
+        "c3-01a.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-own-id",
+      "party": "defence",
+      "label": "His own ID",
+      "issue": "coins",
+      "delta": -5,
+      "needs": [
+        "said:bre-x-own"
+      ],
+      "lines": [
+        "c3-01a.closing.feist.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-01a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-01a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-01a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-06-night-clerk"
+      ],
+      "lines": [
+        "c3-01a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-01a.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-01a.recall.feist.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "silver-dollar",
+    "name": "A silver dollar in a flip",
+    "description": "One of Russ Demchuk's father's silver dollars, in its cardboard flip with the purchase date pencilled on it. Russ mailed it with a note on Demchuk Transport letterhead: \"He'd want it with somebody who read the file.\""
+  },
+  "lines": [
+    {
+      "id": "c3-01a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Your first King's Bench file, and Venn's courtroom. He'll want every exhibit numbered and every question short."
+    },
+    {
+      "id": "c3-01a.intake.crake.02",
+      "speaker": "crake",
+      "text": "Lorna Feist has Prokop. She'll say he bought three coins at a party and never set foot in Ironbridge that night. Possession of stolen coins isn't a break-in by itself. You'll need more than the coin shop."
+    },
+    {
+      "id": "c3-01a.intake.player.01",
+      "speaker": "player",
+      "text": "And Mr. Demchuk?"
+    },
+    {
+      "id": "c3-01a.intake.crake.03",
+      "speaker": "crake",
+      "text": "Eleven stitches over the eye and a concussion. He's angrier about the albums than the face. Read Reyes's report before you meet him. There's a line in it you'll have to deal with."
+    },
+    {
+      "id": "c3-01a.intake.demchuk.01",
+      "speaker": "demchuk",
+      "text": "My dad bought one silver dollar every payday for forty years. Wrote the date he bought it on every flip. I want them back more than I want anybody in jail. I want both, mind.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Coin shops photograph every seller and keep a book. Police never ask for the book, only the one sale. I'll ask for the book."
+    },
+    {
+      "id": "c3-01a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Recent possession. Unexplained possession of goods stolen nine days earlier lets the judge infer he took them. Feist's whole case is making the explanation sound reasonable."
+    },
+    {
+      "id": "c3-01a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Mr. Demchuk will be angry on the stand. Angry is fine. Angry at Feist isn't. Tell him that before he's sworn."
+    },
+    {
+      "id": "c3-01a.recall.player.01",
+      "speaker": "player",
+      "text": "Reyes again. He wrote it all down last time, after the knife. Let's see what he wrote down this time."
+    },
+    {
+      "id": "c3-01a.recall.feist.01",
+      "speaker": "feist",
+      "text": "King's Bench now, counsel. Same rules. You disclose, I read it twice."
+    },
+    {
+      "id": "c3-01a.recall.feist.02",
+      "speaker": "feist",
+      "text": "Counsel. Congratulations on the promotion. I'd rather have had you in Provincial Court."
+    },
+    {
+      "id": "c3-01a.opening.feist.01",
+      "speaker": "feist",
+      "text": "My Lord, nobody saw the face of the man in that house. Not Mr. Demchuk, not anyone."
+    },
+    {
+      "id": "c3-01a.opening.feist.02",
+      "speaker": "feist",
+      "text": "Dylan Prokop bought three coins from a stranger at a party and sold them in his own name, with his own ID. That's not what a burglar does."
+    },
+    {
+      "id": "c3-01a.opening.feist.03",
+      "speaker": "feist",
+      "text": "The first officer wrote down six foot one. My client is five foot eight."
+    },
+    {
+      "id": "c3-01a.lead.demchuk.01",
+      "speaker": "demchuk",
+      "text": "Reyes asked me how tall while I was bleeding into a tea towel. I said six foot something. I was on my back. Everybody's six foot from the floor."
+    },
+    {
+      "id": "c3-01a.lead.breck.01",
+      "speaker": "breck",
+      "text": "Kid didn't know what he had. He'd have taken forty dollars apiece. People who buy coins know what they paid."
+    },
+    {
+      "id": "c3-01a.lead.kenzie.01",
+      "speaker": "kenzie",
+      "text": "He was showing everybody. He said his grandpa left them to him. I remember because he made a big deal about not touching them with your fingers."
+    },
+    {
+      "id": "c3-01a.lead.player.01",
+      "speaker": "player",
+      "text": "Off at half past twelve, back on at quarter to three, in Ironbridge. He says he was asleep in Westbank."
+    },
+    {
+      "id": "c3-01a.lead.player.02",
+      "speaker": "player",
+      "text": "A straight bruise across the cheekbone. A flashlight, not a stair."
+    },
+    {
+      "id": "c3-01a.lead.player.03",
+      "speaker": "player",
+      "text": "Russ's blood on the lens, and nobody's prints. It tells us what happened, not who."
+    },
+    {
+      "id": "c3-01a.lead.player.04",
+      "speaker": "player",
+      "text": "Half a kilometre to the nearest light. Nobody saw anything."
+    },
+    {
+      "id": "c3-01a.motion.venn.01",
+      "speaker": "venn",
+      "text": "Four more coins from the same collection, and a man who didn't come back for his money. That's relevant to the explanation, and I'll admit it for that."
+    },
+    {
+      "id": "c3-01a.motion.venn.02",
+      "speaker": "venn",
+      "text": "Not coming back to a shop proves very little. I'll hear about the first sale only."
+    },
+    {
+      "id": "c3-01a.offer.feist.01",
+      "speaker": "feist",
+      "text": "Possession over five thousand, and Mr. Demchuk gets his father's albums back. What's left of them. That's a better result for him than a trial, and you know it."
+    },
+    {
+      "id": "c3-01a.opening.player.01",
+      "speaker": "player",
+      "text": "My Lord, the man in the balaclava called Russ Demchuk by his first name."
+    },
+    {
+      "id": "c3-01a.opening.player.02",
+      "speaker": "player",
+      "text": "Two summers ago, Russ showed his yard crew one silver dollar. Dylan Prokop was on that crew."
+    },
+    {
+      "id": "c3-01a.opening.player.03",
+      "speaker": "player",
+      "text": "At the party, the coins were his grandfather's. At the police station, he'd bought them there. Both can't be true."
+    },
+    {
+      "id": "c3-01a.opening.player.04",
+      "speaker": "player",
+      "text": "His phone went dark at half past twelve and came back on in Ironbridge."
+    },
+    {
+      "id": "c3-01a.opening.player.05",
+      "speaker": "player",
+      "text": "A straight bruise across the cheekbone. Not the edge of a stair."
+    },
+    {
+      "id": "c3-01a.opening.player.06",
+      "speaker": "player",
+      "text": "The flashlight was in the ditch, with Russ's blood on the lens."
+    },
+    {
+      "id": "c3-01a.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Demchuk, what happened at ten past one?"
+    },
+    {
+      "id": "c3-01a.direct.demchuk.01",
+      "speaker": "demchuk",
+      "text": "The back door went. I got to the bottom of the stairs and something came out of the dark and hit me across the face. Then I was on the floor and he was standing over me.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.direct.player.02",
+      "speaker": "player",
+      "text": "What did he say to you?"
+    },
+    {
+      "id": "c3-01a.direct.demchuk.02",
+      "speaker": "demchuk",
+      "text": "\"You know the combination, Russ.\" He used my name. I opened the safe with blood in my eye.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.direct.player.03",
+      "speaker": "player",
+      "text": "You told the first officer six foot something. Why?"
+    },
+    {
+      "id": "c3-01a.direct.demchuk.03",
+      "speaker": "demchuk",
+      "text": "Because I was flat on my back. Once he was standing over me, he didn't seem big. Just loud."
+    },
+    {
+      "id": "c3-01a.direct.player.04",
+      "speaker": "player",
+      "text": "Who knew about your father's coins?"
+    },
+    {
+      "id": "c3-01a.direct.demchuk.04",
+      "speaker": "demchuk",
+      "text": "My sister, my accountant, and whoever was at the yard barbecue two summers ago. I showed the crew the 1930-something one. The kid washing trucks asked what it was worth."
+    },
+    {
+      "id": "c3-01a.cross.feist.01",
+      "speaker": "feist",
+      "text": "It was dark, you were struck almost at once, and he wore a balaclava. You never saw his face."
+    },
+    {
+      "id": "c3-01a.cross.demchuk.01",
+      "speaker": "demchuk",
+      "text": "No. I never saw his face."
+    },
+    {
+      "id": "c3-01a.cross.feist.02",
+      "speaker": "feist",
+      "text": "At 1:40 a.m. you told Constable Reyes the man was \"six one, maybe more\". Fresh, that night."
+    },
+    {
+      "id": "c3-01a.cross.demchuk.02",
+      "speaker": "demchuk",
+      "text": "I told him I was on the floor! He wrote the number down and not the floor.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.cross.feist.03",
+      "speaker": "feist",
+      "text": "Your sister, your accountant, a dozen men at a barbecue, and anyone any of them ever told. Anybody could have known about those coins, Mr. Demchuk."
+    },
+    {
+      "id": "c3-01a.cross.demchuk.03",
+      "speaker": "demchuk",
+      "text": "Anybody didn't call me Russ in my own basement!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.cross.demchuk.04",
+      "speaker": "demchuk",
+      "text": "Somebody who knew me did it. That much I know."
+    },
+    {
+      "id": "c3-01a.broken.demchuk.01",
+      "speaker": "demchuk",
+      "text": "I don't know who it was! All right? I don't know. I want it to be somebody so it's over. I want my dad's coins back.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01a.direct.player.05",
+      "speaker": "player",
+      "text": "Constable Reyes, what did you find?"
+    },
+    {
+      "id": "c3-01a.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "Back door forced at the latch. Mr. Demchuk at the kitchen table holding a tea towel to his eye. The safe open in the basement, empty."
+    },
+    {
+      "id": "c3-01a.direct.player.06",
+      "speaker": "player",
+      "text": "You wrote \"six one, maybe more\". How did you get that?"
+    },
+    {
+      "id": "c3-01a.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "I asked how tall. He said six foot something. I should have written down that he was on the floor when he saw him. I didn't."
+    },
+    {
+      "id": "c3-01a.cross.feist.04",
+      "speaker": "feist",
+      "text": "Constable, \"six one, maybe more\". Those were his words, and you wrote them down within half an hour."
+    },
+    {
+      "id": "c3-01a.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "Those were his words."
+    },
+    {
+      "id": "c3-01a.cross.feist.05",
+      "speaker": "feist",
+      "text": "You asked a concussed man one question and wrote down one number. Close it on the street, Constable?"
+    },
+    {
+      "id": "c3-01a.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "I wrote down what he said! I write everything down now!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "I wrote down exactly what he told me."
+    },
+    {
+      "id": "c3-01a.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Breck, what did the accused sell you?"
+    },
+    {
+      "id": "c3-01a.direct.breck.01",
+      "speaker": "breck",
+      "text": "Three silver dollars, in flips, each with a date in pencil. Two hundred and ten dollars. I took his licence and his picture, like I do everybody."
+    },
+    {
+      "id": "c3-01a.direct.player.08",
+      "speaker": "player",
+      "text": "Did he come back?"
+    },
+    {
+      "id": "c3-01a.direct.breck.02",
+      "speaker": "breck",
+      "text": "The next Thursday, with four more. I'd seen the police bulletin by then. I said come back tomorrow, and called the police. He didn't come back."
+    },
+    {
+      "id": "c3-01a.cross.feist.06",
+      "speaker": "feist",
+      "text": "He gave you his own driver's licence and stood for a photograph. Burglars don't usually do that, do they?"
+    },
+    {
+      "id": "c3-01a.cross.breck.01",
+      "speaker": "breck",
+      "text": "The smart ones don't. I get all kinds."
+    },
+    {
+      "id": "c3-01a.direct.player.09",
+      "speaker": "player",
+      "text": "Ms. Lemay, did you see the accused with coins at your party?"
+    },
+    {
+      "id": "c3-01a.direct.kenzie.01",
+      "speaker": "kenzie",
+      "text": "He came in with an album under his arm and showed everybody. He said his grandpa left them to him."
+    },
+    {
+      "id": "c3-01a.direct.player.10",
+      "speaker": "player",
+      "text": "Was anyone at your party selling things out of a backpack?"
+    },
+    {
+      "id": "c3-01a.direct.kenzie.02",
+      "speaker": "kenzie",
+      "text": "No. It was my roommate's birthday. There was a cake shaped like a frog."
+    },
+    {
+      "id": "c3-01a.cross.feist.07",
+      "speaker": "feist",
+      "text": "How much had you had to drink by the time you saw this album, Ms. Lemay?"
+    },
+    {
+      "id": "c3-01a.cross.kenzie.01",
+      "speaker": "kenzie",
+      "text": "Some. I know what I saw, though. He wouldn't let anyone touch them."
+    },
+    {
+      "id": "c3-01a.cross.feist.08",
+      "speaker": "feist",
+      "text": "You were hosting forty people. You can't possibly know everyone who walked in and out of your house that night."
+    },
+    {
+      "id": "c3-01a.cross.kenzie.02",
+      "speaker": "kenzie",
+      "text": "I don't know everyone! I just know what Dylan said!",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01a.cross.kenzie.03",
+      "speaker": "kenzie",
+      "text": "I know he arrived with the album. I let him in."
+    },
+    {
+      "id": "c3-01a.direct.player.11",
+      "speaker": "player",
+      "text": "Detective, what did the accused say when he was arrested?"
+    },
+    {
+      "id": "c3-01a.direct.brightwater.01",
+      "speaker": "brightwater",
+      "text": "After his caution and a call to his lawyer, he said he bought three coins at a party on Quarter Street for a hundred dollars from a man with a backpack. He couldn't give a name."
+    },
+    {
+      "id": "c3-01a.direct.player.12",
+      "speaker": "player",
+      "text": "Did you find the rest of the collection?"
+    },
+    {
+      "id": "c3-01a.direct.brightwater.02",
+      "speaker": "brightwater",
+      "text": "No. We searched his room and his girlfriend's apartment under warrant. No albums, no cash, no balaclava."
+    },
+    {
+      "id": "c3-01a.cross.feist.09",
+      "speaker": "feist",
+      "text": "No albums, no cash, no balaclava, no fingerprints, no witness who saw his face. Have I left anything out, Detective?"
+    },
+    {
+      "id": "c3-01a.cross.brightwater.01",
+      "speaker": "brightwater",
+      "text": "The coins he sold. And the phone."
+    },
+    {
+      "id": "c3-01a.exhibit.feist.01",
+      "speaker": "feist",
+      "text": "\"Six one, maybe more.\" My client is five foot eight, my Lord."
+    },
+    {
+      "id": "c3-01a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The purchase book, my Lord. Three coins on the Saturday. Four more the next Thursday."
+    },
+    {
+      "id": "c3-01a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Dark for two hours, my Lord, and back on in Ironbridge."
+    },
+    {
+      "id": "c3-01a.exhibit.player.03",
+      "speaker": "player",
+      "text": "A straight bruise, and nothing else. No fall."
+    },
+    {
+      "id": "c3-01a.exhibit.player.04",
+      "speaker": "player",
+      "text": "Russ Demchuk's blood on the lens ring."
+    },
+    {
+      "id": "c3-01a.direct.feist.01",
+      "speaker": "feist",
+      "text": "Ms. Voight, where was Dylan that night?"
+    },
+    {
+      "id": "c3-01a.direct.shaylene.01",
+      "speaker": "shaylene",
+      "text": "At my place in Westbank. We watched a movie and went to sleep around midnight. He was there in the morning."
+    },
+    {
+      "id": "c3-01a.cross.player.01",
+      "speaker": "player",
+      "text": "His phone came back on at 2:47 a.m. in Ironbridge, Ms. Voight. Not Westbank."
+    },
+    {
+      "id": "c3-01a.cross.shaylene.01",
+      "speaker": "shaylene",
+      "text": "I... was asleep. I don't know where his phone was.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01a.cross.player.02",
+      "speaker": "player",
+      "text": "You were asleep by midnight. You can't say where he was at one in the morning."
+    },
+    {
+      "id": "c3-01a.cross.shaylene.02",
+      "speaker": "shaylene",
+      "text": "He was there when I woke up! That's what I know!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.cross.shaylene.03",
+      "speaker": "shaylene",
+      "text": "He was there at midnight and he was there in the morning."
+    },
+    {
+      "id": "c3-01a.broken.shaylene.01",
+      "speaker": "shaylene",
+      "text": "He went out. Around half past twelve. He said he had to help a friend with something and to go back to sleep. He came back before it got light and had a shower. I didn't ask. I didn't want to ask.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01a.direct.feist.02",
+      "speaker": "feist",
+      "text": "Dylan, where did you get the coins?"
+    },
+    {
+      "id": "c3-01a.direct.prokop.01",
+      "speaker": "prokop",
+      "text": "A guy at a party on Quarter Street had a backpack full of stuff. I gave him a hundred bucks for three coins. I didn't know they were stolen."
+    },
+    {
+      "id": "c3-01a.direct.feist.03",
+      "speaker": "feist",
+      "text": "Were you in Ironbridge that night?"
+    },
+    {
+      "id": "c3-01a.direct.prokop.02",
+      "speaker": "prokop",
+      "text": "No. I was at Shay's. My phone dies all the time. It's a garbage phone."
+    },
+    {
+      "id": "c3-01a.cross.player.03",
+      "speaker": "player",
+      "text": "At the party you told Ms. Lemay and a room full of people that your grandpa left you those coins."
+    },
+    {
+      "id": "c3-01a.cross.prokop.01",
+      "speaker": "prokop",
+      "text": "I was... showing off. You say stuff at parties.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01a.cross.player.04",
+      "speaker": "player",
+      "text": "You bought three coins. Then you went back to the coin shop with four more."
+    },
+    {
+      "id": "c3-01a.cross.prokop.02",
+      "speaker": "prokop",
+      "text": "I... the guy had more. I bought more off him later.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01a.cross.player.05",
+      "speaker": "player",
+      "text": "Two summers ago you washed trucks at Demchuk Transport. You were at the barbecue when Mr. Demchuk showed the crew his father's silver dollar."
+    },
+    {
+      "id": "c3-01a.cross.prokop.03",
+      "speaker": "prokop",
+      "text": "Lots of guys were there."
+    },
+    {
+      "id": "c3-01a.cross.player.06",
+      "speaker": "player",
+      "text": "A stranger with a backpack, no name, a hundred dollars, and you sold them nine days later for two hundred and ten. That's your story?"
+    },
+    {
+      "id": "c3-01a.cross.prokop.04",
+      "speaker": "prokop",
+      "text": "It's what happened! I'm not a genius, okay? I got lucky on some coins!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.cross.prokop.05",
+      "speaker": "prokop",
+      "text": "I bought them. I sold them. That's all."
+    },
+    {
+      "id": "c3-01a.broken.prokop.01",
+      "speaker": "prokop",
+      "text": "I drove. Okay? I drove. I didn't go in. Jace said the old man was in Winnipeg. He said nobody'd be home. I heard Russ yelling from the car and I just sat there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-01a.closing.player.01",
+      "speaker": "player",
+      "text": "Whoever was in that basement knew Russ Demchuk's name, his safe and his father's coins. Dylan Prokop knew all three."
+    },
+    {
+      "id": "c3-01a.closing.player.02",
+      "speaker": "player",
+      "text": "His phone went dark half an hour before the break-in and came back on two kilometres from the house."
+    },
+    {
+      "id": "c3-01a.closing.player.03",
+      "speaker": "player",
+      "text": "His grandfather's coins at the party; a stranger's coins at the police station. An explanation that changes with the audience can't reasonably be true."
+    },
+    {
+      "id": "c3-01a.closing.player.04",
+      "speaker": "player",
+      "text": "A flashlight across the face, then the safe. That's violence to rob a man in his own home."
+    },
+    {
+      "id": "c3-01a.closing.feist.01",
+      "speaker": "feist",
+      "text": "Six foot one, written down by a careful officer half an hour after it happened. Dylan Prokop is five foot eight."
+    },
+    {
+      "id": "c3-01a.closing.feist.02",
+      "speaker": "feist",
+      "text": "He sold them under his own name with his picture taken. That's a young man who didn't know they were stolen."
+    },
+    {
+      "id": "c3-01a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "The accused knew the complainant, knew of the collection, had his telephone dark for the hours in question, and has given two accounts of the coins that cannot both be true. I am satisfied beyond a reasonable doubt. Guilty of break and enter of a dwelling and of robbery."
+    },
+    {
+      "id": "c3-01a.outcome.demchuk.01",
+      "speaker": "demchuk",
+      "text": "Thank you. Now can somebody ask him where the albums are?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Venn wrote \"cannot both be true\" in his notes before Feist finished her cross. You set that up on day one. Good."
+    },
+    {
+      "id": "c3-01a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "On the accused's plea, guilty of possession of property obtained by crime over five thousand dollars. The other counts are withdrawn."
+    },
+    {
+      "id": "c3-01a.outcome.demchuk.02",
+      "speaker": "demchuk",
+      "text": "Four albums came back. Two are gone. I'll take four.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-01a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Somebody hit that man with a flashlight, and nobody's been convicted of it. It was still the right deal for him. Make sure you know why."
+    },
+    {
+      "id": "c3-01a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The charges are withdrawn."
+    },
+    {
+      "id": "c3-01a.outcome.demchuk.03",
+      "speaker": "demchuk",
+      "text": "So that's it. He keeps my dad's coins.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "If you couldn't prove it, you couldn't. Go and tell Mr. Demchuk yourself, and tell him the file stays open."
+    },
+    {
+      "id": "c3-01a.outcome.venn.04",
+      "speaker": "venn",
+      "text": "I have a description of a man six foot one, an accused five foot eight, and no one who saw a face. The possession is troubling, but the explanation might reasonably be true. Not guilty."
+    },
+    {
+      "id": "c3-01a.outcome.prokop.01",
+      "speaker": "prokop",
+      "text": "Thank you, my Lord."
+    },
+    {
+      "id": "c3-01a.outcome.demchuk.04",
+      "speaker": "demchuk",
+      "text": "He walks out the front door with my dad's coins somewhere in a drawer.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-01a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Six foot one beat you. Next time, deal with the worst line in the police report before the defence reads it out.",
+      "emotion": "stern"
+    }
+  ]
+}

@@ -1,0 +1,1675 @@
+{
+  "id": "d3-10b-the-hoist",
+  "title": "Marchand v. Corrigan Developments",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Negligence: two deaths on Riverside Drive",
+    "summary": "On a windy Saturday in May, the top of the material hoist on the side of the Meridian, Corrigan Developments' 32-storey condominium tower downtown, tore loose from the building. Six mast sections fell across the sidewalk hoarding onto the bus shelter on Riverside Drive. Lily Marchand, 22, a nursing student, and Arnold Bexley, 67, a retired transit driver, were killed. The hoist belonged to Talbot Hoist Rentals, which erected, inspected and ran it; Talbot has paid its insurance limit and gone under. The families are suing Corrigan for the rest. Their case: Corrigan's project manager pushed back the hoist's monthly tie-in inspection so it wouldn't interrupt the tower's pre-sale launch. Corrigan is Ostrander Bell's biggest client.",
+    "client": "corrigan",
+    "prepDays": 7,
+    "lines": [
+      "d3-10b.intake.ostrander.01",
+      "d3-10b.intake.amadi.01",
+      "d3-10b.intake.player.01",
+      "d3-10b.intake.amadi.02",
+      "d3-10b.intake.corrigan.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-10b.outcome.rao.01",
+      "d3-10b.outcome.corrigan.01",
+      "d3-10b.outcome.ostrander.01",
+      "d3-10b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-10b.outcome.rao.02",
+      "d3-10b.outcome.corrigan.02",
+      "d3-10b.outcome.ostrander.02",
+      "d3-10b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-10b.outcome.rao.03",
+      "d3-10b.outcome.corrigan.03",
+      "d3-10b.outcome.ostrander.03",
+      "d3-10b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "ostrander",
+      "name": "Hugh Ostrander",
+      "role": "senior partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "counsel for the families",
+      "recurring": true
+    },
+    {
+      "id": "corrigan",
+      "name": "Vivian Corrigan",
+      "role": "your client, chief executive, Corrigan Developments"
+    },
+    {
+      "id": "marchand",
+      "name": "Paul Marchand",
+      "role": "Lily Marchand's father"
+    },
+    {
+      "id": "halloran",
+      "name": "Wade Halloran",
+      "role": "project manager, Corrigan Developments"
+    },
+    {
+      "id": "thorvaldson",
+      "name": "Gail Thorvaldson",
+      "role": "inspector, Northmark Occupational Safety"
+    },
+    {
+      "id": "sadowski",
+      "name": "Morley Sadowski",
+      "role": "lead inspector, Talbot Hoist Rentals"
+    },
+    {
+      "id": "kasprzak",
+      "name": "Dr. Oren Kasprzak",
+      "role": "structural engineer, metal fatigue"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:email"
+    ],
+    "themes": [
+      {
+        "id": "launch",
+        "label": "The launch",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "d3-10b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "in-charge",
+        "label": "Who was in charge",
+        "issues": [
+          "control"
+        ],
+        "lines": [
+          "d3-10b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "bus-stop",
+        "label": "A bus stop",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "d3-10b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "control",
+      "name": "Took control",
+      "question": "Did Corrigan take control of how the hoist was inspected, rather than leaving it to Talbot?",
+      "start": 57
+    },
+    {
+      "id": "knew",
+      "name": "Knew the risk",
+      "question": "Did Corrigan know, or should it have known, that the hoist was unsafe to keep running?",
+      "start": 50
+    },
+    {
+      "id": "cause",
+      "name": "The cause",
+      "question": "Did the postponed inspection cause the collapse?",
+      "start": 54
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-vivian",
+        "label": "Meet Vivian Corrigan at the Meridian",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The hoist is gone; the hole in the hoarding is still there.",
+        "summary": "Vivian hired Talbot because they're the biggest hoist company in the province. Halloran runs the site; he reports to the vice-president of construction, Graham Pike. She knew nothing about the inspection date until after the collapse. She gives you Halloran's email herself, before you ask: it was produced to the families months ago.",
+        "reveals": [
+          "fact:email",
+          "fact:pike"
+        ],
+        "lines": [
+          "d3-10b.lead.corrigan.01"
+        ]
+      },
+      {
+        "id": "contract",
+        "label": "Read Talbot's rental agreement",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Kwan says page nineteen.",
+        "summary": "Page 19, clause 11.2: \"The Lessor shall be solely responsible for erection, tie-ins, inspection, maintenance and wind shutdown of the Equipment. The Lessee shall provide access as the Lessor reasonably requires.\" Talbot set the 30-day inspection schedule and kept the keys to the hoist's controls.",
+        "reveals": [
+          "ev:contract"
+        ],
+        "lines": [
+          "d3-10b.lead.player.01"
+        ]
+      },
+      {
+        "id": "sadowski",
+        "label": "Talk to Talbot's lead inspector",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Talbot is gone. Its inspector is not.",
+        "summary": "Morley Sadowski got Halloran's request on the Tuesday and texted back: \"Monday's fine. Tie-ins visually checked last week, all good.\" He did the March inspection himself. He'll testify if subpoenaed, and he'd rather not.",
+        "reveals": [
+          "ev:dunphy-ok"
+        ],
+        "lines": [
+          "d3-10b.lead.sadowski.01"
+        ]
+      },
+      {
+        "id": "engineer",
+        "label": "Retain a fatigue engineer",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "How old were the cracks?",
+        "summary": "Dr. Oren Kasprzak examines the failed tie-in collar. The bolts show fatigue cracks with beach marks that took at least ten weeks to grow, so they were there and visible under dye at Talbot's March inspection, which passed them. A visual check like the one Talbot planned for Thursday wouldn't have found them either; it took dye penetrant to see them. The gust that afternoon hit 104 km/h at the airport station, far past the 60 km/h at which Talbot's own manual says to park the hoist at the bottom. It was still running.",
+        "reveals": [
+          "ev:fatigue",
+          "ev:gust"
+        ],
+        "lines": [
+          "d3-10b.lead.kasprzak.01"
+        ]
+      },
+      {
+        "id": "pike",
+        "label": "Find out about Graham Pike",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Did the vice-president ever answer?",
+        "summary": "Pike's email shows Halloran's message delivered and opened the Wednesday night. No reply. Pike says he read it on his phone at his daughter's recital and assumed Talbot had agreed. He didn't object. He didn't approve.",
+        "reveals": [
+          "ev:pike-read"
+        ],
+        "lines": [
+          "d3-10b.lead.player.02"
+        ]
+      },
+      {
+        "id": "neighbours",
+        "label": "Ask the businesses on Riverside Drive",
+        "kind": "interview",
+        "days": 2,
+        "teaser": "Did anyone complain about the hoist?",
+        "summary": "A coffee shop owner who hated the dust and a dry cleaner who hated the noise. Nobody ever saw anything wrong with the hoist.",
+        "reveals": [],
+        "lines": [
+          "d3-10b.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-bridge",
+      "label": "Keep out Halloran's bridge history",
+      "argument": "The families want to put in the Ninth Street bridge prosecution, where Wade Halloran, then at Corrigan Civil, had the lifeline taken down and texted the pump operator to pull the rail because the truck was costing money. It's a different company, a different job, and a different hazard. Its only use is to say Halloran is the sort of man who cuts corners, so he did here. That's propensity, and it's unfair to Corrigan Developments.",
+      "requires": [
+        "fact:email"
+      ],
+      "grantedLines": [
+        "d3-10b.motion.rao.01"
+      ],
+      "deniedLines": [
+        "d3-10b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle",
+    "terms": "Corrigan pays the two families $2.4 million between them, on top of Talbot's insurance. No admission of liability, and no confidentiality clause.",
+    "pressure": {
+      "ids": [
+        "ev:contract",
+        "ev:fatigue",
+        "ev:dunphy-ok",
+        "ev:pike-read"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-10b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "talbots-hoist",
+      "label": "Talbot's hoist",
+      "summary": "Talbot owned the hoist, built it, inspected it, and decided in writing when to inspect it. Corrigan provided access, as the contract said.",
+      "requires": [
+        "ev:contract"
+      ],
+      "shift": {
+        "control": -3
+      },
+      "themes": [
+        {
+          "id": "clause-11",
+          "label": "Clause 11.2",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d3-10b.opening.player.01"
+          ]
+        },
+        {
+          "id": "mondays-fine",
+          "label": "\"Monday's fine\"",
+          "issues": [
+            "control",
+            "knew"
+          ],
+          "lines": [
+            "d3-10b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old-cracks",
+      "label": "Old cracks",
+      "summary": "The bolts had been cracking for ten weeks. Talbot's March inspection passed them, and the visual check postponed from Thursday would have passed them again.",
+      "requires": [
+        "ev:fatigue"
+      ],
+      "shift": {
+        "cause": -3
+      },
+      "themes": [
+        {
+          "id": "beach-marks",
+          "label": "Ten weeks",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d3-10b.opening.player.03"
+          ]
+        },
+        {
+          "id": "wouldnt-find",
+          "label": "Wouldn't have found it",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d3-10b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-wind",
+      "label": "The wind",
+      "summary": "A gust far past the hoist's wind limit brought it down, on a day Talbot's own manual said to park it.",
+      "shift": {
+        "cause": -1
+      },
+      "themes": [
+        {
+          "id": "gust",
+          "label": "A record gust",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d3-10b.opening.player.05"
+          ]
+        },
+        {
+          "id": "shutdown",
+          "label": "Talbot's call",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "d3-10b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "marchand",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 90,
+      "direct": [
+        {
+          "id": "mar-lily",
+          "topic": "Lily",
+          "lines": [
+            "d3-10b.direct.marr.01",
+            "d3-10b.direct.marchand.01"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        },
+        {
+          "id": "mar-sign",
+          "topic": "The sign",
+          "lines": [
+            "d3-10b.direct.marr.02",
+            "d3-10b.direct.marchand.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mar-x-kind",
+          "kind": "question",
+          "topic": "Ms. Corrigan",
+          "lines": [
+            "d3-10b.cross.player.01",
+            "d3-10b.cross.marchand.01"
+          ],
+          "effects": {
+            "knew": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "halloran",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "hal-email",
+          "topic": "The email",
+          "lines": [
+            "d3-10b.direct.marr.03",
+            "d3-10b.direct.halloran.01"
+          ],
+          "effects": {
+            "knew": 6,
+            "control": 5
+          }
+        },
+        {
+          "id": "hal-why",
+          "topic": "Why",
+          "lines": [
+            "d3-10b.direct.marr.04",
+            "d3-10b.direct.halloran.02"
+          ],
+          "effects": {
+            "knew": 3,
+            "control": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hal-x-dunphy",
+          "kind": "question",
+          "topic": "Who agreed",
+          "lines": [
+            "d3-10b.cross.player.02",
+            "d3-10b.cross.halloran.01"
+          ],
+          "effects": {
+            "control": -4,
+            "knew": -4
+          },
+          "requires": [
+            "ev:dunphy-ok"
+          ]
+        },
+        {
+          "id": "hal-x-pike",
+          "kind": "question",
+          "topic": "No reply",
+          "lines": [
+            "d3-10b.cross.player.03",
+            "d3-10b.cross.halloran.02"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "ev:pike-read"
+          ]
+        },
+        {
+          "id": "hal-x-press",
+          "kind": "press",
+          "topic": "Your call",
+          "lines": [
+            "d3-10b.cross.player.04",
+            "d3-10b.cross.halloran.03"
+          ],
+          "effects": {
+            "control": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-10b.cross.halloran.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-10b.broken.halloran.01"
+        ],
+        "effects": {
+          "control": 7,
+          "knew": 5
+        }
+      }
+    },
+    {
+      "id": "thorvaldson",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "tho-root",
+          "topic": "Root cause",
+          "lines": [
+            "d3-10b.direct.marr.05",
+            "d3-10b.direct.thorvaldson.01"
+          ],
+          "effects": {
+            "cause": 6,
+            "knew": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tho-x-visual",
+          "kind": "question",
+          "topic": "Visual only",
+          "lines": [
+            "d3-10b.cross.player.05",
+            "d3-10b.cross.thorvaldson.01"
+          ],
+          "effects": {
+            "cause": -4
+          },
+          "requires": [
+            "ev:fatigue"
+          ]
+        },
+        {
+          "id": "tho-x-march",
+          "kind": "impeach",
+          "topic": "March",
+          "lines": [
+            "d3-10b.cross.player.06",
+            "d3-10b.cross.thorvaldson.02"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "composure": 30,
+          "credibility": 40,
+          "requires": [
+            "ev:fatigue"
+          ],
+          "after": "said:tho-root"
+        }
+      ]
+    },
+    {
+      "id": "sadowski",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:sadowski"
+      ],
+      "direct": [
+        {
+          "id": "sad-yes",
+          "topic": "Monday",
+          "lines": [
+            "d3-10b.direct.player.01",
+            "d3-10b.direct.sadowski.01"
+          ],
+          "effects": {
+            "control": -5,
+            "knew": -6
+          }
+        },
+        {
+          "id": "sad-march",
+          "topic": "March",
+          "lines": [
+            "d3-10b.direct.player.02",
+            "d3-10b.direct.sadowski.02"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sad-x-pressure",
+          "kind": "question",
+          "topic": "Pressure",
+          "lines": [
+            "d3-10b.cross.marr.01",
+            "d3-10b.cross.sadowski.01"
+          ],
+          "effects": {
+            "control": 4,
+            "knew": 3
+          }
+        },
+        {
+          "id": "sad-x-press",
+          "kind": "press",
+          "topic": "Your call",
+          "lines": [
+            "d3-10b.cross.marr.02",
+            "d3-10b.cross.sadowski.02"
+          ],
+          "effects": {
+            "control": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-10b.cross.sadowski.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-10b.broken.sadowski.01"
+        ],
+        "effects": {
+          "control": 6,
+          "knew": 3
+        }
+      }
+    },
+    {
+      "id": "kasprzak",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:engineer"
+      ],
+      "direct": [
+        {
+          "id": "kas-age",
+          "topic": "How old",
+          "lines": [
+            "d3-10b.direct.player.03",
+            "d3-10b.direct.kasprzak.01"
+          ],
+          "effects": {
+            "cause": -5
+          }
+        },
+        {
+          "id": "kas-visual",
+          "topic": "Thursday",
+          "lines": [
+            "d3-10b.direct.player.04",
+            "d3-10b.direct.kasprzak.02"
+          ],
+          "effects": {
+            "cause": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kas-x-monday",
+          "kind": "question",
+          "topic": "Down for the day",
+          "lines": [
+            "d3-10b.cross.marr.03",
+            "d3-10b.cross.kasprzak.01"
+          ],
+          "effects": {
+            "cause": 1
+          }
+        },
+        {
+          "id": "kas-x-wind",
+          "kind": "question",
+          "topic": "The wind",
+          "lines": [
+            "d3-10b.cross.marr.04",
+            "d3-10b.cross.kasprzak.02"
+          ],
+          "effects": {
+            "cause": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "corrigan",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "cor-hired",
+          "topic": "Why Talbot",
+          "lines": [
+            "d3-10b.direct.player.05",
+            "d3-10b.direct.corrigan.01"
+          ],
+          "effects": {
+            "control": -3
+          }
+        },
+        {
+          "id": "cor-funeral",
+          "topic": "After",
+          "lines": [
+            "d3-10b.direct.player.06",
+            "d3-10b.direct.corrigan.02"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "cor-x-halloran",
+          "kind": "question",
+          "topic": "Halloran",
+          "lines": [
+            "d3-10b.cross.marr.05",
+            "d3-10b.cross.corrigan.01"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "excludedBy": "exclude-bridge"
+        },
+        {
+          "id": "cor-x-press",
+          "kind": "press",
+          "topic": "The launch",
+          "lines": [
+            "d3-10b.cross.marr.06",
+            "d3-10b.cross.corrigan.02"
+          ],
+          "effects": {
+            "knew": 3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-10b.cross.corrigan.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-10b.broken.corrigan.01"
+        ],
+        "effects": {
+          "control": 5,
+          "knew": 6
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "email-ex",
+      "name": "Halloran's May 6 email",
+      "description": "\"Talbot wants the hoist down Thursday for the 30-day tie-in inspection. Launch is Friday and we need it for the show suite. Pushing to Monday unless you object.\" Opened by G. Pike, Wednesday, 9:41 p.m. No reply.",
+      "side": "claim",
+      "through": [
+        "halloran",
+        "corrigan",
+        "sadowski"
+      ],
+      "effects": {
+        "knew": 4,
+        "control": 4
+      },
+      "lines": [
+        "d3-10b.exhibit.marr.01"
+      ]
+    },
+    {
+      "id": "bridge-ex",
+      "name": "the Ninth Street bridge prosecution",
+      "description": "Corrigan Civil's guilty plea and $180,000 fine for failing to keep fall protection on the Ninth Street bridge. The inspector's report: the lifeline came down on the superintendent's signed order, and he texted the pump operator to pull the rail. Superintendent: W. Halloran.",
+      "side": "claim",
+      "through": [
+        "halloran",
+        "corrigan"
+      ],
+      "effects": {
+        "knew": 5
+      },
+      "lines": [
+        "d3-10b.exhibit.marr.02"
+      ],
+      "excludedBy": "exclude-bridge"
+    },
+    {
+      "id": "report-ex",
+      "name": "the Occupational Safety report",
+      "description": "Root cause: fatigue failure of tie-in collar bolts in high wind; 30-day inspection overdue, postponed \"at the owner's request\".",
+      "side": "claim",
+      "through": [
+        "thorvaldson",
+        "kasprzak"
+      ],
+      "effects": {
+        "cause": 4,
+        "knew": 2
+      },
+      "lines": [
+        "d3-10b.exhibit.marr.03"
+      ]
+    },
+    {
+      "id": "contract-ex",
+      "name": "clause 11.2 of Talbot's contract",
+      "description": "\"The Lessor shall be solely responsible for erection, tie-ins, inspection, maintenance and wind shutdown of the Equipment.\"",
+      "side": "defence",
+      "through": [
+        "corrigan",
+        "halloran",
+        "sadowski"
+      ],
+      "effects": {
+        "control": -6
+      },
+      "requires": [
+        "ev:contract"
+      ],
+      "lines": [
+        "d3-10b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "text-ex",
+      "name": "Sadowski's text",
+      "description": "Tuesday, May 6, 4:18 p.m.: \"Monday's fine. Tie-ins visually checked last week, all good.\"",
+      "side": "defence",
+      "through": [
+        "sadowski",
+        "halloran"
+      ],
+      "effects": {
+        "control": -4,
+        "knew": -6
+      },
+      "requires": [
+        "ev:dunphy-ok"
+      ],
+      "lines": [
+        "d3-10b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "bolts-ex",
+      "name": "the fatigued bolts",
+      "description": "Tie-in collar bolts, sectioned: fatigue beach marks showing at least ten weeks of crack growth; visible under dye at the March quarterly test.",
+      "side": "defence",
+      "through": [
+        "kasprzak",
+        "thorvaldson",
+        "sadowski"
+      ],
+      "effects": {
+        "cause": -6
+      },
+      "requires": [
+        "ev:fatigue"
+      ],
+      "lines": [
+        "d3-10b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "gust-ex",
+      "name": "the airport weather record",
+      "description": "Saturday, May 10, 3:12 p.m.: gust 104 km/h. Talbot's operating manual: stop the hoist and park it at the bottom when the wind passes 60 km/h.",
+      "side": "defence",
+      "through": [
+        "kasprzak",
+        "thorvaldson"
+      ],
+      "effects": {
+        "cause": -3
+      },
+      "requires": [
+        "ev:gust"
+      ],
+      "lines": [
+        "d3-10b.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-clause",
+      "party": "defence",
+      "label": "Solely responsible",
+      "issue": "control",
+      "delta": -5,
+      "needs": [
+        "exhibit:contract-ex"
+      ],
+      "lines": [
+        "d3-10b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-rings",
+      "party": "defence",
+      "label": "Ten weeks of rings",
+      "issue": "cause",
+      "delta": -6,
+      "needs": [
+        "exhibit:bolts-ex"
+      ],
+      "lines": [
+        "d3-10b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-dunphy",
+      "party": "defence",
+      "label": "\"My call\"",
+      "issue": "control",
+      "delta": -4,
+      "needs": [
+        "said:sad-yes"
+      ],
+      "lines": [
+        "d3-10b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-asked",
+      "party": "defence",
+      "label": "He asked the expert",
+      "issue": "knew",
+      "delta": -13,
+      "needs": [
+        "exhibit:text-ex"
+      ],
+      "lines": [
+        "d3-10b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-gust",
+      "party": "defence",
+      "label": "Out of service",
+      "issue": "cause",
+      "delta": -3,
+      "needs": [
+        "exhibit:gust-ex"
+      ],
+      "lines": [
+        "d3-10b.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-launch",
+      "party": "claim",
+      "label": "Launch is Friday",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:email-ex"
+      ],
+      "lines": [
+        "d3-10b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "c-request",
+      "party": "claim",
+      "label": "At the owner's request",
+      "issue": "control",
+      "delta": 5,
+      "needs": [
+        "said:hal-email"
+      ],
+      "lines": [
+        "d3-10b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "c-root",
+      "party": "claim",
+      "label": "Root cause",
+      "issue": "cause",
+      "delta": 4,
+      "needs": [
+        "said:tho-root"
+      ],
+      "lines": [
+        "d3-10b.closing.marr.03"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-10b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-10b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-10b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d3-01a-bridge-deck"
+      ],
+      "lines": [
+        "d3-10b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "d3-10b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "d3-10b.recall.marr.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "hard-hat",
+    "name": "A white hard hat",
+    "description": "A white Corrigan Developments hard hat with \"MERIDIAN\" on the brim and two small stickers inside the shell: a lily and a bus. Vivian left it on your desk with a note: \"So someone remembers what it cost.\""
+  },
+  "lines": [
+    {
+      "id": "d3-10b.intake.ostrander.01",
+      "speaker": "ostrander",
+      "text": "Vivian's father was my first client. Her company pays for this floor. I don't need to tell you what Friday's vote looks like if we lose her."
+    },
+    {
+      "id": "d3-10b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "He doesn't need to, and he just did. The law's on our side on paper: an owner who hires a competent contractor usually isn't liable for the contractor's mistakes, unless the owner took control of the work or knew about the danger. Marr will say Corrigan did both."
+    },
+    {
+      "id": "d3-10b.intake.player.01",
+      "speaker": "player",
+      "text": "And the project manager?"
+    },
+    {
+      "id": "d3-10b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Wade Halloran. Find out what he did, who knew, and whether it mattered. And remember there are two families in the gallery who'll be there every day."
+    },
+    {
+      "id": "d3-10b.intake.corrigan.01",
+      "speaker": "corrigan",
+      "text": "I've built in this city for thirty years. We hired the best hoist company in the province and paid them to keep it safe. I go to sleep thinking about that girl. That doesn't make it our fault.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-10b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Rental agreements for hoists are thirty pages, and the inspection clause is always on page nineteen. I'll find out whose job it was in writing."
+    },
+    {
+      "id": "d3-10b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Marr has to prove the missed inspection caused the fall. If the cracks were there before the last inspection Talbot did do, the skipped one wouldn't have changed anything."
+    },
+    {
+      "id": "d3-10b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Justice Rao reads the expert reports twice before trial. Give her an engineer who can explain fatigue cracks to a judge in one breath."
+    },
+    {
+      "id": "d3-10b.recall.player.01",
+      "speaker": "player",
+      "text": "Wade Halloran. On the Ninth Street bridge he had the rail pulled for a pump truck, and the foreman was the one charged. Now he's running a tower."
+    },
+    {
+      "id": "d3-10b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. Two families, one email. I'll try to be brief, for their sake."
+    },
+    {
+      "id": "d3-10b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. Your firm's biggest client. I imagine the walk back to the office is a long one either way."
+    },
+    {
+      "id": "d3-10b.opening.marr.01",
+      "speaker": "marr",
+      "text": "My Lady, the hoist's inspection was pushed back for one reason: a condominium sales launch."
+    },
+    {
+      "id": "d3-10b.opening.marr.02",
+      "speaker": "marr",
+      "text": "Corrigan's project manager decided when that hoist would be inspected. That isn't leaving it to the experts. That's taking charge."
+    },
+    {
+      "id": "d3-10b.opening.marr.03",
+      "speaker": "marr",
+      "text": "Lily Marchand and Arnold Bexley were waiting for a bus."
+    },
+    {
+      "id": "d3-10b.lead.corrigan.01",
+      "speaker": "corrigan",
+      "text": "Wade wrote that email. I've read it a hundred times. I'd like to know if it mattered, and I'd like the truth even if it's no."
+    },
+    {
+      "id": "d3-10b.lead.player.01",
+      "speaker": "player",
+      "text": "\"Solely responsible for tie-ins, inspection and wind shutdown.\" In Talbot's own contract."
+    },
+    {
+      "id": "d3-10b.lead.sadowski.01",
+      "speaker": "sadowski",
+      "text": "Halloran asked. I said yes. It was my call to make and I made it. I've been sick about it since May."
+    },
+    {
+      "id": "d3-10b.lead.kasprzak.01",
+      "speaker": "kasprzak",
+      "text": "Those cracks were old enough to vote. Talbot's March inspection looked right at them. Thursday's inspection would have looked at them the same way."
+    },
+    {
+      "id": "d3-10b.lead.player.02",
+      "speaker": "player",
+      "text": "Opened, at a recital, and never answered. It's not approval. Marr will say it's worse."
+    },
+    {
+      "id": "d3-10b.lead.player.03",
+      "speaker": "player",
+      "text": "Dust and noise. Nobody saw it coming."
+    },
+    {
+      "id": "d3-10b.motion.rao.01",
+      "speaker": "rao",
+      "text": "Whatever Mr. Halloran did on a bridge for a different company tells me nothing about who controlled this hoist. The bridge history is excluded."
+    },
+    {
+      "id": "d3-10b.motion.rao.02",
+      "speaker": "rao",
+      "text": "Corrigan Developments hired Mr. Halloran knowing what happened on the Ninth Street bridge; the families say that goes to what the company should have known about its own manager. That's a fair use. I'll admit it for that purpose only."
+    },
+    {
+      "id": "d3-10b.offer.marr.01",
+      "speaker": "marr",
+      "text": "Two point four, and they can say what they like about it afterwards. Mr. Marchand would rather have an apology. I told him that isn't something money buys from a developer."
+    },
+    {
+      "id": "d3-10b.opening.player.01",
+      "speaker": "player",
+      "text": "My Lady, clause 11.2 of Talbot's contract: solely responsible for tie-ins, inspection and wind shutdown."
+    },
+    {
+      "id": "d3-10b.opening.player.02",
+      "speaker": "player",
+      "text": "When Corrigan's manager asked, Talbot's own inspector wrote back: \"Monday's fine. All good.\""
+    },
+    {
+      "id": "d3-10b.opening.player.03",
+      "speaker": "player",
+      "text": "The engineer will show you the marks on those bolts, like rings in a tree. Ten weeks of cracking, at least."
+    },
+    {
+      "id": "d3-10b.opening.player.04",
+      "speaker": "player",
+      "text": "Thursday's inspection was a visual check. You can't see those cracks with your eyes."
+    },
+    {
+      "id": "d3-10b.opening.player.05",
+      "speaker": "player",
+      "text": "One hundred and four kilometres an hour at the airport that afternoon, and Talbot's manual says park it at sixty."
+    },
+    {
+      "id": "d3-10b.opening.player.06",
+      "speaker": "player",
+      "text": "Shutting a hoist down for wind was Talbot's job, and Talbot's alone."
+    },
+    {
+      "id": "d3-10b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Marchand, tell the court about your daughter."
+    },
+    {
+      "id": "d3-10b.direct.marchand.01",
+      "speaker": "marchand",
+      "text": "Third year of nursing. She'd done a night shift at Westbank General and she was waiting for the bus home. She texted me she was tired. That's the last thing.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10b.direct.marr.02",
+      "speaker": "marr",
+      "text": "What did you see on the hoarding after?"
+    },
+    {
+      "id": "d3-10b.direct.marchand.02",
+      "speaker": "marchand",
+      "text": "A banner for the condo launch. \"Live above it all.\" They'd hung it the morning before.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10b.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Marchand, I'm very sorry. Did Ms. Corrigan come to see you?"
+    },
+    {
+      "id": "d3-10b.cross.marchand.01",
+      "speaker": "marchand",
+      "text": "She came to the funeral. She stood at the back. I'll give her that."
+    },
+    {
+      "id": "d3-10b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Mr. Halloran, read the court your email of Tuesday, May 6."
+    },
+    {
+      "id": "d3-10b.direct.halloran.01",
+      "speaker": "halloran",
+      "text": "\"Graham, Talbot wants the hoist down Thursday for the 30-day tie-in inspection. Launch is Friday and we need it for the show suite. Pushing to Monday unless you object.\""
+    },
+    {
+      "id": "d3-10b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Why did you push it?"
+    },
+    {
+      "id": "d3-10b.direct.halloran.02",
+      "speaker": "halloran",
+      "text": "Because they'd checked it the week before and we needed the hoist for the launch. That's construction. You juggle."
+    },
+    {
+      "id": "d3-10b.cross.player.02",
+      "speaker": "player",
+      "text": "And Talbot's inspector agreed in writing, \"Monday's fine. All good\"?"
+    },
+    {
+      "id": "d3-10b.cross.halloran.01",
+      "speaker": "halloran",
+      "text": "He did. I asked, he said yes. If he'd said no it'd have been no."
+    },
+    {
+      "id": "d3-10b.cross.player.03",
+      "speaker": "player",
+      "text": "Did Mr. Pike ever answer your email?"
+    },
+    {
+      "id": "d3-10b.cross.halloran.02",
+      "speaker": "halloran",
+      "text": "No. I took that as fine."
+    },
+    {
+      "id": "d3-10b.cross.player.04",
+      "speaker": "player",
+      "text": "You couldn't stop that inspection, Mr. Halloran. Only Talbot could. You asked, and Talbot decided."
+    },
+    {
+      "id": "d3-10b.cross.halloran.03",
+      "speaker": "halloran",
+      "text": "I don't need a lawyer telling me what I could stop on my own site!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-10b.cross.halloran.04",
+      "speaker": "halloran",
+      "text": "I asked Talbot. Talbot said yes."
+    },
+    {
+      "id": "d3-10b.broken.halloran.01",
+      "speaker": "halloran",
+      "text": "Sadowski said yes because I told him the launch was costing us more than his whole contract. He knew what I meant. Everybody on that site knew what I meant. That's how it works.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-10b.direct.marr.05",
+      "speaker": "marr",
+      "text": "Inspector Thorvaldson, what caused the collapse?"
+    },
+    {
+      "id": "d3-10b.direct.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "Fatigue failure of the bolts on the top tie-in collar, in high wind. The 30-day tie-in inspection was overdue, postponed at the owner's request."
+    },
+    {
+      "id": "d3-10b.cross.player.05",
+      "speaker": "player",
+      "text": "Inspector, was Thursday's inspection a visual check or a dye test?"
+    },
+    {
+      "id": "d3-10b.cross.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "Talbot's schedule called it visual. The dye test was quarterly."
+    },
+    {
+      "id": "d3-10b.cross.player.06",
+      "speaker": "player",
+      "text": "Talbot's quarterly dye test in March passed those same bolts. The cracks were already there. Your report doesn't mention it."
+    },
+    {
+      "id": "d3-10b.cross.thorvaldson.02",
+      "speaker": "thorvaldson",
+      "text": "My report... focused on the overdue inspection. The March results were in the appendix.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-10b.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "\"Launch is Friday.\" That's the reason, my Lady, in his own words."
+    },
+    {
+      "id": "d3-10b.exhibit.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Halloran has done this before, my Lady. Corrigan knew it when they put him on the Meridian."
+    },
+    {
+      "id": "d3-10b.exhibit.marr.03",
+      "speaker": "marr",
+      "text": "\"At the owner's request.\" The province's own words."
+    },
+    {
+      "id": "d3-10b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Clause 11.2. Solely responsible."
+    },
+    {
+      "id": "d3-10b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Talbot's answer, my Lady. \"Monday's fine.\""
+    },
+    {
+      "id": "d3-10b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Look at the rings, my Lady. Ten weeks of them."
+    },
+    {
+      "id": "d3-10b.exhibit.player.04",
+      "speaker": "player",
+      "text": "One hundred and four. Talbot's manual says park it at sixty."
+    },
+    {
+      "id": "d3-10b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Sadowski, who decided to move the inspection to Monday?"
+    },
+    {
+      "id": "d3-10b.direct.sadowski.01",
+      "speaker": "sadowski",
+      "text": "I did. Halloran asked. It was my schedule and my call. I'd looked at the tie-ins the week before."
+    },
+    {
+      "id": "d3-10b.direct.player.02",
+      "speaker": "player",
+      "text": "Who did the March dye test on those bolts?"
+    },
+    {
+      "id": "d3-10b.direct.sadowski.02",
+      "speaker": "sadowski",
+      "text": "Me. I passed them. I've looked at the photos since. I should have seen it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10b.cross.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Halloran told you the launch was costing more than your whole contract, didn't he?"
+    },
+    {
+      "id": "d3-10b.cross.sadowski.01",
+      "speaker": "sadowski",
+      "text": "He said something like that. Clients always do."
+    },
+    {
+      "id": "d3-10b.cross.marr.02",
+      "speaker": "marr",
+      "text": "Your call, Mr. Sadowski? With Corrigan's biggest manager leaning on a rental company's inspector?"
+    },
+    {
+      "id": "d3-10b.cross.sadowski.02",
+      "speaker": "sadowski",
+      "text": "I said yes because it was fine! I thought it was fine!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-10b.cross.sadowski.03",
+      "speaker": "sadowski",
+      "text": "It was my schedule. I moved it."
+    },
+    {
+      "id": "d3-10b.broken.sadowski.01",
+      "speaker": "sadowski",
+      "text": "If I'd said no, Talbot loses the Meridian and the next two towers. Halloran made sure I knew that. I said yes. I'd have said yes to anything that week.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10b.direct.player.03",
+      "speaker": "player",
+      "text": "Dr. Kasprzak, how old were the cracks in those bolts?"
+    },
+    {
+      "id": "d3-10b.direct.kasprzak.01",
+      "speaker": "kasprzak",
+      "text": "At least ten weeks. The beach marks are like tree rings. They were there, and visible under dye, when Talbot passed them in March."
+    },
+    {
+      "id": "d3-10b.direct.player.04",
+      "speaker": "player",
+      "text": "Would Thursday's inspection have found them?"
+    },
+    {
+      "id": "d3-10b.direct.kasprzak.02",
+      "speaker": "kasprzak",
+      "text": "No. It was visual. You can't see these cracks without dye. Thursday would have passed them again."
+    },
+    {
+      "id": "d3-10b.cross.marr.03",
+      "speaker": "marr",
+      "text": "If Talbot had taken that hoist out of service Thursday for any inspection at all, someone would have been up at that collar with a wrench, wouldn't they?"
+    },
+    {
+      "id": "d3-10b.cross.kasprzak.01",
+      "speaker": "kasprzak",
+      "text": "With a wrench and a flashlight. Not with dye. He'd have snugged the bolts and passed them."
+    },
+    {
+      "id": "d3-10b.cross.marr.04",
+      "speaker": "marr",
+      "text": "A sound hoist survives a 104 km/h gust, Doctor."
+    },
+    {
+      "id": "d3-10b.cross.kasprzak.02",
+      "speaker": "kasprzak",
+      "text": "Parked at the bottom with sound bolts, yes. This one was still running near the top with cracked ones. Talbot's manual says park it at sixty."
+    },
+    {
+      "id": "d3-10b.direct.player.05",
+      "speaker": "player",
+      "text": "Why did you hire Talbot?"
+    },
+    {
+      "id": "d3-10b.direct.corrigan.01",
+      "speaker": "corrigan",
+      "text": "Because they're the biggest and best hoist company in the province, and we paid them to keep it safe. We build towers. We don't build hoists."
+    },
+    {
+      "id": "d3-10b.direct.player.06",
+      "speaker": "player",
+      "text": "What did you do after the collapse?"
+    },
+    {
+      "id": "d3-10b.direct.corrigan.02",
+      "speaker": "corrigan",
+      "text": "I went to both funerals. I stood at the back. I didn't think I had the right to stand anywhere else.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10b.cross.marr.05",
+      "speaker": "marr",
+      "text": "You knew about the Ninth Street bridge when you put Wade Halloran in charge of the Meridian, Ms. Corrigan."
+    },
+    {
+      "id": "d3-10b.cross.corrigan.01",
+      "speaker": "corrigan",
+      "text": "I knew. He'd been with my uncle's company twenty years. I thought he'd learned."
+    },
+    {
+      "id": "d3-10b.cross.marr.06",
+      "speaker": "marr",
+      "text": "\"Live above it all.\" Your banner was hanging over that bus shelter, Ms. Corrigan. Was the launch worth it?"
+    },
+    {
+      "id": "d3-10b.cross.corrigan.02",
+      "speaker": "corrigan",
+      "text": "That isn't fair, and you know it isn't.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-10b.cross.corrigan.03",
+      "speaker": "corrigan",
+      "text": "I didn't know about the inspection until after. I wish to God I had."
+    },
+    {
+      "id": "d3-10b.broken.corrigan.01",
+      "speaker": "corrigan",
+      "text": "Graham told me the next morning. Wade pushed the inspection for the launch, and Graham saw it and let it ride. I knew that before we filed our defence. I told myself it didn't matter because Talbot said yes.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10b.closing.player.01",
+      "speaker": "player",
+      "text": "Talbot's contract, Talbot's schedule, Talbot's inspector, Talbot's \"Monday's fine\". Corrigan provided access."
+    },
+    {
+      "id": "d3-10b.closing.player.02",
+      "speaker": "player",
+      "text": "The cracks were there in March. Thursday's look would have missed them again. Moving it to Monday changed nothing."
+    },
+    {
+      "id": "d3-10b.closing.player.03",
+      "speaker": "player",
+      "text": "Talbot's own inspector told you: \"It was my schedule and my call.\""
+    },
+    {
+      "id": "d3-10b.closing.player.04",
+      "speaker": "player",
+      "text": "Mr. Halloran asked the hoist company if waiting was safe. The hoist company's inspector said \"all good\". That's what a builder is supposed to do."
+    },
+    {
+      "id": "d3-10b.closing.player.05",
+      "speaker": "player",
+      "text": "A gust far past the point where Talbot's own manual says to park the hoist, on a day Talbot kept it running."
+    },
+    {
+      "id": "d3-10b.closing.marr.01",
+      "speaker": "marr",
+      "text": "\"Launch is Friday.\" Everything else in this case is commentary on those three words."
+    },
+    {
+      "id": "d3-10b.closing.marr.02",
+      "speaker": "marr",
+      "text": "The inspection was moved at the owner's request. An owner who decides when the inspection happens has taken charge of it."
+    },
+    {
+      "id": "d3-10b.closing.marr.03",
+      "speaker": "marr",
+      "text": "The province found the cause, my Lady, and the overdue inspection is in it."
+    },
+    {
+      "id": "d3-10b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Talbot Hoist Rentals undertook sole responsibility for this hoist, decided the inspection date itself, and passed the cracked bolts in March. I am not satisfied the postponement caused the collapse, or that Corrigan took control of the hoist. The action against Corrigan Developments is dismissed. No costs."
+    },
+    {
+      "id": "d3-10b.outcome.corrigan.01",
+      "speaker": "corrigan",
+      "text": "Thank you. I'm going to set up a scholarship at the nursing school in Lily's name. Please don't tell anyone it was my idea.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10b.outcome.ostrander.01",
+      "speaker": "ostrander",
+      "text": "Vivian's staying with us for the next three towers. The vote's at four. I don't think it's close."
+    },
+    {
+      "id": "d3-10b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Paul Marchand shook your hand in the hall. I don't know how he did that. Go to the vote. Then go home and don't read the Ledger tonight."
+    },
+    {
+      "id": "d3-10b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "Talbot bears most of this. But an owner whose manager pushes an inspection for a sales launch, and whose vice-president reads it and lets it stand, has stepped into the safety of the work. Corrigan Developments is liable. After Talbot's insurance, the families' remaining losses come to $1.1 million."
+    },
+    {
+      "id": "d3-10b.outcome.corrigan.02",
+      "speaker": "corrigan",
+      "text": "One point one. Less than Mr. Marr asked for. It feels like more than that. It should.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-10b.outcome.ostrander.02",
+      "speaker": "ostrander",
+      "text": "One point one million. Vivian can live with that, and so can the partners. Four o'clock."
+    },
+    {
+      "id": "d3-10b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "That's close to the truth, and you got her there without lying to anyone. That's the job, whatever the vote says."
+    },
+    {
+      "id": "d3-10b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "Corrigan Developments, through its project manager and its vice-president, decided when this hoist would be inspected and put a sales launch ahead of it. Corrigan Developments is liable for the families' remaining losses, which I assess at $3.4 million, with costs."
+    },
+    {
+      "id": "d3-10b.outcome.corrigan.03",
+      "speaker": "corrigan",
+      "text": "Wade's email and Graham's silence. That's the company I run.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-10b.outcome.ostrander.03",
+      "speaker": "ostrander",
+      "text": "Three point four and costs, against our biggest client, on the day of the vote. I'll speak for you at four. I can't promise what the room does with it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d3-10b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "You fought it straight, with a bad email and a worse launch banner. Appeal on control; the contract was clear. But I'm not sure we should.",
+      "emotion": "stern"
+    }
+  ]
+}

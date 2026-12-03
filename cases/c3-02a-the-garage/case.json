@@ -1,0 +1,2003 @@
+{
+  "id": "c3-02a-the-garage",
+  "title": "R. v. Garnet",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Possession of property obtained by crime over $5,000 (three vehicles)",
+    "summary": "At 2:20 on a Sunday morning in October, Marcy Okonkwo woke to her truck alarm and watched her grey work pickup, with fourteen thousand dollars of tools in the box, leave her driveway in Calder Heights. At 2:51 a night guard at the Northline Grain Terminal called 911: a grey pickup with no plates had just backed into bay 6 of the shop strip across Coupler Road in Ironbridge, and a flatbed was idling at the back. Cst. Paolo Ferreira and his partner got there at 2:58. The bay door was down, the lights were on, and a grinder was running inside. They knocked and shouted \"Police\". The grinder stopped, started again, and a back door banged. At 3:02 they went in without a warrant. Inside were Marcy's truck with its windshield out and the frame number half ground away, a stripped white SUV, the cab of a one-ton farm truck, and Darren Garnet, 38, holding the grinder. The flatbed and whoever left by the back door were gone.",
+    "client": "okonkwo",
+    "prepDays": 6,
+    "lines": [
+      "c3-02a.intake.crake.01",
+      "c3-02a.intake.player.01",
+      "c3-02a.intake.crake.02",
+      "c3-02a.intake.crake.03",
+      "c3-02a.intake.okonkwo.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-02a.outcome.fairweather.01",
+      "c3-02a.outcome.okonkwo.01",
+      "c3-02a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-02a.outcome.fairweather.02",
+      "c3-02a.outcome.okonkwo.02",
+      "c3-02a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-02a.outcome.fairweather.03",
+      "c3-02a.outcome.okonkwo.03",
+      "c3-02a.outcome.crake.03"
+    ],
+    "loss": [
+      "c3-02a.outcome.fairweather.04",
+      "c3-02a.outcome.garnet.01",
+      "c3-02a.outcome.okonkwo.04",
+      "c3-02a.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "ferreira",
+      "name": "Cst. Paolo Ferreira",
+      "role": "Carrow Police Service patrol",
+      "recurring": true
+    },
+    {
+      "id": "engstrom",
+      "name": "Cst. Liv Engstrom",
+      "role": "Carrow Police Service patrol, Ferreira's partner"
+    },
+    {
+      "id": "shaw",
+      "name": "Det. Cst. Farrah Shaw",
+      "role": "Carrow Police Service, property crimes",
+      "recurring": true
+    },
+    {
+      "id": "okonkwo",
+      "name": "Marcy Okonkwo",
+      "role": "the owner of the grey pickup, an electrician"
+    },
+    {
+      "id": "petrosyan",
+      "name": "Ivan Petrosyan",
+      "role": "night security guard, Northline Grain Terminal"
+    },
+    {
+      "id": "tessier",
+      "name": "Maurice Tessier",
+      "role": "owns the shop bays on Coupler Road"
+    },
+    {
+      "id": "garnet",
+      "name": "Darren Garnet",
+      "role": "the accused, 38, a welder"
+    },
+    {
+      "id": "olynyk",
+      "name": "Sid Olynyk",
+      "role": "rents bay 4 on Coupler Road; fixes farm equipment"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "ev:notebook",
+      "fact:wait"
+    ],
+    "themes": [
+      {
+        "id": "knock-and-wait",
+        "label": "Knock and wait",
+        "issues": [
+          "entry"
+        ],
+        "lines": [
+          "c3-02a.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "a-welder",
+        "label": "A welder, welding",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "c3-02a.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "kurts-bay",
+        "label": "Kurt's job",
+        "issues": [
+          "control"
+        ],
+        "lines": [
+          "c3-02a.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "entry",
+      "name": "The bay door",
+      "question": "Can the Crown use what police found inside bay 6, after going in without a warrant?",
+      "start": 48
+    },
+    {
+      "id": "control",
+      "name": "Whose bay",
+      "question": "Did Garnet have the three vehicles in his possession and control?",
+      "start": 66
+    },
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did Garnet know the vehicles were stolen, or shut his eyes to it?",
+      "start": 54
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:notebook"
+    ],
+    "leads": [
+      {
+        "id": "engstrom",
+        "label": "Talk to Cst. Engstrom and get her body camera",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She was the second officer at the door.",
+        "summary": "Cst. Liv Engstrom turned her body camera on as she got out of the car, by the book. The video has the knock, \"Police! Open the door!\", the grinder stopping, eleven seconds of quiet, the grinder starting again, and a door banging somewhere behind the building. Then her voice: \"We could wait for the second car.\" Ferreira: \"By the time it gets here there's no truck left.\" Then the door. Inside, the camera catches Ferreira cautioning Garnet off his card and Garnet saying, unasked, \"I just do the cutting. I don't ask where they come from.\"",
+        "reveals": [
+          "ev:bodycam"
+        ],
+        "lines": [
+          "c3-02a.lead.engstrom.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:wait"
+          ],
+          "note": "Cst. Engstrom's words at the door: \"We could wait for the second car.\""
+        }
+      },
+      {
+        "id": "guard",
+        "label": "Interview the guard who called 911",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He watches Coupler Road all night.",
+        "summary": "Ivan Petrosyan watches the terminal's gate camera from a booth with a view of the shop strip. At 2:47 a grey pickup with no plates came down Coupler Road fast and backed into bay 6; the door came down behind it. At 2:50 a flatbed with its deck empty pulled up at the back of the strip, lights off, engine running. He called it in because \"in four years, nobody's backed into a bay at three in the morning with the lights off\". The 911 recording has the time stamps.",
+        "reveals": [
+          "ev:call"
+        ],
+        "lines": [
+          "c3-02a.lead.petrosyan.01"
+        ]
+      },
+      {
+        "id": "okonkwo",
+        "label": "Meet Marcy Okonkwo",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She wants her truck back, and her tools.",
+        "summary": "Marcy runs Okonkwo Electric out of her garage: one truck, two apprentices. Every tool in the box is engraved OKONKWO ELEC. The tools were on the floor of bay 6 in milk crates, sorted by kind, with a price written on masking tape on each crate. She reported the truck stolen at 2:20, with the plate and \"a crack across the passenger mirror\".",
+        "reveals": [
+          "fact:sorted"
+        ],
+        "lines": [
+          "c3-02a.lead.okonkwo.01"
+        ]
+      },
+      {
+        "id": "lease",
+        "label": "Get the lease for bay 6",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Whose name is on it?",
+        "summary": "Maurice Tessier owns the strip. Bay 6 has been leased since March to \"Garnet Fab & Weld\", signed by Darren Garnet, $1,100 a month, paid in cash on the first. Garnet asked for the bay without a window, and for a second key to the back door, \"for a guy who helps me\". His own welding truck was parked in front of bay 6 when police arrived.",
+        "reveals": [
+          "ev:lease"
+        ],
+        "lines": [
+          "c3-02a.lead.tessier.01"
+        ]
+      },
+      {
+        "id": "vins",
+        "label": "Have the auto theft unit check the frame numbers",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Three vehicles. What were they?",
+        "summary": "Det. Cst. Farrah Shaw had the hidden frame numbers read on all three. The white SUV was stolen from a Westbank driveway nineteen days earlier; the one-ton from a farmyard outside Greyhorn eleven days earlier. On Garnet's bench: a coffee can of fourteen blank vehicle number plates, a rivet gun and a stamping kit. The plate on the dashboard of the SUV, already riveted in, belonged to a wrecked vehicle sold for scrap at auction in June, to a buyer who paid cash and gave the name \"D. Garnet\".",
+        "reveals": [
+          "ev:vins"
+        ],
+        "lines": [
+          "c3-02a.lead.shaw.01"
+        ]
+      },
+      {
+        "id": "telewarrant",
+        "label": "Read the telewarrant desk's log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "How long would a warrant have taken?",
+        "summary": "The telewarrant desk had one justice of the peace on call that Sunday morning. She was working on a search warrant for a drug house from 2:10 a.m. and signed it at 3:55. The log's average for a night warrant this year: an hour and forty minutes from the first call.",
+        "reveals": [
+          "ev:tw-log"
+        ],
+        "lines": [
+          "c3-02a.lead.player.01"
+        ]
+      },
+      {
+        "id": "phone",
+        "label": "Search Garnet's phone under a warrant",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Seized at the bay; a warrant to search it.",
+        "summary": "Messages from a contact saved as \"K\". Friday: \"Grey pickup Sunday early. Tools in the box are yours to sell.\" Garnet: \"Need the numbers done before Ozzie comes Monday.\" Saturday: \"Door up at 2:45. Flatbed at the back.\" Three weeks earlier, after the SUV: \"White one's done. Plate's in, nobody'll look twice.\"",
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "c3-02a.lead.player.02"
+        ]
+      },
+      {
+        "id": "canvass",
+        "label": "Canvass the other bays on Coupler Road",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Six bays, two cameras.",
+        "summary": "The two cameras on the strip point at the front doors of bays 1 and 2 and were recording a blank wall. Nobody else works nights on Coupler Road. The tire shop in bay 3 opens at eight.",
+        "reveals": [],
+        "lines": [
+          "c3-02a.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-statement",
+      "label": "Prove Garnet's words at the bench were voluntary",
+      "argument": "Garnet said \"I just do the cutting. I don't ask where they come from\" right after Ferreira read him the caution, with nobody asking him anything. Cst. Engstrom's body camera has the caution, the words and everything in between: no threat, no promise. The Crown can prove it was voluntary beyond a reasonable doubt.",
+      "requires": [
+        "ev:bodycam"
+      ],
+      "grantedLines": [
+        "c3-02a.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "c3-02a.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to one truck",
+    "terms": "Garnet pleads guilty to possession of Marcy Okonkwo's truck and tools, over $5,000, and pays her back for the tools that weren't recovered. The SUV and the one-ton are withdrawn. He doesn't have to say who \"Kurt\" is.",
+    "pressure": {
+      "ids": [
+        "ev:bodycam",
+        "ev:vins",
+        "ev:lease",
+        "ev:texts"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c3-02a.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "minutes",
+      "label": "Minutes, not hours",
+      "summary": "The evidence was being cut up while police stood at the door, a flatbed was waiting to take it away, and a warrant was an hour and forty minutes off at best.",
+      "shift": {
+        "entry": 4
+      },
+      "themes": [
+        {
+          "id": "the-grinder",
+          "label": "The grinder started again",
+          "issues": [
+            "entry"
+          ],
+          "lines": [
+            "c3-02a.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-flatbed",
+          "label": "An empty flatbed",
+          "issues": [
+            "entry"
+          ],
+          "lines": [
+            "c3-02a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "his-shop",
+      "label": "His shop, his bench",
+      "summary": "Bay 6 was Garnet's: his lease, his cash, his welding truck at the door, his name on the auction slip for the plate riveted into the SUV.",
+      "requires": [
+        "ev:lease"
+      ],
+      "shift": {
+        "control": 4
+      },
+      "themes": [
+        {
+          "id": "his-lease",
+          "label": "His name on the lease",
+          "issues": [
+            "control"
+          ],
+          "lines": [
+            "c3-02a.opening.player.03"
+          ]
+        },
+        {
+          "id": "his-plate",
+          "label": "His name on the plate",
+          "issues": [
+            "knew",
+            "control"
+          ],
+          "lines": [
+            "c3-02a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-numbers",
+      "label": "Nobody grinds numbers by accident",
+      "summary": "A man found grinding the hidden number off a truck stolen forty minutes earlier, with blank plates on his bench and the owner's tools priced in crates, knew exactly what he was doing.",
+      "requires": [
+        "fact:sorted"
+      ],
+      "shift": {
+        "knew": 4
+      },
+      "themes": [
+        {
+          "id": "forty-minutes",
+          "label": "Forty minutes",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c3-02a.opening.player.05"
+          ]
+        },
+        {
+          "id": "masking-tape",
+          "label": "Prices on masking tape",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c3-02a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ferreira",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "fer-door",
+          "topic": "At the door",
+          "lines": [
+            "c3-02a.direct.player.01",
+            "c3-02a.direct.ferreira.01"
+          ],
+          "effects": {
+            "entry": 6
+          }
+        },
+        {
+          "id": "fer-why",
+          "topic": "Why not wait",
+          "lines": [
+            "c3-02a.direct.player.02",
+            "c3-02a.direct.ferreira.02"
+          ],
+          "effects": {
+            "entry": 7
+          }
+        },
+        {
+          "id": "fer-inside",
+          "topic": "Inside",
+          "lines": [
+            "c3-02a.direct.player.03",
+            "c3-02a.direct.ferreira.03"
+          ],
+          "effects": {
+            "control": 6
+          }
+        },
+        {
+          "id": "fer-words",
+          "topic": "What he said",
+          "lines": [
+            "c3-02a.direct.player.04",
+            "c3-02a.direct.ferreira.04"
+          ],
+          "effects": {
+            "knew": 7,
+            "control": 3
+          },
+          "requires": [
+            "granted:admit-statement"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "fer-x-warrant",
+          "kind": "question",
+          "topic": "No call",
+          "lines": [
+            "c3-02a.cross.haldane.01",
+            "c3-02a.cross.ferreira.01"
+          ],
+          "effects": {
+            "entry": -4
+          }
+        },
+        {
+          "id": "fer-x-wait",
+          "kind": "impeach",
+          "topic": "\"We could wait\"",
+          "lines": [
+            "c3-02a.cross.haldane.02",
+            "c3-02a.cross.ferreira.02"
+          ],
+          "effects": {
+            "entry": -5
+          },
+          "composure": 20,
+          "credibility": 20,
+          "requires": [
+            "fact:wait"
+          ],
+          "after": "said:fer-why"
+        },
+        {
+          "id": "fer-x-notes",
+          "kind": "question",
+          "topic": "Written after",
+          "lines": [
+            "c3-02a.cross.haldane.03",
+            "c3-02a.cross.ferreira.03"
+          ],
+          "effects": {
+            "entry": -2
+          }
+        },
+        {
+          "id": "fer-x-press",
+          "kind": "press",
+          "topic": "Surround it",
+          "lines": [
+            "c3-02a.cross.haldane.04",
+            "c3-02a.cross.ferreira.04"
+          ],
+          "effects": {
+            "entry": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-02a.cross.ferreira.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engstrom",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:engstrom"
+      ],
+      "direct": [
+        {
+          "id": "eng-camera",
+          "topic": "Her camera",
+          "lines": [
+            "c3-02a.direct.player.05",
+            "c3-02a.direct.engstrom.01"
+          ],
+          "effects": {
+            "entry": 5
+          }
+        },
+        {
+          "id": "eng-wait",
+          "topic": "What you said",
+          "lines": [
+            "c3-02a.direct.player.06",
+            "c3-02a.direct.engstrom.02"
+          ],
+          "effects": {
+            "entry": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "eng-x-could",
+          "kind": "question",
+          "topic": "You could have",
+          "lines": [
+            "c3-02a.cross.haldane.05",
+            "c3-02a.cross.engstrom.01"
+          ],
+          "effects": {
+            "entry": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "petrosyan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:guard"
+      ],
+      "direct": [
+        {
+          "id": "pet-backed",
+          "topic": "Backed in",
+          "lines": [
+            "c3-02a.direct.player.07",
+            "c3-02a.direct.petrosyan.01"
+          ],
+          "effects": {
+            "entry": 3,
+            "knew": 3
+          }
+        },
+        {
+          "id": "pet-flatbed",
+          "topic": "The flatbed",
+          "lines": [
+            "c3-02a.direct.player.08",
+            "c3-02a.direct.petrosyan.02"
+          ],
+          "effects": {
+            "entry": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pet-x-far",
+          "kind": "question",
+          "topic": "Across the road",
+          "lines": [
+            "c3-02a.cross.haldane.06",
+            "c3-02a.cross.petrosyan.01"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "okonkwo",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "oko-stolen",
+          "topic": "Her truck",
+          "lines": [
+            "c3-02a.direct.player.09",
+            "c3-02a.direct.okonkwo.01"
+          ],
+          "effects": {
+            "knew": 3
+          }
+        },
+        {
+          "id": "oko-tools",
+          "topic": "Her tools",
+          "lines": [
+            "c3-02a.direct.player.10",
+            "c3-02a.direct.okonkwo.02"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "requires": [
+            "fact:sorted"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "oko-x-who",
+          "kind": "question",
+          "topic": "Who took it",
+          "lines": [
+            "c3-02a.cross.haldane.07",
+            "c3-02a.cross.okonkwo.01"
+          ],
+          "effects": {
+            "control": -2
+          }
+        },
+        {
+          "id": "oko-x-press",
+          "kind": "press",
+          "topic": "Anyone",
+          "lines": [
+            "c3-02a.cross.haldane.08",
+            "c3-02a.cross.okonkwo.02"
+          ],
+          "effects": {
+            "knew": -1
+          },
+          "composure": 25,
+          "holdLines": [
+            "c3-02a.cross.okonkwo.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tessier",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "requires": [
+        "lead:lease"
+      ],
+      "direct": [
+        {
+          "id": "tes-lease",
+          "topic": "The lease",
+          "lines": [
+            "c3-02a.direct.player.11",
+            "c3-02a.direct.tessier.01"
+          ],
+          "effects": {
+            "control": 8
+          }
+        },
+        {
+          "id": "tes-key",
+          "topic": "The second key",
+          "lines": [
+            "c3-02a.direct.player.12",
+            "c3-02a.direct.tessier.02"
+          ],
+          "effects": {
+            "control": 3,
+            "knew": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tes-x-kurt",
+          "kind": "question",
+          "topic": "The helper",
+          "lines": [
+            "c3-02a.cross.haldane.09",
+            "c3-02a.cross.tessier.01"
+          ],
+          "effects": {
+            "control": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "shaw",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "sha-three",
+          "topic": "Three vehicles",
+          "lines": [
+            "c3-02a.direct.player.13",
+            "c3-02a.direct.shaw.01"
+          ],
+          "effects": {
+            "knew": 5,
+            "control": 2
+          },
+          "requires": [
+            "ev:vins"
+          ]
+        },
+        {
+          "id": "sha-plates",
+          "topic": "The plates",
+          "lines": [
+            "c3-02a.direct.player.14",
+            "c3-02a.direct.shaw.02"
+          ],
+          "effects": {
+            "knew": 7,
+            "control": 4
+          },
+          "requires": [
+            "ev:vins"
+          ]
+        },
+        {
+          "id": "sha-texts",
+          "topic": "The messages",
+          "lines": [
+            "c3-02a.direct.player.15",
+            "c3-02a.direct.shaw.03"
+          ],
+          "effects": {
+            "knew": 7,
+            "control": 3
+          },
+          "requires": [
+            "ev:texts"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "sha-x-van",
+          "kind": "question",
+          "topic": "Your last search",
+          "lines": [
+            "c3-02a.cross.haldane.10",
+            "c3-02a.cross.shaw.01"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        },
+        {
+          "id": "sha-x-kurt",
+          "kind": "press",
+          "topic": "Kurt",
+          "lines": [
+            "c3-02a.cross.haldane.11",
+            "c3-02a.cross.shaw.02"
+          ],
+          "effects": {
+            "control": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-02a.cross.shaw.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olynyk",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "oly-nights",
+          "topic": "Nights",
+          "lines": [
+            "c3-02a.direct.haldane.01",
+            "c3-02a.direct.olynyk.01"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "oly-kurt",
+          "topic": "The helper",
+          "lines": [
+            "c3-02a.direct.haldane.02",
+            "c3-02a.direct.olynyk.02"
+          ],
+          "effects": {
+            "control": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "oly-x-trucks",
+          "kind": "question",
+          "topic": "Pickups",
+          "lines": [
+            "c3-02a.cross.player.01",
+            "c3-02a.cross.olynyk.01"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "oly-x-press",
+          "kind": "press",
+          "topic": "Harvest",
+          "lines": [
+            "c3-02a.cross.player.02",
+            "c3-02a.cross.olynyk.02"
+          ],
+          "effects": {
+            "knew": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-02a.cross.olynyk.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garnet",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "gar-kurt",
+          "topic": "The job",
+          "lines": [
+            "c3-02a.direct.haldane.03",
+            "c3-02a.direct.garnet.01"
+          ],
+          "effects": {
+            "knew": -7
+          }
+        },
+        {
+          "id": "gar-door",
+          "topic": "The knock",
+          "lines": [
+            "c3-02a.direct.haldane.04",
+            "c3-02a.direct.garnet.02"
+          ],
+          "effects": {
+            "entry": -4,
+            "knew": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "gar-x-numbers",
+          "kind": "impeach",
+          "topic": "The numbers",
+          "lines": [
+            "c3-02a.cross.player.03",
+            "c3-02a.cross.garnet.01"
+          ],
+          "effects": {
+            "knew": 10,
+            "control": 4
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:texts"
+          ],
+          "after": "said:gar-kurt"
+        },
+        {
+          "id": "gar-x-ask",
+          "kind": "impeach",
+          "topic": "You don't ask",
+          "lines": [
+            "c3-02a.cross.player.04",
+            "c3-02a.cross.garnet.02"
+          ],
+          "effects": {
+            "knew": 8
+          },
+          "composure": 25,
+          "credibility": 30,
+          "requires": [
+            "granted:admit-statement"
+          ],
+          "after": "said:gar-kurt"
+        },
+        {
+          "id": "gar-x-auction",
+          "kind": "question",
+          "topic": "The auction",
+          "lines": [
+            "c3-02a.cross.player.05",
+            "c3-02a.cross.garnet.03"
+          ],
+          "effects": {
+            "knew": 5,
+            "control": 3
+          },
+          "requires": [
+            "ev:vins"
+          ]
+        },
+        {
+          "id": "gar-x-press",
+          "kind": "press",
+          "topic": "Earmuffs",
+          "lines": [
+            "c3-02a.cross.player.06",
+            "c3-02a.cross.garnet.04"
+          ],
+          "effects": {
+            "entry": 4,
+            "knew": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-02a.cross.garnet.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-02a.broken.garnet.01"
+        ],
+        "effects": {
+          "knew": 14,
+          "control": 5
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "notebook-ex",
+      "name": "Ferreira's notebook",
+      "description": "03:02 \"Entry. Grinder. No TW, exigent.\" Written at 03:40, after the arrest.",
+      "side": "defence",
+      "through": [
+        "ferreira",
+        "engstrom"
+      ],
+      "effects": {
+        "entry": -3
+      },
+      "lines": [
+        "c3-02a.exhibit.haldane.01"
+      ]
+    },
+    {
+      "id": "bodycam-ex",
+      "name": "Cst. Engstrom's body camera",
+      "description": "02:59:40 knock, \"Police! Open the door!\" 02:59:48 grinder stops. 02:59:59 grinder starts. 03:00:31 a door bangs at the rear. 03:01:10 Engstrom: \"We could wait for the second car.\" Ferreira: \"By the time it gets here there's no truck left.\" 03:02 entry.",
+      "side": "claim",
+      "through": [
+        "engstrom",
+        "ferreira"
+      ],
+      "effects": {
+        "entry": 8
+      },
+      "requires": [
+        "ev:bodycam"
+      ],
+      "lines": [
+        "c3-02a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "call-ex",
+      "name": "The 911 call",
+      "description": "02:51 Petrosyan: \"Grey pickup, no plates, just backed into bay 6 across from us. And there's a flatbed at the back with its lights off.\"",
+      "side": "claim",
+      "through": [
+        "petrosyan",
+        "ferreira"
+      ],
+      "effects": {
+        "entry": 5
+      },
+      "requires": [
+        "ev:call"
+      ],
+      "lines": [
+        "c3-02a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "tw-ex",
+      "name": "The telewarrant log",
+      "description": "One justice of the peace on call. 02:10 to 03:55: a drug house search warrant. Average night warrant this year: 1 hour 40 minutes from first call.",
+      "side": "claim",
+      "through": [
+        "shaw",
+        "ferreira"
+      ],
+      "effects": {
+        "entry": 7
+      },
+      "requires": [
+        "ev:tw-log"
+      ],
+      "lines": [
+        "c3-02a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "lease-ex",
+      "name": "The lease for bay 6",
+      "description": "Garnet Fab & Weld, signed Darren Garnet, from March 1. $1,100 a month, cash. Note in Tessier's hand: \"no window bay, 2nd back key.\"",
+      "side": "claim",
+      "through": [
+        "tessier",
+        "shaw",
+        "garnet"
+      ],
+      "effects": {
+        "control": 8
+      },
+      "requires": [
+        "ev:lease"
+      ],
+      "lines": [
+        "c3-02a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "plates-ex",
+      "name": "The coffee can and the auction slip",
+      "description": "Fourteen blank vehicle number plates, a rivet gun, a stamping kit. Scrap auction slip, June: wrecked SUV, plate retained, buyer \"D. Garnet\", cash.",
+      "side": "claim",
+      "through": [
+        "shaw",
+        "garnet"
+      ],
+      "effects": {
+        "knew": 8,
+        "control": 3
+      },
+      "requires": [
+        "ev:vins"
+      ],
+      "lines": [
+        "c3-02a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "Messages on Garnet's phone",
+      "description": "K (Fri): \"Grey pickup Sunday early. Tools in the box are yours to sell.\" Garnet: \"Need the numbers done before Ozzie comes Monday.\" K (Sat): \"Door up at 2:45. Flatbed at the back.\"",
+      "side": "claim",
+      "through": [
+        "shaw",
+        "garnet"
+      ],
+      "effects": {
+        "knew": 10,
+        "control": 5
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "c3-02a.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-grinder",
+      "party": "claim",
+      "label": "The grinder started again",
+      "issue": "entry",
+      "delta": 9,
+      "needs": [
+        "exhibit:bodycam-ex"
+      ],
+      "lines": [
+        "c3-02a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-warrant",
+      "party": "claim",
+      "label": "An hour and forty minutes",
+      "issue": "entry",
+      "delta": 6,
+      "needs": [
+        "exhibit:tw-ex"
+      ],
+      "lines": [
+        "c3-02a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-lease",
+      "party": "claim",
+      "label": "His bay",
+      "issue": "control",
+      "delta": 8,
+      "needs": [
+        "exhibit:lease-ex"
+      ],
+      "lines": [
+        "c3-02a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-numbers",
+      "party": "claim",
+      "label": "\"The numbers\"",
+      "issue": "knew",
+      "delta": 10,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "c3-02a.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-wait",
+      "party": "defence",
+      "label": "Knock and wait",
+      "issue": "entry",
+      "delta": -6,
+      "needs": [
+        "impeached:fer-x-wait"
+      ],
+      "lines": [
+        "c3-02a.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-kurt",
+      "party": "defence",
+      "label": "The man who ran",
+      "issue": "control",
+      "delta": -5,
+      "needs": [
+        "said:oly-kurt"
+      ],
+      "lines": [
+        "c3-02a.closing.haldane.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-02a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-02a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-02a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-02a.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-02a.recall.haldane.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "engraved-driver",
+    "name": "An engraved screwdriver",
+    "description": "A screwdriver from Marcy Okonkwo's recovered tools, OKONKWO ELEC engraved on the shank and a bit of masking tape still on the handle: \"$2\". Her note: \"For your desk. Worth more than two dollars.\""
+  },
+  "lines": [
+    {
+      "id": "c3-02a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fairweather. He's thrown out three police searches this year that I know of. He'll start with the door, and so will Haldane."
+    },
+    {
+      "id": "c3-02a.intake.player.01",
+      "speaker": "player",
+      "text": "No warrant, a commercial bay, three in the morning, a grinder going."
+    },
+    {
+      "id": "c3-02a.intake.crake.02",
+      "speaker": "crake",
+      "text": "And it's your job to show why they couldn't wait. Not why it was convenient. Why they couldn't. If the door goes, everything behind it goes with it."
+    },
+    {
+      "id": "c3-02a.intake.crake.03",
+      "speaker": "crake",
+      "text": "Then you still have to prove he knew the trucks were stolen. Haldane will say he's a welder who welds at night."
+    },
+    {
+      "id": "c3-02a.intake.okonkwo.01",
+      "speaker": "okonkwo",
+      "text": "They found my truck with the windshield out and somebody grinding on the frame. Twenty minutes later it'd have been in pieces in three provinces. Don't let a lawyer tell me the police should have knocked politer.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Night warrants go through the telewarrant desk. Somebody keeps a log of how long they take. I'll find out what the log says for that Sunday."
+    },
+    {
+      "id": "c3-02a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Exigent circumstances. Evidence about to be lost, and no practical way to get a warrant in time. The Crown has to prove both, because police went in without one."
+    },
+    {
+      "id": "c3-02a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Fairweather likes a police officer who says \"I don't know\". Tell Ferreira that before he's sworn. He doesn't have to have an answer for everything Haldane asks."
+    },
+    {
+      "id": "c3-02a.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "King's Bench, counsel. The judges here read the Charter all the way to the end. Shall we see if your constable has?"
+    },
+    {
+      "id": "c3-02a.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "I hear they made you senior. I'll try to be gentle. I won't, but I'll try."
+    },
+    {
+      "id": "c3-02a.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "My Lord, two police officers stood outside a locked building and decided they were tired of waiting. That's the whole case."
+    },
+    {
+      "id": "c3-02a.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Darren Garnet is a welder. He was found doing what welders do, in a welding shop, for a man who paid him cash."
+    },
+    {
+      "id": "c3-02a.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "The man who brought those vehicles ran out the back door, and the Crown has charged the man who stayed."
+    },
+    {
+      "id": "c3-02a.lead.engstrom.01",
+      "speaker": "engstrom",
+      "text": "I said we could wait. I wasn't wrong, and neither was he. That's what I keep thinking about."
+    },
+    {
+      "id": "c3-02a.lead.petrosyan.01",
+      "speaker": "petrosyan",
+      "text": "Empty flatbed at the back, lights off, engine running. You don't need to be a police officer for that one."
+    },
+    {
+      "id": "c3-02a.lead.okonkwo.01",
+      "speaker": "okonkwo",
+      "text": "Someone priced my tools on masking tape. My crimper was forty dollars. It cost me three hundred and twenty.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.lead.tessier.01",
+      "speaker": "tessier",
+      "text": "He asked for the bay with no window. I thought, welder, he doesn't want people looking at the arc. Now I think something else."
+    },
+    {
+      "id": "c3-02a.lead.shaw.01",
+      "speaker": "shaw",
+      "text": "Fourteen blank plates in a coffee can, and a scrap auction slip with his name on it. You don't stamp numbers for a man who just wants a bumper fixed."
+    },
+    {
+      "id": "c3-02a.lead.player.01",
+      "speaker": "player",
+      "text": "One justice of the peace, busy until five to four. An hour and forty minutes, on an ordinary night."
+    },
+    {
+      "id": "c3-02a.lead.player.02",
+      "speaker": "player",
+      "text": "\"Need the numbers done before Ozzie comes Monday.\" A welder who doesn't ask where they come from."
+    },
+    {
+      "id": "c3-02a.lead.player.03",
+      "speaker": "player",
+      "text": "Two cameras pointed the wrong way, and nobody else up at that hour."
+    },
+    {
+      "id": "c3-02a.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "I've watched it twice. He was cautioned off the card, nobody leaned on him, and he talked anyway. Voluntary. It's in."
+    },
+    {
+      "id": "c3-02a.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "I'm not satisfied beyond a reasonable doubt that nothing said in that bay before the caution leaned on him. It stays out."
+    },
+    {
+      "id": "c3-02a.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "One truck, a plea, and Ms. Okonkwo is paid for her tools. And nobody has to find out what Justice Fairweather thinks about that door. That's a gift, counsel."
+    },
+    {
+      "id": "c3-02a.opening.player.01",
+      "speaker": "player",
+      "text": "My Lord, police knocked and announced themselves. The grinder stopped, and then it started again."
+    },
+    {
+      "id": "c3-02a.opening.player.02",
+      "speaker": "player",
+      "text": "An empty flatbed was idling at the back door with its lights off. It wasn't there to deliver anything."
+    },
+    {
+      "id": "c3-02a.opening.player.03",
+      "speaker": "player",
+      "text": "The lease for bay 6 is in the accused's name. He asked for the bay without a window."
+    },
+    {
+      "id": "c3-02a.opening.player.04",
+      "speaker": "player",
+      "text": "The number plate in the stolen SUV came from a wreck bought at auction by \"D. Garnet\"."
+    },
+    {
+      "id": "c3-02a.opening.player.05",
+      "speaker": "player",
+      "text": "Marcy Okonkwo's truck was stolen at 2:20. At 3:02 the accused was grinding its number off."
+    },
+    {
+      "id": "c3-02a.opening.player.06",
+      "speaker": "player",
+      "text": "Her tools were in milk crates, sorted, with prices on masking tape. Somebody was already selling them."
+    },
+    {
+      "id": "c3-02a.direct.player.01",
+      "speaker": "player",
+      "text": "Constable Ferreira, what did you find when you got to bay 6?"
+    },
+    {
+      "id": "c3-02a.direct.ferreira.01",
+      "speaker": "ferreira",
+      "text": "Door down, lights on, a grinder going inside. I knocked hard and shouted \"Police!\" It stopped. Then it started again, and something banged at the back."
+    },
+    {
+      "id": "c3-02a.direct.player.02",
+      "speaker": "player",
+      "text": "Why didn't you wait for a warrant?"
+    },
+    {
+      "id": "c3-02a.direct.ferreira.02",
+      "speaker": "ferreira",
+      "text": "Because the truck was being cut up while I stood there. After we knocked, whoever was inside knew we were there and kept going. By the time a warrant came there'd be a frame with no number on it, or no truck at all."
+    },
+    {
+      "id": "c3-02a.direct.player.03",
+      "speaker": "player",
+      "text": "What did you see inside?"
+    },
+    {
+      "id": "c3-02a.direct.ferreira.03",
+      "speaker": "ferreira",
+      "text": "The grey pickup with the windshield out. The accused at the frame rail with a grinder in his hand, still spinning down. A white SUV with no doors and the cab of a one-ton."
+    },
+    {
+      "id": "c3-02a.direct.player.04",
+      "speaker": "player",
+      "text": "Did the accused say anything after you cautioned him?"
+    },
+    {
+      "id": "c3-02a.direct.ferreira.04",
+      "speaker": "ferreira",
+      "text": "Nobody asked him anything. He said, \"I just do the cutting. I don't ask where they come from.\""
+    },
+    {
+      "id": "c3-02a.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Constable, you never once picked up a radio and asked for a warrant. Not once."
+    },
+    {
+      "id": "c3-02a.cross.ferreira.01",
+      "speaker": "ferreira",
+      "text": "No. I didn't."
+    },
+    {
+      "id": "c3-02a.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "Your partner said to you, at that door, \"We could wait for the second car.\" And you said no."
+    },
+    {
+      "id": "c3-02a.cross.ferreira.02",
+      "speaker": "ferreira",
+      "text": "She did. I said by the time it got there there'd be no truck left. I still think that."
+    },
+    {
+      "id": "c3-02a.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "\"No warrant, exigent.\" You wrote that at 3:40, after you were inside, after you'd found the trucks. The reason came after the entry."
+    },
+    {
+      "id": "c3-02a.cross.ferreira.03",
+      "speaker": "ferreira",
+      "text": "I wrote it at 3:40. I decided it at 3:01."
+    },
+    {
+      "id": "c3-02a.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "Two officers. One at the front, one at the back. Nobody leaves, nobody goes in, and you wait for a warrant like the Charter says. Why was that so hard?"
+    },
+    {
+      "id": "c3-02a.cross.ferreira.04",
+      "speaker": "ferreira",
+      "text": "Because a building with a man inside it cutting up evidence isn't a building you can sit outside!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.cross.ferreira.05",
+      "speaker": "ferreira",
+      "text": "Surrounding it didn't stop the grinder."
+    },
+    {
+      "id": "c3-02a.direct.player.05",
+      "speaker": "player",
+      "text": "Constable Engstrom, when did you turn your body camera on?"
+    },
+    {
+      "id": "c3-02a.direct.engstrom.01",
+      "speaker": "engstrom",
+      "text": "Getting out of the car. Everything at the door is on it: the knock, the grinder stopping, the grinder starting, the bang at the back."
+    },
+    {
+      "id": "c3-02a.direct.player.06",
+      "speaker": "player",
+      "text": "You said \"We could wait for the second car.\" Why?"
+    },
+    {
+      "id": "c3-02a.direct.engstrom.02",
+      "speaker": "engstrom",
+      "text": "Because I was asking, not telling. Then the grinder went again and I stopped asking. He was right. They weren't waiting for us."
+    },
+    {
+      "id": "c3-02a.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "You thought waiting was a reasonable option. You said so out loud, on camera."
+    },
+    {
+      "id": "c3-02a.cross.engstrom.01",
+      "speaker": "engstrom",
+      "text": "I thought it was an option. Then it wasn't."
+    },
+    {
+      "id": "c3-02a.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Petrosyan, what did you see at 2:47?"
+    },
+    {
+      "id": "c3-02a.direct.petrosyan.01",
+      "speaker": "petrosyan",
+      "text": "A grey pickup, no plates, came down Coupler fast and backed straight into bay 6. The door came down behind it."
+    },
+    {
+      "id": "c3-02a.direct.player.08",
+      "speaker": "player",
+      "text": "And at the back of the building?"
+    },
+    {
+      "id": "c3-02a.direct.petrosyan.02",
+      "speaker": "petrosyan",
+      "text": "An empty flatbed, lights off, engine running. It left fast about a minute after the police car turned in."
+    },
+    {
+      "id": "c3-02a.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "You were across a road, behind glass, at night. You couldn't see who was driving that pickup."
+    },
+    {
+      "id": "c3-02a.cross.petrosyan.01",
+      "speaker": "petrosyan",
+      "text": "No. I saw a truck, not a face."
+    },
+    {
+      "id": "c3-02a.direct.player.09",
+      "speaker": "player",
+      "text": "Ms. Okonkwo, when did you last see your truck?"
+    },
+    {
+      "id": "c3-02a.direct.okonkwo.01",
+      "speaker": "okonkwo",
+      "text": "At 2:20 in the morning, going down my street without me in it. I called the police from the front step in my socks.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.direct.player.10",
+      "speaker": "player",
+      "text": "How did you find your tools?"
+    },
+    {
+      "id": "c3-02a.direct.okonkwo.02",
+      "speaker": "okonkwo",
+      "text": "In milk crates on the floor of that garage, sorted, with prices on masking tape. My name's engraved on every one of them.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "You never saw who drove your truck away, and you've never seen Mr. Garnet before today."
+    },
+    {
+      "id": "c3-02a.cross.okonkwo.01",
+      "speaker": "okonkwo",
+      "text": "No. I saw my tail lights."
+    },
+    {
+      "id": "c3-02a.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "Anyone could have priced those tools, Ms. Okonkwo. The man who ran out the back, for instance."
+    },
+    {
+      "id": "c3-02a.cross.okonkwo.02",
+      "speaker": "okonkwo",
+      "text": "Then he did it in forty minutes in that man's garage!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.cross.okonkwo.03",
+      "speaker": "okonkwo",
+      "text": "They were in his garage. That's all I know about who."
+    },
+    {
+      "id": "c3-02a.direct.player.11",
+      "speaker": "player",
+      "text": "Mr. Tessier, who leases bay 6?"
+    },
+    {
+      "id": "c3-02a.direct.tessier.01",
+      "speaker": "tessier",
+      "text": "Darren Garnet, Garnet Fab & Weld, since March. Cash on the first, every month. He asked for the bay with no window."
+    },
+    {
+      "id": "c3-02a.direct.player.12",
+      "speaker": "player",
+      "text": "Did he ask for anything else?"
+    },
+    {
+      "id": "c3-02a.direct.tessier.02",
+      "speaker": "tessier",
+      "text": "A second key to the back door, for a guy who helps him. I cut it myself."
+    },
+    {
+      "id": "c3-02a.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "So someone else had a key to that bay. Someone whose name you never got."
+    },
+    {
+      "id": "c3-02a.cross.tessier.01",
+      "speaker": "tessier",
+      "text": "Somebody had a key. Darren had the lease."
+    },
+    {
+      "id": "c3-02a.direct.player.13",
+      "speaker": "player",
+      "text": "Detective, what were the three vehicles?"
+    },
+    {
+      "id": "c3-02a.direct.shaw.01",
+      "speaker": "shaw",
+      "text": "Ms. Okonkwo's pickup, stolen forty minutes before. A white SUV from a Westbank driveway, nineteen days earlier. A one-ton from a farmyard outside Greyhorn, eleven days earlier. All three reported stolen."
+    },
+    {
+      "id": "c3-02a.direct.player.14",
+      "speaker": "player",
+      "text": "What was on his bench?"
+    },
+    {
+      "id": "c3-02a.direct.shaw.02",
+      "speaker": "shaw",
+      "text": "A coffee can of fourteen blank number plates, a rivet gun and a stamping kit. The plate in the SUV came from a wreck bought at a scrap auction by a D. Garnet, cash."
+    },
+    {
+      "id": "c3-02a.direct.player.15",
+      "speaker": "player",
+      "text": "What did you find on his phone?"
+    },
+    {
+      "id": "c3-02a.direct.shaw.03",
+      "speaker": "shaw",
+      "text": "Messages with a contact saved as K. \"Grey pickup Sunday early.\" His answer: \"Need the numbers done before Ozzie comes Monday.\""
+    },
+    {
+      "id": "c3-02a.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "Detective, the last time you were in this courthouse, you searched a van without a warrant and left the day book out of your report."
+    },
+    {
+      "id": "c3-02a.cross.shaw.01",
+      "speaker": "shaw",
+      "text": "That was a different file. This one had a warrant for the phone and a judge's signature on it."
+    },
+    {
+      "id": "c3-02a.cross.haldane.11",
+      "speaker": "haldane",
+      "text": "You never found K, never found the flatbed, never found the man who ran out the back. You charged the one who was standing there."
+    },
+    {
+      "id": "c3-02a.cross.shaw.02",
+      "speaker": "shaw",
+      "text": "I charged the man holding the grinder with his name on the lease! What would you have had me do?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.cross.shaw.03",
+      "speaker": "shaw",
+      "text": "We're still looking for K. That doesn't change who rented the bay."
+    },
+    {
+      "id": "c3-02a.exhibit.haldane.01",
+      "speaker": "haldane",
+      "text": "\"No warrant, exigent.\" Written at twenty to four, my Lord, when it was all over."
+    },
+    {
+      "id": "c3-02a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The grinder stops at 2:59 and 48 seconds, my Lord. And starts again eleven seconds later."
+    },
+    {
+      "id": "c3-02a.exhibit.player.02",
+      "speaker": "player",
+      "text": "\"A flatbed at the back with its lights off.\" Seven minutes before police arrived."
+    },
+    {
+      "id": "c3-02a.exhibit.player.03",
+      "speaker": "player",
+      "text": "One justice of the peace, busy until five to four. The trucks would have been gone long before."
+    },
+    {
+      "id": "c3-02a.exhibit.player.04",
+      "speaker": "player",
+      "text": "His name, his signature, his cash."
+    },
+    {
+      "id": "c3-02a.exhibit.player.05",
+      "speaker": "player",
+      "text": "Fourteen blank plates, my Lord. And one that wasn't blank any more."
+    },
+    {
+      "id": "c3-02a.exhibit.player.06",
+      "speaker": "player",
+      "text": "\"Tools in the box are yours to sell.\" Sent on the Friday, my Lord."
+    },
+    {
+      "id": "c3-02a.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Olynyk, does Darren work nights?"
+    },
+    {
+      "id": "c3-02a.direct.olynyk.01",
+      "speaker": "olynyk",
+      "text": "All harvest. Farmers break a header at ten at night and want it back by sunrise. Darren's welded half the swathers in the county in that bay."
+    },
+    {
+      "id": "c3-02a.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Did you ever see anyone else at bay 6?"
+    },
+    {
+      "id": "c3-02a.direct.olynyk.02",
+      "speaker": "olynyk",
+      "text": "A guy in a black ball cap. Kurt, Darren called him. He'd come and go out the back."
+    },
+    {
+      "id": "c3-02a.cross.player.01",
+      "speaker": "player",
+      "text": "Swathers and headers, Mr. Olynyk. Did you ever see him grinding the number off a pickup truck at three in the morning?"
+    },
+    {
+      "id": "c3-02a.cross.olynyk.01",
+      "speaker": "olynyk",
+      "text": "No. I'm not there at three in the morning."
+    },
+    {
+      "id": "c3-02a.cross.player.02",
+      "speaker": "player",
+      "text": "Harvest was over in that county by the end of September. This was October. What farmer was he welding for that night?"
+    },
+    {
+      "id": "c3-02a.cross.olynyk.02",
+      "speaker": "olynyk",
+      "text": "I don't keep his books! He's a good welder, that's what I know!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.cross.olynyk.03",
+      "speaker": "olynyk",
+      "text": "He's a good welder. That's all I came to say."
+    },
+    {
+      "id": "c3-02a.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Darren, what were you doing in your bay that night?"
+    },
+    {
+      "id": "c3-02a.direct.garnet.01",
+      "speaker": "garnet",
+      "text": "Kurt brought the truck in. Three hundred cash to cut a bracket off the frame for a flat-deck conversion. I don't ask a customer for his ownership."
+    },
+    {
+      "id": "c3-02a.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Did you hear the police knock?"
+    },
+    {
+      "id": "c3-02a.direct.garnet.02",
+      "speaker": "garnet",
+      "text": "I had my earmuffs on and a grinder going. I heard banging. Kurt went out the back. I didn't know it was police till they were in."
+    },
+    {
+      "id": "c3-02a.cross.player.03",
+      "speaker": "player",
+      "text": "\"Need the numbers done before Ozzie comes Monday.\" Your message, Friday. That's not a bracket, Mr. Garnet."
+    },
+    {
+      "id": "c3-02a.cross.garnet.01",
+      "speaker": "garnet",
+      "text": "That's... a different job. Ozzie's a guy I owe money.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02a.cross.player.04",
+      "speaker": "player",
+      "text": "\"I just do the cutting. I don't ask where they come from.\" You said that before anyone asked you a question."
+    },
+    {
+      "id": "c3-02a.cross.garnet.02",
+      "speaker": "garnet",
+      "text": "I was scared. I didn't mean the trucks were... I meant I don't ask anybody anything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02a.cross.player.05",
+      "speaker": "player",
+      "text": "In June you bought a wrecked SUV at scrap auction and kept its number plate. That plate was riveted into a stolen SUV in your bay."
+    },
+    {
+      "id": "c3-02a.cross.garnet.03",
+      "speaker": "garnet",
+      "text": "I buy wrecks for parts. Kurt must have taken it."
+    },
+    {
+      "id": "c3-02a.cross.player.06",
+      "speaker": "player",
+      "text": "You heard the banging stop your grinder for eleven seconds, Mr. Garnet. Then you started it again."
+    },
+    {
+      "id": "c3-02a.cross.garnet.04",
+      "speaker": "garnet",
+      "text": "I didn't know who it was! Kurt said keep going! He said it was nobody!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.cross.garnet.05",
+      "speaker": "garnet",
+      "text": "I had the earmuffs on. I heard banging. That's all."
+    },
+    {
+      "id": "c3-02a.broken.garnet.01",
+      "speaker": "garnet",
+      "text": "Fine. They were hot. I knew they were hot. Kurt brings them, I do the numbers, I get a cut and the tools. I told myself if I never asked whose they were, it wasn't really me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-02a.closing.player.01",
+      "speaker": "player",
+      "text": "Police announced themselves, the grinder stopped, and someone inside chose to start it again. From that moment, every second at the door was another inch of evidence ground away."
+    },
+    {
+      "id": "c3-02a.closing.player.02",
+      "speaker": "player",
+      "text": "A warrant was an hour and forty minutes off. The trucks were minutes from a flatbed. And a garage bay full of stolen trucks is not anyone's home."
+    },
+    {
+      "id": "c3-02a.closing.player.03",
+      "speaker": "player",
+      "text": "His lease, his cash, his welding truck at the door, his hand on the grinder. Bay 6 and everything in it was his."
+    },
+    {
+      "id": "c3-02a.closing.player.04",
+      "speaker": "player",
+      "text": "\"Need the numbers done before Ozzie comes Monday.\" He knew what the job was before the truck was even stolen."
+    },
+    {
+      "id": "c3-02a.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "One officer at that door said wait. The other didn't want to. The Charter doesn't change depending on which constable is in a hurry."
+    },
+    {
+      "id": "c3-02a.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "The man who brought those trucks had a key, a flatbed and a back door. He's gone, and my client is here because he stayed."
+    },
+    {
+      "id": "c3-02a.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Police heard a grinder start again after they announced themselves. The evidence was being destroyed in front of them and a warrant was well over an hour away. The entry was lawful. On the whole of the evidence the accused knew precisely what was in that bay and what he was doing to it. Guilty on all three counts."
+    },
+    {
+      "id": "c3-02a.outcome.okonkwo.01",
+      "speaker": "okonkwo",
+      "text": "I got my truck back with half a number on the frame. I'll take it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Fairweather upheld a warrantless entry. Write the date down. You made him look at the eleven seconds, not the constable."
+    },
+    {
+      "id": "c3-02a.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "On the accused's plea, guilty of possession of property obtained by crime over five thousand dollars: Ms. Okonkwo's truck and tools. The other counts are withdrawn."
+    },
+    {
+      "id": "c3-02a.outcome.okonkwo.02",
+      "speaker": "okonkwo",
+      "text": "So the other two owners just get a letter.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "You kept the door away from Fairweather. That's a reason, not an excuse. Make sure you know which one it was."
+    },
+    {
+      "id": "c3-02a.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The charges are withdrawn."
+    },
+    {
+      "id": "c3-02a.outcome.okonkwo.03",
+      "speaker": "okonkwo",
+      "text": "He was holding the grinder. He was holding it!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "If you couldn't defend the door, you couldn't. Call Ms. Okonkwo yourself, and call the other two owners too."
+    },
+    {
+      "id": "c3-02a.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Either the Crown hasn't justified how police came to be inside that bay, or it hasn't proved what the accused knew. It needed both. Not guilty."
+    },
+    {
+      "id": "c3-02a.outcome.garnet.01",
+      "speaker": "garnet",
+      "text": "Thank you, my Lord."
+    },
+    {
+      "id": "c3-02a.outcome.okonkwo.04",
+      "speaker": "okonkwo",
+      "text": "Somebody in this city is selling my crimper for forty dollars.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Haldane made it about a constable in a hurry. Next time, make it about the eleven seconds before she can.",
+      "emotion": "stern"
+    }
+  ]
+}

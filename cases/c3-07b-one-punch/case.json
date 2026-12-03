@@ -1,0 +1,1728 @@
+{
+  "id": "c3-07b-one-punch",
+  "title": "R. v. Carvalho",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Manslaughter",
+    "summary": "At 7:40 on a Saturday morning in May, the drive-through line at Daybreak Donuts on Gault Street was backed up onto the street. Lyndon Pinder, 46, a flooring installer, nosed his truck in ahead of Tiago Carvalho's car. Tiago leaned on the horn. Lyndon got out and came back to Tiago's window, and Tiago got out. Twenty seconds later Tiago punched Lyndon once, behind the left ear. Lyndon went down and his temple hit the concrete wheel stop at the edge of the lot. He got up, waved off the ambulance, signed a refusal form, and drove home. That afternoon he lay down for a nap and never woke up. Tiago, 24, an apprentice roofer with no record, says Lyndon told him to take his shot, so he did.",
+    "client": "dorrie",
+    "prepDays": 6,
+    "lines": [
+      "c3-07b.intake.crake.01",
+      "c3-07b.intake.player.01",
+      "c3-07b.intake.crake.02",
+      "c3-07b.intake.dorrie.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-07b.outcome.rao.01",
+      "c3-07b.outcome.dorrie.01",
+      "c3-07b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-07b.outcome.rao.02",
+      "c3-07b.outcome.dorrie.02",
+      "c3-07b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-07b.outcome.rao.03",
+      "c3-07b.outcome.dorrie.03",
+      "c3-07b.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-07b.outcome.rao.04",
+      "c3-07b.outcome.dorrie.04",
+      "c3-07b.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-07b.outcome.rao.05",
+      "c3-07b.outcome.dorrie.05",
+      "c3-07b.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "dorrie",
+      "name": "Dorrie Pinder",
+      "role": "Lyndon Pinder's wife"
+    },
+    {
+      "id": "jaycee",
+      "name": "Jaycee Romanow",
+      "role": "nineteen, in the drive-through line with her phone out"
+    },
+    {
+      "id": "teodora",
+      "name": "Teodora Vandal",
+      "role": "manager, Daybreak Donuts on Gault Street"
+    },
+    {
+      "id": "holm",
+      "name": "Seamus Holm",
+      "role": "paramedic, Carrow EMS",
+      "recurring": true
+    },
+    {
+      "id": "benedek",
+      "name": "Dr. Anneliese Benedek",
+      "role": "forensic pathologist",
+      "recurring": true
+    },
+    {
+      "id": "marisol",
+      "name": "Marisol Sousa",
+      "role": "Tiago Carvalho's girlfriend, in the passenger seat"
+    },
+    {
+      "id": "tiago",
+      "name": "Tiago Carvalho",
+      "role": "the accused, 24, apprentice roofer"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "ev:report",
+      "fact:hallway"
+    ],
+    "themes": [
+      {
+        "id": "take-your-shot",
+        "label": "\"Take your shot\"",
+        "issues": [
+          "unlawful"
+        ],
+        "lines": [
+          "c3-07b.opening.feist.01"
+        ]
+      },
+      {
+        "id": "the-refusal",
+        "label": "The refusal form",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "c3-07b.opening.feist.02"
+        ]
+      },
+      {
+        "id": "the-hallway",
+        "label": "The hallway",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "c3-07b.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "unlawful",
+      "name": "An assault",
+      "question": "Was the punch an assault: not a blow Lyndon agreed to, and not self-defence?",
+      "start": 46
+    },
+    {
+      "id": "danger",
+      "name": "Objectively dangerous",
+      "question": "Would a reasonable person see that the punch risked bodily harm more than brief or trivial?",
+      "start": 64
+    },
+    {
+      "id": "cause",
+      "name": "A cause of death",
+      "question": "Was the punch a significant contributing cause of Lyndon's death?",
+      "start": 53
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:report"
+    ],
+    "leads": [
+      {
+        "id": "shopcam",
+        "label": "Pull Daybreak's lot camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A camera over the drive-through.",
+        "summary": "Daybreak's camera covers the lot from the roof, no sound. 7:41:06, Lyndon walks back to Tiago's window, arms going. 7:41:14, Tiago gets out. 7:41:19, Lyndon drops his hands to his sides and turns his shoulders toward his truck. 7:41:20, the punch lands behind his left ear as he turns. He falls straight sideways onto the wheel stop.",
+        "reveals": [
+          "ev:shopcam"
+        ],
+        "lines": [
+          "c3-07b.lead.player.01"
+        ]
+      },
+      {
+        "id": "jaycee",
+        "label": "Find the girl filming in the line",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Someone posted a clip.",
+        "summary": "Jaycee Romanow, 19, three cars back, filmed it on her phone and posted 31 seconds of it. The full file on her phone is 58 seconds, with sound. Lyndon: \"Come on then. Take your shot.\" Tiago: \"You want it?\" Lyndon, half turned: \"Yeah, that's what I thought.\" The punch. Then Tiago, standing over him: \"Should've kept walking, old man.\" She gives police the phone the same morning.",
+        "reveals": [
+          "ev:video"
+        ],
+        "lines": [
+          "c3-07b.lead.jaycee.01"
+        ]
+      },
+      {
+        "id": "holm",
+        "label": "Get the paramedic's run sheet",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Lyndon refused the ambulance.",
+        "summary": "Seamus Holm's run sheet: 7:52 on scene. Patient alert and talking, a lump and a graze at the left temple, says he was out \"a few seconds\"; witnesses say about twenty. Advised transport for a head injury twice. Patient refused and signed. Head-injury sheet given: \"Go to hospital at once for vomiting, worsening headache, confusion or unsteadiness.\"",
+        "reveals": [
+          "ev:runsheet"
+        ],
+        "lines": [
+          "c3-07b.lead.player.02"
+        ]
+      },
+      {
+        "id": "dorrie",
+        "label": "Sit down with Dorrie Pinder",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Lyndon's wife.",
+        "summary": "Dorrie's first statement: he came home at half past eight, said he'd been knocked down, laughed it off, had a headache by lunch and went to lie down at one. She went to wake him at four and couldn't. He died at Westbank General that evening. Her second statement, two days later, adds something: at about 12:40 p.m. he walked into the hallway door frame on the way to the bathroom, \"like he didn't see it\", and said he was just tired. Police never sent the second statement to the defence.",
+        "reveals": [
+          "ev:dorrie"
+        ],
+        "lines": [
+          "c3-07b.lead.dorrie.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:hallway"
+          ],
+          "note": "Dorrie Pinder's second statement: at about 12:40 p.m., five hours after the punch, Lyndon walked into the hallway door frame on the way to the bathroom, \"like he didn't see it\", and said he was tired."
+        }
+      },
+      {
+        "id": "benedek",
+        "label": "Ask the pathologist",
+        "kind": "records",
+        "days": 2,
+        "teaser": "What exactly killed him?",
+        "summary": "Dr. Benedek's autopsy: a linear fracture of the left temporal bone, under the graze, its edge matching the wheel stop; an epidural haematoma from a torn artery beneath it. One skull fracture, one bleed. A fresh bruise on the right shoulder, no injury to the head on the right. Lyndon was on apixaban, a blood thinner, for an irregular heartbeat; it would have made the bleed grow faster. An epidural haematoma typically gives hours of seeming normal before confusion and collapse.",
+        "reveals": [
+          "ev:autopsy"
+        ],
+        "lines": [
+          "c3-07b.lead.benedek.01"
+        ]
+      },
+      {
+        "id": "record",
+        "label": "Check Tiago's background",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Anything in his past?",
+        "summary": "No record, no prior complaints, not even a speeding ticket. His foreman says he's the best apprentice on the crew and the first one on the roof. He has a three-year-old daughter.",
+        "reveals": [],
+        "lines": [
+          "c3-07b.lead.player.03"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-video",
+      "label": "Admit the full phone video",
+      "argument": "The Crown applies to admit the complete 58-second recording from Jaycee Romanow's phone, not the 31-second clip she posted. The full file, with its original date, time and location data, was taken from her phone by police the same morning; she will say it fairly shows what she saw and heard. The defence says the clip was edited and the file can't be trusted.",
+      "requires": [
+        "ev:video"
+      ],
+      "grantedLines": [
+        "c3-07b.motion.rao.01"
+      ],
+      "deniedLines": [
+        "c3-07b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to manslaughter",
+    "terms": "Tiago pleads guilty to manslaughter. A joint submission: two years less a day, followed by three years' probation, a weapons ban, and a victim impact statement read in court. The Crown doesn't call Dorrie Pinder or play the video.",
+    "pressure": {
+      "ids": [
+        "ev:shopcam",
+        "ev:autopsy",
+        "ev:video"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c3-07b.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "turned-away",
+      "label": "He turned away",
+      "summary": "Whatever Lyndon said, the fight was over when he dropped his hands and turned. Tiago hit a man who was walking away.",
+      "requires": [
+        "ev:shopcam"
+      ],
+      "shift": {
+        "unlawful": 4
+      },
+      "themes": [
+        {
+          "id": "hands-down",
+          "label": "Hands down",
+          "issues": [
+            "unlawful"
+          ],
+          "lines": [
+            "c3-07b.opening.player.01"
+          ]
+        },
+        {
+          "id": "one-second",
+          "label": "One second",
+          "issues": [
+            "unlawful",
+            "danger"
+          ],
+          "lines": [
+            "c3-07b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-fracture",
+      "label": "One fracture, one bleed",
+      "summary": "The punch put him down, the wheel stop broke his skull, the bleed killed him. A refused ambulance and a blood thinner don't change who started it.",
+      "requires": [
+        "ev:autopsy"
+      ],
+      "shift": {
+        "cause": 4
+      },
+      "themes": [
+        {
+          "id": "the-wheel-stop",
+          "label": "The wheel stop",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "c3-07b.opening.player.03"
+          ]
+        },
+        {
+          "id": "as-he-was",
+          "label": "Take him as he was",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "c3-07b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-punch",
+      "label": "A punch to the head",
+      "summary": "A punch to the head is never a small thing. Tiago chose to throw it, at a man who was talking, on a concrete lot, over a place in line.",
+      "shift": {
+        "danger": 3
+      },
+      "themes": [
+        {
+          "id": "over-a-line",
+          "label": "Over a place in line",
+          "issues": [
+            "unlawful"
+          ],
+          "lines": [
+            "c3-07b.opening.player.05"
+          ]
+        },
+        {
+          "id": "never-small",
+          "label": "Never small",
+          "issues": [
+            "danger"
+          ],
+          "lines": [
+            "c3-07b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "teodora",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:shopcam"
+      ],
+      "direct": [
+        {
+          "id": "teo-cam",
+          "topic": "The camera",
+          "lines": [
+            "c3-07b.direct.player.01",
+            "c3-07b.direct.teodora.01"
+          ],
+          "effects": {
+            "unlawful": 3
+          }
+        },
+        {
+          "id": "teo-saw",
+          "topic": "From the window",
+          "lines": [
+            "c3-07b.direct.player.02",
+            "c3-07b.direct.teodora.02"
+          ],
+          "effects": {
+            "unlawful": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "teo-x-loud",
+          "kind": "question",
+          "topic": "He cut in",
+          "lines": [
+            "c3-07b.cross.feist.01",
+            "c3-07b.cross.teodora.01"
+          ],
+          "effects": {
+            "unlawful": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "jaycee",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 75,
+      "requires": [
+        "lead:jaycee"
+      ],
+      "direct": [
+        {
+          "id": "jay-saw",
+          "topic": "What she saw",
+          "lines": [
+            "c3-07b.direct.player.03",
+            "c3-07b.direct.jaycee.01"
+          ],
+          "effects": {
+            "unlawful": 6,
+            "danger": 3
+          }
+        },
+        {
+          "id": "jay-after",
+          "topic": "What he said after",
+          "lines": [
+            "c3-07b.direct.player.04",
+            "c3-07b.direct.jaycee.02"
+          ],
+          "effects": {
+            "unlawful": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "jay-x-shot",
+          "kind": "question",
+          "topic": "\"Take your shot\"",
+          "lines": [
+            "c3-07b.cross.feist.02",
+            "c3-07b.cross.jaycee.01"
+          ],
+          "effects": {
+            "unlawful": -4
+          }
+        },
+        {
+          "id": "jay-x-edit",
+          "kind": "question",
+          "topic": "The clip",
+          "lines": [
+            "c3-07b.cross.feist.03",
+            "c3-07b.cross.jaycee.02"
+          ],
+          "effects": {
+            "unlawful": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "benedek",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:benedek"
+      ],
+      "direct": [
+        {
+          "id": "ben-fracture",
+          "topic": "One fracture",
+          "lines": [
+            "c3-07b.direct.player.05",
+            "c3-07b.direct.benedek.01"
+          ],
+          "effects": {
+            "cause": 9,
+            "danger": 3
+          }
+        },
+        {
+          "id": "ben-lucid",
+          "topic": "Hours of seeming fine",
+          "lines": [
+            "c3-07b.direct.player.06",
+            "c3-07b.direct.benedek.02"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        },
+        {
+          "id": "ben-hall",
+          "topic": "The hallway",
+          "lines": [
+            "c3-07b.direct.player.07",
+            "c3-07b.direct.benedek.03"
+          ],
+          "effects": {
+            "cause": 8
+          },
+          "requires": [
+            "fact:hallway"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ben-x-thinner",
+          "kind": "question",
+          "topic": "The blood thinner",
+          "lines": [
+            "c3-07b.cross.feist.04",
+            "c3-07b.cross.benedek.01"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "holm",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "requires": [
+        "lead:holm"
+      ],
+      "direct": [
+        {
+          "id": "holm-scene",
+          "topic": "At the scene",
+          "lines": [
+            "c3-07b.direct.player.08",
+            "c3-07b.direct.holm.01"
+          ],
+          "effects": {
+            "danger": 4,
+            "cause": 3
+          }
+        },
+        {
+          "id": "holm-told",
+          "topic": "Told twice",
+          "lines": [
+            "c3-07b.direct.player.09",
+            "c3-07b.direct.holm.02"
+          ],
+          "effects": {
+            "cause": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "holm-x-ct",
+          "kind": "question",
+          "topic": "A scan",
+          "lines": [
+            "c3-07b.cross.feist.05",
+            "c3-07b.cross.holm.01"
+          ],
+          "effects": {
+            "cause": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "dorrie",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 70,
+      "requires": [
+        "lead:dorrie"
+      ],
+      "direct": [
+        {
+          "id": "dor-home",
+          "topic": "He came home",
+          "lines": [
+            "c3-07b.direct.player.10",
+            "c3-07b.direct.dorrie.01"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        },
+        {
+          "id": "dor-four",
+          "topic": "At four",
+          "lines": [
+            "c3-07b.direct.player.11",
+            "c3-07b.direct.dorrie.02"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dor-x-hall",
+          "kind": "impeach",
+          "topic": "The door frame",
+          "lines": [
+            "c3-07b.cross.feist.06",
+            "c3-07b.cross.dorrie.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "composure": 5,
+          "credibility": 10,
+          "requires": [
+            "fact:hallway"
+          ],
+          "after": "said:dor-home"
+        }
+      ]
+    },
+    {
+      "id": "marisol",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "mar-window",
+          "topic": "At the window",
+          "lines": [
+            "c3-07b.direct.feist.01",
+            "c3-07b.direct.marisol.01"
+          ],
+          "effects": {
+            "unlawful": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mar-x-out",
+          "kind": "question",
+          "topic": "Got out",
+          "lines": [
+            "c3-07b.cross.player.01",
+            "c3-07b.cross.marisol.01"
+          ],
+          "effects": {
+            "unlawful": 5
+          },
+          "requires": [
+            "ev:shopcam"
+          ]
+        },
+        {
+          "id": "mar-x-back",
+          "kind": "question",
+          "topic": "Walking back",
+          "lines": [
+            "c3-07b.cross.player.02",
+            "c3-07b.cross.marisol.02"
+          ],
+          "effects": {
+            "unlawful": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiago",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "tia-first",
+          "topic": "He went first",
+          "lines": [
+            "c3-07b.direct.feist.02",
+            "c3-07b.direct.tiago.01"
+          ],
+          "effects": {
+            "unlawful": -8
+          }
+        },
+        {
+          "id": "tia-sorry",
+          "topic": "Never meant it",
+          "lines": [
+            "c3-07b.direct.feist.03",
+            "c3-07b.direct.tiago.02"
+          ],
+          "effects": {
+            "danger": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tia-x-cam",
+          "kind": "impeach",
+          "topic": "Hands down",
+          "lines": [
+            "c3-07b.cross.player.03",
+            "c3-07b.cross.tiago.01"
+          ],
+          "effects": {
+            "unlawful": 9
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:shopcam"
+          ],
+          "after": "said:tia-first"
+        },
+        {
+          "id": "tia-x-walking",
+          "kind": "impeach",
+          "topic": "\"Should've kept walking\"",
+          "lines": [
+            "c3-07b.cross.player.04",
+            "c3-07b.cross.tiago.02"
+          ],
+          "effects": {
+            "unlawful": 9
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:video"
+          ],
+          "after": "said:tia-first"
+        },
+        {
+          "id": "tia-x-roof",
+          "kind": "question",
+          "topic": "A roofer",
+          "lines": [
+            "c3-07b.cross.player.05",
+            "c3-07b.cross.tiago.03"
+          ],
+          "effects": {
+            "danger": 6
+          }
+        },
+        {
+          "id": "tia-x-press",
+          "kind": "press",
+          "topic": "Made you look small",
+          "lines": [
+            "c3-07b.cross.player.06",
+            "c3-07b.cross.tiago.04"
+          ],
+          "effects": {
+            "unlawful": 6
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-07b.cross.tiago.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-07b.broken.tiago.01"
+        ],
+        "effects": {
+          "unlawful": 12,
+          "danger": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "shopcam-ex",
+      "name": "Daybreak lot camera",
+      "description": "Roof camera, no audio. 07:41:06 L.P. at accused's window; 07:41:14 accused exits car; 07:41:19 L.P. lowers hands, turns toward truck; 07:41:20 accused strikes L.P. behind left ear; L.P. falls sideways onto concrete wheel stop.",
+      "side": "claim",
+      "through": [
+        "teodora",
+        "tiago",
+        "marisol"
+      ],
+      "effects": {
+        "unlawful": 8
+      },
+      "requires": [
+        "ev:shopcam"
+      ],
+      "lines": [
+        "c3-07b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "video-ex",
+      "name": "Jaycee Romanow's phone video",
+      "description": "Original 58-second file with metadata. Audio: L.P.: \"Come on then. Take your shot.\" Accused: \"You want it?\" L.P. (turning): \"Yeah, that's what I thought.\" [Strike.] Accused: \"Should've kept walking, old man.\"",
+      "side": "claim",
+      "through": [
+        "jaycee",
+        "tiago"
+      ],
+      "effects": {
+        "unlawful": 7,
+        "danger": 2
+      },
+      "requires": [
+        "granted:admit-video"
+      ],
+      "lines": [
+        "c3-07b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "runsheet-ex",
+      "name": "Paramedic run sheet",
+      "description": "07:52 on scene. Alert, oriented. Haematoma and abrasion, L temple. LOC reported ~20 s by bystanders. Transport advised x2; refused; refusal signed. Head-injury advice sheet given.",
+      "side": "claim",
+      "through": [
+        "holm"
+      ],
+      "effects": {
+        "cause": 3,
+        "danger": 2
+      },
+      "requires": [
+        "ev:runsheet"
+      ],
+      "lines": [
+        "c3-07b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "autopsy-ex",
+      "name": "Dr. Benedek's autopsy report",
+      "description": "Cause of death: epidural haematoma secondary to linear fracture, L temporal bone (edge consistent with concrete wheel stop). No other cranial injury. Recent contusion, R shoulder. Therapeutic apixaban level.",
+      "side": "claim",
+      "through": [
+        "benedek"
+      ],
+      "effects": {
+        "cause": 8,
+        "danger": 3
+      },
+      "requires": [
+        "ev:autopsy"
+      ],
+      "lines": [
+        "c3-07b.exhibit.player.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-turned",
+      "party": "claim",
+      "label": "He turned away",
+      "issue": "unlawful",
+      "delta": 9,
+      "needs": [
+        "exhibit:shopcam-ex"
+      ],
+      "lines": [
+        "c3-07b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-walking",
+      "party": "claim",
+      "label": "\"Should've kept walking\"",
+      "issue": "unlawful",
+      "delta": 7,
+      "needs": [
+        "exhibit:video-ex"
+      ],
+      "lines": [
+        "c3-07b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-head",
+      "party": "claim",
+      "label": "A punch to the head",
+      "issue": "danger",
+      "delta": 8,
+      "needs": [
+        "said:holm-scene"
+      ],
+      "lines": [
+        "c3-07b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-chain",
+      "party": "claim",
+      "label": "Take him as he was",
+      "issue": "cause",
+      "delta": 9,
+      "needs": [
+        "said:ben-fracture"
+      ],
+      "lines": [
+        "c3-07b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-hall",
+      "party": "claim",
+      "label": "A symptom, not a cause",
+      "issue": "cause",
+      "delta": 6,
+      "needs": [
+        "said:ben-hall"
+      ],
+      "lines": [
+        "c3-07b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-shot",
+      "party": "defence",
+      "label": "He asked for it",
+      "issue": "unlawful",
+      "delta": -8,
+      "needs": [
+        "said:tia-first"
+      ],
+      "lines": [
+        "c3-07b.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-refused",
+      "party": "defence",
+      "label": "He said no",
+      "issue": "cause",
+      "delta": -7,
+      "needs": [
+        "said:holm-x-ct"
+      ],
+      "lines": [
+        "c3-07b.closing.feist.02"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "unlawful",
+      "danger"
+    ],
+    "label": "Assault causing bodily harm"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-07b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-07b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-07b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-10-bodycam"
+      ],
+      "lines": [
+        "c3-07b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-07b.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-07b.recall.feist.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "trades",
+        "label": "the four in work boots",
+        "size": 4,
+        "lean": 0,
+        "attention": 60,
+        "listens": [
+          "unlawful"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "A welder, a framer, a mechanic and a crane operator. Every one of them has been in a lot like that one, with a man coming at the window."
+      },
+      {
+        "id": "careful",
+        "label": "the careful ones",
+        "size": 3,
+        "lean": -1,
+        "attention": 65,
+        "listens": [
+          "cause"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A nurse, a pharmacist and an insurance adjuster. They want to know why he didn't go to hospital."
+      },
+      {
+        "id": "parents",
+        "label": "the parents",
+        "size": 3,
+        "lean": 1,
+        "attention": 55,
+        "listens": [
+          "danger",
+          "unlawful"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Three parents of teenage boys. They watched the fall on the lot camera with their hands over their mouths."
+      },
+      {
+        "id": "young",
+        "label": "the youngest two",
+        "size": 2,
+        "lean": 0,
+        "attention": 50,
+        "listens": [
+          "unlawful"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A student and a barista. They both have a clip of the punch in their feeds, and both scrolled past it."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-punch-card",
+    "name": "Lyndon's Daybreak card",
+    "description": "A Daybreak Donuts loyalty card from Lyndon's wallet, eleven of twelve stamps. Dorrie left it with the court clerk for you with a note: \"He was going for the free dozen. Thank you for saying his name all week.\""
+  },
+  "lines": [
+    {
+      "id": "c3-07b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Manslaughter, one punch, Lorna Feist. She'll run three defences at once and see which one the jury likes: he asked for it, he should have gone to hospital, and something else killed him at home. You have to close all three."
+    },
+    {
+      "id": "c3-07b.intake.player.01",
+      "speaker": "player",
+      "text": "Unlawful act, objectively dangerous, and a cause. In that order."
+    },
+    {
+      "id": "c3-07b.intake.crake.02",
+      "speaker": "crake",
+      "text": "And twelve people who've all been cut off in a drive-through. Some of them will think a man who gets out of his truck takes what comes. Sunita Rao will instruct them on the law. You have to make them care about it."
+    },
+    {
+      "id": "c3-07b.intake.dorrie.01",
+      "speaker": "dorrie",
+      "text": "He came home and said some kid had knocked him on his backside over a doughnut line. He laughed about it. He was embarrassed. Then he went to lie down after lunch.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Every one-punch case turns on the ten seconds before the punch. Find every camera on that lot and every phone in that line."
+    },
+    {
+      "id": "c3-07b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Consent to a fist fight isn't a blank cheque. Agreeing to trade punches doesn't cover a blow meant to cause real harm, and it ends when the other man stops. And a victim who refuses treatment doesn't break the chain of causation."
+    },
+    {
+      "id": "c3-07b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "The jury will like Tiago. Young, working, scared, a girlfriend crying in the gallery. Don't make him a monster. Make the punch matter."
+    },
+    {
+      "id": "c3-07b.recall.player.01",
+      "speaker": "player",
+      "text": "The last time a head met a curb on my file, the question was whether a punch or a fall did it. This time it was both, and I have to show the jury they're the same thing."
+    },
+    {
+      "id": "c3-07b.recall.feist.01",
+      "speaker": "feist",
+      "text": "Counsel. You beat me last time on one good witness. This time I've got a dead man who said \"take your shot\", and his own signature on a refusal form."
+    },
+    {
+      "id": "c3-07b.recall.feist.02",
+      "speaker": "feist",
+      "text": "Counsel. You know how I work by now. I'll be here all day, and so will the jury."
+    },
+    {
+      "id": "c3-07b.opening.feist.01",
+      "speaker": "feist",
+      "text": "Members of the jury, Lyndon Pinder got out of his truck, walked to a stranger's car, and said, \"Take your shot.\" Tiago took it. That was a fight both men walked into."
+    },
+    {
+      "id": "c3-07b.opening.feist.02",
+      "speaker": "feist",
+      "text": "A paramedic told Mr. Pinder to go to hospital. He signed a form saying no. Doctors drain bleeds like his every week."
+    },
+    {
+      "id": "c3-07b.opening.feist.03",
+      "speaker": "feist",
+      "text": "Five hours after the punch, at home, Mr. Pinder fell against a door frame. You'll hear what happened in that hallway."
+    },
+    {
+      "id": "c3-07b.lead.player.01",
+      "speaker": "player",
+      "text": "His hands were down and he was turning away. One second. The whole case is in that second."
+    },
+    {
+      "id": "c3-07b.lead.jaycee.01",
+      "speaker": "jaycee",
+      "text": "I only posted the punch part. The whole thing's on my phone. I didn't want to post him lying there.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07b.lead.player.02",
+      "speaker": "player",
+      "text": "Out for twenty seconds, told twice, refused twice. Feist will read that form to the jury like a will."
+    },
+    {
+      "id": "c3-07b.lead.dorrie.01",
+      "speaker": "dorrie",
+      "text": "I didn't think it mattered. He bumped a door. Then I lay awake thinking it was the thing I should have noticed.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.lead.benedek.01",
+      "speaker": "benedek",
+      "text": "One fracture, one bleed, and the edge of that wheel stop is in the bone. The shoulder bruise is new. The head on that side is clean."
+    },
+    {
+      "id": "c3-07b.lead.player.03",
+      "speaker": "player",
+      "text": "Nothing. He's a kid who's never been in trouble. Feist will make sure the jury knows it."
+    },
+    {
+      "id": "c3-07b.motion.rao.01",
+      "speaker": "rao",
+      "text": "The posted clip was shortened, but this is the original file from the phone, its data intact, and the person who recorded it will say it shows what she saw. That's enough to admit it. Weight is for the jury. The full recording is admitted."
+    },
+    {
+      "id": "c3-07b.motion.rao.02",
+      "speaker": "rao",
+      "text": "I'm not satisfied on this record that the file is what the Crown says it is. The video stays out. Ms. Romanow may tell the jury what she saw and heard."
+    },
+    {
+      "id": "c3-07b.offer.feist.01",
+      "speaker": "feist",
+      "text": "He'll plead to manslaughter. Two less a day and probation. He has a three-year-old. He'll stand up in court and say he killed Lyndon Pinder, which is the thing his family needs to hear. Or we spend a week fighting about a refusal form."
+    },
+    {
+      "id": "c3-07b.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, at 7:41:19 Lyndon Pinder dropped his hands and turned toward his truck. At 7:41:20 Tiago Carvalho hit him."
+    },
+    {
+      "id": "c3-07b.opening.player.02",
+      "speaker": "player",
+      "text": "A full swing, behind the ear, at a man standing on concrete. One second is all it took."
+    },
+    {
+      "id": "c3-07b.opening.player.03",
+      "speaker": "player",
+      "text": "The edge of a concrete wheel stop is in the bone of his skull. He hit it because Tiago Carvalho hit him."
+    },
+    {
+      "id": "c3-07b.opening.player.04",
+      "speaker": "player",
+      "text": "He was stubborn, and he was on a blood thinner. The law takes a victim as it finds him."
+    },
+    {
+      "id": "c3-07b.opening.player.05",
+      "speaker": "player",
+      "text": "This started over a place in a doughnut line. It ended with a man who lay down for a nap and never woke up."
+    },
+    {
+      "id": "c3-07b.opening.player.06",
+      "speaker": "player",
+      "text": "Anybody who has seen a man fall knows what a punch to the head can do."
+    },
+    {
+      "id": "c3-07b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Vandal, what does your lot camera cover?"
+    },
+    {
+      "id": "c3-07b.direct.teodora.01",
+      "speaker": "teodora",
+      "text": "The whole drive-through lane and the wheel stops along Gault. I pulled the footage for the police myself, that morning. It hasn't been touched."
+    },
+    {
+      "id": "c3-07b.direct.player.02",
+      "speaker": "player",
+      "text": "What did you see from the window?"
+    },
+    {
+      "id": "c3-07b.direct.teodora.02",
+      "speaker": "teodora",
+      "text": "The older man walking back to his truck, and the young man coming up behind him. Then the older man was on the ground."
+    },
+    {
+      "id": "c3-07b.cross.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Pinder cut into the line from the street, didn't he? And he was shouting at my client's window."
+    },
+    {
+      "id": "c3-07b.cross.teodora.01",
+      "speaker": "teodora",
+      "text": "He cut in. He was loud. I could hear him through the glass."
+    },
+    {
+      "id": "c3-07b.direct.player.03",
+      "speaker": "player",
+      "text": "Ms. Romanow, what did you see?"
+    },
+    {
+      "id": "c3-07b.direct.jaycee.01",
+      "speaker": "jaycee",
+      "text": "The man from the truck said \"take your shot\", and then he kind of laughed and turned to go back to his truck, and the other guy hit him. He went down sideways. He hit the concrete thing really hard.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07b.direct.player.04",
+      "speaker": "player",
+      "text": "Did Mr. Carvalho say anything after?"
+    },
+    {
+      "id": "c3-07b.direct.jaycee.02",
+      "speaker": "jaycee",
+      "text": "He stood over him and said, \"Should've kept walking, old man.\" Then the girl in his car screamed at him to get back in."
+    },
+    {
+      "id": "c3-07b.cross.feist.02",
+      "speaker": "feist",
+      "text": "Ms. Romanow, Mr. Pinder said \"take your shot\". Those were his words. He invited it."
+    },
+    {
+      "id": "c3-07b.cross.jaycee.01",
+      "speaker": "jaycee",
+      "text": "He said it. Then he turned around."
+    },
+    {
+      "id": "c3-07b.cross.feist.03",
+      "speaker": "feist",
+      "text": "You cut the video before you posted it."
+    },
+    {
+      "id": "c3-07b.cross.jaycee.02",
+      "speaker": "jaycee",
+      "text": "I cut off the end where he was lying there. I didn't want people seeing that. The police have all of it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.direct.player.05",
+      "speaker": "player",
+      "text": "Dr. Benedek, what killed Lyndon Pinder?"
+    },
+    {
+      "id": "c3-07b.direct.benedek.01",
+      "speaker": "benedek",
+      "text": "An epidural haematoma: a bleed between the skull and the brain, from an artery torn by a fracture of the left temporal bone. The edge of the fracture matches the edge of the concrete wheel stop. One fracture, one bleed."
+    },
+    {
+      "id": "c3-07b.direct.player.06",
+      "speaker": "player",
+      "text": "He talked, drove home and ate lunch. How?"
+    },
+    {
+      "id": "c3-07b.direct.benedek.02",
+      "speaker": "benedek",
+      "text": "That's typical of this bleed. People seem well for hours while it grows. Then headache, confusion, unsteadiness, sleep, and they don't wake."
+    },
+    {
+      "id": "c3-07b.direct.player.07",
+      "speaker": "player",
+      "text": "Did walking into the door frame at 12:40 cause any of this?"
+    },
+    {
+      "id": "c3-07b.direct.benedek.03",
+      "speaker": "benedek",
+      "text": "No. It left a bruise on his right shoulder. There's no injury on the right of his head. Walking into a door frame he didn't see is what the bleed was doing to him by then. It's a symptom, not a cause."
+    },
+    {
+      "id": "c3-07b.cross.feist.04",
+      "speaker": "feist",
+      "text": "Doctor, Mr. Pinder was on a blood thinner. Without it, the bleed grows more slowly, and he may well have survived the night."
+    },
+    {
+      "id": "c3-07b.cross.benedek.01",
+      "speaker": "benedek",
+      "text": "It made the bleed faster. Fractures like this kill people who aren't on anything, too."
+    },
+    {
+      "id": "c3-07b.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Holm, how was Mr. Pinder when you got there?"
+    },
+    {
+      "id": "c3-07b.direct.holm.01",
+      "speaker": "holm",
+      "text": "Sitting on the wheel stop, holding his head. A lump and a graze at the left temple. Witnesses said he'd been out about twenty seconds. Any loss of consciousness, we want you in for a scan."
+    },
+    {
+      "id": "c3-07b.direct.player.09",
+      "speaker": "player",
+      "text": "Did you tell him that?"
+    },
+    {
+      "id": "c3-07b.direct.holm.02",
+      "speaker": "holm",
+      "text": "Twice. He said he had a floor to lay on Monday and his wife would kill him if he missed the doughnuts. He signed, and I gave him the head-injury sheet."
+    },
+    {
+      "id": "c3-07b.cross.feist.05",
+      "speaker": "feist",
+      "text": "If he'd come in, a scan would have found the bleed, and a surgeon would have drained it."
+    },
+    {
+      "id": "c3-07b.cross.holm.01",
+      "speaker": "holm",
+      "text": "Most likely. We see people walk out of those. He said no."
+    },
+    {
+      "id": "c3-07b.direct.player.10",
+      "speaker": "player",
+      "text": "Mrs. Pinder, how was Lyndon when he got home?"
+    },
+    {
+      "id": "c3-07b.direct.dorrie.01",
+      "speaker": "dorrie",
+      "text": "Embarrassed. Laughing at himself. He had a lump on his head and said some kid had knocked him on his backside. By lunch he had a headache and he went quiet. He never went quiet.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.direct.player.11",
+      "speaker": "player",
+      "text": "And at four o'clock?"
+    },
+    {
+      "id": "c3-07b.direct.dorrie.02",
+      "speaker": "dorrie",
+      "text": "I went to wake him for supper. I said his name and he didn't move. I said it louder.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.cross.feist.06",
+      "speaker": "feist",
+      "text": "Mrs. Pinder, in your second statement you told police that at 12:40, five hours after the punch, Lyndon fell against the hallway door frame. That wasn't in your first statement."
+    },
+    {
+      "id": "c3-07b.cross.dorrie.01",
+      "speaker": "dorrie",
+      "text": "He walked into it. Like he didn't see it. He'd never done that in his life. I should have known then.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Watch his hands at 7:41:19. Watch his shoulders."
+    },
+    {
+      "id": "c3-07b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Listen to the end. \"Should've kept walking.\" He knew Lyndon was walking."
+    },
+    {
+      "id": "c3-07b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Left temple. The same place the fracture is."
+    },
+    {
+      "id": "c3-07b.exhibit.player.04",
+      "speaker": "player",
+      "text": "One fracture. No other injury to his head."
+    },
+    {
+      "id": "c3-07b.direct.feist.01",
+      "speaker": "feist",
+      "text": "Ms. Sousa, what did Mr. Pinder do at the window?"
+    },
+    {
+      "id": "c3-07b.direct.marisol.01",
+      "speaker": "marisol",
+      "text": "He was screaming. He banged on the roof and spat on the glass. He grabbed Tiago's collar through the window. Tiago was scared. I was scared.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.cross.player.01",
+      "speaker": "player",
+      "text": "Ms. Sousa, the camera shows Tiago getting out of the car. Mr. Pinder didn't pull him out."
+    },
+    {
+      "id": "c3-07b.cross.marisol.01",
+      "speaker": "marisol",
+      "text": "No. He got out. I told him not to.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07b.cross.player.02",
+      "speaker": "player",
+      "text": "When Tiago hit him, Mr. Pinder was walking back to his truck."
+    },
+    {
+      "id": "c3-07b.cross.marisol.02",
+      "speaker": "marisol",
+      "text": "He was turning. I don't know if he was walking back or turning to swing. It was so fast."
+    },
+    {
+      "id": "c3-07b.direct.feist.02",
+      "speaker": "feist",
+      "text": "Tiago, why did you hit him?"
+    },
+    {
+      "id": "c3-07b.direct.tiago.01",
+      "speaker": "tiago",
+      "text": "He said \"take your shot\". He was right in my face and he'd grabbed my collar. I thought he was going to hit me, so I went first. Once.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07b.direct.feist.03",
+      "speaker": "feist",
+      "text": "Did you mean to hurt him?"
+    },
+    {
+      "id": "c3-07b.direct.tiago.02",
+      "speaker": "tiago",
+      "text": "Not like that. I've never hit anyone in my life. I think about his wife every day.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.cross.player.03",
+      "speaker": "player",
+      "text": "You thought he was about to hit you. At 7:41:19 his hands were at his sides and he was turning away. You hit him a second later."
+    },
+    {
+      "id": "c3-07b.cross.tiago.01",
+      "speaker": "tiago",
+      "text": "It was fast. I didn't... I thought he was turning to swing.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-07b.cross.player.04",
+      "speaker": "player",
+      "text": "You said, standing over him, \"Should've kept walking, old man.\" If he was turning to swing, why did you say he should have kept walking?"
+    },
+    {
+      "id": "c3-07b.cross.tiago.02",
+      "speaker": "tiago",
+      "text": "I don't know why I said it. I was shaking.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.cross.player.05",
+      "speaker": "player",
+      "text": "You work on roofs. You know what happens when a man falls and hits his head on concrete."
+    },
+    {
+      "id": "c3-07b.cross.tiago.03",
+      "speaker": "tiago",
+      "text": "Yeah. We do safety training on it every spring."
+    },
+    {
+      "id": "c3-07b.cross.player.06",
+      "speaker": "player",
+      "text": "He cut in front of you, he shouted at you in front of your girlfriend, and he laughed at you when he turned around. That's why you hit him."
+    },
+    {
+      "id": "c3-07b.cross.tiago.04",
+      "speaker": "tiago",
+      "text": "He laughed! He said \"that's what I thought\" like I was nothing!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-07b.cross.tiago.05",
+      "speaker": "tiago",
+      "text": "I was scared of him."
+    },
+    {
+      "id": "c3-07b.broken.tiago.01",
+      "speaker": "tiago",
+      "text": "He put his hands down. He said \"that's what I thought\" and turned around, and Marisol was watching, and I hit him anyway. I wasn't scared then. I was ashamed. I'm sorry. I'm so sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.closing.player.01",
+      "speaker": "player",
+      "text": "\"Take your shot\" was over when Lyndon dropped his hands and turned his back. Whatever he'd invited, he'd taken it back. Tiago hit a man who was leaving."
+    },
+    {
+      "id": "c3-07b.closing.player.02",
+      "speaker": "player",
+      "text": "Tiago told you himself what Lyndon was doing, standing over him on the concrete: walking."
+    },
+    {
+      "id": "c3-07b.closing.player.03",
+      "speaker": "player",
+      "text": "Any reasonable person knows a full punch to the head of a man standing on concrete can hurt him badly. Tiago knew it. He does safety training on it every spring."
+    },
+    {
+      "id": "c3-07b.closing.player.04",
+      "speaker": "player",
+      "text": "Lyndon was stubborn and he was on a blood thinner. The law doesn't excuse the man who caused the injury because the injured man said no to an ambulance, or bled faster than someone else would."
+    },
+    {
+      "id": "c3-07b.closing.player.05",
+      "speaker": "player",
+      "text": "The door frame didn't hurt his head. It's the first time anyone saw what the bleed was doing to him."
+    },
+    {
+      "id": "c3-07b.closing.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Pinder got out of his truck, walked to a stranger's car and said \"take your shot\". In that second, Tiago believed a punch was coming. He went first. That's not a crime. That's what a frightened man does."
+    },
+    {
+      "id": "c3-07b.closing.feist.02",
+      "speaker": "feist",
+      "text": "A paramedic begged him to go to hospital. A scan, a surgeon, and he's alive today. He signed a form saying no. The Crown has to prove the punch, and not that choice, killed him."
+    },
+    {
+      "id": "c3-07b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Members of the jury, on the charge of manslaughter, how do you find the accused? Guilty. Thank you. Mr. Carvalho, I'll hear sentencing submissions next month. Mrs. Pinder, you may give a victim impact statement then, if you wish."
+    },
+    {
+      "id": "c3-07b.outcome.dorrie.01",
+      "speaker": "dorrie",
+      "text": "I don't want him in prison forever. He's a kid. I wanted somebody to say out loud that what he did killed Lyndon. And they did.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Feist ran three defences and you shut every one. The second on the camera, the chain at the wheel stop, the door frame. Go home. Don't watch the clip again tonight."
+    },
+    {
+      "id": "c3-07b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "The accused is found not guilty of manslaughter and guilty of assault causing bodily harm. I'll hear sentencing submissions."
+    },
+    {
+      "id": "c3-07b.outcome.dorrie.02",
+      "speaker": "dorrie",
+      "text": "Bodily harm. He's dead. That's the harm.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-07b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "They believed the punch and didn't believe the chain. Somebody in that room couldn't get past the refusal form."
+    },
+    {
+      "id": "c3-07b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-07b.outcome.dorrie.03",
+      "speaker": "dorrie",
+      "text": "So it was nobody's fault. He just died.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Tell me you had a reason I can repeat to her.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-07b.outcome.rao.04",
+      "speaker": "rao",
+      "text": "Members of the jury, you tell me you are deadlocked, and that more time won't help. I declare a mistrial. Thank you for your service."
+    },
+    {
+      "id": "c3-07b.outcome.dorrie.04",
+      "speaker": "dorrie",
+      "text": "Some of them think he had it coming. For cutting in line.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "The work boots couldn't get past the man at the window. If you retry it, start with the camera at 7:41:19 and stay there."
+    },
+    {
+      "id": "c3-07b.outcome.rao.05",
+      "speaker": "rao",
+      "text": "Not guilty. Mr. Carvalho, you're free to go."
+    },
+    {
+      "id": "c3-07b.outcome.dorrie.05",
+      "speaker": "dorrie",
+      "text": "He said \"should've kept walking\". He was walking.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-07b.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Feist made it a fight between two men. You needed it to be one second, and one man walking away.",
+      "emotion": "stern"
+    }
+  ]
+}

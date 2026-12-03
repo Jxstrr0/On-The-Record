@@ -1,0 +1,1999 @@
+{
+  "id": "c3-09b-the-club",
+  "title": "R. v. Ellery",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "Fraud over $5,000",
+    "summary": "For four years the Fairway Income Club met in the clubhouse at Carrow Golf and Country Club and paid its retired members 8% a year, every quarter, like clockwork. In March the payments stopped. Forty-one members had put in $6.4 million. The receiver found $1.5 million. Clive Ellery, 61, the club's treasurer, gave the seminars, wrote the quarterly newsletter and handed out an audit letter every year on Pruett & Hale letterhead. He told police the money went into mortgages that went bad when rates rose, and that the club's chair, Bertram Wexford, \"knew everything\".",
+    "client": "sobczak",
+    "prepDays": 9,
+    "lines": [
+      "c3-09b.intake.crake.01",
+      "c3-09b.intake.player.01",
+      "c3-09b.intake.crake.02",
+      "c3-09b.intake.sobczak.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-09b.outcome.fairweather.01",
+      "c3-09b.outcome.sobczak.01",
+      "c3-09b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-09b.outcome.fairweather.02",
+      "c3-09b.outcome.sobczak.02",
+      "c3-09b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-09b.outcome.fairweather.03",
+      "c3-09b.outcome.sobczak.03",
+      "c3-09b.outcome.crake.03"
+    ],
+    "hung": [
+      "c3-09b.outcome.fairweather.04",
+      "c3-09b.outcome.sobczak.04",
+      "c3-09b.outcome.crake.04"
+    ],
+    "loss": [
+      "c3-09b.outcome.fairweather.05",
+      "c3-09b.outcome.sobczak.05",
+      "c3-09b.outcome.crake.05"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "sobczak",
+      "name": "Helen Sobczak",
+      "role": "retired teacher, a member of the club",
+      "recurring": true
+    },
+    {
+      "id": "hartle",
+      "name": "Joan Hartle",
+      "role": "retired, a member of the club"
+    },
+    {
+      "id": "pruett",
+      "name": "Margery Pruett",
+      "role": "managing partner, Pruett & Hale, accountants"
+    },
+    {
+      "id": "raskin",
+      "name": "Anton Raskin",
+      "role": "court-appointed receiver",
+      "recurring": true
+    },
+    {
+      "id": "haugland",
+      "name": "Det. Cst. Ingrid Haugland",
+      "role": "Carrow Police Service, financial crimes",
+      "recurring": true
+    },
+    {
+      "id": "wexford",
+      "name": "Bertram Wexford",
+      "role": "chair of the Fairway Income Club",
+      "recurring": true
+    },
+    {
+      "id": "dunsmore",
+      "name": "Ivo Dunsmore",
+      "role": "mortgage broker, for the defence"
+    },
+    {
+      "id": "ellery",
+      "name": "Clive Ellery",
+      "role": "the accused, 61, treasurer of the Fairway Income Club"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "ev:report",
+      "fact:bertram-noticed",
+      "fact:mortgages"
+    ],
+    "themes": [
+      {
+        "id": "bertram-knew",
+        "label": "Bertram knew",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "c3-09b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "real-houses",
+        "label": "Real houses, bad year",
+        "issues": [
+          "deceit",
+          "knew"
+        ],
+        "lines": [
+          "c3-09b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "everyone-paid",
+        "label": "Everyone got paid",
+        "issues": [
+          "loss"
+        ],
+        "lines": [
+          "c3-09b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "deceit",
+      "name": "He lied to them",
+      "question": "Did he deceive the members about where their money was and how safe it was?",
+      "start": 46
+    },
+    {
+      "id": "loss",
+      "name": "It cost them",
+      "question": "Did the members lose money, or have their money put at real risk, because of it?",
+      "start": 60
+    },
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did he know he was deceiving them, and that it put their money at risk?",
+      "start": 23
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:report"
+    ],
+    "leads": [
+      {
+        "id": "raskin",
+        "label": "Read the receiver's report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where did the money go?",
+        "summary": "Anton Raskin's report. $6.4 million in from 41 members. $2.0 million paid back out as \"returns\", every quarter, and every one of those payments was covered by newer members' deposits. Apart from $61,000 in mortgage interest, the club never earned a dollar from anything. $1.5 million recovered. About two-thirds of what members are owed is gone.",
+        "reveals": [
+          "ev:receiver"
+        ],
+        "lines": [
+          "c3-09b.lead.player.01"
+        ]
+      },
+      {
+        "id": "tracing",
+        "label": "Follow the money with financial crimes",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Det. Cst. Haugland has the bank records.",
+        "summary": "Det. Cst. Ingrid Haugland traced every account. $1.6 million went into Clive Ellery's player account at the Sallow River Casino in 112 deposits over four years. $1.3 million went to 1189403 Northmark Ltd., a numbered company whose only director is Clive Ellery. The pattern never changes: new deposits land, the quarterly \"returns\" go out within days, and the rest goes to the casino.",
+        "reveals": [
+          "ev:tracing"
+        ],
+        "lines": [
+          "c3-09b.lead.haugland.01"
+        ]
+      },
+      {
+        "id": "pruett",
+        "label": "Call the accounting firm on the letterhead",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Pruett & Hale signed the audits.",
+        "summary": "Margery Pruett, managing partner of Pruett & Hale, has never heard of the Fairway Income Club. The firm retired that letterhead in 2016 when it moved offices. The signature on all five letters is her father's, Orrin Pruett, copied from the firm's 2015 annual report; he retired in 2017 and died in 2021. And Clive Ellery worked in the firm's bookkeeping department from 2011 to 2016.",
+        "reveals": [
+          "ev:audit"
+        ],
+        "lines": [
+          "c3-09b.lead.pruett.01"
+        ]
+      },
+      {
+        "id": "hartle",
+        "label": "Find the seminar recording",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A member recorded one.",
+        "summary": "Joan Hartle recorded the 2022 seminar on her phone for her husband, who was in hospital and wanted to hear the pitch before they put in their savings. Forty minutes of Clive Ellery: \"Every dollar is in first mortgages on Carrow homes. It's as safe as a GIC. Pruett and Hale audit us every year, so you don't have to take my word for it.\"",
+        "reveals": [
+          "ev:recording"
+        ],
+        "lines": [
+          "c3-09b.lead.hartle.01"
+        ]
+      },
+      {
+        "id": "casino",
+        "label": "Get the casino records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A production order for his player account.",
+        "summary": "The Sallow River Casino's records for Clive Ellery's player card. Four years, $1.6 million lost, almost all of it in the high-limit room. His play jumps in the week after every quarterly deposit date, every quarter, and the casino's host notes from 2021 say \"guest mentions managing an investment fund for friends\".",
+        "reveals": [
+          "ev:casino"
+        ],
+        "lines": [
+          "c3-09b.lead.player.02"
+        ]
+      },
+      {
+        "id": "sobczak",
+        "label": "Go through Helen Sobczak's binder",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She kept every newsletter.",
+        "summary": "Helen Sobczak's binder: sixteen quarterly newsletters, every one written and signed by Clive Ellery. \"Your capital is fully secured by registered first mortgages.\" \"Portfolio value this quarter: $6.1 million.\" \"Audited annually by Pruett & Hale.\" The last one went out in January, two months before the payments stopped.",
+        "reveals": [
+          "ev:newsletters"
+        ],
+        "lines": [
+          "c3-09b.lead.player.03"
+        ]
+      },
+      {
+        "id": "mortgages",
+        "label": "Follow the numbered company",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Where did the $1.3 million go?",
+        "summary": "1189403 Northmark Ltd. put $410,000 into eleven second mortgages through a broker, Ivo Dunsmore, in 2021. Second mortgages, not first: higher interest, last in line if a borrower defaults. Two defaulted in 2023. The rest of the $1.3 million paid off the mortgage on Clive Ellery's house and bought a lake lot.",
+        "reveals": [
+          "ev:mortgages"
+        ],
+        "lines": [
+          "c3-09b.lead.player.04"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:mortgages"
+          ],
+          "note": "From the tracing file: 1189403 Northmark Ltd., directed by Clive Ellery, funded $410,000 in eleven second mortgages through broker Ivo Dunsmore in 2021; two defaulted in 2023."
+        }
+      },
+      {
+        "id": "wexford",
+        "label": "Interview Bertram Wexford",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The chair. The one everyone knew.",
+        "summary": "Bertram Wexford, 68, is being sued by 38 members and has lost his own savings and his sister's. He kept the five audit letters in a folder. In October 2021 he asked Clive to show the board the bank statements; Clive said members' privacy, and Bertram let it go. Clive paid him $38,000 in finder's fees over three years. And in 2023 one of his own quarterly payments came from a different bank, a numbered company. He looked at it, and didn't ask.",
+        "reveals": [
+          "ev:wexford"
+        ],
+        "lines": [
+          "c3-09b.lead.wexford.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:bertram-noticed"
+          ],
+          "note": "From Bertram Wexford's statement: Clive Ellery paid him $38,000 in finder's fees, 2020 to 2023, and in 2023 one of his quarterly payments came from a numbered company's account at a different bank; he noticed and did not ask."
+        }
+      },
+      {
+        "id": "golfclub",
+        "label": "Talk to the golf club's manager",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The seminars were in the clubhouse.",
+        "summary": "The manager rented the Fairway Income Club the Birch Room on the second Tuesday of every quarter, coffee and squares extra, paid by cheque from the club's account. She never sat in, never saw the books, and thought it was a bridge club for the first year.",
+        "reveals": [],
+        "lines": [
+          "c3-09b.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-casino",
+      "label": "Admit the casino records",
+      "argument": "The Crown applies to put the Sallow River Casino's records for Mr. Ellery's player card before the jury. They are not offered to show he is a gambler. They show where the members' money went and when: the play jumps after every quarterly deposit, which goes to whether he knew there was no fund behind the payments.",
+      "requires": [
+        "ev:casino",
+        "ev:tracing"
+      ],
+      "grantedLines": [
+        "c3-09b.motion.fairweather.01"
+      ],
+      "deniedLines": [
+        "c3-09b.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea with a short sentence",
+    "terms": "Ellery pleads guilty to fraud over $5,000. A joint submission: four years, a restitution order for $2.9 million, and an agreed statement of facts that says nothing about the casino. Nobody testifies.",
+    "pressure": {
+      "ids": [
+        "ev:receiver",
+        "ev:audit",
+        "ev:recording"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "c3-09b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "no-fund",
+      "label": "There was never a fund",
+      "summary": "The members were told their money was in first mortgages, audited every year. It was paying the members who came before them. That's not a bad investment. That's no investment.",
+      "shift": {
+        "deceit": 3
+      },
+      "themes": [
+        {
+          "id": "new-money",
+          "label": "Paid with new money",
+          "issues": [
+            "loss",
+            "deceit"
+          ],
+          "lines": [
+            "c3-09b.opening.player.01"
+          ]
+        },
+        {
+          "id": "safe-as-gic",
+          "label": "Safe as a GIC",
+          "issues": [
+            "deceit"
+          ],
+          "lines": [
+            "c3-09b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-letterhead",
+      "label": "He knew what an audit looks like",
+      "summary": "Clive Ellery worked at Pruett & Hale for five years. He knew exactly what a real audit letter said, and he made five fake ones on a letterhead the firm retired the year he left.",
+      "requires": [
+        "ev:audit"
+      ],
+      "shift": {
+        "knew": 4
+      },
+      "themes": [
+        {
+          "id": "dead-signature",
+          "label": "A dead man's signature",
+          "issues": [
+            "deceit",
+            "knew"
+          ],
+          "lines": [
+            "c3-09b.opening.player.03"
+          ]
+        },
+        {
+          "id": "five-years",
+          "label": "Five years at the firm",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c3-09b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-clock",
+      "label": "Every quarter, the same clock",
+      "summary": "New money in, old members paid, the rest to a casino and a company only he controlled. He watched it happen sixteen times.",
+      "requires": [
+        "ev:tracing"
+      ],
+      "shift": {
+        "knew": 3,
+        "loss": 2
+      },
+      "themes": [
+        {
+          "id": "sixteen-times",
+          "label": "Sixteen quarters",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c3-09b.opening.player.05"
+          ]
+        },
+        {
+          "id": "his-company",
+          "label": "A company only he ran",
+          "issues": [
+            "knew",
+            "loss"
+          ],
+          "lines": [
+            "c3-09b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sobczak",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "sob-joined",
+          "topic": "How she joined",
+          "lines": [
+            "c3-09b.direct.player.01",
+            "c3-09b.direct.sobczak.01"
+          ],
+          "effects": {
+            "deceit": 5,
+            "loss": 7
+          }
+        },
+        {
+          "id": "sob-binder",
+          "topic": "The binder",
+          "lines": [
+            "c3-09b.direct.player.02",
+            "c3-09b.direct.sobczak.02"
+          ],
+          "effects": {
+            "deceit": 6,
+            "knew": 3
+          },
+          "requires": [
+            "ev:newsletters"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "sob-x-paid",
+          "kind": "question",
+          "topic": "Paid every quarter",
+          "lines": [
+            "c3-09b.cross.haldane.01",
+            "c3-09b.cross.sobczak.01"
+          ],
+          "effects": {
+            "loss": -2
+          }
+        },
+        {
+          "id": "sob-x-bertram",
+          "kind": "question",
+          "topic": "You trusted Bertram",
+          "lines": [
+            "c3-09b.cross.haldane.02",
+            "c3-09b.cross.sobczak.02"
+          ],
+          "effects": {
+            "knew": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hartle",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:hartle"
+      ],
+      "direct": [
+        {
+          "id": "har-recording",
+          "topic": "The recording",
+          "lines": [
+            "c3-09b.direct.player.03",
+            "c3-09b.direct.hartle.01"
+          ],
+          "effects": {
+            "deceit": 8,
+            "knew": 3
+          }
+        },
+        {
+          "id": "har-default",
+          "topic": "What if they default",
+          "lines": [
+            "c3-09b.direct.player.04",
+            "c3-09b.direct.hartle.02"
+          ],
+          "effects": {
+            "deceit": 4,
+            "knew": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "har-x-bertram",
+          "kind": "question",
+          "topic": "Bertram stood beside him",
+          "lines": [
+            "c3-09b.cross.haldane.03",
+            "c3-09b.cross.hartle.01"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "pruett",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:pruett"
+      ],
+      "direct": [
+        {
+          "id": "pru-never",
+          "topic": "Never a client",
+          "lines": [
+            "c3-09b.direct.player.05",
+            "c3-09b.direct.pruett.01"
+          ],
+          "effects": {
+            "deceit": 9
+          }
+        },
+        {
+          "id": "pru-signature",
+          "topic": "My father's signature",
+          "lines": [
+            "c3-09b.direct.player.06",
+            "c3-09b.direct.pruett.02"
+          ],
+          "effects": {
+            "deceit": 6,
+            "knew": 3
+          }
+        },
+        {
+          "id": "pru-junior",
+          "topic": "He worked for us",
+          "lines": [
+            "c3-09b.direct.player.07",
+            "c3-09b.direct.pruett.03"
+          ],
+          "effects": {
+            "knew": 8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pru-x-thirty",
+          "kind": "question",
+          "topic": "Thirty people",
+          "lines": [
+            "c3-09b.cross.haldane.04",
+            "c3-09b.cross.pruett.01"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "raskin",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:raskin"
+      ],
+      "direct": [
+        {
+          "id": "ras-flow",
+          "topic": "In and out",
+          "lines": [
+            "c3-09b.direct.player.08",
+            "c3-09b.direct.raskin.01"
+          ],
+          "effects": {
+            "deceit": 6,
+            "loss": 8
+          }
+        },
+        {
+          "id": "ras-left",
+          "topic": "What's left",
+          "lines": [
+            "c3-09b.direct.player.09",
+            "c3-09b.direct.raskin.02"
+          ],
+          "effects": {
+            "loss": 8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ras-x-mortgages",
+          "kind": "impeach",
+          "topic": "Real mortgages",
+          "lines": [
+            "c3-09b.cross.haldane.05",
+            "c3-09b.cross.raskin.01"
+          ],
+          "effects": {
+            "deceit": -5,
+            "knew": -3
+          },
+          "composure": 5,
+          "credibility": 5,
+          "requires": [
+            "fact:mortgages"
+          ],
+          "after": "said:ras-flow"
+        }
+      ]
+    },
+    {
+      "id": "haugland",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:tracing"
+      ],
+      "direct": [
+        {
+          "id": "hau-trail",
+          "topic": "Where it went",
+          "lines": [
+            "c3-09b.direct.player.10",
+            "c3-09b.direct.haugland.01"
+          ],
+          "effects": {
+            "knew": 7,
+            "loss": 4
+          }
+        },
+        {
+          "id": "hau-clock",
+          "topic": "Every quarter",
+          "lines": [
+            "c3-09b.direct.player.11",
+            "c3-09b.direct.haugland.02"
+          ],
+          "effects": {
+            "deceit": 6,
+            "knew": 6
+          }
+        },
+        {
+          "id": "hau-cents",
+          "topic": "Six cents",
+          "lines": [
+            "c3-09b.direct.player.12",
+            "c3-09b.direct.haugland.03"
+          ],
+          "effects": {
+            "deceit": 4,
+            "knew": 3
+          },
+          "requires": [
+            "ev:mortgages"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "hau-x-bertram",
+          "kind": "impeach",
+          "topic": "Bertram's payment",
+          "lines": [
+            "c3-09b.cross.haldane.06",
+            "c3-09b.cross.haugland.01"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "composure": 5,
+          "credibility": 8,
+          "requires": [
+            "fact:bertram-noticed"
+          ],
+          "after": "said:hau-trail"
+        }
+      ]
+    },
+    {
+      "id": "wexford",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 50,
+      "requires": [
+        "lead:wexford"
+      ],
+      "direct": [
+        {
+          "id": "wex-letters",
+          "topic": "The folder",
+          "lines": [
+            "c3-09b.direct.player.13",
+            "c3-09b.direct.wexford.01"
+          ],
+          "effects": {
+            "deceit": 6
+          }
+        },
+        {
+          "id": "wex-statements",
+          "topic": "The bank statements",
+          "lines": [
+            "c3-09b.direct.player.14",
+            "c3-09b.direct.wexford.02"
+          ],
+          "effects": {
+            "knew": 6,
+            "deceit": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "wex-x-fees",
+          "kind": "impeach",
+          "topic": "You knew",
+          "lines": [
+            "c3-09b.cross.haldane.07",
+            "c3-09b.cross.wexford.01"
+          ],
+          "effects": {
+            "knew": -7
+          },
+          "composure": 10,
+          "credibility": 15,
+          "requires": [
+            "fact:bertram-noticed"
+          ],
+          "after": "said:wex-letters"
+        }
+      ]
+    },
+    {
+      "id": "dunsmore",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "dun-real",
+          "topic": "Real houses",
+          "lines": [
+            "c3-09b.direct.haldane.01",
+            "c3-09b.direct.dunsmore.01"
+          ],
+          "effects": {
+            "deceit": -6,
+            "knew": -4
+          }
+        },
+        {
+          "id": "dun-rates",
+          "topic": "The rates",
+          "lines": [
+            "c3-09b.direct.haldane.02",
+            "c3-09b.direct.dunsmore.02"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dun-x-second",
+          "kind": "question",
+          "topic": "Second, not first",
+          "lines": [
+            "c3-09b.cross.player.01",
+            "c3-09b.cross.dunsmore.01"
+          ],
+          "effects": {
+            "deceit": 5,
+            "knew": 4
+          }
+        },
+        {
+          "id": "dun-x-total",
+          "kind": "question",
+          "topic": "Family money",
+          "lines": [
+            "c3-09b.cross.player.02",
+            "c3-09b.cross.dunsmore.02"
+          ],
+          "effects": {
+            "knew": 5,
+            "deceit": 3
+          },
+          "requires": [
+            "ev:tracing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ellery",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "ell-bertram",
+          "topic": "Bertram ran it",
+          "lines": [
+            "c3-09b.direct.haldane.03",
+            "c3-09b.direct.ellery.01"
+          ],
+          "effects": {
+            "knew": -8
+          }
+        },
+        {
+          "id": "ell-meant",
+          "topic": "He meant to pay it back",
+          "lines": [
+            "c3-09b.direct.haldane.04",
+            "c3-09b.direct.ellery.02"
+          ],
+          "effects": {
+            "knew": -5,
+            "deceit": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ell-x-letterhead",
+          "kind": "impeach",
+          "topic": "The letterhead",
+          "lines": [
+            "c3-09b.cross.player.03",
+            "c3-09b.cross.ellery.01"
+          ],
+          "effects": {
+            "knew": 9,
+            "deceit": 5
+          },
+          "composure": 20,
+          "credibility": 30,
+          "requires": [
+            "ev:audit"
+          ],
+          "after": "said:ell-bertram"
+        },
+        {
+          "id": "ell-x-gic",
+          "kind": "impeach",
+          "topic": "Safe as a GIC",
+          "lines": [
+            "c3-09b.cross.player.04",
+            "c3-09b.cross.ellery.02"
+          ],
+          "effects": {
+            "deceit": 8,
+            "knew": 5
+          },
+          "composure": 15,
+          "credibility": 25,
+          "requires": [
+            "ev:recording"
+          ],
+          "after": "said:ell-meant"
+        },
+        {
+          "id": "ell-x-casino",
+          "kind": "question",
+          "topic": "The week after",
+          "lines": [
+            "c3-09b.cross.player.05",
+            "c3-09b.cross.ellery.03"
+          ],
+          "effects": {
+            "knew": 6,
+            "loss": 2
+          },
+          "requires": [
+            "granted:admit-casino"
+          ]
+        },
+        {
+          "id": "ell-x-press",
+          "kind": "press",
+          "topic": "Sixteen quarters",
+          "lines": [
+            "c3-09b.cross.player.06",
+            "c3-09b.cross.ellery.04"
+          ],
+          "effects": {
+            "knew": 6,
+            "deceit": 4
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-09b.cross.ellery.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-09b.broken.ellery.01"
+        ],
+        "effects": {
+          "knew": 10,
+          "deceit": 6
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "receiver-ex",
+      "name": "The receiver's report",
+      "description": "Fairway Income Club, receivership. Deposits, 41 members: $6.4M. Paid out as \"returns\": $2.0M, all funded from later deposits. Investment income: $61,000 (mortgage interest). Recovered: $1.5M.",
+      "side": "claim",
+      "through": [
+        "raskin",
+        "haugland",
+        "ellery"
+      ],
+      "effects": {
+        "loss": 7,
+        "deceit": 5
+      },
+      "requires": [
+        "ev:receiver"
+      ],
+      "lines": [
+        "c3-09b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "letters-ex",
+      "name": "The five audit letters",
+      "description": "Pruett & Hale letterhead (retired 2016). \"We have audited the accounts of the Fairway Income Club and confirm the portfolio is held in registered first mortgages.\" Five letters, one per year to 2023. Signed: Orrin Pruett, CPA (retired 2017; died 2021).",
+      "side": "claim",
+      "through": [
+        "pruett",
+        "wexford",
+        "ellery"
+      ],
+      "effects": {
+        "deceit": 7,
+        "knew": 4
+      },
+      "requires": [
+        "ev:audit"
+      ],
+      "lines": [
+        "c3-09b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "recording-ex",
+      "name": "Joan Hartle's recording",
+      "description": "Phone recording, Fairway Income Club seminar, Birch Room, 2022, 41 min. At 18:20, C. Ellery: \"Every dollar is in first mortgages on Carrow homes. It's as safe as a GIC. Pruett and Hale audit us every year.\"",
+      "side": "claim",
+      "through": [
+        "hartle",
+        "ellery"
+      ],
+      "effects": {
+        "deceit": 7,
+        "knew": 4
+      },
+      "requires": [
+        "ev:recording"
+      ],
+      "lines": [
+        "c3-09b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "newsletter-ex",
+      "name": "The newsletters",
+      "description": "Fairway Income Club quarterly newsletter, 16 issues, each signed C. Ellery, Treasurer. \"Your capital is fully secured by registered first mortgages.\" \"Portfolio value this quarter: $6.1 million.\"",
+      "side": "claim",
+      "through": [
+        "sobczak",
+        "ellery"
+      ],
+      "effects": {
+        "deceit": 6
+      },
+      "requires": [
+        "ev:newsletters"
+      ],
+      "lines": [
+        "c3-09b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "tracing-ex",
+      "name": "Det. Cst. Haugland's money chart",
+      "description": "One page. Members' deposits $6.4M into the club account. Out: returns to members $2.0M (from later deposits); Sallow River Casino, player account C. Ellery, $1.6M; 1189403 Northmark Ltd. (director: C. Ellery) $1.3M. Signing authority on all accounts: C. Ellery only.",
+      "side": "claim",
+      "through": [
+        "haugland",
+        "ellery"
+      ],
+      "effects": {
+        "knew": 6,
+        "loss": 4
+      },
+      "requires": [
+        "ev:tracing"
+      ],
+      "lines": [
+        "c3-09b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "casino-ex",
+      "name": "The casino records",
+      "description": "Sallow River Casino, player card C. Ellery. Net loss, four years: $1.6M, high-limit room. Play spikes in the week after each quarterly deposit date. Host note, 2021: \"guest mentions managing an investment fund for friends.\"",
+      "side": "claim",
+      "through": [
+        "haugland",
+        "ellery"
+      ],
+      "effects": {
+        "knew": 7,
+        "loss": 2
+      },
+      "requires": [
+        "granted:admit-casino"
+      ],
+      "lines": [
+        "c3-09b.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-letters",
+      "party": "claim",
+      "label": "A dead man's signature",
+      "issue": "deceit",
+      "delta": 8,
+      "needs": [
+        "exhibit:letters-ex"
+      ],
+      "lines": [
+        "c3-09b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-gic",
+      "party": "claim",
+      "label": "Safe as a GIC",
+      "issue": "deceit",
+      "delta": 7,
+      "needs": [
+        "exhibit:recording-ex"
+      ],
+      "lines": [
+        "c3-09b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-newmoney",
+      "party": "claim",
+      "label": "Paid with new money",
+      "issue": "loss",
+      "delta": 8,
+      "needs": [
+        "exhibit:receiver-ex"
+      ],
+      "lines": [
+        "c3-09b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-typed",
+      "party": "claim",
+      "label": "He'd typed real ones",
+      "issue": "knew",
+      "delta": 9,
+      "needs": [
+        "said:pru-junior"
+      ],
+      "lines": [
+        "c3-09b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-clock",
+      "party": "claim",
+      "label": "One name on every account",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "exhibit:tracing-ex"
+      ],
+      "lines": [
+        "c3-09b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-bertram",
+      "party": "defence",
+      "label": "Bertram knew",
+      "issue": "knew",
+      "delta": -8,
+      "needs": [
+        "impeached:hau-x-bertram"
+      ],
+      "lines": [
+        "c3-09b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-badyear",
+      "party": "defence",
+      "label": "A bad investment",
+      "issue": "deceit",
+      "delta": -6,
+      "needs": [
+        "said:dun-real"
+      ],
+      "lines": [
+        "c3-09b.closing.haldane.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-09b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-09b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-09b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c3-03a-the-clinic"
+      ],
+      "lines": [
+        "c3-09b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-09b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c3-09b.recall.haldane.02"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "retirees",
+        "label": "the retirees",
+        "size": 4,
+        "lean": 0,
+        "attention": 60,
+        "listens": [
+          "loss",
+          "deceit"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "Four retired people, two with their savings in the credit union and one who went to an investment seminar last spring and left at the coffee break."
+      },
+      {
+        "id": "business",
+        "label": "the risk-takers",
+        "size": 3,
+        "lean": 0,
+        "attention": 55,
+        "listens": [
+          "knew"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "A restaurant owner, a realtor and a trucker who owns his own rig. Every one of them has put money into something that went bad."
+      },
+      {
+        "id": "careful",
+        "label": "the careful three",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "deceit",
+          "knew"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "A payroll clerk, a nurse and a civil engineer. They want to see the paper."
+      },
+      {
+        "id": "young",
+        "label": "the youngest two",
+        "size": 2,
+        "lean": 0,
+        "attention": 50,
+        "listens": [
+          "loss"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "A barista and an apprentice electrician, who have never had enough money to be defrauded of."
+      }
+    ]
+  },
+  "memento": {
+    "id": "the-binder-tab",
+    "name": "The last tab",
+    "description": "A single cardboard binder divider, the kind with a coloured tab, mailed by Helen Sobczak. Written on the tab in a schoolteacher's careful print: \"VERDICT.\" Paper-clipped to it, a note: \"I made two. One for my binder and one for yours. Thank you for reading every newsletter, too. — Helen Sobczak\""
+  },
+  "lines": [
+    {
+      "id": "c3-09b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fraud is three things. A dishonest act: lies, here, or something just as crooked. A loss, or a real risk of one, caused by it. And he knew what he was doing, and knew it could cost them. He doesn't have to have wanted anyone to lose a cent."
+    },
+    {
+      "id": "c3-09b.intake.player.01",
+      "speaker": "player",
+      "text": "And the money doesn't have to be in his pocket. It just has to have left theirs because he lied."
+    },
+    {
+      "id": "c3-09b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Ines Haldane will give the jury two villains and a bad year for interest rates. Bertram Wexford is the one they've all met. Make it about who wrote the words."
+    },
+    {
+      "id": "c3-09b.intake.sobczak.01",
+      "speaker": "sobczak",
+      "text": "I read every newsletter. Twice. I kept them in a binder with tabs. That's how sure I was.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Ask the accounting firm on the letterhead. Firms keep a list of every client they've ever had. Find out if they ever heard of this club."
+    },
+    {
+      "id": "c3-09b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Fraud doesn't need a plan to steal. Telling people their money is safe in first mortgages when it isn't is the dishonest act, and putting their savings at a risk they never agreed to is the loss. Even if some of it was really invested."
+    },
+    {
+      "id": "c3-09b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Nobody on a jury follows money through four bank accounts. Give them one picture: where it came from, where it went. One page."
+    },
+    {
+      "id": "c3-09b.recall.player.01",
+      "speaker": "player",
+      "text": "Fraud again. Last time it was a physio clinic billing for visits nobody made. This time it's an audit nobody ever did."
+    },
+    {
+      "id": "c3-09b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "Counsel. You've beaten me before. This time I have forty-one retirees and a chairman they all trusted. Let's see whose name they remember."
+    },
+    {
+      "id": "c3-09b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Counsel. I do love a fraud trial. Everybody in the room is a little bit embarrassed, and nobody likes the man who keeps the books."
+    },
+    {
+      "id": "c3-09b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Members of the jury, the man who brought these people in, who chaired every meeting and took a fee for every new member, isn't the man in the dock. Ask yourselves why."
+    },
+    {
+      "id": "c3-09b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Mr. Ellery put money into real mortgages on real houses, through a licensed broker. Then interest rates did what they did to all of us. A bad investment is not a crime."
+    },
+    {
+      "id": "c3-09b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "For four years, every member got every payment, on time. Not one of them complained until March."
+    },
+    {
+      "id": "c3-09b.lead.player.01",
+      "speaker": "player",
+      "text": "Four years of 8%, and the only thing paying it was the next retiree through the door."
+    },
+    {
+      "id": "c3-09b.lead.haugland.01",
+      "speaker": "haugland",
+      "text": "Same shape every quarter. In, out to the members, out to the casino. You could set a clock by it."
+    },
+    {
+      "id": "c3-09b.lead.pruett.01",
+      "speaker": "pruett",
+      "text": "Two of those letters are dated after my father's funeral. He'd have found that very funny, and then he'd have called the police.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-09b.lead.hartle.01",
+      "speaker": "hartle",
+      "text": "My husband listened to it three times in his hospital bed and said, sounds all right. We put in ninety thousand. He died that summer. I'm glad he didn't see March.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.lead.player.02",
+      "speaker": "player",
+      "text": "Haldane will call this character evidence. It isn't. It's the money, and it's the clock he was on."
+    },
+    {
+      "id": "c3-09b.lead.player.03",
+      "speaker": "player",
+      "text": "Sixteen promises in writing, signed. The portfolio he described didn't exist."
+    },
+    {
+      "id": "c3-09b.lead.player.04",
+      "speaker": "player",
+      "text": "Some of it was invested. Six cents of every dollar, in the riskier kind, under a company the members never heard of."
+    },
+    {
+      "id": "c3-09b.lead.wexford.01",
+      "speaker": "wexford",
+      "text": "I didn't ask because if the answer was bad, it was my friends' money. That's the truth. It doesn't make me look good. Write it down anyway.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.lead.player.05",
+      "speaker": "player",
+      "text": "Coffee and squares. The club rented a room. Nothing more."
+    },
+    {
+      "id": "c3-09b.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "The records trace the money and its timing, and that goes straight to what Mr. Ellery knew. Admitted, and I will tell the jury plainly they may use them to follow the money, and not to decide he's the kind of man who gambles. Ms. Haldane, your objection is noted."
+    },
+    {
+      "id": "c3-09b.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "The detective can say the money went to a casino account. The play-by-play of a man's evenings in the high-limit room adds more prejudice than proof. Denied."
+    },
+    {
+      "id": "c3-09b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Four years and a restitution order, and Helen Sobczak never has to sit in a witness box and explain how she was fooled. Forty-one witnesses spared. That's a kindness, counsel. Take it."
+    },
+    {
+      "id": "c3-09b.opening.player.01",
+      "speaker": "player",
+      "text": "Members of the jury, every payment the Fairway Income Club ever made came out of the next member's savings."
+    },
+    {
+      "id": "c3-09b.opening.player.02",
+      "speaker": "player",
+      "text": "He told them it was as safe as a GIC. He told them first mortgages. He told them audited. None of it was true."
+    },
+    {
+      "id": "c3-09b.opening.player.03",
+      "speaker": "player",
+      "text": "Two of those audit letters are signed by a man who had been dead for a year."
+    },
+    {
+      "id": "c3-09b.opening.player.04",
+      "speaker": "player",
+      "text": "The accused didn't stumble into this. He spent five years in that firm's bookkeeping department. He knew what he was copying."
+    },
+    {
+      "id": "c3-09b.opening.player.05",
+      "speaker": "player",
+      "text": "Sixteen quarters. Sixteen times, he moved new members' money into old members' accounts and wrote a newsletter saying the portfolio was growing."
+    },
+    {
+      "id": "c3-09b.opening.player.06",
+      "speaker": "player",
+      "text": "$1.3 million went to a numbered company with one director. You'll see his name."
+    },
+    {
+      "id": "c3-09b.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Sobczak, how did you come to put money in the club?"
+    },
+    {
+      "id": "c3-09b.direct.sobczak.01",
+      "speaker": "sobczak",
+      "text": "A seminar at the golf club. Mr. Ellery gave the talk. He said it was as safe as a GIC and paid better, and it was audited. I put in $180,000. My pension commutation and the money from the house.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.direct.player.02",
+      "speaker": "player",
+      "text": "You kept his newsletters?"
+    },
+    {
+      "id": "c3-09b.direct.sobczak.02",
+      "speaker": "sobczak",
+      "text": "All sixteen, in a binder with tabs. \"Your capital is fully secured by registered first mortgages.\" He signed every one. I underlined that line in the first one, so I'd remember why I wasn't worried."
+    },
+    {
+      "id": "c3-09b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Mrs. Sobczak, for four years you received every payment, on time, every quarter."
+    },
+    {
+      "id": "c3-09b.cross.sobczak.01",
+      "speaker": "sobczak",
+      "text": "I did. It turns out it was my own money, and Mrs. Hartle's.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "Bertram Wexford sold you your first car. It was really Bertram you trusted, wasn't it?"
+    },
+    {
+      "id": "c3-09b.cross.sobczak.02",
+      "speaker": "sobczak",
+      "text": "I trusted both of them. But it was Mr. Ellery who told me about the mortgages. Bertram couldn't explain a mortgage to save his life."
+    },
+    {
+      "id": "c3-09b.direct.player.03",
+      "speaker": "player",
+      "text": "Mrs. Hartle, why did you record the 2022 seminar?"
+    },
+    {
+      "id": "c3-09b.direct.hartle.01",
+      "speaker": "hartle",
+      "text": "My husband was in hospital and wanted to hear it before we put our savings in. It's forty minutes. The part he played three times is Clive saying, \"Every dollar is in first mortgages on Carrow homes. It's as safe as a GIC. Pruett and Hale audit us every year, so you don't have to take my word for it.\""
+    },
+    {
+      "id": "c3-09b.direct.player.04",
+      "speaker": "player",
+      "text": "Did anyone ask questions?"
+    },
+    {
+      "id": "c3-09b.direct.hartle.02",
+      "speaker": "hartle",
+      "text": "I did. I asked what happens if a borrower stops paying. He laughed and said, \"Then we own a house in Carrow, Joan. Name me a safer thing.\""
+    },
+    {
+      "id": "c3-09b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "Bertram Wexford introduced Mr. Ellery that night, stood beside him the whole time, and nodded."
+    },
+    {
+      "id": "c3-09b.cross.hartle.01",
+      "speaker": "hartle",
+      "text": "He did. Bertram does a lot of nodding. Clive did the talking."
+    },
+    {
+      "id": "c3-09b.direct.player.05",
+      "speaker": "player",
+      "text": "Ms. Pruett, did Pruett & Hale ever audit the Fairway Income Club?"
+    },
+    {
+      "id": "c3-09b.direct.pruett.01",
+      "speaker": "pruett",
+      "text": "Never. We have no file, no invoice, no engagement letter. I'd never heard of it until the receiver called me."
+    },
+    {
+      "id": "c3-09b.direct.player.06",
+      "speaker": "player",
+      "text": "Whose signature is on these letters?"
+    },
+    {
+      "id": "c3-09b.direct.pruett.02",
+      "speaker": "pruett",
+      "text": "My father's, Orrin Pruett. It's lifted from our 2015 annual report; you can see the same little blot on the P. He retired in 2017. He died in 2021. Two of these letters are dated after his funeral."
+    },
+    {
+      "id": "c3-09b.direct.player.07",
+      "speaker": "player",
+      "text": "Did you know the accused before this?"
+    },
+    {
+      "id": "c3-09b.direct.pruett.03",
+      "speaker": "pruett",
+      "text": "Clive Ellery worked in our bookkeeping department from 2011 to 2016. He'd have typed real audit letters. He'd have had our letterhead template, the one we retired in 2016, the year he left."
+    },
+    {
+      "id": "c3-09b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "Ms. Pruett, thirty people worked in your office in 2016. Any of them could have kept a copy of that template."
+    },
+    {
+      "id": "c3-09b.cross.pruett.01",
+      "speaker": "pruett",
+      "text": "Any of them could have. One of them ran the Fairway Income Club."
+    },
+    {
+      "id": "c3-09b.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Raskin, what did you find?"
+    },
+    {
+      "id": "c3-09b.direct.raskin.01",
+      "speaker": "raskin",
+      "text": "$6.4 million in from 41 members. $2.0 million paid out as returns, and every one of those payments was funded by later members' deposits. Apart from $61,000 in mortgage interest, the club earned nothing from anything, ever."
+    },
+    {
+      "id": "c3-09b.direct.player.09",
+      "speaker": "player",
+      "text": "How much is left?"
+    },
+    {
+      "id": "c3-09b.direct.raskin.02",
+      "speaker": "raskin",
+      "text": "I've recovered $1.5 million. After what they were paid back, about two-thirds of what the members are still owed is gone."
+    },
+    {
+      "id": "c3-09b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Mr. Raskin, you told this jury the club earned nothing. In fact $410,000 went into real mortgages on real houses, through a licensed broker."
+    },
+    {
+      "id": "c3-09b.cross.raskin.01",
+      "speaker": "raskin",
+      "text": "It did. Second mortgages, through a numbered company the members were never told about. Four hundred and ten thousand out of six point four million."
+    },
+    {
+      "id": "c3-09b.direct.player.10",
+      "speaker": "player",
+      "text": "Detective, where did the rest of the money go?"
+    },
+    {
+      "id": "c3-09b.direct.haugland.01",
+      "speaker": "haugland",
+      "text": "$1.6 million to Mr. Ellery's player account at the Sallow River Casino, in 112 deposits. $1.3 million to 1189403 Northmark Ltd. Its only director is Clive Ellery."
+    },
+    {
+      "id": "c3-09b.direct.player.11",
+      "speaker": "player",
+      "text": "Was there a pattern?"
+    },
+    {
+      "id": "c3-09b.direct.haugland.02",
+      "speaker": "haugland",
+      "text": "The same one, sixteen quarters running. New deposits land. Within days the quarterly returns go out to the older members. Then the casino. Whoever moved that money saw, every quarter, that the returns were coming from the deposits."
+    },
+    {
+      "id": "c3-09b.direct.player.12",
+      "speaker": "player",
+      "text": "How much of the members' money was ever invested in anything?"
+    },
+    {
+      "id": "c3-09b.direct.haugland.03",
+      "speaker": "haugland",
+      "text": "$410,000 in second mortgages. About six cents of every dollar. None of it in first mortgages."
+    },
+    {
+      "id": "c3-09b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "Detective, in 2023 Bertram Wexford was paid from that same numbered company, and he'd taken $38,000 in fees. Hardly Mr. Ellery's private piggy bank. Bertram had his hand in it too."
+    },
+    {
+      "id": "c3-09b.cross.haugland.01",
+      "speaker": "haugland",
+      "text": "Mr. Wexford's quarterly return came from that account once, in 2023, like several members'. His fees came from the club. Mr. Ellery signed for every transfer. Mr. Wexford had no signing authority on any account."
+    },
+    {
+      "id": "c3-09b.direct.player.13",
+      "speaker": "player",
+      "text": "Mr. Wexford, did you ever see an audit?"
+    },
+    {
+      "id": "c3-09b.direct.wexford.01",
+      "speaker": "wexford",
+      "text": "Every year Clive handed me a letter from Pruett and Hale. I kept them in a folder, five of them. I showed them to people. I showed them to my sister.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.direct.player.14",
+      "speaker": "player",
+      "text": "Did you ever ask to see the accounts?"
+    },
+    {
+      "id": "c3-09b.direct.wexford.02",
+      "speaker": "wexford",
+      "text": "October 2021. I asked him to show the board the bank statements. He said members' privacy, and he looked at me like I'd insulted him. I let it go. I'll be letting it go for the rest of my life."
+    },
+    {
+      "id": "c3-09b.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Mr. Wexford, Clive paid you $38,000 for bringing in your friends. In 2023 you saw a payment from a numbered company and said nothing. You knew everything, didn't you?"
+    },
+    {
+      "id": "c3-09b.cross.wexford.01",
+      "speaker": "wexford",
+      "text": "I knew he paid me for bringing friends, and I'm ashamed of it. I saw that payment and I didn't ask. That isn't knowing, Ms. Haldane. That's being a coward. I lost my sister's money too.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Two million paid out. Every dollar of it somebody else's savings."
+    },
+    {
+      "id": "c3-09b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Audited. First mortgages. Signed by a dead man."
+    },
+    {
+      "id": "c3-09b.exhibit.player.03",
+      "speaker": "player",
+      "text": "His voice. His words."
+    },
+    {
+      "id": "c3-09b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Sixteen of them. Signed."
+    },
+    {
+      "id": "c3-09b.exhibit.player.05",
+      "speaker": "player",
+      "text": "One page. One name on every account."
+    },
+    {
+      "id": "c3-09b.exhibit.player.06",
+      "speaker": "player",
+      "text": "The week after every deposit."
+    },
+    {
+      "id": "c3-09b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Dunsmore, did Mr. Ellery's company invest money through you?"
+    },
+    {
+      "id": "c3-09b.direct.dunsmore.01",
+      "speaker": "dunsmore",
+      "text": "In 2021, $410,000 across eleven mortgages. Real houses, real borrowers, every one registered on title."
+    },
+    {
+      "id": "c3-09b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "And what happened to them?"
+    },
+    {
+      "id": "c3-09b.direct.dunsmore.02",
+      "speaker": "dunsmore",
+      "text": "Rates went up, fast. Two borrowers walked away in 2023. I've seen good investors lose money that way. It happens."
+    },
+    {
+      "id": "c3-09b.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Dunsmore, were these first mortgages?"
+    },
+    {
+      "id": "c3-09b.cross.dunsmore.01",
+      "speaker": "dunsmore",
+      "text": "Second mortgages. Higher rate, higher risk, and second in line if the borrower defaults. I told him that, in writing."
+    },
+    {
+      "id": "c3-09b.cross.player.02",
+      "speaker": "player",
+      "text": "Did Mr. Ellery tell you where his company's money came from?"
+    },
+    {
+      "id": "c3-09b.cross.dunsmore.02",
+      "speaker": "dunsmore",
+      "text": "Family money, he said. I didn't know there was a club until the receiver phoned me."
+    },
+    {
+      "id": "c3-09b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Mr. Ellery, who ran the Fairway Income Club?"
+    },
+    {
+      "id": "c3-09b.direct.ellery.01",
+      "speaker": "ellery",
+      "text": "Bertram brought in the members, Bertram chaired the board, Bertram took a fee for every one. I kept the books the way the chair wanted them kept."
+    },
+    {
+      "id": "c3-09b.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Did you ever mean for anyone to lose their money?"
+    },
+    {
+      "id": "c3-09b.direct.ellery.02",
+      "speaker": "ellery",
+      "text": "Never. The mortgages were going to carry it. Then the rates went up and two of them went bad, and everything just... I meant to make everybody whole.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09b.cross.player.03",
+      "speaker": "player",
+      "text": "Mr. Ellery, you worked in Pruett & Hale's bookkeeping department until 2016. The audit letters are on a template the firm retired in 2016. Did Bertram Wexford make those letters?"
+    },
+    {
+      "id": "c3-09b.cross.ellery.01",
+      "speaker": "ellery",
+      "text": "Bertram wanted... people needed something to look at. I didn't think...",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09b.cross.player.04",
+      "speaker": "player",
+      "text": "\"Every dollar is in first mortgages on Carrow homes. It's as safe as a GIC.\" That's your voice on Mrs. Hartle's recording. Bertram didn't say that. You did."
+    },
+    {
+      "id": "c3-09b.cross.ellery.02",
+      "speaker": "ellery",
+      "text": "It's what you say at a seminar. Everybody says it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-09b.cross.player.05",
+      "speaker": "player",
+      "text": "In the week after every quarterly deposit date, your play at the Sallow River Casino jumps. Every quarter. Why?"
+    },
+    {
+      "id": "c3-09b.cross.ellery.03",
+      "speaker": "ellery",
+      "text": "I was trying to win it back. To cover the gap."
+    },
+    {
+      "id": "c3-09b.cross.player.06",
+      "speaker": "player",
+      "text": "Sixteen quarters, Mr. Ellery. Sixteen times you paid the old members with the new members' money, and then wrote a newsletter telling all of them the portfolio was growing. You knew, every single quarter."
+    },
+    {
+      "id": "c3-09b.cross.ellery.04",
+      "speaker": "ellery",
+      "text": "Everybody was getting paid! Nobody lost a cent until March! If they'd all just stayed in...",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-09b.cross.ellery.05",
+      "speaker": "ellery",
+      "text": "I meant to pay it back."
+    },
+    {
+      "id": "c3-09b.broken.ellery.01",
+      "speaker": "ellery",
+      "text": "It was real for about six months. Then I lost a quarter's money at the tables, and I thought one good quarter would put it back before anyone noticed. The mortgages were going to be the good quarter. They weren't enough. Nothing was ever enough. The letters were easy. I'd typed a hundred real ones. Bertram never knew. I said he did because he was always standing next to me, and I was so tired of being the only one who knew.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.closing.player.01",
+      "speaker": "player",
+      "text": "Audited every year, he told them, and handed out five letters to prove it. Pruett & Hale never heard of the club, and two of those letters are signed by a man who was already dead."
+    },
+    {
+      "id": "c3-09b.closing.player.02",
+      "speaker": "player",
+      "text": "You heard his voice. First mortgages. Safe as a GIC. Six cents of every dollar ever went into a mortgage of any kind, and none of it into a first one."
+    },
+    {
+      "id": "c3-09b.closing.player.03",
+      "speaker": "player",
+      "text": "Every payment these people ever got was somebody else's savings. Two-thirds of what they're still owed is gone. That is the loss."
+    },
+    {
+      "id": "c3-09b.closing.player.04",
+      "speaker": "player",
+      "text": "The accused spent five years in that firm, typing real audit letters. When he made fake ones, he knew exactly what he was doing."
+    },
+    {
+      "id": "c3-09b.closing.player.05",
+      "speaker": "player",
+      "text": "Bertram Wexford couldn't move a dollar. Clive Ellery signed for every transfer, sixteen quarters running. Only one man watched the money go round."
+    },
+    {
+      "id": "c3-09b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "The chairman took $38,000 for bringing in his friends and saw a payment from a numbered company and said nothing. The Crown has put one man in the dock for something two men did. You can't be sure Clive Ellery was the one who knew."
+    },
+    {
+      "id": "c3-09b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "There were real mortgages, on real houses, and interest rates did to them what they did to all of us. A bad investment isn't a lie."
+    },
+    {
+      "id": "c3-09b.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Members of the jury, on the charge of fraud over $5,000, how do you find the accused? Guilty. Thank you. I'll hear submissions on sentence and on restitution. I'll hear from any member of the club who wishes to speak."
+    },
+    {
+      "id": "c3-09b.outcome.sobczak.01",
+      "speaker": "sobczak",
+      "text": "I'm keeping the binder. I'm going to make one more tab, for this.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Haldane gave them Bertram, and you gave them the man whose name is on every account and every letter. That's how a fraud trial goes: whose words, whose signature."
+    },
+    {
+      "id": "c3-09b.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "Mr. Ellery, on your plea of guilty, I accept the joint submission. Four years, and a restitution order in favour of the members."
+    },
+    {
+      "id": "c3-09b.outcome.sobczak.02",
+      "speaker": "sobczak",
+      "text": "Four years. Some of us won't be here when he gets out, and he'll still owe us.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A guilty plea is a conviction, and Helen never had to sit in that box. Go and tell her yourself why the casino isn't in the agreed facts."
+    },
+    {
+      "id": "c3-09b.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-09b.outcome.sobczak.03",
+      "speaker": "sobczak",
+      "text": "Forty-one of us. And nobody's going to say it out loud.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "The receiver will chase the money either way. But somebody needs to tell forty-one retirees why, in person. You.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c3-09b.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Members of the jury, you tell me you are unable to agree, and that further time won't help. I declare a mistrial. Thank you for your service."
+    },
+    {
+      "id": "c3-09b.outcome.sobczak.04",
+      "speaker": "sobczak",
+      "text": "Some of them think it was Bertram. Bertram couldn't balance a chequebook.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "The risk-takers saw their own bad investments. If you retry it, put the letters and the recording up before you ever say the word mortgage."
+    },
+    {
+      "id": "c3-09b.outcome.fairweather.05",
+      "speaker": "fairweather",
+      "text": "Not guilty. Mr. Ellery, you're free to go."
+    },
+    {
+      "id": "c3-09b.outcome.sobczak.05",
+      "speaker": "sobczak",
+      "text": "He walks out, and I still have the binder.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-09b.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Haldane made it two men and a bad year for rates. You needed it to be one man and his own words.",
+      "emotion": "stern"
+    }
+  ]
+}

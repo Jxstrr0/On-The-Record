@@ -2,9 +2,11 @@
 // Judge alone (stages 1 and 2, and some King's Bench trials): each issue is
 // decided by comparing its proof with the threshold. A jury (King's Bench,
 // from stage 3) decides from each bloc's own view of the board
-// (game/rules/jury.ts), and must be unanimous.
+// (game/rules/jury.ts), and must be unanimous. The Court of Appeal (stage 4)
+// is three justices, and a majority decides (game/rules/panel.ts).
 
 import { hasJury, juryVerdict, type JuryState, type Vote } from './jury.ts';
+import { hasPanel, panelDecision, panelLabel, type PanelVote } from './panel.ts';
 import { TUNING } from './tuning.ts';
 import type { CaseFile, Party } from './types.ts';
 
@@ -21,14 +23,29 @@ export interface Verdict {
   points: number;
   /** A jury's verdict: how each bloc voted, and whether it hung. */
   jury?: { votes: Record<string, Vote>; hung: boolean };
+  /** The Court of Appeal's decision: each justice's vote, the order made and who dissented. */
+  panel?: { votes: Record<string, PanelVote>; grounds: string[]; remedy: string | null; dissent: string | null };
 }
 
 export function threshold(c: CaseFile): number {
+  if (c.verdictBy === 'panel') return TUNING.panel.bar;
   return c.kind === 'criminal' ? TUNING.threshold.criminal : TUNING.threshold.civil;
 }
 
 export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?: JuryState): Verdict {
   const bar = threshold(c);
+  if (jury && hasPanel(c)) {
+    const d = panelDecision(c, jury, bar);
+    const outcome = outcomeFor(c.playerParty, d.result);
+    return {
+      proved: d.proved,
+      result: d.result,
+      outcome,
+      label: panelLabel(c, d),
+      points: recordPoints(c.difficulty, outcome),
+      panel: { votes: d.votes, grounds: d.grounds, remedy: d.remedy, dissent: d.dissent },
+    };
+  }
   if (jury && hasJury(c) && c.kind === 'criminal') {
     const j = juryVerdict(c, jury, bar);
     const label = j.hung
@@ -36,7 +53,7 @@ export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?:
       : j.result === 'claim'
         ? 'The jury finds the accused guilty as charged.'
         : j.result === 'partial'
-          ? `The jury finds the accused ${lowerFirst(c.lesser?.label ?? 'guilty of a lesser offence')}.`
+          ? `The jury finds the accused ${lesserVerdict(c.lesser?.label)}.`
           : 'The jury finds the accused not guilty.';
     const outcome = outcomeFor(c.playerParty, j.result);
     return { proved: j.proved, result: j.result, outcome, label, points: recordPoints(c.difficulty, outcome), jury: { votes: j.votes, hung: j.hung } };
@@ -87,6 +104,17 @@ export function recordPoints(difficulty: number, outcome: Outcome | 'appealWin')
 
 function lowerFirst(s: string): string {
   return s.charAt(0).toLowerCase() + s.slice(1);
+}
+
+/**
+ * The jury's words for a lesser verdict. Most lesser labels are an offence
+ * name ("Manslaughter"), which reads as "not guilty as charged, but guilty of
+ * manslaughter"; a label that already starts with "guilty" is used as it is.
+ */
+export function lesserVerdict(label?: string): string {
+  if (!label) return 'guilty of a lesser offence';
+  const l = lowerFirst(label);
+  return l.startsWith('guilty') ? l : `not guilty as charged, but guilty of ${l}`;
 }
 
 /**
