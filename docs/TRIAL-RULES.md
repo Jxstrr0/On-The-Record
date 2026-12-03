@@ -1,0 +1,93 @@
+# Trial rules (as built)
+
+How the trial engine in `game/rules/` plays, in plain words. The design is
+`docs/HANDOFF.md` section 4; every number below lives in
+`game/rules/tuning.ts` and is a starting value for the balance bots to tune.
+
+## The issues board
+
+Every case has three to five **issues** (identity, intent, breach, ...). Each
+has a **proof meter** from 0 to 100, always measured from the side that
+carries the burden: the Crown in a criminal case, the plaintiff in a civil one.
+
+- **Criminal:** the Crown must get *every* issue to **75** ("beyond reasonable
+  doubt"). The defence wins by keeping *any one* below it. If the case has a
+  lesser offence and only its issues are proved, the result is partial.
+- **Civil:** each issue is decided at **50** (balance of probabilities). Win
+  them all for full judgment, some for a partial award, none and the claim is
+  dismissed.
+
+The meters start where investigation left them: each issue's authored start,
+plus the shift from the theory the player picked in pretrial.
+
+## Phases
+
+1. **Openings.** The player picks two themes from their theory. Opposing
+   counsel picks two of its own. A side's helpful effects on its theme issues
+   count **20% more** for the rest of the trial, including closing.
+2. **The Crown's (or plaintiff's) case.** Their witnesses, one at a time:
+   direct examination by the side that called them, then cross-examination by
+   the other side.
+3. **The defence's case.** The same for the defence's witnesses. A witness
+   can only be called if the side found them (for the player, in
+   investigation).
+4. **Closing.** The defence closes first. Each side makes points from its
+   list, one action point each. A point lands only if what it needs is **on
+   the record** (said in court, entered as an exhibit, or an impeachment). An
+   unproven point backfires: half its effect swings the other way and the
+   judge loses patience.
+5. **Verdict.** The judge decides each issue against the bar. Juries arrive
+   at King's Bench (stage 3).
+
+## Action points
+
+Each side gets its own action points (AP) per phase: 3 plus 3 per witness in
+a witness phase, 3 in closing. A patient judge gives more: every 20 points of
+patience above 50 adds 1 AP, every 20 below takes 1 away.
+
+| Action | Cost | What it does |
+| --- | --- | --- |
+| Question | 1 | Direct: elicit testimony. Cross: a line of questioning. Moves an issue a little, scaled by the witness's credibility. A question that moves nothing wastes the court's time (−2 patience). |
+| Press | 2 | Push a weak point. Lands 60% of the time on a calm witness, up to 95% on a rattled one. Lands: a big swing and composure damage; a sympathetic witness costs −6 patience (bullying). Fails: the witness holds firm, a quarter of the effect swings back, −2 patience. |
+| Enter exhibit | 1 | Put evidence on the record. The right witness must be on the stand. |
+| Impeach | 2 | Confront the witness with a prior statement or an exhibit found in investigation. Only after they've said the thing it contradicts. Big swing, credibility drops, and part of everything they said earlier is taken back. |
+| Object | 1 | Before the answer: pick the ground (hearsay, relevance, leading, speculation). Right ground: sustained, the answer is struck (+1 patience). Wrong ground or a proper question: overruled, −5 patience. |
+| Recess | 3 | Once per trial, while your own witness is on the stand: +40 composure. |
+| Rest | 0 | End your part of the phase early. Each unused AP banks +2 patience. |
+
+A witness whose **composure** reaches zero **breaks**: out comes the
+contradiction the writer gave them. **Credibility** scales how much their
+answers move the board.
+
+A struck improper question is used up, but a proper version of it (same
+group) can still be asked. That's the risk of leading your own witness: a
+bigger effect if it gets through, a wasted AP if it doesn't.
+
+## The judge
+
+Patience starts per judge (0 to 100) and is kept separately for each counsel.
+Strict judges punish mistakes more (up to 1.6×). A judge who runs out of
+patience cuts counsel off for the rest of the phase. Judges sometimes
+**wrongly overrule** a good objection; the engine logs it as an appealable
+error for the appeal hearing.
+
+## Opposing counsel
+
+Same rules, same costs, own AP. Styles:
+
+| Style | Objects to improper questions | Right ground | Takes risks | Likes pressing |
+| --- | --- | --- | --- | --- |
+| Grinder | 60% | 85% | low | a little less |
+| Showman | 40% | 75% | high | much more |
+| Technician | 85% | 95% | very low | about even |
+
+It keeps an AP or two back for objections, never closes on a point it didn't
+prove, and calls a recess to protect a shaken witness who is hiding
+something.
+
+## Bots
+
+`game/rules/bots.ts` plays any case for the player with four policies:
+expert, average, random and passive. Tests check that every policy reaches a
+verdict, that trials replay exactly from a seed, and that skill wins more
+often than doing nothing.

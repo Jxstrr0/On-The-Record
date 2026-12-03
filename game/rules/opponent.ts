@@ -1,0 +1,125 @@
+// Opposing counsel: plays by the same rules and costs as the player, with its
+// own action points and a style (grinder, showman or technician).
+// Every choice that isn't forced uses the trial's seeded stream.
+
+import type { Rng } from './rng';
+import { GROUNDS } from './stock';
+import { TUNING, type StyleTuning } from './tuning';
+import type { Effects, Ground, Party } from './types';
+import type { Trial } from './trial';
+
+export type OpponentMove =
+  | { type: 'ask'; id: string }
+  | { type: 'cross'; id: string }
+  | { type: 'exhibit'; id: string }
+  | { type: 'finish' };
+
+function style(t: Trial): StyleTuning {
+  return TUNING.styles[t.c.opponent.style];
+}
+
+/** How much a set of effects helps a side (positive is good for it). */
+export function valueFor(party: Party, effects: Effects, scale = 1): number {
+  const sign = party === 'claim' ? 1 : -1;
+  let v = 0;
+  for (const d of Object.values(effects)) v += d * sign * scale;
+  return v;
+}
+
+export function chooseOpponentThemes(t: Trial, rng: Rng): string[] {
+  const pool = [...t.c.opponent.themes];
+  // Prefer themes on the issues the opponent most needs to move.
+  const need = (issues: string[]): number =>
+    issues.reduce((sum, id) => {
+      const p = t.state?.proof?.[id] ?? t.c.issues.find((i) => i.id === id)?.start ?? 50;
+      return sum + (t.opponent === 'claim' ? 100 - p : p);
+    }, 0);
+  pool.sort((a, b) => need(b.issues) - need(a.issues) + (rng.next() - 0.5) * 10);
+  return pool.slice(0, Math.min(2, pool.length)).map((x) => x.id);
+}
+
+/** Opposing counsel's next move while it examines the witness on the stand. */
+export function chooseOpponentAction(t: Trial, rng: Rng): OpponentMove {
+  const s = t.state;
+  const me = t.opponent;
+  const st = style(t);
+  const stand = s.stand as string;
+  const ws = t.ws(stand);
+  const w = t.witness(stand);
+  // Keep a few points back for objections while the other side still has turns.
+  const reserve = s.exam === 'direct' || t.callable(t.caller as Party).length > 0 ? st.reserve : 0;
+  const budget = s.ap[me] - reserve;
+  const options: { move: OpponentMove; value: number }[] = [];
+  const objectionRisk = (g: Ground | undefined): number => (g ? 0.5 + 0.5 * st.riskTaste : 1);
+
+  if (s.exam === 'direct') {
+    for (const q of t.availableTestimony(stand, me)) {
+      if (TUNING.cost.question > budget) continue;
+      const v = valueFor(me, q.effects, ws.credibility / 100) * objectionRisk(q.objection);
+      options.push({ move: { type: 'ask', id: q.id }, value: v / TUNING.cost.question });
+    }
+  } else {
+    for (const x of t.availableCross(stand, me)) {
+      const cost = TUNING.cost[x.kind];
+      if (cost > budget) continue;
+      let v = valueFor(me, x.effects, x.kind === 'question' ? ws.credibility / 100 : 1);
+      if (x.kind === 'press') {
+        const chance = ws.broken ? 1 : TUNING.press.baseChance + TUNING.press.shakenBonus * (1 - ws.composure / 100);
+        v = chance * v - (1 - chance) * v * TUNING.press.backlash;
+        if (w.broken && !ws.broken && ws.composure - (x.composure ?? 25) <= 0) v += chance * valueFor(me, w.broken.effects);
+        if (w.sympathetic) v -= TUNING.patience.bullying * (st.pressTaste > 1 ? 0.2 : 0.6);
+        v *= st.pressTaste;
+      }
+      if (x.kind === 'impeach') {
+        const lost = Math.min(ws.credibility, x.credibility ?? 30) / 100;
+        for (const tid of ws.heard) {
+          const d = w.direct.find((y) => y.id === tid);
+          if (d) v += valueFor(me, d.effects) * -lost;
+        }
+      }
+      options.push({ move: { type: 'cross', id: x.id }, value: (v * objectionRisk(x.objection)) / cost });
+    }
+  }
+  for (const e of t.availableExhibits(me)) {
+    if (TUNING.cost.exhibit > budget) continue;
+    options.push({ move: { type: 'exhibit', id: e.id }, value: valueFor(me, e.effects) / TUNING.cost.exhibit });
+  }
+
+  let best: { move: OpponentMove; value: number } | null = null;
+  for (const o of options) {
+    const noisy = o.value + (rng.next() - 0.5);
+    if (!best || noisy > best.value) best = { move: o.move, value: noisy };
+  }
+  if (!best || best.value <= 0.5) return { type: 'finish' };
+  return best.move;
+}
+
+/** Does opposing counsel object to the player's question, and on what ground? */
+export function opponentObjects(t: Trial, improper: Ground | undefined, rng: Rng): Ground | null {
+  const st = style(t);
+  if (improper) {
+    if (!rng.chance(st.objectRate)) return null;
+    if (rng.chance(st.accuracy)) return improper;
+    return rng.pick(GROUNDS.filter((g) => g !== improper));
+  }
+  return rng.chance(st.frivolous) ? rng.pick(GROUNDS) : null;
+}
+
+/** Does opposing counsel call a recess to steady its shaken witness? */
+export function opponentRecesses(t: Trial): boolean {
+  const stand = t.state.stand;
+  if (!stand) return false;
+  const ws = t.ws(stand);
+  return ws.composure < 30 && t.witness(stand).broken !== undefined;
+}
+
+/** Opposing counsel's closing: the strongest points it actually proved. */
+export function opponentClosing(t: Trial): string[] {
+  const me = t.opponent;
+  const record = new Set(t.state.record);
+  return t.c.closing
+    .filter((p) => p.party === me && p.needs.every((n) => record.has(n)))
+    .sort((a, b) => valueFor(me, { [b.issue]: b.delta }) - valueFor(me, { [a.issue]: a.delta }))
+    .slice(0, Math.max(0, t.state.ap[me]))
+    .map((p) => p.id);
+}
