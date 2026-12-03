@@ -119,7 +119,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Prairie Tire & Lube** | Tire shop; receipts name who paid. | d3-03a |
 | **Northline Rail** | Freight railway serving the Northline Grain Terminal; unit grain trains at 70 km/h; event recorders on every locomotive; whistle posts a quarter-mile before public crossings. | d3-03b |
 | **Northmark Transport** | The province's transport regulator; reviews level crossings. Audits carriers' safety records; a rating can go to "conditional" and be restored after a follow-up (s4-04b). | d3-03b, s4-04b |
-| **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. | d3-05a |
+| **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. Pump and counter cameras; the overnight Prairie Coach stops at 11:45 p.m. for the washrooms (s4-05a). | d3-05a, s4-05a |
 | **Greyhorn community hall** | Hall weddings with drink tickets, five per guest, and a bartender who watches the best man. | d3-05b |
 | **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. Every badge in and out is logged; the north gate has no guard after 10 p.m.; the shop keeps a sign-out sheet for fuel cans (c3-07a). | d3-06a |
 | **The Carrow Ledger** | The city's daily paper. Iris Bellweather writes its restaurant column; stars out of five. | d3-06b |
@@ -141,6 +141,13 @@ Provincial Police, which has a marine unit on the lake.
 | **Greyhorn EMS** | The ambulance service for Greyhorn and the farms around it; paramedics write a patient care report on every call. About twenty minutes to an acreage off the grid roads. | s4-04a |
 | **Aucoin Transport** | Trucking company founded by Hervé Aucoin in 1979 with one truck: 38 tractors and about 70 trailers out of a yard in Ironbridge; grain and flatbed hauls. Estate freeze in 2016 (Class A voting to Gaétan, Class B non-voting to Rémi, equal in value). Albert Fong has been its accountant for thirty years. | s4-04b |
 | **Lacombe Leasing** | Incorporated the day after Rémi Aucoin was fired; sole director Danielle Lacombe, Gaétan Aucoin's wife. Bought fourteen Aucoin tractors at book value and leased them back above market. | s4-04b |
+| **Northend Disposal** | Waste hauler; contracts owner-operators with roll-off trucks to carry bins, mostly to the Carrow East Landfill. | s4-05a |
+| **Carrow East Landfill** | The city landfill off Highway 6 east; gated and closed at night, every hauler's card logged at the gate. Police searched its active cell for nineteen days in s4-05a and found nothing. | s4-05a |
+| **Prairie Coach Lines** | Intercity coaches from a downtown depot (a camera over the ticket window; cash tickets carry no name). The 11:15 p.m. overnight runs out Highway 6, stops at Junction 16 at 11:45, and goes on through Greyhorn to the end of the line. | s4-05a |
+| **Prairie Fair Rides** | Travelling carnival company owned by Boyd Hartigan; runs the midway rides at the Carrow Summer Fair. Owned two Tempest rides (T-0412, sold in 2022; T-0388, whose arm 6 failed). | s4-05b |
+| **Brannigan Ride Works** | American maker of the Tempest, a spinning ride with eight steel arms and a three-seat tub on each; out of business since 2019. Bulletin 2016-04: ultrasonic test of every arm root weld before each season. | s4-05b |
+| **Northmark Technical Safety** | The province's inspectors for amusement rides, elevators and boilers; a setup inspection of every ride at every fair, which reviews logs and "sights" weld test certificates. | s4-05b |
+| **Carrow Summer Fair** | A week in July at the exhibition grounds, run by the Carrow Exhibition Association, which hires the midway and leaves each ride company responsible for its own rides. | s4-05b |
 
 ## The justice system (simplified on purpose)
 

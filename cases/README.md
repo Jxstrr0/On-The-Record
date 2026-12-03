@@ -52,6 +52,8 @@ scenes in `career/stages.json`. Extra packs of files go in `packs/`.
 | `s4-03b-the-heater` | Shared, 4 (plaintiff, both paths) | Roebuck v. Hearthline Appliances | Product liability (a space heater fire and a seven-year-old) |
 | `s4-04a-the-fever` | Shared, 4 (defence chair, both paths) | R. v. Ellwood | Manslaughter by failing to provide the necessaries of life (a toddler's meningitis; jury) |
 | `s4-04b-the-brothers` | Shared, 4 (plaintiff, both paths) | Aucoin v. Aucoin | Shareholder oppression in a family trucking company (corporate) |
+| `s4-05a-no-body` | Shared, 4 (defence chair, both paths) | R. v. Gunnarson | First-degree murder with no body (a wife gone, a cleaned truck, a bus at 11:15; jury) |
+| `s4-05b-the-midway` | Shared, 4 (plaintiff, both paths) | Kittredge v. Prairie Fair Rides | Negligence (a fairground ride's arm fails; six riders hurt) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice

@@ -3110,6 +3110,97 @@
       "status": "cast",
       "voice": "Celeste AI Voice",
       "voice_id": "lMRfimH7rGFj8Yqv5VoP"
+    },
+    "rutger": {
+      "name": "Rutger Gunnarson",
+      "direction": "Roll-off truck owner-operator, 51. A big man worn down to the bone: gruff, plain-spoken, ashamed of the fight and frightened for his wife. Breaks into anger when pushed.",
+      "status": "cast",
+      "voice": "Jim R - Thriller Narrator",
+      "voice_id": "p8xaX25dHxioUQDn3AvP"
+    },
+    "kari": {
+      "name": "Kari Gunnarson",
+      "direction": "Della and Rutger's daughter, 22. Loyal to her mother, raw and close to tears, trying hard to be fair to her father.",
+      "status": "cast",
+      "voice": "Clara Louise - Clear, intimate, warm",
+      "voice_id": "Bk8cLrXXi9WCZ4GQU4Ah"
+    },
+    "wenzel": {
+      "name": "Det. Sgt. Oriana Wenzel",
+      "direction": "Carrow Police Major Crimes, the lead investigator. Calm, certain and experienced; bristles only when her judgment is questioned.",
+      "status": "cast",
+      "voice": "Carrie: Fun and Professional",
+      "voice_id": "AEu9YBjNQiyxUMNdplQu"
+    },
+    "prystupa": {
+      "name": "Clifford Prystupa",
+      "direction": "Retired next-door neighbour in the Flats, in his late seventies. Gravelly, blunt, a little hard of hearing, honest about what he got wrong.",
+      "status": "cast",
+      "voice": "Jon Peters - Confident, Gravely, Old",
+      "voice_id": "iB5aLrknrSagc00jivta"
+    },
+    "engquist": {
+      "name": "Tomas Engquist",
+      "direction": "Carrow Police cell-site analyst. Young, careful and exact; will not say more than the map shows.",
+      "status": "cast",
+      "voice": "Justin - Narration, YouTube, Audiobooks",
+      "voice_id": "Gs98mx0bzr5RhzKd5JQb"
+    },
+    "kovach": {
+      "name": "Dr. Imre Kovach",
+      "direction": "Forensic biologist, born in Hungary, decades in Canada. Precise, patient, dry; explains science like a good teacher.",
+      "status": "cast",
+      "voice": "Petr - Mature Russian-accented English",
+      "voice_id": "YmVg4ttFt2KSPXVlxpRw"
+    },
+    "calla": {
+      "name": "Calla Kittredge",
+      "direction": "Lead plaintiff, 17, a provincial cross-country runner until the ride fell. Direct, quick, proud; anger close under the surface when her pain is doubted.",
+      "status": "cast",
+      "voice": "Amelia",
+      "voice_id": "7i54CD3SCtmwp1S5OmZA"
+    },
+    "quaile": {
+      "name": "Tierney Quaile",
+      "direction": "The Tempest operator that night, then 18. Plain-spoken small-town carnival worker carrying guilt; steady about what she heard.",
+      "status": "cast",
+      "voice": "CALI",
+      "voice_id": "PhNM7yh8p2N9uBtRYOxr"
+    },
+    "sorley": {
+      "name": "Dr. Lisette Sorley",
+      "direction": "Metallurgical engineer for the plaintiffs. Warm, exact, enjoys explaining how steel keeps a record.",
+      "status": "cast",
+      "voice": "Kate",
+      "voice_id": "Gr7yzR5veVdzPGl3jUYI"
+    },
+    "hennessey": {
+      "name": "Dr. Noreen Hennessey",
+      "direction": "Physiatrist, Calla's treating doctor for a year. Calm, plain, quietly protective of her patient.",
+      "status": "cast",
+      "voice": "Nicole-Natural Narrative and Audiobook",
+      "voice_id": "p3Z6H53S0B1UYOxxhi4V"
+    },
+    "hartigan": {
+      "name": "Boyd Hartigan",
+      "direction": "Owner of Prairie Fair Rides, a carnival man for thirty-one years. A showman voice, folksy and sure of himself until cornered.",
+      "status": "cast",
+      "voice": "Big Jim Edwards",
+      "voice_id": "nihj1mr9WzTd5ZKkYWXK"
+    },
+    "ferro": {
+      "name": "Dr. Hugo Ferro",
+      "direction": "Metallurgical engineer for the defence. Polished, measured, concedes only what he must.",
+      "status": "cast",
+      "voice": "Victor - Soothing and Clear Narrator",
+      "voice_id": "GoV1V2hQd1doxcYR2SuA"
+    },
+    "gallant": {
+      "name": "Dr. Vashti Gallant",
+      "direction": "Orthopaedic surgeon who examined Calla once for the defence. Brisk, confident, clinical.",
+      "status": "cast",
+      "voice": "Georgette",
+      "voice_id": "U9wZcIMsTMePT3LhQocN"
     }
   }
 }

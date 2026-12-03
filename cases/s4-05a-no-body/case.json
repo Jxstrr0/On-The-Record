@@ -1,0 +1,2518 @@
+{
+  "id": "s4-05a-no-body",
+  "title": "R. v. Gunnarson",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "intake": {
+    "charge": "First-degree murder",
+    "summary": "Rutger Gunnarson, 51, owns a roll-off truck and hauls bins for Northend Disposal, mostly to the Carrow East Landfill off Highway 6. On Thursday, October 16, his wife Della, 46, disappeared from their house in the Flats. A neighbour heard them shouting at nine. Rutger's phone went off at 10:52; his truck went out at about 11:15 and came back at 1:30. At 8:02 the next morning he had the cab professionally cleaned. Della's phone last reached the network at 11:48, on the Highway 6 tower that covers the landfill road. Three days before, Rutger bought a tarp and rope. Seven months on, nobody has seen or heard from her, and no body has been found. The Crown says he planned it and killed her. Rutger says she left him, and that he spent that night looking for her.",
+    "client": "rutger",
+    "prepDays": 7,
+    "lines": [
+      "s4-05a.intake.player.01",
+      "s4-05a.intake.rutger.01",
+      "s4-05a.intake.player.02",
+      "s4-05a.intake.rutger.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "rutger",
+      "name": "Rutger Gunnarson",
+      "role": "your client, 51, a roll-off truck owner-operator"
+    },
+    {
+      "id": "wenzel",
+      "name": "Det. Sgt. Oriana Wenzel",
+      "role": "Carrow Police Service, Major Crimes; the lead investigator"
+    },
+    {
+      "id": "prystupa",
+      "name": "Clifford Prystupa",
+      "role": "the Gunnarsons' next-door neighbour in the Flats, retired"
+    },
+    {
+      "id": "engquist",
+      "name": "Tomas Engquist",
+      "role": "cell-site analyst, Carrow Police Service"
+    },
+    {
+      "id": "kari",
+      "name": "Kari Gunnarson",
+      "role": "Della and Rutger's daughter, 22"
+    },
+    {
+      "id": "lowry",
+      "name": "Thea Lowry",
+      "role": "night clerk, Junction 16 Travel Centre"
+    },
+    {
+      "id": "kovach",
+      "name": "Dr. Imre Kovach",
+      "role": "forensic biologist, your expert"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [],
+    "themes": [
+      {
+        "id": "seven-months",
+        "label": "Seven months of nothing",
+        "issues": [
+          "dead"
+        ],
+        "lines": [
+          "s4-05a.opening.crake.01"
+        ]
+      },
+      {
+        "id": "the-cab",
+        "label": "The cab, at 8:02",
+        "issues": [
+          "killed"
+        ],
+        "lines": [
+          "s4-05a.opening.crake.02"
+        ]
+      },
+      {
+        "id": "tarp-and-rope",
+        "label": "A tarp and a rope",
+        "issues": [
+          "planned"
+        ],
+        "lines": [
+          "s4-05a.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "dead",
+      "name": "She is dead",
+      "question": "Has the Crown proved beyond a reasonable doubt that Della Gunnarson is dead?",
+      "start": 76
+    },
+    {
+      "id": "killed",
+      "name": "He killed her",
+      "question": "Has the Crown proved that Rutger Gunnarson killed her, meaning to?",
+      "start": 77
+    },
+    {
+      "id": "planned",
+      "name": "Planned and deliberate",
+      "question": "Was the killing planned and deliberate?",
+      "start": 75
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-rutger",
+        "label": "Sit down with Rutger at the remand centre",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has told the police one story. Hear it from the start.",
+        "summary": "They fought at nine about money: he'd found bank statements showing she'd been taking out cash for a year. He went to the garage with a six-pack and fell asleep in the truck. He came in around eleven: her grey parka and the small blue suitcase were gone. His phone was dead. He drove to her friend's, past the Ferry Street Tavern, then out Highway 6 toward her sister Glenys in Greyhorn. He stopped for coffee at Junction 16, lost his nerve halfway to Greyhorn, sat at a field approach for an hour and drove home. The cab detail was booked days earlier: he was selling the truck.",
+        "reveals": [
+          "fact:account"
+        ],
+        "lines": [
+          "s4-05a.lead.rutger.01"
+        ]
+      },
+      {
+        "id": "junction",
+        "label": "Get the Junction 16 receipt and camera footage",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Rutger says he stopped for coffee. The police never asked for the video.",
+        "summary": "Junction 16 Travel Centre, Thursday 11:41 p.m.: one large coffee, cash. The pump camera shows Rutger's truck alone, its roll-off frame empty, no bin on it. The counter camera shows him talking to the clerk for about two minutes, pointing out at the highway. He leaves at 11:44.",
+        "reveals": [
+          "ev:receipt"
+        ],
+        "lines": [
+          "s4-05a.lead.player.01"
+        ]
+      },
+      {
+        "id": "clerk",
+        "label": "Find the Junction 16 night clerk",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody sold him that coffee.",
+        "summary": "Thea Lowry was on nights. She remembers him: a big man asking whether she'd seen a short woman in a grey parka, \"dark hair in a clip, she might have come through\". He looked scared and kept watching the road. A minute after he left, the overnight coach pulled in and a few passengers came in for the washroom. She'll testify.",
+        "reveals": [],
+        "lines": [
+          "s4-05a.lead.lowry.01"
+        ]
+      },
+      {
+        "id": "bus",
+        "label": "Ask Prairie Coach Lines for its records that night",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The overnight coach leaves downtown at 11:15.",
+        "summary": "The downtown depot camera, 11:04 p.m.: a woman in a grey parka, hood up, pulling a small wheeled suitcase toward the ticket window. Her face never shows. At 11:06 the window sold one adult ticket, Carrow to the end of the line, for cash. The 11:15 overnight stops at Junction 16 at 11:45. The police got the clip in week three, looked at it and wrote \"not identifiable\".",
+        "reveals": [
+          "ev:bus"
+        ],
+        "lines": [
+          "s4-05a.lead.player.02"
+        ]
+      },
+      {
+        "id": "phonelog",
+        "label": "Ask for the full extraction of Rutger's phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown's summary says \"powered off, 10:52 p.m.\"",
+        "summary": "The full extraction: battery at 2% at 10:41 p.m. The shutdown record at 10:52 reads \"battery depleted\". The phone was next plugged in at 1:46 a.m.",
+        "reveals": [
+          "ev:phone"
+        ],
+        "lines": [
+          "s4-05a.lead.player.03"
+        ]
+      },
+      {
+        "id": "listing",
+        "label": "Look into the truck detail",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who books an eighty-nine-dollar detail for 8 a.m.?",
+        "summary": "On Saturday, October 11, Rutger listed the truck for sale online, \"2014 roll-off, runs great, interior needs a clean\". On Sunday he texted the detail shop for their first slot on Friday. A buyer from Pellam had a viewing booked for Saturday the 18th. The buyer came; Rutger was at the police station.",
+        "reveals": [
+          "ev:listing"
+        ],
+        "lines": [
+          "s4-05a.lead.player.04"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Get Della's bank records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The fight was about money.",
+        "summary": "Ferryman Credit Union, Della's own account: $200 in cash every Friday for forty-seven weeks, $9,400 in all. None of it was found in the house, the truck or the garage. Since October 16, the account hasn't been touched.",
+        "reveals": [
+          "ev:bank"
+        ],
+        "lines": [
+          "s4-05a.lead.player.05"
+        ]
+      },
+      {
+        "id": "tablet",
+        "label": "Have Della's tablet searched properly",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Police imaged it and only looked at her messages.",
+        "summary": "Her browser history, cleared every few days but recoverable: \"how to start over with nothing\", \"womens shelters on the coast\", \"can police find you if you leave on purpose\", \"prairie coach overnight cash ticket\". The last search was on Wednesday, October 15, the night before she disappeared.",
+        "reveals": [
+          "ev:tablet"
+        ],
+        "lines": [
+          "s4-05a.lead.player.06"
+        ]
+      },
+      {
+        "id": "lab",
+        "label": "Get the full lab report on the truck cab",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown's summary has one photo: the cab floor glowing blue.",
+        "summary": "Northmark Forensic Laboratory: luminol reaction on the driver's floor mat and seat rail. Fourteen swabs; the confirmatory test for human blood negative on all fourteen. The detail shop's interior cleaner lists sodium hypochlorite, which is bleach.",
+        "reveals": [
+          "ev:lab"
+        ],
+        "lines": [
+          "s4-05a.lead.player.07"
+        ]
+      },
+      {
+        "id": "tarp",
+        "label": "Read the garage search inventory",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Forty pages of what the police bagged.",
+        "summary": "Item 31, garage shelf: \"blue tarp, 10 x 12 ft, in packaging.\" Item 32: \"nylon rope, 50 ft, sealed.\" Item 33: \"tarp, torn, in garbage bin.\" A roll-off hauler has to tarp every load.",
+        "reveals": [
+          "ev:tarp"
+        ],
+        "lines": [
+          "s4-05a.lead.player.08"
+        ]
+      },
+      {
+        "id": "neighbour",
+        "label": "Read Mr. Prystupa's first statement",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He talked to a patrol officer before the detectives came.",
+        "summary": "Patrol officer's notes, Friday 2:15 p.m.: \"Neighbour C. Prystupa: shouting approx 2100, female voice, then quiet. Around 2230 heard the front door bang and something rattle down the walk, thought it was bins. Truck out after 2300.\" His statement to Major Crimes a week later leaves out the door.",
+        "reveals": [
+          "ev:statement"
+        ],
+        "lines": [
+          "s4-05a.lead.player.09"
+        ]
+      },
+      {
+        "id": "kari-statement",
+        "label": "Read Kari's statement to police",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown's star witness.",
+        "summary": "Kari's statement, October 18: her parents fought about money for years; her father yelled and never hit anyone. Her mother once said she'd thought about leaving \"but I'd never go without telling you\". And: \"Mom told me Dad said if she ever left, he'd make sure nobody ever found her.\" She doesn't know when he said it.",
+        "reveals": [
+          "fact:threat"
+        ],
+        "lines": [
+          "s4-05a.lead.player.10"
+        ]
+      },
+      {
+        "id": "kovach",
+        "label": "Retain a forensic biologist",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Someone who knows what makes luminol glow.",
+        "summary": "Dr. Imre Kovach: luminol is a screening test. It glows for blood, but also for bleach, some metals and some plant matter. Without a positive confirmatory test, a glowing floor proves a floor was cleaned. Bleach can degrade blood, but rarely all of it from fourteen places on fabric and metal rails. He'll testify.",
+        "reveals": [
+          "ev:expert"
+        ],
+        "lines": [
+          "s4-05a.lead.kovach.01"
+        ]
+      },
+      {
+        "id": "shelters",
+        "label": "Call the women's shelters on the coast",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "If she ran, she ran somewhere.",
+        "summary": "Every shelter gives the same answer: they don't confirm who is or isn't there. Not to police, not to lawyers, and not to husbands.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-05a.lead.player.11"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-hearsay",
+      "label": "Keep out what Della told Kari that Rutger said",
+      "argument": "The Crown wants Kari to repeat what her mother told her Mr. Gunnarson once said. It is hearsay inside hearsay. Nobody knows when it was said, where, or in what mood, and the only person who could tell us is the person the Crown says is dead. It can't be tested, and a jury will hear \"make sure nobody found her\" and stop listening to anything else.",
+      "requires": [
+        "fact:threat"
+      ],
+      "grantedLines": [
+        "s4-05a.motion.venn.01",
+        "s4-05a.motion.crake.01"
+      ],
+      "deniedLines": [
+        "s4-05a.motion.venn.02",
+        "s4-05a.motion.crake.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to manslaughter",
+    "terms": "Rutger pleads guilty to manslaughter and tells police where Della's body is. The Crown withdraws the murder charge and asks for twelve years.",
+    "pressure": {
+      "ids": [
+        "ev:receipt",
+        "ev:bus",
+        "ev:lab",
+        "ev:tarp",
+        "ev:tablet"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-05a.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "no-body",
+      "label": "No body, no proof",
+      "summary": "The Crown can't show that Della is dead, only that she is gone. People leave. The law asks for proof beyond a reasonable doubt, not a feeling about a husband.",
+      "shift": {
+        "dead": -1
+      },
+      "themes": [
+        {
+          "id": "gone-not-dead",
+          "label": "Gone is not dead",
+          "issues": [
+            "dead"
+          ],
+          "lines": [
+            "s4-05a.opening.player.01"
+          ]
+        },
+        {
+          "id": "nothing-found",
+          "label": "Nineteen days",
+          "issues": [
+            "killed"
+          ],
+          "lines": [
+            "s4-05a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-bus",
+      "label": "She took the bus",
+      "summary": "Della saved in secret for a year, planned her escape on her tablet, and walked out with her parka and suitcase. At 11:04 a woman dressed just like her bought a cash ticket on the overnight coach.",
+      "requires": [
+        "ev:bus"
+      ],
+      "shift": {
+        "dead": -2
+      },
+      "themes": [
+        {
+          "id": "the-1115",
+          "label": "The 11:15",
+          "issues": [
+            "dead"
+          ],
+          "lines": [
+            "s4-05a.opening.player.03"
+          ]
+        },
+        {
+          "id": "the-same-tower",
+          "label": "The same tower",
+          "issues": [
+            "dead",
+            "killed"
+          ],
+          "lines": [
+            "s4-05a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "looking",
+      "label": "He was looking for her",
+      "summary": "At 11:41, Rutger was standing at the counter at Junction 16 with an empty truck, asking a stranger whether she'd seen his wife. That is what a man does when his wife has left him.",
+      "requires": [
+        "ev:receipt"
+      ],
+      "shift": {
+        "killed": -3
+      },
+      "themes": [
+        {
+          "id": "empty-truck",
+          "label": "An empty truck",
+          "issues": [
+            "killed"
+          ],
+          "lines": [
+            "s4-05a.opening.player.05"
+          ]
+        },
+        {
+          "id": "have-you-seen",
+          "label": "\"Have you seen her?\"",
+          "issues": [
+            "killed",
+            "planned"
+          ],
+          "lines": [
+            "s4-05a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "wenzel",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "wz-life",
+          "topic": "No proof of life",
+          "lines": [
+            "s4-05a.direct.crake.01",
+            "s4-05a.direct.wenzel.01"
+          ],
+          "effects": {
+            "dead": 5
+          }
+        },
+        {
+          "id": "wz-truck",
+          "topic": "The truck",
+          "lines": [
+            "s4-05a.direct.crake.02",
+            "s4-05a.direct.wenzel.02"
+          ],
+          "effects": {
+            "killed": 4
+          }
+        },
+        {
+          "id": "wz-tarp",
+          "topic": "The tarp",
+          "lines": [
+            "s4-05a.direct.crake.03",
+            "s4-05a.direct.wenzel.03"
+          ],
+          "effects": {
+            "planned": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "wz-x-unopened",
+          "kind": "question",
+          "topic": "In the packaging",
+          "requires": [
+            "ev:tarp"
+          ],
+          "lines": [
+            "s4-05a.cross.player.01",
+            "s4-05a.cross.wenzel.01"
+          ],
+          "effects": {
+            "planned": -5
+          }
+        },
+        {
+          "id": "wz-x-gate",
+          "kind": "question",
+          "topic": "The landfill",
+          "lines": [
+            "s4-05a.cross.player.02",
+            "s4-05a.cross.wenzel.02"
+          ],
+          "effects": {
+            "killed": -3
+          }
+        },
+        {
+          "id": "wz-x-parka",
+          "kind": "question",
+          "topic": "The parka",
+          "lines": [
+            "s4-05a.cross.player.03",
+            "s4-05a.cross.wenzel.03"
+          ],
+          "effects": {
+            "dead": -3
+          }
+        },
+        {
+          "id": "wz-x-press",
+          "kind": "press",
+          "topic": "The first day",
+          "composure": 40,
+          "holdLines": [
+            "s4-05a.cross.wenzel.04"
+          ],
+          "lines": [
+            "s4-05a.cross.player.04",
+            "s4-05a.cross.wenzel.05"
+          ],
+          "effects": {
+            "killed": -3,
+            "dead": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "prystupa",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "pr-shout",
+          "topic": "Shouting",
+          "lines": [
+            "s4-05a.direct.crake.04",
+            "s4-05a.direct.prystupa.01"
+          ],
+          "effects": {
+            "killed": 3
+          }
+        },
+        {
+          "id": "pr-truck",
+          "topic": "The truck",
+          "lines": [
+            "s4-05a.direct.crake.05",
+            "s4-05a.direct.prystupa.02"
+          ],
+          "effects": {
+            "killed": 2,
+            "planned": 1
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "pr-x-door",
+          "kind": "impeach",
+          "topic": "Half past ten",
+          "requires": [
+            "ev:statement"
+          ],
+          "after": "said:pr-truck",
+          "composure": 25,
+          "credibility": 30,
+          "lines": [
+            "s4-05a.cross.player.05",
+            "s4-05a.cross.prystupa.01"
+          ],
+          "effects": {
+            "dead": -4,
+            "killed": -2
+          }
+        },
+        {
+          "id": "pr-x-lights",
+          "kind": "question",
+          "topic": "Lights off",
+          "lines": [
+            "s4-05a.cross.player.06",
+            "s4-05a.cross.prystupa.02"
+          ],
+          "effects": {
+            "planned": -1,
+            "killed": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "engquist",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "en-ping",
+          "topic": "The last connection",
+          "lines": [
+            "s4-05a.direct.crake.06",
+            "s4-05a.direct.engquist.01"
+          ],
+          "effects": {
+            "killed": 4,
+            "dead": 3
+          }
+        },
+        {
+          "id": "en-off",
+          "topic": "His phone",
+          "lines": [
+            "s4-05a.direct.crake.07",
+            "s4-05a.direct.engquist.02"
+          ],
+          "effects": {
+            "killed": 2,
+            "planned": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "en-x-bus",
+          "kind": "question",
+          "topic": "The coach",
+          "requires": [
+            "ev:bus"
+          ],
+          "lines": [
+            "s4-05a.cross.player.07",
+            "s4-05a.cross.engquist.01"
+          ],
+          "effects": {
+            "dead": -4,
+            "killed": -3
+          }
+        },
+        {
+          "id": "en-x-battery",
+          "kind": "question",
+          "topic": "Battery depleted",
+          "requires": [
+            "ev:phone"
+          ],
+          "lines": [
+            "s4-05a.cross.player.08",
+            "s4-05a.cross.engquist.02"
+          ],
+          "effects": {
+            "planned": -3,
+            "killed": -2
+          }
+        },
+        {
+          "id": "en-x-wedge",
+          "kind": "question",
+          "topic": "A wedge",
+          "lines": [
+            "s4-05a.cross.player.09",
+            "s4-05a.cross.engquist.03"
+          ],
+          "effects": {
+            "killed": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "kari",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ka-tell",
+          "topic": "She would have told me",
+          "lines": [
+            "s4-05a.direct.crake.08",
+            "s4-05a.direct.kari.01"
+          ],
+          "effects": {
+            "dead": 5
+          }
+        },
+        {
+          "id": "ka-cent",
+          "topic": "Not a cent",
+          "lines": [
+            "s4-05a.direct.crake.09",
+            "s4-05a.direct.kari.02"
+          ],
+          "effects": {
+            "planned": 3
+          }
+        },
+        {
+          "id": "ka-threat",
+          "topic": "What Mom told me",
+          "excludedBy": "exclude-hearsay",
+          "lines": [
+            "s4-05a.direct.crake.10",
+            "s4-05a.direct.kari.03"
+          ],
+          "effects": {
+            "planned": 5,
+            "killed": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ka-x-money",
+          "kind": "question",
+          "topic": "Two hundred a week",
+          "requires": [
+            "ev:bank"
+          ],
+          "lines": [
+            "s4-05a.cross.player.10",
+            "s4-05a.cross.kari.01"
+          ],
+          "effects": {
+            "dead": -3
+          }
+        },
+        {
+          "id": "ka-x-tablet",
+          "kind": "question",
+          "topic": "Her tablet",
+          "requires": [
+            "ev:tablet"
+          ],
+          "lines": [
+            "s4-05a.cross.player.11",
+            "s4-05a.cross.kari.02"
+          ],
+          "effects": {
+            "dead": -4
+          }
+        },
+        {
+          "id": "ka-x-press",
+          "kind": "press",
+          "topic": "Did he hit her",
+          "composure": 35,
+          "holdLines": [
+            "s4-05a.cross.kari.03"
+          ],
+          "lines": [
+            "s4-05a.cross.player.12",
+            "s4-05a.cross.kari.04"
+          ],
+          "effects": {
+            "killed": -3,
+            "planned": -2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-05a.broken.kari.01"
+        ],
+        "effects": {
+          "dead": -4
+        }
+      }
+    },
+    {
+      "id": "lowry",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:clerk"
+      ],
+      "direct": [
+        {
+          "id": "lo-asked",
+          "topic": "He asked",
+          "lines": [
+            "s4-05a.direct.player.01",
+            "s4-05a.direct.lowry.01"
+          ],
+          "effects": {
+            "killed": -4
+          }
+        },
+        {
+          "id": "lo-scared",
+          "topic": "How he seemed",
+          "lines": [
+            "s4-05a.direct.player.02",
+            "s4-05a.direct.lowry.02"
+          ],
+          "effects": {
+            "killed": -3,
+            "planned": -2
+          }
+        },
+        {
+          "id": "lo-coach",
+          "topic": "The coach",
+          "requires": [
+            "ev:bus"
+          ],
+          "lines": [
+            "s4-05a.direct.player.03",
+            "s4-05a.direct.lowry.03"
+          ],
+          "effects": {
+            "dead": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lo-x-faces",
+          "kind": "question",
+          "topic": "Faces",
+          "lines": [
+            "s4-05a.cross.crake.01",
+            "s4-05a.cross.lowry.01"
+          ],
+          "effects": {
+            "dead": 3
+          }
+        },
+        {
+          "id": "lo-x-before",
+          "kind": "question",
+          "topic": "Another jury",
+          "lines": [
+            "s4-05a.cross.crake.02",
+            "s4-05a.cross.lowry.02"
+          ],
+          "effects": {
+            "killed": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kovach",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "requires": [
+        "lead:kovach"
+      ],
+      "direct": [
+        {
+          "id": "kv-luminol",
+          "topic": "What luminol shows",
+          "lines": [
+            "s4-05a.direct.player.04",
+            "s4-05a.direct.kovach.01"
+          ],
+          "effects": {
+            "killed": -4
+          }
+        },
+        {
+          "id": "kv-swabs",
+          "topic": "Fourteen swabs",
+          "requires": [
+            "ev:lab"
+          ],
+          "lines": [
+            "s4-05a.direct.player.05",
+            "s4-05a.direct.kovach.02"
+          ],
+          "effects": {
+            "killed": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kv-x-destroys",
+          "kind": "question",
+          "topic": "Bleach destroys blood",
+          "lines": [
+            "s4-05a.cross.crake.03",
+            "s4-05a.cross.kovach.01"
+          ],
+          "effects": {
+            "killed": 2
+          }
+        },
+        {
+          "id": "kv-x-glow",
+          "kind": "question",
+          "topic": "It glowed",
+          "lines": [
+            "s4-05a.cross.crake.04",
+            "s4-05a.cross.kovach.02"
+          ],
+          "effects": {
+            "killed": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rutger",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "ru-fight",
+          "topic": "The fight",
+          "lines": [
+            "s4-05a.direct.player.06",
+            "s4-05a.direct.rutger.01"
+          ],
+          "effects": {
+            "killed": -2
+          }
+        },
+        {
+          "id": "ru-gone",
+          "topic": "Gone",
+          "requires": [
+            "fact:account"
+          ],
+          "lines": [
+            "s4-05a.direct.player.07",
+            "s4-05a.direct.rutger.02"
+          ],
+          "effects": {
+            "killed": -4,
+            "dead": -2
+          }
+        },
+        {
+          "id": "ru-sale",
+          "topic": "The detail",
+          "requires": [
+            "ev:listing"
+          ],
+          "lines": [
+            "s4-05a.direct.player.08",
+            "s4-05a.direct.rutger.03"
+          ],
+          "effects": {
+            "planned": -4,
+            "killed": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ru-x-cent",
+          "kind": "question",
+          "topic": "Not a cent",
+          "lines": [
+            "s4-05a.cross.crake.05",
+            "s4-05a.cross.rutger.01"
+          ],
+          "effects": {
+            "planned": 3
+          }
+        },
+        {
+          "id": "ru-x-hours",
+          "kind": "question",
+          "topic": "Two hours",
+          "lines": [
+            "s4-05a.cross.crake.06",
+            "s4-05a.cross.rutger.02"
+          ],
+          "effects": {
+            "killed": 4
+          }
+        },
+        {
+          "id": "ru-x-press",
+          "kind": "press",
+          "topic": "Where is she",
+          "composure": 30,
+          "holdLines": [
+            "s4-05a.cross.rutger.03"
+          ],
+          "lines": [
+            "s4-05a.cross.crake.07",
+            "s4-05a.cross.rutger.04"
+          ],
+          "effects": {
+            "killed": 2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-05a.broken.rutger.01"
+        ],
+        "effects": {
+          "planned": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "tarpreceipt-ex",
+      "name": "the Ashdown receipt",
+      "description": "Ashdown Hardware, Tamblyn Road, Monday, October 13, 6:12 p.m.: one tarp, 10 x 12 ft; one nylon rope, 50 ft. Paid by debit, R. Gunnarson.",
+      "side": "claim",
+      "through": [
+        "wenzel",
+        "rutger"
+      ],
+      "effects": {
+        "planned": 3
+      },
+      "lines": [
+        "s4-05a.exhibit.crake.01"
+      ]
+    },
+    {
+      "id": "luminol-ex",
+      "name": "the luminol photographs",
+      "description": "Identification unit photographs, October 17: the driver's floor mat and seat rail of the truck cab glowing blue under luminol.",
+      "side": "claim",
+      "through": [
+        "wenzel",
+        "kovach",
+        "rutger"
+      ],
+      "effects": {
+        "killed": 3
+      },
+      "lines": [
+        "s4-05a.exhibit.crake.02"
+      ]
+    },
+    {
+      "id": "detail-ex",
+      "name": "the detail invoice",
+      "description": "Friday, October 17, 8:02 a.m.: \"Interior, full. Shampoo, steam, sanitize.\" $89, paid cash.",
+      "side": "claim",
+      "through": [
+        "wenzel",
+        "rutger"
+      ],
+      "effects": {
+        "killed": 2,
+        "planned": 1
+      },
+      "lines": [
+        "s4-05a.exhibit.crake.03"
+      ]
+    },
+    {
+      "id": "ping-ex",
+      "name": "the cell map",
+      "description": "Della Gunnarson's phone, last network connection Thursday 11:48 p.m., Highway 6 east tower; the shaded sector covers the landfill road.",
+      "side": "claim",
+      "through": [
+        "engquist",
+        "wenzel"
+      ],
+      "effects": {
+        "killed": 3,
+        "dead": 2
+      },
+      "lines": [
+        "s4-05a.exhibit.crake.04"
+      ]
+    },
+    {
+      "id": "receipt-ex",
+      "name": "the Junction 16 receipt and stills",
+      "description": "Junction 16, 11:41 p.m.: one large coffee, cash. Pump camera: the truck alone, roll-off frame empty. Counter camera: Rutger talking to the clerk and pointing at the highway; he leaves at 11:44.",
+      "side": "defence",
+      "through": [
+        "wenzel",
+        "engquist",
+        "lowry",
+        "rutger"
+      ],
+      "effects": {
+        "killed": -3
+      },
+      "requires": [
+        "ev:receipt"
+      ],
+      "lines": [
+        "s4-05a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "bus-ex",
+      "name": "the depot still and the ticket",
+      "description": "Prairie Coach Lines depot, 11:04 p.m.: a woman in a grey parka, hood up, with a small wheeled suitcase. Ticket window, 11:06: one adult, Carrow to end of line, cash. The 11:15 overnight stops at Junction 16 at 11:45.",
+      "side": "defence",
+      "through": [
+        "wenzel",
+        "engquist",
+        "lowry",
+        "kari",
+        "rutger"
+      ],
+      "effects": {
+        "dead": -4
+      },
+      "requires": [
+        "ev:bus"
+      ],
+      "lines": [
+        "s4-05a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "phonelog-ex",
+      "name": "the full phone extraction",
+      "description": "Rutger Gunnarson's phone: battery 2% at 10:41 p.m.; shutdown at 10:52, reason \"battery depleted\"; next connected to power at 1:46 a.m.",
+      "side": "defence",
+      "through": [
+        "engquist",
+        "rutger"
+      ],
+      "effects": {
+        "planned": -2,
+        "killed": -1
+      },
+      "requires": [
+        "ev:phone"
+      ],
+      "lines": [
+        "s4-05a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "listing-ex",
+      "name": "the listing and the booking",
+      "description": "Saturday, October 11: \"2014 roll-off, runs great, interior needs a clean.\" Sunday, October 12, a text to the detail shop: \"first slot friday?\" A buyer's viewing booked for Saturday the 18th.",
+      "side": "defence",
+      "through": [
+        "wenzel",
+        "rutger"
+      ],
+      "effects": {
+        "planned": -3,
+        "killed": -1
+      },
+      "requires": [
+        "ev:listing"
+      ],
+      "lines": [
+        "s4-05a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "bank-ex",
+      "name": "Della's bank records",
+      "description": "Ferryman Credit Union: $200 cash every Friday for forty-seven weeks, $9,400 in all; none found in any search. No activity since October 16.",
+      "side": "defence",
+      "through": [
+        "wenzel",
+        "kari"
+      ],
+      "effects": {
+        "dead": -3
+      },
+      "requires": [
+        "ev:bank"
+      ],
+      "lines": [
+        "s4-05a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "tablet-ex",
+      "name": "Della's tablet history",
+      "description": "Recovered searches: \"how to start over with nothing\", \"womens shelters on the coast\", \"can police find you if you leave on purpose\", \"prairie coach overnight cash ticket\". Last search Wednesday, October 15.",
+      "side": "defence",
+      "through": [
+        "wenzel",
+        "kari",
+        "rutger"
+      ],
+      "effects": {
+        "dead": -4
+      },
+      "requires": [
+        "ev:tablet"
+      ],
+      "lines": [
+        "s4-05a.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "lab-ex",
+      "name": "the lab report on the cab",
+      "description": "Northmark Forensic Laboratory: luminol reaction, driver's mat and seat rail; fourteen swabs, confirmatory test for human blood negative on all. The detailer's cleaner contains sodium hypochlorite.",
+      "side": "defence",
+      "through": [
+        "wenzel",
+        "kovach"
+      ],
+      "effects": {
+        "killed": -3
+      },
+      "requires": [
+        "ev:lab"
+      ],
+      "lines": [
+        "s4-05a.exhibit.player.07"
+      ]
+    },
+    {
+      "id": "tarp-ex",
+      "name": "the garage search inventory",
+      "description": "Item 31: blue tarp, 10 x 12 ft, in packaging. Item 32: nylon rope, 50 ft, sealed. Item 33: tarp, torn, in garbage bin.",
+      "side": "defence",
+      "through": [
+        "wenzel",
+        "rutger"
+      ],
+      "effects": {
+        "planned": -4
+      },
+      "requires": [
+        "ev:tarp"
+      ],
+      "lines": [
+        "s4-05a.exhibit.player.08"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "c-bus",
+      "party": "defence",
+      "label": "The 11:15",
+      "issue": "dead",
+      "delta": -4,
+      "needs": [
+        "exhibit:bus-ex"
+      ],
+      "lines": [
+        "s4-05a.closing.player.01"
+      ]
+    },
+    {
+      "id": "c-door",
+      "party": "defence",
+      "label": "Half past ten",
+      "issue": "dead",
+      "delta": -3,
+      "needs": [
+        "impeached:pr-x-door"
+      ],
+      "lines": [
+        "s4-05a.closing.player.02"
+      ]
+    },
+    {
+      "id": "c-searches",
+      "party": "defence",
+      "label": "On purpose",
+      "issue": "dead",
+      "delta": -3,
+      "needs": [
+        "exhibit:tablet-ex"
+      ],
+      "lines": [
+        "s4-05a.closing.player.03"
+      ]
+    },
+    {
+      "id": "c-coffee",
+      "party": "defence",
+      "label": "Have you seen her",
+      "issue": "killed",
+      "delta": -4,
+      "needs": [
+        "exhibit:receipt-ex"
+      ],
+      "lines": [
+        "s4-05a.closing.player.04"
+      ]
+    },
+    {
+      "id": "c-bleach",
+      "party": "defence",
+      "label": "Fourteen swabs",
+      "issue": "killed",
+      "delta": -3,
+      "needs": [
+        "exhibit:lab-ex"
+      ],
+      "lines": [
+        "s4-05a.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-plastic",
+      "party": "defence",
+      "label": "Still in the plastic",
+      "issue": "planned",
+      "delta": -4,
+      "needs": [
+        "exhibit:tarp-ex"
+      ],
+      "lines": [
+        "s4-05a.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-sale",
+      "party": "defence",
+      "label": "Booked on Sunday",
+      "issue": "planned",
+      "delta": -3,
+      "needs": [
+        "exhibit:listing-ex"
+      ],
+      "lines": [
+        "s4-05a.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-life",
+      "party": "claim",
+      "label": "Seven months",
+      "issue": "dead",
+      "delta": 4,
+      "needs": [
+        "said:wz-life"
+      ],
+      "lines": [
+        "s4-05a.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-birthday",
+      "party": "claim",
+      "label": "Her birthday",
+      "issue": "dead",
+      "delta": 3,
+      "needs": [
+        "said:ka-tell"
+      ],
+      "lines": [
+        "s4-05a.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-tower",
+      "party": "claim",
+      "label": "The tower",
+      "issue": "killed",
+      "delta": 4,
+      "needs": [
+        "exhibit:ping-ex"
+      ],
+      "lines": [
+        "s4-05a.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-cab",
+      "party": "claim",
+      "label": "The cab",
+      "issue": "killed",
+      "delta": 3,
+      "needs": [
+        "said:wz-truck"
+      ],
+      "lines": [
+        "s4-05a.closing.crake.04"
+      ]
+    },
+    {
+      "id": "k-tarp",
+      "party": "claim",
+      "label": "Three days",
+      "issue": "planned",
+      "delta": 4,
+      "needs": [
+        "exhibit:tarpreceipt-ex"
+      ],
+      "lines": [
+        "s4-05a.closing.crake.05"
+      ]
+    },
+    {
+      "id": "k-nobody",
+      "party": "claim",
+      "label": "\"Nobody found her\"",
+      "issue": "planned",
+      "delta": 3,
+      "needs": [
+        "said:ka-threat"
+      ],
+      "lines": [
+        "s4-05a.closing.crake.06"
+      ]
+    },
+    {
+      "id": "k-hours",
+      "party": "claim",
+      "label": "Two hours",
+      "issue": "killed",
+      "delta": 3,
+      "needs": [
+        "said:ru-x-hours"
+      ],
+      "lines": [
+        "s4-05a.closing.crake.07"
+      ]
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "dead",
+      "killed"
+    ],
+    "label": "Second-degree murder"
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-05a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-05a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-05a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-05a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-05a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-05a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "s4-05a.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:met"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "s4-05a.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-01-porch-light"
+      ],
+      "lines": [
+        "s4-05a.recall.crake.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "s4-05a.recall.crake.04"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-05a.outcome.venn.01",
+      "s4-05a.outcome.rutger.01",
+      "s4-05a.outcome.crake.01"
+    ],
+    "partial": [
+      "s4-05a.outcome.venn.02",
+      "s4-05a.outcome.rutger.02",
+      "s4-05a.outcome.crake.02"
+    ],
+    "hung": [
+      "s4-05a.outcome.venn.03",
+      "s4-05a.outcome.rutger.03",
+      "s4-05a.outcome.crake.03"
+    ],
+    "loss": [
+      "s4-05a.outcome.venn.04",
+      "s4-05a.outcome.rutger.04",
+      "s4-05a.outcome.crake.04"
+    ]
+  },
+  "jury": {
+    "blocs": [
+      {
+        "id": "married",
+        "label": "the four long-married ones",
+        "size": 4,
+        "lean": -1,
+        "attention": 65,
+        "listens": [
+          "killed",
+          "planned"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They know what a fight about money sounds like through a wall. They're watching the husband."
+      },
+      {
+        "id": "left",
+        "label": "the three who once walked out on something",
+        "size": 3,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "dead"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "A marriage, a town, a family. They know a person can pack one bag and never call."
+      },
+      {
+        "id": "technical",
+        "label": "the engineer and the two who work in IT",
+        "size": 3,
+        "lean": -1,
+        "attention": 75,
+        "listens": [
+          "killed"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They want to see the cell map and the lab report. They'll do the arithmetic on the clock."
+      },
+      {
+        "id": "nights",
+        "label": "the two night-shift workers from the Flats",
+        "size": 2,
+        "lean": 1,
+        "attention": 50,
+        "listens": [
+          "killed",
+          "dead"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've bought coffee at Junction 16 at midnight. They know who's on that coach."
+      }
+    ]
+  },
+  "memento": {
+    "id": "coach-timetable",
+    "name": "A coach timetable",
+    "description": "A folded Prairie Coach Lines timetable, the 11:15 overnight circled in blue pen. Rutger's note with it: \"Found it in the kitchen drawer under the takeout menus. Her pen. Keep it. I've got the highway.\""
+  },
+  "lines": [
+    {
+      "id": "s4-05a.intake.player.01",
+      "speaker": "player",
+      "text": "First-degree murder, and no body. The Crown has to prove she's dead, that he killed her, and that he planned it. Every one of those from circumstances."
+    },
+    {
+      "id": "s4-05a.intake.rutger.01",
+      "speaker": "rutger",
+      "text": "Everybody in that courthouse thinks I put her in the landfill. I've driven Highway 6 every night since. I look in the ditches. Who does that, if he knows?",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.intake.player.02",
+      "speaker": "player",
+      "text": "If the jury doubts the planning, they can still convict him of second-degree murder. So the fight is really about the first two: is she dead, and did he do it."
+    },
+    {
+      "id": "s4-05a.intake.rutger.02",
+      "speaker": "rutger",
+      "text": "Kari won't talk to me. My own daughter. She's on their list. She'll sit up there and say it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.opening.crake.01",
+      "speaker": "crake",
+      "text": "Della Gunnarson has not touched her bank account, her phone or her health card in seven months. She has not called her only daughter. Not once."
+    },
+    {
+      "id": "s4-05a.opening.crake.02",
+      "speaker": "crake",
+      "text": "At 8:02 the next morning, before anyone knew she was missing, the accused paid eighty-nine dollars to have the inside of his truck scrubbed."
+    },
+    {
+      "id": "s4-05a.opening.crake.03",
+      "speaker": "crake",
+      "text": "Three days before she vanished, he bought a tarp and fifty feet of rope. Ask yourselves what for."
+    },
+    {
+      "id": "s4-05a.lead.rutger.01",
+      "speaker": "rutger",
+      "text": "I said if she walked out that door she'd get nothing. Not the house, not a cent. Then I went and sat in my truck like a coward.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.lead.player.01",
+      "speaker": "player",
+      "text": "Eleven forty-one. An empty truck, a cup of coffee and two minutes of asking the clerk something. That's not a man on his way to a landfill."
+    },
+    {
+      "id": "s4-05a.lead.lowry.01",
+      "speaker": "lowry",
+      "text": "I remember because he didn't buy anything else. Men that size always buy a sandwich. He just stood there asking about his wife."
+    },
+    {
+      "id": "s4-05a.lead.player.02",
+      "speaker": "player",
+      "text": "Eleven-oh-four. A grey parka, a small suitcase and a cash ticket to the end of the line. \"Not identifiable\" isn't the same as \"not her\"."
+    },
+    {
+      "id": "s4-05a.lead.player.03",
+      "speaker": "player",
+      "text": "\"Battery depleted.\" He didn't turn it off. It died."
+    },
+    {
+      "id": "s4-05a.lead.player.04",
+      "speaker": "player",
+      "text": "Listed on the eleventh, booked on the twelfth, buyer on the eighteenth. The cleaning was on the calendar before anything happened."
+    },
+    {
+      "id": "s4-05a.lead.player.05",
+      "speaker": "player",
+      "text": "Nine thousand four hundred dollars, two hundred at a time, and the police never found a dollar of it. Somebody took that money somewhere."
+    },
+    {
+      "id": "s4-05a.lead.player.06",
+      "speaker": "player",
+      "text": "\"Can police find you if you leave on purpose.\" The night before."
+    },
+    {
+      "id": "s4-05a.lead.player.07",
+      "speaker": "player",
+      "text": "The photo glows. All fourteen swabs came back negative for blood. The cleaner was bleach, and bleach makes luminol glow too."
+    },
+    {
+      "id": "s4-05a.lead.player.08",
+      "speaker": "player",
+      "text": "The tarp and rope never came out of the plastic. The old tarp was torn, in the garbage. He was replacing it."
+    },
+    {
+      "id": "s4-05a.lead.player.09",
+      "speaker": "player",
+      "text": "Half past ten. The front door, and something rattling down the walk. Something with wheels."
+    },
+    {
+      "id": "s4-05a.lead.player.10",
+      "speaker": "player",
+      "text": "Della told Kari that Rutger said it. No date, no place, no one else there. That's hearsay inside hearsay."
+    },
+    {
+      "id": "s4-05a.lead.kovach.01",
+      "speaker": "kovach",
+      "text": "Luminol is a smoke detector, not a fire. It tells you to look. The looking came back negative."
+    },
+    {
+      "id": "s4-05a.lead.player.11",
+      "speaker": "player",
+      "text": "\"Not to police, not to lawyers, and not to husbands.\" If she's there, they're doing their job."
+    },
+    {
+      "id": "s4-05a.motion.venn.01",
+      "speaker": "venn",
+      "text": "A woman's account of a remark by her husband, at no known time, passed on by their daughter. I can't find it reliable enough to be weighed, and its prejudice is plain. Ms. Crake, the daughter won't repeat it."
+    },
+    {
+      "id": "s4-05a.motion.crake.01",
+      "speaker": "crake",
+      "text": "Understood, My Lord. The Crown has the rest."
+    },
+    {
+      "id": "s4-05a.motion.venn.02",
+      "speaker": "venn",
+      "text": "Della Gunnarson can't be found to testify, on anyone's version, and she said it to her own daughter with no reason to invent it. It's admitted. I'll tell the jury how little weight words like these can bear."
+    },
+    {
+      "id": "s4-05a.motion.crake.02",
+      "speaker": "crake",
+      "text": "And if my friend says she's alive, My Lord, the defence is welcome to call her."
+    },
+    {
+      "id": "s4-05a.offer.crake.01",
+      "speaker": "crake",
+      "text": "Manslaughter, Counsel, and he tells us where she is. Her daughter gets to bury her. I'll ask for twelve years and not a day more. That offer is for this week only."
+    },
+    {
+      "id": "s4-05a.opening.player.01",
+      "speaker": "player",
+      "text": "The Crown will prove to you that Della Gunnarson is gone. That's all it can prove. Gone is not dead."
+    },
+    {
+      "id": "s4-05a.opening.player.02",
+      "speaker": "player",
+      "text": "The police searched the landfill for nineteen days. They searched the house, the garage and the truck. They found nothing."
+    },
+    {
+      "id": "s4-05a.opening.player.03",
+      "speaker": "player",
+      "text": "At 11:04, a woman in a grey parka pulled a small suitcase up to the ticket window at the downtown depot and paid cash for the overnight coach."
+    },
+    {
+      "id": "s4-05a.opening.player.04",
+      "speaker": "player",
+      "text": "That coach stops at Junction 16 at 11:45. Della's phone touched the tower beside Junction 16 at 11:48."
+    },
+    {
+      "id": "s4-05a.opening.player.05",
+      "speaker": "player",
+      "text": "The camera at the pumps shows Rutger's truck at 11:41. No bin on the frame. Nothing in it. One man, buying coffee."
+    },
+    {
+      "id": "s4-05a.opening.player.06",
+      "speaker": "player",
+      "text": "He asked the night clerk if she'd seen a short woman in a grey parka. A man who'd just buried his wife doesn't ask strangers to look for her."
+    },
+    {
+      "id": "s4-05a.direct.crake.01",
+      "speaker": "crake",
+      "text": "Detective Sergeant, since October 16, what sign has there been that Della Gunnarson is alive?"
+    },
+    {
+      "id": "s4-05a.direct.wenzel.01",
+      "speaker": "wenzel",
+      "text": "None. No bank activity, no phone, no health card, no doctor, no job. She hasn't contacted her daughter, her sister or a single friend in seven months."
+    },
+    {
+      "id": "s4-05a.direct.crake.02",
+      "speaker": "crake",
+      "text": "What did you learn about the accused's truck?"
+    },
+    {
+      "id": "s4-05a.direct.wenzel.02",
+      "speaker": "wenzel",
+      "text": "He had the cab professionally cleaned at 8:02 the next morning. When our identification officers sprayed luminol, the driver's floor lit up."
+    },
+    {
+      "id": "s4-05a.direct.crake.03",
+      "speaker": "crake",
+      "text": "What did he buy on October 13?"
+    },
+    {
+      "id": "s4-05a.direct.wenzel.03",
+      "speaker": "wenzel",
+      "text": "A ten-by-twelve tarp and fifty feet of rope, at Ashdown Hardware, on his own debit card."
+    },
+    {
+      "id": "s4-05a.cross.player.01",
+      "speaker": "player",
+      "text": "Item 31 on your own search inventory: \"blue tarp, ten by twelve, in packaging.\" Item 32: \"rope, sealed.\" They were never opened, were they?"
+    },
+    {
+      "id": "s4-05a.cross.wenzel.01",
+      "speaker": "wenzel",
+      "text": "They were on the garage shelf, in the packaging. Yes."
+    },
+    {
+      "id": "s4-05a.cross.player.02",
+      "speaker": "player",
+      "text": "The landfill is gated at night. Did Mr. Gunnarson's card open that gate on October 16?"
+    },
+    {
+      "id": "s4-05a.cross.wenzel.02",
+      "speaker": "wenzel",
+      "text": "No. The gate log shows no entry on his card that night. We searched the active cell for nineteen days anyway."
+    },
+    {
+      "id": "s4-05a.cross.player.03",
+      "speaker": "player",
+      "text": "Della's grey parka and her small blue suitcase. Did you ever find them?"
+    },
+    {
+      "id": "s4-05a.cross.wenzel.03",
+      "speaker": "wenzel",
+      "text": "No. Not in the house, the truck or anywhere we searched."
+    },
+    {
+      "id": "s4-05a.cross.wenzel.04",
+      "speaker": "wenzel",
+      "text": "I followed the evidence, Counsel. It led to him."
+    },
+    {
+      "id": "s4-05a.cross.player.04",
+      "speaker": "player",
+      "text": "You had the bus depot clip in week three and wrote \"not identifiable\" on it. By then you'd already decided it was him, hadn't you?"
+    },
+    {
+      "id": "s4-05a.cross.wenzel.05",
+      "speaker": "wenzel",
+      "text": "When a wife disappears after a fight, Counsel, nine times in ten it's the husband. I won't apologize for knowing that.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-05a.direct.crake.04",
+      "speaker": "crake",
+      "text": "Mr. Prystupa, what did you hear that night?"
+    },
+    {
+      "id": "s4-05a.direct.prystupa.01",
+      "speaker": "prystupa",
+      "text": "Shouting next door, at nine. Him mostly, then her. Then it went quiet. Real quiet."
+    },
+    {
+      "id": "s4-05a.direct.crake.05",
+      "speaker": "crake",
+      "text": "What did you hear after that?"
+    },
+    {
+      "id": "s4-05a.direct.prystupa.02",
+      "speaker": "prystupa",
+      "text": "Nothing. Not a thing, till his truck went out a bit after eleven. It came back at half past one. He backed it in with the lights off."
+    },
+    {
+      "id": "s4-05a.cross.player.05",
+      "speaker": "player",
+      "text": "The day after, you told the patrol officer: \"Around 2230 heard the front door bang and something rattle down the walk.\" You heard the door, Mr. Prystupa. At half past ten."
+    },
+    {
+      "id": "s4-05a.cross.prystupa.01",
+      "speaker": "prystupa",
+      "text": "I did say that. I thought it was the bins going out. But garbage day's Wednesday. That was Thursday."
+    },
+    {
+      "id": "s4-05a.cross.player.06",
+      "speaker": "player",
+      "text": "At half past one in the morning, does a man backing into his own driveway usually leave his lights on, to wake the street?"
+    },
+    {
+      "id": "s4-05a.cross.prystupa.02",
+      "speaker": "prystupa",
+      "text": "I suppose not. I'd have been sore if he had."
+    },
+    {
+      "id": "s4-05a.direct.crake.06",
+      "speaker": "crake",
+      "text": "Mr. Engquist, when and where did Della Gunnarson's phone last reach the network?"
+    },
+    {
+      "id": "s4-05a.direct.engquist.01",
+      "speaker": "engquist",
+      "text": "At 11:48 p.m., on the Highway 6 east tower. The sector that served it covers the landfill road."
+    },
+    {
+      "id": "s4-05a.direct.crake.07",
+      "speaker": "crake",
+      "text": "And the accused's phone?"
+    },
+    {
+      "id": "s4-05a.direct.engquist.02",
+      "speaker": "engquist",
+      "text": "It powered off at 10:52, about twenty minutes before his truck left. It didn't come back on until 1:46 a.m."
+    },
+    {
+      "id": "s4-05a.cross.player.07",
+      "speaker": "player",
+      "text": "The overnight Prairie Coach stops at Junction 16 at 11:45. Is Junction 16 in that same sector?"
+    },
+    {
+      "id": "s4-05a.cross.engquist.01",
+      "speaker": "engquist",
+      "text": "It is. The sector is a wedge about eleven kilometres long. Junction 16, the highway and the landfill road are all in it. I can't tell you whether the phone was in a truck or on a bus."
+    },
+    {
+      "id": "s4-05a.cross.player.08",
+      "speaker": "player",
+      "text": "You said his phone \"powered off\". What does the extraction give as the reason?"
+    },
+    {
+      "id": "s4-05a.cross.engquist.02",
+      "speaker": "engquist",
+      "text": "\"Battery depleted.\" It was at two percent at 10:41. It died; nobody switched it off."
+    },
+    {
+      "id": "s4-05a.cross.player.09",
+      "speaker": "player",
+      "text": "Can your map put her phone at the landfill?"
+    },
+    {
+      "id": "s4-05a.cross.engquist.03",
+      "speaker": "engquist",
+      "text": "No. It puts it somewhere in the wedge. The landfill is one place in it."
+    },
+    {
+      "id": "s4-05a.direct.crake.08",
+      "speaker": "crake",
+      "text": "Ms. Gunnarson, could your mother have left without telling you?"
+    },
+    {
+      "id": "s4-05a.direct.kari.01",
+      "speaker": "kari",
+      "text": "No. She told me everything. She didn't call on my birthday in December. She has never once missed my birthday.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.direct.crake.09",
+      "speaker": "crake",
+      "text": "Did your father say anything to you about the money that week?"
+    },
+    {
+      "id": "s4-05a.direct.kari.02",
+      "speaker": "kari",
+      "text": "He'd found her bank statements. He said if she thought she was leaving, she wouldn't get a cent of the house."
+    },
+    {
+      "id": "s4-05a.direct.crake.10",
+      "speaker": "crake",
+      "text": "What did your mother tell you your father had once said?"
+    },
+    {
+      "id": "s4-05a.direct.kari.03",
+      "speaker": "kari",
+      "text": "That if she ever left him, he'd make sure nobody ever found her.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.cross.player.10",
+      "speaker": "player",
+      "text": "Did you know your mother had taken out two hundred dollars in cash every Friday for almost a year?"
+    },
+    {
+      "id": "s4-05a.cross.kari.01",
+      "speaker": "kari",
+      "text": "No. She never had money of her own. Dad did all the bills."
+    },
+    {
+      "id": "s4-05a.cross.player.11",
+      "speaker": "player",
+      "text": "\"How to start over with nothing.\" \"Can police find you if you leave on purpose.\" Your mother typed those the night before she disappeared."
+    },
+    {
+      "id": "s4-05a.cross.kari.02",
+      "speaker": "kari",
+      "text": "She was unhappy for a long time. I didn't know it was like that. She'd have told me. She would have told me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.cross.kari.03",
+      "speaker": "kari",
+      "text": "I don't want to talk about my dad. I came here for my mom.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.cross.player.12",
+      "speaker": "player",
+      "text": "In twenty-two years, did you ever see your father hit your mother?"
+    },
+    {
+      "id": "s4-05a.cross.kari.04",
+      "speaker": "kari",
+      "text": "No. He yelled. He never touched her. Not once that I saw.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.broken.kari.01",
+      "speaker": "kari",
+      "text": "If she's out there, then she left me too. Without a word. I don't know which one is worse.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Lowry, what did Mr. Gunnarson ask you at 11:41 that night?"
+    },
+    {
+      "id": "s4-05a.direct.lowry.01",
+      "speaker": "lowry",
+      "text": "If I'd seen a short woman in a grey parka, dark hair in a clip. He said she might have come through. He said it twice."
+    },
+    {
+      "id": "s4-05a.direct.player.02",
+      "speaker": "player",
+      "text": "How did he seem?"
+    },
+    {
+      "id": "s4-05a.direct.lowry.02",
+      "speaker": "lowry",
+      "text": "Scared. Not for himself. He kept looking past me out at the highway, like she might walk in off it."
+    },
+    {
+      "id": "s4-05a.direct.player.03",
+      "speaker": "player",
+      "text": "What came in after he left?"
+    },
+    {
+      "id": "s4-05a.direct.lowry.03",
+      "speaker": "lowry",
+      "text": "The overnight coach, a minute or so later. A few people came in for the washroom and went back out."
+    },
+    {
+      "id": "s4-05a.cross.crake.01",
+      "speaker": "crake",
+      "text": "You didn't see Della Gunnarson get off that coach, did you?"
+    },
+    {
+      "id": "s4-05a.cross.lowry.01",
+      "speaker": "lowry",
+      "text": "I didn't look at faces. It was busy. I can't say she did and I can't say she didn't."
+    },
+    {
+      "id": "s4-05a.cross.crake.02",
+      "speaker": "crake",
+      "text": "Ms. Lowry, you've told another jury in this building how hard it is to trust your memory of one night at that counter."
+    },
+    {
+      "id": "s4-05a.cross.lowry.02",
+      "speaker": "lowry",
+      "text": "That was a man pointing a gun at me. This was a man asking me for help. And it's on the camera."
+    },
+    {
+      "id": "s4-05a.direct.player.04",
+      "speaker": "player",
+      "text": "Dr. Kovach, what does it mean when a floor glows under luminol?"
+    },
+    {
+      "id": "s4-05a.direct.kovach.01",
+      "speaker": "kovach",
+      "text": "That something on it reacts with luminol. Blood does. So do bleach, some metals and some plant juices. It's a screening test. It tells you where to swab."
+    },
+    {
+      "id": "s4-05a.direct.player.05",
+      "speaker": "player",
+      "text": "And when the lab swabbed the cab?"
+    },
+    {
+      "id": "s4-05a.direct.kovach.02",
+      "speaker": "kovach",
+      "text": "Fourteen swabs, every one negative for human blood. The detail shop's cleaner is bleach. That cab glows because somebody cleaned it with bleach eight hours before the police sprayed it."
+    },
+    {
+      "id": "s4-05a.cross.crake.03",
+      "speaker": "crake",
+      "text": "Bleach destroys blood, Doctor. A careful man cleans with bleach precisely so the tests come back negative."
+    },
+    {
+      "id": "s4-05a.cross.kovach.01",
+      "speaker": "kovach",
+      "text": "It degrades blood. From fourteen places, fabric and seat rails and seams, all of it, completely? I've never seen it."
+    },
+    {
+      "id": "s4-05a.cross.crake.04",
+      "speaker": "crake",
+      "text": "But you can't tell this jury there was never blood in that truck."
+    },
+    {
+      "id": "s4-05a.cross.kovach.02",
+      "speaker": "kovach",
+      "text": "No scientist could tell you there was never blood anywhere. I can tell you none was found."
+    },
+    {
+      "id": "s4-05a.direct.player.06",
+      "speaker": "player",
+      "text": "Mr. Gunnarson, what was the fight about?"
+    },
+    {
+      "id": "s4-05a.direct.rutger.01",
+      "speaker": "rutger",
+      "text": "Money. I found her bank statements. I said things I'm not proud of. Then I took a six-pack out to the garage and fell asleep in the truck."
+    },
+    {
+      "id": "s4-05a.direct.player.07",
+      "speaker": "player",
+      "text": "What did you find when you came back inside?"
+    },
+    {
+      "id": "s4-05a.direct.rutger.02",
+      "speaker": "rutger",
+      "text": "Her parka was gone off the hook. The little blue suitcase was gone from the closet. I drove to her friend's, past the tavern, then out Highway 6 toward her sister's. I didn't know where else.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.direct.player.08",
+      "speaker": "player",
+      "text": "Why was the truck cleaned the next morning?"
+    },
+    {
+      "id": "s4-05a.direct.rutger.03",
+      "speaker": "rutger",
+      "text": "I'd listed it for sale the Saturday before. Booked the clean on the Sunday. A fellow from Pellam was coming to look at it."
+    },
+    {
+      "id": "s4-05a.cross.crake.05",
+      "speaker": "crake",
+      "text": "You told your daughter your wife wouldn't get a cent."
+    },
+    {
+      "id": "s4-05a.cross.rutger.01",
+      "speaker": "rutger",
+      "text": "I said it. I was angry. Being angry isn't killing somebody."
+    },
+    {
+      "id": "s4-05a.cross.crake.06",
+      "speaker": "crake",
+      "text": "From 11:44 to 1:30. No receipt, no phone, no witness. Two hours on the highway that runs past the landfill."
+    },
+    {
+      "id": "s4-05a.cross.rutger.02",
+      "speaker": "rutger",
+      "text": "I sat at a field approach and cried. Nobody saw that. I can't make somebody have seen it."
+    },
+    {
+      "id": "s4-05a.cross.rutger.03",
+      "speaker": "rutger",
+      "text": "I don't know where she is. That's the truth, and it's the worst thing I know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.cross.crake.07",
+      "speaker": "crake",
+      "text": "Where is she, Mr. Gunnarson? Her daughter is sitting right there. Where is she?"
+    },
+    {
+      "id": "s4-05a.cross.rutger.04",
+      "speaker": "rutger",
+      "text": "I don't know! I've driven that highway every night for seven months! You think I'd do that if I knew?",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-05a.broken.rutger.01",
+      "speaker": "rutger",
+      "text": "I told her once, years ago, if she ever left I'd make sure she got nothing. Nothing at all. Maybe that's what Kari heard. Maybe that's what Della heard.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "Monday the thirteenth. A tarp. A rope. Three days."
+    },
+    {
+      "id": "s4-05a.exhibit.crake.02",
+      "speaker": "crake",
+      "text": "This is the floor of the accused's truck, the day after his wife disappeared."
+    },
+    {
+      "id": "s4-05a.exhibit.crake.03",
+      "speaker": "crake",
+      "text": "Eight-oh-two in the morning. Paid cash."
+    },
+    {
+      "id": "s4-05a.exhibit.crake.04",
+      "speaker": "crake",
+      "text": "Her phone's last breath, members of the jury. Over the landfill road."
+    },
+    {
+      "id": "s4-05a.exhibit.player.01",
+      "speaker": "player",
+      "text": "Eleven forty-one. An empty truck and a man asking for help."
+    },
+    {
+      "id": "s4-05a.exhibit.player.02",
+      "speaker": "player",
+      "text": "A grey parka, a small suitcase, a cash ticket, and a coach that stops at Junction 16 three minutes before her phone's last signal."
+    },
+    {
+      "id": "s4-05a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Battery depleted. It died."
+    },
+    {
+      "id": "s4-05a.exhibit.player.04",
+      "speaker": "player",
+      "text": "The cleaning was booked four days before anyone went missing."
+    },
+    {
+      "id": "s4-05a.exhibit.player.05",
+      "speaker": "player",
+      "text": "Nine thousand four hundred dollars, saved two hundred at a time, and gone with her."
+    },
+    {
+      "id": "s4-05a.exhibit.player.06",
+      "speaker": "player",
+      "text": "Her own words, typed the night before."
+    },
+    {
+      "id": "s4-05a.exhibit.player.07",
+      "speaker": "player",
+      "text": "Fourteen swabs. No blood. Bleach."
+    },
+    {
+      "id": "s4-05a.exhibit.player.08",
+      "speaker": "player",
+      "text": "Still in the plastic. And the old one, torn, in the garbage."
+    },
+    {
+      "id": "s4-05a.closing.player.01",
+      "speaker": "player",
+      "text": "A woman in a grey parka bought a cash ticket at 11:06. Della's grey parka is gone. Her suitcase is gone. Her money is gone. The Crown asks you to be sure that woman wasn't her."
+    },
+    {
+      "id": "s4-05a.closing.player.02",
+      "speaker": "player",
+      "text": "Mr. Prystupa heard the front door at half past ten and something rattling down the walk. He told the police the next day. Something with wheels."
+    },
+    {
+      "id": "s4-05a.closing.player.03",
+      "speaker": "player",
+      "text": "\"Can police find you if you leave on purpose.\" Della asked that the night before. Seven months of silence is the answer working."
+    },
+    {
+      "id": "s4-05a.closing.player.04",
+      "speaker": "player",
+      "text": "At 11:41 he was asking a stranger if she'd seen his wife. A man putting on a show doesn't put it on at a truck stop at midnight, for one tired clerk."
+    },
+    {
+      "id": "s4-05a.closing.player.05",
+      "speaker": "player",
+      "text": "The Crown showed you a glowing floor. The lab tested it fourteen times. No blood. Not once."
+    },
+    {
+      "id": "s4-05a.closing.player.06",
+      "speaker": "player",
+      "text": "The Crown's plan is a tarp and a rope that never came out of the plastic. He bought them because his old tarp was torn."
+    },
+    {
+      "id": "s4-05a.closing.player.07",
+      "speaker": "player",
+      "text": "The cleaning was booked on the twelfth for a buyer on the eighteenth. Nobody books a cover-up four days ahead and then invites a stranger to look."
+    },
+    {
+      "id": "s4-05a.closing.crake.01",
+      "speaker": "crake",
+      "text": "Not a dollar spent, not a call made, not a doctor seen. Seven months. People who are alive leave marks."
+    },
+    {
+      "id": "s4-05a.closing.crake.02",
+      "speaker": "crake",
+      "text": "Whatever else Della Gunnarson was running from, she was not running from Kari. She never missed her birthday. She missed this one."
+    },
+    {
+      "id": "s4-05a.closing.crake.03",
+      "speaker": "crake",
+      "text": "Her phone's last signal came from the tower over the landfill road, while the accused was on that road in his truck."
+    },
+    {
+      "id": "s4-05a.closing.crake.04",
+      "speaker": "crake",
+      "text": "Before his wife was even reported missing, he was paying cash to have his cab scrubbed."
+    },
+    {
+      "id": "s4-05a.closing.crake.05",
+      "speaker": "crake",
+      "text": "He found out she was saving to leave. Three days before she vanished, he bought a tarp and a rope."
+    },
+    {
+      "id": "s4-05a.closing.crake.06",
+      "speaker": "crake",
+      "text": "He told her what he would do if she left. He'd make sure nobody found her. Nobody has."
+    },
+    {
+      "id": "s4-05a.closing.crake.07",
+      "speaker": "crake",
+      "text": "Two hours on the landfill highway, and the only account of them is his."
+    },
+    {
+      "id": "s4-05a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "The police only look at the part of a phone or a tablet they think matters. Ask for everything. People clear their history, but it comes back."
+    },
+    {
+      "id": "s4-05a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "A murder can be proved without a body. Courts have done it. The Crown just has to make death the only sensible explanation. Our job is to give the jury another one."
+    },
+    {
+      "id": "s4-05a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "The jury will look at the daughter every time Crake says \"seven months\". Never make Kari choose between her parents on the stand."
+    },
+    {
+      "id": "s4-05a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "When I was a Crown, the first patrol officer's notes were always shorter and truer than the statement a week later. Read the patrol notes."
+    },
+    {
+      "id": "s4-05a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Luminol is a screening test. If the Crown leads with a glowing photo and no confirmatory result, there's a reason. Get the whole lab report."
+    },
+    {
+      "id": "s4-05a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "He drove somewhere for two hours. Juries need to see where a man was. Find a receipt, a camera, anything with a clock on it."
+    },
+    {
+      "id": "s4-05a.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. I've lost to you before. I went home and read my file again, start to finish. I've done that with this one too."
+    },
+    {
+      "id": "s4-05a.recall.crake.02",
+      "speaker": "crake",
+      "text": "No body, Counsel. You'll tell them it can't be done. It can. It just has to be done carefully."
+    },
+    {
+      "id": "s4-05a.recall.crake.03",
+      "speaker": "crake",
+      "text": "I've had you across the aisle since the porch light, Counsel. You've stopped asking me for peace bonds. I've noticed."
+    },
+    {
+      "id": "s4-05a.recall.crake.04",
+      "speaker": "crake",
+      "text": "When you were my junior, you asked me whether a murder could be proved without a body. I said only if everything else is clean. Let's see how clean this is."
+    },
+    {
+      "id": "s4-05a.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Mr. Gunnarson, the jury has found you not guilty. You're free to go. Members of the jury, thank you for your care."
+    },
+    {
+      "id": "s4-05a.outcome.rutger.01",
+      "speaker": "rutger",
+      "text": "Not guilty. That doesn't find her. I'm going to keep driving that highway.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. If she's out there, I hope she calls her daughter. If she isn't, I hope someone finds her. I'll be ready either way."
+    },
+    {
+      "id": "s4-05a.outcome.venn.02",
+      "speaker": "venn",
+      "text": "Not guilty of first-degree murder. Guilty of second-degree murder. Mr. Gunnarson, the sentence is fixed by law; I'll hear counsel on parole eligibility next month."
+    },
+    {
+      "id": "s4-05a.outcome.rutger.02",
+      "speaker": "rutger",
+      "text": "They don't think I planned it. They just think I did it. That's supposed to be the good news?",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "They didn't believe the tarp, Counsel. They believed the rest."
+    },
+    {
+      "id": "s4-05a.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The jury cannot agree, and I won't ask any more of them. I declare a mistrial. The Crown will say within thirty days whether it will try Mr. Gunnarson again."
+    },
+    {
+      "id": "s4-05a.outcome.rutger.03",
+      "speaker": "rutger",
+      "text": "So Kari has to do it all again. Up there. Looking at me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "I'll decide about a second trial, Counsel. Not today."
+    },
+    {
+      "id": "s4-05a.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Guilty of first-degree murder. Mr. Gunnarson, the law gives me one sentence: life, without parole for twenty-five years."
+    },
+    {
+      "id": "s4-05a.outcome.rutger.04",
+      "speaker": "rutger",
+      "text": "Somebody has to keep looking for her. Promise me somebody will keep looking.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Twenty-five years, Counsel, and her daughter still has nowhere to put flowers."
+    }
+  ]
+}
