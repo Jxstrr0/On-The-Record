@@ -1,6 +1,7 @@
 // Pipeline proof: the baked courtroom corner and one talking witness, who
 // can be anyone in the recurring cast (people/cast.json, built from
-// art/people/cast.json; ?who=<id> picks one).
+// art/people/cast.json; ?who=<id> picks one, ?robe=1 puts on the King's
+// Bench gown for those who have one).
 // Opened with ?proof=1 (or the link on the title card). It loads only when
 // asked for, so the text game never downloads three.js.
 //
@@ -251,7 +252,11 @@ export async function startProof(root: HTMLElement): Promise<void> {
         m.side = THREE.DoubleSide;
         m.depthWrite = true;
       }
-      m.roughness = kind === 'skin' ? 0.55 : 0.75;
+      if (kind === 'robe') {
+        // King's Bench gown: shown here only with ?robe=1
+        mesh.visible = new URLSearchParams(location.search).get('robe') === '1';
+        m.side = THREE.DoubleSide;
+      } else m.roughness = kind === 'skin' ? 0.55 : 0.75;
       m.metalness = 0;
     });
     bones = {

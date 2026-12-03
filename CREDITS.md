@@ -36,6 +36,8 @@ Textures and models (Poly Haven, CC0). Downloaded at build time by
 | Stationery Supplies (model) | Poly Haven | https://polyhaven.com/a/stationery_supplies | CC0 | 1k textures; triangles cut to 35% |
 | Binder Notebook (model) | Poly Haven | https://polyhaven.com/a/binder_notebook | CC0 | 1k textures; triangles cut to 12% |
 | Potted Plant 04 (model) | Poly Haven | https://polyhaven.com/a/potted_plant_04 | CC0 | 1k textures; on the office desk |
+| Potted Plant 01 (model) | Poly Haven | https://polyhaven.com/a/potted_plant_01 | CC0 | 1k textures, decimated if over 12,000 vertices; by the glass in the stage 3 corner office |
+| The view of Carrow from the corner office (`art/office/skyline.py`) | Longlight Interactive | made in the build script | Original | Every building, tree, the river and the bridge are generated there and rendered with Blender's physical sky; nothing downloaded |
 
 Characters and motion (Microsoft Rocketbox, MIT; Kelbo approved this one
 library on 5 November 2026, and on 3 December 2026 chose it for the whole
@@ -52,7 +54,7 @@ cast of this game instead of MakeHuman). Fetched at build time from a pinned com
 | Business_Female_03 (facial version), used for Celeste Amadi | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
 | Female_Adult_05 (facial version), used for Pamela Strand | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
 | Female_Adult_07 (facial version), used for Lorna Feist | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
-| Female_Adult_13 (facial version), used for Ines Haldane | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
+| Business_Female_02 (facial version), used for Ines Haldane (was Female_Adult_13 until 0.67.0.0; a suit reads better under a gown) | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped; her glasses keep their see-through texture |
 | Business_Male_03 (facial version), used for Gideon Marr | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
 | Police_Male_01 (facial version), used for Cst. Jordan Reyes | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
 | Female_Adult_11 (facial version), used for Cst. Meera Natarajan | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped |
@@ -64,13 +66,31 @@ cast of this game instead of MakeHuman). Fetched at build time from a pinned com
 | Security_Male_01 (facial version), used for the sheriff's officer | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
 | Female_Adult_15 (facial version), used for the player's look A | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
 | Business_Male_05 (facial version), used for the player's look B | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | As above |
+| Female_Adult_01 (facial version), used for juror 1 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Male_Adult_01 (facial version), used for juror 2 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Female_Adult_03 (facial version), used for juror 3 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Male_Adult_02 (facial version), used for juror 4 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Female_Adult_04 (facial version), used for juror 5 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Male_Adult_04 (facial version), used for juror 6 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Male_Adult_05 (facial version), used for juror 7 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Female_Adult_08 (facial version), used for juror 8 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Male_Adult_06 (facial version), used for juror 9 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Female_Adult_10 (facial version), used for juror 10 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Male_Adult_07 (facial version), used for juror 11 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Female_Adult_12 (facial version), used for juror 12 at King's Bench | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 9 face shapes of 175 (blinks and reactions) and the seated clip; textures shrunk to 512 px WebP |
+| Male_Adult_13 (facial version), used for Justice Harold Venn | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped; King's Bench gown added (below) |
+| Medical_Female_01 (facial version), used for Justice Sunita Rao (a stand-in: Rocketbox has no South Asian woman in office clothes; her gown covers the medical coat) | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped; King's Bench gown added (below) |
+| Business_Male_04 (facial version), used for Justice Colm Fairweather | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped; King's Bench gown added (below) |
+| Business_Male_06 (facial version), used for Rafael Duquette | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Kept 15 visemes and 17 face shapes of 175; textures shrunk to 1k WebP; normal maps kept, specular maps dropped; King's Bench gown added (below) |
+| King's Bench gowns, collars and tabs (Venn, Rao, Fairweather, Duquette, Crake, Achterberg, Strand, Marr, Feist, Haldane and both player looks) | Longlight Interactive | `art/people/build.py` `add_robe` | Original | Cut from each avatar's own clothes and skinned to the same bones; uses the avatar's normal map for the creases |
 | Animations f_idle_breathe_01, f_gestic_talk_neutral_01, f_gestic_listen_neutral_01, f_sit_chair_breathe_01 and the male takes m_idle_breathe_01, m_gestic_talk_neutral_01, m_gestic_listen_neutral_01, m_sit_chair_breathe_01 | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Retargeted to each avatar's rest pose; talk, listen and sit trimmed to 10 seconds; 15 samples a second |
 
 The arms of Northmark on the courtroom wall are invented for the game and
 built in code (`art/court/corner.py`). The Provincial Court room
-(`art/court/provincial.py`) and the stage 1 office (`art/office/stage1.py`)
-are built in code too, including the building seen from the office window,
-which is a picture the script paints. So are the clients' mementos on the
+(`art/court/provincial.py`), the Court of King's Bench room
+(`art/court/kingsbench.py`) and the stage 1, 2 and 3 offices
+(`art/office/stage1.py`, `art/office/stage2.py`, `art/office/stage3.py`) are built in code too, including the building seen from the office window,
+which is a picture the script paints, and the city seen from the corner office (`art/office/skyline.py`). So are the clients' mementos on the
 office shelves (`art/office/mementos.py`) and the things on the player's desk:
 the laptop, desk phone, case file and mug (`art/office/desk.py`).
 

@@ -1,5 +1,5 @@
-// The 3D courtroom for a trial: the baked Provincial Court room, the people
-// in it at their marks, and a camera that cuts to whoever is speaking, like
+// The 3D courtroom for a trial: the baked room (the Provincial Court, or
+// King's Bench from stage 3, with its jury), the people in it at their marks, and a camera that cuts to whoever is speaking, like
 // television coverage of a hearing.
 //
 // The trial screen (game/ui/play.ts) owns the rules and the text. It tells
@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { VOICE_HOST } from '../voice/lines.ts';
 import { voiceVolume } from '../settings.ts';
 import type { Emotion } from '../rules/types.ts';
-import { Person } from './person.ts';
+import { Person, type Reaction } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { visemeTrack, type WordTiming } from './visemes.ts';
 
@@ -29,6 +29,8 @@ export interface Seat {
 export interface CourtOptions {
   base: string;
   room?: string;
+  /** A robed court (King's Bench): the judge and counsel wear gowns. */
+  robed?: boolean;
   seats: Seat[];
   /** The case's judge and the two counsel (cast ids). */
   judge: string;
@@ -36,6 +38,10 @@ export interface CourtOptions {
 }
 
 type Cam = RoomCamera & { aspect?: number };
+
+const isJuror = (s: Seat): boolean => s.mark.startsWith('juror');
+/** The marks whose people are robed in a robed court: the bench and the bar. */
+const ROBED_MARK = /^(judge|crown|defence)\d*$/;
 
 export class CourtView {
   readonly el: HTMLElement;
@@ -93,7 +99,8 @@ export class CourtView {
     const [group] = await Promise.all([
       loadRoom(view.renderer, view.loaders, dir, manifest),
       view.loadTimings(),
-      ...opts.seats.filter((s) => s.mark !== 'witness').map((s) => view.bring(s.castId)),
+      // Witnesses and jurors come in the background (preload).
+      ...opts.seats.filter((s) => s.mark !== 'witness' && !isJuror(s)).map((s) => view.bring(s.castId)),
     ]);
     view.scene.add(group);
     view.cut('wide');
@@ -126,6 +133,7 @@ export class CourtView {
         }
         const mark = this.marks[seat.mark];
         if (mark) person.place(mark.feet, mark.face, mark.seated);
+        person.setRobe(!!this.opts.robed && ROBED_MARK.test(seat.mark));
         this.people.set(castId, person);
         // Witnesses wait outside until called.
         if (seat.mark !== 'witness' || this.stand === castId) this.scene.add(person.body);
@@ -136,9 +144,21 @@ export class CourtView {
     return p;
   }
 
-  /** Load every witness in the background so calling one is instant. */
+  /** Load the jury, then every witness, in the background, so the box
+   *  fills while the trial opens and calling a witness is instant. */
   preload(): void {
+    for (const s of this.seats.values()) if (isJuror(s)) void this.bring(s.castId);
     for (const s of this.seats.values()) if (s.mark === 'witness') void this.bring(s.castId);
+  }
+
+  /** Jurors react (game/rules/jury.ts cues): cut to the jury box and play
+   *  it on the ones named, a beat apart so they don't move as one. */
+  react(castIds: string[], cue: Reaction): void {
+    if (this.cams.has('jury')) this.cut('jury');
+    castIds.forEach((id, i) => {
+      const p = this.people.get(id);
+      if (p) window.setTimeout(() => p.react(cue), i * 90 + Math.random() * 120);
+    });
   }
 
   /** Put a witness in the box (or empty it with null). Someone who sits in

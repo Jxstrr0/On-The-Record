@@ -92,8 +92,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
     }
     try {
       const { OfficeView } = await import('../render/office.ts');
-      // Same room, the Crown's dressing on the Crown path.
-      const v = await OfficeView.open(import.meta.env.BASE_URL, opts.path === 'crown' ? 'office1c' : 'office1');
+      const v = await OfficeView.open(import.meta.env.BASE_URL, officeRoom(opts.path, opts.stage));
       if (!stage.isConnected) {
         v.dispose();
         return;
@@ -113,6 +112,14 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
       stage.classList.remove('office__stage--loading');
     }
   })();
+}
+
+/** Which baked office a career sits in: one room per stage (the stage 3
+ *  corner office from stage 3 on, until stage 4's is built), the Crown's
+ *  dressing of the same room on the Crown path. */
+export function officeRoom(path: CareerPath, stage: number): string {
+  const room = stage >= 3 ? 'office3' : stage === 2 ? 'office2' : 'office1';
+  return path === 'crown' ? `${room}c` : room;
 }
 
 const FALLBACK = [

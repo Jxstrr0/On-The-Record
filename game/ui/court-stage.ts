@@ -42,6 +42,33 @@ function store(key: string, value: string): void {
   }
 }
 
+/** Which baked courtroom a case is heard in. The Court of Appeal isn't
+ *  built yet, so appeals stay in the Provincial Court for now. */
+export function courtRoom(c: CaseFile): string {
+  return c.court === 'kings-bench' ? 'kingsbench' : 'provincial';
+}
+
+/** Counsel and the judge are robed in King's Bench (and, when it's built,
+ *  the Court of Appeal); the Provincial Court sits in suits. */
+export function robedCourt(room: string): boolean {
+  return room !== 'provincial';
+}
+
+/** The jury's seats: each bloc takes the next seats in the box, front row
+ *  first, in the order the case lists them (a bloc of three is three
+ *  people side by side). Returns the cast ids per bloc id. */
+export function jurySeats(c: CaseFile): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  if (c.verdictBy !== 'jury' || courtRoom(c) !== 'kingsbench') return out;
+  let n = 0;
+  for (const b of c.jury?.blocs ?? []) {
+    const ids: string[] = [];
+    for (let i = 0; i < b.size && n < 12; i++) ids.push(`_juror${++n}`);
+    out.set(b.id, ids);
+  }
+  return out;
+}
+
 /** Who sits where for a case: the judge on the bench, each side's counsel
  *  at their table (the Crown or claimant on the right, nearest the witness
  *  box), the accused beside the defence, the clerk and sheriff, and every
@@ -62,6 +89,13 @@ export function courtSeats(c: CaseFile, people: Set<string>, look: string): Seat
   if (accused) seats.push({ castId: accused.id, person: accused.id, mark: 'accused' });
   for (const w of c.witnesses) {
     if (!seats.some((s) => s.castId === w.id)) seats.push({ castId: w.id, person: w.id, mark: 'witness' });
+  }
+  // the twelve in the jury box (juror01 to juror12 in cast.json)
+  for (const ids of jurySeats(c).values()) {
+    for (const id of ids) {
+      const n = Number(id.slice('_juror'.length));
+      seats.push({ castId: id, person: `juror${String(n).padStart(2, '0')}`, mark: `juror${n}` });
+    }
   }
   return seats.filter((s) => people.has(s.person));
 }
@@ -128,6 +162,8 @@ export class CourtStage {
       const c = this.c;
       const view = await CourtView.open({
         base,
+        room: courtRoom(c),
+        robed: robedCourt(courtRoom(c)),
         seats: courtSeats(c, people, stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a'),
         judge: c.judge.id,
         counsel: {
@@ -169,7 +205,7 @@ export class CourtStage {
     if (!this.view) return;
     this.view.setStand(t.state.stand);
     // A new move skips anything still waiting from the last one.
-    this.queue = fresh.filter((e) => e.kind === 'line' || e.kind === 'verdict' || e.kind === 'phase');
+    this.queue = fresh.filter((e) => e.kind === 'line' || e.kind === 'verdict' || e.kind === 'phase' || (e.kind === 'jury' && !!e.cue));
     if (!this.playing) this.next();
   }
 
@@ -181,6 +217,15 @@ export class CourtStage {
       return;
     }
     this.playing = true;
+    if (e.kind === 'jury' && e.cue) {
+      // The jury box: the bloc (or everyone) reacts, with the log's words as the caption.
+      const blocs = jurySeats(this.c);
+      const ids = e.bloc === 'all' || !e.bloc ? [...blocs.values()].flat() : (blocs.get(e.bloc) ?? []);
+      view.react(ids, e.cue);
+      this.show('', e.text);
+      window.setTimeout(() => this.next(), 2200);
+      return;
+    }
     if (e.kind === 'phase') {
       view.cut('wide');
       this.show('', e.text);
