@@ -1,0 +1,2074 @@
+{
+  "id": "sc1-02-coat-room",
+  "title": "R. v. Kuzyk",
+  "kind": "criminal",
+  "court": "provincial",
+  "path": "shared",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "cast": [
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "kuzyk",
+      "name": "Walter Kuzyk",
+      "role": "the accused, 58, retired power lineman, skip"
+    },
+    {
+      "id": "mawhinney",
+      "name": "Barry Mawhinney",
+      "role": "the complainant, 61, the other skip"
+    },
+    {
+      "id": "mendes",
+      "name": "Carla Mendes",
+      "role": "manager, Carrow Granite Club"
+    },
+    {
+      "id": "oakes",
+      "name": "Trish Oakes",
+      "role": "Mr. Mawhinney's vice, eleven years on his rink"
+    }
+  ],
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.05
+  },
+  "issues": [
+    {
+      "id": "shove",
+      "name": "The shove",
+      "question": "Did Mr. Kuzyk shove Mr. Mawhinney over the coat room bench?",
+      "start": 85
+    },
+    {
+      "id": "harm",
+      "name": "Bodily harm",
+      "question": "Did the shove cause Mr. Mawhinney real harm, more than trifling?",
+      "start": 80
+    },
+    {
+      "id": "selfdef",
+      "name": "More than self-defence",
+      "question": "Was the shove more than Mr. Kuzyk defending himself?",
+      "start": 55
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "mawhinney",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "maw-shove",
+          "topic": "The shove",
+          "lines": [
+            "sc1-02.direct.claim.01",
+            "sc1-02.direct.mawhinney.01"
+          ],
+          "effects": {
+            "shove": 7,
+            "harm": 5,
+            "selfdef": 4
+          }
+        },
+        {
+          "id": "maw-cheat",
+          "topic": "The eighth end",
+          "lines": [
+            "sc1-02.direct.claim.02",
+            "sc1-02.direct.mawhinney.02"
+          ],
+          "effects": {
+            "selfdef": 4
+          },
+          "requires": [
+            "fact:barry-sure"
+          ]
+        },
+        {
+          "id": "maw-hands",
+          "topic": "Empty hands",
+          "lines": [
+            "sc1-02.direct.claim.03",
+            "sc1-02.direct.mawhinney.03"
+          ],
+          "effects": {
+            "selfdef": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "maw-x-pints",
+          "kind": "question",
+          "topic": "Six pints",
+          "lines": [
+            "sc1-02.cross.defence.01",
+            "sc1-02.cross.mawhinney.01"
+          ],
+          "effects": {
+            "selfdef": -4
+          },
+          "requires": [
+            "fact:bar-tab"
+          ]
+        },
+        {
+          "id": "maw-x-broom",
+          "kind": "impeach",
+          "topic": "The broom",
+          "lines": [
+            "sc1-02.cross.defence.02",
+            "sc1-02.cross.mawhinney.02"
+          ],
+          "effects": {
+            "selfdef": -5
+          },
+          "credibility": 45,
+          "requires": [
+            "fact:oakes-saw"
+          ],
+          "after": "said:maw-hands"
+        },
+        {
+          "id": "maw-x-2019",
+          "kind": "question",
+          "topic": "The 2019 suspension",
+          "lines": [
+            "sc1-02.cross.defence.03",
+            "sc1-02.cross.mawhinney.03"
+          ],
+          "effects": {
+            "selfdef": -3
+          },
+          "requires": [
+            "fact:maw-suspension"
+          ],
+          "excludedBy": "exclude-suspension"
+        },
+        {
+          "id": "maw-x-press",
+          "kind": "press",
+          "topic": "Wanted a fight",
+          "lines": [
+            "sc1-02.cross.defence.04",
+            "sc1-02.cross.mawhinney.04"
+          ],
+          "effects": {
+            "selfdef": -4
+          },
+          "composure": 40,
+          "holdLines": [
+            "sc1-02.cross.mawhinney.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mendes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "men-camera",
+          "topic": "The bar camera",
+          "lines": [
+            "sc1-02.direct.claim.04",
+            "sc1-02.direct.mendes.01"
+          ],
+          "effects": {
+            "shove": 5,
+            "selfdef": 3
+          },
+          "requires": [
+            "ev:bar-cam"
+          ]
+        },
+        {
+          "id": "men-heard",
+          "topic": "What she heard",
+          "lines": [
+            "sc1-02.direct.claim.05",
+            "sc1-02.direct.mendes.02"
+          ],
+          "effects": {
+            "shove": 5
+          }
+        },
+        {
+          "id": "men-warning",
+          "topic": "The March warning",
+          "lines": [
+            "sc1-02.direct.claim.06",
+            "sc1-02.direct.mendes.03"
+          ],
+          "effects": {
+            "selfdef": 6
+          },
+          "requires": [
+            "ev:warning"
+          ],
+          "excludedBy": "exclude-warning"
+        }
+      ],
+      "cross": [
+        {
+          "id": "men-x-tab",
+          "kind": "question",
+          "topic": "The tab",
+          "lines": [
+            "sc1-02.cross.defence.05",
+            "sc1-02.cross.mendes.01"
+          ],
+          "effects": {
+            "selfdef": -2
+          },
+          "requires": [
+            "fact:bar-tab"
+          ]
+        },
+        {
+          "id": "men-x-bench",
+          "kind": "question",
+          "topic": "The bench",
+          "lines": [
+            "sc1-02.cross.defence.06",
+            "sc1-02.cross.mendes.02"
+          ],
+          "effects": {
+            "selfdef": -3
+          },
+          "requires": [
+            "fact:coat-room"
+          ]
+        },
+        {
+          "id": "men-x-saturday",
+          "kind": "question",
+          "topic": "Next Saturday",
+          "lines": [
+            "sc1-02.cross.defence.07",
+            "sc1-02.cross.mendes.03"
+          ],
+          "effects": {
+            "harm": -3
+          },
+          "requires": [
+            "fact:coat-room"
+          ]
+        },
+        {
+          "id": "men-x-2019",
+          "kind": "question",
+          "topic": "The 2019 suspension",
+          "lines": [
+            "sc1-02.cross.defence.08",
+            "sc1-02.cross.mendes.04"
+          ],
+          "effects": {
+            "selfdef": -2
+          },
+          "requires": [
+            "fact:maw-suspension"
+          ],
+          "excludedBy": "exclude-suspension"
+        }
+      ]
+    },
+    {
+      "id": "kuzyk",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "kuz-jab",
+          "topic": "The jab",
+          "lines": [
+            "sc1-02.direct.defence.01",
+            "sc1-02.direct.kuzyk.01"
+          ],
+          "effects": {
+            "selfdef": -4
+          }
+        },
+        {
+          "id": "kuz-push",
+          "topic": "One push",
+          "lines": [
+            "sc1-02.direct.defence.02",
+            "sc1-02.direct.kuzyk.02"
+          ],
+          "effects": {
+            "selfdef": -3
+          }
+        },
+        {
+          "id": "kuz-text",
+          "topic": "The text",
+          "lines": [
+            "sc1-02.direct.defence.03",
+            "sc1-02.direct.kuzyk.03"
+          ],
+          "effects": {
+            "selfdef": -4
+          },
+          "requires": [
+            "fact:full-text"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kuz-x-lost",
+          "kind": "question",
+          "topic": "\"I lost it\"",
+          "lines": [
+            "sc1-02.cross.claim.01",
+            "sc1-02.cross.kuzyk.01"
+          ],
+          "effects": {
+            "selfdef": 8
+          },
+          "requires": [
+            "ev:text"
+          ]
+        },
+        {
+          "id": "kuz-x-followed",
+          "kind": "impeach",
+          "topic": "You followed him",
+          "lines": [
+            "sc1-02.cross.claim.02",
+            "sc1-02.cross.kuzyk.02"
+          ],
+          "effects": {
+            "selfdef": 7
+          },
+          "credibility": 45,
+          "requires": [
+            "ev:bar-cam"
+          ],
+          "after": "said:kuz-jab"
+        },
+        {
+          "id": "kuz-x-cheat",
+          "kind": "question",
+          "topic": "Cheat",
+          "lines": [
+            "sc1-02.cross.claim.03",
+            "sc1-02.cross.kuzyk.03"
+          ],
+          "effects": {
+            "selfdef": 5
+          }
+        },
+        {
+          "id": "kuz-x-press",
+          "kind": "press",
+          "topic": "To have it out",
+          "lines": [
+            "sc1-02.cross.claim.04",
+            "sc1-02.cross.kuzyk.04"
+          ],
+          "effects": {
+            "selfdef": 8
+          },
+          "composure": 40,
+          "holdLines": [
+            "sc1-02.cross.kuzyk.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "sc1-02.broken.kuzyk.01"
+        ],
+        "effects": {
+          "selfdef": 12
+        }
+      }
+    },
+    {
+      "id": "oakes",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "oak-saw",
+          "topic": "The broom",
+          "lines": [
+            "sc1-02.direct.defence.04",
+            "sc1-02.direct.oakes.01"
+          ],
+          "effects": {
+            "selfdef": -5
+          },
+          "requires": [
+            "fact:oakes-saw"
+          ]
+        },
+        {
+          "id": "oak-said",
+          "topic": "What he said",
+          "lines": [
+            "sc1-02.direct.defence.05",
+            "sc1-02.direct.oakes.02"
+          ],
+          "effects": {
+            "selfdef": -3
+          },
+          "requires": [
+            "fact:oakes-saw"
+          ]
+        },
+        {
+          "id": "oak-skip",
+          "topic": "Her own skip",
+          "lines": [
+            "sc1-02.direct.defence.06",
+            "sc1-02.direct.oakes.03"
+          ],
+          "effects": {
+            "selfdef": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "oak-x-door",
+          "kind": "question",
+          "topic": "From the doorway",
+          "lines": [
+            "sc1-02.cross.claim.05",
+            "sc1-02.cross.oakes.01"
+          ],
+          "effects": {
+            "selfdef": 4
+          }
+        },
+        {
+          "id": "oak-x-think",
+          "kind": "impeach",
+          "topic": "\"I think\"",
+          "lines": [
+            "sc1-02.cross.claim.06",
+            "sc1-02.cross.oakes.02"
+          ],
+          "effects": {
+            "selfdef": 6
+          },
+          "credibility": 50,
+          "requires": [
+            "fact:oakes-statement"
+          ],
+          "after": "said:oak-saw"
+        },
+        {
+          "id": "oak-x-press",
+          "kind": "press",
+          "topic": "Cutting him loose",
+          "lines": [
+            "sc1-02.cross.claim.07",
+            "sc1-02.cross.oakes.03"
+          ],
+          "effects": {
+            "selfdef": 4
+          },
+          "composure": 45,
+          "holdLines": [
+            "sc1-02.cross.oakes.04"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cam-ex",
+      "name": "the bar camera clip",
+      "description": "9:41 Mawhinney into the coat room; 9:42 Kuzyk after him, fifteen seconds behind; 9:43 Mawhinney out, holding his head.",
+      "side": "claim",
+      "through": [
+        "mendes",
+        "kuzyk"
+      ],
+      "effects": {
+        "shove": 3,
+        "selfdef": 3
+      },
+      "requires": [
+        "ev:bar-cam"
+      ],
+      "lines": [
+        "sc1-02.exhibit.claim.01"
+      ]
+    },
+    {
+      "id": "text-ex",
+      "name": "the texts to Ken Iverson",
+      "description": "9:51: \"I lost it.\" 9:51: \"Shouldn't have.\"",
+      "side": "claim",
+      "through": [
+        "kuzyk"
+      ],
+      "effects": {
+        "selfdef": 6
+      },
+      "requires": [
+        "ev:text"
+      ],
+      "lines": [
+        "sc1-02.exhibit.claim.02"
+      ]
+    },
+    {
+      "id": "er-ex",
+      "name": "the emergency room record",
+      "description": "Four stitches to the back of the scalp; a mild concussion ruled out.",
+      "side": "claim",
+      "through": [
+        "mawhinney"
+      ],
+      "effects": {
+        "harm": 5
+      },
+      "requires": [
+        "ev:stitches"
+      ],
+      "lines": [
+        "sc1-02.exhibit.claim.03"
+      ]
+    },
+    {
+      "id": "bruise-ex",
+      "name": "a photo of Mr. Kuzyk's chest",
+      "description": "Taken the next morning: two round bruises on his breastbone, each the size of a broom handle end.",
+      "side": "defence",
+      "through": [
+        "kuzyk"
+      ],
+      "effects": {
+        "selfdef": -4
+      },
+      "requires": [
+        "fact:bruise"
+      ],
+      "lines": [
+        "sc1-02.exhibit.defence.01"
+      ]
+    },
+    {
+      "id": "thread-ex",
+      "name": "the whole text thread",
+      "description": "9:51: \"I lost it.\" 9:51: \"Shouldn't have.\" 9:52: \"Hogged the last rock. Sorry boys.\"",
+      "side": "defence",
+      "through": [
+        "kuzyk"
+      ],
+      "effects": {
+        "selfdef": -3
+      },
+      "requires": [
+        "fact:full-text"
+      ],
+      "lines": [
+        "sc1-02.exhibit.defence.02"
+      ]
+    },
+    {
+      "id": "tab-ex",
+      "name": "Mr. Mawhinney's bar tab",
+      "description": "Six pints between 7:50 and 9:30, then cut off.",
+      "side": "defence",
+      "through": [
+        "mendes",
+        "mawhinney"
+      ],
+      "effects": {
+        "selfdef": -2
+      },
+      "requires": [
+        "fact:bar-tab"
+      ],
+      "lines": [
+        "sc1-02.exhibit.defence.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-followed",
+      "party": "claim",
+      "label": "He went after him",
+      "issue": "selfdef",
+      "delta": 6,
+      "needs": [
+        "said:men-camera"
+      ],
+      "lines": [
+        "sc1-02.closing.claim.01"
+      ]
+    },
+    {
+      "id": "k-lost-it",
+      "party": "claim",
+      "label": "\"I lost it\"",
+      "issue": "selfdef",
+      "delta": 5,
+      "needs": [
+        "exhibit:text-ex"
+      ],
+      "lines": [
+        "sc1-02.closing.claim.02"
+      ]
+    },
+    {
+      "id": "k-stitches",
+      "party": "claim",
+      "label": "Four stitches",
+      "issue": "harm",
+      "delta": 5,
+      "needs": [
+        "said:maw-shove"
+      ],
+      "lines": [
+        "sc1-02.closing.claim.03"
+      ]
+    },
+    {
+      "id": "k-bang",
+      "party": "claim",
+      "label": "The bang",
+      "issue": "selfdef",
+      "delta": 4,
+      "needs": [
+        "said:men-heard"
+      ],
+      "lines": [
+        "sc1-02.closing.claim.04"
+      ]
+    },
+    {
+      "id": "d-spear",
+      "party": "defence",
+      "label": "Like a spear",
+      "issue": "selfdef",
+      "delta": -4,
+      "needs": [
+        "said:oak-saw"
+      ],
+      "lines": [
+        "sc1-02.closing.defence.01"
+      ]
+    },
+    {
+      "id": "d-bruises",
+      "party": "defence",
+      "label": "Two bruises",
+      "issue": "selfdef",
+      "delta": -3,
+      "needs": [
+        "exhibit:bruise-ex"
+      ],
+      "lines": [
+        "sc1-02.closing.defence.02"
+      ]
+    },
+    {
+      "id": "d-last-rock",
+      "party": "defence",
+      "label": "The last rock",
+      "issue": "selfdef",
+      "delta": -3,
+      "needs": [
+        "exhibit:thread-ex"
+      ],
+      "lines": [
+        "sc1-02.closing.defence.03"
+      ]
+    },
+    {
+      "id": "d-one-push",
+      "party": "defence",
+      "label": "One push and a bench",
+      "issue": "selfdef",
+      "delta": -2,
+      "needs": [
+        "said:kuz-push"
+      ],
+      "lines": [
+        "sc1-02.closing.defence.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "sc1-02.direct.claim.01",
+      "speaker": "claim",
+      "text": "What happened in the coat room?"
+    },
+    {
+      "id": "sc1-02.direct.mawhinney.01",
+      "speaker": "mawhinney",
+      "text": "He came in behind me and shoved me with both hands. I went backwards over the bench and opened my head on the boot rack. Four stitches.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-02.direct.claim.02",
+      "speaker": "claim",
+      "text": "What had you said to him in the bar?"
+    },
+    {
+      "id": "sc1-02.direct.mawhinney.02",
+      "speaker": "mawhinney",
+      "text": "That he burned a rock in the eighth end and didn't call it. Which he did. Everyone saw his broom touch it."
+    },
+    {
+      "id": "sc1-02.direct.claim.03",
+      "speaker": "claim",
+      "text": "Where was your broom?"
+    },
+    {
+      "id": "sc1-02.direct.mawhinney.03",
+      "speaker": "mawhinney",
+      "text": "In my bag, on the hook. My hands were empty. I was putting my coat on."
+    },
+    {
+      "id": "sc1-02.cross.defence.01",
+      "speaker": "defence",
+      "text": "You'd had six pints by twenty to ten."
+    },
+    {
+      "id": "sc1-02.cross.mawhinney.01",
+      "speaker": "mawhinney",
+      "text": "We'd won. It was a bonspiel.",
+      "emotion": "smug"
+    },
+    {
+      "id": "sc1-02.cross.defence.02",
+      "speaker": "defence",
+      "text": "Your own vice, Ms. Oakes, watched you take that broom off the hook and jab the handle into Mr. Kuzyk's chest. Empty hands?"
+    },
+    {
+      "id": "sc1-02.cross.mawhinney.02",
+      "speaker": "mawhinney",
+      "text": "I picked it up. I was leaving. If he walked into it, that's on him.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-02.cross.defence.03",
+      "speaker": "defence",
+      "text": "The club suspended you in 2019 for jabbing a broom handle at an opposing lead."
+    },
+    {
+      "id": "sc1-02.cross.mawhinney.03",
+      "speaker": "mawhinney",
+      "text": "That was blown out of proportion.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-02.cross.defence.04",
+      "speaker": "defence",
+      "text": "You called him a cheat in front of the bar, you said \"come here and say that to my face,\" and you picked up a broom. You wanted a fight, Mr. Mawhinney."
+    },
+    {
+      "id": "sc1-02.cross.mawhinney.04",
+      "speaker": "mawhinney",
+      "text": "I wanted him to admit he burned a rock!",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-02.cross.mawhinney.05",
+      "speaker": "mawhinney",
+      "text": "I went to get my coat. He followed me. That's the order it happened in.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.direct.claim.04",
+      "speaker": "claim",
+      "text": "What does the bar camera show?"
+    },
+    {
+      "id": "sc1-02.direct.mendes.01",
+      "speaker": "mendes",
+      "text": "Barry goes into the coat room at 9:41. Walt goes in after him at 9:42, quick, about fifteen seconds behind. At 9:43 Barry comes out holding his head."
+    },
+    {
+      "id": "sc1-02.direct.claim.05",
+      "speaker": "claim",
+      "text": "What did you hear from behind the bar?"
+    },
+    {
+      "id": "sc1-02.direct.mendes.02",
+      "speaker": "mendes",
+      "text": "Somebody said \"cheat\" and then a bang like the bench going over. Then a lot of swearing."
+    },
+    {
+      "id": "sc1-02.direct.claim.06",
+      "speaker": "claim",
+      "text": "Has Mr. Kuzyk been in trouble at the club before?"
+    },
+    {
+      "id": "sc1-02.direct.mendes.03",
+      "speaker": "mendes",
+      "text": "A written warning in March. He threw his broom down the sheet after a measure went against him."
+    },
+    {
+      "id": "sc1-02.cross.defence.05",
+      "speaker": "defence",
+      "text": "How many pints did you pour Mr. Mawhinney that night?"
+    },
+    {
+      "id": "sc1-02.cross.mendes.01",
+      "speaker": "mendes",
+      "text": "Six. I cut him off at six. He wasn't happy about it."
+    },
+    {
+      "id": "sc1-02.cross.defence.06",
+      "speaker": "defence",
+      "text": "Where's the bench in that coat room?"
+    },
+    {
+      "id": "sc1-02.cross.mendes.02",
+      "speaker": "mendes",
+      "text": "Right inside the door, at knee height. Anybody who takes a step backwards goes over it. We've had two falls this season without anybody pushing."
+    },
+    {
+      "id": "sc1-02.cross.defence.07",
+      "speaker": "defence",
+      "text": "When did Mr. Mawhinney next curl?"
+    },
+    {
+      "id": "sc1-02.cross.mendes.03",
+      "speaker": "mendes",
+      "text": "The next Saturday. Stitches in, toque over them. He skipped a full game."
+    },
+    {
+      "id": "sc1-02.cross.defence.08",
+      "speaker": "defence",
+      "text": "Has Mr. Mawhinney been in trouble at the club?"
+    },
+    {
+      "id": "sc1-02.cross.mendes.04",
+      "speaker": "mendes",
+      "text": "Suspended a month in 2019. He jabbed a broom handle at a lead from another rink.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-02.direct.defence.01",
+      "speaker": "defence",
+      "text": "What happened when you went into the coat room?"
+    },
+    {
+      "id": "sc1-02.direct.kuzyk.01",
+      "speaker": "kuzyk",
+      "text": "He spun round with his broom and jabbed the handle into my chest. Twice. Hard. Like he was trying to push a stone through me."
+    },
+    {
+      "id": "sc1-02.direct.defence.02",
+      "speaker": "defence",
+      "text": "What did you do?"
+    },
+    {
+      "id": "sc1-02.direct.kuzyk.02",
+      "speaker": "kuzyk",
+      "text": "I pushed the broom away, and him with it. One push. I didn't see the bench. I'd never want him hurt.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-02.direct.defence.03",
+      "speaker": "defence",
+      "text": "What did you mean when you texted \"I lost it\"?"
+    },
+    {
+      "id": "sc1-02.direct.kuzyk.03",
+      "speaker": "kuzyk",
+      "text": "The game. I hogged the last rock and we lost by one. Read the next message. \"Hogged the last rock. Sorry boys.\""
+    },
+    {
+      "id": "sc1-02.cross.claim.01",
+      "speaker": "claim",
+      "text": "Eight minutes after Mr. Mawhinney walked out bleeding, you texted your second: \"I lost it. Shouldn't have.\""
+    },
+    {
+      "id": "sc1-02.cross.kuzyk.01",
+      "speaker": "kuzyk",
+      "text": "It's not what it sounds like.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-02.cross.claim.02",
+      "speaker": "claim",
+      "text": "He spun round with a broom, you say. The camera shows him walk into the coat room and you go in after him fifteen seconds later, fast. He didn't come at you, Mr. Kuzyk. You went after him."
+    },
+    {
+      "id": "sc1-02.cross.kuzyk.02",
+      "speaker": "kuzyk",
+      "text": "I went for my coat. It's my coat room too.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc1-02.cross.claim.03",
+      "speaker": "claim",
+      "text": "He'd called you a cheat in front of the whole bar."
+    },
+    {
+      "id": "sc1-02.cross.kuzyk.03",
+      "speaker": "kuzyk",
+      "text": "He had. Forty years curling and nobody's called me that.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-02.cross.claim.04",
+      "speaker": "claim",
+      "text": "You weren't going for your coat. You were going to have it out with him, and you did."
+    },
+    {
+      "id": "sc1-02.cross.kuzyk.04",
+      "speaker": "kuzyk",
+      "text": "I went for my coat and he came at me with a broom!",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-02.cross.kuzyk.05",
+      "speaker": "kuzyk",
+      "text": "I've told you what happened. It doesn't change because you ask it louder.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.broken.kuzyk.01",
+      "speaker": "kuzyk",
+      "text": "All right. I went in there to have it out with him. He had the broom up, but I went in there to have it out.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc1-02.direct.defence.04",
+      "speaker": "defence",
+      "text": "What did you see from the coat room door?"
+    },
+    {
+      "id": "sc1-02.direct.oakes.01",
+      "speaker": "oakes",
+      "text": "Barry had his broom up like a spear and he jabbed Walt in the chest with the handle. Walt shoved it away, and Barry went over the bench."
+    },
+    {
+      "id": "sc1-02.direct.defence.05",
+      "speaker": "defence",
+      "text": "Did Mr. Mawhinney say anything?"
+    },
+    {
+      "id": "sc1-02.direct.oakes.02",
+      "speaker": "oakes",
+      "text": "\"Come here and say that to my face.\" Before Walt had said a word."
+    },
+    {
+      "id": "sc1-02.direct.defence.06",
+      "speaker": "defence",
+      "text": "How long have you curled with Mr. Mawhinney?"
+    },
+    {
+      "id": "sc1-02.direct.oakes.03",
+      "speaker": "oakes",
+      "text": "Eleven years. He's my skip. I'm not here because I enjoy it."
+    },
+    {
+      "id": "sc1-02.cross.claim.05",
+      "speaker": "claim",
+      "text": "You were in the doorway, behind Mr. Kuzyk's back."
+    },
+    {
+      "id": "sc1-02.cross.oakes.01",
+      "speaker": "oakes",
+      "text": "I could see over his shoulder. Barry's taller than Walt."
+    },
+    {
+      "id": "sc1-02.cross.claim.06",
+      "speaker": "claim",
+      "text": "Your statement to the constable that night: \"I think Barry raised his broom.\" You think. Today it's a spear."
+    },
+    {
+      "id": "sc1-02.cross.oakes.02",
+      "speaker": "oakes",
+      "text": "I was shaking that night. I'm not shaking now.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-02.cross.claim.07",
+      "speaker": "claim",
+      "text": "Eleven years, and you've had enough of him. This is your way off his rink."
+    },
+    {
+      "id": "sc1-02.cross.oakes.03",
+      "speaker": "oakes",
+      "text": "If I wanted off his rink I'd just quit. I'm here because I watched it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-02.cross.oakes.04",
+      "speaker": "oakes",
+      "text": "I've told you what I saw, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.exhibit.claim.01",
+      "speaker": "claim",
+      "text": "The Granite Club's bar camera, nine forty-one to nine forty-three."
+    },
+    {
+      "id": "sc1-02.exhibit.claim.02",
+      "speaker": "claim",
+      "text": "The texts from Mr. Kuzyk's phone, as the police screenshotted them."
+    },
+    {
+      "id": "sc1-02.exhibit.claim.03",
+      "speaker": "claim",
+      "text": "Westbank General's record. Four stitches."
+    },
+    {
+      "id": "sc1-02.exhibit.defence.01",
+      "speaker": "defence",
+      "text": "Mr. Kuzyk's chest, the next morning. Two round bruises."
+    },
+    {
+      "id": "sc1-02.exhibit.defence.02",
+      "speaker": "defence",
+      "text": "The whole thread, including the third message."
+    },
+    {
+      "id": "sc1-02.exhibit.defence.03",
+      "speaker": "defence",
+      "text": "Mr. Mawhinney's tab. Six pints."
+    },
+    {
+      "id": "sc1-02.closing.claim.01",
+      "speaker": "claim",
+      "text": "Fifteen seconds after being called a cheat, Mr. Kuzyk followed him into a small room. That isn't a man getting his coat."
+    },
+    {
+      "id": "sc1-02.closing.claim.02",
+      "speaker": "claim",
+      "text": "\"I lost it. Shouldn't have.\" His own words, eight minutes later."
+    },
+    {
+      "id": "sc1-02.closing.claim.03",
+      "speaker": "claim",
+      "text": "A sixty-one-year-old man over a bench and into a boot rack. Four stitches."
+    },
+    {
+      "id": "sc1-02.closing.claim.04",
+      "speaker": "claim",
+      "text": "\"Cheat,\" then a bang like the bench going over. One push doesn't sound like that."
+    },
+    {
+      "id": "sc1-02.closing.defence.01",
+      "speaker": "defence",
+      "text": "His own vice saw him jab a broom handle into Mr. Kuzyk's chest, like a spear."
+    },
+    {
+      "id": "sc1-02.closing.defence.02",
+      "speaker": "defence",
+      "text": "Two round bruises on his breastbone, the size of a broom handle."
+    },
+    {
+      "id": "sc1-02.closing.defence.03",
+      "speaker": "defence",
+      "text": "\"I lost it\" was the game. Read the third message: he hogged the last rock."
+    },
+    {
+      "id": "sc1-02.closing.defence.04",
+      "speaker": "defence",
+      "text": "One push, to get a broom off his chest, and a bench at knee height that's tripped two people this season with nobody pushing."
+    },
+    {
+      "id": "sc1-02.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Your second file. A shove in a curling club coat room, after a bonspiel, between two skips in their sixties."
+    },
+    {
+      "id": "sc1-02.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Achterberg is prosecuting, in front of Okafor. He'll read you the text. You find out what happened in that room before it was sent."
+    },
+    {
+      "id": "sc1-02.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "The Crown hasn't disproved that Mr. Kuzyk was pushing a broom handle off his chest. Not guilty."
+    },
+    {
+      "id": "sc1-02.outcome.kuzyk.01",
+      "speaker": "kuzyk",
+      "text": "I'm calling my own rocks from now on. Out loud.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-02.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That's both files. Hugh reads this transcript tonight. Whatever he says, you found the woman in the doorway. That's the job."
+    },
+    {
+      "id": "sc1-02.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn on a peace bond: no contact with Mr. Mawhinney, and the Granite Club bar is closed to Mr. Kuzyk for a year."
+    },
+    {
+      "id": "sc1-02.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Both files done. A year without the bar won't kill him. Tell me why you took it instead of trying it."
+    },
+    {
+      "id": "sc1-02.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "He followed the man in, and his own text says he lost it. The Crown has disproved self-defence. Guilty."
+    },
+    {
+      "id": "sc1-02.outcome.kuzyk.02",
+      "speaker": "kuzyk",
+      "text": "Forty years in that club.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc1-02.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Both files done, and Hugh decides, not the verdicts. But ask yourself who else was standing in that doorway."
+    },
+    {
+      "id": "sc1-02.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The camera shows Mr. Mawhinney walk into the coat room, Your Honour, and Mr. Kuzyk go in after him, fifteen seconds later."
+    },
+    {
+      "id": "sc1-02.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Eight minutes after, Mr. Kuzyk texted his teammate: \"I lost it. Shouldn't have.\""
+    },
+    {
+      "id": "sc1-02.lead.kuzyk.01",
+      "speaker": "kuzyk",
+      "text": "Read the whole thread. \"Hogged the last rock. Sorry boys.\" And talk to Trish. She was right behind me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-02.lead.oakes.01",
+      "speaker": "oakes",
+      "text": "He had it up like a spear. I told the constable \"I think\" because my hands were shaking. I'm sure."
+    },
+    {
+      "id": "sc1-02.lead.mendes.01",
+      "speaker": "mendes",
+      "text": "Six pints and I cut him off. And that bench, I've asked the board to move it twice."
+    },
+    {
+      "id": "sc1-02.lead.player.01",
+      "speaker": "player",
+      "text": "Barry Mawhinney, suspended in 2019. A broom handle, jabbed at another curler."
+    },
+    {
+      "id": "sc1-02.lead.player.02",
+      "speaker": "player",
+      "text": "Everyone was watching the raffle. A day gone."
+    },
+    {
+      "id": "sc1-02.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Granted. A thrown broom in March is not a shove in November. Ms. Mendes won't mention it."
+    },
+    {
+      "id": "sc1-02.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "Denied. It's short and the Crown says it goes to his temper. I'll keep its weight in proportion.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A peace bond. No contact, and he drinks somewhere else for a year. He keeps curling. That's a better result than a trial gives him, if you read the file the way I do."
+    },
+    {
+      "id": "sc1-02.opening.defence.01",
+      "speaker": "defence",
+      "text": "Walter Kuzyk pushed once, Your Honour. The bench did the rest."
+    },
+    {
+      "id": "sc1-02.opening.defence.02",
+      "speaker": "defence",
+      "text": "And \"I lost it\" was about the last rock of the game."
+    },
+    {
+      "id": "sc1-02.opening.defence.03",
+      "speaker": "defence",
+      "text": "Mr. Mawhinney jabbed a broom handle into my client's chest. His own vice saw it."
+    },
+    {
+      "id": "sc1-02.opening.defence.04",
+      "speaker": "defence",
+      "text": "\"Come here and say that to my face.\" Those were Mr. Mawhinney's words, before my client said anything."
+    },
+    {
+      "id": "sc1-02.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel, I remember how you treated a witness in this room. These are two men in their sixties. Mind your manners.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. You were well prepared the last time you were before me. I expect the same."
+    },
+    {
+      "id": "sc1-02.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel. You wasted my time last time. I remember it. Today, don't.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I hear you had a hard review. You beat me once anyway. I've read this file twice."
+    },
+    {
+      "id": "sc1-02.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. Your second chance. I'll be exact, as always."
+    },
+    {
+      "id": "sc1-02.intake.crake.01",
+      "speaker": "crake",
+      "text": "Second file. Two skips in their sixties, a bonspiel, a coat room and four stitches. Gideon Marr is defending, in front of Okafor."
+    },
+    {
+      "id": "sc1-02.intake.crake.02",
+      "speaker": "crake",
+      "text": "Marr will say self-defence, so you have to disprove it. Find out what happened in that room, not just what happened in the bar."
+    },
+    {
+      "id": "sc1-02.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "He followed the man in, angry, and his own text says he lost it. The Crown has disproved self-defence. Guilty."
+    },
+    {
+      "id": "sc1-02.outcome.mawhinney.01",
+      "speaker": "mawhinney",
+      "text": "Forty years and he still can't take a measure.",
+      "emotion": "smug"
+    },
+    {
+      "id": "sc1-02.outcome.crake.01",
+      "speaker": "crake",
+      "text": "That's both files. The Chief Crown reads the transcripts this week. You disproved self-defence in front of Okafor; she'll notice."
+    },
+    {
+      "id": "sc1-02.outcome.okafor.05",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn on a peace bond: no contact with Mr. Mawhinney, and the Granite Club bar is closed to Mr. Kuzyk for a year."
+    },
+    {
+      "id": "sc1-02.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Both files done. Two old men kept apart and nobody with a record. Tell me why it was the right deal."
+    },
+    {
+      "id": "sc1-02.outcome.okafor.06",
+      "speaker": "okafor",
+      "text": "The Crown hasn't disproved that Mr. Kuzyk was pushing a broom handle off his chest. Not guilty."
+    },
+    {
+      "id": "sc1-02.outcome.kuzyk.03",
+      "speaker": "kuzyk",
+      "text": "I'm calling my own rocks from now on. Out loud.",
+      "emotion": "worried"
+    },
+    {
+      "id": "sc1-02.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Both files done, and the Chief Crown decides, not the verdicts. Still: what did Ms. Oakes tell the constable, and did you read it before Marr did?"
+    },
+    {
+      "id": "sc1-02.outcome.okafor.07",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "sc1-02.outcome.crake.04",
+      "speaker": "crake",
+      "text": "If his own complainant's vice says the broom came first, withdrawing was the honest call. Write down what you'd have needed to go on."
+    },
+    {
+      "id": "sc1-02.opening.marr.01",
+      "speaker": "marr",
+      "text": "Your Honour, the complainant's own teammate watched him jab a broom handle into my client's chest. Twice."
+    },
+    {
+      "id": "sc1-02.opening.marr.02",
+      "speaker": "marr",
+      "text": "And the famous text, \"I lost it\"? Read the next message. He was talking about the game."
+    },
+    {
+      "id": "sc1-02.lead.player.03",
+      "speaker": "player",
+      "text": "Fifteen seconds behind him, and fast. The camera can't see inside."
+    },
+    {
+      "id": "sc1-02.lead.player.04",
+      "speaker": "player",
+      "text": "\"I lost it. Shouldn't have.\" And Barry's own vice: \"I think Barry raised his broom.\" That goes to Marr today."
+    },
+    {
+      "id": "sc1-02.lead.player.05",
+      "speaker": "player",
+      "text": "Kuzyk threw a broom in March. Mawhinney jabbed one at somebody in 2019. Kuzyk wasn't there for that."
+    },
+    {
+      "id": "sc1-02.lead.mawhinney.01",
+      "speaker": "mawhinney",
+      "text": "Empty hands. I was putting my coat on. Write that down.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc1-02.lead.player.06",
+      "speaker": "player",
+      "text": "Everyone was watching the raffle. A day gone."
+    },
+    {
+      "id": "sc1-02.motion.okafor.03",
+      "speaker": "okafor",
+      "text": "Granted. What Mr. Kuzyk didn't know can't have frightened him. Leave 2019 in 2019."
+    },
+    {
+      "id": "sc1-02.motion.okafor.04",
+      "speaker": "okafor",
+      "text": "Denied. A complainant's habit with a broom can go to who started it. I'll hear it briefly.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.offer.marr.01",
+      "speaker": "marr",
+      "text": "A peace bond, a year away from the bar, no record. Mr. Mawhinney gets an apology on club letterhead. Otherwise I put his vice in the box and we all learn about 2019."
+    },
+    {
+      "id": "sc1-02.opening.claim.01",
+      "speaker": "claim",
+      "text": "Barry Mawhinney called Walter Kuzyk a cheat in front of the bar, Your Honour. Fifteen seconds after he walked into the coat room, Mr. Kuzyk went in after him."
+    },
+    {
+      "id": "sc1-02.opening.claim.02",
+      "speaker": "claim",
+      "text": "A minute later Mr. Mawhinney came out with his scalp split open."
+    },
+    {
+      "id": "sc1-02.opening.claim.03",
+      "speaker": "claim",
+      "text": "Eight minutes later, Mr. Kuzyk texted: \"I lost it. Shouldn't have.\""
+    },
+    {
+      "id": "sc1-02.opening.claim.04",
+      "speaker": "claim",
+      "text": "Even if words were exchanged, a man doesn't go over a bench from a gentle push."
+    },
+    {
+      "id": "sc1-02.recall.okafor.04",
+      "speaker": "okafor",
+      "text": "Crown, I remember how you treated a witness in this room. These are two men in their sixties. Mind your manners.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.recall.okafor.05",
+      "speaker": "okafor",
+      "text": "Crown. You were well prepared the last time you were before me. I expect the same."
+    },
+    {
+      "id": "sc1-02.recall.okafor.06",
+      "speaker": "okafor",
+      "text": "Crown. You wasted my time last time. I remember it. Today, don't.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc1-02.recall.marr.01",
+      "speaker": "marr",
+      "text": "Crown. A hard review, I hear, and yet you beat me once. I've brought my good tie."
+    },
+    {
+      "id": "sc1-02.recall.marr.02",
+      "speaker": "marr",
+      "text": "Crown. Your second chance, and my client's first offence. Let's both be careful."
+    }
+  ],
+  "chairs": {
+    "defence": {
+      "playerParty": "defence",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "articling student, Ostrander Bell LLP"
+        },
+        {
+          "id": "amadi",
+          "name": "Celeste Amadi",
+          "role": "senior associate, Ostrander Bell LLP",
+          "recurring": true
+        },
+        {
+          "id": "achterberg",
+          "name": "Desmond Achterberg",
+          "role": "senior Crown prosecutor",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "achterberg"
+      },
+      "intake": {
+        "charge": "Assault causing bodily harm (a shove at a curling club)",
+        "summary": "After the final of the Carrow Granite Club's fall bonspiel, Barry Mawhinney, 61, called the other skip a cheat in front of the bar. Minutes later he came out of the coat room with his scalp split open. Walter Kuzyk, 58, a retired power lineman, says Mawhinney came at him with a broom and he pushed it away. His own text that night says \"I lost it.\"",
+        "client": "kuzyk",
+        "prepDays": 3,
+        "lines": [
+          "sc1-02.intake.amadi.01",
+          "sc1-02.intake.amadi.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc1-02.outcome.okafor.01",
+          "sc1-02.outcome.kuzyk.01",
+          "sc1-02.outcome.amadi.01"
+        ],
+        "partial": [
+          "sc1-02.outcome.okafor.02",
+          "sc1-02.outcome.amadi.02"
+        ],
+        "loss": [
+          "sc1-02.outcome.okafor.03",
+          "sc1-02.outcome.kuzyk.02",
+          "sc1-02.outcome.amadi.03"
+        ]
+      },
+      "opponent": {
+        "id": "achterberg",
+        "style": "technician",
+        "knows": [
+          "ev:bar-cam",
+          "ev:text",
+          "ev:stitches",
+          "ev:warning",
+          "fact:oakes-statement",
+          "fact:barry-sure"
+        ],
+        "themes": [
+          {
+            "id": "followed",
+            "label": "He followed him in",
+            "issues": [
+              "selfdef"
+            ],
+            "lines": [
+              "sc1-02.opening.achterberg.01"
+            ]
+          },
+          {
+            "id": "lost-it",
+            "label": "\"I lost it\"",
+            "issues": [
+              "selfdef"
+            ],
+            "lines": [
+              "sc1-02.opening.achterberg.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {
+        "selfdef": 70
+      },
+      "investigation": {
+        "start": [
+          "ev:bar-cam",
+          "ev:text",
+          "ev:stitches",
+          "ev:warning"
+        ],
+        "leads": [
+          {
+            "id": "meet-walt",
+            "label": "Meet Walter Kuzyk",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Forty years at the club, and charged.",
+            "summary": "Walt says Barry spun round with his broom off the hook and jabbed him twice in the chest; his wife photographed two round bruises the next morning. The text was about the game: there's a third message the police didn't screenshot. Barry's vice, Trish Oakes, was in the coat room door.",
+            "reveals": [
+              "fact:bruise",
+              "fact:full-text",
+              "fact:mentions-trish"
+            ],
+            "lines": [
+              "sc1-02.lead.kuzyk.01"
+            ]
+          },
+          {
+            "id": "trish",
+            "label": "Find Trish Oakes",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Barry's own vice.",
+            "summary": "Trish saw Barry take his broom off the hook, hold it \"like a spear\" and jab Walt with the handle after saying \"come here and say that to my face\". She told the constable she \"thinks\" Barry raised his broom; she was shaking. She's still on Barry's rink.",
+            "requires": [
+              "fact:mentions-trish"
+            ],
+            "reveals": [
+              "fact:oakes-saw"
+            ],
+            "lines": [
+              "sc1-02.lead.oakes.01"
+            ]
+          },
+          {
+            "id": "walk-club",
+            "label": "Walk the club with the manager",
+            "kind": "records",
+            "days": 1,
+            "teaser": "The bar, the tab, the coat room.",
+            "summary": "Carla Mendes cut Barry off at six pints. The coat room bench sits at knee height right inside the door; two people have fallen over it this season with nobody pushing. Barry curled the next Saturday, stitches and all.",
+            "reveals": [
+              "fact:bar-tab",
+              "fact:coat-room"
+            ],
+            "lines": [
+              "sc1-02.lead.mendes.01"
+            ]
+          },
+          {
+            "id": "club-book",
+            "label": "Read the club's discipline book",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Who else has been in trouble?",
+            "summary": "Walt's warning for throwing a broom in March. And Barry Mawhinney: suspended a month in 2019 for jabbing a broom handle at a lead from another rink.",
+            "reveals": [
+              "fact:maw-suspension"
+            ],
+            "lines": [
+              "sc1-02.lead.player.01"
+            ]
+          },
+          {
+            "id": "other-rinks",
+            "label": "Ask the other rinks who saw it",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "A full bar on bonspiel night.",
+            "summary": "Everybody was watching the draw for the raffle. Nobody saw the coat room.",
+            "reveals": [],
+            "lines": [
+              "sc1-02.lead.player.02"
+            ],
+            "deadEnd": true
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-warning",
+          "label": "Keep out Mr. Kuzyk's broom-throwing warning",
+          "argument": "The Crown wants Ms. Mendes to tell the court Mr. Kuzyk threw a broom down the ice in March. That's bad character, offered to show he's the type. It says nothing about what happened in the coat room.",
+          "requires": [
+            "ev:warning"
+          ],
+          "grantedLines": [
+            "sc1-02.motion.okafor.01"
+          ],
+          "deniedLines": [
+            "sc1-02.motion.okafor.02"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Take a peace bond and a year out of the bar",
+        "terms": "The assault charge is withdrawn. Kuzyk enters a year's peace bond: no contact with Mawhinney, and he stays out of the Granite Club bar.",
+        "pressure": {
+          "ids": [
+            "fact:oakes-saw",
+            "fact:bruise",
+            "fact:full-text"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc1-02.offer.achterberg.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "one-push",
+          "label": "One push and a bench",
+          "summary": "He pushed a man away once, and a badly placed bench did the rest.",
+          "themes": [
+            {
+              "id": "one-push",
+              "label": "One push",
+              "issues": [
+                "selfdef"
+              ],
+              "lines": [
+                "sc1-02.opening.defence.01"
+              ]
+            },
+            {
+              "id": "the-text",
+              "label": "About the game",
+              "issues": [
+                "selfdef"
+              ],
+              "lines": [
+                "sc1-02.opening.defence.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "the-spear",
+          "label": "A broom like a spear",
+          "requires": [
+            "fact:oakes-saw"
+          ],
+          "shift": {
+            "selfdef": -2
+          },
+          "summary": "Mr. Mawhinney came at him with a broom handle, and a push to get it off his chest is self-defence.",
+          "themes": [
+            {
+              "id": "spear",
+              "label": "The broom",
+              "issues": [
+                "selfdef"
+              ],
+              "lines": [
+                "sc1-02.opening.defence.03"
+              ]
+            },
+            {
+              "id": "say-it",
+              "label": "Say that to my face",
+              "issues": [
+                "selfdef"
+              ],
+              "lines": [
+                "sc1-02.opening.defence.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:okafor:bully"
+          ],
+          "lines": [
+            "sc1-02.recall.okafor.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:okafor:respect"
+          ],
+          "unless": [
+            "memory:okafor:bully"
+          ],
+          "lines": [
+            "sc1-02.recall.okafor.02"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:okafor:wary"
+          ],
+          "unless": [
+            "memory:okafor:bully"
+          ],
+          "lines": [
+            "sc1-02.recall.okafor.03"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:achterberg:beaten"
+          ],
+          "lines": [
+            "sc1-02.recall.achterberg.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:achterberg:lost"
+          ],
+          "unless": [
+            "memory:achterberg:beaten"
+          ],
+          "lines": [
+            "sc1-02.recall.achterberg.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "club-pin",
+        "name": "A Carrow Granite Club pin",
+        "description": "From Walt Kuzyk, with a note: \"Honorary member. Bar privileges, which one of us shouldn't use.\""
+      }
+    },
+    "crown": {
+      "playerParty": "claim",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "junior Crown prosecutor, Northmark Prosecution Service"
+        },
+        {
+          "id": "crake",
+          "name": "Fiona Crake",
+          "role": "Crown prosecutor, your supervisor",
+          "recurring": true
+        },
+        {
+          "id": "marr",
+          "name": "Gideon Marr",
+          "role": "defence counsel, a big downtown firm",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "marr"
+      },
+      "intake": {
+        "charge": "Assault causing bodily harm (a shove at a curling club)",
+        "summary": "After the final of the Carrow Granite Club's fall bonspiel, Barry Mawhinney, 61, called the other skip a cheat in front of the bar. Minutes later he came out of the coat room with his scalp split open. Walter Kuzyk, 58, a retired power lineman, says Mawhinney came at him with a broom and he pushed it away. His own text that night says \"I lost it.\"",
+        "client": "kuzyk",
+        "prepDays": 3,
+        "lines": [
+          "sc1-02.intake.crake.01",
+          "sc1-02.intake.crake.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc1-02.outcome.okafor.04",
+          "sc1-02.outcome.mawhinney.01",
+          "sc1-02.outcome.crake.01"
+        ],
+        "partial": [
+          "sc1-02.outcome.okafor.05",
+          "sc1-02.outcome.crake.02"
+        ],
+        "loss": [
+          "sc1-02.outcome.okafor.06",
+          "sc1-02.outcome.kuzyk.03",
+          "sc1-02.outcome.crake.03"
+        ],
+        "withdrawn": [
+          "sc1-02.outcome.okafor.07",
+          "sc1-02.outcome.crake.04"
+        ]
+      },
+      "opponent": {
+        "id": "marr",
+        "style": "showman",
+        "knows": [
+          "fact:bruise",
+          "fact:full-text",
+          "fact:oakes-saw",
+          "fact:bar-tab",
+          "fact:coat-room",
+          "fact:maw-suspension"
+        ],
+        "themes": [
+          {
+            "id": "spear",
+            "label": "Like a spear",
+            "issues": [
+              "selfdef"
+            ],
+            "lines": [
+              "sc1-02.opening.marr.01"
+            ]
+          },
+          {
+            "id": "last-rock",
+            "label": "The last rock",
+            "issues": [
+              "selfdef"
+            ],
+            "lines": [
+              "sc1-02.opening.marr.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {
+        "selfdef": 55
+      },
+      "investigation": {
+        "start": [
+          "ev:stitches"
+        ],
+        "leads": [
+          {
+            "id": "bar-cam",
+            "label": "Pull the Granite Club bar camera",
+            "kind": "records",
+            "days": 1,
+            "teaser": "The bar faces the coat room door.",
+            "summary": "9:41: Mawhinney walks into the coat room. 9:42: Kuzyk goes in after him, about fifteen seconds behind, quickly. 9:43: Mawhinney comes out holding the back of his head. The camera can't see inside.",
+            "reveals": [
+              "ev:bar-cam"
+            ],
+            "lines": [
+              "sc1-02.lead.player.03"
+            ]
+          },
+          {
+            "id": "statements",
+            "label": "Read the constable's witness statements",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Who was near the coat room?",
+            "summary": "Ken Iverson, Kuzyk's second, showed the constable two texts from Kuzyk at 9:51: \"I lost it.\" \"Shouldn't have.\" Trish Oakes, Mawhinney's vice, told the constable: \"I think Barry raised his broom.\" The defence has to get that.",
+            "reveals": [
+              "ev:text",
+              "fact:oakes-statement"
+            ],
+            "lines": [
+              "sc1-02.lead.player.04"
+            ],
+            "disclose": {
+              "ids": [
+                "fact:oakes-saw"
+              ],
+              "note": "Trish Oakes told the constable: \"I think Barry raised his broom.\""
+            }
+          },
+          {
+            "id": "club-book",
+            "label": "Read the club's discipline book",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Has either of them been in trouble?",
+            "summary": "Kuzyk: a written warning in March for throwing his broom down the sheet. Mawhinney: suspended a month in 2019 for jabbing a broom handle at another rink's lead. Kuzyk wasn't at that game.",
+            "reveals": [
+              "ev:warning",
+              "fact:maw-suspension"
+            ],
+            "lines": [
+              "sc1-02.lead.player.05"
+            ]
+          },
+          {
+            "id": "meet-barry",
+            "label": "Meet Barry Mawhinney",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Four stitches and very sure.",
+            "summary": "Barry says his hands were empty and he was putting his coat on. He admits he called Kuzyk a cheat \"because he is one\". He doesn't remember how many pints.",
+            "reveals": [
+              "fact:barry-sure"
+            ],
+            "lines": [
+              "sc1-02.lead.mawhinney.01"
+            ]
+          },
+          {
+            "id": "other-rinks",
+            "label": "Ask the other rinks who saw it",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "A full bar on bonspiel night.",
+            "summary": "Everybody was watching the draw for the raffle. Nobody saw the coat room.",
+            "reveals": [],
+            "lines": [
+              "sc1-02.lead.player.06"
+            ],
+            "deadEnd": true
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-suspension",
+          "label": "Keep out Mr. Mawhinney's 2019 suspension",
+          "argument": "The defence wants to tell the court Mr. Mawhinney jabbed a broom at someone else in 2019. Mr. Kuzyk wasn't there and didn't know about it, so it can't have made him afraid. It's only there to blacken the complainant.",
+          "requires": [
+            "fact:maw-suspension"
+          ],
+          "grantedLines": [
+            "sc1-02.motion.okafor.03"
+          ],
+          "deniedLines": [
+            "sc1-02.motion.okafor.04"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Take a peace bond and a year out of the bar",
+        "terms": "The assault charge is withdrawn. Kuzyk enters a year's peace bond: no contact with Mawhinney, and he stays out of the Granite Club bar.",
+        "pressure": {
+          "ids": [
+            "ev:bar-cam",
+            "ev:text",
+            "ev:warning",
+            "fact:oakes-statement"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc1-02.offer.marr.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "followed",
+          "label": "He went after him",
+          "summary": "Called a cheat in front of the bar, Kuzyk followed Mawhinney into the coat room and shoved him over the bench.",
+          "themes": [
+            {
+              "id": "cheat",
+              "label": "Cheat",
+              "issues": [
+                "selfdef"
+              ],
+              "lines": [
+                "sc1-02.opening.claim.01"
+              ]
+            },
+            {
+              "id": "stitches",
+              "label": "Four stitches",
+              "issues": [
+                "shove"
+              ],
+              "lines": [
+                "sc1-02.opening.claim.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lost-it",
+          "label": "He lost it",
+          "requires": [
+            "ev:text"
+          ],
+          "shift": {
+            "selfdef": 3
+          },
+          "summary": "His own words: \"I lost it. Shouldn't have.\" Whatever happened with the broom, a shove into a bench was more than the moment called for.",
+          "themes": [
+            {
+              "id": "his-words",
+              "label": "His words",
+              "issues": [
+                "selfdef"
+              ],
+              "lines": [
+                "sc1-02.opening.claim.03"
+              ]
+            },
+            {
+              "id": "too-much",
+              "label": "Too much",
+              "issues": [
+                "selfdef"
+              ],
+              "lines": [
+                "sc1-02.opening.claim.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:okafor:bully"
+          ],
+          "lines": [
+            "sc1-02.recall.okafor.04"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:okafor:respect"
+          ],
+          "unless": [
+            "memory:okafor:bully"
+          ],
+          "lines": [
+            "sc1-02.recall.okafor.05"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:okafor:wary"
+          ],
+          "unless": [
+            "memory:okafor:bully"
+          ],
+          "lines": [
+            "sc1-02.recall.okafor.06"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:marr:beaten"
+          ],
+          "lines": [
+            "sc1-02.recall.marr.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:marr:lost"
+          ],
+          "unless": [
+            "memory:marr:beaten"
+          ],
+          "lines": [
+            "sc1-02.recall.marr.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "score-card",
+        "name": "The bonspiel final score card",
+        "description": "Eighth end: \"hogged\", in Carla Mendes's handwriting. She sent it over with a note: \"For the file. Nobody at this club will ever forget the eighth end now.\""
+      }
+    }
+  }
+}

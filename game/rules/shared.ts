@@ -25,6 +25,16 @@ export function forChair(file: SharedCaseFile, chair: Chair): CaseFile {
   const speaker = (s: string): string => (s === mine ? part.counsel.player : s === theirs ? part.counsel.opponent : s);
   const base = { ...shared, ...own, path: chair, cast: [...cast, ...chairCast] } as CaseFile;
   base.issues = file.issues.map((i) => (issueStart?.[i.id] !== undefined ? { ...i, start: issueStart[i.id]! } : i));
+  // A motion belongs to one chair. What it would keep out stays in for the
+  // other chair, which has no such motion to argue.
+  const motions = new Set((part.motions ?? []).map((m) => m.id));
+  const keep = <T extends { excludedBy?: string }>(x: T): T => {
+    if (!x.excludedBy || motions.has(x.excludedBy)) return x;
+    const { excludedBy: _gone, ...rest } = x;
+    return rest as T;
+  };
+  base.witnesses = file.witnesses.map((w) => ({ ...w, direct: w.direct.map(keep), cross: w.cross.map(keep) }));
+  base.evidence = file.evidence.map(keep);
   // Keep only the lines this chair's file uses.
   const used = new Set<string>();
   const pool = new Set(file.lines.map((l) => l.id));

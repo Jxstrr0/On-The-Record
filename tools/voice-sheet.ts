@@ -12,9 +12,10 @@
 // per line, the same on eleven_v4, eleven_multilingual_v2 and flash. The
 // real quote is taken on the exact batch before anything is generated.
 import { readFileSync, writeFileSync } from 'node:fs';
-import type { CaseFile, Emotion } from '../game/rules/types.ts';
+import type { CaseFile, Emotion, SharedCaseFile } from '../game/rules/types.ts';
 import { PLAYER_PRESETS, voiceKey } from '../game/voice/lines.ts';
 import { planCase, takeKeys, takesFor, type PlanOverrides } from '../game/voice/plan.ts';
+import { expand } from '../game/rules/shared.ts';
 
 const PER_CHAR = 1.016;
 const PER_LINE = 1.1;
@@ -60,7 +61,10 @@ if (!id) {
   console.log('Usage: node tools/voice-sheet.ts <case id>');
   process.exit(1);
 }
-const c = JSON.parse(readFileSync(`cases/${id}/case.json`, 'utf8')) as CaseFile;
+// A shared second-chance file is played from both chairs: the sheet covers
+// both, and a line both chairs hear is listed once.
+const chairs = expand(JSON.parse(readFileSync(`cases/${id}/case.json`, 'utf8')) as CaseFile | SharedCaseFile);
+const c = chairs[0]!;
 const voices = JSON.parse(readFileSync('cases/voices.json', 'utf8')) as Voices;
 const timed = new Set(
   Object.keys((JSON.parse(readFileSync('public/voice/timings.json', 'utf8')) as { lines: Record<string, unknown> }).lines),
@@ -68,12 +72,14 @@ const timed = new Set(
 
 const overrides = JSON.parse(readFileSync('cases/voice-plan.json', 'utf8')) as PlanOverrides;
 
-const playerId = c.counsel.player;
 const header = ['line_id', 'game', 'scene', 'character', 'voice', 'voice_id', 'text', 'prompt', 'model', 'plan', 'file_name', 'chars', 'est_credits', 'status'];
 const rows: (string | number)[][] = [];
 const byCharacter = new Map<string, { files: number; chars: number; credits: number; todo: number }>();
 
-for (const line of planCase(c, overrides)) {
+const listed = new Set<string>();
+for (const chair of chairs) {
+const playerId = chair.counsel.player;
+for (const line of planCase(chair, overrides)) {
   // A player line is one file per preset; a library line one per take; the
   // rest one file. Lines the plan leaves as text still get a row (so the
   // sheet shows the whole script) but count nothing to make.
@@ -82,6 +88,8 @@ for (const line of planCase(c, overrides)) {
       ? PLAYER_PRESETS.map((p) => ({ key: voiceKey(line.id, line.speaker, playerId, p), who: `player.${p}` }))
       : takeKeys(line.id, Math.max(1, takesFor(line.plan))).map((key) => ({ key, who: line.speaker }));
   for (const { key, who } of files) {
+    if (listed.has(key)) continue;
+    listed.add(key);
     const ch = voices.characters[who];
     const pick = ch?.voice_id ? { voice: ch.voice ?? '', voice_id: ch.voice_id } : ch?.shortlist?.[0];
     // A case may use an emotion the table doesn't know yet ("happy"): pass it
@@ -100,6 +108,7 @@ for (const line of planCase(c, overrides)) {
     if (!done && planned) t.todo += credits;
     byCharacter.set(who, t);
   }
+}
 }
 
 writeFileSync(`cases/${id}/voice-sheet.csv`, [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\n') + '\n');

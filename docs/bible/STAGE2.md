@@ -190,6 +190,14 @@ December 2026): **one shared file, played from your own chair**. The defence
 path defends it and the Crown path prosecutes the same file
 (`docs/CASE-FORMAT.md`, "Shared files"). Short criminal trials, difficulty 2.
 
+| # | File | Case | Judge | Defence chair vs | Crown chair vs | Memento (defence / Crown) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `sc1-01-parkade` | R. v. Ruud: a keyed truck in a condo parkade; a note war, a fob log, and a dog walker who saw her at her own car | Lisle | Crake | Feist | `reading-glasses` / `windshield-note` |
+| 2 | `sc1-02-coat-room` | R. v. Kuzyk: a shove in a curling club coat room after a bonspiel; a broom "like a spear" and a text, "I lost it" | Okafor | Achterberg | Marr | `club-pin` / `score-card` |
+
+Both are played in order; the verdicts are recorded as usual, and once both
+are done the player goes on to stage 2, promoted late.
+
 ## Names
 
 New names were checked against the studio catalogue (`Jxstrr0/Kelbo.Website`

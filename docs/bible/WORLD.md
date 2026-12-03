@@ -76,6 +76,8 @@ Provincial Police.
 | **City of Carrow Roads** | The city's snow plows: a twelve-hour rule for operators, night route supervisors, and a controller in each plow that logs speed, blade and wing every second; no dash cameras. | d2-09 |
 | **Northrider** | Ride app; drivers paid by deposit, no cash; logs when a driver is on or off. | c2-09 |
 | **Westbank General emergency department** | Locked medication cabinets in three pods (A, B, C), opened by badge and four-digit PIN; badges left in the readers on bad nights; waste co-signed by a second nurse; a paper return-bin log at the pharmacy. | d2-10 |
+| **Quarter Street Lofts** | Condo building on Quarter Street with an underground parkade: fob log, a camera on the parkade door, numbered stalls (12 by the door, 41 at the far end), and a strata council that fines residents. | sc1-01 |
+| **Carrow Granite Club** | Six-sheet curling club with a bar and a camera on the coat room door; a fall bonspiel; a discipline book kept by the manager; a coat room bench at knee height right inside the door. | sc1-02 |
 
 ## The justice system (simplified on purpose)
 

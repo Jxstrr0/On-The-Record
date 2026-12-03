@@ -24,9 +24,9 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
-| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); the stage 1 files aren't written yet, so a passed-over player goes on, promoted late |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
-| Voice (key moments, silent player) | Recorded (0.41.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10` and `d2-06` to `d2-10`, 323 files, about 29,200 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
+| Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
 
@@ -37,7 +37,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.41.1.0.** Voice for the whole game, "key moments
+- **3 December 2026, 0.43.1.0.** Voice for the whole game, "key moments
   only" (Kelbo's choice): the player is silent, the cast speaks on each
   case's big beats, the rest stays as text. The rule is code
   (`game/voice/plan.ts`): the briefing, the first lead interview, the
@@ -47,10 +47,53 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   each (`<key>.t2`, `<key>.t3`), played at random. Recorded: the library
   (126 takes), the key moments of 18 more cases and the briefings of
   `d2-06` and `d2-07`, 587 files on eleven_v4, 46,239 credits, with Kelbo's go-ahead to spend this month's credits.
-  130 more characters cast in `cases/voices.json`. Every script sheet
-  (`cases/*/voice-sheet.csv`) now has a plan column. Left for next month (323 files, about 29,200 credits):
-  the rest of `c2-03` to `c2-10` and `d2-06` to `d2-10`. How it works and how to record more:
+  138 more characters cast in `cases/voices.json`. Every script sheet
+  (`cases/*/voice-sheet.csv`) now has a plan column. Left for next month (405 files, about 36,500 credits):
+  the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`. How it works and how to record more:
   `docs/VOICE.md`.
+
+- **3 December 2026, 0.43.0.0.** Second-chance file 2 for stage 1: R. v.
+  Kuzyk (sc1-02-coat-room), assault causing bodily harm, in front of Okafor.
+  Played from the player's own chair: defending with Amadi watching
+  (Achterberg prosecutes) or prosecuting with Crake watching (Marr defends).
+  After the Carrow Granite Club's bonspiel final, the losing skip, Walter
+  Kuzyk, 58, followed the man who'd called him a cheat into the coat room;
+  Barry Mawhinney, 61, came out with four stitches. Kuzyk says Mawhinney
+  jabbed him with a broom handle and he pushed it away; his text that night
+  says "I lost it." The defence can find the bruises, the third text
+  ("Hogged the last rock"), Mawhinney's vice who saw the broom "like a
+  spear", his bar tab and the bench, and his 2019 suspension. The Crown can
+  find the bar camera (fifteen seconds behind him), the texts, the March
+  broom warning and the vice's "I think" statement, which it must disclose.
+  Each side has its own motion (the warning, or the 2019 suspension), offer
+  (a peace bond and a year out of the bar), theories and memento (a club
+  pin; the final's score card). Self-defence is one issue, "more than self-
+  defence", since the Crown only has to disprove one part of it. Balance
+  (bots, 300 runs): no prep loses from both chairs; planned prep wins 85% /
+  83% (defence, expert / average) and 88% / 88% (Crown); random prep about
+  10% (defence) and 26% (Crown). Both stage 1 second-chance files are now
+  in: a passed-over player plays both, then goes on to stage 2, promoted
+  late.
+
+- **3 December 2026, 0.42.0.0.** Second-chance file 1 for stage 1: R. v.
+  Ruud (sc1-01-parkade), mischief under $5,000, in front of Lisle. The first
+  shared file: a passed-over player plays it from their own chair, defending
+  with Amadi watching (Crake prosecutes) or prosecuting with Crake watching
+  (Feist defends). Someone keyed the strata president's new pickup in the
+  Quarter Street Lofts parkade; Denise Ruud, 52, had been trading windshield
+  notes with him and her fob let her in at 2:13 a.m. She says she went down
+  for her reading glasses. The defence can find the dog walker who saw her
+  at her own car at 2:18, the stall map (she turned away from the truck),
+  the other fob in the log, his twelve strata disputes and her own silver
+  car. The Crown can find the notes, the truck's parking-mode dashcam (a
+  striped cuff at 2:17:40), the door camera, the paint on her key, and must
+  disclose the dog walker. Each chair has its own motion, offer (a peace
+  bond and the repair bill), theories, recall lines and memento (spare
+  reading glasses; the "Learn to park" note). A motion's exclusion now drops
+  out in the chair that can't argue it. Balance (bots, 300 runs): no prep
+  loses from both chairs; planned prep wins 95% / 82% (defence, expert /
+  average) and 94% / 97% (Crown, which gets four days to find its four
+  leads); random prep about 10% (defence) and 20% (Crown).
 
 - **3 December 2026, 0.41.0.0.** Shared files for second chances. Kelbo
   chose that a second-chance file is one case played from the player's own

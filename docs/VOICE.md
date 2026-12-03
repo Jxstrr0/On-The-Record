@@ -37,12 +37,12 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | Recorded | Files | Credits |
 | --- | --- | --- |
 | Case 1 (`d1-01`), every non-player line (0.28.1.0) | 139 | about 9,200 |
-| Library plus key moments for 14 more cases (0.41.1.0) | 505 | 39,108 |
-| Key moments for `d2-03`, `d2-04`, `d2-05` (0.41.1.0) | 76 | 6,358 |
-| Briefings for `d2-06` and `d2-07`, the last of the month's credits (0.41.1.0) | 6 | 773 |
+| Library plus key moments for 14 more cases (0.43.1.0) | 505 | 39,108 |
+| Key moments for `d2-03`, `d2-04`, `d2-05` (0.43.1.0) | 76 | 6,358 |
+| Briefings for `d2-06` and `d2-07`, the last of the month's credits (0.43.1.0) | 6 | 773 |
 
 Still to record on 3 December 2026 (waiting for next month's credits):
-the rest of `c2-03` to `c2-10` and `d2-06` to `d2-10` (13 cases), 323 files, about 29,200 credits. Every
+the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02` (15 cases), 405 files, about 36,500 credits. Every
 speaker in them is already cast.
 
 ## Recording more
@@ -53,7 +53,7 @@ Never spend credits without Kelbo's yes and a quote (see `CLAUDE.md`).
    `voice_id`, `direction`). `tests/voice.test.ts` fails while a recorded line
    has no voice. Don't reuse a voice another character already has.
 2. `node tools/voice-sheet.ts <case id>` writes the case's
-   `voice-sheet.csv`: one row per file with the exact text sent, the voice,
+   `voice-sheet.csv` (a shared second-chance file gets both chairs' lines): one row per file with the exact text sent, the voice,
    the plan and a credit estimate, and prints the totals.
 3. Generate the planned rows (`plan` is `key`, `bark` or `library`) that
    aren't in `public/voice/timings.json` yet, one take each (three for the

@@ -1136,6 +1136,62 @@
       "status": "cast",
       "voice": "Liam - Conversational South East UK",
       "voice_id": "v7O9mv7bFwcJWzbi7zc4"
+    },
+    "ruud": {
+      "name": "Denise Ruud",
+      "direction": "The accused, 52, retired school secretary. Prim and flustered; can't believe she's in a courtroom.",
+      "status": "cast",
+      "voice": "Bennett - Friendly, Smart Narrator",
+      "voice_id": "bmAn0TLASQN7ctGBMHgN"
+    },
+    "dufresne": {
+      "name": "Grant Dufresne",
+      "direction": "The complainant, 44, strata council president. Officious, sure of himself, loves a bylaw.",
+      "status": "cast",
+      "voice": "Mark - ConvoAI",
+      "voice_id": "1SM7GgM6IMuvQlz2BwM3"
+    },
+    "vass": {
+      "name": "Shelby Vass",
+      "direction": "Building manager, Quarter Street Lofts. Brisk and organized; the fob log is her bible.",
+      "status": "cast",
+      "voice": "Jen - Calm, Confident, and Conversational",
+      "voice_id": "QLAlOeRuLwKX0skeTR7R"
+    },
+    "ashworth": {
+      "name": "Tom Ashworth",
+      "direction": "Resident, Quarter Street Lofts, walks his dog at night. Easygoing, a little rambling, honest.",
+      "status": "cast",
+      "voice": "Andrew J Griffin",
+      "voice_id": "SF9uvIlY93SJRMdV5jeP"
+    },
+    "kuzyk": {
+      "name": "Walter Kuzyk",
+      "direction": "The accused, 58, retired power lineman, curling skip. Gruff, proud, short fuse he regrets.",
+      "status": "cast",
+      "voice": "Charley",
+      "voice_id": "k11eEqQB8mytYnx5Rg6O"
+    },
+    "mawhinney": {
+      "name": "Barry Mawhinney",
+      "direction": "The complainant, 61, the other skip. Needling and self-righteous; plays the victim well.",
+      "status": "cast",
+      "voice": "John North - Warm Northerner",
+      "voice_id": "7rQX8r6PVq3gfJ8rZzyE"
+    },
+    "mendes": {
+      "name": "Carla Mendes",
+      "direction": "Manager, Carrow Granite Club. Diplomatic, tired of both skips, careful with the camera footage.",
+      "status": "cast",
+      "voice": "Turkesa- The Dynamic Narrator",
+      "voice_id": "A2YXU4WQdM14YT3hVcji"
+    },
+    "oakes": {
+      "name": "Trish Oakes",
+      "direction": "Mr. Mawhinney's vice, eleven years on his rink. Loyal but honest; won't lie for him.",
+      "status": "cast",
+      "voice": "Apple - Hip, fun, relatable & conversational narrator",
+      "voice_id": "rhKGiHCLeAC5KPBEZiUq"
     }
   }
 }
