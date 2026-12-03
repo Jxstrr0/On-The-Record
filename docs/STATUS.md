@@ -37,6 +37,10 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.33.1.0.** The 3D courtroom picks one of the
+  recorded takes for objections and rulings (`.t2`, `.t3`), the way the text
+  view's play buttons do, so they don't repeat word for word.
+
 - **3 December 2026, 0.33.0.0.** Crown stage 2, case 7: R. v. Okoro
   (c2-07-second-man), in front of Lisle with Haldane defending, difficulty
   4. Two men robbed Old Market Liquor; Hask caught Cody Lauzon with the
