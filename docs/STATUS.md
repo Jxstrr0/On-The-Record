@@ -41,6 +41,9 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.52.2.0.** The home screen's two still pictures
+  (`public/home/court-wide.webp`, `court-tall.webp`) are re-rendered from the
+  final-quality courtroom bake, from the same shots as the live backdrop.
 - **3 December 2026, 0.52.1.0.** Final-quality light bake for the Provincial
   Court, the stage 1 office and the Crown office (full samples, denoised), in
   place of the preview bake. The memento shelves get a third tier, and the
