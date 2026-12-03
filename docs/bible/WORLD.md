@@ -69,7 +69,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Bearing Tags** | Maker of small GPS trackers; accounts tied to an email and a card. | c2-04 |
 | **Carrow Transit** | The city buses. The night 9 runs from Westbank General past the care homes on the west side; operators sit behind a safety screen. The 4 runs along Gault Street through the Flats; buses carry forward cameras (c2-08). | d2-05 |
 | **Holloway Yard & Snow** | Gordon Holloway's landscaping and snow-clearing business; the crew wear dark parkas with reflective stripes. | c2-05 |
-| **Northline Grain Terminal** | Grain terminal in Ironbridge; fleet fuel cards kept in a locked box in the scale house; a yard fuel book since September. | c2-06 |
+| **Northline Grain Terminal** | Grain terminal in Ironbridge; fleet fuel cards kept in a locked box in the scale house; a yard fuel book since September. Its HR manager, Fleur Sorlie, offered Vaughn Lockhart a safety coordinator job and withdrew it after a call from Prairie Gate (s4-02b). | c2-06, s4-02b |
 | **Ironbridge Cardlock** | Commercial fuel station in Ironbridge; forty trucking companies; a pump camera since December. | c2-06 |
 | **Basaraba Jewellers** | In the Tamblyn Road strip since the 1990s; a safe room against the back wall, a rear camera that catches the edge of the next unit's door. Broken into over an Easter long weekend through a crawl hole from unit 4. The strip's lease (clause 14) allows renovation only between 10 p.m. and 7 a.m. | d3-09b |
 | **Kavanagh Haul** | One white cube van with the name and phone number on the side; one driver, Nolan Kavanagh. | d3-09b |
@@ -130,6 +130,8 @@ Provincial Police, which has a marine unit on the lake.
 | **Lodestar Life** | Life insurer; agents in strip-mall offices who sell to the same families for decades. Raising cover needs only the insured's signature. | s4-01a |
 | **Northmark Nurse Line** | The province's free phone line to a registered nurse; every call is logged with the time, length and the advice given. | s4-01a |
 | **Carrow Public Schools transportation** | Runs the city's school buses from a yard in Ironbridge; safe-driving pins every year; a dispatch desk. | s4-01b |
+| **Carrow International Airport** | The city's airport. Border services officers run primary and secondary inspection; the secondary area has cameras with no sound and a temporary exhibit locker that doesn't lock. Ramp agents move bags from planes to the belts. In May of the year of s4-02a, two ramp agents were charged with pulling loaded bags of unknowing passengers off the line before customs; the ring marked those bags with an orange dot on the carry handle at the airport down south. | s4-02a |
+| **Prairie Gate Grain** | Grain company with a terminal in Ironbridge beside the rail yards: bins, a conveyor gallery across their tops, bucket elevators. A housekeeping rule of one-eighth of an inch of dust. Lockout sheets kept in a binder in the millwright shop, with columns for who isolated, who verified at the machine and the safety manager's review the next morning. Badge readers log every entry. | s4-02b |
 
 ## The justice system (simplified on purpose)
 
