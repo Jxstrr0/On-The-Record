@@ -1,0 +1,1550 @@
+{
+  "id": "d3-03b-the-crossing",
+  "title": "Okeke v. Northline Rail",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: a wrongful death claim against a railway",
+    "summary": "At 10:20 on a November night, Chidi Okeke, 43, a pharmacist, drove his hatchback over the Range Road 210 level crossing east of Ironbridge on his way home from a late shift. A loaded Northline Rail grain train hit the driver's side at 70 kilometres an hour. He died at the scene. The crossing has a crossbuck sign and nothing else: no lights, no bells, no gates. His widow, Ngozi, sues the railway for herself and their two children. She has to prove it on the balance of probabilities.",
+    "client": "ngozi",
+    "prepDays": 6,
+    "lines": [
+      "d3-03b.intake.amadi.01",
+      "d3-03b.intake.player.01",
+      "d3-03b.intake.amadi.02",
+      "d3-03b.intake.ngozi.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-03b.outcome.venn.01",
+      "d3-03b.outcome.ngozi.01",
+      "d3-03b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-03b.outcome.venn.02",
+      "d3-03b.outcome.ngozi.02",
+      "d3-03b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-03b.outcome.venn.03",
+      "d3-03b.outcome.ngozi.03",
+      "d3-03b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "ngozi",
+      "name": "Ngozi Okeke",
+      "role": "your client, 41, Chidi Okeke's widow"
+    },
+    {
+      "id": "rempel",
+      "name": "Bettina Rempel",
+      "role": "school bus driver, 30 years on the Range Road 210 route"
+    },
+    {
+      "id": "wollaston",
+      "name": "Ivor Wollaston",
+      "role": "traffic safety engineer"
+    },
+    {
+      "id": "sigurdson",
+      "name": "Ewan Sigurdson",
+      "role": "locomotive engineer, Northline Rail"
+    },
+    {
+      "id": "isfeld",
+      "name": "Calvin Isfeld",
+      "role": "railway sightline consultant"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:speed"
+    ],
+    "themes": [
+      {
+        "id": "stop-look",
+        "label": "Stop, look, listen",
+        "issues": [
+          "driver"
+        ],
+        "lines": [
+          "d3-03b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "horn",
+        "label": "The horn sounded",
+        "issues": [
+          "horn"
+        ],
+        "lines": [
+          "d3-03b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "low-traffic",
+        "label": "A quiet crossing",
+        "issues": [
+          "crossing"
+        ],
+        "lines": [
+          "d3-03b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "crossing",
+      "name": "A dangerous crossing",
+      "question": "Was the crossing so dangerous that Northline should have put up lights or cleared the sightline?",
+      "start": 39
+    },
+    {
+      "id": "horn",
+      "name": "The horn",
+      "question": "Did the train fail to sound its horn when its own rules required?",
+      "start": 34
+    },
+    {
+      "id": "driver",
+      "name": "Not his fault",
+      "question": "Was the crash not Chidi's own fault?",
+      "start": 52
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-ngozi",
+        "label": "Meet Ngozi at home",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Two kids and a pharmacy shift schedule.",
+        "summary": "Chidi worked the 2-to-10 shift at the Westbank General pharmacy and drove home on Range Road 210 every night. He'd told Ngozi twice that year that \"the trains come out of nowhere at that crossing\". His phone was in his jacket on the back seat.",
+        "reveals": [
+          "fact:out-of-nowhere",
+          "fact:phone-back"
+        ],
+        "lines": [
+          "d3-03b.lead.ngozi.01"
+        ]
+      },
+      {
+        "id": "recorder",
+        "label": "Get the locomotive's event recorder",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Speed, brakes and horn, by the second.",
+        "summary": "The horn sounded 9 seconds before the crossing, two short blasts and a long. Northline's own rule is 15 to 20 seconds, starting at the whistle post a quarter-mile out: at 70, that's 13 seconds. The emergency brake went on 2 seconds before impact.",
+        "reveals": [
+          "ev:recorder",
+          "fact:late-horn"
+        ],
+        "lines": [
+          "d3-03b.lead.player.01"
+        ]
+      },
+      {
+        "id": "crossing-file",
+        "label": "Get the regulator's file on the crossing",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Northmark Transport reviews crossings.",
+        "summary": "A 2019 Northmark Transport safety review of Range Road 210 recommended flashing lights and bells: \"sightline to the east obstructed by private grain bins; high-speed unit trains.\" Northline replied that the work was \"deferred pending traffic study\". No study was ever done.",
+        "reveals": [
+          "ev:crossing-review"
+        ],
+        "lines": [
+          "d3-03b.lead.player.02"
+        ]
+      },
+      {
+        "id": "site",
+        "label": "Stand at the crossing at night",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Venn grew up on grid roads.",
+        "summary": "From the stop line, eastbound headlights would show around the bins at about 400 metres, but a train's headlight is aimed down the track, not at you. With the bins in the way, you see it at about 250 metres: at 70 kilometres an hour, under 13 seconds. The crossbuck's reflective sheeting is peeling.",
+        "reveals": [
+          "fact:bins",
+          "fact:sightline"
+        ],
+        "lines": [
+          "d3-03b.lead.player.03"
+        ]
+      },
+      {
+        "id": "bus",
+        "label": "Talk to the school bus driver on the route",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She crosses twice a day.",
+        "summary": "Bettina Rempel has driven the Range Road 210 school bus for thirty years and stops at the crossing with the door open twice a day. She's reported three near misses to Northline since 2018, the last one in writing: \"You can't see east past Kozak's bins. Somebody's going to die.\"",
+        "reveals": [
+          "fact:near-misses"
+        ],
+        "lines": [
+          "d3-03b.lead.rempel.01"
+        ]
+      },
+      {
+        "id": "airbag",
+        "label": "Read the car's airbag module",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Marr will.",
+        "summary": "The car's crash data: 22 kilometres an hour at impact, and braking hard 1.5 seconds before. The module also records a full stop, zero for 3 seconds, about 10 seconds earlier: at the stop line.",
+        "reveals": [
+          "ev:airbag",
+          "fact:stopped"
+        ],
+        "lines": [
+          "d3-03b.lead.player.04"
+        ]
+      },
+      {
+        "id": "northline-pr",
+        "label": "Ask Northline for a comment",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Their press office.",
+        "summary": "\"Northline Rail extends its sympathies and is cooperating fully with the regulator. Safety is our top priority.\" Nothing more.",
+        "reveals": [],
+        "lines": [
+          "d3-03b.lead.player.05"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [],
+  "offer": {
+    "label": "Settle for $650,000",
+    "terms": "Northline pays Ngozi and the children $650,000 and their costs, with no admission of liability and a confidentiality clause.",
+    "pressure": {
+      "ids": [
+        "ev:recorder",
+        "ev:crossing-review",
+        "fact:near-misses",
+        "ev:airbag"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-03b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "careful-man",
+      "label": "A careful man at a blind crossing",
+      "summary": "Chidi stopped, looked, and started across a crossing where you can't see an eastbound train until it's nearly on you.",
+      "themes": [
+        {
+          "id": "stopped",
+          "label": "He stopped",
+          "issues": [
+            "driver"
+          ],
+          "lines": [
+            "d3-03b.opening.player.01"
+          ]
+        },
+        {
+          "id": "blind",
+          "label": "You can't see it coming",
+          "issues": [
+            "crossing"
+          ],
+          "lines": [
+            "d3-03b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own-rules",
+      "label": "They broke their own rules",
+      "summary": "Northline's horn sounded nine seconds out when its rule says fifteen, at a crossing its regulator told it to light five years ago.",
+      "requires": [
+        "ev:recorder"
+      ],
+      "shift": {
+        "horn": 4
+      },
+      "themes": [
+        {
+          "id": "nine-seconds",
+          "label": "Nine seconds, not fifteen",
+          "issues": [
+            "horn"
+          ],
+          "lines": [
+            "d3-03b.opening.player.03"
+          ]
+        },
+        {
+          "id": "deferred",
+          "label": "\"Deferred\"",
+          "issues": [
+            "crossing"
+          ],
+          "lines": [
+            "d3-03b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "somebody-die",
+      "label": "\"Somebody's going to die\"",
+      "summary": "The railway was warned in writing, three times, by a school bus driver, and once by the regulator.",
+      "requires": [
+        "fact:near-misses"
+      ],
+      "shift": {
+        "crossing": 4
+      },
+      "themes": [
+        {
+          "id": "three-letters",
+          "label": "Three letters",
+          "issues": [
+            "crossing"
+          ],
+          "lines": [
+            "d3-03b.opening.player.05"
+          ]
+        },
+        {
+          "id": "pamphlet",
+          "label": "A pamphlet",
+          "issues": [
+            "crossing",
+            "horn"
+          ],
+          "lines": [
+            "d3-03b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ngozi",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ngo-careful",
+          "topic": "A careful driver",
+          "lines": [
+            "d3-03b.direct.player.01",
+            "d3-03b.direct.ngozi.01"
+          ],
+          "effects": {
+            "driver": 5
+          }
+        },
+        {
+          "id": "ngo-nowhere",
+          "topic": "Out of nowhere",
+          "lines": [
+            "d3-03b.direct.player.02",
+            "d3-03b.direct.ngozi.02"
+          ],
+          "effects": {
+            "crossing": 5
+          }
+        },
+        {
+          "id": "ngo-kids",
+          "topic": "The children",
+          "lines": [
+            "d3-03b.direct.player.03",
+            "d3-03b.direct.ngozi.03"
+          ],
+          "effects": {
+            "driver": 3
+          }
+        },
+        {
+          "id": "ngo-phone",
+          "topic": "The phone",
+          "lines": [
+            "d3-03b.direct.player.04",
+            "d3-03b.direct.ngozi.04"
+          ],
+          "effects": {
+            "driver": 5
+          },
+          "requires": [
+            "fact:phone-back"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ngo-x-tired",
+          "kind": "question",
+          "topic": "A late shift",
+          "lines": [
+            "d3-03b.cross.marr.01",
+            "d3-03b.cross.ngozi.01"
+          ],
+          "effects": {
+            "driver": -3
+          }
+        },
+        {
+          "id": "ngo-x-press",
+          "kind": "press",
+          "topic": "He knew",
+          "lines": [
+            "d3-03b.cross.marr.02",
+            "d3-03b.cross.ngozi.02"
+          ],
+          "effects": {
+            "driver": -5
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-03b.cross.ngozi.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rempel",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 65,
+      "credibility": 80,
+      "requires": [
+        "lead:bus"
+      ],
+      "direct": [
+        {
+          "id": "rem-bins",
+          "topic": "Kozak's bins",
+          "lines": [
+            "d3-03b.direct.player.05",
+            "d3-03b.direct.rempel.01"
+          ],
+          "effects": {
+            "crossing": 7
+          }
+        },
+        {
+          "id": "rem-letters",
+          "topic": "The letters",
+          "lines": [
+            "d3-03b.direct.player.06",
+            "d3-03b.direct.rempel.02"
+          ],
+          "effects": {
+            "crossing": 7
+          }
+        },
+        {
+          "id": "rem-horn",
+          "topic": "The horn",
+          "lines": [
+            "d3-03b.direct.player.07",
+            "d3-03b.direct.rempel.03"
+          ],
+          "effects": {
+            "horn": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rem-x-bus",
+          "kind": "question",
+          "topic": "Door open",
+          "lines": [
+            "d3-03b.cross.marr.03",
+            "d3-03b.cross.rempel.01"
+          ],
+          "effects": {
+            "driver": 3
+          }
+        },
+        {
+          "id": "rem-x-safe",
+          "kind": "question",
+          "topic": "Thirty years",
+          "lines": [
+            "d3-03b.cross.marr.04",
+            "d3-03b.cross.rempel.02"
+          ],
+          "effects": {
+            "crossing": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "wollaston",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:site"
+      ],
+      "direct": [
+        {
+          "id": "wol-sightline",
+          "topic": "The sightline",
+          "lines": [
+            "d3-03b.direct.player.08",
+            "d3-03b.direct.wollaston.01"
+          ],
+          "effects": {
+            "crossing": 9
+          }
+        },
+        {
+          "id": "wol-headlight",
+          "topic": "The headlight",
+          "lines": [
+            "d3-03b.direct.player.09",
+            "d3-03b.direct.wollaston.02"
+          ],
+          "effects": {
+            "driver": 5,
+            "crossing": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "wol-x-standard",
+          "kind": "question",
+          "topic": "The regulator's minimum",
+          "lines": [
+            "d3-03b.cross.marr.05",
+            "d3-03b.cross.wollaston.01"
+          ],
+          "effects": {
+            "crossing": -3
+          }
+        },
+        {
+          "id": "wol-x-paid",
+          "kind": "question",
+          "topic": "Retained by the plaintiff",
+          "lines": [
+            "d3-03b.cross.marr.06",
+            "d3-03b.cross.wollaston.02"
+          ],
+          "effects": {
+            "crossing": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sigurdson",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "sig-horn",
+          "topic": "The horn",
+          "lines": [
+            "d3-03b.direct.marr.01",
+            "d3-03b.direct.sigurdson.01"
+          ],
+          "effects": {
+            "horn": -7
+          }
+        },
+        {
+          "id": "sig-nothing",
+          "topic": "Nothing to do",
+          "lines": [
+            "d3-03b.direct.marr.02",
+            "d3-03b.direct.sigurdson.02"
+          ],
+          "effects": {
+            "driver": -5
+          }
+        },
+        {
+          "id": "sig-looked",
+          "topic": "He didn't look",
+          "lines": [
+            "d3-03b.direct.marr.03",
+            "d3-03b.direct.sigurdson.03"
+          ],
+          "effects": {
+            "driver": -5
+          },
+          "objection": "speculation"
+        }
+      ],
+      "cross": [
+        {
+          "id": "sig-x-post",
+          "kind": "impeach",
+          "topic": "The whistle post",
+          "lines": [
+            "d3-03b.cross.player.01",
+            "d3-03b.cross.sigurdson.01"
+          ],
+          "effects": {
+            "horn": 8
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "ev:recorder"
+          ],
+          "after": "said:sig-horn"
+        },
+        {
+          "id": "sig-x-bins",
+          "kind": "question",
+          "topic": "The bins",
+          "lines": [
+            "d3-03b.cross.player.02",
+            "d3-03b.cross.sigurdson.02"
+          ],
+          "effects": {
+            "crossing": 6
+          },
+          "requires": [
+            "fact:bins"
+          ]
+        },
+        {
+          "id": "sig-x-press",
+          "kind": "press",
+          "topic": "Looking at what?",
+          "lines": [
+            "d3-03b.cross.player.03",
+            "d3-03b.cross.sigurdson.03"
+          ],
+          "effects": {
+            "horn": 6
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-03b.cross.sigurdson.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-03b.broken.sigurdson.01"
+        ],
+        "effects": {
+          "horn": 9,
+          "driver": 4
+        }
+      }
+    },
+    {
+      "id": "isfeld",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "isf-visible",
+          "topic": "Visible",
+          "lines": [
+            "d3-03b.direct.marr.04",
+            "d3-03b.direct.isfeld.01"
+          ],
+          "effects": {
+            "driver": -6
+          }
+        },
+        {
+          "id": "isf-standard",
+          "topic": "Met the standard",
+          "lines": [
+            "d3-03b.direct.marr.05",
+            "d3-03b.direct.isfeld.02"
+          ],
+          "effects": {
+            "crossing": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "isf-x-bins",
+          "kind": "question",
+          "topic": "Past the bins",
+          "lines": [
+            "d3-03b.cross.player.04",
+            "d3-03b.cross.isfeld.01"
+          ],
+          "effects": {
+            "driver": 6,
+            "crossing": 4
+          },
+          "requires": [
+            "fact:sightline"
+          ]
+        },
+        {
+          "id": "isf-x-review",
+          "kind": "question",
+          "topic": "The 2019 review",
+          "lines": [
+            "d3-03b.cross.player.05",
+            "d3-03b.cross.isfeld.02"
+          ],
+          "effects": {
+            "crossing": 6
+          },
+          "requires": [
+            "ev:crossing-review"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "recorder-ex",
+      "name": "the locomotive event recorder",
+      "description": "Horn: 9.1 seconds before the crossing (rule: 15 to 20, from the whistle post). Speed 70 km/h. Emergency brake 2.0 seconds before impact.",
+      "side": "claim",
+      "through": [
+        "sigurdson",
+        "isfeld"
+      ],
+      "effects": {
+        "horn": 8
+      },
+      "requires": [
+        "ev:recorder"
+      ],
+      "lines": [
+        "d3-03b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "review-ex",
+      "name": "Northmark Transport's 2019 crossing review",
+      "description": "\"Recommend flashing lights and bells. Sightline to the east obstructed by private grain bins; high-speed unit trains.\" Northline reply: \"Deferred pending traffic study.\"",
+      "side": "claim",
+      "through": [
+        "isfeld",
+        "sigurdson"
+      ],
+      "effects": {
+        "crossing": 8
+      },
+      "requires": [
+        "ev:crossing-review"
+      ],
+      "lines": [
+        "d3-03b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "airbag-ex",
+      "name": "the car's crash data",
+      "description": "Full stop (0 km/h) for 3 seconds about 10 seconds before impact. Braking 1.5 seconds before impact. 22 km/h at impact.",
+      "side": "claim",
+      "through": [
+        "isfeld",
+        "ngozi"
+      ],
+      "effects": {
+        "driver": 7
+      },
+      "requires": [
+        "ev:airbag"
+      ],
+      "lines": [
+        "d3-03b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "photo-ex",
+      "name": "the crossbuck in daylight",
+      "description": "A daytime photo of the crossing from the stop line: crossbuck upright, the track visible a long way west, the bins to the east.",
+      "side": "defence",
+      "through": [
+        "isfeld",
+        "rempel"
+      ],
+      "effects": {
+        "driver": -5,
+        "crossing": -3
+      },
+      "lines": [
+        "d3-03b.exhibit.marr.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-nine",
+      "party": "claim",
+      "label": "Nine seconds, not fifteen",
+      "issue": "horn",
+      "delta": 7,
+      "needs": [
+        "exhibit:recorder-ex"
+      ],
+      "lines": [
+        "d3-03b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-post",
+      "party": "claim",
+      "label": "\"Like always\"",
+      "issue": "horn",
+      "delta": 7,
+      "needs": [
+        "impeached:sig-x-post"
+      ],
+      "lines": [
+        "d3-03b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-review",
+      "party": "claim",
+      "label": "\"Deferred\"",
+      "issue": "crossing",
+      "delta": 8,
+      "needs": [
+        "exhibit:review-ex"
+      ],
+      "lines": [
+        "d3-03b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-letters",
+      "party": "claim",
+      "label": "\"Somebody's going to die\"",
+      "issue": "crossing",
+      "delta": 6,
+      "needs": [
+        "said:rem-letters"
+      ],
+      "lines": [
+        "d3-03b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-stopped",
+      "party": "claim",
+      "label": "He stopped",
+      "issue": "driver",
+      "delta": 8,
+      "needs": [
+        "exhibit:airbag-ex"
+      ],
+      "lines": [
+        "d3-03b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-bins",
+      "party": "claim",
+      "label": "Past the bins",
+      "issue": "driver",
+      "delta": 6,
+      "needs": [
+        "said:isf-x-bins"
+      ],
+      "lines": [
+        "d3-03b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-look",
+      "party": "defence",
+      "label": "A driver who looks",
+      "issue": "driver",
+      "delta": -6,
+      "needs": [
+        "said:isf-visible"
+      ],
+      "lines": [
+        "d3-03b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-horn",
+      "party": "defence",
+      "label": "Two shorts and a long",
+      "issue": "horn",
+      "delta": -5,
+      "needs": [
+        "said:sig-horn"
+      ],
+      "lines": [
+        "d3-03b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-standard",
+      "party": "defence",
+      "label": "Every requirement",
+      "issue": "crossing",
+      "delta": -6,
+      "needs": [
+        "said:isf-standard"
+      ],
+      "lines": [
+        "d3-03b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-daylight",
+      "party": "defence",
+      "label": "Plain to see",
+      "issue": "driver",
+      "delta": -4,
+      "needs": [
+        "exhibit:photo-ex"
+      ],
+      "lines": [
+        "d3-03b.closing.marr.04"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-03b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-03b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-03b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "d3-03b.recall.marr.01"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "railway-count",
+    "name": "A child's drawing of a crossbuck",
+    "description": "Crayon on a pharmacy notepad: a white X on a pole, and underneath, in a seven-year-old's capitals, NUMBER 41. Ngozi's daughter counts them the way her father taught her. She asked that you have this one."
+  },
+  "lines": [
+    {
+      "id": "d3-03b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Marr for the railway. Northline will spend whatever it takes, because if this crossing needed lights, so do four hundred others."
+    },
+    {
+      "id": "d3-03b.intake.player.01",
+      "speaker": "player",
+      "text": "No lights, no gates, a dark grid road and a grain train. What's Marr's answer?"
+    },
+    {
+      "id": "d3-03b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "The same as every railway's: the train blew its horn, the sign was there, and the driver should have stopped. Prove any of that wrong."
+    },
+    {
+      "id": "d3-03b.intake.ngozi.01",
+      "speaker": "ngozi",
+      "text": "He drove that road every night for six years. He was careful. He used to make the kids count the railway signs.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Every locomotive has an event recorder. Speed, throttle, brakes, horn, to the tenth of a second. Marr will have it. We need it too."
+    },
+    {
+      "id": "d3-03b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "The railway's operating rules say exactly when the horn must sound before a public crossing. If they didn't follow their own rules, that's negligence on its face."
+    },
+    {
+      "id": "d3-03b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Venn grew up out past Greyhorn. He knows what a grid road looks like at night. Don't explain it to him; show him."
+    },
+    {
+      "id": "d3-03b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I've adjusted my rates since our last meeting. Upward. For opponents like you."
+    },
+    {
+      "id": "d3-03b.opening.marr.01",
+      "speaker": "marr",
+      "text": "My Lord, a crossbuck means one thing to every driver in Northmark: a train may be coming. Look."
+    },
+    {
+      "id": "d3-03b.opening.marr.02",
+      "speaker": "marr",
+      "text": "The locomotive sounded its horn. The recorder proves it."
+    },
+    {
+      "id": "d3-03b.opening.marr.03",
+      "speaker": "marr",
+      "text": "Eighty cars a day. A crossbuck is what the regulator requires for a crossing like this."
+    },
+    {
+      "id": "d3-03b.lead.ngozi.01",
+      "speaker": "ngozi",
+      "text": "He said, \"you can't see them until they're on you.\" I said, so stop. He said he did stop. Every night."
+    },
+    {
+      "id": "d3-03b.lead.player.01",
+      "speaker": "player",
+      "text": "Nine seconds, not fifteen. They blew past their own whistle post and sounded it late."
+    },
+    {
+      "id": "d3-03b.lead.player.02",
+      "speaker": "player",
+      "text": "\"Recommend lights. Sightline obstructed.\" 2019. Northline wrote back \"deferred\". The traffic study never happened."
+    },
+    {
+      "id": "d3-03b.lead.player.03",
+      "speaker": "player",
+      "text": "Two hundred and fifty metres of view, past a row of grain bins. A train covers that in thirteen seconds. You'd need to be looking at exactly the right moment."
+    },
+    {
+      "id": "d3-03b.lead.rempel.01",
+      "speaker": "rempel",
+      "text": "Three times I wrote to them. The last one I said somebody's going to die. They sent me a pamphlet about crossing safety."
+    },
+    {
+      "id": "d3-03b.lead.player.04",
+      "speaker": "player",
+      "text": "He stopped. Three full seconds at the stop line. Then he started across and saw it too late to get clear."
+    },
+    {
+      "id": "d3-03b.lead.player.05",
+      "speaker": "player",
+      "text": "Sympathies and a priority. Marr's not letting anyone talk to us."
+    },
+    {
+      "id": "d3-03b.offer.marr.01",
+      "speaker": "marr",
+      "text": "Six hundred and fifty thousand, confidential. The children are provided for, and nobody has to hear the recorder read aloud. I'd advise your client to consider the children."
+    },
+    {
+      "id": "d3-03b.opening.player.01",
+      "speaker": "player",
+      "text": "Chidi Okeke stopped at that crossing. He looked. He did everything the sign asks."
+    },
+    {
+      "id": "d3-03b.opening.player.02",
+      "speaker": "player",
+      "text": "From the stop line, a row of grain bins hides an eastbound train until it is thirteen seconds away."
+    },
+    {
+      "id": "d3-03b.opening.player.03",
+      "speaker": "player",
+      "text": "Northline's own rule: sound the horn at the whistle post, fifteen seconds out. They sounded it at nine."
+    },
+    {
+      "id": "d3-03b.opening.player.04",
+      "speaker": "player",
+      "text": "In 2019 the regulator told Northline to put lights here. Northline wrote one word back: deferred."
+    },
+    {
+      "id": "d3-03b.opening.player.05",
+      "speaker": "player",
+      "text": "A school bus driver wrote to Northline three times. The last letter said: somebody is going to die."
+    },
+    {
+      "id": "d3-03b.opening.player.06",
+      "speaker": "player",
+      "text": "Northline's answer to her was a pamphlet about crossing safety."
+    },
+    {
+      "id": "d3-03b.direct.player.01",
+      "speaker": "player",
+      "text": "What kind of driver was Chidi?"
+    },
+    {
+      "id": "d3-03b.direct.ngozi.01",
+      "speaker": "ngozi",
+      "text": "Careful. Boring. He drove the speed limit on the highway and people honked at him."
+    },
+    {
+      "id": "d3-03b.direct.player.02",
+      "speaker": "player",
+      "text": "Did he ever talk about the crossing?"
+    },
+    {
+      "id": "d3-03b.direct.ngozi.02",
+      "speaker": "ngozi",
+      "text": "Twice that year. He said the trains come out of nowhere there. You can't see them till they're on you."
+    },
+    {
+      "id": "d3-03b.direct.player.03",
+      "speaker": "player",
+      "text": "How are the children?"
+    },
+    {
+      "id": "d3-03b.direct.ngozi.03",
+      "speaker": "ngozi",
+      "text": "Our son won't get in a car at night. Our daughter counts the railway signs out loud, the way he taught her. Every one.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03b.direct.player.04",
+      "speaker": "player",
+      "text": "Where did Chidi keep his phone when he drove?"
+    },
+    {
+      "id": "d3-03b.direct.ngozi.04",
+      "speaker": "ngozi",
+      "text": "In his jacket, on the back seat. Always. That's where the police found it."
+    },
+    {
+      "id": "d3-03b.cross.marr.01",
+      "speaker": "marr",
+      "text": "He'd worked an eight-hour shift and was driving home at 10:20 at night, Mrs. Okeke."
+    },
+    {
+      "id": "d3-03b.cross.ngozi.01",
+      "speaker": "ngozi",
+      "text": "He'd done that every night for six years."
+    },
+    {
+      "id": "d3-03b.cross.marr.02",
+      "speaker": "marr",
+      "text": "He told you himself the trains came out of nowhere. He knew it was dangerous, and he drove it every night anyway."
+    },
+    {
+      "id": "d3-03b.cross.ngozi.02",
+      "speaker": "ngozi",
+      "text": "It was the road home. What was he supposed to do, not come home?",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03b.cross.ngozi.03",
+      "speaker": "ngozi",
+      "text": "He knew to be careful. He was careful."
+    },
+    {
+      "id": "d3-03b.direct.player.05",
+      "speaker": "player",
+      "text": "What do you see looking east from the stop line?"
+    },
+    {
+      "id": "d3-03b.direct.rempel.01",
+      "speaker": "rempel",
+      "text": "Kozak's grain bins. Six of them. You can't see a train past them until it's nearly at the crossing, and I sit up high."
+    },
+    {
+      "id": "d3-03b.direct.player.06",
+      "speaker": "player",
+      "text": "Did you tell Northline?"
+    },
+    {
+      "id": "d3-03b.direct.rempel.02",
+      "speaker": "rempel",
+      "text": "Three times since 2018. The last time in writing: \"Somebody's going to die.\""
+    },
+    {
+      "id": "d3-03b.direct.player.07",
+      "speaker": "player",
+      "text": "Do the trains sound their horn in time?"
+    },
+    {
+      "id": "d3-03b.direct.rempel.03",
+      "speaker": "rempel",
+      "text": "Half the time they blow it right on top of you. I've had my heart in my mouth with forty kids on board."
+    },
+    {
+      "id": "d3-03b.cross.marr.03",
+      "speaker": "marr",
+      "text": "You stop with your door open and listen, Ms. Rempel. A car driver can do the same."
+    },
+    {
+      "id": "d3-03b.cross.rempel.01",
+      "speaker": "rempel",
+      "text": "You can't hear a train past a closed car window and a heater, not at night. You can barely hear it with the door open."
+    },
+    {
+      "id": "d3-03b.cross.marr.04",
+      "speaker": "marr",
+      "text": "Thirty years over that crossing and you've never been hit."
+    },
+    {
+      "id": "d3-03b.cross.rempel.02",
+      "speaker": "rempel",
+      "text": "Because I go across it like it's going to kill me. I shouldn't have to."
+    },
+    {
+      "id": "d3-03b.direct.player.08",
+      "speaker": "player",
+      "text": "What's the sightline from the stop line?"
+    },
+    {
+      "id": "d3-03b.direct.wollaston.01",
+      "speaker": "wollaston",
+      "text": "About 250 metres to the east, because of the bins. The standard for a 70-kilometre train is about 400. It's a crossing that needs lights."
+    },
+    {
+      "id": "d3-03b.direct.player.09",
+      "speaker": "player",
+      "text": "Wouldn't a driver see the locomotive's headlight?"
+    },
+    {
+      "id": "d3-03b.direct.wollaston.02",
+      "speaker": "wollaston",
+      "text": "It's aimed down the track. From the side, behind bins, at night, you see a glow, if you're looking exactly there."
+    },
+    {
+      "id": "d3-03b.cross.marr.05",
+      "speaker": "marr",
+      "text": "The regulator's minimum for a crossing with eighty cars a day is a crossbuck. This crossing met the minimum."
+    },
+    {
+      "id": "d3-03b.cross.wollaston.01",
+      "speaker": "wollaston",
+      "text": "It met the minimum for a crossing with a clear sightline. It doesn't have one."
+    },
+    {
+      "id": "d3-03b.cross.marr.06",
+      "speaker": "marr",
+      "text": "You were retained by the plaintiff."
+    },
+    {
+      "id": "d3-03b.cross.wollaston.02",
+      "speaker": "wollaston",
+      "text": "I was. I measured with a tape. The tape wasn't retained by anyone."
+    },
+    {
+      "id": "d3-03b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The event recorder from locomotive NR 4412."
+    },
+    {
+      "id": "d3-03b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The regulator's 2019 review of the Range Road 210 crossing, and Northline's reply."
+    },
+    {
+      "id": "d3-03b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The crash data from Mr. Okeke's car."
+    },
+    {
+      "id": "d3-03b.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "The crossing, photographed from the stop line. In daylight, My Lord, the track is plain to see."
+    },
+    {
+      "id": "d3-03b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Did you sound the horn for the Range Road 210 crossing?"
+    },
+    {
+      "id": "d3-03b.direct.sigurdson.01",
+      "speaker": "sigurdson",
+      "text": "Two shorts and a long, like always."
+    },
+    {
+      "id": "d3-03b.direct.marr.02",
+      "speaker": "marr",
+      "text": "Could you have stopped?"
+    },
+    {
+      "id": "d3-03b.direct.sigurdson.02",
+      "speaker": "sigurdson",
+      "text": "A loaded grain train takes a kilometre and a half to stop. When the car started across, nothing in this world could have stopped us."
+    },
+    {
+      "id": "d3-03b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Did the driver look your way?"
+    },
+    {
+      "id": "d3-03b.direct.sigurdson.03",
+      "speaker": "sigurdson",
+      "text": "He never looked. He drove straight out like we weren't there."
+    },
+    {
+      "id": "d3-03b.cross.player.01",
+      "speaker": "player",
+      "text": "Your recorder: the horn starts 9.1 seconds out. Your rule says start at the whistle post, a quarter-mile back: 13 seconds at your speed. Like always?"
+    },
+    {
+      "id": "d3-03b.cross.sigurdson.01",
+      "speaker": "sigurdson",
+      "text": "I... it's what the box says. I'd have said I blew at the post.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-03b.cross.player.02",
+      "speaker": "player",
+      "text": "From your cab, could you see a car at the stop line past the grain bins?"
+    },
+    {
+      "id": "d3-03b.cross.sigurdson.02",
+      "speaker": "sigurdson",
+      "text": "Not till we were nearly on it. It's a bad one. We all say so."
+    },
+    {
+      "id": "d3-03b.cross.player.03",
+      "speaker": "player",
+      "text": "If you didn't reach the horn till nine seconds out, Mr. Sigurdson, what were you looking at at the whistle post?"
+    },
+    {
+      "id": "d3-03b.cross.sigurdson.03",
+      "speaker": "sigurdson",
+      "text": "The track. I was watching the track.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-03b.cross.sigurdson.04",
+      "speaker": "sigurdson",
+      "text": "I've run that line eleven years. I know where the posts are."
+    },
+    {
+      "id": "d3-03b.broken.sigurdson.01",
+      "speaker": "sigurdson",
+      "text": "I had the train orders open on the console. There was a speed change coming at Ironbridge and I was reading it. I looked up and blew it and he was already rolling. I see his car every night. Every night.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Was the train visible to a driver who looked?"
+    },
+    {
+      "id": "d3-03b.direct.isfeld.01",
+      "speaker": "isfeld",
+      "text": "A locomotive headlight at night is visible for well over a kilometre down the track. A driver who looks will see it."
+    },
+    {
+      "id": "d3-03b.direct.marr.05",
+      "speaker": "marr",
+      "text": "Did the crossing meet the standard?"
+    },
+    {
+      "id": "d3-03b.direct.isfeld.02",
+      "speaker": "isfeld",
+      "text": "It met every regulatory requirement for a crossing of its traffic level."
+    },
+    {
+      "id": "d3-03b.cross.player.04",
+      "speaker": "player",
+      "text": "Visible down the track, Mr. Isfeld. From the stop line, looking east, past six grain bins?"
+    },
+    {
+      "id": "d3-03b.cross.isfeld.01",
+      "speaker": "isfeld",
+      "text": "I measured from the track, not from the stop line. Past the bins, the view would be shorter."
+    },
+    {
+      "id": "d3-03b.cross.player.05",
+      "speaker": "player",
+      "text": "The regulator recommended lights here in 2019. Did you read that before you said the crossing met the standard?"
+    },
+    {
+      "id": "d3-03b.cross.isfeld.02",
+      "speaker": "isfeld",
+      "text": "I wasn't given it."
+    },
+    {
+      "id": "d3-03b.closing.player.01",
+      "speaker": "player",
+      "text": "Northline's own box says the horn came at nine seconds. Its own rule says fifteen."
+    },
+    {
+      "id": "d3-03b.closing.player.02",
+      "speaker": "player",
+      "text": "The engineer told you he blew it at the post, like always. The recorder says he didn't."
+    },
+    {
+      "id": "d3-03b.closing.player.03",
+      "speaker": "player",
+      "text": "The regulator said: lights. Northline said: deferred. Chidi Okeke paid for the deferral."
+    },
+    {
+      "id": "d3-03b.closing.player.04",
+      "speaker": "player",
+      "text": "A school bus driver wrote to them three times. Somebody is going to die. Somebody did."
+    },
+    {
+      "id": "d3-03b.closing.player.05",
+      "speaker": "player",
+      "text": "The car's own data: a full stop, three seconds, at the line. He did what the sign asks."
+    },
+    {
+      "id": "d3-03b.closing.player.06",
+      "speaker": "player",
+      "text": "The railway's expert measured from the track. From where Chidi sat, the bins hid the train."
+    },
+    {
+      "id": "d3-03b.closing.marr.01",
+      "speaker": "marr",
+      "text": "A locomotive headlight shows for a kilometre. A driver who looks will see it."
+    },
+    {
+      "id": "d3-03b.closing.marr.02",
+      "speaker": "marr",
+      "text": "The horn sounded. The engineer told you so, and so does the recorder."
+    },
+    {
+      "id": "d3-03b.closing.marr.03",
+      "speaker": "marr",
+      "text": "The crossing met every requirement the regulator sets for its traffic."
+    },
+    {
+      "id": "d3-03b.closing.marr.04",
+      "speaker": "marr",
+      "text": "The track is plain to see from the stop line."
+    },
+    {
+      "id": "d3-03b.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Northline was told in 2019 that this crossing needed lights, and was warned again by those who used it. Its train sounded its horn late, contrary to its own rules. Mr. Okeke stopped, looked, and could not see what was hidden from him. Judgment for the plaintiffs, with damages as assessed and costs."
+    },
+    {
+      "id": "d3-03b.outcome.ngozi.01",
+      "speaker": "ngozi",
+      "text": "The kids can go to university. He'd have liked that more than anything you could say about him in there. Thank you."
+    },
+    {
+      "id": "d3-03b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Northmark Transport phoned this afternoon. They're reviewing every crossing with a deferred recommendation. Marr's client is going to be buying a lot of lights."
+    },
+    {
+      "id": "d3-03b.outcome.venn.02",
+      "speaker": "venn",
+      "text": "Northline was negligent, but I find Mr. Okeke bears part of the responsibility for entering the crossing when he did. Damages are apportioned."
+    },
+    {
+      "id": "d3-03b.outcome.ngozi.02",
+      "speaker": "ngozi",
+      "text": "Part his fault. He stopped. I'll never believe it was his fault.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Enough for the children, and a judgment the regulator can read. It's not nothing. It doesn't feel like enough, either."
+    },
+    {
+      "id": "d3-03b.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The crossing met the regulator's requirements and the horn was sounded. I'm not satisfied the railway's conduct caused this collision. The claim is dismissed."
+    },
+    {
+      "id": "d3-03b.outcome.ngozi.03",
+      "speaker": "ngozi",
+      "text": "So it was nobody. A train came out of nowhere and it was nobody.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-03b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Marr will offer to waive costs, for the children. Take it. Then appeal the horn finding.",
+      "emotion": "stern"
+    }
+  ]
+}
