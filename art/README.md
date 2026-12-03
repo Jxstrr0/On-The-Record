@@ -13,16 +13,31 @@ Blender download works:
     python3 art/court/corner.py --quality preview
     blender -b -P art/court/corner.py -- --quality preview
 
-Downloads (Poly Haven textures, Rocketbox files) are cached in `art/out/tmp/`,
-which git ignores.
+Then pack the raw exports for the game:
+
+    node tools/pack.mjs
+
+The scripts write raw files to `art/out/tmp/raw/` (git ignores `art/out/tmp/`,
+which also caches the Poly Haven and Rocketbox downloads). The pack step
+compresses them into `public/proof/`: meshopt geometry, face shapes stored
+sparse, room textures and the lightmap as KTX2 (they stay compressed on the
+phone's GPU). That cut the test from 4.4 MB to 2.1 MB.
+
+### Without a computer
+
+Actions → **Build 3D** → Run workflow, on any branch except `main`. It runs
+Blender 5.3.0 (checked against Blender's published checksum), packs, and
+commits the new files to that branch. Pushes made by the workflow don't
+start the pull request's checks by themselves; the next push does.
 
 ## What's here
 
 | Script | Makes |
 | --- | --- |
 | `lib/kit.py` | Shared helpers: box-built geometry, materials, Poly Haven fetch, lightmap unwrap, Cycles bake, denoise, previews, glTF export |
-| `court/corner.py` | The pipeline-proof courtroom corner: `public/proof/court/` (glb, lightmap PNG, manifest) and Cycles previews in `out/court/` |
-| `people/build.py` | One talking character from a Rocketbox avatar: `public/proof/people/<id>.glb` plus a manifest of face shapes and clips |
+| `court/corner.py` | The pipeline-proof courtroom corner: glb, lightmap and manifest, plus Cycles previews in `out/court/` |
+| `people/build.py` | One talking character from a Rocketbox avatar: a glb plus a manifest of face shapes and clips |
+| `../tools/pack.mjs` | Compresses the raw exports into `public/proof/` |
 
 ## How the light works
 

@@ -10,6 +10,8 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { el } from '../ui/dom.ts';
 import { visemeTrack, type VisemeKey } from './visemes.ts';
@@ -83,8 +85,9 @@ export async function startProof(root: HTMLElement): Promise<void> {
   const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 60);
   const target = new THREE.Vector3();
 
-  const loader = new GLTFLoader();
-  const texLoader = new THREE.TextureLoader();
+  // Files are packed by tools/pack.mjs: meshopt geometry, KTX2 textures.
+  const ktx2 = new KTX2Loader().setTranscoderPath(`${base}basis/`).detectSupport(renderer);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
   const dir = `${base}proof/`;
   let manifest: CornerManifest;
   let person: PersonManifest;
@@ -100,7 +103,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
 
   const [room, lightmap, witness] = await Promise.all([
     loader.loadAsync(`${dir}court/${manifest.files.glb}`),
-    manifest.baked ? texLoader.loadAsync(`${dir}court/${manifest.files.lightmap}`) : Promise.resolve(null),
+    manifest.baked ? ktx2.loadAsync(`${dir}court/${manifest.files.lightmap}`) : Promise.resolve(null),
     loader.loadAsync(`${dir}people/${person.glb}`),
   ]);
 

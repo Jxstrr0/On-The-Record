@@ -10,11 +10,11 @@ fixed cameras.
 
 (or `blender -b -P art/court/corner.py -- --quality preview`)
 
-Writes:
-    public/proof/court/corner.glb            static room, uv0 = texture, uv1 = lightmap
-    public/proof/court/corner_lightmap.png   light only, divided by `lightmapScale`
-    public/proof/court/corner.json           manifest: scale, cameras (three.js coordinates)
-    art/out/court/corner-<camera>.jpg        Cycles previews for review
+Writes (then run `node tools/pack.mjs` to compress them for the game):
+    art/out/tmp/raw/court/corner.glb            static room, uv0 = texture, uv1 = lightmap
+    art/out/tmp/raw/court/corner_lightmap.png   light only, divided by `lightmapScale`
+    art/out/tmp/raw/court/corner.json           manifest: scale, cameras (three.js coordinates)
+    art/out/court/corner-<camera>.jpg           Cycles previews for review (committed)
 """
 
 from __future__ import annotations
@@ -32,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import kit  # noqa: E402
 
 ROOT = kit.ART.parent
-OUT_GAME = ROOT / "public" / "proof" / "court"
+# Raw exports; tools/pack.mjs compresses them into public/proof/court/.
+OUT_GAME = kit.ART / "out" / "tmp" / "raw" / "court"
 OUT_PREVIEW = kit.ART / "out" / "court"
 
 QUALITY = {

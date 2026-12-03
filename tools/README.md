@@ -6,6 +6,7 @@
   win, partial and loss rates.
 
 - `shots.cjs`: screenshot tour of the text prototype (needs Playwright).
+- `pack.mjs`: compresses the Blender exports in `art/out/tmp/raw/` into `public/proof/` (see `art/README.md`).
 - `proof-shots.cjs`: screenshots of the 3D test (`?proof=1`) at phone and desktop sizes.
 
 The case validator lives in `game/rules/validate.ts` and runs in the tests.
