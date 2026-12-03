@@ -12,10 +12,10 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | --- | --- |
 | Repo layout, checks, Pages deploy | Done (0.0.1.0) |
 | Custom domain ontherecord.longlight.games | DNS live (longlight-assets #107); waiting on GitHub's HTTPS certificate |
-| Lombard visual review | Not started |
+| Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Pipeline proof (headless Blender room corner, talking character) | Not started |
+| Pipeline proof (headless Blender room corner, talking character) | First pass on the live site at `?proof=1`; the voiced line waits on a quote and Kelbo's yes |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 
@@ -27,6 +27,21 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026.** Pipeline proof, first pass. `art/court/corner.py`
+  builds a Provincial Court corner (witness box, bench on its dais, clerk's
+  desk, counsel table, ash panelling, the arms of Northmark, clerestory and a
+  light well) in headless Blender, bakes a 1024 px Cycles lightmap (lighting
+  only, denoised) in about two minutes on four cores, and exports a 1.5 MB
+  glb. `art/people/build.py` turns Rocketbox Business_Female_01 into a
+  2.3 MB glb with 15 visemes, blinks and expressions, and three motion
+  capture clips retargeted to it. The game opens both at `?proof=1`:
+  three fixed cameras, the room drawn unlit with its lightmap (12 to 13
+  draw calls), the witness lit live, idle/talk/listen clips, blinks, eyes
+  and head that follow the camera, and mouth shapes from the text with
+  placeholder timing. Still to do: one voiced line (needs an ElevenLabs
+  quote and a yes), Draco/KTX2 packing, a bake workflow in Actions, and a
+  measurement on a real mid-range phone.
 
 - **3 December 2026, 0.1.0.0.** Case 1 playable in text on the phone: case
   file, case board with prep days, pretrial (offer, theory, motion), the

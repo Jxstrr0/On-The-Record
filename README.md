@@ -15,6 +15,10 @@ firm, to the bench.
 - `VERSION` is the build number players see. Changing it on `main` makes a
   GitHub Release.
 - `CREDITS.md` lists every outside asset and its licence.
+- The 3D test (courtroom corner and one talking witness) is at
+  https://ontherecord.longlight.games/?proof=1, also linked from the title
+  card. Its scenes are built by the Python scripts in `art/` (see
+  `art/README.md`), never by hand in Blender.
 
 ## Running it
 

@@ -27,6 +27,7 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
       el('p', { class: 'title__line' }, 'Every verdict goes on your record. Your record is your career.'),
       el('p', { class: 'title__status' }, 'Text prototype: the trial rules with no graphics yet. Play it to see if the trial is fun.'),
       el('div', { class: 'stack' }, play, restart),
+      el('p', { class: 'title__extra' }, el('a', { href: '?proof=1' }, 'See the 3D courtroom test')),
       el(
         'footer',
         { class: 'title__foot' },
