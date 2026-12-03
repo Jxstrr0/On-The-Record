@@ -48,6 +48,8 @@ scenes in `career/stages.json`. Extra packs of files go in `packs/`.
 | `s4-01b-the-waiting-room` | Shared, 4 (plaintiff, both paths) | Sabourin v. Westbank General | Medical negligence (a missed stroke) |
 | `s4-02a-the-lining` | Shared, 4 (defence chair, both paths) | R. v. Quillan | Importing cocaine (four kilos in a suitcase lining; jury) |
 | `s4-02b-the-terminal` | Shared, 4 (plaintiff, both paths) | Lockhart v. Prairie Gate Grain | Wrongful dismissal after a safety report (corporate) |
+| `s4-03a-the-takeover` | Shared, 4 (defence chair, both paths) | R. v. Castellane | Insider trading (a tip on a cabin dock, or a plan made before it; jury) |
+| `s4-03b-the-heater` | Shared, 4 (plaintiff, both paths) | Roebuck v. Hearthline Appliances | Product liability (a space heater fire and a seven-year-old) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
