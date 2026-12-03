@@ -1,0 +1,1845 @@
+{
+  "id": "c3-03a-the-clinic",
+  "title": "R. v. Somers",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud over $5,000",
+    "summary": "Pearl Lacroix drives the night 9 for Carrow Transit. In March her benefits statement showed fourteen physiotherapy visits at Somers Physio & Sport in Westbank, $1,190 of them, over the three weeks she spent in Westbank General after her knee replacement. She hadn't been to the clinic since the autumn. Borealis Group Benefits, which runs the transit workers' plan, pulled sixty patient files from the clinic and found visits billed with no appointment behind them in forty-one. Their investigator puts the loss over three years at about $212,000. The clinic's owner, Meredith Somers, 46, says every visit billed was a real treatment, including the weekly phone check-ins on patients' home exercise programs, and that her front desk did the billing anyway.",
+    "client": "lacroix",
+    "prepDays": 7,
+    "lines": [
+      "c3-03a.intake.crake.01",
+      "c3-03a.intake.player.01",
+      "c3-03a.intake.crake.02",
+      "c3-03a.intake.crake.03",
+      "c3-03a.intake.lacroix.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-03a.outcome.rao.01",
+      "c3-03a.outcome.lacroix.01",
+      "c3-03a.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-03a.outcome.rao.02",
+      "c3-03a.outcome.lacroix.02",
+      "c3-03a.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-03a.outcome.rao.03",
+      "c3-03a.outcome.lacroix.03",
+      "c3-03a.outcome.crake.03"
+    ],
+    "loss": [
+      "c3-03a.outcome.rao.04",
+      "c3-03a.outcome.somers.01",
+      "c3-03a.outcome.lacroix.04",
+      "c3-03a.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "lacroix",
+      "name": "Pearl Lacroix",
+      "role": "Carrow Transit operator, 61, a patient of the clinic"
+    },
+    {
+      "id": "kostecki",
+      "name": "Danica Kostecki",
+      "role": "investigator, Borealis Group Benefits"
+    },
+    {
+      "id": "unger",
+      "name": "Brynn Unger",
+      "role": "front desk manager, Somers Physio & Sport"
+    },
+    {
+      "id": "friesen",
+      "name": "Iona Friesen",
+      "role": "physiotherapist, formerly at Somers Physio & Sport"
+    },
+    {
+      "id": "haugland",
+      "name": "Det. Cst. Ingrid Haugland",
+      "role": "Carrow Police Service, financial crimes"
+    },
+    {
+      "id": "somers",
+      "name": "Meredith Somers",
+      "role": "the accused, 46, physiotherapist and clinic owner"
+    },
+    {
+      "id": "dorrance",
+      "name": "Arnie Dorrance",
+      "role": "a patient of the clinic, 72"
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "ev:complaint",
+      "fact:sampling",
+      "fact:sticky"
+    ],
+    "themes": [
+      {
+        "id": "a-sample",
+        "label": "A sample, not proof",
+        "issues": [
+          "billed"
+        ],
+        "lines": [
+          "c3-03a.opening.marr.01"
+        ]
+      },
+      {
+        "id": "a-login",
+        "label": "Her login, not her hand",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c3-03a.opening.marr.02"
+        ]
+      },
+      {
+        "id": "check-ins",
+        "label": "Treatment by telephone",
+        "issues": [
+          "dishonest"
+        ],
+        "lines": [
+          "c3-03a.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "billed",
+      "name": "Phantom visits",
+      "question": "Did the clinic bill Borealis more than $5,000 for visits that never happened?",
+      "start": 53
+    },
+    {
+      "id": "who",
+      "name": "Whose hand",
+      "question": "Was it Meredith Somers who submitted the false claims?",
+      "start": 48
+    },
+    {
+      "id": "dishonest",
+      "name": "Dishonest",
+      "question": "Did she know the claims were false, rather than honestly believe they were proper?",
+      "start": 55
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:complaint"
+    ],
+    "leads": [
+      {
+        "id": "lacroix",
+        "label": "Meet Pearl Lacroix",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She brings her hospital discharge papers.",
+        "summary": "Pearl was admitted to Westbank General on February 26 and discharged on March 17. Somers Physio & Sport billed for her on fourteen dates in between, most weekdays, \"manual therapy, 45 minutes\". She'd seen Meredith Somers in the autumn for a sore shoulder, six visits, and stopped. Nobody from the clinic ever phoned her about exercises. \"I'd remember. I don't get a lot of phone calls.\"",
+        "reveals": [
+          "ev:hospital"
+        ],
+        "lines": [
+          "c3-03a.lead.lacroix.01"
+        ]
+      },
+      {
+        "id": "borealis",
+        "label": "Get Borealis's investigation report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "How did they get to $212,000?",
+        "summary": "Danica Kostecki pulled sixty files at random from the 330 transit workers the clinic billed Borealis for in three years. In forty-one she found visits billed with no appointment in the clinic's book: 412 visits, $38,600. Borealis multiplied that up across all 330 to get $212,000. Her own report has a line in it the defence will love: the plan's statistician wrote that the projection \"is suitable for recovery purposes, not for proof of any individual claim\".",
+        "reveals": [
+          "ev:borealis"
+        ],
+        "lines": [
+          "c3-03a.lead.kostecki.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:sampling"
+          ],
+          "note": "The Borealis statistician's note: the $212,000 projection \"is suitable for recovery purposes, not for proof of any individual claim\"."
+        }
+      },
+      {
+        "id": "book",
+        "label": "Compare the appointment book to the claims",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The clinic kept a paper book as well.",
+        "summary": "The clinic's paper appointment book and the scheduling screen agree with each other and not with the claims. For the sixty sampled patients, 412 billed visits have no appointment on either. Some billed visits fall on Sundays and on Christmas Day, when the clinic was closed and the alarm log shows nobody came in.",
+        "reveals": [
+          "ev:book"
+        ],
+        "lines": [
+          "c3-03a.lead.player.01"
+        ]
+      },
+      {
+        "id": "audit",
+        "label": "Get the billing software's audit log",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Whose login, what time, from where.",
+        "summary": "Every claim in the sample with no appointment behind it was submitted under the login MSOMERS. Seventy per cent went in between 10 p.m. and 1 a.m., from an internet address registered to Meredith Somers's home in Calder Heights. The front desk logs in as BUNGER and works days; her claims match the book.",
+        "reveals": [
+          "ev:audit"
+        ],
+        "lines": [
+          "c3-03a.lead.player.02"
+        ]
+      },
+      {
+        "id": "unger",
+        "label": "Interview the front desk manager",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Brynn Unger has run the desk for four years.",
+        "summary": "Brynn did the day's billing at the desk, visit by visit, from the book. She's honest about the sticky note: the MSOMERS password was on a note on the back office monitor \"for when the system kicked us out\". She's also clear about the rest. Meredith told her, two years ago, to stop billing \"plan visits\" and leave them for her: \"I'll batch those at night.\" Brynn never saw what got batched.",
+        "reveals": [
+          "ev:unger"
+        ],
+        "lines": [
+          "c3-03a.lead.unger.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:sticky"
+          ],
+          "note": "Brynn Unger's statement: the MSOMERS password was on a sticky note on the back office monitor."
+        }
+      },
+      {
+        "id": "friesen",
+        "label": "Find the physio who left",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Iona Friesen quit last summer.",
+        "summary": "Iona Friesen worked at the clinic for two years. In her last month Meredith asked her to sign treatment notes for twenty patients she'd \"seen on the home program\". Iona hadn't seen them; some she'd never met. She refused, and gave notice the same week. She kept the list.",
+        "reveals": [
+          "ev:friesen"
+        ],
+        "lines": [
+          "c3-03a.lead.friesen.01"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Follow the clinic's money",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A production order for the accounts.",
+        "summary": "Borealis paid the clinic by direct deposit. Over three years the clinic's patient count went down by a fifth and its Borealis deposits went up by half. Meredith Somers paid off a cottage at Duckwater Lake eighteen months early, in one $96,000 payment, from the clinic account.",
+        "reveals": [
+          "ev:money"
+        ],
+        "lines": [
+          "c3-03a.lead.player.03"
+        ]
+      },
+      {
+        "id": "college",
+        "label": "Ask the physiotherapy college about complaints",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Any history?",
+        "summary": "The college has no complaints on file about Meredith Somers. Twenty-two years in practice, clean. It tells you nothing about the billing.",
+        "reveals": [],
+        "lines": [
+          "c3-03a.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-summary",
+      "label": "Admit Kostecki's summary chart of the sixty files",
+      "argument": "Sixty patient files, 2,300 claims and two appointment systems are too many to put to Her Ladyship one at a time. The Crown asks to file a summary chart: every billed visit in the sample beside the book entry for that day, or the blank. The files behind it have been disclosed and are in the courtroom for the defence to check any line.",
+      "requires": [
+        "ev:book"
+      ],
+      "grantedLines": [
+        "c3-03a.motion.rao.01"
+      ],
+      "deniedLines": [
+        "c3-03a.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea on the sample",
+    "terms": "Somers pleads guilty to fraud over $5,000 on the $38,600 proven in the sixty sampled files, repays that amount before sentencing, and undertakes not to practise for two years. The Crown abandons the $212,000 projection.",
+    "pressure": {
+      "ids": [
+        "ev:audit",
+        "ev:unger",
+        "ev:friesen",
+        "ev:money"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c3-03a.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-hospital",
+      "label": "She was in hospital",
+      "summary": "Pearl Lacroix was in a hospital bed for every one of the fourteen visits billed in her name. Nobody honestly bills manual therapy for a woman who isn't there.",
+      "shift": {
+        "billed": 2
+      },
+      "themes": [
+        {
+          "id": "in-a-bed",
+          "label": "In a hospital bed",
+          "issues": [
+            "billed",
+            "dishonest"
+          ],
+          "lines": [
+            "c3-03a.opening.player.01"
+          ]
+        },
+        {
+          "id": "one-file",
+          "label": "Start with one file",
+          "issues": [
+            "billed"
+          ],
+          "lines": [
+            "c3-03a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "night-batches",
+      "label": "The night batches",
+      "summary": "The false claims weren't the front desk's. They went in under Somers's own login, late at night, from her home, after she told the desk to leave the \"plan visits\" to her.",
+      "requires": [
+        "ev:audit"
+      ],
+      "shift": {
+        "who": 3
+      },
+      "themes": [
+        {
+          "id": "after-ten",
+          "label": "After ten at night",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c3-03a.opening.player.03"
+          ]
+        },
+        {
+          "id": "batch-those",
+          "label": "\"I'll batch those at night\"",
+          "issues": [
+            "who",
+            "dishonest"
+          ],
+          "lines": [
+            "c3-03a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cottage",
+      "label": "Fewer patients, more money",
+      "summary": "The clinic saw fewer patients every year and billed Borealis more, and the difference paid off a lake cottage.",
+      "requires": [
+        "ev:money"
+      ],
+      "shift": {
+        "dishonest": 2
+      },
+      "themes": [
+        {
+          "id": "fewer-more",
+          "label": "Fewer patients, more money",
+          "issues": [
+            "billed",
+            "dishonest"
+          ],
+          "lines": [
+            "c3-03a.opening.player.05"
+          ]
+        },
+        {
+          "id": "duckwater",
+          "label": "Ninety-six thousand at once",
+          "issues": [
+            "dishonest"
+          ],
+          "lines": [
+            "c3-03a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "lacroix",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "lac-bed",
+          "topic": "In hospital",
+          "lines": [
+            "c3-03a.direct.player.01",
+            "c3-03a.direct.lacroix.01"
+          ],
+          "effects": {
+            "billed": 4,
+            "dishonest": 2
+          },
+          "requires": [
+            "ev:hospital"
+          ]
+        },
+        {
+          "id": "lac-call",
+          "topic": "A phone call?",
+          "lines": [
+            "c3-03a.direct.player.02",
+            "c3-03a.direct.lacroix.02"
+          ],
+          "effects": {
+            "dishonest": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lac-x-shoulder",
+          "kind": "question",
+          "topic": "Her shoulder",
+          "lines": [
+            "c3-03a.cross.marr.01",
+            "c3-03a.cross.lacroix.01"
+          ],
+          "effects": {
+            "dishonest": -2
+          }
+        },
+        {
+          "id": "lac-x-press",
+          "kind": "press",
+          "topic": "Fourteen",
+          "lines": [
+            "c3-03a.cross.marr.02",
+            "c3-03a.cross.lacroix.02"
+          ],
+          "effects": {
+            "who": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-03a.cross.lacroix.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kostecki",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "kos-sample",
+          "topic": "The sample",
+          "lines": [
+            "c3-03a.direct.player.03",
+            "c3-03a.direct.kostecki.01"
+          ],
+          "effects": {
+            "billed": 5
+          },
+          "requires": [
+            "ev:borealis"
+          ]
+        },
+        {
+          "id": "kos-chart",
+          "topic": "The chart",
+          "lines": [
+            "c3-03a.direct.player.04",
+            "c3-03a.direct.kostecki.02"
+          ],
+          "effects": {
+            "billed": 5,
+            "dishonest": 2
+          },
+          "requires": [
+            "granted:admit-summary"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kos-x-projection",
+          "kind": "impeach",
+          "topic": "Recovery purposes",
+          "lines": [
+            "c3-03a.cross.marr.03",
+            "c3-03a.cross.kostecki.01"
+          ],
+          "effects": {
+            "billed": -5
+          },
+          "composure": 15,
+          "credibility": 15,
+          "requires": [
+            "fact:sampling"
+          ],
+          "after": "said:kos-sample"
+        },
+        {
+          "id": "kos-x-paid",
+          "kind": "question",
+          "topic": "Borealis paid",
+          "lines": [
+            "c3-03a.cross.marr.04",
+            "c3-03a.cross.kostecki.02"
+          ],
+          "effects": {
+            "dishonest": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "unger",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:unger"
+      ],
+      "direct": [
+        {
+          "id": "ung-desk",
+          "topic": "The desk",
+          "lines": [
+            "c3-03a.direct.player.05",
+            "c3-03a.direct.unger.01"
+          ],
+          "effects": {
+            "who": 3
+          }
+        },
+        {
+          "id": "ung-batch",
+          "topic": "\"I'll batch those\"",
+          "lines": [
+            "c3-03a.direct.player.06",
+            "c3-03a.direct.unger.02"
+          ],
+          "effects": {
+            "who": 5,
+            "dishonest": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ung-x-sticky",
+          "kind": "impeach",
+          "topic": "The sticky note",
+          "lines": [
+            "c3-03a.cross.marr.05",
+            "c3-03a.cross.unger.01"
+          ],
+          "effects": {
+            "who": -6
+          },
+          "composure": 20,
+          "credibility": 15,
+          "requires": [
+            "fact:sticky"
+          ],
+          "after": "said:ung-desk"
+        },
+        {
+          "id": "ung-x-job",
+          "kind": "press",
+          "topic": "Her job",
+          "lines": [
+            "c3-03a.cross.marr.06",
+            "c3-03a.cross.unger.02"
+          ],
+          "effects": {
+            "who": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-03a.cross.unger.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "friesen",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:friesen"
+      ],
+      "direct": [
+        {
+          "id": "fri-notes",
+          "topic": "The notes",
+          "lines": [
+            "c3-03a.direct.player.07",
+            "c3-03a.direct.friesen.01"
+          ],
+          "effects": {
+            "dishonest": 5,
+            "billed": 2
+          }
+        },
+        {
+          "id": "fri-quit",
+          "topic": "Why she left",
+          "lines": [
+            "c3-03a.direct.player.08",
+            "c3-03a.direct.friesen.02"
+          ],
+          "effects": {
+            "dishonest": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fri-x-program",
+          "kind": "question",
+          "topic": "Home programs",
+          "lines": [
+            "c3-03a.cross.marr.07",
+            "c3-03a.cross.friesen.01"
+          ],
+          "effects": {
+            "dishonest": -2
+          }
+        },
+        {
+          "id": "fri-x-leave",
+          "kind": "press",
+          "topic": "A grudge",
+          "lines": [
+            "c3-03a.cross.marr.08",
+            "c3-03a.cross.friesen.02"
+          ],
+          "effects": {
+            "dishonest": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-03a.cross.friesen.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haugland",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "hau-audit",
+          "topic": "The audit log",
+          "lines": [
+            "c3-03a.direct.player.09",
+            "c3-03a.direct.haugland.01"
+          ],
+          "effects": {
+            "who": 6,
+            "dishonest": 2
+          },
+          "requires": [
+            "ev:audit"
+          ]
+        },
+        {
+          "id": "hau-money",
+          "topic": "The money",
+          "lines": [
+            "c3-03a.direct.player.10",
+            "c3-03a.direct.haugland.02"
+          ],
+          "effects": {
+            "dishonest": 4
+          },
+          "requires": [
+            "ev:money"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "hau-x-house",
+          "kind": "question",
+          "topic": "Her house",
+          "lines": [
+            "c3-03a.cross.marr.09",
+            "c3-03a.cross.haugland.01"
+          ],
+          "effects": {
+            "who": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "dorrance",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "dor-calls",
+          "topic": "The calls",
+          "lines": [
+            "c3-03a.direct.marr.01",
+            "c3-03a.direct.dorrance.01"
+          ],
+          "effects": {
+            "dishonest": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "dor-x-billed",
+          "kind": "question",
+          "topic": "What was billed",
+          "lines": [
+            "c3-03a.cross.player.01",
+            "c3-03a.cross.dorrance.01"
+          ],
+          "effects": {
+            "dishonest": 4,
+            "billed": 2
+          }
+        },
+        {
+          "id": "dor-x-press",
+          "kind": "press",
+          "topic": "Ten minutes",
+          "lines": [
+            "c3-03a.cross.player.02",
+            "c3-03a.cross.dorrance.02"
+          ],
+          "effects": {
+            "dishonest": 2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-03a.cross.dorrance.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "somers",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "som-care",
+          "topic": "Care",
+          "lines": [
+            "c3-03a.direct.marr.02",
+            "c3-03a.direct.somers.01"
+          ],
+          "effects": {
+            "dishonest": -8
+          }
+        },
+        {
+          "id": "som-desk",
+          "topic": "The desk",
+          "lines": [
+            "c3-03a.direct.marr.03",
+            "c3-03a.direct.somers.02"
+          ],
+          "effects": {
+            "who": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "som-x-hospital",
+          "kind": "impeach",
+          "topic": "Bed two",
+          "lines": [
+            "c3-03a.cross.player.03",
+            "c3-03a.cross.somers.01"
+          ],
+          "effects": {
+            "billed": 4,
+            "dishonest": 5
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:hospital"
+          ],
+          "after": "said:som-care"
+        },
+        {
+          "id": "som-x-house",
+          "kind": "impeach",
+          "topic": "From your house",
+          "lines": [
+            "c3-03a.cross.player.04",
+            "c3-03a.cross.somers.02"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "composure": 25,
+          "credibility": 30,
+          "requires": [
+            "ev:audit"
+          ],
+          "after": "said:som-desk"
+        },
+        {
+          "id": "som-x-christmas",
+          "kind": "question",
+          "topic": "Christmas Day",
+          "lines": [
+            "c3-03a.cross.player.05",
+            "c3-03a.cross.somers.03"
+          ],
+          "effects": {
+            "billed": 3,
+            "dishonest": 3
+          },
+          "requires": [
+            "ev:book"
+          ]
+        },
+        {
+          "id": "som-x-iona",
+          "kind": "question",
+          "topic": "Iona's list",
+          "lines": [
+            "c3-03a.cross.player.06",
+            "c3-03a.cross.somers.04"
+          ],
+          "effects": {
+            "dishonest": 2
+          },
+          "requires": [
+            "ev:friesen"
+          ]
+        },
+        {
+          "id": "som-x-press",
+          "kind": "press",
+          "topic": "Forty-five minutes",
+          "lines": [
+            "c3-03a.cross.player.07",
+            "c3-03a.cross.somers.05"
+          ],
+          "effects": {
+            "dishonest": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-03a.cross.somers.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-03a.broken.somers.01"
+        ],
+        "effects": {
+          "dishonest": 8,
+          "who": 4,
+          "billed": 2
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "book-ex",
+      "name": "The appointment book",
+      "description": "Paper book and scheduling screen for the sixty sampled patients. 412 billed visits with no appointment on either. Billed visits on Sundays and on December 25; alarm log: no entry.",
+      "side": "claim",
+      "through": [
+        "kostecki",
+        "unger",
+        "somers"
+      ],
+      "effects": {
+        "billed": 4
+      },
+      "requires": [
+        "ev:book"
+      ],
+      "lines": [
+        "c3-03a.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "hospital-ex",
+      "name": "Pearl Lacroix's hospital record",
+      "description": "Westbank General: admitted February 26, discharged March 17. Same dates, Borealis claims from Somers Physio & Sport: 14 visits, \"manual therapy, 45 min\", $1,190.",
+      "side": "claim",
+      "through": [
+        "lacroix",
+        "kostecki"
+      ],
+      "effects": {
+        "billed": 4,
+        "dishonest": 2
+      },
+      "requires": [
+        "ev:hospital"
+      ],
+      "lines": [
+        "c3-03a.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "audit-ex",
+      "name": "The billing audit log",
+      "description": "Claims with no appointment in the sample: login MSOMERS, 100%. Submitted 10 p.m. to 1 a.m.: 70%. Internet address: registered to M. Somers, Calder Heights. Login BUNGER: weekdays, 8:30 a.m. to 5 p.m., every claim matches the book.",
+      "side": "claim",
+      "through": [
+        "haugland",
+        "unger",
+        "somers"
+      ],
+      "effects": {
+        "who": 6,
+        "dishonest": 2
+      },
+      "requires": [
+        "ev:audit"
+      ],
+      "lines": [
+        "c3-03a.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "list-ex",
+      "name": "Iona Friesen's list",
+      "description": "Twenty patient names in Friesen's handwriting, headed \"M. wants me to sign, never saw\". Nineteen of the twenty were billed to Borealis under Friesen's provider number, from the MSOMERS login, with no appointment in the book.",
+      "side": "claim",
+      "through": [
+        "friesen",
+        "somers"
+      ],
+      "effects": {
+        "dishonest": 5,
+        "who": 2
+      },
+      "requires": [
+        "ev:friesen"
+      ],
+      "lines": [
+        "c3-03a.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "cottage-ex",
+      "name": "The cottage payment",
+      "description": "Clinic operating account to Ferryman Credit Union, $96,000, \"mortgage payout, Duckwater cottage\", 18 months before term.",
+      "side": "claim",
+      "through": [
+        "haugland",
+        "somers"
+      ],
+      "effects": {
+        "dishonest": 3
+      },
+      "requires": [
+        "ev:money"
+      ],
+      "lines": [
+        "c3-03a.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "policy-ex",
+      "name": "The Borealis plan booklet",
+      "description": "Section 4: \"Physiotherapy: treatment provided by a registered physiotherapist.\" No definition of treatment; no mention of telephone follow-up either way.",
+      "side": "defence",
+      "through": [
+        "kostecki",
+        "somers"
+      ],
+      "effects": {
+        "dishonest": -4
+      },
+      "lines": [
+        "c3-03a.exhibit.marr.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-bed",
+      "party": "claim",
+      "label": "Bed two",
+      "issue": "billed",
+      "delta": 5,
+      "needs": [
+        "exhibit:hospital-ex"
+      ],
+      "lines": [
+        "c3-03a.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-night",
+      "party": "claim",
+      "label": "Her login, her house",
+      "issue": "who",
+      "delta": 6,
+      "needs": [
+        "exhibit:audit-ex"
+      ],
+      "lines": [
+        "c3-03a.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-list",
+      "party": "claim",
+      "label": "\"Never saw\"",
+      "issue": "dishonest",
+      "delta": 5,
+      "needs": [
+        "exhibit:list-ex"
+      ],
+      "lines": [
+        "c3-03a.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-sixty",
+      "party": "claim",
+      "label": "Sixty files",
+      "issue": "billed",
+      "delta": 4,
+      "needs": [
+        "exhibit:book-ex"
+      ],
+      "lines": [
+        "c3-03a.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-sample",
+      "party": "defence",
+      "label": "A sample",
+      "issue": "billed",
+      "delta": -5,
+      "needs": [
+        "impeached:kos-x-projection"
+      ],
+      "lines": [
+        "c3-03a.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-care",
+      "party": "defence",
+      "label": "She was caring for them",
+      "issue": "dishonest",
+      "delta": -6,
+      "needs": [
+        "said:dor-calls"
+      ],
+      "lines": [
+        "c3-03a.closing.marr.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-03a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-03a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-03a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-03-deposit"
+      ],
+      "lines": [
+        "c3-03a.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-03a.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c3-03a.recall.marr.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "benefits-statement",
+    "name": "Pearl Lacroix's benefits statement",
+    "description": "Her Borealis statement for March, the fourteen visits highlighted in yellow. Across the top, in blue pen: \"Read your statements. Thank you for reading mine.\""
+  },
+  "lines": [
+    {
+      "id": "c3-03a.intake.crake.01",
+      "speaker": "crake",
+      "text": "Rao, and Gideon Marr for Somers. A fraud file with a downtown firm on the other side. Marr will make you prove every dollar of that two hundred and twelve thousand, and he'll start with how Borealis got the number."
+    },
+    {
+      "id": "c3-03a.intake.player.01",
+      "speaker": "player",
+      "text": "Sixty files and an extrapolation."
+    },
+    {
+      "id": "c3-03a.intake.crake.02",
+      "speaker": "crake",
+      "text": "Which is fine for an insurer and not fine for a court. You don't need two hundred thousand. You need over five thousand, proven, and you need it to be her."
+    },
+    {
+      "id": "c3-03a.intake.crake.03",
+      "speaker": "crake",
+      "text": "The other thing Marr will do is make it a billing argument. Is a phone call a treatment? Let him have that fight on a few files. Don't let him have it on Pearl Lacroix's."
+    },
+    {
+      "id": "c3-03a.intake.lacroix.01",
+      "speaker": "lacroix",
+      "text": "Fourteen visits. I was lying in Westbank General with a drain in my knee. The only physio I saw was the one who made me walk to the bathroom.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Billing software keeps an audit log: whose login, what time, from where. Insurers never ask for it because they only want the money back. I'll ask for it."
+    },
+    {
+      "id": "c3-03a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Fraud is dishonesty and deprivation. Billing for a visit that never happened is both. What Marr needs is a reason she might have honestly believed the claims were true."
+    },
+    {
+      "id": "c3-03a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Rao reads exhibits. She'll want a summary she can hold in one hand and the files behind it in a box she can check. Give her both."
+    },
+    {
+      "id": "c3-03a.recall.player.01",
+      "speaker": "player",
+      "text": "Marr again. He got full restitution offered on the deposit file and called it a win. He'll offer restitution here too, on the smallest number he can find."
+    },
+    {
+      "id": "c3-03a.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. King's Bench suits you. Let's see whether it suits your arithmetic."
+    },
+    {
+      "id": "c3-03a.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. You'll find Justice Rao likes her numbers proven, not estimated. As do I."
+    },
+    {
+      "id": "c3-03a.opening.marr.01",
+      "speaker": "marr",
+      "text": "My Lady, the Crown's number comes from sixty files and a multiplication. My client is entitled to be tried on what she did, not on what an insurer estimates she might have done."
+    },
+    {
+      "id": "c3-03a.opening.marr.02",
+      "speaker": "marr",
+      "text": "The billing was done by the front desk, with a password written on a sticky note on the monitor."
+    },
+    {
+      "id": "c3-03a.opening.marr.03",
+      "speaker": "marr",
+      "text": "Ms. Somers phoned her patients every week to check their exercise programs. She billed for that care because she believed, reasonably, that it was care."
+    },
+    {
+      "id": "c3-03a.lead.lacroix.01",
+      "speaker": "lacroix",
+      "text": "Forty-five minutes of manual therapy, most weekdays. I had a drain in my knee and a roommate who sang. I'd have noticed.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.lead.kostecki.01",
+      "speaker": "kostecki",
+      "text": "The two hundred and twelve is a recovery number. The thirty-eight six is real. I'd stand on the thirty-eight."
+    },
+    {
+      "id": "c3-03a.lead.player.01",
+      "speaker": "player",
+      "text": "Christmas Day. Forty-five minutes of manual therapy, and the alarm never went off."
+    },
+    {
+      "id": "c3-03a.lead.player.02",
+      "speaker": "player",
+      "text": "Ten at night to one in the morning, from her house. The front desk goes home at five."
+    },
+    {
+      "id": "c3-03a.lead.unger.01",
+      "speaker": "unger",
+      "text": "The password was on a sticky note. I'm not going to pretend it wasn't. But I never billed a visit that wasn't in the book. I go home at five.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-03a.lead.friesen.01",
+      "speaker": "friesen",
+      "text": "She said it was paperwork. It was my name on twenty treatments I didn't do. I kept the list because I thought someone would ask one day.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-03a.lead.player.03",
+      "speaker": "player",
+      "text": "Fewer patients, more money, and a cottage paid off early."
+    },
+    {
+      "id": "c3-03a.lead.player.04",
+      "speaker": "player",
+      "text": "Twenty-two clean years. Marr will say it in his first sentence."
+    },
+    {
+      "id": "c3-03a.motion.rao.01",
+      "speaker": "rao",
+      "text": "The records are voluminous, the underlying files were disclosed and are here, and Mr. Marr can test any line he likes. The chart is admitted, for the sixty files only. Not one dollar of the projection."
+    },
+    {
+      "id": "c3-03a.motion.rao.02",
+      "speaker": "rao",
+      "text": "I'm not satisfied the defence has had a fair chance to check a summary this size. You'll take me through the files themselves, counsel."
+    },
+    {
+      "id": "c3-03a.offer.marr.01",
+      "speaker": "marr",
+      "text": "Thirty-eight thousand six hundred, repaid in full before sentencing, and she stops practising for two years. Borealis can chase the rest in civil court with their statistician. You get a conviction without asking Justice Rao to multiply."
+    },
+    {
+      "id": "c3-03a.opening.player.01",
+      "speaker": "player",
+      "text": "My Lady, Pearl Lacroix was in Westbank General with a drain in her knee for all fourteen of the visits billed in her name."
+    },
+    {
+      "id": "c3-03a.opening.player.02",
+      "speaker": "player",
+      "text": "The Crown doesn't ask you to multiply anything. Start with one file. Then look at sixty."
+    },
+    {
+      "id": "c3-03a.opening.player.03",
+      "speaker": "player",
+      "text": "Seven in ten of the false claims went in between ten at night and one in the morning, from the accused's own house."
+    },
+    {
+      "id": "c3-03a.opening.player.04",
+      "speaker": "player",
+      "text": "She told her front desk to stop billing plan visits. \"I'll batch those at night.\""
+    },
+    {
+      "id": "c3-03a.opening.player.05",
+      "speaker": "player",
+      "text": "Fewer patients through the door every year, and more money from Borealis every year."
+    },
+    {
+      "id": "c3-03a.opening.player.06",
+      "speaker": "player",
+      "text": "And a cottage at Duckwater Lake paid off in a single cheque."
+    },
+    {
+      "id": "c3-03a.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Lacroix, where were you between February 26 and March 17?"
+    },
+    {
+      "id": "c3-03a.direct.lacroix.01",
+      "speaker": "lacroix",
+      "text": "Westbank General, fourth floor, bed two. Knee replacement, then an infection. Three weeks."
+    },
+    {
+      "id": "c3-03a.direct.player.02",
+      "speaker": "player",
+      "text": "Did anyone from the clinic phone you about exercises?"
+    },
+    {
+      "id": "c3-03a.direct.lacroix.02",
+      "speaker": "lacroix",
+      "text": "Nobody from that clinic has phoned me since October. I'd remember. I don't get a lot of phone calls."
+    },
+    {
+      "id": "c3-03a.cross.marr.01",
+      "speaker": "marr",
+      "text": "Mrs. Lacroix, you were a patient of Ms. Somers in the autumn, and she did give you a home exercise program for your shoulder."
+    },
+    {
+      "id": "c3-03a.cross.lacroix.01",
+      "speaker": "lacroix",
+      "text": "Three stretches on a sheet of paper. Yes."
+    },
+    {
+      "id": "c3-03a.cross.marr.02",
+      "speaker": "marr",
+      "text": "You can't say from a hospital bed what was entered in a computer in Westbank, or by whom. You only know what your statement said."
+    },
+    {
+      "id": "c3-03a.cross.lacroix.02",
+      "speaker": "lacroix",
+      "text": "I know I wasn't there! That's the whole thing I know!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.cross.lacroix.03",
+      "speaker": "lacroix",
+      "text": "I don't know who typed it. I know I wasn't there."
+    },
+    {
+      "id": "c3-03a.direct.player.03",
+      "speaker": "player",
+      "text": "Ms. Kostecki, what did you find in the sixty files?"
+    },
+    {
+      "id": "c3-03a.direct.kostecki.01",
+      "speaker": "kostecki",
+      "text": "In forty-one of them, 412 billed visits with no appointment in the clinic's own book. Thirty-eight thousand six hundred dollars."
+    },
+    {
+      "id": "c3-03a.direct.player.04",
+      "speaker": "player",
+      "text": "Take Her Ladyship through the chart."
+    },
+    {
+      "id": "c3-03a.direct.kostecki.02",
+      "speaker": "kostecki",
+      "text": "Each line is a billed visit. Beside it, what the book says for that patient that day. Where the book is blank, the line is shaded. Christmas Day is on page eleven."
+    },
+    {
+      "id": "c3-03a.cross.marr.03",
+      "speaker": "marr",
+      "text": "Your own statistician wrote that the $212,000 \"is suitable for recovery purposes, not for proof of any individual claim\"."
+    },
+    {
+      "id": "c3-03a.cross.kostecki.01",
+      "speaker": "kostecki",
+      "text": "He did. That's why I'm here about the thirty-eight thousand, not the two hundred."
+    },
+    {
+      "id": "c3-03a.cross.marr.04",
+      "speaker": "marr",
+      "text": "Borealis approved and paid every one of these claims at the time. Your own system saw nothing wrong."
+    },
+    {
+      "id": "c3-03a.cross.kostecki.02",
+      "speaker": "kostecki",
+      "text": "Our system checks that a claim is filled in properly. It can't check that the patient was in the room."
+    },
+    {
+      "id": "c3-03a.direct.player.05",
+      "speaker": "player",
+      "text": "Ms. Unger, how did you bill visits?"
+    },
+    {
+      "id": "c3-03a.direct.unger.01",
+      "speaker": "unger",
+      "text": "At the desk, during the day, from the book. Patient comes in, I bill the visit. Patient doesn't come in, I don't."
+    },
+    {
+      "id": "c3-03a.direct.player.06",
+      "speaker": "player",
+      "text": "Did Ms. Somers ever tell you not to bill something?"
+    },
+    {
+      "id": "c3-03a.direct.unger.02",
+      "speaker": "unger",
+      "text": "About two years ago. She said leave the plan visits, the Borealis ones, to her. \"I'll batch those at night.\""
+    },
+    {
+      "id": "c3-03a.cross.marr.05",
+      "speaker": "marr",
+      "text": "Ms. Unger, Ms. Somers's password was on a sticky note on the back office monitor. Anyone in that clinic could have used it."
+    },
+    {
+      "id": "c3-03a.cross.unger.01",
+      "speaker": "unger",
+      "text": "It was there. Anyone could have. Not from her house at eleven at night, though.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-03a.cross.marr.06",
+      "speaker": "marr",
+      "text": "The clinic's closed. You lost your job when this started. You'd like it to be anyone's fault but the front desk's."
+    },
+    {
+      "id": "c3-03a.cross.unger.02",
+      "speaker": "unger",
+      "text": "I billed what was in the book! I've got four years of days that match it!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.cross.unger.03",
+      "speaker": "unger",
+      "text": "Every claim with my login matches the book. Check them."
+    },
+    {
+      "id": "c3-03a.direct.player.07",
+      "speaker": "player",
+      "text": "Ms. Friesen, what did Ms. Somers ask you to do in your last month?"
+    },
+    {
+      "id": "c3-03a.direct.friesen.01",
+      "speaker": "friesen",
+      "text": "Sign treatment notes for twenty patients she said I'd seen on the home program. I hadn't seen them. I'd never met some of them."
+    },
+    {
+      "id": "c3-03a.direct.player.08",
+      "speaker": "player",
+      "text": "What did you do?"
+    },
+    {
+      "id": "c3-03a.direct.friesen.02",
+      "speaker": "friesen",
+      "text": "I said no, and gave my notice that week. I kept the list of names."
+    },
+    {
+      "id": "c3-03a.cross.marr.07",
+      "speaker": "marr",
+      "text": "Home exercise programs are a real part of physiotherapy, Ms. Friesen. Clinics check on them by phone all the time."
+    },
+    {
+      "id": "c3-03a.cross.friesen.01",
+      "speaker": "friesen",
+      "text": "They are. You write down the call when you make it. You don't write down forty-five minutes of manual therapy."
+    },
+    {
+      "id": "c3-03a.cross.marr.08",
+      "speaker": "marr",
+      "text": "You left on bad terms and opened your own practice two blocks away. Ms. Somers's patients are now yours."
+    },
+    {
+      "id": "c3-03a.cross.friesen.02",
+      "speaker": "friesen",
+      "text": "Some of them came with me because I told them why I left!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.cross.friesen.03",
+      "speaker": "friesen",
+      "text": "I left because she asked me to sign for treatments I didn't do."
+    },
+    {
+      "id": "c3-03a.direct.player.09",
+      "speaker": "player",
+      "text": "Detective, whose login submitted the claims with no appointment behind them?"
+    },
+    {
+      "id": "c3-03a.direct.haugland.01",
+      "speaker": "haugland",
+      "text": "Every one of them in the sample: MSOMERS. Seventy per cent between ten at night and one in the morning, from an internet address registered to her home."
+    },
+    {
+      "id": "c3-03a.direct.player.10",
+      "speaker": "player",
+      "text": "What did the clinic's accounts show?"
+    },
+    {
+      "id": "c3-03a.direct.haugland.02",
+      "speaker": "haugland",
+      "text": "Patient count down a fifth over three years. Borealis deposits up by half. A $96,000 payment from the clinic account to pay off a cottage mortgage at Duckwater Lake."
+    },
+    {
+      "id": "c3-03a.cross.marr.09",
+      "speaker": "marr",
+      "text": "An internet address tells you which house, Detective. It doesn't tell you who in that house was at the keyboard."
+    },
+    {
+      "id": "c3-03a.cross.haugland.01",
+      "speaker": "haugland",
+      "text": "No. It tells me it wasn't the front desk."
+    },
+    {
+      "id": "c3-03a.exhibit.player.01",
+      "speaker": "player",
+      "text": "The clinic's own book, my Lady. Blank, on four hundred and twelve days it billed for."
+    },
+    {
+      "id": "c3-03a.exhibit.player.02",
+      "speaker": "player",
+      "text": "Fourteen visits, my Lady, and every one of them while she was in a hospital bed."
+    },
+    {
+      "id": "c3-03a.exhibit.player.03",
+      "speaker": "player",
+      "text": "Her login, my Lady. Her house. Eleven at night."
+    },
+    {
+      "id": "c3-03a.exhibit.player.04",
+      "speaker": "player",
+      "text": "\"Never saw.\" Twenty names, and nineteen of them billed."
+    },
+    {
+      "id": "c3-03a.exhibit.player.05",
+      "speaker": "player",
+      "text": "Ninety-six thousand dollars, my Lady, from the clinic account, in one payment."
+    },
+    {
+      "id": "c3-03a.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "\"Treatment.\" Undefined, my Lady. Not a word about the telephone either way."
+    },
+    {
+      "id": "c3-03a.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Dorrance, did Ms. Somers ever phone you between visits?"
+    },
+    {
+      "id": "c3-03a.direct.dorrance.01",
+      "speaker": "dorrance",
+      "text": "Every Thursday for a year after my hip. Ten minutes, how are the leg lifts, are you doing the stairs. She's the reason I'm walking."
+    },
+    {
+      "id": "c3-03a.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Dorrance, Borealis was billed forty-five minutes of manual therapy for each of those Thursdays. Was she ever in the room with you on a Thursday?"
+    },
+    {
+      "id": "c3-03a.cross.dorrance.01",
+      "speaker": "dorrance",
+      "text": "No. It was the phone. I didn't know what she billed.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-03a.cross.player.02",
+      "speaker": "player",
+      "text": "Ten minutes on the phone, sir. Billed as forty-five minutes of hands-on treatment. Does that sound like the same thing?"
+    },
+    {
+      "id": "c3-03a.cross.dorrance.02",
+      "speaker": "dorrance",
+      "text": "She helped me! I'm not going to sit here and say she didn't!",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03a.cross.dorrance.03",
+      "speaker": "dorrance",
+      "text": "She helped me. That's what I came to say."
+    },
+    {
+      "id": "c3-03a.direct.marr.02",
+      "speaker": "marr",
+      "text": "Ms. Somers, what were the visits you billed at night?"
+    },
+    {
+      "id": "c3-03a.direct.somers.01",
+      "speaker": "somers",
+      "text": "Home program follow-ups. Phone calls, progress reviews, adjusting the exercises. It's treatment. I batched the billing at night because that's when I had time."
+    },
+    {
+      "id": "c3-03a.direct.marr.03",
+      "speaker": "marr",
+      "text": "Who else could use your login?"
+    },
+    {
+      "id": "c3-03a.direct.somers.02",
+      "speaker": "somers",
+      "text": "Anyone. The password was on the monitor. I'm a physiotherapist, not a computer person."
+    },
+    {
+      "id": "c3-03a.cross.player.03",
+      "speaker": "player",
+      "text": "Pearl Lacroix was in Westbank General, fourth floor, bed two. Which of your follow-up calls reached her there?"
+    },
+    {
+      "id": "c3-03a.cross.somers.01",
+      "speaker": "somers",
+      "text": "I... the program was set up in the autumn. The follow-up would have... I can't speak to every call.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-03a.cross.player.04",
+      "speaker": "player",
+      "text": "You told this court anyone could use your login. These claims went in from your house, at eleven at night. Who else was at your keyboard?"
+    },
+    {
+      "id": "c3-03a.cross.somers.02",
+      "speaker": "somers",
+      "text": "My... nobody. I said I did the batching. I did the batching.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-03a.cross.player.05",
+      "speaker": "player",
+      "text": "Forty-five minutes of manual therapy on Christmas Day, Ms. Somers, with the clinic locked and the alarm set."
+    },
+    {
+      "id": "c3-03a.cross.somers.03",
+      "speaker": "somers",
+      "text": "A follow-up. Someone must have called. I don't remember Christmas."
+    },
+    {
+      "id": "c3-03a.cross.player.06",
+      "speaker": "player",
+      "text": "You asked Iona Friesen to sign notes for twenty patients she'd never met."
+    },
+    {
+      "id": "c3-03a.cross.somers.04",
+      "speaker": "somers",
+      "text": "She'd have met them on the program. She was being difficult."
+    },
+    {
+      "id": "c3-03a.cross.player.07",
+      "speaker": "player",
+      "text": "A ten-minute phone call isn't forty-five minutes of manual therapy, and you've been a physiotherapist for twenty-two years. You knew the difference."
+    },
+    {
+      "id": "c3-03a.cross.somers.05",
+      "speaker": "somers",
+      "text": "Do you know what Borealis pays for a phone call? Nothing! I was looking after those people for nothing!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.cross.somers.06",
+      "speaker": "somers",
+      "text": "I looked after those people. I billed the care I gave."
+    },
+    {
+      "id": "c3-03a.broken.somers.01",
+      "speaker": "somers",
+      "text": "It started with the calls. They wouldn't pay for the calls, so I billed them as visits. Then I billed people who'd stopped coming, because they'd been on the program, so it was almost true. Then it wasn't even almost. I stopped looking at whose name it was.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-03a.closing.player.01",
+      "speaker": "player",
+      "text": "Fourteen visits billed while Pearl Lacroix lay in a hospital bed. No reading of the word \"treatment\" covers a patient who isn't there."
+    },
+    {
+      "id": "c3-03a.closing.player.02",
+      "speaker": "player",
+      "text": "The front desk's claims all match the book. Hers don't. Hers went in at night, from her house, after she took the plan visits away from the desk."
+    },
+    {
+      "id": "c3-03a.closing.player.03",
+      "speaker": "player",
+      "text": "A woman who honestly believes in her billing doesn't ask a colleague to sign for patients she's never met."
+    },
+    {
+      "id": "c3-03a.closing.player.04",
+      "speaker": "player",
+      "text": "The Crown has never asked you to multiply. Four hundred and twelve visits in sixty files, and the book is blank for every one."
+    },
+    {
+      "id": "c3-03a.closing.marr.01",
+      "speaker": "marr",
+      "text": "Borealis's own statistician wouldn't stand behind the number. Neither should this court."
+    },
+    {
+      "id": "c3-03a.closing.marr.02",
+      "speaker": "marr",
+      "text": "Arnie Dorrance is walking because Meredith Somers phoned him every Thursday. A plan that doesn't define treatment can't make that a crime."
+    },
+    {
+      "id": "c3-03a.outcome.rao.01",
+      "speaker": "rao",
+      "text": "I do not rely on the projection. On the sixty files alone, the clinic billed for hundreds of visits that never happened, including fourteen to a woman in hospital. The false claims were the accused's, not her staff's: she took that billing away from the front desk and did it herself. No honest belief about telephone care explains billing manual therapy for a patient in a hospital bed. Guilty of fraud over five thousand dollars."
+    },
+    {
+      "id": "c3-03a.outcome.lacroix.01",
+      "speaker": "lacroix",
+      "text": "Do I get my fourteen visits back? I might need them for the other knee.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You let Marr have the two hundred thousand and took the thirty-eight. Rao never had to multiply. That's how you win a numbers case."
+    },
+    {
+      "id": "c3-03a.outcome.rao.02",
+      "speaker": "rao",
+      "text": "On the accused's plea, guilty of fraud over five thousand dollars, on the agreed amount of $38,600, with restitution ordered before sentencing."
+    },
+    {
+      "id": "c3-03a.outcome.lacroix.02",
+      "speaker": "lacroix",
+      "text": "Thirty-eight thousand. And the rest just stays on her cottage.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A conviction, the money proven, and Borealis can sue for the rest. Some people would call that the trial result without the risk. Decide whether you're one of them."
+    },
+    {
+      "id": "c3-03a.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-03a.outcome.lacroix.03",
+      "speaker": "lacroix",
+      "text": "So I was in hospital and she was billing me, and that's that.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Tell Mrs. Lacroix yourself, and tell Borealis they're on their own in civil court."
+    },
+    {
+      "id": "c3-03a.outcome.rao.04",
+      "speaker": "rao",
+      "text": "The billing was careless and, in places, indefensible. But on the evidence before me I'm left with a reasonable doubt about who entered the claims, or whether she believed the follow-up care was billable. Not guilty."
+    },
+    {
+      "id": "c3-03a.outcome.somers.01",
+      "speaker": "somers",
+      "text": "Thank you, my Lady."
+    },
+    {
+      "id": "c3-03a.outcome.lacroix.04",
+      "speaker": "lacroix",
+      "text": "Fourteen visits. I'll tell the other drivers to read their statements.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-03a.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Marr turned it into a fight about a sticky note and a plan booklet. Next time, put the woman in the hospital bed in front of the judge before he gets the chance.",
+      "emotion": "stern"
+    }
+  ]
+}

@@ -2151,6 +2151,83 @@
       "status": "cast",
       "voice": "Melanie",
       "voice_id": "h2OBoQqre8SPfGehinER"
+    },
+    "lacroix": {
+      "name": "Pearl Lacroix",
+      "direction": "61, Carrow Transit night operator; blunt, funny, furious. Strong and steady, never frail.",
+      "status": "cast",
+      "voice": "Empress J",
+      "voice_id": "MHPwHxLx0nmGIb5Jnbly"
+    },
+    "kostecki": {
+      "name": "Danica Kostecki",
+      "direction": "Insurance investigator; precise, unbothered, concedes what is true without fuss.",
+      "status": "cast",
+      "voice": "Ava",
+      "voice_id": "W6QQpE0tIPOUkyt8U1TY"
+    },
+    "unger": {
+      "name": "Brynn Unger",
+      "direction": "Clinic front desk manager; friendly, nervous, honest about the sticky note; snaps when blamed.",
+      "status": "cast",
+      "voice": "Renee",
+      "voice_id": "MzOfqWznEBrx0YdgkhYb"
+    },
+    "friesen": {
+      "name": "Iona Friesen",
+      "direction": "Physiotherapist who quit; quiet, principled, a little shaky; firm on what she refused to sign.",
+      "status": "cast",
+      "voice": "Ann",
+      "voice_id": "KuxZAbM0WbTCYX0qE3BU"
+    },
+    "haugland": {
+      "name": "Det. Cst. Ingrid Haugland",
+      "direction": "Financial crimes detective; calm, dry, numbers first.",
+      "status": "cast",
+      "voice": "Kate",
+      "voice_id": "xVQH621DS3eyBYrseRt5"
+    },
+    "somers": {
+      "name": "Meredith Somers",
+      "direction": "46, English-born physiotherapist and clinic owner; warm and polished in direct, brittle under cross.",
+      "status": "cast",
+      "voice": "Catherine",
+      "voice_id": "lrivmCHEM3HUU4GFbeDS"
+    },
+    "dorrance": {
+      "name": "Arnie Dorrance",
+      "direction": "72, a grateful patient; cheerful, loyal, deflates when he learns what was billed.",
+      "status": "cast",
+      "voice": "Jolly old Mike",
+      "voice_id": "uZs6JatxmZWaaC4yPR1Z"
+    },
+    "corbin": {
+      "name": "Corbin Burkhart",
+      "direction": "47, Elsie Burkhart's husband; quiet, worn, plain words; grief kept low.",
+      "status": "cast",
+      "voice": "Shaun",
+      "voice_id": "hoMAhBZrdt9jiEdz5r8f"
+    },
+    "nygaard": {
+      "name": "Halvor Nygaard",
+      "direction": "Grain farmer on the combine; plain-spoken, guilty about his own dust.",
+      "status": "cast",
+      "voice": "Lowell",
+      "voice_id": "XxGp0QgHUscY6yYqUxAi"
+    },
+    "mackie": {
+      "name": "Wyatt Mackie",
+      "direction": "23, hired man; earnest, rattled, loyal to the family and sick about it.",
+      "status": "cast",
+      "voice": "Beckett",
+      "voice_id": "Yx76MIe4nojBeYLI2e3U"
+    },
+    "penfold": {
+      "name": "Gord Penfold",
+      "direction": "56, grain farmer; proud, tired, decent; breaks into the truth.",
+      "status": "cast",
+      "voice": "Brian Scott",
+      "voice_id": "nDMm8uCyjyUSJ3LIO1oD"
     }
   }
 }
