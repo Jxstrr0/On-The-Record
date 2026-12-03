@@ -8,7 +8,7 @@
 
 import { chooseOpponentAction, chooseOpponentThemes, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
 import { Rng, type RngState } from './rng.ts';
-import { GROUNDS, STOCK, stockId } from './stock.ts';
+import { GROUNDS, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, type Verdict } from './verdict.ts';
 import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, Party, Prep, Testimony, Theme, Witness } from './types.ts';
@@ -566,7 +566,7 @@ export class Trial {
 
   private call(party: Party, witnessId: string): void {
     const s = this.state;
-    this.say(this.speakerFor(party), STOCK.callWitness(this.name(witnessId)), stockId(this.speakerFor(party), 'call'));
+    this.say(this.speakerFor(party), STOCK.callWitness(this.name(witnessId)), stockId(this.speakerFor(party), STOCK_KEY.call(witnessId)));
     this.ws(witnessId).called = true;
     s.stand = witnessId;
     s.exam = 'direct';
@@ -593,7 +593,7 @@ export class Trial {
     this.bumpPatience(party, banked);
     s.ap[party] = 0;
     s.rested[party] = true;
-    this.say(this.speakerFor(party), STOCK.rested(this.partyName(party)), stockId(this.speakerFor(party), 'rest'));
+    this.say(this.speakerFor(party), STOCK.rested(this.partyName(party)), stockId(this.speakerFor(party), STOCK_KEY.rest(this.partyName(party))));
     this.emit({ kind: 'note', text: `${party === this.player ? 'You rest' : 'Opposing counsel rests'}${banked ? ` (+${banked} patience)` : ''}.` });
     // A side that rests mid-examination ends it.
     if (s.stand && this.examiner === party) this.finishExam();

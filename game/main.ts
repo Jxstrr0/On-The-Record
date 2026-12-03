@@ -23,6 +23,10 @@ import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
 import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
 import { renderTitle } from './ui/title.ts';
+import { loadRecorded } from './voice/player.ts';
+
+// Which lines have a recording (play buttons appear once this arrives).
+void loadRecorded();
 
 /** Each path's cases by stage, in the order a career plays them. The last
  *  case of each stage is its make-or-break. `planned` is the stage's size once

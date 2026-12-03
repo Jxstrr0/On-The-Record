@@ -25,6 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
 | Stage 2 cases (10 per path) | Being written (a separate track from the 3D and voice work) |
+| Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
 
@@ -44,6 +45,22 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   (Crown), from `cases/career/stages.json`. Stage 2 shows as being written.
   The second-chance files aren't written yet, so for now a passed-over
   career goes straight on, marked late.
+
+- **3 December 2026, 0.16.1.0.** The voice pipeline. `cases/voices.json`
+  says who voices whom (a three-voice shortlist per role from the free
+  ElevenLabs library until Kelbo picks; Amira Haddad stays "Hope").
+  `node tools/voice-sheet.ts <case>` writes the case's script sheet
+  (`cases/d1-01-porch-light/voice-sheet.csv`): one row per audio file, the
+  exact text with an audio tag from the line's emotion, the voice and a
+  credit estimate. Case 1 is 226 files (147 lines, the player's 47 twice,
+  and 32 stock courtroom lines) and about 14,900 credits for one take each,
+  measured with the connector's free estimates (about one credit per
+  character on every model). Stock lines that change with the case now
+  have their own ids (`stock.crake.call.becker`, `stock.player.rest.defence`).
+  `tools/voice-import.ts` brings a generation run back in: it checks the
+  words against the script, writes the timings, copies the mp3s into the
+  asset repo and prints the CREDITS rows. In the text game a recorded line
+  gets a small play button. Nothing was generated.
 
 - **3 December 2026, 0.16.0.0.** Judge and rival memory. Judges and
   opposing counsel now remember the player across a career. A judge's
