@@ -1619,6 +1619,76 @@
       "status": "cast",
       "voice": "Martyna",
       "voice_id": "read99bvcn1JZlgGrsUC"
+    },
+    "arcuri": {
+      "name": "Silvio Arcuri",
+      "direction": "Shift boss at Northbrook Potash, charged after a roof fall. Steady, proud, grieving a man he trained.",
+      "status": "cast",
+      "voice": "Bradley",
+      "voice_id": "z7EeP29ksbq8iLtNWKc6"
+    },
+    "kosik": {
+      "name": "Renata Kosik",
+      "direction": "Miner on Arcuri's crew. Plain-spoken, loyal, shaken.",
+      "status": "cast",
+      "voice": "Chillexandra",
+      "voice_id": "6XPwEJ5Vqw3III00jINW"
+    },
+    "holt": {
+      "name": "Dr. Lena Holt",
+      "direction": "Northbrook's ground control engineer. Careful, exact, a little defensive.",
+      "status": "cast",
+      "voice": "Simone",
+      "voice_id": "UrHwYe995WqRWGlA4spv"
+    },
+    "corwin": {
+      "name": "Hal Corwin",
+      "direction": "Provincial mines inspector. Measured and official.",
+      "status": "cast",
+      "voice": "Jason P. Worobec",
+      "voice_id": "3RY5h7DeqeGY5EV6NrAl"
+    },
+    "asante": {
+      "name": "Prof. Edwin Asante",
+      "direction": "Rock mechanics engineer for the defence. Patient teacher.",
+      "status": "cast",
+      "voice": "Okoduwa O.",
+      "voice_id": "2qxqQsobXd3l33Vnd6LL"
+    },
+    "lapointe": {
+      "name": "Benoit Lapointe",
+      "direction": "Scaler underground. Blunt, Québécois, tired of being blamed.",
+      "status": "cast",
+      "voice": "Alex",
+      "voice_id": "9fEeC7FrzKJWvKjl4Rrc"
+    },
+    "bellweather": {
+      "name": "Iris Bellweather",
+      "direction": "Restaurant critic at the Carrow Ledger, sued for a column. Dry, quick, stubborn.",
+      "status": "cast",
+      "voice": "Dot",
+      "voice_id": "VWH2c3eNaWZMOIq4VMUS"
+    },
+    "vey": {
+      "name": "Conrad Vey",
+      "direction": "The plaintiff's accountant. Smooth and sure of his numbers.",
+      "status": "cast",
+      "voice": "Nicolas",
+      "voice_id": "DIWDLvFLwh4LSnX4LBgp"
+    },
+    "nand": {
+      "name": "Sunil Nand",
+      "direction": "City of Carrow public health inspector. Calm, precise, unbothered.",
+      "status": "cast",
+      "voice": "Vincent Nijjar",
+      "voice_id": "VrVIRALeNyiMalBGnVQB"
+    },
+    "marchetti": {
+      "name": "Fen Marchetti",
+      "direction": "Forensic accountant for the defence. Dry wit, plain numbers.",
+      "status": "cast",
+      "voice": "Bernadette",
+      "voice_id": "2otYROpSb1JJz46llGht"
     }
   }
 }

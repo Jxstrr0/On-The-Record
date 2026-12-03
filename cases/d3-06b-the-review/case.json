@@ -1,0 +1,1619 @@
+{
+  "id": "d3-06b-the-review",
+  "title": "Kostash v. Bellweather",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Defamation: a claim for $180,000",
+    "summary": "In October, Iris Bellweather's column in the Carrow Ledger gave the Ballast Room one star out of five. \"After midnight the kitchen is a health inspector's nightmare,\" she wrote. \"I watched a cook pick a fry up off the floor and put it back on a plate. The late-night perogies are frozen ones out of a microwave, at nineteen dollars.\" Nadia Kostash, the owner, says every word was false, that Iris has a grudge, and that late-night sales fell 30% the next quarter. She's suing for $180,000 with Pamela Strand. You acted for Nadia last year.",
+    "client": "bellweather",
+    "prepDays": 6,
+    "lines": [
+      "d3-06b.intake.amadi.01",
+      "d3-06b.intake.player.01",
+      "d3-06b.intake.amadi.02",
+      "d3-06b.intake.bellweather.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d3-06b.outcome.rao.01",
+      "d3-06b.outcome.bellweather.01",
+      "d3-06b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d3-06b.outcome.rao.02",
+      "d3-06b.outcome.bellweather.02",
+      "d3-06b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d3-06b.outcome.rao.03",
+      "d3-06b.outcome.bellweather.03",
+      "d3-06b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "partner, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "partner, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "Strand Property Law",
+      "recurring": true
+    },
+    {
+      "id": "bellweather",
+      "name": "Iris Bellweather",
+      "role": "your client, food columnist, the Carrow Ledger"
+    },
+    {
+      "id": "kostash",
+      "name": "Nadia Kostash",
+      "role": "the plaintiff, owner of the Ballast Room",
+      "recurring": true
+    },
+    {
+      "id": "thibodeau",
+      "name": "Marcus Thibodeau",
+      "role": "line cook at the Ballast Room",
+      "recurring": true
+    },
+    {
+      "id": "vey",
+      "name": "Conrad Vey",
+      "role": "the plaintiff's accountant"
+    },
+    {
+      "id": "nand",
+      "name": "Sunil Nand",
+      "role": "public health inspector, City of Carrow"
+    },
+    {
+      "id": "marchetti",
+      "name": "Fen Marchetti",
+      "role": "forensic accountant"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "first-year associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:quit"
+    ],
+    "themes": [
+      {
+        "id": "grudge",
+        "label": "A grudge",
+        "issues": [
+          "comment"
+        ],
+        "lines": [
+          "d3-06b.opening.strand.01"
+        ]
+      },
+      {
+        "id": "one-star",
+        "label": "One star",
+        "issues": [
+          "damages"
+        ],
+        "lines": [
+          "d3-06b.opening.strand.02"
+        ]
+      },
+      {
+        "id": "the-fry",
+        "label": "The fry",
+        "issues": [
+          "false"
+        ],
+        "lines": [
+          "d3-06b.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "false",
+      "name": "The facts",
+      "question": "Were the column's statements of fact untrue?",
+      "start": 60
+    },
+    {
+      "id": "comment",
+      "name": "Honest opinion",
+      "question": "Was it more than honest opinion, fairly based, without malice?",
+      "start": 62
+    },
+    {
+      "id": "damages",
+      "name": "The $180,000",
+      "question": "Did the column cost the Ballast Room $180,000?",
+      "start": 57
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-iris",
+        "label": "Meet Iris at the Ledger",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She keeps a notebook.",
+        "summary": "Her notebook from the night: \"12:50. Cook drops fry, picks up, back on plate. Perogies: frozen, box in bin, microwave ding.\" A photo at 12:51 of the open microwave on the pass. She worked in the Ballast Room kitchen for eight months in 2014, under the old owner, and left for a newspaper internship.",
+        "reveals": [
+          "fact:notebook",
+          "fact:quit-before"
+        ],
+        "lines": [
+          "d3-06b.lead.bellweather.01"
+        ]
+      },
+      {
+        "id": "inspection",
+        "label": "Pull the public health inspection reports",
+        "kind": "records",
+        "days": 1,
+        "teaser": "They are public.",
+        "summary": "Inspector Sunil Nand inspected the Ballast Room nine days after the column: two critical infractions (a reach-in fridge at 9 °C; no soap at the kitchen handwash sink) and a note: \"Food observed returned to service after contact with floor mat; staff instructed.\"",
+        "reveals": [
+          "ev:inspection"
+        ],
+        "lines": [
+          "d3-06b.lead.player.01"
+        ]
+      },
+      {
+        "id": "invoices",
+        "label": "Subpoena the kitchen's supplier invoices",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What are the perogies?",
+        "summary": "The late-night perogies are bought frozen by the case from the Midnight Perogy truck's commissary and reheated in the microwave. Menu price: $19.",
+        "reveals": [
+          "ev:invoices"
+        ],
+        "lines": [
+          "d3-06b.lead.player.02"
+        ]
+      },
+      {
+        "id": "sales",
+        "label": "Have a forensic accountant look at the sales",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "$180,000.",
+        "summary": "Fen Marchetti: Ballast Room late-night sales fell 30% that quarter, the same quarter the city closed Old Market's main street for the sewer replacement. Four comparable Old Market bars fell 22 to 34%. The Ballast Room's daytime sales, which the column didn't mention, fell 26%. The column explains at most a few points.",
+        "reveals": [
+          "ev:sales",
+          "fact:sewer"
+        ],
+        "lines": [
+          "d3-06b.lead.marchetti.01"
+        ]
+      },
+      {
+        "id": "ledger-file",
+        "label": "Read Iris's earlier Ballast Room reviews",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Has she written about it before?",
+        "summary": "Two earlier columns, 2021 and 2023: four stars and three and a half. \"The best fries in Old Market.\" \"Go for the kitchen, stay for the doorman's stories.\"",
+        "reveals": [
+          "fact:no-malice"
+        ],
+        "lines": [
+          "d3-06b.lead.player.03"
+        ]
+      },
+      {
+        "id": "diners",
+        "label": "Find the other diners from that night",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Someone else saw the fry?",
+        "summary": "No one remembers the night in particular. Two people remember the perogies \"were fine\".",
+        "reveals": [],
+        "lines": [
+          "d3-06b.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-2014",
+      "label": "Keep out the 2014 job",
+      "argument": "Iris worked in the Ballast Room kitchen in 2014, under a different owner. It has nothing to do with this column and is offered only to suggest a grudge without evidence of one.",
+      "requires": [
+        "fact:no-malice"
+      ],
+      "grantedLines": [
+        "d3-06b.motion.rao.01"
+      ],
+      "deniedLines": [
+        "d3-06b.motion.rao.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Retract and pay",
+    "terms": "The Ledger prints a retraction of the fry and the perogies, and pays Nadia Kostash $25,000. Each side pays its own costs.",
+    "pressure": {
+      "ids": [
+        "ev:inspection",
+        "ev:invoices",
+        "ev:sales",
+        "fact:no-malice"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "d3-06b.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "true-and-fair",
+      "label": "True, and fair",
+      "summary": "The fry, the floor mat and the frozen perogies are true; \"a nightmare\" is Iris's honest opinion on those facts. A restaurant open to the public can be reviewed.",
+      "requires": [
+        "ev:inspection"
+      ],
+      "shift": {
+        "false": -4
+      },
+      "themes": [
+        {
+          "id": "inspector",
+          "label": "The inspector saw it too",
+          "issues": [
+            "false"
+          ],
+          "lines": [
+            "d3-06b.opening.player.01"
+          ]
+        },
+        {
+          "id": "opinion",
+          "label": "A critic's opinion",
+          "issues": [
+            "comment"
+          ],
+          "lines": [
+            "d3-06b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-street",
+      "label": "The street was dug up",
+      "summary": "The sales fell because Old Market's main street was closed for the sewer job. Every bar on the street fell the same way.",
+      "requires": [
+        "ev:sales"
+      ],
+      "shift": {
+        "damages": -4
+      },
+      "themes": [
+        {
+          "id": "sewer",
+          "label": "The sewer job",
+          "issues": [
+            "damages"
+          ],
+          "lines": [
+            "d3-06b.opening.player.03"
+          ]
+        },
+        {
+          "id": "neighbours",
+          "label": "Every bar on the street",
+          "issues": [
+            "damages"
+          ],
+          "lines": [
+            "d3-06b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-grudge",
+      "label": "Four stars, twice",
+      "summary": "Iris has praised the Ballast Room twice. She left its kitchen twelve years ago for a newspaper job. There's no malice; there's a bad night.",
+      "shift": {
+        "comment": -2
+      },
+      "themes": [
+        {
+          "id": "four-stars",
+          "label": "Four stars, twice",
+          "issues": [
+            "comment"
+          ],
+          "lines": [
+            "d3-06b.opening.player.05"
+          ]
+        },
+        {
+          "id": "bad-night",
+          "label": "A bad night",
+          "issues": [
+            "comment"
+          ],
+          "lines": [
+            "d3-06b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "kostash",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "kos-false",
+          "topic": "False",
+          "lines": [
+            "d3-06b.direct.strand.01",
+            "d3-06b.direct.kostash.01"
+          ],
+          "effects": {
+            "false": 6
+          }
+        },
+        {
+          "id": "kos-sales",
+          "topic": "The sales",
+          "lines": [
+            "d3-06b.direct.strand.02",
+            "d3-06b.direct.kostash.02"
+          ],
+          "effects": {
+            "damages": 6
+          }
+        },
+        {
+          "id": "kos-grudge",
+          "topic": "Iris",
+          "lines": [
+            "d3-06b.direct.strand.03",
+            "d3-06b.direct.kostash.03"
+          ],
+          "effects": {
+            "comment": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kos-x-inspection",
+          "kind": "impeach",
+          "topic": "Nine days later",
+          "lines": [
+            "d3-06b.cross.player.01",
+            "d3-06b.cross.kostash.01"
+          ],
+          "effects": {
+            "false": -8
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "ev:inspection"
+          ],
+          "after": "said:kos-false"
+        },
+        {
+          "id": "kos-x-perogies",
+          "kind": "question",
+          "topic": "The perogies",
+          "lines": [
+            "d3-06b.cross.player.02",
+            "d3-06b.cross.kostash.02"
+          ],
+          "effects": {
+            "false": -5
+          },
+          "requires": [
+            "ev:invoices"
+          ]
+        },
+        {
+          "id": "kos-x-sewer",
+          "kind": "question",
+          "topic": "The sewer job",
+          "lines": [
+            "d3-06b.cross.player.03",
+            "d3-06b.cross.kostash.03"
+          ],
+          "effects": {
+            "damages": -5
+          },
+          "requires": [
+            "fact:sewer"
+          ]
+        },
+        {
+          "id": "kos-x-stars",
+          "kind": "question",
+          "topic": "Four stars",
+          "lines": [
+            "d3-06b.cross.player.04",
+            "d3-06b.cross.kostash.04"
+          ],
+          "effects": {
+            "comment": -5
+          },
+          "requires": [
+            "fact:no-malice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thibodeau",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "thi-pass",
+          "topic": "The pass",
+          "lines": [
+            "d3-06b.direct.strand.04",
+            "d3-06b.direct.thibodeau.01"
+          ],
+          "effects": {
+            "false": 6
+          }
+        },
+        {
+          "id": "thi-clean",
+          "topic": "The kitchen",
+          "lines": [
+            "d3-06b.direct.strand.05",
+            "d3-06b.direct.thibodeau.02"
+          ],
+          "effects": {
+            "false": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "thi-x-mat",
+          "kind": "question",
+          "topic": "The floor mat",
+          "lines": [
+            "d3-06b.cross.player.05",
+            "d3-06b.cross.thibodeau.01"
+          ],
+          "effects": {
+            "false": -4
+          },
+          "requires": [
+            "ev:inspection"
+          ]
+        },
+        {
+          "id": "thi-x-press",
+          "kind": "press",
+          "topic": "Off the floor",
+          "lines": [
+            "d3-06b.cross.player.06",
+            "d3-06b.cross.thibodeau.02"
+          ],
+          "effects": {
+            "false": -5
+          },
+          "composure": 30,
+          "holdLines": [
+            "d3-06b.cross.thibodeau.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-06b.broken.thibodeau.01"
+        ],
+        "effects": {
+          "false": -10
+        }
+      }
+    },
+    {
+      "id": "vey",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "vey-loss",
+          "topic": "The loss",
+          "lines": [
+            "d3-06b.direct.strand.06",
+            "d3-06b.direct.vey.01"
+          ],
+          "effects": {
+            "damages": 8
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "vey-x-neighbours",
+          "kind": "impeach",
+          "topic": "The neighbours",
+          "lines": [
+            "d3-06b.cross.player.07",
+            "d3-06b.cross.vey.01"
+          ],
+          "effects": {
+            "damages": -9
+          },
+          "composure": 25,
+          "credibility": 40,
+          "requires": [
+            "ev:sales"
+          ],
+          "after": "said:vey-loss"
+        },
+        {
+          "id": "vey-x-daytime",
+          "kind": "question",
+          "topic": "Daytime",
+          "lines": [
+            "d3-06b.cross.player.08",
+            "d3-06b.cross.vey.02"
+          ],
+          "effects": {
+            "damages": -5
+          },
+          "requires": [
+            "ev:sales"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bellweather",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "bel-saw",
+          "topic": "What she saw",
+          "lines": [
+            "d3-06b.direct.player.01",
+            "d3-06b.direct.bellweather.01"
+          ],
+          "effects": {
+            "false": -5
+          },
+          "requires": [
+            "fact:notebook"
+          ]
+        },
+        {
+          "id": "bel-opinion",
+          "topic": "The opinion",
+          "lines": [
+            "d3-06b.direct.player.02",
+            "d3-06b.direct.bellweather.02"
+          ],
+          "effects": {
+            "comment": -5
+          }
+        },
+        {
+          "id": "bel-2014",
+          "topic": "The 2014 job",
+          "lines": [
+            "d3-06b.direct.player.03",
+            "d3-06b.direct.bellweather.03"
+          ],
+          "effects": {
+            "comment": -4
+          },
+          "requires": [
+            "fact:quit-before"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "bel-x-floor",
+          "kind": "question",
+          "topic": "Floor or pass",
+          "lines": [
+            "d3-06b.cross.strand.01",
+            "d3-06b.cross.bellweather.01"
+          ],
+          "effects": {
+            "false": 3
+          }
+        },
+        {
+          "id": "bel-x-press",
+          "kind": "press",
+          "topic": "One star",
+          "lines": [
+            "d3-06b.cross.strand.02",
+            "d3-06b.cross.bellweather.02"
+          ],
+          "effects": {
+            "comment": 5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d3-06b.cross.bellweather.03"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "d3-06b.broken.bellweather.01"
+        ],
+        "effects": {
+          "comment": 6
+        }
+      }
+    },
+    {
+      "id": "nand",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:inspection"
+      ],
+      "direct": [
+        {
+          "id": "nan-mat",
+          "topic": "The floor mat",
+          "lines": [
+            "d3-06b.direct.player.04",
+            "d3-06b.direct.nand.01"
+          ],
+          "effects": {
+            "false": -7
+          }
+        },
+        {
+          "id": "nan-fridge",
+          "topic": "The fridge",
+          "lines": [
+            "d3-06b.direct.player.05",
+            "d3-06b.direct.nand.02"
+          ],
+          "effects": {
+            "false": -4,
+            "comment": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "nan-x-after",
+          "kind": "question",
+          "topic": "Nine days later",
+          "lines": [
+            "d3-06b.cross.strand.03",
+            "d3-06b.cross.nand.01"
+          ],
+          "effects": {
+            "false": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "marchetti",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 85,
+      "requires": [
+        "lead:sales"
+      ],
+      "direct": [
+        {
+          "id": "mar-street",
+          "topic": "The street",
+          "lines": [
+            "d3-06b.direct.player.06",
+            "d3-06b.direct.marchetti.01"
+          ],
+          "effects": {
+            "damages": -8
+          }
+        },
+        {
+          "id": "mar-column",
+          "topic": "The column",
+          "lines": [
+            "d3-06b.direct.player.07",
+            "d3-06b.direct.marchetti.02"
+          ],
+          "effects": {
+            "damages": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mar-x-quoted",
+          "kind": "question",
+          "topic": "Quoted at the door",
+          "lines": [
+            "d3-06b.cross.strand.04",
+            "d3-06b.cross.marchetti.01"
+          ],
+          "effects": {
+            "damages": -1
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "inspection-ex",
+      "name": "the inspection report",
+      "description": "City of Carrow Public Health, nine days after the column: reach-in fridge at 9 °C; no soap at handwash sink; \"Food observed returned to service after contact with floor mat; staff instructed.\"",
+      "side": "defence",
+      "through": [
+        "nand",
+        "kostash",
+        "thibodeau"
+      ],
+      "effects": {
+        "false": -8
+      },
+      "requires": [
+        "ev:inspection"
+      ],
+      "lines": [
+        "d3-06b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "invoices-ex",
+      "name": "the supplier invoices",
+      "description": "Frozen perogies, cases of 120, from the Midnight Perogy commissary; reheat instructions: microwave, 3 minutes.",
+      "side": "defence",
+      "through": [
+        "kostash",
+        "bellweather"
+      ],
+      "effects": {
+        "false": -5
+      },
+      "requires": [
+        "ev:invoices"
+      ],
+      "lines": [
+        "d3-06b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "sales-ex",
+      "name": "the Old Market sales comparison",
+      "description": "Q4 sales against the prior year: the Ballast Room −30% late night, −26% daytime; four comparable Old Market bars −22% to −34%, during the eleven-week sewer closure.",
+      "side": "defence",
+      "through": [
+        "marchetti",
+        "vey"
+      ],
+      "effects": {
+        "damages": -8
+      },
+      "requires": [
+        "ev:sales"
+      ],
+      "lines": [
+        "d3-06b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "reviews-ex",
+      "name": "the earlier columns",
+      "description": "Carrow Ledger, 2021: four stars, \"the best fries in Old Market\". 2023: three and a half.",
+      "side": "defence",
+      "through": [
+        "bellweather",
+        "kostash"
+      ],
+      "effects": {
+        "comment": -6
+      },
+      "requires": [
+        "fact:no-malice"
+      ],
+      "lines": [
+        "d3-06b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "column-ex",
+      "name": "the column",
+      "description": "\"After midnight the kitchen is a health inspector's nightmare. I watched a cook pick a fry up off the floor and put it back on a plate.\" One star.",
+      "side": "claim",
+      "through": [
+        "bellweather",
+        "kostash"
+      ],
+      "effects": {
+        "false": 3,
+        "comment": 4
+      },
+      "lines": [
+        "d3-06b.exhibit.strand.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-inspector",
+      "party": "defence",
+      "label": "The inspector saw it",
+      "issue": "false",
+      "delta": -7,
+      "needs": [
+        "exhibit:inspection-ex"
+      ],
+      "lines": [
+        "d3-06b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-microwave",
+      "party": "defence",
+      "label": "Microwave, three minutes",
+      "issue": "false",
+      "delta": -5,
+      "needs": [
+        "exhibit:invoices-ex"
+      ],
+      "lines": [
+        "d3-06b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-street",
+      "party": "defence",
+      "label": "The hole in the road",
+      "issue": "damages",
+      "delta": -7,
+      "needs": [
+        "exhibit:sales-ex"
+      ],
+      "lines": [
+        "d3-06b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-vey",
+      "party": "defence",
+      "label": "Compared with itself",
+      "issue": "damages",
+      "delta": -5,
+      "needs": [
+        "impeached:vey-x-neighbours"
+      ],
+      "lines": [
+        "d3-06b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-stars",
+      "party": "defence",
+      "label": "Four stars, twice",
+      "issue": "comment",
+      "delta": -6,
+      "needs": [
+        "exhibit:reviews-ex"
+      ],
+      "lines": [
+        "d3-06b.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-pass",
+      "party": "claim",
+      "label": "On the pass",
+      "issue": "false",
+      "delta": 5,
+      "needs": [
+        "said:thi-pass"
+      ],
+      "lines": [
+        "d3-06b.closing.strand.01"
+      ]
+    },
+    {
+      "id": "c-grudge",
+      "party": "claim",
+      "label": "She left angry",
+      "issue": "comment",
+      "delta": 5,
+      "needs": [
+        "said:kos-grudge"
+      ],
+      "lines": [
+        "d3-06b.closing.strand.02"
+      ]
+    },
+    {
+      "id": "c-cliff",
+      "party": "claim",
+      "label": "Off a cliff",
+      "issue": "damages",
+      "delta": 6,
+      "needs": [
+        "said:vey-loss"
+      ],
+      "lines": [
+        "d3-06b.closing.strand.03"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:d2-08-door-staff"
+      ],
+      "lines": [
+        "d3-06b.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "d3-06b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "d3-06b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "d3-06b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d3-06b.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:lost"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d3-06b.recall.strand.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "ledger-clipping",
+    "name": "A framed one-star column",
+    "description": "The October column, clipped and framed in a cheap black frame, one star circled in red pen. On the back, in Iris's handwriting: \"Truth is a defence. So is a good lawyer.\""
+  },
+  "lines": [
+    {
+      "id": "d3-06b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Ostrander will want to know why we're acting against a former client. The answer is that the conflicts check is clear and the Ledger pays its bills. Don't make it personal."
+    },
+    {
+      "id": "d3-06b.intake.player.01",
+      "speaker": "player",
+      "text": "Truth, honest opinion, and whether a column cost her $180,000. Three questions."
+    },
+    {
+      "id": "d3-06b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "And a fourth Strand will ask: did Iris have it in for the place? Malice kills fair comment. Find out before Strand does."
+    },
+    {
+      "id": "d3-06b.intake.bellweather.01",
+      "speaker": "bellweather",
+      "text": "I've reviewed restaurants for nineteen years. I've given the Ballast Room two good reviews. I said what I saw and I said what I thought, and if that's illegal now I'd like to know before I write about the next place."
+    },
+    {
+      "id": "d3-06b.recall.amadi.01",
+      "speaker": "amadi",
+      "text": "You stood up for Nadia Kostash over her back steps. Now you're across the room from her. She'll look at you when she testifies. Let her."
+    },
+    {
+      "id": "d3-06b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Every restaurant gets inspected. If there's a report from that autumn, it's public. I'll pull it."
+    },
+    {
+      "id": "d3-06b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Fair comment needs facts underneath it and no malice. If the facts are mostly true, the opinion's hers to have."
+    },
+    {
+      "id": "d3-06b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Old Market was torn up for the sewer job all that winter. Every bar on the street lost money. Ask for theirs."
+    },
+    {
+      "id": "d3-06b.recall.strand.01",
+      "speaker": "strand",
+      "text": "You again. This time I'm the one with the restaurant. I've ordered dessert."
+    },
+    {
+      "id": "d3-06b.recall.strand.02",
+      "speaker": "strand",
+      "text": "We've met. You'll recall I'm the one who enjoys this."
+    },
+    {
+      "id": "d3-06b.opening.strand.01",
+      "speaker": "strand",
+      "text": "My Lady, the defendant worked in that kitchen once. She left angry. Twelve years later, she got her revenge in print."
+    },
+    {
+      "id": "d3-06b.opening.strand.02",
+      "speaker": "strand",
+      "text": "One star, in the city's paper, and a thirty percent drop in sales the very next quarter."
+    },
+    {
+      "id": "d3-06b.opening.strand.03",
+      "speaker": "strand",
+      "text": "There was no fry. There was no floor. There was a columnist who wanted a story."
+    },
+    {
+      "id": "d3-06b.lead.bellweather.01",
+      "speaker": "bellweather",
+      "text": "2014. A different owner, a different menu. I left for the Ledger internship. I sent the old chef a thank-you card. If Strand calls that a grudge, she should see my Christmas list."
+    },
+    {
+      "id": "d3-06b.lead.player.01",
+      "speaker": "player",
+      "text": "\"Food observed returned to service after contact with floor mat.\" Nine days later. The inspector saw it too."
+    },
+    {
+      "id": "d3-06b.lead.player.02",
+      "speaker": "player",
+      "text": "Frozen, by the case, reheated in a microwave. Nineteen dollars. That one's just true."
+    },
+    {
+      "id": "d3-06b.lead.marchetti.01",
+      "speaker": "marchetti",
+      "text": "Everybody on that street lost a quarter of their business when the road was dug up. Ms. Kostash lost a quarter of hers. The column is a rounding error."
+    },
+    {
+      "id": "d3-06b.lead.player.03",
+      "speaker": "player",
+      "text": "Four stars and three and a half. \"The best fries in Old Market.\" Some grudge."
+    },
+    {
+      "id": "d3-06b.lead.player.04",
+      "speaker": "player",
+      "text": "Nobody remembers a fry from October. Of course they don't."
+    },
+    {
+      "id": "d3-06b.motion.rao.01",
+      "speaker": "rao",
+      "text": "Ms. Strand may ask about the job; she may not suggest it was acrimonious without a basis. Her evidence on that will be limited to the dates."
+    },
+    {
+      "id": "d3-06b.motion.rao.02",
+      "speaker": "rao",
+      "text": "Motive is relevant to malice. The plaintiff may explore it. I'll give it the weight it deserves."
+    },
+    {
+      "id": "d3-06b.offer.strand.01",
+      "speaker": "strand",
+      "text": "A retraction and twenty-five thousand. Your columnist can keep her one star. She just has to admit she made up the fry."
+    },
+    {
+      "id": "d3-06b.opening.player.01",
+      "speaker": "player",
+      "text": "Nine days after the column, the city's own inspector watched food go back on a plate off the floor mat."
+    },
+    {
+      "id": "d3-06b.opening.player.02",
+      "speaker": "player",
+      "text": "\"Nightmare\" is an opinion. Iris Bellweather is paid to have them, and she had this one honestly."
+    },
+    {
+      "id": "d3-06b.opening.player.03",
+      "speaker": "player",
+      "text": "That quarter, the city closed Old Market's main street to replace the sewer."
+    },
+    {
+      "id": "d3-06b.opening.player.04",
+      "speaker": "player",
+      "text": "Every bar on that street lost about a quarter of its business. So did the Ballast Room."
+    },
+    {
+      "id": "d3-06b.opening.player.05",
+      "speaker": "player",
+      "text": "Iris Bellweather gave the Ballast Room four stars in 2021 and three and a half in 2023."
+    },
+    {
+      "id": "d3-06b.opening.player.06",
+      "speaker": "player",
+      "text": "Good restaurants have bad nights. Critics are allowed to say so."
+    },
+    {
+      "id": "d3-06b.direct.strand.01",
+      "speaker": "strand",
+      "text": "Ms. Kostash, is the column true?"
+    },
+    {
+      "id": "d3-06b.direct.kostash.01",
+      "speaker": "kostash",
+      "text": "No. My kitchen is clean. Nobody serves food off the floor. Ask the cook."
+    },
+    {
+      "id": "d3-06b.direct.strand.02",
+      "speaker": "strand",
+      "text": "What happened after the column?"
+    },
+    {
+      "id": "d3-06b.direct.kostash.02",
+      "speaker": "kostash",
+      "text": "Late nights fell off a cliff. People quoted it at the door. \"Is this the fry place?\""
+    },
+    {
+      "id": "d3-06b.direct.strand.03",
+      "speaker": "strand",
+      "text": "Do you know the defendant?"
+    },
+    {
+      "id": "d3-06b.direct.kostash.03",
+      "speaker": "kostash",
+      "text": "She worked in that kitchen before I bought it. She left. People who leave kitchens hold grudges."
+    },
+    {
+      "id": "d3-06b.cross.player.01",
+      "speaker": "player",
+      "text": "Nine days after the column, the city inspector wrote: \"Food observed returned to service after contact with floor mat.\" In your kitchen."
+    },
+    {
+      "id": "d3-06b.cross.kostash.01",
+      "speaker": "kostash",
+      "text": "That... was a new cook. We retrained everybody.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-06b.cross.player.02",
+      "speaker": "player",
+      "text": "The late-night perogies are bought frozen by the case and reheated in a microwave. Nineteen dollars."
+    },
+    {
+      "id": "d3-06b.cross.kostash.02",
+      "speaker": "kostash",
+      "text": "They're good perogies. From the truck. Everybody loves them."
+    },
+    {
+      "id": "d3-06b.cross.player.03",
+      "speaker": "player",
+      "text": "That same quarter, the city closed your street for the sewer replacement."
+    },
+    {
+      "id": "d3-06b.cross.kostash.03",
+      "speaker": "kostash",
+      "text": "For eleven weeks. Yes."
+    },
+    {
+      "id": "d3-06b.cross.player.04",
+      "speaker": "player",
+      "text": "Ms. Bellweather gave you four stars in 2021. You framed it."
+    },
+    {
+      "id": "d3-06b.cross.kostash.04",
+      "speaker": "kostash",
+      "text": "It's by the till."
+    },
+    {
+      "id": "d3-06b.direct.strand.04",
+      "speaker": "strand",
+      "text": "Mr. Thibodeau, did you put a fry from the floor on a plate that night?"
+    },
+    {
+      "id": "d3-06b.direct.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "No. It fell on the pass. The steel counter. Clean. I put it back. That's not the floor."
+    },
+    {
+      "id": "d3-06b.direct.strand.05",
+      "speaker": "strand",
+      "text": "What's the kitchen like?"
+    },
+    {
+      "id": "d3-06b.direct.thibodeau.02",
+      "speaker": "thibodeau",
+      "text": "Nadia runs it tight now. Since my trial, honestly. We call the police, we log the salt, we clean."
+    },
+    {
+      "id": "d3-06b.cross.player.05",
+      "speaker": "player",
+      "text": "Mr. Thibodeau, nine days later the inspector saw food go back to service off the floor mat. Was that you?"
+    },
+    {
+      "id": "d3-06b.cross.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "That was Dev. The new guy. He got told."
+    },
+    {
+      "id": "d3-06b.cross.player.06",
+      "speaker": "player",
+      "text": "Marcus. You know me. Where did that fry land?"
+    },
+    {
+      "id": "d3-06b.cross.thibodeau.02",
+      "speaker": "thibodeau",
+      "text": "On the pass. I told you. On the pass.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-06b.cross.thibodeau.03",
+      "speaker": "thibodeau",
+      "text": "On the pass."
+    },
+    {
+      "id": "d3-06b.broken.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "On the mat. It bounced off the pass onto the mat and I grabbed it because we were slammed and we were out of fries. I'm sorry, Nadia. You stood by me. I didn't want to be the one.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06b.direct.strand.06",
+      "speaker": "strand",
+      "text": "What did the Ballast Room lose?"
+    },
+    {
+      "id": "d3-06b.direct.vey.01",
+      "speaker": "vey",
+      "text": "Late-night sales fell thirty percent against the year before. Projected over eighteen months, a hundred and eighty thousand dollars."
+    },
+    {
+      "id": "d3-06b.cross.player.07",
+      "speaker": "player",
+      "text": "Mr. Vey, four other Old Market bars fell 22 to 34% the same quarter, during the sewer closure. Did you compare them?"
+    },
+    {
+      "id": "d3-06b.cross.vey.01",
+      "speaker": "vey",
+      "text": "I wasn't asked to. I compared the Ballast Room with itself.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d3-06b.cross.player.08",
+      "speaker": "player",
+      "text": "The column was about late nights. What happened to daytime sales?"
+    },
+    {
+      "id": "d3-06b.cross.vey.02",
+      "speaker": "vey",
+      "text": "They fell too. Twenty-six percent."
+    },
+    {
+      "id": "d3-06b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The city's inspection report, My Lady. Item three."
+    },
+    {
+      "id": "d3-06b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The perogy invoices. \"Microwave, three minutes.\""
+    },
+    {
+      "id": "d3-06b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Every bar on the street, My Lady. Same quarter. Same hole in the road."
+    },
+    {
+      "id": "d3-06b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Ms. Bellweather's two earlier columns on the Ballast Room."
+    },
+    {
+      "id": "d3-06b.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "The column, My Lady. One star, and a word like \"nightmare\"."
+    },
+    {
+      "id": "d3-06b.direct.player.01",
+      "speaker": "player",
+      "text": "What did you see at 12:50?"
+    },
+    {
+      "id": "d3-06b.direct.bellweather.01",
+      "speaker": "bellweather",
+      "text": "A fry fell. The cook picked it up and put it back on a plate. I wrote it down while it was happening."
+    },
+    {
+      "id": "d3-06b.direct.player.02",
+      "speaker": "player",
+      "text": "Why \"nightmare\"?"
+    },
+    {
+      "id": "d3-06b.direct.bellweather.02",
+      "speaker": "bellweather",
+      "text": "Because I'd seen the floor thing, the open microwave and the frozen box in the bin in twenty minutes. That's my opinion. It's what I'm paid for."
+    },
+    {
+      "id": "d3-06b.direct.player.03",
+      "speaker": "player",
+      "text": "Why did you leave the Ballast Room kitchen in 2014?"
+    },
+    {
+      "id": "d3-06b.direct.bellweather.03",
+      "speaker": "bellweather",
+      "text": "The Ledger offered me an internship. I sent the chef a thank-you card. He's still my friend."
+    },
+    {
+      "id": "d3-06b.cross.strand.01",
+      "speaker": "strand",
+      "text": "You were sitting at a table, Ms. Bellweather. You couldn't see whether it landed on the floor or the counter."
+    },
+    {
+      "id": "d3-06b.cross.bellweather.01",
+      "speaker": "bellweather",
+      "text": "I saw it go below the counter. I wrote floor."
+    },
+    {
+      "id": "d3-06b.cross.strand.02",
+      "speaker": "strand",
+      "text": "One star. For a place you once worked. For a place that once let you go."
+    },
+    {
+      "id": "d3-06b.cross.bellweather.02",
+      "speaker": "bellweather",
+      "text": "Nobody let me go! I left! You've got it in your notes wrong!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d3-06b.cross.bellweather.03",
+      "speaker": "bellweather",
+      "text": "I left for a job. And I gave that place four stars when it earned them."
+    },
+    {
+      "id": "d3-06b.broken.bellweather.01",
+      "speaker": "bellweather",
+      "text": "I was tired, and I'd had a bad week, and I wanted the column to have teeth. \"Nightmare\" was the word I'd been saving. Maybe it was the wrong night for it. I'd still say it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06b.direct.player.04",
+      "speaker": "player",
+      "text": "What did you see on your inspection?"
+    },
+    {
+      "id": "d3-06b.direct.nand.01",
+      "speaker": "nand",
+      "text": "A cook picked food up off the floor mat and returned it to a plate going out. I stopped it and instructed the staff."
+    },
+    {
+      "id": "d3-06b.direct.player.05",
+      "speaker": "player",
+      "text": "Anything else?"
+    },
+    {
+      "id": "d3-06b.direct.nand.02",
+      "speaker": "nand",
+      "text": "A reach-in fridge at nine degrees and no soap at the handwash sink. Two critical infractions. Corrected the same day."
+    },
+    {
+      "id": "d3-06b.cross.strand.03",
+      "speaker": "strand",
+      "text": "Nine days after the column, Inspector. You can't tell us what happened on the night itself."
+    },
+    {
+      "id": "d3-06b.cross.nand.01",
+      "speaker": "nand",
+      "text": "No. I can tell you what was happening nine days later."
+    },
+    {
+      "id": "d3-06b.direct.player.06",
+      "speaker": "player",
+      "text": "Why did the Ballast Room's sales fall?"
+    },
+    {
+      "id": "d3-06b.direct.marchetti.01",
+      "speaker": "marchetti",
+      "text": "For the same reason every bar on Old Market's main street fell that quarter: the city dug it up for eleven weeks."
+    },
+    {
+      "id": "d3-06b.direct.player.07",
+      "speaker": "player",
+      "text": "How much is the column?"
+    },
+    {
+      "id": "d3-06b.direct.marchetti.02",
+      "speaker": "marchetti",
+      "text": "At most a few points of the drop, and I'd be guessing which few."
+    },
+    {
+      "id": "d3-06b.cross.strand.04",
+      "speaker": "strand",
+      "text": "Customers quoted the column at the door, Ms. Marchetti."
+    },
+    {
+      "id": "d3-06b.cross.marchetti.01",
+      "speaker": "marchetti",
+      "text": "Customers came to the door. That's rather my point."
+    },
+    {
+      "id": "d3-06b.closing.player.01",
+      "speaker": "player",
+      "text": "The city inspector watched food go back on a plate off the floor mat. The column was true."
+    },
+    {
+      "id": "d3-06b.closing.player.02",
+      "speaker": "player",
+      "text": "The perogies are frozen and microwaved. The invoice says so."
+    },
+    {
+      "id": "d3-06b.closing.player.03",
+      "speaker": "player",
+      "text": "Every bar on the street lost a quarter of its business while the road was dug up."
+    },
+    {
+      "id": "d3-06b.closing.player.04",
+      "speaker": "player",
+      "text": "The plaintiff's accountant compared the Ballast Room with itself, and nothing else."
+    },
+    {
+      "id": "d3-06b.closing.player.05",
+      "speaker": "player",
+      "text": "Four stars in 2021, three and a half in 2023. That isn't a grudge. That's a critic."
+    },
+    {
+      "id": "d3-06b.closing.strand.01",
+      "speaker": "strand",
+      "text": "The cook told you: it fell on the pass. Clean steel. Not the floor."
+    },
+    {
+      "id": "d3-06b.closing.strand.02",
+      "speaker": "strand",
+      "text": "She left that kitchen, and twelve years later she got even."
+    },
+    {
+      "id": "d3-06b.closing.strand.03",
+      "speaker": "strand",
+      "text": "Thirty percent. A hundred and eighty thousand dollars. One column."
+    },
+    {
+      "id": "d3-06b.outcome.rao.01",
+      "speaker": "rao",
+      "text": "The facts stated were substantially true, and the comment was honest opinion on them, without malice. The claim is dismissed, with costs."
+    },
+    {
+      "id": "d3-06b.outcome.bellweather.01",
+      "speaker": "bellweather",
+      "text": "I'm going to go back and review it again in the spring. Properly. If the fries are good, I'll say so. They usually are."
+    },
+    {
+      "id": "d3-06b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Nadia Kostash didn't look at you on the way out. She will next time she needs a lawyer. That's the job."
+    },
+    {
+      "id": "d3-06b.outcome.rao.02",
+      "speaker": "rao",
+      "text": "The claim succeeds in part. The defendant has not established the truth of every statement, but the damages claimed are largely not attributable to the column. Judgment accordingly."
+    },
+    {
+      "id": "d3-06b.outcome.bellweather.02",
+      "speaker": "bellweather",
+      "text": "So I pay something for a fry I saw with my own eyes. Fine. The Ledger pays, really. I'll still write what I see."
+    },
+    {
+      "id": "d3-06b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "A small cheque and a column that stands. The Ledger will call that a win. So will Ostrander."
+    },
+    {
+      "id": "d3-06b.outcome.rao.03",
+      "speaker": "rao",
+      "text": "I find the central statement was not proved true, and the comment was not fairly based. Judgment for the plaintiff."
+    },
+    {
+      "id": "d3-06b.outcome.bellweather.03",
+      "speaker": "bellweather",
+      "text": "Nineteen years. I'll have to have my columns read by a lawyer now. That's what this costs, and it isn't the money.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d3-06b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Strand made it about a grudge and a fry, and we let her. Next time, start with the inspector and the street.",
+      "emotion": "stern"
+    }
+  ]
+}
