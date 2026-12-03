@@ -12,6 +12,7 @@ import { el } from './dom.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
 import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
+import { voiceButton } from '../voice/player.ts';
 
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
@@ -67,9 +68,9 @@ export class PlayScreen {
     return this.c.cast.find((m) => m.id === id)?.name ?? id;
   }
 
-  private lineText(id: string): { speaker: string; text: string } {
+  private lineText(id: string): { speaker: string; text: string; who: string } {
     const l = this.c.lines.find((x) => x.id === id);
-    return l ? { speaker: this.name(l.speaker), text: l.text } : { speaker: '', text: id };
+    return l ? { speaker: this.name(l.speaker), text: l.text, who: l.speaker } : { speaker: '', text: id, who: '' };
   }
 
   private dialogue(ids: string[] | undefined): HTMLElement {
@@ -77,8 +78,8 @@ export class PlayScreen {
       'div',
       { class: 'talk' },
       ...(ids ?? []).map((id) => {
-        const { speaker, text } = this.lineText(id);
-        return el('p', { class: 'talk__line' }, el('b', {}, `${speaker}: `), text);
+        const { speaker, text, who } = this.lineText(id);
+        return el('p', { class: 'talk__line' }, el('b', {}, `${speaker}: `), text, voiceButton(id, who, this.c.counsel.player));
       }),
     );
   }
@@ -405,7 +406,13 @@ export class PlayScreen {
         return el('h3', { class: 'log__phase' }, e.text);
       case 'line': {
         const mine = e.speaker === this.c.counsel.player;
-        return el('p', { class: `log__line${mine ? ' log__line--me' : ''}` }, el('b', {}, `${this.name(e.speaker ?? '')}: `), e.text);
+        return el(
+          'p',
+          { class: `log__line${mine ? ' log__line--me' : ''}` },
+          el('b', {}, `${this.name(e.speaker ?? '')}: `),
+          e.text,
+          voiceButton(e.lineId, e.speaker ?? '', this.c.counsel.player),
+        );
       }
       case 'ruling':
         return el('p', { class: 'log__ruling' }, e.text);
