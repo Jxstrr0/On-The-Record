@@ -23,7 +23,7 @@ delivery apps are part of every case.
 
 | Place | Character |
 | --- | --- |
-| **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. |
+| **Downtown** | Glass towers along the river. The firms, the courthouse, the Crown's office. The Sallow Grand Hotel (lobby locked to non-guests after midnight; an unheated parkade). |
 | **The Flats** | Low, older houses on the floodplain east of downtown. Shift workers, students, delivery drivers. Gault Street, Ferry Street. |
 | **Old Market** | Brick warehouses turned bars and lofts. Nightlife cases. The Ballast Room (bar and kitchen); the Midnight Perogy truck parks at its alley mouth on Fridays. |
 | **Calder Heights** | Newer suburb on the bluff. Big garages, doorbell cameras, neighbourhood groups. Tamblyn Road's big-box strip (Ashdown Hardware); Bluffside School. |
@@ -48,6 +48,7 @@ Provincial Police.
 | **Rennick Holdings** | Carl Rennick's rental company; a fourplex on Ferry Street in the Flats. | d1-04 |
 | **Strand Property Law** | Pamela Strand's firm; landlords and small businesses. | d1-04 |
 | **Wozniak Plumbing** | Plumber for Rennick's buildings. | d1-04 |
+| **The Sallow Grand Hotel** | Downtown hotel; office parties; security locks the lobby at midnight. | d1-05 |
 
 ## The justice system (simplified on purpose)
 
@@ -96,6 +97,14 @@ to the Court of Appeal, and his methods are on trial. On the Crown path the
 player once relied on his work; on the defence path the player once fought
 it. Plant him lightly: a name in an officer's notes, a training slogan, never
 a villain in stage 1.
+
+## Police habits from Hask (plant lightly)
+
+| Habit | Where it shows |
+| --- | --- |
+| "Close it on the street": show-up identifications, no follow-up statements | d1-01, d1-03 (Reyes) |
+| "Write it up once it's settled": notes written later from someone else's report | d1-02 (Natarajan) |
+| "The impaired sheet": a pre-printed checklist ticked at the scene | d1-05 (Natarajan) |
 
 ## Out of scope
 

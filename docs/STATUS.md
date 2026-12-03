@@ -20,7 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 4 of 6 (d1-01 to d1-04). Crown: 0 of 6 |
+| Stage 1 cases (6 per path) | Defence: 5 of 6 (d1-01 to d1-05). Crown: 0 of 6 |
 
 ## Environment (checked 3 December 2026)
 
@@ -30,6 +30,17 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.8.0.0.** Case 5, *R. v. Arcand* (defence, care or
+  control over the limit, difficulty 3): an accountant found asleep in her
+  running car in a hotel parkade at minus thirty-four, waiting for a cab.
+  Two ways to win: show there was no real risk she'd drive (the cab
+  booking, the locked lobby, the guard's own report), or show the breath
+  tests weren't done properly (six minutes of observation, not fifteen, and
+  a hiccup). Judge Lisle and Crown Achterberg again; Constable Natarajan's
+  "impaired sheet" is the third Hask habit. 125 lines, about 9,200
+  characters. Bots (400 runs): no prep loses every time; planned prep wins
+  95% expert, 65% average; random prep 50% and 30%.
 
 - **3 December 2026, 0.7.0.0.** Case 4, *Rennick Holdings v. Fairbairn*,
   the first civil case (defence, small claims, difficulty 2). A landlord
