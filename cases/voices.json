@@ -1374,6 +1374,76 @@
       "status": "cast",
       "voice": "Angela",
       "voice_id": "Ld7ghgU0YfBCvWCKsFaM"
+    },
+    "duchene": {
+      "name": "Marc Duchene",
+      "direction": "City building inspector, 57, twenty-four years. Steady, decent, embarrassed; a little stubborn.",
+      "status": "cast",
+      "voice": "Kevin - Midwest Storyteller",
+      "voice_id": "yc9fSCwas713712CcVPw"
+    },
+    "gaudet": {
+      "name": "Rennie Gaudet",
+      "direction": "Home builder who lost his licence. Brash, aggrieved, a salesman's patter that cracks.",
+      "status": "cast",
+      "voice": "Eddie - Good for everything",
+      "voice_id": "3dFXDS3Onnd8dpfwJj2k"
+    },
+    "kasper": {
+      "name": "Yvette Kasper",
+      "direction": "City of Carrow auditor. Precise, unshowy; concedes a fair point cleanly.",
+      "status": "cast",
+      "voice": "Matilda - Knowledgable, Professional",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX"
+    },
+    "tobin": {
+      "name": "Wilf Tobin",
+      "direction": "Chief building official. Bureaucratic, defensive, two hundred emails a day.",
+      "status": "cast",
+      "voice": "George – Conversational Narrator",
+      "voice_id": "cfGaCvDOpgX5b3ebfCn5"
+    },
+    "ulrich": {
+      "name": "Linnea Ulrich",
+      "direction": "Structural engineer, defence expert. Dry and exact.",
+      "status": "cast",
+      "voice": "Cathy - Education and Training",
+      "voice_id": "CjMMH7Hn9e1cyYT78Tfu"
+    },
+    "ngozi": {
+      "name": "Ngozi Okeke",
+      "direction": "Your client, 41, a widow with two children. Composed, grieving, fierce for her husband's name.",
+      "status": "cast",
+      "voice": "Chinasa - Engaging Nigerian Educator",
+      "voice_id": "d1KWwYqv9dirTwU7JEaC"
+    },
+    "rempel": {
+      "name": "Bettina Rempel",
+      "direction": "School bus driver, thirty years on one route. Plain-spoken, angry on behalf of the kids.",
+      "status": "cast",
+      "voice": "Gwendolyn Hart",
+      "voice_id": "u74c2nEBhaSThKmcGmib"
+    },
+    "wollaston": {
+      "name": "Ivor Wollaston",
+      "direction": "Traffic safety engineer. Measured, a dry joke under it.",
+      "status": "cast",
+      "voice": "Victor - Documentary Voice",
+      "voice_id": "Nqq3Kr2AiGtk9G8OYzDp"
+    },
+    "sigurdson": {
+      "name": "Ewan Sigurdson",
+      "direction": "Locomotive engineer, eleven years on the line. Haunted; holds it together until he doesn't.",
+      "status": "cast",
+      "voice": "Jim - Weathered, Calm Narrator",
+      "voice_id": "IN9sG3MZcelcdP8xyJ30"
+    },
+    "isfeld": {
+      "name": "Calvin Isfeld",
+      "direction": "Railway sightline consultant for Northline. Smooth, technical.",
+      "status": "cast",
+      "voice": "Basalt - Calm & Friendly",
+      "voice_id": "78svjDGaE0yhuVhLSf83"
     }
   }
 }

@@ -85,6 +85,11 @@ Provincial Police.
 | **Comfort at Home Care** | Home care agency; live-in caregivers; no gifts over $100, warnings in writing. | d3-01b |
 | **Ironbridge Cold Storage** | Refrigerated warehouse in Ironbridge; a flat roof coated silver in 2019, twelve skylights and all; an incident log nobody reads. | d3-02b |
 | **Silverline Coatings** | Roof coating contractor; invoices list everything it covered. | d3-02b |
+| **Gaudet Homes** | Rennie Gaudet's home building company; nineteen new houses in two years; licence pulled by the city. | d3-03a |
+| **City of Carrow Building Inspections** | Inspectors under a chief building official; a gift policy (nothing over $200) signed every year; email kept seven years. | d3-03a |
+| **Prairie Tire & Lube** | Tire shop; receipts name who paid. | d3-03a |
+| **Northline Rail** | Freight railway serving the Northline Grain Terminal; unit grain trains at 70 km/h; event recorders on every locomotive; whistle posts a quarter-mile before public crossings. | d3-03b |
+| **Northmark Transport** | The province's transport regulator; reviews level crossings. | d3-03b |
 
 ## The justice system (simplified on purpose)
 

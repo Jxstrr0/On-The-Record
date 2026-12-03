@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 4 of 20 (slots 1 and 2). Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 6 of 20 (slots 1 to 3). Crown: 0 of 20 |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,15 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.48.0.0.** Stage 3, slot 3 on the defence path
+  (difficulty 4). *R. v. Duchene* (`d3-03a-the-inspector`): a city building
+  inspector charged with breach of trust over a builder's gifts; the builder
+  is family, cut a deal, and lied about the tires; the inspector asked in
+  writing to be taken off the files (Rao, Achterberg). *Okeke v. Northline
+  Rail* (`d3-03b-the-crossing`): a pharmacist killed at an unlit grid-road
+  crossing; the horn came late and the regulator had asked for lights in 2019
+  (Venn, Marr). Planned prep with good play wins 68% and 94% (78% with
+  average play); no prep wins none. Ten new voices cast.
 - **3 December 2026, 0.47.0.0.** Stage 3, slot 2 on the defence path.
   *R. v. Nyberg* (`d3-02a-rental-car`): an apprentice electrician stopped
   on Highway 6 with 412 fentanyl pills in the trunk of his cousin's rental;
