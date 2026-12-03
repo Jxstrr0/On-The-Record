@@ -21,6 +21,8 @@ export interface OfficeObject {
 interface OfficeManifest extends RoomManifest {
   objects: OfficeObject[];
   record: { origin: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
+  /** Places on the shelves for mementos, filled in order (art/office/mementos.py). */
+  mementos?: { file: string; slots: { at: THREE.Vector3Tuple; turn: number }[] };
 }
 
 /** One framed result on the record wall. */
@@ -54,6 +56,10 @@ export class OfficeView {
   private resize: ResizeObserver;
   private disposed = false;
   private frames = new THREE.Group();
+  private shelf = new THREE.Group();
+  private models: Promise<THREE.Object3D | null> | null = null;
+  private loaders: ReturnType<typeof makeLoaders> | null = null;
+  private dir = '';
   private manifest: OfficeManifest;
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private pointer = new THREE.Vector2();
@@ -66,7 +72,7 @@ export class OfficeView {
     this.renderer = makeRenderer(canvas);
     for (const c of manifest.cameras) this.cams.set(c.name, c);
     this.scene.background = new THREE.Color('#b9c6d6');
-    this.scene.add(this.frames);
+    this.scene.add(this.frames, this.shelf);
     this.resize = new ResizeObserver(() => this.fit());
     this.resize.observe(el);
     canvas.addEventListener('click', (e) => this.tap(e));
@@ -85,6 +91,8 @@ export class OfficeView {
     })) as OfficeManifest;
     const view = new OfficeView(el, canvas, manifest);
     const loaders = makeLoaders(view.renderer, base);
+    view.loaders = loaders;
+    view.dir = dir;
     const group = await loadRoom(view.renderer, loaders, dir, manifest);
     view.scene.add(group);
     addLiveLight(view.scene, new THREE.Vector3(0, 1, 0), view.renderer);
@@ -174,6 +182,40 @@ export class OfficeView {
       // a slight hand-hung tilt
       mesh.rotateZ(((i * 37) % 5 - 2) * 0.004);
       this.frames.add(mesh);
+    });
+  }
+
+  /** Put a memento on the shelves for each id, in order. A memento with no
+   *  model yet shows as a wrapped parcel. */
+  async setMementos(ids: string[]): Promise<void> {
+    const spec = this.manifest.mementos;
+    if (!spec || !this.loaders) return;
+    this.models ??= this.loaders.loader
+      .loadAsync(`${this.dir}${spec.file}`)
+      .then((g) => g.scene)
+      .catch(() => null);
+    const models = await this.models;
+    if (!models || this.disposed) return;
+    // The copies share the models' geometry and materials, so clearing is enough.
+    this.shelf.clear();
+    ids.slice(0, spec.slots.length).forEach((id, i) => {
+      const src = models.getObjectByName(id) ?? models.getObjectByName('parcel');
+      if (!src) return;
+      // The copy keeps its own transform (packing stores one); the holder places it.
+      const copy = src.clone();
+      const slot = spec.slots[i]!;
+      const holder = new THREE.Group();
+      holder.position.set(...slot.at);
+      // a little variety in how each was set down
+      holder.rotation.set(0, THREE.MathUtils.degToRad(slot.turn + ((i * 53) % 13) - 6), 0);
+      // a touch larger than life, so they read on a phone
+      holder.scale.setScalar(1.4);
+      holder.add(copy);
+      copy.traverse((o) => {
+        const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+        if (m) m.metalness = Math.min(m.metalness, 0.3);
+      });
+      this.shelf.add(holder);
     });
   }
 

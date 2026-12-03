@@ -123,6 +123,7 @@ function desk(): void {
     path: career.path,
     stage: prog.stage,
     record: career.record,
+    mementos: career.record.map((e) => ALL.find((c) => c.id === e.caseId)?.memento ?? { id: e.memento, name: e.memento, description: '' }),
     next: prog.next ?? null,
     saved: savedCase ? { caseId: savedCase.id, title: savedCase.title } : null,
     onPlay: play,
