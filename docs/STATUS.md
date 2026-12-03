@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 1 of 10 (d2-01). Crown: 0 of 10. Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 1 of 10 (d2-01). Crown: 1 of 10 (c2-01). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Pipeline built (0.16.1.0): script sheet, file names, import tool, play buttons. Casting shortlist waiting on Kelbo's picks; about 14,900 credits for the whole case, one take. Nothing generated yet |
 
 ## Environment (checked 3 December 2026)
@@ -35,6 +35,17 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.19.0.0.** Crown stage 2, case 1: *R. v. Pruden*
+  (`cases/c2-01-bike-shop/`, Judge Bergeron, Feist, difficulty 2). Dallas
+  Pruden from c1-01 again, for a bike shop break-in: a hidden tracker that
+  dies in his building's parkade, a pry bar and a charger in his locker, a
+  listing with his phone number, and a roommate who shares his fob. The
+  owner's sticking lock is already known to Feist, so the Crown has to front
+  it. Recall scenes for Crake (by the c1-01 result), Bergeron and Feist, and
+  a bitter line from Pruden if he's convicted twice. 126 lines. Bots:
+  planned prep 71% expert / 74% average; the listing route 86%; the tool
+  mark route 96% expert; no prep 2%.
 
 - **3 December 2026, 0.18.0.0.** Defence stage 2, case 1: *R. v. Lusk*
   (fraud under $5,000, difficulty 2), the first stage 2 case, with the stage

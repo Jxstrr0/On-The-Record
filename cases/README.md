@@ -20,6 +20,7 @@ list in `game/main.ts`.
 | `c1-05-bus-shelter` | Crown, 1 | R. v. Strom | Impaired driving, cannabis (who was driving?) |
 | `c1-06-night-clerk` | Crown, 1 | R. v. Vantassel | Robbery (a knife, and a question asked before the caution) |
 | `d2-01-swallow` | Defence, 2 | R. v. Lusk | Fraud under $5,000 (two forged cheques) |
+| `c2-01-bike-shop` | Crown, 2 | R. v. Pruden | Break and enter (a bike shop) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice

@@ -59,6 +59,8 @@ Provincial Police.
 | **Ferry Street Market** | Corner store in the Flats, open till one; two cameras, a lottery machine, one night clerk. | c1-06 |
 | **Bridgehead Cash** | Cheque casher in Westbank; cashes anything with matching ID, phones nobody. | d2-01 |
 | **Daybreak Donuts** | Coffee and doughnut shop on Gault Street; the parking lot where Kyle Ostby hands out cheques. | d2-01 |
+| **Westbank Cycle Works** | Bike shop in Westbank; the owner hides trackers in his best bikes. | c2-01 |
+| **Quarter Street Lofts** | Sixty-unit building in the Flats; one parkade, a fob log at its door. | c2-01 |
 
 ## The justice system (simplified on purpose)
 
