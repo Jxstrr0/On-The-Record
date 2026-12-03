@@ -74,6 +74,7 @@ Provincial Police.
 | **Heights Pharmacy** | Pharmacy in the Tamblyn Road strip, Calder Heights; a height strip on the door frame and a camera over the counter. | d2-07 |
 | **Old Market Liquor** | Liquor store in Old Market; one till, a door camera; robbed at 10:51 on a Saturday night in January. | c2-07 |
 | **City of Carrow Roads** | The city's snow plows: a twelve-hour rule for operators, night route supervisors, and a controller in each plow that logs speed, blade and wing every second; no dash cameras. | d2-09 |
+| **Northrider** | Ride app; drivers paid by deposit, no cash; logs when a driver is on or off. | c2-09 |
 
 ## The justice system (simplified on purpose)
 

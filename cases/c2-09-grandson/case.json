@@ -1,0 +1,1859 @@
+{
+  "id": "c2-09-grandson",
+  "title": "R. v. Arsenault",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud over $5,000 (a grandparent scam courier)",
+    "summary": "\"Grandma, it's me. I'm in jail.\" On a Wednesday in November, Hedda Vold, 81, of Calder Heights, took $9,000 out of the credit union and handed it in a shoebox to a young man at her door who said he was the lawyer's courier. Her grandson was never in jail. Two hours later, Detective Constable Leanne Purcell arrested Brandon Arsenault, 23, at a third door on Bluffside Crescent. He says he was a gig driver who answered a job ad and never knew what was in the boxes.",
+    "client": "arsenault",
+    "prepDays": 5,
+    "lines": [
+      "c2-09.intake.crake.01",
+      "c2-09.intake.player.01",
+      "c2-09.intake.crake.02",
+      "c2-09.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-09.outcome.lisle.01",
+      "c2-09.outcome.vold.01",
+      "c2-09.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-09.outcome.lisle.02",
+      "c2-09.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-09.outcome.lisle.03",
+      "c2-09.outcome.arsenault.01",
+      "c2-09.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-09.outcome.lisle.04",
+      "c2-09.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "arsenault",
+      "name": "Brandon Arsenault",
+      "role": "the accused, 23"
+    },
+    {
+      "id": "vold",
+      "name": "Hedda Vold",
+      "role": "the complainant, 81, Calder Heights"
+    },
+    {
+      "id": "evan",
+      "name": "Evan Vold",
+      "role": "Mrs. Vold's grandson"
+    },
+    {
+      "id": "purcell",
+      "name": "Detective Constable Leanne Purcell",
+      "role": "Carrow Police Service, property crimes",
+      "recurring": true
+    },
+    {
+      "id": "joelle",
+      "name": "Joelle Arsenault",
+      "role": "the accused's sister"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:job-ad",
+      "fact:clean-record",
+      "fact:just-driver"
+    ],
+    "themes": [
+      {
+        "id": "job-ad",
+        "label": "A job ad",
+        "issues": [
+          "knowledge"
+        ],
+        "lines": [
+          "c2-09.opening.marr.01"
+        ]
+      },
+      {
+        "id": "one-kid",
+        "label": "One young man",
+        "issues": [
+          "knowledge"
+        ],
+        "lines": [
+          "c2-09.opening.marr.02"
+        ]
+      },
+      {
+        "id": "her-memory",
+        "label": "An honest, frightened woman",
+        "issues": [
+          "fraud"
+        ],
+        "lines": [
+          "c2-09.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "identity",
+      "name": "He took the box",
+      "question": "Was Brandon Arsenault the man who took the money from Mrs. Vold? (Agreed.)",
+      "start": 96
+    },
+    {
+      "id": "fraud",
+      "name": "The fraud",
+      "question": "Was Mrs. Vold tricked out of her money by a lie?",
+      "start": 72
+    },
+    {
+      "id": "knowledge",
+      "name": "He knew",
+      "question": "Did he know, or deliberately avoid knowing, that it was a fraud?",
+      "start": 50
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:shoebox"
+    ],
+    "leads": [
+      {
+        "id": "meet-hedda",
+        "label": "Visit Mrs. Vold",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Eighty-one, and ashamed.",
+        "summary": "Hedda Vold, in her kitchen with the good cups out. A young man phoned, crying, \"Grandma, it's me, I'm in jail\", then a \"lawyer, Mr. Carlisle\" said bail was $9,000 cash and a courier would come, and she mustn't tell the family because of a \"gag order\". The courier was polite. He said he was \"just the driver\". He asked her to say the word \"bail\" before she handed it over.",
+        "reveals": [
+          "fact:the-call",
+          "fact:said-bail"
+        ],
+        "lines": [
+          "c2-09.lead.vold.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:just-driver"
+          ],
+          "note": "Mrs. Vold says the courier told her he was \"just the driver\"."
+        }
+      },
+      {
+        "id": "evan",
+        "label": "Call Mrs. Vold's grandson",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Where was he really?",
+        "summary": "Evan Vold, 24, was at work at a tire shop in Ironbridge all that Wednesday. He's never been arrested. He has his time card and three customers' invoices with his signature.",
+        "reveals": [
+          "ev:grandson"
+        ],
+        "lines": [
+          "c2-09.lead.evan.01"
+        ]
+      },
+      {
+        "id": "phones",
+        "label": "Search the phones from his car",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Three phones in one car.",
+        "summary": "Arsenault's own phone, and two cheap prepaid ones in the glove box. On the second, texts from a contact saved as \"B\": three addresses that afternoon, ages beside each (\"81\", \"77\", \"84\"), and \"Make them say BAIL before you take it. Don't come inside. Smile.\" His replies: \"done 1\", \"done 2\", \"this one's on the window, she looks nervous\".",
+        "reveals": [
+          "ev:texts",
+          "fact:ages-listed"
+        ],
+        "lines": [
+          "c2-09.lead.player.01"
+        ]
+      },
+      {
+        "id": "doors",
+        "label": "Read Purcell's file on the other doors",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He was arrested at his third door.",
+        "summary": "Door one: Hedda Vold, $9,000, 1:10 p.m. Door two: Bernard Pidsadny, 77, $4,500 in an envelope, 2:05 p.m. Door three, 3:20 p.m.: an 84-year-old whose son had told her about the scam; her son called police and Purcell was waiting. All three got the same call, and all three were asked to say \"bail\".",
+        "reveals": [
+          "ev:three-doors"
+        ],
+        "lines": [
+          "c2-09.lead.purcell.01"
+        ]
+      },
+      {
+        "id": "ride-log",
+        "label": "Get his ride-app log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He says he drives for Northrider.",
+        "summary": "Arsenault does drive for Northrider, the ride app. The log shows him logged off from 12:40 to 4:00 that afternoon. None of the three pickups were app jobs. Northrider pays by deposit; there's no cash in it anywhere.",
+        "reveals": [
+          "ev:ride-log",
+          "fact:logged-off"
+        ],
+        "lines": [
+          "c2-09.lead.player.02"
+        ]
+      },
+      {
+        "id": "money",
+        "label": "Follow his bank account",
+        "kind": "records",
+        "days": 1,
+        "teaser": "How was he paid?",
+        "summary": "Three Fridays in a row before the arrest, an e-transfer to Arsenault's account from a numbered company: $900, $1,350, $1,200. Each one is exactly ten percent of what a grandparent somewhere had handed over that week, by Purcell's count of the reported cases.",
+        "reveals": [
+          "ev:payments",
+          "fact:ten-percent"
+        ],
+        "lines": [
+          "c2-09.lead.purcell.02"
+        ]
+      },
+      {
+        "id": "job-ad",
+        "label": "Find the job ad he answered",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Marr keeps talking about the ad.",
+        "summary": "The ad, still up on a classifieds site: \"Courier. Cash daily. Own car. Discreet. No questions, no stress.\" Purcell has seen the same wording in two other scam files.",
+        "requires": [
+          "ev:texts"
+        ],
+        "reveals": [
+          "fact:no-questions"
+        ],
+        "lines": [
+          "c2-09.lead.player.03"
+        ]
+      },
+      {
+        "id": "boss",
+        "label": "Trace the number saved as \"B\"",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who was giving the orders?",
+        "summary": "Prepaid, activated online under a fake name, last seen on a tower downtown. Switched off the night of the arrest and never on again.",
+        "reveals": [],
+        "lines": [
+          "c2-09.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-doors",
+      "label": "Admit the other two doors",
+      "argument": "The Crown wants Detective Constable Purcell to tell the court about the second and third doors that afternoon: the same call, the same code word, the same courier. It isn't there to show bad character. It goes straight to what he knew.",
+      "requires": [
+        "ev:three-doors"
+      ],
+      "grantedLines": [
+        "c2-09.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c2-09.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to possessing proceeds of crime",
+    "terms": "Arsenault pleads guilty to possessing property obtained by crime, gets probation and repays the $3,450 he was paid. The fraud charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:texts",
+        "ev:payments",
+        "ev:three-doors",
+        "ev:ride-log"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-09.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-shoebox",
+      "label": "Her shoebox",
+      "summary": "A frightened woman, a lie about her grandson, and a young man at her door who took her money.",
+      "themes": [
+        {
+          "id": "the-lie",
+          "label": "The lie",
+          "issues": [
+            "fraud"
+          ],
+          "lines": [
+            "c2-09.opening.player.01"
+          ]
+        },
+        {
+          "id": "her-door",
+          "label": "Her door",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "c2-09.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "say-bail",
+      "label": "Say \"bail\"",
+      "requires": [
+        "ev:texts"
+      ],
+      "shift": {
+        "knowledge": 4
+      },
+      "summary": "Ages beside the addresses, a password, \"don't come inside\": the second phone tells you what he knew.",
+      "themes": [
+        {
+          "id": "ages",
+          "label": "Eighty-one",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "c2-09.opening.player.03"
+          ]
+        },
+        {
+          "id": "password",
+          "label": "The password",
+          "issues": [
+            "knowledge",
+            "fraud"
+          ],
+          "lines": [
+            "c2-09.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ten-percent",
+      "label": "Ten percent",
+      "requires": [
+        "ev:payments"
+      ],
+      "shift": {
+        "knowledge": 4
+      },
+      "summary": "Three doors in one afternoon, logged off the ride app, and paid ten percent of whatever was in the box.",
+      "themes": [
+        {
+          "id": "three-doors",
+          "label": "Three doors",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "c2-09.opening.player.05"
+          ]
+        },
+        {
+          "id": "his-cut",
+          "label": "His cut",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "c2-09.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "vold",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 35,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "vol-call",
+          "topic": "The call",
+          "lines": [
+            "c2-09.direct.player.01",
+            "c2-09.direct.vold.01"
+          ],
+          "effects": {
+            "fraud": 8
+          }
+        },
+        {
+          "id": "vol-door",
+          "topic": "At the door",
+          "lines": [
+            "c2-09.direct.player.02",
+            "c2-09.direct.vold.02"
+          ],
+          "effects": {
+            "fraud": 4,
+            "knowledge": 5
+          },
+          "requires": [
+            "fact:said-bail"
+          ]
+        },
+        {
+          "id": "vol-window",
+          "topic": "At the window",
+          "lines": [
+            "c2-09.direct.player.03",
+            "c2-09.direct.vold.03"
+          ],
+          "effects": {
+            "knowledge": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "vol-x-driver",
+          "kind": "question",
+          "topic": "Just the driver",
+          "lines": [
+            "c2-09.cross.marr.01",
+            "c2-09.cross.vold.01"
+          ],
+          "effects": {
+            "knowledge": -6
+          },
+          "requires": [
+            "fact:just-driver"
+          ]
+        },
+        {
+          "id": "vol-x-sure",
+          "kind": "press",
+          "topic": "So many details",
+          "lines": [
+            "c2-09.cross.marr.02",
+            "c2-09.cross.vold.02"
+          ],
+          "effects": {
+            "knowledge": -5
+          },
+          "composure": 30,
+          "holdLines": [
+            "c2-09.cross.vold.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evan",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 90,
+      "requires": [
+        "lead:evan"
+      ],
+      "direct": [
+        {
+          "id": "eva-work",
+          "topic": "At work",
+          "lines": [
+            "c2-09.direct.player.04",
+            "c2-09.direct.evan.01"
+          ],
+          "effects": {
+            "fraud": 9
+          }
+        },
+        {
+          "id": "eva-never",
+          "topic": "Never in jail",
+          "lines": [
+            "c2-09.direct.player.05",
+            "c2-09.direct.evan.02"
+          ],
+          "effects": {
+            "fraud": 6
+          }
+        },
+        {
+          "id": "eva-grandma",
+          "topic": "Grandma",
+          "lines": [
+            "c2-09.direct.player.06",
+            "c2-09.direct.evan.03"
+          ],
+          "effects": {
+            "fraud": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "eva-x-not-him",
+          "kind": "question",
+          "topic": "Not the caller",
+          "lines": [
+            "c2-09.cross.marr.03",
+            "c2-09.cross.evan.01"
+          ],
+          "effects": {
+            "knowledge": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "pur-phones",
+          "topic": "The second phone",
+          "lines": [
+            "c2-09.direct.player.07",
+            "c2-09.direct.purcell.01"
+          ],
+          "effects": {
+            "knowledge": 7
+          },
+          "requires": [
+            "ev:texts"
+          ]
+        },
+        {
+          "id": "pur-doors",
+          "topic": "Three doors",
+          "lines": [
+            "c2-09.direct.player.08",
+            "c2-09.direct.purcell.02"
+          ],
+          "effects": {
+            "knowledge": 10,
+            "fraud": 3
+          },
+          "requires": [
+            "granted:admit-doors"
+          ]
+        },
+        {
+          "id": "pur-paid",
+          "topic": "Ten percent",
+          "lines": [
+            "c2-09.direct.player.09",
+            "c2-09.direct.purcell.03"
+          ],
+          "effects": {
+            "knowledge": 9
+          },
+          "requires": [
+            "ev:payments"
+          ]
+        },
+        {
+          "id": "pur-logged",
+          "topic": "Logged off",
+          "lines": [
+            "c2-09.direct.player.10",
+            "c2-09.direct.purcell.04"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "requires": [
+            "ev:ride-log"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-x-boss",
+          "kind": "question",
+          "topic": "Didn't find B",
+          "lines": [
+            "c2-09.cross.marr.04",
+            "c2-09.cross.purcell.01"
+          ],
+          "effects": {
+            "knowledge": -4
+          }
+        },
+        {
+          "id": "pur-x-record",
+          "kind": "question",
+          "topic": "No record",
+          "lines": [
+            "c2-09.cross.marr.05",
+            "c2-09.cross.purcell.02"
+          ],
+          "effects": {
+            "knowledge": -3
+          },
+          "requires": [
+            "fact:clean-record"
+          ]
+        },
+        {
+          "id": "pur-x-easy",
+          "kind": "press",
+          "topic": "The easy arrest",
+          "lines": [
+            "c2-09.cross.marr.06",
+            "c2-09.cross.purcell.03"
+          ],
+          "effects": {
+            "knowledge": -3
+          },
+          "composure": 60,
+          "holdLines": [
+            "c2-09.cross.purcell.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arsenault",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "ars-ad",
+          "topic": "The ad",
+          "lines": [
+            "c2-09.direct.marr.01",
+            "c2-09.direct.arsenault.01"
+          ],
+          "effects": {
+            "knowledge": -7
+          }
+        },
+        {
+          "id": "ars-parcels",
+          "topic": "Parcels",
+          "lines": [
+            "c2-09.direct.marr.02",
+            "c2-09.direct.arsenault.02"
+          ],
+          "effects": {
+            "knowledge": -7
+          }
+        },
+        {
+          "id": "ars-driver",
+          "topic": "Just the driver",
+          "lines": [
+            "c2-09.direct.marr.03",
+            "c2-09.direct.arsenault.03"
+          ],
+          "effects": {
+            "knowledge": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ars-x-bail",
+          "kind": "impeach",
+          "topic": "Make them say bail",
+          "lines": [
+            "c2-09.cross.player.01",
+            "c2-09.cross.arsenault.01"
+          ],
+          "effects": {
+            "knowledge": 7
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:texts"
+          ],
+          "after": "said:ars-parcels"
+        },
+        {
+          "id": "ars-x-ages",
+          "kind": "impeach",
+          "topic": "Eighty-one",
+          "lines": [
+            "c2-09.cross.player.02",
+            "c2-09.cross.arsenault.02"
+          ],
+          "effects": {
+            "knowledge": 8
+          },
+          "credibility": 30,
+          "requires": [
+            "fact:ages-listed"
+          ],
+          "after": "said:ars-driver"
+        },
+        {
+          "id": "ars-x-doors",
+          "kind": "impeach",
+          "topic": "Three doors",
+          "lines": [
+            "c2-09.cross.player.03",
+            "c2-09.cross.arsenault.03"
+          ],
+          "effects": {
+            "knowledge": 7
+          },
+          "credibility": 35,
+          "requires": [
+            "granted:admit-doors"
+          ],
+          "after": "said:ars-parcels"
+        },
+        {
+          "id": "ars-x-app",
+          "kind": "impeach",
+          "topic": "Off the app",
+          "lines": [
+            "c2-09.cross.player.04",
+            "c2-09.cross.arsenault.04"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "credibility": 40,
+          "requires": [
+            "ev:ride-log"
+          ],
+          "after": "said:ars-ad"
+        },
+        {
+          "id": "ars-x-cut",
+          "kind": "question",
+          "topic": "Ten percent",
+          "lines": [
+            "c2-09.cross.player.05",
+            "c2-09.cross.arsenault.05"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "requires": [
+            "ev:payments"
+          ]
+        },
+        {
+          "id": "ars-x-nervous",
+          "kind": "press",
+          "topic": "\"She looks nervous\"",
+          "lines": [
+            "c2-09.cross.player.06",
+            "c2-09.cross.arsenault.06"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "composure": 40,
+          "requires": [
+            "ev:texts"
+          ],
+          "holdLines": [
+            "c2-09.cross.arsenault.07"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c2-09.broken.arsenault.01"
+        ],
+        "effects": {
+          "knowledge": 12
+        }
+      }
+    },
+    {
+      "id": "joelle",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "joe-ad",
+          "topic": "She saw the ad",
+          "lines": [
+            "c2-09.direct.marr.04",
+            "c2-09.direct.joelle.01"
+          ],
+          "effects": {
+            "knowledge": -6
+          }
+        },
+        {
+          "id": "joe-naive",
+          "topic": "Trusting",
+          "lines": [
+            "c2-09.direct.marr.05",
+            "c2-09.direct.joelle.02"
+          ],
+          "effects": {
+            "knowledge": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "joe-x-discreet",
+          "kind": "question",
+          "topic": "No questions",
+          "lines": [
+            "c2-09.cross.player.07",
+            "c2-09.cross.joelle.01"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "requires": [
+            "fact:no-questions"
+          ]
+        },
+        {
+          "id": "joe-x-money",
+          "kind": "question",
+          "topic": "The money",
+          "lines": [
+            "c2-09.cross.player.08",
+            "c2-09.cross.joelle.02"
+          ],
+          "effects": {
+            "knowledge": 4
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "shoebox-ex",
+      "name": "the boot box",
+      "description": "Mrs. Vold's late husband's boot box, recovered from Arsenault's car with $8,950 in it.",
+      "side": "claim",
+      "through": [
+        "vold",
+        "purcell",
+        "arsenault"
+      ],
+      "effects": {
+        "fraud": 5,
+        "identity": 3
+      },
+      "requires": [
+        "ev:shoebox"
+      ],
+      "lines": [
+        "c2-09.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "the texts on the second phone",
+      "description": "From \"B\": three addresses with ages; \"Make them say BAIL before you take it. Don't come inside. Smile.\" His replies, including \"she looks nervous\".",
+      "side": "claim",
+      "through": [
+        "purcell",
+        "arsenault"
+      ],
+      "effects": {
+        "knowledge": 5
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "c2-09.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "ride-ex",
+      "name": "the Northrider log",
+      "description": "Logged off 12:40 to 4:00 p.m. that Wednesday; Northrider pays by deposit only.",
+      "side": "claim",
+      "through": [
+        "purcell",
+        "arsenault"
+      ],
+      "effects": {
+        "knowledge": 5
+      },
+      "requires": [
+        "ev:ride-log"
+      ],
+      "lines": [
+        "c2-09.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "pay-ex",
+      "name": "the e-transfers",
+      "description": "Three Fridays: $900, $1,350, $1,200 from a numbered company; each ten percent of that week's reported takings.",
+      "side": "claim",
+      "through": [
+        "purcell",
+        "arsenault"
+      ],
+      "effects": {
+        "knowledge": 6
+      },
+      "requires": [
+        "ev:payments"
+      ],
+      "lines": [
+        "c2-09.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "timecard-ex",
+      "name": "Evan Vold's time card",
+      "description": "At the Ironbridge tire shop, 8:00 a.m. to 5:00 p.m. that Wednesday; three signed invoices.",
+      "side": "claim",
+      "through": [
+        "evan"
+      ],
+      "effects": {
+        "fraud": 6
+      },
+      "requires": [
+        "ev:grandson"
+      ],
+      "lines": [
+        "c2-09.exhibit.player.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-lie",
+      "party": "claim",
+      "label": "The lie",
+      "issue": "fraud",
+      "delta": 7,
+      "needs": [
+        "said:eva-work"
+      ],
+      "lines": [
+        "c2-09.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-password",
+      "party": "claim",
+      "label": "The password",
+      "issue": "knowledge",
+      "delta": 8,
+      "needs": [
+        "impeached:ars-x-bail"
+      ],
+      "lines": [
+        "c2-09.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-ages",
+      "party": "claim",
+      "label": "Eighty-one",
+      "issue": "knowledge",
+      "delta": 7,
+      "needs": [
+        "impeached:ars-x-ages"
+      ],
+      "lines": [
+        "c2-09.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-three",
+      "party": "claim",
+      "label": "Three doors",
+      "issue": "knowledge",
+      "delta": 7,
+      "needs": [
+        "said:pur-doors"
+      ],
+      "lines": [
+        "c2-09.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-cut",
+      "party": "claim",
+      "label": "His cut",
+      "issue": "knowledge",
+      "delta": 6,
+      "needs": [
+        "exhibit:pay-ex"
+      ],
+      "lines": [
+        "c2-09.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-off-app",
+      "party": "claim",
+      "label": "Off the app",
+      "issue": "knowledge",
+      "delta": 4,
+      "needs": [
+        "impeached:ars-x-app"
+      ],
+      "lines": [
+        "c2-09.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-just-driver",
+      "party": "defence",
+      "label": "Just the driver",
+      "issue": "knowledge",
+      "delta": -6,
+      "needs": [
+        "said:vol-x-driver"
+      ],
+      "lines": [
+        "c2-09.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-job-ad",
+      "party": "defence",
+      "label": "A job ad",
+      "issue": "knowledge",
+      "delta": -6,
+      "needs": [
+        "said:ars-ad"
+      ],
+      "lines": [
+        "c2-09.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-no-b",
+      "party": "defence",
+      "label": "The ones who got away",
+      "issue": "knowledge",
+      "delta": -4,
+      "needs": [
+        "said:pur-x-boss"
+      ],
+      "lines": [
+        "c2-09.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-trusting",
+      "party": "defence",
+      "label": "He believes people",
+      "issue": "knowledge",
+      "delta": -4,
+      "needs": [
+        "said:joe-naive"
+      ],
+      "lines": [
+        "c2-09.closing.marr.04"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-09.intake.crake.01",
+      "speaker": "crake",
+      "text": "A grandparent scam. Hedda Vold, eighty-one, nine thousand dollars in a shoebox. The courier was arrested at his third door of the afternoon."
+    },
+    {
+      "id": "c2-09.intake.player.01",
+      "speaker": "player",
+      "text": "And he says he didn't know."
+    },
+    {
+      "id": "c2-09.intake.crake.02",
+      "speaker": "crake",
+      "text": "They always say they didn't know. Sometimes it's even true; the men on the phones hire kids off job ads. Gideon Marr is defending, in front of Lisle. Marr will make it about one young man and one job ad."
+    },
+    {
+      "id": "c2-09.intake.crake.03",
+      "speaker": "crake",
+      "text": "Identity's agreed. The whole trial is what was in his head. Find what he saw, what he was told, and what he was paid."
+    },
+    {
+      "id": "c2-09.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "Three doors, three elderly people, a code word, a second phone and a percentage of every box. A man who believes he's delivering parcels doesn't need any of that. Guilty."
+    },
+    {
+      "id": "c2-09.outcome.vold.01",
+      "speaker": "vold",
+      "text": "I'd like my shoebox back, please. It was my husband's boots.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You never once tried to prove what was in his heart. You proved what was in his pockets. Well done."
+    },
+    {
+      "id": "c2-09.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On Mr. Arsenault's plea, guilty of possessing property obtained by crime. Probation, and he repays what he was paid."
+    },
+    {
+      "id": "c2-09.outcome.crake.02",
+      "speaker": "crake",
+      "text": "He keeps his story and pays back his cut. Mrs. Vold gets a cheque for less than her shoebox. Make sure that was the best you had."
+    },
+    {
+      "id": "c2-09.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "I suspect Mr. Arsenault knew. Suspicion isn't proof. Not guilty."
+    },
+    {
+      "id": "c2-09.outcome.arsenault.01",
+      "speaker": "arsenault",
+      "text": "I told you. I'm a driver. I drive.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c2-09.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Marr made it one kid and one job ad. There were three doors. Find out why the judge only saw one."
+    },
+    {
+      "id": "c2-09.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c2-09.outcome.crake.04",
+      "speaker": "crake",
+      "text": "If all you had was the shoebox, you couldn't prove what he knew. Tell Mrs. Vold yourself, in person."
+    },
+    {
+      "id": "c2-09.opening.marr.01",
+      "speaker": "marr",
+      "text": "Brandon Arsenault answered a job ad, Your Honour: \"Courier. Cash daily. Own car.\" He picked up parcels and dropped them off. That's what couriers do."
+    },
+    {
+      "id": "c2-09.opening.marr.02",
+      "speaker": "marr",
+      "text": "The people who stole from Mrs. Vold were on the telephone, far away. The Crown couldn't find them. So it has charged the one they could find."
+    },
+    {
+      "id": "c2-09.opening.marr.03",
+      "speaker": "marr",
+      "text": "Mrs. Vold is honest and she was frightened. She'll tell you herself that my client said he was just the driver."
+    },
+    {
+      "id": "c2-09.lead.vold.01",
+      "speaker": "vold",
+      "text": "He made me say \"bail\". Like a password. I thought that was how the courts did it. He was very polite. He said he was just the driver.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09.lead.evan.01",
+      "speaker": "evan",
+      "text": "I was rotating tires. I've never been in a cell in my life. She didn't call me because they told her not to.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-09.lead.player.01",
+      "speaker": "player",
+      "text": "Ages next to every address. \"Make them say bail.\" And his own words: \"she looks nervous\"."
+    },
+    {
+      "id": "c2-09.lead.purcell.01",
+      "speaker": "purcell",
+      "text": "Three doors, three grandparents, one script. He had the other envelope on the passenger seat when I took him out of the car."
+    },
+    {
+      "id": "c2-09.lead.player.02",
+      "speaker": "player",
+      "text": "Logged off the whole afternoon. These weren't Northrider jobs. Northrider doesn't even handle cash."
+    },
+    {
+      "id": "c2-09.lead.purcell.02",
+      "speaker": "purcell",
+      "text": "Ten percent. Every Friday. Couriers get paid by the delivery, not by what's in the box. He was paid by what's in the box."
+    },
+    {
+      "id": "c2-09.lead.player.03",
+      "speaker": "player",
+      "text": "\"Discreet. No questions.\" That isn't how anyone hires a courier."
+    },
+    {
+      "id": "c2-09.lead.player.04",
+      "speaker": "player",
+      "text": "A fake name and a dead phone. Whoever B is, he isn't in this courtroom."
+    },
+    {
+      "id": "c2-09.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Granted. One door, a man might not know. Three doors in one afternoon with the same password is a pattern, and patterns are evidence. Detective Constable Purcell may tell me about all three."
+    },
+    {
+      "id": "c2-09.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Denied. The charge is about Mrs. Vold. Keep to her door.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09.offer.marr.01",
+      "speaker": "marr",
+      "text": "Possession of proceeds, probation, and he repays every dollar he was paid. Mrs. Vold never has to explain a telephone call to Theodore Lisle. I'd call that kind."
+    },
+    {
+      "id": "c2-09.opening.player.01",
+      "speaker": "player",
+      "text": "\"Grandma, it's me. I'm in jail.\" Every word of that call was a lie, Your Honour, and it cost Hedda Vold nine thousand dollars."
+    },
+    {
+      "id": "c2-09.opening.player.02",
+      "speaker": "player",
+      "text": "And the man who came to her door to collect it knew what he was collecting."
+    },
+    {
+      "id": "c2-09.opening.player.03",
+      "speaker": "player",
+      "text": "On the second phone in his glove box: three addresses, and beside each one, an age. Eighty-one. Seventy-seven. Eighty-four."
+    },
+    {
+      "id": "c2-09.opening.player.04",
+      "speaker": "player",
+      "text": "\"Make them say bail before you take it.\" A courier doesn't need a password. A fraud does."
+    },
+    {
+      "id": "c2-09.opening.player.05",
+      "speaker": "player",
+      "text": "Three grandparents in one afternoon, the same call, the same word."
+    },
+    {
+      "id": "c2-09.opening.player.06",
+      "speaker": "player",
+      "text": "And every Friday, he was paid ten percent of what the grandparents handed over. Couriers are paid by the parcel. He was paid by what was in it."
+    },
+    {
+      "id": "c2-09.direct.player.01",
+      "speaker": "player",
+      "text": "Tell the judge about the phone call."
+    },
+    {
+      "id": "c2-09.direct.vold.01",
+      "speaker": "vold",
+      "text": "A young man crying, \"Grandma, it's me, I'm in jail.\" Then a lawyer, Mr. Carlisle. Nine thousand dollars bail, cash, and I mustn't tell the family.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09.direct.player.02",
+      "speaker": "player",
+      "text": "What happened when the courier came?"
+    },
+    {
+      "id": "c2-09.direct.vold.02",
+      "speaker": "vold",
+      "text": "He stayed on the step. He said I had to say \"bail\" first. So I said it, and I gave him my husband's old boot box with the money in it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09.direct.player.03",
+      "speaker": "player",
+      "text": "Did he say anything else?"
+    },
+    {
+      "id": "c2-09.direct.vold.03",
+      "speaker": "vold",
+      "text": "He looked at me a long time through the window first. Then he smiled. He had a very nice smile.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09.cross.marr.01",
+      "speaker": "marr",
+      "text": "He told you he was just the driver, didn't he, Mrs. Vold?"
+    },
+    {
+      "id": "c2-09.cross.vold.01",
+      "speaker": "vold",
+      "text": "He did. He said that."
+    },
+    {
+      "id": "c2-09.cross.marr.02",
+      "speaker": "marr",
+      "text": "You were very upset that day. You can't be sure he said anything about a password, can you? Perhaps that was the man on the telephone."
+    },
+    {
+      "id": "c2-09.cross.vold.02",
+      "speaker": "vold",
+      "text": "I... I don't know now. You've muddled me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09.cross.vold.03",
+      "speaker": "vold",
+      "text": "I'm eighty-one, young man, not muddled. He said \"bail\". At my door.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09.direct.player.04",
+      "speaker": "player",
+      "text": "Where were you that Wednesday?"
+    },
+    {
+      "id": "c2-09.direct.evan.01",
+      "speaker": "evan",
+      "text": "At the tire shop in Ironbridge from eight to five. I've got my time card and three invoices with my name on them."
+    },
+    {
+      "id": "c2-09.direct.player.05",
+      "speaker": "player",
+      "text": "Have you ever been arrested?"
+    },
+    {
+      "id": "c2-09.direct.evan.02",
+      "speaker": "evan",
+      "text": "Never. Not once."
+    },
+    {
+      "id": "c2-09.direct.player.06",
+      "speaker": "player",
+      "text": "How is your grandmother now?"
+    },
+    {
+      "id": "c2-09.direct.evan.03",
+      "speaker": "evan",
+      "text": "She doesn't answer the phone anymore. To anyone. Including me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09.cross.marr.03",
+      "speaker": "marr",
+      "text": "You've never spoken to Mr. Arsenault in your life. He isn't the man who pretended to be you."
+    },
+    {
+      "id": "c2-09.cross.evan.01",
+      "speaker": "evan",
+      "text": "No. I don't know who that was."
+    },
+    {
+      "id": "c2-09.direct.player.07",
+      "speaker": "player",
+      "text": "What did you find on the second phone in his glove box?"
+    },
+    {
+      "id": "c2-09.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "Three addresses from a contact called B, each with an age beside it. \"Make them say BAIL before you take it. Don't come inside. Smile.\" And his replies."
+    },
+    {
+      "id": "c2-09.direct.player.08",
+      "speaker": "player",
+      "text": "What happened at the other two doors?"
+    },
+    {
+      "id": "c2-09.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "The same call, the same lawyer's name, the same word. A seventy-seven-year-old gave him four thousand five hundred. The third door, I was waiting."
+    },
+    {
+      "id": "c2-09.direct.player.09",
+      "speaker": "player",
+      "text": "How was he paid?"
+    },
+    {
+      "id": "c2-09.direct.purcell.03",
+      "speaker": "purcell",
+      "text": "An e-transfer every Friday. Ten percent of each week's takings, to the dollar."
+    },
+    {
+      "id": "c2-09.direct.player.10",
+      "speaker": "player",
+      "text": "Was he working for the ride app that afternoon?"
+    },
+    {
+      "id": "c2-09.direct.purcell.04",
+      "speaker": "purcell",
+      "text": "He was logged off from twelve forty to four. And the app doesn't touch cash."
+    },
+    {
+      "id": "c2-09.cross.marr.04",
+      "speaker": "marr",
+      "text": "You never found the man called B. Or the man on the phone. Or Mr. Carlisle."
+    },
+    {
+      "id": "c2-09.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "No. They're good at not being found."
+    },
+    {
+      "id": "c2-09.cross.marr.05",
+      "speaker": "marr",
+      "text": "Mr. Arsenault has no record of any kind. He drives for a living."
+    },
+    {
+      "id": "c2-09.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "No record. He drives."
+    },
+    {
+      "id": "c2-09.cross.marr.06",
+      "speaker": "marr",
+      "text": "You couldn't catch the people who planned this, so you settled for the one young man standing on a doorstep."
+    },
+    {
+      "id": "c2-09.cross.purcell.03",
+      "speaker": "purcell",
+      "text": "I arrested the man holding the envelope, Counsel. That isn't settling.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09.cross.purcell.04",
+      "speaker": "purcell",
+      "text": "I'd have arrested B too. Find him for me.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09.direct.marr.01",
+      "speaker": "marr",
+      "text": "How did you get this work?"
+    },
+    {
+      "id": "c2-09.direct.arsenault.01",
+      "speaker": "arsenault",
+      "text": "A job ad. Courier, cash daily, own car. I've got a car and I needed cash. I thought it was like the app, just off the app."
+    },
+    {
+      "id": "c2-09.direct.marr.02",
+      "speaker": "marr",
+      "text": "What did you think was in the boxes?"
+    },
+    {
+      "id": "c2-09.direct.arsenault.02",
+      "speaker": "arsenault",
+      "text": "Documents. Lawyer stuff. They said a law firm. I never opened one."
+    },
+    {
+      "id": "c2-09.direct.marr.03",
+      "speaker": "marr",
+      "text": "What did you tell Mrs. Vold?"
+    },
+    {
+      "id": "c2-09.direct.arsenault.03",
+      "speaker": "arsenault",
+      "text": "That I was just the driver. Because I was."
+    },
+    {
+      "id": "c2-09.cross.player.01",
+      "speaker": "player",
+      "text": "Documents. Lawyer stuff. On your second phone: \"Make them say BAIL before you take it. Don't come inside. Smile.\" What kind of law firm needs its clients to give a password for documents?"
+    },
+    {
+      "id": "c2-09.cross.arsenault.01",
+      "speaker": "arsenault",
+      "text": "I didn't... I thought it was, like, security.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09.cross.player.02",
+      "speaker": "player",
+      "text": "Just the driver. Every address you were sent had an age beside it. Eighty-one. Seventy-seven. Eighty-four. Why would a driver need to know the customer's age?"
+    },
+    {
+      "id": "c2-09.cross.arsenault.02",
+      "speaker": "arsenault",
+      "text": "So I'd... be patient with them? I don't know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09.cross.player.03",
+      "speaker": "player",
+      "text": "Parcels. Three doors that afternoon, Mr. Arsenault. Three people over seventy-five. Every one of them said \"bail\" to you before handing you cash. Did you think three grandparents in a row all had lawyers' documents for you?"
+    },
+    {
+      "id": "c2-09.cross.arsenault.03",
+      "speaker": "arsenault",
+      "text": "I didn't think about it. I just went where they told me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09.cross.player.04",
+      "speaker": "player",
+      "text": "Like the app, just off the app. You were logged off Northrider all afternoon, and Northrider never pays in cash. You knew this wasn't that."
+    },
+    {
+      "id": "c2-09.cross.arsenault.04",
+      "speaker": "arsenault",
+      "text": "The money was better. That's all.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09.cross.player.05",
+      "speaker": "player",
+      "text": "Nine hundred dollars, then thirteen fifty, then twelve hundred. Ten percent of what was in the boxes. How did you think they worked out your pay?"
+    },
+    {
+      "id": "c2-09.cross.arsenault.05",
+      "speaker": "arsenault",
+      "text": "I didn't ask."
+    },
+    {
+      "id": "c2-09.cross.player.06",
+      "speaker": "player",
+      "text": "\"This one's on the window, she looks nervous.\" Your words, about an eighty-four-year-old woman. You knew exactly why she was nervous, didn't you?"
+    },
+    {
+      "id": "c2-09.cross.arsenault.06",
+      "speaker": "arsenault",
+      "text": "Everyone's nervous! Old people are always nervous!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-09.cross.arsenault.07",
+      "speaker": "arsenault",
+      "text": "I wrote what I saw, Counsel. That's all I ever did.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09.broken.arsenault.01",
+      "speaker": "arsenault",
+      "text": "By the second week I knew. Okay? I knew. Nobody pays ten percent for documents. I just didn't want to know it out loud.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09.direct.marr.04",
+      "speaker": "marr",
+      "text": "Did you see the job ad?"
+    },
+    {
+      "id": "c2-09.direct.joelle.01",
+      "speaker": "joelle",
+      "text": "I sent it to him. I thought it was a real job. It looked like a real job."
+    },
+    {
+      "id": "c2-09.direct.marr.05",
+      "speaker": "marr",
+      "text": "What's your brother like?"
+    },
+    {
+      "id": "c2-09.direct.joelle.02",
+      "speaker": "joelle",
+      "text": "He believes people. Our dad used to say Brandon would buy a bridge if you smiled."
+    },
+    {
+      "id": "c2-09.cross.player.07",
+      "speaker": "player",
+      "text": "The ad you sent him says \"Discreet. No questions, no stress.\" Did that seem like a normal courier job to you?"
+    },
+    {
+      "id": "c2-09.cross.joelle.01",
+      "speaker": "joelle",
+      "text": "I... didn't read that part, I guess. It does sound weird.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09.cross.player.08",
+      "speaker": "player",
+      "text": "Did he tell you how much he was making?"
+    },
+    {
+      "id": "c2-09.cross.joelle.02",
+      "speaker": "joelle",
+      "text": "He paid off his car in three weeks. I thought he was doing a lot of shifts."
+    },
+    {
+      "id": "c2-09.exhibit.player.01",
+      "speaker": "player",
+      "text": "The boot box from his passenger seat."
+    },
+    {
+      "id": "c2-09.exhibit.player.02",
+      "speaker": "player",
+      "text": "The second phone. Read his replies."
+    },
+    {
+      "id": "c2-09.exhibit.player.03",
+      "speaker": "player",
+      "text": "His ride-app log for that afternoon."
+    },
+    {
+      "id": "c2-09.exhibit.player.04",
+      "speaker": "player",
+      "text": "His bank statements. Three Fridays."
+    },
+    {
+      "id": "c2-09.exhibit.player.05",
+      "speaker": "player",
+      "text": "Evan Vold's time card."
+    },
+    {
+      "id": "c2-09.closing.player.01",
+      "speaker": "player",
+      "text": "Evan Vold was rotating tires. Every word of that call was a lie."
+    },
+    {
+      "id": "c2-09.closing.player.02",
+      "speaker": "player",
+      "text": "A courier doesn't need a password. He did."
+    },
+    {
+      "id": "c2-09.closing.player.03",
+      "speaker": "player",
+      "text": "Ages beside every address. A driver doesn't need to know how old you are."
+    },
+    {
+      "id": "c2-09.closing.player.04",
+      "speaker": "player",
+      "text": "Three grandparents in one afternoon, the same call, the same word."
+    },
+    {
+      "id": "c2-09.closing.player.05",
+      "speaker": "player",
+      "text": "Paid ten percent of what was in the boxes."
+    },
+    {
+      "id": "c2-09.closing.player.06",
+      "speaker": "player",
+      "text": "Logged off the app he says he thought this was."
+    },
+    {
+      "id": "c2-09.closing.marr.01",
+      "speaker": "marr",
+      "text": "He told Mrs. Vold the truth: he was just the driver."
+    },
+    {
+      "id": "c2-09.closing.marr.02",
+      "speaker": "marr",
+      "text": "A young man with a car answered a job ad."
+    },
+    {
+      "id": "c2-09.closing.marr.03",
+      "speaker": "marr",
+      "text": "The real thieves are still on the telephone somewhere."
+    },
+    {
+      "id": "c2-09.closing.marr.04",
+      "speaker": "marr",
+      "text": "His own sister sent him that ad."
+    },
+    {
+      "id": "c2-09.recall.crake.01",
+      "speaker": "crake",
+      "text": "You beat Marr on Brennan by being exact. Here exact means every text, every door, every Friday."
+    },
+    {
+      "id": "c2-09.recall.crake.02",
+      "speaker": "crake",
+      "text": "Marr beat you on Brennan by finding the vague spot. The vague spot here is what a young man knew. Fill it with paper."
+    },
+    {
+      "id": "c2-09.recall.crake.03",
+      "speaker": "crake",
+      "text": "You took Marr's offer on Brennan. He'll offer again. Ask Mrs. Vold what she wants before you hear his number."
+    },
+    {
+      "id": "c2-09.recall.purcell.01",
+      "speaker": "purcell",
+      "text": "Counsel. Leanne Purcell. We did the Sandvik bank records together. This one's quicker to read and much worse to look at."
+    },
+    {
+      "id": "c2-09.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Crown, I remember you pushing a witness too hard. Mrs. Vold is eighty-one. You will be gentle, or you will be brief.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Crown. You were efficient last time. Fraud cases tempt people to read every text aloud. Resist."
+    },
+    {
+      "id": "c2-09.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Crown. Last time you wandered. Wander here and Mr. Marr will be very happy.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09.recall.marr.01",
+      "speaker": "marr",
+      "text": "Crown. I've studied you. You like paper. I've brought very little paper this time."
+    },
+    {
+      "id": "c2-09.recall.marr.02",
+      "speaker": "marr",
+      "text": "Crown. Good to see you again. Shall we be precise?"
+    },
+    {
+      "id": "c2-09.recall.marr.03",
+      "speaker": "marr",
+      "text": "You took my number last time. I've brought one Mrs. Vold might like."
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-06-fuel-cards:win"
+      ],
+      "lines": [
+        "c2-09.recall.crake.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-06-fuel-cards:loss"
+      ],
+      "lines": [
+        "c2-09.recall.crake.02"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-06-fuel-cards:partial"
+      ],
+      "lines": [
+        "c2-09.recall.crake.03"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-03-deposit"
+      ],
+      "lines": [
+        "c2-09.recall.purcell.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-09.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-09.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-09.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-09.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-09.recall.marr.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:deal"
+      ],
+      "unless": [
+        "memory:marr:beaten",
+        "memory:marr:lost"
+      ],
+      "lines": [
+        "c2-09.recall.marr.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "thank-you-card",
+    "name": "A thank-you card in shaky handwriting",
+    "description": "From Hedda Vold, with a pressed violet inside: \"Evan comes for supper on Sundays now. I answer the telephone again, but I hang up on lawyers. Except you.\""
+  }
+}
