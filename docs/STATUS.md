@@ -24,7 +24,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
-| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has one of two (sc1-01, 0.42.0.0) |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
@@ -36,6 +36,29 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.43.0.0.** Second-chance file 2 for stage 1: R. v.
+  Kuzyk (sc1-02-coat-room), assault causing bodily harm, in front of Okafor.
+  Played from the player's own chair: defending with Amadi watching
+  (Achterberg prosecutes) or prosecuting with Crake watching (Marr defends).
+  After the Carrow Granite Club's bonspiel final, the losing skip, Walter
+  Kuzyk, 58, followed the man who'd called him a cheat into the coat room;
+  Barry Mawhinney, 61, came out with four stitches. Kuzyk says Mawhinney
+  jabbed him with a broom handle and he pushed it away; his text that night
+  says "I lost it." The defence can find the bruises, the third text
+  ("Hogged the last rock"), Mawhinney's vice who saw the broom "like a
+  spear", his bar tab and the bench, and his 2019 suspension. The Crown can
+  find the bar camera (fifteen seconds behind him), the texts, the March
+  broom warning and the vice's "I think" statement, which it must disclose.
+  Each side has its own motion (the warning, or the 2019 suspension), offer
+  (a peace bond and a year out of the bar), theories and memento (a club
+  pin; the final's score card). Self-defence is one issue, "more than self-
+  defence", since the Crown only has to disprove one part of it. Balance
+  (bots, 300 runs): no prep loses from both chairs; planned prep wins 85% /
+  83% (defence, expert / average) and 88% / 88% (Crown); random prep about
+  10% (defence) and 26% (Crown). Both stage 1 second-chance files are now
+  in: a passed-over player plays both, then goes on to stage 2, promoted
+  late.
 
 - **3 December 2026, 0.42.0.0.** Second-chance file 1 for stage 1: R. v.
   Ruud (sc1-01-parkade), mischief under $5,000, in front of Lisle. The first
