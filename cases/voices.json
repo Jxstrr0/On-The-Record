@@ -954,6 +954,34 @@
       "status": "cast",
       "voice": "Rachel - Clear, Calm, Narrative",
       "voice_id": "mDYJ5aI19GeZeL0uKqb3"
+    },
+    "okoro": {
+      "name": "Isaac Okoro",
+      "direction": "The accused, 24. Quiet and guarded; keeps his answers short and his voice low, flat until he's pushed.",
+      "status": "cast",
+      "voice": "Chris",
+      "voice_id": "3l5GeO9qXiy3jQMbcFtT"
+    },
+    "morrow": {
+      "name": "Kezia Morrow",
+      "direction": "Clerk, Old Market Liquor. Down to earth and honest; still shaken by the robbery, trying hard to be fair about what she saw.",
+      "status": "cast",
+      "voice": "Lucia - Raspy & Natural",
+      "voice_id": "EkpXPRVw7LERkOks6f1W"
+    },
+    "lauzon": {
+      "name": "Cody Lauzon",
+      "direction": "The second man, 22, now a Crown witness. Prairie kid in over his head; eager to please, a little too quick with his answers.",
+      "status": "cast",
+      "voice": "Jack - Calm and Friendly Young Male",
+      "voice_id": "3LKfsHBQ3VMiSU7eAXqz"
+    },
+    "quill": {
+      "name": "Tasha Quill",
+      "direction": "The accused's girlfriend. Cool and loyal, with an edge; doesn't trust anyone in a suit.",
+      "status": "cast",
+      "voice": "Therese",
+      "voice_id": "yX1d4od5qd09pvOQx88H"
     }
   }
 }

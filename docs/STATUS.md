@@ -25,8 +25,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 7 of 10 (d2-01 to d2-07). Crown: 6 of 10 (c2-01 to c2-06). Plan: `docs/bible/STAGE2.md` |
-| Voice (key moments, silent player) | Recorded (0.32.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases, 720 files on the asset host. Left: `c2-03` to `c2-06`, `d2-06` and `d2-07`, 153 files, about 13,600 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
+| Stage 2 cases (10 per path) | Defence: 7 of 10 (d2-01 to d2-07). Crown: 7 of 10 (c2-01 to c2-07). Plan: `docs/bible/STAGE2.md` |
+| Voice (key moments, silent player) | Recorded (0.33.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases, 720 files on the asset host. Left: `c2-03` to `c2-07`, `d2-06` and `d2-07`, 180 files, about 16,100 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
 
@@ -37,7 +37,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.32.1.0.** Voice for the whole game, "key moments
+- **3 December 2026, 0.33.1.0.** Voice for the whole game, "key moments
   only" (Kelbo's choice): the player is silent, the cast speaks on each
   case's big beats, the rest stays as text. The rule is code
   (`game/voice/plan.ts`): the briefing, the first lead interview, the
@@ -47,10 +47,27 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   each (`<key>.t2`, `<key>.t3`), played at random. Recorded: the library
   (126 takes) and the key moments of 18 more cases, 581 files on eleven_v4,
   45,466 credits, with Kelbo's go-ahead to spend this month's credits.
-  104 more characters cast in `cases/voices.json`. Every script sheet
-  (`cases/*/voice-sheet.csv`) now has a plan column. Left for next month (153 files, about 13,600 credits):
-  `c2-03` to `c2-06`, `d2-06` and `d2-07`. How it works and how to record more:
+  108 more characters cast in `cases/voices.json`. Every script sheet
+  (`cases/*/voice-sheet.csv`) now has a plan column. Left for next month (180 files, about 16,100 credits):
+  `c2-03` to `c2-07`, `d2-06` and `d2-07`. How it works and how to record more:
   `docs/VOICE.md`.
+
+- **3 December 2026, 0.33.0.0.** Crown stage 2, case 7: R. v. Okoro
+  (c2-07-second-man), in front of Lisle with Haldane defending, difficulty
+  4. Two men robbed Old Market Liquor; Hask caught Cody Lauzon with the
+  cash, and after a talk in the cruiser Lauzon named Isaac Okoro as the man
+  at the door with the tire iron. Hask told Lauzon he would "see what he
+  could do" and wrote nothing down. The defence already knows about the
+  deal: the Crown's protection is to ask Hask, disclose it, put the Crown's
+  position in a letter to Lauzon's lawyer and front it on direct (a direct
+  line closes Haldane's cross on it). Brightwater's file is the clean route:
+  a double-blind lineup (seventy percent), the knee brace on the store video
+  and in the booking photos, Okoro's DNA on the toque at the door, and his
+  phone's only gap that month. A Crown motion lets Brightwater read the
+  clerk's lineup words. Balance (bots, 300 runs): planned prep wins 73%
+  (expert) and 57% (average); Brightwater's route about 99%, fronting the
+  deal 100%, Lauzon's word alone loses. Hask gets a habits row: "a deal for
+  the second man".
 
 - **3 December 2026, 0.32.0.0.** Stage 2, defence case 7: R. v. Seaborn
   (`d2-07-the-closer`, Judge Okafor, Crake, difficulty 4). The first time

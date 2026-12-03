@@ -32,6 +32,7 @@ list in `game/main.ts`.
 | `d2-06-tip-jar` | Defence, 2 | R. v. Haddad | Theft under $5,000 (drivers' tips) |
 | `c2-06-fuel-cards` | Crown, 2 | R. v. Brennan | Theft over $5,000 (fuel cards) |
 | `d2-07-the-closer` | Defence, 2 | R. v. Seaborn | Robbery (a pharmacy) |
+| `c2-07-second-man` | Crown, 2 | R. v. Okoro | Robbery (a liquor store) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
