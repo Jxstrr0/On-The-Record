@@ -30,16 +30,46 @@
     {
       "name": "desk",
       "position": [
-        -0.25,
-        1.55,
-        0.75
+        -0.4,
+        1.42,
+        0.5
       ],
       "target": [
-        -0.25,
+        -0.42,
         0.74,
-        -0.4
+        -0.33
       ],
-      "fov": 50,
+      "fov": 46,
+      "aspect": 0.9
+    },
+    {
+      "name": "laptop",
+      "position": [
+        0.15,
+        1.17,
+        0.32
+      ],
+      "target": [
+        0.15,
+        0.86,
+        -0.38
+      ],
+      "fov": 40,
+      "aspect": 0.9
+    },
+    {
+      "name": "phone",
+      "position": [
+        -0.62,
+        1.08,
+        0
+      ],
+      "target": [
+        -0.86,
+        0.76,
+        -0.53
+      ],
+      "fov": 36,
       "aspect": 0.9
     },
     {
@@ -140,7 +170,7 @@
         -0.4
       ],
       "radius": 0.25,
-      "camera": "desk",
+      "camera": "laptop",
       "action": "records"
     },
     {
@@ -152,7 +182,7 @@
         -0.5
       ],
       "radius": 0.15,
-      "camera": "desk",
+      "camera": "phone",
       "action": "phone"
     },
     {
