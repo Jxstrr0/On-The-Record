@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
-| Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 9 of 10 (c2-01 to c2-09). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
 
 ## Environment (checked 3 December 2026)
@@ -36,6 +36,28 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.40.0.0.** Crown stage 2, case 10, the make-or-break:
+  R. v. Kell (c2-10-bodycam), assault causing bodily harm by a police
+  officer, in front of Okafor with Marr defending for the police association
+  and the Chief Crown, Margot Vance, in the gallery, difficulty 5. Constable
+  Bryce Kell, trained by Hask, arrested Wade Thorsby outside the Ferry
+  Street Market; Thorsby left with a broken cheekbone. Kell says Thorsby
+  fought and hit the curb, and his camera "never switched on". Thorsby has
+  eleven convictions and is a poor witness; Reyes, Kell's partner, wrote "I
+  did not see" (the Crown must disclose it). The Crown can find the camera's
+  own log (switched on, then off, four seconds later), Reyes's camera audio
+  ("stop resisting" with no struggle, then "That's for the vest"), the
+  market's outside camera kept on by Tomasz Wierzba since c1-06 (Thorsby
+  cuffed before the knee), the emergency record (a dent from above, not a
+  curb line), the radio log ("no injuries", then "fell" six minutes later)
+  and Kell's training ("never the head"). Hask testifies for Kell and
+  concedes the button. A Crown motion lets the Crown test Reyes on his first
+  statement. Offer: common assault and a conditional discharge. Balance
+  (bots, 300 runs, defence effects at 115%): no prep loses; planned prep
+  wins 83% (expert) and 69% (average); the store camera with Reyes, the log,
+  the medical and the radio 100%; the store camera and medical alone about
+  18%. Stage 2 on the Crown path is complete.
 
 - **3 December 2026, 0.39.0.0.** The Crown path gets its own office: the
   same room dressed as a shared desk in the Crown's office at the
