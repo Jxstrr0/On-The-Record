@@ -75,6 +75,7 @@ Provincial Police.
 | **Old Market Liquor** | Liquor store in Old Market; one till, a door camera; robbed at 10:51 on a Saturday night in January. | c2-07 |
 | **City of Carrow Roads** | The city's snow plows: a twelve-hour rule for operators, night route supervisors, and a controller in each plow that logs speed, blade and wing every second; no dash cameras. | d2-09 |
 | **Northrider** | Ride app; drivers paid by deposit, no cash; logs when a driver is on or off. | c2-09 |
+| **Westbank General emergency department** | Locked medication cabinets in three pods (A, B, C), opened by badge and four-digit PIN; badges left in the readers on bad nights; waste co-signed by a second nurse; a paper return-bin log at the pharmacy. | d2-10 |
 
 ## The justice system (simplified on purpose)
 
