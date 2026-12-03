@@ -10,8 +10,9 @@ firm, to the bench.
 ## For Kelbo: editing guide
 
 - `docs/HANDOFF.md` is the plan. `docs/STATUS.md` says what's built.
-- `cases/` will hold one file per case; you can edit dialogue there without
-  touching code.
+- `cases/` holds one folder per case (`case.json`); you can edit dialogue
+  there without touching code. Two defence cases so far; the title's docket
+  opens each one after the one before it is finished.
 - `VERSION` is the build number players see. Changing it on `main` makes a
   GitHub Release.
 - `CREDITS.md` lists every outside asset and its licence.

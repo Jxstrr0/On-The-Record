@@ -20,6 +20,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
+| Stage 1 cases (6 per path) | Defence: 2 of 6 (d1-01, d1-02). Crown: 0 of 6 |
 
 ## Environment (checked 3 December 2026)
 
@@ -29,6 +30,18 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 proven.
 
 ## Log
+
+- **3 December 2026, 0.5.0.0.** Case 2, *R. v. Pelletier* (defence, theft
+  under $5,000, difficulty 2): a school bus driver stopped at Ashdown
+  Hardware's doors with an unpaid space heater on the bottom rack. Judge
+  Lisle, Crown Achterberg (technician). 8 leads over 4 days, the deepest
+  three days long (client, technician, the self-checkout journal); three
+  theories; a motion to exclude a statement signed for a promise; Kieran Bly,
+  a 17-year-old attendant who can be won without pressing. 160 lines, about
+  12,500 characters. Bots (400 runs): no prep loses every time; listed-order
+  prep wins 93% expert, 45% average; finding the journal wins 100% expert,
+  92% average. The title now shows the docket: case 2 opens once case 1 is on
+  the record (win or lose), finished cases replay as practice.
 
 - **3 December 2026, 0.4.0.0.** Appeals. After a lost trial, one appeal on
   the judge's errors: each ground is weighed by deciding the case again

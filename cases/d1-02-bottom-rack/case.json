@@ -1,0 +1,2239 @@
+{
+  "id": "d1-02-bottom-rack",
+  "title": "R. v. Pelletier",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft under $5,000",
+    "summary": "On a Saturday morning at Ashdown Hardware in Calder Heights, Doreen Pelletier, 58, paid $46.17 at a self-checkout and was stopped at the doors with a $214 space heater and extension cord on the bottom rack of her cart. The store says she hid them. She says she scanned them.",
+    "client": "pelletier",
+    "prepDays": 4,
+    "lines": [
+      "d1-02.intake.amadi.01",
+      "d1-02.intake.amadi.02",
+      "d1-02.intake.player.01",
+      "d1-02.intake.amadi.03",
+      "d1-02.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-02.outcome.lisle.01",
+      "d1-02.outcome.pelletier.01",
+      "d1-02.outcome.amadi.01"
+    ],
+    "loss": [
+      "d1-02.outcome.lisle.02",
+      "d1-02.outcome.pelletier.02",
+      "d1-02.outcome.amadi.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "pelletier",
+      "name": "Doreen Pelletier",
+      "role": "the accused, 58, school bus driver"
+    },
+    {
+      "id": "voss",
+      "name": "Garrett Voss",
+      "role": "loss prevention officer, Ashdown Hardware"
+    },
+    {
+      "id": "bly",
+      "name": "Kieran Bly",
+      "role": "self-checkout attendant, Ashdown Hardware, 17"
+    },
+    {
+      "id": "natarajan",
+      "name": "Constable Meera Natarajan",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "dacosta",
+      "name": "Len Dacosta",
+      "role": "self-checkout service technician"
+    },
+    {
+      "id": "rourke",
+      "name": "Tamsin Rourke",
+      "role": "former loss prevention officer, Ashdown Hardware"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:hours"
+    ],
+    "themes": [
+      {
+        "id": "bottom-rack",
+        "label": "Out of sight on the bottom rack",
+        "issues": [
+          "knowledge"
+        ],
+        "lines": [
+          "d1-02.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "forty-six",
+        "label": "Forty-six dollars for six items",
+        "issues": [
+          "knowledge",
+          "intent"
+        ],
+        "lines": [
+          "d1-02.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "walked-out",
+        "label": "Past the last till and out",
+        "issues": [
+          "taking"
+        ],
+        "lines": [
+          "d1-02.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "taking",
+      "name": "The taking",
+      "question": "Did the heater leave the tills unpaid for?",
+      "start": 86
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "question": "Did Doreen Pelletier know it wasn't paid for?",
+      "start": 86
+    },
+    {
+      "id": "intent",
+      "name": "Intent",
+      "question": "Did she mean to keep it without paying?",
+      "start": 75
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:store-report"
+    ],
+    "leads": [
+      {
+        "id": "meet-doreen",
+        "label": "Meet Doreen at her kitchen table",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She has an hour between her morning and afternoon runs. She will make tea.",
+        "summary": "Doreen scanned the heater with the handheld scanner because it was too heavy to lift. The machine froze; a young attendant pressed some things and said \"you're good\". In the back office she signed a form so she could make her afternoon route.",
+        "reveals": [
+          "fact:handheld",
+          "fact:attendant",
+          "fact:backroom"
+        ],
+        "lines": [
+          "d1-02.lead.pelletier.01",
+          "d1-02.lead.player.01",
+          "d1-02.lead.pelletier.02",
+          "d1-02.lead.pelletier.03"
+        ]
+      },
+      {
+        "id": "get-receipt",
+        "label": "Get the receipt from her purse",
+        "kind": "records",
+        "days": 1,
+        "teaser": "She kept it. People who think they paid keep their receipts.",
+        "summary": "Four items, $46.17, debit, 9:52 a.m. Near the bottom: \"ATTENDANT ASSIST 0417\".",
+        "reveals": [
+          "ev:receipt"
+        ],
+        "lines": [
+          "d1-02.lead.player.02"
+        ]
+      },
+      {
+        "id": "cctv",
+        "label": "Demand the full store footage",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Disclosure has forty seconds of the exit. The store has cameras over every lane.",
+        "summary": "Lane four, 9:51: a young attendant stands at Doreen's screen for thirty seconds, taps it four times and walks off. Mr. Voss is visible at the end of aisle nine the whole time.",
+        "reveals": [
+          "ev:cctv"
+        ],
+        "lines": [
+          "d1-02.lead.player.03"
+        ]
+      },
+      {
+        "id": "pos-tech",
+        "label": "Ask a self-checkout technician what \"attendant assist\" means",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "Somebody fixes these machines for a living. They will know what an override leaves behind.",
+        "requires": [
+          "fact:attendant"
+        ],
+        "summary": "Len Dacosta services self-checkouts for six chains. Every override is written to the machine's electronic journal, line by line. The store has to keep it for ninety days.",
+        "reveals": [
+          "fact:journal"
+        ],
+        "lines": [
+          "d1-02.lead.dacosta.01",
+          "d1-02.lead.dacosta.02"
+        ]
+      },
+      {
+        "id": "journal",
+        "label": "Demand the electronic journal for lane four",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The machine's own diary. The store didn't think to disclose it.",
+        "requires": [
+          "fact:journal"
+        ],
+        "summary": "Line 3: space heater, $189.99, scanned 9:51:12. Voided 9:51:40 by attendant 0417. Mr. Dacosta will explain it in court.",
+        "reveals": [
+          "ev:void-log"
+        ],
+        "lines": [
+          "d1-02.lead.dacosta.03",
+          "d1-02.lead.player.04"
+        ]
+      },
+      {
+        "id": "ask-natarajan",
+        "label": "Ask Constable Natarajan about her notes",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Her notes read very smoothly for a busy Saturday.",
+        "summary": "Constable Natarajan wrote her notes on the Monday, two days later, from Mr. Voss's incident report. They match it word for word, down to his spelling mistake.",
+        "reveals": [
+          "fact:copied-notes"
+        ],
+        "lines": [
+          "d1-02.lead.natarajan.01",
+          "d1-02.lead.natarajan.02",
+          "d1-02.lead.player.05"
+        ]
+      },
+      {
+        "id": "rourke",
+        "label": "Find a former Ashdown loss prevention officer",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody left that job for a reason. Somebody always does.",
+        "summary": "Tamsin Rourke quit Ashdown in the spring. Loss prevention gets a bonus for every apprehension that ends with a signed admission. Garrett Voss's line was always \"sign this and you can go\".",
+        "reveals": [
+          "fact:quota",
+          "fact:sign-and-go"
+        ],
+        "lines": [
+          "d1-02.lead.rourke.01",
+          "d1-02.lead.rourke.02"
+        ]
+      },
+      {
+        "id": "manager",
+        "label": "Ask the store manager for a statement",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The manager runs the store. Maybe they saw something.",
+        "summary": "The manager won't talk without head office. Head office sends a two-line letter: \"Ashdown Hardware does not comment on ongoing matters.\"",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-02.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-statement",
+      "label": "Exclude the back-office statement",
+      "argument": "Mr. Voss told a frightened woman with a school bus to drive that she could leave if she signed. A statement bought with a promise isn't voluntary. Needs her account of the back office and proof it's his habit.",
+      "requires": [
+        "fact:backroom",
+        "fact:sign-and-go"
+      ],
+      "grantedLines": [
+        "d1-02.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d1-02.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Alternative measures: the theft charge is stayed",
+    "terms": "Doreen writes the store an apology and pays $214. The Crown stays the charge. No criminal record, but she says sorry for something she says she didn't do.",
+    "pressure": {
+      "ids": [
+        "ev:cctv",
+        "ev:void-log",
+        "fact:quota",
+        "fact:copied-notes"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-02.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "honest-mistake",
+      "label": "An honest mistake at a frozen machine",
+      "summary": "The machine froze, a store employee cleared it, and she paid what it asked. Theft needs a guilty mind, and nobody has shown one.",
+      "themes": [
+        {
+          "id": "paid-asked",
+          "label": "She paid what the machine asked",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02.opening.player.01"
+          ]
+        },
+        {
+          "id": "twenty-six",
+          "label": "Twenty-six years behind the wheel",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d1-02.opening.player.02"
+          ]
+        },
+        {
+          "id": "machines",
+          "label": "Self-checkouts make mistakes",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waved-through",
+      "label": "The store waved her through",
+      "requires": [
+        "ev:void-log"
+      ],
+      "shift": {
+        "knowledge": -3
+      },
+      "summary": "She scanned the heater. The store's own attendant voided it to clear an error and told her \"you're good\". The machine's journal proves it.",
+      "themes": [
+        {
+          "id": "scanned",
+          "label": "She scanned it; they voided it",
+          "issues": [
+            "knowledge",
+            "taking"
+          ],
+          "lines": [
+            "d1-02.opening.player.04"
+          ]
+        },
+        {
+          "id": "youre-good",
+          "label": "\"You're good\" means you're good",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02.opening.player.05"
+          ]
+        },
+        {
+          "id": "journal",
+          "label": "The machine keeps a diary",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clipboard",
+      "label": "A bonus, a signature and a copied report",
+      "requires": [
+        "fact:quota"
+      ],
+      "shift": {
+        "intent": -3
+      },
+      "summary": "The loss prevention officer earns a bonus for every signed admission, and the police officer copied his report two days later. Nobody ever asked what happened at the machine.",
+      "themes": [
+        {
+          "id": "bonus",
+          "label": "Paid by the signature",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d1-02.opening.player.07"
+          ]
+        },
+        {
+          "id": "copied",
+          "label": "Nobody checked the store's story",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02.opening.player.08"
+          ]
+        },
+        {
+          "id": "asked",
+          "label": "Nobody asked her",
+          "issues": [
+            "intent",
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "voss",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "voss-job",
+          "topic": "His job",
+          "effects": {
+            "taking": 2
+          },
+          "lines": [
+            "d1-02.direct.achterberg.01",
+            "d1-02.direct.voss.01"
+          ]
+        },
+        {
+          "id": "voss-saw",
+          "topic": "What he saw at lane four",
+          "effects": {
+            "taking": 4,
+            "knowledge": 6
+          },
+          "lines": [
+            "d1-02.direct.achterberg.02",
+            "d1-02.direct.voss.02"
+          ]
+        },
+        {
+          "id": "voss-hide",
+          "topic": "Why she used the bottom rack",
+          "effects": {
+            "knowledge": 6,
+            "intent": 3
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-02.direct.achterberg.03",
+            "d1-02.direct.voss.03"
+          ]
+        },
+        {
+          "id": "voss-stop",
+          "topic": "Where he stopped her",
+          "effects": {
+            "taking": 6
+          },
+          "lines": [
+            "d1-02.direct.achterberg.04",
+            "d1-02.direct.voss.04"
+          ]
+        },
+        {
+          "id": "voss-statement",
+          "topic": "Her written statement",
+          "effects": {
+            "intent": 7,
+            "knowledge": 5
+          },
+          "excludedBy": "exclude-statement",
+          "lines": [
+            "d1-02.direct.achterberg.05",
+            "d1-02.direct.voss.05"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "voss-where",
+          "kind": "question",
+          "topic": "Where he was standing",
+          "effects": {
+            "knowledge": -2
+          },
+          "lines": [
+            "d1-02.cross.player.01",
+            "d1-02.cross.voss.01"
+          ]
+        },
+        {
+          "id": "voss-gun",
+          "kind": "question",
+          "topic": "The handheld scanner",
+          "effects": {
+            "knowledge": -4,
+            "taking": -2
+          },
+          "requires": [
+            "fact:handheld"
+          ],
+          "lines": [
+            "d1-02.cross.player.02",
+            "d1-02.cross.voss.02"
+          ]
+        },
+        {
+          "id": "voss-bonus",
+          "kind": "press",
+          "topic": "His bonus for signed admissions",
+          "effects": {
+            "intent": -5,
+            "knowledge": -2
+          },
+          "composure": 40,
+          "requires": [
+            "fact:quota"
+          ],
+          "lines": [
+            "d1-02.cross.player.03",
+            "d1-02.cross.voss.03"
+          ],
+          "holdLines": [
+            "d1-02.cross.voss.04"
+          ]
+        },
+        {
+          "id": "voss-alone",
+          "kind": "impeach",
+          "topic": "The camera shows the attendant at her lane",
+          "effects": {
+            "knowledge": -9
+          },
+          "credibility": 35,
+          "after": "said:voss-saw",
+          "requires": [
+            "ev:cctv"
+          ],
+          "lines": [
+            "d1-02.cross.player.04",
+            "d1-02.cross.voss.05"
+          ]
+        },
+        {
+          "id": "voss-sign",
+          "kind": "question",
+          "topic": "What he told her in the back office",
+          "effects": {
+            "intent": -4
+          },
+          "requires": [
+            "fact:sign-and-go"
+          ],
+          "lines": [
+            "d1-02.cross.player.05",
+            "d1-02.cross.voss.06"
+          ]
+        },
+        {
+          "id": "voss-exam",
+          "kind": "press",
+          "topic": "The police entrance exam",
+          "effects": {
+            "knowledge": -1
+          },
+          "composure": 20,
+          "objection": "relevance",
+          "lines": [
+            "d1-02.cross.player.06",
+            "d1-02.cross.voss.07"
+          ],
+          "holdLines": [
+            "d1-02.cross.voss.08"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": -6
+        },
+        "lines": [
+          "d1-02.broken.voss.01"
+        ]
+      }
+    },
+    {
+      "id": "bly",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 35,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "bly-job",
+          "topic": "His job",
+          "effects": {
+            "taking": 1
+          },
+          "lines": [
+            "d1-02.direct.achterberg.06",
+            "d1-02.direct.bly.01"
+          ]
+        },
+        {
+          "id": "bly-error",
+          "topic": "The error at lane four",
+          "effects": {
+            "knowledge": 3
+          },
+          "lines": [
+            "d1-02.direct.achterberg.07",
+            "d1-02.direct.bly.02"
+          ]
+        },
+        {
+          "id": "bly-heater",
+          "topic": "Whether he saw a heater",
+          "effects": {
+            "knowledge": 6
+          },
+          "lines": [
+            "d1-02.direct.achterberg.08",
+            "d1-02.direct.bly.03"
+          ]
+        },
+        {
+          "id": "bly-told",
+          "topic": "What Mr. Voss told him afterward",
+          "effects": {
+            "intent": 6
+          },
+          "objection": "hearsay",
+          "lines": [
+            "d1-02.direct.achterberg.09",
+            "d1-02.direct.bly.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "bly-said",
+          "kind": "question",
+          "topic": "What he said to her",
+          "effects": {
+            "knowledge": -6
+          },
+          "lines": [
+            "d1-02.cross.player.07",
+            "d1-02.cross.bly.01"
+          ]
+        },
+        {
+          "id": "bly-pressed",
+          "kind": "question",
+          "topic": "What he pressed on the screen",
+          "effects": {
+            "knowledge": -4
+          },
+          "lines": [
+            "d1-02.cross.player.08",
+            "d1-02.cross.bly.02"
+          ]
+        },
+        {
+          "id": "bly-void",
+          "kind": "question",
+          "topic": "Line three, voided under his number",
+          "effects": {
+            "knowledge": -7,
+            "taking": -2
+          },
+          "requires": [
+            "ev:void-log"
+          ],
+          "lines": [
+            "d1-02.cross.player.09",
+            "d1-02.cross.bly.03",
+            "d1-02.cross.bly.04"
+          ]
+        },
+        {
+          "id": "bly-scared",
+          "kind": "press",
+          "topic": "Whether he's afraid for his job",
+          "effects": {
+            "knowledge": -4
+          },
+          "composure": 30,
+          "lines": [
+            "d1-02.cross.player.10",
+            "d1-02.cross.bly.05"
+          ],
+          "holdLines": [
+            "d1-02.cross.bly.06"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": -6
+        },
+        "lines": [
+          "d1-02.broken.bly.01"
+        ]
+      }
+    },
+    {
+      "id": "natarajan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "nat-call",
+          "topic": "The call",
+          "effects": {
+            "taking": 2
+          },
+          "lines": [
+            "d1-02.direct.achterberg.10",
+            "d1-02.direct.natarajan.01"
+          ]
+        },
+        {
+          "id": "nat-said",
+          "topic": "What the accused said to her",
+          "effects": {
+            "intent": 4
+          },
+          "lines": [
+            "d1-02.direct.achterberg.11",
+            "d1-02.direct.natarajan.02"
+          ]
+        },
+        {
+          "id": "nat-notes",
+          "topic": "Her notes of the scene",
+          "effects": {
+            "knowledge": 6,
+            "intent": 3
+          },
+          "lines": [
+            "d1-02.direct.achterberg.12",
+            "d1-02.direct.natarajan.03"
+          ]
+        },
+        {
+          "id": "nat-admitted",
+          "topic": "Whether she admitted hiding it",
+          "effects": {
+            "knowledge": 7
+          },
+          "objection": "leading",
+          "lines": [
+            "d1-02.direct.achterberg.13",
+            "d1-02.direct.natarajan.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "nat-when",
+          "kind": "question",
+          "topic": "When she wrote her notes",
+          "effects": {
+            "knowledge": -3
+          },
+          "lines": [
+            "d1-02.cross.player.11",
+            "d1-02.cross.natarajan.01"
+          ]
+        },
+        {
+          "id": "nat-copied",
+          "kind": "impeach",
+          "topic": "Her notes match the store report word for word",
+          "effects": {
+            "knowledge": -8
+          },
+          "credibility": 30,
+          "after": "said:nat-notes",
+          "requires": [
+            "fact:copied-notes"
+          ],
+          "lines": [
+            "d1-02.cross.player.12",
+            "d1-02.cross.natarajan.02"
+          ]
+        },
+        {
+          "id": "nat-offer",
+          "kind": "question",
+          "topic": "What the accused offered",
+          "effects": {
+            "intent": -4
+          },
+          "lines": [
+            "d1-02.cross.player.13",
+            "d1-02.cross.natarajan.03"
+          ]
+        },
+        {
+          "id": "nat-staff",
+          "kind": "question",
+          "topic": "Whether she spoke to the attendant",
+          "effects": {
+            "knowledge": -4
+          },
+          "requires": [
+            "fact:attendant"
+          ],
+          "lines": [
+            "d1-02.cross.player.14",
+            "d1-02.cross.natarajan.04"
+          ]
+        },
+        {
+          "id": "nat-video",
+          "kind": "press",
+          "topic": "Whether she investigated at all",
+          "effects": {
+            "knowledge": -4
+          },
+          "composure": 40,
+          "lines": [
+            "d1-02.cross.player.15",
+            "d1-02.cross.natarajan.05"
+          ],
+          "holdLines": [
+            "d1-02.cross.natarajan.06"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": -5
+        },
+        "lines": [
+          "d1-02.broken.natarajan.01"
+        ]
+      }
+    },
+    {
+      "id": "pelletier",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 65,
+      "requires": [
+        "lead:meet-doreen"
+      ],
+      "direct": [
+        {
+          "id": "pel-life",
+          "topic": "Who she is",
+          "effects": {
+            "intent": -3
+          },
+          "lines": [
+            "d1-02.direct.player.01",
+            "d1-02.direct.pelletier.01"
+          ]
+        },
+        {
+          "id": "pel-scan",
+          "topic": "How she scanned the heater",
+          "effects": {
+            "knowledge": -5
+          },
+          "requires": [
+            "fact:handheld"
+          ],
+          "lines": [
+            "d1-02.direct.player.02",
+            "d1-02.direct.pelletier.02"
+          ]
+        },
+        {
+          "id": "pel-froze",
+          "topic": "What happened at the machine",
+          "effects": {
+            "knowledge": -5
+          },
+          "lines": [
+            "d1-02.direct.player.03",
+            "d1-02.direct.pelletier.03"
+          ]
+        },
+        {
+          "id": "pel-believed",
+          "topic": "That she believed she'd paid",
+          "effects": {
+            "knowledge": -7
+          },
+          "objection": "leading",
+          "group": "thought",
+          "lines": [
+            "d1-02.direct.player.04",
+            "d1-02.direct.pelletier.04"
+          ]
+        },
+        {
+          "id": "pel-thought",
+          "topic": "What she thought she'd paid for",
+          "effects": {
+            "knowledge": -4
+          },
+          "group": "thought",
+          "lines": [
+            "d1-02.direct.player.05",
+            "d1-02.direct.pelletier.05"
+          ]
+        },
+        {
+          "id": "pel-signed",
+          "topic": "Why she signed the form",
+          "effects": {
+            "intent": -4
+          },
+          "lines": [
+            "d1-02.direct.player.06",
+            "d1-02.direct.pelletier.06"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pel-total",
+          "kind": "question",
+          "topic": "Forty-six dollars for a heater",
+          "effects": {
+            "knowledge": 6
+          },
+          "lines": [
+            "d1-02.cross.achterberg.01",
+            "d1-02.cross.pelletier.01"
+          ]
+        },
+        {
+          "id": "pel-rack",
+          "kind": "question",
+          "topic": "Why the bottom rack",
+          "effects": {
+            "knowledge": 3
+          },
+          "lines": [
+            "d1-02.cross.achterberg.02",
+            "d1-02.cross.pelletier.02"
+          ]
+        },
+        {
+          "id": "pel-money",
+          "kind": "press",
+          "topic": "Her hours were cut",
+          "effects": {
+            "intent": 6
+          },
+          "composure": 35,
+          "requires": [
+            "fact:hours"
+          ],
+          "lines": [
+            "d1-02.cross.achterberg.03",
+            "d1-02.cross.pelletier.03"
+          ],
+          "holdLines": [
+            "d1-02.cross.pelletier.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": 6
+        },
+        "lines": [
+          "d1-02.broken.pelletier.01"
+        ]
+      }
+    },
+    {
+      "id": "dacosta",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "ev:void-log"
+      ],
+      "direct": [
+        {
+          "id": "dac-who",
+          "topic": "His work",
+          "effects": {
+            "knowledge": -1
+          },
+          "lines": [
+            "d1-02.direct.player.07",
+            "d1-02.direct.dacosta.01"
+          ]
+        },
+        {
+          "id": "dac-log",
+          "topic": "What the journal shows",
+          "effects": {
+            "knowledge": -5
+          },
+          "lines": [
+            "d1-02.direct.player.08",
+            "d1-02.direct.dacosta.02"
+          ]
+        },
+        {
+          "id": "dac-screen",
+          "topic": "What a void looks like to a customer",
+          "effects": {
+            "knowledge": -4
+          },
+          "lines": [
+            "d1-02.direct.player.09",
+            "d1-02.direct.dacosta.03"
+          ]
+        },
+        {
+          "id": "dac-why",
+          "topic": "Why the attendant voided it",
+          "effects": {
+            "knowledge": -4
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-02.direct.player.10",
+            "d1-02.direct.dacosta.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dac-list",
+          "kind": "question",
+          "topic": "The item list on the screen",
+          "effects": {
+            "knowledge": 4
+          },
+          "lines": [
+            "d1-02.cross.achterberg.04",
+            "d1-02.cross.dacosta.01"
+          ]
+        },
+        {
+          "id": "dac-paid",
+          "kind": "question",
+          "topic": "Who is paying him",
+          "effects": {
+            "knowledge": 2
+          },
+          "lines": [
+            "d1-02.cross.achterberg.05",
+            "d1-02.cross.dacosta.02"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "exit-still",
+      "name": "the exit still",
+      "description": "A still from the door camera: Ms. Pelletier at the outer doors, the heater box on the bottom rack of her cart.",
+      "side": "claim",
+      "through": [
+        "voss",
+        "natarajan"
+      ],
+      "effects": {
+        "taking": 4
+      },
+      "lines": [
+        "d1-02.exhibit.achterberg.01",
+        "d1-02.exhibit.voss.01"
+      ]
+    },
+    {
+      "id": "statement",
+      "name": "the signed statement",
+      "description": "Ashdown's printed admission form, signed by Ms. Pelletier in the back office.",
+      "side": "claim",
+      "through": [
+        "voss"
+      ],
+      "effects": {
+        "intent": 6
+      },
+      "excludedBy": "exclude-statement",
+      "lines": [
+        "d1-02.exhibit.achterberg.02"
+      ]
+    },
+    {
+      "id": "receipt",
+      "name": "the receipt",
+      "description": "Four items, $46.17, debit, 9:52 a.m., with \"ATTENDANT ASSIST 0417\" printed near the bottom.",
+      "side": "defence",
+      "through": [
+        "pelletier",
+        "bly"
+      ],
+      "effects": {
+        "knowledge": -3
+      },
+      "requires": [
+        "ev:receipt"
+      ],
+      "lines": [
+        "d1-02.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "lane-footage",
+      "name": "the lane four footage",
+      "description": "Thirty seconds of the attendant at Ms. Pelletier's screen, tapping it four times, at 9:51.",
+      "side": "defence",
+      "through": [
+        "voss",
+        "bly"
+      ],
+      "effects": {
+        "knowledge": -3
+      },
+      "requires": [
+        "ev:cctv"
+      ],
+      "lines": [
+        "d1-02.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "void-log",
+      "name": "the lane four journal",
+      "description": "The self-checkout's electronic journal: line 3, space heater, scanned 9:51:12, voided 9:51:40 by attendant 0417.",
+      "side": "defence",
+      "through": [
+        "dacosta",
+        "bly"
+      ],
+      "effects": {
+        "knowledge": -4
+      },
+      "requires": [
+        "ev:void-log"
+      ],
+      "lines": [
+        "d1-02.exhibit.player.03",
+        "d1-02.exhibit.dacosta.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-scanned",
+      "party": "defence",
+      "label": "She scanned the heater with the handheld",
+      "issue": "knowledge",
+      "delta": -4,
+      "needs": [
+        "said:pel-scan"
+      ],
+      "lines": [
+        "d1-02.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-youre-good",
+      "party": "defence",
+      "label": "The attendant told her \"you're good\"",
+      "issue": "knowledge",
+      "delta": -5,
+      "needs": [
+        "said:bly-said"
+      ],
+      "lines": [
+        "d1-02.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-void",
+      "party": "defence",
+      "label": "The store's own journal shows the void",
+      "issue": "knowledge",
+      "delta": -5,
+      "needs": [
+        "exhibit:void-log"
+      ],
+      "lines": [
+        "d1-02.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-0417",
+      "party": "defence",
+      "label": "Attendant 0417 took it off her bill",
+      "issue": "knowledge",
+      "delta": -5,
+      "needs": [
+        "said:bly-void"
+      ],
+      "lines": [
+        "d1-02.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-alone",
+      "party": "defence",
+      "label": "Mr. Voss said she was alone. The camera disagrees",
+      "issue": "knowledge",
+      "delta": -6,
+      "needs": [
+        "impeached:voss-alone"
+      ],
+      "lines": [
+        "d1-02.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-bonus",
+      "party": "defence",
+      "label": "Mr. Voss is paid by the signature",
+      "issue": "intent",
+      "delta": -4,
+      "needs": [
+        "said:voss-bonus"
+      ],
+      "lines": [
+        "d1-02.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-copied",
+      "party": "defence",
+      "label": "The officer's notes are the store's report",
+      "issue": "knowledge",
+      "delta": -5,
+      "needs": [
+        "impeached:nat-copied"
+      ],
+      "lines": [
+        "d1-02.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-offered",
+      "party": "defence",
+      "label": "She had her debit card out",
+      "issue": "intent",
+      "delta": -4,
+      "needs": [
+        "said:nat-offer"
+      ],
+      "lines": [
+        "d1-02.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-record",
+      "party": "defence",
+      "label": "Twenty-six years without a ticket",
+      "issue": "intent",
+      "delta": -3,
+      "needs": [
+        "said:pel-life"
+      ],
+      "lines": [
+        "d1-02.closing.player.09"
+      ]
+    },
+    {
+      "id": "k-rack",
+      "party": "claim",
+      "label": "The box never left the bottom rack",
+      "issue": "knowledge",
+      "delta": 4,
+      "needs": [
+        "said:voss-saw"
+      ],
+      "lines": [
+        "d1-02.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-total",
+      "party": "claim",
+      "label": "Forty-six dollars for six items",
+      "issue": "knowledge",
+      "delta": 5,
+      "needs": [
+        "said:pel-total"
+      ],
+      "lines": [
+        "d1-02.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-statement",
+      "party": "claim",
+      "label": "She signed it in her own hand",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "said:voss-statement"
+      ],
+      "lines": [
+        "d1-02.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-doors",
+      "party": "claim",
+      "label": "Stopped at the outer doors",
+      "issue": "taking",
+      "delta": 4,
+      "needs": [
+        "said:voss-stop"
+      ],
+      "lines": [
+        "d1-02.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "k-money",
+      "party": "claim",
+      "label": "Her hours had been cut",
+      "issue": "intent",
+      "delta": 4,
+      "needs": [
+        "said:pel-money"
+      ],
+      "lines": [
+        "d1-02.closing.achterberg.05"
+      ]
+    },
+    {
+      "id": "k-notes",
+      "party": "claim",
+      "label": "The officer's notes",
+      "issue": "knowledge",
+      "delta": 3,
+      "needs": [
+        "said:nat-notes"
+      ],
+      "lines": [
+        "d1-02.closing.achterberg.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-02.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Theft under five thousand. A space heater and an extension cord, two hundred and fourteen dollars, out the door of Ashdown Hardware on the bottom rack of a cart."
+    },
+    {
+      "id": "d1-02.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Doreen Pelletier. Fifty-eight, drives a school bus, no record. She paid forty-six dollars for the rest of her shopping."
+    },
+    {
+      "id": "d1-02.intake.player.01",
+      "speaker": "player",
+      "text": "Self-checkout?"
+    },
+    {
+      "id": "d1-02.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Self-checkout. The machines are new, and the store is very proud of them.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-02.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Judge Lisle, Tuesday, first thing. He wants it done by lunch. Achterberg is prosecuting, so bring page numbers."
+    },
+    {
+      "id": "d1-02.lead.pelletier.01",
+      "speaker": "pelletier",
+      "text": "The heater box weighs a ton. I used the little scanner gun on it, the way the sign says. It beeped. I know it beeped."
+    },
+    {
+      "id": "d1-02.lead.player.01",
+      "speaker": "player",
+      "text": "What happened after it beeped?"
+    },
+    {
+      "id": "d1-02.lead.pelletier.02",
+      "speaker": "pelletier",
+      "text": "The screen went red and said wait for assistance. A boy in an apron came over, pushed some buttons and said \"you're good\". So I paid.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02.lead.pelletier.03",
+      "speaker": "pelletier",
+      "text": "Then the big fellow took me in a back room and said sign this and you can go. I had thirty kids waiting at Bluffside School at twelve-fifteen. So I signed.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02.lead.player.02",
+      "speaker": "player",
+      "text": "Furnace filter, light bulbs, mousetraps, a snow brush. Forty-six seventeen. And down at the bottom: attendant assist, zero four one seven."
+    },
+    {
+      "id": "d1-02.lead.player.03",
+      "speaker": "player",
+      "text": "Nine fifty-one. There he is, the attendant, at her screen. Thirty seconds, four taps, gone. And there's Mr. Voss at the end of aisle nine, watching."
+    },
+    {
+      "id": "d1-02.lead.dacosta.01",
+      "speaker": "dacosta",
+      "text": "Attendant assist means somebody badged in. Whatever they touched is in the journal, every line, to the second. The store keeps ninety days."
+    },
+    {
+      "id": "d1-02.lead.dacosta.02",
+      "speaker": "dacosta",
+      "text": "Ask for the journal for that lane and that minute. If they say they don't have it, they're wrong."
+    },
+    {
+      "id": "d1-02.lead.dacosta.03",
+      "speaker": "dacosta",
+      "text": "Here. Line three, space heater, one eighty-nine ninety-nine, scanned at nine fifty-one and twelve seconds. Voided twenty-eight seconds later by attendant zero four one seven."
+    },
+    {
+      "id": "d1-02.lead.player.04",
+      "speaker": "player",
+      "text": "She scanned it. Their own attendant took it off."
+    },
+    {
+      "id": "d1-02.lead.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I wrote it up Monday. It was a busy weekend. I had the store report in front of me to keep the times straight."
+    },
+    {
+      "id": "d1-02.lead.natarajan.02",
+      "speaker": "natarajan",
+      "text": "Sergeant Hask always said, write it up once it's settled. Saves you correcting yourself later."
+    },
+    {
+      "id": "d1-02.lead.player.05",
+      "speaker": "player",
+      "text": "\"Without attemping payment.\" No t. Same as Mr. Voss's report."
+    },
+    {
+      "id": "d1-02.lead.rourke.01",
+      "speaker": "rourke",
+      "text": "Forty dollars for every stop that ends in a signed admission. Head office calls it recovery. We called it the clipboard bonus.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-02.lead.rourke.02",
+      "speaker": "rourke",
+      "text": "Garrett leads the board every month. His line is always the same. Sign this and you can go."
+    },
+    {
+      "id": "d1-02.lead.player.06",
+      "speaker": "player",
+      "text": "Two lines from head office. Ashdown Hardware does not comment on ongoing matters. Thank you for shopping."
+    },
+    {
+      "id": "d1-02.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "A store detective who tells a worried woman she may go if she signs is offering her a bargain, Mr. Achterberg. The statement is excluded. Move along."
+    },
+    {
+      "id": "d1-02.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "I have counsel's assertion and nothing else. Denied. Next.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Alternative measures. A letter of apology to the store, two hundred and fourteen dollars, and I stay the charge. No record. The offer expires when Judge Lisle sits down."
+    },
+    {
+      "id": "d1-02.opening.player.01",
+      "speaker": "player",
+      "text": "Ms. Pelletier paid every cent the machine asked her for. The question is what she knew, and she knew what the screen told her."
+    },
+    {
+      "id": "d1-02.opening.player.02",
+      "speaker": "player",
+      "text": "Twenty-six years driving children to school, not so much as a parking ticket. People like that don't start stealing heaters at fifty-eight."
+    },
+    {
+      "id": "d1-02.opening.player.03",
+      "speaker": "player",
+      "text": "Everyone in this room has stood at one of these machines while it beeped at them. You'll hear this one froze."
+    },
+    {
+      "id": "d1-02.opening.player.04",
+      "speaker": "player",
+      "text": "She scanned the heater. Twenty-eight seconds later, a store employee took it off her bill. She never knew."
+    },
+    {
+      "id": "d1-02.opening.player.05",
+      "speaker": "player",
+      "text": "The store's own attendant looked at her and said \"you're good\". She believed him. Why wouldn't she?"
+    },
+    {
+      "id": "d1-02.opening.player.06",
+      "speaker": "player",
+      "text": "The self-checkout writes down everything, to the second. You'll hear exactly what happened at lane four, from the machine itself."
+    },
+    {
+      "id": "d1-02.opening.player.07",
+      "speaker": "player",
+      "text": "Mr. Voss is paid a bonus every time someone signs his form. Remember that when you hear how she came to sign it."
+    },
+    {
+      "id": "d1-02.opening.player.08",
+      "speaker": "player",
+      "text": "The police didn't investigate this. They received it, from the store, and wrote it down."
+    },
+    {
+      "id": "d1-02.opening.player.09",
+      "speaker": "player",
+      "text": "In all of this, not one person asked Ms. Pelletier what happened at the machine. You will."
+    },
+    {
+      "id": "d1-02.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Two hundred dollars of merchandise stayed on the bottom rack of a cart, under the basket, while four small items were scanned on top."
+    },
+    {
+      "id": "d1-02.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "She paid forty-six dollars for a heater, a cord and four other things. Anyone would notice."
+    },
+    {
+      "id": "d1-02.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "She walked past every point of sale and through the doors. That is a taking, Your Honour, and a simple one."
+    },
+    {
+      "id": "d1-02.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mr. Voss, what do you do at Ashdown Hardware?"
+    },
+    {
+      "id": "d1-02.direct.voss.01",
+      "speaker": "voss",
+      "text": "Loss prevention, eleven years. I watch the floor, the self-checkouts and the doors."
+    },
+    {
+      "id": "d1-02.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did you see at lane four that morning?"
+    },
+    {
+      "id": "d1-02.direct.voss.02",
+      "speaker": "voss",
+      "text": "She scanned four small items. The heater box stayed on the bottom rack the whole time. Nobody helped her, she was alone at that lane."
+    },
+    {
+      "id": "d1-02.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "In your experience, why did she put the heater on the bottom rack?"
+    },
+    {
+      "id": "d1-02.direct.voss.03",
+      "speaker": "voss",
+      "text": "To keep it away from the scanner. They always think we won't look down there."
+    },
+    {
+      "id": "d1-02.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Where did you stop her?"
+    },
+    {
+      "id": "d1-02.direct.voss.04",
+      "speaker": "voss",
+      "text": "Past the last point of sale, at the outer doors, with the cart. I identified myself and asked her to come back inside."
+    },
+    {
+      "id": "d1-02.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Did she give a statement?"
+    },
+    {
+      "id": "d1-02.direct.voss.05",
+      "speaker": "voss",
+      "text": "She did, in the office. \"I took the heater and the cord without paying.\" Signed, in her own hand."
+    },
+    {
+      "id": "d1-02.cross.player.01",
+      "speaker": "player",
+      "text": "Where were you standing while she was at lane four?"
+    },
+    {
+      "id": "d1-02.cross.voss.01",
+      "speaker": "voss",
+      "text": "End of aisle nine. Fifteen metres, maybe. Clear view."
+    },
+    {
+      "id": "d1-02.cross.player.02",
+      "speaker": "player",
+      "text": "Lane four has a handheld scanner for heavy items, doesn't it?"
+    },
+    {
+      "id": "d1-02.cross.voss.02",
+      "speaker": "voss",
+      "text": "It does. I didn't see her use it. I can't say she didn't."
+    },
+    {
+      "id": "d1-02.cross.player.03",
+      "speaker": "player",
+      "text": "You're paid forty dollars for every stop that ends in a signed admission, aren't you?"
+    },
+    {
+      "id": "d1-02.cross.voss.03",
+      "speaker": "voss",
+      "text": "There's an incentive program. Every store has one. Fine. Yes. Forty dollars.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-02.cross.voss.04",
+      "speaker": "voss",
+      "text": "I've done this eleven years. I don't need a bonus to know what theft looks like.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-02.cross.player.04",
+      "speaker": "player",
+      "text": "You told us nobody helped her. This is lane four at nine fifty-one: who is that at her screen for thirty seconds?"
+    },
+    {
+      "id": "d1-02.cross.voss.05",
+      "speaker": "voss",
+      "text": "That's, uh. That's Kieran. The attendant. I didn't think it was relevant.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02.cross.player.05",
+      "speaker": "player",
+      "text": "In the back office, you told her she could go if she signed, didn't you?"
+    },
+    {
+      "id": "d1-02.cross.voss.06",
+      "speaker": "voss",
+      "text": "I said it would be quicker if she signed. That's just true."
+    },
+    {
+      "id": "d1-02.cross.player.06",
+      "speaker": "player",
+      "text": "You failed the Carrow Police entrance exam twice, didn't you, Mr. Voss?"
+    },
+    {
+      "id": "d1-02.cross.voss.07",
+      "speaker": "voss",
+      "text": "Three times. I don't see what that has to do with a space heater.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-02.cross.voss.08",
+      "speaker": "voss",
+      "text": "I'm not going to answer that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02.broken.voss.01",
+      "speaker": "voss",
+      "text": "Fine. The kid was at her lane. I saw him. I left it out of the report because it doesn't change anything. She still walked out with it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-02.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "Mr. Bly, what is your job at Ashdown?"
+    },
+    {
+      "id": "d1-02.direct.bly.01",
+      "speaker": "bly",
+      "text": "I watch the eight self-checkouts on Saturdays. Mostly I help people find the barcode on lumber."
+    },
+    {
+      "id": "d1-02.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Did lane four call you over that morning?"
+    },
+    {
+      "id": "d1-02.direct.bly.02",
+      "speaker": "bly",
+      "text": "It said unexpected item in the bagging area. I cleared it. That happens like fifty times a shift."
+    },
+    {
+      "id": "d1-02.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "Did you see a space heater on her cart?"
+    },
+    {
+      "id": "d1-02.direct.bly.03",
+      "speaker": "bly",
+      "text": "No. I didn't look at the bottom of the cart. I wasn't really looking at the cart at all."
+    },
+    {
+      "id": "d1-02.direct.achterberg.09",
+      "speaker": "achterberg",
+      "text": "What did Mr. Voss tell you about her afterward?"
+    },
+    {
+      "id": "d1-02.direct.bly.04",
+      "speaker": "bly",
+      "text": "He said she's a regular. That she'd done it before and this time he had her."
+    },
+    {
+      "id": "d1-02.cross.player.07",
+      "speaker": "player",
+      "text": "What did you say to Ms. Pelletier when the screen went green?"
+    },
+    {
+      "id": "d1-02.cross.bly.01",
+      "speaker": "bly",
+      "text": "\"You're good.\" That's what I always say. It means you can pay now."
+    },
+    {
+      "id": "d1-02.cross.player.08",
+      "speaker": "player",
+      "text": "Tell us what you pressed to clear the error."
+    },
+    {
+      "id": "d1-02.cross.bly.02",
+      "speaker": "bly",
+      "text": "I swiped my badge and hit approve, but it stayed red. So I hit the button that clears the last line. Then it went green."
+    },
+    {
+      "id": "d1-02.cross.player.09",
+      "speaker": "player",
+      "text": "The journal says line three, the heater, was voided at nine fifty-one under attendant zero four one seven. Whose number is that?"
+    },
+    {
+      "id": "d1-02.cross.bly.03",
+      "speaker": "bly",
+      "text": "That's mine. I didn't know the last line was the heater. I thought it was the bag thing.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02.cross.bly.04",
+      "speaker": "bly",
+      "text": "Am I in trouble?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02.cross.player.10",
+      "speaker": "player",
+      "text": "You're afraid you'll be fired if you admit what you pressed, aren't you?"
+    },
+    {
+      "id": "d1-02.cross.bly.05",
+      "speaker": "bly",
+      "text": "Yeah. Okay? Yeah. It's my first job.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02.cross.bly.06",
+      "speaker": "bly",
+      "text": "I just want to do my job right.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02.broken.bly.01",
+      "speaker": "bly",
+      "text": "I voided something to make it go green. I didn't know what it was. I told her she was good. I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02.direct.achterberg.10",
+      "speaker": "achterberg",
+      "text": "Constable, how did you come to be at Ashdown Hardware?"
+    },
+    {
+      "id": "d1-02.direct.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Dispatched at 10:04 a.m. for a shoplifter held by store security on Tamblyn Road."
+    },
+    {
+      "id": "d1-02.direct.achterberg.11",
+      "speaker": "achterberg",
+      "text": "Did the accused say anything to you?"
+    },
+    {
+      "id": "d1-02.direct.natarajan.02",
+      "speaker": "natarajan",
+      "text": "She said, \"I'll pay for it now, just let me go.\""
+    },
+    {
+      "id": "d1-02.direct.achterberg.12",
+      "speaker": "achterberg",
+      "text": "What do your notes record about the incident?"
+    },
+    {
+      "id": "d1-02.direct.natarajan.03",
+      "speaker": "natarajan",
+      "text": "That the accused concealed the item on the lower rack and walked past all points of sale without attempting payment."
+    },
+    {
+      "id": "d1-02.direct.achterberg.13",
+      "speaker": "achterberg",
+      "text": "And she admitted to you that she hid the box under the cart, didn't she?"
+    },
+    {
+      "id": "d1-02.direct.natarajan.04",
+      "speaker": "natarajan",
+      "text": "Yes."
+    },
+    {
+      "id": "d1-02.cross.player.11",
+      "speaker": "player",
+      "text": "When did you write those notes, Constable?"
+    },
+    {
+      "id": "d1-02.cross.natarajan.01",
+      "speaker": "natarajan",
+      "text": "On the Monday. It was a busy weekend."
+    },
+    {
+      "id": "d1-02.cross.player.12",
+      "speaker": "player",
+      "text": "\"Without attemping payment,\" spelled without the t. Mr. Voss's report says exactly that. Did you copy it?"
+    },
+    {
+      "id": "d1-02.cross.natarajan.02",
+      "speaker": "natarajan",
+      "text": "I used his report to refresh my memory. Sergeant Hask always said, write it up once it's settled.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02.cross.player.13",
+      "speaker": "player",
+      "text": "When you arrived, what was Ms. Pelletier holding?"
+    },
+    {
+      "id": "d1-02.cross.natarajan.03",
+      "speaker": "natarajan",
+      "text": "Her debit card. She said she thought it had gone through, and she'd pay right away if it hadn't."
+    },
+    {
+      "id": "d1-02.cross.player.14",
+      "speaker": "player",
+      "text": "Did you speak to the attendant who helped her at the machine?"
+    },
+    {
+      "id": "d1-02.cross.natarajan.04",
+      "speaker": "natarajan",
+      "text": "No. I spoke to Mr. Voss."
+    },
+    {
+      "id": "d1-02.cross.player.15",
+      "speaker": "player",
+      "text": "You never watched the footage of lane four, did you, Constable?"
+    },
+    {
+      "id": "d1-02.cross.natarajan.05",
+      "speaker": "natarajan",
+      "text": "No. I had the store's still of the exit."
+    },
+    {
+      "id": "d1-02.cross.natarajan.06",
+      "speaker": "natarajan",
+      "text": "I followed procedure for a shoplifting file, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02.broken.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I didn't watch the video. I read the report and I wrote it up. That's how shoplifting files go.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Pelletier, what do you do for a living?"
+    },
+    {
+      "id": "d1-02.direct.pelletier.01",
+      "speaker": "pelletier",
+      "text": "I drive the number fourteen school bus. Twenty-six years. I've never had so much as a parking ticket."
+    },
+    {
+      "id": "d1-02.direct.player.02",
+      "speaker": "player",
+      "text": "How did you scan the heater?"
+    },
+    {
+      "id": "d1-02.direct.pelletier.02",
+      "speaker": "pelletier",
+      "text": "It was too heavy to lift, so I used the scanner gun on the cord, the way the sign says. It beeped."
+    },
+    {
+      "id": "d1-02.direct.player.03",
+      "speaker": "player",
+      "text": "What happened after that?"
+    },
+    {
+      "id": "d1-02.direct.pelletier.03",
+      "speaker": "pelletier",
+      "text": "It froze and said wait for assistance. A young man came, pressed some things and said \"you're good\". So I paid."
+    },
+    {
+      "id": "d1-02.direct.player.04",
+      "speaker": "player",
+      "text": "You believed you had paid for everything, didn't you?"
+    },
+    {
+      "id": "d1-02.direct.pelletier.04",
+      "speaker": "pelletier",
+      "text": "Yes."
+    },
+    {
+      "id": "d1-02.direct.player.05",
+      "speaker": "player",
+      "text": "What did you think you had paid for?"
+    },
+    {
+      "id": "d1-02.direct.pelletier.05",
+      "speaker": "pelletier",
+      "text": "Everything in the cart. I didn't look at the total. I was late for my route."
+    },
+    {
+      "id": "d1-02.direct.player.06",
+      "speaker": "player",
+      "text": "Why did you sign the form in the back office?"
+    },
+    {
+      "id": "d1-02.direct.pelletier.06",
+      "speaker": "pelletier",
+      "text": "He said sign it and I could go. I had thirty kids waiting at Bluffside at twelve-fifteen.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The screen said forty-six dollars and seventeen cents, and you didn't notice a two-hundred-dollar heater was missing?"
+    },
+    {
+      "id": "d1-02.cross.pelletier.01",
+      "speaker": "pelletier",
+      "text": "I didn't look. I should have looked.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Why put the heater on the bottom rack?"
+    },
+    {
+      "id": "d1-02.cross.pelletier.02",
+      "speaker": "pelletier",
+      "text": "It doesn't fit anywhere else. It's a heater."
+    },
+    {
+      "id": "d1-02.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "The school board cut your hours in September. Money has been tight, hasn't it?"
+    },
+    {
+      "id": "d1-02.cross.pelletier.03",
+      "speaker": "pelletier",
+      "text": "It's tight for everybody. That doesn't make me a thief.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-02.cross.pelletier.04",
+      "speaker": "pelletier",
+      "text": "I am not going to cry in front of you, Mr. Achterberg.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02.broken.pelletier.01",
+      "speaker": "pelletier",
+      "text": "Maybe I saw the total. Maybe I didn't want to see it. I don't know any more.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Dacosta, what do you do?"
+    },
+    {
+      "id": "d1-02.direct.dacosta.01",
+      "speaker": "dacosta",
+      "text": "I service self-checkout machines for six chains in Northmark. Fourteen years."
+    },
+    {
+      "id": "d1-02.direct.player.08",
+      "speaker": "player",
+      "text": "What does the journal for lane four show at nine fifty-one?"
+    },
+    {
+      "id": "d1-02.direct.dacosta.02",
+      "speaker": "dacosta",
+      "text": "Line three, space heater, scanned at nine fifty-one and twelve seconds. Voided at nine fifty-one and forty seconds by attendant zero four one seven."
+    },
+    {
+      "id": "d1-02.direct.player.09",
+      "speaker": "player",
+      "text": "What does the customer see when an attendant voids a line?"
+    },
+    {
+      "id": "d1-02.direct.dacosta.03",
+      "speaker": "dacosta",
+      "text": "The screen goes green and says please pay. Unless you read the whole list, there's no way to know a line came off."
+    },
+    {
+      "id": "d1-02.direct.player.10",
+      "speaker": "player",
+      "text": "Why do you think the attendant voided the heater?"
+    },
+    {
+      "id": "d1-02.direct.dacosta.04",
+      "speaker": "dacosta",
+      "text": "Probably the store trains them to clear errors fast and keep the line moving."
+    },
+    {
+      "id": "d1-02.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "After the void, the list on the screen showed four items, not five?"
+    },
+    {
+      "id": "d1-02.cross.dacosta.01",
+      "speaker": "dacosta",
+      "text": "It would. If she read it."
+    },
+    {
+      "id": "d1-02.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "The defence is paying you to be here today?"
+    },
+    {
+      "id": "d1-02.cross.dacosta.02",
+      "speaker": "dacosta",
+      "text": "Legal aid rates. I'm losing money being here.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-02.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "I show the witness a still from the door camera, nine fifty-three a.m."
+    },
+    {
+      "id": "d1-02.exhibit.voss.01",
+      "speaker": "voss",
+      "text": "That's her at the outer doors. That's the heater, bottom rack."
+    },
+    {
+      "id": "d1-02.exhibit.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Exhibit two, the statement the accused signed in the store office."
+    },
+    {
+      "id": "d1-02.exhibit.player.01",
+      "speaker": "player",
+      "text": "The receipt, Your Honour. Note the line near the bottom: attendant assist, zero four one seven."
+    },
+    {
+      "id": "d1-02.exhibit.player.02",
+      "speaker": "player",
+      "text": "The footage of lane four from nine fifty-one, which the Crown did not disclose."
+    },
+    {
+      "id": "d1-02.exhibit.player.03",
+      "speaker": "player",
+      "text": "The electronic journal for lane four, nine fifty-one a.m."
+    },
+    {
+      "id": "d1-02.exhibit.dacosta.01",
+      "speaker": "dacosta",
+      "text": "That's the machine's own record. Nobody types it. It writes itself."
+    },
+    {
+      "id": "d1-02.closing.player.01",
+      "speaker": "player",
+      "text": "She used the scanner gun on a heater too heavy to lift, the way the store's own sign tells her to."
+    },
+    {
+      "id": "d1-02.closing.player.02",
+      "speaker": "player",
+      "text": "A store employee looked at her and said \"you're good\". That is what she knew."
+    },
+    {
+      "id": "d1-02.closing.player.03",
+      "speaker": "player",
+      "text": "The machine itself recorded the heater scanned, then voided by the store's attendant. Not by her."
+    },
+    {
+      "id": "d1-02.closing.player.04",
+      "speaker": "player",
+      "text": "Mr. Bly told you honestly: that was his number, and he didn't know what he'd removed. Neither did she."
+    },
+    {
+      "id": "d1-02.closing.player.05",
+      "speaker": "player",
+      "text": "Mr. Voss swore no one helped her. The camera shows the attendant at her screen for thirty seconds."
+    },
+    {
+      "id": "d1-02.closing.player.06",
+      "speaker": "player",
+      "text": "Forty dollars a signature. That is why she was in the back office, and that is why she signed."
+    },
+    {
+      "id": "d1-02.closing.player.07",
+      "speaker": "player",
+      "text": "The constable's notes are Mr. Voss's report, spelling mistake and all. There was no second set of eyes."
+    },
+    {
+      "id": "d1-02.closing.player.08",
+      "speaker": "player",
+      "text": "When the police arrived she was holding her debit card, offering to pay. Thieves don't do that."
+    },
+    {
+      "id": "d1-02.closing.player.09",
+      "speaker": "player",
+      "text": "Twenty-six years driving other people's children, and not a single ticket."
+    },
+    {
+      "id": "d1-02.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The heater never left the bottom rack. Four small things on top went through the scanner."
+    },
+    {
+      "id": "d1-02.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "She paid forty-six dollars for six items including a two-hundred-dollar heater, and says she didn't notice."
+    },
+    {
+      "id": "d1-02.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "She wrote it herself: \"I took the heater and the cord without paying.\""
+    },
+    {
+      "id": "d1-02.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "She was stopped at the outer doors, past every till, with the heater in her cart."
+    },
+    {
+      "id": "d1-02.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Her hours were cut in September. Two hundred dollars of heat matters to someone in that position."
+    },
+    {
+      "id": "d1-02.closing.achterberg.06",
+      "speaker": "achterberg",
+      "text": "The constable's notes record concealment and no attempt to pay."
+    },
+    {
+      "id": "d1-02.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "I have a reasonable doubt that Ms. Pelletier knew the heater wasn't paid for. She is acquitted. And we are done before eleven. Thank you both."
+    },
+    {
+      "id": "d1-02.outcome.pelletier.01",
+      "speaker": "pelletier",
+      "text": "I can make my afternoon run.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. Achterberg will remember you now. That's a compliment, mostly.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-02.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "I'm satisfied she knew. Guilty as charged. Sentencing submissions, briefly, please.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02.outcome.pelletier.02",
+      "speaker": "pelletier",
+      "text": "The school board will let me go. Twenty-six years.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Lisle convicts quickly and the Court of Appeal reads slowly. Read the transcript tonight."
+    }
+  ],
+  "memento": {
+    "id": "ice-scraper",
+    "name": "An Ashdown Hardware ice scraper with a bow on it",
+    "description": "Doreen left it at reception. The note says: \"For your windshield. Paid for. Receipt's taped to the handle.\""
+  }
+}
