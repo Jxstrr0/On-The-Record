@@ -46,6 +46,12 @@ export class PlayScreen {
     return this.run.c;
   }
 
+  /** What the case file calls the lawyer on the other side. */
+  private otherSide(): string {
+    if (this.c.kind === 'civil') return this.c.playerParty === 'defence' ? "Plaintiff's lawyer" : "Defendant's lawyer";
+    return this.c.playerParty === 'defence' ? 'Crown' : 'Defence';
+  }
+
   private save(): void {
     // A lost trial stays saved until it's appealed (or not), so the player can come back to it.
     if (this.run.state.stage === 'done' && !this.run.canAppeal()) clearRun();
@@ -126,7 +132,7 @@ export class PlayScreen {
             el('dd', {}, this.name(c.intake.client)),
             el('dt', {}, 'Judge'),
             el('dd', {}, this.name(c.judge.id)),
-            el('dt', {}, 'Crown'),
+            el('dt', {}, this.otherSide()),
             el('dd', {}, this.name(c.counsel.opponent)),
             el('dt', {}, 'Difficulty'),
             el('dd', {}, `${c.difficulty} of 5`),
@@ -238,7 +244,7 @@ export class PlayScreen {
         ? el(
             'article',
             { class: 'card offer' },
-            el('p', { class: 'kicker' }, 'The Crown makes an offer'),
+            el('p', { class: 'kicker' }, this.c.kind === 'civil' ? 'The other side offers to settle' : this.c.playerParty === 'defence' ? 'The Crown makes an offer' : 'The defence offers a plea'),
             el('h3', {}, offer.label),
             el('p', {}, offer.terms),
             this.dialogue(offer.lines),

@@ -29,6 +29,12 @@ player lines short.
 | **Desmond Achterberg** | Senior Crown. | **Technician.** Objections like a metronome, impeachments from page numbers. |
 | **Rafael Duquette** | Crown, King's Bench. | **Showman.** Plays to the jury, presses hard, takes risks. |
 
+## Civil opponents (defence path)
+
+| Character | Role | Style in court |
+| --- | --- | --- |
+| **Pamela Strand** | Strand Property Law. Acts for landlords and small businesses in small claims and up. | **Showman.** Plays to the room even when there isn't one; offers "bargains"; sends nasty letters after a loss. |
+
 ## Judges (about 8 recur)
 
 | Judge | Court | Patience | Strictness | Habits |

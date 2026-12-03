@@ -45,6 +45,9 @@ Provincial Police.
 | **Ashdown Hardware** | Hardware and home store chain; self-checkouts, loss prevention paid per signed admission. | d1-02 |
 | **The Ballast Room** | Old Market bar with a late kitchen; a front-door camera that records sound; the owner's rule is "no police unless somebody's bleeding". | d1-03 |
 | **Midnight Perogy** | Food truck, Fridays till three. | d1-03 |
+| **Rennick Holdings** | Carl Rennick's rental company; a fourplex on Ferry Street in the Flats. | d1-04 |
+| **Strand Property Law** | Pamela Strand's firm; landlords and small businesses. | d1-04 |
+| **Wozniak Plumbing** | Plumber for Rennick's buildings. | d1-04 |
 
 ## The justice system (simplified on purpose)
 
