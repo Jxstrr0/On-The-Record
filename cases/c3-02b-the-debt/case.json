@@ -1,0 +1,1839 @@
+{
+  "id": "c3-02b-the-debt",
+  "title": "R. v. Moberly",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 3,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Extortion",
+    "summary": "Merle Moberly poured the driveway and garage pad at Annika and Nate Vandersteen's new house in Calder Heights for $41,000. A hairline crack ran across the pad by August, and the Vandersteens held back the last $18,500. Over three weeks in September Moberly sent Annika forty-one texts and left four voicemails. Most were about money. Some were not: \"You've got two kids and a nice new garage. Be a shame.\" On the night of September 26 someone sprayed PAY YOUR BILLS across the Vandersteens' garage door in red, and two of their tires were cut. Moberly admits the texts and the voicemails. He says he meant a lien and a lawsuit, and that he was owed every dollar.",
+    "client": "annika",
+    "prepDays": 6,
+    "lines": [
+      "c3-02b.intake.crake.01",
+      "c3-02b.intake.player.01",
+      "c3-02b.intake.crake.02",
+      "c3-02b.intake.crake.03",
+      "c3-02b.intake.annika.01"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c3-02b.outcome.venn.01",
+      "c3-02b.outcome.annika.01",
+      "c3-02b.outcome.crake.01"
+    ],
+    "partial": [
+      "c3-02b.outcome.venn.02",
+      "c3-02b.outcome.annika.02",
+      "c3-02b.outcome.crake.02"
+    ],
+    "withdrawn": [
+      "c3-02b.outcome.venn.03",
+      "c3-02b.outcome.annika.03",
+      "c3-02b.outcome.crake.03"
+    ],
+    "loss": [
+      "c3-02b.outcome.venn.04",
+      "c3-02b.outcome.moberly.01",
+      "c3-02b.outcome.annika.04",
+      "c3-02b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Senior Crown, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "annika",
+      "name": "Annika Vandersteen",
+      "role": "the complainant, 39, a respiratory therapist"
+    },
+    {
+      "id": "nate",
+      "name": "Nate Vandersteen",
+      "role": "Annika's husband"
+    },
+    {
+      "id": "moberly",
+      "name": "Merle Moberly",
+      "role": "the accused, 54, owner of Moberly Concrete"
+    },
+    {
+      "id": "teagan",
+      "name": "Teagan Hrycak",
+      "role": "Moberly's former concrete finisher"
+    },
+    {
+      "id": "iwasiw",
+      "name": "Orest Iwasiw",
+      "role": "sells ready-mix to contractors"
+    },
+    {
+      "id": "arbuckle",
+      "name": "Hazel Arbuckle",
+      "role": "structural engineer"
+    },
+    {
+      "id": "purcell",
+      "name": "Det. Cst. Leanne Purcell",
+      "role": "Carrow Police Service, property crimes",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "junior Crown",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "junior Crown",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "ev:texts",
+      "fact:her-texts"
+    ],
+    "themes": [
+      {
+        "id": "a-lien",
+        "label": "A lien, not a threat",
+        "issues": [
+          "words",
+          "excuse"
+        ],
+        "lines": [
+          "c3-02b.opening.feist.01"
+        ]
+      },
+      {
+        "id": "owed",
+        "label": "Owed $18,500",
+        "issues": [
+          "excuse"
+        ],
+        "lines": [
+          "c3-02b.opening.feist.02"
+        ]
+      },
+      {
+        "id": "both-ways",
+        "label": "Angry both ways",
+        "issues": [
+          "words"
+        ],
+        "lines": [
+          "c3-02b.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "words",
+      "name": "The words",
+      "question": "Would a reasonable person take Moberly's messages as threats of harm, not of a lien or a lawsuit?",
+      "start": 52
+    },
+    {
+      "id": "purpose",
+      "name": "To get paid",
+      "question": "Did Moberly make the threats to make the Vandersteens pay?",
+      "start": 62
+    },
+    {
+      "id": "excuse",
+      "name": "No justification",
+      "question": "Was there no reasonable justification for how he went after the money?",
+      "start": 65
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:texts"
+    ],
+    "leads": [
+      {
+        "id": "annika",
+        "label": "Meet Annika Vandersteen",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She brings a binder.",
+        "summary": "Annika has every text printed and tabbed by date, and she's honest about the crack: \"It's maybe a millimetre. I know that.\" She's less keen to talk about her own side of the thread, but it's in the binder because she printed everything: \"You will never see another cent, you crook. I'll tell every house on Ridgeview Close you're a drunk who can't level a slab.\" She sent it the day before his \"Be a shame\" text.",
+        "reveals": [
+          "fact:kids"
+        ],
+        "lines": [
+          "c3-02b.lead.annika.01"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:her-texts"
+          ],
+          "note": "Annika's own texts to Moberly, including \"You will never see another cent, you crook\"."
+        }
+      },
+      {
+        "id": "voicemail",
+        "label": "Get the voicemails off her phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Four of them, saved.",
+        "summary": "Three voicemails are about money: the amount, a deadline, \"my lawyer\". The fourth, at 11:52 p.m. on September 24, is quiet and slow. \"Blue hatchback. Level two at Westbank General, by the stairwell. You park there every shift, Annika. Friday.\" Then nothing for four seconds, and he hangs up.",
+        "reveals": [
+          "ev:voicemail"
+        ],
+        "lines": [
+          "c3-02b.lead.player.01"
+        ]
+      },
+      {
+        "id": "lien",
+        "label": "Pull the land title",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Did he file a lien?",
+        "summary": "Moberly Concrete filed a lien against the Vandersteens' title for $18,500 on September 19 at 10:14 a.m., properly, through a lawyer. His statement of claim was issued the same week. The \"Be a shame\" text was sent on September 21. The parking voicemail on September 24. The paint on September 26. The law was already doing its work for him.",
+        "reveals": [
+          "ev:lien"
+        ],
+        "lines": [
+          "c3-02b.lead.player.02"
+        ]
+      },
+      {
+        "id": "doorbell",
+        "label": "Canvass Ridgeview Close for cameras",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Calder Heights. Everyone has a doorbell camera.",
+        "summary": "Two doors down, a doorbell camera caught a white pickup with a lumber rack and an amber strobe bar slowing outside the Vandersteens' at 2:14 a.m. on September 27, then a figure in a dark hoodie crossing the driveway. The plate isn't readable. Moberly drives a white pickup with a lumber rack and an amber strobe bar. So do a lot of contractors.",
+        "reveals": [
+          "ev:doorbell"
+        ],
+        "lines": [
+          "c3-02b.lead.player.03"
+        ]
+      },
+      {
+        "id": "engineer",
+        "label": "Have an engineer look at the pad",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Is the crack his fault?",
+        "summary": "Hazel Arbuckle, a structural engineer, reads the pad: a shrinkage crack, a millimetre wide, cosmetic. Control joints were cut a day late, which is common and arguable. A $1,200 sealing job fixes it. On her reading Moberly is owed most of the $18,500, less the repair. It isn't the answer the Vandersteens wanted.",
+        "reveals": [
+          "fact:owed"
+        ],
+        "lines": [
+          "c3-02b.lead.arbuckle.01"
+        ]
+      },
+      {
+        "id": "crew",
+        "label": "Find his old finisher",
+        "kind": "interview",
+        "days": 2,
+        "teaser": "She quit in October.",
+        "summary": "Teagan Hrycak finished concrete for Moberly for six years and quit two weeks after the paint. In September she heard him on the phone to his supplier: \"They'll pay when it costs them more not to.\" On the 26th he asked her to pick up two cans of red marking paint on the company account. She did. She didn't ask why. The next morning she saw the Vandersteens' door on the neighbourhood page. Two weeks later she quit.",
+        "reveals": [
+          "ev:crew"
+        ],
+        "lines": [
+          "c3-02b.lead.teagan.01"
+        ]
+      },
+      {
+        "id": "purcell",
+        "label": "Ask Det. Cst. Purcell about Moberly's history",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Any complaints before?",
+        "summary": "Purcell finds one: in 2023 a homeowner in Westbank complained that Moberly left a voicemail over an unpaid $6,000 bill, \"I know which window's your daughter's\". No charge was laid; the homeowner paid and withdrew the complaint. The recording is still on the file.",
+        "reveals": [
+          "ev:prior"
+        ],
+        "lines": [
+          "c3-02b.lead.purcell.01"
+        ]
+      },
+      {
+        "id": "paint",
+        "label": "Trace the spray paint",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Ashdown sells it.",
+        "summary": "Red spray paint is sold at every Ashdown and every gas station in Carrow, and the lab can't match an overspray to a batch. Nothing.",
+        "reveals": [],
+        "lines": [
+          "c3-02b.lead.player.04"
+        ],
+        "deadEnd": true
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "admit-prior",
+      "label": "Admit the 2023 voicemail about the daughter's window",
+      "argument": "In 2023 Moberly left another unpaid customer a voicemail about which window was her daughter's, and she paid the next day. The Crown doesn't offer it to show he's a bad man. It goes to what he meant by \"two kids and a nice new garage\", and to whether he knew exactly what that kind of message does.",
+      "requires": [
+        "ev:prior"
+      ],
+      "grantedLines": [
+        "c3-02b.motion.venn.01"
+      ],
+      "deniedLines": [
+        "c3-02b.motion.venn.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to mischief",
+    "terms": "Moberly pleads guilty to mischief for the garage door and the tires, pays for both, and enters a peace bond to stay away from the Vandersteens and their workplaces for a year. The extortion charge is withdrawn. The lien and the lawsuit go ahead in civil court.",
+    "pressure": {
+      "ids": [
+        "ev:voicemail",
+        "ev:crew",
+        "ev:lien",
+        "ev:doorbell"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c3-02b.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "he-had-the-law",
+      "label": "He had the law",
+      "summary": "Moberly filed his lien and his lawsuit first. The threats came after. He didn't need them to get paid lawfully; he used them to get paid faster.",
+      "requires": [
+        "ev:lien"
+      ],
+      "shift": {
+        "excuse": 6
+      },
+      "themes": [
+        {
+          "id": "the-nineteenth",
+          "label": "September 19",
+          "issues": [
+            "excuse"
+          ],
+          "lines": [
+            "c3-02b.opening.player.01"
+          ]
+        },
+        {
+          "id": "after-the-lien",
+          "label": "After the lien",
+          "issues": [
+            "excuse",
+            "purpose"
+          ],
+          "lines": [
+            "c3-02b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owed-every-dollar",
+      "label": "Owed every dollar",
+      "summary": "The Crown accepts he may be owed nearly all of it. A debt gives a man the courts. It doesn't give him a woman's parking spot or her children.",
+      "requires": [
+        "fact:owed"
+      ],
+      "shift": {
+        "excuse": 7
+      },
+      "themes": [
+        {
+          "id": "maybe-right",
+          "label": "He may be right",
+          "issues": [
+            "excuse"
+          ],
+          "lines": [
+            "c3-02b.opening.player.03"
+          ]
+        },
+        {
+          "id": "not-the-question",
+          "label": "Not the question",
+          "issues": [
+            "excuse",
+            "words"
+          ],
+          "lines": [
+            "c3-02b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "her-kids",
+      "label": "Her kids, not her house",
+      "summary": "A lien is about a house. Moberly's messages were about her children, her garage and, in the end, where she parks her car. Words like that are chosen to frighten.",
+      "shift": {
+        "words": 2
+      },
+      "themes": [
+        {
+          "id": "two-kids",
+          "label": "\"Two kids\"",
+          "issues": [
+            "words"
+          ],
+          "lines": [
+            "c3-02b.opening.player.05"
+          ]
+        },
+        {
+          "id": "be-a-shame",
+          "label": "\"Be a shame\"",
+          "issues": [
+            "words",
+            "purpose"
+          ],
+          "lines": [
+            "c3-02b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "annika",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ann-kids",
+          "topic": "\"Be a shame\"",
+          "lines": [
+            "c3-02b.direct.player.01",
+            "c3-02b.direct.annika.01"
+          ],
+          "effects": {
+            "words": 4,
+            "purpose": 2
+          },
+          "requires": [
+            "fact:kids"
+          ]
+        },
+        {
+          "id": "ann-crack",
+          "topic": "The crack",
+          "lines": [
+            "c3-02b.direct.player.02",
+            "c3-02b.direct.annika.02"
+          ],
+          "effects": {
+            "excuse": 6
+          }
+        },
+        {
+          "id": "ann-door",
+          "topic": "The door",
+          "lines": [
+            "c3-02b.direct.player.03",
+            "c3-02b.direct.annika.03"
+          ],
+          "effects": {
+            "words": 4,
+            "purpose": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ann-x-crook",
+          "kind": "impeach",
+          "topic": "\"You crook\"",
+          "lines": [
+            "c3-02b.cross.feist.01",
+            "c3-02b.cross.annika.01"
+          ],
+          "effects": {
+            "words": -5,
+            "excuse": -3
+          },
+          "composure": 20,
+          "credibility": 20,
+          "requires": [
+            "fact:her-texts"
+          ],
+          "after": "said:ann-kids"
+        },
+        {
+          "id": "ann-x-lien",
+          "kind": "question",
+          "topic": "The lien",
+          "lines": [
+            "c3-02b.cross.feist.02",
+            "c3-02b.cross.annika.02"
+          ],
+          "effects": {
+            "excuse": -4
+          }
+        },
+        {
+          "id": "ann-x-press",
+          "kind": "press",
+          "topic": "Never paid",
+          "lines": [
+            "c3-02b.cross.feist.03",
+            "c3-02b.cross.annika.03"
+          ],
+          "effects": {
+            "excuse": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-02b.cross.annika.04"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-02b.broken.annika.01"
+        ],
+        "effects": {
+          "excuse": -4
+        }
+      }
+    },
+    {
+      "id": "nate",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "nat-truck",
+          "topic": "The truck",
+          "lines": [
+            "c3-02b.direct.player.04",
+            "c3-02b.direct.nate.01"
+          ],
+          "effects": {
+            "words": 3,
+            "purpose": 1
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "nat-x-common",
+          "kind": "question",
+          "topic": "Common truck",
+          "lines": [
+            "c3-02b.cross.feist.04",
+            "c3-02b.cross.nate.01"
+          ],
+          "effects": {
+            "words": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "teagan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:crew"
+      ],
+      "direct": [
+        {
+          "id": "tea-phone",
+          "topic": "On the phone",
+          "lines": [
+            "c3-02b.direct.player.05",
+            "c3-02b.direct.teagan.01"
+          ],
+          "effects": {
+            "purpose": 6,
+            "excuse": 6
+          }
+        },
+        {
+          "id": "tea-paint",
+          "topic": "The paint",
+          "lines": [
+            "c3-02b.direct.player.06",
+            "c3-02b.direct.teagan.02"
+          ],
+          "effects": {
+            "words": 4,
+            "purpose": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "tea-x-quit",
+          "kind": "question",
+          "topic": "She quit",
+          "lines": [
+            "c3-02b.cross.feist.05",
+            "c3-02b.cross.teagan.01"
+          ],
+          "effects": {
+            "purpose": -3
+          }
+        },
+        {
+          "id": "tea-x-marking",
+          "kind": "press",
+          "topic": "Marking paint",
+          "lines": [
+            "c3-02b.cross.feist.06",
+            "c3-02b.cross.teagan.02"
+          ],
+          "effects": {
+            "words": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-02b.cross.teagan.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arbuckle",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "lead:engineer"
+      ],
+      "direct": [
+        {
+          "id": "arb-crack",
+          "topic": "The crack",
+          "lines": [
+            "c3-02b.direct.player.07",
+            "c3-02b.direct.arbuckle.01"
+          ],
+          "effects": {
+            "excuse": 8
+          }
+        },
+        {
+          "id": "arb-owed",
+          "topic": "Owed",
+          "lines": [
+            "c3-02b.direct.player.08",
+            "c3-02b.direct.arbuckle.02"
+          ],
+          "effects": {
+            "excuse": 6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "arb-x-owed",
+          "kind": "question",
+          "topic": "Owed",
+          "lines": [
+            "c3-02b.cross.feist.07",
+            "c3-02b.cross.arbuckle.01"
+          ],
+          "effects": {
+            "excuse": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "pur-arrest",
+          "topic": "The arrest",
+          "lines": [
+            "c3-02b.direct.player.09",
+            "c3-02b.direct.purcell.01"
+          ],
+          "effects": {
+            "words": 2
+          }
+        },
+        {
+          "id": "pur-prior",
+          "topic": "The 2023 voicemail",
+          "lines": [
+            "c3-02b.direct.player.10",
+            "c3-02b.direct.purcell.02"
+          ],
+          "effects": {
+            "words": 5,
+            "purpose": 4
+          },
+          "requires": [
+            "granted:admit-prior"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-x-paint",
+          "kind": "question",
+          "topic": "No one saw",
+          "lines": [
+            "c3-02b.cross.feist.08",
+            "c3-02b.cross.purcell.01"
+          ],
+          "effects": {
+            "words": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "iwasiw",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "iwa-bark",
+          "topic": "All bark",
+          "lines": [
+            "c3-02b.direct.feist.01",
+            "c3-02b.direct.iwasiw.01"
+          ],
+          "effects": {
+            "words": -5
+          }
+        },
+        {
+          "id": "iwa-squeeze",
+          "topic": "The squeeze",
+          "lines": [
+            "c3-02b.direct.feist.02",
+            "c3-02b.direct.iwasiw.02"
+          ],
+          "effects": {
+            "excuse": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "iwa-x-costs",
+          "kind": "impeach",
+          "topic": "\"Costs them more\"",
+          "lines": [
+            "c3-02b.cross.player.01",
+            "c3-02b.cross.iwasiw.01"
+          ],
+          "effects": {
+            "purpose": 4
+          },
+          "composure": 25,
+          "credibility": 25,
+          "requires": [
+            "ev:crew"
+          ],
+          "after": "said:iwa-bark"
+        },
+        {
+          "id": "iwa-x-press",
+          "kind": "press",
+          "topic": "Her kids",
+          "lines": [
+            "c3-02b.cross.player.02",
+            "c3-02b.cross.iwasiw.02"
+          ],
+          "effects": {
+            "words": 2
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-02b.cross.iwasiw.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moberly",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "mob-meant",
+          "topic": "What he meant",
+          "lines": [
+            "c3-02b.direct.feist.03",
+            "c3-02b.direct.moberly.01"
+          ],
+          "effects": {
+            "words": -7,
+            "excuse": -2
+          }
+        },
+        {
+          "id": "mob-paint",
+          "topic": "The door",
+          "lines": [
+            "c3-02b.direct.feist.04",
+            "c3-02b.direct.moberly.02"
+          ],
+          "effects": {
+            "words": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mob-x-level2",
+          "kind": "impeach",
+          "topic": "Level two",
+          "lines": [
+            "c3-02b.cross.player.03",
+            "c3-02b.cross.moberly.01"
+          ],
+          "effects": {
+            "words": 5,
+            "purpose": 4
+          },
+          "composure": 25,
+          "credibility": 35,
+          "requires": [
+            "ev:voicemail"
+          ],
+          "after": "said:mob-meant"
+        },
+        {
+          "id": "mob-x-window",
+          "kind": "impeach",
+          "topic": "The window",
+          "lines": [
+            "c3-02b.cross.player.04",
+            "c3-02b.cross.moberly.02"
+          ],
+          "effects": {
+            "words": 4,
+            "purpose": 4
+          },
+          "composure": 25,
+          "credibility": 30,
+          "requires": [
+            "granted:admit-prior"
+          ],
+          "after": "said:mob-meant"
+        },
+        {
+          "id": "mob-x-paint",
+          "kind": "question",
+          "topic": "Red marking paint",
+          "lines": [
+            "c3-02b.cross.player.05",
+            "c3-02b.cross.moberly.03"
+          ],
+          "effects": {
+            "words": 2,
+            "purpose": 1
+          },
+          "requires": [
+            "ev:crew"
+          ]
+        },
+        {
+          "id": "mob-x-lien",
+          "kind": "question",
+          "topic": "After the lien",
+          "lines": [
+            "c3-02b.cross.player.06",
+            "c3-02b.cross.moberly.04"
+          ],
+          "effects": {
+            "excuse": 8,
+            "purpose": 3
+          },
+          "requires": [
+            "ev:lien"
+          ]
+        },
+        {
+          "id": "mob-x-press",
+          "kind": "press",
+          "topic": "Costs them more",
+          "lines": [
+            "c3-02b.cross.player.07",
+            "c3-02b.cross.moberly.05"
+          ],
+          "effects": {
+            "purpose": 3
+          },
+          "composure": 30,
+          "holdLines": [
+            "c3-02b.cross.moberly.06"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "c3-02b.broken.moberly.01"
+        ],
+        "effects": {
+          "purpose": 7,
+          "words": 4
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "texts-ex",
+      "name": "The text thread",
+      "description": "41 texts from Moberly, Sept 3 to 26. Sept 20, Annika: \"You will never see another cent, you crook.\" Sept 21, Moberly: \"You've got two kids and a nice new garage. Be a shame.\"",
+      "side": "claim",
+      "through": [
+        "annika",
+        "moberly",
+        "purcell"
+      ],
+      "effects": {
+        "words": 3,
+        "purpose": 3
+      },
+      "lines": [
+        "c3-02b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "voicemail-ex",
+      "name": "The fourth voicemail",
+      "description": "Sept 24, 11:52 p.m.: \"Blue hatchback. Level two at Westbank General, by the stairwell. You park there every shift, Annika. Friday.\" Four seconds of silence.",
+      "side": "claim",
+      "through": [
+        "annika",
+        "moberly",
+        "purcell"
+      ],
+      "effects": {
+        "words": 5,
+        "purpose": 4
+      },
+      "requires": [
+        "ev:voicemail"
+      ],
+      "lines": [
+        "c3-02b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "lien-ex",
+      "name": "The lien and the statement of claim",
+      "description": "Lien registered Sept 19, 10:14 a.m., $18,500, by Moberly Concrete's lawyer. Statement of claim issued Sept 22.",
+      "side": "claim",
+      "through": [
+        "moberly",
+        "purcell"
+      ],
+      "effects": {
+        "excuse": 10
+      },
+      "requires": [
+        "ev:lien"
+      ],
+      "lines": [
+        "c3-02b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "doorbell-ex",
+      "name": "The doorbell video",
+      "description": "Sept 27, 2:14 a.m.: white pickup, lumber rack, amber strobe bar, slows outside the Vandersteen house; a figure in a dark hoodie crosses the driveway. Plate not readable.",
+      "side": "claim",
+      "through": [
+        "nate",
+        "purcell",
+        "moberly"
+      ],
+      "effects": {
+        "words": 3
+      },
+      "requires": [
+        "ev:doorbell"
+      ],
+      "lines": [
+        "c3-02b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "receipt-ex",
+      "name": "The paint receipt",
+      "description": "Sept 26, 6:05 p.m., Tamarack Lumber, Moberly Concrete account: 2 x red marking paint, signed T. Hrycak.",
+      "side": "claim",
+      "through": [
+        "teagan",
+        "moberly"
+      ],
+      "effects": {
+        "words": 4,
+        "purpose": 2
+      },
+      "requires": [
+        "ev:crew"
+      ],
+      "lines": [
+        "c3-02b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "contract-ex",
+      "name": "The contract and the invoice",
+      "description": "Driveway and garage pad, $41,000. Paid $22,500. Balance owing $18,500, \"due on completion\". No warranty clause.",
+      "side": "defence",
+      "through": [
+        "moberly",
+        "annika",
+        "arbuckle"
+      ],
+      "effects": {
+        "excuse": -4
+      },
+      "lines": [
+        "c3-02b.exhibit.feist.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-level2",
+      "party": "claim",
+      "label": "Level two",
+      "issue": "words",
+      "delta": 7,
+      "needs": [
+        "exhibit:voicemail-ex"
+      ],
+      "lines": [
+        "c3-02b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-after",
+      "party": "claim",
+      "label": "After the lien",
+      "issue": "excuse",
+      "delta": 13,
+      "needs": [
+        "exhibit:lien-ex"
+      ],
+      "lines": [
+        "c3-02b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-costs",
+      "party": "claim",
+      "label": "\"Costs them more\"",
+      "issue": "purpose",
+      "delta": 6,
+      "needs": [
+        "said:tea-phone"
+      ],
+      "lines": [
+        "c3-02b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-owed",
+      "party": "claim",
+      "label": "Owed, and it doesn't matter",
+      "issue": "excuse",
+      "delta": 7,
+      "needs": [
+        "said:arb-owed"
+      ],
+      "lines": [
+        "c3-02b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-crook",
+      "party": "defence",
+      "label": "Angry both ways",
+      "issue": "words",
+      "delta": -6,
+      "needs": [
+        "impeached:ann-x-crook"
+      ],
+      "lines": [
+        "c3-02b.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-lien",
+      "party": "defence",
+      "label": "He used the law",
+      "issue": "excuse",
+      "delta": -5,
+      "needs": [
+        "said:ann-x-lien"
+      ],
+      "lines": [
+        "c3-02b.closing.feist.02"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "c3-02b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "c3-02b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "c3-02b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c1-03-deposit"
+      ],
+      "lines": [
+        "c3-02b.recall.player.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-02b.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c3-02b.recall.feist.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "parking-stub",
+    "name": "A parking stub",
+    "description": "A Westbank General staff parking stub, level 3, from Annika Vandersteen. On the back, in pen: \"Moved up a floor. Sleeping better. Thank you for saying he was owed it. That's when I believed you.\""
+  },
+  "lines": [
+    {
+      "id": "c3-02b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Venn, and Feist for Moberly. Feist will say it's a debt collection that got loud. She'll have the contract and the invoices and she'll make it a civil case wearing a criminal costume."
+    },
+    {
+      "id": "c3-02b.intake.player.01",
+      "speaker": "player",
+      "text": "Is he owed the money?"
+    },
+    {
+      "id": "c3-02b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Maybe all of it. That's what makes this one hard. You'll have to stand up and say he might be right about the money, and it doesn't matter."
+    },
+    {
+      "id": "c3-02b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Extortion is threats to get something, without a reasonable justification. A lien is a reasonable justification. A lawsuit is. \"Be a shame\" about her kids isn't, if that's what it meant."
+    },
+    {
+      "id": "c3-02b.intake.annika.01",
+      "speaker": "annika",
+      "text": "I know the crack's small. I know. I'd have paid him if he'd fixed it. Now I check under my car before I put my kids in it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Land titles keeps every lien with the day and the hour it was filed. If he filed one, I can tell you exactly when he started using the law and whether he stopped using everything else."
+    },
+    {
+      "id": "c3-02b.recall.brady.01",
+      "speaker": "brady",
+      "text": "A threat is judged by how a reasonable person would take the words, in context. Not by what he says he meant. Context is everything here: the timing, the paint, the parking spot."
+    },
+    {
+      "id": "c3-02b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Ms. Vandersteen will want Venn to know about the crack before Feist says it. Let her. If she hides it, Feist owns it."
+    },
+    {
+      "id": "c3-02b.recall.player.01",
+      "speaker": "player",
+      "text": "Purcell again. Last time it was a contractor who took the money and never came back. This time it's a contractor who wants it."
+    },
+    {
+      "id": "c3-02b.recall.feist.01",
+      "speaker": "feist",
+      "text": "Again, counsel. This one's a contract dispute. I hope you've read the contract."
+    },
+    {
+      "id": "c3-02b.recall.feist.02",
+      "speaker": "feist",
+      "text": "You again. My client has a lien, a lawyer and a temper. None of those is a crime."
+    },
+    {
+      "id": "c3-02b.opening.feist.01",
+      "speaker": "feist",
+      "text": "My Lord, Mr. Moberly told the Vandersteens he would put a lien on their house and take them to court. Then he did both. That's the law working, not a crime."
+    },
+    {
+      "id": "c3-02b.opening.feist.02",
+      "speaker": "feist",
+      "text": "He poured that pad. They've used it every day since. They haven't paid for it."
+    },
+    {
+      "id": "c3-02b.opening.feist.03",
+      "speaker": "feist",
+      "text": "These were two angry people shouting at each other by text for three weeks. Only one of them was charged."
+    },
+    {
+      "id": "c3-02b.lead.annika.01",
+      "speaker": "annika",
+      "text": "I shouldn't have sent that. I was furious. But I said I'd ruin his name. He said my kids.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.lead.player.01",
+      "speaker": "player",
+      "text": "\"Level two, by the stairwell. Friday.\" Nobody puts a lien on a parking spot."
+    },
+    {
+      "id": "c3-02b.lead.player.02",
+      "speaker": "player",
+      "text": "The lien is filed on the nineteenth. The texts about her kids start on the twenty-first. He had the law, and he kept going."
+    },
+    {
+      "id": "c3-02b.lead.player.03",
+      "speaker": "player",
+      "text": "A white truck with a strobe bar at 2:14. So does half of Ironbridge. It's still his kind of truck."
+    },
+    {
+      "id": "c3-02b.lead.arbuckle.01",
+      "speaker": "arbuckle",
+      "text": "It's a shrinkage crack. Every slab cracks somewhere; you cut the joints to tell it where. He cut them a day late. I'd knock twelve hundred off his bill, not eighteen thousand."
+    },
+    {
+      "id": "c3-02b.lead.teagan.01",
+      "speaker": "teagan",
+      "text": "Two cans of red marking paint. I signed for them. I've been sick about it since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-02b.lead.purcell.01",
+      "speaker": "purcell",
+      "text": "No charge. She paid him the next day and asked us to forget it. I didn't."
+    },
+    {
+      "id": "c3-02b.lead.player.04",
+      "speaker": "player",
+      "text": "Red paint from anywhere. The can's not going to tell us who held it."
+    },
+    {
+      "id": "c3-02b.motion.venn.01",
+      "speaker": "venn",
+      "text": "Same kind of debt, same kind of message, and the same result: she paid. It speaks directly to what these words were meant to do. Its value outweighs the prejudice. I'll admit it, for that purpose only."
+    },
+    {
+      "id": "c3-02b.motion.venn.02",
+      "speaker": "venn",
+      "text": "One complaint, from 2023, withdrawn. I'm being asked to find he's the sort of man who'd say it. I won't. It stays out."
+    },
+    {
+      "id": "c3-02b.offer.feist.01",
+      "speaker": "feist",
+      "text": "Mischief, restitution, a peace bond. Ms. Vandersteen gets a new door and a year of quiet, and the money gets argued about by lawyers, where it belongs."
+    },
+    {
+      "id": "c3-02b.opening.player.01",
+      "speaker": "player",
+      "text": "My Lord, on September 19 Mr. Moberly filed a lien. That was his right. Two days later he texted about Ms. Vandersteen's children."
+    },
+    {
+      "id": "c3-02b.opening.player.02",
+      "speaker": "player",
+      "text": "Everything this charge is about happened after the law was already working for him."
+    },
+    {
+      "id": "c3-02b.opening.player.03",
+      "speaker": "player",
+      "text": "The Crown's own engineer says Mr. Moberly is owed most of his bill. It doesn't matter."
+    },
+    {
+      "id": "c3-02b.opening.player.04",
+      "speaker": "player",
+      "text": "The question isn't whether he was owed money. It's what he was willing to say to get it."
+    },
+    {
+      "id": "c3-02b.opening.player.05",
+      "speaker": "player",
+      "text": "My Lord, a lien attaches to a house. It doesn't attach to two children."
+    },
+    {
+      "id": "c3-02b.opening.player.06",
+      "speaker": "player",
+      "text": "\"Be a shame.\" Every person who has ever received those words knows what they mean."
+    },
+    {
+      "id": "c3-02b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Vandersteen, what did the September 21 text say?"
+    },
+    {
+      "id": "c3-02b.direct.annika.01",
+      "speaker": "annika",
+      "text": "\"You've got two kids and a nice new garage. Be a shame.\" I read it in the hospital break room and went and sat in my car.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.direct.player.02",
+      "speaker": "player",
+      "text": "Tell His Lordship about the crack in the pad."
+    },
+    {
+      "id": "c3-02b.direct.annika.02",
+      "speaker": "annika",
+      "text": "It's a millimetre. I know it's small. We held back the money because he wouldn't come and look at it. I'd have paid him if he'd come."
+    },
+    {
+      "id": "c3-02b.direct.player.03",
+      "speaker": "player",
+      "text": "What happened on the morning of September 27?"
+    },
+    {
+      "id": "c3-02b.direct.annika.03",
+      "speaker": "annika",
+      "text": "My son went out to get his bike. PAY YOUR BILLS, in red, across the garage door. Two tires flat. He asked me what bills.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-02b.cross.feist.01",
+      "speaker": "feist",
+      "text": "On September 20 you texted my client: \"You will never see another cent, you crook. I'll tell every house on Ridgeview Close you're a drunk who can't level a slab.\""
+    },
+    {
+      "id": "c3-02b.cross.annika.01",
+      "speaker": "annika",
+      "text": "I did. I was angry. I said I'd ruin his name. That's not the same as what he said.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.cross.feist.02",
+      "speaker": "feist",
+      "text": "Mr. Moberly said he'd put a lien on your house and sue you. And he did."
+    },
+    {
+      "id": "c3-02b.cross.annika.02",
+      "speaker": "annika",
+      "text": "Yes. He did that too."
+    },
+    {
+      "id": "c3-02b.cross.feist.03",
+      "speaker": "feist",
+      "text": "He poured your driveway and your garage pad, you park on them every day, and you've never paid him for them. That's the truth, isn't it?"
+    },
+    {
+      "id": "c3-02b.cross.annika.03",
+      "speaker": "annika",
+      "text": "Because he wouldn't fix it! And then he started on my kids!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02b.cross.annika.04",
+      "speaker": "annika",
+      "text": "We held back money for a crack. He sent messages about my kids."
+    },
+    {
+      "id": "c3-02b.broken.annika.01",
+      "speaker": "annika",
+      "text": "Fine! We should have paid him. Nate wanted to pay him in August. I said no, because of the crack, because I wanted to win. And now my son checks the garage door every morning.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-02b.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Vandersteen, had you seen Mr. Moberly's truck near your house in September?"
+    },
+    {
+      "id": "c3-02b.direct.nate.01",
+      "speaker": "nate",
+      "text": "Twice. White, lumber rack, amber light bar on top. Parked across the street at suppertime, engine running. Then it would drive off."
+    },
+    {
+      "id": "c3-02b.cross.feist.04",
+      "speaker": "feist",
+      "text": "A white pickup with a lumber rack, Mr. Vandersteen. In Calder Heights, in a building season. How many of those go by your house a day?"
+    },
+    {
+      "id": "c3-02b.cross.nate.01",
+      "speaker": "nate",
+      "text": "A lot. Not many park across from it and wait."
+    },
+    {
+      "id": "c3-02b.direct.player.05",
+      "speaker": "player",
+      "text": "Ms. Hrycak, what did you hear Mr. Moberly say about the Vandersteens?"
+    },
+    {
+      "id": "c3-02b.direct.teagan.01",
+      "speaker": "teagan",
+      "text": "On the phone to his supplier. \"They'll pay when it costs them more not to.\""
+    },
+    {
+      "id": "c3-02b.direct.player.06",
+      "speaker": "player",
+      "text": "What did he ask you to do on September 26?"
+    },
+    {
+      "id": "c3-02b.direct.teagan.02",
+      "speaker": "teagan",
+      "text": "Pick up two cans of red marking paint on the company account. I signed for them. The next morning I saw that door online.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-02b.cross.feist.05",
+      "speaker": "feist",
+      "text": "Ms. Hrycak, you quit two weeks later, and Mr. Moberly still owes you your last week's pay."
+    },
+    {
+      "id": "c3-02b.cross.teagan.01",
+      "speaker": "teagan",
+      "text": "He does. I'd have quit for free."
+    },
+    {
+      "id": "c3-02b.cross.feist.06",
+      "speaker": "feist",
+      "text": "Concrete crews use red marking paint every day. Lines, cuts, utilities. You've bought dozens of cans for him."
+    },
+    {
+      "id": "c3-02b.cross.teagan.02",
+      "speaker": "teagan",
+      "text": "Not at six o'clock the night before! Not when he'd never once asked me to!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02b.cross.teagan.03",
+      "speaker": "teagan",
+      "text": "We use it every day. He'd never once sent me for it at night."
+    },
+    {
+      "id": "c3-02b.direct.player.07",
+      "speaker": "player",
+      "text": "Ms. Arbuckle, what is the crack in the Vandersteens' pad?"
+    },
+    {
+      "id": "c3-02b.direct.arbuckle.01",
+      "speaker": "arbuckle",
+      "text": "A shrinkage crack. Cosmetic. The joints were cut a day late, which is common. Twelve hundred dollars to seal it."
+    },
+    {
+      "id": "c3-02b.direct.player.08",
+      "speaker": "player",
+      "text": "On your reading, is Mr. Moberly owed the money?"
+    },
+    {
+      "id": "c3-02b.direct.arbuckle.02",
+      "speaker": "arbuckle",
+      "text": "Most of it. I'd take the repair off his bill. That's an engineer's opinion, not a court's."
+    },
+    {
+      "id": "c3-02b.cross.feist.07",
+      "speaker": "feist",
+      "text": "So the Crown's own engineer agrees my client was owed about seventeen thousand dollars and the Vandersteens refused to pay it."
+    },
+    {
+      "id": "c3-02b.cross.arbuckle.01",
+      "speaker": "arbuckle",
+      "text": "That's what I said, yes."
+    },
+    {
+      "id": "c3-02b.direct.player.09",
+      "speaker": "player",
+      "text": "Detective, what did Mr. Moberly say when you arrested him?"
+    },
+    {
+      "id": "c3-02b.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "After his caution and his call to a lawyer, he said, \"I never touched her. I never said I'd touch her. I said it'd be a shame. It would be.\""
+    },
+    {
+      "id": "c3-02b.direct.player.10",
+      "speaker": "player",
+      "text": "Have you heard Mr. Moberly's voice on a voicemail before this file?"
+    },
+    {
+      "id": "c3-02b.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "In 2023. A homeowner in Westbank with an unpaid bill. \"I know which window's your daughter's.\" She paid him the next day."
+    },
+    {
+      "id": "c3-02b.cross.feist.08",
+      "speaker": "feist",
+      "text": "Detective, nobody saw who painted that door, the plate on the doorbell video can't be read, and no paint was found at my client's shop."
+    },
+    {
+      "id": "c3-02b.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "All true."
+    },
+    {
+      "id": "c3-02b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Forty-one messages, my Lord, tabbed by date. The one on September 21 is tab nineteen."
+    },
+    {
+      "id": "c3-02b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Eight minutes to midnight, my Lord. Listen to the four seconds at the end."
+    },
+    {
+      "id": "c3-02b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Registered on the nineteenth, my Lord. Two days before the text about her children."
+    },
+    {
+      "id": "c3-02b.exhibit.player.04",
+      "speaker": "player",
+      "text": "A white pickup with a lumber rack and an amber light bar, my Lord, at a quarter past two."
+    },
+    {
+      "id": "c3-02b.exhibit.player.05",
+      "speaker": "player",
+      "text": "Two cans of red marking paint, five past six, the night the door was painted."
+    },
+    {
+      "id": "c3-02b.exhibit.feist.01",
+      "speaker": "feist",
+      "text": "Forty-one thousand dollars of work, my Lord. Eighteen and a half thousand never paid."
+    },
+    {
+      "id": "c3-02b.direct.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Iwasiw, you've sold Merle concrete for twenty years. What's he like when he's not paid?"
+    },
+    {
+      "id": "c3-02b.direct.iwasiw.01",
+      "speaker": "iwasiw",
+      "text": "Loud. He'll yell at you in the yard and buy you a coffee the next day. I've never seen him lay a hand on anybody."
+    },
+    {
+      "id": "c3-02b.direct.feist.02",
+      "speaker": "feist",
+      "text": "How common are unpaid bills in his business?"
+    },
+    {
+      "id": "c3-02b.direct.iwasiw.02",
+      "speaker": "iwasiw",
+      "text": "Every small contractor carries somebody. A guy his size, eighteen grand unpaid, that's his payroll for a month."
+    },
+    {
+      "id": "c3-02b.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Iwasiw, in September he phoned you about the Vandersteens. Did he say \"They'll pay when it costs them more not to\"?"
+    },
+    {
+      "id": "c3-02b.cross.iwasiw.01",
+      "speaker": "iwasiw",
+      "text": "He... might have. He says a lot of things on the phone.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.cross.player.02",
+      "speaker": "player",
+      "text": "You've sold him concrete for twenty years. Has he ever before told a customer their kids would be a shame?"
+    },
+    {
+      "id": "c3-02b.cross.iwasiw.02",
+      "speaker": "iwasiw",
+      "text": "I don't read his texts! I sell him concrete!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02b.cross.iwasiw.03",
+      "speaker": "iwasiw",
+      "text": "I've known him twenty years. He yells. That's what I know."
+    },
+    {
+      "id": "c3-02b.direct.feist.03",
+      "speaker": "feist",
+      "text": "Merle, what did you mean by \"Be a shame\"?"
+    },
+    {
+      "id": "c3-02b.direct.moberly.01",
+      "speaker": "moberly",
+      "text": "That it'd be a shame for a family with kids to have a lien on their new house and a court case. That's all. She'd just called me a drunk."
+    },
+    {
+      "id": "c3-02b.direct.feist.04",
+      "speaker": "feist",
+      "text": "Did you paint the Vandersteens' garage door?"
+    },
+    {
+      "id": "c3-02b.direct.moberly.02",
+      "speaker": "moberly",
+      "text": "No. I was home asleep. Half the trucks in this city look like mine."
+    },
+    {
+      "id": "c3-02b.cross.player.03",
+      "speaker": "player",
+      "text": "\"Blue hatchback. Level two at Westbank General, by the stairwell.\" What lien were you describing, Mr. Moberly?"
+    },
+    {
+      "id": "c3-02b.cross.moberly.01",
+      "speaker": "moberly",
+      "text": "I... was telling her I knew she had money for parking. For a new car.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.cross.player.04",
+      "speaker": "player",
+      "text": "In 2023 you told another customer you knew which window was her daughter's. She paid the next day. You knew exactly what \"two kids\" would do."
+    },
+    {
+      "id": "c3-02b.cross.moberly.02",
+      "speaker": "moberly",
+      "text": "That was different. That was a misunderstanding.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.cross.player.05",
+      "speaker": "player",
+      "text": "At five past six on September 26 your finisher bought two cans of red marking paint on your account, because you sent her."
+    },
+    {
+      "id": "c3-02b.cross.moberly.03",
+      "speaker": "moberly",
+      "text": "We use marking paint every day."
+    },
+    {
+      "id": "c3-02b.cross.player.06",
+      "speaker": "player",
+      "text": "You had your lien on the nineteenth. Your lawyer was suing them. Why did you need to text about her children on the twenty-first?"
+    },
+    {
+      "id": "c3-02b.cross.moberly.04",
+      "speaker": "moberly",
+      "text": "Because liens take a year! I've got four guys to pay on Friday!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02b.cross.player.07",
+      "speaker": "player",
+      "text": "You wanted them scared enough to pay. Not a year from now. That week."
+    },
+    {
+      "id": "c3-02b.cross.moberly.05",
+      "speaker": "moberly",
+      "text": "I wanted my money! I poured that slab in thirty-one degrees and they drive on it every day!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02b.cross.moberly.06",
+      "speaker": "moberly",
+      "text": "I wanted what I was owed. That's not a crime."
+    },
+    {
+      "id": "c3-02b.broken.moberly.01",
+      "speaker": "moberly",
+      "text": "I wasn't going to touch her. I wasn't. I wanted her to feel what I feel every Friday when the payroll comes out. I wanted her scared enough to pay. Isn't that what a lien is supposed to do?",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-02b.closing.player.01",
+      "speaker": "player",
+      "text": "Her car, her floor, her stairwell, and a deadline. No reasonable person hears that as a lien."
+    },
+    {
+      "id": "c3-02b.closing.player.02",
+      "speaker": "player",
+      "text": "He had the courts on the nineteenth. Everything after that wasn't justification. It was impatience with a threat attached."
+    },
+    {
+      "id": "c3-02b.closing.player.03",
+      "speaker": "player",
+      "text": "\"They'll pay when it costs them more not to.\" He told his supplier exactly what the messages were for."
+    },
+    {
+      "id": "c3-02b.closing.player.04",
+      "speaker": "player",
+      "text": "The Crown accepts he may be owed nearly every dollar. A debt is a reason to go to court. It's never a reason to name a woman's children."
+    },
+    {
+      "id": "c3-02b.closing.feist.01",
+      "speaker": "feist",
+      "text": "She called him a crook and a drunk and promised to ruin him. He answered in kind. That's an ugly contract dispute, my Lord, not extortion."
+    },
+    {
+      "id": "c3-02b.closing.feist.02",
+      "speaker": "feist",
+      "text": "He filed a lien and a lawsuit. A man doing that isn't trying to get his money by fear. He's trying to get it by law."
+    },
+    {
+      "id": "c3-02b.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Mr. Moberly may well be owed most of his account. A debt entitles a man to a lien, a lawsuit and a judgment. It does not entitle him to the level of a woman's parking spot and the mention of her children with a deadline attached. I'm satisfied those were threats, made to be paid, without any reasonable justification. Guilty."
+    },
+    {
+      "id": "c3-02b.outcome.annika.01",
+      "speaker": "annika",
+      "text": "We're paying him. Nate's writing the cheque tonight, less the repair. I want him to have nothing left to say to us.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You told Venn the man was probably owed the money, and you won anyway. That's the hardest kind of honest. Keep doing it."
+    },
+    {
+      "id": "c3-02b.outcome.venn.02",
+      "speaker": "venn",
+      "text": "On the accused's plea, guilty of mischief. A peace bond for twelve months on the terms filed. The extortion count is withdrawn."
+    },
+    {
+      "id": "c3-02b.outcome.annika.02",
+      "speaker": "annika",
+      "text": "A year. And then what?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c3-02b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "He'll pay for the door and stay away. Whether a year's enough is the question you'll be asking yourself in a year."
+    },
+    {
+      "id": "c3-02b.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "c3-02b.outcome.annika.03",
+      "speaker": "annika",
+      "text": "So I park on level three now. That's the answer.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c3-02b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Call her yourself. Tell her what a peace bond application is, and offer to help with one."
+    },
+    {
+      "id": "c3-02b.outcome.venn.04",
+      "speaker": "venn",
+      "text": "The messages were ugly, and some were frightening. On the whole of the evidence I'm left with a reasonable doubt that they were more than the language of a man owed money and losing his temper in an exchange where both sides were abusive. Not guilty."
+    },
+    {
+      "id": "c3-02b.outcome.moberly.01",
+      "speaker": "moberly",
+      "text": "Thank you, my Lord."
+    },
+    {
+      "id": "c3-02b.outcome.annika.04",
+      "speaker": "annika",
+      "text": "He knows where I park. He still knows where I park.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c3-02b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Feist made it a contract case. Next time, own the debt and the crude texts on both sides before she can, and put the parking spot in front of everything.",
+      "emotion": "stern"
+    }
+  ]
+}
