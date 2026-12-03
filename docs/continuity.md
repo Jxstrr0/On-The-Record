@@ -7,11 +7,11 @@ track it per save once judge and rival memory arrive (stage 2).
 
 | Character | Role | First case | What they know | Standing with the player |
 | --- | --- | --- | --- | --- |
-| Celeste Amadi | Senior associate, articling principal (defence path) | d1-01 | Gave the player the Dupuis file to see if they'd dig, then the Pelletier file (d1-02) the Thibodeau file (d1-03) the first civil file, Fairbairn (d1-04), and Arcand (d1-05). | Neutral, watching. "That'll do" after a win; an appeal talk after a loss. |
-| Judge Miriam Okafor | Provincial Court | d1-01, d1-04 | Rules on the show-up motion (d1-01) and the late photographs (d1-04, small claims); remembers wasted time. | Starts at 60 patience. A clean first trial earns her respect; wrong objections are remembered. |
-| Fiona Crake | Crown prosecutor (grinder) | d1-01 | Offered a peace bond if the defence found enough (d1-01); a conditional discharge in d1-03, "you prepare, so I'm offering". | Professional. Respects preparation, not theatrics. |
+| Celeste Amadi | Senior associate, articling principal (defence path) | d1-01 | Gave the player the Dupuis file to see if they'd dig, then the Pelletier file (d1-02) the Thibodeau file (d1-03) the first civil file, Fairbairn (d1-04), Arcand (d1-05), and Brandvold (d1-06), the file before the articling review. Hugh Ostrander reads the transcript. | Neutral, watching. "That'll do" after a win; an appeal talk after a loss. |
+| Judge Miriam Okafor | Provincial Court | d1-01, d1-04, d1-06 | Rules on the show-up motion (d1-01), the late photographs (d1-04, small claims) and the single-photo identification (d1-06: "a memory test with the answer attached"); remembers wasted time. | Starts at 60 patience. A clean first trial earns her respect; wrong objections are remembered. |
+| Fiona Crake | Crown prosecutor (grinder) | d1-01 | Offered a peace bond if the defence found enough (d1-01); a conditional discharge in d1-03, "you prepare, so I'm offering", and again in d1-06. | Professional. Respects preparation, not theatrics. |
 | Cst. Jordan Reyes | Carrow Police Service patrol | d1-01, d1-03 | Did a show-up identification "the way Sergeant Hask trained us" (d1-01). In d1-03 he writes whole statements down now, "after the last one", but still skipped the bouncer: "closed it on the street". | If impeached or pressed on the show-up, he's embarrassed, not hostile. Returns later. |
-| Det. Sgt. Wendell Hask | Carrow Police Service | named in d1-01 | Not on screen. Trained Reyes ("close it on the street") and Natarajan ("write it up once it's settled", d1-02). | The story thread (docs/bible/WORLD.md). |
+| Det. Sgt. Wendell Hask | Carrow Police Service | named in d1-01 | Not on screen. Trained Reyes ("close it on the street"), Natarajan ("write it up once it's settled", d1-02) and Purcell ("show them the face", d1-06). | The story thread (docs/bible/WORLD.md). |
 | Tyler Dupuis | Client, 19, Swiftbite driver | d1-01 | Grateful if acquitted; leaves the Swiftbite pin (memento). | Could return as a witness or a client in a later stage 1 or 2 case. |
 | Lorraine Becker | Neighbour, 71 | d1-01 | Sure it was Tyler; less sure after cross. | If bullied, she tells the street. A small future witness. |
 | Ray Szabo | Truck owner | d1-01 | Blames Tyler regardless of the verdict. | Hostile. |
@@ -40,3 +40,9 @@ track it per save once judge and rival memory arrive (stage 2).
 | Arlo Pettigrew | Security guard, the Sallow Grand Hotel | d1-05 | Wrote "toward the door", testified "gearshift". | Embarrassed if impeached. |
 | Cst. Felix Amundsen | Breath technician, Carrow Police Service | d1-05 | Counts the fifteen minutes "from when the officer calls ahead". | Professional; will be careful with the player next time. |
 | Declan Moss | Simone's coworker | d1-05 | Walked her to the parkade; saw the cab app. | Friendly, guilty he didn't wait. |
+| Jesse Brandvold | Client, 22, ice technician at the Ironbridge rink | d1-06 | Lost his wallet on the number nine bus in August. Grateful if acquitted; leaves a rink puck (memento). | Five a.m. starts. A possible witness or client again in stage 2. |
+| Bev Ostby | Owner, Ostby Roofing | d1-06 | Her cheque book was stolen from her truck; she gave Purcell the name of a fired labourer with a bird tattoo, which nobody followed up. | Neutral; wants her money back. |
+| Therese Lachance | Teller, Quarter Street Cash and Pawn | d1-06 | Twenty years at the counter. Picked the licence photo, not a face. | Sympathetic. If bullied, the judge remembers. |
+| Det. Cst. Leanne Purcell | Carrow Police Service, property crimes | d1-06 | Showed one photo (a Hask habit); wrote the "admission" in her car. | If impeached, defensive, then tired. Returns. |
+| Gunnar Tollefson | Manager, Quarter Street Cash and Pawn | d1-06 | Keeps counter stills ninety days; the police never asked. | Friendly. Useful for any later store case. |
+| The man with the swallow tattoo | Unknown | d1-06 | Not on screen. Cashed the cheques. | An open thread for a later case. |

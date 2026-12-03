@@ -1,0 +1,1951 @@
+{
+  "id": "d1-06-one-photo",
+  "title": "R. v. Brandvold",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud under $5,000 (three forged cheques)",
+    "summary": "Three forged Ostby Roofing cheques, $1,460 each, made out to Jesse Brandvold, 22, were cashed at Quarter Street Cash and Pawn on his driver's licence. The teller picked his photo for the police, and a detective says he admitted it at his door. He says he lost his wallet in August and has never seen the cheques.",
+    "client": "brandvold",
+    "prepDays": 4,
+    "lines": [
+      "d1-06.intake.amadi.01",
+      "d1-06.intake.amadi.02",
+      "d1-06.intake.player.01",
+      "d1-06.intake.amadi.03",
+      "d1-06.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-06.outcome.okafor.01",
+      "d1-06.outcome.brandvold.01",
+      "d1-06.outcome.amadi.01"
+    ],
+    "loss": [
+      "d1-06.outcome.okafor.02",
+      "d1-06.outcome.brandvold.02",
+      "d1-06.outcome.amadi.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "brandvold",
+      "name": "Jesse Brandvold",
+      "role": "the accused, 22, ice technician at the Ironbridge rink"
+    },
+    {
+      "id": "ostby",
+      "name": "Bev Ostby",
+      "role": "owner, Ostby Roofing"
+    },
+    {
+      "id": "lachance",
+      "name": "Therese Lachance",
+      "role": "teller, Quarter Street Cash and Pawn"
+    },
+    {
+      "id": "purcell",
+      "name": "Detective Constable Leanne Purcell",
+      "role": "property crimes, Carrow Police Service"
+    },
+    {
+      "id": "tollefson",
+      "name": "Gunnar Tollefson",
+      "role": "manager, Quarter Street Cash and Pawn"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [],
+    "themes": [
+      {
+        "id": "his-name",
+        "label": "His name on every cheque",
+        "issues": [
+          "licence"
+        ],
+        "lines": [
+          "d1-06.opening.crake.01"
+        ]
+      },
+      {
+        "id": "picked",
+        "label": "The teller picked him",
+        "issues": [
+          "teller"
+        ],
+        "lines": [
+          "d1-06.opening.crake.02"
+        ]
+      },
+      {
+        "id": "admitted",
+        "label": "He admitted it",
+        "issues": [
+          "admission"
+        ],
+        "lines": [
+          "d1-06.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "teller",
+      "name": "The teller's identification",
+      "question": "Can Therese Lachance's identification of Jesse be trusted?",
+      "start": 87
+    },
+    {
+      "id": "licence",
+      "name": "His licence",
+      "question": "Did Jesse hand over his own licence at the counter?",
+      "start": 85
+    },
+    {
+      "id": "admission",
+      "name": "His words at the door",
+      "question": "Did Jesse admit cashing these cheques?",
+      "start": 84
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-report"
+    ],
+    "leads": [
+      {
+        "id": "meet-jesse",
+        "label": "Meet Jesse at the rink",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's on the early shift. He'll talk between floods.",
+        "summary": "Jesse lost his wallet on a city bus in August and got a new licence. He's cashed one cheque at Quarter Street in his life: his own rink paycheque in June, before he had a bank account. Detective Purcell asked him at his door if he'd \"ever cashed cheques at Quarter Street\". He said yes.",
+        "reveals": [
+          "fact:lost-wallet",
+          "fact:june-cheque",
+          "fact:door-question"
+        ],
+        "lines": [
+          "d1-06.lead.brandvold.01",
+          "d1-06.lead.brandvold.02",
+          "d1-06.lead.brandvold.03"
+        ]
+      },
+      {
+        "id": "registry",
+        "label": "Get Jesse's licence history from the registry",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every licence has an issue number. Lost ones get a new one.",
+        "requires": [
+          "fact:lost-wallet"
+        ],
+        "summary": "Licence reported lost on 14 August; a replacement, issue 02, printed 20 August. The store's log for all three October cheques records issue 01: the lost card. The photo on both cards is the same registry picture.",
+        "reveals": [
+          "ev:licence-record"
+        ],
+        "lines": [
+          "d1-06.lead.player.01"
+        ]
+      },
+      {
+        "id": "talk-therese",
+        "label": "Talk to the teller, Therese Lachance",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Twenty years behind that counter. She doesn't like being doubted.",
+        "summary": "The detective showed Therese one photo, Jesse's licence picture, and asked, \"Is this the man?\" Therese said it was the face on the licence he handed her. She served the man for about two minutes each time; he kept his toque and sunglasses on.",
+        "reveals": [
+          "fact:one-photo",
+          "fact:toque"
+        ],
+        "lines": [
+          "d1-06.lead.lachance.01",
+          "d1-06.lead.lachance.02"
+        ]
+      },
+      {
+        "id": "store-stills",
+        "label": "Ask the store manager for the counter camera's stills",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Cheque cashers photograph every customer. Nobody asked for these.",
+        "summary": "Gunnar Tollefson keeps a still of every customer at the counter for ninety days; the police never asked. All three stills show the man signing with his right hand flat on the counter: a swallow tattooed on the back of it. Jesse has no tattoos.",
+        "reveals": [
+          "ev:stills",
+          "fact:tattoo"
+        ],
+        "lines": [
+          "d1-06.lead.tollefson.01",
+          "d1-06.lead.player.02"
+        ]
+      },
+      {
+        "id": "ask-purcell",
+        "label": "Ask Detective Constable Purcell about the interview",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Property crimes. Forty files on her desk.",
+        "summary": "Purcell spoke to Jesse on his doorstep, no recording, no notebook out. She wrote one line in the car afterwards: \"Accused admits cashing cheques at Quarter St.\" She showed the teller one photo, \"the way Sergeant Hask taught us: show them the face, they know or they don't.\"",
+        "reveals": [
+          "fact:car-notes",
+          "fact:hask-photo"
+        ],
+        "lines": [
+          "d1-06.lead.purcell.01",
+          "d1-06.lead.purcell.02"
+        ]
+      },
+      {
+        "id": "june-slip",
+        "label": "Find Jesse's June paycheque slip",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The store gives a receipt for every cheque. People keep strange things.",
+        "requires": [
+          "fact:june-cheque"
+        ],
+        "summary": "Jesse's mother kept the June receipt on her fridge: Quarter Street, 21 June, a City of Carrow Recreation cheque, $612.40. The only cheque he's ever cashed there was his own pay.",
+        "reveals": [
+          "ev:june-slip"
+        ],
+        "lines": [
+          "d1-06.lead.player.03"
+        ]
+      },
+      {
+        "id": "ostby-yard",
+        "label": "Visit Ostby Roofing about the stolen cheque book",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Somebody had to get the blank cheques first.",
+        "summary": "The cheque book was taken from Bev Ostby's truck in a September break-in, along with a toolbox. She's never heard of Jesse. A former labourer she fired that summer had a bird tattoo on his hand, she thinks; she gave the name to the police, who didn't follow it up.",
+        "reveals": [
+          "fact:fired-labourer"
+        ],
+        "lines": [
+          "d1-06.lead.ostby.01",
+          "d1-06.lead.ostby.02"
+        ]
+      },
+      {
+        "id": "handwriting",
+        "label": "Hire a handwriting examiner for the signatures",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Three endorsements on the back of three cheques.",
+        "summary": "The examiner can't say either way: three hurried scrawls, no good samples to compare. Two days and a legal aid budget, for \"inconclusive\".",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-06.lead.player.04"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-photo",
+      "label": "Exclude the single-photo identification",
+      "argument": "The detective showed the teller one photograph, the very licence picture she'd seen at the counter, and asked if it was the man. That tests nothing. Ask the court to keep out the out-of-court identification. Needs the teller's account of how it was done.",
+      "requires": [
+        "fact:one-photo"
+      ],
+      "grantedLines": [
+        "d1-06.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d1-06.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to possessing a forged document: a conditional discharge",
+    "terms": "The fraud charge is withdrawn. Jesse pleads to possessing one forged cheque, pays back $1,460 and gets a conditional discharge: a year of probation, and no conviction if he keeps it.",
+    "pressure": {
+      "ids": [
+        "ev:licence-record",
+        "ev:stills",
+        "fact:one-photo",
+        "ev:june-slip"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-06.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "wrong-man",
+      "label": "Wrong man at the counter",
+      "summary": "Jesse never cashed these cheques. Someone in a toque and sunglasses used his name, and the teller remembered a licence, not a face.",
+      "themes": [
+        {
+          "id": "toque",
+          "label": "Toque and sunglasses",
+          "issues": [
+            "teller"
+          ],
+          "lines": [
+            "d1-06.opening.player.01"
+          ]
+        },
+        {
+          "id": "own-pay",
+          "label": "He cashed his own pay",
+          "issues": [
+            "admission"
+          ],
+          "lines": [
+            "d1-06.opening.player.02"
+          ]
+        },
+        {
+          "id": "ice",
+          "label": "He floods ice for a living",
+          "issues": [
+            "licence"
+          ],
+          "lines": [
+            "d1-06.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-licence",
+      "label": "Someone used his lost licence",
+      "requires": [
+        "ev:licence-record"
+      ],
+      "shift": {
+        "licence": -3
+      },
+      "summary": "Jesse's licence was lost in August and replaced. Every forged cheque was cashed on the lost card, issue one. Whoever had his wallet had his name and his face on a card.",
+      "themes": [
+        {
+          "id": "issue-one",
+          "label": "Issue one, not issue two",
+          "issues": [
+            "licence"
+          ],
+          "lines": [
+            "d1-06.opening.player.04"
+          ]
+        },
+        {
+          "id": "same-picture",
+          "label": "The same picture, twice",
+          "issues": [
+            "teller"
+          ],
+          "lines": [
+            "d1-06.opening.player.05"
+          ]
+        },
+        {
+          "id": "door",
+          "label": "One line, written in a car",
+          "issues": [
+            "admission"
+          ],
+          "lines": [
+            "d1-06.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-swallow",
+      "label": "The man with the swallow tattoo",
+      "requires": [
+        "ev:stills"
+      ],
+      "shift": {
+        "teller": -2
+      },
+      "summary": "The store's own counter camera shows the man who cashed all three cheques, his right hand flat on the counter: a swallow tattooed on the back of it. Jesse has no tattoos.",
+      "themes": [
+        {
+          "id": "stills",
+          "label": "The store photographed him",
+          "issues": [
+            "teller",
+            "licence"
+          ],
+          "lines": [
+            "d1-06.opening.player.07"
+          ]
+        },
+        {
+          "id": "swallow",
+          "label": "A swallow on his right hand",
+          "issues": [
+            "teller"
+          ],
+          "lines": [
+            "d1-06.opening.player.08"
+          ]
+        },
+        {
+          "id": "never-asked",
+          "label": "Nobody asked",
+          "issues": [
+            "admission"
+          ],
+          "lines": [
+            "d1-06.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ostby",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "ost-forged",
+          "topic": "Whether she wrote the cheques",
+          "effects": {
+            "licence": 3
+          },
+          "lines": [
+            "d1-06.direct.crake.01",
+            "d1-06.direct.ostby.01"
+          ]
+        },
+        {
+          "id": "ost-loss",
+          "topic": "What she lost",
+          "effects": {
+            "licence": 2
+          },
+          "lines": [
+            "d1-06.direct.crake.02",
+            "d1-06.direct.ostby.02"
+          ]
+        },
+        {
+          "id": "ost-heard",
+          "topic": "What the bank told her about the accused",
+          "effects": {
+            "licence": 4
+          },
+          "objection": "hearsay",
+          "lines": [
+            "d1-06.direct.crake.03",
+            "d1-06.direct.ostby.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ost-never",
+          "kind": "question",
+          "topic": "Whether she knows Jesse",
+          "effects": {
+            "licence": -2
+          },
+          "lines": [
+            "d1-06.cross.player.01",
+            "d1-06.cross.ostby.01"
+          ]
+        },
+        {
+          "id": "ost-truck",
+          "kind": "question",
+          "topic": "How the cheque book went missing",
+          "effects": {
+            "licence": -2
+          },
+          "lines": [
+            "d1-06.cross.player.02",
+            "d1-06.cross.ostby.02"
+          ]
+        },
+        {
+          "id": "ost-bird",
+          "kind": "question",
+          "topic": "The labourer with a bird on his hand",
+          "effects": {
+            "teller": -4,
+            "licence": -2
+          },
+          "requires": [
+            "fact:fired-labourer"
+          ],
+          "lines": [
+            "d1-06.cross.player.03",
+            "d1-06.cross.ostby.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lachance",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 60,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "the-served",
+          "topic": "Serving the man three times",
+          "effects": {
+            "teller": 4
+          },
+          "lines": [
+            "d1-06.direct.crake.04",
+            "d1-06.direct.lachance.01"
+          ]
+        },
+        {
+          "id": "the-picked",
+          "topic": "Picking his photo for the detective",
+          "effects": {
+            "teller": 7
+          },
+          "excludedBy": "exclude-photo",
+          "lines": [
+            "d1-06.direct.crake.05",
+            "d1-06.direct.lachance.02"
+          ]
+        },
+        {
+          "id": "the-dock",
+          "topic": "Whether he is in court today",
+          "effects": {
+            "teller": 4
+          },
+          "lines": [
+            "d1-06.direct.crake.06",
+            "d1-06.direct.lachance.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "the-toque",
+          "kind": "question",
+          "topic": "What he wore",
+          "effects": {
+            "teller": -4
+          },
+          "requires": [
+            "fact:toque"
+          ],
+          "lines": [
+            "d1-06.cross.player.04",
+            "d1-06.cross.lachance.01"
+          ]
+        },
+        {
+          "id": "the-table",
+          "kind": "question",
+          "topic": "Who else is at the defence table",
+          "effects": {
+            "teller": -3
+          },
+          "lines": [
+            "d1-06.cross.player.05",
+            "d1-06.cross.lachance.02"
+          ]
+        },
+        {
+          "id": "the-onephoto",
+          "kind": "impeach",
+          "topic": "One photo: the licence picture",
+          "effects": {
+            "teller": -9
+          },
+          "credibility": 30,
+          "after": "said:the-picked",
+          "requires": [
+            "fact:one-photo"
+          ],
+          "lines": [
+            "d1-06.cross.player.06",
+            "d1-06.cross.lachance.03"
+          ]
+        },
+        {
+          "id": "the-sure",
+          "kind": "press",
+          "topic": "Whether she studied his face",
+          "effects": {
+            "teller": -4
+          },
+          "composure": 40,
+          "lines": [
+            "d1-06.cross.player.07",
+            "d1-06.cross.lachance.04"
+          ],
+          "holdLines": [
+            "d1-06.cross.lachance.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "teller": -6
+        },
+        "lines": [
+          "d1-06.broken.lachance.01"
+        ]
+      }
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "pur-id",
+          "topic": "The identification",
+          "effects": {
+            "teller": 4
+          },
+          "excludedBy": "exclude-photo",
+          "lines": [
+            "d1-06.direct.crake.07",
+            "d1-06.direct.purcell.01"
+          ]
+        },
+        {
+          "id": "pur-admit",
+          "topic": "What the accused said at his door",
+          "effects": {
+            "admission": 7
+          },
+          "lines": [
+            "d1-06.direct.crake.08",
+            "d1-06.direct.purcell.02"
+          ]
+        },
+        {
+          "id": "pur-licence",
+          "topic": "The licence on the store log",
+          "effects": {
+            "licence": 5
+          },
+          "lines": [
+            "d1-06.direct.crake.09",
+            "d1-06.direct.purcell.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-which",
+          "kind": "question",
+          "topic": "Which cheques she asked about",
+          "effects": {
+            "admission": -4
+          },
+          "lines": [
+            "d1-06.cross.player.08",
+            "d1-06.cross.purcell.01"
+          ]
+        },
+        {
+          "id": "pur-car",
+          "kind": "impeach",
+          "topic": "One line, written in the car",
+          "effects": {
+            "admission": -8
+          },
+          "credibility": 30,
+          "after": "said:pur-admit",
+          "requires": [
+            "fact:car-notes"
+          ],
+          "lines": [
+            "d1-06.cross.player.09",
+            "d1-06.cross.purcell.02"
+          ]
+        },
+        {
+          "id": "pur-issue",
+          "kind": "question",
+          "topic": "Which licence card was used",
+          "effects": {
+            "licence": -6
+          },
+          "requires": [
+            "ev:licence-record"
+          ],
+          "lines": [
+            "d1-06.cross.player.10",
+            "d1-06.cross.purcell.03"
+          ]
+        },
+        {
+          "id": "pur-hask",
+          "kind": "press",
+          "topic": "Why only one photo",
+          "effects": {
+            "teller": -4
+          },
+          "composure": 40,
+          "requires": [
+            "fact:hask-photo"
+          ],
+          "lines": [
+            "d1-06.cross.player.11",
+            "d1-06.cross.purcell.04"
+          ],
+          "holdLines": [
+            "d1-06.cross.purcell.05"
+          ]
+        },
+        {
+          "id": "pur-stills",
+          "kind": "question",
+          "topic": "Whether she asked for the store's stills",
+          "effects": {
+            "teller": -3,
+            "licence": -2
+          },
+          "requires": [
+            "ev:stills"
+          ],
+          "lines": [
+            "d1-06.cross.player.12",
+            "d1-06.cross.purcell.06"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "admission": -5
+        },
+        "lines": [
+          "d1-06.broken.purcell.01"
+        ]
+      }
+    },
+    {
+      "id": "brandvold",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 65,
+      "requires": [
+        "lead:meet-jesse"
+      ],
+      "direct": [
+        {
+          "id": "jes-work",
+          "topic": "His job",
+          "effects": {
+            "licence": -1
+          },
+          "lines": [
+            "d1-06.direct.player.01",
+            "d1-06.direct.brandvold.01"
+          ]
+        },
+        {
+          "id": "jes-wallet",
+          "topic": "The lost wallet",
+          "effects": {
+            "licence": -5
+          },
+          "lines": [
+            "d1-06.direct.player.02",
+            "d1-06.direct.brandvold.02"
+          ]
+        },
+        {
+          "id": "jes-june",
+          "topic": "The one cheque he did cash",
+          "effects": {
+            "admission": -5
+          },
+          "lines": [
+            "d1-06.direct.player.03",
+            "d1-06.direct.brandvold.03"
+          ]
+        },
+        {
+          "id": "jes-hands",
+          "topic": "Showing the court his hands",
+          "effects": {
+            "teller": -4
+          },
+          "requires": [
+            "ev:stills"
+          ],
+          "lines": [
+            "d1-06.direct.player.04",
+            "d1-06.direct.brandvold.04"
+          ]
+        },
+        {
+          "id": "jes-never-lead",
+          "topic": "That he never saw the cheques",
+          "effects": {
+            "licence": -5
+          },
+          "objection": "leading",
+          "group": "never",
+          "lines": [
+            "d1-06.direct.player.05",
+            "d1-06.direct.brandvold.05"
+          ]
+        },
+        {
+          "id": "jes-never",
+          "topic": "Whether he cashed the Ostby cheques",
+          "effects": {
+            "licence": -3
+          },
+          "group": "never",
+          "lines": [
+            "d1-06.direct.player.06",
+            "d1-06.direct.brandvold.06"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "jes-said",
+          "kind": "question",
+          "topic": "What he told the detective",
+          "effects": {
+            "admission": 4
+          },
+          "lines": [
+            "d1-06.cross.crake.01",
+            "d1-06.cross.brandvold.01"
+          ]
+        },
+        {
+          "id": "jes-money",
+          "kind": "question",
+          "topic": "Money trouble",
+          "effects": {
+            "licence": 3
+          },
+          "lines": [
+            "d1-06.cross.crake.02",
+            "d1-06.cross.brandvold.02"
+          ]
+        },
+        {
+          "id": "jes-friend",
+          "kind": "press",
+          "topic": "Whether a friend borrowed his licence",
+          "effects": {
+            "licence": 6
+          },
+          "composure": 35,
+          "lines": [
+            "d1-06.cross.crake.03",
+            "d1-06.cross.brandvold.03"
+          ],
+          "holdLines": [
+            "d1-06.cross.brandvold.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "licence": 6
+        },
+        "lines": [
+          "d1-06.broken.brandvold.01"
+        ]
+      }
+    },
+    {
+      "id": "tollefson",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:store-stills"
+      ],
+      "direct": [
+        {
+          "id": "gun-system",
+          "topic": "How the counter camera works",
+          "effects": {
+            "teller": -2
+          },
+          "lines": [
+            "d1-06.direct.player.07",
+            "d1-06.direct.tollefson.01"
+          ]
+        },
+        {
+          "id": "gun-asked",
+          "topic": "Whether the police asked for them",
+          "effects": {
+            "teller": -3
+          },
+          "lines": [
+            "d1-06.direct.player.08",
+            "d1-06.direct.tollefson.02"
+          ]
+        },
+        {
+          "id": "gun-hand",
+          "topic": "What the stills show",
+          "effects": {
+            "teller": -4,
+            "licence": -3
+          },
+          "requires": [
+            "ev:stills"
+          ],
+          "lines": [
+            "d1-06.direct.player.09",
+            "d1-06.direct.tollefson.03"
+          ]
+        },
+        {
+          "id": "gun-guess",
+          "topic": "Who he thinks it was",
+          "effects": {
+            "teller": -2
+          },
+          "objection": "speculation",
+          "lines": [
+            "d1-06.direct.player.10",
+            "d1-06.direct.tollefson.04"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "gun-face",
+          "kind": "question",
+          "topic": "Whether you can see the man's face",
+          "effects": {
+            "teller": 3
+          },
+          "lines": [
+            "d1-06.cross.crake.04",
+            "d1-06.cross.tollefson.01"
+          ]
+        },
+        {
+          "id": "gun-ink",
+          "kind": "question",
+          "topic": "Whether a tattoo can be fake",
+          "effects": {
+            "teller": 2
+          },
+          "lines": [
+            "d1-06.cross.crake.05",
+            "d1-06.cross.tollefson.02"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "store-log",
+      "name": "the store's transaction log",
+      "description": "Three Ostby Roofing cheques, $1,460 each, payee Jesse Brandvold, ID recorded as his driver's licence.",
+      "side": "claim",
+      "through": [
+        "purcell",
+        "tollefson"
+      ],
+      "effects": {
+        "licence": 4
+      },
+      "lines": [
+        "d1-06.exhibit.crake.01"
+      ]
+    },
+    {
+      "id": "licence-record",
+      "name": "the licence registry record",
+      "description": "Reported lost 14 August; issue 02 printed 20 August. The store recorded issue 01.",
+      "side": "defence",
+      "through": [
+        "brandvold",
+        "purcell"
+      ],
+      "effects": {
+        "licence": -6
+      },
+      "requires": [
+        "ev:licence-record"
+      ],
+      "lines": [
+        "d1-06.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "counter-stills",
+      "name": "the counter stills",
+      "description": "Three stills from the counter camera: a man in a toque, right hand on the counter, a swallow tattoo.",
+      "side": "defence",
+      "through": [
+        "tollefson",
+        "lachance"
+      ],
+      "effects": {
+        "teller": -4
+      },
+      "requires": [
+        "ev:stills"
+      ],
+      "lines": [
+        "d1-06.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "june-receipt",
+      "name": "the June receipt",
+      "description": "Quarter Street, 21 June: a City of Carrow Recreation paycheque, $612.40.",
+      "side": "defence",
+      "through": [
+        "brandvold",
+        "purcell"
+      ],
+      "effects": {
+        "admission": -5
+      },
+      "requires": [
+        "ev:june-slip"
+      ],
+      "lines": [
+        "d1-06.exhibit.player.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-onephoto",
+      "party": "defence",
+      "label": "One photo, the licence photo",
+      "issue": "teller",
+      "delta": -6,
+      "needs": [
+        "impeached:the-onephoto"
+      ],
+      "lines": [
+        "d1-06.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-toque",
+      "party": "defence",
+      "label": "Toque and sunglasses",
+      "issue": "teller",
+      "delta": -3,
+      "needs": [
+        "said:the-toque"
+      ],
+      "lines": [
+        "d1-06.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-hands",
+      "party": "defence",
+      "label": "No swallow on his hands",
+      "issue": "teller",
+      "delta": -4,
+      "needs": [
+        "said:jes-hands"
+      ],
+      "lines": [
+        "d1-06.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-stills",
+      "party": "defence",
+      "label": "The store photographed the real man",
+      "issue": "teller",
+      "delta": -3,
+      "needs": [
+        "exhibit:counter-stills"
+      ],
+      "lines": [
+        "d1-06.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-car",
+      "party": "defence",
+      "label": "Any cheque, not these cheques",
+      "issue": "admission",
+      "delta": -6,
+      "needs": [
+        "impeached:pur-car"
+      ],
+      "lines": [
+        "d1-06.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-june",
+      "party": "defence",
+      "label": "His own pay, in June",
+      "issue": "admission",
+      "delta": -4,
+      "needs": [
+        "exhibit:june-receipt"
+      ],
+      "lines": [
+        "d1-06.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-issue",
+      "party": "defence",
+      "label": "The lost card",
+      "issue": "licence",
+      "delta": -6,
+      "needs": [
+        "exhibit:licence-record"
+      ],
+      "lines": [
+        "d1-06.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-wallet",
+      "party": "defence",
+      "label": "He reported it lost",
+      "issue": "licence",
+      "delta": -3,
+      "needs": [
+        "said:jes-wallet"
+      ],
+      "lines": [
+        "d1-06.closing.player.08"
+      ]
+    },
+    {
+      "id": "k-log",
+      "party": "claim",
+      "label": "His licence, three times",
+      "issue": "licence",
+      "delta": 4,
+      "needs": [
+        "exhibit:store-log"
+      ],
+      "lines": [
+        "d1-06.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-dock",
+      "party": "claim",
+      "label": "She knows him",
+      "issue": "teller",
+      "delta": 3,
+      "needs": [
+        "said:the-dock"
+      ],
+      "lines": [
+        "d1-06.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-admit",
+      "party": "claim",
+      "label": "He admitted it",
+      "issue": "admission",
+      "delta": 5,
+      "needs": [
+        "said:pur-admit"
+      ],
+      "lines": [
+        "d1-06.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-friend",
+      "party": "claim",
+      "label": "He can't say where his licence went",
+      "issue": "licence",
+      "delta": 5,
+      "needs": [
+        "said:jes-friend"
+      ],
+      "lines": [
+        "d1-06.closing.crake.04"
+      ]
+    },
+    {
+      "id": "k-money",
+      "party": "claim",
+      "label": "Short of money",
+      "issue": "licence",
+      "delta": 2,
+      "needs": [
+        "said:jes-money"
+      ],
+      "lines": [
+        "d1-06.closing.crake.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-06.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Fraud under five thousand. Jesse Brandvold, twenty-two, drives the ice resurfacer at the Ironbridge rink. Three forged cheques cashed at Quarter Street Cash and Pawn, made out to him, with his licence on the counter."
+    },
+    {
+      "id": "d1-06.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "The teller picked him out. The detective says he admitted it at his front door. He says he's never seen the cheques."
+    },
+    {
+      "id": "d1-06.intake.player.01",
+      "speaker": "player",
+      "text": "Then someone else had his licence."
+    },
+    {
+      "id": "d1-06.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Or he's a better liar than most twenty-two-year-olds. Find out which.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-06.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Judge Okafor, and Crake for the Crown. It's your last file before your articling review, and Hugh reads the transcripts. No pressure.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-06.lead.brandvold.01",
+      "speaker": "brandvold",
+      "text": "I lost my wallet on the number nine bus in August. Licence, bank card, all of it. I got a new licence the next week."
+    },
+    {
+      "id": "d1-06.lead.brandvold.02",
+      "speaker": "brandvold",
+      "text": "She asked if I'd ever cashed cheques at Quarter Street. I said yeah. Once, in June, my own paycheque. I didn't have a bank account yet.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-06.lead.brandvold.03",
+      "speaker": "brandvold",
+      "text": "I don't know anybody at a roofing company. I flood ice for a living."
+    },
+    {
+      "id": "d1-06.lead.player.01",
+      "speaker": "player",
+      "text": "Reported lost the fourteenth of August. New card, issue two, the twentieth. Every October cheque was cashed on issue one. The lost one."
+    },
+    {
+      "id": "d1-06.lead.lachance.01",
+      "speaker": "lachance",
+      "text": "She put one picture on my counter and said, is this him? I said that's the licence he gave me. Well, it was."
+    },
+    {
+      "id": "d1-06.lead.lachance.02",
+      "speaker": "lachance",
+      "text": "Toque and sunglasses, all three times. A lot of them do, in October. I look at the card, not the sunglasses.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-06.lead.tollefson.01",
+      "speaker": "tollefson",
+      "text": "Ninety days, then they're gone. You're on day eighty-one. The police never asked, or I'd have given them."
+    },
+    {
+      "id": "d1-06.lead.player.02",
+      "speaker": "player",
+      "text": "Right hand flat on the counter, signing. A swallow tattoo. Jesse doesn't have a tattoo anywhere."
+    },
+    {
+      "id": "d1-06.lead.purcell.01",
+      "speaker": "purcell",
+      "text": "I wrote it up in the car. One line. He admitted he cashed cheques there, so that's what I wrote."
+    },
+    {
+      "id": "d1-06.lead.purcell.02",
+      "speaker": "purcell",
+      "text": "A lineup for a cheque file? Sergeant Hask always said, show them the face. They know or they don't. Saves everybody a day."
+    },
+    {
+      "id": "d1-06.lead.player.03",
+      "speaker": "player",
+      "text": "Twenty-first of June. City of Carrow Recreation, six hundred and twelve dollars and forty cents. His first paycheque. His mother put the receipt on the fridge."
+    },
+    {
+      "id": "d1-06.lead.ostby.01",
+      "speaker": "ostby",
+      "text": "Somebody smashed my truck window in September and took my toolbox and the cheque book. I never heard of this Jesse kid."
+    },
+    {
+      "id": "d1-06.lead.ostby.02",
+      "speaker": "ostby",
+      "text": "I let a fella go that summer. Bird on his hand, I think. I told the detective. She wrote it down. I think.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-06.lead.player.04",
+      "speaker": "player",
+      "text": "Inconclusive. Three scrawls on the back of three cheques. Could be anyone, including Jesse. Two days gone."
+    },
+    {
+      "id": "d1-06.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "One photograph, and the same one she saw on the licence. That isn't identification, Ms. Crake, it's a memory test with the answer attached. The photo identification is excluded. Ms. Lachance may tell us what she saw at her counter."
+    },
+    {
+      "id": "d1-06.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "I've heard nothing about how this identification was done, Counsel. Suspicion isn't evidence. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.offer.crake.01",
+      "speaker": "crake",
+      "text": "One count of possessing a forged document, restitution on one cheque, a conditional discharge. You've prepared, Counsel, so I'm offering. He'd walk out with no record in a year."
+    },
+    {
+      "id": "d1-06.opening.player.01",
+      "speaker": "player",
+      "text": "The man at the counter wore a toque and sunglasses, three times. Two minutes each. That is all Ms. Lachance ever saw of him."
+    },
+    {
+      "id": "d1-06.opening.player.02",
+      "speaker": "player",
+      "text": "Jesse told the detective he'd cashed a cheque at Quarter Street. He had. His own paycheque, in June."
+    },
+    {
+      "id": "d1-06.opening.player.03",
+      "speaker": "player",
+      "text": "Jesse drives the resurfacer at the Ironbridge rink. He has never worked for a roofer, and he has never seen these cheques."
+    },
+    {
+      "id": "d1-06.opening.player.04",
+      "speaker": "player",
+      "text": "Jesse reported his licence lost in August and got a new one. Every one of these cheques was cashed on the old card."
+    },
+    {
+      "id": "d1-06.opening.player.05",
+      "speaker": "player",
+      "text": "The detective showed the teller Jesse's licence picture. The same picture she'd seen on the lost card. Of course she knew it."
+    },
+    {
+      "id": "d1-06.opening.player.06",
+      "speaker": "player",
+      "text": "The so-called admission is one line the detective wrote in her car, about a question Jesse answered truthfully."
+    },
+    {
+      "id": "d1-06.opening.player.07",
+      "speaker": "player",
+      "text": "Quarter Street photographs every customer at the counter. Nobody from the police ever asked to see those photographs. We did."
+    },
+    {
+      "id": "d1-06.opening.player.08",
+      "speaker": "player",
+      "text": "In all three, the man's right hand is on the counter, and there's a swallow tattooed on it. Jesse will show you his hands."
+    },
+    {
+      "id": "d1-06.opening.player.09",
+      "speaker": "player",
+      "text": "No lineup, no photographs from the store, no recording at the door. This file was closed before anyone looked."
+    },
+    {
+      "id": "d1-06.opening.crake.01",
+      "speaker": "crake",
+      "text": "Three cheques, made out to Jesse Brandvold, cashed on Jesse Brandvold's licence."
+    },
+    {
+      "id": "d1-06.opening.crake.02",
+      "speaker": "crake",
+      "text": "A teller with twenty years' experience served him three times and identified him without hesitation."
+    },
+    {
+      "id": "d1-06.opening.crake.03",
+      "speaker": "crake",
+      "text": "And when the detective asked him, he admitted cashing cheques at that store."
+    },
+    {
+      "id": "d1-06.direct.crake.01",
+      "speaker": "crake",
+      "text": "Ms. Ostby, did your company write these three cheques?"
+    },
+    {
+      "id": "d1-06.direct.ostby.01",
+      "speaker": "ostby",
+      "text": "No. That's my cheque book, but not my signature, and I've never paid anybody named Brandvold."
+    },
+    {
+      "id": "d1-06.direct.crake.02",
+      "speaker": "crake",
+      "text": "How much did the company lose?"
+    },
+    {
+      "id": "d1-06.direct.ostby.02",
+      "speaker": "ostby",
+      "text": "Four thousand three hundred and eighty dollars. The bank ate some. I ate the rest."
+    },
+    {
+      "id": "d1-06.direct.crake.03",
+      "speaker": "crake",
+      "text": "What did the bank tell you about who cashed them?"
+    },
+    {
+      "id": "d1-06.direct.ostby.03",
+      "speaker": "ostby",
+      "text": "They said it was this Brandvold kid, with his own ID."
+    },
+    {
+      "id": "d1-06.cross.player.01",
+      "speaker": "player",
+      "text": "Have you ever met Jesse Brandvold?"
+    },
+    {
+      "id": "d1-06.cross.ostby.01",
+      "speaker": "ostby",
+      "text": "Never. Not before today."
+    },
+    {
+      "id": "d1-06.cross.player.02",
+      "speaker": "player",
+      "text": "How did your cheque book go missing?"
+    },
+    {
+      "id": "d1-06.cross.ostby.02",
+      "speaker": "ostby",
+      "text": "Somebody smashed my truck window in September. Took that and my toolbox."
+    },
+    {
+      "id": "d1-06.cross.player.03",
+      "speaker": "player",
+      "text": "Did you give the detective another name?"
+    },
+    {
+      "id": "d1-06.cross.ostby.03",
+      "speaker": "ostby",
+      "text": "A fella I let go that summer. Bird tattooed on his hand. She wrote it down, I thought.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-06.direct.crake.04",
+      "speaker": "crake",
+      "text": "Ms. Lachance, did you serve the man who cashed these cheques?"
+    },
+    {
+      "id": "d1-06.direct.lachance.01",
+      "speaker": "lachance",
+      "text": "All three times. Ostby Roofing cheques, fourteen sixty each."
+    },
+    {
+      "id": "d1-06.direct.crake.05",
+      "speaker": "crake",
+      "text": "Did you later identify him for the police?"
+    },
+    {
+      "id": "d1-06.direct.lachance.02",
+      "speaker": "lachance",
+      "text": "The detective showed me his picture and I said, that's him. No question."
+    },
+    {
+      "id": "d1-06.direct.crake.06",
+      "speaker": "crake",
+      "text": "Do you see that man in court today?"
+    },
+    {
+      "id": "d1-06.direct.lachance.03",
+      "speaker": "lachance",
+      "text": "Yes. Him. At the table, beside the lawyer."
+    },
+    {
+      "id": "d1-06.cross.player.04",
+      "speaker": "player",
+      "text": "What did the man wear at the counter?"
+    },
+    {
+      "id": "d1-06.cross.lachance.01",
+      "speaker": "lachance",
+      "text": "A toque and sunglasses. All three times."
+    },
+    {
+      "id": "d1-06.cross.player.05",
+      "speaker": "player",
+      "text": "Is there anyone else at this table who could be the accused?"
+    },
+    {
+      "id": "d1-06.cross.lachance.02",
+      "speaker": "lachance",
+      "text": "Well, no. It's you and him.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-06.cross.player.06",
+      "speaker": "player",
+      "text": "The detective showed you one photo, didn't she? The same picture that was on the licence he handed you."
+    },
+    {
+      "id": "d1-06.cross.lachance.03",
+      "speaker": "lachance",
+      "text": "Yes. One. I knew it because it was the licence. I suppose that's not the same thing, is it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-06.cross.player.07",
+      "speaker": "player",
+      "text": "You were looking at the card, not his face, weren't you?"
+    },
+    {
+      "id": "d1-06.cross.lachance.04",
+      "speaker": "lachance",
+      "text": "I look at the card. That's the job."
+    },
+    {
+      "id": "d1-06.cross.lachance.05",
+      "speaker": "lachance",
+      "text": "I look at both, Counsel. I have for twenty years.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.broken.lachance.01",
+      "speaker": "lachance",
+      "text": "I don't know his face. I know a toque and a licence. I'm sorry. I wanted to help.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-06.direct.crake.07",
+      "speaker": "crake",
+      "text": "Detective, how was the accused identified?"
+    },
+    {
+      "id": "d1-06.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "I showed the teller his photograph. She identified him right away."
+    },
+    {
+      "id": "d1-06.direct.crake.08",
+      "speaker": "crake",
+      "text": "Did the accused say anything when you spoke to him?"
+    },
+    {
+      "id": "d1-06.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "He admitted cashing cheques at Quarter Street."
+    },
+    {
+      "id": "d1-06.direct.crake.09",
+      "speaker": "crake",
+      "text": "What ID did the store's log record?"
+    },
+    {
+      "id": "d1-06.direct.purcell.03",
+      "speaker": "purcell",
+      "text": "The accused's driver's licence, all three times."
+    },
+    {
+      "id": "d1-06.cross.player.08",
+      "speaker": "player",
+      "text": "What exactly did you ask him?"
+    },
+    {
+      "id": "d1-06.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "If he'd ever cashed cheques at Quarter Street. He said yes."
+    },
+    {
+      "id": "d1-06.cross.player.09",
+      "speaker": "player",
+      "text": "Your notes are one line, written in your car afterwards. Did he admit these cheques, or any cheque?"
+    },
+    {
+      "id": "d1-06.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "Any cheque. He said he'd cashed a cheque there. I took it as these.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-06.cross.player.10",
+      "speaker": "player",
+      "text": "Did you check which licence card the log recorded? Issue one or issue two?"
+    },
+    {
+      "id": "d1-06.cross.purcell.03",
+      "speaker": "purcell",
+      "text": "I didn't know there were two."
+    },
+    {
+      "id": "d1-06.cross.player.11",
+      "speaker": "player",
+      "text": "Why one photograph, Detective, and not a lineup?"
+    },
+    {
+      "id": "d1-06.cross.purcell.04",
+      "speaker": "purcell",
+      "text": "Sergeant Hask's rule. Show them the face. They know or they don't.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.cross.purcell.05",
+      "speaker": "purcell",
+      "text": "It was a property file, Counsel. Lineups are for serious matters.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.cross.player.12",
+      "speaker": "player",
+      "text": "Did you ask Quarter Street for its counter photographs?"
+    },
+    {
+      "id": "d1-06.cross.purcell.06",
+      "speaker": "purcell",
+      "text": "No. I had the teller."
+    },
+    {
+      "id": "d1-06.broken.purcell.01",
+      "speaker": "purcell",
+      "text": "He never said these cheques. I had forty files and a teller who was sure. I closed it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-06.direct.player.01",
+      "speaker": "player",
+      "text": "What do you do for work?"
+    },
+    {
+      "id": "d1-06.direct.brandvold.01",
+      "speaker": "brandvold",
+      "text": "I drive the ice resurfacer at the Ironbridge rink. Five a.m. starts."
+    },
+    {
+      "id": "d1-06.direct.player.02",
+      "speaker": "player",
+      "text": "What happened to your licence in August?"
+    },
+    {
+      "id": "d1-06.direct.brandvold.02",
+      "speaker": "brandvold",
+      "text": "I lost my wallet on the number nine bus. I reported it and got a new licence the next week."
+    },
+    {
+      "id": "d1-06.direct.player.03",
+      "speaker": "player",
+      "text": "Have you ever cashed a cheque at Quarter Street?"
+    },
+    {
+      "id": "d1-06.direct.brandvold.03",
+      "speaker": "brandvold",
+      "text": "Once. My first paycheque from the city, in June. I didn't have a bank account yet."
+    },
+    {
+      "id": "d1-06.direct.player.04",
+      "speaker": "player",
+      "text": "Would you show the court the backs of your hands?"
+    },
+    {
+      "id": "d1-06.direct.brandvold.04",
+      "speaker": "brandvold",
+      "text": "There. Nothing. I've never had a tattoo. My mom would kill me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-06.direct.player.05",
+      "speaker": "player",
+      "text": "You'd never seen these cheques before you were charged, had you?"
+    },
+    {
+      "id": "d1-06.direct.brandvold.05",
+      "speaker": "brandvold",
+      "text": "Never."
+    },
+    {
+      "id": "d1-06.direct.player.06",
+      "speaker": "player",
+      "text": "Did you cash the Ostby Roofing cheques?"
+    },
+    {
+      "id": "d1-06.direct.brandvold.06",
+      "speaker": "brandvold",
+      "text": "No. I don't know anyone at a roofing company."
+    },
+    {
+      "id": "d1-06.cross.crake.01",
+      "speaker": "crake",
+      "text": "You told Detective Purcell you'd cashed cheques at Quarter Street."
+    },
+    {
+      "id": "d1-06.cross.brandvold.01",
+      "speaker": "brandvold",
+      "text": "A cheque. Mine. Yes."
+    },
+    {
+      "id": "d1-06.cross.crake.02",
+      "speaker": "crake",
+      "text": "You were short of money this fall, Mr. Brandvold?"
+    },
+    {
+      "id": "d1-06.cross.brandvold.02",
+      "speaker": "brandvold",
+      "text": "Everybody's short of money. I'm twenty-two.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.cross.crake.03",
+      "speaker": "crake",
+      "text": "Did you lend your licence to a friend, Mr. Brandvold? Someone who could pass for you in sunglasses?"
+    },
+    {
+      "id": "d1-06.cross.brandvold.03",
+      "speaker": "brandvold",
+      "text": "No! I lost it! I don't know who has it!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-06.cross.brandvold.04",
+      "speaker": "brandvold",
+      "text": "No. I lost it on a bus. I reported it the same week.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.broken.brandvold.01",
+      "speaker": "brandvold",
+      "text": "I don't know. Maybe I didn't lose it. Maybe somebody took it at a party. I don't know!",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-06.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Tollefson, what does your counter camera do?"
+    },
+    {
+      "id": "d1-06.direct.tollefson.01",
+      "speaker": "tollefson",
+      "text": "Takes a still of every customer when the cheque goes through. We keep them ninety days."
+    },
+    {
+      "id": "d1-06.direct.player.08",
+      "speaker": "player",
+      "text": "Did the police ask for the stills of these three cheques?"
+    },
+    {
+      "id": "d1-06.direct.tollefson.02",
+      "speaker": "tollefson",
+      "text": "Nobody asked. I would have printed them the same day."
+    },
+    {
+      "id": "d1-06.direct.player.09",
+      "speaker": "player",
+      "text": "What do the stills show?"
+    },
+    {
+      "id": "d1-06.direct.tollefson.03",
+      "speaker": "tollefson",
+      "text": "A fella in a toque, signing. Right hand on the counter. A bird tattooed on the back of it. A swallow, looks like."
+    },
+    {
+      "id": "d1-06.direct.player.10",
+      "speaker": "player",
+      "text": "Do you think the man in the stills is the accused?"
+    },
+    {
+      "id": "d1-06.direct.tollefson.04",
+      "speaker": "tollefson",
+      "text": "That kid? Doubt it. The fella in the stills is twice his age."
+    },
+    {
+      "id": "d1-06.cross.crake.04",
+      "speaker": "crake",
+      "text": "You can't see the man's face in any of these stills, can you?"
+    },
+    {
+      "id": "d1-06.cross.tollefson.01",
+      "speaker": "tollefson",
+      "text": "Not much of it. Toque, glasses. The hand you can see fine."
+    },
+    {
+      "id": "d1-06.cross.crake.05",
+      "speaker": "crake",
+      "text": "A stick-on tattoo would look the same in a still, wouldn't it?"
+    },
+    {
+      "id": "d1-06.cross.tollefson.02",
+      "speaker": "tollefson",
+      "text": "Three visits, same bird, same spot? That's a lot of stickers."
+    },
+    {
+      "id": "d1-06.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "Quarter Street's transaction log, Your Honour, three entries."
+    },
+    {
+      "id": "d1-06.exhibit.player.01",
+      "speaker": "player",
+      "text": "The registry record. Lost in August, replaced in August. Every cheque was cashed on the lost card."
+    },
+    {
+      "id": "d1-06.exhibit.player.02",
+      "speaker": "player",
+      "text": "The store's own counter stills. Please look at his right hand."
+    },
+    {
+      "id": "d1-06.exhibit.player.03",
+      "speaker": "player",
+      "text": "The June receipt, from his mother's fridge. The only cheque Jesse ever cashed at that store."
+    },
+    {
+      "id": "d1-06.closing.player.01",
+      "speaker": "player",
+      "text": "Ms. Lachance was shown one picture: the one on the licence. She recognised the licence. She never recognised a man."
+    },
+    {
+      "id": "d1-06.closing.player.02",
+      "speaker": "player",
+      "text": "Toque and sunglasses, two minutes a visit. Nobody can pick a face out of that."
+    },
+    {
+      "id": "d1-06.closing.player.03",
+      "speaker": "player",
+      "text": "You saw his hands. No swallow. The man in the stills isn't sitting in this courtroom."
+    },
+    {
+      "id": "d1-06.closing.player.04",
+      "speaker": "player",
+      "text": "The store photographed the man who cashed these cheques. The police never looked. We did."
+    },
+    {
+      "id": "d1-06.closing.player.05",
+      "speaker": "player",
+      "text": "The detective admits it: he said he'd cashed a cheque there. She took it as these."
+    },
+    {
+      "id": "d1-06.closing.player.06",
+      "speaker": "player",
+      "text": "The only cheque Jesse ever cashed at Quarter Street was his own pay, and his mother kept the receipt."
+    },
+    {
+      "id": "d1-06.closing.player.07",
+      "speaker": "player",
+      "text": "Every cheque was cashed on the licence Jesse reported lost in August. Whoever had his wallet had his name."
+    },
+    {
+      "id": "d1-06.closing.player.08",
+      "speaker": "player",
+      "text": "He lost his wallet, he reported it, he got a new licence. That's what honest people do."
+    },
+    {
+      "id": "d1-06.closing.crake.01",
+      "speaker": "crake",
+      "text": "His licence, on that counter, three times."
+    },
+    {
+      "id": "d1-06.closing.crake.02",
+      "speaker": "crake",
+      "text": "A teller of twenty years pointed to him in this courtroom."
+    },
+    {
+      "id": "d1-06.closing.crake.03",
+      "speaker": "crake",
+      "text": "He admitted it at his own front door."
+    },
+    {
+      "id": "d1-06.closing.crake.04",
+      "speaker": "crake",
+      "text": "He can't tell you who had his licence. He can only tell you it wasn't him."
+    },
+    {
+      "id": "d1-06.closing.crake.05",
+      "speaker": "crake",
+      "text": "He was short of money this fall, by his own admission."
+    },
+    {
+      "id": "d1-06.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "The identification rests on a licence photo, and the admission on a question about any cheque. I have a reasonable doubt. Mr. Brandvold, you're acquitted. Ms. Crake, someone with a swallow on his hand owes Ms. Ostby money."
+    },
+    {
+      "id": "d1-06.outcome.brandvold.01",
+      "speaker": "brandvold",
+      "text": "I have to be at the rink at five. Can I go? I can go?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-06.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. Hugh asked me this morning whether we're keeping you. I told him to read the transcript.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-06.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "The licence, the teller and his own words. I'm satisfied beyond a reasonable doubt. Guilty. We'll set a date for sentencing.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-06.outcome.brandvold.02",
+      "speaker": "brandvold",
+      "text": "I lost my wallet. That's all I did. I lost my wallet.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-06.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Hugh will read this one too. So will I, tonight. Bring me the appeal grounds in the morning."
+    }
+  ],
+  "memento": {
+    "id": "rink-puck",
+    "name": "A puck from the Ironbridge rink",
+    "description": "Jesse froze it into the corner of the ice for a week, then brought it to the office. Written on it in silver marker: \"Wrong guy. Thanks.\""
+  }
+}
