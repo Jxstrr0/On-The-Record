@@ -28,7 +28,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
-| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 0 of 20 |
+| Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 2 of 20 (slot 1) |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -41,6 +41,18 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **3 December 2026, 0.56.0.0.** Stage 3 on the Crown path begins: the
+  player is a Senior Crown at King's Bench. Slot 1, both judge alone.
+  *R. v. Prokop* (the home invasion): a trucker hit with a flashlight and
+  made to open his late father's coin safe; the fight is identity and
+  whether the accused's "bought them at a party" story could be true,
+  against a first officer's "six one, maybe more" (Venn, Feist). *R. v.
+  Lavallee* (the co-op): a beloved small-town bookkeeper paid herself
+  $186,400 as fencing invoices; the fight is what she believed, with a dead
+  manager's daybook that cuts both ways (Rao, Marr). Balance with planned
+  prep and good play: 90% and 82%. Three Crown files in the stage 3 plan
+  get new stories so they don't repeat other cases (STAGE3.md): slot 2a
+  is now a chop shop, 4b a rock off an overpass, 5a a stolen herd.
 - **3 December 2026, 0.55.0.0.** Stage 3, slot 10, the make-or-break: two
   new defence files, and the partners vote on the player at four o'clock on
   verdict day. *R. v. Faraday* (Mr. Big, a jury): second-degree murder on a

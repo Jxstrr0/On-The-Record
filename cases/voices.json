@@ -1983,6 +1983,90 @@
       "status": "cast",
       "voice": "Jacob L. - Instructional & Tutorial",
       "voice_id": "1WymfzrdYH9uWAjj0Q15"
+    },
+    "saleh": {
+      "name": "Noor Saleh",
+      "direction": "Late twenties. Junior Crown; six years pulling records for Major Crimes before law school. Quick, dry, a step ahead on paper.",
+      "status": "cast",
+      "voice": "Emma - Wry, Gritty Hero",
+      "voice_id": "dmWfLQZJq7wNPv9WmtiM"
+    },
+    "brady": {
+      "name": "Rhys Brady",
+      "direction": "Mid twenties. Junior Crown and former moot champion. Crisp, eager, a little pleased with himself; always has the case name ready.",
+      "status": "cast",
+      "voice": "Reynie - Carefree & Casual",
+      "voice_id": "fA7Cs1rkCn0rD5GN1Bmv"
+    },
+    "dufort": {
+      "name": "Beatrix Dufort",
+      "direction": "About fifty. Junior Crown after twenty years teaching high school drama. Warm, observant, knows when a room is bored.",
+      "status": "cast",
+      "voice": "Elizabeth - Hearfelt Storyteller, Warm",
+      "voice_id": "N0jieEJqw6VqtLxcLm5e"
+    },
+    "demchuk": {
+      "name": "Russ Demchuk",
+      "direction": "Fifty-seven. Owner-driver of one truck. Gruff, blunt, angry about the coins more than the face; not polished.",
+      "status": "cast",
+      "voice": "Bill Adams - Wise and Motivational American Storyteller",
+      "voice_id": "V2bPluzT7MuirpucVAKH"
+    },
+    "breck": {
+      "name": "Hollis Breck",
+      "direction": "Sixties. Coin shop owner in Old Market. Dry, unimpressed, has seen every kind of seller.",
+      "status": "cast",
+      "voice": "Rick - Raspy Narrator",
+      "voice_id": "wcATjh8zBDfepqUbl99V"
+    },
+    "kenzie": {
+      "name": "Kenzie Lemay",
+      "direction": "Early twenties. Hosted the party. Chatty, a bit scattered, sure of the one thing she saw.",
+      "status": "cast",
+      "voice": "Kymmiee - Bubbly & Friendly",
+      "voice_id": "KHDywVwjZ97ShJLe4NCr"
+    },
+    "prokop": {
+      "name": "Dylan Prokop",
+      "direction": "Twenty-four. Sullen and nervous; talks fast when cornered, small when caught.",
+      "status": "cast",
+      "voice": "Zane - Dynamic and Expressive",
+      "voice_id": "GSvNDZsT0i8NKI79rH7K"
+    },
+    "shaylene": {
+      "name": "Shaylene Voight",
+      "direction": "Early twenties. Loyal girlfriend, defensive, frightened underneath.",
+      "status": "cast",
+      "voice": "Mia - Deep Raspy California Girl",
+      "voice_id": "qjuLAJDfQb9pT33FphKb"
+    },
+    "halberg": {
+      "name": "Nils Halberg",
+      "direction": "Sixties. Farmer and Co-op board chair. Plain, steady, hurt more than angry.",
+      "status": "cast",
+      "voice": "Dean - Business Owner",
+      "voice_id": "Fz9DTenaCNLwUrd0tLaf"
+    },
+    "haines": {
+      "name": "Colette Haines",
+      "direction": "Forties. Chartered accountant and the Co-op new auditor. Calm and exact; never overstates a number.",
+      "status": "cast",
+      "voice": "Jaclyn - Warm, calm, and Friendly",
+      "voice_id": "LBOJbcBrsiZW1iaIi2LI"
+    },
+    "lavallee": {
+      "name": "Rosalie Lavallee",
+      "direction": "Sixty-one. Small-town bookkeeper for thirty-one years. Warm, proud, tearful when pressed; never raises her voice until she does.",
+      "status": "cast",
+      "voice": "Grandma Muffins Oxley",
+      "voice_id": "vFLqXa8bgbofGarf6fZh"
+    },
+    "sopko": {
+      "name": "Arlene Sopko",
+      "direction": "Seventies. A widow loyal to her late husband. Gentle, slow, sad.",
+      "status": "cast",
+      "voice": "Maria Moody | Grandmotherly Storykeeper",
+      "voice_id": "wGcFBfKz5yUQqhqr0mVy"
     }
   }
 }
