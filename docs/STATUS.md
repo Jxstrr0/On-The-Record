@@ -26,7 +26,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Second-chance files not written yet: until they are, a passed-over player goes on, promoted late |
 | Stage 2 cases (10 per path) | Defence: 6 of 10 (d2-01 to d2-06). Crown: 6 of 10 (c2-01 to c2-06). Plan: `docs/bible/STAGE2.md` |
-| Voice for case 1 (vertical slice) | Recorded (0.28.1.0): every line except most of the player's, 138 files on the asset host, one take each on eleven_v4. The player is silent from here on (Kelbo, 3 December); their lines can be added later as a drop-in |
+| Voice (key moments, silent player) | Recorded (0.30.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases, 720 files on the asset host. Left: `c2-03` to `c2-06` and `d2-06`, 128 files, about 11,400 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
 
@@ -36,6 +36,21 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **3 December 2026, 0.30.1.0.** Voice for the whole game, "key moments
+  only" (Kelbo's choice): the player is silent, the cast speaks on each
+  case's big beats, the rest stays as text. The rule is code
+  (`game/voice/plan.ts`): the briefing, the first lead interview, the
+  pretrial ruling, the first line of the other side's opening and closing,
+  each witness breaking and the verdict scene are recorded; recurring judges'
+  and lawyers' stock courtroom lines are a shared library with three takes
+  each (`<key>.t2`, `<key>.t3`), played at random. Recorded: the library
+  (126 takes) and the key moments of 18 more cases, 581 files on eleven_v4,
+  45,466 credits, with Kelbo's go-ahead to spend this month's credits.
+  100 more characters cast in `cases/voices.json`. Every script sheet
+  (`cases/*/voice-sheet.csv`) now has a plan column. Left for next month:
+  `c2-03` to `c2-06` and `d2-06`. How it works and how to record more:
+  `docs/VOICE.md`.
 
 - **3 December 2026, 0.30.0.0.** Crown stage 2, case 6: R. v. Brennan
   (`c2-06-fuel-cards`, Judge Okafor, Marr, difficulty 4). Theft over $5,000:

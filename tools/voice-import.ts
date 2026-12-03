@@ -14,6 +14,7 @@
 import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import type { CaseFile } from '../game/rules/types.ts';
 import { voiceTexts } from '../game/voice/lines.ts';
+import { baseKeyOf } from '../game/voice/plan.ts';
 
 interface Word {
   word: string;
@@ -58,7 +59,8 @@ const today = `${now.getDate()} ${now.toLocaleString('en-CA', { month: 'long' })
 
 let bad = 0;
 for (const r of results) {
-  const line = texts.get(r.key);
+  // A library take (`<key>.t2`) has the same text as its line.
+  const line = texts.get(baseKeyOf(r.key));
   if (!line) {
     console.error(`${r.key}: not a voiced line in any case`);
     bad++;

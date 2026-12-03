@@ -1,0 +1,79 @@
+# Voice plan
+
+How On the Record is voiced, what is recorded, and how to record more.
+Kelbo's decision (3 December 2026): **key moments only**, with a **silent
+player**. The cast speaks on each case's big beats; everything else stays as
+text on screen. The player's lines stay on the script sheets and their voices
+stay cast, so they can be recorded later as a drop-in.
+
+## What gets recorded
+
+The rule is code, in `game/voice/plan.ts` (`planCase`). Every voice line of a
+case gets one of five plans:
+
+| Plan | What | Takes |
+| --- | --- | --- |
+| `library` | Shared courtroom lines a recurring judge or lawyer says in every case: objections, sustained, overruled, nothing further, recess, cutting a witness off | 3 (`<key>`, `<key>.t2`, `<key>.t3`) |
+| `key` | A case's big beats: the whole briefing, the first line of the first interview, the pretrial ruling, the first line of the other side's opening and closing, each witness breaking, and the verdict scene | 1 |
+| `bark` | Short case lines heard often: calling a witness, resting, "I've told you what I know" | 1 |
+| `text` | Everything else: shown on screen, not recorded | 0 |
+| `player` | The player's own lines: silent for now | 0 |
+
+In detail: every non-player line in the `intake`, `motion`, `broken` and
+`outcome` scenes is `key`; in `lead`, `opening` and `closing` only the first
+non-player line is. `cases/voice-plan.json` can add (`add`) or drop (`drop`)
+single lines for one case, by line ID, when the rule picks the wrong beat.
+
+Library lines have three takes so repeats don't sound canned. The game plays a
+random recorded take (`game/voice/player.ts`); the courtroom does the same when
+it finds the extra keys in `public/voice/timings.json`.
+
+## What it costs
+
+About 1 credit per character of the text sent (audio tag included), on
+ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
+2,000 to 2,500 credits. The library (126 takes) cost about 4,600 once.
+
+| Recorded | Files | Credits |
+| --- | --- | --- |
+| Case 1 (`d1-01`), every non-player line (0.28.1.0) | 139 | about 9,200 |
+| Library plus key moments for 14 more cases (0.30.1.0) | 505 | 39,108 |
+| Key moments for `d2-03`, `d2-04`, `d2-05` (0.30.1.0) | 76 | 6,358 |
+
+Still to record on 3 December 2026 (waiting for next month's credits):
+`c2-03`, `c2-04`, `c2-05`, `c2-06` and `d2-06`, 128 files, about 11,400
+credits. Every speaker in them is already cast.
+
+## Recording more
+
+Never spend credits without Kelbo's yes and a quote (see `CLAUDE.md`).
+
+1. Cast anyone new in `cases/voices.json` (`status: "cast"`, `voice`,
+   `voice_id`, `direction`). `tests/voice.test.ts` fails while a recorded line
+   has no voice. Don't reuse a voice another character already has.
+2. `node tools/voice-sheet.ts <case id>` writes the case's
+   `voice-sheet.csv`: one row per file with the exact text sent, the voice,
+   the plan and a credit estimate, and prints the totals.
+3. Generate the planned rows (`plan` is `key`, `bark` or `library`) that
+   aren't in `public/voice/timings.json` yet, one take each (three for the
+   library). Check the account balance first and keep a margin.
+4. `node tools/voice-import.ts <results.json> --assets ../longlight-assets
+   --audio <dir>` checks each take's words against the line, writes the word
+   timings into `public/voice/timings.json`, copies the files into
+   `Jxstrr0/longlight-assets` `files/ontherecord/voice/` and prints a
+   `CREDITS.md` row per file.
+5. Open a pull request in `longlight-assets` (the upload to
+   `assets.longlight.games/ontherecord/voice/` runs on merge) and one here
+   with the timings, credits and sheets.
+
+To change a line that's already recorded, regenerate that one line, never a
+whole case, and give the new file a new name if browsers may have the old one.
+
+## Adding the player's voice later
+
+The two player voices (`player.p1`, `player.p2`) are cast. Their lines are on
+every script sheet with plan `player`. To voice them, change `planCase` so the
+player's lines in the chosen scenes plan as `key`, generate the
+`player.<preset>` rows from the sheets, and import as above. The keys already
+include the preset (`voiceKey` in `game/voice/lines.ts`), so nothing else in
+the game changes.

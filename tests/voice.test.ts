@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { playTrial } from '../game/rules/bots.ts';
 import type { CaseFile } from '../game/rules/types.ts';
 import { caseVoiceLines, lineIdOf, PLAYER_PRESETS, voiceKey, voiceTexts } from '../game/voice/lines.ts';
+import { baseKeyOf, planCase, takeKeys, takesFor } from '../game/voice/plan.ts';
 
 const DIR = new URL('../cases/', import.meta.url).pathname;
 const cases = readdirSync(DIR, { withFileTypes: true })
@@ -44,9 +45,42 @@ describe('voice lines', () => {
     };
     const texts = voiceTexts(cases);
     for (const [key, line] of Object.entries(timings.lines)) {
-      expect(texts.get(key)?.text, key).toBe(line.text);
+      expect(texts.get(baseKeyOf(key))?.text, key).toBe(line.text);
       expect(line.words.map((w) => w.word).join(' ')).toBe(line.text);
       for (const w of line.words) expect(w.end).toBeGreaterThanOrEqual(w.start);
+    }
+  });
+
+  it('names library takes and maps them back', () => {
+    expect(takeKeys('stock.okafor.sustained', 3)).toEqual(['stock.okafor.sustained', 'stock.okafor.sustained.t2', 'stock.okafor.sustained.t3']);
+    expect(baseKeyOf('stock.okafor.sustained.t3')).toBe('stock.okafor.sustained');
+    expect(baseKeyOf('d1-01.cross.crake.02')).toBe('d1-01.cross.crake.02');
+  });
+
+  for (const c of cases) {
+    it(`${c.id}: plans key moments for the cast, never for the silent player`, () => {
+      const plan = planCase(c);
+      const key = plan.filter((l) => l.plan === 'key');
+      // Big beats only: the briefing, the breaks and the verdict at least.
+      expect(key.length).toBeGreaterThanOrEqual(10);
+      expect(key.length).toBeLessThanOrEqual(30);
+      expect(key.some((l) => l.scene === 'outcome')).toBe(true);
+      expect(key.some((l) => l.scene === 'broken')).toBe(true);
+      for (const l of plan) {
+        if (l.speaker === c.counsel.player) expect(l.plan, l.id).toBe('player');
+        if (l.plan === 'library') expect(takesFor(l.plan)).toBe(3);
+      }
+    });
+  }
+
+  it('casts a voice for every line the plan records', () => {
+    const voices = JSON.parse(readFileSync('cases/voices.json', 'utf8')) as {
+      characters: Record<string, { voice_id?: string }>;
+    };
+    for (const c of cases) {
+      for (const l of planCase(c)) {
+        if (takesFor(l.plan) > 0) expect(voices.characters[l.speaker]?.voice_id, `${c.id} ${l.speaker}`).toBeTruthy();
+      }
     }
   });
 

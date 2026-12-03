@@ -73,8 +73,10 @@ which is a picture the script paints.
 ## Voice
 
 Generated with ElevenLabs on Kelbo's account, one line at a time after his
-yes (docs/HANDOFF.md section 9). The audio lives outside this repo, in
-`Jxstrr0/longlight-assets` under `files/ontherecord/voice/`, served from
+yes (docs/HANDOFF.md section 9). From 3 December 2026 the "key moments"
+plan (`game/voice/plan.ts`) was recorded in batches on Kelbo's go-ahead to
+spend that month's credits. Library lines have three takes (`.t2`, `.t3`).
+The audio lives outside this repo, in `Jxstrr0/longlight-assets` under `files/ontherecord/voice/`, served from
 `https://assets.longlight.games/ontherecord/voice/<line ID>.mp3`. Only the
 word timings are here, in `public/voice/timings.json`.
 
@@ -219,6 +221,587 @@ word timings are here, in `public/voice/timings.json`.
 | d1-01.outcome.dupuis.02 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 3 December 2026, 28 credits | |
 | stock.crake.object.hearsay (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 33 credits | |
 | d1-01.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 117 credits | |
+| stock.feist.object.hearsay (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.feist.object.hearsay.t2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.feist.object.hearsay.t3 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.feist.object.relevance (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.feist.object.relevance.t2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.feist.object.relevance.t3 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.feist.object.leading (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.feist.object.leading.t2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.feist.object.leading.t3 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.feist.object.speculation (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.feist.object.speculation.t2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.feist.object.speculation.t3 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.feist.noFurther (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.feist.noFurther.t2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.feist.noFurther.t3 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.bergeron.sustained (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.bergeron.sustained.t2 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.bergeron.sustained.t3 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.bergeron.overruled (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.bergeron.overruled.t2 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.haldane.noFurther.t2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.haldane.noFurther.t3 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.lisle.sustained (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.lisle.sustained.t2 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.lisle.sustained.t3 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.lisle.overruled.t2 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.lisle.overruled.t3 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.lisle.recess (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.lisle.recess.t2 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.lisle.recess.t3 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.lisle.cutOff (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.lisle.cutOff.t2 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.lisle.cutOff.t3 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.marr.object.hearsay (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.marr.object.hearsay.t2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.marr.object.hearsay.t3 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.marr.object.relevance.t2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.marr.object.relevance.t3 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.bergeron.overruled.t3 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.bergeron.recess (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.bergeron.recess.t2 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.bergeron.recess.t3 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.bergeron.cutOff (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.bergeron.cutOff.t2 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.bergeron.cutOff.t3 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.haldane.object.hearsay (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.haldane.object.hearsay.t2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.haldane.object.hearsay.t3 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.haldane.object.relevance (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.haldane.object.relevance.t2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.haldane.object.relevance.t3 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.haldane.object.leading (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.haldane.object.leading.t2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.haldane.object.leading.t3 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.haldane.object.speculation (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.haldane.object.speculation.t2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.haldane.object.speculation.t3 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.achterberg.object.leading.t3 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.achterberg.object.speculation (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.achterberg.object.speculation.t2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.achterberg.object.speculation.t3 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.achterberg.noFurther (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.achterberg.noFurther.t2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.achterberg.noFurther.t3 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.strand.object.hearsay (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.strand.object.hearsay.t2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.strand.object.hearsay.t3 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.strand.object.relevance (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.strand.object.relevance.t2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.strand.object.relevance.t3 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.strand.object.leading (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.strand.object.leading.t2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.strand.object.leading.t3 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.strand.object.speculation (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.strand.object.speculation.t2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.strand.object.speculation.t3 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.strand.noFurther (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.strand.noFurther.t2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.strand.noFurther.t3 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.okafor.sustained.t2 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.okafor.sustained.t3 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 54 credits | |
+| stock.okafor.overruled.t2 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.okafor.overruled.t3 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.okafor.recess.t2 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.okafor.recess.t3 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.okafor.cutOff.t2 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.okafor.cutOff.t3 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 57 credits | |
+| stock.crake.object.hearsay.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.crake.object.hearsay.t3 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.crake.object.relevance.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.crake.object.relevance.t3 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.crake.object.leading.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.crake.object.leading.t3 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.crake.object.speculation.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.crake.object.speculation.t3 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.crake.noFurther.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.crake.noFurther.t3 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.haldane.noFurther (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.lisle.overruled (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.marr.object.relevance (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.marr.object.leading (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.marr.object.leading.t2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.marr.object.leading.t3 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.marr.object.speculation (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.marr.object.speculation.t2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.marr.object.speculation.t3 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 37 credits | |
+| stock.marr.noFurther (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.marr.noFurther.t2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.marr.noFurther.t3 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.achterberg.object.hearsay (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.achterberg.object.hearsay.t2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.achterberg.object.hearsay.t3 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.achterberg.object.relevance (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.achterberg.object.relevance.t2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.achterberg.object.relevance.t3 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 35 credits | |
+| stock.achterberg.object.leading (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.achterberg.object.leading.t2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 33 credits | |
+| d1-02.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 167 credits | |
+| d1-02.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 123 credits | |
+| d1-02.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 83 credits | |
+| d1-02.intake.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 115 credits | |
+| d1-02.lead.pelletier.01 (pelletier) | ElevenLabs voice "Tanya-Grace, compassionate & strength", eleven_v4 | 3 December 2026, 121 credits | |
+| d1-02.motion.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 154 credits | |
+| d1-02.motion.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 68 credits | |
+| d1-02.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 138 credits | |
+| d1-02.broken.voss.01 (voss) | ElevenLabs voice "Callum - Husky Trickster", eleven_v4 | 3 December 2026, 148 credits | |
+| d1-02.broken.bly.01 (bly) | ElevenLabs voice "sain voice", eleven_v4 | 3 December 2026, 114 credits | |
+| d1-02.broken.natarajan.01 (natarajan) | ElevenLabs voice "Nik - Friendly and informational", eleven_v4 | 3 December 2026, 109 credits | |
+| d1-02.broken.pelletier.01 (pelletier) | ElevenLabs voice "Tanya-Grace, compassionate & strength", eleven_v4 | 3 December 2026, 87 credits | |
+| d1-02.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 92 credits | |
+| d1-02.outcome.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 147 credits | |
+| d1-02.outcome.pelletier.01 (pelletier) | ElevenLabs voice "Tanya-Grace, compassionate & strength", eleven_v4 | 3 December 2026, 39 credits | |
+| d1-02.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 84 credits | |
+| d1-02.outcome.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 94 credits | |
+| d1-02.outcome.pelletier.02 (pelletier) | ElevenLabs voice "Tanya-Grace, compassionate & strength", eleven_v4 | 3 December 2026, 60 credits | |
+| d1-02.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 92 credits | |
+| stock.achterberg.rest.crown (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 46 credits | |
+| stock.achterberg.call.voss (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.achterberg.call.bly (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 19 credits | |
+| stock.achterberg.call.natarajan (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 34 credits | |
+| stock.voss.hold (voss) | ElevenLabs voice "Callum - Husky Trickster", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.bly.hold (bly) | ElevenLabs voice "sain voice", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.natarajan.hold (natarajan) | ElevenLabs voice "Nik - Friendly and informational", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.pelletier.hold (pelletier) | ElevenLabs voice "Tanya-Grace, compassionate & strength", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.dacosta.hold (dacosta) | ElevenLabs voice "Miles - AI Agent & Customer Support", eleven_v4 | 3 December 2026, 27 credits | |
+| d1-03.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 133 credits | |
+| d1-03.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 95 credits | |
+| d1-03.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 42 credits | |
+| d1-03.intake.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 122 credits | |
+| d1-03.lead.thibodeau.01 (thibodeau) | ElevenLabs voice "Jax - Warm, Relaxed & Engaging", eleven_v4 | 3 December 2026, 117 credits | |
+| d1-03.motion.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 185 credits | |
+| d1-03.motion.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 109 credits | |
+| d1-03.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 122 credits | |
+| d1-03.broken.pruitt.01 (pruitt) | ElevenLabs voice "Harry - Fierce Warrior", eleven_v4 | 3 December 2026, 107 credits | |
+| d1-03.broken.marangoni.01 (marangoni) | ElevenLabs voice "Michael Warfield", eleven_v4 | 3 December 2026, 97 credits | |
+| d1-03.broken.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 122 credits | |
+| d1-03.broken.thibodeau.01 (thibodeau) | ElevenLabs voice "Jax - Warm, Relaxed & Engaging", eleven_v4 | 3 December 2026, 99 credits | |
+| d1-03.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 71 credits | |
+| d1-03.outcome.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 129 credits | |
+| d1-03.outcome.thibodeau.01 (thibodeau) | ElevenLabs voice "Jax - Warm, Relaxed & Engaging", eleven_v4 | 3 December 2026, 55 credits | |
+| d1-03.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 106 credits | |
+| d1-03.outcome.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 123 credits | |
+| d1-03.outcome.thibodeau.02 (thibodeau) | ElevenLabs voice "Jax - Warm, Relaxed & Engaging", eleven_v4 | 3 December 2026, 48 credits | |
+| d1-03.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 89 credits | |
+| stock.crake.call.pruitt (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.crake.call.marangoni (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 22 credits | |
+| stock.pruitt.hold (pruitt) | ElevenLabs voice "Harry - Fierce Warrior", eleven_v4 | 3 December 2026, 27 credits | |
+| d1-04.outcome.okafor.03 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 95 credits | |
+| d1-04.outcome.fairbairn.02 (fairbairn) | ElevenLabs voice "David Edward", eleven_v4 | 3 December 2026, 60 credits | |
+| d1-04.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 96 credits | |
+| stock.strand.rest.plaintiff (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 50 credits | |
+| stock.strand.call.rennick (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.strand.call.wozniak (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.strand.call.ambrose (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.rennick.hold (rennick) | ElevenLabs voice "Easton - The Salesman", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.wozniak.hold (wozniak) | ElevenLabs voice "Mike Deez", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.ambrose.hold (ambrose) | ElevenLabs voice "Grandma Santa Maria", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.fairbairn.hold (fairbairn) | ElevenLabs voice "David Edward", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.lam.hold (lam) | ElevenLabs voice "Noah - Old, Experienced and Wise", eleven_v4 | 3 December 2026, 27 credits | |
+| d1-05.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 175 credits | |
+| d1-05.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 149 credits | |
+| d1-05.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 64 credits | |
+| d1-05.intake.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 93 credits | |
+| d1-05.lead.arcand.01 (arcand) | ElevenLabs voice "Ava - Casual Girl Next Door", eleven_v4 | 3 December 2026, 93 credits | |
+| d1-05.motion.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 153 credits | |
+| d1-05.motion.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 94 credits | |
+| d1-05.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 138 credits | |
+| stock.marangoni.hold (marangoni) | ElevenLabs voice "Michael Warfield", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.thibodeau.hold (thibodeau) | ElevenLabs voice "Jax - Warm, Relaxed & Engaging", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.abernathy.hold (abernathy) | ElevenLabs voice "Jessica - Engaging, textured, grounded", eleven_v4 | 3 December 2026, 27 credits | |
+| d1-04.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 112 credits | |
+| d1-04.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 193 credits | |
+| d1-04.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 131 credits | |
+| d1-04.intake.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 89 credits | |
+| d1-04.lead.fairbairn.01 (fairbairn) | ElevenLabs voice "David Edward", eleven_v4 | 3 December 2026, 99 credits | |
+| d1-04.motion.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 125 credits | |
+| d1-04.motion.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 91 credits | |
+| d1-04.opening.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 125 credits | |
+| d1-04.broken.rennick.01 (rennick) | ElevenLabs voice "Easton - The Salesman", eleven_v4 | 3 December 2026, 108 credits | |
+| d1-04.broken.ambrose.01 (ambrose) | ElevenLabs voice "Grandma Santa Maria", eleven_v4 | 3 December 2026, 86 credits | |
+| d1-04.broken.fairbairn.01 (fairbairn) | ElevenLabs voice "David Edward", eleven_v4 | 3 December 2026, 88 credits | |
+| d1-04.closing.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 82 credits | |
+| d1-04.outcome.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 59 credits | |
+| d1-04.outcome.fairbairn.01 (fairbairn) | ElevenLabs voice "David Edward", eleven_v4 | 3 December 2026, 70 credits | |
+| d1-04.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 84 credits | |
+| d1-04.outcome.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 123 credits | |
+| d1-04.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 81 credits | |
+| d1-06.lead.brandvold.01 (brandvold) | ElevenLabs voice "Jim - Casual Guy Next Door", eleven_v4 | 3 December 2026, 120 credits | |
+| d1-06.motion.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 239 credits | |
+| d1-06.motion.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 113 credits | |
+| d1-06.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 83 credits | |
+| d1-06.broken.lachance.01 (lachance) | ElevenLabs voice "Elaris - bright, high, clear", eleven_v4 | 3 December 2026, 92 credits | |
+| d1-06.broken.purcell.01 (purcell) | ElevenLabs voice "Courtney - Friendly & Conversational", eleven_v4 | 3 December 2026, 97 credits | |
+| d1-06.broken.brandvold.01 (brandvold) | ElevenLabs voice "Jim - Casual Guy Next Door", eleven_v4 | 3 December 2026, 97 credits | |
+| d1-06.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 43 credits | |
+| d1-06.outcome.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 230 credits | |
+| d1-06.outcome.brandvold.01 (brandvold) | ElevenLabs voice "Jim - Casual Guy Next Door", eleven_v4 | 3 December 2026, 65 credits | |
+| d1-06.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 111 credits | |
+| d1-06.outcome.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 137 credits | |
+| d1-06.outcome.brandvold.02 (brandvold) | ElevenLabs voice "Jim - Casual Guy Next Door", eleven_v4 | 3 December 2026, 63 credits | |
+| d1-06.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 95 credits | |
+| stock.crake.call.ostby (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 18 credits | |
+| stock.crake.call.lachance (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 25 credits | |
+| stock.crake.call.purcell (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 43 credits | |
+| stock.ostby.hold (ostby) | ElevenLabs voice "Porter", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.lachance.hold (lachance) | ElevenLabs voice "Elaris - bright, high, clear", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.purcell.hold (purcell) | ElevenLabs voice "Courtney - Friendly & Conversational", eleven_v4 | 3 December 2026, 27 credits | |
+| d1-05.broken.pettigrew.01 (pettigrew) | ElevenLabs voice "Jacob L. - Calm Therapy & Wellness", eleven_v4 | 3 December 2026, 117 credits | |
+| d1-05.broken.natarajan.01 (natarajan) | ElevenLabs voice "Nik - Friendly and informational", eleven_v4 | 3 December 2026, 118 credits | |
+| d1-05.broken.arcand.01 (arcand) | ElevenLabs voice "Ava - Casual Girl Next Door", eleven_v4 | 3 December 2026, 87 credits | |
+| d1-05.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 70 credits | |
+| d1-05.outcome.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 90 credits | |
+| d1-05.outcome.arcand.01 (arcand) | ElevenLabs voice "Ava - Casual Girl Next Door", eleven_v4 | 3 December 2026, 53 credits | |
+| d1-05.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 101 credits | |
+| d1-05.outcome.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 128 credits | |
+| d1-05.outcome.arcand.02 (arcand) | ElevenLabs voice "Ava - Casual Girl Next Door", eleven_v4 | 3 December 2026, 78 credits | |
+| d1-05.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 81 credits | |
+| stock.achterberg.call.pettigrew (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 23 credits | |
+| stock.achterberg.call.amundsen (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.pettigrew.hold (pettigrew) | ElevenLabs voice "Jacob L. - Calm Therapy & Wellness", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.amundsen.hold (amundsen) | ElevenLabs voice "Chris - Charming, Down-to-Earth", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.arcand.hold (arcand) | ElevenLabs voice "Ava - Casual Girl Next Door", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.moss.hold (moss) | ElevenLabs voice "David - Natural, warm and confident", eleven_v4 | 3 December 2026, 27 credits | |
+| d1-06.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 223 credits | |
+| d1-06.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 120 credits | |
+| d1-06.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 79 credits | |
+| d1-06.intake.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 145 credits | |
+| stock.brandvold.hold (brandvold) | ElevenLabs voice "Jim - Casual Guy Next Door", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.tollefson.hold (tollefson) | ElevenLabs voice "Bill - The Friendly American Expert", eleven_v4 | 3 December 2026, 27 credits | |
+| d2-01.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 167 credits | |
+| d2-01.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 135 credits | |
+| d2-01.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 165 credits | |
+| d2-01.outcome.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 217 credits | |
+| d2-01.outcome.lusk.01 (lusk) | ElevenLabs voice "Mark Boulder", eleven_v4 | 3 December 2026, 52 credits | |
+| d2-01.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 83 credits | |
+| d2-01.outcome.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 112 credits | |
+| d2-01.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 92 credits | |
+| d2-01.outcome.okafor.03 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 117 credits | |
+| d2-01.outcome.lusk.02 (lusk) | ElevenLabs voice "Mark Boulder", eleven_v4 | 3 December 2026, 54 credits | |
+| d2-01.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 85 credits | |
+| d2-01.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 107 credits | |
+| d2-01.lead.lusk.01 (lusk) | ElevenLabs voice "Mark Boulder", eleven_v4 | 3 December 2026, 120 credits | |
+| d2-01.motion.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 107 credits | |
+| d2-01.motion.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 65 credits | |
+| d2-01.broken.ostby.01 (ostby) | ElevenLabs voice "Porter", eleven_v4 | 3 December 2026, 112 credits | |
+| d2-01.broken.kyle.01 (kyle) | ElevenLabs voice "Paul - The American Storyteller", eleven_v4 | 3 December 2026, 112 credits | |
+| d2-01.broken.lusk.01 (lusk) | ElevenLabs voice "Mark Boulder", eleven_v4 | 3 December 2026, 109 credits | |
+| d2-02.outcome.ostrander.03 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 3 December 2026, 87 credits | |
+| d2-02.opening.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 131 credits | |
+| d2-02.lead.abernathy.01 (abernathy) | ElevenLabs voice "Jessica - Engaging, textured, grounded", eleven_v4 | 3 December 2026, 125 credits | |
+| d2-02.motion.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 103 credits | |
+| d2-02.motion.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 70 credits | |
+| d2-02.broken.abernathy.01 (abernathy) | ElevenLabs voice "Jessica - Engaging, textured, grounded", eleven_v4 | 3 December 2026, 91 credits | |
+| d2-02.broken.rennick.01 (rennick) | ElevenLabs voice "Easton - The Salesman", eleven_v4 | 3 December 2026, 81 credits | |
+| d2-02.broken.prentice.01 (prentice) | ElevenLabs voice "Annend - Chipper, Precise & Genuine", eleven_v4 | 3 December 2026, 68 credits | |
+| d2-02.closing.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 60 credits | |
+| stock.strand.rest.defendant (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 50 credits | |
+| stock.strand.call.prentice (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 23 credits | |
+| stock.lacasse.hold (lacasse) | ElevenLabs voice "Queen Kat", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.prentice.hold (prentice) | ElevenLabs voice "Annend - Chipper, Precise & Genuine", eleven_v4 | 3 December 2026, 27 credits | |
+| c1-01.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 169 credits | |
+| c1-01.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 117 credits | |
+| c1-01.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 131 credits | |
+| d2-01.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 60 credits | |
+| stock.crake.call.kyle (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 19 credits | |
+| stock.kyle.hold (kyle) | ElevenLabs voice "Paul - The American Storyteller", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.lusk.hold (lusk) | ElevenLabs voice "Mark Boulder", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.halvorsen.hold (halvorsen) | ElevenLabs voice "Brad - Phone Memos", eleven_v4 | 3 December 2026, 27 credits | |
+| d2-02.intake.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 3 December 2026, 128 credits | |
+| d2-02.intake.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 3 December 2026, 80 credits | |
+| d2-02.intake.ostrander.03 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 3 December 2026, 108 credits | |
+| d2-02.outcome.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 242 credits | |
+| d2-02.outcome.abernathy.01 (abernathy) | ElevenLabs voice "Jessica - Engaging, textured, grounded", eleven_v4 | 3 December 2026, 90 credits | |
+| d2-02.outcome.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 3 December 2026, 77 credits | |
+| d2-02.outcome.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 113 credits | |
+| d2-02.outcome.abernathy.02 (abernathy) | ElevenLabs voice "Jessica - Engaging, textured, grounded", eleven_v4 | 3 December 2026, 61 credits | |
+| d2-02.outcome.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 3 December 2026, 88 credits | |
+| d2-02.outcome.bergeron.03 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 116 credits | |
+| d2-02.outcome.abernathy.03 (abernathy) | ElevenLabs voice "Jessica - Engaging, textured, grounded", eleven_v4 | 3 December 2026, 58 credits | |
+| c1-01.intake.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 117 credits | |
+| c1-01.lead.abbey.01 (abbey) | ElevenLabs voice "Katie - E-Learning & Podcast Host", eleven_v4 | 3 December 2026, 103 credits | |
+| c1-01.motion.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 151 credits | |
+| c1-01.motion.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 59 credits | |
+| c1-01.opening.feist.01 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 77 credits | |
+| c1-01.broken.abbey.01 (abbey) | ElevenLabs voice "Katie - E-Learning & Podcast Host", eleven_v4 | 3 December 2026, 73 credits | |
+| c1-01.broken.pruden.01 (pruden) | ElevenLabs voice "Will - Relaxed Optimist", eleven_v4 | 3 December 2026, 86 credits | |
+| c1-01.closing.feist.01 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 48 credits | |
+| c1-01.outcome.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 136 credits | |
+| c1-01.outcome.brisbois.01 (brisbois) | ElevenLabs voice "Clara - Reassuring Care Coordinator", eleven_v4 | 3 December 2026, 79 credits | |
+| c1-01.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 115 credits | |
+| c1-01.outcome.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 54 credits | |
+| c1-01.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 101 credits | |
+| c1-01.outcome.bergeron.03 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 140 credits | |
+| c1-01.outcome.brisbois.02 (brisbois) | ElevenLabs voice "Clara - Reassuring Care Coordinator", eleven_v4 | 3 December 2026, 29 credits | |
+| c1-01.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 98 credits | |
+| c1-01.outcome.bergeron.04 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 64 credits | |
+| c1-01.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 132 credits | |
+| stock.feist.rest.defence (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 48 credits | |
+| stock.feist.call.pruden (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 22 credits | |
+| stock.brisbois.hold (brisbois) | ElevenLabs voice "Clara - Reassuring Care Coordinator", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.abbey.hold (abbey) | ElevenLabs voice "Katie - E-Learning & Podcast Host", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.pruden.hold (pruden) | ElevenLabs voice "Will - Relaxed Optimist", eleven_v4 | 3 December 2026, 27 credits | |
+| c1-02.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 174 credits | |
+| c1-02.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 115 credits | |
+| c1-02.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 167 credits | |
+| c1-02.lead.oduya.01 (oduya) | ElevenLabs voice "Yammin - Enthusiastic", eleven_v4 | 3 December 2026, 129 credits | |
+| c1-02.motion.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 166 credits | |
+| c1-02.motion.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 60 credits | |
+| c1-02.opening.haldane.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 112 credits | |
+| c1-02.broken.oduya.01 (oduya) | ElevenLabs voice "Yammin - Enthusiastic", eleven_v4 | 3 December 2026, 80 credits | |
+| c1-02.broken.kostiuk.01 (kostiuk) | ElevenLabs voice "Matthew - Middle Age Californian US Man", eleven_v4 | 3 December 2026, 90 credits | |
+| c1-02.closing.haldane.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 55 credits | |
+| c1-02.outcome.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 157 credits | |
+| c1-02.outcome.oduya.01 (oduya) | ElevenLabs voice "Yammin - Enthusiastic", eleven_v4 | 3 December 2026, 50 credits | |
+| c1-02.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 135 credits | |
+| c1-02.outcome.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 122 credits | |
+| c1-02.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 103 credits | |
+| c1-02.outcome.lisle.03 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 132 credits | |
+| c1-02.outcome.oduya.02 (oduya) | ElevenLabs voice "Yammin - Enthusiastic", eleven_v4 | 3 December 2026, 62 credits | |
+| c1-04.lead.varnum.01 (varnum) | ElevenLabs voice "Dr. Deb", eleven_v4 | 3 December 2026, 148 credits | |
+| c1-04.motion.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 148 credits | |
+| c1-04.motion.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 48 credits | |
+| c1-04.opening.feist.01 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 113 credits | |
+| c1-04.broken.bellamy.01 (bellamy) | ElevenLabs voice "Nick - Deep but emotive", eleven_v4 | 3 December 2026, 92 credits | |
+| c1-04.broken.anjali.01 (anjali) | ElevenLabs voice "Aish", eleven_v4 | 3 December 2026, 84 credits | |
+| c1-04.broken.haugen.01 (haugen) | ElevenLabs voice "Mark, a senior American male", eleven_v4 | 3 December 2026, 108 credits | |
+| c1-04.closing.feist.01 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 83 credits | |
+| c1-04.outcome.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 216 credits | |
+| c1-04.outcome.anjali.01 (anjali) | ElevenLabs voice "Aish", eleven_v4 | 3 December 2026, 80 credits | |
+| c1-04.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 74 credits | |
+| c1-04.outcome.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 103 credits | |
+| c1-04.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 101 credits | |
+| c1-04.outcome.bergeron.03 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 166 credits | |
+| c1-04.outcome.bellamy.01 (bellamy) | ElevenLabs voice "Nick - Deep but emotive", eleven_v4 | 3 December 2026, 67 credits | |
+| c1-04.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 118 credits | |
+| c1-04.outcome.bergeron.04 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 73 credits | |
+| c1-04.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 95 credits | |
+| stock.feist.call.haugen (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 23 credits | |
+| stock.feist.call.joyce (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 21 credits | |
+| c1-02.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 125 credits | |
+| c1-02.outcome.lisle.04 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 71 credits | |
+| c1-02.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 77 credits | |
+| stock.haldane.rest.defence (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 48 credits | |
+| stock.haldane.call.kostiuk (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.haldane.call.dana (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.oduya.hold (oduya) | ElevenLabs voice "Yammin - Enthusiastic", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.dhaliwal.hold (dhaliwal) | ElevenLabs voice "Blake Harlow - Natural & Confident", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.kostiuk.hold (kostiuk) | ElevenLabs voice "Matthew - Middle Age Californian US Man", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.dana.hold (dana) | ElevenLabs voice "Tiff's Voice", eleven_v4 | 3 December 2026, 27 credits | |
+| c1-03.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 211 credits | |
+| c1-03.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 199 credits | |
+| c1-03.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 148 credits | |
+| c1-03.lead.varga.01 (varga) | ElevenLabs voice "Gramma Sherry", eleven_v4 | 3 December 2026, 108 credits | |
+| c1-03.motion.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 136 credits | |
+| c1-03.motion.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 91 credits | |
+| c1-03.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 116 credits | |
+| c1-03.broken.sandvik.01 (sandvik) | ElevenLabs voice "Brian Mono V2", eleven_v4 | 3 December 2026, 131 credits | |
+| c1-03.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 64 credits | |
+| c1-03.outcome.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 165 credits | |
+| c1-03.outcome.varga.01 (varga) | ElevenLabs voice "Gramma Sherry", eleven_v4 | 3 December 2026, 71 credits | |
+| c1-03.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 110 credits | |
+| c1-03.outcome.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 95 credits | |
+| c1-03.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 119 credits | |
+| c1-03.outcome.okafor.03 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 173 credits | |
+| c1-03.outcome.varga.02 (varga) | ElevenLabs voice "Gramma Sherry", eleven_v4 | 3 December 2026, 71 credits | |
+| c1-03.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 122 credits | |
+| c1-03.outcome.okafor.04 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 88 credits | |
+| c1-03.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 90 credits | |
+| stock.marr.rest.defence (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 48 credits | |
+| stock.marr.call.sandvik (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 22 credits | |
+| stock.marr.call.lund (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 18 credits | |
+| stock.varga.hold (varga) | ElevenLabs voice "Gramma Sherry", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.sutter.hold (sutter) | ElevenLabs voice "Leslie - Confident & Friendly", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.pelchat.hold (pelchat) | ElevenLabs voice "Amy Ann - conversational, calm, steady", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.sandvik.hold (sandvik) | ElevenLabs voice "Brian Mono V2", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.lund.hold (lund) | ElevenLabs voice "Vicki M Rodriguez", eleven_v4 | 3 December 2026, 27 credits | |
+| c1-04.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 219 credits | |
+| c1-04.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 115 credits | |
+| c1-04.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 195 credits | |
+| c1-05.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 107 credits | |
+| c1-05.outcome.lisle.03 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 157 credits | |
+| c1-05.outcome.fenn.02 (fenn) | ElevenLabs voice "Faye - Warm, Confident & Comforting", eleven_v4 | 3 December 2026, 57 credits | |
+| c1-05.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 136 credits | |
+| c1-05.outcome.lisle.04 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 88 credits | |
+| c1-05.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 112 credits | |
+| stock.haldane.call.strom (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 20 credits | |
+| stock.fenn.hold (fenn) | ElevenLabs voice "Faye - Warm, Confident & Comforting", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.pankratz.hold (pankratz) | ElevenLabs voice "Heather", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.lindell.hold (lindell) | ElevenLabs voice "Sean - Warm & Friendly", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.strom.hold (strom) | ElevenLabs voice "Christine - Calm and Friendly", eleven_v4 | 3 December 2026, 27 credits | |
+| c1-06.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 252 credits | |
+| c1-06.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 162 credits | |
+| c1-06.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 146 credits | |
+| c1-06.lead.wierzba.01 (wierzba) | ElevenLabs voice "Jerry - Calm & Friendly", eleven_v4 | 3 December 2026, 98 credits | |
+| c1-06.motion.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 139 credits | |
+| c1-06.motion.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 81 credits | |
+| c1-06.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 125 credits | |
+| c1-06.broken.wierzba.01 (wierzba) | ElevenLabs voice "Jerry - Calm & Friendly", eleven_v4 | 3 December 2026, 92 credits | |
+| c1-06.broken.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 82 credits | |
+| stock.bellamy.hold (bellamy) | ElevenLabs voice "Nick - Deep but emotive", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.anjali.hold (anjali) | ElevenLabs voice "Aish", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.varnum.hold (varnum) | ElevenLabs voice "Dr. Deb", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.haugen.hold (haugen) | ElevenLabs voice "Mark, a senior American male", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.joyce.hold (joyce) | ElevenLabs voice "Julie I", eleven_v4 | 3 December 2026, 27 credits | |
+| c1-05.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 239 credits | |
+| c1-05.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 120 credits | |
+| c1-05.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 165 credits | |
+| c1-05.lead.fenn.01 (fenn) | ElevenLabs voice "Faye - Warm, Confident & Comforting", eleven_v4 | 3 December 2026, 130 credits | |
+| c1-05.motion.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 151 credits | |
+| c1-05.motion.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 58 credits | |
+| c1-05.opening.haldane.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 107 credits | |
+| c1-05.broken.fenn.01 (fenn) | ElevenLabs voice "Faye - Warm, Confident & Comforting", eleven_v4 | 3 December 2026, 77 credits | |
+| c1-05.broken.lindell.01 (lindell) | ElevenLabs voice "Sean - Warm & Friendly", eleven_v4 | 3 December 2026, 110 credits | |
+| c1-05.broken.strom.01 (strom) | ElevenLabs voice "Christine - Calm and Friendly", eleven_v4 | 3 December 2026, 98 credits | |
+| c1-05.closing.haldane.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 85 credits | |
+| c1-05.outcome.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 142 credits | |
+| c1-05.outcome.fenn.01 (fenn) | ElevenLabs voice "Faye - Warm, Confident & Comforting", eleven_v4 | 3 December 2026, 79 credits | |
+| c1-05.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 103 credits | |
+| c1-05.outcome.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 66 credits | |
+| c1-06.broken.gauthier.01 (gauthier) | ElevenLabs voice "Echo Nicole - Quirky & Upbeat", eleven_v4 | 3 December 2026, 107 credits | |
+| c1-06.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 117 credits | |
+| c1-06.outcome.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 156 credits | |
+| c1-06.outcome.wierzba.01 (wierzba) | ElevenLabs voice "Jerry - Calm & Friendly", eleven_v4 | 3 December 2026, 103 credits | |
+| c1-06.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 114 credits | |
+| c1-06.outcome.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 110 credits | |
+| c1-06.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 99 credits | |
+| c1-06.outcome.okafor.03 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 108 credits | |
+| c1-06.outcome.wierzba.02 (wierzba) | ElevenLabs voice "Jerry - Calm & Friendly", eleven_v4 | 3 December 2026, 47 credits | |
+| c1-06.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 133 credits | |
+| c1-06.outcome.okafor.04 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 61 credits | |
+| c1-06.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 122 credits | |
+| stock.marr.call.gauthier (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 3 December 2026, 22 credits | |
+| stock.wierzba.hold (wierzba) | ElevenLabs voice "Jerry - Calm & Friendly", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.brightwater.hold (brightwater) | ElevenLabs voice "Lyra", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.ramsaran.hold (ramsaran) | ElevenLabs voice "Mia - Confident, Sharp, Friendly", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.gauthier.hold (gauthier) | ElevenLabs voice "Echo Nicole - Quirky & Upbeat", eleven_v4 | 3 December 2026, 27 credits | |
+| c2-01.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 127 credits | |
+| c2-01.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 30 credits | |
+| c2-01.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 207 credits | |
+| c2-01.outcome.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 131 credits | |
+| c2-01.outcome.tymchuk.01 (tymchuk) | ElevenLabs voice "John Jay - Mature Midwest American Male", eleven_v4 | 3 December 2026, 98 credits | |
+| c2-01.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 87 credits | |
+| c2-01.outcome.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 88 credits | |
+| c2-01.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 128 credits | |
+| c2-01.outcome.bergeron.03 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 115 credits | |
+| c2-01.outcome.tymchuk.02 (tymchuk) | ElevenLabs voice "John Jay - Mature Midwest American Male", eleven_v4 | 3 December 2026, 52 credits | |
+| c2-01.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 118 credits | |
+| c2-01.outcome.bergeron.04 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 50 credits | |
+| c2-01.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 126 credits | |
+| c2-01.opening.feist.01 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 116 credits | |
+| c2-01.lead.tymchuk.01 (tymchuk) | ElevenLabs voice "John Jay - Mature Midwest American Male", eleven_v4 | 3 December 2026, 122 credits | |
+| c2-01.motion.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 103 credits | |
+| c2-01.motion.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 82 credits | |
+| c2-01.broken.tymchuk.01 (tymchuk) | ElevenLabs voice "John Jay - Mature Midwest American Male", eleven_v4 | 3 December 2026, 68 credits | |
+| c2-01.broken.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 3 December 2026, 102 credits | |
+| c2-01.broken.mailloux.01 (mailloux) | ElevenLabs voice "Julie - Calm Precision", eleven_v4 | 3 December 2026, 105 credits | |
+| c2-01.closing.feist.01 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 59 credits | |
+| stock.feist.call.mailloux (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 3 December 2026, 24 credits | |
+| stock.tymchuk.hold (tymchuk) | ElevenLabs voice "John Jay - Mature Midwest American Male", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.oyelaran.hold (oyelaran) | ElevenLabs voice "Ernie - Mature, Calm, Reassuring, Deep", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.mailloux.hold (mailloux) | ElevenLabs voice "Julie - Calm Precision", eleven_v4 | 3 December 2026, 27 credits | |
+| c2-02.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 140 credits | |
+| c2-02.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 107 credits | |
+| c2-02.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 139 credits | |
+| c2-02.outcome.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 125 credits | |
+| c2-02.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 76 credits | |
+| c2-02.outcome.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 116 credits | |
+| c2-02.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 119 credits | |
+| c2-02.outcome.lisle.03 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 87 credits | |
+| c2-02.outcome.ashby.01 (ashby) | ElevenLabs voice "Dr Jackie Demko", eleven_v4 | 3 December 2026, 91 credits | |
+| c2-02.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 71 credits | |
+| c2-02.outcome.lisle.04 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 56 credits | |
+| c2-02.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 74 credits | |
+| c2-02.opening.haldane.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 149 credits | |
+| c2-02.lead.amundsen.01 (amundsen) | ElevenLabs voice "Chris - Charming, Down-to-Earth", eleven_v4 | 3 December 2026, 129 credits | |
+| c2-02.motion.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 103 credits | |
+| c2-02.motion.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 88 credits | |
+| c2-02.broken.natarajan.01 (natarajan) | ElevenLabs voice "Nik - Friendly and informational", eleven_v4 | 3 December 2026, 73 credits | |
+| c2-02.broken.amundsen.01 (amundsen) | ElevenLabs voice "Chris - Charming, Down-to-Earth", eleven_v4 | 3 December 2026, 93 credits | |
+| c2-02.broken.ashby.01 (ashby) | ElevenLabs voice "Dr Jackie Demko", eleven_v4 | 3 December 2026, 103 credits | |
+| c2-02.closing.haldane.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 70 credits | |
+| stock.haldane.call.ashby (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.tolland.hold (tolland) | ElevenLabs voice "Renez", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.okonjo.hold (okonjo) | ElevenLabs voice "Robert - Natural Texas Conversational", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.ashby.hold (ashby) | ElevenLabs voice "Dr Jackie Demko", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.achterberg.call.ostlund (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.ostlund.hold (ostlund) | ElevenLabs voice "Todd's Voice", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.teske.hold (teske) | ElevenLabs voice "Jessica - Playful, Bright, Warm", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.mwangi.hold (mwangi) | ElevenLabs voice "Kofi Safo", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.pelly.hold (pelly) | ElevenLabs voice "Carol - Relatable, Real, Cool, Senior", eleven_v4 | 3 December 2026, 27 credits | |
+| d2-04.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 57 credits | |
+| d2-04.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 177 credits | |
+| d2-04.outcome.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 189 credits | |
+| d2-04.outcome.bly.01 (bly) | ElevenLabs voice "sain voice", eleven_v4 | 3 December 2026, 73 credits | |
+| d2-04.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 56 credits | |
+| d2-04.outcome.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 105 credits | |
+| d2-04.outcome.bly.02 (bly) | ElevenLabs voice "sain voice", eleven_v4 | 3 December 2026, 76 credits | |
+| d2-04.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 86 credits | |
+| d2-04.outcome.okafor.03 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 136 credits | |
+| d2-04.outcome.bly.03 (bly) | ElevenLabs voice "sain voice", eleven_v4 | 3 December 2026, 39 credits | |
+| d2-04.opening.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 144 credits | |
+| d2-05.outcome.pahl.03 (pahl) | ElevenLabs voice "Christopher", eleven_v4 | 3 December 2026, 49 credits | |
+| d2-05.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 85 credits | |
+| d2-05.lead.pahl.01 (pahl) | ElevenLabs voice "Christopher", eleven_v4 | 3 December 2026, 172 credits | |
+| d2-05.motion.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 116 credits | |
+| d2-05.broken.desrosiers.01 (desrosiers) | ElevenLabs voice "Deemah – Warm & Conversational", eleven_v4 | 3 December 2026, 74 credits | |
+| d2-05.broken.pahl.01 (pahl) | ElevenLabs voice "Christopher", eleven_v4 | 3 December 2026, 93 credits | |
+| d2-05.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 24 credits | |
+| stock.crake.call.ferreira (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 33 credits | |
+| stock.ferreira.hold (ferreira) | ElevenLabs voice "Aaron", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.pahl.hold (pahl) | ElevenLabs voice "Christopher", eleven_v4 | 3 December 2026, 27 credits | |
+| d2-03.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 130 credits | |
+| d2-03.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 167 credits | |
+| d2-03.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 115 credits | |
+| d2-03.outcome.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 112 credits | |
+| d2-04.motion.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 56 credits | |
+| d2-04.broken.bly.01 (bly) | ElevenLabs voice "sain voice", eleven_v4 | 3 December 2026, 99 credits | |
+| d2-04.broken.voss.01 (voss) | ElevenLabs voice "Callum - Husky Trickster", eleven_v4 | 3 December 2026, 106 credits | |
+| d2-04.broken.ostapchuk.01 (ostapchuk) | ElevenLabs voice "Ava - Clear Warm Educator", eleven_v4 | 3 December 2026, 71 credits | |
+| stock.strand.call.voss (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 21 credits | |
+| stock.strand.call.ostapchuk (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 24 credits | |
+| stock.beaulieu.hold (beaulieu) | ElevenLabs voice "Leslie - Believable Explainer & Podcast", eleven_v4 | 3 December 2026, 27 credits | |
+| stock.rourke.hold (rourke) | ElevenLabs voice "Maven – True Crime & Mystery Narrator", eleven_v4 | 3 December 2026, 27 credits | |
+| d2-05.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 101 credits | |
+| d2-05.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 191 credits | |
+| d2-05.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 138 credits | |
+| d2-05.outcome.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 197 credits | |
+| d2-05.outcome.pahl.01 (pahl) | ElevenLabs voice "Christopher", eleven_v4 | 3 December 2026, 95 credits | |
+| d2-05.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 68 credits | |
+| d2-05.outcome.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 124 credits | |
+| d2-05.outcome.pahl.02 (pahl) | ElevenLabs voice "Christopher", eleven_v4 | 3 December 2026, 73 credits | |
+| d2-05.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 97 credits | |
+| d2-03.outcome.mwangi.01 (mwangi) | ElevenLabs voice "Kofi Safo", eleven_v4 | 3 December 2026, 78 credits | |
+| d2-03.outcome.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 177 credits | |
+| d2-03.outcome.mwangi.02 (mwangi) | ElevenLabs voice "Kofi Safo", eleven_v4 | 3 December 2026, 58 credits | |
+| d2-03.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 108 credits | |
+| d2-03.outcome.lisle.03 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 82 credits | |
+| d2-03.outcome.mwangi.03 (mwangi) | ElevenLabs voice "Kofi Safo", eleven_v4 | 3 December 2026, 79 credits | |
+| d2-03.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 110 credits | |
+| d2-03.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 90 credits | |
+| d2-03.lead.mwangi.01 (mwangi) | ElevenLabs voice "Kofi Safo", eleven_v4 | 3 December 2026, 111 credits | |
+| d2-03.motion.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 100 credits | |
+| d2-03.motion.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 3 December 2026, 101 credits | |
+| d2-03.broken.ostlund.01 (ostlund) | ElevenLabs voice "Todd's Voice", eleven_v4 | 3 December 2026, 89 credits | |
+| d2-03.broken.natarajan.01 (natarajan) | ElevenLabs voice "Nik - Friendly and informational", eleven_v4 | 3 December 2026, 97 credits | |
+| d2-03.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 44 credits | |
+| stock.achterberg.call.teske (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 3 December 2026, 21 credits | |
+| d2-04.intake.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 136 credits | |
+| d2-04.motion.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 3 December 2026, 107 credits | |
+| d2-04.closing.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 3 December 2026, 31 credits | |
+| stock.ostapchuk.hold (ostapchuk) | ElevenLabs voice "Ava - Clear Warm Educator", eleven_v4 | 3 December 2026, 27 credits | |
+| d2-05.outcome.bergeron.03 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 97 credits | |
+| d2-05.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 98 credits | |
+| d2-05.motion.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 3 December 2026, 58 credits | |
+| stock.crake.call.desrosiers (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 3 December 2026, 30 credits | |
+| stock.desrosiers.hold (desrosiers) | ElevenLabs voice "Deemah – Warm & Conversational", eleven_v4 | 3 December 2026, 27 credits | |
+| d2-03.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 84 credits | |
+| d2-03.broken.teske.01 (teske) | ElevenLabs voice "Jessica - Playful, Bright, Warm", eleven_v4 | 3 December 2026, 99 credits | |
+| d2-04.lead.bly.01 (bly) | ElevenLabs voice "sain voice", eleven_v4 | 3 December 2026, 103 credits | |
+| stock.rostami.hold (rostami) | ElevenLabs voice "Dr. Eddyee Siingh - Warm and Mature", eleven_v4 | 3 December 2026, 27 credits | |
+| d2-04.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 3 December 2026, 83 credits | |
 
 ## Code
 
