@@ -16,7 +16,7 @@ export function renderTitle(root: HTMLElement, opts: TitleOptions): void {
   // The official logo files from the press kit (never redrawn or recoloured).
   const logo = dark ? 'brand/longlight-logo-dark.svg' : 'brand/longlight-logo-light.svg';
 
-  const play = el('button', { class: 'btn btn--primary', type: 'button' }, opts.hasSave ? 'Continue the case' : `Play case 1: ${opts.caseTitle}`);
+  const play = el('button', { class: 'btn btn--primary', type: 'button' }, opts.hasSave ? 'Continue the case' : opts.recordLine ? 'Play case 1 again (practice)' : `Play case 1: ${opts.caseTitle}`);
   play.addEventListener('click', () => opts.onPlay(false));
   const restart = opts.hasSave ? el('button', { class: 'btn btn--quiet', type: 'button' }, 'Start the case over') : null;
   restart?.addEventListener('click', () => opts.onPlay(true));
