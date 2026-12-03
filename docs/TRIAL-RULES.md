@@ -231,6 +231,41 @@ the 3D jury box.
 bloc's copy of the board, in the share that bloc took in, and ask the
 jury's question again.
 
+## The Court of Appeal
+
+Stage 4's appeals are heard by three justices (`game/rules/panel.ts`),
+on the trial engine:
+
+- **The grounds are the issues.** The meter on a ground is how far the court
+  accepts it. The appellant needs just **one** ground made out; the
+  respondent must hold every ground below the bar. The bar is 60
+  (`TUNING.panel.bar`): not proof beyond a reasonable doubt, but persuading
+  the court.
+- **Each justice** hears the hearing like a jury bloc of one who never stops
+  listening: their own copy of the board, a lean (toward the appellant or
+  the respondent, at most 12), and the grounds they care about most, shown
+  on the bench card. A theme or a proved submission on one of those grounds
+  wins that justice a little (the jury numbers). From difficulty 4 the leans
+  are hidden: watch who nods and who frowns.
+- **The hearing.** Openings are the factum's lead arguments. Witnesses are
+  heard only on a granted fresh-evidence application (the appellant's, then
+  the respondent's). Then the **submissions**: the appellant first, then the
+  respondent. A submission lands only if the record supports it (on appeal,
+  whatever the side read in preparing); otherwise it backfires as at trial.
+- **Questions from the bench.** A justice may stop counsel right after a
+  submission with a question. The player picks an answer. One the record
+  supports moves the board and sways the justice who asked; one it doesn't
+  backfires (half its effect the other way, −5 patience) and costs 3 lean
+  with that justice. The respondent answers its questions with the best
+  answer it can support.
+- **The decision.** Each justice allows the appeal if any ground, on their
+  own board plus their lean, reaches 60. Two of three decide. The order is
+  the strongest remedy among the grounds a majority accepted: an acquittal,
+  then a new trial, then a substituted verdict or sentence (a partial
+  result). A court that allows the appeal on different grounds, none with a
+  majority, orders a new trial. A split court reads the dissent.
+- **No appeal** from the Court of Appeal, and no withdrawing.
+
 ## The firm
 
 Stage 3 opens the firm, light (`game/rules/firm.ts`, `cases/career/firm.json`):

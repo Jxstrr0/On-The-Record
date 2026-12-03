@@ -210,19 +210,19 @@ export class PlayScreen {
     const page = el(
       'div',
       { class: 'screen' },
-      this.header('Investigation'),
+      this.header(this.c.court === 'appeal' ? 'The record' : 'Investigation'),
       el(
         'main',
         { class: 'body' },
         days,
-        el('p', { class: 'muted' }, 'Every lead costs prep days. There are more leads than days.'),
+        el('p', { class: 'muted' }, this.c.court === 'appeal' ? 'Read the trial record and chase what it missed. Every lead costs prep days, and there are more leads than days.' : 'Every lead costs prep days. There are more leads than days.'),
         this.c.playerParty === 'claim' && this.c.kind === 'criminal'
           ? el('p', { class: 'muted' }, 'The Crown must disclose what it finds. Anything that could help the defence goes to them too.')
           : null,
         el('h2', { class: 'section' }, 'Leads'),
         ...(leads.length ? leads : [el('p', { class: 'muted' }, 'Nothing left you can chase in time.')]),
         tooDear.length ? el('ul', { class: 'plain' }, ...tooDear) : null,
-        this.button('Done investigating: go to pretrial', () => {
+        this.button(this.c.court === 'appeal' ? 'Done reading: write the factum' : 'Done investigating: go to pretrial', () => {
           this.run.endInvestigation();
           this.render();
         }, 'btn btn--primary'),
@@ -309,17 +309,17 @@ export class PlayScreen {
     const page = el(
       'div',
       { class: 'screen' },
-      this.header('Pretrial'),
+      this.header(this.c.court === 'appeal' ? 'The factum' : 'Pretrial'),
       el(
         'main',
         { class: 'body' },
         offerCard,
-        el('h2', { class: 'section' }, 'Theory of the case'),
+        el('h2', { class: 'section' }, this.c.court === 'appeal' ? 'Your lead argument' : 'Theory of the case'),
         el('p', { class: 'muted' }, 'Your theory decides which themes you can open with.'),
         el('div', { class: 'stack', role: 'radiogroup' }, ...theories),
-        el('h2', { class: 'section' }, 'One motion'),
+        el('h2', { class: 'section' }, this.c.court === 'appeal' ? 'One application' : 'One motion'),
         ...motions,
-        this.button(ready ? 'Go to court' : s.offer === 'open' ? 'Answer the offer first' : 'Pick a theory and decide on a motion', () => {
+        this.button(ready ? (this.c.court === 'appeal' ? 'Go to the Court of Appeal' : 'Go to court') : s.offer === 'open' ? 'Answer the offer first' : this.c.court === 'appeal' ? 'Pick a lead argument and decide on an application' : 'Pick a theory and decide on a motion', () => {
           if (!ready) return;
           this.run.startTrial();
           this.drawn = 0;
@@ -354,7 +354,7 @@ export class PlayScreen {
       page = el(
         'div',
         { class: 'screen screen--trial' },
-        this.header('Trial'),
+        this.header(this.c.court === 'appeal' ? 'Hearing' : 'Trial'),
         this.courtStage().el,
         el('section', { class: 'board', 'aria-label': 'Issues board' }),
         el('main', { class: 'log', 'aria-live': 'polite' }),
@@ -380,24 +380,32 @@ export class PlayScreen {
     const s = t.state;
     const bar = threshold(this.c);
     const me = t.player;
+    // On appeal an issue is a ground, and its meter is how far the court accepts it.
+    const appeal = t.panel;
     const meters = this.c.issues.map((i) => {
       const p = s.proof[i.id] ?? 0;
       const proved = p >= bar;
       // Round down so the number never contradicts the label (74.6 is "74 · doubt").
       const shown = Math.floor(p);
+      const word = appeal ? (proved ? 'made out' : 'not yet') : proved ? 'proved' : 'doubt';
+      const long = appeal ? (proved ? 'made out' : 'not made out') : proved ? 'proved' : 'reasonable doubt';
       return el(
         'div',
         { class: `issue${proved ? ' issue--proved' : ' issue--doubt'}` },
-        el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, i.name), el('span', { class: 'issue__val' }, `${shown} · ${proved ? 'proved' : 'doubt'}`)),
+        el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, i.name), el('span', { class: 'issue__val' }, `${shown} · ${word}`)),
         el(
           'div',
-          { class: 'meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(shown), 'aria-label': `${i.name}: ${shown}, ${proved ? 'proved' : 'reasonable doubt'}` },
+          { class: 'meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(shown), 'aria-label': `${i.name}: ${shown}, ${long}` },
           el('span', { class: 'meter__fill', style: `width:${p}%` }),
           el('span', { class: 'meter__bar', style: `left:${bar}%` }),
         ),
       );
     });
-    const goal = s.jury
+    const goal = appeal
+      ? me === 'claim'
+        ? `Two of the three justices must accept any one ground at ${bar}.`
+        : `Keep every ground below ${bar} for at least two of the three justices.`
+      : s.jury
       ? me === 'defence'
         ? `Every juror must find every issue at ${bar} to convict. Keep one issue below ${bar} in any juror's mind.`
         : `Every juror must find every issue at ${bar} or more.`
@@ -406,15 +414,46 @@ export class PlayScreen {
         : `You need every issue at ${bar} or more.`;
     node.replaceChildren(
       el('div', { class: 'board__issues' }, ...meters),
-      this.juryBox(t) ?? '',
+      (appeal ? this.benchBox(t) : this.juryBox(t)) ?? '',
       el(
         'p',
         { class: 'board__stats' },
         el('span', {}, `Your AP ${Math.max(0, s.ap[me])}`),
         el('span', {}, `Their AP ${Math.max(0, s.ap[t.opponent])}`),
-        el('span', {}, `Judge's patience ${Math.round(s.patience[me])}`),
+        el('span', {}, `${appeal ? "The bench's" : "Judge's"} patience ${Math.round(s.patience[me])}`),
       ),
       el('p', { class: 'board__goal' }, goal),
+    );
+  }
+
+  /**
+   * The bench (Court of Appeal): the three justices, the grounds each cares
+   * about most, and which way each leans. From difficulty 4 the lean is
+   * hidden: read it from their nods and frowns.
+   */
+  private benchBox(t: Trial): HTMLElement | null {
+    const jury = t.state.jury;
+    const justices = t.c.panel?.justices;
+    if (!jury || !justices) return null;
+    const meters = this.c.difficulty < TUNING.jury.hideMetersFrom;
+    const ground = (id: string): string => this.c.issues.find((i) => i.id === id)?.name ?? id;
+    const word = (lean: number): string => (lean >= 3 ? 'leaning to the appellant' : lean <= -3 ? 'leaning to the respondent' : 'open');
+    return el(
+      'div',
+      { class: 'jury', 'aria-label': 'The bench' },
+      el('p', { class: 'jury__title' }, meters ? 'The bench' : 'The bench (watch them: no meters at this level)'),
+      ...justices.map((j) => {
+        const st = jury[j.id];
+        if (!st) return null;
+        const leanPct = 50 + (st.lean / TUNING.jury.lean.max) * 50;
+        return el(
+          'div',
+          { class: 'jury__bloc' },
+          el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, `${this.name(j.id)}${j.id === this.c.judge.id ? ' (presiding)' : ''}`), el('span', { class: 'issue__val' }, meters ? word(st.lean) : '')),
+          el('p', { class: 'muted' }, `Cares most about: ${j.listens.map(ground).join(', ') || 'nothing in particular'}`),
+          meters ? el('div', { class: 'jury__lean', 'aria-label': `${this.name(j.id)}: ${word(st.lean)}` }, el('span', { class: 'jury__mark', style: `left:${leanPct}%` })) : null,
+        );
+      }),
     );
   }
 
@@ -553,9 +592,23 @@ export class PlayScreen {
         for (const c of choices) parts.push(this.choiceButton(c));
         break;
       }
+      case 'question': {
+        const q = t.question;
+        parts.push(el('p', { class: 'prompt' }, `${q ? this.name(q.justice) : 'The bench'} has a question. Answer from the record: an answer it doesn't support backfires.`));
+        for (const c of choices) parts.push(this.choiceButton(c));
+        break;
+      }
       case 'closing': {
         const max = Math.max(0, s.ap[t.player]);
-        parts.push(el('p', { class: 'prompt' }, `Closing: pick up to ${max} points. Only what's on the record lands; the rest backfires.`));
+        parts.push(
+          el(
+            'p',
+            { class: 'prompt' },
+            t.panel
+              ? `Submissions: pick up to ${max} points, in the order you'll make them. A justice may stop you with a question. Only what the record supports lands.`
+              : `Closing: pick up to ${max} points. Only what's on the record lands; the rest backfires.`,
+          ),
+        );
         for (const c of choices) {
           const id = (c.action as { ids: string[] }).ids[0] as string;
           const on = this.picks.has(id);
@@ -567,7 +620,7 @@ export class PlayScreen {
             }, `btn btn--pick${on ? ' btn--on' : ''}`, { 'aria-pressed': on ? 'true' : 'false' }),
           );
         }
-        parts.push(this.button('Close', () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary'));
+        parts.push(this.button(t.panel ? 'Make your submissions' : 'Close', () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary'));
         break;
       }
       case 'done': {
@@ -590,7 +643,7 @@ export class PlayScreen {
   }
 
   private choiceButton(c: Choice): HTMLButtonElement {
-    const tag = c.tag && c.tag !== 'question' && c.tag !== 'finish' && c.tag !== 'rest' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}: ` : '';
+    const tag = c.tag && c.tag !== 'question' && c.tag !== 'finish' && c.tag !== 'rest' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}: ` : '';
     const cost = c.cost ? ` · ${c.cost} AP` : '';
     const cls = c.action.type === 'finish' || c.action.type === 'rest' || c.action.type === 'allow' ? 'btn btn--quiet' : `btn btn--${c.tag ?? 'act'}`;
     return this.button(`${tag}${c.label}${cost}`, () => this.act(c.action), cls);
@@ -641,7 +694,8 @@ export class PlayScreen {
             // Round down, so a 74.6 shows as 74 and never reads "75, not proved".
             const p = Math.floor(s.trial?.proof[i.id] ?? 0);
             const proved = verdict.proved[i.id] ?? p >= bar;
-            return el('li', {}, `${i.name}: ${p} (${proved ? 'proved' : 'not proved'})`);
+            const words = this.c.court === 'appeal' ? (proved ? 'accepted by the court' : 'not accepted') : proved ? 'proved' : 'not proved';
+            return el('li', {}, `${i.name}: ${p} (${words})`);
           }),
         )
       : null;
@@ -655,11 +709,12 @@ export class PlayScreen {
         el(
           'section',
           { class: `card result result--${r.outcome}` },
-          el('p', { class: 'kicker' }, r.via === 'trial' ? 'Verdict' : r.via === 'deal' ? 'Deal' : 'Withdrawn'),
+          el('p', { class: 'kicker' }, r.via === 'trial' ? (this.c.court === 'appeal' ? 'Court of Appeal' : 'Verdict') : r.via === 'deal' ? 'Deal' : 'Withdrawn'),
           el('h2', {}, r.label),
           el('p', { class: 'result__outcome' }, `${outcomeLabel} · ${r.points} record points`),
           issues,
           this.juryVotes(),
+          this.benchVotes(),
           recordNote,
         ),
         this.appealCard(),
@@ -677,6 +732,23 @@ export class PlayScreen {
     this.root.replaceChildren(page);
     this.wireBack(page);
     window.scrollTo(0, 0);
+  }
+
+  /** How each justice voted, and who dissented. */
+  private benchVotes(): HTMLElement | null {
+    const v = this.run.state.trial?.verdict?.panel;
+    const justices = this.c.panel?.justices;
+    if (!v || !justices) return null;
+    return el(
+      'div',
+      {},
+      el('p', { class: 'kicker' }, v.dissent ? 'A split court' : 'A unanimous court'),
+      el(
+        'ul',
+        { class: 'plain' },
+        ...justices.map((j) => el('li', {}, `${this.name(j.id)}: ${v.votes[j.id] === 'allow' ? 'would allow the appeal' : 'would dismiss the appeal'}${v.dissent === j.id ? ' (dissenting)' : ''}`)),
+      ),
+    );
   }
 
   /** How each bloc of the jury voted. */

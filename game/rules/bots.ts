@@ -40,10 +40,24 @@ export function botAction(t: Trial, policy: Policy, rng: Rng, themes?: string[])
       const max = Math.max(0, s.ap[p]);
       if (policy === 'passive') return { type: 'close', ids: [] };
       if (policy === 'random') return { type: 'close', ids: mine.filter(() => rng.chance(0.5)).slice(0, max).map((x) => x.id) };
-      const proved = mine.filter((x) => x.needs.every((n) => s.record.includes(n)));
+      const proved = mine.filter((x) => t.supported(p, x.needs));
       const pool = policy === 'expert' ? proved : mine.filter((x) => proved.includes(x) || rng.chance(0.25));
       pool.sort((a, b) => weightedValue(t, p, { [b.issue]: b.delta }) - weightedValue(t, p, { [a.issue]: a.delta }));
       return { type: 'close', ids: pool.slice(0, max).map((x) => x.id) };
+    }
+    case 'question': {
+      // A question from the bench (Court of Appeal).
+      const q = t.question;
+      const answers = q?.answers ?? [];
+      if (!q || !answers.length) throw new Error('No question to answer');
+      if (policy === 'passive') return { type: 'answer', id: (answers[0] as (typeof answers)[number]).id };
+      if (policy === 'random') return { type: 'answer', id: rng.pick(answers).id };
+      const value = (a: (typeof answers)[number]): number =>
+        t.supported(p, a.needs) ? weightedValue(t, p, a.effects) + (a.sway ?? 0) : -weightedValue(t, p, a.effects) * TUNING.panel.answerBackfire - TUNING.panel.unsupportedSway;
+      // average: sees the best answer 70% of the time, otherwise answers at random.
+      if (policy === 'average' && !rng.chance(0.7)) return { type: 'answer', id: rng.pick(answers).id };
+      const best = [...answers].sort((a, b) => value(b) - value(a))[0] as (typeof answers)[number];
+      return { type: 'answer', id: best.id };
     }
     case 'objection': {
       const pending = s.pending;

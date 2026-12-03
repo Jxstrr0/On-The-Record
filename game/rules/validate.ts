@@ -42,6 +42,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   for (const l of c.investigation.leads) claim(l.id, 'lead');
   for (const p of c.closing) claim(p.id, 'closing point');
   for (const m of c.motions) claim(m.id, 'motion');
+  for (const q of c.panel?.questions ?? []) claim(q.id, 'question from the bench');
   const themeIds = new Set<string>();
   for (const t of [...c.theories.flatMap((x) => x.themes), ...c.opponent.themes]) {
     if (themeIds.has(t.id)) err(`Duplicate theme id "${t.id}"`);
@@ -71,8 +72,15 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
 
   // ---- issues and effects ----
   const issues = new Set(c.issues.map((i) => i.id));
-  if (strict && (c.issues.length < 3 || c.issues.length > 5)) err(`A case needs 3 to 5 issues (has ${c.issues.length})`);
-  for (const i of c.issues) if (i.start < 0 || i.start > 100) err(`Issue "${i.id}" starts outside 0 to 100`);
+  const appeal = c.court === 'appeal';
+  // An appeal's issues are its grounds: two to five.
+  const fewest = appeal ? 2 : 3;
+  if (strict && (c.issues.length < fewest || c.issues.length > 5)) err(`A ${appeal ? 'Court of Appeal file needs 2' : 'case needs 3'} to 5 ${appeal ? 'grounds' : 'issues'} (has ${c.issues.length})`);
+  for (const i of c.issues) {
+    if (i.start < 0 || i.start > 100) err(`Issue "${i.id}" starts outside 0 to 100`);
+    if (i.remedy && !appeal) err(`Issue "${i.id}" has a remedy, but only a Court of Appeal ground has one`);
+    if (i.remedy && !['acquittal', 'new-trial', 'substitute'].includes(i.remedy.kind)) err(`Issue "${i.id}" has an unknown remedy "${i.remedy.kind}"`);
+  }
   const effects = (e: Record<string, number>, where: string): void => {
     for (const k of Object.keys(e)) if (!issues.has(k)) err(`${where} moves "${k}", which isn't an issue`);
   };
@@ -178,6 +186,9 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     ...c.evidence.flatMap((e) => e.requires ?? []),
     ...c.witnesses.flatMap((w) => [...(w.requires ?? []), ...w.direct.flatMap((t) => t.requires ?? []), ...w.cross.flatMap((x) => x.requires ?? [])]),
     ...(c.offer?.pressure.ids ?? []),
+    // On appeal, submissions and answers rely on what reading the record found.
+    ...c.closing.flatMap((p) => p.needs),
+    ...(c.panel?.questions ?? []).flatMap((q) => q.answers.flatMap((x) => x.needs ?? [])),
   ]);
   const leadById = new Map(c.investigation.leads.map((l) => [l.id, l]));
   const cost = new Map<string, number>(); // cheapest days to know each id
@@ -249,7 +260,10 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   for (const p of c.closing) {
     const at = `Closing point "${p.id}"`;
     if (!issues.has(p.issue)) err(`${at} names "${p.issue}", which isn't an issue`);
-    for (const n of p.needs) if (!fromRecord.has(n)) err(`${at} needs "${n}", which can never be on the record`);
+    // On appeal the record is the trial transcript: a side may rely on whatever it can know.
+    for (const n of p.needs) {
+      if (appeal ? !partyKnows(p.party).has(n) && !fromCareer(n) : !fromRecord.has(n)) err(`${at} needs "${n}", which can never be on the record`);
+    }
     needLines(p.lines, at);
     const helps = p.party === 'claim' ? p.delta > 0 : p.delta < 0;
     if (!helps) err(`${at} moves its issue the wrong way for ${p.party}`);
@@ -276,6 +290,53 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     if (![...r.requires, ...(r.unless ?? [])].some(fromCareer)) warn(`${at} names no memory or past-case id, so it isn't a memory`);
   }
   for (const [k, ids] of Object.entries(c.outcomes ?? {})) needLines(ids, `The ${k} scene`);
+  // ---- Court of Appeal ----
+  if (c.verdictBy === 'panel' || appeal || c.panel) {
+    if (c.verdictBy !== 'panel' || !appeal) err('A Court of Appeal file sits in the Court of Appeal ("court": "appeal") with "verdictBy": "panel"');
+    if (c.jury) err('The Court of Appeal has no jury');
+    if (c.lesser) warn('An appeal decides grounds, not offences: use a "substitute" remedy on a ground instead of "lesser"');
+    const justices = c.panel?.justices ?? [];
+    if (justices.length !== TUNING.panel.size) err(`The panel needs ${TUNING.panel.size} justices (has ${justices.length})`);
+    const jids = new Set<string>();
+    for (const j of justices) {
+      const at = `Justice "${j.id}"`;
+      if (jids.has(j.id)) err(`${at} sits twice`);
+      jids.add(j.id);
+      if (!cast.has(j.id)) err(`${at} isn't in the cast`);
+      if (Math.abs(j.lean) > TUNING.jury.lean.max) err(`${at} leans more than ${TUNING.jury.lean.max}`);
+      if (!j.listens.length) warn(`${at} cares about no ground`);
+      for (const i of j.listens) if (!issues.has(i)) err(`${at} listens for "${i}", which isn't a ground`);
+      needLines(j.dissent, `${at}'s dissent`);
+      if (strict && !j.dissent?.length) warn(`${at} has no dissent, so a split court reads nothing for them`);
+    }
+    if (justices.length && !jids.has(c.judge.id)) err(`The presiding justice ("${c.judge.id}") must sit on the panel`);
+    const asked = new Set<string>();
+    for (const q of c.panel?.questions ?? []) {
+      const at = `Question "${q.id}"`;
+      if (!jids.has(q.justice)) err(`${at} is asked by "${q.justice}", who isn't on the panel`);
+      const pt = c.closing.find((p) => p.id === q.after);
+      if (!pt) err(`${at} follows "${q.after}", which isn't a submission`);
+      if (asked.has(q.after)) err(`${at}: only one question may follow each submission ("${q.after}")`);
+      asked.add(q.after);
+      needLines(q.lines, at);
+      if (!q.lines.length) err(`${at} has no lines`);
+      if (q.answers.length < 2) err(`${at} needs at least two answers`);
+      const aids = new Set<string>();
+      for (const a of q.answers) {
+        const aat = `${at}, answer "${a.id}"`;
+        if (aids.has(a.id)) err(`${aat} is a duplicate`);
+        aids.add(a.id);
+        if (!a.label.trim()) err(`${aat} needs a label`);
+        needLines(a.lines, aat);
+        effects(a.effects, aat);
+        if (pt) reqs(a.needs, partyKnows(pt.party), aat);
+      }
+    }
+    for (const w of c.witnesses) {
+      if (!(w.requires ?? []).some((r) => r.startsWith('granted:'))) warn(`Witness "${w.id}": the Court of Appeal hears witnesses only on fresh evidence, so they should require a granted motion`);
+    }
+  }
+
   if (strict && c.verdictBy === 'jury' && c.lesser && c.outcomes && !c.outcomes.hung) warn('A jury case with a lesser offence should have a hung scene (outcomes.hung), or a hung jury plays the lesser-offence scene');
 
   // ---- jury (King's Bench) ----

@@ -6,13 +6,14 @@
 // acts on its own inside `run()` until the player has a decision to make.
 // `choices()` lists what the player can do right now.
 
-import { chooseOpponentAction, chooseOpponentThemes, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
+import { chooseOpponentAction, chooseOpponentThemes, opponentAnswer, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
+import { hasPanel, seatPanel } from './panel.ts';
 import { Rng, type RngState } from './rng.ts';
 import { GROUNDS, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, type Verdict } from './verdict.ts';
 import { cueText, hasJury, hear, initJury, react, type JuryCue, type JuryEvent, type JuryState } from './jury.ts';
-import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, Party, Prep, Testimony, Theme, Witness } from './types.ts';
+import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, PanelAnswer, PanelQuestion, Party, Prep, Requires, Testimony, Theme, Witness } from './types.ts';
 
 export type Phase = 'opening' | 'claim-case' | 'defence-case' | 'closing' | 'verdict';
 
@@ -83,8 +84,14 @@ export interface TrialState {
   verdict: Verdict | null;
   /** How the player behaved in front of the judge, for judge memory (game/rules/memory.ts). */
   conduct?: Conduct;
-  /** Each jury bloc's attention, lean and own copy of the board (jury trials only). */
+  /** Each jury bloc's attention, lean and own copy of the board (jury trials only).
+   *  At the Court of Appeal, one "bloc" per justice (game/rules/panel.ts). */
   jury?: JuryState;
+  /** Court of Appeal: a question from the bench waiting for the player's answer,
+   *  and the submissions still to make after it. */
+  question?: { id: string; queue: string[] } | null;
+  /** Court of Appeal: questions already asked. */
+  asked?: string[];
 }
 
 /** The player's conduct in this trial. */
@@ -106,9 +113,10 @@ export type Action =
   | { type: 'recess' }
   | { type: 'finish' }
   | { type: 'rest' }
-  | { type: 'close'; ids: string[] };
+  | { type: 'close'; ids: string[] }
+  | { type: 'answer'; id: string };
 
-export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'done';
+export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'done';
 
 export interface Choice {
   action: Action;
@@ -131,6 +139,8 @@ export class Trial {
   private lines: Map<string, CaseFile['lines'][number]>;
 
   constructor(c: CaseFile, prep: Prep, seed: string, saved?: TrialState) {
+    // The Court of Appeal's justices sit like a jury of three blocs of one.
+    c = seatPanel(c);
     this.c = c;
     this.prep = prep;
     this.player = c.playerParty;
@@ -177,7 +187,7 @@ export class Trial {
       conduct: { start: patience[this.player], bullied: 0, overruled: 0 },
     };
     // King's Bench juries: each bloc starts from the opening board.
-    if (hasJury(c)) this.state.jury = initJury(c, proof, prep.perks?.includes('jury-reader') ? TUNING.jury.readerAttention : 0);
+    if (hasJury(c) || hasPanel(c)) this.state.jury = initJury(c, proof, prep.perks?.includes('jury-reader') && !hasPanel(c) ? TUNING.jury.readerAttention : 0);
     this.emit({ kind: 'phase', text: 'Openings' });
     // Remembered scenes: the judge or a rival recalls an earlier case.
     for (const r of c.recall ?? []) if (r.at === 'trial' && this.recalls(r)) for (const id of r.lines) this.line(id);
@@ -213,6 +223,28 @@ export class Trial {
   recalls(r: { requires: string[]; unless?: string[] }): boolean {
     const known = new Set([...this.prep.found, ...(this.prep.memory?.ids ?? []), ...this.prep.granted.map((m) => `granted:${m}`)]);
     return r.requires.every((id) => known.has(id)) && !(r.unless ?? []).some((id) => known.has(id));
+  }
+
+  /** Court of Appeal: a hearing before three justices, not a trial. */
+  get panel(): boolean {
+    return hasPanel(this.c);
+  }
+
+  /**
+   * Does what a side relies on hold up? At trial, only what is on the record
+   * counts. On appeal the record is the trial transcript the side has read,
+   * so whatever it knows counts (its prep or brief, and the hearing so far).
+   */
+  supported(party: Party, needs: Requires | undefined): boolean {
+    if (!needs?.length) return true;
+    const known = this.panel ? this.knows(party) : new Set(this.state.record);
+    return needs.every((n) => known.has(n));
+  }
+
+  /** The question from the bench waiting for the player, if any. */
+  get question(): PanelQuestion | null {
+    const id = this.state.question?.id;
+    return id ? (this.c.panel?.questions.find((q) => q.id === id) ?? null) : null;
   }
 
   witness(id: string): Witness {
@@ -320,6 +352,7 @@ export class Trial {
     const s = this.state;
     if (s.verdict) return 'done';
     if (s.pending) return 'objection';
+    if (s.question) return 'question';
     if (s.phase === 'opening') return 'themes';
     if (s.phase === 'closing') return 'closing';
     if (!s.stand) return 'call';
@@ -368,6 +401,10 @@ export class Trial {
       }
       case 'closing': {
         for (const pt of this.c.closing.filter((x) => x.party === p)) out.push({ action: { type: 'close', ids: [pt.id] }, label: pt.label, cost: TUNING.cost.closingPoint });
+        break;
+      }
+      case 'question': {
+        for (const a of this.question?.answers ?? []) out.push({ action: { type: 'answer', id: a.id }, label: a.label, cost: 0, tag: 'answer' });
         break;
       }
       case 'done':
@@ -460,6 +497,16 @@ export class Trial {
         this.close(p, ids);
         break;
       }
+      case 'answer': {
+        const q = this.question;
+        const a = q?.answers.find((x) => x.id === action.id);
+        if (prompt !== 'question' || !q || !a) throw new Error('That answer is not available');
+        const rest = s.question?.queue ?? [];
+        s.question = null;
+        this.answer(p, q, a);
+        this.close(p, rest);
+        break;
+      }
     }
     this.run();
   }
@@ -470,16 +517,18 @@ export class Trial {
   private run(): void {
     const s = this.state;
     for (let guard = 0; guard < 10000; guard++) {
-      if (s.verdict || s.pending) return this.sync();
+      if (s.verdict || s.pending || s.question) return this.sync();
       if (s.phase === 'opening') {
         if (s.themes[this.player].length === 0) return this.sync();
         this.startCasePhase('claim-case');
         continue;
       }
       if (s.phase === 'closing') {
-        // The defence closes first, then the side carrying the burden.
+        // The defence closes first, then the side carrying the burden. On
+        // appeal the appellant goes first and the respondent answers.
         let progressed = false;
-        for (const party of ['defence', 'claim'] as Party[]) {
+        const order: Party[] = this.panel ? ['claim', 'defence'] : ['defence', 'claim'];
+        for (const party of order) {
           if (s.closed[party]) continue;
           if (party === this.player) return this.sync();
           this.close(party, opponentClosing(this));
@@ -533,7 +582,7 @@ export class Trial {
     s.exam = null;
     s.rested = { claim: false, defence: false };
     if (phase === 'closing') {
-      this.emit({ kind: 'phase', text: 'Closing arguments' });
+      this.emit({ kind: 'phase', text: this.panel ? 'Submissions' : 'Closing arguments' });
       for (const party of ['claim', 'defence'] as Party[]) s.ap[party] = this.budget(TUNING.ap.closing, party, 'closing');
       return;
     }
@@ -547,11 +596,13 @@ export class Trial {
   }
 
   partyName(party: Party): string {
+    if (this.panel) return party === 'claim' ? 'The appellant' : 'The respondent';
     if (party === 'claim') return this.c.kind === 'criminal' ? 'The Crown' : 'The plaintiff';
     return this.c.kind === 'criminal' ? 'The defence' : 'The defendant';
   }
 
   caseLabel(party: Party): string {
+    if (this.panel) return party === 'claim' ? "The appellant's fresh evidence" : "The respondent's fresh evidence";
     if (party === 'claim') return this.c.kind === 'criminal' ? "The Crown's case" : "The plaintiff's case";
     return this.c.kind === 'criminal' ? "The defence's case" : "The defendant's case";
   }
@@ -569,6 +620,7 @@ export class Trial {
     for (const party of ['claim', 'defence'] as Party[]) {
       for (const theme of this.themesFor(party)) {
         if (theme.lines?.length) for (const id of theme.lines) this.line(id);
+        else if (this.panel) this.say(this.speakerFor(party), `${this.partyName(party)} asks the court to keep one thing in mind: ${theme.label}.`);
         else this.say(this.speakerFor(party), `${this.state.jury ? 'Members of the jury' : 'Your Honour'}, keep one thing in mind: ${theme.label}.`);
         this.juryEvent({ kind: 'theme', by: party, issues: theme.issues });
       }
@@ -801,35 +853,92 @@ export class Trial {
     this.juryEvent({ kind: 'exhibit', by: party });
   }
 
+  /**
+   * Make closing points (submissions, on appeal) in order. At the Court of
+   * Appeal a justice may interrupt right after a point with a question: the
+   * side that made it answers, then carries on with the rest.
+   */
   private close(party: Party, ids: string[]): void {
     const s = this.state;
     const themeIssues = new Set(this.themesFor(party).flatMap((t) => t.issues));
-    for (const id of ids) {
+    const queue = [...ids];
+    while (queue.length) {
+      const id = queue.shift() as string;
       const pt = this.c.closing.find((x) => x.id === id && x.party === party);
       if (!pt) continue;
       s.ap[party] -= TUNING.cost.closingPoint;
       if (pt.lines?.length) for (const lid of pt.lines) this.line(lid);
       else this.say(this.speakerFor(party), pt.label);
-      const proved = pt.needs.every((n) => s.record.includes(n));
+      const proved = this.supported(party, pt.needs);
       this.juryEvent({ kind: 'closing', by: party, issue: pt.issue, proved });
       if (proved) {
         const bonus = themeIssues.has(pt.issue) ? TUNING.themeBonus : 1;
         this.applyEffects({ [pt.issue]: pt.delta * bonus }, null, 1);
       } else {
-        this.emit({ kind: 'note', text: `"${pt.label}" isn't on the record. It backfires.` });
+        this.emit({ kind: 'note', text: `"${pt.label}" isn't ${this.panel ? 'supported by the record' : 'on the record'}. It backfires.` });
         this.applyEffects({ [pt.issue]: -pt.delta * TUNING.unprovenBackfire }, null, 1);
         this.bumpPatience(party, -this.penalty(TUNING.patience.unprovenPoint));
       }
+      const q = this.questionAfter(pt.id);
+      if (!q) continue;
+      (s.asked ??= []).push(q.id);
+      for (const lid of q.lines) this.line(lid);
+      if (party === this.player) {
+        s.question = { id: q.id, queue };
+        return;
+      }
+      this.answer(party, q, opponentAnswer(this, q));
     }
     s.closed[party] = true;
+  }
+
+  /** The question a justice asks right after this submission, if any (each is asked once). */
+  private questionAfter(pointId: string): PanelQuestion | undefined {
+    if (!this.panel) return undefined;
+    return this.c.panel?.questions.find((q) => q.after === pointId && !(this.state.asked ?? []).includes(q.id));
+  }
+
+  /**
+   * Answer a question from the bench. An answer the record supports moves the
+   * board and the asking justice; one it doesn't backfires, and the justice
+   * notices.
+   */
+  private answer(party: Party, q: PanelQuestion, a: PanelAnswer): void {
+    for (const lid of a.lines) this.line(lid);
+    const ok = this.supported(party, a.needs);
+    let sway = a.sway ?? 0;
+    if (ok) {
+      this.applyEffects(a.effects, null, 1);
+    } else {
+      this.emit({ kind: 'note', text: `The record doesn't bear that answer out. It backfires.` });
+      const back: Effects = {};
+      for (const [k, v] of Object.entries(a.effects)) back[k] = -v * TUNING.panel.answerBackfire;
+      this.applyEffects(back, null, 1);
+      this.bumpPatience(party, -this.penalty(TUNING.patience.unprovenPoint));
+      sway = -TUNING.panel.unsupportedSway;
+    }
+    const js = this.state.jury?.[q.justice];
+    if (js && sway) {
+      const signed = party === 'claim' ? sway : -sway;
+      js.lean = clamp(Math.round((js.lean + signed) * 10) / 10, -TUNING.jury.lean.max, TUNING.jury.lean.max);
+      const b = this.c.jury?.blocs.find((x) => x.id === q.justice);
+      if (b && Math.abs(sway) >= 1) {
+        const cue: JuryCue = sway > 0 ? 'nod' : 'frown';
+        this.emit({ kind: 'jury', text: cueText(b, { bloc: b.id, cue, toward: party }, (p) => this.sideWord(p)), bloc: b.id, cue, toward: party });
+      }
+    }
   }
 
   private finishTrial(): void {
     const s = this.state;
     s.phase = 'verdict';
     s.verdict = decideVerdict(this.c, s.proof, s.jury);
-    this.emit({ kind: 'phase', text: 'Verdict' });
+    this.emit({ kind: 'phase', text: this.panel ? 'Decision' : 'Verdict' });
     this.emit({ kind: 'verdict', text: s.verdict.label, speaker: this.c.judge.id });
+    // A split court: the dissenting justice gives their reasons.
+    const dissent = s.verdict.panel?.dissent;
+    const reasons = dissent ? this.c.panel?.justices.find((j) => j.id === dissent)?.dissent : undefined;
+    if (reasons?.length) for (const id of reasons) this.line(id);
   }
 
   // ---------------------------------------------------------------------------
@@ -867,7 +976,12 @@ export class Trial {
   private juryEvent(ev: JuryEvent): void {
     const jury = this.state.jury;
     if (!jury) return;
-    const moves = react(this.c, jury, ev);
+    let moves = react(this.c, jury, ev);
+    if (this.panel) {
+      // Justices never drift off: only a nod or a frown shows.
+      for (const st of Object.values(jury)) st.attention = TUNING.jury.attention.max;
+      moves = moves.filter((m) => m.cue === 'nod' || m.cue === 'frown');
+    }
     const blocs = this.c.jury?.blocs ?? [];
     // When every bloc does the same thing, it's the whole jury.
     const groups = new Map<string, typeof moves>();
@@ -881,7 +995,7 @@ export class Trial {
       const whole = blocs.length > 1 && group.length === blocs.length;
       const list = whole ? [{ ...first, bloc: 'all' }] : group;
       for (const m of list) {
-        const b = m.bloc === 'all' ? { id: 'all', label: 'the jury', size: 12, lean: 0, attention: 0, listens: [] } : blocs.find((x) => x.id === m.bloc);
+        const b = m.bloc === 'all' ? { id: 'all', label: this.panel ? 'all three justices' : 'the jury', size: 12, lean: 0, attention: 0, listens: [] } : blocs.find((x) => x.id === m.bloc);
         if (!b) continue;
         this.emit({ kind: 'jury', text: cueText(b, m, (p) => this.sideWord(p)), bloc: m.bloc, cue: m.cue, ...(m.toward ? { toward: m.toward } : {}) });
       }
@@ -890,6 +1004,7 @@ export class Trial {
 
   /** "the Crown", "the defence", "the plaintiff", "the defendant". */
   sideWord(party: Party): string {
+    if (this.panel) return party === 'claim' ? 'the appellant' : 'the respondent';
     if (party === 'claim') return this.c.kind === 'criminal' ? 'the Crown' : 'the plaintiff';
     return this.c.kind === 'criminal' ? 'the defence' : 'the defendant';
   }

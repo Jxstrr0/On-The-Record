@@ -225,7 +225,7 @@ export class CaseRun {
 
   /** Crown only: withdraw a weak charge. An honourable partial result. */
   canWithdraw(): boolean {
-    return this.c.playerParty === 'claim' && this.c.kind === 'criminal' && this.state.stage === 'pretrial';
+    return this.c.playerParty === 'claim' && this.c.kind === 'criminal' && this.c.court !== 'appeal' && this.state.stage === 'pretrial';
   }
 
   withdraw(): void {
@@ -283,7 +283,8 @@ export class CaseRun {
   /** A lost trial can be appealed once. */
   canAppeal(): boolean {
     const s = this.state;
-    return s.stage === 'done' && s.result?.via === 'trial' && s.result.outcome === 'loss' && !s.appeal && !!s.trial;
+    // The Court of Appeal is the last word in this game: its decisions aren't appealed.
+    return s.stage === 'done' && s.result?.via === 'trial' && s.result.outcome === 'loss' && !s.appeal && !!s.trial && this.c.court !== 'appeal';
   }
 
   appealGrounds(): AppealGround[] {
