@@ -70,4 +70,4 @@ Achterberg and Duquette are senior colleagues down the hall.
 | --- | --- |
 | **Lorna Feist** | Legal aid defence. Grinder. Knows every client by name. First case c1-01. |
 | **Ines Haldane** | Private defence. Showman. Wins on cross. First case c1-02. |
-| **Gideon Marr** | Big-firm defence. Technician. Bills in six-minute units, objects in three. |
+| **Gideon Marr** | Big-firm defence. Technician. Bills in six-minute units, objects in three. First case c1-03. |
