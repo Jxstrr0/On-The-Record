@@ -68,7 +68,23 @@ own read of the diff is the real check.
   `Jxstrr0/longlight-assets` under `files/ontherecord/`, served from
   `https://assets.longlight.games/ontherecord/`. Kelbo OK'd the game loading
   from that host on 3 December 2026 (voice lines first, in `voice/`, named by
-  line ID). It is the game's only outside host.
+  line ID). It is the game's only outside host for files. The one outside
+  script is Cloudflare Web Analytics, the cookieless visit counter at the end
+  of `index.html`, like every Longlight game (4 December 2026).
+- **Page policy:** the build writes a Content-Security-Policy into
+  `dist/index.html` (`scripts/page-policy.mjs`, run by `npm run build`). The
+  browser refuses anything not on it, so a new outside address, or a new kind
+  of thing the page loads, must be added there in the same PR and played
+  through on a phone-sized screen with the 3D on. `npm run dev` has no policy.
+  It allows `'unsafe-eval'` only because three.js's KTX2 texture transcoder
+  needs it.
+- **Save safety:** a save can come from anyone (a pasted code, a hand-edited
+  phone). `tidyCareer` (`game/rules/career.ts`) rebuilds every career read
+  from storage or a code field by field: unknown fields and broken record
+  entries are dropped, numbers must be real and in range, and `__proto__`
+  never comes across. A new field in the career needs a line there.
+  `tests/save-safety.test.ts` covers it. The interface never uses
+  `innerHTML`; keep it that way.
 - **Look:** realistic 3D, modern glass, fixed cameras. The interface uses the
   Longlight brand: Space Grotesk (self-hosted in `public/fonts/`), clay
   `#D97757`, purple `#7B3FC4`, slate `#141413`, ivory `#FAF9F5`, lilac

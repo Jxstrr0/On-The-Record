@@ -44,6 +44,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.83.3.1.** Studio security setup (no change to play):
+  the built page carries a Content-Security-Policy
+  (`scripts/page-policy.mjs`), every saved career and pasted code is rebuilt
+  field by field before use (`tidyCareer`), the cookieless visit counter is
+  on like the other Longlight games, Dependabot proposes one grouped
+  update a month (npm and the workflow actions), and `.env` files are
+  git-ignored.
+
 - **4 December 2026, 0.83.3.0.** 24 new people with faces of their own
   join the shared witness pool (MakeHuman, free, CC0): old, middle-aged and
   young women and men in sweaters, polos, a turtleneck, a shift dress,

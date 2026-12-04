@@ -4,7 +4,7 @@
 // write is wrapped: private windows and full storage must never crash the
 // game.
 
-import { newCareer, type Career, type SavedRun } from '../rules/career.ts';
+import { newCareer, tidyCareer, type Career, type SavedRun } from '../rules/career.ts';
 
 export type { SavedRun } from '../rules/career.ts';
 
@@ -16,8 +16,10 @@ export function loadCareer(): Career {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
-      const career = JSON.parse(raw) as Career;
-      if (career?.v === 1 && Array.isArray(career.record)) return career;
+      // Rebuilt field by field (game/rules/career.ts tidyCareer): a hand-edited
+      // save can't carry anything the game doesn't know into the screens.
+      const career = tidyCareer(JSON.parse(raw));
+      if (career) return career;
     }
     // Carry over a case started before careers existed.
     const career = newCareer();
