@@ -24,14 +24,17 @@ export interface PersonManifest {
 }
 
 export interface LooksManifest {
-  /** <id>_looks.png: body texture's mask on the left half, head's on the
-   *  right; red = top, green = bottom, blue = hair */
-  mask: string;
+  /** A Rocketbox pool body: <id>_looks.png, the body texture's mask on the
+   *  left half, the head's on the right; red = top, green = bottom, blue = hair */
+  mask?: string;
   /** material names: body, head and (if the hair can change) the hair cards */
-  materials: { body: string; head: string; hair?: string };
+  materials?: { body: string; head: string; hair?: string };
+  /** A MakeHuman pool body (art/people/makehuman.py): every garment is its
+   *  own material, so each region is a list of whole materials, no mask */
+  parts?: { top?: string[]; bottom?: string[]; hair?: string[]; brows?: string[] };
   /** each region's average linear brightness in the original texture; a
    *  region that's missing can't change colour */
-  lum: { top?: number; collar?: number; bottom?: number; hair?: number; backHair?: number; hairCards?: number };
+  lum: { top?: number; collar?: number; bottom?: number; hair?: number; backHair?: number; hairCards?: number; brows?: number };
 }
 
 /** A character's clothes and hair, as #rrggbb (art/people/casting.json). */
@@ -413,6 +416,12 @@ export class Person {
  *  body's own clothes, which is fine). */
 export async function dressPerson(root: THREE.Object3D, dir: string, looks: LooksManifest, look: Look): Promise<THREE.Texture | null> {
   if (!look.top && !look.bottom && !look.hair) return null;
+  if (looks.parts) {
+    dressParts(root, looks.parts, looks.lum, look);
+    return null;
+  }
+  if (!looks.mask || !looks.materials) return null;
+  const materials = looks.materials;
   const mask = await new THREE.TextureLoader().loadAsync(`${dir}people/${looks.mask}`).catch(() => null);
   if (!mask) return null;
   mask.flipY = false; // the same UV layout as the glTF's own textures
@@ -423,9 +432,9 @@ export async function dressPerson(root: THREE.Object3D, dir: string, looks: Look
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const m = mesh.material as THREE.MeshStandardMaterial;
-    if (m.name === looks.materials.body) dressMaterial(m, looks, look, mask, 0);
-    else if (m.name === looks.materials.head) dressMaterial(m, looks, look, mask, 0.5);
-    else if (m.name === looks.materials.hair && look.hair && looks.lum.hairCards) dressHairCards(m, looks.lum.hairCards, look.hair);
+    if (m.name === materials.body) dressMaterial(m, looks, look, mask, 0);
+    else if (m.name === materials.head) dressMaterial(m, looks, look, mask, 0.5);
+    else if (m.name === materials.hair && look.hair && looks.lum.hairCards) dressHairCards(m, looks.lum.hairCards, look.hair);
   });
   return mask;
 }
@@ -506,6 +515,37 @@ function dressHairCards(m: THREE.MeshStandardMaterial, avg: number, hex: string)
       .replace('#include <map_fragment>', `#include <map_fragment>\ndiffuseColor.rgb = lookHair * lookShade(diffuseColor.rgb, lookAvg, ${HAIR_K});`);
   };
   m.customProgramCacheKey = () => 'look-hair';
+  m.needsUpdate = true;
+}
+
+/** A MakeHuman pool body: each listed material takes its region's colour
+ *  whole, keeping its folds or strands (lookShade). Brows follow the hair, a
+ *  shade darker. */
+function dressParts(root: THREE.Object3D, parts: NonNullable<LooksManifest['parts']>, lum: LooksManifest['lum'], look: Look): void {
+  const jobs: { names: string[] | undefined; hex: string | undefined; avg: number | undefined; k: string; gain: number }[] = [
+    { names: parts.top, hex: look.top, avg: lum.top, k: CLOTH_K, gain: 1 },
+    { names: parts.bottom, hex: look.bottom, avg: lum.bottom, k: CLOTH_K, gain: 1 },
+    { names: parts.hair, hex: look.hair, avg: lum.hair, k: HAIR_K, gain: HAIR_GAIN },
+    { names: parts.brows, hex: look.hair, avg: lum.brows, k: HAIR_K, gain: HAIR_GAIN * 0.85 },
+  ];
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const m = mesh.material as THREE.MeshStandardMaterial;
+    const job = jobs.find((j) => j.names?.includes(m.name));
+    if (job?.hex && job.avg) dressWhole(m, job.avg, job.hex, job.k, job.gain);
+  });
+}
+
+function dressWhole(m: THREE.MeshStandardMaterial, avg: number, hex: string, k: string, gain: number): void {
+  const uniforms = { lookColour: { value: new THREE.Color(hex).multiplyScalar(gain) }, lookAvg: { value: avg } };
+  m.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\nuniform vec3 lookColour;\nuniform float lookAvg;\n${SHADE}`)
+      .replace('#include <map_fragment>', `#include <map_fragment>\ndiffuseColor.rgb = lookColour * lookShade(diffuseColor.rgb, lookAvg, ${k});`);
+  };
+  m.customProgramCacheKey = () => `look-whole-${k}`;
   m.needsUpdate = true;
 }
 
