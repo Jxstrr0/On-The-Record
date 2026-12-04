@@ -5,10 +5,11 @@ player presides over the cases that already exist: rules on objections and
 motions, charges juries, decides judge-alone trials, and is scored on whether
 those rulings survive appeal. It reuses every case, room and voice line.
 
-Written 4 December 2026. Kelbo made the three design choices the same day:
-a judge's career from the bottom (section 3), rulings plus running the
-courtroom (section 4), and the issues board hidden in judge-alone trials,
-with a bench book instead (section 6).
+Written 4 December 2026. Kelbo made the design choices the same day: a
+judge's career from the bottom (section 3), rulings plus running the
+courtroom (section 4), the issues board hidden in judge-alone trials, with a
+bench book instead (section 6), and improper questions written for the bench
+only, so the judge has enough to rule on (section 9).
 
 ---
 
@@ -253,6 +254,12 @@ New writing is small, because the cases already exist:
   by every case).
 - Who takes the empty chair in each case: a small table in
   `cases/career/bench.json`, checked by the validator.
+- **Bench-only questions** (Kelbo's choice, 4 December 2026): about four
+  improper questions per case, roughly two for each side, that only AI
+  counsel ask and only in front of the player's bench (`"bench": true`,
+  rules in `docs/CASE-FORMAT.md`). Career trials never offer them, so career
+  balance doesn't move. Text only, no voice. Written one stage at a time,
+  with a balance check before the next stage.
 
 ## 10. Voice and money
 
@@ -297,9 +304,15 @@ Each step is its own pull request, merged on green:
    appeal of a judge; judge bots and tests. **Done (0.90.0.0)**, in the
    engine only (screens are step 7). What it found: the cases were written
    for lawyers and hold under one improper question each, so a judge rules
-   on about 1.6 objections a trial (`node tools/bench.ts`). How to give the
-   bench more to rule on is a question for Kelbo (more writing, or more
-   baseless objections from counsel).
+   on about 1.6 objections a trial (`node tools/bench.ts`). Kelbo chose to
+   write bench-only questions (section 9).
+   - **Bench-only questions, stage 1: done (0.90.2.0).** 48 questions in 13 stage 1
+     cases (the 14th already had plenty). In front of a new judge both tables also object to an improper
+     question at least 80% of the time, to a proper one 12% of the time, and
+     risk improper questions more readily (`TUNING.bench`). Stage 1 now
+     gives 2.8 to 4.8 rulings a trial (about 4.2 on average), and about half
+     of them should be sustained, so a judge can't win by always saying the
+     same thing. Stages 2 to 4 next, one at a time.
 2. Judge-alone verdicts with reasons, and the bench book.
 3. The jury charge.
 4. Running the courtroom and the fairness count.

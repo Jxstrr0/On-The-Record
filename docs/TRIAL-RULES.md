@@ -421,8 +421,13 @@ of the plan is in the engine, with no screens yet:
   sustains or overrules (`{ type: 'rule', sustain }`). Overruling a proper
   objection, or sustaining one the question didn't deserve, is an error.
   The judge's random `errorRate` is off: the only errors are the player's.
-  In front of the bench both tables object to proper questions at least 8%
-  of the time (`TUNING.bench.frivolous`), so there's something to overrule.
+  In front of the bench both tables object to improper questions at least
+  80% of the time and to proper ones at least 12% of the time, and risk
+  improper questions more readily (`TUNING.bench`), so there's something to
+  sustain and something to overrule.
+- **Bench-only questions.** Some cases carry improper questions marked
+  `"bench": true` (`docs/CASE-FORMAT.md`). AI counsel may ask them only in
+  front of the player's bench; a career trial never offers them.
   The judge is silent, like the player as counsel: rulings are text only
   (speaker `bench`).
 - **The appeal.** The losing side appeals on the judge's errors against it,

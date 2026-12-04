@@ -510,6 +510,20 @@
             "c1-01.cross.feist.02",
             "c1-01.cross.brisbois.02"
           ]
+        },
+        {
+          "id": "ing-bench-resold",
+          "kind": "question",
+          "topic": "Whether the thief sold it on",
+          "lines": [
+            "c1-01.bench.feist.02",
+            "c1-01.bench.brisbois.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -555,6 +569,19 @@
             "c1-01.direct.player.06",
             "c1-01.direct.abbey.03"
           ]
+        },
+        {
+          "id": "nel-bench-same",
+          "topic": "Whether it was the same man",
+          "lines": [
+            "c1-01.bench.player.01",
+            "c1-01.bench.abbey.01"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -674,6 +701,19 @@
             "c1-01.direct.player.10",
             "c1-01.direct.reyes.04"
           ]
+        },
+        {
+          "id": "rey-bench-nurses",
+          "topic": "What the other nurses told him",
+          "lines": [
+            "c1-01.bench.player.02",
+            "c1-01.bench.reyes.01"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -850,6 +890,19 @@
             "c1-01.direct.feist.03",
             "c1-01.direct.pruden.03"
           ]
+        },
+        {
+          "id": "pru-bench-buddy",
+          "topic": "What his friend said about the seller",
+          "lines": [
+            "c1-01.bench.feist.01",
+            "c1-01.bench.pruden.01"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -915,6 +968,20 @@
             "c1-01.cross.player.04",
             "c1-01.cross.pruden.05"
           ]
+        },
+        {
+          "id": "pru-bench-fired",
+          "kind": "question",
+          "topic": "Losing his last job",
+          "lines": [
+            "c1-01.bench.player.03",
+            "c1-01.bench.pruden.02"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "objection": "relevance",
+          "bench": true
         }
       ],
       "broken": {
@@ -1791,6 +1858,56 @@
       "id": "c1-01.outcome.crake.04",
       "speaker": "crake",
       "text": "Better to withdraw than to run a case that shouldn't be run. Just be sure that's what this was, and tell Inge Brisbois yourself."
+    },
+    {
+      "id": "c1-01.bench.player.01",
+      "speaker": "player",
+      "text": "The man the police brought back to the corner was the same man you saw cut that lock, wasn't he?"
+    },
+    {
+      "id": "c1-01.bench.abbey.01",
+      "speaker": "abbey",
+      "text": "Yes. The same man."
+    },
+    {
+      "id": "c1-01.bench.player.02",
+      "speaker": "player",
+      "text": "What did the other nurses on shift tell you about the man at the rack?"
+    },
+    {
+      "id": "c1-01.bench.reyes.01",
+      "speaker": "reyes",
+      "text": "Two of them said a man in a red hoodie had been hanging around the staff rack all week."
+    },
+    {
+      "id": "c1-01.bench.feist.01",
+      "speaker": "feist",
+      "text": "What did your buddy say when you showed him the bike?"
+    },
+    {
+      "id": "c1-01.bench.pruden.01",
+      "speaker": "pruden",
+      "text": "He said, two hundred? Lucky. That guy by the truck sells stuff all the time."
+    },
+    {
+      "id": "c1-01.bench.feist.02",
+      "speaker": "feist",
+      "text": "Ms. Brisbois, isn't it likely whoever cut your lock had sold the bike on within the hour?"
+    },
+    {
+      "id": "c1-01.bench.brisbois.01",
+      "speaker": "brisbois",
+      "text": "I suppose. That's what they do, isn't it? I don't know."
+    },
+    {
+      "id": "c1-01.bench.player.03",
+      "speaker": "player",
+      "text": "You were let go from your last job, weren't you, Mr. Pruden?"
+    },
+    {
+      "id": "c1-01.bench.pruden.02",
+      "speaker": "pruden",
+      "text": "What's that got to do with a bike? Yeah. I was late too many times."
     }
   ],
   "memento": {

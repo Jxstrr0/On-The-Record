@@ -808,6 +808,20 @@
             "d1-01.cross.player.13",
             "d1-01.cross.reyes.07"
           ]
+        },
+        {
+          "id": "reyes-bench-canvass",
+          "kind": "question",
+          "topic": "What the neighbours told him",
+          "lines": [
+            "d1-01.bench.player.01",
+            "d1-01.bench.reyes.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -916,6 +930,20 @@
           "holdLines": [
             "d1-01.cross.haddad.03"
           ]
+        },
+        {
+          "id": "haddad-bench-side",
+          "kind": "question",
+          "topic": "Whether he switched off his app",
+          "lines": [
+            "d1-01.bench.crake.01",
+            "d1-01.bench.haddad.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -2059,6 +2087,26 @@
       "id": "d1-01.outcome.amadi.03",
       "speaker": "amadi",
       "text": "We'll look at an appeal. And you'll look at what you missed. Both of those matter."
+    },
+    {
+      "id": "d1-01.bench.crake.01",
+      "speaker": "crake",
+      "text": "Drivers switch off the app to take a cash job on the side, don't they? He probably did that night."
+    },
+    {
+      "id": "d1-01.bench.haddad.01",
+      "speaker": "haddad",
+      "text": "Some do. I've no reason to think he did."
+    },
+    {
+      "id": "d1-01.bench.player.01",
+      "speaker": "player",
+      "text": "When you canvassed Gault Street, what did the neighbours tell you?"
+    },
+    {
+      "id": "d1-01.bench.reyes.01",
+      "speaker": "reyes",
+      "text": "One of them said kids had been smashing car windows up and down the street all month."
     }
   ],
   "memento": {

@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { BenchSitting, backed, benchable, benchPrep, pendingRuling, sitCase } from '../game/rules/bench.ts';
 import { playTrial } from '../game/rules/bots.ts';
 import { expand } from '../game/rules/shared.ts';
+import { validateCase } from '../game/rules/validate.ts';
 import { BENCH_SPEAKER } from '../game/rules/trial.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
 
@@ -165,5 +166,57 @@ describe('bench mode', () => {
     const t = playTrial(c, benchPrep(c, 'career'), 'career', 'average');
     expect(t.state.bench).toBeUndefined();
     expect(t.state.log.some((e) => e.speaker === BENCH_SPEAKER)).toBe(false);
+  });
+
+  describe('bench-only questions', () => {
+    const benchIds = (c: CaseFile): Set<string> =>
+      new Set(c.witnesses.flatMap((w) => [...w.direct, ...w.cross]).filter((q) => q.bench).map((q) => q.id));
+    const withBench = cases.filter((c) => benchIds(c).size > 0);
+
+    it('are written for the stage 1 cases', () => {
+      expect(withBench.length).toBeGreaterThanOrEqual(13);
+    });
+
+    it('are never asked in a career trial', () => {
+      for (const c of withBench) {
+        const ids = benchIds(c);
+        for (const policy of ['expert', 'average', 'random'] as const) {
+          for (const seed of ['p', 'q', 'r']) {
+            const t = playTrial(c, benchPrep(c, seed), seed, policy);
+            for (const r of t.state.record) expect(ids.has(r.replace(/^said:/, '')), `${c.id} ${r}`).toBe(false);
+            expect(t.state.log.some((e) => e.lineId?.includes('.bench.')), c.id).toBe(false);
+          }
+        }
+      }
+    });
+
+    it('are asked from the bench, and nearly always objected to', () => {
+      let asked = 0;
+      let objected = 0;
+      for (const c of withBench) {
+        const ids = benchIds(c);
+        for (const seed of ['a', 'b', 'c']) {
+          const s = sitCase(c, seed, 'perfect');
+          if ((s.state.trial?.log ?? []).some((e) => e.lineId?.includes('.bench.'))) asked++;
+          objected += s.rulings().filter((r) => ids.has(r.item)).length;
+        }
+      }
+      expect(asked).toBeGreaterThan(withBench.length);
+      expect(objected).toBeGreaterThan(withBench.length);
+    });
+
+    it('the validator wants a ground, a plain cross question, and nothing depending on one', () => {
+      const c = JSON.parse(JSON.stringify(load('c1-01-bike-rack'))) as CaseFile;
+      expect(validateCase(c, { strict: false }).errors).toEqual([]);
+      const d = c.witnesses.flatMap((w) => w.direct).find((q) => q.bench)!;
+      const x = c.witnesses.flatMap((w) => w.cross).find((q) => q.bench)!;
+      delete d.objection;
+      x.objection = 'leading';
+      c.closing[0]!.needs.push(`said:${x.id}`);
+      const errors = validateCase(c, { strict: false }).errors.join('\n');
+      expect(errors).toContain('must be improper on a ground');
+      expect(errors).toContain('counsel may lead on cross');
+      expect(errors).toContain(`needs "said:${x.id}"`);
+    });
   });
 });

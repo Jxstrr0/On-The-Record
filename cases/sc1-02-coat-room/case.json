@@ -106,6 +106,19 @@
           "effects": {
             "selfdef": 6
           }
+        },
+        {
+          "id": "maw-bench-why",
+          "topic": "Why Mr. Kuzyk followed him",
+          "lines": [
+            "sc1-02.bench.claim.02",
+            "sc1-02.bench.mawhinney.01"
+          ],
+          "effects": {
+            "selfdef": 7
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -222,6 +235,19 @@
             "ev:warning"
           ],
           "excludedBy": "exclude-warning"
+        },
+        {
+          "id": "men-bench-talk",
+          "topic": "What the curlers said afterward",
+          "lines": [
+            "sc1-02.bench.claim.01",
+            "sc1-02.bench.mendes.01"
+          ],
+          "effects": {
+            "selfdef": 7
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -330,6 +356,19 @@
           "requires": [
             "fact:full-text"
           ]
+        },
+        {
+          "id": "kuz-bench-meant",
+          "topic": "What Mr. Mawhinney meant to do with the broom",
+          "lines": [
+            "sc1-02.bench.defence.02",
+            "sc1-02.bench.kuzyk.01"
+          ],
+          "effects": {
+            "selfdef": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -448,6 +487,19 @@
           "effects": {
             "selfdef": -2
           }
+        },
+        {
+          "id": "oak-bench-first",
+          "topic": "That Mr. Mawhinney struck first",
+          "lines": [
+            "sc1-02.bench.defence.01",
+            "sc1-02.bench.oakes.01"
+          ],
+          "effects": {
+            "selfdef": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -1407,6 +1459,46 @@
       "id": "sc1-02.recall.marr.02",
       "speaker": "marr",
       "text": "Crown. Your second chance, and my client's first offence. Let's both be careful."
+    },
+    {
+      "id": "sc1-02.bench.claim.01",
+      "speaker": "claim",
+      "text": "What were the other curlers in the bar saying about Mr. Kuzyk afterward?"
+    },
+    {
+      "id": "sc1-02.bench.mendes.01",
+      "speaker": "mendes",
+      "text": "That Walt had been stewing all night and went in there to settle it."
+    },
+    {
+      "id": "sc1-02.bench.claim.02",
+      "speaker": "claim",
+      "text": "Why did Mr. Kuzyk follow you into the coat room?"
+    },
+    {
+      "id": "sc1-02.bench.mawhinney.01",
+      "speaker": "mawhinney",
+      "text": "To shut me up. He couldn't stand being called out in front of the bar."
+    },
+    {
+      "id": "sc1-02.bench.defence.01",
+      "speaker": "defence",
+      "text": "Mr. Mawhinney struck first, didn't he, before Mr. Kuzyk touched him?"
+    },
+    {
+      "id": "sc1-02.bench.oakes.01",
+      "speaker": "oakes",
+      "text": "He did."
+    },
+    {
+      "id": "sc1-02.bench.defence.02",
+      "speaker": "defence",
+      "text": "What was Mr. Mawhinney going to do with that broom?"
+    },
+    {
+      "id": "sc1-02.bench.kuzyk.01",
+      "speaker": "kuzyk",
+      "text": "Put me through the wall, if I'd let him."
     }
   ],
   "chairs": {

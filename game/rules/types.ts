@@ -103,6 +103,12 @@ export interface Testimony {
   requires?: Requires;
   /** If this motion is granted, the question can't be asked (its answer is excluded). */
   excludedBy?: string;
+  /**
+   * Bench mode only (docs/BENCH.md): an improper question written for the
+   * judge to rule on. AI counsel may ask it from the bench; career trials
+   * never offer it. It must have an `objection`.
+   */
+  bench?: boolean;
 }
 
 export type CrossKind = 'question' | 'press' | 'impeach';
@@ -125,6 +131,8 @@ export interface CrossLine {
   excludedBy?: string;
   /** Lines when a press fails and the witness holds firm. */
   holdLines?: string[];
+  /** Bench mode only: see `Testimony.bench`. Only a plain question can be one. */
+  bench?: boolean;
 }
 
 export interface Witness {

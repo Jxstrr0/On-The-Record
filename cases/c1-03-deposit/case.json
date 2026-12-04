@@ -489,6 +489,19 @@
             "c1-03.direct.player.04",
             "c1-03.direct.varga.04"
           ]
+        },
+        {
+          "id": "hil-bench-neighbours",
+          "topic": "What her neighbours told her",
+          "lines": [
+            "c1-03.bench.player.01",
+            "c1-03.bench.varga.01"
+          ],
+          "effects": {
+            "meant": 7
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -534,6 +547,20 @@
           "holdLines": [
             "c1-03.cross.varga.04"
           ]
+        },
+        {
+          "id": "hil-bench-others",
+          "kind": "question",
+          "topic": "Her trouble with other contractors",
+          "lines": [
+            "c1-03.bench.marr.02",
+            "c1-03.bench.varga.02"
+          ],
+          "effects": {
+            "meant": -4
+          },
+          "objection": "relevance",
+          "bench": true
         }
       ]
     },
@@ -583,6 +610,19 @@
             "c1-03.direct.player.07",
             "c1-03.direct.purcell.03"
           ]
+        },
+        {
+          "id": "pur-bench-view",
+          "topic": "Whether he ever meant to do the work",
+          "lines": [
+            "c1-03.bench.player.02",
+            "c1-03.bench.purcell.01"
+          ],
+          "effects": {
+            "meant": 6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -674,6 +714,19 @@
             "c1-03.direct.player.10",
             "c1-03.direct.sutter.03"
           ]
+        },
+        {
+          "id": "nor-bench-knew",
+          "topic": "Whether he knew he had no credit",
+          "lines": [
+            "c1-03.bench.player.03",
+            "c1-03.bench.sutter.01"
+          ],
+          "effects": {
+            "meant": 6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -791,6 +844,19 @@
             "c1-03.direct.marr.03",
             "c1-03.direct.sandvik.03"
           ]
+        },
+        {
+          "id": "san-bench-port",
+          "topic": "What his tile supplier told him",
+          "lines": [
+            "c1-03.bench.marr.01",
+            "c1-03.bench.sandvik.01"
+          ],
+          "effects": {
+            "meant": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -1792,6 +1858,56 @@
       "id": "c1-03.outcome.crake.04",
       "speaker": "crake",
       "text": "Withdrawing is honest when the file can't hold. Ask yourself whether this one couldn't."
+    },
+    {
+      "id": "c1-03.bench.player.01",
+      "speaker": "player",
+      "text": "What did your neighbours tell you about Mr. Sandvik?"
+    },
+    {
+      "id": "c1-03.bench.varga.01",
+      "speaker": "varga",
+      "text": "That he'd done the same thing on our street before. Taken the money and vanished."
+    },
+    {
+      "id": "c1-03.bench.player.02",
+      "speaker": "player",
+      "text": "In your view, Detective, did he ever mean to do that bathroom?"
+    },
+    {
+      "id": "c1-03.bench.purcell.01",
+      "speaker": "purcell",
+      "text": "No. I don't believe he ever did."
+    },
+    {
+      "id": "c1-03.bench.player.03",
+      "speaker": "player",
+      "text": "And he knew full well he couldn't buy a single tile on credit, didn't he?"
+    },
+    {
+      "id": "c1-03.bench.sutter.01",
+      "speaker": "sutter",
+      "text": "He knew. We told him in August."
+    },
+    {
+      "id": "c1-03.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did your tile supplier tell you about the order?"
+    },
+    {
+      "id": "c1-03.bench.sandvik.01",
+      "speaker": "sandvik",
+      "text": "That it was stuck at the port in Vancouver. Six weeks, maybe eight."
+    },
+    {
+      "id": "c1-03.bench.marr.02",
+      "speaker": "marr",
+      "text": "You've had trouble with other contractors over the years, haven't you, Mrs. Varga?"
+    },
+    {
+      "id": "c1-03.bench.varga.02",
+      "speaker": "varga",
+      "text": "Two. And they did the work in the end."
     }
   ],
   "memento": {

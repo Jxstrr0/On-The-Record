@@ -741,6 +741,20 @@
           "holdLines": [
             "d1-02.cross.bly.06"
           ]
+        },
+        {
+          "id": "bly-bench-thought",
+          "kind": "question",
+          "topic": "What Ms. Pelletier thought when the screen went green",
+          "lines": [
+            "d1-02.bench.player.01",
+            "d1-02.bench.bly.01"
+          ],
+          "effects": {
+            "knowledge": -6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -804,6 +818,20 @@
             "d1-02.direct.achterberg.13",
             "d1-02.direct.natarajan.04"
           ]
+        },
+        {
+          "id": "nat-bench-voss",
+          "topic": "What Mr. Voss told her at the store",
+          "lines": [
+            "d1-02.bench.achterberg.01",
+            "d1-02.bench.natarajan.01"
+          ],
+          "effects": {
+            "knowledge": 5,
+            "intent": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -2241,6 +2269,26 @@
       "id": "d1-02.outcome.amadi.02",
       "speaker": "amadi",
       "text": "Lisle convicts quickly and the Court of Appeal reads slowly. Read the transcript tonight."
+    },
+    {
+      "id": "d1-02.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "When you arrived, what did Mr. Voss tell you?"
+    },
+    {
+      "id": "d1-02.bench.natarajan.01",
+      "speaker": "natarajan",
+      "text": "That he watched her tuck the heater under the cart and walk straight past the tills. He said she'd done it before."
+    },
+    {
+      "id": "d1-02.bench.player.01",
+      "speaker": "player",
+      "text": "When the screen went green, what was going through Ms. Pelletier's mind?"
+    },
+    {
+      "id": "d1-02.bench.bly.01",
+      "speaker": "bly",
+      "text": "She thought she was done. She looked relieved, honestly. She said thanks and tapped her card."
     }
   ],
   "memento": {

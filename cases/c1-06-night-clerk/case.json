@@ -527,6 +527,19 @@
             "c1-06.direct.player.03",
             "c1-06.direct.wierzba.03"
           ]
+        },
+        {
+          "id": "tom-bench-showed",
+          "topic": "That he showed the knife to get the money",
+          "lines": [
+            "c1-06.bench.player.01",
+            "c1-06.bench.wierzba.01"
+          ],
+          "effects": {
+            "taking": 6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -815,6 +828,32 @@
             "c1-06.direct.player.07",
             "c1-06.direct.reyes.04"
           ]
+        },
+        {
+          "id": "rey-bench-owner",
+          "topic": "What the store owner told him",
+          "lines": [
+            "c1-06.bench.player.02",
+            "c1-06.bench.reyes.01"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "objection": "hearsay",
+          "bench": true
+        },
+        {
+          "id": "rey-bench-doubt",
+          "topic": "Whether he was the robber",
+          "lines": [
+            "c1-06.bench.player.03",
+            "c1-06.bench.reyes.02"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -879,6 +918,20 @@
           "holdLines": [
             "c1-06.cross.reyes.05"
           ]
+        },
+        {
+          "id": "rey-bench-report",
+          "kind": "question",
+          "topic": "A late report on another file",
+          "lines": [
+            "c1-06.bench.marr.03",
+            "c1-06.bench.reyes.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "objection": "relevance",
+          "bench": true
         }
       ],
       "broken": {
@@ -918,6 +971,32 @@
             "c1-06.direct.marr.02",
             "c1-06.direct.gauthier.02"
           ]
+        },
+        {
+          "id": "lex-bench-told",
+          "topic": "What Brett told her that night",
+          "lines": [
+            "c1-06.bench.marr.01",
+            "c1-06.bench.gauthier.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "hearsay",
+          "bench": true
+        },
+        {
+          "id": "lex-bench-whole",
+          "topic": "That he never left during the game",
+          "lines": [
+            "c1-06.bench.marr.02",
+            "c1-06.bench.gauthier.02"
+          ],
+          "effects": {
+            "identity": -7
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -981,6 +1060,20 @@
           "holdLines": [
             "c1-06.cross.gauthier.05"
           ]
+        },
+        {
+          "id": "lex-bench-really",
+          "kind": "question",
+          "topic": "What Brett was really doing when he went out",
+          "lines": [
+            "c1-06.bench.player.04",
+            "c1-06.bench.gauthier.03"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -1957,6 +2050,76 @@
       "speaker": "marr",
       "text": "We meet again. I'll try to be as brief as last time.",
       "emotion": "smug"
+    },
+    {
+      "id": "c1-06.bench.player.01",
+      "speaker": "player",
+      "text": "And he held that knife where you could see it, to make you open the till, didn't he?"
+    },
+    {
+      "id": "c1-06.bench.wierzba.01",
+      "speaker": "wierzba",
+      "text": "Yes. So I'd open it."
+    },
+    {
+      "id": "c1-06.bench.player.02",
+      "speaker": "player",
+      "text": "What did the store owner tell you about the accused?"
+    },
+    {
+      "id": "c1-06.bench.reyes.01",
+      "speaker": "reyes",
+      "text": "That he'd been in twice that week, looking at the till, and left without buying anything."
+    },
+    {
+      "id": "c1-06.bench.player.03",
+      "speaker": "player",
+      "text": "Constable, was the man you stopped the robber?"
+    },
+    {
+      "id": "c1-06.bench.reyes.02",
+      "speaker": "reyes",
+      "text": "I've no doubt. None."
+    },
+    {
+      "id": "c1-06.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did Brett tell you when he finally got home that night?"
+    },
+    {
+      "id": "c1-06.bench.gauthier.01",
+      "speaker": "gauthier",
+      "text": "He said the cops stopped him for nothing. For walking."
+    },
+    {
+      "id": "c1-06.bench.marr.02",
+      "speaker": "marr",
+      "text": "He was on your couch the whole time the game was on, wasn't he? He never left until it ended."
+    },
+    {
+      "id": "c1-06.bench.gauthier.02",
+      "speaker": "gauthier",
+      "text": "The whole game. Yes."
+    },
+    {
+      "id": "c1-06.bench.marr.03",
+      "speaker": "marr",
+      "text": "Constable, you were disciplined last year over a late report on another file, weren't you?"
+    },
+    {
+      "id": "c1-06.bench.reyes.03",
+      "speaker": "reyes",
+      "text": "A late report. Yes. It was dealt with."
+    },
+    {
+      "id": "c1-06.bench.player.04",
+      "speaker": "player",
+      "text": "When Brett went out for smokes, what was he really doing out there?"
+    },
+    {
+      "id": "c1-06.bench.gauthier.03",
+      "speaker": "gauthier",
+      "text": "I couldn't tell you. I didn't go with him, and I wasn't watching the clock."
     }
   ],
   "recall": [
