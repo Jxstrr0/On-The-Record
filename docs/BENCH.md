@@ -312,7 +312,13 @@ Each step is its own pull request, merged on green:
      risk improper questions more readily (`TUNING.bench`). Stage 1 now
      gives 2.8 to 4.8 rulings a trial (about 4.2 on average), and about half
      of them should be sustained, so a judge can't win by always saying the
-     same thing. Stages 2 to 4 next, one at a time.
+     same thing.
+   - **Stage 2: done (0.90.3.0).** 80 questions in 21 of the 22 stage 2
+     cases (Swallow already had plenty). About 3.9 rulings a trial, 46%
+     of them to be sustained. A lesson for the later stages: counsel with
+     only a few action points spend them on their strongest proper
+     questions, so a bench-only question works best on cross, where the
+     asking side's other choices are weak. Stages 3 and 4 next.
 2. Judge-alone verdicts with reasons, and the bench book.
 3. The jury charge.
 4. Running the courtroom and the fairness count.

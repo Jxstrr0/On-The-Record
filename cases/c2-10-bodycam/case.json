@@ -570,6 +570,19 @@
           "requires": [
             "granted:adverse-reyes"
           ]
+        },
+        {
+          "id": "rey-bench-clerk",
+          "topic": "What the store clerk told him",
+          "lines": [
+            "c2-10.bench.player.01",
+            "c2-10.bench.reyes.01"
+          ],
+          "effects": {
+            "excess": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -616,6 +629,20 @@
           "holdLines": [
             "c2-10.cross.reyes.04"
           ]
+        },
+        {
+          "id": "rey-bench-rattled",
+          "kind": "question",
+          "topic": "How Kell felt after the vest grab",
+          "lines": [
+            "c2-10.bench.marr.02",
+            "c2-10.bench.reyes.02"
+          ],
+          "effects": {
+            "excess": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -698,6 +725,20 @@
           "effects": {
             "injury": -2
           }
+        },
+        {
+          "id": "ade-bench-guess",
+          "kind": "question",
+          "topic": "What he thinks happened on the sidewalk",
+          "lines": [
+            "c2-10.bench.marr.01",
+            "c2-10.bench.adeyemi.01"
+          ],
+          "effects": {
+            "excess": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -932,6 +973,21 @@
           "requires": [
             "fact:hask-trained"
           ]
+        },
+        {
+          "id": "has-bench-camera",
+          "kind": "question",
+          "topic": "Why Kell's camera went off",
+          "lines": [
+            "c2-10.bench.player.02",
+            "c2-10.bench.hask.01"
+          ],
+          "effects": {
+            "force": 4,
+            "excess": 3
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1843,6 +1899,46 @@
       "id": "c2-10.recall.marr.03",
       "speaker": "marr",
       "text": "You've taken my offers before. This one comes with the association's compliments."
+    },
+    {
+      "id": "c2-10.bench.player.01",
+      "speaker": "player",
+      "text": "What did the store clerk tell you she saw?"
+    },
+    {
+      "id": "c2-10.bench.reyes.01",
+      "speaker": "reyes",
+      "text": "That Mr. Thorsby was face down and cuffed when Bryce dropped his knee."
+    },
+    {
+      "id": "c2-10.bench.player.02",
+      "speaker": "player",
+      "text": "Why did Constable Kell's camera go off just before that arrest, Sergeant?"
+    },
+    {
+      "id": "c2-10.bench.hask.01",
+      "speaker": "hask",
+      "text": "If I had to guess, Counsel, because he didn't want it on. I hope I'm wrong."
+    },
+    {
+      "id": "c2-10.bench.marr.01",
+      "speaker": "marr",
+      "text": "What do you think happened on that sidewalk, Doctor?"
+    },
+    {
+      "id": "c2-10.bench.adeyemi.01",
+      "speaker": "adeyemi",
+      "text": "I can only guess, Counsel. Arrests get rough. Things happen fast."
+    },
+    {
+      "id": "c2-10.bench.marr.02",
+      "speaker": "marr",
+      "text": "How was Constable Kell feeling, after Mr. Thorsby grabbed his vest?"
+    },
+    {
+      "id": "c2-10.bench.reyes.02",
+      "speaker": "reyes",
+      "text": "Rattled, I'd say. Anybody would be."
     }
   ],
   "recall": [

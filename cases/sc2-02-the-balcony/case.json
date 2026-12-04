@@ -241,6 +241,20 @@
             "sc2-02.cross.defence.06",
             "sc2-02.cross.anand.02"
           ]
+        },
+        {
+          "id": "an-bench-shelter",
+          "kind": "question",
+          "topic": "What the shelter staff told her about Ruby",
+          "lines": [
+            "sc2-02.bench.defence.01",
+            "sc2-02.bench.anand.01"
+          ],
+          "effects": {
+            "hurt": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -316,6 +330,20 @@
             "sc2-02.cross.claim.02",
             "sc2-02.cross.shayla.02"
           ]
+        },
+        {
+          "id": "sh-bench-thought",
+          "kind": "question",
+          "topic": "What Dmitri thought would happen to Ruby",
+          "lines": [
+            "sc2-02.bench.claim.02",
+            "sc2-02.bench.shayla.01"
+          ],
+          "effects": {
+            "wilful": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -366,6 +394,19 @@
             "sc2-02.direct.defence.06",
             "sc2-02.direct.dmitri.03"
           ]
+        },
+        {
+          "id": "dm-bench-thought",
+          "topic": "That he thought the building would let her in",
+          "lines": [
+            "sc2-02.bench.defence.02",
+            "sc2-02.bench.dmitri.01"
+          ],
+          "effects": {
+            "wilful": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -2025,6 +2066,36 @@
       "id": "sc2-02.recall.feist.02",
       "speaker": "feist",
       "text": "Counsel. A second chance. I'd hate to waste it for you."
+    },
+    {
+      "id": "sc2-02.bench.claim.02",
+      "speaker": "claim",
+      "text": "When he read your text, what did Dmitri think would happen to Ruby that night?"
+    },
+    {
+      "id": "sc2-02.bench.shayla.01",
+      "speaker": "shayla",
+      "text": "Honestly? I think he hoped she'd tough it out."
+    },
+    {
+      "id": "sc2-02.bench.defence.01",
+      "speaker": "defence",
+      "text": "What did the shelter staff tell you about how Ruby was by morning?"
+    },
+    {
+      "id": "sc2-02.bench.anand.01",
+      "speaker": "anand",
+      "text": "That she was eating, wagging, and trying to steal the shelter cat's blanket."
+    },
+    {
+      "id": "sc2-02.bench.defence.02",
+      "speaker": "defence",
+      "text": "You truly believed the building would have someone let her in that night, didn't you?"
+    },
+    {
+      "id": "sc2-02.bench.dmitri.01",
+      "speaker": "dmitri",
+      "text": "Yes. I did."
     }
   ]
 }

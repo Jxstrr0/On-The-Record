@@ -664,6 +664,20 @@
           "effects": {
             "cause": -2
           }
+        },
+        {
+          "id": "dac-bench-minutes",
+          "kind": "question",
+          "topic": "What Bly did after the lanes booted",
+          "lines": [
+            "d2-04.bench.strand.01",
+            "d2-04.bench.dacosta.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -728,6 +742,20 @@
           "holdLines": [
             "d2-04.cross.rourke.03"
           ]
+        },
+        {
+          "id": "rou-bench-staff",
+          "kind": "question",
+          "topic": "What loss prevention staff said about his punches",
+          "lines": [
+            "d2-04.bench.strand.02",
+            "d2-04.bench.rourke.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -953,6 +981,20 @@
           "holdLines": [
             "d2-04.cross.ostapchuk.05"
           ]
+        },
+        {
+          "id": "ost-bench-timing",
+          "kind": "question",
+          "topic": "Why Voss opened the file when he did",
+          "lines": [
+            "d2-04.bench.player.01",
+            "d2-04.bench.ostapchuk.01"
+          ],
+          "effects": {
+            "cause": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -1897,6 +1939,36 @@
       "speaker": "voss",
       "text": "Counsel. Different case. I've read the journal this time.",
       "emotion": "stern"
+    },
+    {
+      "id": "d2-04.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Mr. Voss opened this file two weeks after the Pelletier trial?"
+    },
+    {
+      "id": "d2-04.bench.ostapchuk.01",
+      "speaker": "ostapchuk",
+      "text": "I couldn't say. The timing doesn't look good, I'll grant you that."
+    },
+    {
+      "id": "d2-04.bench.strand.01",
+      "speaker": "strand",
+      "text": "What do you think Mr. Bly did with the rest of those minutes, once the lanes were up?"
+    },
+    {
+      "id": "d2-04.bench.dacosta.01",
+      "speaker": "dacosta",
+      "text": "Could've been anything. Coffee, his phone. The machines don't say."
+    },
+    {
+      "id": "d2-04.bench.strand.02",
+      "speaker": "strand",
+      "text": "What did the others in loss prevention say about Mr. Bly's early punches?"
+    },
+    {
+      "id": "d2-04.bench.rourke.01",
+      "speaker": "rourke",
+      "text": "That he was always in early. One or two thought he was padding his hours."
     }
   ],
   "recall": [

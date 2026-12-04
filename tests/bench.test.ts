@@ -173,8 +173,8 @@ describe('bench mode', () => {
       new Set(c.witnesses.flatMap((w) => [...w.direct, ...w.cross]).filter((q) => q.bench).map((q) => q.id));
     const withBench = cases.filter((c) => benchIds(c).size > 0);
 
-    it('are written for the stage 1 cases', () => {
-      expect(withBench.length).toBeGreaterThanOrEqual(13);
+    it('are written for the stage 1 and 2 cases', () => {
+      expect(withBench.length).toBeGreaterThanOrEqual(34);
     });
 
     it('are never asked in a career trial', () => {

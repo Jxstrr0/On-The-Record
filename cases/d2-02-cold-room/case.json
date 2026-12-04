@@ -641,6 +641,20 @@
           "requires": [
             "fact:crate"
           ]
+        },
+        {
+          "id": "woz-bench-long",
+          "kind": "question",
+          "topic": "How long the door stayed propped",
+          "lines": [
+            "d2-02.bench.strand.01",
+            "d2-02.bench.wozniak.01"
+          ],
+          "effects": {
+            "compressor": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -708,6 +722,20 @@
           "holdLines": [
             "d2-02.cross.lacasse.03"
           ]
+        },
+        {
+          "id": "lac-bench-tenants",
+          "kind": "question",
+          "topic": "What the other tenants told her",
+          "lines": [
+            "d2-02.bench.strand.02",
+            "d2-02.bench.lacasse.01"
+          ],
+          "effects": {
+            "compressor": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -904,6 +932,20 @@
           "holdLines": [
             "d2-02.cross.prentice.04"
           ]
+        },
+        {
+          "id": "pre-bench-why",
+          "kind": "question",
+          "topic": "Why Rennick fixed her compressor and not Grace's",
+          "lines": [
+            "d2-02.bench.player.01",
+            "d2-02.bench.prentice.01"
+          ],
+          "effects": {
+            "compressor": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -1861,6 +1903,36 @@
       "speaker": "rennick",
       "text": "Twice. Twice, with you. I'm writing \"no lawyers\" into every lease I've got.",
       "emotion": "angry"
+    },
+    {
+      "id": "d2-02.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Mr. Rennick replaced your compressor and not Ms. Abernathy's?"
+    },
+    {
+      "id": "d2-02.bench.prentice.01",
+      "speaker": "prentice",
+      "text": "Because I put it in writing, I suppose. And I'm not a food truck."
+    },
+    {
+      "id": "d2-02.bench.strand.01",
+      "speaker": "strand",
+      "text": "How long do you think she kept that door propped open, those afternoons?"
+    },
+    {
+      "id": "d2-02.bench.wozniak.01",
+      "speaker": "wozniak",
+      "text": "Longer than ten minutes, I'd guess. A good deal longer, some days."
+    },
+    {
+      "id": "d2-02.bench.strand.02",
+      "speaker": "strand",
+      "text": "What did the other commissary tenants tell you while you were down there?"
+    },
+    {
+      "id": "d2-02.bench.lacasse.01",
+      "speaker": "lacasse",
+      "text": "That her door was open more often than it was shut."
     }
   ],
   "recall": [

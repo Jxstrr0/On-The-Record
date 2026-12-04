@@ -543,6 +543,19 @@
           "effects": {
             "fraud": 3
           }
+        },
+        {
+          "id": "eva-bench-grandma",
+          "topic": "What his grandmother told him about the young man",
+          "lines": [
+            "c2-09.bench.player.02",
+            "c2-09.bench.evan.01"
+          ],
+          "effects": {
+            "knowledge": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -557,6 +570,20 @@
           "effects": {
             "knowledge": -3
           }
+        },
+        {
+          "id": "eva-bench-dark",
+          "kind": "question",
+          "topic": "Whether the caller kept the courier in the dark",
+          "lines": [
+            "c2-09.bench.marr.02",
+            "c2-09.bench.evan.02"
+          ],
+          "effects": {
+            "knowledge": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -668,6 +695,20 @@
           "holdLines": [
             "c2-09.cross.purcell.04"
           ]
+        },
+        {
+          "id": "pur-bench-picked",
+          "kind": "question",
+          "topic": "Why B picked Arsenault",
+          "lines": [
+            "c2-09.bench.marr.01",
+            "c2-09.bench.purcell.01"
+          ],
+          "effects": {
+            "knowledge": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -882,6 +923,20 @@
           "effects": {
             "knowledge": 4
           }
+        },
+        {
+          "id": "joe-bench-thought",
+          "kind": "question",
+          "topic": "What Brandon thought was in the boxes",
+          "lines": [
+            "c2-09.bench.player.01",
+            "c2-09.bench.joelle.01"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1744,6 +1799,46 @@
       "id": "c2-09.recall.marr.03",
       "speaker": "marr",
       "text": "You took my number last time. I've brought one Mrs. Vold might like."
+    },
+    {
+      "id": "c2-09.bench.player.01",
+      "speaker": "player",
+      "text": "What did Brandon really think was in those boxes?"
+    },
+    {
+      "id": "c2-09.bench.joelle.01",
+      "speaker": "joelle",
+      "text": "I don't know. He never said. Maybe he didn't want to know."
+    },
+    {
+      "id": "c2-09.bench.player.02",
+      "speaker": "player",
+      "text": "What did your grandmother tell you about the young man at her door?"
+    },
+    {
+      "id": "c2-09.bench.evan.01",
+      "speaker": "evan",
+      "text": "That he was ever so polite, and he said bail right after her. Like he'd practised it."
+    },
+    {
+      "id": "c2-09.bench.marr.01",
+      "speaker": "marr",
+      "text": "Why do you think B and his people picked Mr. Arsenault for the doorsteps, Detective?"
+    },
+    {
+      "id": "c2-09.bench.purcell.01",
+      "speaker": "purcell",
+      "text": "Because he looked harmless, I'd guess. That's what they want at the door."
+    },
+    {
+      "id": "c2-09.bench.marr.02",
+      "speaker": "marr",
+      "text": "Whoever pretended to be you, Mr. Vold, what do you think they told their courier?"
+    },
+    {
+      "id": "c2-09.bench.evan.02",
+      "speaker": "evan",
+      "text": "As little as they could, I suppose. That's how I'd do it, if I were them."
     }
   ],
   "recall": [

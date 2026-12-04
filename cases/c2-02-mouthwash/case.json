@@ -481,6 +481,19 @@
             "readings": 4
           },
           "objection": "hearsay"
+        },
+        {
+          "id": "nat-bench-why",
+          "topic": "Why she thinks Dr. Ashby raised mouthwash",
+          "lines": [
+            "c2-02.bench.player.02",
+            "c2-02.bench.natarajan.01"
+          ],
+          "effects": {
+            "readings": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -761,6 +774,19 @@
           "effects": {
             "readings": 3
           }
+        },
+        {
+          "id": "oko-bench-server",
+          "topic": "What her table's server said",
+          "lines": [
+            "c2-02.bench.player.01",
+            "c2-02.bench.okonjo.01"
+          ],
+          "effects": {
+            "readings": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -787,6 +813,20 @@
           "effects": {
             "readings": -2
           }
+        },
+        {
+          "id": "oko-bench-table",
+          "kind": "question",
+          "topic": "What her table said about the bottle",
+          "lines": [
+            "c2-02.bench.haldane.01",
+            "c2-02.bench.okonjo.02"
+          ],
+          "effects": {
+            "readings": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -830,6 +870,20 @@
           "effects": {
             "readings": -4
           }
+        },
+        {
+          "id": "ash-bench-tray",
+          "topic": "That the tray was in when she blew",
+          "lines": [
+            "c2-02.bench.haldane.02",
+            "c2-02.bench.ashby.01"
+          ],
+          "effects": {
+            "readings": -5,
+            "procedure": -3
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -1815,6 +1869,46 @@
       "id": "c2-02.recall.haldane.03",
       "speaker": "haldane",
       "text": "You took my deal last time. I've brought another one. It's lovely."
+    },
+    {
+      "id": "c2-02.bench.player.01",
+      "speaker": "player",
+      "text": "What did the server working her table tell you about Dr. Ashby?"
+    },
+    {
+      "id": "c2-02.bench.okonjo.01",
+      "speaker": "okonjo",
+      "text": "That she was well into it by the auction. Her words, not mine."
+    },
+    {
+      "id": "c2-02.bench.player.02",
+      "speaker": "player",
+      "text": "Why do you think Dr. Ashby brought up mouthwash at all?"
+    },
+    {
+      "id": "c2-02.bench.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Because she's a dentist. She knows how the test works, and she knew what to say."
+    },
+    {
+      "id": "c2-02.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "What did the people at her table tell you about who drank that bottle?"
+    },
+    {
+      "id": "c2-02.bench.okonjo.02",
+      "speaker": "okonjo",
+      "text": "One fella said they'd all had a glass of it. Toasting the auction."
+    },
+    {
+      "id": "c2-02.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "And you had the whitening tray in when you blew into the instrument, didn't you?"
+    },
+    {
+      "id": "c2-02.bench.ashby.01",
+      "speaker": "ashby",
+      "text": "Yes."
     }
   ],
   "recall": [

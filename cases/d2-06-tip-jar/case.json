@@ -473,6 +473,20 @@
           "effects": {
             "identity": 6
           }
+        },
+        {
+          "id": "mak-bench-why",
+          "topic": "Why he thinks she set up the account",
+          "lines": [
+            "d2-06.bench.achterberg.01",
+            "d2-06.bench.maki.01"
+          ],
+          "effects": {
+            "intent": 4,
+            "identity": 2
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -639,6 +653,20 @@
             "ev:fobs"
           ],
           "after": "said:bra-logins"
+        },
+        {
+          "id": "bra-bench-who",
+          "kind": "question",
+          "topic": "Who she thinks was logging in",
+          "lines": [
+            "d2-06.bench.player.01",
+            "d2-06.bench.brask.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -688,6 +716,19 @@
           "requires": [
             "fact:helped-drivers"
           ]
+        },
+        {
+          "id": "had-bench-noidea",
+          "topic": "That she never knew the account existed",
+          "lines": [
+            "d2-06.bench.player.02",
+            "d2-06.bench.haddad.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -799,6 +840,20 @@
           "effects": {
             "intent": 2
           }
+        },
+        {
+          "id": "dup-bench-drivers",
+          "kind": "question",
+          "topic": "What the drivers said about the eight percent",
+          "lines": [
+            "d2-06.bench.achterberg.02",
+            "d2-06.bench.dupuis.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -1845,6 +1900,46 @@
       "id": "d2-06.recall.achterberg.03",
       "speaker": "achterberg",
       "text": "Counsel. Last time went my way. This time I brought even more paper."
+    },
+    {
+      "id": "d2-06.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Why do you think Ms. Haddad set up that account?"
+    },
+    {
+      "id": "d2-06.bench.maki.01",
+      "speaker": "maki",
+      "text": "Easy money. She knew nobody looks at the pooling but dispatch."
+    },
+    {
+      "id": "d2-06.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What were the other drivers saying about where the eight percent went?"
+    },
+    {
+      "id": "d2-06.bench.dupuis.01",
+      "speaker": "dupuis",
+      "text": "Some of them figured dispatch was skimming it. And Amira's dispatch, so."
+    },
+    {
+      "id": "d2-06.bench.player.01",
+      "speaker": "player",
+      "text": "Who do you think was logging in to that account at night, Ms. Brask?"
+    },
+    {
+      "id": "d2-06.bench.brask.01",
+      "speaker": "brask",
+      "text": "Someone with a key to that office. I'd have looked at who had admin rights, myself."
+    },
+    {
+      "id": "d2-06.bench.player.02",
+      "speaker": "player",
+      "text": "You had no idea that account even existed until the police told you, did you?"
+    },
+    {
+      "id": "d2-06.bench.haddad.01",
+      "speaker": "haddad",
+      "text": "No idea."
     }
   ],
   "recall": [

@@ -678,6 +678,19 @@
           "requires": [
             "ev:warning"
           ]
+        },
+        {
+          "id": "rey-bench-sister",
+          "topic": "What her sister told him",
+          "lines": [
+            "c2-04.bench.player.02",
+            "c2-04.bench.reyes.01"
+          ],
+          "effects": {
+            "conduct": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -711,6 +724,21 @@
           "requires": [
             "said:rey-told"
           ]
+        },
+        {
+          "id": "rey-bench-believed",
+          "kind": "question",
+          "topic": "What Fisk believed the tag was for",
+          "lines": [
+            "c2-04.bench.feist.01",
+            "c2-04.bench.reyes.02"
+          ],
+          "effects": {
+            "conduct": -4,
+            "knew": -3
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -754,6 +782,19 @@
           "effects": {
             "knew": -7
           }
+        },
+        {
+          "id": "fis-bench-never",
+          "topic": "That he never tried to frighten her",
+          "lines": [
+            "c2-04.bench.feist.02",
+            "c2-04.bench.fisk.01"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -925,6 +966,21 @@
           "holdLines": [
             "c2-04.cross.kucher.04"
           ]
+        },
+        {
+          "id": "kuc-bench-why",
+          "kind": "question",
+          "topic": "Why Trevor keeps turning up where she is",
+          "lines": [
+            "c2-04.bench.player.01",
+            "c2-04.bench.kucher.01"
+          ],
+          "effects": {
+            "conduct": 4,
+            "knew": 3
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1870,6 +1926,46 @@
       "id": "c2-04.recall.feist.03",
       "speaker": "feist",
       "text": "You took my peace bond last time. I've brought you another. This one fits even better."
+    },
+    {
+      "id": "c2-04.bench.player.01",
+      "speaker": "player",
+      "text": "Why does Trevor keep turning up wherever Ms. Solberg goes?"
+    },
+    {
+      "id": "c2-04.bench.kucher.01",
+      "speaker": "kucher",
+      "text": "I don't know. Maybe he can't let go of her. I've told him to."
+    },
+    {
+      "id": "c2-04.bench.player.02",
+      "speaker": "player",
+      "text": "What did Ms. Solberg's sister tell you?"
+    },
+    {
+      "id": "c2-04.bench.reyes.01",
+      "speaker": "reyes",
+      "text": "That she'd seen his truck parked across from her house late at night, lights off."
+    },
+    {
+      "id": "c2-04.bench.feist.01",
+      "speaker": "feist",
+      "text": "What do you think Mr. Fisk believed that tag was for, Constable?"
+    },
+    {
+      "id": "c2-04.bench.reyes.02",
+      "speaker": "reyes",
+      "text": "Could be he really thought of it as his car. People get attached to things."
+    },
+    {
+      "id": "c2-04.bench.feist.02",
+      "speaker": "feist",
+      "text": "You never once tried to frighten Mara, did you?"
+    },
+    {
+      "id": "c2-04.bench.fisk.01",
+      "speaker": "fisk",
+      "text": "Never."
     }
   ],
   "recall": [
