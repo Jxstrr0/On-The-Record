@@ -683,6 +683,19 @@
             "d1-04.direct.strand.09",
             "d1-04.direct.wozniak.03"
           ]
+        },
+        {
+          "id": "woz-bench-call",
+          "topic": "What Mr. Rennick told him on the phone",
+          "lines": [
+            "d1-04.bench.strand.01",
+            "d1-04.bench.wozniak.01"
+          ],
+          "effects": {
+            "downstairs": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -919,6 +932,19 @@
             "d1-04.direct.player.06",
             "d1-04.direct.fairbairn.06"
           ]
+        },
+        {
+          "id": "owe-bench-why",
+          "topic": "Why he thinks the landlord is suing him",
+          "lines": [
+            "d1-04.bench.player.01",
+            "d1-04.bench.fairbairn.01"
+          ],
+          "effects": {
+            "downstairs": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -2147,6 +2173,26 @@
       "speaker": "okafor",
       "text": "Counsel. I remember your last trial: we spent a long time going nowhere. Not today, please.",
       "emotion": "stern"
+    },
+    {
+      "id": "d1-04.bench.strand.01",
+      "speaker": "strand",
+      "text": "When Mr. Rennick called you out that morning, what did he tell you?"
+    },
+    {
+      "id": "d1-04.bench.wozniak.01",
+      "speaker": "wozniak",
+      "text": "That the tenant upstairs had gone off for the holidays and left the place ice cold."
+    },
+    {
+      "id": "d1-04.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Mr. Rennick is suing you instead of fixing that wall?"
+    },
+    {
+      "id": "d1-04.bench.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "Because if it's my fault, it isn't his. He'd rather a nurse pay for it than admit he knew."
     }
   ],
   "recall": [

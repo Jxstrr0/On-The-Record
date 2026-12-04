@@ -124,6 +124,17 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
 
   // ---- witnesses ----
   const witnessIds = new Set(c.witnesses.map((w) => w.id));
+  // Bench-only questions (docs/BENCH.md) are improper by design, and the
+  // career never hears them, so nothing in the career may depend on one.
+  const careerNeeds = [
+    ...c.closing.flatMap((p) => p.needs),
+    ...c.witnesses.flatMap((w) => [...(w.requires ?? []), ...w.direct.flatMap((t) => t.requires ?? []), ...w.cross.flatMap((x) => [...(x.requires ?? []), ...(x.after ? [x.after] : [])])]),
+    ...c.evidence.flatMap((e) => e.requires ?? []),
+  ];
+  const bench = (id: string, objection: string | undefined, at: string): void => {
+    if (!objection) err(`${at} is bench-only, so it must be improper on a ground ("objection")`);
+    if (careerNeeds.includes(`said:${id}`)) err(`${at} is bench-only, but something else needs "said:${id}"`);
+  };
   for (const w of c.witnesses) {
     const where = `Witness "${w.id}"`;
     if (!cast.has(w.id)) err(`${where} isn't in the cast`);
@@ -140,6 +151,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
       effects(t.effects, at);
       reqs(t.requires, partyKnows(w.calledBy), at);
       excl(t.excludedBy, at);
+      if (t.bench) bench(t.id, t.objection, at);
     }
     for (const x of w.cross) {
       const at = `Cross line "${x.id}"`;
@@ -149,6 +161,11 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
       effects(x.effects, at);
       reqs(x.requires, partyKnows(crosser), at);
       excl(x.excludedBy, at);
+      if (x.bench) {
+        bench(x.id, x.objection, at);
+        if (x.kind !== 'question') err(`${at} is bench-only, so it must be a plain question (not a ${x.kind})`);
+        if (x.objection === 'leading') err(`${at} is bench-only and objects to leading, but counsel may lead on cross`);
+      }
       if (x.kind === 'impeach') {
         if (!x.after) warn(`${at} is an impeachment with no "after": it can be used before the witness says anything`);
         else if (!w.direct.some((t) => `said:${t.id}` === x.after)) err(`${at} needs "${x.after}", which isn't this witness's own testimony`);

@@ -599,6 +599,32 @@
             "c1-05.direct.player.07",
             "c1-05.direct.pankratz.04"
           ]
+        },
+        {
+          "id": "mir-bench-medics",
+          "topic": "What the paramedics told her",
+          "lines": [
+            "c1-05.bench.player.01",
+            "c1-05.bench.pankratz.01"
+          ],
+          "effects": {
+            "driver": 7
+          },
+          "objection": "hearsay",
+          "bench": true
+        },
+        {
+          "id": "mir-bench-dry",
+          "topic": "That there was nothing to slide on",
+          "lines": [
+            "c1-05.bench.player.02",
+            "c1-05.bench.pankratz.02"
+          ],
+          "effects": {
+            "cause": 6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -659,6 +685,20 @@
           "holdLines": [
             "c1-05.cross.pankratz.05"
           ]
+        },
+        {
+          "id": "mir-bench-concussed",
+          "kind": "question",
+          "topic": "Whether she was just concussed",
+          "lines": [
+            "c1-05.bench.haldane.02",
+            "c1-05.bench.pankratz.03"
+          ],
+          "effects": {
+            "impaired": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -799,6 +839,19 @@
             "c1-05.direct.haldane.03",
             "c1-05.direct.strom.03"
           ]
+        },
+        {
+          "id": "kay-bench-sorry",
+          "topic": "What Kai said after the crash",
+          "lines": [
+            "c1-05.bench.haldane.01",
+            "c1-05.bench.strom.01"
+          ],
+          "effects": {
+            "driver": -7
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -866,6 +919,20 @@
           "holdLines": [
             "c1-05.cross.strom.05"
           ]
+        },
+        {
+          "id": "kay-bench-probation",
+          "kind": "question",
+          "topic": "Her marks at college",
+          "lines": [
+            "c1-05.bench.player.03",
+            "c1-05.bench.strom.02"
+          ],
+          "effects": {
+            "impaired": 4
+          },
+          "objection": "relevance",
+          "bench": true
         }
       ],
       "broken": {
@@ -1721,6 +1788,56 @@
       "speaker": "haldane",
       "text": "Back for more? I'll be gentle. No, I won't.",
       "emotion": "smug"
+    },
+    {
+      "id": "c1-05.bench.player.01",
+      "speaker": "player",
+      "text": "What did the paramedics tell you about the driver?"
+    },
+    {
+      "id": "c1-05.bench.pankratz.01",
+      "speaker": "pankratz",
+      "text": "One of them said the girl told him she'd lost it at the light."
+    },
+    {
+      "id": "c1-05.bench.player.02",
+      "speaker": "player",
+      "text": "And the road was perfectly dry, wasn't it, Constable? Nothing to slide on."
+    },
+    {
+      "id": "c1-05.bench.pankratz.02",
+      "speaker": "pankratz",
+      "text": "Bare and sanded. Nothing to slide on."
+    },
+    {
+      "id": "c1-05.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "What did Kai say to you right after the crash?"
+    },
+    {
+      "id": "c1-05.bench.strom.01",
+      "speaker": "strom",
+      "text": "He said, I'm so sorry, Kay, I didn't see the light. Then he ran."
+    },
+    {
+      "id": "c1-05.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "You'd agree she was probably just concussed, not high?"
+    },
+    {
+      "id": "c1-05.bench.pankratz.03",
+      "speaker": "pankratz",
+      "text": "I can't tell you what she probably was. I can tell you what I measured."
+    },
+    {
+      "id": "c1-05.bench.player.03",
+      "speaker": "player",
+      "text": "You were on academic probation at the college this term, weren't you, Ms. Strom?"
+    },
+    {
+      "id": "c1-05.bench.strom.02",
+      "speaker": "strom",
+      "text": "I... yes. I don't see why that matters."
     }
   ],
   "recall": [

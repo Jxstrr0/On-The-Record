@@ -488,6 +488,19 @@
             "c1-04.direct.player.03",
             "c1-04.direct.bellamy.03"
           ]
+        },
+        {
+          "id": "cur-bench-neighbours",
+          "topic": "What the neighbours across the street heard",
+          "lines": [
+            "c1-04.bench.player.01",
+            "c1-04.bench.bellamy.01"
+          ],
+          "effects": {
+            "words": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -549,6 +562,20 @@
           "holdLines": [
             "c1-04.cross.bellamy.05"
           ]
+        },
+        {
+          "id": "cur-bench-steam",
+          "kind": "question",
+          "topic": "Whether Haugen was blowing off steam",
+          "lines": [
+            "c1-04.bench.feist.02",
+            "c1-04.bench.bellamy.02"
+          ],
+          "effects": {
+            "serious": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -674,6 +701,19 @@
             "c1-04.direct.player.08",
             "c1-04.direct.natarajan.03"
           ]
+        },
+        {
+          "id": "nat-bench-meant",
+          "topic": "Whether the accused meant it",
+          "lines": [
+            "c1-04.bench.player.02",
+            "c1-04.bench.natarajan.01"
+          ],
+          "effects": {
+            "serious": 6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -891,6 +931,20 @@
           "holdLines": [
             "c1-04.cross.haugen.05"
           ]
+        },
+        {
+          "id": "hau-bench-board",
+          "kind": "question",
+          "topic": "Leaving the curling club board",
+          "lines": [
+            "c1-04.bench.player.03",
+            "c1-04.bench.haugen.01"
+          ],
+          "effects": {
+            "serious": 4
+          },
+          "objection": "relevance",
+          "bench": true
         }
       ],
       "broken": {
@@ -931,6 +985,19 @@
             "c1-04.direct.feist.05",
             "c1-04.direct.joyce.02"
           ]
+        },
+        {
+          "id": "joy-bench-bury",
+          "topic": "That the word was bury",
+          "lines": [
+            "c1-04.bench.feist.01",
+            "c1-04.bench.joyce.01"
+          ],
+          "effects": {
+            "words": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -1867,6 +1934,56 @@
       "id": "c1-04.recall.feist.03",
       "speaker": "feist",
       "text": "You took my deal last time. Don't think I'll offer it every time."
+    },
+    {
+      "id": "c1-04.bench.player.01",
+      "speaker": "player",
+      "text": "What did your neighbours across the street tell you they heard?"
+    },
+    {
+      "id": "c1-04.bench.bellamy.01",
+      "speaker": "bellamy",
+      "text": "The Petersens heard it too. Burn. They told me the next morning."
+    },
+    {
+      "id": "c1-04.bench.player.02",
+      "speaker": "player",
+      "text": "Constable, did the accused mean it?"
+    },
+    {
+      "id": "c1-04.bench.natarajan.01",
+      "speaker": "natarajan",
+      "text": "In my experience, a man who shouts that at ten at night means it."
+    },
+    {
+      "id": "c1-04.bench.feist.01",
+      "speaker": "feist",
+      "text": "He said bury, not burn, didn't he, Joyce? Bury."
+    },
+    {
+      "id": "c1-04.bench.joyce.01",
+      "speaker": "joyce",
+      "text": "Bury. Yes."
+    },
+    {
+      "id": "c1-04.bench.feist.02",
+      "speaker": "feist",
+      "text": "You'd agree Mr. Haugen was just blowing off steam, the way he does?"
+    },
+    {
+      "id": "c1-04.bench.bellamy.02",
+      "speaker": "bellamy",
+      "text": "Maybe that's what he'd call it."
+    },
+    {
+      "id": "c1-04.bench.player.03",
+      "speaker": "player",
+      "text": "You were asked to step down from the curling club board last year, weren't you, Mr. Haugen?"
+    },
+    {
+      "id": "c1-04.bench.haugen.01",
+      "speaker": "haugen",
+      "text": "Over the bar budget. What has that got to do with snow?"
     }
   ],
   "recall": [

@@ -941,6 +941,20 @@
             "d1-05.cross.achterberg.05",
             "d1-05.cross.moss.02"
           ]
+        },
+        {
+          "id": "dec-bench-plan",
+          "kind": "question",
+          "topic": "What she'd have done if the cab never came",
+          "lines": [
+            "d1-05.bench.achterberg.01",
+            "d1-05.bench.moss.01"
+          ],
+          "effects": {
+            "control": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1857,6 +1871,16 @@
       "id": "d1-05.recall.achterberg.02",
       "speaker": "achterberg",
       "text": "Again, Counsel. Pelletier went my way, and breath cases are kinder to me still."
+    },
+    {
+      "id": "d1-05.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "And if that cab never came, Mr. Moss, what was she going to do?"
+    },
+    {
+      "id": "d1-05.bench.moss.01",
+      "speaker": "moss",
+      "text": "Drive, maybe? I don't know. I'd hope not."
     }
   ],
   "recall": [

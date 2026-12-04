@@ -488,6 +488,32 @@
             "c1-02.direct.player.05",
             "c1-02.direct.oduya.05"
           ]
+        },
+        {
+          "id": "odu-bench-meant",
+          "topic": "Whether he came at him on purpose",
+          "lines": [
+            "c1-02.bench.player.01",
+            "c1-02.bench.oduya.01"
+          ],
+          "effects": {
+            "meant": 7
+          },
+          "objection": "leading",
+          "bench": true
+        },
+        {
+          "id": "odu-bench-officials",
+          "topic": "What the other officials said",
+          "lines": [
+            "c1-02.bench.player.02",
+            "c1-02.bench.oduya.02"
+          ],
+          "effects": {
+            "meant": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -538,6 +564,20 @@
           "holdLines": [
             "c1-02.cross.oduya.04"
           ]
+        },
+        {
+          "id": "odu-bench-thought",
+          "kind": "question",
+          "topic": "What Mr. Kostiuk thought",
+          "lines": [
+            "c1-02.bench.haldane.02",
+            "c1-02.bench.oduya.03"
+          ],
+          "effects": {
+            "threat": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -814,6 +854,20 @@
           "holdLines": [
             "c1-02.cross.kostiuk.06"
           ]
+        },
+        {
+          "id": "kos-bench-cut",
+          "kind": "question",
+          "topic": "His other son being cut",
+          "lines": [
+            "c1-02.bench.player.03",
+            "c1-02.bench.kostiuk.01"
+          ],
+          "effects": {
+            "meant": 4
+          },
+          "objection": "relevance",
+          "bench": true
         }
       ],
       "broken": {
@@ -853,6 +907,19 @@
             "c1-02.direct.haldane.05",
             "c1-02.direct.dana.02"
           ]
+        },
+        {
+          "id": "dan-bench-mind",
+          "topic": "What the referee was thinking",
+          "lines": [
+            "c1-02.bench.haldane.01",
+            "c1-02.bench.dana.01"
+          ],
+          "effects": {
+            "threat": -6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -1739,6 +1806,56 @@
       "id": "c1-02.outcome.crake.04",
       "speaker": "crake",
       "text": "Mateo will hear about this from his coach. Make sure you can tell him why."
+    },
+    {
+      "id": "c1-02.bench.player.01",
+      "speaker": "player",
+      "text": "He came at you on purpose, didn't he, Mateo? He didn't slip."
+    },
+    {
+      "id": "c1-02.bench.oduya.01",
+      "speaker": "oduya",
+      "text": "No. He didn't slip. He walked straight at me."
+    },
+    {
+      "id": "c1-02.bench.player.02",
+      "speaker": "player",
+      "text": "What did your supervisor tell you the linesmen had seen?"
+    },
+    {
+      "id": "c1-02.bench.oduya.02",
+      "speaker": "oduya",
+      "text": "They both said the same thing. He came through that gate meaning it."
+    },
+    {
+      "id": "c1-02.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "What do you think was going through that referee's mind when he went at Wade?"
+    },
+    {
+      "id": "c1-02.bench.dana.01",
+      "speaker": "dana",
+      "text": "He wanted to show a grown man who was boss. He was enjoying it."
+    },
+    {
+      "id": "c1-02.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "You'd agree Mr. Kostiuk probably thought you were about to hit him?"
+    },
+    {
+      "id": "c1-02.bench.oduya.03",
+      "speaker": "oduya",
+      "text": "I don't know what he thought. I was pointing at the door."
+    },
+    {
+      "id": "c1-02.bench.player.03",
+      "speaker": "player",
+      "text": "Your older boy was cut from the AA team last year, wasn't he? You blamed the officials then too."
+    },
+    {
+      "id": "c1-02.bench.kostiuk.01",
+      "speaker": "kostiuk",
+      "text": "That's got nothing to do with this. Nothing."
     }
   ],
   "memento": {
