@@ -45,6 +45,19 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.92.1.0.** The night clerk (*R. v. Vantassel*, the
+  Crown's stage 1 make-or-break) a touch easier (Kelbo). Four numbers: the
+  couch video's unchecked timestamp moves Who by 4, not 6; Marr's "Before
+  the caution" moves Who by 4 on cross and 3 in closing, not 6 and 5 (it
+  still costs the knife 6); "Curved like a hook" in closing is worth 7, not
+  6. Bots (1,000 runs each, expert / average): lineup and phone, no car
+  statement, 100% / 98% (unchanged); lineup and jacket without the phone
+  84% / 64% (was 84% / 43%); leaning on "I tossed it" 17% / 17% (was 0%);
+  "I tossed it" with the phone records still 0% (the knife falls); no prep
+  0%. The cheapest-first bot row reads the notebook and uses it, so it now
+  wins 15% instead of never. Defence case 6 (*R. v. Brandvold*) checked and
+  left alone: planned prep wins 80% / 68%, no prep loses. A test in
+  `tests/playtest-r2.test.ts` keeps those shapes.
 - **4 December 2026, 0.92.0.0.** Bench mode, step 2: judge-alone verdicts
   with reasons, and the bench book, in the engine. In a judge-alone trial
   the issues board stays hidden; the judge reads a bench book of the
@@ -56,7 +69,6 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   appealed on a bad reason, as in real appeal law. A careful judge's
   judge-alone judgments stand 89% of the time, a random judge's 20%.
   Screens come in step 7.
-
 - **4 December 2026, 0.91.0.0.** Playtest round 2 fixes (Crown path,
   findings 21 to 34), with Kelbo's calls on 25 to 28. A Crown appeal now
   reads from the Crown's side (an acquittal set aside, old saves fixed).

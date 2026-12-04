@@ -865,7 +865,7 @@
           "kind": "impeach",
           "topic": "Before the caution",
           "effects": {
-            "identity": -6,
+            "identity": -4,
             "knife": -6
           },
           "credibility": 35,
@@ -1176,7 +1176,7 @@
         "gauthier"
       ],
       "effects": {
-        "identity": -6
+        "identity": -4
       },
       "excludedBy": "exclude-video",
       "lines": [
@@ -1242,7 +1242,7 @@
       "party": "claim",
       "label": "Curved like a hook",
       "issue": "knife",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "said:tom-blade"
       ],
@@ -1307,7 +1307,7 @@
       "party": "defence",
       "label": "Before the caution",
       "issue": "identity",
-      "delta": -5,
+      "delta": -3,
       "needs": [
         "impeached:rey-x-caution"
       ],
