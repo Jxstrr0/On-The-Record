@@ -33,7 +33,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
-| Voice (key moments, silent player) | Recorded (0.89.2.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the first four stage 3 cases (`c3-01a` to `c3-02b`), 1,306 files on the asset host. Recording continues in play order (stage 3, its second chances, then stage 4) with December's credits, stopping about 2,000 short of the limit. Plan and how-to: `docs/VOICE.md` |
+| Voice (key moments, silent player) | Recorded (0.89.4.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the Crown's twenty stage 3 cases (`c3-01a` to `c3-10b`), 1,804 files on the asset host. Next in play order: the defence's stage 3 cases (`d3-*`), the stage 3 second chances, then stage 4. ElevenLabs' Creator plan caps generations per day (about 1,000), so recording goes on a day at a time. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
 
@@ -44,6 +44,13 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.89.4.0.** Voice: 498 more key-moment files (59,798
+  credits, `eleven_v4`, no overage): the rest of the Crown's stage 3 cases
+  (`c3-03a` to `c3-10b`). Audio on the asset host under
+  `ontherecord/voice/`, timings in `public/voice/timings.json` (1,804
+  lines), a credit line each. Two of `c3-10b`'s shared "hold" lines come
+  with the next batch: ElevenLabs' Creator plan stopped at its daily
+  generation cap, so the rest records over the next days.
 - **4 December 2026, 0.89.3.0.** Livelier people in court. When someone
   new speaks, everyone in the room turns to them as people do: a short pause
   (often with a blink), the eyes first and the head after, each person at

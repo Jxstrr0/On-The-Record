@@ -198,8 +198,8 @@ stock.venn.cutOff,OTR,stock,Justice Harold Venn,Tucker Thomas,EI3BL0ECeQayX8N4do
 stock.venn.cutOff.t2,OTR,stock,Justice Harold Venn,Tucker Thomas,EI3BL0ECeQayX8N4doHx,"Counsel, I've heard enough on that. Move along.","[angry] Counsel, I've heard enough on that. Move along.",eleven_v4,library,stock.venn.cutOff.t2.mp3,55,57,generated
 stock.venn.cutOff.t3,OTR,stock,Justice Harold Venn,Tucker Thomas,EI3BL0ECeQayX8N4doHx,"Counsel, I've heard enough on that. Move along.","[angry] Counsel, I've heard enough on that. Move along.",eleven_v4,library,stock.venn.cutOff.t3.mp3,55,57,generated
 stock.lindqvist.hold,OTR,stock,Dawn Lindqvist,Simone,4jTQ1AHQa8pGUOeRIiC8,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.lindqvist.hold.mp3,26,28,cast
-stock.lou.hold,OTR,stock,"""Lou""",Romulus II,7lJ2JuXZKHyck5zlS7XQ,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.lou.hold.mp3,26,28,cast
+stock.lou.hold,OTR,stock,"""Lou""",Romulus II,7lJ2JuXZKHyck5zlS7XQ,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.lou.hold.mp3,26,28,generated
 stock.hask.hold,OTR,stock,Detective Sergeant Wendell Hask,"Henry - Conversational, authoritative.",vwxVGHg0TrMOUQukJLDE,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.hask.hold.mp3,26,28,generated
-stock.benedek.hold,OTR,stock,Dr. Anneliese Benedek,Dr. Z,bjxa91lX6U0w2hOEGyqf,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.benedek.hold.mp3,26,28,cast
-stock.gagnon.hold,OTR,stock,Cst. Josée Gagnon,Myriam,I7qs7sGMuqqIuJ1AE3eT,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.gagnon.hold.mp3,26,28,cast
+stock.benedek.hold,OTR,stock,Dr. Anneliese Benedek,Dr. Z,bjxa91lX6U0w2hOEGyqf,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.benedek.hold.mp3,26,28,generated
+stock.gagnon.hold,OTR,stock,Cst. Josée Gagnon,Myriam,I7qs7sGMuqqIuJ1AE3eT,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.gagnon.hold.mp3,26,28,generated
 stock.faraday.hold,OTR,stock,Garrett Faraday,Soap,oWrodqVzuce4T1h9q677,I've told you what I know.,I've told you what I know.,eleven_v4,bark,stock.faraday.hold.mp3,26,28,cast
