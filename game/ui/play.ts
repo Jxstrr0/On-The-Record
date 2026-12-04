@@ -954,7 +954,7 @@ export class PlayScreen {
     }
     const me = e.speaker === this.c.counsel.player;
     const plate =
-      e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'ruling' ? (t => (t.panel ? 'The court' : this.name(this.c.judge.id)))(this.run.trial) : e.kind === 'jury' ? 'The jury' : '';
+      e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'ruling' ? (t => (t.panel ? 'The court' : this.name(this.c.judge.id)))(this.run.trial) : e.kind === 'jury' ? (this.c.verdictBy === 'panel' ? 'The bench' : 'The jury') : '';
     const text = el('p', { class: 'say__text', 'aria-live': 'polite' }, e.text);
     // A new part of the trial: how many actions it brings, and why.
     const t = this.run.trial;

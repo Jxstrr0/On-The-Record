@@ -360,7 +360,7 @@ export class BenchScreen {
       return;
     }
     const me = e.speaker === BENCH_SPEAKER;
-    const plate = e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'jury' ? 'The jury' : '';
+    const plate = e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'jury' ? (this.c.verdictBy === 'panel' ? 'The bench' : 'The jury') : '';
     const text = el('p', { class: 'say__text', 'aria-live': 'polite' }, e.text);
     text.addEventListener('click', () => this.stage?.skip());
     const next = this.button('Next ›', () => this.stage?.skip(), 'say__next');
@@ -476,7 +476,8 @@ export class BenchScreen {
 
   private renderDecision(): void {
     const t = this.s.trial;
-    this.stage?.hold('wide', t);
+    // the decision is made from the chair: the charge facing the jury
+    this.stage?.hold(t.prompt === 'charge' ? 'chair_jury' : 'chair', t);
     const page = el('div', { class: 'screen screen--set trial bench-decide' });
     const body = el('div', { class: 'board__content' });
     let foot: HTMLElement;
@@ -611,6 +612,7 @@ export class BenchScreen {
     const st = this.s.state;
     const sc = st.score!;
     const t = this.s.trial;
+    // the judgment given: the player on the bench, in the judge's own shot
     this.stage?.hold('judge', t);
     const c = this.c;
     const v = t.state.verdict;
