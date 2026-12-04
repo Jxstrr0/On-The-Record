@@ -177,7 +177,7 @@ record like everything else:
   doesn't).
 - Otherwise **passed over**: the stage's second-chance files open, and once
   both are finished (win or lose) the player is **promoted late**. The career
-  remembers late promotions; they limit the endings in stage 4.
+  remembers late promotions; they limit the ending (below).
 - Never fired. The next stage opens only once its predecessor's review lets
   the player through, and a stage that isn't fully written yet has no review.
 
@@ -302,6 +302,12 @@ Stage 4: both paths found their own defence firm (`game/rules/practice.ts`,
   (skill 0.6) while the firm has none. The result is rolled once from the
   firm seed like a stage 3 colleague's, so it never changes, and cases can
   remember it the same way (`firm:colleague:<case id>:<outcome>`).
+- **Conflict.** A file with `referredTo` can't go to the firm if it's passed,
+  because acting on both files of the slot would be a conflict of interest
+  (slot 8: the firm can't defend Cst. Reyes and cross-examine him for
+  Darnell Penhallow). The choice card says so, the file goes to the outside
+  counsel it names at the contract lawyer's odds, and its result doesn't
+  count toward firm health.
 - **Focus.** Before the first stage 4 file the founder chooses, once, what
   the firm is known for. Files in that area get one more prep day (the
   referral arrives early), the firm's associates add 0.1 to their chance on
@@ -329,3 +335,29 @@ Stage 4: both paths found their own defence firm (`game/rules/practice.ts`,
 
 Cases can gate scenes on `firm:focus:<area>` and `firm:staff:<id>` (staff
 hired before the file's slot).
+
+- **Name.** The founder can type a name for the firm on the "Your firm" card
+  (up to 40 characters, one line) and change it any time. It heads the card
+  and appears in the ending. Voiced lines never say it; they say "the firm".
+
+## The ending
+
+Stage 4 is the last stage, so it has no promotion and no second-chance
+files: once its make-or-break is on the record, the career ends
+(`game/rules/ending.ts`, scenes in `cases/career/endings.json`). There are
+three endings, one for each title the firm reached:
+
+- **Managing partner**, **Named partner** or **Founder**, from firm health
+  at the end of stage 4.
+- **Late promotions cap it.** One late promotion (stages 1 to 3) and the top
+  ending is out of reach; two or more and the founder stays a founder. The
+  ending says when firm health earned more than the cap allowed.
+- **Slot 8 has the last word.** The client the founder took in the
+  make-or-break (Darnell Penhallow or Cst. Reyes) speaks last, with a line
+  for a win and one for anything else (a partial result or a hung jury is
+  not a win).
+
+Each ending is a paragraph about what became of the firm (with its name, if
+it has one) and a scene with the player's old mentor (Celeste Amadi on the
+defence path, Margot Vance on the Crown path). The record stays as it is,
+and every case can still be replayed for practice.

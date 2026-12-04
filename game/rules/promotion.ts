@@ -7,6 +7,8 @@
 // - Otherwise passed over: two second-chance files, then promoted late.
 //   Late promotions are remembered (they limit the endings later on).
 // - Never fired.
+// - The last stage (stage 4) has no promotion: once it's over, the career
+//   ends, and its review becomes the ending (game/rules/ending.ts).
 
 import type { Career, RecordEntry } from './career.ts';
 import { docket, type DocketCase, type DocketEntry } from './docket.ts';
@@ -24,6 +26,8 @@ export interface StagePlan {
   planned: number;
   /** Second-chance files after being passed over at the end of this stage. */
   secondChance: StageCase[];
+  /** The career's last stage: when it's over, the career ends (no promotion, no second-chance files). */
+  final?: boolean;
 }
 
 export interface Review {
@@ -44,6 +48,8 @@ export interface Review {
 export type Section =
   | { kind: 'stage'; stage: number; entries: DocketEntry[]; planned: number; open: boolean }
   | { kind: 'review'; review: Review }
+  /** The last stage is over: the career's ending (game/rules/ending.ts), with that stage's review. */
+  | { kind: 'ending'; review: Review }
   | { kind: 'second-chance'; stage: number; entries: DocketEntry[] };
 
 export interface Progress {
@@ -54,6 +60,8 @@ export interface Progress {
   late: number[];
   /** The next case to play, if any. */
   next?: DocketEntry;
+  /** The last stage is over and the career has ended. */
+  finished?: boolean;
 }
 
 /** The end-of-stage review, once every case in the stage is on the record. */
@@ -87,6 +95,12 @@ export function progress(career: Career, plans: StagePlan[]): Progress {
       open = false; // the stage isn't over (or isn't written yet)
       continue;
     }
+    if (plan.final) {
+      // The career's last stage: no promotion, no second-chance files, the ending.
+      sections.push({ kind: 'ending', review });
+      const next = sections.flatMap((s) => (s.kind === 'stage' || s.kind === 'second-chance' ? s.entries : [])).find((e) => e.status === 'open');
+      return { sections, stage: plan.stage, late, finished: true, ...(next ? { next } : {}) };
+    }
     sections.push({ kind: 'review', review });
     if (review.promoted) continue;
     // Passed over: the second-chance files, then promoted late.
@@ -97,6 +111,6 @@ export function progress(career: Career, plans: StagePlan[]): Progress {
   }
   // Through every planned stage: the career is ready for the one after (not written yet).
   if (open && plans.length) stage = (plans[plans.length - 1] as StagePlan).stage + 1;
-  const next = sections.flatMap((s) => (s.kind === 'review' ? [] : s.entries)).find((e) => e.status === 'open');
+  const next = sections.flatMap((s) => (s.kind === 'stage' || s.kind === 'second-chance' ? s.entries : [])).find((e) => e.status === 'open');
   return { sections, stage, late, ...(next ? { next } : {}) };
 }

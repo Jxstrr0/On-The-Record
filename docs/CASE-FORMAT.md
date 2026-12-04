@@ -43,6 +43,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `playerParty` | `defence` or `claim` (Crown or plaintiff) |
 | `path`, `stage`, `difficulty` | `defence`/`crown`/`shared`, 1 to 4, 1 to 5 |
 | `area` | optional, stage 4: the practice area for the founder's firm, `criminal`, `corporate` or `injury`. Default: criminal for a criminal case, injury for a civil one (`docs/TRIAL-RULES.md` "Your own firm") |
+| `referredTo` | optional, stage 4: who takes the file if the founder passes it and the firm can't act on it, because acting on both files of the slot would be a conflict of interest (slot 8: the firm can't defend Reyes and cross-examine him for Penhallow). The file goes outside the firm at a contract lawyer's odds, and its result doesn't count toward firm health |
 | `verdictBy` | `judge` or `jury` |
 | `intake` | `charge`, `summary`, `client` (cast id), `prepDays` |
 | `cast` | everyone who speaks: `id`, `name`, `role`, `recurring` |

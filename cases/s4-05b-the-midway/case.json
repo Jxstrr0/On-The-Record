@@ -1,0 +1,2293 @@
+{
+  "id": "s4-05b-the-midway",
+  "title": "Kittredge v. Prairie Fair Rides",
+  "kind": "civil",
+  "court": "kings-bench",
+  "playerParty": "claim",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: negligence, a fairground ride that failed and six riders hurt",
+    "summary": "Last July, at 9:40 on the Saturday night of the Carrow Summer Fair, arm 6 of the Tempest, a spinning ride with eight steel arms, snapped at its root. Its tub dropped onto the steel deck with three teenagers inside, and the falling arm struck the next tub, carrying a father and his two sons. All six were hurt. Calla Kittredge, then 16, a provincial cross-country runner, burst a vertebra; she has had a spinal fusion and lives with daily pain. The six families sue Prairie Fair Rides, the travelling company that owns and runs the Tempest. Their claims are tried together, with Calla's as the lead case, and her mother acts as her litigation guardian. The company says the arm had a hidden flaw from the factory that no inspection could find, and that the province passed the ride two days before. The families must prove their case on the balance of probabilities.",
+    "client": "calla",
+    "prepDays": 7,
+    "lines": [
+      "s4-05b.intake.player.01",
+      "s4-05b.intake.calla.01",
+      "s4-05b.intake.player.02",
+      "s4-05b.intake.calla.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "counsel for Prairie Fair Rides",
+      "recurring": true
+    },
+    {
+      "id": "calla",
+      "name": "Calla Kittredge",
+      "role": "your client, 17, the lead plaintiff"
+    },
+    {
+      "id": "quaile",
+      "name": "Tierney Quaile",
+      "role": "the Tempest's ride operator that night, then 18; quit the next week"
+    },
+    {
+      "id": "sorley",
+      "name": "Dr. Lisette Sorley",
+      "role": "metallurgical engineer, your expert on the broken arm"
+    },
+    {
+      "id": "hennessey",
+      "name": "Dr. Noreen Hennessey",
+      "role": "physiatrist, Calla's treating doctor"
+    },
+    {
+      "id": "hartigan",
+      "name": "Boyd Hartigan",
+      "role": "owner of Prairie Fair Rides"
+    },
+    {
+      "id": "ferro",
+      "name": "Dr. Hugo Ferro",
+      "role": "metallurgical engineer, Prairie Fair Rides' expert"
+    },
+    {
+      "id": "gallant",
+      "name": "Dr. Vashti Gallant",
+      "role": "orthopaedic surgeon, who examined Calla for Prairie Fair Rides"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [],
+    "themes": [
+      {
+        "id": "hidden-flaw",
+        "label": "A hidden flaw",
+        "issues": [
+          "crack"
+        ],
+        "lines": [
+          "s4-05b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "province-passed",
+        "label": "The province passed it",
+        "issues": [
+          "log"
+        ],
+        "lines": [
+          "s4-05b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "young-and-healing",
+        "label": "Young, and healing",
+        "issues": [
+          "future"
+        ],
+        "lines": [
+          "s4-05b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "log",
+      "name": "The maintenance log",
+      "question": "Did Prairie Fair Rides fail to inspect and maintain the Tempest the way a careful ride operator would?",
+      "start": 45
+    },
+    {
+      "id": "crack",
+      "name": "What broke the arm",
+      "question": "Did a crack that proper inspection would have found cause arm 6 to fail, rather than a flaw no inspection could find?",
+      "start": 54
+    },
+    {
+      "id": "future",
+      "name": "Calla's future",
+      "question": "Will Calla's injury limit her for life, as her doctor says, rather than largely heal within two years?",
+      "start": 43
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-calla",
+        "label": "Sit down with Calla and her mother",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She rode the Tempest twice that night.",
+        "summary": "Calla and two friends rode the Tempest at about nine, then lined up again. On the first ride, at the top of every swing, there was a clunk \"like a wrench dropped in a toolbox\". She told the operator, a girl about her age, who said she'd tell her boss. When they got back on at 9:35, the operator gave her a thumbs up. Calla has a pain diary her physiotherapist asked her to keep.",
+        "reveals": [
+          "fact:clunk"
+        ],
+        "lines": [
+          "s4-05b.lead.calla.01"
+        ]
+      },
+      {
+        "id": "log",
+        "label": "Get the Tempest's daily inspection log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Ride operators have to check every day.",
+        "summary": "Prairie Fair Rides' log for the Tempest, June to July: a printed checklist for every day of the season, every box ticked, \"arms and welds, visual: OK\", initialled B.H. in the same blue pen. The entries look as if they were written in one sitting.",
+        "reveals": [
+          "ev:log"
+        ],
+        "lines": [
+          "s4-05b.lead.player.01"
+        ]
+      },
+      {
+        "id": "transit",
+        "label": "Get the company's trucking records for the week",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "ev:log"
+        ],
+        "teaser": "The Tempest came to Carrow from somewhere.",
+        "summary": "Tuesday, July 15: a fuel receipt in Pellam at 7:04 a.m. for the truck hauling the Tempest, and a provincial weigh scale entry on the way to Carrow at 12:10 p.m. The ride was folded on its trailer all day. The log for July 15 reads \"arms and welds, visual: OK\".",
+        "reveals": [
+          "ev:transit"
+        ],
+        "lines": [
+          "s4-05b.lead.player.02"
+        ]
+      },
+      {
+        "id": "bulletin",
+        "label": "Find the manufacturer's service bulletins",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Brannigan Ride Works built the Tempest. It went out of business in 2019.",
+        "summary": "Brannigan service bulletin 2016-04: \"Arm root welds, all Tempest models: ultrasonic test before first setup of every season. Remove from service any arm showing an indication.\" Prairie Fair Rides' file holds one ultrasonic report for this ride, dated May 2021.",
+        "reveals": [
+          "ev:bulletin"
+        ],
+        "lines": [
+          "s4-05b.lead.player.03"
+        ]
+      },
+      {
+        "id": "quaile",
+        "label": "Find the operator who quit",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She was at the controls.",
+        "summary": "Tierney Quaile, 18, was on her second summer with the company. At about four that afternoon she heard arm 6 knocking at the top of its swing and told Boyd Hartigan; he said \"she always talks, it's the bushings, run it\". At 9:15 a girl told her it clunked, and she radioed him again. \"Run it till close,\" he said. She never saw anyone climb up to look at an arm. She'll testify.",
+        "reveals": [
+          "fact:knock"
+        ],
+        "lines": [
+          "s4-05b.lead.quaile.01"
+        ]
+      },
+      {
+        "id": "inspection",
+        "label": "Get the province's inspection file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Northmark Technical Safety passed the ride on July 17.",
+        "summary": "Northmark Technical Safety, setup inspection, July 17: \"Passed. Daily logs reviewed. NDT certificate for arm welds sighted.\" The certificate copied into the file is a current ultrasonic report for Tempest serial T-0412, the company's other Tempest, sold in 2022. The ride that failed is serial T-0388.",
+        "reveals": [
+          "ev:cert"
+        ],
+        "lines": [
+          "s4-05b.lead.player.04"
+        ]
+      },
+      {
+        "id": "sorley",
+        "label": "Retain a metallurgical engineer to examine the arm",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "The broken arm is in a police evidence shed.",
+        "summary": "Dr. Lisette Sorley: the fracture face shows beach marks, the rings a fatigue crack leaves as it grows. The crack started at the toe of the root weld and grew over at least one season; most of its length is rusted. Only the last fifth broke fresh. The ultrasonic test the manufacturer required would have found it, and by July a careful look with a light might have too. There is some porosity in the weld, but the crack didn't start there. She'll testify.",
+        "reveals": [
+          "ev:fracture"
+        ],
+        "lines": [
+          "s4-05b.lead.sorley.01"
+        ]
+      },
+      {
+        "id": "disclosure",
+        "label": "Read the defence's latest disclosure",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A courier brought a box last week.",
+        "summary": "A supplementary list of documents, served nine days before trial, adds \"surveillance of the plaintiff, March 8\": an investigator followed Calla to a concert at the Ironbridge rink. The video was in the defence's hands since March. Only a three-minute summary clip came with it.",
+        "reveals": [
+          "fact:late"
+        ],
+        "lines": [
+          "s4-05b.lead.player.05"
+        ]
+      },
+      {
+        "id": "fullvideo",
+        "label": "Demand the full surveillance video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The clip is three minutes. The investigator was there all night.",
+        "summary": "Four hours of video. The summary clip shows Calla standing near the stage, laughing. The full video shows her sitting on the floor at the back after twenty minutes, leaving at intermission, a friend carrying her bag, and Calla gripping the rail all the way down the stairs.",
+        "reveals": [
+          "ev:fullvideo"
+        ],
+        "lines": [
+          "s4-05b.lead.player.06"
+        ]
+      },
+      {
+        "id": "records",
+        "label": "Get Calla's school and physiotherapy records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Her pain diary, her attendance, her team.",
+        "summary": "Forty-one school days missed since September. Withdrawn from the cross-country team. Physiotherapy twice a week, every session attended. Pain diary: six out of ten on most days, eight or nine after standing more than half an hour.",
+        "reveals": [
+          "ev:records"
+        ],
+        "lines": [
+          "s4-05b.lead.player.07"
+        ]
+      },
+      {
+        "id": "fairboard",
+        "label": "Ask the fair board what it knew",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The Carrow Exhibition Association hires the midway.",
+        "summary": "The association's contract makes each ride company responsible for its own rides and inspections. It kept no records of the Tempest and never had a complaint about it.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-05b.lead.player.08"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-video",
+      "label": "Keep out the late surveillance video",
+      "argument": "The defence had this video in March and served it nine days before trial, with a three-minute clip cut from four hours. The rules require timely disclosure so the other side can answer it. Calla's doctor has not seen it, and there's no time to recall her. The video, the clip, and any opinion that relies on them should be excluded.",
+      "requires": [
+        "fact:late"
+      ],
+      "grantedLines": [
+        "s4-05b.motion.fairweather.01",
+        "s4-05b.motion.marr.01"
+      ],
+      "deniedLines": [
+        "s4-05b.motion.fairweather.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take $1.1 million for Calla",
+    "terms": "Prairie Fair Rides' insurer pays $1.1 million for Calla and set amounts to the other five riders, with no admission of liability. Calla is still a minor, so the court must approve her share.",
+    "pressure": {
+      "ids": [
+        "ev:transit",
+        "ev:bulletin",
+        "ev:fracture",
+        "ev:cert",
+        "ev:fullvideo"
+      ],
+      "needed": 3
+    },
+    "lines": [
+      "s4-05b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "it-talked",
+      "label": "The ride was talking",
+      "summary": "Arm 6 knocked all afternoon. The operator reported it twice and a rider reported it once, and the owner said to keep it running.",
+      "shift": {
+        "log": 1
+      },
+      "themes": [
+        {
+          "id": "it-always-talks",
+          "label": "\"It always talks\"",
+          "issues": [
+            "log"
+          ],
+          "lines": [
+            "s4-05b.opening.player.01"
+          ]
+        },
+        {
+          "id": "thumbs-up",
+          "label": "A thumbs up",
+          "issues": [
+            "log"
+          ],
+          "lines": [
+            "s4-05b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "from-the-trailer",
+      "label": "Ticked from the trailer",
+      "summary": "The daily log was filled in ahead, in one pen, including a day the ride was folded on a trailer on the highway. Nobody was looking at the arms.",
+      "requires": [
+        "ev:log"
+      ],
+      "shift": {
+        "log": 2
+      },
+      "themes": [
+        {
+          "id": "one-pen",
+          "label": "One blue pen",
+          "issues": [
+            "log"
+          ],
+          "lines": [
+            "s4-05b.opening.player.03"
+          ]
+        },
+        {
+          "id": "four-seasons",
+          "label": "Four seasons",
+          "issues": [
+            "log",
+            "crack"
+          ],
+          "lines": [
+            "s4-05b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steel-diary",
+      "label": "The steel kept a diary",
+      "summary": "The broken arm shows a fatigue crack that grew for a season or more, rusted along most of its length. Proper testing would have found it long before July.",
+      "requires": [
+        "ev:fracture"
+      ],
+      "shift": {
+        "crack": 2
+      },
+      "themes": [
+        {
+          "id": "beach-marks",
+          "label": "Beach marks",
+          "issues": [
+            "crack"
+          ],
+          "lines": [
+            "s4-05b.opening.player.05"
+          ]
+        },
+        {
+          "id": "rusted",
+          "label": "Rusted",
+          "issues": [
+            "crack"
+          ],
+          "lines": [
+            "s4-05b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "calla",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ca-clunk",
+          "topic": "The clunk",
+          "requires": [
+            "fact:clunk"
+          ],
+          "lines": [
+            "s4-05b.direct.player.01",
+            "s4-05b.direct.calla.01"
+          ],
+          "effects": {
+            "log": 3,
+            "crack": 2
+          }
+        },
+        {
+          "id": "ca-fall",
+          "topic": "The fall",
+          "lines": [
+            "s4-05b.direct.player.02",
+            "s4-05b.direct.calla.02"
+          ],
+          "effects": {
+            "future": 2
+          }
+        },
+        {
+          "id": "ca-now",
+          "topic": "Now",
+          "lines": [
+            "s4-05b.direct.player.03",
+            "s4-05b.direct.calla.03"
+          ],
+          "effects": {
+            "future": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ca-x-again",
+          "kind": "question",
+          "topic": "Rode again",
+          "lines": [
+            "s4-05b.cross.marr.01",
+            "s4-05b.cross.calla.01"
+          ],
+          "effects": {
+            "log": 1
+          }
+        },
+        {
+          "id": "ca-x-concert",
+          "kind": "question",
+          "topic": "The concert",
+          "excludedBy": "exclude-video",
+          "lines": [
+            "s4-05b.cross.marr.02",
+            "s4-05b.cross.calla.02"
+          ],
+          "effects": {
+            "future": -3
+          }
+        },
+        {
+          "id": "ca-x-press",
+          "kind": "press",
+          "topic": "Getting better",
+          "composure": 30,
+          "holdLines": [
+            "s4-05b.cross.calla.03"
+          ],
+          "lines": [
+            "s4-05b.cross.marr.03",
+            "s4-05b.cross.calla.04"
+          ],
+          "effects": {
+            "future": -2
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-05b.broken.calla.01"
+        ],
+        "effects": {
+          "future": -3
+        }
+      }
+    },
+    {
+      "id": "hennessey",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "he-perm",
+          "topic": "Permanent",
+          "lines": [
+            "s4-05b.direct.player.04",
+            "s4-05b.direct.hennessey.01"
+          ],
+          "effects": {
+            "future": 5
+          }
+        },
+        {
+          "id": "he-pain",
+          "topic": "Her pain",
+          "lines": [
+            "s4-05b.direct.player.05",
+            "s4-05b.direct.hennessey.02"
+          ],
+          "effects": {
+            "future": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "he-x-advocate",
+          "kind": "question",
+          "topic": "Her advocate",
+          "lines": [
+            "s4-05b.cross.marr.04",
+            "s4-05b.cross.hennessey.01"
+          ],
+          "effects": {
+            "future": -1
+          }
+        },
+        {
+          "id": "he-x-scores",
+          "kind": "question",
+          "topic": "Improving",
+          "lines": [
+            "s4-05b.cross.marr.05",
+            "s4-05b.cross.hennessey.02"
+          ],
+          "effects": {
+            "future": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sorley",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "requires": [
+        "lead:sorley"
+      ],
+      "direct": [
+        {
+          "id": "so-beach",
+          "topic": "Beach marks",
+          "lines": [
+            "s4-05b.direct.player.06",
+            "s4-05b.direct.sorley.01"
+          ],
+          "effects": {
+            "crack": 6
+          }
+        },
+        {
+          "id": "so-found",
+          "topic": "Could it be found",
+          "lines": [
+            "s4-05b.direct.player.07",
+            "s4-05b.direct.sorley.02"
+          ],
+          "effects": {
+            "log": 3,
+            "crack": 3
+          }
+        },
+        {
+          "id": "so-toe",
+          "topic": "Where it started",
+          "lines": [
+            "s4-05b.direct.player.08",
+            "s4-05b.direct.sorley.03"
+          ],
+          "effects": {
+            "crack": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "so-x-pores",
+          "kind": "question",
+          "topic": "Porosity",
+          "lines": [
+            "s4-05b.cross.marr.06",
+            "s4-05b.cross.sorley.01"
+          ],
+          "effects": {
+            "crack": -2
+          }
+        },
+        {
+          "id": "so-x-plaintiffs",
+          "kind": "question",
+          "topic": "For plaintiffs",
+          "lines": [
+            "s4-05b.cross.marr.07",
+            "s4-05b.cross.sorley.02"
+          ],
+          "effects": {
+            "crack": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "quaile",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:quaile"
+      ],
+      "direct": [
+        {
+          "id": "qu-knock",
+          "topic": "The knock",
+          "lines": [
+            "s4-05b.direct.player.09",
+            "s4-05b.direct.quaile.01"
+          ],
+          "effects": {
+            "log": 5,
+            "crack": 2
+          }
+        },
+        {
+          "id": "qu-radio",
+          "topic": "The radio",
+          "lines": [
+            "s4-05b.direct.player.10",
+            "s4-05b.direct.quaile.02"
+          ],
+          "effects": {
+            "log": 4
+          }
+        },
+        {
+          "id": "qu-ladder",
+          "topic": "The checks",
+          "requires": [
+            "ev:log"
+          ],
+          "lines": [
+            "s4-05b.direct.player.11",
+            "s4-05b.direct.quaile.03"
+          ],
+          "effects": {
+            "log": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "qu-x-quit",
+          "kind": "question",
+          "topic": "She quit",
+          "lines": [
+            "s4-05b.cross.marr.08",
+            "s4-05b.cross.quaile.01"
+          ],
+          "effects": {
+            "log": -1
+          }
+        },
+        {
+          "id": "qu-x-bushings",
+          "kind": "question",
+          "topic": "Bushings",
+          "lines": [
+            "s4-05b.cross.marr.09",
+            "s4-05b.cross.quaile.02"
+          ],
+          "effects": {
+            "crack": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hartigan",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "ha-daily",
+          "topic": "Every morning",
+          "lines": [
+            "s4-05b.direct.marr.01",
+            "s4-05b.direct.hartigan.01"
+          ],
+          "effects": {
+            "log": -4
+          }
+        },
+        {
+          "id": "ha-province",
+          "topic": "The province",
+          "lines": [
+            "s4-05b.direct.marr.02",
+            "s4-05b.direct.hartigan.02"
+          ],
+          "effects": {
+            "log": -3
+          }
+        },
+        {
+          "id": "ha-bushings",
+          "topic": "The knock",
+          "lines": [
+            "s4-05b.direct.marr.03",
+            "s4-05b.direct.hartigan.03"
+          ],
+          "effects": {
+            "log": -2,
+            "crack": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ha-x-trailer",
+          "kind": "impeach",
+          "topic": "July 15",
+          "requires": [
+            "ev:transit"
+          ],
+          "after": "said:ha-daily",
+          "composure": 20,
+          "credibility": 30,
+          "lines": [
+            "s4-05b.cross.player.01",
+            "s4-05b.cross.hartigan.01"
+          ],
+          "effects": {
+            "log": 6
+          }
+        },
+        {
+          "id": "ha-x-bulletin",
+          "kind": "question",
+          "topic": "The bulletin",
+          "requires": [
+            "ev:bulletin"
+          ],
+          "lines": [
+            "s4-05b.cross.player.02",
+            "s4-05b.cross.hartigan.02"
+          ],
+          "effects": {
+            "log": 5,
+            "crack": 2
+          }
+        },
+        {
+          "id": "ha-x-cert",
+          "kind": "question",
+          "topic": "The certificate",
+          "requires": [
+            "ev:cert"
+          ],
+          "lines": [
+            "s4-05b.cross.player.03",
+            "s4-05b.cross.hartigan.03"
+          ],
+          "effects": {
+            "log": 4
+          }
+        },
+        {
+          "id": "ha-x-press",
+          "kind": "press",
+          "topic": "Run it",
+          "composure": 35,
+          "holdLines": [
+            "s4-05b.cross.hartigan.04"
+          ],
+          "lines": [
+            "s4-05b.cross.player.04",
+            "s4-05b.cross.hartigan.05"
+          ],
+          "effects": {
+            "log": 3
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-05b.broken.hartigan.01"
+        ],
+        "effects": {
+          "log": 5,
+          "crack": 2
+        }
+      }
+    },
+    {
+      "id": "ferro",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "fe-pores",
+          "topic": "A hidden flaw",
+          "lines": [
+            "s4-05b.direct.marr.04",
+            "s4-05b.direct.ferro.01"
+          ],
+          "effects": {
+            "crack": -5
+          }
+        },
+        {
+          "id": "fe-fast",
+          "topic": "How fast",
+          "lines": [
+            "s4-05b.direct.marr.05",
+            "s4-05b.direct.ferro.02"
+          ],
+          "effects": {
+            "crack": -4
+          }
+        },
+        {
+          "id": "fe-paint",
+          "topic": "Under the paint",
+          "lines": [
+            "s4-05b.direct.marr.06",
+            "s4-05b.direct.ferro.03"
+          ],
+          "effects": {
+            "log": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "fe-x-rust",
+          "kind": "question",
+          "topic": "The rust",
+          "requires": [
+            "ev:fracture"
+          ],
+          "lines": [
+            "s4-05b.cross.player.05",
+            "s4-05b.cross.ferro.01"
+          ],
+          "effects": {
+            "crack": 4
+          }
+        },
+        {
+          "id": "fe-x-ut",
+          "kind": "question",
+          "topic": "Ultrasound",
+          "requires": [
+            "ev:bulletin"
+          ],
+          "lines": [
+            "s4-05b.cross.player.06",
+            "s4-05b.cross.ferro.02"
+          ],
+          "effects": {
+            "log": 3,
+            "crack": 3
+          }
+        },
+        {
+          "id": "fe-x-toe",
+          "kind": "question",
+          "topic": "The weld toe",
+          "lines": [
+            "s4-05b.cross.player.07",
+            "s4-05b.cross.ferro.03"
+          ],
+          "effects": {
+            "crack": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "gallant",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ga-recover",
+          "topic": "Recovery",
+          "lines": [
+            "s4-05b.direct.marr.07",
+            "s4-05b.direct.gallant.01"
+          ],
+          "effects": {
+            "future": -5
+          }
+        },
+        {
+          "id": "ga-video",
+          "topic": "The video",
+          "excludedBy": "exclude-video",
+          "lines": [
+            "s4-05b.direct.marr.08",
+            "s4-05b.direct.gallant.02"
+          ],
+          "effects": {
+            "future": -4
+          }
+        },
+        {
+          "id": "ga-proportion",
+          "topic": "Out of proportion",
+          "lines": [
+            "s4-05b.direct.marr.09",
+            "s4-05b.direct.gallant.03"
+          ],
+          "effects": {
+            "future": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ga-x-once",
+          "kind": "question",
+          "topic": "Forty minutes",
+          "lines": [
+            "s4-05b.cross.player.08",
+            "s4-05b.cross.gallant.01"
+          ],
+          "effects": {
+            "future": 2
+          }
+        },
+        {
+          "id": "ga-x-full",
+          "kind": "question",
+          "topic": "The whole video",
+          "requires": [
+            "ev:fullvideo"
+          ],
+          "lines": [
+            "s4-05b.cross.player.09",
+            "s4-05b.cross.gallant.02"
+          ],
+          "effects": {
+            "future": 5
+          }
+        },
+        {
+          "id": "ga-x-scans",
+          "kind": "question",
+          "topic": "Scans and pain",
+          "lines": [
+            "s4-05b.cross.player.10",
+            "s4-05b.cross.gallant.03"
+          ],
+          "effects": {
+            "future": 2
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "log-ex",
+      "name": "the daily log",
+      "description": "Prairie Fair Rides, Tempest daily inspection checklist, June to July: every box ticked, \"arms and welds, visual: OK\", initialled B.H., the same blue pen throughout.",
+      "side": "claim",
+      "through": [
+        "hartigan",
+        "quaile"
+      ],
+      "effects": {
+        "log": 2
+      },
+      "requires": [
+        "ev:log"
+      ],
+      "lines": [
+        "s4-05b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "transit-ex",
+      "name": "the fuel receipt and weigh scale entry",
+      "description": "July 15: diesel in Pellam at 7:04 a.m.; the Tempest's trailer across the provincial weigh scale at 12:10 p.m. The log for July 15 reads \"arms and welds, visual: OK\".",
+      "side": "claim",
+      "through": [
+        "hartigan"
+      ],
+      "effects": {
+        "log": 4
+      },
+      "requires": [
+        "ev:transit"
+      ],
+      "lines": [
+        "s4-05b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "bulletin-ex",
+      "name": "the service bulletin",
+      "description": "Brannigan Ride Works bulletin 2016-04: ultrasonic test of all Tempest arm root welds before first setup of every season. Last ultrasonic report for T-0388: May 2021.",
+      "side": "claim",
+      "through": [
+        "hartigan",
+        "sorley",
+        "ferro"
+      ],
+      "effects": {
+        "log": 4,
+        "crack": 1
+      },
+      "requires": [
+        "ev:bulletin"
+      ],
+      "lines": [
+        "s4-05b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "cert-ex",
+      "name": "the inspector's file",
+      "description": "Northmark Technical Safety, July 17: \"NDT certificate for arm welds sighted.\" The certificate on file is for Tempest serial T-0412. The ride that failed is T-0388.",
+      "side": "claim",
+      "through": [
+        "hartigan"
+      ],
+      "effects": {
+        "log": 3
+      },
+      "requires": [
+        "ev:cert"
+      ],
+      "lines": [
+        "s4-05b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "fracture-ex",
+      "name": "Dr. Sorley's fracture photographs",
+      "description": "Arm 6, root weld: beach marks across about four fifths of the fracture face, rusted; a bright, fresh overload zone on the last fifth. Origin at the weld toe.",
+      "side": "claim",
+      "through": [
+        "sorley",
+        "ferro"
+      ],
+      "effects": {
+        "crack": 5
+      },
+      "requires": [
+        "ev:fracture"
+      ],
+      "lines": [
+        "s4-05b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "fullvideo-ex",
+      "name": "the full surveillance video",
+      "description": "March 8, four hours: Calla stands near the stage for about twenty minutes, sits on the floor at the back, leaves at intermission with a friend carrying her bag, and grips the rail down the stairs.",
+      "side": "claim",
+      "through": [
+        "calla",
+        "gallant",
+        "hennessey"
+      ],
+      "effects": {
+        "future": 4
+      },
+      "requires": [
+        "ev:fullvideo"
+      ],
+      "lines": [
+        "s4-05b.exhibit.player.06"
+      ]
+    },
+    {
+      "id": "records-ex",
+      "name": "Calla's school and physio records",
+      "description": "Forty-one school days missed; withdrawn from the cross-country team; physiotherapy twice a week, every session attended; pain diary six out of ten most days.",
+      "side": "claim",
+      "through": [
+        "calla",
+        "hennessey"
+      ],
+      "effects": {
+        "future": 3
+      },
+      "requires": [
+        "ev:records"
+      ],
+      "lines": [
+        "s4-05b.exhibit.player.07"
+      ]
+    },
+    {
+      "id": "pass-ex",
+      "name": "the inspection certificate",
+      "description": "Northmark Technical Safety, setup inspection, Tempest, July 17: \"Passed.\"",
+      "side": "defence",
+      "through": [
+        "hartigan",
+        "quaile"
+      ],
+      "effects": {
+        "log": -3
+      },
+      "lines": [
+        "s4-05b.exhibit.marr.01"
+      ]
+    },
+    {
+      "id": "pores-ex",
+      "name": "Dr. Ferro's sections",
+      "description": "Cut sections of the arm 6 root weld showing gas porosity inside the weld metal.",
+      "side": "defence",
+      "through": [
+        "ferro",
+        "sorley"
+      ],
+      "effects": {
+        "crack": -3
+      },
+      "lines": [
+        "s4-05b.exhibit.marr.02"
+      ]
+    },
+    {
+      "id": "clip-ex",
+      "name": "the surveillance clip",
+      "description": "Three minutes, March 8: Calla standing near the stage at the Ironbridge rink, moving with the music and laughing.",
+      "side": "defence",
+      "through": [
+        "calla",
+        "gallant"
+      ],
+      "effects": {
+        "future": -4
+      },
+      "excludedBy": "exclude-video",
+      "lines": [
+        "s4-05b.exhibit.marr.03"
+      ]
+    },
+    {
+      "id": "mri-ex",
+      "name": "the MRI report",
+      "description": "Lumbar MRI, January: solid fusion T12 to L2; no compression of the spinal cord or nerve roots.",
+      "side": "defence",
+      "through": [
+        "gallant",
+        "hennessey"
+      ],
+      "effects": {
+        "future": -2
+      },
+      "lines": [
+        "s4-05b.exhibit.marr.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-trailer",
+      "party": "claim",
+      "label": "Inspected on a trailer",
+      "issue": "log",
+      "delta": 4,
+      "needs": [
+        "impeached:ha-x-trailer"
+      ],
+      "lines": [
+        "s4-05b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-bulletin",
+      "party": "claim",
+      "label": "Four seasons",
+      "issue": "log",
+      "delta": 3,
+      "needs": [
+        "exhibit:bulletin-ex"
+      ],
+      "lines": [
+        "s4-05b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-knock",
+      "party": "claim",
+      "label": "\"Run it till close\"",
+      "issue": "log",
+      "delta": 3,
+      "needs": [
+        "said:qu-knock"
+      ],
+      "lines": [
+        "s4-05b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-rings",
+      "party": "claim",
+      "label": "The steel kept a diary",
+      "issue": "crack",
+      "delta": 4,
+      "needs": [
+        "exhibit:fracture-ex"
+      ],
+      "lines": [
+        "s4-05b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-ut",
+      "party": "claim",
+      "label": "Probably, yes",
+      "issue": "crack",
+      "delta": 3,
+      "needs": [
+        "said:fe-x-ut"
+      ],
+      "lines": [
+        "s4-05b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-video",
+      "party": "claim",
+      "label": "The whole video",
+      "issue": "future",
+      "delta": 4,
+      "needs": [
+        "exhibit:fullvideo-ex"
+      ],
+      "lines": [
+        "s4-05b.closing.player.06"
+      ]
+    },
+    {
+      "id": "p-permanent",
+      "party": "claim",
+      "label": "Permanent",
+      "issue": "future",
+      "delta": 3,
+      "needs": [
+        "said:he-perm"
+      ],
+      "lines": [
+        "s4-05b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-province",
+      "party": "defence",
+      "label": "Passed",
+      "issue": "log",
+      "delta": -4,
+      "needs": [
+        "said:ha-province"
+      ],
+      "lines": [
+        "s4-05b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-hidden",
+      "party": "defence",
+      "label": "Inside the steel",
+      "issue": "crack",
+      "delta": -4,
+      "needs": [
+        "said:fe-pores"
+      ],
+      "lines": [
+        "s4-05b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-weeks",
+      "party": "defence",
+      "label": "Weeks, not seasons",
+      "issue": "crack",
+      "delta": -3,
+      "needs": [
+        "said:fe-fast"
+      ],
+      "lines": [
+        "s4-05b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-healing",
+      "party": "defence",
+      "label": "Healing",
+      "issue": "future",
+      "delta": -4,
+      "needs": [
+        "said:ga-recover"
+      ],
+      "lines": [
+        "s4-05b.closing.marr.04"
+      ]
+    },
+    {
+      "id": "d-concert",
+      "party": "defence",
+      "label": "The concert",
+      "issue": "future",
+      "delta": -3,
+      "needs": [
+        "said:ga-video"
+      ],
+      "lines": [
+        "s4-05b.closing.marr.05"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-05b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-05b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-05b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-05b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-05b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-05b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "s4-05b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:met"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "s4-05b.recall.marr.02"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-05b.outcome.fairweather.01",
+      "s4-05b.outcome.calla.01",
+      "s4-05b.outcome.marr.01"
+    ],
+    "partial": [
+      "s4-05b.outcome.fairweather.02",
+      "s4-05b.outcome.calla.02",
+      "s4-05b.outcome.marr.02"
+    ],
+    "loss": [
+      "s4-05b.outcome.fairweather.03",
+      "s4-05b.outcome.calla.03",
+      "s4-05b.outcome.marr.03"
+    ]
+  },
+  "memento": {
+    "id": "race-bib",
+    "name": "A race bib",
+    "description": "Calla's last cross-country bib, number 216, pinholes in all four corners and a mud stain across the bottom. Her note with it: \"I'm coaching the juniors now. Hang it somewhere people run past.\""
+  },
+  "lines": [
+    {
+      "id": "s4-05b.intake.player.01",
+      "speaker": "player",
+      "text": "A ride arm doesn't snap without warning. Either Prairie Fair Rides missed something it should have found, or there was nothing anyone could have found."
+    },
+    {
+      "id": "s4-05b.intake.calla.01",
+      "speaker": "calla",
+      "text": "I was supposed to run at nationals in October. Now I count stairs before I go somewhere. I know every bench in my school.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.intake.player.02",
+      "speaker": "player",
+      "text": "Three things to prove: the company didn't inspect and maintain the ride the way a careful operator would, that failure is why the arm broke, and what the injury will cost Calla for the rest of her life."
+    },
+    {
+      "id": "s4-05b.intake.calla.02",
+      "speaker": "calla",
+      "text": "The two boys in the other tub were seven and nine. The little one still won't go near the exhibition grounds. Make them say what they did.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.opening.marr.01",
+      "speaker": "marr",
+      "text": "The weld in arm 6 was flawed the day it left the factory, My Lord, deep inside the steel where no eye and no daily inspection could ever see it."
+    },
+    {
+      "id": "s4-05b.opening.marr.02",
+      "speaker": "marr",
+      "text": "Two days before the accident, the province's own inspector went over the Tempest and passed it. My client did what the law asks."
+    },
+    {
+      "id": "s4-05b.opening.marr.03",
+      "speaker": "marr",
+      "text": "Ms. Kittredge was badly hurt, and nobody here says otherwise. But she is young, her fusion is solid, and the evidence will show she is getting better."
+    },
+    {
+      "id": "s4-05b.lead.calla.01",
+      "speaker": "calla",
+      "text": "She gave me a thumbs up. Like it was fixed. So we got back on. That's the part I can't stop thinking about.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.lead.player.01",
+      "speaker": "player",
+      "text": "Forty-one days, forty-one ticks, one blue pen. Nobody's handwriting is that steady at six in the morning on a fairground."
+    },
+    {
+      "id": "s4-05b.lead.player.02",
+      "speaker": "player",
+      "text": "On July 15 the Tempest was folded up on a trailer on the highway. Somebody still ticked \"arms and welds: OK\"."
+    },
+    {
+      "id": "s4-05b.lead.player.03",
+      "speaker": "player",
+      "text": "Test the arm welds every season. The last test was four seasons ago."
+    },
+    {
+      "id": "s4-05b.lead.quaile.01",
+      "speaker": "quaile",
+      "text": "I gave her a thumbs up because he told me to keep it running. I was eighteen. I thought he knew. I quit the next week.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.lead.player.04",
+      "speaker": "player",
+      "text": "The inspector was shown a clean ultrasonic report. For a different ride."
+    },
+    {
+      "id": "s4-05b.lead.sorley.01",
+      "speaker": "sorley",
+      "text": "Steel keeps a diary. Every one of these rings is a day the crack got longer, and the rust says it was open to the weather for months."
+    },
+    {
+      "id": "s4-05b.lead.player.05",
+      "speaker": "player",
+      "text": "They've had this since March and served it nine days before trial. That's not disclosure. That's an ambush."
+    },
+    {
+      "id": "s4-05b.lead.player.06",
+      "speaker": "player",
+      "text": "Twenty minutes standing, then the floor, then the exit, holding the rail. The clip stops before any of that."
+    },
+    {
+      "id": "s4-05b.lead.player.07",
+      "speaker": "player",
+      "text": "Every physio session attended. Six out of ten on an ordinary day. That's someone doing everything she's told."
+    },
+    {
+      "id": "s4-05b.lead.player.08",
+      "speaker": "player",
+      "text": "The fair board hires the rides and leaves the steel to the people who own it. Nothing here."
+    },
+    {
+      "id": "s4-05b.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Nine days, for something you've had since March? No. Surveillance is meant to test a plaintiff, Mr. Marr, not to ambush her. The video is out, and so is any opinion built on it."
+    },
+    {
+      "id": "s4-05b.motion.marr.01",
+      "speaker": "marr",
+      "text": "As Your Lordship pleases. My client will rely on the medical evidence."
+    },
+    {
+      "id": "s4-05b.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "It's late, and I don't like it, but I'd rather see it than not. It's admitted. If the plaintiff wants her doctor to look at it, I'll give her the time."
+    },
+    {
+      "id": "s4-05b.offer.marr.01",
+      "speaker": "marr",
+      "text": "One point one million for your client, Counsel, and sensible numbers for the other five. No admission. It's a fair figure for a young woman who is getting better, and it's on the table until the first witness is sworn."
+    },
+    {
+      "id": "s4-05b.opening.player.01",
+      "speaker": "player",
+      "text": "At four that afternoon the operator heard arm 6 knocking and told the owner. He said, \"She always talks. Run it.\""
+    },
+    {
+      "id": "s4-05b.opening.player.02",
+      "speaker": "player",
+      "text": "At 9:15 Calla told the operator it clunked. At 9:35 she got a thumbs up and got back on. Five minutes later the arm came down."
+    },
+    {
+      "id": "s4-05b.opening.player.03",
+      "speaker": "player",
+      "text": "Forty-one days of inspections, My Lord, every box ticked in the same blue pen, as if in one sitting."
+    },
+    {
+      "id": "s4-05b.opening.player.04",
+      "speaker": "player",
+      "text": "The maker said to test the arm welds with ultrasound every season. The last test of this ride was four seasons ago."
+    },
+    {
+      "id": "s4-05b.opening.player.05",
+      "speaker": "player",
+      "text": "The fracture face of arm 6 is ringed like a tree. Each ring is the crack growing. There are a great many rings."
+    },
+    {
+      "id": "s4-05b.opening.player.06",
+      "speaker": "player",
+      "text": "Most of that crack was rusted before the night it broke. Rust takes time. It had months."
+    },
+    {
+      "id": "s4-05b.direct.player.01",
+      "speaker": "player",
+      "text": "Calla, what did you notice on your first ride that night?"
+    },
+    {
+      "id": "s4-05b.direct.calla.01",
+      "speaker": "calla",
+      "text": "At the top of every swing, a clunk, like a wrench dropped in a toolbox. I told the girl at the controls. She said she'd tell her boss."
+    },
+    {
+      "id": "s4-05b.direct.player.02",
+      "speaker": "player",
+      "text": "What happened on the second ride?"
+    },
+    {
+      "id": "s4-05b.direct.calla.02",
+      "speaker": "calla",
+      "text": "The arm went soft at the top, and then we were falling. We hit the deck. I couldn't feel my legs for an hour.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.direct.player.03",
+      "speaker": "player",
+      "text": "What is your life like now?"
+    },
+    {
+      "id": "s4-05b.direct.calla.03",
+      "speaker": "calla",
+      "text": "I can't run. I can't stand through a shift at work. I go to my old team's meets and sit on the bench with a heat pack.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.cross.marr.01",
+      "speaker": "marr",
+      "text": "If the ride clunked so badly, Ms. Kittredge, why did you get back on it?"
+    },
+    {
+      "id": "s4-05b.cross.calla.01",
+      "speaker": "calla",
+      "text": "Because she gave me a thumbs up. I thought someone had checked. Isn't that what a thumbs up means?"
+    },
+    {
+      "id": "s4-05b.cross.marr.02",
+      "speaker": "marr",
+      "text": "In March you went to a concert at the Ironbridge rink and stood near the stage, laughing with your friends."
+    },
+    {
+      "id": "s4-05b.cross.calla.02",
+      "speaker": "calla",
+      "text": "For twenty minutes. Then I sat on the floor at the back. Then I went home."
+    },
+    {
+      "id": "s4-05b.cross.calla.03",
+      "speaker": "calla",
+      "text": "Some days are better. I'm not lying about the other ones.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.cross.marr.03",
+      "speaker": "marr",
+      "text": "Your pain was nine out of ten last fall and six now. You're getting better, aren't you?"
+    },
+    {
+      "id": "s4-05b.cross.calla.04",
+      "speaker": "calla",
+      "text": "Six every day isn't better! Six is what I wake up with. You try being seventeen and counting stairs.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-05b.broken.calla.01",
+      "speaker": "calla",
+      "text": "Some days I'm almost fine. That's the worst part. People see the fine days and they think that's me now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.direct.player.04",
+      "speaker": "player",
+      "text": "Dr. Hennessey, what is Calla's outlook?"
+    },
+    {
+      "id": "s4-05b.direct.hennessey.01",
+      "speaker": "hennessey",
+      "text": "A burst fracture of L1, fused from T12 to L2. Her impairment is permanent. She will not run competitively again, and work that needs lifting or long standing is out of reach."
+    },
+    {
+      "id": "s4-05b.direct.player.05",
+      "speaker": "player",
+      "text": "Is her pain real?"
+    },
+    {
+      "id": "s4-05b.direct.hennessey.02",
+      "speaker": "hennessey",
+      "text": "Chronic pain after a spinal fusion at her age is common and well recognized. I've treated her for a year. She doesn't exaggerate. If anything she plays it down."
+    },
+    {
+      "id": "s4-05b.cross.marr.04",
+      "speaker": "marr",
+      "text": "You're her treating doctor, Doctor. You've become her advocate."
+    },
+    {
+      "id": "s4-05b.cross.hennessey.01",
+      "speaker": "hennessey",
+      "text": "I'm her doctor. I've watched her try harder than most adults I treat."
+    },
+    {
+      "id": "s4-05b.cross.marr.05",
+      "speaker": "marr",
+      "text": "Her pain scores have improved from nine to six."
+    },
+    {
+      "id": "s4-05b.cross.hennessey.02",
+      "speaker": "hennessey",
+      "text": "They have. Six out of ten, every day, at seventeen, is not recovered."
+    },
+    {
+      "id": "s4-05b.direct.player.06",
+      "speaker": "player",
+      "text": "Dr. Sorley, what does the fracture face of arm 6 show?"
+    },
+    {
+      "id": "s4-05b.direct.sorley.01",
+      "speaker": "sorley",
+      "text": "Beach marks, the rings a fatigue crack leaves as it grows. This one grew over at least a season. Most of it is rusted. Only the last fifth broke fresh that night."
+    },
+    {
+      "id": "s4-05b.direct.player.07",
+      "speaker": "player",
+      "text": "Could the crack have been found?"
+    },
+    {
+      "id": "s4-05b.direct.sorley.02",
+      "speaker": "sorley",
+      "text": "The ultrasonic test the manufacturer required would have found it easily. By July it was long enough that a careful look with a light might have, too."
+    },
+    {
+      "id": "s4-05b.direct.player.08",
+      "speaker": "player",
+      "text": "Where did the crack start?"
+    },
+    {
+      "id": "s4-05b.direct.sorley.03",
+      "speaker": "sorley",
+      "text": "At the toe of the root weld, where fatigue cracks start in arms like this. There's some porosity in the weld, but the crack doesn't run from it."
+    },
+    {
+      "id": "s4-05b.cross.marr.06",
+      "speaker": "marr",
+      "text": "You agree the factory weld had porosity in it, Doctor."
+    },
+    {
+      "id": "s4-05b.cross.sorley.01",
+      "speaker": "sorley",
+      "text": "Some. Most welds have a little. This crack didn't begin at it."
+    },
+    {
+      "id": "s4-05b.cross.marr.07",
+      "speaker": "marr",
+      "text": "You're often retained by people suing ride and crane companies."
+    },
+    {
+      "id": "s4-05b.cross.sorley.02",
+      "speaker": "sorley",
+      "text": "And by insurers, and by the province. Steel doesn't know who's paying me."
+    },
+    {
+      "id": "s4-05b.direct.player.09",
+      "speaker": "player",
+      "text": "Ms. Quaile, what did you hear that afternoon?"
+    },
+    {
+      "id": "s4-05b.direct.quaile.01",
+      "speaker": "quaile",
+      "text": "About four, arm 6 started knocking at the top of the swing. I told Boyd. He said, \"She always talks, it's the bushings, run it.\""
+    },
+    {
+      "id": "s4-05b.direct.player.10",
+      "speaker": "player",
+      "text": "What happened at 9:15?"
+    },
+    {
+      "id": "s4-05b.direct.quaile.02",
+      "speaker": "quaile",
+      "text": "A girl said it clunked. I radioed Boyd again. He said, \"Run it till close.\" So I gave her a thumbs up.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.direct.player.11",
+      "speaker": "player",
+      "text": "In two summers, did you ever see anyone inspect the arms?"
+    },
+    {
+      "id": "s4-05b.direct.quaile.03",
+      "speaker": "quaile",
+      "text": "I saw Boyd fill in the sheets in the truck. I never saw a ladder go up an arm. Not once."
+    },
+    {
+      "id": "s4-05b.cross.marr.08",
+      "speaker": "marr",
+      "text": "You quit, Ms. Quaile, and you've never forgiven Mr. Hartigan."
+    },
+    {
+      "id": "s4-05b.cross.quaile.01",
+      "speaker": "quaile",
+      "text": "I quit because I was the one at the controls when it fell. I haven't forgiven myself either."
+    },
+    {
+      "id": "s4-05b.cross.marr.09",
+      "speaker": "marr",
+      "text": "You had two weeks' training. You can't tell a worn bushing from a cracked weld."
+    },
+    {
+      "id": "s4-05b.cross.quaile.02",
+      "speaker": "quaile",
+      "text": "No. I can tell a knock. He told me what it was without looking."
+    },
+    {
+      "id": "s4-05b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Hartigan, how did you inspect the Tempest?"
+    },
+    {
+      "id": "s4-05b.direct.hartigan.01",
+      "speaker": "hartigan",
+      "text": "Every morning before we open, I walk the ride and check every arm. Thirty-one years. It's all in the log."
+    },
+    {
+      "id": "s4-05b.direct.marr.02",
+      "speaker": "marr",
+      "text": "Who else inspected it?"
+    },
+    {
+      "id": "s4-05b.direct.hartigan.02",
+      "speaker": "hartigan",
+      "text": "Northmark Technical Safety, on setup, two days before. The inspector went over it and passed it."
+    },
+    {
+      "id": "s4-05b.direct.marr.03",
+      "speaker": "marr",
+      "text": "What about the knock the operator mentioned?"
+    },
+    {
+      "id": "s4-05b.direct.hartigan.03",
+      "speaker": "hartigan",
+      "text": "Rides talk. That was a bushing. I greased it at supper and it quieted right down."
+    },
+    {
+      "id": "s4-05b.cross.player.01",
+      "speaker": "player",
+      "text": "Your log for July 15: \"arms and welds, visual: OK.\" At 7:04 that morning you were buying diesel in Pellam, and at 12:10 the Tempest crossed a weigh scale folded on its trailer. What did you inspect, Mr. Hartigan?"
+    },
+    {
+      "id": "s4-05b.cross.hartigan.01",
+      "speaker": "hartigan",
+      "text": "I fill them in ahead sometimes. I know my ride. I don't need a sheet to tell me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "s4-05b.cross.player.02",
+      "speaker": "player",
+      "text": "Brannigan's bulletin: an ultrasonic test of every arm weld, every season. Your last test of this ride was in May 2021."
+    },
+    {
+      "id": "s4-05b.cross.hartigan.02",
+      "speaker": "hartigan",
+      "text": "Brannigan went broke in 2019. Nobody follows a dead company's bulletins."
+    },
+    {
+      "id": "s4-05b.cross.player.03",
+      "speaker": "player",
+      "text": "The ultrasonic certificate you showed the inspector was for serial T-0412, the Tempest you sold in 2022. The ride that failed is T-0388."
+    },
+    {
+      "id": "s4-05b.cross.hartigan.03",
+      "speaker": "hartigan",
+      "text": "Wrong one in the binder. An honest mistake."
+    },
+    {
+      "id": "s4-05b.cross.hartigan.04",
+      "speaker": "hartigan",
+      "text": "Thirty-one years, and I never hurt a soul before that night."
+    },
+    {
+      "id": "s4-05b.cross.player.04",
+      "speaker": "player",
+      "text": "An eighteen-year-old radioed you twice that the arm was knocking, and twice you told her to keep it running."
+    },
+    {
+      "id": "s4-05b.cross.hartigan.05",
+      "speaker": "hartigan",
+      "text": "It was a Saturday night at the biggest fair of the year! You don't shut a ride down for a noise!",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-05b.broken.hartigan.01",
+      "speaker": "hartigan",
+      "text": "I hadn't had it tested since '21. The money was bad after those years with no fairs. I told myself I'd do it in the fall. Every fall.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Dr. Ferro, why did arm 6 fail?"
+    },
+    {
+      "id": "s4-05b.direct.ferro.01",
+      "speaker": "ferro",
+      "text": "The root weld had porosity from the factory, a hidden flaw deep in the steel. The failure began inside, where no visual check could ever see it."
+    },
+    {
+      "id": "s4-05b.direct.marr.05",
+      "speaker": "marr",
+      "text": "How quickly can such a crack grow?"
+    },
+    {
+      "id": "s4-05b.direct.ferro.02",
+      "speaker": "ferro",
+      "text": "From a flaw like that, under the loads a ride sees on a busy weekend, quickly. Weeks, not seasons."
+    },
+    {
+      "id": "s4-05b.direct.marr.06",
+      "speaker": "marr",
+      "text": "Would a daily visual inspection have found it?"
+    },
+    {
+      "id": "s4-05b.direct.ferro.03",
+      "speaker": "ferro",
+      "text": "Not under paint and grease. A daily walk-around looks for loose pins and missing bolts. It can't see inside a weld."
+    },
+    {
+      "id": "s4-05b.cross.player.05",
+      "speaker": "player",
+      "text": "Most of that fracture face is rusted, Doctor. Can rust like that form in a few weeks?"
+    },
+    {
+      "id": "s4-05b.cross.ferro.01",
+      "speaker": "ferro",
+      "text": "Not that much. I'd accept months for the older part of the crack. Not weeks."
+    },
+    {
+      "id": "s4-05b.cross.player.06",
+      "speaker": "player",
+      "text": "The manufacturer required an ultrasonic test every season. Would it have found this crack?"
+    },
+    {
+      "id": "s4-05b.cross.ferro.02",
+      "speaker": "ferro",
+      "text": "Ultrasound is designed to find flaws inside welds. Probably, yes."
+    },
+    {
+      "id": "s4-05b.cross.player.07",
+      "speaker": "player",
+      "text": "Where on the weld do fatigue cracks usually start in arms like these?"
+    },
+    {
+      "id": "s4-05b.cross.ferro.03",
+      "speaker": "ferro",
+      "text": "Usually at the toe. Not always."
+    },
+    {
+      "id": "s4-05b.direct.marr.07",
+      "speaker": "marr",
+      "text": "Dr. Gallant, what is the usual course after a fusion like Ms. Kittredge's?"
+    },
+    {
+      "id": "s4-05b.direct.gallant.01",
+      "speaker": "gallant",
+      "text": "Young patients usually return to near-normal activity within two years. Her fusion is solid, and there's no pressure on any nerve."
+    },
+    {
+      "id": "s4-05b.direct.marr.08",
+      "speaker": "marr",
+      "text": "Did anything else inform your opinion?"
+    },
+    {
+      "id": "s4-05b.direct.gallant.02",
+      "speaker": "gallant",
+      "text": "The surveillance. She stood at a concert, moving freely and laughing. That's not a young woman disabled for life."
+    },
+    {
+      "id": "s4-05b.direct.marr.09",
+      "speaker": "marr",
+      "text": "How does her reported pain compare with her imaging?"
+    },
+    {
+      "id": "s4-05b.direct.gallant.03",
+      "speaker": "gallant",
+      "text": "It's out of proportion to what the scans show."
+    },
+    {
+      "id": "s4-05b.cross.player.08",
+      "speaker": "player",
+      "text": "How long did you spend with Calla?"
+    },
+    {
+      "id": "s4-05b.cross.gallant.01",
+      "speaker": "gallant",
+      "text": "One examination. About forty minutes."
+    },
+    {
+      "id": "s4-05b.cross.player.09",
+      "speaker": "player",
+      "text": "The full video: twenty minutes standing, then on the floor at the back, then out at intermission, gripping the rail down the stairs. Were you shown that?"
+    },
+    {
+      "id": "s4-05b.cross.gallant.02",
+      "speaker": "gallant",
+      "text": "I was given the summary clip. I haven't seen the rest."
+    },
+    {
+      "id": "s4-05b.cross.player.10",
+      "speaker": "player",
+      "text": "Do scans measure pain, Doctor?"
+    },
+    {
+      "id": "s4-05b.cross.gallant.03",
+      "speaker": "gallant",
+      "text": "No. Chronic pain after a fusion in young patients is recognized, whatever the scans show."
+    },
+    {
+      "id": "s4-05b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Forty-one days, one pen, one set of initials."
+    },
+    {
+      "id": "s4-05b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The ride was on the highway. The log says it was inspected."
+    },
+    {
+      "id": "s4-05b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Every season, the maker said. Four seasons, nothing."
+    },
+    {
+      "id": "s4-05b.exhibit.player.04",
+      "speaker": "player",
+      "text": "A clean certificate, for the wrong ride."
+    },
+    {
+      "id": "s4-05b.exhibit.player.05",
+      "speaker": "player",
+      "text": "Rings, rust, and a thin bright edge where it finally let go."
+    },
+    {
+      "id": "s4-05b.exhibit.player.06",
+      "speaker": "player",
+      "text": "The other three hours and fifty-seven minutes."
+    },
+    {
+      "id": "s4-05b.exhibit.player.07",
+      "speaker": "player",
+      "text": "Every session, every week, and a six on a good day."
+    },
+    {
+      "id": "s4-05b.exhibit.marr.01",
+      "speaker": "marr",
+      "text": "Passed, My Lord. By the province."
+    },
+    {
+      "id": "s4-05b.exhibit.marr.02",
+      "speaker": "marr",
+      "text": "A flaw inside the steel, from the day it was made."
+    },
+    {
+      "id": "s4-05b.exhibit.marr.03",
+      "speaker": "marr",
+      "text": "Ms. Kittredge, at a concert, in March."
+    },
+    {
+      "id": "s4-05b.exhibit.marr.04",
+      "speaker": "marr",
+      "text": "A solid fusion. Nothing pressing on any nerve."
+    },
+    {
+      "id": "s4-05b.closing.player.01",
+      "speaker": "player",
+      "text": "Mr. Hartigan inspected the arms on July 15 while they were folded on a trailer on the highway. That tells you what every other tick in his log is worth."
+    },
+    {
+      "id": "s4-05b.closing.player.02",
+      "speaker": "player",
+      "text": "The maker said to test every season. A careful operator does. This one didn't for four seasons, and showed the province a certificate for a ride he'd sold."
+    },
+    {
+      "id": "s4-05b.closing.player.03",
+      "speaker": "player",
+      "text": "The ride knocked at four. It clunked at nine. Twice the owner was told, and twice he said to keep it running."
+    },
+    {
+      "id": "s4-05b.closing.player.04",
+      "speaker": "player",
+      "text": "The crack grew for a season or more and rusted as it went. It wasn't hidden. Nobody was looking."
+    },
+    {
+      "id": "s4-05b.closing.player.05",
+      "speaker": "player",
+      "text": "The defence's own expert agrees: the test the maker required would probably have found it."
+    },
+    {
+      "id": "s4-05b.closing.player.06",
+      "speaker": "player",
+      "text": "The clip showed you twenty minutes of a seventeen-year-old trying to be normal. The video shows you the rest of her night."
+    },
+    {
+      "id": "s4-05b.closing.player.07",
+      "speaker": "player",
+      "text": "Her own doctor, who has treated her for a year, says it's permanent. The defence's doctor met her once."
+    },
+    {
+      "id": "s4-05b.closing.marr.01",
+      "speaker": "marr",
+      "text": "The province inspected this ride two days before and passed it. An operator entitled to rely on anyone is entitled to rely on that."
+    },
+    {
+      "id": "s4-05b.closing.marr.02",
+      "speaker": "marr",
+      "text": "The flaw was in the weld from the factory, inside the steel. My client can't be blamed for a defect a dead manufacturer built in."
+    },
+    {
+      "id": "s4-05b.closing.marr.03",
+      "speaker": "marr",
+      "text": "A crack growing from a flaw like that can run in weeks. There may simply have been nothing to see in June."
+    },
+    {
+      "id": "s4-05b.closing.marr.04",
+      "speaker": "marr",
+      "text": "Young patients recover from fusions, My Lord. Her fusion is solid. Her pain scores are falling. The award should reflect a young woman getting better."
+    },
+    {
+      "id": "s4-05b.closing.marr.05",
+      "speaker": "marr",
+      "text": "In March she was at a concert, standing and laughing. I'm glad of it. It isn't a life sentence."
+    },
+    {
+      "id": "s4-05b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Daily logs are always perfect. That's the problem with them. Check them against something with a clock on it: fuel, scales, payroll."
+    },
+    {
+      "id": "s4-05b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "A government inspection doesn't take the duty off the owner. It's a floor, not a shield. A careful operator follows the maker's bulletins whether the inspector asks or not."
+    },
+    {
+      "id": "s4-05b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Fairweather likes people more than paper. Let him hear the operator. Eighteen years old and told to keep it running."
+    },
+    {
+      "id": "s4-05b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Defence lawyers always have surveillance in an injury case. Find out when they got it and when they served it."
+    },
+    {
+      "id": "s4-05b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Broken steel tells you how long it was cracked. Get a metallurgist to read the fracture face before the defence gets to tell the story."
+    },
+    {
+      "id": "s4-05b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Marr will be gentle with Calla and hard on her pain scores. Make sure the judge knows what six out of ten means at seventeen."
+    },
+    {
+      "id": "s4-05b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. My insurers have started asking which firm is on the other side before they set a reserve. I'm afraid your name comes up."
+    },
+    {
+      "id": "s4-05b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. Six plaintiffs and one carnival. I've told my client it's the arithmetic that frightens me, not you. I'm keeping an open mind."
+    },
+    {
+      "id": "s4-05b.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Judgment for the plaintiffs. Prairie Fair Rides didn't inspect or test the Tempest the way a careful operator must, and the crack it should have found brought the arm down. Ms. Kittredge's injury is permanent, and the damages say so. The other five claims follow."
+    },
+    {
+      "id": "s4-05b.outcome.calla.01",
+      "speaker": "calla",
+      "text": "I'm going to coach the juniors. I can do that from a bench. I wanted to know it wasn't just bad luck first.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.outcome.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I'll tell my client to sell the other Tempests before someone else rides them. Or test them. Preferably both."
+    },
+    {
+      "id": "s4-05b.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "Judgment for the plaintiffs, in part. I've found against the company on some of what was alleged, but not all of it, and the damages reflect that."
+    },
+    {
+      "id": "s4-05b.outcome.calla.02",
+      "speaker": "calla",
+      "text": "In part. So some of what happened to me counts. Which part doesn't?",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.outcome.marr.02",
+      "speaker": "marr",
+      "text": "A divided result, Counsel. I'd call that a fair day for both of us. Your client may not."
+    },
+    {
+      "id": "s4-05b.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The claims are dismissed. The plaintiffs haven't proved, on the balance of probabilities, that a failure by the company to inspect or test the Tempest is what brought that arm down. The court's sympathy for these six riders is real. It isn't the test."
+    },
+    {
+      "id": "s4-05b.outcome.calla.03",
+      "speaker": "calla",
+      "text": "So nobody did anything wrong, and I just can't run anymore. That's what this says.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-05b.outcome.marr.03",
+      "speaker": "marr",
+      "text": "I'm sorry, Counsel. Truly. I hope the province reads the transcript, even if my client won't."
+    }
+  ]
+}

@@ -1,0 +1,2446 @@
+{
+  "id": "s4-08a-the-corner",
+  "title": "R. v. Penhallow (appeal)",
+  "kind": "criminal",
+  "court": "appeal",
+  "playerParty": "claim",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "panel",
+  "referredTo": "Legal Aid Northmark's appeal office",
+  "intake": {
+    "charge": "Appeal from a conviction for robbery, with an extension of time and an application to admit fresh evidence",
+    "summary": "Eight years ago, at 10:51 on a November night, a man in a dark hoodie and a grey ball cap walked into the Tannery Street Confectionery in the Flats, took $160 from the till and hit the clerk, Esther Mercredi, 71, twice when she reached for the phone. His cap fell off at the door as he ran. Twelve minutes later Cst. Jordan Reyes stopped Darnell Penhallow, 23, four blocks away on Gault Street in a dark hoodie, cuffed him and walked him to the store window under the cruiser's spotlight. Mrs. Mercredi said \"That's him.\" Reyes's notes call it a spontaneous identification. A jury convicted, and Darnell was sentenced to nine years. Nobody appealed. He served six and has been out on statutory release since the spring. Last month, in a review of old robbery exhibits, the provincial lab retested the cap with methods that didn't exist at his trial, and the profile matched another man in the convicted offender databank. The court has given him time to appeal. He wants his name back, and he wants the man who trained Reyes under oath. Cst. Reyes, charged over the same notes, has asked your firm to defend him; you can't act for both.",
+    "client": "darnell",
+    "prepDays": 6,
+    "lines": [
+      "s4-08a.intake.player.01",
+      "s4-08a.intake.darnell.01",
+      "s4-08a.intake.player.02",
+      "s4-08a.intake.darnell.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "counsel for the appellant; founder of your own firm"
+    },
+    {
+      "id": "strathearn",
+      "name": "Chief Justice Margaret Strathearn",
+      "role": "Chief Justice of Northmark, presiding",
+      "recurring": true
+    },
+    {
+      "id": "kalsi",
+      "name": "Justice Ravi Kalsi",
+      "role": "Court of Appeal justice",
+      "recurring": true
+    },
+    {
+      "id": "ivanova",
+      "name": "Justice Irina Ivanova",
+      "role": "Court of Appeal justice",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown counsel, for the respondent",
+      "recurring": true
+    },
+    {
+      "id": "darnell",
+      "name": "Darnell Penhallow",
+      "role": "your client, the appellant, 31; on statutory release"
+    },
+    {
+      "id": "raman",
+      "name": "Dr. Kavita Raman",
+      "role": "forensic DNA scientist, provincial lab; witness on the fresh-evidence application"
+    },
+    {
+      "id": "mercredi",
+      "name": "Esther Mercredi",
+      "role": "the complainant, 79; ran the Tannery Street Confectionery"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service patrol; the arresting officer",
+      "recurring": true
+    },
+    {
+      "id": "hask",
+      "name": "Det. Sgt. Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes; took over the robbery file that night",
+      "recurring": true
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "ishikawa",
+      "name": "Orla Ishikawa",
+      "role": "associate at your firm, criminal",
+      "recurring": true
+    },
+    {
+      "id": "brandao",
+      "name": "Zofia Brandao",
+      "role": "investigator at your firm",
+      "recurring": true
+    },
+    {
+      "id": "halasz",
+      "name": "Lucien Halasz",
+      "role": "paralegal at your firm",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "strathearn",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:same-court",
+      "fact:cash",
+      "fact:sure",
+      "fact:anonymous"
+    ],
+    "themes": [
+      {
+        "id": "her-eyes",
+        "label": "Her own eyes",
+        "issues": [
+          "showup"
+        ],
+        "lines": [
+          "s4-08a.opening.crake.01"
+        ]
+      },
+      {
+        "id": "four-blocks",
+        "label": "Four blocks",
+        "issues": [
+          "dna"
+        ],
+        "lines": [
+          "s4-08a.opening.crake.02"
+        ]
+      },
+      {
+        "id": "a-cap",
+        "label": "Only a cap",
+        "issues": [
+          "dna",
+          "tip"
+        ],
+        "lines": [
+          "s4-08a.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "dna",
+      "name": "The cap",
+      "question": "With the DNA results and the record, could a jury, properly instructed and acting reasonably, convict Mr. Penhallow?",
+      "start": 34,
+      "remedy": {
+        "kind": "acquittal",
+        "label": "The fresh evidence is admitted. The conviction is set aside and an acquittal is entered."
+      }
+    },
+    {
+      "id": "showup",
+      "name": "The corner",
+      "question": "Was the identification so tainted by the show-up, and by what Constable Reyes said before it, that the conviction can't stand?",
+      "start": 39,
+      "remedy": {
+        "kind": "new-trial",
+        "label": "The conviction is set aside and a new trial is ordered."
+      }
+    },
+    {
+      "id": "tip",
+      "name": "The phone call",
+      "question": "Did the failure to disclose the tip naming another man create a reasonable possibility that the result, or the fairness of the trial, was affected?",
+      "start": 39,
+      "remedy": {
+        "kind": "new-trial",
+        "label": "The conviction is set aside and a new trial is ordered."
+      }
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-darnell",
+        "label": "Sit down with Darnell at your office",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has to be home by eleven. Conditions.",
+        "summary": "That night he was walking home from his cousin's after the hockey game, the way he always went, down Gault Street. The $140 was two days' pay from a moving crew that paid in cash on Fridays. He has never owned a ball cap: \"Ask anyone. My mother says I've got a head like a mailbox.\" At the window, in cuffs, he heard the officer say something to the old woman before she looked up, but not what. He told Legal Aid. Nobody could prove it.",
+        "reveals": [
+          "fact:darnell"
+        ],
+        "lines": [
+          "s4-08a.lead.darnell.01"
+        ]
+      },
+      {
+        "id": "transcript",
+        "label": "Read Constable Reyes's evidence at trial",
+        "kind": "records",
+        "days": 1,
+        "teaser": "One morning in the witness box. He was in his first year.",
+        "summary": "Reyes read from his notes: \"23:14. Victim viewed suspect at store window. Spontaneous identification: 'That's him.'\" Asked by Ms. Feist whether he'd said anything to suggest who she should pick, he said: \"Only that I needed her to look.\" Mrs. Mercredi's 911 call, played at trial, describes \"a young fellow, tall, in a grey cap\". Darnell is five foot eight, and had no cap.",
+        "reveals": [
+          "fact:spontaneous"
+        ],
+        "lines": [
+          "s4-08a.lead.player.01"
+        ]
+      },
+      {
+        "id": "charge",
+        "label": "Read the trial judge's charge on identification",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Justice Marcel Thibeault, since retired.",
+        "summary": "The judge warned the jury that honest eyewitnesses can be mistaken. Then he told them Mrs. Mercredi's identification \"was spontaneous and immediate, which you may find adds to its reliability\". He never told them that seeing one man in handcuffs under a police light is suggestive in itself, or that her later identification in the dock added almost nothing.",
+        "reveals": [
+          "fact:charge-spont"
+        ],
+        "lines": [
+          "s4-08a.lead.player.02"
+        ]
+      },
+      {
+        "id": "video",
+        "label": "Watch the store video, frame by frame",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Two cameras, one over the till and one on the door.",
+        "summary": "The till camera never sees the robber's face under the brim. The door camera, at 10:52:07, catches the grey cap coming off the back of his head as he shoulders the door, and lying on the mat in the next frame. Reyes picked it up there at 11:20. It was bagged as exhibit 4.",
+        "reveals": [
+          "fact:cap-fall"
+        ],
+        "lines": [
+          "s4-08a.lead.player.03"
+        ]
+      },
+      {
+        "id": "raman",
+        "label": "Meet Dr. Kavita Raman at the provincial lab",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "She ran the retest. Bring the old report.",
+        "summary": "At trial the lab reported the sweatband held \"a mixture of at least two people, unsuitable for comparison\". The retest used a newer method that sorts a mixture by computer into the people who left it. Result: one major contributor, a man, who left most of the DNA on the sweatband; a minor contributor too weak to compare. The major profile matches Dwight Maddock. Darnell Penhallow is excluded as the major contributor. \"Whoever wore that cap most, it wasn't him.\"",
+        "reveals": [
+          "fact:profile"
+        ],
+        "lines": [
+          "s4-08a.lead.raman.01"
+        ]
+      },
+      {
+        "id": "feist",
+        "label": "Call trial counsel",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Lorna Feist defended him for Legal Aid.",
+        "summary": "Feist asked for the cap to be tested before trial; the lab report came back unsuitable, and she kept it. She asked in writing for \"every note, tip and occurrence entry\" on the file and was sent the Crown brief, with no tips in it. \"I'd have spent every day of that trial on another name. I'd have had one.\" She didn't appeal because Legal Aid's appeal lawyer saw no ground, and she still thinks about it.",
+        "reveals": [
+          "fact:feist",
+          "fact:old-test"
+        ],
+        "lines": [
+          "s4-08a.lead.player.04"
+        ]
+      },
+      {
+        "id": "mercredi",
+        "label": "Visit Esther Mercredi",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She lives with her daughter in Westbank now. She agreed to see you.",
+        "summary": "She sold the store after that night and never went back to Tannery Street. For eight years nobody asked her what the officer said before she looked, until a Review Office investigator came last month. \"He said, 'We've got him, I just need you to tell me it's him.' So I told him.\" She didn't think it mattered: \"He was a policeman. He'd caught him.\" Since the lab called her, she hasn't slept well.",
+        "reveals": [
+          "fact:weve-got-him"
+        ],
+        "lines": [
+          "s4-08a.lead.mercredi.01"
+        ]
+      },
+      {
+        "id": "review",
+        "label": "Ask the Crown for the Review Office's file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "After the DNA hit, the Review Office seized the old notebooks.",
+        "summary": "Ms. Crake sends it within the day, with a covering letter: \"Disclosed without delay. It should have been disclosed eight years ago.\" In Det. Sgt. Hask's notebook, the morning after: \"08:10. Call to robbery line, male, no name. Says Dwight Maddock bragging re Tannery St store. Penhallow in custody, ID'd by vic. NFA.\" It was never typed into the occurrence file, and never reached the Crown.",
+        "reveals": [
+          "fact:tip"
+        ],
+        "lines": [
+          "s4-08a.lead.player.05"
+        ]
+      },
+      {
+        "id": "binder",
+        "label": "Read the field-training binder the Review Office seized",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:spontaneous"
+        ],
+        "teaser": "Det. Sgt. Hask's course for new patrol constables, in a blue binder.",
+        "summary": "Page 14, \"Show-ups\": \"Do it at the scene, fast, while the memory's hot. Close it on the street. If the victim IDs, note it as 'spontaneous identification', in those words. Keep the note short. Long notes are for defence lawyers.\" Reyes's copy has his name on the cover and that page dog-eared.",
+        "reveals": [
+          "fact:binder"
+        ],
+        "lines": [
+          "s4-08a.lead.player.06"
+        ]
+      },
+      {
+        "id": "maddock",
+        "label": "Pull Dwight Maddock's record",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:profile"
+        ],
+        "teaser": "He is in the databank for a reason.",
+        "summary": "Three years after Darnell's conviction, Maddock robbed a gas bar kiosk in Westbank: dark hoodie, ball cap, demanded the till and punched the attendant when she reached for the phone. Six foot one. Pleaded guilty, and gave a DNA sample on conviction. Eight years ago he lived on Tannery Street, two doors from the Confectionery.",
+        "reveals": [
+          "fact:maddock"
+        ],
+        "lines": [
+          "s4-08a.lead.player.07"
+        ]
+      },
+      {
+        "id": "write-maddock",
+        "label": "Write to Dwight Maddock",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's out on parole in another province.",
+        "summary": "His lawyer writes back the same day: Mr. Maddock has nothing to say, will say nothing if subpoenaed, and you're not to contact him again. Nothing here you could use.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-08a.lead.player.08"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "fresh",
+      "label": "Apply to admit fresh evidence",
+      "argument": "The DNA retest uses a method that didn't exist at trial, on an exhibit trial counsel asked to have tested; with Mrs. Mercredi's account of what she was told before the show-up, it is credible, it goes to identity, the only issue, and it could reasonably have changed the verdict.",
+      "requires": [
+        "fact:profile",
+        "fact:old-test",
+        "fact:weve-got-him"
+      ],
+      "grantedLines": [
+        "s4-08a.motion.strathearn.01",
+        "s4-08a.motion.crake.01"
+      ],
+      "deniedLines": [
+        "s4-08a.motion.strathearn.02",
+        "s4-08a.motion.crake.02"
+      ]
+    }
+  ],
+  "theories": [
+    {
+      "id": "wrong-man",
+      "label": "The wrong man",
+      "summary": "Darnell Penhallow was the young man in a dark hoodie who happened to be four blocks away. The man in the grey cap was somebody else, and the system had his name by eight the next morning.",
+      "shift": {
+        "dna": 2
+      },
+      "themes": [
+        {
+          "id": "any-hoodie",
+          "label": "Any dark hoodie",
+          "issues": [
+            "dna"
+          ],
+          "lines": [
+            "s4-08a.opening.player.01"
+          ]
+        },
+        {
+          "id": "one-light",
+          "label": "One man in the light",
+          "issues": [
+            "showup"
+          ],
+          "lines": [
+            "s4-08a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cap",
+      "label": "Whose cap",
+      "summary": "The cap came off the robber's head on camera. The man who wore it most is Dwight Maddock, who lived two doors from the store and later robbed a kiosk the same way.",
+      "requires": [
+        "fact:profile"
+      ],
+      "shift": {
+        "dna": 3
+      },
+      "themes": [
+        {
+          "id": "the-mat",
+          "label": "Off his head",
+          "issues": [
+            "dna"
+          ],
+          "lines": [
+            "s4-08a.opening.player.03"
+          ]
+        },
+        {
+          "id": "two-doors",
+          "label": "Two doors down",
+          "issues": [
+            "dna",
+            "tip"
+          ],
+          "lines": [
+            "s4-08a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close-it",
+      "label": "Close it on the street",
+      "summary": "The identification was a form filled in on a sergeant's instructions: say \"we've got him\", get a yes, write \"spontaneous\". The trial judge then told the jury that word made her more reliable.",
+      "requires": [
+        "fact:binder"
+      ],
+      "shift": {
+        "showup": 3
+      },
+      "themes": [
+        {
+          "id": "page-fourteen",
+          "label": "Page fourteen",
+          "issues": [
+            "showup"
+          ],
+          "lines": [
+            "s4-08a.opening.player.05"
+          ]
+        },
+        {
+          "id": "weve-got-him",
+          "label": "\"We've got him\"",
+          "issues": [
+            "showup"
+          ],
+          "lines": [
+            "s4-08a.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nfa",
+      "label": "No further action",
+      "summary": "A caller named Dwight Maddock the morning after. The sergeant wrote it down, wrote NFA beside it, and kept it out of the file, so the Crown never had it and the defence never knew.",
+      "requires": [
+        "fact:tip"
+      ],
+      "shift": {
+        "tip": 3
+      },
+      "themes": [
+        {
+          "id": "three-letters",
+          "label": "Three letters",
+          "issues": [
+            "tip"
+          ],
+          "lines": [
+            "s4-08a.opening.player.07"
+          ]
+        },
+        {
+          "id": "eight-ten",
+          "label": "Eight-ten a.m.",
+          "issues": [
+            "tip",
+            "dna"
+          ],
+          "lines": [
+            "s4-08a.opening.player.08"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "raman",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 85,
+      "credibility": 90,
+      "requires": [
+        "granted:fresh"
+      ],
+      "direct": [
+        {
+          "id": "ra-method",
+          "topic": "Then and now",
+          "lines": [
+            "s4-08a.direct.player.01",
+            "s4-08a.direct.raman.01"
+          ],
+          "effects": {
+            "dna": 4
+          }
+        },
+        {
+          "id": "ra-major",
+          "topic": "The major contributor",
+          "lines": [
+            "s4-08a.direct.player.02",
+            "s4-08a.direct.raman.02"
+          ],
+          "effects": {
+            "dna": 6
+          }
+        },
+        {
+          "id": "ra-wearer",
+          "topic": "Who wears it",
+          "requires": [
+            "fact:cap-fall"
+          ],
+          "lines": [
+            "s4-08a.direct.player.03",
+            "s4-08a.direct.raman.03"
+          ],
+          "effects": {
+            "dna": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kx-minor",
+          "kind": "question",
+          "topic": "The minor profile",
+          "lines": [
+            "s4-08a.cross.crake.01",
+            "s4-08a.cross.raman.01"
+          ],
+          "effects": {
+            "dna": 1
+          }
+        },
+        {
+          "id": "kx-when",
+          "kind": "question",
+          "topic": "When",
+          "lines": [
+            "s4-08a.cross.crake.02",
+            "s4-08a.cross.raman.02"
+          ],
+          "effects": {
+            "dna": 2
+          }
+        },
+        {
+          "id": "kx-press",
+          "kind": "press",
+          "topic": "Hindsight",
+          "composure": 40,
+          "holdLines": [
+            "s4-08a.cross.raman.03"
+          ],
+          "lines": [
+            "s4-08a.cross.crake.03",
+            "s4-08a.cross.raman.04"
+          ],
+          "effects": {
+            "dna": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercredi",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "requires": [
+        "granted:fresh"
+      ],
+      "direct": [
+        {
+          "id": "me-said",
+          "topic": "What he said",
+          "lines": [
+            "s4-08a.direct.player.04",
+            "s4-08a.direct.mercredi.01"
+          ],
+          "effects": {
+            "showup": 5
+          }
+        },
+        {
+          "id": "me-saw",
+          "topic": "What she saw",
+          "lines": [
+            "s4-08a.direct.player.05",
+            "s4-08a.direct.mercredi.02"
+          ],
+          "effects": {
+            "showup": 3,
+            "dna": 2
+          }
+        },
+        {
+          "id": "me-dock",
+          "topic": "In the courtroom",
+          "lines": [
+            "s4-08a.direct.player.06",
+            "s4-08a.direct.mercredi.03"
+          ],
+          "effects": {
+            "showup": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mx-sure",
+          "kind": "question",
+          "topic": "Sure then",
+          "lines": [
+            "s4-08a.cross.crake.04",
+            "s4-08a.cross.mercredi.01"
+          ],
+          "effects": {
+            "showup": 2
+          }
+        },
+        {
+          "id": "mx-press",
+          "kind": "press",
+          "topic": "Eight years",
+          "composure": 30,
+          "holdLines": [
+            "s4-08a.cross.mercredi.02"
+          ],
+          "lines": [
+            "s4-08a.cross.crake.05",
+            "s4-08a.cross.mercredi.03"
+          ],
+          "effects": {
+            "showup": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "reyes",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "granted:fresh"
+      ],
+      "direct": [
+        {
+          "id": "rd-notes",
+          "topic": "His notes",
+          "lines": [
+            "s4-08a.direct.crake.01",
+            "s4-08a.direct.reyes.01"
+          ],
+          "effects": {
+            "showup": -4
+          }
+        },
+        {
+          "id": "rd-recall",
+          "topic": "\"We've got him\"",
+          "lines": [
+            "s4-08a.direct.crake.02",
+            "s4-08a.direct.reyes.02"
+          ],
+          "effects": {
+            "showup": -3
+          }
+        },
+        {
+          "id": "rd-hoodie",
+          "topic": "The stop",
+          "lines": [
+            "s4-08a.direct.crake.03",
+            "s4-08a.direct.reyes.03"
+          ],
+          "effects": {
+            "dna": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rx-binder",
+          "kind": "question",
+          "topic": "Page fourteen",
+          "requires": [
+            "fact:binder"
+          ],
+          "lines": [
+            "s4-08a.cross.player.01",
+            "s4-08a.cross.reyes.01"
+          ],
+          "effects": {
+            "showup": 5
+          }
+        },
+        {
+          "id": "rx-tall",
+          "kind": "question",
+          "topic": "Tall",
+          "requires": [
+            "fact:spontaneous"
+          ],
+          "lines": [
+            "s4-08a.cross.player.02",
+            "s4-08a.cross.reyes.02"
+          ],
+          "effects": {
+            "dna": 3,
+            "showup": 2
+          }
+        },
+        {
+          "id": "rx-press",
+          "kind": "press",
+          "topic": "\"We've got him\"",
+          "composure": 40,
+          "holdLines": [
+            "s4-08a.cross.reyes.03"
+          ],
+          "lines": [
+            "s4-08a.cross.player.03",
+            "s4-08a.cross.reyes.04"
+          ],
+          "effects": {
+            "showup": 4
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-08a.broken.reyes.01"
+        ],
+        "effects": {
+          "showup": 4,
+          "tip": 2
+        }
+      }
+    },
+    {
+      "id": "hask",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 70,
+      "requires": [
+        "granted:fresh"
+      ],
+      "direct": [
+        {
+          "id": "hd-showup",
+          "topic": "Why show-ups",
+          "lines": [
+            "s4-08a.direct.crake.04",
+            "s4-08a.direct.hask.01"
+          ],
+          "effects": {
+            "showup": -4
+          }
+        },
+        {
+          "id": "hd-call",
+          "topic": "The phone call",
+          "lines": [
+            "s4-08a.direct.crake.05",
+            "s4-08a.direct.hask.02"
+          ],
+          "effects": {
+            "tip": -4
+          }
+        },
+        {
+          "id": "hd-file",
+          "topic": "The file",
+          "lines": [
+            "s4-08a.direct.crake.06",
+            "s4-08a.direct.hask.03"
+          ],
+          "effects": {
+            "tip": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hx-nfa",
+          "kind": "question",
+          "topic": "NFA",
+          "requires": [
+            "fact:tip"
+          ],
+          "lines": [
+            "s4-08a.cross.player.04",
+            "s4-08a.cross.hask.01"
+          ],
+          "effects": {
+            "tip": 7,
+            "dna": 2
+          }
+        },
+        {
+          "id": "hx-address",
+          "kind": "question",
+          "topic": "Two doors down",
+          "requires": [
+            "fact:maddock"
+          ],
+          "lines": [
+            "s4-08a.cross.player.05",
+            "s4-08a.cross.hask.02"
+          ],
+          "effects": {
+            "tip": 4,
+            "dna": 3
+          }
+        },
+        {
+          "id": "hx-binder",
+          "kind": "question",
+          "topic": "In those words",
+          "requires": [
+            "fact:binder"
+          ],
+          "lines": [
+            "s4-08a.cross.player.06",
+            "s4-08a.cross.hask.03"
+          ],
+          "effects": {
+            "showup": 4
+          }
+        },
+        {
+          "id": "hx-press",
+          "kind": "press",
+          "topic": "Six years",
+          "composure": 35,
+          "holdLines": [
+            "s4-08a.cross.hask.04"
+          ],
+          "lines": [
+            "s4-08a.cross.player.07",
+            "s4-08a.cross.hask.05"
+          ],
+          "effects": {
+            "tip": 4
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-08a.broken.hask.01"
+        ],
+        "effects": {
+          "tip": 6,
+          "showup": 3
+        }
+      }
+    }
+  ],
+  "evidence": [],
+  "closing": [
+    {
+      "id": "s-profile",
+      "party": "claim",
+      "label": "The sweatband",
+      "issue": "dna",
+      "delta": 8,
+      "needs": [
+        "fact:profile"
+      ],
+      "lines": [
+        "s4-08a.closing.player.01"
+      ]
+    },
+    {
+      "id": "s-mat",
+      "party": "claim",
+      "label": "Off his head",
+      "issue": "dna",
+      "delta": 7,
+      "needs": [
+        "fact:cap-fall"
+      ],
+      "lines": [
+        "s4-08a.closing.player.02"
+      ]
+    },
+    {
+      "id": "s-maddock",
+      "party": "claim",
+      "label": "Two doors down",
+      "issue": "dna",
+      "delta": 7,
+      "needs": [
+        "fact:maddock"
+      ],
+      "lines": [
+        "s4-08a.closing.player.03"
+      ]
+    },
+    {
+      "id": "s-billion",
+      "party": "claim",
+      "label": "One in a billion",
+      "issue": "dna",
+      "delta": 6,
+      "needs": [
+        "said:ra-major"
+      ],
+      "lines": [
+        "s4-08a.closing.player.04"
+      ]
+    },
+    {
+      "id": "s-got-him",
+      "party": "claim",
+      "label": "\"We've got him\"",
+      "issue": "showup",
+      "delta": 8,
+      "needs": [
+        "fact:weve-got-him"
+      ],
+      "lines": [
+        "s4-08a.closing.player.05"
+      ]
+    },
+    {
+      "id": "s-binder",
+      "party": "claim",
+      "label": "Page fourteen",
+      "issue": "showup",
+      "delta": 7,
+      "needs": [
+        "fact:binder"
+      ],
+      "lines": [
+        "s4-08a.closing.player.06"
+      ]
+    },
+    {
+      "id": "s-charge",
+      "party": "claim",
+      "label": "The charge",
+      "issue": "showup",
+      "delta": 6,
+      "needs": [
+        "fact:charge-spont"
+      ],
+      "lines": [
+        "s4-08a.closing.player.07"
+      ]
+    },
+    {
+      "id": "s-nfa",
+      "party": "claim",
+      "label": "NFA",
+      "issue": "tip",
+      "delta": 9,
+      "needs": [
+        "fact:tip"
+      ],
+      "lines": [
+        "s4-08a.closing.player.08"
+      ]
+    },
+    {
+      "id": "s-asked",
+      "party": "claim",
+      "label": "She asked",
+      "issue": "tip",
+      "delta": 7,
+      "needs": [
+        "fact:feist"
+      ],
+      "lines": [
+        "s4-08a.closing.player.09"
+      ]
+    },
+    {
+      "id": "s-phone",
+      "party": "claim",
+      "label": "He never listened",
+      "issue": "tip",
+      "delta": 8,
+      "needs": [
+        "said:hx-nfa"
+      ],
+      "lines": [
+        "s4-08a.closing.player.10"
+      ]
+    },
+    {
+      "id": "r-court",
+      "party": "defence",
+      "label": "The same gym",
+      "issue": "dna",
+      "delta": -7,
+      "needs": [
+        "fact:same-court"
+      ],
+      "lines": [
+        "s4-08a.closing.crake.01"
+      ]
+    },
+    {
+      "id": "r-cash",
+      "party": "defence",
+      "label": "Four blocks",
+      "issue": "dna",
+      "delta": -4,
+      "needs": [
+        "fact:cash"
+      ],
+      "lines": [
+        "s4-08a.closing.crake.02"
+      ]
+    },
+    {
+      "id": "r-sure",
+      "party": "defence",
+      "label": "Twice",
+      "issue": "showup",
+      "delta": -6,
+      "needs": [
+        "fact:sure"
+      ],
+      "lines": [
+        "s4-08a.closing.crake.03"
+      ]
+    },
+    {
+      "id": "r-anonymous",
+      "party": "defence",
+      "label": "No name",
+      "issue": "tip",
+      "delta": -6,
+      "needs": [
+        "fact:anonymous"
+      ],
+      "lines": [
+        "s4-08a.closing.crake.04"
+      ]
+    },
+    {
+      "id": "r-same",
+      "party": "defence",
+      "label": "The same verdict",
+      "issue": "showup",
+      "delta": -5,
+      "needs": [],
+      "lines": [
+        "s4-08a.closing.crake.05"
+      ]
+    }
+  ],
+  "panel": {
+    "justices": [
+      {
+        "id": "strathearn",
+        "lean": 0,
+        "listens": [
+          "tip",
+          "showup"
+        ],
+        "dissent": [
+          "s4-08a.dissent.strathearn.01"
+        ]
+      },
+      {
+        "id": "kalsi",
+        "lean": 2,
+        "listens": [
+          "dna",
+          "showup"
+        ],
+        "dissent": [
+          "s4-08a.dissent.kalsi.01"
+        ]
+      },
+      {
+        "id": "ivanova",
+        "lean": -3,
+        "listens": [
+          "dna",
+          "tip"
+        ],
+        "dissent": [
+          "s4-08a.dissent.ivanova.01"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-shared",
+        "justice": "ivanova",
+        "after": "s-profile",
+        "lines": [
+          "s4-08a.question.ivanova.01"
+        ],
+        "answers": [
+          {
+            "id": "a-on-camera",
+            "label": "It came off his head on camera",
+            "lines": [
+              "s4-08a.answer.player.01"
+            ],
+            "effects": {
+              "dna": 5
+            },
+            "needs": [
+              "fact:cap-fall"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-two-doors",
+            "label": "Maddock lived two doors down",
+            "lines": [
+              "s4-08a.answer.player.02"
+            ],
+            "effects": {
+              "dna": 4
+            },
+            "needs": [
+              "fact:maddock"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-shared",
+            "label": "Concede it's possible",
+            "lines": [
+              "s4-08a.answer.player.03"
+            ],
+            "effects": {
+              "dna": 1
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-statement",
+        "justice": "strathearn",
+        "after": "s-got-him",
+        "lines": [
+          "s4-08a.question.strathearn.01"
+        ],
+        "answers": [
+          {
+            "id": "a-never-asked",
+            "label": "Nobody ever asked her",
+            "lines": [
+              "s4-08a.answer.player.04"
+            ],
+            "effects": {
+              "showup": 5
+            },
+            "needs": [
+              "said:me-said"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-darnell-heard",
+            "label": "Darnell heard it too",
+            "lines": [
+              "s4-08a.answer.player.05"
+            ],
+            "effects": {
+              "showup": 3
+            },
+            "needs": [
+              "fact:darnell"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-late",
+            "label": "Concede it came late",
+            "lines": [
+              "s4-08a.answer.player.06"
+            ],
+            "effects": {
+              "showup": 1
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-words",
+        "justice": "kalsi",
+        "after": "s-binder",
+        "lines": [
+          "s4-08a.question.kalsi.01"
+        ],
+        "answers": [
+          {
+            "id": "a-he-read-it",
+            "label": "Reyes read it to you",
+            "lines": [
+              "s4-08a.answer.player.07"
+            ],
+            "effects": {
+              "showup": 5
+            },
+            "needs": [
+              "said:rx-binder"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-judge-used",
+            "label": "The judge used the word",
+            "lines": [
+              "s4-08a.answer.player.08"
+            ],
+            "effects": {
+              "showup": 3
+            },
+            "needs": [
+              "fact:charge-spont"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-manual",
+            "label": "Concede it's context",
+            "lines": [
+              "s4-08a.answer.player.09"
+            ],
+            "effects": {
+              "showup": 1
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-admissible",
+        "justice": "kalsi",
+        "after": "s-nfa",
+        "lines": [
+          "s4-08a.question.kalsi.02"
+        ],
+        "answers": [
+          {
+            "id": "a-leads",
+            "label": "Disclosure is about leads",
+            "lines": [
+              "s4-08a.answer.player.10"
+            ],
+            "effects": {
+              "tip": 5
+            },
+            "needs": [
+              "fact:feist"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-right-name",
+            "label": "It named the right man",
+            "lines": [
+              "s4-08a.answer.player.11"
+            ],
+            "effects": {
+              "tip": 3
+            },
+            "needs": [
+              "fact:profile"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-hearsay",
+            "label": "Concede it's hearsay",
+            "lines": [
+              "s4-08a.answer.player.12"
+            ],
+            "effects": {
+              "tip": 1
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-cash",
+        "justice": "ivanova",
+        "after": "s-maddock",
+        "lines": [
+          "s4-08a.question.ivanova.02"
+        ],
+        "answers": [
+          {
+            "id": "a-friday",
+            "label": "Friday pay from a moving crew",
+            "lines": [
+              "s4-08a.answer.player.13"
+            ],
+            "effects": {
+              "dna": 4
+            },
+            "needs": [
+              "fact:darnell"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-cash",
+            "label": "Concede it's the Crown's best fact",
+            "lines": [
+              "s4-08a.answer.player.14"
+            ],
+            "effects": {
+              "dna": 1
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-disclose",
+        "justice": "strathearn",
+        "after": "r-anonymous",
+        "lines": [
+          "s4-08a.question.strathearn.02"
+        ],
+        "answers": [
+          {
+            "id": "r-no-name",
+            "label": "It could not have mattered",
+            "lines": [
+              "s4-08a.answer.crake.01"
+            ],
+            "effects": {
+              "tip": -3
+            },
+            "needs": [
+              "fact:anonymous"
+            ],
+            "sway": 0
+          },
+          {
+            "id": "r-concede-disclose",
+            "label": "Concede it should have been disclosed",
+            "lines": [
+              "s4-08a.answer.crake.02"
+            ],
+            "effects": {
+              "tip": 3
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-twice",
+        "justice": "kalsi",
+        "after": "r-sure",
+        "lines": [
+          "s4-08a.question.kalsi.03"
+        ],
+        "answers": [
+          {
+            "id": "r-jury-weighed",
+            "label": "The jury weighed it",
+            "lines": [
+              "s4-08a.answer.crake.03"
+            ],
+            "effects": {
+              "showup": -3
+            },
+            "needs": [
+              "fact:sure"
+            ],
+            "sway": 0
+          },
+          {
+            "id": "r-concede-dock",
+            "label": "Concede it adds little",
+            "lines": [
+              "s4-08a.answer.crake.04"
+            ],
+            "effects": {
+              "showup": 3
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-gym",
+        "justice": "ivanova",
+        "after": "r-court",
+        "lines": [
+          "s4-08a.question.ivanova.03"
+        ],
+        "answers": [
+          {
+            "id": "r-same-gym",
+            "label": "They knew each other",
+            "lines": [
+              "s4-08a.answer.crake.05"
+            ],
+            "effects": {
+              "dna": -3
+            },
+            "needs": [
+              "fact:same-court"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "r-concede-cap",
+            "label": "Concede there is none",
+            "lines": [
+              "s4-08a.answer.crake.06"
+            ],
+            "effects": {
+              "dna": 3
+            },
+            "sway": 2
+          }
+        ]
+      }
+    ]
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-08a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-08a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-08a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-08a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-08a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-08a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:staff:brandao"
+      ],
+      "lines": [
+        "s4-08a.recall.brandao.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:staff:halasz"
+      ],
+      "lines": [
+        "s4-08a.recall.halasz.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:staff:ishikawa"
+      ],
+      "lines": [
+        "s4-08a.recall.ishikawa.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-01-porch-light"
+      ],
+      "lines": [
+        "s4-08a.recall.reyes.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "s4-08a.recall.reyes.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d2-07-the-closer"
+      ],
+      "lines": [
+        "s4-08a.recall.hask.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c3-10a-other-suspect"
+      ],
+      "lines": [
+        "s4-08a.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c3-10b-the-sergeant"
+      ],
+      "lines": [
+        "s4-08a.recall.reyes.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "s4-08a.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:met"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "s4-08a.recall.crake.03"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-08a.outcome.strathearn.01",
+      "s4-08a.outcome.darnell.01",
+      "s4-08a.outcome.crake.01"
+    ],
+    "loss": [
+      "s4-08a.outcome.strathearn.02",
+      "s4-08a.outcome.darnell.02",
+      "s4-08a.outcome.crake.02"
+    ]
+  },
+  "memento": {
+    "id": "nfa-page",
+    "name": "Page from a notebook",
+    "description": "A photocopy of one page of Det. Sgt. Hask's notebook, eight years old: \"Says Dwight Maddock bragging re Tannery St store. Penhallow in custody, ID'd by vic. NFA.\" Darnell had it framed and sent it to you: \"Hang it where your juniors can see it.\""
+  },
+  "lines": [
+    {
+      "id": "s4-08a.intake.player.01",
+      "speaker": "player",
+      "text": "Six years served, and he's out. He doesn't need us to get free. He needs us because every form he fills in for the rest of his life has a box for this."
+    },
+    {
+      "id": "s4-08a.intake.darnell.01",
+      "speaker": "darnell",
+      "text": "Don't do the sympathy face. I had six years of people doing that face. I want the man who wore that cap named in a courtroom, and I want the sergeant who taught that cop to say what he taught him.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08a.intake.player.02",
+      "speaker": "player",
+      "text": "First the court has to agree to hear the new evidence. If it does, the officers testify on the application, and then we argue the grounds. Three justices. We need two."
+    },
+    {
+      "id": "s4-08a.intake.darnell.02",
+      "speaker": "darnell",
+      "text": "Two out of three. The jury was twelve out of twelve, and they were wrong. Do better than them.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08a.opening.crake.01",
+      "speaker": "crake",
+      "text": "Esther Mercredi looked at the man who hit her, twelve minutes later, and said \"That's him.\" Then she looked at him again across a courtroom and said it again."
+    },
+    {
+      "id": "s4-08a.opening.crake.02",
+      "speaker": "crake",
+      "text": "Four blocks away, twelve minutes later, in a dark hoodie, with $140 in twenties in his pocket. The till was short $160."
+    },
+    {
+      "id": "s4-08a.opening.crake.03",
+      "speaker": "crake",
+      "text": "A DNA profile tells you who wore a cap at some point. It doesn't tell you who wore it that night. My friend wants it to do more than it can."
+    },
+    {
+      "id": "s4-08a.lead.darnell.01",
+      "speaker": "darnell",
+      "text": "I stood in that light with my hands behind my back and watched her decide. She didn't decide. She looked at the cop first. I've seen it every night for eight years.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08a.lead.player.01",
+      "speaker": "player",
+      "text": "\"Spontaneous identification.\" Two words that did the work of a whole witness. Nobody asked him where he learned them."
+    },
+    {
+      "id": "s4-08a.lead.player.02",
+      "speaker": "player",
+      "text": "The judge took the officer's two words and handed them to the jury as a reason to believe her. That's how a note becomes a verdict."
+    },
+    {
+      "id": "s4-08a.lead.player.03",
+      "speaker": "player",
+      "text": "Off his head, onto the mat, into a bag. The cap is the robber's. That part was never in doubt."
+    },
+    {
+      "id": "s4-08a.lead.raman.01",
+      "speaker": "raman",
+      "text": "A sweatband is a diary, Counsel. The man who wears a cap every day writes most of it. Your client didn't write a word of the main entry."
+    },
+    {
+      "id": "s4-08a.lead.player.04",
+      "speaker": "player",
+      "text": "She asked for the cap, and for every tip. She got a lab report that said nothing and a brief with nothing in it."
+    },
+    {
+      "id": "s4-08a.lead.mercredi.01",
+      "speaker": "mercredi",
+      "text": "I thought I was helping. He said they had him. I only had to say so. Nobody told me there was a wrong answer.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.lead.player.05",
+      "speaker": "player",
+      "text": "Eight-ten the next morning, a phone call named the man whose DNA is on that cap. Three letters closed it: NFA. No further action."
+    },
+    {
+      "id": "s4-08a.lead.player.06",
+      "speaker": "player",
+      "text": "\"Note it as spontaneous identification, in those words.\" It wasn't a description of what happened. It was a form to fill in."
+    },
+    {
+      "id": "s4-08a.lead.player.07",
+      "speaker": "player",
+      "text": "Two doors down from the store. Six foot one. Hit the next clerk when she reached for the phone. That's not a coincidence. That's a habit."
+    },
+    {
+      "id": "s4-08a.lead.player.08",
+      "speaker": "player",
+      "text": "One line from his lawyer. He doesn't have to help us, and he won't. The cap will have to talk for him."
+    },
+    {
+      "id": "s4-08a.motion.strathearn.01",
+      "speaker": "strathearn",
+      "text": "The court will hear Dr. Raman and Mrs. Mercredi, and the officers the Crown proposes in reply, before it decides whether to admit the evidence. Call your first witness, Counsel."
+    },
+    {
+      "id": "s4-08a.motion.crake.01",
+      "speaker": "crake",
+      "text": "The Crown will call Constable Reyes and Detective Sergeant Hask, Chief Justice. Both have been served. Both will attend."
+    },
+    {
+      "id": "s4-08a.motion.strathearn.02",
+      "speaker": "strathearn",
+      "text": "On what's before us, the court isn't satisfied the evidence meets the test for admission. The application is dismissed. The appeal proceeds on the trial record."
+    },
+    {
+      "id": "s4-08a.motion.crake.02",
+      "speaker": "crake",
+      "text": "Thank you, Chief Justice."
+    },
+    {
+      "id": "s4-08a.opening.player.01",
+      "speaker": "player",
+      "text": "A dark hoodie in the Flats in November, Chief Justice. That was the description. That was half the street."
+    },
+    {
+      "id": "s4-08a.opening.player.02",
+      "speaker": "player",
+      "text": "She was shown one young man, in handcuffs, under a police light, twenty minutes after she was hit. Any of us would have said yes."
+    },
+    {
+      "id": "s4-08a.opening.player.03",
+      "speaker": "player",
+      "text": "The door camera shows the cap coming off the robber's head and landing on the mat. Whoever wore that cap that night robbed that store."
+    },
+    {
+      "id": "s4-08a.opening.player.04",
+      "speaker": "player",
+      "text": "Dwight Maddock lived two doors from the Tannery Street Confectionery. His DNA is in the sweatband. My client's isn't."
+    },
+    {
+      "id": "s4-08a.opening.player.05",
+      "speaker": "player",
+      "text": "Page fourteen of the training binder: note it as spontaneous identification, in those words. Constable Reyes did as he was trained. That's the problem."
+    },
+    {
+      "id": "s4-08a.opening.player.06",
+      "speaker": "player",
+      "text": "\"We've got him. I just need you to tell me it's him.\" After that sentence, there was only one answer she could give a policeman."
+    },
+    {
+      "id": "s4-08a.opening.player.07",
+      "speaker": "player",
+      "text": "The defence asked in writing for every tip. The sergeant had one, naming another man, and three letters beside it: NFA."
+    },
+    {
+      "id": "s4-08a.opening.player.08",
+      "speaker": "player",
+      "text": "By ten past eight the next morning, the police had the right name. They had the wrong man in a cell, and a victim who'd said yes. They stopped looking."
+    },
+    {
+      "id": "s4-08a.direct.player.01",
+      "speaker": "player",
+      "text": "Dr. Raman, the lab called this sweatband unsuitable at trial. What changed?"
+    },
+    {
+      "id": "s4-08a.direct.raman.01",
+      "speaker": "raman",
+      "text": "The method. Then, a mixture of two people was a wall. Now software works through the mixture and tells you how much each person left. It's been validated, published and used in this lab for four years. It didn't exist when Mr. Penhallow was tried."
+    },
+    {
+      "id": "s4-08a.direct.player.02",
+      "speaker": "player",
+      "text": "Who left most of the DNA on that sweatband?"
+    },
+    {
+      "id": "s4-08a.direct.raman.02",
+      "speaker": "raman",
+      "text": "One man, by a wide margin. His profile matches Dwight Maddock's in the convicted offender databank. The chance that a random unrelated man shares it is smaller than one in a billion. Mr. Penhallow is excluded as that man."
+    },
+    {
+      "id": "s4-08a.direct.player.03",
+      "speaker": "player",
+      "text": "The door camera shows the cap falling from the robber's head. What does the major profile tell you about him?"
+    },
+    {
+      "id": "s4-08a.direct.raman.03",
+      "speaker": "raman",
+      "text": "A sweatband collects from the forehead of whoever wears it, every time they wear it. The major contributor is the person who wore it most, or most recently, or both. If the robber had worn it for even an evening, I'd expect to see him. I see Mr. Maddock."
+    },
+    {
+      "id": "s4-08a.cross.crake.01",
+      "speaker": "crake",
+      "text": "There's a second person on that sweatband, Doctor. You can't exclude Mr. Penhallow as that person."
+    },
+    {
+      "id": "s4-08a.cross.raman.01",
+      "speaker": "raman",
+      "text": "I can't exclude anyone as that person, Ms. Crake, including you. It's too weak to compare. It's the kind of trace you'd get from someone who once picked the cap up."
+    },
+    {
+      "id": "s4-08a.cross.crake.02",
+      "speaker": "crake",
+      "text": "DNA doesn't carry a date. You can't tell this court Mr. Maddock wore that cap on that night."
+    },
+    {
+      "id": "s4-08a.cross.raman.02",
+      "speaker": "raman",
+      "text": "No. I can tell you he wore it a great deal, and that the man who had it on that night left nothing I can see. Those two facts sit very awkwardly with the Crown's case."
+    },
+    {
+      "id": "s4-08a.cross.raman.03",
+      "speaker": "raman",
+      "text": "I'll answer about the science, Ms. Crake. Not about anyone's motives."
+    },
+    {
+      "id": "s4-08a.cross.crake.03",
+      "speaker": "crake",
+      "text": "Your lab got this wrong once already, Doctor. Why should the court trust the second answer?"
+    },
+    {
+      "id": "s4-08a.cross.raman.04",
+      "speaker": "raman",
+      "text": "We didn't get it wrong. We said we couldn't tell. That was the honest answer then, and this is the honest answer now. The difference is eight years of science.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08a.direct.player.04",
+      "speaker": "player",
+      "text": "Mrs. Mercredi, before you looked at the young man at the window, did the officer say anything to you?"
+    },
+    {
+      "id": "s4-08a.direct.mercredi.01",
+      "speaker": "mercredi",
+      "text": "He bent down to me. The ambulance man was holding my wrist. He said, \"We've got him. I just need you to tell me it's him.\" And then he stepped aside so I could see.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.direct.player.05",
+      "speaker": "player",
+      "text": "What did you see of the man who hit you, that night in the store?"
+    },
+    {
+      "id": "s4-08a.direct.mercredi.02",
+      "speaker": "mercredi",
+      "text": "The cap. The brim, and his hand coming at me. He was tall, taller than my door chime. I told the 911 lady that. Then the boy at the window wasn't so tall. I thought it was the light.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.direct.player.06",
+      "speaker": "player",
+      "text": "At trial, you pointed to Mr. Penhallow again. Why were you sure?"
+    },
+    {
+      "id": "s4-08a.direct.mercredi.03",
+      "speaker": "mercredi",
+      "text": "Because I'd already said it was him. You don't go into a courtroom and tell everyone you were wrong in front of the police. I was sure because I'd been sure.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.cross.crake.04",
+      "speaker": "crake",
+      "text": "Mrs. Mercredi, you told the jury you'd never forget his face."
+    },
+    {
+      "id": "s4-08a.cross.mercredi.01",
+      "speaker": "mercredi",
+      "text": "I won't forget the face I saw at the window. I don't know any more if it's the face I saw in my store. Nobody ever asked me that question before."
+    },
+    {
+      "id": "s4-08a.cross.mercredi.02",
+      "speaker": "mercredi",
+      "text": "I'm telling you what he said to me. I've always remembered it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.cross.crake.05",
+      "speaker": "crake",
+      "text": "It's been eight years, and a lab has just told you the wrong man may have gone to prison. Isn't it possible you now remember what you need to remember?"
+    },
+    {
+      "id": "s4-08a.cross.mercredi.03",
+      "speaker": "mercredi",
+      "text": "Young lady, I've remembered those words every night since. I just never thought they were wrong until now. Don't you tell me what I remember.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08a.direct.crake.01",
+      "speaker": "crake",
+      "text": "Constable, what did you write down at 11:14 that night?"
+    },
+    {
+      "id": "s4-08a.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "\"Victim viewed suspect at store window. Spontaneous identification: 'That's him.'\" I wrote it at the scene, in the cruiser, two minutes after."
+    },
+    {
+      "id": "s4-08a.direct.crake.02",
+      "speaker": "crake",
+      "text": "Mrs. Mercredi says you told her \"We've got him\" before she looked. Did you?"
+    },
+    {
+      "id": "s4-08a.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "I don't remember saying it. I remember saying I needed her to look. I was in my first year. I was trying to do it right."
+    },
+    {
+      "id": "s4-08a.direct.crake.03",
+      "speaker": "crake",
+      "text": "Why did you stop Mr. Penhallow?"
+    },
+    {
+      "id": "s4-08a.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "Dark hoodie, right age, four blocks from the store, walking away from it, twelve minutes after the call. He matched what I had."
+    },
+    {
+      "id": "s4-08a.cross.player.01",
+      "speaker": "player",
+      "text": "Constable, page fourteen of your training binder. Read the court the line about notes."
+    },
+    {
+      "id": "s4-08a.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "\"If the victim IDs, note it as 'spontaneous identification', in those words.\" That's where I got them. I wrote them every time. I didn't know they meant anything."
+    },
+    {
+      "id": "s4-08a.cross.player.02",
+      "speaker": "player",
+      "text": "The 911 call said tall, in a grey cap. Mr. Penhallow is five foot eight, with no cap. What made him match?"
+    },
+    {
+      "id": "s4-08a.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "The hoodie. And where he was. I had the hoodie and the street. I didn't have tall."
+    },
+    {
+      "id": "s4-08a.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "I've told you what I remember, Counsel."
+    },
+    {
+      "id": "s4-08a.cross.player.03",
+      "speaker": "player",
+      "text": "You were trained to close it on the street. You had a man in cuffs and a victim in a chair. You told her you'd got him, didn't you?"
+    },
+    {
+      "id": "s4-08a.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "I might have. I probably did. That's what you said at a show-up. We all said it. It was supposed to calm them down.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.broken.reyes.01",
+      "speaker": "reyes",
+      "text": "Close it on the street meant get a yes before anybody had time to think. That's what it meant. I didn't let myself think about what it meant until I was sitting in this chair with that man looking at me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.direct.crake.04",
+      "speaker": "crake",
+      "text": "Detective Sergeant, why did you teach constables to do show-ups at the scene?"
+    },
+    {
+      "id": "s4-08a.direct.hask.01",
+      "speaker": "hask",
+      "text": "Because memory doesn't keep. A victim who looks at a man twenty minutes later is better than one who looks at photographs a week later. That's what I believed. I taught it to a lot of good officers."
+    },
+    {
+      "id": "s4-08a.direct.crake.05",
+      "speaker": "crake",
+      "text": "Why did the call at 8:10 the next morning go no further?"
+    },
+    {
+      "id": "s4-08a.direct.hask.02",
+      "speaker": "hask",
+      "text": "We had a man the victim had identified, Ms. Crake. A call with no name, saying somebody was bragging, doesn't outrank the victim. I wrote it down. I write them all down."
+    },
+    {
+      "id": "s4-08a.direct.crake.06",
+      "speaker": "crake",
+      "text": "Why wasn't it in the occurrence file?"
+    },
+    {
+      "id": "s4-08a.direct.hask.03",
+      "speaker": "hask",
+      "text": "Because it was nothing. The file is for what the case is. The notebook is for what it isn't."
+    },
+    {
+      "id": "s4-08a.cross.player.04",
+      "speaker": "player",
+      "text": "\"Says Dwight Maddock bragging re Tannery St store. Penhallow in custody, ID'd by vic. NFA.\" You didn't run Maddock's name, did you, Sergeant?"
+    },
+    {
+      "id": "s4-08a.cross.hask.01",
+      "speaker": "hask",
+      "text": "No. I had my man. I didn't need a second one."
+    },
+    {
+      "id": "s4-08a.cross.player.05",
+      "speaker": "player",
+      "text": "If you'd run it, you'd have found he lived two doors from the store, and that he was six foot one. The 911 call said tall."
+    },
+    {
+      "id": "s4-08a.cross.hask.02",
+      "speaker": "hask",
+      "text": "I'd have found that, yes. I didn't run it."
+    },
+    {
+      "id": "s4-08a.cross.player.06",
+      "speaker": "player",
+      "text": "You wrote page fourteen. \"Note it as spontaneous identification, in those words.\" Why in those words, Sergeant?"
+    },
+    {
+      "id": "s4-08a.cross.hask.03",
+      "speaker": "hask",
+      "text": "Because those are the words that hold up. A constable writes \"she hesitated\" and a defence lawyer spends a day on it. I taught them to write it so it held."
+    },
+    {
+      "id": "s4-08a.cross.hask.04",
+      "speaker": "hask",
+      "text": "I listen, Counsel. That's all."
+    },
+    {
+      "id": "s4-08a.cross.player.07",
+      "speaker": "player",
+      "text": "A phone call named the man whose DNA is on that cap, and you wrote NFA and closed your notebook. Darnell Penhallow did six years. Do you have anything to say to him?"
+    },
+    {
+      "id": "s4-08a.cross.hask.05",
+      "speaker": "hask",
+      "text": "I've listened to people for thirty years, Counsel. I listened to the victim. I never listened to the phone.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.broken.hask.01",
+      "speaker": "hask",
+      "text": "I taught those officers to close it on the street because the street is where people disappear. I wrote page fourteen. If that cap is right, I put a young man in the penitentiary with a sentence I wrote for constables I liked. I'd like the court to know I understand that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.closing.player.01",
+      "speaker": "player",
+      "text": "The man who wore that cap most is Dwight Maddock, to a probability of one in a billion. My client is excluded. The Crown's case was always that the man in the cap was Darnell Penhallow. It wasn't."
+    },
+    {
+      "id": "s4-08a.closing.player.02",
+      "speaker": "player",
+      "text": "The door camera shows the cap coming off the robber's head at 10:52:07. It isn't a cap that happened to be on the floor. It's his."
+    },
+    {
+      "id": "s4-08a.closing.player.03",
+      "speaker": "player",
+      "text": "Dwight Maddock lived two doors from that store. He's six foot one, and the 911 call said tall. Three years later he robbed a kiosk the same way, and hit the attendant when she reached for the phone."
+    },
+    {
+      "id": "s4-08a.closing.player.04",
+      "speaker": "player",
+      "text": "You heard Dr. Raman. One man left most of the DNA on that sweatband, and it's Dwight Maddock. The man who had it on that night left nothing she can see, unless he's the same man."
+    },
+    {
+      "id": "s4-08a.closing.player.05",
+      "speaker": "player",
+      "text": "\"We've got him. I just need you to tell me it's him.\" Mrs. Mercredi has carried that sentence for eight years. Once it was said, her identification was the officer's, not hers."
+    },
+    {
+      "id": "s4-08a.closing.player.06",
+      "speaker": "player",
+      "text": "Page fourteen told constables to write \"spontaneous identification\", in those words, whatever happened. The jury was told that word meant something. It meant the form had been filled in."
+    },
+    {
+      "id": "s4-08a.closing.player.07",
+      "speaker": "player",
+      "text": "The trial judge told the jury the identification was spontaneous and immediate, and that this might make it more reliable. A one-man show-up in handcuffs is the least reliable identification there is. The charge said the opposite."
+    },
+    {
+      "id": "s4-08a.closing.player.08",
+      "speaker": "player",
+      "text": "The morning after, a caller named Dwight Maddock. The sergeant wrote NFA and kept it out of the file. It was never disclosed. An undisclosed tip naming the man whose DNA is on the cap is the definition of a reasonable possibility."
+    },
+    {
+      "id": "s4-08a.closing.player.09",
+      "speaker": "player",
+      "text": "Ms. Feist asked in writing for every tip on the file. With that page, she'd have had another name, a reason to test the cap again, and a cross-examination of every officer. She got a brief."
+    },
+    {
+      "id": "s4-08a.closing.player.10",
+      "speaker": "player",
+      "text": "You heard Sergeant Hask. He didn't run Maddock's name because he'd already got his man. That isn't an investigation. It's a decision, made at ten past eight in the morning, that nobody else ever got to make."
+    },
+    {
+      "id": "s4-08a.closing.crake.01",
+      "speaker": "crake",
+      "text": "Mr. Maddock and Mr. Penhallow played drop-in basketball at the same community centre that winter. Young men share caps. A profile on a sweatband tells you whose cap it was, not whose head it was on."
+    },
+    {
+      "id": "s4-08a.closing.crake.02",
+      "speaker": "crake",
+      "text": "Twelve minutes later, four blocks away, in a dark hoodie, with $140 in twenties. The till was short $160. The jury was entitled to weigh that."
+    },
+    {
+      "id": "s4-08a.closing.crake.03",
+      "speaker": "crake",
+      "text": "Mrs. Mercredi identified him twice, at the window and in the courtroom, and the jury was warned that honest witnesses can be wrong. They heard that warning and convicted."
+    },
+    {
+      "id": "s4-08a.closing.crake.04",
+      "speaker": "crake",
+      "text": "The call was anonymous, second-hand and unprovable. Nothing in it could have been put before a jury. Disclosure matters, and the Crown accepts it should have been disclosed, but this tip could not have changed the verdict."
+    },
+    {
+      "id": "s4-08a.closing.crake.05",
+      "speaker": "crake",
+      "text": "Take out the word \"spontaneous\" and the jury still had the description, the time, the place and the cash. The verdict would have been the same."
+    },
+    {
+      "id": "s4-08a.dissent.strathearn.01",
+      "speaker": "strathearn",
+      "text": "I'm unable to agree with my colleagues. The question for me was what the jury would have done with what it never heard. I'd have answered it differently."
+    },
+    {
+      "id": "s4-08a.dissent.kalsi.01",
+      "speaker": "kalsi",
+      "text": "I part company with the majority on what the DNA shows, and what it doesn't. A profile is evidence, not a verdict. I'll explain in writing."
+    },
+    {
+      "id": "s4-08a.dissent.ivanova.01",
+      "speaker": "ivanova",
+      "text": "A victim identified her attacker twice, and a jury heard her tested. A cap and an anonymous call are not enough to undo that. I would have decided otherwise."
+    },
+    {
+      "id": "s4-08a.question.ivanova.01",
+      "speaker": "ivanova",
+      "text": "Counsel, these two young men played basketball at the same community centre. Caps change hands. Why isn't that the end of your DNA point?"
+    },
+    {
+      "id": "s4-08a.answer.player.01",
+      "speaker": "player",
+      "text": "Because the cap came off the robber's head on camera, Justice, and the man who wore it most is Maddock. If my client had borrowed it for that night, he'd have left something Dr. Raman could see. He left nothing."
+    },
+    {
+      "id": "s4-08a.answer.player.02",
+      "speaker": "player",
+      "text": "Because Maddock lived two doors from the store, Justice, was six foot one when the victim said tall, and robbed the next clerk the same way. Borrowed caps don't explain that."
+    },
+    {
+      "id": "s4-08a.answer.player.03",
+      "speaker": "player",
+      "text": "It's possible, Justice. It's also possible the robber was the man whose DNA is in the cap. The jury never got to weigh that."
+    },
+    {
+      "id": "s4-08a.question.strathearn.01",
+      "speaker": "strathearn",
+      "text": "Mrs. Mercredi didn't mention \"we've got him\" at trial, Counsel. Eight years on, why should the court accept it now?"
+    },
+    {
+      "id": "s4-08a.answer.player.04",
+      "speaker": "player",
+      "text": "Because for eight years nobody asked her, Chief Justice. Not the officer, not the Crown, not defence counsel, who'd been told it was spontaneous. The first person who asked was the Review Office, last month, and she told them at once. And you heard her. She's carried those words every night, and she never thought they were wrong."
+    },
+    {
+      "id": "s4-08a.answer.player.05",
+      "speaker": "player",
+      "text": "Because my client heard the officer say something to her before she looked, Chief Justice, and told Legal Aid so eight years ago, long before anyone tested the cap."
+    },
+    {
+      "id": "s4-08a.answer.player.06",
+      "speaker": "player",
+      "text": "It came late, Chief Justice. The court must weigh that. It should also weigh who never asked."
+    },
+    {
+      "id": "s4-08a.question.kalsi.01",
+      "speaker": "kalsi",
+      "text": "A training manual can be bad advice without making a particular note false, Counsel. Why does page fourteen matter to this identification?"
+    },
+    {
+      "id": "s4-08a.answer.player.07",
+      "speaker": "player",
+      "text": "Because Constable Reyes told you this morning it's where he got the words, Justice, and that he wrote them every time. The note doesn't describe what she did. It describes what he was taught to write."
+    },
+    {
+      "id": "s4-08a.answer.player.08",
+      "speaker": "player",
+      "text": "Because the trial judge took that word and gave it to the jury as a reason to believe her, Justice. A form on page fourteen became a direction in the charge."
+    },
+    {
+      "id": "s4-08a.answer.player.09",
+      "speaker": "player",
+      "text": "On its own it's context, Justice. With Mrs. Mercredi's evidence, it's the explanation."
+    },
+    {
+      "id": "s4-08a.question.kalsi.02",
+      "speaker": "kalsi",
+      "text": "An anonymous caller repeating a rumour from a bar, Counsel. It couldn't have gone before a jury. How could it have affected anything?"
+    },
+    {
+      "id": "s4-08a.answer.player.10",
+      "speaker": "player",
+      "text": "Disclosure isn't only about what's admissible, Justice. It's about what the defence can do with it. With that name, Ms. Feist could have found the address two doors from the store, the height, and a reason to fight for the cap. She asked for every tip in writing."
+    },
+    {
+      "id": "s4-08a.answer.player.11",
+      "speaker": "player",
+      "text": "Because it named the man whose DNA is on the cap, Justice. The test is a reasonable possibility. A tip that turns out to be right is as reasonable as a possibility gets."
+    },
+    {
+      "id": "s4-08a.answer.player.12",
+      "speaker": "player",
+      "text": "It's hearsay, Justice, and I won't pretend it could be read to a jury. But it was a door, and nobody opened it."
+    },
+    {
+      "id": "s4-08a.question.ivanova.02",
+      "speaker": "ivanova",
+      "text": "Counsel, your client had $140 in twenties, four blocks away, twelve minutes after a robbery of $160. What does the court do with that?"
+    },
+    {
+      "id": "s4-08a.answer.player.13",
+      "speaker": "player",
+      "text": "It was Friday, Justice. He worked for a moving crew that paid cash on Fridays, two days' pay, and he was walking home the way he always went. Twenty-dollar bills are what bank machines and moving crews hand out."
+    },
+    {
+      "id": "s4-08a.answer.player.14",
+      "speaker": "player",
+      "text": "It's the Crown's best fact, Justice. Next to a cap that came off another man's head, it isn't much of one."
+    },
+    {
+      "id": "s4-08a.question.strathearn.02",
+      "speaker": "strathearn",
+      "text": "Ms. Crake, the defence asked in writing for every tip. This one named a man. Does the Crown say it was properly withheld?"
+    },
+    {
+      "id": "s4-08a.answer.crake.01",
+      "speaker": "crake",
+      "text": "The Crown never had it, Chief Justice, and an anonymous call couldn't have changed what Mrs. Mercredi saw."
+    },
+    {
+      "id": "s4-08a.answer.crake.02",
+      "speaker": "crake",
+      "text": "No, Chief Justice. It should have been in the file, and it should have been disclosed. The Crown doesn't defend that. It never will."
+    },
+    {
+      "id": "s4-08a.question.kalsi.03",
+      "speaker": "kalsi",
+      "text": "Ms. Crake, is an identification in the dock, after a one-man show-up, really a second identification?"
+    },
+    {
+      "id": "s4-08a.answer.crake.03",
+      "speaker": "crake",
+      "text": "The jury was warned about it, Justice, and weighed it. That's what juries are for."
+    },
+    {
+      "id": "s4-08a.answer.crake.04",
+      "speaker": "crake",
+      "text": "It adds very little, Justice. The Crown accepts that."
+    },
+    {
+      "id": "s4-08a.question.ivanova.03",
+      "speaker": "ivanova",
+      "text": "Ms. Crake, is there any evidence that Mr. Penhallow ever wore that cap, or any cap?"
+    },
+    {
+      "id": "s4-08a.answer.crake.05",
+      "speaker": "crake",
+      "text": "There's evidence they knew each other, Justice, from the same gym, the same winter. The jury could infer the rest."
+    },
+    {
+      "id": "s4-08a.answer.crake.06",
+      "speaker": "crake",
+      "text": "No, Justice. There's no evidence he ever wore it."
+    },
+    {
+      "id": "s4-08a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Read the officer's notes, then the training binder, then the notes again. You'll hear the binder in every line."
+    },
+    {
+      "id": "s4-08a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Two different tests today. Fresh evidence asks if it could have changed the verdict. Non-disclosure asks if there's a reasonable possibility it affected the result or the fairness. Don't let them blur."
+    },
+    {
+      "id": "s4-08a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Strathearn will ask why the victim never said it before. Have the answer before you stand up, and don't make it about her."
+    },
+    {
+      "id": "s4-08a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "When I was a Crown, I never once asked an officer what he'd left in his notebook. I asked what was in the brief. That's the whole problem, isn't it?"
+    },
+    {
+      "id": "s4-08a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Ask the lab what the minor profile could be before the Crown does. Then the answer's yours."
+    },
+    {
+      "id": "s4-08a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Ivanova will go straight at the cap. Kalsi will go straight at the science. Strathearn will want to know what the jury never heard. Have something for each of them."
+    },
+    {
+      "id": "s4-08a.recall.brandao.01",
+      "speaker": "brandao",
+      "text": "I worked Major Crimes when Hask ran the robbery desk. He wrote NFA the way other people sign their name. I left because of files like this one."
+    },
+    {
+      "id": "s4-08a.recall.halasz.01",
+      "speaker": "halasz",
+      "text": "I typed up a hundred of Hask's files for Crowns, years ago. Every one of them had the same word for an identification. I never thought to wonder why."
+    },
+    {
+      "id": "s4-08a.recall.ishikawa.01",
+      "speaker": "ishikawa",
+      "text": "Lorna Feist trained me at Legal Aid. My first week, she told me about a cap she asked the lab for twice. She never said the client's name. I think I know it now."
+    },
+    {
+      "id": "s4-08a.recall.reyes.01",
+      "speaker": "reyes",
+      "text": "Counsel. You caught me on Gault Street, my second year, at a show-up just like this one. I started writing whole statements after that. Not soon enough for him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.recall.reyes.02",
+      "speaker": "reyes",
+      "text": "Counsel. You put me on the stand at your first trial, about a show-up at a corner. Lorna Feist took me apart. You never said a word about it afterwards. I wish you had.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.recall.hask.01",
+      "speaker": "hask",
+      "text": "Counsel. Danny Seaborn's lawyer. I remember. You asked me then whose word the gym bag was. You're going to ask me whose words these are."
+    },
+    {
+      "id": "s4-08a.recall.crake.01",
+      "speaker": "crake",
+      "text": "You've seen his NFA once before, Counsel, in the Quist file. I made you write it down. I'm the one writing it down this time."
+    },
+    {
+      "id": "s4-08a.recall.reyes.03",
+      "speaker": "reyes",
+      "text": "I told the Review Office the truth about Sergeant Merriman because you asked me to. I'll tell this court the truth about me. I don't know yet if it's the same thing."
+    },
+    {
+      "id": "s4-08a.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. I'll defend this verdict on the evidence, because that's my job. I won't defend that notebook. Nobody will."
+    },
+    {
+      "id": "s4-08a.recall.crake.03",
+      "speaker": "crake",
+      "text": "Counsel. I sent you that page the day I got it. I'd like that noted somewhere."
+    },
+    {
+      "id": "s4-08a.outcome.strathearn.01",
+      "speaker": "strathearn",
+      "text": "The appeal is allowed. The order of the court will be read into the record now. Our reasons will follow, and they will be long."
+    },
+    {
+      "id": "s4-08a.outcome.darnell.01",
+      "speaker": "darnell",
+      "text": "Eight years. I want a copy of the order. I want to read his name in it and not mine. Then I'm going to Tannery Street. I've never once walked down it since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. Whatever the order says, the Crown is finished with Darnell Penhallow. I'll put that in writing tonight, and I'll send the cap to the police with Dwight Maddock's name on the request."
+    },
+    {
+      "id": "s4-08a.outcome.strathearn.02",
+      "speaker": "strathearn",
+      "text": "The appeal is dismissed. The conviction stands."
+    },
+    {
+      "id": "s4-08a.outcome.darnell.02",
+      "speaker": "darnell",
+      "text": "You know the worst part? I'm already out. Nothing changes. I'm still the man who hit an old lady, on every form, until I die. And he's walking around with my name.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. The Crown will send the cap to the police anyway, with Dwight Maddock's name on it. A dismissed appeal doesn't make that page go away."
+    }
+  ]
+}

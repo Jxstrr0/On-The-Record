@@ -313,6 +313,13 @@ export interface CaseFile {
    * Default: criminal for a criminal case, injury for a civil one.
    */
   area?: 'criminal' | 'corporate' | 'injury';
+  /**
+   * Stage 4: who takes this file instead of the firm when the founder passes
+   * it, because acting on both files of the slot would be a conflict of
+   * interest (say, cross-examining a client the firm defends). The file goes
+   * outside the firm, and its result doesn't count toward firm health.
+   */
+  referredTo?: string;
   /** judge: judge alone. jury: King's Bench jury. panel: the Court of Appeal (three justices, majority). */
   verdictBy: 'judge' | 'jury' | 'panel';
   intake: {

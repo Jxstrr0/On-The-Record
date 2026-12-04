@@ -3019,6 +3019,279 @@
       "status": "cast",
       "voice": "Johnny B - Mature Male Calm Confident",
       "voice_id": "iAQ8JnVyb6JWIhvcjWww"
+    },
+    "saskia": {
+      "name": "Saskia Ellwood",
+      "direction": "28, rural mother whose toddler died. Quiet, hollowed out, precise about every dose; breaks only when accused of not caring.",
+      "status": "cast",
+      "voice": "Bella - Audio Narrator",
+      "voice_id": "Es9DmDuTNSfa60vVA9IW"
+    },
+    "len": {
+      "name": "Len Ellwood",
+      "direction": "30s mine camp electrician, Finn's father. Soft-spoken, wrecked, loyal to his wife even as a Crown witness.",
+      "status": "cast",
+      "voice": "Jesse - Meditative",
+      "voice_id": "FaG6vXmRf2PiAxlu3Q0a"
+    },
+    "rezaei": {
+      "name": "Dr. Kamran Rezaei",
+      "direction": "Walk-in family doctor. Careful, decent, haunted by the visit; precise about his chart.",
+      "status": "cast",
+      "voice": "Hassan (Pro) - Warm and patient",
+      "voice_id": "5Yw8sqIxc8Sv0gojWE8K"
+    },
+    "ostrowski": {
+      "name": "Bogdan Ostrowski",
+      "direction": "Rural paramedic. Calm, factual, gentle; has seen too many of these.",
+      "status": "cast",
+      "voice": "Darren - Calm, Friendly, Warm",
+      "voice_id": "RsXetBHLXZRomMp6rUSS"
+    },
+    "mabry": {
+      "name": "Dr. Celestine Mabry",
+      "direction": "Pediatric emergency physician, Crown expert. Clear, confident, concedes limits honestly.",
+      "status": "cast",
+      "voice": "Hoa - Warm, Natural & Engaging Narrator",
+      "voice_id": "AzE4gnPtOs5n9KxfDW3S"
+    },
+    "nyquist": {
+      "name": "Dr. Halvard Nyquist",
+      "direction": "Pediatric infectious disease specialist, defence expert. Measured, dry, exact.",
+      "status": "cast",
+      "voice": "Paul - Calm Narrator",
+      "voice_id": "2SszH5VRrjeTGigWx8wN"
+    },
+    "opal": {
+      "name": "Opal Ellwood",
+      "direction": "60s farm grandmother. Plain-spoken, stubborn, protective; takes the blame on herself.",
+      "status": "cast",
+      "voice": "Tracey",
+      "voice_id": "qjp4kzsgwYkuXxJbJWe6"
+    },
+    "remi": {
+      "name": "Rémi Aucoin",
+      "direction": "47, pushed out of the family trucking company. Warm, hot-tempered about his father, hurt more than greedy.",
+      "status": "cast",
+      "voice": "Sam",
+      "voice_id": "BroHmiCX2szmUe0WizC2"
+    },
+    "gaetan": {
+      "name": "Gaétan Aucoin",
+      "direction": "52, president of the family trucking company. Controlled, defensive, resentful underneath.",
+      "status": "cast",
+      "voice": "Jeff - Narrator",
+      "voice_id": "ZeuXau4q92a8oJSHpjqc"
+    },
+    "belisle": {
+      "name": "Normand Belisle",
+      "direction": "60s shop foreman. Gruff, loyal, plain; worried about his job.",
+      "status": "cast",
+      "voice": "A. Michael Smith - iDJMic",
+      "voice_id": "zkCkKsx7qYkGkDcNCB8P"
+    },
+    "lakhani": {
+      "name": "Ravinder Lakhani",
+      "direction": "Chartered business valuator. Crisp, numbers-first, quietly sharp.",
+      "status": "cast",
+      "voice": "Naresh - Calm and Corporate",
+      "voice_id": "G1tMVdtOVUvL9lIAiw4J"
+    },
+    "thorburn": {
+      "name": "Ellis Thorburn",
+      "direction": "Chartered business valuator for the defence. Smooth, professional, stays inside his instructions.",
+      "status": "cast",
+      "voice": "Brian McManaman",
+      "voice_id": "7JKSHBXJND62BxGKvDdb"
+    },
+    "thibert": {
+      "name": "Huguette Thibert",
+      "direction": "Company controller. Careful, uneasy, honest when pressed.",
+      "status": "cast",
+      "voice": "Celeste AI Voice",
+      "voice_id": "lMRfimH7rGFj8Yqv5VoP"
+    },
+    "rutger": {
+      "name": "Rutger Gunnarson",
+      "direction": "Roll-off truck owner-operator, 51. A big man worn down to the bone: gruff, plain-spoken, ashamed of the fight and frightened for his wife. Breaks into anger when pushed.",
+      "status": "cast",
+      "voice": "Jim R - Thriller Narrator",
+      "voice_id": "p8xaX25dHxioUQDn3AvP"
+    },
+    "kari": {
+      "name": "Kari Gunnarson",
+      "direction": "Della and Rutger's daughter, 22. Loyal to her mother, raw and close to tears, trying hard to be fair to her father.",
+      "status": "cast",
+      "voice": "Clara Louise - Clear, intimate, warm",
+      "voice_id": "Bk8cLrXXi9WCZ4GQU4Ah"
+    },
+    "wenzel": {
+      "name": "Det. Sgt. Oriana Wenzel",
+      "direction": "Carrow Police Major Crimes, the lead investigator. Calm, certain and experienced; bristles only when her judgment is questioned.",
+      "status": "cast",
+      "voice": "Carrie: Fun and Professional",
+      "voice_id": "AEu9YBjNQiyxUMNdplQu"
+    },
+    "prystupa": {
+      "name": "Clifford Prystupa",
+      "direction": "Retired next-door neighbour in the Flats, in his late seventies. Gravelly, blunt, a little hard of hearing, honest about what he got wrong.",
+      "status": "cast",
+      "voice": "Jon Peters - Confident, Gravely, Old",
+      "voice_id": "iB5aLrknrSagc00jivta"
+    },
+    "engquist": {
+      "name": "Tomas Engquist",
+      "direction": "Carrow Police cell-site analyst. Young, careful and exact; will not say more than the map shows.",
+      "status": "cast",
+      "voice": "Justin - Narration, YouTube, Audiobooks",
+      "voice_id": "Gs98mx0bzr5RhzKd5JQb"
+    },
+    "kovach": {
+      "name": "Dr. Imre Kovach",
+      "direction": "Forensic biologist, born in Hungary, decades in Canada. Precise, patient, dry; explains science like a good teacher.",
+      "status": "cast",
+      "voice": "Petr - Mature Russian-accented English",
+      "voice_id": "YmVg4ttFt2KSPXVlxpRw"
+    },
+    "calla": {
+      "name": "Calla Kittredge",
+      "direction": "Lead plaintiff, 17, a provincial cross-country runner until the ride fell. Direct, quick, proud; anger close under the surface when her pain is doubted.",
+      "status": "cast",
+      "voice": "Amelia",
+      "voice_id": "7i54CD3SCtmwp1S5OmZA"
+    },
+    "quaile": {
+      "name": "Tierney Quaile",
+      "direction": "The Tempest operator that night, then 18. Plain-spoken small-town carnival worker carrying guilt; steady about what she heard.",
+      "status": "cast",
+      "voice": "CALI",
+      "voice_id": "PhNM7yh8p2N9uBtRYOxr"
+    },
+    "sorley": {
+      "name": "Dr. Lisette Sorley",
+      "direction": "Metallurgical engineer for the plaintiffs. Warm, exact, enjoys explaining how steel keeps a record.",
+      "status": "cast",
+      "voice": "Kate",
+      "voice_id": "Gr7yzR5veVdzPGl3jUYI"
+    },
+    "hennessey": {
+      "name": "Dr. Noreen Hennessey",
+      "direction": "Physiatrist, Calla's treating doctor for a year. Calm, plain, quietly protective of her patient.",
+      "status": "cast",
+      "voice": "Nicole-Natural Narrative and Audiobook",
+      "voice_id": "p3Z6H53S0B1UYOxxhi4V"
+    },
+    "hartigan": {
+      "name": "Boyd Hartigan",
+      "direction": "Owner of Prairie Fair Rides, a carnival man for thirty-one years. A showman voice, folksy and sure of himself until cornered.",
+      "status": "cast",
+      "voice": "Big Jim Edwards",
+      "voice_id": "nihj1mr9WzTd5ZKkYWXK"
+    },
+    "ferro": {
+      "name": "Dr. Hugo Ferro",
+      "direction": "Metallurgical engineer for the defence. Polished, measured, concedes only what he must.",
+      "status": "cast",
+      "voice": "Victor - Soothing and Clear Narrator",
+      "voice_id": "GoV1V2hQd1doxcYR2SuA"
+    },
+    "gallant": {
+      "name": "Dr. Vashti Gallant",
+      "direction": "Orthopaedic surgeon who examined Calla once for the defence. Brisk, confident, clinical.",
+      "status": "cast",
+      "voice": "Georgette",
+      "voice_id": "U9wZcIMsTMePT3LhQocN"
+    },
+    "strathearn": {
+      "name": "Chief Justice Margaret Strathearn",
+      "direction": "Chief Justice of Northmark, presides at the Court of Appeal (stage 4). Courteous and brisk; asks the last question and the hardest. Low, calm authority, never raised.",
+      "status": "cast",
+      "voice": "Aunt Annie - calm and professional",
+      "voice_id": "y2TOWGCXSYEgBanvKsYJ"
+    },
+    "holmgren": {
+      "name": "Justice Anders Holmgren",
+      "direction": "Court of Appeal justice (stage 4), a former trial judge. Reads the transcript aloud back to counsel, word for word. Precise, dry, unhurried.",
+      "status": "cast",
+      "voice": "Father Ambrose",
+      "voice_id": "gRPwZFYxBbXTrxXJzU6u"
+    },
+    "kalsi": {
+      "name": "Justice Ravi Kalsi",
+      "direction": "Court of Appeal justice (stage 4), a former Legal Aid lawyer. Kind to the people in the case, merciless to weak science. Warm, steady, deep.",
+      "status": "cast",
+      "voice": "Ashok - Steady and Resonant",
+      "voice_id": "c9rzJynhJUXvORAG7eac"
+    },
+    "ivanova": {
+      "name": "Justice Irina Ivanova",
+      "direction": "Court of Appeal justice (stage 4), twenty years a Crown. Defers to juries and trial judges unless shown why not; the likeliest dissent. Firm, exact, a light accent.",
+      "status": "cast",
+      "voice": "Ms O - Confident & Steady",
+      "voice_id": "irzJynhJUXvORAG7eac"
+    },
+    "luc": {
+      "name": "Luc Fontenot",
+      "direction": "Appellant, 31, a roofer two years into a life sentence (s4-06a). Plain-spoken, worn down, honest to a fault about what he cannot remember.",
+      "status": "cast",
+      "voice": "Dante",
+      "voice_id": "VcZKkumgN1LMDqM9wOU6"
+    },
+    "gilles": {
+      "name": "Gilles Mireault",
+      "direction": "Respondent, 58, a grain farmer near Greyhorn (s4-06b). Slow, plain, tired; a man who wants his field back and his chores done.",
+      "status": "cast",
+      "voice": "Al Farmer professional voice clone",
+      "voice_id": "CFzEhenng42ZaONMJkzs"
+    },
+    "gaudry": {
+      "name": "Armand Gaudry",
+      "direction": "63, a Prairie hardware man with a light French-Canadian lilt; weary, gentle, never self-pitying; six years of saying the same true thing",
+      "status": "cast",
+      "voice": "Don Boucher",
+      "voice_id": "4a0Khp1o5b79lIkuf4ia"
+    },
+    "rusnak": {
+      "name": "Clement Rusnak",
+      "direction": "Late sixties, retired deputy fire marshal; gravelly, unhurried authority of a man who taught a province, cracking when he admits doubt",
+      "status": "cast",
+      "voice": "Frederick - Old Gnarly Narrator",
+      "voice_id": "uVKHymY7OYMd6OailpG5"
+    },
+    "babineau": {
+      "name": "Céline Babineau",
+      "direction": "50s, general counsel of a resource company; polished, crisp, dryly candid, never raises her voice",
+      "status": "cast",
+      "voice": "Deborah - Trustworthy, confident",
+      "voice_id": "lVpo6IOLjDX4LxkYRZyj"
+    },
+    "darnell": {
+      "name": "Darnell Penhallow",
+      "direction": "31, the appellant; convicted at 23 of a corner-store robbery he says he did not do, six years served, now on statutory release. Quiet, careful, held-down anger he has learned not to show.",
+      "status": "cast",
+      "voice": "Alaric - Intense and Measured",
+      "voice_id": "gUU37agQvEpxeWrZUIMk"
+    },
+    "raman": {
+      "name": "Dr. Kavita Raman",
+      "direction": "Forensic DNA scientist who ran the retest of the grey cap. Calm, precise, will not overstate a result.",
+      "status": "cast",
+      "voice": "Shagun",
+      "voice_id": "Zy5aDzNuthsu8tVZstqf"
+    },
+    "nkemelu": {
+      "name": "Adaeze Nkemelu",
+      "direction": "Investigator, Northmark Police Review Office. Measured, thorough, unimpressed by rank.",
+      "status": "cast",
+      "voice": "Temitope - Mature female voice Natural Nigerian English accent.",
+      "voice_id": "vinKo2zeIXmMFqY4Um07"
+    },
+    "mercredi": {
+      "name": "Esther Mercredi",
+      "direction": "79, the clerk who was robbed eight years ago; picked the wrong man at a police car window and has lived with it. Slow, gentle, steady, a little frail; honest to the bone.",
+      "status": "cast",
+      "voice": "Luna - Soft and Grounded",
+      "voice_id": "9y5orTvZLjmmE6TiJJob"
     }
   }
 }

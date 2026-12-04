@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.71.1.0). Next: stage 3 witnesses and accused, the Court of Appeal room, the stage 4 office |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Next: stage 3 witnesses and accused, the Court of Appeal room, the stage 4 office |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -29,8 +29,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
 | Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
-| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: slots 1 to 3 of 8 written (0.71.0.0). Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
-| Stage 4 cases (8 slots of two shared files: 16, play 8) | Slots 1 to 3 of 8 (`s4-01a`, `s4-01b`, `s4-02a`, `s4-02b`, `s4-03a`, `s4-03b`) |
+| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: all 8 slots written (0.76.0.0); in slot 8 the passed client goes to outside counsel (a conflict of interest), not an associate. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
+| Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -43,7 +43,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **3 December 2026, 0.71.1.0.** The 3D rooms for stages 2 and 3. Stage 2
+- **3 December 2026, 0.77.1.0.** The 3D rooms for stages 2 and 3. Stage 2
   gets its own office ("office2", `art/office/stage2.py`): a small glass-fronted
   office off the open floor, a walnut desk, a bookcase for the mementos and the
   record wall on linen; the Crown's version ("office2c") is in government beige
@@ -60,6 +60,130 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   and Rafael Duquette; Feist and Haldane get gowns, and Haldane moves to a
   suited avatar. Build 3D now bakes each room on its own runner at the same
   time, so a full rebuild takes one to two hours instead of five.
+- **4 December 2026, 0.77.0.0.** The career's ending. Stage 4 is now the
+  last stage: once its make-or-break is on the record there's no promotion,
+  just the ending (`game/rules/ending.ts`, `cases/career/endings.json`).
+  Three endings, one for each title the firm reached (Managing partner,
+  Named partner, Founder) from firm health, capped by late promotions (one
+  late and the top is out of reach, two and the founder stays a founder),
+  each with a paragraph about the firm and a scene with the old mentor
+  (Amadi or Vance), then the slot 8 client's last word, won or lost. The
+  founder can now name the firm on the "Your firm" card; the name heads the
+  card and appears in the ending, and voiced lines never say it. No hire is
+  offered after the last file. These follow the options recommended to
+  Kelbo, waiting on his pick. The 18 ending lines aren't in the voice plan
+  yet, like the stage review scenes.
+
+- **4 December 2026, 0.76.0.0.** Stage 4, slot 8, the career's
+  make-or-break, and the last pair of stage 4 files. *R. v. Penhallow*
+  (`s4-08a-the-corner`): eight years ago Darnell Penhallow, then 23, was
+  convicted of robbing the Tannery Street Confectionery and hitting the
+  clerk, Esther Mercredi, then 71, after Cst. Reyes showed him to her
+  through a cruiser window and wrote "spontaneous identification". He
+  served six years of nine. A review of old exhibits retested the
+  robber's grey cap and the profile matched Dwight Maddock, who lived two
+  doors away; Hask's notebook holds an anonymous tip naming Maddock the
+  next morning, marked "NFA". A fresh-evidence appeal in the Court of
+  Appeal: Dr. Kavita Raman, Mrs. Mercredi, Reyes and Hask. Three grounds:
+  the DNA (an acquittal, the hardest), the show-up and the charge on it
+  (a new trial), and the tip never disclosed (a new trial). *R. v. Reyes*
+  (`s4-08b-the-notes`): the same DNA hit leads the Review Office to charge
+  Reyes with obstructing justice over his note. A jury trial with a plea
+  offer (resign, 18 months in the community); his defence is page 14 of
+  Hask's field-training binder, Hask's evaluation telling him to "use
+  show-up language", and the same two words in every note from his first
+  two years, and 23 other constables'. A hung jury now has its own ending.
+  New rule: because file A cross-examines Reyes and file B defends him, the
+  firm can act for only one, so the client passed in slot 8 goes to outside
+  counsel (`referredTo`), not an associate, and that result doesn't count
+  toward firm health. Penhallow, Raman, Nkemelu and Mercredi cast from free
+  library voices.
+
+- **4 December 2026, 0.75.0.0.** Stage 4, slot 7, both in the Court of
+  Appeal. *R. v. Gaudry* (`s4-07a-the-pour-pattern`): a Pellam hardware
+  man convicted of arson and manslaughter after his store burned and the
+  roof fell on a volunteer firefighter searching for him. He has eight
+  months left to serve and wants his name back. The first fresh-evidence
+  appeal: if the player brings Dr. Kirby's review and the investigators'
+  guide published after the trial, the court hears her and the retired
+  investigator, Clement Rusnak, who taught the province his method. Three
+  grounds: the fire science (a new trial), the investigator telling the
+  jury the fire was set "by someone with a key" and that the accused was
+  lying, with no warning from the judge (a new trial), and nothing left
+  once the pour trail goes (an acquittal, the hardest result to reach).
+  *Corbel Resources v. Village of Merrin* (`s4-07b-the-aquifer`): the
+  firm's biggest corporate client appeals a $9.4 million judgment for a
+  village well shut by benzene. The judge held Corbel liable because its
+  leak "materially contributed to the risk", without deciding whether the
+  benzene came from its line or the village's own landfill (a new trial);
+  the village wrote to Corbel naming its line more than two years before it
+  sued (the action dismissed); and the award pays for a plant the village
+  had already budgeted and punitive damages without the findings they need
+  (reduced to $6.3 million, a partial result). Gaudry, Rusnak and Corbel's
+  general counsel cast from free library voices; Dr. Kirby returns from
+  `d3-04b`.
+
+- **4 December 2026, 0.74.0.0.** Stage 4, slot 6: the first two files in the
+  Court of Appeal. *R. v. Fontenot* (`s4-06a-the-charge`): a roofer serving
+  life for second-degree murder after a fight at the Railhead, a tavern by
+  the Ironbridge rail yards. The player is the appellant and needs one
+  ground accepted by two of three justices: the judge asked the jury three
+  times whether he was capable of forming the intent, and answered the
+  jury's note with the same wrong words (a manslaughter verdict
+  substituted, a partial result); self-defence was refused because "the
+  kicks killed him" when the pathologist couldn't say whether the kicks or
+  the table edge did (a new trial); and the trial Crown told the jury he'd
+  "chosen not to tell you", uncorrected although the judge had promised to
+  deal with it (a new trial). *R. v. Mireault* (`s4-06b-the-acquittal`):
+  a Crown appeal. The player defends a grain farmer's acquittals in a
+  fence-line feud near Greyhorn and must hold all three grounds: a
+  confession taken after "plenty of time for that at the detachment", a
+  firearms examiner who was told the suspect's rifle before he looked, and
+  a pointing count the Crown says was decided on the wrong test, though the
+  next paragraph found the rifle was carried "barrel to the sky". The four
+  justices of the Court of Appeal (Strathearn, Holmgren, Kalsi, Ivanova)
+  and the new characters cast from free library voices.
+
+- **3 December 2026, 0.73.0.0.** Stage 4, slot 5. *R. v. Gunnarson*
+  (`s4-05a-no-body`): a husband charged with first-degree murder when his
+  wife vanishes after a fight about money, and no body is ever found. His
+  phone that died at 10:52, a truck out from 11:15 to 1:30, a cab cleaned
+  at 8:02 the next morning, a glowing floor under luminol, a tarp and rope,
+  and her phone's last signal on the tower over the landfill road. Against
+  them: a coffee at Junction 16 at 11:41 and a clerk he asked about his
+  wife, a woman in a grey parka buying a cash ticket for the 11:15
+  overnight coach that stops at Junction 16 at 11:45, a year of secret
+  cash withdrawals, her tablet searches and fourteen negative blood swabs.
+  The jury can convict of second-degree murder if planning isn't proved. A
+  motion can keep out what the daughter says her mother said he once
+  threatened. Justice Venn, a jury, Crake for the Crown; Thea Lowry from
+  `d3-05a` returns as a defence witness. *Kittredge v. Prairie Fair Rides*
+  (`s4-05b-the-midway`): the arm of a spinning ride snaps at the Carrow
+  Summer Fair and six riders are hurt; a 16-year-old runner's claim is the
+  lead case. A daily log ticked on a day the ride was on a trailer, a
+  maker's bulletin ignored for four seasons, a weld certificate for the
+  wrong ride, an operator told twice to keep it running, a fracture face
+  that rusted for months, and surveillance served nine days before trial.
+  Justice Fairweather, Gideon Marr for the company. New characters cast
+  from free library voices.
+
+- **3 December 2026, 0.72.0.0.** Stage 4, slot 4. *R. v. Ellwood*
+  (`s4-04a-the-fever`): a mother charged with manslaughter after her
+  toddler dies of meningitis. A Nurse Line call, a walk-in doctor's "ear
+  infection" and a warning about an antibiotic rash, a pink blotchy photo
+  at 4:12, a glass test at 9:54, the father's "by morning" text and an
+  autopsy that dates the infection to before the clinic visit; the jury can
+  convict of failing to provide the necessaries instead, if the delay isn't
+  proved to have caused his death. A motion can keep out an old, unfounded
+  child protection file. Justice Fairweather, a jury, Duquette for the
+  Crown. *Aucoin v. Aucoin* (`s4-04b-the-brothers`, a corporate file):
+  after their father dies, the brother with the vote pushes the other out of
+  the family trucking company, stops the dividends, pays himself fees and
+  leases the best trucks back from his wife's company; an accountant's
+  memo, a birthday video, an audit that was already fixed and a "without
+  prejudice" letter the court can keep out. Justice Rao, Pamela Strand for
+  the brother. New characters cast from free library voices.
+
 - **3 December 2026, 0.71.0.0.** Stage 4, slot 3. *R. v. Castellane*
   (`s4-03a-the-takeover`): a flooring contractor buys $44,000 of his
   brother-in-law's mining company four days before a takeover. The order he

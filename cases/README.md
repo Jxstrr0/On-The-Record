@@ -6,7 +6,7 @@ validator on every case here. The play order of each path, the stage 3 file
 pairs and the second-chance files are in `career/docket.json`; adding a case
 never needs a code change (the game loads every `cases/*/case.json`). The
 firm's juniors and colleagues are in `career/firm.json`, the stage review
-scenes in `career/stages.json`. Extra packs of files go in `packs/`.
+scenes in `career/stages.json`, the career's endings in `career/endings.json`. Extra packs of files go in `packs/`.
 
 | Case | Path, stage | Title | Charge |
 | --- | --- | --- | --- |
@@ -50,6 +50,16 @@ scenes in `career/stages.json`. Extra packs of files go in `packs/`.
 | `s4-02b-the-terminal` | Shared, 4 (plaintiff, both paths) | Lockhart v. Prairie Gate Grain | Wrongful dismissal after a safety report (corporate) |
 | `s4-03a-the-takeover` | Shared, 4 (defence chair, both paths) | R. v. Castellane | Insider trading (a tip on a cabin dock, or a plan made before it; jury) |
 | `s4-03b-the-heater` | Shared, 4 (plaintiff, both paths) | Roebuck v. Hearthline Appliances | Product liability (a space heater fire and a seven-year-old) |
+| `s4-04a-the-fever` | Shared, 4 (defence chair, both paths) | R. v. Ellwood | Manslaughter by failing to provide the necessaries of life (a toddler's meningitis; jury) |
+| `s4-04b-the-brothers` | Shared, 4 (plaintiff, both paths) | Aucoin v. Aucoin | Shareholder oppression in a family trucking company (corporate) |
+| `s4-05a-no-body` | Shared, 4 (defence chair, both paths) | R. v. Gunnarson | First-degree murder with no body (a wife gone, a cleaned truck, a bus at 11:15; jury) |
+| `s4-05b-the-midway` | Shared, 4 (plaintiff, both paths) | Kittredge v. Prairie Fair Rides | Negligence (a fairground ride's arm fails; six riders hurt) |
+| `s4-06a-the-charge` | Shared, 4 (appellant, both paths) | R. v. Fontenot (appeal) | Appeal from a second-degree murder conviction (the charge on intoxication; Court of Appeal) |
+| `s4-06b-the-acquittal` | Shared, 4 (respondent, both paths) | R. v. Mireault (Crown appeal) | Crown appeal from acquittals of attempted murder and pointing a firearm (a confession and a firearms examiner kept out; Court of Appeal) |
+| `s4-07a-the-pour-pattern` | Shared, 4 (appellant, both paths) | R. v. Gaudry (appeal) | Appeal from manslaughter and arson convictions, with fresh evidence (a hardware store fire, "pour patterns" and a firefighter's death; Court of Appeal) |
+| `s4-07b-the-aquifer` | Shared, 4 (appellant, corporate, both paths) | Corbel Resources v. Village of Merrin (appeal) | Civil appeal from a $9.4 million judgment for a contaminated village well (causation, limitation, damages; Court of Appeal) |
+| `s4-08a-the-corner` | Shared, 4 (appellant, both paths; make-or-break) | R. v. Penhallow (appeal) | Appeal from a robbery conviction, with fresh evidence (a corner store, a show-up at a cruiser window, a DNA match eight years on; Court of Appeal) |
+| `s4-08b-the-notes` | Shared, 4 (defence, both paths; make-or-break) | R. v. Reyes | Obstructing justice (a constable's "spontaneous identification" note and the training binder behind it; jury) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
