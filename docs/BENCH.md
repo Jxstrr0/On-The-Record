@@ -386,8 +386,16 @@ Each step is its own pull request, merged on green:
    reason; the vote is one of three, and an outvoted player dissents. With
    the judge bots: a careful judge votes for the right result 96% of the
    time and is outvoted 4%; a random one is right 54% (some appeals are
-   close enough that either result is sound) and outvoted 48%. Part two,
-   appeals from the AI judges' trials, is next.
+   close enough that either result is sound) and outvoted 48%. **Part two
+   done (0.97.0.0)**: appeals from other judges (`game/rules/review.ts`).
+   Ten trials, spread through both trial courts, are played below by their
+   own trial judge at their error rate; the side that lost appeals; the
+   player votes on each ground with two of the other justices. Two come
+   before each written appeal, so the Court of Appeal sits 15. Each slot
+   calls for a decisive, slight or material appeal, and 92% of hearings
+   give the kind called for. With the judge bots: a careful judge votes for
+   the right result 95% of the time, an average one 79%, a random one 64%
+   (the two material appeals are sound either way).
 7. Screens on the menus-over-3D layout (`docs/MENUS.md`): chambers, the bench
    trial, the ruling buttons, the charge builder, the verdict with reasons,
    the appeal result.

@@ -151,6 +151,8 @@ export interface BenchGround {
 export interface BenchAppeal {
   appellant: Party;
   grounds: BenchGround[];
+  /** How strong the appeal is as a whole: its strongest ground, or the errors taken together if that's stronger. */
+  strength?: Strength;
   chance: number;
   allowed: boolean;
   /** The appeal court's reasons, one paragraph. */
@@ -727,7 +729,7 @@ function chargeTitle(c: CaseFile, e: ChargeError): string {
 }
 
 /** What each error changes: effects to take back out (-1) or put back in (+1). */
-function changes(c: CaseFile, trial: TrialState, e: BenchError, prep: Prep): { effects: Effects; sign: 1 | -1 }[] {
+export function changes(c: CaseFile, trial: TrialState, e: BenchError, prep: Prep): { effects: Effects; sign: 1 | -1 }[] {
   const out: { effects: Effects; sign: 1 | -1 }[] = [];
   const add = (id: string, sign: 1 | -1): void => {
     const item = itemEffects(c, id);
@@ -904,7 +906,7 @@ export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[],
   const strength = cumulative ? together : lead.strength;
   const chance = TUNING.appeal.chance[strength];
   const allowed = stream(trial.seed, 'bench-appeal').chance(chance);
-  return { appellant, grounds, chance, allowed, reasons: reasons(c, appellant, lead, strength, allowed, cumulative) };
+  return { appellant, grounds, strength, chance, allowed, reasons: reasons(c, appellant, lead, strength, allowed, cumulative) };
 }
 
 function reasons(c: CaseFile, appellant: Party, lead: BenchGround, strength: Strength, allowed: boolean, cumulative: boolean): string {
@@ -995,9 +997,19 @@ export function sitCase(c: CaseFile, seed: string, policy: JudgePolicy, chair?: 
 
 /** A judge bot sits a sitting to the end, from wherever it stands. */
 export function judgeSitting(sitting: BenchSitting, policy: JudgePolicy): BenchSitting {
+  return judgeSittingAt(sitting, TUNING.bench.bots[policy], policy);
+}
+
+/**
+ * A judge who makes the right call with chance `accuracy` sits a sitting to
+ * the end. The judge bots use it, and so do the AI trial judges whose
+ * judgments come up to the Court of Appeal (game/rules/review.ts), at their
+ * own error rate. `name` keeps each judge's rolls on a stream of its own.
+ */
+export function judgeSittingAt(sitting: BenchSitting, accuracy: number, name: string): BenchSitting {
   const seed = sitting.state.seed;
-  const rng = new Rng(`${seed}::judge::${policy}`);
-  const call = (right: boolean): boolean => (rng.chance(TUNING.bench.bots[policy]) ? right : !right);
+  const rng = new Rng(`${seed}::judge::${name}`);
+  const call = (right: boolean): boolean => (rng.chance(accuracy) ? right : !right);
   if (sitting.state.stage === 'motions') {
     for (const m of sitting.unruled()) sitting.ruleMotion(m.id, call(backed(m)));
     sitting.startTrial();
@@ -1005,11 +1017,11 @@ export function judgeSitting(sitting: BenchSitting, policy: JudgePolicy): BenchS
   const t = sitting.trial;
   for (let guard = 0; guard < 500 && t.prompt !== 'done'; guard++) {
     if (t.prompt === 'findings' || t.prompt === 'vote') {
-      sitting.find(botFindings(sitting, rng, policy));
+      sitting.find(botFindings(sitting, rng, accuracy));
       continue;
     }
     if (t.prompt === 'charge') {
-      sitting.charge(botCharge(sitting, rng, policy));
+      sitting.charge(botCharge(sitting, rng, accuracy));
       continue;
     }
     if (t.prompt === 'step-in') {
@@ -1033,8 +1045,7 @@ export function judgeSitting(sitting: BenchSitting, policy: JudgePolicy): BenchS
  * evidence that helps the side found for (or the burden, for not proved);
  * otherwise any reason on the list.
  */
-function botFindings(sitting: BenchSitting, rng: Rng, policy: JudgePolicy): Finding[] {
-  const p = TUNING.bench.bots[policy];
+function botFindings(sitting: BenchSitting, rng: Rng, p: number): Finding[] {
   const c = sitting.c;
   const t = sitting.trial;
   const bar = threshold(c);
@@ -1062,8 +1073,7 @@ function botFindings(sitting: BenchSitting, rng: Rng, policy: JudgePolicy): Find
  * policy's chance; each wrong one, given with the rest; the others (surplus,
  * harmless) at even odds.
  */
-function botCharge(sitting: BenchSitting, rng: Rng, policy: JudgePolicy): InstructionId[] {
-  const p = TUNING.bench.bots[policy];
+function botCharge(sitting: BenchSitting, rng: Rng, p: number): InstructionId[] {
   const need = needed(sitting.c, sitting.trial.state);
   return sitting
     .instructions()

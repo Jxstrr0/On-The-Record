@@ -424,8 +424,7 @@ and every case can still be replayed for practice.
 ## Bench mode (being built)
 
 The player as judge (`game/rules/bench.ts`, plan `docs/BENCH.md`). Steps 1
-to 5 of the plan, and the first part of step 6, are in the engine, with no
-screens yet:
+to 6 of the plan are in the engine, with no screens yet:
 
 - **A sitting.** Any case can be sat from the bench: every trial, and the
   five written appeals, where the player presides (below). AI counsel take both tables: the case's own
@@ -555,8 +554,9 @@ screens yet:
   Court: all 32 stage 1 and 2 cases from both paths, the two paths taking
   turns, ending on the Crown path's stage 2 make-or-break. Then the Court
   of King's Bench: every stage 3 and 4 trial (both files of each pair).
-  Then the Court of Appeal: the five written appeals in docket order, the
-  last its make-or-break; after it, the bench career is over. Promotion follows
+  Then the Court of Appeal: 15 appeals, two from other judges' trials
+  before each of the five written appeals, the last written appeal its
+  make-or-break; after it, the bench career is over. Promotion follows
   the career's rules: half the points on offer, and the court's last case
   upheld (standing, or upheld with a harmless error). Passed over, the
   judge sits that court's second-chance files (stages 1 and 2, or 3), then
@@ -582,6 +582,26 @@ screens yet:
   either way. The right result with every ground and reason sound stands;
   the right result with a slip on the way is a harmless error; the wrong
   result is overturned (no points).
+- **Appeals from other judges** (`game/rules/review.ts`). Ten trials,
+  spread evenly through both trial courts' dockets, come up on appeal. The
+  engine plays the trial below from the bench with the case's own trial
+  judge at their error rate, so they make real mistakes, and the side that
+  lost appeals on the errors against it, as it would from the player's own
+  judgment. Each docket slot calls for a kind of appeal (four decisive,
+  four slight, two material), and the trial below is the first of up to 40
+  seeds that gives one; the same seed always gives the same trial, so
+  nothing needs saving before the vote. The player presides with two of
+  Justices Holmgren, Kalsi and Ivanova, reads the record (each issue's
+  proof against the bar) and the grounds (what undoing each error would
+  change), and votes on each ground: could it have changed the result?
+  Accepting any ground is a vote to allow. The two justices each allow with
+  the appeal's usual chance. A decisive ground should be accepted, a slight
+  one rejected, and a material one is a judgment call either way; the
+  appeal as a whole is judged the same way, the errors taken together. The
+  score is as for the written appeals: the right result with every ground
+  right stands, a slip is harmless, the wrong result is overturned. A case
+  counts the first time; later hearings are practice, each with a trial of
+  its own.
 - **Judge bots.** `node tools/bench.ts --runs 20` sits every case with four
   judges (right 100%, 95%, 75% and 50% of the time) and prints how their
   judgments fare and how many rulings each trial asks for.

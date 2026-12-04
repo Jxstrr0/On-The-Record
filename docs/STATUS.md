@@ -34,7 +34,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded in full (0.90.8.0): case 1 in full, the shared courtroom library (3 takes a line), and the key moments of every case and second-chance file in stages 2 to 4, 3,019 files on the asset host. The player stays silent; their voices are cast for later. Plan and how-to: `docs/VOICE.md` |
-| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 part one the Court of Appeal seat for the written appeals (0.96.0.0): `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
+| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0): `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
 
@@ -44,6 +44,15 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.97.0.0.** Bench mode, step 6 part two: appeals
+  from other judges, in the engine. Ten trials from both trial courts come
+  up to the Court of Appeal, played below by the case's own trial judge at
+  their error rate, so the mistakes are real ones. The side that lost
+  appeals; the player presides with two other justices and votes on each
+  ground: could this error have changed the result? Two come before each
+  written appeal, so the bench career's last court sits 15 appeals. Step 6
+  is done; the screens (step 7) are next.
 
 - **4 December 2026, 0.96.0.0.** Bench mode, step 6 part one: the Court of
   Appeal seat, in the engine. The bench career's last court now has a
