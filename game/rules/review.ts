@@ -80,9 +80,11 @@ export interface ReviewScore {
 }
 
 /** How many trials below to try for one that gives the appeal a slot calls for. */
-const TRIES = 40;
+const TRIES = 60;
 
 const matches = (s: Strength, target: Target | undefined): boolean => !target || (target === 'slight' ? s === 'slight' || s === 'none' : s === target);
+const RANK: Record<Strength, number> = { none: 0, slight: 1, material: 2, decisive: 3 };
+
 /** Would allowing be sound, for an appeal (or a ground) this strong? */
 export const allowSound = (s: Strength): boolean => s === 'decisive' || s === 'material';
 /** Would dismissing be sound? */
@@ -90,7 +92,7 @@ export const dismissSound = (s: Strength): boolean => s !== 'decisive';
 
 /** The trial below, sat by the case's own trial judge at their error rate. */
 function trialBelow(c: CaseFile, seed: string): BenchSitting {
-  return judgeSittingAt(new BenchSitting(c, seed), 1 - c.judge.errorRate, 'trial-judge');
+  return judgeSittingAt(new BenchSitting(c, seed, undefined, { below: true }), 1 - c.judge.errorRate, 'trial-judge');
 }
 
 /** Can a case come up from a trial judge? A trial whose judge can make a mistake. */
@@ -156,6 +158,19 @@ export class Review {
     return this.appeal.strength ?? 'none';
   }
 
+  /**
+   * The errors only reach their strength taken together: each ground alone
+   * is weaker than the appeal (game/rules/bench.ts `hearAppeal`).
+   */
+  get cumulative(): boolean {
+    return RANK[this.strength] > Math.max(0, ...this.appeal.grounds.map((g) => RANK[g.strength]));
+  }
+
+  /** What a ground weighs in this appeal: its own strength, or the errors' together when they only add up as a whole. */
+  weight(g: { strength: Strength }): Strength {
+    return this.cumulative ? this.strength : g.strength;
+  }
+
   /** The record the court reads: each issue, how far it was proved, and the bar. */
   record(): RecordIssue[] {
     const t = this.below.state.trial;
@@ -198,7 +213,7 @@ export class Review {
     const minority = seats.filter((s) => votes[s] !== (allowed ? 'allow' : 'dismiss'));
     const dissent = minority.length === 1 ? (minority[0] ?? null) : null;
 
-    const groundsRight = grounds.filter((g) => (accepts[g.id] ? allowSound(g.strength) : dismissSound(g.strength))).length;
+    const groundsRight = grounds.filter((g) => (accepts[g.id] ? allowSound(this.weight(g)) : dismissSound(this.weight(g)))).length;
     const result = votes[PLAYER] === 'allow' ? allowSound(this.strength) : dismissSound(this.strength);
     const standing: Standing = !result ? 'overturned' : groundsRight === grounds.length ? 'standing' : 'harmless';
     const score: ReviewScore = {
@@ -238,7 +253,8 @@ export function botVote(review: Review, rng: { chance(p: number): boolean }, p: 
   const out: Record<string, boolean> = {};
   const together = review.strength === 'decisive';
   for (const g of review.grounds()) {
-    const right = g.strength === 'decisive' ? true : g.strength === 'material' ? together || rng.chance(0.5) : false;
+    const w = review.weight(g);
+    const right = w === 'decisive' ? true : w === 'material' ? together || rng.chance(0.5) : false;
     out[g.id] = rng.chance(p) ? right : !right;
   }
   return out;

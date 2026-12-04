@@ -60,6 +60,29 @@ export const REASON = {
   noMotionBasis: (what: string): string => `I see nothing that would let me ${what}, Counsel.`,
 } as const;
 
+/**
+ * Reasons that sound right but misread the law. On the bench, after each
+ * ruling the judge picks the reason for it (docs/BENCH.md section 3), and
+ * the list offers one of these beside the right one: a ruling that's right
+ * for the wrong reason still stands, but costs a little on the score.
+ */
+export const MISREAD = {
+  /** For sustaining an objection on each ground. */
+  sustain: {
+    hearsay: 'The witness may have misremembered it. That makes it hearsay.',
+    relevance: "That answer would hurt one side's case badly. It isn't relevant.",
+    leading: "The witness can answer it with a yes or a no. That's leading.",
+    speculation: "It asks what the witness was thinking at the time. That's speculation.",
+  } satisfies Record<Ground, string>,
+  /** For overruling an objection on each ground. */
+  overrule: {
+    hearsay: 'The witness swears the words were said. That makes it admissible.',
+    relevance: 'Counsel may ask a witness about anything at all.',
+    leading: 'Counsel may lead their own witness.',
+    speculation: "The witness sounds sure of it. That's enough.",
+  } satisfies Record<Ground, string>,
+} as const;
+
 /** Line id for a stock line, so voice sheets can list them per character. */
 export function stockId(speaker: string, key: string): string {
   return `stock.${speaker}.${key}`;

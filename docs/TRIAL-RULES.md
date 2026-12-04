@@ -439,8 +439,17 @@ to 6 of the plan are in the engine, with no screens yet:
   without its basis, or denying one with it, is an error against the side
   it hurt.
 - **Objections.** The trial stops only when counsel object. The judge
-  sustains or overrules (`{ type: 'rule', sustain }`). Overruling a proper
+  sustains or overrules (`{ type: 'rule', sustain, reason? }`). Overruling a proper
   objection, or sustaining one the question didn't deserve, is an error.
+  From case difficulty 3 (`TUNING.bench.reasonsFrom`) the judge also gives
+  the reason, from three that `rulingReasons(sustain)` offers in a seeded
+  order: the right one for that call (the ground's stock reason; to
+  overrule leading on cross, that counsel may lead on cross), one that
+  misreads the law (`MISREAD` in `game/rules/stock.ts`: "it can be answered
+  yes or no, so it's leading"), and one from another ground. The judge
+  says the reason picked. A right call with the wrong reason still stands
+  and is no ground of appeal, but takes 5% off the sitting's points
+  (`TUNING.bench.wrongReason`). In easier cases the ground fills it in.
   The judge's random `errorRate` is off: the only errors are the player's.
   In front of the bench both tables object to improper questions at least
   80% of the time and to proper ones at least 12% of the time, and risk
@@ -498,7 +507,9 @@ to 6 of the plan are in the engine, with no screens yet:
   material when closer; a finding the evidence still supports makes a bad
   reason slight. A jury trial skips the findings: the judge charges the jury.
 - **A jury: the charge.** In a criminal jury trial the trial stops after
-  the closings (prompt `charge`). The judge builds the charge (`charge`)
+  the closings (prompt `charge`). The judge builds the charge (`charge`),
+  starting from the model charge (`modelCharge`: the burden, the elements
+  and the lesser offence when there is one, what every jury hears)
   from the list `instructions()` offers in a seeded order
   (`game/rules/charge.ts`): the burden of proof, what the Crown must prove
   (each issue's question), the lesser offence (only when the case has one),
@@ -543,6 +554,19 @@ to 6 of the plan are in the engine, with no screens yet:
   see if the result changes for the appellant. Several errors are also
   weighed together. The chance comes from the strongest (decisive 85%,
   material 35%, slight 10%). A hung jury is a mistrial: nothing to appeal.
+  Three limits, as an appeal court applies them:
+  - **The curative proviso.** An evidence error that moved an issue 5
+    points or more is material only if, put right, that issue would sit
+    within 10 points of the bar (`TUNING.bench.overwhelming`); further out
+    the evidence was overwhelming and the error slight.
+  - **Judge alone, the reasons show what mattered.** Evidence wrongly let
+    in (an objection overruled, a motion denied) that no finding rests on
+    made no real difference: slight. A jury gives no reasons, so with a
+    jury it still counts, and evidence wrongly kept out counts either way.
+  - **Worth appealing.** An error that changed nothing is no ground at
+    all. On slight grounds alone the losing side files only 10% of the
+    time (`TUNING.bench.appealSlight`); counsel advise against the rest.
+    A trial below that comes up at the Court of Appeal is always filed.
 - **The score.** The judgment stands (no appeal: full points), stands with
   a harmless error noted (60%) or is overturned (0), times difficulty as in
   the career. Plus rulings right out of rulings made, objections and
@@ -557,7 +581,9 @@ to 6 of the plan are in the engine, with no screens yet:
   Then the Court of Appeal: 15 appeals, two from other judges' trials
   before each of the five written appeals, the last written appeal its
   make-or-break; after it, the bench career is over. Promotion follows
-  the career's rules: half the points on offer, and the court's last case
+  the career's rules with the bench's own bar: 70% of the points on offer
+  (`TUNING.bench.promotionShare`; most judgments stand, so the lawyer's
+  half would wave a judge who guesses through), and the court's last case
   upheld (standing, or upheld with a harmless error). Passed over, the
   judge sits that court's second-chance files (stages 1 and 2, or 3), then
   moves up late; never fired. A case counts the first time it's sat; later

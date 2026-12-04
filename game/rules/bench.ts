@@ -25,12 +25,12 @@
 // Everything is seeded from the sitting's seed, so a sitting replays exactly.
 
 import { excludedItems, itemEffects, type Strength } from './appeal.ts';
-import { chargeJury, corrected, instructions, needed, WRONG, type Instruction, type InstructionId } from './charge.ts';
+import { chargeJury, corrected, instructions, modelCharge, needed, WRONG, type Instruction, type InstructionId } from './charge.ts';
 import { CaseRun } from './caserun.ts';
 import { hearing } from './jury.ts';
 import { Rng, stream } from './rng.ts';
 import { TUNING } from './tuning.ts';
-import { Trial, type BenchRuling, type StepChoice, type StepIn, type TrialError, type TrialState } from './trial.ts';
+import { rightRulingReason, Trial, type BenchRuling, type StepChoice, type StepIn, type TrialError, type TrialState } from './trial.ts';
 import type { CaseFile, CounselStyle, Effects, Motion, Party, Prep } from './types.ts';
 import { decideVerdict, threshold, verdictFromFindings, type Verdict } from './verdict.ts';
 import { hasPanel } from './panel.ts';
@@ -171,6 +171,9 @@ export interface BenchScore {
   /** Objections ruled on, and how many were the right call. */
   rulings: number;
   right: number;
+  /** Right calls the judge picked a reason for, and how many had the right one (a wrong reason costs TUNING.bench.wrongReason of the points each). */
+  rulingReasons: number;
+  rulingReasonsRight: number;
   /** Motions ruled on, and how many were the right call. */
   motions: number;
   motionsRight: number;
@@ -291,6 +294,11 @@ export function backed(m: BenchMotion): boolean {
 }
 
 /** The objection waiting for the judge, and the right call (for bots and tests; never shown before the ruling). */
+/** Does the judge pick the reason for each ruling in this case? From TUNING.bench.reasonsFrom; in easier cases the ground fills it in. */
+export function asksReason(c: CaseFile): boolean {
+  return c.difficulty >= TUNING.bench.reasonsFrom;
+}
+
 export function pendingRuling(t: Trial): { asker: Party; item: string; ground: string; right: boolean } | null {
   const p = t.state.pending;
   const stand = t.state.stand;
@@ -306,9 +314,13 @@ export class BenchSitting {
   state: SittingState;
   private trialObj: Trial | null = null;
 
-  constructor(c: CaseFile, seed: string, saved?: SittingState, opts: { chair?: CounselStyle } = {}) {
+  /** A trial below that came up on appeal (game/rules/review.ts): its appeal is filed whatever its strength. */
+  private readonly below: boolean;
+
+  constructor(c: CaseFile, seed: string, saved?: SittingState, opts: { chair?: CounselStyle; below?: boolean } = {}) {
     if (!benchable(c)) throw new Error(`${c.id} can't be sat from the bench yet`);
     this.c = c;
+    this.below = !!opts.below;
     if (saved) {
       this.state = saved;
       if (saved.trial) this.trialObj = new Trial(c, this.trialPrep(), seed, saved.trial);
@@ -374,7 +386,7 @@ export class BenchSitting {
     this.state.trial = t.state;
     if (this.state.stage !== 'trial' || !t.state.verdict) return;
     this.state.stage = 'done';
-    this.state.appeal = t.panel ? null : hearAppeal(this.c, t.state, this.errors(), this.state.prep, this.state.findings ?? undefined);
+    this.state.appeal = t.panel ? null : hearAppeal(this.c, t.state, this.errors(), this.state.prep, this.state.findings ?? undefined, this.below);
     this.state.score = score(this.c, this.state);
   }
 
@@ -421,6 +433,11 @@ export class BenchSitting {
   /** A jury trial: the instructions on offer for the charge, in the order they're listed. */
   instructions(): Instruction[] {
     return instructions(this.c, this.state.seed);
+  }
+
+  /** The model charge the charge screen starts from (game/rules/charge.ts). */
+  modelCharge(): InstructionId[] {
+    return modelCharge(this.c);
   }
 
   /**
@@ -789,24 +806,34 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
   const moves = errs.flatMap((e) => changes(c, trial, e, prep));
   const proof = { ...trial.proof };
   const jury = trial.jury ? (JSON.parse(JSON.stringify(trial.jury)) as typeof trial.jury) : undefined;
-  let biggest = 0;
+  const moved = new Set<string>();
   for (const { effects, sign } of moves) {
     for (const [issue, raw] of Object.entries(effects)) {
       if (!(issue in proof)) continue;
       const d = raw * sign;
       proof[issue] = Math.max(0, Math.min(100, (proof[issue] as number) + d));
-      biggest = Math.max(biggest, Math.abs(d));
+      if (Math.abs(d) >= TUNING.appeal.material) moved.add(issue);
       for (const b of c.jury?.blocs ?? []) {
         const s = jury?.[b.id];
         if (s && issue in s.proof) s.proof[issue] = Math.max(0, Math.min(100, (s.proof[issue] as number) + d * hearing(b, s, issue)));
       }
     }
   }
+  // The curative proviso: an error that moved the evidence a long way still
+  // made no real difference when, put right, the issue would sit far from the
+  // bar either way (the evidence was overwhelming). Material only when an
+  // issue it moved would have ended near the bar.
+  const bar = threshold(c);
+  const near = [...moved].some((issue) => Math.abs((proof[issue] ?? 0) - bar) < TUNING.bench.overwhelming);
+  // Judge alone, the reasons show what the judge relied on: evidence wrongly
+  // let in that no finding rests on made no real difference. (A jury gives
+  // no reasons, so with a jury nobody can tell.) Evidence wrongly kept out
+  // the judge never weighed at all, so it still counts.
+  const material = near && (!findings || errs.some((e) => e.kind !== 'good-objection-overruled' && e.kind !== 'motion-denied-with-basis') || relied(c, trial, errs, findings));
   let again: Verdict;
   let flipped = false;
   let far = false;
   if (findings) {
-    const bar = threshold(c);
     const { close, unreasonable } = TUNING.bench.findings;
     const holds = (proved: boolean, p: number): boolean => (proved ? p >= bar - close : p < bar + close);
     const appealed = new Set(errs.filter(isFindingError).map((e) => e.issue));
@@ -832,7 +859,7 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
       // A misdirection on reasonable doubt goes to the heart of a criminal trial: never only slight.
       const core = charge.some((e) => e.instruction === 'burden' || e.instruction === 'wrong-likely');
       if (rank(appellant, again) > rank(appellant, trial.verdict)) return 'decisive';
-      if (shift || core || biggest >= TUNING.appeal.material) return 'material';
+      if (shift || core || material) return 'material';
       return 'slight';
     }
   } else {
@@ -840,9 +867,15 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
   }
   if (rank(appellant, again) > rank(appellant, trial.verdict)) return moves.length || far ? 'decisive' : 'material';
   // A trial that looks unfair is never only slight.
-  if (biggest >= TUNING.appeal.material || flipped || errs.some((e) => e.kind === 'unfair-trial')) return 'material';
+  if (material || flipped || errs.some((e) => e.kind === 'unfair-trial')) return 'material';
   // An evidence error that changed nothing (say, a motion over evidence that never came in) is no ground at all.
   return moves.length || errs.some(isFindingError) || errs.some(isStepInError) ? 'slight' : 'none';
+}
+
+/** Does any finding rest on evidence that one of these errors let in? */
+function relied(c: CaseFile, trial: TrialState, errs: BenchError[], findings: Finding[]): boolean {
+  const letIn = new Set(errs.flatMap((e) => (e.kind === 'good-objection-overruled' ? [e.item] : e.kind === 'motion-denied-with-basis' ? excludedItems(c, e.motion, trial) : [])));
+  return findings.some((f) => f.reasons.some((r) => letIn.has(r.slice(r.indexOf(':') + 1))));
 }
 
 const isMotionError = (e: BenchError): e is MotionError => e.kind === 'motion-granted-without-basis' || e.kind === 'motion-denied-with-basis';
@@ -875,9 +908,11 @@ const ORDER: Record<Strength, number> = { decisive: 3, material: 2, slight: 1, n
  * TUNING.appeal.maxGrounds). A hung jury is a mistrial, so there is nothing to
  * appeal. After a split result (a lesser offence, a partial award) the side
  * hurt more by the judge's errors appeals. No errors against the loser: no
- * appeal.
+ * appeal. On a slight ground alone the loser files only sometimes
+ * (TUNING.bench.appealSlight), unless `filed` (a trial below that is
+ * already before the Court of Appeal).
  */
-export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[], prep?: Prep, findings?: Finding[]): BenchAppeal | null {
+export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[], prep?: Prep, findings?: Finding[], filed = false): BenchAppeal | null {
   const v = trial.verdict;
   if (!v || v.jury?.hung) return null;
   const base: Prep = prep ?? { found: [], theory: '', granted: [] };
@@ -886,6 +921,8 @@ export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[],
       .map((e, i) => ({ e, i }))
       .filter(({ e }) => e.against === party)
       .map(({ e, i }) => ({ error: i, title: title(c, e, trial), strength: weigh(c, trial, party, [e], base, findings) }))
+      // An error that changed nothing is no ground at all: counsel leave it out.
+      .filter((g) => g.strength !== 'none')
       .sort((a, b) => ORDER[b.strength] - ORDER[a.strength])
       .slice(0, TUNING.appeal.maxGrounds);
   let appellant: Party;
@@ -904,6 +941,9 @@ export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[],
   const together = grounds.length > 1 ? weigh(c, trial, appellant, all, base, findings) : lead.strength;
   const cumulative = ORDER[together] > ORDER[lead.strength];
   const strength = cumulative ? together : lead.strength;
+  // On a slight ground alone, counsel advise most clients that an appeal
+  // isn't worth what it costs: the side files with this chance.
+  if (strength === 'slight' && !filed && !stream(trial.seed, 'bench-appeal-filed').chance(TUNING.bench.appealSlight)) return null;
   const chance = TUNING.appeal.chance[strength];
   const allowed = stream(trial.seed, 'bench-appeal').chance(chance);
   return { appellant, grounds, strength, chance, allowed, reasons: reasons(c, appellant, lead, strength, allowed, cumulative) };
@@ -965,11 +1005,16 @@ export function score(c: CaseFile, s: SittingState): BenchScore {
   const steps = (s.trial?.bench?.stepIns ?? []).filter((x) => x.kind !== 'ask');
   const given = new Set(s.charge ?? []);
   const need = s.charge && s.trial ? [...needed(c, s.trial)] : [];
+  // A right ruling for the wrong reason still stands, but costs a little.
+  const reasoned = rulings.filter((r) => r.right && r.reason !== undefined);
+  const wrongReasons = reasoned.filter((r) => !r.reasonRight).length;
   return {
     standing,
-    points: Math.round(c.difficulty * TUNING.pointsPerDifficulty * TUNING.bench.score[standing]),
+    points: Math.round(c.difficulty * TUNING.pointsPerDifficulty * TUNING.bench.score[standing] * Math.max(0, 1 - TUNING.bench.wrongReason * wrongReasons)),
     rulings: rulings.length,
     right: rulings.filter((r) => r.right).length,
+    rulingReasons: reasoned.length,
+    rulingReasonsRight: reasoned.length - wrongReasons,
     motions: ruled.length,
     motionsRight: ruled.filter((m) => m.granted === backed(m)).length,
     findings: findings.length,
@@ -1010,6 +1055,8 @@ export function judgeSittingAt(sitting: BenchSitting, accuracy: number, name: st
   const seed = sitting.state.seed;
   const rng = new Rng(`${seed}::judge::${name}`);
   const call = (right: boolean): boolean => (rng.chance(accuracy) ? right : !right);
+  // Reasons roll on a stream of their own, so picking them leaves every call the same.
+  const why = new Rng(`${seed}::reasons::${name}`);
   if (sitting.state.stage === 'motions') {
     for (const m of sitting.unruled()) sitting.ruleMotion(m.id, call(backed(m)));
     sitting.startTrial();
@@ -1031,7 +1078,8 @@ export function judgeSittingAt(sitting: BenchSitting, accuracy: number, name: st
     }
     const p = pendingRuling(t);
     if (!p) throw new Error('Bench trial stopped without an objection to rule on');
-    t.act({ type: 'rule', sustain: call(p.right) });
+    const sustain = call(p.right);
+    t.act({ type: 'rule', sustain, ...(asksReason(sitting.c) ? { reason: botReason(t, sustain, why, accuracy) } : {}) });
     sitting.update();
   }
   if (t.prompt !== 'done') throw new Error('Bench trial did not finish');
@@ -1075,10 +1123,21 @@ function botFindings(sitting: BenchSitting, rng: Rng, p: number): Finding[] {
  */
 function botCharge(sitting: BenchSitting, rng: Rng, p: number): InstructionId[] {
   const need = needed(sitting.c, sitting.trial.state);
+  const model = new Set(sitting.modelCharge());
   return sitting
     .instructions()
     .map((i) => i.id)
-    .filter((id) => rng.chance(need.has(id) ? p : WRONG.includes(id) ? 1 - p : 0.5));
+    // The model charge is already in place, and stays; the rest is the judge's call.
+    .filter((id) => model.has(id) || rng.chance(need.has(id) ? p : WRONG.includes(id) ? 1 - p : 0.5));
+}
+
+/** A judge bot's reason for its ruling: the right one with its policy's chance, otherwise another on the list. */
+function botReason(t: Trial, sustain: boolean, rng: Rng, p: number): string {
+  const options = t.rulingReasons(sustain).map((r) => r.id);
+  const pending = t.state.pending!;
+  const right = rightRulingReason(pending.kind, pending.ground!, sustain);
+  const wrong = options.filter((id) => id !== right);
+  return rng.chance(p) || !wrong.length ? right : rng.pick(wrong);
 }
 
 /** A judge bot's call on a moment to step in: the right one with its policy's chance. */

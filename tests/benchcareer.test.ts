@@ -29,6 +29,15 @@ const entry = (caseId: string, standing: BenchEntry['standing'], points: number)
 const full = (id: string): number => (plans.flatMap((p) => p.cases).find((c) => c.id === id)?.difficulty ?? get(id).difficulty) * TUNING.pointsPerDifficulty;
 
 describe('the bench career', () => {
+  it("each court's bar is the bench's own share of its points, above the lawyer's half", () => {
+    expect(TUNING.bench.promotionShare).toBeGreaterThan(TUNING.promotion.share);
+    const p = benchProgress(newBench(), plans);
+    const first = p.sections.find((s) => s.kind === 'stage');
+    const st = first?.kind === 'stage' ? first.standing : undefined;
+    expect(st).toBeTruthy();
+    expect(st!.threshold).toBe(Math.ceil(st!.max * TUNING.bench.promotionShare));
+  });
+
   it('Provincial Court sits every stage 1 and 2 case from both paths, taking turns', () => {
     expect(provincial.stage).toBe(1);
     expect(provincial.cases.length).toBe(32);

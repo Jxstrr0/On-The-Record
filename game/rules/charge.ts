@@ -90,6 +90,17 @@ export function needed(c: CaseFile, trial: TrialState): Set<InstructionId> {
 }
 
 /**
+ * The model charge: what every criminal jury charge says, whatever the
+ * trial (the presumption of innocence and the burden, what the Crown must
+ * prove, and the lesser offence when the indictment leaves one open). The
+ * charge screen starts from it, as a judge starts from the model jury
+ * instructions; the rest of the charge depends on how the trial went.
+ */
+export function modelCharge(c: CaseFile): InstructionId[] {
+  return c.lesser ? ['burden', 'elements', 'lesser'] : ['burden', 'elements'];
+}
+
+/**
  * The list the judge builds the charge from, in a seeded order: every
  * instruction that could belong in a criminal jury charge (the lesser offence
  * only when the case has one), and the three that sound right but are wrong.

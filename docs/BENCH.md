@@ -88,7 +88,8 @@ Voicing them would be a separate quote and a separate yes from Kelbo
 
 - Promotion to the next court comes from a record that holds up on appeal,
   using the same promotion rules as the career (`game/rules/promotion.ts`):
-  half the points on offer, and the last case of the court upheld.
+  70% of the points on offer (raised from the career's half in 0.99.6.0,
+  section 13), and the last case of the court upheld.
 - Once a court is reached, every case in it can be sat again for practice,
   as career cases can.
 - **Appeals from other judges.** The Court of Appeal tier has only 5 written
@@ -405,9 +406,9 @@ Each step is its own pull request, merged on green:
    result) and appeals from other judges in `game/ui/review-screen.ts`. The
    sitting in progress saves after every call. Every call's buttons look
    the same, so the screen never hints at the right one. The chair's
-   counsel wears the other look. Still to come with real players: the reason picked
-   after each ruling (section 2), and tuning the careful judge toward 9 in
-   10.
+   counsel wears the other look. **Finished (0.99.6.0)**: the reason
+   picked after each ruling (section 3) and the careful judge tuned to
+   about 9 in 10 (below).
 8. 3D: the bench camera in each courtroom, the player in robes, chambers.
    **Part one done (0.99.0.0)**: the player's own look takes the judge's
    seat (robed where the court is), and three cameras from the chair
@@ -429,3 +430,53 @@ Each step is its own pull request, merged on green:
   for lawyers today. It could come later as its own step if Kelbo wants it.
 - **Writing cases for judges.** Bench mode reuses the 94 cases; none are
   written only for it.
+
+## 13. Finishing touches (0.99.6.0)
+
+Kelbo's call (4 December 2026): finish Bench mode before the writing pass.
+
+- **The reason for each ruling** (section 3). From case difficulty 3 the
+  ruling takes two taps: Sustained or Overruled, then the reason, from
+  three: the right one for that call, one that misreads the law, and one
+  that belongs to another ground (`rulingReasons` in
+  `game/rules/trial.ts`, the misreadings in `MISREAD`,
+  `game/rules/stock.ts`). The judge says the reason picked, so the
+  courtroom hears it. A right call for the wrong reason still stands but
+  takes 5% off the points each (`TUNING.bench.wrongReason`); the result
+  page shows each reason and the right one. In difficulty 1 and 2 cases
+  (most of stage 1) the ground fills the reason in, as before. A player's
+  own wrong overrule is no longer "noted for the record", which gave it
+  away.
+- **Tuning toward 9 in 10.** The balance tool had been sitting every case
+  on the same few seeds, so each appeal's roll was shared by every case;
+  with the game's own seeds (one per case) a careful judge stood 74% of
+  the time, not 82%. Four changes, each from how an appeal court or a
+  judge really works, brought it to 88% and a random judge to 31% (its 3
+  in 10 target), over 20 sittings of every case:
+  1. The model charge: the charge screen starts with what every jury
+     hears ticked (the burden, the elements, the lesser offence when
+     there is one), as a judge starts from the model jury instructions.
+     The skill is the rest: what this trial needs, and nothing that
+     misstates the law.
+  2. The curative proviso: an evidence error is material only if, put
+     right, the issue would sit within 10 points of the bar.
+  3. Judge alone, evidence wrongly let in that no finding rests on made
+     no real difference (a jury gives no reasons, so there it still
+     counts).
+  4. An error that changed nothing is no ground, and on slight grounds
+     alone the losing side appeals 1 time in 10.
+
+  With judgments standing more often, the lawyer's promotion bar (half
+  the points on offer) let a judge who guesses every call move up out of
+  Provincial Court on time 6 careers in 10. The bench now has its own
+  bar, 70% (`TUNING.bench.promotionShare`): over ten careers each, a
+  careful judge still moves up out of Provincial Court at the review
+  every time (and out of King's Bench 8 times in 10, as before), an
+  average one 6 times in 10, a random one once.
+
+  An appeal from other judges whose errors only add up together is now
+  scored at the strength of the whole (a vote to allow on any of its
+  grounds is sound when together they're decisive), and the result page
+  says so. Most of what's left for a careful judge are material errors
+  near the bar, which an appeal court would rightly hear; worth checking
+  with real players.

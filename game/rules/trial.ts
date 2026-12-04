@@ -9,7 +9,7 @@
 import { chooseOpponentAction, chooseOpponentThemes, opponentAnswer, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
 import { hasPanel, panelDecision, seatPanel } from './panel.ts';
 import { Rng, stream, type RngState } from './rng.ts';
-import { GROUNDS, REASON, STOCK, STOCK_KEY, stockId } from './stock.ts';
+import { GROUNDS, MISREAD, REASON, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, verdictFromFindings, verdictFromPanel, type Verdict } from './verdict.ts';
 import { chargeJury, type InstructionId, type PointMade } from './charge.ts';
@@ -191,6 +191,41 @@ export interface BenchRuling {
   sustained: boolean;
   /** Was it the right call? */
   right: boolean;
+  /** The reason the judge picked for it (a `RulingReason` id), when the screen asked for one. */
+  reason?: string;
+  /** A right call with the right reason (only when a reason was picked). */
+  reasonRight?: boolean;
+}
+
+/**
+ * A reason the judge can give for a ruling on the bench (docs/BENCH.md
+ * section 3). Ids: `sustained:<ground>` and `wrong:<ground>` (the stock
+ * reasons for sustaining, and for overruling because the question isn't
+ * improper on that ground), `cross` (counsel may lead on cross), and
+ * `misread:sustain:<ground>` / `misread:overrule:<ground>` (reasons that
+ * sound right and misread the law).
+ */
+export interface RulingReason {
+  id: string;
+  text: string;
+}
+
+const isGround = (g: string | undefined): g is Ground => !!g && (GROUNDS as string[]).includes(g);
+
+/** The words of a ruling reason, or null for an id that isn't one. */
+export function rulingReasonText(id: string): string | null {
+  const [a, b, c] = id.split(':');
+  if (a === 'cross' && b === undefined) return REASON.leadingOnCross;
+  if (a === 'sustained' && isGround(b) && c === undefined) return REASON.sustained[b];
+  if (a === 'wrong' && isGround(b) && c === undefined) return REASON.wrongGround[b];
+  if (a === 'misread' && (b === 'sustain' || b === 'overrule') && isGround(c)) return MISREAD[b][c];
+  return null;
+}
+
+/** The right reason for a ruling: why the objection is sustained, or why it fails. */
+export function rightRulingReason(kind: 'testimony' | 'cross', ground: Ground, sustain: boolean): string {
+  if (sustain) return `sustained:${ground}`;
+  return ground === 'leading' && kind === 'cross' ? 'cross' : `wrong:${ground}`;
 }
 
 /** The player's conduct in this trial. */
@@ -217,7 +252,7 @@ export type Action =
   | { type: 'close'; ids: string[] }
   | { type: 'answer'; id: string }
   /** Bench mode: the judge rules on the objection in front of them. */
-  | { type: 'rule'; sustain: boolean }
+  | { type: 'rule'; sustain: boolean; reason?: string }
   | { type: 'step-in'; choice: StepChoice };
 
 export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'step-in' | 'findings' | 'charge' | 'vote' | 'done';
@@ -644,6 +679,34 @@ export class Trial {
     return out;
   }
 
+  /**
+   * On the bench, while an objection waits for the ruling: the reasons on
+   * offer for sustaining it (`sustain`) or overruling it, three in a seeded
+   * order: the right one for that call, one that misreads the law, and one
+   * that belongs to another ground (or, for leading, the cross-examination
+   * rule). Empty when there's no ruling to make.
+   */
+  rulingReasons(sustain: boolean): RulingReason[] {
+    const s = this.state;
+    const p = s.pending;
+    if (!s.bench || this.prompt !== 'ruling' || !p?.ground || !s.stand) return [];
+    const g = p.ground;
+    const item = p.kind === 'testimony' ? this.findTestimony(s.stand, p.id) : this.findCross(s.stand, p.id);
+    // The pending question stays put while the judge decides, so the log's length keys a stable order.
+    const rng = stream(s.seed, `ruling-reasons:${s.log.length}`);
+    const elsewhere = item.objection && item.objection !== g ? item.objection : rng.pick(GROUNDS.filter((x) => x !== g));
+    const ids = sustain
+      ? [`sustained:${g}`, `misread:sustain:${g}`, `sustained:${elsewhere}`]
+      : g === 'leading'
+        ? ['wrong:leading', 'cross', 'misread:overrule:leading']
+        : [`wrong:${g}`, `misread:overrule:${g}`, `wrong:${elsewhere}`];
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = Math.floor(rng.next() * (i + 1));
+      [ids[i], ids[j]] = [ids[j]!, ids[i]!];
+    }
+    return ids.map((id) => ({ id, text: rulingReasonText(id) as string }));
+  }
+
   /** Number of themes the player picks in the opening. */
   get themeCount(): number {
     return Math.min(2, this.theory.themes.length);
@@ -662,8 +725,9 @@ export class Trial {
       case 'rule': {
         const pending = s.pending;
         if (!s.bench || prompt !== 'ruling' || !pending?.ground) throw new Error('No objection to rule on');
+        if (action.reason !== undefined && !this.rulingReasons(action.sustain).some((r) => r.id === action.reason)) throw new Error('That reason is not on offer');
         s.pending = null;
-        this.askResolve(pending, pending.ground, action.sustain);
+        this.askResolve(pending, pending.ground, action.sustain, action.reason);
         break;
       }
       case 'step-in': {
@@ -1144,7 +1208,7 @@ export class Trial {
    * `ruling` is the player's call from the bench (true: sustained); in a
    * career trial the judge rules, and sometimes gets it wrong.
    */
-  private askResolve(pending: Pending, ground: Ground | null, ruling?: boolean): void {
+  private askResolve(pending: Pending, ground: Ground | null, ruling?: boolean, reason?: string): void {
     const s = this.state;
     const stand = s.stand as string;
     const item = pending.kind === 'testimony' ? this.findTestimony(stand, pending.id) : this.findCross(stand, pending.id);
@@ -1172,10 +1236,15 @@ export class Trial {
         if (late.sustain) return;
       } else {
         const sustain = bench ? (ruling as boolean) : right && !judgeErrs;
-        if (bench) bench.rulings.push({ asker: pending.asker, kind: pending.kind, item: item.id, witness: stand, ground, sustained: sustain, right: sustain === right });
+        // The reason the judge picked (on the bench), or the one the ground gives.
+        const said = bench && reason ? rulingReasonText(reason) : null;
+        if (bench) {
+          const picked = reason ? { reason, reasonRight: sustain === right && reason === rightRulingReason(pending.kind, ground, sustain) } : {};
+          bench.rulings.push({ asker: pending.asker, kind: pending.kind, item: item.id, witness: stand, ground, sustained: sustain, right: sustain === right, ...picked });
+        }
         if (sustain) {
           this.judgeSay(STOCK.sustained, 'sustained', 'stern');
-          this.judgeSay(REASON.sustained[ground]);
+          this.judgeSay(said ?? REASON.sustained[ground]);
           this.bumpPatience(objector, TUNING.patience.goodObjection, 'objection sustained');
           ws.used.push(item.id); // struck: it can't be asked again, but a proper version can
           this.emit({ kind: 'ruling', text: 'Sustained' });
@@ -1184,7 +1253,8 @@ export class Trial {
           return;
         }
         this.judgeSay(STOCK.overruled, 'overruled');
-        this.judgeSay(this.overruleReason(pending.kind, ground, item.objection, judgeErrs));
+        // (On the bench the player's own wrong call isn't "noted": that would give it away.)
+        this.judgeSay(said ?? this.overruleReason(pending.kind, ground, item.objection, judgeErrs && !bench));
         this.emit({ kind: 'ruling', text: 'Overruled' });
         if (judgeErrs) {
           s.errors.push({ kind: 'good-objection-overruled', against: objector, ground, item: item.id, witness: stand });
