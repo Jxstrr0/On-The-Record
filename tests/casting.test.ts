@@ -89,6 +89,27 @@ describe('casting', () => {
     }
   });
 
+  it('never dresses two people in one case in the same top and bottom', () => {
+    for (const { id, files } of cases) {
+      const worn = new Map<string, string>();
+      for (const c of files)
+        for (const pid of courtParties(c)) {
+          const e = casting[pid];
+          if (!e?.top || e.top === e.bottom || own.has(pid)) continue;
+          const key = `${e.top}/${e.bottom}`;
+          const other = worn.get(key);
+          expect(other === undefined || other === pid, `${id}: ${pid} and ${other} both in ${key}`).toBe(true);
+          worn.set(key, pid);
+        }
+    }
+  });
+
+  it('puts most characters on a body that gives them a face of their own', () => {
+    const faces = new Set(cast.people.filter((p) => p.pool && (p as { makehuman?: unknown }).makehuman).map((p) => p.id));
+    const cast_ = Object.values(casting).filter((e) => e.body);
+    expect(cast_.filter((e) => faces.has(e.body)).length / cast_.length).toBeGreaterThan(0.7);
+  });
+
   it('ships the game the same casting the tool wrote', () => {
     const cast = Object.fromEntries(Object.entries(casting).filter(([, e]) => e.body));
     expect(gameCopy).toEqual(cast);

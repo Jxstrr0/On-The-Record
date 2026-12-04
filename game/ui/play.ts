@@ -10,7 +10,7 @@ import { TUNING } from '../rules/tuning.ts';
 import { outcomeScene, recordPoints, threshold } from '../rules/verdict.ts';
 import { isCrown } from '../rules/appeal.ts';
 import { attentionWord, leanWord } from '../rules/jury.ts';
-import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
+import { pressChance, type Action, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
 import { el } from './dom.ts';
 import { CourtStage } from './court-stage.ts';
@@ -22,6 +22,7 @@ import { voiceButton } from '../voice/player.ts';
 import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, type Moved } from './scores.ts';
 import { setScene } from './scene.ts';
 import { subtitles, type TalkLine } from './talk.ts';
+import { roleOf, whosWho } from './roles.ts';
 import type { CareerPath } from '../rules/career.ts';
 
 const KIND_LABEL: Record<Lead['kind'], string> = {
@@ -180,10 +181,16 @@ export class PlayScreen {
     );
   }
 
+  /** A scene's lines for the subtitles. Each person's first line in the scene
+   *  carries their role, shown under their name (player experience suggestion 4). */
   private talkLines(ids: string[] | undefined): TalkLine[] {
+    const seen = new Set<string>();
     return (ids ?? []).map((id) => {
       const { speaker, text, who } = this.lineText(id);
-      return { speaker, text, who, lineId: id };
+      const first = !seen.has(who);
+      seen.add(who);
+      const role = first ? roleOf(this.c, who) : '';
+      return { speaker, text, who, lineId: id, ...(role ? { role } : {}) };
     });
   }
 
@@ -221,6 +228,18 @@ export class PlayScreen {
         el('dd', {}, `${c.intake.prepDays} days · difficulty ${c.difficulty} of 5`),
       ),
     );
+  }
+
+  /** Everyone the player has met before the trial: the file's people, and
+   *  anyone who has spoken in the intake or in a lead followed. */
+  private metSoFar(): string[] {
+    const ids = [this.c.intake.client, this.c.judge.id, this.c.counsel.opponent];
+    const heard = [...(this.c.intake.lines ?? []), ...this.run.state.notes.flatMap((n) => n.lines ?? [])];
+    for (const id of heard) {
+      const who = this.c.lines.find((l) => l.id === id)?.speaker;
+      if (who) ids.push(who);
+    }
+    return ids;
   }
 
   // ---- Intake ----------------------------------------------------------------
@@ -332,7 +351,7 @@ export class PlayScreen {
           )
         : el('p', { class: 'board__empty' }, 'No notes yet. Follow a lead and what you learn is pinned here.');
     } else {
-      content = el('div', { class: 'note-list' }, this.fileCard(true));
+      content = el('div', { class: 'note-list' }, this.fileCard(true), whosWho(this.c, this.metSoFar(), (id) => this.name(id)) ?? '');
     }
 
     const intro = appeal
@@ -851,6 +870,9 @@ export class PlayScreen {
   private drawStrip(node: HTMLElement, t: Trial, proof: Record<string, number>, moved: Moved): void {
     const bar = threshold(this.c);
     const appeal = !!t.panel;
+    // Through the openings only (the first part of the trial), so the strip
+    // is slim again once the evidence starts.
+    const opening = t.state.log.slice(0, this.revealed).filter((x) => x.kind === 'phase').length <= 1;
     node.replaceChildren(
       ...this.c.issues.map((i) => {
         const p = proof[i.id] ?? 0;
@@ -875,6 +897,9 @@ export class PlayScreen {
           ),
           el('span', { class: 'strip__val' }, proved ? `${shown} ✓` : String(shown)),
           el('span', { class: 'strip__delta' }, delta),
+          // While the trial opens, each issue's plain question sits under it
+          // (player experience suggestion 4); later it lives in the Board drawer.
+          opening && i.question ? el('span', { class: 'strip__q' }, i.question) : '',
         );
       }),
     );
@@ -972,8 +997,14 @@ export class PlayScreen {
     log.addEventListener('click', () => this.openDrawer('log'));
     // With the room off, the recorded voice is a button (the room plays it itself).
     const voice = !live && e.kind === 'line' ? voiceButton(e.lineId, e.speaker ?? '', this.c.counsel.player) : null;
+    // Who they are, under the name, on each person's first line of the trial
+    // (player experience suggestion 4).
+    const at = t.state.log.indexOf(e);
+    const firstLine = e.kind === 'line' && at >= 0 && !t.state.log.slice(0, at).some((x) => x.kind === 'line' && x.speaker === e.speaker);
+    const role = firstLine ? roleOf(this.c, e.speaker ?? '') : '';
     node.replaceChildren(
       el('span', { class: `say__name${me ? ' say__name--me' : ''}` }, plate),
+      role ? el('p', { class: 'say__role' }, role) : '',
       text,
       fresh,
       opening ? el('p', { class: 'say__budget' }, opening) : '',
@@ -1046,6 +1077,8 @@ export class PlayScreen {
         'div',
         { class: `issue${proved ? ' issue--proved' : ' issue--doubt'}` },
         el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, i.name), el('span', { class: 'issue__val' }, `${shown} · ${word}`)),
+        // The plain question the issue asks (player experience suggestion 4).
+        i.question ? el('p', { class: 'issue__q' }, i.question) : '',
         el(
           'div',
           { class: 'meter', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(shown), 'aria-label': `${i.name}: ${shown}, ${long}` },
@@ -1078,8 +1111,32 @@ export class PlayScreen {
         el('span', {}, `${appeal ? "The bench's" : "Judge's"} patience ${Math.round(s.patience[me])}`),
       ),
       el('p', { class: 'board__goal' }, goal),
+      this.themesLine(t) ?? '',
+      whosWho(this.c, this.metInTrial(t), (id) => this.name(id)) ?? '',
       this.howScoresWork(t),
     );
+  }
+
+  /** The themes the player opened on, and the issues each one strengthens. */
+  private themesLine(t: Trial): HTMLElement | null {
+    const mine = t.themesFor(t.player);
+    if (!mine.length) return null;
+    return el(
+      'p',
+      { class: 'board__themes' },
+      el('b', {}, 'Your themes: '),
+      mine.map((th) => `${th.label} (${this.issueNames(th.issues)})`).join('; '),
+      `. Your helpful moves on ${mine.length > 1 ? 'those issues' : 'that issue'} count 20% more.`,
+    );
+  }
+
+  /** Everyone the player has met or will meet in this trial: the bench, counsel,
+   *  the accused or client, the witnesses they can call, and anyone who has spoken. */
+  private metInTrial(t: Trial): string[] {
+    const ids = [this.c.judge.id, this.c.counsel.opponent, this.c.intake.client];
+    for (const w of t.callable(t.player)) ids.push(w.id);
+    for (const e of t.state.log.slice(0, Math.max(this.revealed, 1))) if (e.kind === 'line' && e.speaker) ids.push(e.speaker);
+    return ids;
   }
 
   /** The four numbers in plain words: what each is, what moves it, how they add up. */
@@ -1281,13 +1338,14 @@ export class PlayScreen {
         note = 'Your helpful moves on their issues count 20% more.';
         for (const th of t.theory.themes) {
           const on = this.picks.has(th.id);
-          parts.push(
-            this.move(null, th.label, '', () => {
-              if (on) this.picks.delete(th.id);
-              else if (this.picks.size < need) this.picks.add(th.id);
-              this.drawMoves(t);
-            }, on),
-          );
+          const b = this.move(null, th.label, '', () => {
+            if (on) this.picks.delete(th.id);
+            else if (this.picks.size < need) this.picks.add(th.id);
+            this.drawMoves(t);
+          }, on);
+          // Each theme names the issues it strengthens (player experience suggestion 4).
+          b.querySelector('.move__label')?.append(el('span', { class: 'move__status' }, `Strengthens: ${this.issueNames(th.issues)}`));
+          parts.push(b);
         }
         foot = this.button(`Make the opening (${this.picks.size} of ${need})`, () => this.act({ type: 'themes', ids: [...this.picks] }), 'btn btn--primary', { disabled: this.picks.size !== need });
         break;
@@ -1467,7 +1525,31 @@ export class PlayScreen {
       return b;
     }
     const tag = c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
-    return this.move(tag, c.label, c.cost ? cost(c.cost) : '', () => this.act(c.action));
+    const b = this.move(tag, c.label, c.cost ? cost(c.cost) : '', () => this.act(c.action));
+    // What the button does, in words (player experience suggestion 4): who a
+    // witness is, and how likely a press is to land.
+    const says = this.moveWords(c);
+    if (says) b.querySelector('.move__label')?.append(el('span', { class: 'move__status' }, says));
+    return b;
+  }
+
+  /** The line under a move's label, or '' for none. */
+  private moveWords(c: Choice): string {
+    const t = this.run.trial;
+    if (c.action.type === 'call') return roleOf(this.c, c.action.witness);
+    if (c.tag === 'press' && t.state.stand) {
+      const stand = t.state.stand;
+      const ws = t.ws(stand);
+      const odds = pressWords(pressChance(ws));
+      return t.witness(stand).sympathetic ? `${odds} · sympathetic: the judge won't like it` : odds;
+    }
+    return '';
+  }
+
+  /** Issue ids as their names: "Identity and Knowing it was stolen". */
+  private issueNames(ids: string[]): string {
+    const names = ids.map((id) => this.c.issues.find((i) => i.id === id)?.name ?? id);
+    return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : (names[0] ?? '');
   }
 
   /** A record id in words, for what an argument still needs, matching the record list: "Lorraine Becker · Her glasses". */
@@ -1949,6 +2031,13 @@ export function trialGap(page: HTMLElement | undefined | null): { top: number; b
 }
 
 /** A move's cost on its button: "1 action", "3 actions". */
+/** A press's chance to land, in words with rough odds: "Good chance to land (about 7 in 10)". */
+export function pressWords(chance: number): string {
+  if (chance >= 1) return "Sure to land: they've broken";
+  const word = chance < 0.7 ? 'Fair chance to land' : chance < 0.85 ? 'Good chance to land' : 'Very likely to land';
+  return `${word} (about ${Math.min(9, Math.round(chance * 10))} in 10)`;
+}
+
 function cost(n: number): string {
   return plural(n, 'action', 'actions');
 }
