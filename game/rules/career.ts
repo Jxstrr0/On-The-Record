@@ -143,11 +143,113 @@ export function decodeSave(code: string): DecodeResult {
   } catch {
     return { ok: false, reason: 'The code couldn’t be read.' };
   }
-  const career = data as Career;
-  if (!career || career.v !== 1 || !Array.isArray(career.record) || (career.path !== 'defence' && career.path !== 'crown')) {
-    return { ok: false, reason: 'This save is from a version of the game this build can’t read.' };
-  }
+  const career = tidyCareer(data);
+  if (!career) return { ok: false, reason: 'This save is from a version of the game this build can’t read.' };
   return { ok: true, career };
+}
+
+// ---- Save safety -----------------------------------------------------------
+// A save can come from anyone (a pasted code, a hand-edited phone), so it is
+// rebuilt field by field before the game uses it. Only the fields the game
+// knows are kept, every text is cut to a sane length, numbers must be real
+// and in range, and a key named __proto__ or constructor never comes across.
+// A real save passes through unchanged.
+
+const MAX_STAGE = 4;
+const MAX_RECORD = 300;
+const ID = /^[A-Za-z0-9_-]{1,60}$/;
+const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const OUTCOMES = new Set(['win', 'partial', 'loss']);
+const VIAS = new Set(['trial', 'deal', 'withdrawn', 'appeal']);
+const FOCUSES = new Set(['criminal', 'corporate', 'injury']);
+
+function isObj(x: unknown): x is Record<string, unknown> {
+  return typeof x === 'object' && x !== null && !Array.isArray(x);
+}
+function text(x: unknown, max = 200): string | undefined {
+  return typeof x === 'string' ? x.slice(0, max) : undefined;
+}
+function num(x: unknown, lo: number, hi: number): number | undefined {
+  return typeof x === 'number' && Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : undefined;
+}
+/** A small id -> id table (firm picks and hires), rebuilt with plain keys only. */
+function idTable(x: unknown, allowEmpty: boolean): Record<string, string> | undefined {
+  if (!isObj(x)) return undefined;
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(x).slice(0, 100)) {
+    if (BAD_KEYS.has(k) || !ID.test(k) || typeof v !== 'string') continue;
+    if (v === '' ? allowEmpty : ID.test(v)) out[k] = v;
+  }
+  return out;
+}
+
+function tidyEntry(x: unknown): RecordEntry | null {
+  if (!isObj(x)) return null;
+  const caseId = text(x.caseId, 60);
+  const points = num(x.points, -1000, 1000);
+  if (!caseId || !ID.test(caseId) || !OUTCOMES.has(x.outcome as string) || !VIAS.has(x.via as string) || points === undefined) return null;
+  const entry: RecordEntry = {
+    caseId,
+    title: text(x.title) ?? '',
+    outcome: x.outcome as RecordEntry['outcome'],
+    label: text(x.label) ?? '',
+    via: x.via as RecordEntry['via'],
+    points,
+    memento: text(x.memento, 60) ?? '',
+  };
+  if (isObj(x.court)) {
+    const c = x.court;
+    entry.court = { patience: num(c.patience, -1000, 1000) ?? 0, bullied: num(c.bullied, 0, 1000) ?? 0, overruled: num(c.overruled, 0, 1000) ?? 0 };
+  }
+  return entry;
+}
+
+function tidyFirm(x: unknown): FirmState | undefined {
+  if (!isObj(x)) return undefined;
+  const firm: FirmState = {};
+  const seed = text(x.seed, 100);
+  if (seed !== undefined) firm.seed = seed;
+  const mentor = text(x.mentor, 60);
+  if (mentor && ID.test(mentor)) firm.mentor = mentor;
+  const picks = idTable(x.picks, false);
+  if (picks) firm.picks = picks;
+  if (FOCUSES.has(x.focus as string)) firm.focus = x.focus as FirmState['focus'];
+  const hires = idTable(x.hires, true);
+  if (hires) firm.hires = hires;
+  const name = text(x.name, 60);
+  if (name !== undefined) firm.name = name;
+  return firm;
+}
+
+/** A case in progress is only kept when it names a case and has a state to resume. */
+function tidyRun(x: unknown): SavedRun | null {
+  if (!isObj(x) || !isObj(x.state)) return null;
+  const caseId = text(x.caseId, 60);
+  const seed = text(x.seed, 100);
+  if (!caseId || !ID.test(caseId) || seed === undefined || x.state.caseId !== caseId) return null;
+  const run: SavedRun = { caseId, seed, state: x.state as unknown as RunState };
+  if (x.counted === true) run.counted = true;
+  return run;
+}
+
+/** Rebuild a career read from storage or a save code. Returns null when it
+ *  isn't a career this build can read at all. */
+export function tidyCareer(data: unknown): Career | null {
+  if (!isObj(data) || data.v !== 1 || !Array.isArray(data.record)) return null;
+  if (data.path !== 'defence' && data.path !== 'crown') return null;
+  const record: RecordEntry[] = [];
+  const seen = new Set<string>();
+  for (const raw of data.record.slice(0, MAX_RECORD)) {
+    const e = tidyEntry(raw);
+    if (!e || seen.has(e.caseId)) continue;
+    seen.add(e.caseId);
+    record.push(e);
+  }
+  const stage = Math.round(num(data.stage, 1, MAX_STAGE) ?? 1);
+  const career: Career = { v: 1, path: data.path, stage, record, run: tidyRun(data.run) };
+  const firm = tidyFirm(data.firm);
+  if (firm) career.firm = firm;
+  return career;
 }
 
 /** File name for a downloaded backup (reserved in CLAUDE.md). */

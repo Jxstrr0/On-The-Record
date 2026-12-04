@@ -45,6 +45,9 @@ function check(path, size) {
   const text = readFileSync(path, 'utf8');
   for (const [pattern, what] of SHAPES) {
     for (const match of text.matchAll(pattern)) {
+      // The visit counter's token is public by design (it only sends visit
+      // counts): the one 32-character id allowed, and only in its beacon tag.
+      if (text.slice(Math.max(0, match.index - 30), match.index).endsWith(`data-cf-beacon='{"token": "`)) continue;
       const line = text.slice(0, match.index).split('\n').length;
       problems.push(`${rel}:${line}: looks like ${what}`);
     }
