@@ -11,6 +11,7 @@ import type { Progress, Section } from '../rules/promotion.ts';
 import type { DocketEntry } from '../rules/docket.ts';
 import { el } from './dom.ts';
 import { setScene } from './scene.ts';
+import { setLoops, setMusic } from '../sound/engine.ts';
 
 /** A case's file, as chambers shows it. */
 export interface BenchBrief {
@@ -40,6 +41,9 @@ const COURT_TAB = ['Provincial', "King's Bench", 'Appeal'];
 
 export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
   setScene(null);
+  // A judge's chambers: a quiet room and the bench's own theme.
+  setLoops(['room.suite']);
+  setMusic('music.bench');
   const { bench, progress: prog } = opts;
   const t = benchTally(bench);
   const court = COURTS[Math.min(COURTS.length, prog.stage) - 1] ?? COURTS[0];

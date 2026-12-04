@@ -12,6 +12,7 @@ import { visemeTrack, wordTimes, type VisemeKey, type WordTiming } from './visem
 import { Hands, planGestures } from './gestures.ts';
 import type { Emotion } from '../rules/types.ts';
 import { voiceVolume } from '../settings.ts';
+import { watchVoice } from '../sound/engine.ts';
 
 export interface PersonManifest {
   glb: string;
@@ -283,6 +284,7 @@ export class Person {
     if (audioUrl) {
       const audio = new Audio(audioUrl);
       audio.volume = voiceVolume();
+      watchVoice(audio);
       this.voice = audio;
       // If it can't play, drop it and run the silent mouth from now.
       const giveUp = () => {

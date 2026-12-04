@@ -16,7 +16,7 @@
 
 import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
-import { officeRoom } from './office-screen.ts';
+import { officeRoom, officeSound } from './office-screen.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
@@ -123,6 +123,8 @@ export function setScene(req: SceneRequest | null): void {
     host = null;
     return;
   }
+  // Sound plays with or without the 3D room.
+  officeSound(req.path, req.stage);
   const el = ensureHost();
   if (!wantsLive()) {
     el.classList.add('set--plain');

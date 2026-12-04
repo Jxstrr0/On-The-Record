@@ -7,6 +7,7 @@ import { el } from '../ui/dom.ts';
 import { VOICE_HOST, voiceKey, type PlayerPreset } from './lines.ts';
 import { LIBRARY_TAKES, takeKeys } from './plan.ts';
 import { voiceVolume } from '../settings.ts';
+import { watchVoice } from '../sound/engine.ts';
 
 const recorded = new Set<string>();
 let current: HTMLAudioElement | null = null;
@@ -36,6 +37,7 @@ export function playVoice(key: string): void {
   current?.pause();
   const audio = new Audio(`${VOICE_HOST}${key}.mp3`);
   audio.volume = voiceVolume();
+  watchVoice(audio);
   current = audio;
   audio.play().catch(() => {
     // Blocked or offline: the text is on screen anyway.

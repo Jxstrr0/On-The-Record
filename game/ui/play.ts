@@ -14,6 +14,7 @@ import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
 import { el } from './dom.ts';
 import { CourtStage } from './court-stage.ts';
+import { sfx, sting } from '../sound/engine.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
 import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
@@ -136,6 +137,11 @@ export class PlayScreen {
     const shot = stage === 'intake' || stage === 'done' ? 'desk' : stage === 'pretrial' ? (this.scene?.then === 'pretrial' ? 'board' : 'laptop') : 'board';
     if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17, wideFocus: 0.32 });
     else setScene(null);
+    // A new file opens on the desk.
+    if (stage === 'intake' && !this.fileOpened) {
+      this.fileOpened = true;
+      sfx('shot.file.open', { delay: 0.3 });
+    }
     if (this.scene) this.renderScene();
     else if (stage === 'intake') this.renderIntake();
     else if (stage === 'investigation') this.renderInvestigation();
@@ -635,6 +641,8 @@ export class PlayScreen {
       ].filter(Boolean);
       const go = this.button(appeal ? 'Go to the Court of Appeal ›' : 'Go to court ›', () => {
         if (!ready) return;
+        // Through the courtroom doors.
+        sfx('shot.door.open');
         this.run.startTrial();
         this.trialUi = null;
         this.render();
@@ -1480,6 +1488,10 @@ export class PlayScreen {
 
   /** The result page showing (0 the verdict, 1 how it landed, 2 what they said). */
   private resultPage = 0;
+  /** The result's music sting has played. */
+  private stung = false;
+  /** The case file's opening sound has played. */
+  private fileOpened = false;
 
   /**
    * What this case could have been worth, with the one you got marked:
@@ -1518,6 +1530,14 @@ export class PlayScreen {
       saveCareer(career);
       this.counted = true;
       this.save();
+      // Stamped on the file as it goes on the record.
+      sfx('shot.stamp', { delay: 1.6 });
+    }
+    // The result's sting, once (not on every page turn), with the gallery stirring after a verdict in court.
+    if (!this.stung) {
+      this.stung = true;
+      sting(`music.verdict.${r.outcome}`);
+      if (r.via === 'trial' && this.c.court !== 'appeal') sfx('shot.murmur', { delay: 0.8 });
     }
     const kept = onRecord(career, this.c.id);
     const appeal = this.c.court === 'appeal';
@@ -1619,6 +1639,7 @@ export class PlayScreen {
     const nav = el('div', { class: 'verdict__nav' });
     const go = (page: number) => {
       this.resultPage = page;
+      sfx('shot.page');
       draw();
       (panel.querySelector('.verdict__nav button') as HTMLElement | null)?.focus();
     };

@@ -13,6 +13,8 @@ import type { PackManifest } from '../rules/catalog.ts';
 import { entryName } from '../rules/docket.ts';
 import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
 import { playVoice } from '../voice/player.ts';
+import { applyVolumes, setLoops, setMusic, sfx, stopSting } from '../sound/engine.ts';
+import { courtLoops } from '../sound/mix.ts';
 import { el } from './dom.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
 import { loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
@@ -98,6 +100,10 @@ function stopBackdrop(): void {
 export function renderHome(root: HTMLElement, opts: HomeOptions): void {
   const base = import.meta.env.BASE_URL;
   const c = opts.career;
+  // The empty Provincial Court behind the title, and the main theme.
+  stopSting();
+  setLoops(courtLoops('provincial', false));
+  setMusic('music.theme');
 
   // Leaving home stops the 3D room (each screen loads its own).
   const leave = (go: () => void) => () => {
@@ -358,6 +364,20 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     });
     paintVoice();
 
+    // Sound effects and music (player experience suggestion 2)
+    const slider = (id: string, get: () => number, set: (v: number) => void): HTMLInputElement => {
+      const r = el('input', { type: 'range', min: '0', max: '100', step: '5', class: 'slider', id, value: String(Math.round(get() * 100)) }) as HTMLInputElement;
+      r.addEventListener('input', () => {
+        set(Number(r.value) / 100);
+        applyVolumes();
+      });
+      return r;
+    };
+    const sfxSlider = slider('set-sfx', () => settings.sfx, (v) => (settings.sfx = v));
+    // Let go of the slider: a gavel at the new level.
+    sfxSlider.addEventListener('change', () => sfx('shot.gavel'));
+    const musicSlider = slider('set-music', () => settings.music, (v) => (settings.music = v));
+
     // Text size
     const sizes = el(
       'div',
@@ -380,7 +400,17 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     });
 
     return [
-      el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title' }, 'Sound'), voices, el('div', { class: 'setting' }, el('label', { for: 'set-volume', class: 'setting__label' }, 'Voice volume'), volume), sample),
+      el(
+        'div',
+        { class: 'setting-group' },
+        el('h3', { class: 'setting-group__title' }, 'Sound'),
+        voices,
+        el('div', { class: 'setting' }, el('label', { for: 'set-volume', class: 'setting__label' }, 'Voice volume'), volume),
+        sample,
+        el('div', { class: 'setting' }, el('label', { for: 'set-sfx', class: 'setting__label' }, 'Sound effects'), sfxSlider),
+        el('div', { class: 'setting' }, el('label', { for: 'set-music', class: 'setting__label' }, 'Music'), musicSlider),
+        el('p', { class: 'panel__note' }, 'Sound effects covers the rooms too: the hum of the court, the weather on the office glass. Slide either to the left to turn it off.'),
+      ),
       el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title', id: 'set-text' }, 'Text size'), sizes),
       el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title' }, 'Display'), view3d),
       el('p', { class: 'panel__note' }, 'How you look in court is under Your record. Settings stay on this device.'),
