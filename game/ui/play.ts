@@ -1242,6 +1242,7 @@ export class PlayScreen {
   }
 
   private act(a: Action): void {
+    this.objecting = false;
     const t = this.run.trial;
     t.act(a);
     this.run.update();
@@ -1292,11 +1293,52 @@ export class PlayScreen {
         break;
       }
       case 'objection': {
-        head = 'Object before the answer?';
-        note = 'A wrong ground costs patience.';
         const grounds = choices.filter((c) => c.action.type === 'object');
-        if (grounds.length) parts.push(el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move(null, GROUND_LABEL[c.tag as Ground], cost(c.cost), () => this.act(c.action), undefined, `Object: ${GROUND_LABEL[c.tag as Ground]}, ${cost(c.cost)}`))));
-        for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceMove(c));
+        const groundGrid = () =>
+          grounds.length ? el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move(null, GROUND_LABEL[c.tag as Ground], cost(c.cost), () => this.act(c.action), undefined, `Object: ${GROUND_LABEL[c.tag as Ground]}, ${cost(c.cost)}`))) : null;
+        // Stage 1 teaches objections with the full prompt on every question
+        // (Kelbo's choice, playtest round 2, finding 25).
+        if (this.c.stage === 1) {
+          head = 'Object before the answer?';
+          note = 'A wrong ground costs patience.';
+          parts.push(groundGrid());
+          for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceMove(c));
+          break;
+        }
+        // From stage 2 the stop folds into the line (player experience
+        // suggestion 1): Next lets the witness answer, Object opens the grounds.
+        // The pause comes on every question counsel asks, so it gives nothing away.
+        const allow = choices.find((c) => c.action.type === 'allow');
+        const recess = choices.find((c) => c.action.type === 'recess');
+        if (this.objecting && grounds.length) {
+          head = 'Object: on what ground?';
+          note = 'A wrong ground costs patience.';
+          parts.push(groundGrid());
+          const back = el('button', { class: 'move move--quiet', type: 'button' }, 'Never mind: let them answer');
+          back.addEventListener('click', () => {
+            this.objecting = false;
+            if (allow) this.act(allow.action);
+          });
+          parts.push(back);
+          break;
+        }
+        head = 'The witness is about to answer';
+        const next = el('button', { class: 'btn btn--primary moves__next', type: 'button' }, 'Next ›');
+        if (allow) next.addEventListener('click', () => this.act(allow.action));
+        const row = el('div', { class: 'moves__fold' }, next);
+        if (grounds.length) {
+          const object = el('button', { class: 'btn moves__object', type: 'button', 'aria-label': 'Object to the question' }, 'Object!');
+          object.addEventListener('click', () => {
+            this.objecting = true;
+            this.drawMoves(t);
+            (node.querySelector('.moves__grid button') as HTMLElement | null)?.focus();
+          });
+          row.append(object);
+        }
+        parts.push(row);
+        if (recess) parts.push(this.choiceMove(recess));
+        // Keep the keyboard on Next, like the lines before it.
+        requestAnimationFrame(() => next.focus());
         break;
       }
       case 'call':
@@ -1488,6 +1530,8 @@ export class PlayScreen {
 
   /** The result page showing (0 the verdict, 1 how it landed, 2 what they said). */
   private resultPage = 0;
+  /** From stage 2: the player tapped Object and the grounds are showing. */
+  private objecting = false;
   /** The result's music sting has played. */
   private stung = false;
   /** The case file's opening sound has played. */

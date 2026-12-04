@@ -1925,3 +1925,8 @@ html.has-set #app { position: relative; z-index: 1; }
 /* Each chair's own career on the path cards (player experience suggestion 5). */
 .path-card__saved { font-size: 0.85rem; font-weight: 600; margin-top: 0.3rem; color: var(--ll-ivory); }
 .panel__warn .row { flex-wrap: wrap; gap: 0.5rem; }
+
+/* From stage 2 the objection stop folds into the line (suggestion 1): Next beside Object. */
+.moves__fold { display: grid; grid-template-columns: 2fr 1fr; gap: 0.5rem; }
+.moves__fold .btn { min-height: 2.9rem; font-size: 1.05rem; }
+.moves__object { border-color: var(--ll-clay); color: var(--ll-ivory); font-weight: 700; }
