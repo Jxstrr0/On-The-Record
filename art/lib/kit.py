@@ -43,6 +43,41 @@ def polyhaven(asset: str, res: str = "1k", kind: str = "diff") -> Path:
     return path
 
 
+def even_texture(src: Path) -> Path:
+    """A grey copy of a photo texture with its own colour taken out, its
+    pattern kept but softened, and its average brightness set to one half
+    (in linear light). A material's tint then sets the colour on its own:
+    the surface averages half the tint.
+
+    Why: a few photos are very dark. Poly Haven's dirty_carpet averages about
+    0.035, so a tinted carpet came out near black in the game. Cycles hid it
+    with the carpet's faint shine, which the game's baked light doesn't have."""
+    path = src.with_name(f"{src.stem}_even.png")
+    if path.exists():
+        return path
+    img = bpy.data.images.load(str(src))
+    w, h = img.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(px)  # a JPEG's stored values, still sRGB-encoded
+    bpy.data.images.remove(img)
+    c = px.reshape(-1, 4)[:, :3]
+    lin = np.where(c <= 0.04045, c / 12.92, np.power((c + 0.055) / 1.055, 2.4))
+    grey = lin @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    grey = np.power(grey / max(float(grey.mean()), 1e-6), 0.5)  # softer pattern: less sparkle at a distance
+    grey = np.clip(grey / float(grey.mean()) * 0.5, 0, 1)
+    v = np.where(grey <= 0.0031308, grey * 12.92, 1.055 * np.power(grey, 1 / 2.4) - 0.055)
+    rgba = np.repeat(v[:, None], 4, axis=1)
+    rgba[:, 3] = 1
+    out = bpy.data.images.new(path.stem, w, h, alpha=False, float_buffer=False)
+    out.colorspace_settings.name = "sRGB"
+    out.pixels.foreach_set(rgba.astype(np.float32).ravel())
+    out.filepath_raw = str(path)
+    out.file_format = "PNG"
+    out.save()
+    bpy.data.images.remove(out)
+    return path
+
+
 def _get(url: str) -> bytes:
     """Fetch a URL. Poly Haven's API refuses Python's default user agent."""
     req = urllib.request.Request(url, headers={"User-Agent": "on-the-record-art-build"})
@@ -114,7 +149,9 @@ def hex_to_linear(h: str) -> tuple[float, float, float]:
 
 def make_material(name: str, spec: dict) -> bpy.types.Material:
     """spec: color (hex), roughness, metallic, texture (Poly Haven id) or image
-    (a local file), tile (m), kind (baked | glass | unlit | dynamic). `kind` goes to the glTF extras for the game."""
+    (a local file), tile (m), tint (hex), even (True: the photo is evened to a
+    plain grey first, see even_texture, so the surface averages half the tint),
+    kind (baked | glass | unlit | dynamic). `kind` goes to the glTF extras for the game."""
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -126,6 +163,8 @@ def make_material(name: str, spec: dict) -> bpy.types.Material:
     if "texture" in spec or "image" in spec:
         # a Poly Haven texture, or a picture made by the build script
         src = spec["image"] if "image" in spec else polyhaven(spec["texture"])
+        if spec.get("even"):
+            src = even_texture(Path(src))
         img = bpy.data.images.load(str(src))
         img.colorspace_settings.name = "sRGB"
         node = nt.nodes.new("ShaderNodeTexImage")
@@ -485,7 +524,7 @@ def render_previews(cameras: list[dict], samples: int, out: Path, prefix: str) -
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.view_settings.view_transform = "AgX"
-    # three's ACES tone mapping multiplies by exposure / 0.6; match it (2^0.74 = 1/0.6).
+    # The game uses three's AgX at exposure 1.67 (= 2^0.74), the same curve as this.
     scene.view_settings.exposure = 0.74
     scene.render.image_settings.file_format = "JPEG"
     scene.render.image_settings.quality = 86

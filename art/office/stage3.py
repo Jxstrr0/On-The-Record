@@ -57,8 +57,8 @@ CROWN = False
 QUALITY = stage1.QUALITY
 
 MATERIALS: dict[str, dict] = {
-    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#5f6470", "roughness": 0.95},
-    "carpet_floor": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#8a8f99", "roughness": 0.95},
+    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#23262b", "even": True, "roughness": 0.95},
+    "carpet_floor": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#37393e", "even": True, "roughness": 0.95},
     "wall": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#ece9e2", "roughness": 0.9},
     "accent": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#c6c9cf", "roughness": 0.9},
     "ceiling": {"color": "#eeece6", "roughness": 0.95},
@@ -97,8 +97,8 @@ MATERIALS: dict[str, dict] = {
     "art_d": {"color": "#141413", "roughness": 0.8},
 }
 CROWN_MATERIALS = {
-    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#706b77", "roughness": 0.95},
-    "carpet_floor": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#8a8590", "roughness": 0.95},
+    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#2b292e", "even": True, "roughness": 0.95},
+    "carpet_floor": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#37353a", "even": True, "roughness": 0.95},
     "wall": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#e6dfcf", "roughness": 0.9},
     "accent": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#d8ccb4", "roughness": 0.9},
     "walnut": {"texture": "ash_veneer", "tile": 1.2, "tint": "#a58a6a", "roughness": 0.45},

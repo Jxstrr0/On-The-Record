@@ -57,7 +57,7 @@ MATERIALS: dict[str, dict] = {
     "limestone": {"texture": "marble_01", "tile": 2.6, "tint": "#f4efe6", "roughness": 0.7},
     "plaster": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#f6f1e8", "roughness": 0.9},
     "stone": {"texture": "large_floor_tiles_02", "tile": 2.4, "tint": "#ebe6dd", "roughness": 0.5},
-    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#9aa2b6", "roughness": 0.95},
+    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#3e424b", "even": True, "roughness": 0.95},
     "ceiling": {"color": "#ebe7de", "roughness": 0.9},
     "bronze": {"color": "#9a7444", "roughness": 0.4},
     "silver": {"color": "#d4d1c9", "roughness": 0.35},

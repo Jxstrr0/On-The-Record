@@ -50,7 +50,7 @@ NAME = "office1"
 # wall, and Crown files tied in red instead of banker's boxes.
 CROWN = False
 CROWN_MATERIALS = {
-    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#7d7884", "roughness": 0.95},
+    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#312f34", "even": True, "roughness": 0.95},
     "wall": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#e6dfcf", "roughness": 0.9},
     "file_red": {"color": "#9b2f2a", "roughness": 0.6},
     "bronze": {"color": "#9a7444", "roughness": 0.4},
@@ -64,7 +64,7 @@ QUALITY = {
 }
 
 MATERIALS: dict[str, dict] = {
-    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#8a8f99", "roughness": 0.95},
+    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#37393e", "even": True, "roughness": 0.95},
     "wall": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#ece9e2", "roughness": 0.9},
     "ceiling": {"color": "#eeece6", "roughness": 0.95},
     "grid": {"color": "#d6d3cc", "roughness": 0.6},

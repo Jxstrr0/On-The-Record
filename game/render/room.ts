@@ -33,9 +33,11 @@ export function makeRenderer(canvas: HTMLCanvasElement): THREE.WebGLRenderer {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  // Matches the Cycles previews (AgX at +0.74 EV ≈ ACES at exposure 1).
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1;
+  // The same tone curve as the Cycles previews (AgX at +0.74 EV, and
+  // 2^0.74 ≈ 1.67), so the game looks like the art build. ACES, used before,
+  // crushed dark colours (carpets, gowns) to near black.
+  renderer.toneMapping = THREE.AgXToneMapping;
+  renderer.toneMappingExposure = 1.67;
   return renderer;
 }
 

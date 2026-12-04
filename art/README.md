@@ -68,5 +68,13 @@ baked because they move, so they are lit live by a sky light, a sun pointing
 the same way as the bake's, and a soft environment map. Lombard's shop uses
 the same approach.
 
+The game and the Cycles previews use the same tone curve (AgX, +0.74 EV in
+Blender, exposure 1.67 in three), so a preview shows what the game will.
+The game has no shine on baked surfaces, so a very dark material looks
+darker there than in Cycles. Dark photo textures (the carpets) use
+`"even": True` in their material: `kit.even_texture` turns the photo into a
+plain grey copy averaging one half, and the tint alone sets the colour (the
+surface averages half the tint).
+
 Every texture, model and animation used must be in `CREDITS.md` the day it
 arrives.
