@@ -15,6 +15,9 @@ import { partyInCourt, type Casting, type Gallery, type GallerySeat, type Juries
 import type { Look } from '../render/person.ts';
 import { voiceKey } from '../voice/lines.ts';
 import { preset } from '../voice/player.ts';
+import { preload, setLoops, setMusic, sfx } from '../sound/engine.ts';
+import { courtLoops, REST_SECS, type MusicId } from '../sound/mix.ts';
+import { threshold } from '../rules/verdict.ts';
 
 type View = import('../render/court.ts').CourtView;
 /** Mirrors Seat in render/court.ts (kept here so this file loads without three.js). */
@@ -188,7 +191,9 @@ export class CourtStage {
   private opening = false;
   private closed = false;
   private seen = 0;
-  private queue: { e: TrialEvent; upTo: number }[] = [];
+  private queue: { e: TrialEvent; from: number; upTo: number }[] = [];
+  /** Who was on the stand at the last move (footsteps when it changes). */
+  private stand: string | null = null;
   private playing = false;
   /** Bumped on every step, so a timer from a skipped line does nothing. */
   private step = 0;
@@ -206,6 +211,47 @@ export class CourtStage {
     this.el = el('div', { class: 'stage stage--set', 'aria-hidden': 'true' }, el('div', { class: 'stage__scrim' }));
     if (this.live) void this.open();
     window.addEventListener('resize', this.onResize);
+    // The room's hum (with the public gallery's murmur where there's a gallery)
+    // and the trial's music, quiet until the case tightens (trialBed).
+    setLoops(courtLoops(courtRoom(c), c.court !== 'appeal'));
+    preload(['shot.allrise', 'shot.gavel', 'shot.gavel2', 'shot.sustained', 'shot.overruled', 'shot.exhibit', 'shot.steps.wood', 'shot.chair']);
+  }
+
+  /**
+   * The trial's music follows the issues board: openings and the first side's
+   * case start low, the second side's case sits in the middle and closings at
+   * the top, and any issue within ten points of its bar lifts it one step.
+   */
+  private trialBed(t: Trial): MusicId {
+    const p = t.state.phase;
+    let level = p === 'closing' || p === 'verdict' ? 2 : p === 'defence-case' ? 1 : 0;
+    const bar = threshold(this.c);
+    const values = Object.values(t.state.proof);
+    if (values.length && Math.min(...values.map((v) => Math.abs(v - bar))) <= 10) level = Math.min(2, level + 1);
+    return (['music.trial.low', 'music.trial.mid', 'music.trial.high'] as const)[level] as MusicId;
+  }
+
+  /** The effects under what a step reveals: rulings, exhibits, a witness breaking, the gavel. */
+  private soundsFor(e: TrialEvent, from: number, upTo: number): void {
+    const log = this.trial?.state.log ?? [];
+    for (let i = from; i < upTo; i++) {
+      const x = log[i] as TrialEvent | undefined;
+      if (!x) continue;
+      if (x.kind === 'ruling') sfx(x.text === 'Sustained' ? 'shot.sustained' : 'shot.overruled', { delay: 0.2 });
+      else if (x.kind === 'note' && x.text.endsWith('entered as an exhibit.')) sfx('shot.exhibit');
+      else if (x.kind === 'note' && x.text.endsWith('breaks down.')) sfx('shot.gasp', { delay: 0.3 });
+    }
+    if (e.kind === 'phase') {
+      if (e.text === 'Openings') {
+        // Court in session: all rise, then the gavel.
+        sfx('shot.allrise');
+        sfx('shot.gavel', { delay: 3.2 });
+      } else sfx('shot.papers', { level: 0.7 });
+    } else if (e.kind === 'verdict') {
+      // The music falls away for the verdict, which lands on the gavel.
+      setMusic(null);
+      sfx('shot.gavel2', { delay: 0.4 });
+    }
   }
 
   /** 3D on in Settings (the same switch as the office and home screen). */
@@ -303,6 +349,7 @@ export class CourtStage {
   /** Hold one camera behind a page that isn't the trial (the verdict): nothing more plays. */
   hold(shot: string, t?: Trial): void {
     this.held = shot;
+    setMusic(null);
     if (t) this.trial = t;
     this.queue = [];
     this.step++;
@@ -338,12 +385,23 @@ export class CourtStage {
     const log = t.state.log;
     if (this.seen > log.length) this.seen = 0;
     // Each playing event reveals everything up to the next one that plays.
-    const fresh: { e: TrialEvent; upTo: number }[] = [];
+    const fresh: { e: TrialEvent; from: number; upTo: number }[] = [];
+    let from = this.seen;
     for (let i = this.seen; i < log.length; i++) {
       const e = log[i] as TrialEvent;
-      if (plays(e)) fresh.push({ e, upTo: i + 1 });
-      else if (fresh.length) (fresh[fresh.length - 1] as { upTo: number }).upTo = i + 1;
+      if (plays(e)) {
+        fresh.push({ e, from, upTo: i + 1 });
+        from = i + 1;
+      } else if (fresh.length) (fresh[fresh.length - 1] as { upTo: number }).upTo = i + 1;
     }
+    // A new witness walks to the stand and sits.
+    const stand = t.state.stand ?? null;
+    if (stand && stand !== this.stand && this.seen > 0) {
+      sfx('shot.steps.wood');
+      sfx('shot.chair', { delay: 2.2 });
+    }
+    this.stand = stand;
+    if (!this.held && !t.state.verdict) setMusic(this.trialBed(t), REST_SECS.trial);
     this.seen = log.length;
     this.view?.setStand(t.state.stand);
     this.queue.push(...fresh);
@@ -382,6 +440,7 @@ export class CourtStage {
     }
     const e = item.e;
     this.playing = true;
+    this.soundsFor(e, item.from, item.upTo);
     this.events.onShow(e, item.upTo);
     const view = this.view;
     // With 3D off, the player taps to move on (skip()), like turning a page.

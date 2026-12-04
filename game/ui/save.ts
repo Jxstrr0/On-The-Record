@@ -1,49 +1,146 @@
-// Saving the career on this device: the record of finished cases and the
-// case in progress, in one localStorage entry. Uses only keys starting with
-// "otr." (see CLAUDE.md) and never clears anything else. Every read and
-// write is wrapped: private windows and full storage must never crash the
-// game.
+// Saving the careers on this device. Each path keeps its own career
+// (player experience suggestion 5): the Defence career lives under
+// `otr.career.defence`, the Crown career under `otr.career.crown`, and
+// `otr.slot` names the one in play. A career carries its whole record, the
+// case in progress, the firm and the judge's career (`bench`), so all of that
+// travels with its slot. Uses only keys starting with "otr." (see CLAUDE.md)
+// and never clears anything else. Every read and write is wrapped: private
+// windows and full storage must never crash the game.
 
-import { newCareer, tidyCareer, type Career, type SavedRun } from '../rules/career.ts';
+import { newCareer, tally, tidyCareer, type Career, type CareerPath, type SavedRun } from '../rules/career.ts';
 import { syncPassport } from './passport.ts';
 
 export type { SavedRun } from '../rules/career.ts';
 
-const KEY = 'otr.career.v1';
+export const PATH_KEYS: Record<CareerPath, string> = { defence: 'otr.career.defence', crown: 'otr.career.crown' };
+const SLOT_KEY = 'otr.slot';
+/** One career for the whole device, before each path had its own (to 0.98). */
+const OLD_KEY = 'otr.career.v1';
 /** The text prototype's first save (a single case in progress). */
 const OLD_RUN_KEY = 'otr.run.v1';
 
-export function loadCareer(): Career {
+/** A career on the device has begun: a finished case, or one in progress. */
+export const started = (c: Career): boolean => c.record.length > 0 || c.run !== null;
+
+/** Read and tidy one path's career; null when there isn't one (or it's unreadable). */
+function readSlot(path: CareerPath): Career | null {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      // Rebuilt field by field (game/rules/career.ts tidyCareer): a hand-edited
-      // save can't carry anything the game doesn't know into the screens.
-      const career = tidyCareer(JSON.parse(raw));
-      if (career) return career;
-    }
-    // Carry over a case started before careers existed.
-    const career = newCareer();
-    const old = localStorage.getItem(OLD_RUN_KEY);
-    if (old) {
-      career.run = JSON.parse(old) as SavedRun;
-      saveCareer(career);
-      localStorage.removeItem(OLD_RUN_KEY);
-    }
-    return career;
+    const raw = localStorage.getItem(PATH_KEYS[path]);
+    if (!raw) return null;
+    // Rebuilt field by field (game/rules/career.ts tidyCareer): a hand-edited
+    // save can't carry anything the game doesn't know into the screens.
+    const career = tidyCareer(JSON.parse(raw));
+    // A career filed under the other path's key is someone's hand edit: skip it.
+    return career && career.path === path ? career : null;
   } catch {
-    return newCareer();
+    return null;
   }
 }
 
-export function saveCareer(career: Career): void {
+function writeSlot(career: Career): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(career));
+    localStorage.setItem(PATH_KEYS[career.path], JSON.stringify(career));
+    localStorage.setItem(SLOT_KEY, career.path);
   } catch {
     // Storage full or blocked: the game keeps going without a save.
   }
-  // The Longlight Passport stamp, rebuilt from the career (never a save itself).
-  syncPassport(career);
+}
+
+/** Move the saves of older builds into the slots, once. */
+function migrate(): void {
+  try {
+    const raw = localStorage.getItem(OLD_KEY);
+    if (raw) {
+      const career = tidyCareer(JSON.parse(raw));
+      // Never overwrite a slot that already holds a career.
+      if (career && !localStorage.getItem(PATH_KEYS[career.path])) writeSlot(career);
+      localStorage.removeItem(OLD_KEY);
+    }
+    const old = localStorage.getItem(OLD_RUN_KEY);
+    if (old) {
+      // A case started before careers existed.
+      if (!localStorage.getItem(PATH_KEYS.defence)) {
+        const career = newCareer();
+        career.run = JSON.parse(old) as SavedRun;
+        writeSlot(career);
+      }
+      localStorage.removeItem(OLD_RUN_KEY);
+    }
+  } catch {
+    // Unreadable old save: the slots start fresh.
+  }
+}
+
+/** The path in play on this device (Defence until one is chosen). */
+export function activePath(): CareerPath {
+  migrate();
+  try {
+    return localStorage.getItem(SLOT_KEY) === 'crown' ? 'crown' : 'defence';
+  } catch {
+    return 'defence';
+  }
+}
+
+/** The career in play. */
+export function loadCareer(): Career {
+  const path = activePath();
+  return readSlot(path) ?? newCareer(path);
+}
+
+/** One path's career, whether or not it's in play (a fresh one when there's none). */
+export function loadSlot(path: CareerPath): Career {
+  migrate();
+  return readSlot(path) ?? newCareer(path);
+}
+
+/** Save a career into its path's slot and put that path in play. */
+export function saveCareer(career: Career): void {
+  writeSlot(career);
+  // The Longlight Passport stamp (never a save itself) shows the further
+  // career of the two, so switching chairs doesn't swap the stamp back and forth.
+  const other = readSlot(career.path === 'crown' ? 'defence' : 'crown');
+  syncPassport(other && ahead(other, career) ? other : career);
+}
+
+/** Further along: the higher stage, then more points on the record. */
+function ahead(a: Career, b: Career): boolean {
+  if (a.stage !== b.stage) return a.stage > b.stage;
+  return tally(a).points > tally(b).points;
+}
+
+/** Put a path in play without changing either career. */
+export function useSlot(path: CareerPath): void {
+  migrate();
+  try {
+    localStorage.setItem(SLOT_KEY, path);
+  } catch {
+    // Blocked storage: nothing to switch.
+  }
+}
+
+/** Forget one path's career (only that slot's own key). */
+export function clearSlot(path: CareerPath): void {
+  try {
+    localStorage.removeItem(PATH_KEYS[path]);
+  } catch {
+    // Blocked storage: nothing to clear.
+  }
+}
+
+/** What each chair holds on this device, for the home screen's path picker. */
+export interface SlotSummary {
+  path: CareerPath;
+  started: boolean;
+  finished: number;
+  stage: number;
+  inProgress: boolean;
+}
+
+export function slotSummaries(): SlotSummary[] {
+  return (['defence', 'crown'] as const).map((path) => {
+    const c = loadSlot(path);
+    return { path, started: started(c), finished: c.record.length, stage: c.stage, inProgress: c.run !== null };
+  });
 }
 
 export function loadRun(caseId: string): SavedRun | null {

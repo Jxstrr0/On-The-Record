@@ -16,7 +16,7 @@
 
 import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
-import { officeRoom } from './office-screen.ts';
+import { officeRoom, officeSound } from './office-screen.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
@@ -47,6 +47,8 @@ export interface SceneRequest {
   firm?: string | null;
   /** The staff at their desks (stage 4), by id; remembered like the name. */
   staff?: string[];
+  /** False: leave the sound alone (a promotion or the ending plays its own music). */
+  sound?: false;
 }
 
 
@@ -123,6 +125,8 @@ export function setScene(req: SceneRequest | null): void {
     host = null;
     return;
   }
+  // Sound plays with or without the 3D room.
+  if (req.sound !== false) officeSound(req.path, req.stage);
   const el = ensureHost();
   if (!wantsLive()) {
     el.classList.add('set--plain');

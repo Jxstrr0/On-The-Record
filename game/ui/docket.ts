@@ -60,6 +60,8 @@ export interface DocketOptions {
   packs: PackSection[];
   /** Back to the home screen. */
   onHome: () => void;
+  /** Play a stage's review (or the ending) again as a scene. */
+  onReplay?: (stage: number) => void;
   /** Open on this stage's review (a make-or-break or the last second-chance file just finished). */
   showReview?: number;
 }
@@ -395,7 +397,15 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       el('h2', { class: 'folder__title' }, why),
       el('p', { class: 'folder__note' }, `${r.points} of ${r.max} points (${r.threshold} needed). Make-or-break: ${r.makeOrBreak.title}, ${OUTCOME_WORD[r.result.outcome]}.`, cleared ? ' Both second-chance files won: the promotion is not marked late.' : late ? ' Promoted late: winning both second-chance files would have cleared that.' : r.promoted ? '' : ' Two second-chance files come next. Win both and the promotion is on time; otherwise it comes late.'),
       el('div', { class: 'folder__talk' }, ...scene.map((l) => el('p', {}, el('b', {}, `${l.speaker}: `), l.text))),
+      replayButton(r.stage),
     ];
+  };
+
+  /** "Watch it again": the review or the ending as a scene (suggestion 3). */
+  const replayButton = (stage: number): HTMLElement | null => {
+    const go = opts.onReplay;
+    if (!go) return null;
+    return el('div', { class: 'folder__actions' }, button('▶ Watch it again', () => go(stage), 'btn btn--small'));
   };
 
   /** Stage 3: choose the junior to mentor (once, before the stage's first file). */
@@ -527,6 +537,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     ),
     el('p', { class: 'folder__sub' }, e.epilogue),
     el('div', { class: 'folder__talk' }, ...e.lines.map((l) => el('p', {}, el('b', {}, `${l.speaker}: `), l.text))),
+    replayButton(r.stage),
     el('p', { class: 'folder__note' }, 'Your record stays as it is. Replay any case for practice, or start a new career from Your record.'),
   ];
 
