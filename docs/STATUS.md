@@ -45,6 +45,27 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.91.0.0.** Playtest round 2 fixes (Crown path,
+  findings 21 to 34), with Kelbo's calls on 25 to 28. A Crown appeal now
+  reads from the Crown's side (an acquittal set aside, old saves fixed).
+  Stage 1 teaches objections: the first right one of each trial stands;
+  evidence a motion covers can be objected to at trial if the motion was
+  never argued; the judge always says why. The make-or-break is tagged on
+  the docket and the plea offer, the docket shows the stage's points
+  against its bar, and the review opens right after the case. A
+  withdrawal pays a full partial only when it's fair (investigated, and
+  careful play would lose); otherwise a quarter. Win both second-chance
+  files and the late mark is cleared (a `cleared` scene per review, text
+  only). Starting meters say "what the file already shows". Debrief lists
+  only leads you saw and witnesses who testified, with "Show more"; deal
+  results read as results ("Plea to ...", `offer.result`); the Log drops
+  raw rulings and decimals; "Leads 5 · 2 new"; the appeal grounds page is
+  dark glass over the office; "More below" on the verdict; the docket fits
+  stage 2 at Large text; long issue and case names wrap at 360 px. One
+  shared texture transcoder for every 3D screen (round 2 saw failed loads
+  when changing screens; three.js warned of piled-up loaders). Night clerk:
+  no "Exactly what Tomasz described" before meeting him, and Marr only
+  attacks the knife search once the knife is in evidence.
 - **4 December 2026.** Listed on longlight.games (Kelbo), ahead of 1.0,
   as the studio's spotlight game: the `noindex` tag is gone from the page,
   `robots.txt` lets search engines in, and the site's Longlight Passport now

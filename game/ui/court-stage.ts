@@ -140,10 +140,12 @@ export function courtSeats(
 }
 
 export interface StageEvents {
-  /** An event starts playing: show it in the subtitle box. `upTo` counts the
+  /** An event starts playing: show it in the subtitle box. `skipped`: the
+   *  player skipped ahead, so what moved belongs to everything skipped, not
+   *  to this line (playtest round 2, finding 22). `upTo` counts the
    *  log entries it reveals: the event itself and the unplayed ones after it
    *  (the proof and patience it moved), so the scores change in step with it. */
-  onShow: (e: TrialEvent, upTo: number) => void;
+  onShow: (e: TrialEvent, upTo: number, skipped?: boolean) => void;
   /** Nothing left to play: the player's move can show. */
   onIdle: () => void;
   /** How far to lift the speaker up the screen (tall screens, under the panels). */
@@ -155,7 +157,9 @@ export interface StageEvents {
 
 /** The kinds of log events that play in the subtitle box (the rest are in the log). */
 function plays(e: TrialEvent): boolean {
-  return e.kind === 'line' || e.kind === 'verdict' || e.kind === 'phase' || e.kind === 'ruling' || e.kind === 'note' || (e.kind === 'jury' && !!e.cue);
+  // A ruling ("Overruled") isn't a card of its own: the judge has just said
+  // it, with the reason (playtest round 2, finding 25). It shows with that line.
+  return e.kind === 'line' || e.kind === 'verdict' || e.kind === 'phase' || e.kind === 'note' || (e.kind === 'jury' && !!e.cue);
 }
 
 /** Time to read a line of text that isn't spoken (with the 3D room on). */
@@ -338,10 +342,12 @@ export class CourtStage {
   skipAll(): void {
     if (!this.playing) return;
     this.view?.hush();
-    const said = [...this.queue].reverse().find(({ e }) => e.kind === 'line' || e.kind === 'verdict' || e.kind === 'ruling');
+    // The verdict, if it's waiting, is what the player skipped to; otherwise the last thing said.
+    const waiting = [...this.queue].reverse();
+    const said = waiting.find(({ e }) => e.kind === 'verdict') ?? waiting.find(({ e }) => e.kind === 'line');
     const upTo = this.trial?.state.log.length ?? 0;
     this.queue = [];
-    if (said) this.events.onShow(said.e, upTo);
+    if (said) this.events.onShow(said.e, upTo, true);
     this.next();
   }
 

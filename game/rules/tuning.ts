@@ -261,6 +261,19 @@ export const TUNING = {
     appealWin: 0.6,
     partial: 0.4,
     loss: 0,
+    /** A Crown withdrawal of a charge that could have been proved, or before
+     *  the file was investigated: a quarter of a partial (playtest round 2, finding 27). */
+    withdrawnProvable: 0.1,
+  },
+
+  /** Withdrawing a charge (Crown path): when it counts as a fair withdrawal. */
+  withdraw: {
+    /** The file counts as investigated once this share of the prep days is spent (or no lead is left to follow). */
+    investigated: 0.5,
+    /** Fair when careful (expert) play would convict less often than this, on what the Crown found. */
+    prospect: 0.5,
+    /** Trials played to judge the prospect, per theory. */
+    trials: 8,
   },
 } as const;
 

@@ -271,6 +271,9 @@ export function tidyCareer(data: unknown): Career | null {
     const e = tidyEntry(raw);
     if (!e || seen.has(e.caseId)) continue;
     seen.add(e.caseId);
+    // Builds before 0.91 recorded a Crown's allowed appeal in the defence's
+    // words (playtest round 2, finding 21): the Crown appeals an acquittal.
+    if (data.path === 'crown' && e.via === 'appeal' && e.label === 'Appeal allowed. The conviction is set aside.') e.label = 'Appeal allowed. The acquittal is set aside.';
     record.push(e);
   }
   const stage = Math.round(num(data.stage, 1, MAX_STAGE) ?? 1);

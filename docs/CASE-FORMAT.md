@@ -53,7 +53,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `issues` | 3 to 5: `id`, `name`, `question`, `start` |
 | `investigation` | `start` (ids known at intake, including disclosure) and `leads` |
 | `motions` | pretrial motions: `id`, `label`, `argument`, `requires`, lines. Most keep something out (lines and exhibits name it in `excludedBy`); one that lets something in is named as `granted:<id>` in a witness's or line's `requires` |
-| `offer` | optional plea or settlement: offered when the player found `pressure.needed` of `pressure.ids` |
+| `offer` | optional plea or settlement: offered when the player found `pressure.needed` of `pressure.ids`. `label` is the choice ("Take a plea to careless driving"); the result page turns it into what happened ("Plea to careless driving."). Add `result` when it doesn't turn over cleanly ("Give a statement" becomes `"result": "Charges stayed for a sworn statement"`) |
 | `theories` | 2 or 3: `id`, `label`, `summary`, `themes` (2 or more), optional `shift` and `requires` |
 | `witnesses` | see below |
 | `evidence` | `id`, `name`, `description`, `side`, `through` (witness ids), `effects`, optional `requires`, `excludedBy`, `lines` |

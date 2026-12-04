@@ -33,7 +33,8 @@ describe('investigation', () => {
     expect(run.state.stage).toBe('pretrial');
     expect(run.state.offer).toBe('open');
     run.acceptOffer();
-    expect(run.state.result).toEqual({ outcome: 'partial', label: 'Plead to a lesser offence', points: 8, via: 'deal' });
+    // The record reads as a result, not the offer's command (playtest round 2, finding 33).
+    expect(run.state.result).toEqual({ outcome: 'partial', label: 'Plea to a lesser offence.', points: 8, via: 'deal' });
   });
 });
 

@@ -41,8 +41,18 @@ export function makeRenderer(canvas: HTMLCanvasElement): THREE.WebGLRenderer {
   return renderer;
 }
 
+/**
+ * One texture transcoder for the whole game. Each KTX2Loader starts its own
+ * web workers and keeps them until disposed, and every 3D screen used to make
+ * a new one, so changing screens piled up workers (and three.js warned about
+ * "multiple active KTX2 loaders"; playtest round 2, finding 34). What it
+ * detects is the device's texture support, the same for every screen's
+ * renderer, so the first renderer's answer serves them all.
+ */
+let sharedKtx2: KTX2Loader | null = null;
+
 export function makeLoaders(renderer: THREE.WebGLRenderer, base: string): { loader: GLTFLoader; ktx2: KTX2Loader } {
-  const ktx2 = new KTX2Loader().setTranscoderPath(`${base}basis/`).detectSupport(renderer);
+  const ktx2 = (sharedKtx2 ??= new KTX2Loader().setTranscoderPath(`${base}basis/`).detectSupport(renderer));
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
   return { loader, ktx2 };
 }

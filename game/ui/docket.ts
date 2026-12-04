@@ -13,7 +13,7 @@
 // case returns to. The rules underneath (game/rules/docket.ts,
 // promotion.ts, firm.ts, practice.ts) are unchanged.
 import type { CareerPath } from '../rules/career.ts';
-import { isChoice, type DocketEntry } from '../rules/docket.ts';
+import { entryName, isChoice, type DocketEntry } from '../rules/docket.ts';
 import type { PackSection } from '../rules/catalog.ts';
 import type { Junior } from '../rules/firm.ts';
 import type { Area, Health, Staff } from '../rules/practice.ts';
@@ -32,9 +32,10 @@ export interface DocketOptions {
   progress: Progress;
   /** Stage titles ("Associate") and the review scenes, as speaker and text. */
   stageTitle: (stage: number) => string;
-  reviewScene: (review: Review, late: boolean) => { speaker: string; text: string }[];
+  /** The review's scene; `after` adds the one after the second-chance files (promoted late, or the late mark cleared). */
+  reviewScene: (review: Review, after?: 'late' | 'cleared') => { speaker: string; text: string }[];
   /** The case in progress, if any. */
-  saved: { caseId: string; title: string } | null;
+  saved: { caseId: string; title: string; appeal?: boolean } | null;
   /** Finished cases so far, e.g. "1 won · 0 partial · 0 lost · 100 points"; empty for a new career. */
   recordLine: string;
   /** What the front of the folder says about a case (charge, judge, prep). */
@@ -59,6 +60,8 @@ export interface DocketOptions {
   packs: PackSection[];
   /** Back to the home screen. */
   onHome: () => void;
+  /** Open on this stage's review (a make-or-break or the last second-chance file just finished). */
+  showReview?: number;
 }
 
 /** A case file's front page, as the folder shows it. */
@@ -179,9 +182,13 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
   // The tab to open on: a pending firm decision, else the stage you're in.
   const homeTab: Tab = firm && (firm.focusChoices || firm.hiring) ? { kind: 'firm' } : { kind: 'stage', stage: currentStage };
   let tab: Tab = remembered?.tab ?? homeTab;
+  if (opts.showReview !== undefined) {
+    remembered = null;
+    tab = { kind: 'stage', stage: opts.showReview };
+  }
   /** A choice opened up to read in full (a file, a junior, a hire), with its button to confirm. */
   let detail: (() => (Node | null)[]) | null = null;
-  let focus: Focus = remembered?.focus ?? { kind: 'auto' };
+  let focus: Focus = opts.showReview !== undefined ? { kind: 'review', stage: opts.showReview } : (remembered?.focus ?? { kind: 'auto' });
   // A stale memory (a new career, a pack that's gone) falls back to the stage you're in.
   if (tab.kind === 'stage' && !stages.some((s) => s.stage === (tab as { stage: number }).stage)) tab = homeTab;
   if (tab.kind === 'firm' && !firm) tab = homeTab;
@@ -194,7 +201,12 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
   };
   const play = (c: DocketEntry | { id: string; title: string }) => {
     // One case in progress at a time: starting another sets the current one aside.
-    if (saved && saved.caseId !== c.id && !window.confirm(`Your unfinished case, ${saved.title}, will be lost. Start ${c.title}?`)) return;
+    // A case whose verdict is in is already on the record: only the appeal is
+    // left, and opening another file accepts the verdict (playtest round 2).
+    const ask = saved?.appeal
+      ? `You haven't decided whether to appeal ${saved.title}. Open ${c.title} and accept that verdict?`
+      : `Your unfinished case, ${saved?.title ?? ''}, will be lost. Start ${c.title}?`;
+    if (saved && saved.caseId !== c.id && !window.confirm(ask)) return;
     remembered = null;
     opts.onPlay(c.id, saved?.caseId === c.id ? false : true);
   };
@@ -218,28 +230,61 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     return p ? el('p', { class: 'folder__note' }, `${p.by} took the other file, ${p.title}: ${OUTCOME_SHORT[p.outcome]}.`) : null;
   };
 
+  /** The last case of a stage: it decides the promotion (or, in the last stage, the career's last scene). */
+  const isMakeOrBreak = (c: DocketEntry, stage: number): boolean => {
+    const sec = stages.find((s) => s.stage === stage);
+    return !!sec && !c.second && c.number === sec.planned;
+  };
+  /**
+   * The make-or-break and the stage's points, said up front (Kelbo's choice,
+   * playtest round 2, finding 26): "Stage points: 80 of 150. 75 needed, then
+   * a win here." Only while the stage is still being played.
+   */
+  const stakes = (c: DocketEntry, stage: number): HTMLElement | null => {
+    const sec = stages.find((s) => s.stage === stage);
+    if (!sec?.standing || c.second || reviewOf(stage) || endingOf(stage)) return null;
+    const { points, max, threshold } = sec.standing;
+    const mob = isMakeOrBreak(c, stage);
+    if (sec.final) return mob ? el('p', { class: 'folder__note folder__note--stakes' }, el('b', {}, 'Make-or-break: '), 'the last file of your career. Only a win gives it the ending it deserves.') : null;
+    const pts = `Stage points: ${points} of ${max}, ${threshold} needed${points >= threshold ? ' (you have them)' : ''}.`;
+    return el(
+      'p',
+      { class: 'folder__note folder__note--stakes' },
+      mob ? el('b', {}, 'Make-or-break: ') : null,
+      mob ? `only a win here earns the promotion. A deal${opts.path === 'crown' ? ', a withdrawal' : ''} or a loss means two second-chance files first. ` : '',
+      pts,
+    );
+  };
+
   /** The front page for one case on the docket. */
   const entryFront = (c: DocketEntry, stage: number, kicker: string): (Node | null)[] => {
     if (isChoice(c) && c.slot) return choiceFront(c, stage);
     if (c.status === 'locked') {
       return [
         el('p', { class: 'kicker' }, kicker),
-        el('h2', { class: 'folder__title' }, `Case ${c.number}`),
-        el('p', { class: 'folder__sub' }, c.number === 1 ? `Opens after your stage ${stage - 1} review.` : `Opens when case ${c.number - 1} is finished.`),
+        el('h2', { class: 'folder__title' }, entryName(c)),
+        el('p', { class: 'folder__sub' }, c.number === 1 ? `Opens after your stage ${stage - 1} review.` : `Opens when ${entryName({ ...c, number: c.number - 1 }).toLowerCase()} is finished.`),
+        stakes(c, stage),
       ];
     }
     const b = opts.brief(c.id);
     const inProgress = saved?.caseId === c.id;
+    const appeal = inProgress && saved?.appeal;
     const parts: (Node | null)[] = [
-      el('p', { class: 'kicker' }, inProgress ? `Case ${c.number} · in progress` : kicker),
+      el('p', { class: 'kicker' }, appeal ? `${entryName(c)} · appeal to decide` : inProgress ? `${entryName(c)} · in progress` : kicker),
       el('h2', { class: 'folder__title' }, c.title),
       c.status === 'done' && c.result ? el('p', { class: `folder__stamp folder__stamp--${c.result.outcome}` }, STAMP[c.result.outcome]) : null,
       b ? el('p', { class: 'folder__sub' }, el('b', {}, `${b.charge}. `), b.summary) : null,
-      c.status === 'done' && c.result ? el('p', { class: 'folder__note' }, `${c.result.label} Your record keeps this result; playing again is practice.`) : null,
+      c.status === 'done' && c.result
+        ? el('p', { class: 'folder__note' }, appeal ? `${c.result.label} It's on your record. You can still take it to the Court of Appeal.` : `${c.result.label} Your record keeps this result; playing again is practice.`)
+        : null,
       passedNote(c),
+      c.status !== 'done' ? stakes(c, stage) : null,
       b && c.status !== 'done' ? meta(b) : null,
     ];
-    if (inProgress) {
+    if (appeal) {
+      parts.push(el('div', { class: 'folder__actions' }, button('Decide on the appeal', () => play(c), 'btn btn--primary')));
+    } else if (inProgress) {
       parts.push(
         el(
           'div',
@@ -338,16 +383,17 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
   /** The review at the end of a stage. */
   const reviewFront = (r: Review): (Node | null)[] => {
     const late = !r.promoted && opts.progress.late.includes(r.stage);
-    const why = r.promoted
+    const cleared = !r.promoted && opts.progress.cleared.includes(r.stage);
+    const why = r.promoted || cleared
       ? `Promoted: ${opts.stageTitle(r.stage + 1)}`
       : late
         ? `Promoted late: ${opts.stageTitle(r.stage + 1)}`
         : `Passed over${r.short && r.lostMakeOrBreak ? ': short of points, and the make-or-break was lost' : r.short ? ': short of points' : ': the make-or-break was lost'}`;
-    const scene = [...opts.reviewScene(r, false), ...(late ? opts.reviewScene(r, true) : [])];
+    const scene = [...opts.reviewScene(r), ...(late ? opts.reviewScene(r, 'late') : cleared ? opts.reviewScene(r, 'cleared') : [])];
     return [
       el('p', { class: 'kicker' }, `Stage ${r.stage} review`),
       el('h2', { class: 'folder__title' }, why),
-      el('p', { class: 'folder__note' }, `${r.points} of ${r.max} points (${r.threshold} needed). Make-or-break: ${r.makeOrBreak.title}, ${OUTCOME_WORD[r.result.outcome]}.`),
+      el('p', { class: 'folder__note' }, `${r.points} of ${r.max} points (${r.threshold} needed). Make-or-break: ${r.makeOrBreak.title}, ${OUTCOME_WORD[r.result.outcome]}.`, cleared ? ' Both second-chance files won: the promotion is not marked late.' : late ? ' Promoted late: winning both second-chance files would have cleared that.' : r.promoted ? '' : ' Two second-chance files come next. Win both and the promotion is on time; otherwise it comes late.'),
       el('div', { class: 'folder__talk' }, ...scene.map((l) => el('p', {}, el('b', {}, `${l.speaker}: `), l.text))),
     ];
   };
@@ -514,14 +560,21 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     tabsNav.replaceChildren(...tabs.filter((t): t is HTMLElement => !!t));
   };
 
-  /** One small file tab in the grid. */
-  const fileTab = (label: string, sub: string, on: boolean, cls: string, onClick: () => void, stamp?: 'win' | 'partial' | 'loss') => {
+  /**
+   * One small file tab in the grid. On a phone a case's tab is compact (its
+   * number and one word) so a stage of ten, its review and both second-chance
+   * files fit without scrolling (playtest round 2, finding 30); `short` is
+   * that version. Wide screens show the full label and the stamp.
+   */
+  const fileTab = (label: string, sub: string, on: boolean, cls: string, onClick: () => void, stamp?: 'win' | 'partial' | 'loss', short?: { label: string; sub: string; aria?: string }) => {
     const b = el(
       'button',
-      { class: `folder__file ${cls}${on ? ' folder__file--on' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false' },
-      el('b', {}, label),
-      el('span', {}, sub),
-      stamp ? el('i', { class: `folder__mini folder__mini--${stamp}` }, STAMP[stamp]) : null,
+      { class: `folder__file ${cls}${short ? ' folder__file--case' : ''}${on ? ' folder__file--on' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': short?.aria ?? `${label}: ${sub}` },
+      el('b', { class: short ? 'folder__long' : '', 'aria-hidden': 'true' }, label),
+      el('span', { class: short ? 'folder__long' : '', 'aria-hidden': 'true' }, sub),
+      short ? el('b', { class: 'folder__short', 'aria-hidden': 'true' }, short.label) : null,
+      short ? el('span', { class: `folder__short${stamp ? ` folder__word--${stamp}` : ''}`, 'aria-hidden': 'true' }, short.sub) : null,
+      stamp ? el('i', { class: `folder__mini folder__mini--${stamp}`, 'aria-hidden': 'true' }, STAMP[stamp]) : null,
     );
     b.addEventListener('click', () => {
       detail = null;
@@ -530,11 +583,19 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     return b;
   };
 
-  const entrySub = (c: DocketEntry): string => {
-    if (saved?.caseId === c.id) return 'In progress';
+  /** One word for a compact tab: "Won", "Now", "Locked"... */
+  const entryWord = (c: DocketEntry): string => {
+    if (saved?.caseId === c.id) return saved.appeal ? 'Appeal' : 'Now';
+    if (c.status === 'done') return c.result ? STAMP[c.result.outcome] : 'Done';
+    if (c.status === 'locked') return 'Later';
+    return isChoice(c) ? 'Pick' : c.id === current?.id ? 'Next' : 'Open';
+  };
+
+  const entrySub = (c: DocketEntry, mob = false): string => {
+    if (saved?.caseId === c.id) return saved.appeal ? 'Appeal open' : 'In progress';
     if (c.status === 'done') return c.result ? OUTCOME_WORD[c.result.outcome] : 'Done';
-    if (c.status === 'locked') return 'Not yet';
-    return isChoice(c) ? 'Pick one' : 'Open now';
+    if (c.status === 'locked') return mob ? 'Make-or-break' : 'Not yet';
+    return isChoice(c) ? 'Pick one' : mob ? 'Make-or-break' : 'Open now';
   };
 
   const draw = () => {
@@ -584,9 +645,9 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       const blocking = stage === currentStage && opts.juniors ? opts.juniors : null;
       if (focus.kind === 'review' && ending && opts.ending) frontParts = endingFront(ending, opts.ending);
       else if (focus.kind === 'review' && review) frontParts = reviewFront(review);
-      else if (tapped) frontParts = entryFront(tapped, stage, second.includes(tapped) ? 'Second-chance file' : `Case ${tapped.number} of ${sec.planned}`);
+      else if (tapped) frontParts = entryFront(tapped, stage, second.includes(tapped) ? `Second-chance file ${tapped.number} of ${second.length}` : `Case ${tapped.number} of ${sec.planned}`);
       else if (blocking) frontParts = mentorFront(blocking);
-      else if (here) frontParts = entryFront(here, stage, second.includes(here) ? 'Second-chance file · on your desk' : `Case ${here.number} of ${sec.planned} · on your desk`);
+      else if (here) frontParts = entryFront(here, stage, second.includes(here) ? `Second-chance file ${here.number} of ${second.length} · on your desk` : `Case ${here.number} of ${sec.planned} · on your desk`);
       else if (ending && opts.ending) frontParts = endingFront(ending, opts.ending);
       else if (review && !second.some((e) => e.status !== 'done')) frontParts = reviewFront(review);
       else if (!sec.open) {
@@ -611,9 +672,13 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         draw();
       };
       const shownId = tapped?.id ?? (focus.kind === 'auto' && !blocking ? here?.id : undefined);
-      tiles = sec.entries.map((e) =>
-        fileTab(`Case ${e.number}`, entrySub(e), e.id === shownId, e.id === current?.id ? 'folder__file--now' : e.status === 'locked' ? 'folder__file--locked' : '', pick(e), e.result?.outcome),
-      );
+      tiles = sec.entries.map((e) => {
+        const mob = isMakeOrBreak(e, stage);
+        const cls = [e.id === current?.id ? 'folder__file--now' : e.status === 'locked' ? 'folder__file--locked' : '', mob ? 'folder__file--mob' : ''].filter(Boolean).join(' ');
+        const sub = entrySub(e, mob);
+        const aria = `Case ${e.number}${mob ? ', make-or-break' : ''}: ${sub}`;
+        return fileTab(`Case ${e.number}`, sub, e.id === shownId, cls, pick(e), e.result?.outcome, { label: `${e.number}${mob ? '★' : ''}`, sub: entryWord(e), aria });
+      });
       const unwritten = sec.planned - sec.entries.length;
       if (unwritten > 0) tiles.push(el('div', { class: 'folder__file folder__file--unwritten' }, el('b', {}, unwritten === 1 ? `Case ${sec.planned}` : `Cases ${sec.entries.length + 1}–${sec.planned}`), el('span', {}, 'Being written')));
       if (ending && opts.ending) {
@@ -626,7 +691,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       }
       if (review) {
         tiles.push(
-          fileTab('Review', review.promoted || opts.progress.late.includes(stage) ? 'Promoted' : 'Passed over', focus.kind === 'review', 'folder__file--review', () => {
+          fileTab('Review', review.promoted || opts.progress.late.includes(stage) || opts.progress.cleared.includes(stage) ? 'Promoted' : 'Passed over', focus.kind === 'review', 'folder__file--review', () => {
             focus = { kind: 'review', stage };
             draw();
           }),
@@ -665,7 +730,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         'header',
         { class: 'hud glass' },
         back,
-        el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your docket'), el('span', { class: 'hud__sub' }, `${PATH_INFO[opts.path].name} · ${opts.stageTitle(opts.progress.stage)}`)),
+        el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your docket'), el('span', { class: 'hud__sub' }, docketSub(opts.path, opts.stageTitle(opts.progress.stage)))),
         el('span', { class: 'hud__pill', title: opts.recordLine || undefined }, record || 'No verdicts yet'),
       ),
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),
@@ -686,6 +751,13 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     ),
   );
   draw();
+}
+
+/** Under "Your docket": the path and the title, without saying "Crown" twice
+ *  ("Crown prosecutor", not "Crown · Crown prosecutor"), so it fits on a
+ *  phone at larger text (playtest round 2, finding 30). */
+function docketSub(path: CareerPath, title: string): string {
+  return title.includes(PATH_INFO[path].name) ? title : `${PATH_INFO[path].name} · ${title}`;
 }
 
 /** Name the firm (or rename it). The name shows on the docket and in the ending; voiced lines say "the firm". */

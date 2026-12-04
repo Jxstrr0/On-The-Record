@@ -32,6 +32,13 @@ export interface DocketEntry extends DocketCase {
   status: 'done' | 'open' | 'locked';
   /** The record entry, once the case is done. */
   result?: RecordEntry;
+  /** A second-chance file after a stage review (game/rules/promotion.ts), not a numbered case. */
+  second?: boolean;
+}
+
+/** How a docket entry is named: "Case 3", or "Second-chance file 1". */
+export function entryName(e: Pick<DocketEntry, 'number' | 'second'>): string {
+  return e.second ? `Second-chance file ${e.number}` : `Case ${e.number}`;
 }
 
 export function docket(career: Career, cases: DocketCase[]): DocketEntry[] {

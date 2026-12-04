@@ -53,8 +53,8 @@ function memory(career: ReturnType<typeof loadCareer>, c: CaseFile, cases: CaseF
 type StageScenes = { titles: Record<string, Record<string, string>>; reviews: Record<string, Record<string, Record<string, string[]>>>; lines: { id: string; speaker: string; text: string }[] };
 const SCENES = stages as StageScenes;
 const stageTitle = (path: CareerPath) => (stage: number): string => SCENES.titles[path]?.[String(stage)] ?? `Stage ${stage}`;
-const reviewScene = (path: CareerPath) => (r: Review, late: boolean) => {
-  const ids = SCENES.reviews[path]?.[String(r.stage)]?.[late ? 'late' : r.promoted ? 'promoted' : 'passed-over'] ?? [];
+const reviewScene = (path: CareerPath) => (r: Review, after?: 'late' | 'cleared') => {
+  const ids = SCENES.reviews[path]?.[String(r.stage)]?.[after ?? (r.promoted ? 'promoted' : 'passed-over')] ?? [];
   return ids.flatMap((id) => SCENES.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
 };
 const ENDINGS = endings as EndingScenes;
@@ -81,10 +81,14 @@ function staffIds(career: ReturnType<typeof loadCareer>): string[] {
   return practice ? hired(career, practice, CATALOG.allSlots(career.path)).map((s) => s.id) : [];
 }
 
-/** The case in progress on this career, if any. */
-function savedCase(path: CareerPath): { caseId: string; title: string } | null {
-  const c = all(path).find((x) => loadRun(x.id) !== null);
-  return c ? { caseId: c.id, title: c.title } : null;
+/** The case in progress on this career, if any. `appeal`: the verdict is in
+ *  (and on the record), and only the appeal is left to decide. */
+function savedCase(path: CareerPath): { caseId: string; title: string; appeal: boolean } | null {
+  for (const c of all(path)) {
+    const run = loadRun(c.id);
+    if (run) return { caseId: c.id, title: c.title, appeal: run.state.stage === 'done' && run.counted === true };
+  }
+  return null;
 }
 
 /** The home screen: title, live courtroom, and the menu. */
@@ -104,7 +108,7 @@ function home(): void {
       record: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost` : '',
       finished: career.record.length,
       saved,
-      next: prog.next ? { number: prog.next.number, title: prog.next.title } : null,
+      next: prog.next ? { number: prog.next.number, title: prog.next.title, ...(prog.next.second ? { second: true } : {}) } : null,
     },
     onContinue: () => (saved ? play(saved.caseId, false) : docket()),
     onDesk: desk,
@@ -118,8 +122,23 @@ function home(): void {
   });
 }
 
-/** The docket: every case on this career's path, stage by stage. */
-function docket(): void {
+/**
+ * The stage whose review (or the career's ending) a finished case has just
+ * brought on: the make-or-break, or the last second-chance file. The docket
+ * opens straight on it (Kelbo's choice, playtest round 2, finding 26).
+ */
+function reviewAfter(caseId: string): number | undefined {
+  const career = loadCareer();
+  const prog = progress(career, CATALOG.plans(career));
+  for (const s of prog.sections) {
+    if ((s.kind === 'review' || s.kind === 'ending') && s.review.makeOrBreak.id === caseId) return s.review.stage;
+    if (s.kind === 'second-chance' && s.entries.some((e) => e.id === caseId) && s.entries.every((e) => e.status === 'done')) return s.stage;
+  }
+  return undefined;
+}
+
+/** The docket: every case on this career's path, stage by stage. `showReview`: open on that stage's review. */
+function docket(showReview?: number): void {
   if (!app) return;
   const career = loadCareer();
   const t = tally(career);
@@ -167,6 +186,7 @@ function docket(): void {
     ending: endingView(career, prog),
     packs: CATALOG.packSections(career, prog.stage).filter((p) => p.cases.length),
     onHome: home,
+    ...(showReview !== undefined ? { showReview } : {}),
   });
   window.scrollTo(0, 0);
 }
@@ -212,7 +232,10 @@ function play(caseId: string, fresh: boolean): void {
   const ALL = all(career.path);
   const c = ALL.find((x) => x.id === caseId);
   // What the judge, the rival and the firm remember from this career's earlier cases.
-  if (app && c) new PlayScreen(app, c, docket, fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, CATALOG.plans(career)).stage, firm: firmName(career) ?? null, staff: staffIds(career) });
+  const plans = CATALOG.plans(career);
+  // The stage's last case decides the promotion (or, in the last stage, the career's last scene).
+  const makeOrBreak = plans.some((p) => p.cases.length === p.planned && p.cases[p.cases.length - 1]?.id === caseId);
+  if (app && c) new PlayScreen(app, c, () => docket(reviewAfter(caseId)), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
 }
 
 /** A seed for the colleagues' results: made once per career, when the first file is picked. */

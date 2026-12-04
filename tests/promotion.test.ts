@@ -88,7 +88,7 @@ describe('review scenes', () => {
   it('has every line it names, with voice-safe ids', () => {
     for (const path of Object.values(data.reviews) as Record<string, Record<string, string[]>>[]) {
       for (const stage of Object.values(path)) {
-        for (const key of ['promoted', 'passed-over', 'late']) {
+        for (const key of ['promoted', 'passed-over', 'late', 'cleared']) {
           expect(stage[key]?.length).toBeGreaterThan(0);
           for (const id of stage[key]!) expect(ids.has(id)).toBe(true);
         }

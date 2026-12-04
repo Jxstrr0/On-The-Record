@@ -10,6 +10,7 @@
 
 import { decodeSave, encodeSave, type CareerPath } from '../rules/career.ts';
 import type { PackManifest } from '../rules/catalog.ts';
+import { entryName } from '../rules/docket.ts';
 import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
 import { playVoice } from '../voice/player.ts';
 import { el } from './dom.ts';
@@ -28,8 +29,8 @@ export interface HomeCareer {
   record: string;
   /** Finished cases on the record. */
   finished: number;
-  saved: { caseId: string; title: string } | null;
-  next: { number: number; title: string } | null;
+  saved: { caseId: string; title: string; appeal?: boolean } | null;
+  next: { number: number; title: string; second?: boolean } | null;
 }
 
 export interface HomeOptions {
@@ -122,7 +123,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         'Continue',
         [
           `${pathName} · ${c.stageTitle}`,
-          c.saved ? `In progress: ${c.saved.title}` : c.next ? `Next: case ${c.next.number}, ${c.next.title}` : 'Your docket is clear for now.',
+          c.saved ? `${c.saved.appeal ? 'Appeal to decide' : 'In progress'}: ${c.saved.title}` : c.next ? `Next: ${entryName(c.next).toLowerCase()}, ${c.next.title}` : 'Your docket is clear for now.',
         ],
         'menu__hero',
       )

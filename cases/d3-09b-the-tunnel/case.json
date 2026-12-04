@@ -303,6 +303,7 @@
   ],
   "offer": {
     "label": "Give a statement",
+    "result": "Charges stayed for a sworn statement",
     "terms": "The Crown stays the charges if Nolan gives a sworn statement about the man who hired him and agrees to testify if \"Rick\" is ever charged.",
     "pressure": {
       "ids": [

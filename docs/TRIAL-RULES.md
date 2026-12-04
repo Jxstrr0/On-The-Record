@@ -105,7 +105,12 @@ issue must end at 75 or more. Three things differ:
   the defence (`disclose` on a lead). A careful Crown still investigates,
   and prepares for what it hands over.
 - **Withdrawing.** Before trial the Crown may withdraw a charge it can't
-  prove. It counts as a partial result.
+  prove. It counts as a partial result, at full partial points only when
+  it's fair: the file was investigated (half the prep days spent, or no
+  lead left to follow) and careful play on what was found would still lose
+  more often than not (`CaseRun.prospect`, expert bots, `TUNING.withdraw`).
+  Dropping a provable charge, or one never looked into, earns a quarter of
+  that (`TUNING.outcomeWeight.withdrawnProvable`; Kelbo, 4 December 2026).
 - **Pleas.** The defence offers the plea; taking it is a partial result.
 
 ## The judge
@@ -114,7 +119,18 @@ Patience starts per judge (0 to 100) and is kept separately for each counsel.
 Strict judges punish mistakes more (up to 1.6×). A judge who runs out of
 patience cuts counsel off for the rest of the phase. Judges sometimes
 **wrongly overrule** a good objection; the engine logs it as an appealable
-error for the appeal hearing.
+error for the appeal hearing. The judge always gives a reason, a wrong
+call included ("Your objection is noted for the record").
+
+Two rules from playtest round 2 (Kelbo, 4 December 2026):
+
+- **Stage 1 teaches objections.** The player's first right objection of
+  each stage 1 trial always stands; the judge can err only after that.
+- **Late motions.** Evidence one of the player's motions would have kept
+  out can be objected to at trial (any ground) when the motion was never
+  argued: with the motion's basis found, the judge keeps it out then. A
+  motion argued and denied before trial isn't heard again (no penalty);
+  with no basis, it's an overruled objection.
 
 ## Appeals
 
@@ -214,8 +230,13 @@ record like everything else:
   the make-or-break, was won (an appeal win counts; a deal or a withdrawal
   doesn't).
 - Otherwise **passed over**: the stage's second-chance files open, and once
-  both are finished (win or lose) the player is **promoted late**. The career
-  remembers late promotions; they limit the ending (below).
+  both are finished the player is **promoted late**. The career remembers
+  late promotions; they limit the ending (below). Win both and the late mark
+  is cleared: promoted on time, no limit on the ending (`Progress.cleared`;
+  Kelbo, 4 December 2026).
+- The docket shows the stage's points against its bar as it goes
+  ("80 of 150 points, 75 needed"), and tags the make-or-break on the docket
+  and on any plea offer for it.
 - Never fired. The next stage opens only once its predecessor's review lets
   the player through, and a stage that isn't fully written yet has no review.
 

@@ -361,6 +361,7 @@
   ],
   "offer": {
     "label": "Take $900,000 for Ellie",
+    "result": "Settled: $900,000 for Ellie",
     "terms": "Hearthline's insurer pays $900,000 into a trust for Ellie, with no admission of liability and a confidentiality clause covering the switch. Like any settlement for a child, it needs the court's approval.",
     "pressure": {
       "ids": [

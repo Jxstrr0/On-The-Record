@@ -7,7 +7,7 @@
 // Opened from the home screen and the docket.
 
 import type { CareerPath, RecordEntry } from '../rules/career.ts';
-import type { DocketEntry } from '../rules/docket.ts';
+import { entryName, type DocketEntry } from '../rules/docket.ts';
 import { el } from './dom.ts';
 import { settings } from '../settings.ts';
 
@@ -26,7 +26,7 @@ export interface OfficeOptions {
   mementos: { id: string; name: string; description: string }[];
   /** The next case to open, if any. */
   next: DocketEntry | null;
-  saved: { caseId: string; title: string } | null;
+  saved: { caseId: string; title: string; appeal?: boolean } | null;
   onPlay: (caseId: string, fresh: boolean) => void;
   onCareer: () => void;
   onBack: () => void;
@@ -164,7 +164,7 @@ function contentFor(name: string, opts: OfficeOptions, close: () => void): (Node
       if (next) {
         return [
           el('h2', { class: 'office__h' }, 'The file on your desk'),
-          el('p', {}, `Case ${next.number}: ${next.title}`),
+          el('p', {}, `${entryName(next)}: ${next.title}`),
           button(`Open case ${next.number}: ${next.title}`, () => play(next.id, true), 'btn btn--primary'),
         ];
       }

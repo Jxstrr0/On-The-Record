@@ -6,6 +6,8 @@
 // - Threshold met and that case won: promoted.
 // - Otherwise passed over: two second-chance files, then promoted late.
 //   Late promotions are remembered (they limit the endings later on).
+//   Winning both second-chance files clears the late mark (Kelbo's choice,
+//   playtest round 2, finding 27): promoted on time after all.
 // - Never fired.
 // - The last stage (stage 4) has no promotion: once it's over, the career
 //   ends, and its review becomes the ending (game/rules/ending.ts).
@@ -45,8 +47,16 @@ export interface Review {
   lostMakeOrBreak: boolean;
 }
 
+/** Where a stage's points stand: so far, the most possible, and the bar for promotion. */
+export interface Standing {
+  points: number;
+  max: number;
+  threshold: number;
+}
+
 export type Section =
-  | { kind: 'stage'; stage: number; entries: DocketEntry[]; planned: number; open: boolean }
+  /** `standing`: the stage's points so far, once every case in it is written. */
+  | { kind: 'stage'; stage: number; entries: DocketEntry[]; planned: number; open: boolean; standing?: Standing; final?: boolean }
   | { kind: 'review'; review: Review }
   /** The last stage is over: the career's ending (game/rules/ending.ts), with that stage's review. */
   | { kind: 'ending'; review: Review }
@@ -58,10 +68,22 @@ export interface Progress {
   stage: number;
   /** Stages the player was promoted out of late. */
   late: number[];
+  /** Stages passed over at review, then promoted on time by winning every second-chance file. */
+  cleared: number[];
   /** The next case to play, if any. */
   next?: DocketEntry;
   /** The last stage is over and the career has ended. */
   finished?: boolean;
+}
+
+/** A stage's points so far against its bar (playtest round 2, finding 26:
+ *  the docket shows "80 of 150 points, 75 needed"). Null until the stage is all written. */
+export function standing(career: Career, plan: StagePlan): Standing | null {
+  if (plan.cases.length < plan.planned || plan.cases.length === 0) return null;
+  const done = new Map(career.record.map((e) => [e.caseId, e]));
+  const points = plan.cases.reduce((sum, c) => sum + (done.get(c.id)?.points ?? 0), 0);
+  const max = plan.cases.reduce((sum, c) => sum + c.difficulty * TUNING.pointsPerDifficulty, 0);
+  return { points, max, threshold: Math.ceil(max * TUNING.promotion.share) };
 }
 
 /** The end-of-stage review, once every case in the stage is on the record. */
@@ -69,9 +91,7 @@ export function reviewStage(career: Career, plan: StagePlan): Review | null {
   if (plan.cases.length < plan.planned || plan.cases.length === 0) return null;
   const done = new Map(career.record.map((e) => [e.caseId, e]));
   if (!plan.cases.every((c) => done.has(c.id))) return null;
-  const points = plan.cases.reduce((sum, c) => sum + (done.get(c.id)?.points ?? 0), 0);
-  const max = plan.cases.reduce((sum, c) => sum + c.difficulty * TUNING.pointsPerDifficulty, 0);
-  const threshold = Math.ceil(max * TUNING.promotion.share);
+  const { points, max, threshold } = standing(career, plan) as Standing;
   const makeOrBreak = plan.cases[plan.cases.length - 1] as StageCase;
   const result = done.get(makeOrBreak.id) as RecordEntry;
   const short = points < threshold;
@@ -83,11 +103,13 @@ export function reviewStage(career: Career, plan: StagePlan): Review | null {
 export function progress(career: Career, plans: StagePlan[]): Progress {
   const sections: Section[] = [];
   const late: number[] = [];
+  const cleared: number[] = [];
   let open = true; // whether the next stage has been reached
   let stage = plans[0]?.stage ?? 1;
   for (const plan of plans) {
     const lock = (entries: DocketEntry[]): DocketEntry[] => (open ? entries : entries.map((e) => (e.status === 'open' ? { ...e, status: 'locked' } : e)));
-    sections.push({ kind: 'stage', stage: plan.stage, entries: lock(docket(career, plan.cases)), planned: plan.planned, open });
+    const stand = standing(career, plan);
+    sections.push({ kind: 'stage', stage: plan.stage, entries: lock(docket(career, plan.cases)), planned: plan.planned, open, ...(stand ? { standing: stand } : {}), ...(plan.final ? { final: true } : {}) });
     if (!open) continue;
     stage = plan.stage;
     const review = reviewStage(career, plan);
@@ -99,18 +121,21 @@ export function progress(career: Career, plans: StagePlan[]): Progress {
       // The career's last stage: no promotion, no second-chance files, the ending.
       sections.push({ kind: 'ending', review });
       const next = sections.flatMap((s) => (s.kind === 'stage' || s.kind === 'second-chance' ? s.entries : [])).find((e) => e.status === 'open');
-      return { sections, stage: plan.stage, late, finished: true, ...(next ? { next } : {}) };
+      return { sections, stage: plan.stage, late, cleared, finished: true, ...(next ? { next } : {}) };
     }
     sections.push({ kind: 'review', review });
     if (review.promoted) continue;
     // Passed over: the second-chance files, then promoted late.
-    const files = docket(career, plan.secondChance);
+    const files = docket(career, plan.secondChance).map((e) => ({ ...e, second: true }));
     if (files.length) sections.push({ kind: 'second-chance', stage: plan.stage, entries: files });
-    if (files.every((e) => e.status === 'done')) late.push(plan.stage);
-    else open = false;
+    if (files.every((e) => e.status === 'done')) {
+      // Every second-chance file won (at least two of them): the late mark is cleared.
+      if (files.length >= 2 && files.every((e) => e.result?.outcome === 'win')) cleared.push(plan.stage);
+      else late.push(plan.stage);
+    } else open = false;
   }
   // Through every planned stage: the career is ready for the one after (not written yet).
   if (open && plans.length) stage = (plans[plans.length - 1] as StagePlan).stage + 1;
   const next = sections.flatMap((s) => (s.kind === 'stage' || s.kind === 'second-chance' ? s.entries : [])).find((e) => e.status === 'open');
-  return { sections, stage, late, ...(next ? { next } : {}) };
+  return { sections, stage, late, cleared, ...(next ? { next } : {}) };
 }

@@ -8,6 +8,7 @@ import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
 import { outcomeScene, recordPoints, threshold } from '../rules/verdict.ts';
+import { isCrown } from '../rules/appeal.ts';
 import { attentionWord, leanWord } from '../rules/jury.ts';
 import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
@@ -41,6 +42,8 @@ export class PlayScreen {
    *  and where the event showing now started revealing (its changes since). */
   private revealed = 0;
   private freshFrom = 0;
+  /** The line on screen came after a skip: its chips are everything skipped (playtest round 2, finding 22). */
+  private skipped = false;
   private drawer: 'record' | 'board' | 'log' | null = null;
   private holdTrial = false;
   /** Set when this playthrough put the case on the career record. */
@@ -52,7 +55,8 @@ export class PlayScreen {
   private memory: Memory | undefined;
 
   /** The career's chair and stage: which office the case's set uses. */
-  private seat: { path: CareerPath; stage: number; firm?: string | null; staff?: string[] };
+  /** The career around this case. `makeOrBreak`: the stage's last case, which decides the promotion (or the career's last scene). */
+  private seat: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean };
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
@@ -67,7 +71,7 @@ export class PlayScreen {
   /** The intake scene's line showing, so a redraw keeps the place. */
   private intakeAt = 0;
 
-  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[] }) {
+  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean }) {
     this.root = root;
     this.onQuit = onQuit;
     this.memory = memory;
@@ -105,23 +109,6 @@ export class PlayScreen {
     return l ? { speaker: this.name(l.speaker), text: l.text, who: l.speaker } : { speaker: '', text: id, who: '' };
   }
 
-
-  private header(step: string): HTMLElement {
-    return el(
-      'header',
-      { class: 'bar' },
-      el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to your docket' }, '‹'),
-      el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, this.c.title), el('span', { class: 'bar__step' }, step)),
-    );
-  }
-
-  private wireBack(node: HTMLElement): void {
-    node.querySelector('.bar__back')?.addEventListener('click', () => {
-      this.stage?.close();
-      this.stage = null;
-      this.onQuit();
-    });
-  }
 
   private button(label: string, onClick: () => void, cls = 'btn', extra: Record<string, string | boolean | undefined> = {}): HTMLButtonElement {
     const b = el('button', { class: cls, type: 'button', ...extra }, label);
@@ -263,9 +250,17 @@ export class PlayScreen {
     const tooDear = this.run.unaffordableLeads();
     if (this.pickedLead && !leads.some((l) => l.id === this.pickedLead)) this.pickedLead = null;
 
-    const tab = (id: 'leads' | 'notes' | 'file', label: string, n?: number) => {
+    // The count, then how many of those just opened up: "Leads 5 · 2 new", never
+    // "Leads · new 5", which read as five new (playtest round 2, finding 33).
+    const tab = (id: 'leads' | 'notes' | 'file', label: string, n?: number, fresh = 0) => {
       const on = this.boardTab === id;
-      const b = el('button', { class: `tabs__tab${on ? ' tabs__tab--on' : ''}`, type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false' }, label, n !== undefined ? el('span', { class: 'tabs__n' }, String(n)) : null);
+      const b = el(
+        'button',
+        { class: `tabs__tab${on ? ' tabs__tab--on' : ''}`, type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false' },
+        label,
+        n !== undefined ? el('span', { class: 'tabs__n' }, String(n)) : null,
+        fresh ? el('span', { class: 'tabs__new' }, `· ${fresh} new`) : null,
+      );
       b.addEventListener('click', () => {
         this.boardTab = id;
         this.pickedLead = null;
@@ -343,7 +338,7 @@ export class PlayScreen {
     const board = el(
       'section',
       { class: 'glass set__panel board-panel', 'aria-label': appeal ? 'The record' : 'Case board' },
-      el('div', { class: 'tabs', role: 'tablist' }, tab('leads', [...this.freshLeads].some((id) => leads.some((l) => l.id === id)) ? 'Leads · new' : 'Leads', leads.length), tab('notes', 'Notes', s.notes.length), tab('file', 'File')),
+      el('div', { class: 'tabs', role: 'tablist' }, tab('leads', 'Leads', leads.length, leads.filter((l) => this.freshLeads.has(l.id)).length), tab('notes', 'Notes', s.notes.length), tab('file', 'File')),
       el('p', { class: 'board__intro' }, intro),
       el('div', { class: 'board__content' }, content),
     );
@@ -505,6 +500,8 @@ export class PlayScreen {
           el('h2', { class: 'offer-card__title' }, offer.label),
           el('p', { class: 'offer-card__terms' }, offer.terms),
           el('p', { class: 'offer-card__note' }, `Taking it counts as a partial result: ${recordPoints(c.difficulty, 'partial')} record points, against ${recordPoints(c.difficulty, 'win')} for a win at trial or 0 for a loss.`),
+          // The make-or-break, said where it matters (Kelbo's choice, playtest round 2, finding 26).
+          this.makeOrBreakNote('A deal is not a win'),
           offer.lines?.length
             ? this.button('Hear it again', () => {
                 this.scene = { lines: offer.lines ?? [], then: 'stay', at: 0, label: 'Back to the offer' };
@@ -520,7 +517,7 @@ export class PlayScreen {
           'div',
           { class: 'sheet__row' },
           this.button('Take the deal', () => {
-            if (!window.confirm(`Take the deal? ${offer.label}. The case ends here as a partial result.`)) return;
+            if (!window.confirm(`Take the deal? ${offer.label}. The case ends here as a partial result.${this.seat.makeOrBreak && this.firstPlay() ? ' This is your make-or-break case: only a win earns the promotion.' : ''}`)) return;
             this.run.acceptOffer();
             this.render();
           }, 'btn btn--primary'),
@@ -642,9 +639,14 @@ export class PlayScreen {
         this.trialUi = null;
         this.render();
       }, 'btn btn--primary', { disabled: !ready });
+      // Withdrawing pays a partial result only when it's fair: the file looked
+      // into, and still short of the proof (Kelbo's choice, playtest round 2, finding 27).
       const withdraw = this.run.canWithdraw()
         ? this.button('Withdraw the charge instead', () => {
-            if (!window.confirm(`Withdraw the charge? The case ends here as a partial result: ${recordPoints(this.c.difficulty, 'partial')} record points, against ${recordPoints(this.c.difficulty, 'win')} for a win at trial.`)) return;
+            const partial = recordPoints(this.c.difficulty, 'partial');
+            const quarter = recordPoints(this.c.difficulty, 'withdrawnProvable');
+            const mob = this.seat.makeOrBreak && this.firstPlay() ? ' This is your make-or-break case: only a win earns the promotion.' : '';
+            if (!window.confirm(`Withdraw the charge? The case ends here. If the file you built truly can't prove it, that's a partial result: ${partial} record points. Dropping a charge you could have proved, or one you never looked into, earns ${quarter}.${mob}`)) return;
             this.run.withdraw();
             this.render();
           }, 'folder__link sheet__withdraw')
@@ -694,6 +696,23 @@ export class PlayScreen {
     const m = this.c.motions.find((x) => x.id === s.motion);
     if (!m) return undefined;
     return s.granted.includes(m.id) ? m.grantedLines : m.deniedLines;
+  }
+
+  /** True when this playthrough would go on the record (the case isn't on it yet). */
+  private firstPlay(): boolean {
+    return !onRecord(loadCareer(), this.c.id);
+  }
+
+  /** A line saying this is the make-or-break case, for the offer and the pretrial sheet. */
+  private makeOrBreakNote(lead: string): HTMLElement | null {
+    if (!this.seat.makeOrBreak || !this.firstPlay()) return null;
+    const final = this.seat.stage >= 4;
+    return el(
+      'p',
+      { class: 'offer-card__note offer-card__note--stakes' },
+      el('b', {}, 'Make-or-break. '),
+      final ? `${lead}: only a win gives your career the ending it deserves.` : `${lead}: only a win here earns your promotion. Anything less means two second-chance files first.`,
+    );
   }
 
   // ---- Trial -----------------------------------------------------------------------
@@ -765,8 +784,9 @@ export class PlayScreen {
   private courtStage(): CourtStage {
     this.stage?.close();
     this.stage = new CourtStage(this.c, {
-      onShow: (e, upTo) => {
+      onShow: (e, upTo, skipped) => {
         this.shown = e;
+        this.skipped = !!skipped;
         this.freshFrom = this.revealed;
         this.revealed = upTo;
         this.drawScores(this.run.trial);
@@ -898,7 +918,7 @@ export class PlayScreen {
       this.drawBoard(board, t);
       body.append(board);
     } else {
-      const log = el('div', { class: 'log' }, ...t.state.log.map((e) => this.eventNode(e)));
+      const log = el('div', { class: 'log' }, ...t.state.log.map((e) => this.eventNode(e)).filter((n): n is HTMLElement => !!n));
       const live = this.stage?.shown ?? false;
       const toggle = el('button', { class: 'btn btn--quiet btn--small', type: 'button' }, live ? 'Text only (turn the courtroom off)' : 'Show the courtroom');
       toggle.addEventListener('click', () => {
@@ -932,10 +952,13 @@ export class PlayScreen {
     const t = this.run.trial;
     const budget = e.kind === 'phase' ? e.budget?.[t.player] : undefined;
     const fresh = budget ? el('p', { class: 'say__budget' }, budgetWords(budget, e.text === 'Closing arguments' || e.text === 'Submissions', !!t.panel)) : '';
+    const opening = e.kind === 'phase' && t.state.log.find((x) => x.kind === 'phase') === e ? this.startWords(t) : null;
     const next = el('button', { class: 'say__next', type: 'button' }, 'Next ›');
-    const skip = el('button', { class: 'say__tool', type: 'button' }, 'Skip to my move');
+    // After the last move the trial runs to its verdict: nothing of yours to skip to (playtest round 2, finding 33).
+    const ending = !!t.state.verdict;
+    const skip = e.kind === 'verdict' ? null : el('button', { class: 'say__tool', type: 'button' }, ending ? 'Skip to the verdict' : 'Skip to my move');
     next.addEventListener('click', () => this.stage?.skip());
-    skip.addEventListener('click', () => this.stage?.skipAll());
+    skip?.addEventListener('click', () => this.stage?.skipAll());
     text.addEventListener('click', () => this.stage?.skip());
     const log = el('button', { class: 'say__tool', type: 'button' }, 'Log');
     log.addEventListener('click', () => this.openDrawer('log'));
@@ -945,10 +968,11 @@ export class PlayScreen {
       el('span', { class: `say__name${me ? ' say__name--me' : ''}` }, plate),
       text,
       fresh,
+      opening ? el('p', { class: 'say__budget' }, opening) : '',
       this.scoreChips(t),
       // Once the lines have played and your moves show, the bar only keeps a
       // voice button: Log is in the top row too, and the moves need the room.
-      busy || voice ? el('div', { class: 'say__bar' }, voice ?? '', busy ? log : '', busy ? skip : '', el('span', { class: 'say__actions' }, busy ? next : '')) : '',
+      busy || voice ? el('div', { class: 'say__bar' }, voice ?? '', busy ? log : '', busy && skip ? skip : '', el('span', { class: 'say__actions' }, busy ? next : '')) : '',
     );
     // Keep the keyboard on Next while lines play.
     if (busy && node.contains(document.activeElement)) next.focus();
@@ -972,7 +996,27 @@ export class PlayScreen {
     for (const m of moved.patience) {
       chips.push(el('span', { class: `score ${m.delta > 0 ? 'score--good' : 'score--bad'}` }, el('b', {}, `Patience ${signed(m.delta)}`), ` · ${m.why}`));
     }
-    return chips.length ? el('div', { class: 'say__chips', role: 'status' }, ...chips) : '';
+    if (!chips.length) return '';
+    // After a skip, the chips add up every line skipped, not just the one showing.
+    return el('div', { class: 'say__chips', role: 'status' }, this.skipped ? el('span', { class: 'say__since' }, 'While you skipped:') : '', ...chips);
+  }
+
+  /**
+   * Before any evidence: the meters start where the file already stands, and
+   * an issue already over the line is as good as admitted (Kelbo's choice,
+   * playtest round 2, finding 28). Null once anything has moved a meter.
+   */
+  private startWords(t: Trial): string | null {
+    if (t.panel || t.state.log.slice(0, this.revealed).some((x) => x.kind === 'proof')) return null;
+    const bar = threshold(this.c);
+    const start = proofAt(t, 0);
+    const over = this.c.issues.filter((i) => (start[i.id] ?? 0) >= bar).map((i) => i.name);
+    const list = over.length > 1 ? `${over.slice(0, -1).join(', ')} and ${over[over.length - 1]}` : over[0];
+    const head = 'The meters start where the file already stands.';
+    if (!list) return head;
+    const them = over.length > 1 ? 'they' : 'it';
+    const theirs = t.player === 'claim' ? `Keep ${them} there.` : `To win on ${over.length > 1 ? 'one of them' : 'it'}, pull it below ${bar}.`;
+    return `${head} ${list} ${over.length > 1 ? 'start' : 'starts'} over the line: as good as admitted. ${theirs}`;
   }
 
   private drawBoard(node: HTMLElement, t: Trial): void {
@@ -981,9 +1025,11 @@ export class PlayScreen {
     const me = t.player;
     // On appeal an issue is a ground, and its meter is how far the court accepts it.
     const appeal = t.panel;
+    const start = proofAt(t, 0);
     const meters = this.c.issues.map((i) => {
       const p = s.proof[i.id] ?? 0;
       const proved = p >= bar;
+      const from = Math.floor(start[i.id] ?? 0);
       // Round down so the number never contradicts the label (74.6 is "74 · doubt").
       const shown = Math.floor(p);
       const word = appeal ? (proved ? 'made out' : 'not yet') : proved ? 'proved' : 'doubt';
@@ -998,6 +1044,8 @@ export class PlayScreen {
           el('span', { class: 'meter__fill', style: `width:${p}%` }),
           el('span', { class: 'meter__bar', style: `left:${bar}%` }),
         ),
+        // Where it started: what the file already shows (Kelbo's choice, playtest round 2, finding 28).
+        appeal ? '' : el('p', { class: 'issue__from' }, from >= bar ? `Started at ${from}, over the line: the file already proves it, as good as admitted.` : `Started at ${from}: what the file already shows.`),
       );
     });
     const goal = appeal
@@ -1150,7 +1198,10 @@ export class PlayScreen {
     );
   }
 
-  private eventNode(e: TrialEvent): HTMLElement {
+  /** One log entry. Null for entries the log leaves out: a bare ruling (the
+   *  judge's own line says it) and a change too small to show as a whole
+   *  number (playtest round 2, finding 32). */
+  private eventNode(e: TrialEvent): HTMLElement | null {
     switch (e.kind) {
       case 'phase':
         return el('h3', { class: 'log__phase' }, e.text);
@@ -1165,13 +1216,13 @@ export class PlayScreen {
         );
       }
       case 'ruling':
-        return el('p', { class: 'log__ruling' }, e.text);
+        return null;
       case 'proof': {
-        const parts = Object.entries(e.effects ?? {}).map(([id, d]) => {
-          const name = this.c.issues.find((i) => i.id === id)?.name ?? id;
-          return `${name} ${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}`;
-        });
-        return el('p', { class: 'log__proof' }, parts.join(' · '));
+        // Whole numbers, like the meters and the chips under each line.
+        const parts = Object.entries(e.effects ?? {})
+          .filter(([, d]) => Math.round(d) !== 0)
+          .map(([id, d]) => `${this.c.issues.find((i) => i.id === id)?.name ?? id} ${d > 0 ? '▲' : '▼'} ${Math.abs(Math.round(d))}`);
+        return parts.length ? el('p', { class: 'log__proof' }, parts.join(' · ')) : null;
       }
       case 'verdict':
         return el('p', { class: 'log__verdict' }, `${this.name(e.speaker ?? '')}: ${e.text}`);
@@ -1438,9 +1489,13 @@ export class PlayScreen {
   private pointsScale(outcome: 'win' | 'partial' | 'loss', via: string, points: number): HTMLElement {
     const d = this.c.difficulty;
     const appealWin = via === 'appeal';
+    // A withdrawal that wasn't fair pays a quarter of a partial (playtest round 2, finding 27): show what it paid.
+    const partial = recordPoints(d, 'partial');
+    const short = outcome === 'partial' && via === 'withdrawn' && points < partial;
     const steps: [string, number, boolean][] = [
       [appealWin ? 'Appeal win' : 'Win', recordPoints(d, appealWin ? 'appealWin' : 'win'), outcome === 'win'],
-      ['Partial', recordPoints(d, 'partial'), outcome === 'partial'],
+      ['Partial', partial, outcome === 'partial' && !short],
+      ...(short ? ([['Withdrawn', points, true]] as [string, number, boolean][]) : []),
       ['Loss', 0, outcome === 'loss'],
     ];
     const got = steps.find((x) => x[2]);
@@ -1481,7 +1536,7 @@ export class PlayScreen {
 
     // ---- page 1: the verdict ----
     const kicker =
-      r.via === 'deal' ? 'The deal' : r.via !== 'trial' ? 'Withdrawn' : appeal ? `Court of Appeal · ${this.name(this.c.judge.id)} presiding` : verdict?.jury ? 'Verdict · the jury' : `Verdict · ${this.name(this.c.judge.id)}`;
+      r.via === 'deal' ? 'The deal' : r.via === 'withdrawn' ? 'Withdrawn' : r.via === 'appeal' ? 'Court of Appeal · appeal allowed' : appeal ? `Court of Appeal · ${this.name(this.c.judge.id)} presiding` : verdict?.jury ? 'Verdict · the jury' : `Verdict · ${this.name(this.c.judge.id)}`;
     const recordNote = this.counted ? 'Added to your record. Stage totals decide promotions.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
     const first = el(
       'div',
@@ -1489,6 +1544,12 @@ export class PlayScreen {
       el('p', { class: 'kicker' }, kicker),
       el('p', { class: `stamp stamp--${r.outcome}${r.label.length > 22 ? ' stamp--long' : ''}` }, r.label.replace(/[.!]$/, '')),
       this.pointsScale(r.outcome, r.via, r.points),
+      // Why a withdrawal paid less (Kelbo's choice, playtest round 2, finding 27).
+      r.withdrawal === 'unexamined'
+        ? el('p', { class: 'verdict__note' }, 'The charge went back before the file was looked into, so it counts for a quarter of a partial result.')
+        : r.withdrawal === 'provable'
+          ? el('p', { class: 'verdict__note' }, 'What you found could have proved it, so withdrawing counts for a quarter of a partial result. Withdrawing pays in full when the evidence can’t carry the charge.')
+          : null,
       el('p', { class: 'verdict__note' }, recordNote),
       this.appealCard(),
     );
@@ -1530,7 +1591,7 @@ export class PlayScreen {
     );
 
     // ---- page 3: what they said ----
-    const ids = [...outcomeScene(this.c, r.outcome, r.via, r.via === 'trial' && !!verdict?.jury?.hung), ...this.run.recallLines('result')];
+    const ids = [...outcomeScene(this.c, r.outcome, r.via, r.via === 'trial' && !!verdict?.jury?.hung, r.withdrawal), ...this.run.recallLines('result')];
     const third = el(
       'div',
       { class: 'verdict__page verdict__page--2' },
@@ -1601,8 +1662,16 @@ export class PlayScreen {
         ),
       );
     };
-    panel.append(el('div', { class: 'verdict__pages' }, first, second, third, fourth), nav);
+    // Larger text can push a page (the appeal card, the debrief) past the
+    // panel: it scrolls, and says so (playtest round 2, finding 29).
+    const more = el('p', { class: 'moves__more verdict__more', 'aria-hidden': 'true' }, 'More below ↓');
+    const pages = el('div', { class: 'verdict__pages' }, first, second, third, fourth, more);
+    const hint = () => pages.classList.toggle('moves__scroll--more', pages.scrollHeight - pages.scrollTop - pages.clientHeight > 4);
+    pages.addEventListener('scroll', hint, { passive: true });
+    new MutationObserver(() => requestAnimationFrame(hint)).observe(panel, { attributes: true, attributeFilter: ['data-page'], childList: true, subtree: true });
+    panel.append(pages, nav);
     draw();
+    requestAnimationFrame(hint);
 
     const step = r.via === 'trial' ? (appeal ? 'Decision' : 'Verdict') : 'Result';
     const page = el(
@@ -1618,32 +1687,36 @@ export class PlayScreen {
 
   /** The "What you missed" page: the mentor's short debrief (game/rules/debrief.ts). */
   private debriefPage(d: Debrief): HTMLElement {
-    const section = (title: string, items: (string | Node)[][], more: number) =>
-      items.length
-        ? [
-            el('h3', { class: 'debrief__h' }, title),
-            el('ul', { class: 'debrief__list' }, ...items.map((parts) => el('li', {}, ...parts)), more ? el('li', { class: 'debrief__more' }, `and ${more} more`) : null),
-          ]
-        : [];
+    // Each list shows its first few; the rest open from "Show N more" (playtest round 2, finding 24).
+    const section = (title: string, items: (string | Node)[][], extra: (string | Node)[][], tail?: string) => {
+      if (!items.length && !tail) return [];
+      const list = el('ul', { class: 'debrief__list' }, ...items.map((parts) => el('li', {}, ...parts)));
+      if (extra.length) {
+        const more = el('button', { class: 'debrief__more', type: 'button', 'aria-expanded': 'false' }, `Show ${extra.length} more`);
+        const li = el('li', {}, more);
+        more.addEventListener('click', () => {
+          li.replaceWith(...extra.map((parts) => el('li', {}, ...parts)));
+          (list.lastElementChild as HTMLElement | null)?.scrollIntoView({ block: 'nearest' });
+        });
+        list.append(li);
+      }
+      if (tail) list.append(el('li', { class: 'debrief__tail' }, tail));
+      return [el('h3', { class: 'debrief__h' }, title), list];
+    };
+    const arg = (a: Debrief['arguments'][number]) => [el('b', {}, a.point.label), el('span', { class: 'debrief__why' }, `Needed ${a.missing.map((n) => this.needName(n)).join('; ')}`)];
+    const imp = (m: Debrief['impeachments'][number]) => [
+      el('b', {}, `${this.name(m.witness)}: ${m.line.topic}`),
+      el('span', { class: 'debrief__why' }, m.found ? 'You had what it needs; it was never put to them.' : "It needed something you didn't find."),
+    ];
+    const unseen = d.unseen ? `${d.unseen === 1 ? 'One more lead' : `${d.unseen} more leads`} would have opened up from things you didn't find.` : undefined;
     const page = el(
       'div',
       { class: 'verdict__page verdict__page--3 debrief' },
       el('p', { class: 'kicker' }, 'What you missed'),
       el('p', { class: 'verdict__note' }, isEmpty(d) ? 'A clean run: nothing that mattered was left on the table.' : 'A few things to look at before the next one.'),
-      ...section('Leads you never followed', d.leads.map((l) => [l.label]), d.more.leads),
-      ...section(
-        this.c.court === 'appeal' ? 'Submissions the record never supported' : 'Arguments that never got on the record',
-        d.arguments.map((a) => [el('b', {}, a.point.label), el('span', { class: 'debrief__why' }, `Needed ${a.missing.map((n) => this.needName(n)).join('; ')}`)]),
-        d.more.arguments,
-      ),
-      ...section(
-        'Impeachments you never used',
-        d.impeachments.map((m) => [
-          el('b', {}, `${this.name(m.witness)}: ${m.line.topic}`),
-          el('span', { class: 'debrief__why' }, m.found ? 'You had what it needs; it was never put to them.' : "It needed something you didn't find."),
-        ]),
-        d.more.impeachments,
-      ),
+      ...section(d.leads.length ? 'Leads you never followed' : 'Leads', d.leads.map((l) => [l.label]), d.extra.leads.map((l) => [l.label]), unseen),
+      ...section(this.c.court === 'appeal' ? 'Submissions the record never supported' : 'Arguments that never got on the record', d.arguments.map(arg), d.extra.arguments.map(arg)),
+      ...section('Impeachments you never used', d.impeachments.map(imp), d.extra.impeachments.map(imp)),
     );
     return page;
   }
@@ -1708,7 +1781,7 @@ export class PlayScreen {
       { class: 'card' },
       el('p', { class: 'kicker' }, 'Appeal'),
       el('h3', {}, 'Take it to the Court of Appeal?'),
-      el('p', {}, errors ? 'The trial judge may have made a mistake that hurt your client. ' : 'You can appeal, though nothing obvious went wrong at trial. '),
+      el('p', {}, errors ? `The trial judge may have made a mistake that hurt ${isCrown(this.c) ? 'the Crown’s case' : 'your client'}. ` : 'You can appeal, though nothing obvious went wrong at trial. '),
       el('p', { class: 'muted' }, `A win on appeal is worth ${Math.round(T.outcomeWeight.appealWin * 100)}% of a trial win. Each case can be appealed once.`),
       this.button('Consider an appeal', () => this.renderAppeal(), 'btn btn--primary'),
       this.button('Accept the verdict', () => {
@@ -1723,7 +1796,8 @@ export class PlayScreen {
   private renderAppeal(): void {
     this.stage?.close();
     this.stage = null;
-    setScene(null);
+    // Writing the appeal at your desk, like the rest of the prep (playtest round 2, finding 33: it was a plain white page).
+    setScene({ room: 'office', shot: 'laptop', ...this.seat, tallFocus: 0.17, wideFocus: 0.32 });
     const grounds = this.run.appealGrounds();
     const picked = new Set<string>();
     const max = T.appeal.maxGrounds;
@@ -1740,7 +1814,7 @@ export class PlayScreen {
     file.disabled = true;
     const items = grounds.map((g) => {
       const box = el('input', { type: 'checkbox', value: g.id }) as HTMLInputElement;
-      const label = el('label', { class: 'card choice' }, box, el('span', {}, el('b', {}, g.title), el('br', {}), g.detail));
+      const label = el('label', { class: 'choice ground' }, box, el('span', {}, el('b', {}, g.title), el('span', { class: 'ground__detail' }, g.detail)));
       box.addEventListener('change', () => {
         if (box.checked && picked.size >= max) {
           box.checked = false;
@@ -1755,20 +1829,19 @@ export class PlayScreen {
     });
     const page = el(
       'div',
-      { class: 'screen' },
-      this.header('Appeal'),
+      { class: 'screen screen--set appeal-screen' },
+      this.hud('Appeal', null),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       el(
-        'main',
-        { class: 'body' },
-        el('p', {}, `Pick up to ${max} grounds. Three judges will ask one question: without the mistake, would the verdict have been different? Weak grounds waste the panel's time and count against you.`),
-        el('div', { class: 'stack' }, ...items),
-        file,
-        this.button('Back to the result', () => this.render(), 'btn btn--quiet'),
+        'section',
+        { class: 'glass set__panel appeal-panel', 'aria-label': 'Grounds of appeal' },
+        el('p', { class: 'kicker' }, 'Grounds of appeal'),
+        el('p', { class: 'appeal-panel__intro' }, `Pick up to ${max}. Three judges ask one question: without the mistake, would the verdict have been different? Weak grounds waste the panel's time and count against you.`),
+        el('div', { class: 'appeal-panel__list' }, ...items),
       ),
+      el('div', { class: 'glass sheet' }, file, this.button('Back to the result', () => this.render(), 'btn btn--set')),
     );
     this.root.replaceChildren(page);
-    this.wireBack(page);
-    window.scrollTo(0, 0);
   }
 }
 

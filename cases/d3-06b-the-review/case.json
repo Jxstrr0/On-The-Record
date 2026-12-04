@@ -289,6 +289,7 @@
   ],
   "offer": {
     "label": "Retract and pay",
+    "result": "Settled: a retraction and payment",
     "terms": "The Ledger prints a retraction of the fry and the perogies, and pays Nadia Kostash $25,000. Each side pays its own costs.",
     "pressure": {
       "ids": [

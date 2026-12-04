@@ -354,6 +354,7 @@
   ],
   "offer": {
     "label": "Plead guilty, resign, no jail",
+    "result": "Guilty plea and a resignation, no jail",
     "terms": "Reyes pleads guilty to obstructing justice and resigns from the Carrow Police Service. The Crown joins in asking for a conditional sentence of eighteen months, served at home.",
     "pressure": {
       "ids": [

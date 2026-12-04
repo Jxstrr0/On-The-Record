@@ -294,6 +294,7 @@
   ],
   "offer": {
     "label": "Take restitution and drop the fraud",
+    "result": "Restitution paid, and the fraud charge dropped",
     "terms": "Sandvik repays Hilda Varga's $4,200 in full within ninety days and the fraud charge is withdrawn. No conviction.",
     "pressure": {
       "ids": [

@@ -98,7 +98,7 @@ export function outcomeFor(player: Party, result: Verdict['result']): Outcome {
 }
 
 /** Record points: difficulty x points per difficulty x the outcome's weight. */
-export function recordPoints(difficulty: number, outcome: Outcome | 'appealWin'): number {
+export function recordPoints(difficulty: number, outcome: Outcome | 'appealWin' | 'withdrawnProvable'): number {
   return Math.round(difficulty * TUNING.pointsPerDifficulty * TUNING.outcomeWeight[outcome]);
 }
 
@@ -121,10 +121,19 @@ export function lesserVerdict(label?: string): string {
  * Which outcome scene plays after a result: the withdrawn scene for a
  * withdrawn charge, the hung scene when a jury couldn't agree (if the case
  * has one), otherwise the scene for the player's outcome.
+ *
+ * The withdrawn scene's last line is the mentor weighing the call, written
+ * for a file that was looked into. After a withdrawal that wasn't fair (a
+ * provable charge, or one never looked into) it's left out, so nobody
+ * quotes evidence the player never found (playtest round 2, finding 31);
+ * the result page says why the points were cut instead.
  */
-export function outcomeScene(c: CaseFile, outcome: Outcome, via: string, hung: boolean): string[] {
+export function outcomeScene(c: CaseFile, outcome: Outcome, via: string, hung: boolean, withdrawal?: 'fair' | 'provable' | 'unexamined'): string[] {
   const o = c.outcomes ?? {};
-  if (via === 'withdrawn') return o.withdrawn ?? [];
+  if (via === 'withdrawn') {
+    const lines = o.withdrawn ?? [];
+    return withdrawal && withdrawal !== 'fair' && lines.length > 1 ? lines.slice(0, -1) : lines;
+  }
   if (hung && o.hung) return o.hung;
   return o[outcome] ?? [];
 }
