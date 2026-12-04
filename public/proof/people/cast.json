@@ -145,6 +145,30 @@
       "line": "Four hundred and twelve pills, My Lord. That isn't a habit. That's a delivery."
     },
     {
+      "id": "strathearn",
+      "name": "Chief Justice Margaret Strathearn",
+      "role": "Court of Appeal, presiding",
+      "line": "Counsel, assume you're right about the charge. Show me how it changed the verdict."
+    },
+    {
+      "id": "holmgren",
+      "name": "Justice Anders Holmgren",
+      "role": "Court of Appeal",
+      "line": "Page two hundred and twelve, counsel. Read the sentence with me, word for word."
+    },
+    {
+      "id": "kalsi",
+      "name": "Justice Ravi Kalsi",
+      "role": "Court of Appeal",
+      "line": "An expert's certainty isn't evidence. What did the science actually let him say?"
+    },
+    {
+      "id": "ivanova",
+      "name": "Justice Irina Ivanova",
+      "role": "Court of Appeal",
+      "line": "The jury heard every witness. Tell me why we should know better than they did."
+    },
+    {
       "id": "juror01",
       "name": "Juror 1",
       "role": "King's Bench jury",

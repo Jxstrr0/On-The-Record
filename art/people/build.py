@@ -80,6 +80,19 @@ BACKGROUND_TEX = 512
 # `"robe": true` in cast.json.
 # Bones the gown covers; anything else (head, neck, hands, feet) is cut away.
 ROBE_BONES = ("Pelvis", "Spine", "Clavicle", "UpperArm", "Forearm", "Thigh", "Calf")
+# The bone names add_robe reads, for a Rocketbox (Biped) skeleton; the
+# MakeHuman people pass their own (makehuman.py, ROBE_RIG). Parts are matched
+# as pieces of the vertex group names; the *_bone entries are whole names.
+ROBE_RIG = {
+    "cover": ROBE_BONES,
+    "neck": ("Neck",),
+    "forearm": ("Forearm",),
+    "upperarm": ("UpperArm",),
+    "legs": ("Thigh", "Calf"),
+    "neck_bone": "Bip01 Neck",
+    "pelvis_bone": "Bip01 Pelvis",
+    "tabs_bone": "Bip01 Spine2",
+}
 ROBE_HEM = 0.34  # metres off the floor: the gown stops at mid-calf
 ROBE_GAP = 0.014  # metres off the suit
 SLEEVE_GAP = 0.04  # the gown's wide sleeves stand further off the forearm
@@ -216,11 +229,12 @@ def rebuild_materials(mesh: bpy.types.Object, tex_dir: str, size: int) -> None:
         mat.name = prefix
 
 
-def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
-    """The gown, collar band and tabs (see ROBE_BONES above)."""
+def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str, rig: dict = ROBE_RIG) -> bpy.types.Object:
+    """The gown, collar band and tabs (see ROBE_BONES above). Works in world
+    space, so a Rocketbox mesh in centimetres and a MakeHuman one in metres
+    come out alike."""
     import bmesh
 
-    scale = mesh.matrix_world.to_scale()[0]  # Rocketbox meshes are in centimetres
     robe = mesh.copy()
     robe.data = mesh.data.copy()
     robe.name = robe.data.name = f"{pid}_robe"
@@ -229,12 +243,18 @@ def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
     robe.shape_key_clear()
     me = robe.data
 
-    # The body's normal map gives the gown the suit's creases for free.
-    body_mat = next(m for m in me.materials if m.name.endswith("_body"))
-    normal_img = next(
-        n.image for n in body_mat.node_tree.nodes
-        if n.type == "TEX_IMAGE" and n.image and n.image.colorspace_settings.name == "Non-Color"
-    )
+    # The body's normal map gives the gown the suit's creases for free. A
+    # MakeHuman person has none on the body, so their gown is plain: their
+    # clothes' maps belong to other layouts (a shoe's map laid over the
+    # sweater's layout made a shiny stripe down the front).
+    def normal_of(m) -> bpy.types.Image | None:
+        return next((
+            n.image for n in (m.node_tree.nodes if m and m.use_nodes else [])
+            if n.type == "TEX_IMAGE" and n.image and n.image.colorspace_settings.name == "Non-Color"
+        ), None)
+
+    body_mat = next((m for m in me.materials if m and m.name.endswith("_body")), None)
+    normal_img = normal_of(body_mat)
 
     def cloth(name: str, colour: tuple, rough: float, folds: bool) -> bpy.types.Material:
         mat = bpy.data.materials.new(name)
@@ -243,7 +263,7 @@ def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
         bsdf = nt.nodes["Principled BSDF"]
         bsdf.inputs["Base Color"].default_value = (*colour, 1)
         bsdf.inputs["Roughness"].default_value = rough
-        if folds:
+        if folds and normal_img:
             tex = nt.nodes.new("ShaderNodeTexImage")
             tex.image = normal_img
             nmap = nt.nodes.new("ShaderNodeNormalMap")
@@ -268,9 +288,13 @@ def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
     # Keep a vertex the gown would cover: mostly on its bones and above the
     # hem. Both materials count: the shirt and tie are part of the head's.
     to_world = robe.matrix_world
+    neck = arm.matrix_world @ arm.data.bones[rig["neck_bone"]].head_local
+    # A rig that counts the neck as covered (MakeHuman's neck reaches out
+    # over the shoulders) stops the gown a little above the neck's base.
+    top = neck.z + rig.get("collar_above", 10.0)
     covered = {
         v.index for v in me.vertices
-        if share(weights(v), ROBE_BONES) > 0.6 and (to_world @ v.co).z > ROBE_HEM
+        if share(weights(v), rig["cover"]) > 0.6 and ROBE_HEM < (to_world @ v.co).z < top
     }
     keep_faces = [p.index for p in me.polygons if all(i in covered for i in p.vertices)]
     bm = bmesh.new()
@@ -288,8 +312,7 @@ def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
     # hem. Each leg's inner side is drawn in to the middle so the two legs
     # read as one skirt. The weights came through the cut, so they're read
     # again here.
-    neck = arm.matrix_world @ arm.data.bones["Bip01 Neck"].head_local
-    hips = arm.matrix_world @ arm.data.bones["Bip01 Pelvis"].head_local
+    hips = arm.matrix_world @ arm.data.bones[rig["pelvis_bone"]].head_local
     inv = to_world.inverted()
     normals = [(to_world.to_3x3() @ v.normal).normalized() for v in me.vertices]
     collar = set()
@@ -297,13 +320,14 @@ def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
         w = weights(v)
         n = normals[v.index]
         p = to_world @ v.co
-        if share(w, ("Neck",)) > 0.03:
+        flat_from_neck = Vector((p.x - neck.x, p.y - neck.y)).length
+        if share(w, rig["neck"]) > 0.03 and flat_from_neck < rig.get("collar_radius", 10.0) and p.z > neck.z - rig.get("collar_below", 10.0):
             collar.add(v.index)  # the ring round the neck: kept close, white
             p += n * 0.004
         else:
-            sleeve = share(w, ("Forearm",)) * (SLEEVE_GAP - ROBE_GAP) + share(w, ("UpperArm",)) * 0.006
+            sleeve = share(w, rig["forearm"]) * (SLEEVE_GAP - ROBE_GAP) + share(w, rig["upperarm"]) * 0.006
             p += n * (ROBE_GAP + sleeve)
-            leg = share(w, ("Thigh", "Calf"))
+            leg = share(w, rig["legs"])
             if leg > 0.5 and p.z < hips.z:
                 side = 1 if p.x > hips.x else -1
                 drop = (hips.z - p.z) / max(hips.z - ROBE_HEM, 0.1)
@@ -319,7 +343,9 @@ def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
             poly.material_index = 1
             continue
         c = to_world @ poly.center
-        if c.y < hips.y and abs(c.x - neck.x) < 0.075 and ROBE_HEM < c.z < neck.z - 0.06 and normals[poly.vertices[0]].y < -0.3:
+        # A coarse body (MakeHuman's clothes) would show the facings as
+        # shiny blocks, so its rig turns them off: a plain gown.
+        if rig.get("facings", True) and c.y < hips.y and abs(c.x - neck.x) < 0.075 and ROBE_HEM < c.z < neck.z - 0.06 and normals[poly.vertices[0]].y < -0.3:
             poly.material_index = 2  # the facings
 
     # The tabs: two white bands hanging from the throat, a little apart at
@@ -335,7 +361,7 @@ def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
     bm = bmesh.new()
     bm.from_mesh(me)
     deform = bm.verts.layers.deform.verify()
-    spine2 = robe.vertex_groups["Bip01 Spine2"].index
+    spine2 = robe.vertex_groups[rig["tabs_bone"]].index
     for side in (-1, 1):
         rows = []
         for t in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0):
@@ -359,6 +385,7 @@ def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
     bm.free()
     me.update()
     kit.log(f"{pid}: robe {len(me.vertices)} vertices")
+    return robe
 
 
 def trim_shape_keys(mesh: bpy.types.Object, keep: list[str] = KEEP) -> list[str]:

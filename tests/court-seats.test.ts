@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { courtRoom, courtSeats, jurySeats, robedCourt } from '../game/ui/court-stage.ts';
-import { readdirSync } from 'node:fs';
+import { benchSeats, courtRoom, courtSeats, jurySeats, robedCourt } from '../game/ui/court-stage.ts';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import type { CaseFile } from '../game/rules/types.ts';
 import type { Casting } from '../game/casting.ts';
 import d1 from '../cases/d1-01-porch-light/case.json';
@@ -8,6 +8,7 @@ import c1 from '../cases/c1-01-bike-rack/case.json';
 import d304 from '../cases/d3-04a-back-lane/case.json';
 import d301b from '../cases/d3-01b-the-will/case.json';
 import d306b from '../cases/d3-06b-the-review/case.json';
+import s406a from '../cases/s4-06a-the-charge/case.json';
 
 const everyone = (c: CaseFile) => new Set([...c.cast.map((m) => m.id), 'player_a', 'player_b', 'clerk', 'sheriff']);
 
@@ -87,20 +88,54 @@ describe('courtSeats', () => {
     for (let i = 1; i <= 12; i++) expect(ids.has(`juror${String(i).padStart(2, '0')}`)).toBe(true);
   });
 
+  it('hears an appeal in the Court of Appeal, the presiding justice in the middle of the panel', () => {
+    const c = s406a as unknown as CaseFile;
+    expect(courtRoom(c)).toBe('appeal');
+    expect(benchSeats(c)).toEqual([
+      { castId: 'strathearn', mark: 'judge' },
+      { castId: 'holmgren', mark: 'judge2' },
+      { castId: 'ivanova', mark: 'judge3' },
+    ]);
+    const seats = courtSeats(c, new Set([...everyone(c), 'strathearn', 'holmgren', 'ivanova']), 'player_a');
+    expect(seats.filter((s) => s.mark.startsWith('judge')).map((s) => s.person)).toEqual(['strathearn', 'holmgren', 'ivanova']);
+    // a judge alone keeps the single bench seat
+    expect(benchSeats(d304 as unknown as CaseFile)).toEqual([{ castId: (d304 as unknown as CaseFile).judge.id, mark: 'judge' }]);
+  });
+
+  it('has a mark for everyone seated and a camera for every bench seat, in every room', () => {
+    const anyone = { has: () => true } as unknown as Set<string>;
+    const rooms = new Map<string, { marks: Record<string, unknown>; cameras: { name: string }[] }>();
+    for (const dir of readdirSync('cases')) {
+      if (!existsSync(`cases/${dir}/case.json`)) continue;
+      const c = JSON.parse(readFileSync(`cases/${dir}/case.json`, 'utf8')) as CaseFile;
+      if (!c.counsel) continue; // not a played case (a template)
+      const room = courtRoom(c);
+      if (!rooms.has(room)) rooms.set(room, JSON.parse(readFileSync(`public/proof/court/${room}.json`, 'utf8')));
+      const m = rooms.get(room)!;
+      for (const seat of courtSeats(c, anyone, 'player_a')) expect(m.marks[seat.mark], `${dir}: ${room} has no mark ${seat.mark}`).toBeDefined();
+      for (const b of benchSeats(c)) expect(m.cameras.some((k) => k.name === b.mark), `${dir}: ${room} has no camera ${b.mark}`).toBe(true);
+    }
+    // counsel argue an appeal from the lectern (CourtView.toLectern)
+    const appeal = rooms.get('appeal')!;
+    expect(appeal.marks.lectern).toBeDefined();
+    for (const cam of ['lectern', 'lectern_cross', 'witness', 'panel']) expect(appeal.cameras.some((k) => k.name === cam), cam).toBe(true);
+  });
+
   it("robes King's Bench and not the Provincial Court", () => {
+    expect(robedCourt('appeal')).toBe(true);
     expect(robedCourt('kingsbench')).toBe(true);
     expect(robedCourt('provincial')).toBe(false);
   });
 
-  it("gives every King's Bench judge and counsel a 3D person with a gown", async () => {
+  it("gives every King's Bench and Court of Appeal judge, justice and counsel a 3D person with a gown", async () => {
     const cast = (await import('../art/people/cast.json')).default as { people: { id: string; robe?: boolean }[] };
     const robed = new Set(cast.people.filter((p) => p.robe).map((p) => p.id));
     const kb = readdirSync('cases').filter((d) => /^(d3|c3|s4)-/.test(d));
     expect(kb.length).toBeGreaterThan(0);
     for (const dir of kb) {
       const c = (await import(`../cases/${dir}/case.json`)).default as unknown as CaseFile;
-      if (courtRoom(c) !== 'kingsbench') continue;
-      expect(robed.has(c.judge.id), `${dir} judge ${c.judge.id}`).toBe(true);
+      if (!robedCourt(courtRoom(c))) continue;
+      for (const b of benchSeats(c)) expect(robed.has(b.castId), `${dir} bench ${b.castId}`).toBe(true);
       const opponent = c.counsel.opponent;
       expect(robed.has(opponent), `${dir} counsel ${opponent}`).toBe(true);
     }

@@ -15,6 +15,7 @@ A cast.json entry says who the person is:
       "weight": 0.5, "muscle": 0.5, "height": 0.5,
       "face": 0.6,                              how far the seeded face wanders from average
       "skin": "middleage_caucasian_male",       skins/<name>
+      "skinColour": "#a57858",                  optional: the skin moved to this tone
       "eyes": "brown",                          eyes/materials/<name>
       "hair": "short02", "hairColour": "#3b2a20",
       "eyebrows": "eyebrow001", "eyelashes": "eyelashes01",
@@ -153,6 +154,26 @@ def face_targets(seed: str, strength: float) -> list[tuple[str, float]]:
     return picks
 
 
+# The gown (build.add_robe) on the game-engine skeleton: the same parts as
+# Rocketbox's under MakeHuman's bone names.
+ROBE_RIG = {
+    "cover": ("pelvis", "spine", "clavicle", "upperarm", "lowerarm", "thigh", "calf", "neck"),
+    # the white band: only the ring round the neck itself, not the
+    # shoulders the neck bone also moves
+    "collar_above": 0.045,
+    "collar_radius": 0.075,
+    "collar_below": 0.02,
+    "neck": ("neck",),
+    "forearm": ("lowerarm",),
+    "upperarm": ("upperarm",),
+    "legs": ("thigh", "calf"),
+    "neck_bone": "neck_01",
+    "pelvis_bone": "pelvis",
+    "tabs_bone": "spine_03",
+    "facings": False,
+}
+
+
 def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, pool: dict | None = None) -> None:
     kit.reset()
     for a in list(bpy.data.actions):
@@ -169,11 +190,12 @@ def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, p
     cut_hidden(human)
     mesh = join(human, proxies, pid)
     rig.name = pid
+    gown = build.add_robe(rig, mesh, pid, ROBE_RIG) if robe else None
     add_clips(rig, sex)
     if DEBUG_BLEND:
         bpy.ops.wm.save_as_mainfile(filepath=DEBUG_BLEND)
     kit.log(f"{pid}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in build.CLIPS]}")
-    export(pid, rig, mesh, morphs, spec, robe, looks)
+    export(pid, rig, mesh, morphs, spec, gown, looks)
 
 
 def make_body(pid: str, spec: dict) -> bpy.types.Object:
@@ -532,7 +554,10 @@ def materials(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], spe
         hair_tex = hair_dir / _mhmat(next(hair_dir.glob("*.mhmat")))["diffuseTexture"]
         colour = _hex(spec["hairColour"]) if spec.get("hairColour") else _average(hair_tex)
         under = (scalp_mask(human, proxies["hair"], hair_tex, 512), tuple(c * 0.75 for c in colour))
-    human.data.materials.append(_material("skin", _image(skin_dir / skin["diffuseTexture"], tex, scalp=under), "skin"))
+    # "skinColour" moves the skin texture to another tone, keeping its detail
+    # (MakeHuman's skins come in three backgrounds; this fills the gaps)
+    tone = _hex(spec["skinColour"]) if spec.get("skinColour") else None
+    human.data.materials.append(_material("skin", _image(skin_dir / skin["diffuseTexture"], tex, tint=tone, scalp=under), "skin"))
     eye = data(f"eyes/materials/{spec.get('eyes', 'brown')}_eye.png")
     for role, obj in proxies.items():
         folder = data(obj["mh_asset"]).parent
@@ -786,10 +811,10 @@ def retarget(source: bpy.types.Object, target: bpy.types.Object, name: str, firs
     return action
 
 
-def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list[str], spec: dict, robe: bool,
-           looks: dict | None = None) -> None:
+def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list[str], spec: dict,
+           robe: bpy.types.Object | None = None, looks: dict | None = None) -> None:
     for o in bpy.context.scene.objects:
-        o.select_set(o in (rig, mesh))
+        o.select_set(o in (rig, mesh, robe))
     bpy.context.scene.render.fps = 30
     OUT.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(
@@ -824,6 +849,7 @@ def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list
         "morphs": morphs,
         "clips": [c[0] for c in build.CLIPS],
         "bones": {"head": "head", "neck": "neck_01", "leftEye": "eye_l", "rightEye": "eye_r", "spine": "spine_03"},
+        **({"robe": robe.name} if robe else {}),
         **({"looks": looks} if looks else {}),
     }
     (OUT / f"{pid}.json").write_text(json.dumps(manifest, indent=2) + "\n")

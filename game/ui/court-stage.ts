@@ -48,14 +48,14 @@ function store(key: string, value: string): void {
   }
 }
 
-/** Which baked courtroom a case is heard in. The Court of Appeal isn't
- *  built yet, so appeals stay in the Provincial Court for now. */
+/** Which baked courtroom a case is heard in. */
 export function courtRoom(c: CaseFile): string {
+  if (c.court === 'appeal') return 'appeal';
   return c.court === 'kings-bench' ? 'kingsbench' : 'provincial';
 }
 
-/** Counsel and the judge are robed in King's Bench (and, when it's built,
- *  the Court of Appeal); the Provincial Court sits in suits. */
+/** Counsel and the bench are robed in King's Bench and the Court of
+ *  Appeal; the Provincial Court sits in suits. */
 export function robedCourt(room: string): boolean {
   return room !== 'provincial';
 }
@@ -75,7 +75,16 @@ export function jurySeats(c: CaseFile): Map<string, string[]> {
   return out;
 }
 
-/** Who sits where for a case: the judge on the bench, each side's counsel
+/** The bench: the judge alone, or a Court of Appeal panel with the
+ *  presiding justice in the middle ("judge") and the other two in the order
+ *  the case lists them, on the gallery's left ("judge2") then right
+ *  ("judge3"). Returns cast ids and marks. */
+export function benchSeats(c: CaseFile): { castId: string; mark: string }[] {
+  const others = (c.panel?.justices ?? []).map((j) => j.id).filter((id) => id !== c.judge.id);
+  return [{ castId: c.judge.id, mark: 'judge' }, ...others.slice(0, 2).map((id, i) => ({ castId: id, mark: `judge${i + 2}` }))];
+}
+
+/** Who sits where for a case: the bench (benchSeats), each side's counsel
  *  at their table (the Crown or claimant on the right, nearest the witness
  *  box), the accused beside the defence (a civil client beside their own
  *  counsel), the clerk and sheriff, and every
@@ -93,7 +102,7 @@ export function courtSeats(c: CaseFile, people: Set<string>, look: string, casti
   const crown = c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent;
   const defence = c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player;
   const seats: Seat[] = [
-    { castId: c.judge.id, person: c.judge.id, mark: 'judge' },
+    ...benchSeats(c).map((b) => ({ ...b, person: b.castId })),
     { castId: crown, person: person(crown), mark: 'crown' },
     { castId: defence, person: person(defence), mark: 'defence' },
     { castId: '_clerk', person: 'clerk', mark: 'clerk' },
