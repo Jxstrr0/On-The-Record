@@ -137,7 +137,7 @@ doesn't:
 | --- | --- |
 | The burden is on the Crown; proof beyond a reasonable doubt; the accused is presumed innocent | Always |
 | What the Crown must prove: one paragraph per issue, from each issue's `question` | Always |
-| The lesser offence is open to you | The case has a `lesser` and its issues are on the record |
+| The lesser offence is open to you | The case has a `lesser` |
 | What counsel say is not evidence | A closing point was made that the record doesn't support |
 | A prior inconsistent statement goes to whether you believe the witness, not to what happened | An impeachment was used |
 | You may not hold the accused's silence against them | The accused did not testify |
@@ -339,7 +339,21 @@ Each step is its own pull request, merged on green:
    reason. With the judge bots, a careful judge's judge-alone judgments
    stand 89% of the time and a random judge's 20%; each issue offers about
    10 reasons, about 2 of them not evidence.
-3. The jury charge.
+3. The jury charge. **Done (0.93.0.0)**, in the engine (`charge` and
+   `instructions()` in `game/rules/bench.ts`, the instructions and what
+   each gap does in `game/rules/charge.ts`; the rules in
+   `docs/TRIAL-RULES.md`, "Bench mode"). Two additions to section 5: in
+   front of the bench each side sometimes overreaches in closing (35%), so
+   "what counsel say is not evidence" is needed in about a third of
+   trials; and a misdirection on reasonable doubt is never only a slight
+   ground. With the judge bots, a careful judge's jury verdicts stand 75%
+   of the time and a random judge's 11%; across every trial a careful
+   judge now stands 84% (it was 91%), a random one 17%. The charge adds
+   about eight more calls to a jury trial, and a bot that gets each right
+   95% of the time slips somewhere in 28% of charges. That is below the 9
+   in 10 target for a careful judge; worth checking with real players once
+   the charge screen exists (step 7), when the target can be met by the
+   screen (say, the model charge as a starting point) or by the numbers.
 4. Running the courtroom and the fairness count.
 5. The bench career: courts, promotion, saves, the appointment after the
    ending.

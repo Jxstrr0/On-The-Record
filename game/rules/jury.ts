@@ -149,11 +149,29 @@ export function perceived(s: BlocState, issue: string): number {
   return (s.proof[issue] ?? 0) + s.lean;
 }
 
+/**
+ * How the judge's charge changes the vote (Bench mode, game/rules/charge.ts).
+ * A trial with counsel in every chair is charged properly: no change.
+ */
+export interface ChargeVote {
+  /** Points off every bloc's bar. */
+  barDrop: number;
+  /** No lesser offence was left to the jury: guilty or not guilty only. */
+  noLesser: boolean;
+}
+
 /** How one bloc votes on a criminal charge. */
-export function vote(c: CaseFile, s: BlocState, bar: number): Vote {
-  const proved = (id: string): boolean => perceived(s, id) >= bar;
+export function vote(c: CaseFile, s: BlocState, bar: number, charge?: ChargeVote): Vote {
+  const b = bar - (charge?.barDrop ?? 0);
+  const proved = (id: string): boolean => perceived(s, id) >= b;
   if (c.issues.every((i) => proved(i.id))) return 'guilty';
-  if (c.lesser && c.lesser.issues.every(proved)) return 'lesser';
+  if (c.lesser && c.lesser.issues.every(proved)) {
+    if (!charge?.noLesser) return 'lesser';
+    // Never told it could find the lesser offence: a bloc near enough on
+    // everything convicts rather than let the accused walk; one further off acquits.
+    const near = c.issues.every((i) => perceived(s, i.id) >= b - TUNING.bench.charge.compromise);
+    return near ? 'guilty' : 'not-guilty';
+  }
   return 'not-guilty';
 }
 
@@ -168,12 +186,13 @@ export interface JuryVerdict {
 }
 
 /** A criminal jury must be unanimous: guilty, the lesser offence, not guilty, or hung. */
-export function juryVerdict(c: CaseFile, jury: JuryState, bar: number): JuryVerdict {
+export function juryVerdict(c: CaseFile, jury: JuryState, bar: number, charge?: ChargeVote): JuryVerdict {
   const votes: Record<string, Vote> = {};
-  for (const b of c.jury?.blocs ?? []) votes[b.id] = vote(c, jury[b.id] as BlocState, bar);
+  for (const b of c.jury?.blocs ?? []) votes[b.id] = vote(c, jury[b.id] as BlocState, bar, charge);
   const all = Object.values(votes);
+  const b = bar - (charge?.barDrop ?? 0);
   const proved: Record<string, boolean> = {};
-  for (const i of c.issues) proved[i.id] = Object.values(jury).every((s) => perceived(s, i.id) >= bar);
+  for (const i of c.issues) proved[i.id] = Object.values(jury).every((s) => perceived(s, i.id) >= b);
   if (all.every((v) => v === 'guilty')) return { votes, hung: false, result: 'claim', proved };
   if (all.every((v) => v === 'not-guilty')) return { votes, hung: false, result: 'defence', proved };
   if (c.lesser && all.every((v) => v !== 'not-guilty')) return { votes, hung: false, result: 'partial', proved };

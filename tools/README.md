@@ -5,7 +5,7 @@
   plays the case with every skill level and investigation strategy and prints
   win, partial and loss rates.
 - `bench.ts`: Bench mode balance. `node tools/bench.ts --runs 20 [--each]`
-  sits every trial case from the bench with four judge bots (making the judge-alone findings too) and prints how
+  sits every trial case from the bench with four judge bots (making the judge-alone findings and charging the juries too) and prints how
   often each judge's judgments stand, survive with a harmless error, or are
   overturned, and how many rulings a trial asks for.
 

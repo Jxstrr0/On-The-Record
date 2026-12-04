@@ -5,7 +5,7 @@
 // (game/rules/jury.ts), and must be unanimous. The Court of Appeal (stage 4)
 // is three justices, and a majority decides (game/rules/panel.ts).
 
-import { hasJury, juryVerdict, type JuryState, type Vote } from './jury.ts';
+import { hasJury, juryVerdict, type ChargeVote, type JuryState, type Vote } from './jury.ts';
 import { hasPanel, panelDecision, panelLabel, type PanelVote } from './panel.ts';
 import { TUNING } from './tuning.ts';
 import type { CaseFile, Party } from './types.ts';
@@ -32,7 +32,8 @@ export function threshold(c: CaseFile): number {
   return c.kind === 'criminal' ? TUNING.threshold.criminal : TUNING.threshold.civil;
 }
 
-export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?: JuryState): Verdict {
+/** `charge`: how the judge's charge changes a jury's vote (Bench mode only). */
+export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?: JuryState, charge?: ChargeVote): Verdict {
   const bar = threshold(c);
   if (jury && hasPanel(c)) {
     const d = panelDecision(c, jury, bar);
@@ -47,7 +48,7 @@ export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?:
     };
   }
   if (jury && hasJury(c) && c.kind === 'criminal') {
-    const j = juryVerdict(c, jury, bar);
+    const j = juryVerdict(c, jury, bar, charge);
     const label = j.hung
       ? 'The jury cannot agree. A mistrial.'
       : j.result === 'claim'

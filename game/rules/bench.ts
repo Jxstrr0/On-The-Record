@@ -25,6 +25,7 @@
 // Everything is seeded from the sitting's seed, so a sitting replays exactly.
 
 import { excludedItems, itemEffects, type Strength } from './appeal.ts';
+import { chargeJury, corrected, instructions, needed, WRONG, type Instruction, type InstructionId } from './charge.ts';
 import { CaseRun } from './caserun.ts';
 import { hearing } from './jury.ts';
 import { Rng, stream } from './rng.ts';
@@ -59,7 +60,18 @@ export interface FindingError {
   against: Party;
 }
 
-export type BenchError = TrialError | MotionError | FindingError;
+/**
+ * The jury charge went wrong (docs/BENCH.md section 5): an instruction the
+ * trial needed was left out, or a wrong one was given.
+ */
+export interface ChargeError {
+  kind: 'charge-missing' | 'charge-wrong';
+  instruction: InstructionId;
+  /** The side the error hurt. */
+  against: Party;
+}
+
+export type BenchError = TrialError | MotionError | FindingError | ChargeError;
 
 /** The judge's finding on one issue, and the reasons for it (ids from `reasonOptions`). */
 export interface Finding {
@@ -150,6 +162,10 @@ export interface BenchScore {
   /** Judge alone: reasons given, and how many rest on the evidence (or, for a finding of not proved, the burden). */
   reasons: number;
   reasonsSound: number;
+  /** A jury trial: the instructions the trial needed, how many the charge gave, and the wrong ones it gave. */
+  charge: number;
+  chargeGiven: number;
+  chargeWrong: number;
 }
 
 export interface SittingState {
@@ -161,11 +177,13 @@ export interface SittingState {
   /** That counsel's preparation (the other side has its brief in the case file). */
   prep: Prep;
   motions: BenchMotion[];
-  /** The judge's own errors outside the trial: motions, then findings. */
-  errors: (MotionError | FindingError)[];
+  /** The judge's own errors outside the trial's objections: motions, then findings or the charge. */
+  errors: (MotionError | FindingError | ChargeError)[];
   trial: TrialState | null;
   /** Judge alone: the findings and their reasons, once made. */
   findings?: Finding[] | null;
+  /** A jury trial: the instructions the judge gave the jury, once charged. */
+  charge?: InstructionId[] | null;
   appeal: BenchAppeal | null;
   score: BenchScore | null;
 }
@@ -285,6 +303,7 @@ export class BenchSitting {
       errors: [],
       trial: null,
       findings: null,
+      charge: null,
       appeal: null,
       score: null,
     };
@@ -368,6 +387,29 @@ export class BenchSitting {
     this.state.findings = findings.map((f) => ({ issue: f.issue, proved: f.proved, reasons: [...f.reasons] }));
     this.state.errors.push(...findingErrors(this.c, t.state, this.state.findings));
     t.deliver(Object.fromEntries(this.state.findings.map((f) => [f.issue, f.proved])));
+    this.update();
+  }
+
+  /** A jury trial: the instructions on offer for the charge, in the order they're listed. */
+  instructions(): Instruction[] {
+    return instructions(this.c, this.state.seed);
+  }
+
+  /**
+   * A jury trial: charge the jury with these instructions (ids from
+   * `instructions()`). An instruction the trial needed that is left out, or
+   * a wrong one given, is an error; the jury then decides under the charge
+   * it was given, and the appeal follows.
+   */
+  charge(ids: InstructionId[]): void {
+    const t = this.trial;
+    if (t.prompt !== 'charge') throw new Error('No jury to charge now');
+    const offered = new Set(this.instructions().map((i) => i.id));
+    for (const id of ids) if (!offered.has(id)) throw new Error(`"${id}" isn't an instruction on offer`);
+    if (new Set(ids).size !== ids.length) throw new Error('Give each instruction once');
+    this.state.charge = [...ids];
+    this.state.errors.push(...chargeErrors(this.c, t.state, ids));
+    t.charge(ids);
     this.update();
   }
 
@@ -529,6 +571,71 @@ function rank(party: Party, v: Pick<Verdict, 'result'>): number {
   return v.result === 'partial' ? 1 : v.result === party ? 2 : 0;
 }
 
+// -----------------------------------------------------------------------------
+// The jury charge
+
+/** How a bloc's vote sits for a side: higher is better. */
+function voteRank(party: Party, v: string): number {
+  const r = v === 'lesser' ? 1 : v === 'guilty' ? 2 : 0;
+  return party === 'claim' ? r : 2 - r;
+}
+
+/** The jury's verdict under a charge, from a board and a jury as heard (both left as they are). */
+function chargedVerdict(c: CaseFile, trial: TrialState, proof: Record<string, number>, jury: NonNullable<TrialState['jury']>, given: readonly InstructionId[]): Verdict {
+  const charged = chargeJury(c, trial, jury, given);
+  return decideVerdict(c, proof, charged.jury, charged.vote);
+}
+
+/**
+ * Which way an error leans with nothing else to go on: most gaps in a
+ * charge hurt the accused; counsel's unproved points help whoever made them;
+ * an impeachment taken as proof helps the side that impeached.
+ */
+function chargeLean(c: CaseFile, trial: TrialState, id: InstructionId): Party {
+  const sum = (effects: Effects[]): number => effects.reduce((n, e) => n + Object.values(e).reduce((a, d) => a + d, 0), 0);
+  if (id === 'not-evidence') {
+    const deltas = (trial.bench?.points ?? []).filter((p) => !p.proved).map((p) => c.closing.find((x) => x.id === p.id)).filter((x) => !!x);
+    return sum(deltas.map((x) => ({ [x.issue]: x.delta }))) > 0 ? 'defence' : 'claim';
+  }
+  if (id === 'prior') {
+    const lines = trial.record.filter((r) => r.startsWith('impeached:')).map((r) => c.witnesses.flatMap((w) => w.cross).find((x) => `impeached:${x.id}` === r));
+    return sum(lines.filter((x) => !!x).map((x) => x.effects)) > 0 ? 'defence' : 'claim';
+  }
+  return 'defence';
+}
+
+/**
+ * What went wrong in a charge: each needed instruction left out, each wrong
+ * one given. Each error is against the side that would have done better
+ * with it put right; if neither would, the side it leans against.
+ * Instructions given that this trial didn't need (say, the right to silence
+ * when the accused testified) are surplus, not errors.
+ */
+export function chargeErrors(c: CaseFile, trial: TrialState, given: readonly InstructionId[]): ChargeError[] {
+  const has = new Set(given);
+  const errs: { kind: ChargeError['kind']; instruction: InstructionId }[] = [
+    ...[...needed(c, trial)].filter((id) => !has.has(id)).map((id) => ({ kind: 'charge-missing' as const, instruction: id })),
+    ...WRONG.filter((id) => has.has(id)).map((id) => ({ kind: 'charge-wrong' as const, instruction: id })),
+  ];
+  if (!errs.length || !trial.jury) return errs.map((e) => ({ ...e, against: chargeLean(c, trial, e.instruction) }));
+  const jury = trial.jury;
+  const actual = chargedVerdict(c, trial, trial.proof, jury, given);
+  return errs.map((e) => {
+    const fixed = chargedVerdict(c, trial, trial.proof, jury, corrected(given, [e]));
+    const gain = (p: Party): boolean => rank(p, fixed) > rank(p, actual);
+    const against: Party = gain('defence') ? 'defence' : gain('claim') ? 'claim' : chargeLean(c, trial, e.instruction);
+    return { ...e, against };
+  });
+}
+
+/** The words for a charge error's ground of appeal. */
+function chargeTitle(c: CaseFile, e: ChargeError): string {
+  const ins = instructions(c, '').find((i) => i.id === e.instruction);
+  if (e.kind === 'charge-wrong') return `The jury was wrongly told: "${ins?.text ?? e.instruction}"`;
+  const label = ins ? ins.label.charAt(0).toLowerCase() + ins.label.slice(1) : e.instruction;
+  return `The charge to the jury left out ${label}`;
+}
+
 /** What each error changes: effects to take back out (-1) or put back in (+1). */
 function changes(c: CaseFile, trial: TrialState, e: BenchError, prep: Prep): { effects: Effects; sign: 1 | -1 }[] {
   const out: { effects: Effects; sign: 1 | -1 }[] = [];
@@ -577,6 +684,8 @@ function keptOut(c: CaseFile, motion: string, prep: Prep): string[] {
  * appeal and the evidence doesn't bear it out: then it goes the other way.
  */
 function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchError[], prep: Prep, findings?: Finding[]): Strength {
+  // (A jury charged from the bench decides again under the charge it was
+  // given, with any charge errors under appeal put right.)
   if (!trial.verdict) return 'none';
   const moves = errs.flatMap((e) => changes(c, trial, e, prep));
   const proof = { ...trial.proof };
@@ -614,6 +723,19 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
       }
     }
     again = verdictFromFindings(c, proved);
+  } else if (trial.bench?.charge && jury) {
+    const charge = errs.filter(isChargeError);
+    again = chargedVerdict(c, trial, proof, jury, corrected(trial.bench.charge, charge));
+    if (charge.length) {
+      // The jury might have gone the other way: a bloc's vote moves toward the appellant.
+      const was = trial.verdict.jury?.votes ?? {};
+      const shift = Object.entries(again.jury?.votes ?? {}).some(([b, v]) => voteRank(appellant, v) > voteRank(appellant, was[b] ?? v));
+      // A misdirection on reasonable doubt goes to the heart of a criminal trial: never only slight.
+      const core = charge.some((e) => e.instruction === 'burden' || e.instruction === 'wrong-likely');
+      if (rank(appellant, again) > rank(appellant, trial.verdict)) return 'decisive';
+      if (shift || core || biggest >= TUNING.appeal.material) return 'material';
+      return 'slight';
+    }
   } else {
     again = decideVerdict(c, proof, jury);
   }
@@ -625,8 +747,10 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
 
 const isMotionError = (e: BenchError): e is MotionError => e.kind === 'motion-granted-without-basis' || e.kind === 'motion-denied-with-basis';
 const isFindingError = (e: BenchError): e is FindingError => e.kind === 'unreasonable-finding' || e.kind === 'reason-not-evidence';
+const isChargeError = (e: BenchError): e is ChargeError => e.kind === 'charge-missing' || e.kind === 'charge-wrong';
 
 function title(c: CaseFile, e: BenchError, trial: TrialState): string {
+  if (isChargeError(e)) return chargeTitle(c, e);
   if (isFindingError(e)) {
     const name = (c.issues.find((i) => i.id === e.issue)?.name ?? e.issue).toLowerCase();
     if (e.kind === 'unreasonable-finding') return `The finding on ${name} can't be supported by the evidence`;
@@ -703,6 +827,8 @@ export function score(c: CaseFile, s: SittingState): BenchScore {
   const proof = s.trial?.proof ?? {};
   const record = new Set(s.trial?.record ?? []);
   const reasons = findings.flatMap((f) => f.reasons.map((r) => (r === BURDEN ? !f.proved : r === AGREED ? f.proved && undisputed(c, f.issue) : record.has(r))));
+  const given = new Set(s.charge ?? []);
+  const need = s.charge && s.trial ? [...needed(c, s.trial)] : [];
   return {
     standing,
     points: Math.round(c.difficulty * TUNING.pointsPerDifficulty * TUNING.bench.score[standing]),
@@ -717,6 +843,9 @@ export function score(c: CaseFile, s: SittingState): BenchScore {
     }).length,
     reasons: reasons.length,
     reasonsSound: reasons.filter(Boolean).length,
+    charge: need.length,
+    chargeGiven: need.filter((id) => given.has(id)).length,
+    chargeWrong: WRONG.filter((id) => given.has(id)).length,
   };
 }
 
@@ -735,6 +864,10 @@ export function sitCase(c: CaseFile, seed: string, policy: JudgePolicy, chair?: 
   for (let guard = 0; guard < 500 && t.prompt !== 'done'; guard++) {
     if (t.prompt === 'findings') {
       sitting.find(botFindings(sitting, rng, policy));
+      continue;
+    }
+    if (t.prompt === 'charge') {
+      sitting.charge(botCharge(sitting, rng, policy));
       continue;
     }
     const p = pendingRuling(t);
@@ -770,4 +903,18 @@ function botFindings(sitting: BenchSitting, rng: Rng, policy: JudgePolicy): Find
     const reason = good.length && rng.chance(p) ? rng.pick(good) : rng.pick(options).id;
     return { issue: issue.id, proved, reasons: [reason] };
   });
+}
+
+/**
+ * A judge bot's charge: each instruction the trial needs, given with its
+ * policy's chance; each wrong one, given with the rest; the others (surplus,
+ * harmless) at even odds.
+ */
+function botCharge(sitting: BenchSitting, rng: Rng, policy: JudgePolicy): InstructionId[] {
+  const p = TUNING.bench.bots[policy];
+  const need = needed(sitting.c, sitting.trial.state);
+  return sitting
+    .instructions()
+    .map((i) => i.id)
+    .filter((id) => rng.chance(need.has(id) ? p : WRONG.includes(id) ? 1 - p : 0.5));
 }
