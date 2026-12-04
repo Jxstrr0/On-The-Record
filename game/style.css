@@ -1394,11 +1394,28 @@ html.has-set #app { position: relative; z-index: 1; }
   background: linear-gradient(to bottom, rgb(20 20 19 / 0.55) 0%, rgb(20 20 19 / 0) 20%, rgb(20 20 19 / 0) 45%, rgb(20 20 19 / 0.5) 100%);
 }
 .trial__top { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: flex-start; flex: none; }
-.strip { flex: 1 1 18rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 0.35rem 0.8rem; padding: 0.45rem 0.7rem 0.55rem; }
-.strip__item { display: grid; gap: 0.25rem; min-width: 0; }
-.strip__top { display: flex; justify-content: space-between; gap: 0.3rem; font-size: 0.78rem; }
-.strip__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.strip__val { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--set-muted); }
+/* the issue strip. Phones: one issue per row, in four columns that line up
+   (name | meter | number | change). PCs: a small card per issue, side by side. */
+.strip {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(3rem, 1fr) 2.4rem 2.1rem;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.78rem;
+}
+.strip__item { display: contents; }
+.strip__name { min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strip__val { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; color: var(--set-muted); }
+.strip__delta { min-width: 0; text-align: left; }
+.strip__delta .delta { margin: 0; }
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .strip { flex: 1 1 18rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.35rem 0.9rem; }
+  .strip__item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.25rem 0.35rem; min-width: 0; }
+  .strip__item .meter { grid-column: 1 / -1; grid-row: 2; }
+  .strip__delta:empty { display: none; }
+}
 .issue--proved .strip__val { color: var(--ll-lilac); font-weight: 700; }
 .meter--strip { height: 5px; border-radius: 3px; overflow: visible; }
 .meter--strip .meter__fill { border-radius: 3px; }
@@ -1574,7 +1591,7 @@ html.has-set #app { position: relative; z-index: 1; }
   }
   .trial .hud { grid-column: 1 / -1; }
   .trial__top { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
-  .trial .strip { flex: 0 1 34rem; }
+  .trial .strip { flex: 0 1 46rem; }
   .trial .set__window { grid-column: 1 / -1; grid-row: 3; }
   .trial .say { grid-column: 1; grid-row: 4; align-self: end; width: min(52rem, 100%); }
   .trial.trial--busy .say { grid-column: 1 / -1; justify-self: center; }

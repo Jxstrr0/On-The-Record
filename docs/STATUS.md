@@ -44,6 +44,13 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.83.2.0.** The issue strip fixed on phones (Kelbo:
+  long issue names such as "The teller's identification" ran into each
+  other and the change badges sat on top of them). On a phone each issue is
+  now its own row, in four columns that line up: name, meter, number, and a
+  slot of its own for the "+4" change, so nothing overlaps; names fit in
+  full at 360 px. On a PC the issues stay side by side, with a wider strip.
+
 - **4 December 2026, 0.83.1.0.** New faces from MakeHuman (free, CC0):
   `art/people/makehuman.py` builds a talking person with a face of their
   own from a short description in `cast.json` (age, sex, background, build,
