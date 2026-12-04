@@ -1921,3 +1921,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .bench-stamp--overturned { color: #c9ccd1; }
 .bench-list { display: grid; gap: 0.3rem; margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: 0.86rem; }
 .bench-list__why { display: block; color: var(--set-muted); font-size: 0.82rem; }
+
+/* Each chair's own career on the path cards (player experience suggestion 5). */
+.path-card__saved { font-size: 0.85rem; font-weight: 600; margin-top: 0.3rem; color: var(--ll-ivory); }
+.panel__warn .row { flex-wrap: wrap; gap: 0.5rem; }

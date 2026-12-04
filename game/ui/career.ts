@@ -6,7 +6,7 @@
 import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
 import { el } from './dom.ts';
-import { loadCareer, loadedWords, saveCareer } from './save.ts';
+import { loadCareer, loadedWords, loadSlot, saveCareer, started } from './save.ts';
 import { setScene } from './scene.ts';
 
 type CareerCase = CaseFacts & { cast?: { id: string; name: string }[]; memento?: { id: string } };
@@ -126,7 +126,12 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
       return;
     }
     const n = result.career.record.length;
-    const ok = window.confirm(`Replace the career on this device with the one in the code (${n} finished case${n === 1 ? '' : 's'})? This can’t be undone.`);
+    // A code fills its own chair's slot; the other chair's career is untouched.
+    const there = loadSlot(result.career.path);
+    const chair = result.career.path === 'crown' ? 'Crown' : 'Defence';
+    const ok =
+      !started(there) ||
+      window.confirm(`Replace your ${chair} career on this device (${there.record.length} finished case${there.record.length === 1 ? '' : 's'}) with the one in the code (${n} finished case${n === 1 ? '' : 's'})? Your other career is kept. This can’t be undone.`);
     if (!ok) return;
     saveCareer(result.career);
     justLoaded = loadedWords(result.career);
@@ -134,11 +139,12 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   });
 
   // ---- start over ----
-  const restart = el('button', { class: 'btn btn--quiet', type: 'button' }, 'Start a new career');
+  const chairName = career.path === 'crown' ? 'Crown' : 'Defence';
+  const restart = el('button', { class: 'btn btn--quiet', type: 'button' }, `Start the ${chairName} career over`);
   restart.addEventListener('click', () => {
-    const ok = window.confirm('Start a new career? Your record on this device is replaced. Copy your save code first if you want to keep it.');
+    const ok = window.confirm(`Start your ${chairName} career over? Its record on this device is replaced; the other chair’s career is kept. Copy your save code first if you want to keep this one.`);
     if (!ok) return;
-    saveCareer(newCareer());
+    saveCareer(newCareer(career.path));
     shown = 'record';
     onBack();
   });

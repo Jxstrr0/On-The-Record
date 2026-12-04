@@ -16,7 +16,7 @@ import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
-import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
+import { clearSlot, loadCareer, loadRun, loadSlot, saveCareer, started, useSlot } from './ui/save.ts';
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
@@ -123,6 +123,11 @@ function home(): void {
       saveCareer(newCareer(path));
       docket();
     },
+    // Each chair keeps its own career (suggestion 5): switching just puts the other in play.
+    onSwitch: (path) => {
+      useSlot(path);
+      home();
+    },
     onLoaded: home,
     packs: CATALOG.packs,
   });
@@ -161,7 +166,17 @@ function docket(showReview?: number): void {
     // The path can change until the first case is started.
     paths: canChoosePath(career) ? ['defence', 'crown'] : null,
     onChoosePath: (p) => {
-      if (choosePath(career, p)) saveCareer(career);
+      if (started(loadSlot(p))) {
+        // That chair already has a career of its own: carry on with it.
+        useSlot(p);
+      } else {
+        const from = career.path;
+        // A career that hasn't started moves chairs, leaving its old slot empty.
+        if (choosePath(career, p)) {
+          saveCareer(career);
+          clearSlot(from);
+        }
+      }
       docket();
     },
     progress: prog,

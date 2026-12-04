@@ -1,0 +1,113 @@
+// Each path keeps its own career on the device (player experience
+// suggestion 5): game/ui/save.ts files them under otr.career.defence and
+// otr.career.crown, with otr.slot naming the one in play.
+import { beforeEach, describe, expect, it } from 'vitest';
+import { CaseRun } from '../game/rules/caserun.ts';
+import { newCareer, type Career } from '../game/rules/career.ts';
+import { MINI } from './fixtures/mini-case.ts';
+import { activePath, clearSlot, loadCareer, loadSlot, saveCareer, slotSummaries, useSlot } from '../game/ui/save.ts';
+
+/** A plain in-memory stand-in for the browser's localStorage. */
+class MemoryStorage {
+  private m = new Map<string, string>();
+  get length(): number {
+    return this.m.size;
+  }
+  key(i: number): string | null {
+    return [...this.m.keys()][i] ?? null;
+  }
+  getItem(k: string): string | null {
+    return this.m.get(k) ?? null;
+  }
+  setItem(k: string, v: string): void {
+    this.m.set(k, String(v));
+  }
+  removeItem(k: string): void {
+    this.m.delete(k);
+  }
+  clear(): void {
+    this.m.clear();
+  }
+  keys(): string[] {
+    return [...this.m.keys()].sort();
+  }
+}
+
+let store: MemoryStorage;
+beforeEach(() => {
+  store = new MemoryStorage();
+  (globalThis as { localStorage?: unknown }).localStorage = store;
+});
+
+const played = (path: Career['path'], n: number): Career => {
+  const c = newCareer(path);
+  for (let i = 0; i < n; i++) c.record.push({ caseId: `${path[0]}1-0${i + 1}`, title: `Case ${i + 1}`, outcome: 'win', label: 'Won', via: 'trial', points: 10, memento: '' });
+  return c;
+};
+
+describe('save slots', () => {
+  it('starts on a fresh Defence career with nothing written', () => {
+    expect(activePath()).toBe('defence');
+    expect(loadCareer().record).toHaveLength(0);
+    expect(store.keys().filter((k) => k.startsWith('otr.career'))).toEqual([]);
+  });
+
+  it('keeps the two careers apart and switches between them', () => {
+    saveCareer(played('defence', 3));
+    saveCareer(played('crown', 1));
+    expect(activePath()).toBe('crown');
+    expect(loadCareer().record).toHaveLength(1);
+    useSlot('defence');
+    expect(loadCareer().path).toBe('defence');
+    expect(loadCareer().record).toHaveLength(3);
+    expect(loadSlot('crown').record).toHaveLength(1);
+    expect(slotSummaries().map((s) => [s.path, s.finished, s.started])).toEqual([
+      ['defence', 3, true],
+      ['crown', 1, true],
+    ]);
+  });
+
+  it('starting one path over leaves the other alone', () => {
+    saveCareer(played('defence', 3));
+    saveCareer(played('crown', 2));
+    saveCareer(newCareer('crown'));
+    expect(loadSlot('crown').record).toHaveLength(0);
+    expect(loadSlot('defence').record).toHaveLength(3);
+  });
+
+  it('moves the old one-career save into its path, once, without overwriting', () => {
+    store.setItem('otr.career.v1', JSON.stringify(played('crown', 2)));
+    expect(activePath()).toBe('crown');
+    expect(loadCareer().record).toHaveLength(2);
+    expect(store.getItem('otr.career.v1')).toBeNull();
+
+    // A slot that already holds a career is never replaced by an old save.
+    store.setItem('otr.career.v1', JSON.stringify(played('crown', 5)));
+    expect(loadSlot('crown').record).toHaveLength(2);
+  });
+
+  it('carries the text prototype’s case in progress into the Defence slot', () => {
+    const run = new CaseRun(MINI, 's');
+    store.setItem('otr.run.v1', JSON.stringify({ caseId: MINI.id, seed: 's', state: run.state }));
+    expect(loadSlot('defence').run?.caseId).toBe(MINI.id);
+    expect(store.getItem('otr.run.v1')).toBeNull();
+  });
+
+  it('skips a career filed under the wrong path and a broken one', () => {
+    store.setItem('otr.career.crown', JSON.stringify(played('defence', 4)));
+    expect(loadSlot('crown').record).toHaveLength(0);
+    expect(loadSlot('crown').path).toBe('crown');
+    store.setItem('otr.career.defence', '{not json');
+    expect(loadSlot('defence').record).toHaveLength(0);
+  });
+
+  it('clears only its own key and touches nothing outside otr.', () => {
+    store.setItem('someone.else', 'keep');
+    saveCareer(played('defence', 1));
+    saveCareer(played('crown', 1));
+    clearSlot('crown');
+    expect(store.getItem('someone.else')).toBe('keep');
+    expect(store.getItem('otr.career.crown')).toBeNull();
+    expect(store.keys().every((k) => k.startsWith('otr.') || k === 'someone.else')).toBe(true);
+  });
+});

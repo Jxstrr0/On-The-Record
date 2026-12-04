@@ -15,7 +15,7 @@ import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.t
 import { playVoice } from '../voice/player.ts';
 import { el } from './dom.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
-import { loadCareer, loadedWords, saveCareer } from './save.ts';
+import { loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
 
 type Backdrop = import('../render/backdrop.ts').Backdrop;
 
@@ -47,6 +47,8 @@ export interface HomeOptions {
   onCareer: () => void;
   /** Start a fresh career on a path (the caller saves it and opens the docket). */
   onNewCareer: (path: CareerPath) => void;
+  /** Put the other chair's career in play (each path keeps its own career). */
+  onSwitch: (path: CareerPath) => void;
   /** A career was loaded from a code: show home again with it. */
   onLoaded: () => void;
   /** Every case pack the game ships with. */
@@ -65,6 +67,13 @@ const PATHS: Record<CareerPath, { name: string; role: string; line: string }> = 
     line: 'You carry the burden of proof, and you disclose what you find. Fiona Crake checks your work.',
   },
 };
+
+/** "stage 2 · 7 finished cases · a case in progress" */
+function slotLine(s: SlotSummary): string {
+  const parts = [`stage ${s.stage}`, `${s.finished} finished case${s.finished === 1 ? '' : 's'}`];
+  if (s.inProgress) parts.push('a case in progress');
+  return parts.join(' · ');
+}
 
 /** A short sample for the volume setting: Judge Okafor, from the shared library. */
 const SAMPLE_LINE = 'stock.okafor.overruled';
@@ -141,6 +150,13 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     const career = menuButton('Your record', [c.record ? `${c.record} · your save code` : 'Your verdicts, who remembers you, your save code']);
     career.addEventListener('click', leave(opts.onCareer));
     items.push(desk, career);
+    // Each chair keeps its own career: offer the other one when it has begun.
+    const other = otherSlot();
+    if (other) {
+      const sw = menuButton(`Switch to your ${PATHS[other.path].name} career`, [slotLine(other).replace(/^s/, 'S')]);
+      sw.addEventListener('click', leave(() => opts.onSwitch(other.path)));
+      items.push(sw);
+    }
     if (c.bench && opts.onBench) {
       const bench = menuButton('The bench', [c.bench]);
       bench.addEventListener('click', leave(opts.onBench));
@@ -230,30 +246,50 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
   }
 
   function pathPanel(): HTMLElement[] {
-    const warn = c.started
-      ? el(
-          'div',
-          { class: 'panel__warn' },
-          el('p', {}, `A new career replaces the one on this device (${c.finished} finished case${c.finished === 1 ? '' : 's'}${c.saved ? ', and the case in progress' : ''}). Copy your save code first to keep it.`),
-          copyCodeButton(),
-        )
-      : el('p', { class: 'panel__note' }, 'Both paths run from your first file to your own firm. You can switch until you start your first case.');
-    const cards = (['defence', 'crown'] as const).map((p) => {
-      const info = PATHS[p];
+    const slots = slotSummaries();
+    const note = el(
+      'p',
+      { class: 'panel__note' },
+      'Each chair keeps its own career on this device. Starting over in one leaves the other as it is. A new career can switch chairs until its first case starts.',
+    );
+    const cards = slots.map((s) => {
+      const info = PATHS[s.path];
       const b = el(
         'button',
-        { class: `path-card path-card--${p}`, type: 'button' },
+        { class: `path-card path-card--${s.path}`, type: 'button' },
         el('span', { class: 'path-card__name' }, info.name),
         el('span', { class: 'path-card__role' }, info.role),
         el('span', { class: 'path-card__line' }, info.line),
+        el('span', { class: 'path-card__saved' }, s.started ? `Your career: ${slotLine(s)}. Tap to carry on.` : 'Not started yet.'),
       );
-      b.addEventListener('click', () => {
-        if (c.started && !window.confirm(`Start a new ${info.name} career? The career on this device is replaced. This can’t be undone.`)) return;
-        leave(() => opts.onNewCareer(p))();
-      });
+      // A chair with a career carries on with it; an empty one starts fresh.
+      b.addEventListener('click', leave(() => (s.started ? opts.onSwitch(s.path) : opts.onNewCareer(s.path))));
       return b;
     });
-    return [warn, el('div', { class: 'path-cards' }, ...cards)];
+    // Starting over is its own quiet button, one per career that has begun.
+    const overs = slots
+      .filter((s) => s.started)
+      .map((s) => {
+        const name = PATHS[s.path].name;
+        const b = el('button', { class: 'btn btn--small btn--quiet', type: 'button' }, `Start the ${name} career over`);
+        b.addEventListener('click', () => {
+          const keep = slots.some((o) => o.path !== s.path && o.started) ? ` Your ${PATHS[s.path === 'crown' ? 'defence' : 'crown'].name} career is kept.` : '';
+          if (!window.confirm(`Start your ${name} career over? Its record on this device (${s.finished} finished case${s.finished === 1 ? '' : 's'}${s.inProgress ? ' and the case in progress' : ''}) is replaced.${keep} This can’t be undone.`)) return;
+          leave(() => opts.onNewCareer(s.path))();
+        });
+        return b;
+      });
+    const warn = overs.length
+      ? el('div', { class: 'panel__warn' }, el('p', {}, 'To keep a career you start over, copy its save code first (it copies the career in play).'), copyCodeButton(), el('div', { class: 'row' }, ...overs))
+      : null;
+    const out: HTMLElement[] = [note, el('div', { class: 'path-cards' }, ...cards)];
+    if (warn) out.push(warn);
+    return out;
+  }
+
+  /** The other chair's career, when it has begun. */
+  function otherSlot(): SlotSummary | null {
+    return slotSummaries().find((s) => s.path !== c.path && s.started) ?? null;
   }
 
   function copyCodeButton(): HTMLElement {
@@ -287,7 +323,10 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         return;
       }
       const n = result.career.record.length;
-      if (c.started && !window.confirm(`Replace the career on this device with the one in the code (${n} finished case${n === 1 ? '' : 's'})? This can’t be undone.`)) return;
+      // A code fills its own chair's slot; the other career is untouched.
+      const name = PATHS[result.career.path].name;
+      const there = slotSummaries().find((x) => x.path === result.career.path);
+      if (there?.started && !window.confirm(`Replace your ${name} career on this device (${there.finished} finished case${there.finished === 1 ? '' : 's'}) with the one in the code (${n} finished case${n === 1 ? '' : 's'})? Your other career is kept. This can’t be undone.`)) return;
       saveCareer(result.career);
       flash = loadedWords(result.career);
       leave(opts.onLoaded)();
