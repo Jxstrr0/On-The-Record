@@ -13,7 +13,7 @@ import { GROUNDS, REASON, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, type Verdict } from './verdict.ts';
 import { cueText, hasJury, hear, initJury, react, type JuryCue, type JuryEvent, type JuryState } from './jury.ts';
-import type { CaseFile, CounselStyle, CrossLine, Effects, Emotion, Evidence, Ground, PanelAnswer, PanelQuestion, Party, Prep, Requires, Testimony, Theme, Witness } from './types.ts';
+import type { CaseFile, CounselStyle, CrossLine, Effects, Emotion, Evidence, Ground, Motion, PanelAnswer, PanelQuestion, Party, Prep, Requires, Testimony, Theme, Witness } from './types.ts';
 
 export type Phase = 'opening' | 'claim-case' | 'defence-case' | 'closing' | 'verdict';
 
@@ -914,30 +914,43 @@ export class Trial {
       // A career judge sometimes overrules a good objection (an appealable
       // error). On the bench the player's own ruling stands, right or wrong.
       const bench = s.bench && ruling !== undefined ? s.bench : null;
-      const judgeErrs = bench ? right && !ruling : right && this.rng.chance(this.c.judge.errorRate);
-      const sustain = bench ? (ruling as boolean) : right && !judgeErrs;
-      if (bench) bench.rulings.push({ asker: pending.asker, kind: pending.kind, item: item.id, witness: stand, ground, sustained: sustain, right: sustain === right });
-      if (sustain) {
-        this.judgeSay(STOCK.sustained, 'sustained', 'stern');
-        this.judgeSay(REASON.sustained[ground]);
-        this.bumpPatience(objector, TUNING.patience.goodObjection, 'objection sustained');
-        ws.used.push(item.id); // struck: it can't be asked again, but a proper version can
-        this.emit({ kind: 'ruling', text: 'Sustained' });
-        // The judge kept out a proper question: an error against the side that asked it.
-        if (!right) s.errors.push({ kind: 'bad-objection-sustained', against: pending.asker, ground, item: item.id, witness: stand });
-        return;
-      }
-      this.judgeSay(STOCK.overruled, 'overruled');
-      this.judgeSay(this.overruleReason(pending.kind, ground, item.objection, judgeErrs));
-      this.emit({ kind: 'ruling', text: 'Overruled' });
-      if (judgeErrs) {
-        s.errors.push({ kind: 'good-objection-overruled', against: objector, ground, item: item.id, witness: stand });
+      // The roll always happens, so the trial's random stream stays the same.
+      const roll = right && this.rng.chance(this.c.judge.errorRate);
+      // Stage 1 teaches objections (Kelbo's choice, playtest round 2, finding
+      // 25): the player's first right objection of the trial always stands.
+      const taught = this.c.stage === 1 && objector === this.player && !this.playerSustained();
+      const judgeErrs = bench ? right && !ruling : roll && !taught;
+      // Evidence a motion would have kept out, objected to at trial when the
+      // motion was never argued: the judge hears it then (finding 25).
+      const late = !bench && !s.bench && !right && objector === this.player ? this.lateMotion(item) : null;
+      if (late) {
+        this.lateMotionRuling(late, objector, item, stand);
+        if (late.sustain) return;
       } else {
-        // Gentler in stage 1, where players learn the grounds.
-        const base = this.c.stage === 1 ? TUNING.patience.wrongObjectionStage1 : TUNING.patience.wrongObjection;
-        this.bumpPatience(objector, -this.penalty(base), 'objection overruled');
-        if (objector === this.player && s.conduct) s.conduct.overruled++;
-        this.juryEvent({ kind: 'overruled', by: objector });
+        const sustain = bench ? (ruling as boolean) : right && !judgeErrs;
+        if (bench) bench.rulings.push({ asker: pending.asker, kind: pending.kind, item: item.id, witness: stand, ground, sustained: sustain, right: sustain === right });
+        if (sustain) {
+          this.judgeSay(STOCK.sustained, 'sustained', 'stern');
+          this.judgeSay(REASON.sustained[ground]);
+          this.bumpPatience(objector, TUNING.patience.goodObjection, 'objection sustained');
+          ws.used.push(item.id); // struck: it can't be asked again, but a proper version can
+          this.emit({ kind: 'ruling', text: 'Sustained' });
+          // The judge kept out a proper question: an error against the side that asked it.
+          if (!right) s.errors.push({ kind: 'bad-objection-sustained', against: pending.asker, ground, item: item.id, witness: stand });
+          return;
+        }
+        this.judgeSay(STOCK.overruled, 'overruled');
+        this.judgeSay(this.overruleReason(pending.kind, ground, item.objection, judgeErrs));
+        this.emit({ kind: 'ruling', text: 'Overruled' });
+        if (judgeErrs) {
+          s.errors.push({ kind: 'good-objection-overruled', against: objector, ground, item: item.id, witness: stand });
+        } else {
+          // Gentler in stage 1, where players learn the grounds.
+          const base = this.c.stage === 1 ? TUNING.patience.wrongObjectionStage1 : TUNING.patience.wrongObjection;
+          this.bumpPatience(objector, -this.penalty(base), 'objection overruled');
+          if (objector === this.player && s.conduct) s.conduct.overruled++;
+          this.juryEvent({ kind: 'overruled', by: objector });
+        }
       }
     }
     if (pending.kind === 'testimony') this.answerTestimony(pending.asker, stand, item as Testimony);
@@ -1253,6 +1266,59 @@ export class Trial {
     this.bumpPatience(party, -this.penalty(TUNING.patience.wastedQuestion), 'a question that moved nothing');
   }
 
+  /** Has the player had an objection sustained in this trial? (The log shows each ruling after the objection.) */
+  private playerSustained(): boolean {
+    const me = this.speakerFor(this.player);
+    let mine = false;
+    for (const e of this.state.log) {
+      if (e.kind === 'line' && e.lineId?.includes('.object.')) mine = e.speaker === me;
+      else if (e.kind === 'ruling' && e.text === 'Sustained' && mine) return true;
+    }
+    return false;
+  }
+
+  /**
+   * A question a motion of the player's would have kept out, when that motion
+   * wasn't granted before trial: which motion, and how the judge rules now.
+   * Granted when the player never argued it and has its basis; refused when
+   * it was argued and denied (already ruled on) or has no basis.
+   */
+  private lateMotion(item: Testimony | CrossLine): { motion: Motion; sustain: boolean; argued: boolean } | null {
+    if (!item.excludedBy) return null;
+    const motion = this.c.motions.find((m) => m.id === item.excludedBy && (m.party ?? this.c.playerParty) === this.player);
+    if (!motion || this.prep.granted.includes(motion.id)) return null;
+    const argued = this.prep.motion === motion.id;
+    const known = new Set([...this.prep.found, ...(this.prep.memory?.ids ?? [])]);
+    const basis = (motion.requires ?? []).every((r) => known.has(r));
+    return { motion, sustain: !argued && basis, argued };
+  }
+
+  private lateMotionRuling(late: { motion: Motion; sustain: boolean; argued: boolean }, objector: Party, item: Testimony | CrossLine, stand: string): void {
+    const s = this.state;
+    const what = lowerFirst(late.motion.label);
+    if (late.sustain) {
+      this.judgeSay(STOCK.sustained, 'sustained', 'stern');
+      this.judgeSay(REASON.lateMotion(what));
+      this.bumpPatience(objector, TUNING.patience.goodObjection, 'objection sustained');
+      this.ws(stand).used.push(item.id);
+      this.emit({ kind: 'ruling', text: 'Sustained' });
+      return;
+    }
+    this.judgeSay(STOCK.overruled, 'overruled');
+    if (late.argued) {
+      // Already argued and lost before trial: a fair try, so it costs nothing.
+      this.judgeSay(REASON.motionRuled);
+      this.emit({ kind: 'ruling', text: 'Overruled' });
+      return;
+    }
+    this.judgeSay(REASON.noMotionBasis(what));
+    this.emit({ kind: 'ruling', text: 'Overruled' });
+    const base = this.c.stage === 1 ? TUNING.patience.wrongObjectionStage1 : TUNING.patience.wrongObjection;
+    this.bumpPatience(objector, -this.penalty(base), 'objection overruled');
+    if (s.conduct) s.conduct.overruled++;
+    this.juryEvent({ kind: 'overruled', by: objector });
+  }
+
   /** Why the judge overruled: the judge's one-line reason (game/rules/stock.ts REASON). */
   private overruleReason(kind: Pending['kind'], ground: Ground, proper: Ground | undefined, judgeErrs: boolean): string {
     if (judgeErrs) return REASON.judgeErrs;
@@ -1307,4 +1373,9 @@ export class Trial {
     if (e.kind === 'note' && e.text) e.text = e.text[0]!.toUpperCase() + e.text.slice(1);
     this.state.log.push(e);
   }
+}
+
+/** "Exclude the show-up identification" -> "exclude the show-up identification". */
+function lowerFirst(s: string): string {
+  return s.charAt(0).toLowerCase() + s.slice(1);
 }

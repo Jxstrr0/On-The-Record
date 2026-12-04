@@ -992,6 +992,7 @@
       ],
       "offer": {
         "label": "Give the auger back and keep the peace",
+        "result": "The auger returned, and a peace bond",
         "terms": "The charge is withdrawn. Kris returns the auger to Mr. Toews, pays $350 for the lock and hasp, and enters a peace bond for six months.",
         "pressure": {
           "ids": [

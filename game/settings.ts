@@ -82,6 +82,8 @@ export const settings = {
 /** Put the chosen text size on the page (style.css reads --text-scale). */
 export function applyTextScale(): void {
   document.documentElement.style.setProperty('--text-scale', String(settings.textScale));
+  // For the few layouts that change with the size, not just scale (style.css).
+  document.documentElement.dataset.textsize = settings.textScale > 1 ? 'large' : 'standard';
 }
 
 /** The volume a recorded line should play at right now: 0 when voices are off. */

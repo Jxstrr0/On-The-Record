@@ -1622,6 +1622,7 @@
       ],
       "offer": {
         "label": "Take a peace bond and pay for the repair",
+        "result": "Peace bond, and the repair paid for",
         "terms": "The charge is stayed. Ruud enters a peace bond for a year, stays away from Dufresne's truck and pays the $2,800 repair.",
         "pressure": {
           "ids": [

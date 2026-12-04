@@ -105,6 +105,8 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    // Say it happened, and where (playtest round 2, finding 33: the button gave no sign).
+    copyNote.textContent = `Backup saved as ${a.download}, usually in your Downloads. To restore it, choose the file under "Load a career".`;
   });
 
   // ---- import ----

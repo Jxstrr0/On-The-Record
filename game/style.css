@@ -209,6 +209,7 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .board__issues { display: grid; gap: 0.45rem; }
 .issue__top { display: flex; justify-content: space-between; font-size: 0.9rem; }
 .issue__name { font-weight: 700; }
+.issue__from { margin: 0.2rem 0 0; font-size: 0.78rem; color: var(--muted); }
 .issue--proved .issue__val { color: var(--accent); }
 .issue--doubt .issue__val { color: var(--accent-2); }
 .meter {
@@ -886,7 +887,8 @@ html.has-set #app { position: relative; z-index: 1; }
 }
 .hud__back:hover { border-color: var(--ll-lilac); }
 .hud__title { display: grid; min-width: 0; }
-.hud__name { margin: 0; font-size: 1rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the case name takes a second line on a narrow phone at Large text rather than losing its end (round 2, finding 30) */
+.hud__name { margin: 0; font-size: 1rem; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .hud__sub { font-size: 0.8rem; color: var(--set-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* in court the step names who's on the stand: let it take a second line rather than cut the name */
 .trial .hud__sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
@@ -971,6 +973,8 @@ html.has-set #app { position: relative; z-index: 1; }
 .folder__sub { margin: 0; color: var(--manila-ink); font-size: 0.92rem; line-height: 1.4; }
 .folder__sub b { color: var(--ll-slate); }
 .folder__note { margin: 0; color: #5d564a; font-size: 0.85rem; }
+/* The make-or-break and the stage points (playtest round 2, finding 26). */
+.folder__note--stakes { color: #2b2620; border-left: 3px solid var(--ll-clay); padding-left: 0.5rem; }
 .folder__meta { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.8rem; margin: 0.1rem 0 0; font-size: 0.86rem; }
 .folder__meta dt { color: #6b6457; }
 .folder__meta dd { margin: 0; font-weight: 600; }
@@ -1237,6 +1241,8 @@ html.has-set #app { position: relative; z-index: 1; }
 }
 .tabs__tab--on { background: var(--ll-ivory); color: var(--ll-slate); }
 .tabs__n { margin-left: 0.35rem; font-weight: 500; opacity: 0.75; }
+.tabs__new { margin-left: 0.3rem; font-size: 0.85em; font-weight: 700; color: var(--ll-clay); }
+.tabs__tab--on .tabs__new { color: #9a3f22; }
 .board__intro { margin: 0; font-size: 0.8rem; color: var(--set-muted); flex: none; }
 .board__content { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .board__empty { margin: 0.4rem 0; color: var(--set-muted); font-size: 0.9rem; }
@@ -1292,6 +1298,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .offer-card__title { margin: 0; font-size: 1.1rem; }
 .offer-card__terms { margin: 0; font-size: 0.92rem; line-height: 1.45; }
 .offer-card__note { margin: 0; font-size: 0.82rem; color: var(--set-muted); }
+.offer-card__note--stakes { color: var(--set-text); border-left: 3px solid var(--ll-clay); padding-left: 0.5rem; }
 .screen--set .folder__link { color: var(--ll-lilac); }
 .ruling { justify-self: start; margin: 0.1rem 0; padding: 0.05rem 0.6rem; border: 2.5px solid currentColor; border-radius: 6px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-3deg); }
 .ruling--granted { color: var(--ll-lilac); }
@@ -1425,7 +1432,9 @@ html.has-set #app { position: relative; z-index: 1; }
   font-size: 0.78rem;
 }
 .strip__item { display: contents; }
-.strip__name { min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A long issue name wraps to a second line rather than losing its end
+   (playtest round 2, finding 30: names were cut off at 360 px). */
+.strip__name { min-width: 0; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .strip__val { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; color: var(--set-muted); }
 .strip__delta { min-width: 0; text-align: left; }
 .strip__delta .delta { margin: 0; }
@@ -1502,6 +1511,7 @@ html.has-set #app { position: relative; z-index: 1; }
 @keyframes delta-in { from { transform: translateY(-0.3rem); opacity: 0; } to { transform: none; opacity: 1; } }
 /* chips under a line: "▲ Identity +6 · good for you" */
 .say__chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: -0.15rem 0 0.1rem; }
+.say__since { flex-basis: 100%; color: var(--set-muted); font-size: 0.78rem; }
 .score {
   font-size: 0.8rem;
   padding: 0.2rem 0.55rem;
@@ -1661,8 +1671,9 @@ html.has-set #app { position: relative; z-index: 1; }
   flex-direction: column;
 }
 .result-screen > :not(.stage) { position: relative; z-index: 1; }
-.verdict { flex: none; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: 70svh; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+.verdict { flex: none; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: calc(70svh + (var(--text-scale, 1) - 1) * 40svh); min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
 .verdict__pages { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.verdict__more { grid-column: 1 / -1; }
 .verdict__page { display: none; align-content: start; gap: 0.5rem; }
 .verdict[data-page='0'] .verdict__page--0,
 .verdict[data-page='1'] .verdict__page--1,
@@ -1777,4 +1788,65 @@ html.has-set #app { position: relative; z-index: 1; }
 .debrief__list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.88rem; }
 .debrief__list b { font-weight: 600; }
 .debrief__why { display: block; color: var(--set-muted); font-size: 0.82rem; }
-.debrief__more { list-style: none; margin-left: -1.1rem; color: var(--set-muted); font-size: 0.82rem; }
+.debrief__list li:has(> .debrief__more), .debrief__tail { list-style: none; margin-left: -1.1rem; }
+.debrief__tail { color: var(--set-muted); font-size: 0.82rem; }
+/* "Show 2 more": a real button, big enough to tap (playtest round 2, finding 24). */
+.debrief__more {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.debrief__more:focus-visible { outline: 2px solid var(--ll-lilac, #B48CE8); outline-offset: 2px; }
+
+/* The appeal's grounds, picked at your desk (playtest round 2, finding 33:
+   it was a plain white page with small tick boxes). */
+.appeal-panel { padding: 0.8rem; gap: 0.5rem; }
+.appeal-panel .kicker { margin: 0; color: #e8936f; font-weight: 700; }
+.appeal-panel__intro { margin: 0; font-size: 0.9rem; color: var(--set-muted); }
+.appeal-panel__list { display: grid; gap: 0.5rem; padding: 3px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ground {
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 12px;
+  background: rgb(36 35 31 / 0.92);
+  font-size: 0.92rem;
+}
+.ground input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0.05rem 0 0; accent-color: var(--ll-clay); }
+.ground b { display: block; }
+.ground__detail { display: block; margin-top: 0.15rem; color: var(--set-muted); font-size: 0.9em; }
+.ground.choice--on { border-color: var(--ll-clay); }
+.ground:focus-within { outline: 2px solid var(--ll-lilac); outline-offset: 2px; }
+.appeal-screen .sheet { grid-template-columns: 1fr; }
+
+/* Phones: compact case tabs, six to a row, so a stage of ten, its review and
+   both second-chance files fit without scrolling (playtest round 2, finding
+   30). A case tab shows its number and one word; the stamp's word is the
+   word, so nothing sits on top of the number. ★ marks the make-or-break. */
+.folder__short { display: none; }
+@media (max-width: 899.98px), (max-aspect-ratio: 1099/1000) {
+  .folder__files { grid-template-columns: repeat(6, minmax(0, 1fr)); max-height: none; overflow: visible; }
+  .folder__file { grid-column: span 2; min-height: 2.6rem; padding: 0.3rem 0.45rem; }
+  .folder__file--case { grid-column: span 1; justify-items: center; text-align: center; padding: 0.3rem 0.1rem; }
+  .folder__file--case .folder__long, .folder__file--case .folder__mini { display: none; }
+  .folder__file--case .folder__short { display: block; }
+  .folder__file--case b.folder__short { font-size: 1rem; line-height: 1.15; }
+  .folder__file--case span.folder__short { font-size: 0.68rem; line-height: 1.2; }
+  .folder__file span.folder__word--win { color: var(--ll-lilac); }
+  .folder__file span.folder__word--partial { color: #e0b46a; }
+  .folder__file span.folder__word--loss { color: #c3c5c9; }
+  .folder__file--mob { border-top: 2px solid var(--ll-clay); }
+  .folder__file--unwritten { grid-column: span 2; }
+}
+/* The docket's record pill may take two lines rather than squeeze the title (finding 30). */
+.docket .hud__pill { white-space: normal; max-width: 8.6rem; text-align: center; line-height: 1.2; border-radius: 12px; }
+/* A narrow phone at Large or Larger text: the record pill goes (it's on Your
+   record, and on every tab), so "Your docket" and the title stay whole. */
+@media (max-width: 430px) {
+  html[data-textsize='large'] .docket .hud__pill { display: none; }
+}

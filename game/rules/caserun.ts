@@ -2,15 +2,44 @@
 // Like the trial, a CaseRun is a plain-JSON state plus pure rules, so it
 // saves, replays and runs under the balance bots.
 
-import { appealGrounds, decideAppeal, type AppealGround, type AppealResult } from './appeal.ts';
+import { allowedLabel, appealGrounds, decideAppeal, type AppealGround, type AppealResult } from './appeal.ts';
+import { playTrial } from './bots.ts';
 import { Rng, type RngState } from './rng.ts';
 import { Trial, type TrialError, type TrialState } from './trial.ts';
 import { recordPoints, type Outcome } from './verdict.ts';
 import type { CourtNote } from './memory.ts';
 import { TUNING } from './tuning.ts';
-import type { CaseFile, Lead, Memory, Motion, Prep, Recall, Theory } from './types.ts';
+import type { CaseFile, Lead, Memory, Motion, Offer, Prep, Recall, Theory } from './types.ts';
 
 export type Stage = 'intake' | 'investigation' | 'pretrial' | 'trial' | 'done';
+
+/**
+ * How a deal reads on the record and the result page. Offer labels are
+ * choices ("Take a plea to careless driving"); the result is what happened
+ * ("Plea to careless driving.", playtest round 2, finding 33). A case can
+ * write its own (`offer.result`) when the label doesn't turn over cleanly.
+ */
+export function dealLabel(offer: Pick<Offer, 'label' | 'result'>): string {
+  const text = (offer.result ?? turnOver(offer.label)).trim();
+  return /[.!?]$/.test(text) ? text : `${text}.`;
+}
+
+function turnOver(label: string): string {
+  const rules: [RegExp, string][] = [
+    [/^(?:Take|Accept) a plea\b/, 'Plea'],
+    [/^Plead guilty\b/, 'Guilty plea'],
+    [/^Plead\b/, 'Plea'],
+    [/^Settle:/, 'Settled:'],
+    [/^Settle\b/, 'Settled'],
+    [/^(?:Take|Accept) (?:a |the )?/, ''],
+  ];
+  for (const [re, to] of rules) {
+    if (!re.test(label)) continue;
+    const out = label.replace(re, to);
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+  return label;
+}
 
 export interface CaseNote {
   text: string;
@@ -29,6 +58,8 @@ export interface CaseResult {
   label: string;
   points: number;
   via: 'trial' | 'deal' | 'withdrawn' | 'appeal';
+  /** A withdrawn charge: fair (looked into, and short of proof), provable, or never looked into. */
+  withdrawal?: 'fair' | 'provable' | 'unexamined';
 }
 
 export interface RunState {
@@ -222,7 +253,7 @@ export class CaseRun {
     this.expect('pretrial');
     if (this.state.offer !== 'open' || !this.c.offer) throw new Error('No offer on the table');
     this.state.offer = 'accepted';
-    this.finish('partial', this.c.offer.label, 'deal');
+    this.finish('partial', dealLabel(this.c.offer), 'deal');
   }
 
   declineOffer(): void {
@@ -234,15 +265,50 @@ export class CaseRun {
     return this.c.playerParty === 'claim' && this.c.kind === 'criminal' && this.c.court !== 'appeal' && this.state.stage === 'pretrial';
   }
 
+  /**
+   * Is withdrawing fair? (Kelbo's choice, playtest round 2, finding 27.) Like
+   * the real test for a Crown, "no reasonable prospect of conviction": fair
+   * once the file has been investigated (half the prep days spent, or nothing
+   * left to follow) and careful play on what the Crown found would still lose
+   * more often than not. A fair withdrawal is a partial result; dropping a
+   * provable charge, or one never looked into, earns a quarter of that.
+   */
+  withdrawal(): 'fair' | 'provable' | 'unexamined' {
+    const s = this.state;
+    const W = TUNING.withdraw;
+    const days = this.c.intake.prepDays + (s.memory?.perks?.includes('prep-day') ? 1 : 0);
+    const spent = days - s.daysLeft;
+    const investigated = spent >= days * W.investigated || this.c.investigation.leads.every((l) => s.followed.includes(l.id) || !this.knows(l.requires) || l.days > s.daysLeft);
+    if (!investigated) return 'unexamined';
+    return this.prospect() < W.prospect ? 'fair' : 'provable';
+  }
+
+  /** How often careful play would win this trial on what the Crown found, with its best theory (0 to 1). */
+  prospect(): number {
+    const W = TUNING.withdraw;
+    const theories = this.state.theory ? this.availableTheories().filter((t) => t.id === this.state.theory) : this.availableTheories();
+    let best = 0;
+    for (const t of theories) {
+      const prep = { ...this.prep(), theory: t.id };
+      let wins = 0;
+      for (let i = 0; i < W.trials; i++) if (playTrial(this.c, prep, `${this.state.seed}::prospect::${t.id}::${i}`, 'expert').state.verdict?.outcome === 'win') wins++;
+      best = Math.max(best, wins / W.trials);
+    }
+    return best;
+  }
+
   withdraw(): void {
     if (!this.canWithdraw()) throw new Error('Only the Crown can withdraw a charge before trial');
-    this.finish('partial', 'The Crown withdraws the charge.', 'withdrawn');
+    const how = this.withdrawal();
+    const label = how === 'fair' ? 'The Crown withdraws the charge.' : how === 'provable' ? 'Withdrawn, though it could be proved.' : 'Withdrawn before it was looked into.';
+    this.finish('partial', label, 'withdrawn', how === 'fair' ? undefined : recordPoints(this.c.difficulty, 'withdrawnProvable'));
+    if (this.state.result) this.state.result.withdrawal = how;
   }
 
   prep(): Prep {
     const memory = this.state.memory;
     const perks = memory?.perks;
-    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted], disclosed: this.disclosed(), ...(memory ? { memory } : {}), ...(perks?.length ? { perks } : {}) };
+    return { found: [...this.state.found], theory: this.state.theory ?? '', granted: [...this.state.granted], ...(this.state.motion ? { motion: this.state.motion } : {}), disclosed: this.disclosed(), ...(memory ? { memory } : {}), ...(perks?.length ? { perks } : {}) };
   }
 
   /** Everything the player's side has had to disclose so far (Crown path). */
@@ -303,17 +369,16 @@ export class CaseRun {
     const result = decideAppeal(this.c, this.state.seed, this.appealGrounds(), picked);
     this.state.appeal = result;
     if (result.allowed) {
-      const label = this.c.kind === 'criminal' ? 'Appeal allowed. The conviction is set aside.' : 'Appeal allowed. The judgment is set aside.';
-      this.state.result = { outcome: 'win', label, points: recordPoints(this.c.difficulty, 'appealWin'), via: 'appeal' };
+      this.state.result = { outcome: 'win', label: allowedLabel(this.c), points: recordPoints(this.c.difficulty, 'appealWin'), via: 'appeal' };
     } else if (this.state.result) {
       this.state.result = { ...this.state.result, label: `${this.state.result.label} Appeal dismissed.` };
     }
     return result;
   }
 
-  private finish(outcome: Outcome, label: string, via: CaseResult['via']): void {
+  private finish(outcome: Outcome, label: string, via: CaseResult['via'], points = recordPoints(this.c.difficulty, outcome)): void {
     this.state.stage = 'done';
-    this.state.result = { outcome, label, points: recordPoints(this.c.difficulty, outcome), via };
+    this.state.result = { outcome, label, points, via };
     this.sync();
   }
 }

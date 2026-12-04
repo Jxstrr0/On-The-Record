@@ -49,8 +49,15 @@ export const REASON = {
   leadingOnCross: 'Counsel may lead on cross-examination.',
   /** Overruled: a proper question on a ground it has (rare: the question was improper on another ground). */
   otherGround: (ground: Ground): string => `Not on ${GROUND_LABEL[ground].toLowerCase()}, Counsel.`,
-  /** Overruled although the objection was good: the judge gets it wrong (an appealable error). */
-  judgeErrs: "I'll allow it.",
+  /** Overruled although the objection was good: the judge gets it wrong (an
+   *  appealable error). "Noted" tells the player it may be worth an appeal. */
+  judgeErrs: "I'll allow it. Your objection is noted for the record, Counsel.",
+  /** Sustained: evidence a motion would have kept out, the motion never argued before trial (playtest round 2, finding 25). */
+  lateMotion: (what: string): string => `Counsel should have moved to ${what} before trial, but the basis is there. I'll hear it now, and it stays out.`,
+  /** Overruled: the same point was argued and denied before trial. */
+  motionRuled: 'I ruled on that before trial, Counsel. It comes in.',
+  /** Overruled: no basis for the motion this objection is really making. */
+  noMotionBasis: (what: string): string => `I see nothing that would let me ${what}, Counsel.`,
 } as const;
 
 /** Line id for a stock line, so voice sheets can list them per character. */

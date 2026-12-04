@@ -123,7 +123,8 @@ describe('objections', () => {
   });
 
   it('logs an appealable error when the judge wrongly overrules', () => {
-    const c = { ...MINI, judge: { ...MINI.judge, errorRate: 1 } };
+    // Stage 2: in stage 1 the player's first right objection always stands (playtest round 2).
+    const c = { ...MINI, stage: 2 as const, judge: { ...MINI.judge, errorRate: 1 } };
     for (let seed = 0; seed < 200; seed++) {
       const t = new Trial(c, FULL_PREP, `err-${seed}`);
       t.act({ type: 'themes', ids: ['dark', 'accident'] });

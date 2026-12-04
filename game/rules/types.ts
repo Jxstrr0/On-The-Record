@@ -453,6 +453,9 @@ export interface Motion {
 /** A plea deal or settlement the other side offers before trial. */
 export interface Offer {
   label: string; // "Plead to mischief under $5,000, conditional discharge"
+  /** How the result reads once taken, when the label doesn't turn into one by itself
+   *  ("Give a statement" -> "Charges stayed for a sworn statement"). See dealLabel. */
+  result?: string;
   terms: string;
   /** Offered only if the player found at least this many of these ids. */
   pressure: { ids: string[]; needed: number };
@@ -466,6 +469,8 @@ export interface Prep {
   theory: string;
   /** Motion ids the judge granted before trial. */
   granted: string[];
+  /** The motion the player argued before trial, granted or not (one per case). */
+  motion?: string;
   /** Knowledge the player's side disclosed to the other side (Crown path). */
   disclosed?: string[];
   /** What the judge and opposing counsel remember from earlier cases. */

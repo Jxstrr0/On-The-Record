@@ -127,7 +127,7 @@ export function appealGrounds(c: CaseFile, trial: TrialState, errors: CaseError[
   });
   grounds.push({
     id: 'judge-unfair',
-    title: 'The judge was against your client from the start',
+    title: `The judge was against ${isCrown(c) ? 'the Crown' : 'your client'} from the start`,
     detail: 'Argue the judge was unfair: impatient with you and quick to side with the other side.',
     strength: 'none',
   });
@@ -155,14 +155,37 @@ function reasons(c: CaseFile, allowed: boolean, lead: AppealGround | undefined, 
   const tail = weak && weak < chosen.length ? ' The panel was not impressed by the weaker grounds, which took time from the stronger ones.' : '';
   if (!lead) return 'No grounds were argued, and the appeal was dismissed.';
   if (allowed) {
-    const why =
-      lead.strength === 'decisive'
-        ? 'Without it, the case against your client falls short.'
-        : 'The panel could not be sure the verdict would have been the same without it.';
+    const why = lead.strength === 'decisive' ? decisiveWhy(c) : 'The panel could not be sure the verdict would have been the same without it.';
     return `The panel agrees: ${lowerFirst(lead.title)}. ${why} The appeal is allowed.${tail}`;
   }
   if (lead.strength === 'none') return `The panel finds no error: the record doesn’t support the argument that ${lowerFirst(lead.title)}. The appeal is dismissed.${tail}`;
-  return `The panel accepts that ${lowerFirst(lead.title)}, but finds the rest of the evidence ${c.kind === 'criminal' ? 'still proves the charge' : 'still supports the judgment'}. The error made no difference to the result. The appeal is dismissed.${tail}`;
+  return `The panel accepts that ${lowerFirst(lead.title)}, but finds the rest of the evidence ${stillStands(c)}. The error made no difference to the result. The appeal is dismissed.${tail}`;
+}
+
+/** The Crown's side of a criminal case (playtest round 2, finding 21:
+ *  a Crown appeal is against an acquittal, never "for your client"). */
+export function isCrown(c: CaseFile): boolean {
+  return c.kind === 'criminal' && c.playerParty === 'claim';
+}
+
+/** Why a decisive error wins the appeal, from the appellant's side. */
+function decisiveWhy(c: CaseFile): string {
+  if (isCrown(c)) return 'Without it, the Crown’s case is proved.';
+  if (c.playerParty === 'claim') return 'Without it, your client’s claim is made out.';
+  return 'Without it, the case against your client falls short.';
+}
+
+/** What the rest of the evidence still does when an error made no difference. */
+function stillStands(c: CaseFile): string {
+  if (isCrown(c)) return 'still leaves a reasonable doubt';
+  if (c.kind === 'criminal') return 'still proves the charge';
+  return 'still supports the judgment';
+}
+
+/** The record's label for an allowed appeal. */
+export function allowedLabel(c: CaseFile): string {
+  if (isCrown(c)) return 'Appeal allowed. The acquittal is set aside.';
+  return c.kind === 'criminal' ? 'Appeal allowed. The conviction is set aside.' : 'Appeal allowed. The judgment is set aside.';
 }
 
 function lowerFirst(s: string): string {
