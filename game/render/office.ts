@@ -7,7 +7,8 @@
 // Loaded on demand, so the text game never downloads three.js.
 
 import * as THREE from 'three';
-import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type RoomCamera, type RoomManifest } from './room.ts';
+import { Person } from './person.ts';
+import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 
 export interface OfficeObject {
   name: string;
@@ -25,6 +26,8 @@ interface OfficeManifest extends RoomManifest {
   mementos?: { file: string; slots: { at: THREE.Vector3Tuple; turn: number }[] };
   /** Where the firm's name goes on the reception wall (the stage 4 suite only). */
   sign?: { centre: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
+  /** The staff's seats at their desks, by staff id (the stage 4 suite only). */
+  marks?: Record<string, Mark>;
 }
 
 /** One framed result on the record wall. */
@@ -60,6 +63,9 @@ export class OfficeView {
   private frames = new THREE.Group();
   private shelf = new THREE.Group();
   private sign: THREE.Mesh | null = null;
+  private staff = new Map<string, Person>();
+  private staffWanted = new Set<string>();
+  private base = '';
   private signText = '';
   private models: Promise<THREE.Object3D | null> | null = null;
   private loaders: ReturnType<typeof makeLoaders> | null = null;
@@ -111,6 +117,7 @@ export class OfficeView {
     const loaders = makeLoaders(view.renderer, base);
     view.loaders = loaders;
     view.dir = dir;
+    view.base = base;
     const group = await loadRoom(view.renderer, loaders, dir, manifest);
     view.scene.add(group);
     addLiveLight(view.scene, new THREE.Vector3(0, 1, 0), view.renderer);
@@ -282,6 +289,48 @@ export class OfficeView {
     this.dirty = true;
   }
 
+  /**
+   * Seat the firm's staff at their desks: one 3D person for each id with a
+   * seat in the room (staff not hired yet leave their desk empty). Others
+   * already seated who aren't in the list get up and go.
+   */
+  async setStaff(ids: string[]): Promise<void> {
+    const marks = this.manifest.marks ?? {};
+    this.staffWanted = new Set(ids.filter((id) => id in marks));
+    for (const [id, p] of this.staff) {
+      if (this.staffWanted.has(id)) continue;
+      p.dispose();
+      this.staff.delete(id);
+      this.dirty = true;
+    }
+    const loader = this.loaders?.loader;
+    if (!loader) return;
+    await Promise.all(
+      [...this.staffWanted]
+        .filter((id) => !this.staff.has(id))
+        .map(async (id) => {
+          try {
+            const p = await Person.load(loader, `${this.base}proof/`, id);
+            // Gone, asked to leave, or already seated by an earlier call while this loaded.
+            if (this.disposed || !this.staffWanted.has(id) || this.staff.has(id)) {
+              p.dispose();
+              return;
+            }
+            const m = marks[id]!;
+            p.place(m.feet, m.face, m.seated);
+            // pose them once, so a still view (behind the menus) shows them seated
+            p.update(0.01);
+            if (m.seated) settleInChair(p.body, m);
+            this.staff.set(id, p);
+            this.scene.add(p.body);
+            this.dirty = true;
+          } catch {
+            // No 3D person for them yet: the desk stays empty.
+          }
+        }),
+    );
+  }
+
   private frameMaterials(f: Frame): THREE.Material[] {
     const w = 512;
     const h = 390;
@@ -371,6 +420,12 @@ export class OfficeView {
         this.apply(this.glide);
         this.dirty = true;
       }
+      // The staff breathe and blink, except behind the menus, where the
+      // room only draws when something changes.
+      if (!this.idle && this.staff.size) {
+        for (const p of this.staff.values()) p.update(dt);
+        this.dirty = true;
+      }
       if (this.idle && !this.dirty) return;
       this.dirty = false;
       this.renderer.render(this.scene, this.camera);
@@ -380,6 +435,8 @@ export class OfficeView {
   dispose(): void {
     this.disposed = true;
     this.renderer.setAnimationLoop(null);
+    for (const p of this.staff.values()) p.dispose();
+    this.staff.clear();
     this.resize.disconnect();
     this.scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
@@ -393,6 +450,31 @@ export class OfficeView {
     });
     this.renderer.dispose();
     this.el.remove();
+  }
+}
+
+/**
+ * The seated clip was made for one body; on a taller or shorter one the hips
+ * end up in front of the chair and the feet off the floor. Lower the person
+ * until their feet rest on the floor, then slide them back until their hips
+ * are over the chair (the mark is the chair's centre).
+ */
+function settleInChair(body: THREE.Object3D, mark: Mark): void {
+  body.updateMatrixWorld(true);
+  let pelvis: THREE.Object3D | null = null;
+  let lowest = Infinity;
+  const at = new THREE.Vector3();
+  body.traverse((o) => {
+    if (!(o as THREE.Bone).isBone) return;
+    if (/^(pelvis|Bip01 Pelvis)$/i.test(o.name)) pelvis = o;
+    if (/foot|ball|toe/i.test(o.name)) lowest = Math.min(lowest, o.getWorldPosition(at).y);
+  });
+  // an ankle sits about 8 cm off the floor
+  if (Number.isFinite(lowest) && lowest > 0.09) body.position.y -= lowest - 0.08;
+  if (pelvis) {
+    const hips = (pelvis as THREE.Object3D).getWorldPosition(at);
+    body.position.x += mark.feet[0] - hips.x;
+    body.position.z += mark.feet[2] - hips.z;
   }
 }
 

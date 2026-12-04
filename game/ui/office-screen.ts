@@ -19,6 +19,8 @@ export interface OfficeOptions {
   stage: number;
   /** The firm's name (stage 4, once the player has chosen one). */
   firm?: string | null;
+  /** The staff hired so far (stage 4), by id: they sit at their desks. */
+  staff?: string[];
   record: RecordEntry[];
   /** What clients left behind, one per finished case, in order. */
   mementos: { id: string; name: string; description: string }[];
@@ -106,6 +108,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
       );
       void v.setMementos(opts.mementos.map((m) => m.id));
       v.setSign(opts.firm ?? '');
+      void v.setStaff(opts.staff ?? []);
       v.onPick = (o) => show(o.name);
       addButtons(v.objects);
       show('casefile');

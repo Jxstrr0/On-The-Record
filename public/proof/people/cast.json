@@ -169,6 +169,30 @@
       "line": "The jury heard every witness. Tell me why we should know better than they did."
     },
     {
+      "id": "ishikawa",
+      "name": "Orla Ishikawa",
+      "role": "Associate, your firm",
+      "line": "I've read the disclosure twice. There's a gap on the second night, and nobody's asked about it."
+    },
+    {
+      "id": "abara",
+      "name": "Obi Abara",
+      "role": "Associate, your firm",
+      "line": "Their numbers only work if you ignore the landfill. I'd like to make them stop ignoring it."
+    },
+    {
+      "id": "brandao",
+      "name": "Zofia Brandao",
+      "role": "Investigator, your firm",
+      "line": "I walked it myself. From the corner you can't see the store, whatever the report says."
+    },
+    {
+      "id": "halasz",
+      "name": "Lucien Halasz",
+      "role": "Paralegal, your firm",
+      "line": "Juror four stopped writing when the expert said 'certain'. She didn't start again."
+    },
+    {
       "id": "juror01",
       "name": "Juror 1",
       "role": "King's Bench jury",

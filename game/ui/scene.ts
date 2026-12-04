@@ -45,6 +45,8 @@ export interface SceneRequest {
   /** The firm's name for the reception wall (stage 4). Remembered, so a
    *  screen that doesn't know it still shows the last one passed. */
   firm?: string | null;
+  /** The staff at their desks (stage 4), by id; remembered like the name. */
+  staff?: string[];
 }
 
 
@@ -54,6 +56,7 @@ let viewRoom = '';
 let loading: Promise<void> | null = null;
 let wanted: SceneRequest | null = null;
 let firm = '';
+let staff: string[] = [];
 
 /** The 3D set is skipped when 3D scenes are off or the connection asks to save data. */
 function wantsLive(): boolean {
@@ -86,7 +89,9 @@ let dressed = '';
 
 function dress(req: SceneRequest): void {
   if (req.firm !== undefined) firm = req.firm ?? '';
+  if (req.staff) staff = req.staff;
   view?.setSign(firm);
+  void view?.setStaff(staff);
   if (!view || (!req.record && !req.mementos)) return;
   const key = JSON.stringify([req.record ?? null, req.mementos ?? null]);
   if (key === dressed) return;
