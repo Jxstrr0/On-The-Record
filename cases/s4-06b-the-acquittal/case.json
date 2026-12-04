@@ -1,0 +1,1425 @@
+{
+  "id": "s4-06b-the-acquittal",
+  "title": "R. v. Mireault (Crown appeal)",
+  "kind": "criminal",
+  "court": "appeal",
+  "playerParty": "defence",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "panel",
+  "intake": {
+    "charge": "Crown appeal from acquittals of attempted murder and pointing a firearm",
+    "summary": "Gilles Mireault, 58, farms a section of grain land outside Greyhorn. His new neighbour, Emile Boisclair, drained a slough onto Mireault's seeded field, and the fence line became a war. Last June, Boisclair says, Mireault swung a rifle his way across the fence. Ten days later, at 11:40 on a Sunday night, a rifle bullet came through Boisclair's kitchen window and broke his shoulder. Police arrested Mireault at two in the morning. In the cruiser he said he should phone his lawyer; the corporal said there was plenty of time for that at the detachment. An hour later, without a call, Mireault told him he'd only meant to put one through the window to scare Boisclair off. The trial judge found his right to a lawyer had been breached and kept the confession out. She also kept out a firearms examiner's opinion that the bullet came from Mireault's rifle \"to the exclusion of all other firearms\". Without either, she acquitted him. The Crown has appealed. This time you defend the result: the acquittals stand unless the Crown persuades two of the three justices that she got the law wrong.",
+    "client": "gilles",
+    "prepDays": 6,
+    "lines": [
+      "s4-06b.intake.player.01",
+      "s4-06b.intake.gilles.01",
+      "s4-06b.intake.player.02",
+      "s4-06b.intake.gilles.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "counsel for the respondent; founder of your own firm"
+    },
+    {
+      "id": "strathearn",
+      "name": "Chief Justice Margaret Strathearn",
+      "role": "Chief Justice of Northmark, presiding",
+      "recurring": true
+    },
+    {
+      "id": "kalsi",
+      "name": "Justice Ravi Kalsi",
+      "role": "Court of Appeal justice",
+      "recurring": true
+    },
+    {
+      "id": "ivanova",
+      "name": "Justice Irina Ivanova",
+      "role": "Court of Appeal justice",
+      "recurring": true
+    },
+    {
+      "id": "duquette",
+      "name": "Rafael Duquette",
+      "role": "Crown counsel, for the appellant",
+      "recurring": true
+    },
+    {
+      "id": "gilles",
+      "name": "Gilles Mireault",
+      "role": "your client, the respondent, 58; a grain farmer"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "duquette"
+  },
+  "judge": {
+    "id": "strathearn",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0
+  },
+  "opponent": {
+    "id": "duquette",
+    "style": "showman",
+    "knows": [
+      "fact:eh",
+      "fact:sorted",
+      "fact:holdback",
+      "fact:loaded"
+    ],
+    "themes": [
+      {
+        "id": "a-question",
+        "label": "A question, not a request",
+        "issues": [
+          "counsel"
+        ],
+        "lines": [
+          "s4-06b.opening.duquette.01"
+        ]
+      },
+      {
+        "id": "the-examiner",
+        "label": "Weight, not admissibility",
+        "issues": [
+          "examiner"
+        ],
+        "lines": [
+          "s4-06b.opening.duquette.02"
+        ]
+      },
+      {
+        "id": "loaded",
+        "label": "Loaded or not",
+        "issues": [
+          "pointing"
+        ],
+        "lines": [
+          "s4-06b.opening.duquette.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "counsel",
+      "name": "Plenty of time",
+      "question": "Was the trial judge wrong to find that the police breached Mr. Mireault's right to a lawyer, and to exclude his confession?",
+      "start": 54,
+      "remedy": {
+        "kind": "new-trial",
+        "label": "The acquittals are set aside and a new trial is ordered on both counts, with the confession admitted."
+      }
+    },
+    {
+      "id": "examiner",
+      "name": "To the exclusion of all others",
+      "question": "Was the trial judge wrong in law to exclude the firearms examiner's opinion?",
+      "start": 51,
+      "remedy": {
+        "kind": "new-trial",
+        "label": "The acquittals are set aside and a new trial is ordered on both counts."
+      }
+    },
+    {
+      "id": "pointing",
+      "name": "Barrel to the sky",
+      "question": "On the count of pointing a firearm, did the trial judge apply the wrong legal test?",
+      "start": 52,
+      "remedy": {
+        "kind": "substitute",
+        "label": "The appeal is allowed in part. A new trial is ordered on the count of pointing a firearm only. The acquittal on attempted murder stands."
+      }
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-gilles",
+        "label": "Drive out to the farm",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Seventy kilometres of grid road, and a man who has been waiting a year.",
+        "summary": "Gilles walks you to the fence line. The slough Boisclair drained still sits on his seeded quarter. He owns a .308 for coyotes, like most farmers out here. He says he was asleep that night. \"He kept saying I'd be home by chores if I just got it sorted. So I said whatever he wanted. The only lawyer I've ever had did the title on the land. I didn't know you could just wait.\"",
+        "reveals": [
+          "fact:gilles"
+        ],
+        "lines": [
+          "s4-06b.lead.gilles.01"
+        ]
+      },
+      {
+        "id": "ruling",
+        "label": "Read the trial judge's Charter ruling",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Justice Adele Huard, King's Bench, sixty-two paragraphs.",
+        "summary": "Justice Huard found the cruiser remark was a request for counsel, that \"plenty of time for that\" put it off, and that the detachment question was not a valid waiver. On exclusion she went through every line: the breach was serious, its impact on him was severe, and the offence was grave and the confession reliable. She weighed them together and excluded it, in writing, paragraph by paragraph.",
+        "reveals": [
+          "fact:ruling"
+        ],
+        "lines": [
+          "s4-06b.lead.player.01"
+        ]
+      },
+      {
+        "id": "cruiser",
+        "label": "Listen to the cruiser camera audio",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Exhibit V-3, the back-seat microphone.",
+        "summary": "2:14 a.m., in the back seat: \"I should phone my lawyer, eh? I got a lawyer in Greyhorn.\" Cpl. Yannick Sauvé: \"Plenty of time for that at the detachment.\" The second sentence is on the audio but not in the corporal's notes, and the Crown's factum quotes only the first.",
+        "reveals": [
+          "fact:cruiser"
+        ],
+        "lines": [
+          "s4-06b.lead.player.02"
+        ]
+      },
+      {
+        "id": "log",
+        "label": "Read the detachment log",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:cruiser"
+        ],
+        "teaser": "Every door, every phone call, every minute.",
+        "summary": "Booked in at 2:41. The phone room, with the free duty counsel line, sat empty from 2:40 to 3:30. The interview began at 3:05. The corporal's first question, on the video: \"You still want that lawyer, or can we just get this sorted and get you home by chores?\"",
+        "reveals": [
+          "fact:phone"
+        ],
+        "lines": [
+          "s4-06b.lead.player.03"
+        ]
+      },
+      {
+        "id": "sauve",
+        "label": "Read the corporal's cross-examination",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Cpl. Sauvé, eleven years in the Provincial Police.",
+        "summary": "In cross, Cpl. Sauvé agreed he knew that once a detainee asks for a lawyer, police must stop questioning until he has had the chance to call one. \"I've always done it this way. If they still want one when we get to the detachment, they get one.\" He'd been told the same thing by a judge in another case two years before.",
+        "reveals": [
+          "fact:trained"
+        ],
+        "lines": [
+          "s4-06b.lead.player.04"
+        ]
+      },
+      {
+        "id": "examiner",
+        "label": "Read the firearms examiner's voir dire",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Kenji Ormond, Northmark Forensic Laboratory.",
+        "summary": "Ormond agreed in cross that he was told which rifle was the suspect's before he compared it; that the bullet was a fragment with about forty per cent of its surface usable; that his lab has never measured its own error rate; and that \"to the exclusion of all other firearms\" was the wording his lab had dropped from its reports the year before, except that he still used it in court.",
+        "reveals": [
+          "fact:examiner"
+        ],
+        "lines": [
+          "s4-06b.lead.player.05"
+        ]
+      },
+      {
+        "id": "crown-voir",
+        "label": "Read the trial Crown's submissions on the examiner",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:examiner"
+        ],
+        "teaser": "What did the Crown ask for at trial?",
+        "summary": "When Justice Huard asked whether the Crown would accept a narrower opinion, that the rifle \"could not be excluded\", trial Crown counsel answered: \"It's the opinion as given, my lady, or nothing.\" She took him at his word.",
+        "reveals": [
+          "fact:all-or-nothing"
+        ],
+        "lines": [
+          "s4-06b.lead.player.06"
+        ]
+      },
+      {
+        "id": "gunshop",
+        "label": "Ask at the Greyhorn Co-op farm counter about rifles",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Who else owns a .308 around Greyhorn?",
+        "summary": "The farm supply clerk laughs. \".308s? Half the farms around here have one for coyotes. We sell more of that ammunition than any other.\" Four farms within eight kilometres of Boisclair's yard had one registered the summer of the shooting.",
+        "reveals": [
+          "fact:common"
+        ],
+        "lines": [
+          "s4-06b.lead.player.07"
+        ]
+      },
+      {
+        "id": "reasons",
+        "label": "Read the reasons on the pointing count",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Ten days before the shooting, at the fence line.",
+        "summary": "Justice Huard did write, \"There is no evidence this rifle was loaded.\" But the next paragraph reads: \"More to the point, I am not satisfied it was pointed at Mr. Boisclair at all. He agreed in cross-examination that Mr. Mireault carried it over his shoulder, 'barrel to the sky', the whole time.\" The Crown's factum quotes the first paragraph and not the second.",
+        "reveals": [
+          "fact:sky"
+        ],
+        "lines": [
+          "s4-06b.lead.player.08"
+        ]
+      },
+      {
+        "id": "son",
+        "label": "Follow up Boisclair's son's theory about another neighbour",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He told a reporter it was someone else.",
+        "summary": "The son has a grudge against a different neighbour and no evidence at all. On an appeal it's irrelevant anyway: the court decides the record, not new suspects.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-06b.lead.player.09"
+        ]
+      }
+    ]
+  },
+  "motions": [],
+  "theories": [
+    {
+      "id": "her-call",
+      "label": "The trial judge's call",
+      "summary": "The trial judge heard the witnesses, applied the right law and weighed it carefully. The Crown is asking this court to weigh it again.",
+      "shift": {
+        "counsel": -1,
+        "pointing": -1
+      },
+      "themes": [
+        {
+          "id": "right-law",
+          "label": "The right law",
+          "issues": [
+            "counsel"
+          ],
+          "lines": [
+            "s4-06b.opening.player.01"
+          ]
+        },
+        {
+          "id": "the-whole-reasons",
+          "label": "Read the whole reasons",
+          "issues": [
+            "pointing"
+          ],
+          "lines": [
+            "s4-06b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plenty-of-time",
+      "label": "Plenty of time",
+      "summary": "Mr. Mireault named his lawyer in the cruiser and was told there was plenty of time. The phone sat free while he was questioned.",
+      "requires": [
+        "fact:cruiser"
+      ],
+      "shift": {
+        "counsel": -4
+      },
+      "themes": [
+        {
+          "id": "named-his-lawyer",
+          "label": "He named his lawyer",
+          "issues": [
+            "counsel"
+          ],
+          "lines": [
+            "s4-06b.opening.player.03"
+          ]
+        },
+        {
+          "id": "by-chores",
+          "label": "Home by chores",
+          "issues": [
+            "counsel"
+          ],
+          "lines": [
+            "s4-06b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-fragment",
+      "label": "Forty per cent of a bullet",
+      "summary": "The examiner was told which rifle to match, worked from a fragment and used words his own lab had retired. The judge kept out an opinion the Crown wouldn't narrow.",
+      "requires": [
+        "fact:examiner"
+      ],
+      "shift": {
+        "examiner": -4
+      },
+      "themes": [
+        {
+          "id": "told-the-answer",
+          "label": "Told the answer",
+          "issues": [
+            "examiner"
+          ],
+          "lines": [
+            "s4-06b.opening.player.05"
+          ]
+        },
+        {
+          "id": "retired-words",
+          "label": "Retired words",
+          "issues": [
+            "examiner"
+          ],
+          "lines": [
+            "s4-06b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [],
+  "evidence": [],
+  "closing": [
+    {
+      "id": "c-question",
+      "party": "claim",
+      "label": "A question, not a request",
+      "issue": "counsel",
+      "delta": 8,
+      "needs": [
+        "fact:eh"
+      ],
+      "lines": [
+        "s4-06b.closing.duquette.01"
+      ]
+    },
+    {
+      "id": "c-sorted",
+      "party": "claim",
+      "label": "He chose to talk",
+      "issue": "counsel",
+      "delta": 7,
+      "needs": [
+        "fact:sorted"
+      ],
+      "lines": [
+        "s4-06b.closing.duquette.02"
+      ]
+    },
+    {
+      "id": "c-holdback",
+      "party": "claim",
+      "label": "Only the shooter knew",
+      "issue": "counsel",
+      "delta": 6,
+      "needs": [
+        "fact:holdback"
+      ],
+      "lines": [
+        "s4-06b.closing.duquette.03"
+      ]
+    },
+    {
+      "id": "c-weight",
+      "party": "claim",
+      "label": "Weight, not admissibility",
+      "issue": "examiner",
+      "delta": 8,
+      "needs": [],
+      "lines": [
+        "s4-06b.closing.duquette.04"
+      ]
+    },
+    {
+      "id": "c-loaded",
+      "party": "claim",
+      "label": "Loaded or not",
+      "issue": "pointing",
+      "delta": 8,
+      "needs": [
+        "fact:loaded"
+      ],
+      "lines": [
+        "s4-06b.closing.duquette.05"
+      ]
+    },
+    {
+      "id": "d-named",
+      "party": "defence",
+      "label": "He named his lawyer",
+      "issue": "counsel",
+      "delta": -8,
+      "needs": [
+        "fact:cruiser"
+      ],
+      "lines": [
+        "s4-06b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-error",
+      "party": "defence",
+      "label": "No error in principle",
+      "issue": "counsel",
+      "delta": -7,
+      "needs": [
+        "fact:ruling"
+      ],
+      "lines": [
+        "s4-06b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-habit",
+      "party": "defence",
+      "label": "A habit, not a slip",
+      "issue": "counsel",
+      "delta": -5,
+      "needs": [
+        "fact:trained"
+      ],
+      "lines": [
+        "s4-06b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-told",
+      "party": "defence",
+      "label": "Told the answer",
+      "issue": "examiner",
+      "delta": -8,
+      "needs": [
+        "fact:examiner"
+      ],
+      "lines": [
+        "s4-06b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-or-nothing",
+      "party": "defence",
+      "label": "Or nothing",
+      "issue": "examiner",
+      "delta": -6,
+      "needs": [
+        "fact:all-or-nothing"
+      ],
+      "lines": [
+        "s4-06b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-sky",
+      "party": "defence",
+      "label": "Barrel to the sky",
+      "issue": "pointing",
+      "delta": -8,
+      "needs": [
+        "fact:sky"
+      ],
+      "lines": [
+        "s4-06b.closing.player.06"
+      ]
+    }
+  ],
+  "panel": {
+    "justices": [
+      {
+        "id": "strathearn",
+        "lean": 0,
+        "listens": [
+          "counsel",
+          "pointing"
+        ],
+        "dissent": [
+          "s4-06b.dissent.strathearn.01"
+        ]
+      },
+      {
+        "id": "kalsi",
+        "lean": -2,
+        "listens": [
+          "examiner",
+          "counsel"
+        ],
+        "dissent": [
+          "s4-06b.dissent.kalsi.01"
+        ]
+      },
+      {
+        "id": "ivanova",
+        "lean": 2,
+        "listens": [
+          "counsel"
+        ],
+        "dissent": [
+          "s4-06b.dissent.ivanova.01"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-sorted",
+        "justice": "ivanova",
+        "after": "d-named",
+        "lines": [
+          "s4-06b.question.ivanova.01"
+        ],
+        "answers": [
+          {
+            "id": "a-chores",
+            "label": "A lawyer or his cattle",
+            "lines": [
+              "s4-06b.answer.player.01"
+            ],
+            "effects": {
+              "counsel": -5
+            },
+            "needs": [
+              "fact:phone"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-standard",
+            "label": "A waiver needs a high standard",
+            "lines": [
+              "s4-06b.answer.player.02"
+            ],
+            "effects": {
+              "counsel": -2
+            },
+            "sway": 0
+          },
+          {
+            "id": "a-never-knew",
+            "label": "He didn't know he could wait",
+            "lines": [
+              "s4-06b.answer.player.03"
+            ],
+            "effects": {
+              "counsel": -3
+            },
+            "needs": [
+              "fact:gilles"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-sorted",
+            "label": "Concede it looks like a waiver",
+            "lines": [
+              "s4-06b.answer.player.04"
+            ],
+            "effects": {
+              "counsel": 2
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-difference",
+        "justice": "strathearn",
+        "after": "d-error",
+        "lines": [
+          "s4-06b.question.strathearn.01"
+        ],
+        "answers": [
+          {
+            "id": "a-habit",
+            "label": "She didn't overstate it",
+            "lines": [
+              "s4-06b.answer.player.05"
+            ],
+            "effects": {
+              "counsel": -4
+            },
+            "needs": [
+              "fact:trained"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-impact",
+            "label": "The impact alone carries it",
+            "lines": [
+              "s4-06b.answer.player.06"
+            ],
+            "effects": {
+              "counsel": -2
+            },
+            "needs": [
+              "fact:cruiser"
+            ],
+            "sway": 0
+          },
+          {
+            "id": "a-concede-balance",
+            "label": "Concede it might",
+            "lines": [
+              "s4-06b.answer.player.07"
+            ],
+            "effects": {
+              "counsel": 3
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-method",
+        "justice": "kalsi",
+        "after": "d-told",
+        "lines": [
+          "s4-06b.question.kalsi.01"
+        ],
+        "answers": [
+          {
+            "id": "a-here",
+            "label": "How it was done here",
+            "lines": [
+              "s4-06b.answer.player.08"
+            ],
+            "effects": {
+              "examiner": -5
+            },
+            "needs": [
+              "fact:examiner"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-common",
+            "label": "Without certainty, it proves little",
+            "lines": [
+              "s4-06b.answer.player.09"
+            ],
+            "effects": {
+              "examiner": -3
+            },
+            "needs": [
+              "fact:common"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-junk",
+            "label": "It's all unreliable",
+            "lines": [
+              "s4-06b.answer.player.10"
+            ],
+            "effects": {
+              "examiner": -1
+            },
+            "sway": -2
+          }
+        ]
+      },
+      {
+        "id": "q-finding",
+        "justice": "strathearn",
+        "after": "d-sky",
+        "lines": [
+          "s4-06b.question.strathearn.02"
+        ],
+        "answers": [
+          {
+            "id": "a-next-paragraph",
+            "label": "The next paragraph decides it",
+            "lines": [
+              "s4-06b.answer.player.11"
+            ],
+            "effects": {
+              "pointing": -5
+            },
+            "needs": [
+              "fact:sky"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-aside",
+            "label": "An aside, not the test",
+            "lines": [
+              "s4-06b.answer.player.12"
+            ],
+            "effects": {
+              "pointing": -2
+            },
+            "sway": 0
+          },
+          {
+            "id": "a-concede-loaded",
+            "label": "Concede the remark was wrong",
+            "lines": [
+              "s4-06b.answer.player.13"
+            ],
+            "effects": {
+              "pointing": 2
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-eh",
+        "justice": "kalsi",
+        "after": "c-question",
+        "lines": [
+          "s4-06b.question.kalsi.02"
+        ],
+        "answers": [
+          {
+            "id": "r-words",
+            "label": "The law needs a request",
+            "lines": [
+              "s4-06b.answer.duquette.01"
+            ],
+            "effects": {
+              "counsel": 3
+            },
+            "needs": [
+              "fact:eh"
+            ],
+            "sway": -1
+          },
+          {
+            "id": "r-concede-eh",
+            "label": "Concede it could be a request",
+            "lines": [
+              "s4-06b.answer.duquette.02"
+            ],
+            "effects": {
+              "counsel": -3
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-narrower",
+        "justice": "kalsi",
+        "after": "c-weight",
+        "lines": [
+          "s4-06b.question.kalsi.03"
+        ],
+        "answers": [
+          {
+            "id": "r-not-required",
+            "label": "She should have done it herself",
+            "lines": [
+              "s4-06b.answer.duquette.03"
+            ],
+            "effects": {
+              "examiner": 2
+            },
+            "sway": -1
+          },
+          {
+            "id": "r-no",
+            "label": "Admit it did not",
+            "lines": [
+              "s4-06b.answer.duquette.04"
+            ],
+            "effects": {
+              "examiner": -3
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-dressed",
+        "justice": "ivanova",
+        "after": "c-loaded",
+        "lines": [
+          "s4-06b.question.ivanova.02"
+        ],
+        "answers": [
+          {
+            "id": "r-the-words",
+            "label": "Her words show the test",
+            "lines": [
+              "s4-06b.answer.duquette.05"
+            ],
+            "effects": {
+              "pointing": 3
+            },
+            "needs": [
+              "fact:loaded"
+            ],
+            "sway": 0
+          },
+          {
+            "id": "r-concede-fact",
+            "label": "Concede it may be",
+            "lines": [
+              "s4-06b.answer.duquette.06"
+            ],
+            "effects": {
+              "pointing": -3
+            },
+            "sway": 1
+          }
+        ]
+      }
+    ]
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-06b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-06b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-06b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-06b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-06b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-06b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "s4-06b.recall.duquette.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:duquette:met"
+      ],
+      "unless": [
+        "memory:duquette:beaten"
+      ],
+      "lines": [
+        "s4-06b.recall.duquette.02"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-06b.outcome.strathearn.01",
+      "s4-06b.outcome.gilles.01",
+      "s4-06b.outcome.duquette.01"
+    ],
+    "partial": [
+      "s4-06b.outcome.strathearn.02",
+      "s4-06b.outcome.gilles.02",
+      "s4-06b.outcome.duquette.02"
+    ],
+    "loss": [
+      "s4-06b.outcome.strathearn.03",
+      "s4-06b.outcome.gilles.03",
+      "s4-06b.outcome.duquette.03"
+    ]
+  },
+  "memento": {
+    "id": "survey-stake",
+    "name": "A survey stake",
+    "description": "An orange-topped survey stake from the line between the Mireault and Boisclair quarters, pulled when the fence was finally rebuilt. Gilles's note with it: \"The line's where the surveyor says it is. Thanks for holding yours.\""
+  },
+  "lines": [
+    {
+      "id": "s4-06b.intake.player.01",
+      "speaker": "player",
+      "text": "A Crown appeal. The Crown can only appeal an acquittal on a question of law, and it has to show the error might have changed the verdict. Our job is to hold all three grounds."
+    },
+    {
+      "id": "s4-06b.intake.gilles.01",
+      "speaker": "gilles",
+      "text": "I said what that corporal wanted so I could go home and feed my cattle. I've told everybody that. I know how it sounds.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06b.intake.player.02",
+      "speaker": "player",
+      "text": "Their grounds: she was wrong to find a breach and to exclude the confession; wrong to exclude the firearms examiner; and wrong in law on the pointing count. Lose any one and you're tried again."
+    },
+    {
+      "id": "s4-06b.intake.gilles.02",
+      "speaker": "gilles",
+      "text": "A year of my life, and seventy thousand dollars I borrowed against the land. And they want to do it all again.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06b.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "\"I should phone my lawyer, eh?\" That's a man thinking out loud at two in the morning. It isn't a request, and the trial judge treated it as one."
+    },
+    {
+      "id": "s4-06b.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "The firearms examiner has done this work for nineteen years. Whatever its limits, the jury of one should have weighed it, not been denied it."
+    },
+    {
+      "id": "s4-06b.opening.duquette.03",
+      "speaker": "duquette",
+      "text": "Pointing a firearm doesn't need a loaded firearm. The trial judge said it did. That's an error of law, plain on the page."
+    },
+    {
+      "id": "s4-06b.lead.gilles.01",
+      "speaker": "gilles",
+      "text": "My dad put in that fence in 1971. I never wanted a fight over a fence. I wanted my field back.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06b.lead.player.01",
+      "speaker": "player",
+      "text": "Every line of the inquiry, weighed and written down. The Crown has to find an error in principle, not just a result it dislikes."
+    },
+    {
+      "id": "s4-06b.lead.player.02",
+      "speaker": "player",
+      "text": "\"I got a lawyer in Greyhorn.\" That's not thinking out loud. That's a man naming his lawyer. The Crown's factum stops one sentence short."
+    },
+    {
+      "id": "s4-06b.lead.player.03",
+      "speaker": "player",
+      "text": "An empty phone room for fifty minutes, and a choice framed as a lawyer or going home to his cattle. That isn't a waiver."
+    },
+    {
+      "id": "s4-06b.lead.player.04",
+      "speaker": "player",
+      "text": "He knew the rule, and a judge had already told him once. That's not a mistake in good faith. That's a habit."
+    },
+    {
+      "id": "s4-06b.lead.player.05",
+      "speaker": "player",
+      "text": "Told the answer before he looked, forty per cent of a bullet, no error rate, and wording his own lab had retired. That's what she kept out."
+    },
+    {
+      "id": "s4-06b.lead.player.06",
+      "speaker": "player",
+      "text": "She offered the Crown a narrower opinion and the Crown refused it. It can't now say she erred by not admitting one."
+    },
+    {
+      "id": "s4-06b.lead.player.07",
+      "speaker": "player",
+      "text": "Half the farms around Greyhorn own the same rifle. Without the examiner, a .308 proves almost nothing, which is why the Crown wants him back."
+    },
+    {
+      "id": "s4-06b.lead.player.08",
+      "speaker": "player",
+      "text": "\"Barrel to the sky.\" She acquitted because it wasn't pointed at him. The loaded remark is an aside. The Crown quoted the wrong paragraph."
+    },
+    {
+      "id": "s4-06b.lead.player.09",
+      "speaker": "player",
+      "text": "A grudge, not evidence. And this court doesn't retry the facts. Back to the record."
+    },
+    {
+      "id": "s4-06b.opening.player.01",
+      "speaker": "player",
+      "text": "The trial judge stated the right law on every ground. The Crown doesn't like how she weighed it. That's not an error of law."
+    },
+    {
+      "id": "s4-06b.opening.player.02",
+      "speaker": "player",
+      "text": "Her reasons should be read as a whole, as the Crown would insist if this were a conviction."
+    },
+    {
+      "id": "s4-06b.opening.player.03",
+      "speaker": "player",
+      "text": "\"I got a lawyer in Greyhorn.\" That's the sentence the Crown's factum leaves out. He asked, and he was told to wait."
+    },
+    {
+      "id": "s4-06b.opening.player.04",
+      "speaker": "player",
+      "text": "He was offered a lawyer or his cattle, at three in the morning. That isn't a waiver. It's a choice no one should be given."
+    },
+    {
+      "id": "s4-06b.opening.player.05",
+      "speaker": "player",
+      "text": "The examiner was told which rifle was the suspect's before he looked through the microscope. Then he found a match."
+    },
+    {
+      "id": "s4-06b.opening.player.06",
+      "speaker": "player",
+      "text": "\"To the exclusion of all other firearms.\" His own lab had stopped writing those words. He kept saying them in court."
+    },
+    {
+      "id": "s4-06b.closing.duquette.01",
+      "speaker": "duquette",
+      "text": "\"I should phone my lawyer, eh?\" Rising at the end. A question. The trial judge turned musing into a request, and the law requires a request."
+    },
+    {
+      "id": "s4-06b.closing.duquette.02",
+      "speaker": "duquette",
+      "text": "At the detachment he was asked, plainly, whether he still wanted a lawyer. He said let's get it sorted. A grown man made a choice."
+    },
+    {
+      "id": "s4-06b.closing.duquette.03",
+      "speaker": "duquette",
+      "text": "He told the corporal it was one shot, through the kitchen window, from the shelterbelt. Police had told no one that. A reliable confession to shooting a man, and the judge gave society's interest almost no weight."
+    },
+    {
+      "id": "s4-06b.closing.duquette.04",
+      "speaker": "duquette",
+      "text": "Nineteen years of experience. Any frailty in the examiner's opinion went to its weight. Excluding it entirely was an error of law."
+    },
+    {
+      "id": "s4-06b.closing.duquette.05",
+      "speaker": "duquette",
+      "text": "\"There is no evidence this rifle was loaded.\" Her words. The offence doesn't need a loaded rifle. She applied the wrong test."
+    },
+    {
+      "id": "s4-06b.closing.player.01",
+      "speaker": "player",
+      "text": "\"I should phone my lawyer, eh? I got a lawyer in Greyhorn.\" The second sentence is on the audio. A man who names his lawyer is asking for him, and \"plenty of time for that\" was the answer."
+    },
+    {
+      "id": "s4-06b.closing.player.02",
+      "speaker": "player",
+      "text": "She weighed the seriousness of the breach, its impact on him and society's interest, each one, and then all three together. This court defers to that balance unless she made an error in principle. The Crown hasn't shown one."
+    },
+    {
+      "id": "s4-06b.closing.player.03",
+      "speaker": "player",
+      "text": "The corporal knew the rule, had been told once before by a judge, and said \"I've always done it this way.\" That's why the breach was serious, and the trial judge said so."
+    },
+    {
+      "id": "s4-06b.closing.player.04",
+      "speaker": "player",
+      "text": "Told the suspect's rifle before he looked, a forty per cent fragment, no error rate, and wording his own lab had dropped. A gatekeeper is allowed to keep that out."
+    },
+    {
+      "id": "s4-06b.closing.player.05",
+      "speaker": "player",
+      "text": "The trial judge offered the Crown a narrower opinion. The Crown said, \"the opinion as given, or nothing.\" It got what it asked for."
+    },
+    {
+      "id": "s4-06b.closing.player.06",
+      "speaker": "player",
+      "text": "Read one more paragraph. She wasn't satisfied it was pointed at Mr. Boisclair at all: \"barrel to the sky\", on his own evidence. That's a finding of fact, and the Crown can't appeal a finding of fact."
+    },
+    {
+      "id": "s4-06b.dissent.strathearn.01",
+      "speaker": "strathearn",
+      "text": "I would have decided this the other way. The question I kept coming back to was whether any error, if there was one, could have made a difference to the verdict."
+    },
+    {
+      "id": "s4-06b.dissent.kalsi.01",
+      "speaker": "kalsi",
+      "text": "I part company with my colleagues, and I'll say why plainly: I'd have deferred to the judge who heard the examiner, the corporal and the audio, and I'd have weighed the science as she did."
+    },
+    {
+      "id": "s4-06b.dissent.ivanova.01",
+      "speaker": "ivanova",
+      "text": "I spent twenty years as a Crown. I know what a reliable confession looks like and what it costs to lose one. On this record I reach a different result from the majority."
+    },
+    {
+      "id": "s4-06b.question.ivanova.01",
+      "speaker": "ivanova",
+      "text": "At the detachment he was asked if he still wanted a lawyer, counsel, and he said let's get it sorted. Why isn't that a waiver?"
+    },
+    {
+      "id": "s4-06b.answer.player.01",
+      "speaker": "player",
+      "text": "Because the question was \"that lawyer, or get this sorted and get you home by chores\", Justice, with the phone room empty for fifty minutes. A waiver has to be free and informed. He was offered his cattle."
+    },
+    {
+      "id": "s4-06b.answer.player.02",
+      "speaker": "player",
+      "text": "A waiver after a request has to be clear and fully informed, Justice. \"I guess let's get it sorted\" from a man told to wait isn't that."
+    },
+    {
+      "id": "s4-06b.answer.player.03",
+      "speaker": "player",
+      "text": "The only lawyer he'd ever had did the title on his land, Justice. No one told him he could stop and wait for him. He thought getting it sorted was the only way home."
+    },
+    {
+      "id": "s4-06b.answer.player.04",
+      "speaker": "player",
+      "text": "On its own words it could look like one, Justice. I rely on what came before it."
+    },
+    {
+      "id": "s4-06b.question.strathearn.01",
+      "speaker": "strathearn",
+      "text": "Suppose she overstated how serious the breach was. Would the balance have come out differently?"
+    },
+    {
+      "id": "s4-06b.answer.player.05",
+      "speaker": "player",
+      "text": "She didn't overstate it, Chief Justice. The corporal had been told by another judge two years before, and said he'd always done it this way. Whatever that is, it isn't good faith."
+    },
+    {
+      "id": "s4-06b.answer.player.06",
+      "speaker": "player",
+      "text": "The impact on him alone would carry it, Chief Justice: a confession taken while he was being kept from a lawyer he'd named."
+    },
+    {
+      "id": "s4-06b.answer.player.07",
+      "speaker": "player",
+      "text": "It might, Chief Justice. It's a balance, and balances can tip."
+    },
+    {
+      "id": "s4-06b.question.kalsi.01",
+      "speaker": "kalsi",
+      "text": "Counsel, was the problem the science of firearms comparison, or how this examiner did it here?"
+    },
+    {
+      "id": "s4-06b.answer.player.08",
+      "speaker": "player",
+      "text": "How it was done here, Justice. A narrower opinion from a blind comparison might well have been admissible. This was a fragment, a suspect's rifle named in advance, and a certainty his own lab wouldn't put in writing."
+    },
+    {
+      "id": "s4-06b.answer.player.09",
+      "speaker": "player",
+      "text": "Without the certainty, Justice, it proves very little: half the farms around Greyhorn own a .308. The overstatement was the whole of its value."
+    },
+    {
+      "id": "s4-06b.answer.player.10",
+      "speaker": "player",
+      "text": "The whole field is unreliable, Justice."
+    },
+    {
+      "id": "s4-06b.question.strathearn.02",
+      "speaker": "strathearn",
+      "text": "She did write that there was no evidence the rifle was loaded. Why isn't that the error the Crown says it is?"
+    },
+    {
+      "id": "s4-06b.answer.player.11",
+      "speaker": "player",
+      "text": "Because the next paragraph decides the count on its own, Chief Justice: not pointed at him at all. Even without the loaded remark, the verdict would be the same."
+    },
+    {
+      "id": "s4-06b.answer.player.12",
+      "speaker": "player",
+      "text": "It was an aside, Chief Justice, not the test she applied."
+    },
+    {
+      "id": "s4-06b.answer.player.13",
+      "speaker": "player",
+      "text": "The remark was wrong in law, Chief Justice. I say it didn't matter."
+    },
+    {
+      "id": "s4-06b.question.kalsi.02",
+      "speaker": "kalsi",
+      "text": "Mr. Duquette, \"eh\" at two in the morning in the back of a cruiser. What else did you expect a farmer to say?"
+    },
+    {
+      "id": "s4-06b.answer.duquette.01",
+      "speaker": "duquette",
+      "text": "I expected him to ask, Justice. The law needs a request the officer can recognize, and the corporal didn't recognize one."
+    },
+    {
+      "id": "s4-06b.answer.duquette.02",
+      "speaker": "duquette",
+      "text": "It could be read as a request, Justice. I say it wasn't the only reading."
+    },
+    {
+      "id": "s4-06b.question.kalsi.03",
+      "speaker": "kalsi",
+      "text": "Mr. Duquette, did the Crown ask the trial judge to admit a narrower opinion?"
+    },
+    {
+      "id": "s4-06b.answer.duquette.03",
+      "speaker": "duquette",
+      "text": "A gatekeeper can trim an opinion herself, Justice. She didn't need the Crown's permission."
+    },
+    {
+      "id": "s4-06b.answer.duquette.04",
+      "speaker": "duquette",
+      "text": "It did not, Justice."
+    },
+    {
+      "id": "s4-06b.question.ivanova.02",
+      "speaker": "ivanova",
+      "text": "Mr. Duquette, isn't this a finding of fact dressed up as an error of law?"
+    },
+    {
+      "id": "s4-06b.answer.duquette.05",
+      "speaker": "duquette",
+      "text": "Her own words show the test she applied, Justice. A loaded firearm. That's law, not fact."
+    },
+    {
+      "id": "s4-06b.answer.duquette.06",
+      "speaker": "duquette",
+      "text": "It may be read that way, Justice."
+    },
+    {
+      "id": "s4-06b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "When the Crown quotes the record, read the sentence after the quote. It's usually the one they left out for a reason."
+    },
+    {
+      "id": "s4-06b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "A Crown appeal from an acquittal is on law alone. Every time they argue the facts, say so."
+    },
+    {
+      "id": "s4-06b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Kalsi spent fifteen years at Legal Aid. He'll ask you about the science before he asks you anything else. Know the examiner's cross cold."
+    },
+    {
+      "id": "s4-06b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "Police are taught to hold off once someone asks for a lawyer. If this corporal knew that, the breach is serious. Find out what he knew."
+    },
+    {
+      "id": "s4-06b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Find out what the Crown asked for at trial. You can't appeal a judge for refusing what you never asked for."
+    },
+    {
+      "id": "s4-06b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "On a respondent's side, you don't need to win. You need the trial judge to have been allowed to decide. Defend her, not him."
+    },
+    {
+      "id": "s4-06b.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "You again. This time I'm the one asking for a do-over. Enjoy it, Counsel. It won't last."
+    },
+    {
+      "id": "s4-06b.recall.duquette.02",
+      "speaker": "duquette",
+      "text": "Counsel. No jury to play to today, they tell me. I'll manage."
+    },
+    {
+      "id": "s4-06b.outcome.strathearn.01",
+      "speaker": "strathearn",
+      "text": "The appeal is dismissed. The acquittals stand."
+    },
+    {
+      "id": "s4-06b.outcome.gilles.01",
+      "speaker": "gilles",
+      "text": "That's it? It's over? I'll be home by chores.",
+      "emotion": "happy"
+    },
+    {
+      "id": "s4-06b.outcome.duquette.01",
+      "speaker": "duquette",
+      "text": "She was right and I knew it, Counsel. The Crown still has to ask. Somebody put a bullet through a man's kitchen window."
+    },
+    {
+      "id": "s4-06b.outcome.strathearn.02",
+      "speaker": "strathearn",
+      "text": "The appeal is allowed in part. The acquittal on attempted murder stands. There will be a new trial on the count of pointing a firearm."
+    },
+    {
+      "id": "s4-06b.outcome.gilles.02",
+      "speaker": "gilles",
+      "text": "The fence thing. They want to try me again over the fence thing. Fine. Let him tell it again.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06b.outcome.duquette.02",
+      "speaker": "duquette",
+      "text": "The shooting's done, Counsel. The fence line I'll take. I'd rather have had the other."
+    },
+    {
+      "id": "s4-06b.outcome.strathearn.03",
+      "speaker": "strathearn",
+      "text": "The appeal is allowed. The acquittals are set aside and a new trial is ordered."
+    },
+    {
+      "id": "s4-06b.outcome.gilles.03",
+      "speaker": "gilles",
+      "text": "Another year. Another loan against the land. All of it again.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06b.outcome.duquette.03",
+      "speaker": "duquette",
+      "text": "A new trial, Counsel. Whatever the trial judge lets in this time, I'll be there for it."
+    }
+  ]
+}

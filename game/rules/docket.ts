@@ -15,7 +15,8 @@ export interface DocketCase {
 
 export interface SlotInfo {
   id: string;
-  options: { id: string; title: string; difficulty: number; charge: string; summary: string }[];
+  /** `referredTo`: stage 4, who takes the file outside the firm if it's passed (a conflict of interest). */
+  options: { id: string; title: string; difficulty: number; charge: string; summary: string; referredTo?: string }[];
   /** Once picked: the file the colleague took, and how they did. */
   passed?: { id: string; title: string; outcome: 'win' | 'partial' | 'loss'; by: string };
 }

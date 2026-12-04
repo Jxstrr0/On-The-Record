@@ -5,7 +5,8 @@
 //     from packs),
 //   - the front of the folder: whatever needs you now (the case in
 //     progress, the next file, two files to choose from, a junior or a
-//     hire to pick, a stage review), or the file you tapped,
+//     hire to pick, a stage review, the career's ending once stage 4 is
+//     over), or the file you tapped,
 //   - a grid of file tabs for the stage, stamped with each result.
 //
 // Opened from the home screen's Continue (game/ui/home.ts), and where a
@@ -52,6 +53,8 @@ export interface DocketOptions {
   onChooseMentor: (juniorId: string) => void;
   /** Stage 4: the founder's own firm; null before it opens. */
   firm: FirmView | null;
+  /** The career's ending, once the last stage is over (game/rules/ending.ts); null before. */
+  ending: EndingView | null;
   /** Extra files from packs (DLC). */
   packs: PackSection[];
   /** Back to the home screen. */
@@ -90,8 +93,25 @@ export function briefOf(c: CaseFile): CaseBrief {
   };
 }
 
+/** The career's ending, as the docket shows it. */
+export interface EndingView {
+  /** The title the career ends on: "Managing partner". */
+  title: string;
+  tier: 'founder' | 'named' | 'managing';
+  /** Late promotions held the ending below what firm health earned. */
+  capped: boolean;
+  /** A paragraph of what became of the firm (not voiced). */
+  epilogue: string;
+  lines: { speaker: string; text: string }[];
+}
+
 /** Stage 4: the founder's own firm, as the docket shows it (game/rules/practice.ts). */
 export interface FirmView {
+  /** The name the founder gave the firm, once given. */
+  name: string | null;
+  /** Longest name allowed, in characters. */
+  nameMax: number;
+  onName: (name: string) => void;
   health: Health;
   /** Firm health needed for the next title, if there is one. */
   nextTitle: { title: string; at: number } | null;
@@ -146,9 +166,10 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
   const stages = sections.filter((s): s is Extract<Section, { kind: 'stage' }> => s.kind === 'stage');
   const reviewOf = (stage: number) => sections.find((s): s is Extract<Section, { kind: 'review' }> => s.kind === 'review' && s.review.stage === stage)?.review ?? null;
   const secondOf = (stage: number) => sections.find((s): s is Extract<Section, { kind: 'second-chance' }> => s.kind === 'second-chance' && s.stage === stage)?.entries ?? [];
-  const allEntries = sections.flatMap((s) => (s.kind === 'review' ? [] : s.entries));
+  const endingOf = (stage: number) => sections.find((s): s is Extract<Section, { kind: 'ending' }> => s.kind === 'ending' && s.review.stage === stage)?.review ?? null;
+  const allEntries = sections.flatMap((s) => (s.kind === 'review' || s.kind === 'ending' ? [] : s.entries));
   const stageOfEntry = (id: string): number | null => {
-    for (const s of sections) if (s.kind !== 'review' && s.entries.some((e) => e.id === id)) return s.stage;
+    for (const s of sections) if (s.kind !== 'review' && s.kind !== 'ending' && s.entries.some((e) => e.id === id)) return s.stage;
     return null;
   };
   const savedEntry = saved ? allEntries.find((e) => e.id === saved.caseId) : undefined;
@@ -269,13 +290,19 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     const slot = c.slot!;
     const open = c.status === 'open' && !waiting;
     const own = !!firm && stage >= 4;
+    // A conflict of interest: the firm can act for only one of them, so the other goes outside the firm.
+    const conflict = own && slot.options.some((o) => o.referredTo);
     const kicker = own ? `Case ${c.number} · two clients want you` : `Case ${c.number} · two files on your desk`;
-    const rule = own
-      ? 'Take one. The other client goes to the firm, and you can’t swap back.'
-      : `Take one. ${opts.path === 'defence' ? 'A colleague' : 'Another Crown'} takes the other, and you can’t swap back.`;
-    const ask = own
-      ? (title: string) => `Take ${title}? The other client goes to the firm, and you can't swap back.`
-      : (title: string) => `Take ${title}? The other file goes to a colleague, and you can't swap back.`;
+    const rule = conflict
+      ? 'The firm can act for only one of them: take one, and the other goes to outside counsel. You can’t swap back.'
+      : own
+        ? 'Take one. The other client goes to the firm, and you can’t swap back.'
+        : `Take one. ${opts.path === 'defence' ? 'A colleague' : 'Another Crown'} takes the other, and you can’t swap back.`;
+    const ask = conflict
+      ? (title: string) => `Take ${title}? The other client goes outside the firm, and you can't swap back.`
+      : own
+        ? (title: string) => `Take ${title}? The other client goes to the firm, and you can't swap back.`
+        : (title: string) => `Take ${title}? The other file goes to a colleague, and you can't swap back.`;
     return [
       el('p', { class: 'kicker' }, kicker),
       el('p', { class: 'folder__sub' }, c.status === 'locked' ? `Opens when case ${c.number - 1} is finished.` : waiting && c.status === 'open' ? waiting : rule),
@@ -375,7 +402,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       f.nextTitle ? el('span', { class: 'meter__bar', style: `left:${f.nextTitle.at}%` }) : null,
     );
     const head: (Node | null)[] = [
-      el('p', { class: 'kicker' }, 'Your firm'),
+      el('p', { class: 'kicker' }, f.name ?? 'Your firm'),
       el('h2', { class: 'folder__title' }, `${f.health.title} · health ${f.health.value}`),
       health,
       el('p', { class: 'folder__note' }, f.nextTitle ? `${f.nextTitle.title} at ${f.nextTitle.at}. ` : '', 'Your own wins count most; the files your firm takes count too.'),
@@ -408,10 +435,11 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
           ...hiring.staff.map((s) => {
             // Prep days add up (to a cap); a second chair or a reader of the room doesn't double.
             const same = s.perk && s.perk !== 'prep-day' && opts.mentor?.perk === s.perk ? ` Your junior, ${opts.mentor.name}, already does this for you.` : '';
-            return option(s.name, `${STAFF_KIND[s.kind]}, ${s.role}`, s.pitch + same, () => [
+            const role = `${s.role.charAt(0).toUpperCase()}${s.role.slice(1)}`;
+            return option(s.name, role, s.pitch + same, () => [
               el('p', { class: 'kicker' }, 'Room for one more'),
               el('h2', { class: 'folder__title' }, s.name),
-              el('p', { class: 'folder__note' }, `${STAFF_KIND[s.kind]}, ${s.role}`),
+              el('p', { class: 'folder__note' }, role),
               el('p', { class: 'folder__quote' }, `“${f.staffLine(s.lines[0] ?? '')}”`),
               el('p', { class: 'folder__sub' }, s.pitch + same),
               el(
@@ -437,8 +465,24 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       ...head,
       f.focus ? el('p', { class: 'folder__sub' }, `Known for: ${f.focus.label}.`) : null,
       el('p', { class: 'folder__sub' }, f.team.length ? `On staff: ${f.team.map((s) => `${s.name} (${STAFF_KIND[s.kind].toLowerCase()})`).join(', ')}.` : 'No one on staff yet. A contract lawyer takes the clients you pass.'),
+      firmNameForm(f),
     ];
   };
+
+  /** The career is over: the title it ends on, what became of the firm, and the last words. */
+  const endingFront = (r: Review, e: EndingView): (Node | null)[] => [
+    el('p', { class: 'kicker' }, 'The end of your career'),
+    el('h2', { class: 'folder__title' }, e.title),
+    el(
+      'p',
+      { class: 'folder__note' },
+      `Stage ${r.stage}: ${r.points} of ${r.max} points. Make-or-break: ${r.makeOrBreak.title}, ${OUTCOME_WORD[r.result.outcome].toLowerCase()}.`,
+      e.capped ? ' Firm health earned more, but the years you were promoted late held it back.' : '',
+    ),
+    el('p', { class: 'folder__sub' }, e.epilogue),
+    el('div', { class: 'folder__talk' }, ...e.lines.map((l) => el('p', {}, el('b', {}, `${l.speaker}: `), l.text))),
+    el('p', { class: 'folder__note' }, 'Your record stays as it is. Replay any case for practice, or start a new career from Your record.'),
+  ];
 
   // ---- the parts that redraw when a tab or file is tapped ----
   const tabsNav = el('div', { class: 'folder__tabs', role: 'tablist', 'aria-label': 'Your docket' });
@@ -531,16 +575,19 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       const stage = tab.stage;
       const sec = stages.find((s) => s.stage === stage)!;
       const review = reviewOf(stage);
+      const ending = opts.ending ? endingOf(stage) : null;
       const second = secondOf(stage);
       const entries = [...sec.entries, ...second];
       // What the front shows: the tapped file, else what needs you in this stage.
       const tapped = focus.kind === 'entry' ? entries.find((e) => e.id === (focus as { id: string }).id) : undefined;
       const here = current && entries.includes(current) ? current : undefined;
       const blocking = stage === currentStage && opts.juniors ? opts.juniors : null;
-      if (focus.kind === 'review' && review) frontParts = reviewFront(review);
+      if (focus.kind === 'review' && ending && opts.ending) frontParts = endingFront(ending, opts.ending);
+      else if (focus.kind === 'review' && review) frontParts = reviewFront(review);
       else if (tapped) frontParts = entryFront(tapped, stage, second.includes(tapped) ? 'Second-chance file' : `Case ${tapped.number} of ${sec.planned}`);
       else if (blocking) frontParts = mentorFront(blocking);
       else if (here) frontParts = entryFront(here, stage, second.includes(here) ? 'Second-chance file · on your desk' : `Case ${here.number} of ${sec.planned} · on your desk`);
+      else if (ending && opts.ending) frontParts = endingFront(ending, opts.ending);
       else if (review && !second.some((e) => e.status !== 'done')) frontParts = reviewFront(review);
       else if (!sec.open) {
         frontParts = [
@@ -569,6 +616,14 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       );
       const unwritten = sec.planned - sec.entries.length;
       if (unwritten > 0) tiles.push(el('div', { class: 'folder__file folder__file--unwritten' }, el('b', {}, unwritten === 1 ? `Case ${sec.planned}` : `Cases ${sec.entries.length + 1}–${sec.planned}`), el('span', {}, 'Being written')));
+      if (ending && opts.ending) {
+        tiles.push(
+          fileTab('Ending', opts.ending.title, focus.kind === 'review', 'folder__file--review', () => {
+            focus = { kind: 'review', stage };
+            draw();
+          }),
+        );
+      }
       if (review) {
         tiles.push(
           fileTab('Review', review.promoted || opts.progress.late.includes(stage) ? 'Promoted' : 'Passed over', focus.kind === 'review', 'folder__file--review', () => {
@@ -631,4 +686,22 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     ),
   );
   draw();
+}
+
+/** Name the firm (or rename it). The name shows on the docket and in the ending; voiced lines say "the firm". */
+function firmNameForm(firm: FirmView): HTMLElement {
+  const input = el('input', { id: 'firm-name', type: 'text', maxlength: String(firm.nameMax), autocomplete: 'off', placeholder: 'e.g. Carrow Street Defence' }) as HTMLInputElement;
+  input.value = firm.name ?? '';
+  const form = el(
+    'form',
+    { class: 'firm__name' },
+    el('label', { for: 'firm-name' }, firm.name ? 'Firm name' : 'Name your firm'),
+    input,
+    el('button', { class: 'btn', type: 'submit' }, firm.name ? 'Rename' : 'Save name'),
+  );
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (input.value.trim()) firm.onName(input.value);
+  });
+  return form;
 }

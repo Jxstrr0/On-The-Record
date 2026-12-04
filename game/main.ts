@@ -3,13 +3,15 @@
 // case in progress or the docket of each path's cases; the 3D office and
 // the record and saves screen hang off both (see docs/STATUS.md).
 import stages from '../cases/career/stages.json';
-import { progress, type Review } from './rules/promotion.ts';
+import endings from '../cases/career/endings.json';
+import { endingFor, endingLines, type EndingScenes } from './rules/ending.ts';
+import { progress, type Progress, type Review } from './rules/promotion.ts';
 import type { CaseFile } from './rules/types.ts';
 import { TUNING } from './rules/tuning.ts';
 import { CATALOG, FIRM } from './cases.ts';
 import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
-import { AREAS, canChooseFocus, chooseFocus, focusOf, hire, hired, hireable } from './rules/practice.ts';
-import { briefOf, type FirmView } from './ui/docket.ts';
+import { AREAS, canChooseFocus, chooseFocus, FIRM_NAME_MAX, firmName, focusOf, hire, hired, hireable, nameFirm } from './rules/practice.ts';
+import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
 import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
@@ -41,6 +43,22 @@ const reviewScene = (path: CareerPath) => (r: Review, late: boolean) => {
   const ids = SCENES.reviews[path]?.[String(r.stage)]?.[late ? 'late' : r.promoted ? 'promoted' : 'passed-over'] ?? [];
   return ids.flatMap((id) => SCENES.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
 };
+const ENDINGS = endings as EndingScenes;
+
+/** The career's ending once the last stage is over (game/rules/ending.ts); null before. */
+function endingView(career: ReturnType<typeof loadCareer>, prog: Progress): EndingView | null {
+  const sec = prog.sections.find((x) => x.kind === 'ending');
+  const health = CATALOG.health(career);
+  if (!sec || sec.kind !== 'ending' || !health) return null;
+  const e = endingFor(sec.review, health, prog.late);
+  const tier = ENDINGS.tiers[e.tier];
+  // The epilogue names the firm when it has a name ("{firm} takes the whole top floor").
+  const name = firmName(career);
+  const epilogue = tier.epilogue.replace(/(^|\. )\{firm\}/g, (_m, lead: string) => `${lead}${name ?? 'Your firm'}`).replaceAll('{firm}', name ?? 'your firm');
+  const lines = endingLines(ENDINGS, e, career.path).flatMap((id) => ENDINGS.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
+  return { title: tier.title, tier: e.tier, capped: e.capped, epilogue, lines };
+}
+
 const app = document.getElementById('app');
 
 /** The case in progress on this career, if any. */
@@ -125,7 +143,8 @@ function docket(): void {
       if (chooseMentor(career, id, FIRM)) saveCareer(career);
       docket();
     },
-    firm: firmView(career, prog.stage),
+    firm: firmView(career, prog.stage, prog.finished === true),
+    ending: endingView(career, prog),
     packs: CATALOG.packSections(career, prog.stage).filter((p) => p.cases.length),
     onHome: home,
   });
@@ -133,7 +152,7 @@ function docket(): void {
 }
 
 /** Stage 4: the founder's own firm on the docket (game/rules/practice.ts); null before it opens. */
-function firmView(career: ReturnType<typeof loadCareer>, stage: number): FirmView | null {
+function firmView(career: ReturnType<typeof loadCareer>, stage: number, finished: boolean): FirmView | null {
   const practice = FIRM.practice;
   const health = CATALOG.health(career);
   if (!practice || !health || stage < practice.opensAt) return null;
@@ -141,6 +160,12 @@ function firmView(career: ReturnType<typeof loadCareer>, stage: number): FirmVie
   const focus = focusOf(career);
   const phase = CATALOG.firmPhase(career);
   return {
+    name: firmName(career) ?? null,
+    nameMax: FIRM_NAME_MAX,
+    onName: (name) => {
+      if (nameFirm(career, name)) saveCareer(career);
+      docket();
+    },
     health,
     nextTitle: health.value < P.named ? { title: 'Named partner', at: P.named } : health.value < P.managing ? { title: 'Managing partner', at: P.managing } : null,
     focus: focus ? { area: focus, label: practice.focus[focus].label } : null,
@@ -150,7 +175,8 @@ function firmView(career: ReturnType<typeof loadCareer>, stage: number): FirmVie
       docket();
     },
     team: hired(career, practice, CATALOG.allSlots(career.path)),
-    hiring: phase ? { slotId: phase.id, staff: hireable(career, practice) } : null,
+    // No hire once the career is over: there are no more files to help on.
+    hiring: phase && !finished ? { slotId: phase.id, staff: hireable(career, practice) } : null,
     staffLine: (id) => FIRM.lines.find((l) => l.id === id)?.text ?? '',
     onHire: (slotId, staffId) => {
       if (hire(career, slotId, staffId, practice)) saveCareer(career);

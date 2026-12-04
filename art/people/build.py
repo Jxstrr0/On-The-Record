@@ -56,6 +56,35 @@ KEEP = [
     "AK_36_MouthPressLeft", "AK_37_MouthPressRight",
 ]
 
+# Background people (jurors, `"background": true` in cast.json) never speak
+# and are seen from across the room: they keep only blinks and a few brow and
+# mouth shapes for reactions, only the seated clip, and smaller textures, so
+# twelve of them cost about what four of the speaking cast do.
+BACKGROUND_KEEP = [
+    "AK_09_EyeBlinkLeft", "AK_10_EyeBlinkRight",
+    "AK_01_BrowDownLeft", "AK_02_BrowDownRight", "AK_03_BrowInnerUp",
+    "AK_30_MouthFrownLeft", "AK_31_MouthFrownRight", "AK_44_MouthSmileLeft", "AK_45_MouthSmileRight",
+]
+BACKGROUND_CLIPS = ["sit"]
+BACKGROUND_TEX = 512
+
+# Robes (counsel and judges in King's Bench and the Court of Appeal; suits
+# in Provincial Court, docs/bible/WORLD.md). A robe is a second skinned mesh
+# in the same file, `<id>_robe`, hidden until a robed court shows it: the
+# body's own clothes (torso, arms, thighs) cut out, pushed a little way out
+# and made black wool, with a white collar band and the two white tabs at the
+# throat. It moves on the same bones, so every clip and pose fits it.
+# `"robe": true` in cast.json.
+# Bones the gown covers; anything else (head, neck, hands, feet) is cut away.
+ROBE_BONES = ("Pelvis", "Spine", "Clavicle", "UpperArm", "Forearm", "Thigh", "Calf")
+ROBE_HEM = 0.34  # metres off the floor: the gown stops at mid-calf
+ROBE_GAP = 0.014  # metres off the suit
+SLEEVE_GAP = 0.04  # the gown's wide sleeves stand further off the forearm
+HEM_FLARE = 0.035  # and the skirt widens towards the hem
+ROBE_BLACK = (0.014, 0.014, 0.017)  # linear; the lit black of a wool gown
+ROBE_SILK = (0.02, 0.02, 0.024)  # the silk facings down the front: glossier
+ROBE_WHITE = (0.78, 0.77, 0.74)
+
 # Motion capture clips (Rocketbox Animations, in-place versions).
 # (game name, file, first frame, last frame): long takes are trimmed.
 # "{s}" is the body's clip set: "f" (female) or "m" (male) takes.
@@ -131,9 +160,12 @@ def rebuild_materials(mesh: bpy.types.Object, tex_dir: str, size: int) -> None:
         nt = mat.node_tree
         bsdf = nt.nodes["Principled BSDF"]
         bsdf.inputs["Roughness"].default_value = 0.6
-        if prefix.endswith("_opacity"):
-            # eyelashes, brows and hair cards: colour and coverage in one PNG
-            img = texture(fetch(f"{tex_dir}/{prefix}_color.tga"), size, "PNG")
+        if prefix.endswith("_opacity") or prefix.endswith("_glasses"):
+            # eyelashes, brows and hair cards: colour and coverage in one PNG.
+            # Glasses (frames and see-through lenses) work the same way, but
+            # their file is named <prefix>_opacity_color.
+            name = f"{prefix}_opacity" if prefix.endswith("_glasses") else prefix
+            img = texture(fetch(f"{tex_dir}/{name}_color.tga"), size, "PNG")
             node = nt.nodes.new("ShaderNodeTexImage")
             node.image = img
             nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
@@ -156,18 +188,163 @@ def rebuild_materials(mesh: bpy.types.Object, tex_dir: str, size: int) -> None:
         mat.name = prefix
 
 
-def trim_shape_keys(mesh: bpy.types.Object) -> list[str]:
+def add_robe(arm: bpy.types.Object, mesh: bpy.types.Object, pid: str) -> None:
+    """The gown, collar band and tabs (see ROBE_BONES above)."""
+    import bmesh
+
+    scale = mesh.matrix_world.to_scale()[0]  # Rocketbox meshes are in centimetres
+    robe = mesh.copy()
+    robe.data = mesh.data.copy()
+    robe.name = robe.data.name = f"{pid}_robe"
+    for c in mesh.users_collection:
+        c.objects.link(robe)
+    robe.shape_key_clear()
+    me = robe.data
+
+    # The body's normal map gives the gown the suit's creases for free.
+    body_mat = next(m for m in me.materials if m.name.endswith("_body"))
+    normal_img = next(
+        n.image for n in body_mat.node_tree.nodes
+        if n.type == "TEX_IMAGE" and n.image and n.image.colorspace_settings.name == "Non-Color"
+    )
+
+    def cloth(name: str, colour: tuple, rough: float, folds: bool) -> bpy.types.Material:
+        mat = bpy.data.materials.new(name)
+        mat.use_nodes = True
+        nt = mat.node_tree
+        bsdf = nt.nodes["Principled BSDF"]
+        bsdf.inputs["Base Color"].default_value = (*colour, 1)
+        bsdf.inputs["Roughness"].default_value = rough
+        if folds:
+            tex = nt.nodes.new("ShaderNodeTexImage")
+            tex.image = normal_img
+            nmap = nt.nodes.new("ShaderNodeNormalMap")
+            nt.links.new(tex.outputs["Color"], nmap.inputs["Color"])
+            nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+        mat["kind"] = "robe"
+        return mat
+
+    me.materials.clear()
+    me.materials.append(cloth("robe_black", ROBE_BLACK, 0.85, True))
+    me.materials.append(cloth("robe_white", ROBE_WHITE, 0.6, False))
+    me.materials.append(cloth("robe_silk", ROBE_SILK, 0.32, False))
+
+    names = {g.index: g.name for g in robe.vertex_groups}
+
+    def weights(v) -> dict[str, float]:
+        return {names[g.group]: g.weight for g in v.groups if g.weight > 0}
+
+    def share(w: dict[str, float], parts: tuple[str, ...]) -> float:
+        return sum(x for n, x in w.items() if any(p in n for p in parts)) / (sum(w.values()) or 1)
+
+    # Keep a vertex the gown would cover: mostly on its bones and above the
+    # hem. Both materials count: the shirt and tie are part of the head's.
+    to_world = robe.matrix_world
+    covered = {
+        v.index for v in me.vertices
+        if share(weights(v), ROBE_BONES) > 0.6 and (to_world @ v.co).z > ROBE_HEM
+    }
+    keep_faces = [p.index for p in me.polygons if all(i in covered for i in p.vertices)]
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    keep = set(keep_faces)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in keep], context="FACES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    for f in bm.faces:
+        f.material_index = 0
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    # Push out along the normal: further on the sleeves, and more towards the
+    # hem. Each leg's inner side is drawn in to the middle so the two legs
+    # read as one skirt. The weights came through the cut, so they're read
+    # again here.
+    neck = arm.matrix_world @ arm.data.bones["Bip01 Neck"].head_local
+    hips = arm.matrix_world @ arm.data.bones["Bip01 Pelvis"].head_local
+    inv = to_world.inverted()
+    normals = [(to_world.to_3x3() @ v.normal).normalized() for v in me.vertices]
+    collar = set()
+    for v in me.vertices:
+        w = weights(v)
+        n = normals[v.index]
+        p = to_world @ v.co
+        if share(w, ("Neck",)) > 0.03:
+            collar.add(v.index)  # the ring round the neck: kept close, white
+            p += n * 0.004
+        else:
+            sleeve = share(w, ("Forearm",)) * (SLEEVE_GAP - ROBE_GAP) + share(w, ("UpperArm",)) * 0.006
+            p += n * (ROBE_GAP + sleeve)
+            leg = share(w, ("Thigh", "Calf"))
+            if leg > 0.5 and p.z < hips.z:
+                side = 1 if p.x > hips.x else -1
+                drop = (hips.z - p.z) / max(hips.z - ROBE_HEM, 0.1)
+                flat = Vector((n.x, n.y, 0))
+                if flat.length > 0:
+                    p += flat.normalized() * HEM_FLARE * drop
+                inward = max(0.0, -n.x * side)
+                if inward > 0.2:
+                    p.x = hips.x + side * 0.004 + (p.x - hips.x - side * 0.004) * (1 - min(1.0, inward * 1.4))
+        v.co = inv @ p
+    for poly in me.polygons:
+        if all(i in collar for i in poly.vertices):
+            poly.material_index = 1
+            continue
+        c = to_world @ poly.center
+        if c.y < hips.y and abs(c.x - neck.x) < 0.075 and ROBE_HEM < c.z < neck.z - 0.06 and normals[poly.vertices[0]].y < -0.3:
+            poly.material_index = 2  # the facings
+
+    # The tabs: two white bands hanging from the throat, a little apart at
+    # the bottom, laid on the gown's front (the avatars face -y).
+    front = [to_world @ v.co for v in me.vertices if abs((to_world @ v.co).x - neck.x) < 0.06]
+
+    def front_y(x: float, z: float) -> float:
+        near = [q.y for q in front if abs(q.z - z) < 0.03 and abs(q.x - x) < 0.03]
+        return (min(near) if near else neck.y - 0.08) - 0.006
+
+    top = neck.z - 0.025
+    length = 0.11
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    deform = bm.verts.layers.deform.verify()
+    spine2 = robe.vertex_groups["Bip01 Spine2"].index
+    for side in (-1, 1):
+        rows = []
+        for t in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0):
+            z = top - t * length
+            inner = 0.002 + t * 0.006
+            outer = inner + 0.024 + t * 0.004
+            y = front_y(neck.x + side * 0.015, z)
+            rows.append([
+                bm.verts.new(inv @ Vector((neck.x + side * inner, y, z))),
+                bm.verts.new(inv @ Vector((neck.x + side * outer, y, z))),
+            ])
+        for a, b in zip(rows, rows[1:]):
+            quad = [a[0], a[1], b[1], b[0]] if side > 0 else [a[1], a[0], b[0], b[1]]
+            f = bm.faces.new(quad)
+            f.material_index = 1
+        for row in rows:
+            for v in row:
+                v[deform][spine2] = 1.0
+    bm.normal_update()
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    kit.log(f"{pid}: robe {len(me.vertices)} vertices")
+
+
+def trim_shape_keys(mesh: bpy.types.Object, keep: list[str] = KEEP) -> list[str]:
     keys = mesh.data.shape_keys.key_blocks
-    missing = [k for k in KEEP if k not in keys]
+    missing = [k for k in keep if k not in keys]
     if missing:
         raise SystemExit(f"avatar lacks face shapes: {missing}")
     for kb in list(keys):
-        if kb.name != keys[0].name and kb.name not in KEEP:
+        if kb.name != keys[0].name and kb.name not in keep:
             mesh.shape_key_remove(kb)
     return [kb.name for kb in mesh.data.shape_keys.key_blocks][1:]
 
 
-def add_clips(arm: bpy.types.Object, sex: str) -> None:
+def add_clips(arm: bpy.types.Object, sex: str, clips: list[tuple] = CLIPS) -> None:
     """Import each clip on its own and retarget it onto our avatar, then
     stack the clips as NLA strips so the glTF exporter writes one animation
     per clip.
@@ -179,7 +356,7 @@ def add_clips(arm: bpy.types.Object, sex: str) -> None:
     avatar's rest instead. The skeletons are the same Biped, so bone frames
     line up; only rotations move over (plus the pelvis position)."""
     ad = arm.animation_data or arm.animation_data_create()
-    for name, file, first, last in CLIPS:
+    for name, file, first, last in clips:
         file = file.format(s=sex)
         before = set(bpy.data.objects)
         actions_before = set(bpy.data.actions)
@@ -278,17 +455,17 @@ def main() -> None:
     people = {p["id"]: p for p in cast()}
     if args.all:
         for p in people.values():
-            build_person(p["id"], p["avatar"], p["sex"], args.tex)
+            build_person(p["id"], p["avatar"], p["sex"], args.tex, bool(p.get("background")), bool(p.get("robe")))
         return
     entry = people.get(args.id, {})
     avatar = args.avatar or entry.get("avatar")
     sex = args.sex or entry.get("sex")
     if not avatar or not sex:
         raise SystemExit(f"{args.id} isn't in cast.json: pass --avatar and --sex")
-    build_person(args.id, avatar, sex, args.tex)
+    build_person(args.id, avatar, sex, args.tex, bool(entry.get("background")), bool(entry.get("robe")))
 
 
-def build_person(pid: str, avatar_path: str, sex: str, tex: int) -> None:
+def build_person(pid: str, avatar_path: str, sex: str, tex: int, background: bool = False, robe: bool = False) -> None:
     kit.reset()
     for a in list(bpy.data.actions):
         bpy.data.actions.remove(a)
@@ -307,13 +484,16 @@ def build_person(pid: str, avatar_path: str, sex: str, tex: int) -> None:
         if o.animation_data:
             o.animation_data.action = None
 
-    rebuild_materials(mesh, f"{base}/Textures", tex)
-    morphs = trim_shape_keys(mesh)
-    add_clips(arm, sex)
-    kit.log(f"{pid}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in CLIPS]}")
+    clips = [c for c in CLIPS if c[0] in BACKGROUND_CLIPS] if background else CLIPS
+    rebuild_materials(mesh, f"{base}/Textures", min(tex, BACKGROUND_TEX) if background else tex)
+    morphs = trim_shape_keys(mesh, BACKGROUND_KEEP if background else KEEP)
+    if robe:
+        add_robe(arm, mesh, pid)
+    add_clips(arm, sex, clips)
+    kit.log(f"{pid}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in clips]}")
 
     for o in bpy.context.scene.objects:
-        o.select_set(o in (arm, mesh))
+        o.select_set(o in (arm, mesh) or o.name == f"{pid}_robe")
     bpy.context.scene.render.fps = 30
     bpy.ops.export_scene.gltf(
         filepath=str(OUT / f"{pid}.glb"),
@@ -347,7 +527,8 @@ def build_person(pid: str, avatar_path: str, sex: str, tex: int) -> None:
         "source": f"Microsoft Rocketbox {avatar} (MIT)",
         "glb": f"{pid}.glb",
         "morphs": morphs,
-        "clips": [c[0] for c in CLIPS],
+        "clips": [c[0] for c in clips],
+        **({"robe": f"{pid}_robe"} if robe else {}),
         "bones": {"head": "Bip01 Head", "neck": "Bip01 Neck", "leftEye": "Bip01 LEye", "rightEye": "Bip01 REye"},
     }
     (OUT / f"{pid}.json").write_text(json.dumps(manifest, indent=2) + "\n")

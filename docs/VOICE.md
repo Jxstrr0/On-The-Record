@@ -14,13 +14,13 @@ case gets one of five plans:
 | Plan | What | Takes |
 | --- | --- | --- |
 | `library` | Shared courtroom lines a recurring judge or lawyer says in every case: objections, sustained, overruled, nothing further, recess, cutting a witness off | 3 (`<key>`, `<key>.t2`, `<key>.t3`) |
-| `key` | A case's big beats: the whole briefing, the first line of the first interview, the pretrial ruling, the first line of the other side's opening and closing, each witness breaking, and the verdict scene | 1 |
+| `key` | A case's big beats: the whole briefing, the first line of the first interview, the pretrial ruling, the first line of the other side's opening and closing, each witness breaking (in the Court of Appeal, the questions from the bench and the dissent), and the verdict scene | 1 |
 | `bark` | Short case lines heard often: calling a witness, resting, "I've told you what I know" | 1 |
 | `text` | Everything else: shown on screen, not recorded | 0 |
 | `player` | The player's own lines: silent for now | 0 |
 
-In detail: every non-player line in the `intake`, `motion`, `broken` and
-`outcome` scenes is `key`; in `lead`, `opening` and `closing` only the first
+In detail: every non-player line in the `intake`, `motion`, `broken`,
+`question`, `dissent` and `outcome` scenes is `key`; in `lead`, `opening` and `closing` only the first
 non-player line is. `cases/voice-plan.json` can add (`add`) or drop (`drop`)
 single lines for one case, by line ID, when the rule picks the wrong beat.
 

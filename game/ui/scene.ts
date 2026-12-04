@@ -16,6 +16,7 @@
 
 import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
+import { officeRoom } from './office-screen.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
@@ -43,11 +44,6 @@ export interface SceneRequest {
   mementos?: string[];
 }
 
-/** The office room for a career: the Crown's dressing on the Crown path.
- *  (Later stages' offices slot in here once their rooms are on the site.) */
-export function officeRoom(path: CareerPath, _stage: number): string {
-  return path === 'crown' ? 'office1c' : 'office1';
-}
 
 let host: HTMLElement | null = null;
 let view: OfficeView | null = null;

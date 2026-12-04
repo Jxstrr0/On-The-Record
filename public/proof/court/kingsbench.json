@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "quality": "full",
+  "baked": true,
+  "lightmapSize": 2048,
+  "lightmapScale": 4.25,
+  "samples": 512,
+  "blender": "5.3.0",
+  "files": {
+    "glb": "kingsbench.glb",
+    "props": "kingsbench_props.glb",
+    "lightmap": "kingsbench_lightmap.ktx2"
+  },
+  "marks": {
+    "judge": {
+      "feet": [
+        0,
+        0.9,
+        -4.35
+      ],
+      "face": [
+        0,
+        1.5,
+        2
+      ],
+      "seated": true
+    },
+    "clerk": {
+      "feet": [
+        -1.2,
+        0,
+        -2.5
+      ],
+      "face": [
+        -1.2,
+        1.2,
+        3
+      ],
+      "seated": true
+    },
+    "witness": {
+      "feet": [
+        4.75,
+        0.35,
+        -1.65
+      ],
+      "face": [
+        -1,
+        1.6,
+        0
+      ],
+      "seated": false
+    },
+    "crown": {
+      "feet": [
+        2.2,
+        0,
+        3.05
+      ],
+      "face": [
+        0,
+        2,
+        -3
+      ],
+      "seated": false
+    },
+    "crown2": {
+      "feet": [
+        3.6,
+        0,
+        3.12
+      ],
+      "face": [
+        3.3,
+        1.5,
+        -3
+      ],
+      "seated": true
+    },
+    "defence": {
+      "feet": [
+        -2.2,
+        0,
+        3.05
+      ],
+      "face": [
+        0,
+        2,
+        -3
+      ],
+      "seated": false
+    },
+    "defence2": {
+      "feet": [
+        -1.4,
+        0,
+        3.12
+      ],
+      "face": [
+        -1.2,
+        1.5,
+        -3
+      ],
+      "seated": true
+    },
+    "accused": {
+      "feet": [
+        -2.9,
+        0.2,
+        5.05
+      ],
+      "face": [
+        -1,
+        1.5,
+        -3
+      ],
+      "seated": true
+    },
+    "sheriff": {
+      "feet": [
+        -4.75,
+        0,
+        5
+      ],
+      "face": [
+        0,
+        1.6,
+        1
+      ],
+      "seated": true
+    },
+    "juror1": {
+      "feet": [
+        -5,
+        0.2,
+        -2.3
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -1.23
+      ],
+      "seated": true
+    },
+    "juror2": {
+      "feet": [
+        -5,
+        0.2,
+        -1.56
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -0.971
+      ],
+      "seated": true
+    },
+    "juror3": {
+      "feet": [
+        -5,
+        0.2,
+        -0.82
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -0.712
+      ],
+      "seated": true
+    },
+    "juror4": {
+      "feet": [
+        -5,
+        0.2,
+        -0.08
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -0.453
+      ],
+      "seated": true
+    },
+    "juror5": {
+      "feet": [
+        -5,
+        0.2,
+        0.66
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -0.194
+      ],
+      "seated": true
+    },
+    "juror6": {
+      "feet": [
+        -5,
+        0.2,
+        1.4
+      ],
+      "face": [
+        4.6,
+        1.6,
+        0.065
+      ],
+      "seated": true
+    },
+    "juror7": {
+      "feet": [
+        -6,
+        0.6,
+        -2.3
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -1.23
+      ],
+      "seated": true
+    },
+    "juror8": {
+      "feet": [
+        -6,
+        0.6,
+        -1.56
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -0.971
+      ],
+      "seated": true
+    },
+    "juror9": {
+      "feet": [
+        -6,
+        0.6,
+        -0.82
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -0.712
+      ],
+      "seated": true
+    },
+    "juror10": {
+      "feet": [
+        -6,
+        0.6,
+        -0.08
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -0.453
+      ],
+      "seated": true
+    },
+    "juror11": {
+      "feet": [
+        -6,
+        0.6,
+        0.66
+      ],
+      "face": [
+        4.6,
+        1.6,
+        -0.194
+      ],
+      "seated": true
+    },
+    "juror12": {
+      "feet": [
+        -6,
+        0.6,
+        1.4
+      ],
+      "face": [
+        4.6,
+        1.6,
+        0.065
+      ],
+      "seated": true
+    }
+  },
+  "cameras": [
+    {
+      "name": "wide",
+      "position": [
+        4.4,
+        3.5,
+        10
+      ],
+      "target": [
+        -0.9,
+        1.4,
+        -2.8
+      ],
+      "fov": 50,
+      "aspect": 1.7778
+    },
+    {
+      "name": "judge",
+      "position": [
+        0.3,
+        1.95,
+        -1.3
+      ],
+      "target": [
+        0,
+        2.25,
+        -4.35
+      ],
+      "fov": 26,
+      "aspect": 1.2
+    },
+    {
+      "name": "witness",
+      "position": [
+        2.3,
+        1.75,
+        -0.2
+      ],
+      "target": [
+        4.75,
+        1.95,
+        -1.65
+      ],
+      "fov": 26,
+      "aspect": 1.2
+    },
+    {
+      "name": "crown",
+      "position": [
+        1.4,
+        1.6,
+        0.85
+      ],
+      "target": [
+        2.2,
+        1.5,
+        3.05
+      ],
+      "fov": 30,
+      "aspect": 1.2
+    },
+    {
+      "name": "defence",
+      "position": [
+        -1.4,
+        1.6,
+        0.85
+      ],
+      "target": [
+        -2.2,
+        1.5,
+        3.05
+      ],
+      "fov": 30,
+      "aspect": 1.2
+    },
+    {
+      "name": "crown_cross",
+      "position": [
+        1.7,
+        1.8,
+        3.9
+      ],
+      "target": [
+        4.75,
+        1.85,
+        -1.65
+      ],
+      "fov": 19,
+      "aspect": 1.2
+    },
+    {
+      "name": "defence_cross",
+      "position": [
+        -2.65,
+        1.82,
+        3.9
+      ],
+      "target": [
+        4.75,
+        1.85,
+        -1.65
+      ],
+      "fov": 14,
+      "aspect": 1.2
+    },
+    {
+      "name": "jury",
+      "position": [
+        2.6,
+        1.95,
+        -0.5
+      ],
+      "target": [
+        -5.5,
+        1.35,
+        -0.45
+      ],
+      "fov": 31,
+      "aspect": 1.2
+    },
+    {
+      "name": "dock",
+      "position": [
+        -2.3,
+        1.7,
+        3.35
+      ],
+      "target": [
+        -2.9,
+        1.35,
+        5.05
+      ],
+      "fov": 30,
+      "aspect": 1.2
+    },
+    {
+      "name": "gallery",
+      "position": [
+        0.6,
+        2.6,
+        -2.8
+      ],
+      "target": [
+        -0.4,
+        1,
+        8.6
+      ],
+      "fov": 42,
+      "aspect": 1.7778
+    },
+    {
+      "name": "bench_wide",
+      "position": [
+        0,
+        2.1,
+        5.4
+      ],
+      "target": [
+        0.3,
+        1.9,
+        -3.4
+      ],
+      "fov": 42,
+      "aspect": 1.7778
+    }
+  ]
+}

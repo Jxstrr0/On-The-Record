@@ -35,6 +35,7 @@ delivery apps are part of every case.
 **Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow, which leaves the city under the Coulee Road overpass, riprap on its ramps, c3-04b; the Linden Grain elevator; gravel grid roads with unsigned corners, such as Range Road 219 at Township Road 352, eleven kilometres west, c3-03b),
 **Duckwater** (lake cottages, summer; Sandbar Bay is the busiest bay on Duckwater Lake, paddleboards and a swim raft on August evenings, no speed limit outside the 10 km/h shoreline strip since council voted one down in 2024; fishing guides run the middle at 30 to 40 km/h). Rural policing is the Northmark
 Provincial Police, which has a marine unit on the lake.
+**Pellam** also has a volunteer fire department (the hall on the next block from Main Street; Dale Hamelin's picture on the wall by the trucks) and the Pellam Hotel, whose front patio faces Main Street (s4-07a). **Merrin** (about 1,400 people, in the oil country southwest of Carrow, two hours' drive; Merrin School; one drinking-water well, Well No. 2, shut for benzene, and the village on trucked water since; the old village landfill, closed twenty years, four hundred metres up the slope; s4-07b).
 
 ### Businesses
 
@@ -97,6 +98,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Kestrel Auction Mart** | Livestock auction in Kestrel, a ranch town about 240 kilometres west of Greyhorn; a provincial brand inspector checks every load at the ring and can hold the proceeds. | c3-05a |
 | **Northmark Livestock Inspection** | The province's brand inspectors; every calf carries a registry ear tag from birth, and brands are on file. | c3-05a |
 | **The Ferry Street Tavern** | Old bar at the top of the Ferry Street landing in the Flats, its door facing the river path; pool table, a till that logs every drink, Gil Odell behind the bar for thirty years. | d3-07a, c3-05b |
+| **The Railhead** | A newer tavern by the Ironbridge rail yards: a pool table with steel-edged tables beside it, a till that logs every round, a ceiling camera over the table (exhibit 14 in R. v. Fontenot). Jolene Nadeau tends bar. | s4-06a |
 | **The Sallow river trail** | Groomed every winter by a volunteer trail club: a classic ski track and a snowmobile lane four metres apart with reflector wands between, crossing at the Ferry Street landing; club speed limit 30 km/h near the landings. Ice-fishing shacks below the rail bridge. | c3-05b |
 | **Willowbend Lodge** | 64-bed private care home on the west side of Carrow, begun in its owner's mother's house; two wings (Birch, memory care, 18 residents; Spruce) joined by a long hallway; an access system logs every exit door. | c3-06a |
 | **Pratt's phone repair** | One-counter phone and laptop repair shop on Quarter Street in the Flats, with a back room. | c3-06b |
@@ -107,7 +109,9 @@ Provincial Police, which has a marine unit on the lake.
 | **Sallow River Casino** | Carrow's casino, with a high-limit room and player cards that log every visit. Clive Ellery lost $1.6 million there. | c3-09b |
 | **Kerrigan's rooming house** | Nine rooms on Willow Street in the Flats; a shared kitchen; an office by the front door with the rent book, a cash box and a brass doorstop. Stair light out since Christmas. | c3-10a |
 | **Larch Avenue** | A street in the Flats with a signalled crosswalk; a snow route, so no parking from midnight to six. The Larch Avenue Bakery's overnight baker takes the trash out the back at two. | c3-10b |
-| **Northmark Police Review Office** | The province's civilian office that investigates serious incidents involving police; seizes notebooks and cruiser data. | c3-10b |
+| **Northmark Police Review Office** | The province's civilian office that investigates serious incidents involving police; seizes notebooks and cruiser data. | Also reopens old files when new evidence points at police conduct, and can lay charges (R. v. Reyes). | c3-10b, s4-08b |
+| **Tannery Street Confectionery** | A corner store on Tannery Street in the Flats, run for decades by Esther Mercredi; robbed at 10:51 on a November night eight years before stage 4. Two timestamped cameras, one over the till and one on the door. Gault Street is two blocks over. | s4-08a, s4-08b |
+| **The convicted offender databank** | Northmark's DNA databank of profiles from people convicted of serious offences; a new profile from an old exhibit can be searched against it. | s4-08a |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
@@ -118,8 +122,8 @@ Provincial Police, which has a marine unit on the lake.
 | **City of Carrow Building Inspections** | Inspectors under a chief building official; a gift policy (nothing over $200) signed every year; email kept seven years. | d3-03a |
 | **Prairie Tire & Lube** | Tire shop; receipts name who paid. | d3-03a |
 | **Northline Rail** | Freight railway serving the Northline Grain Terminal; unit grain trains at 70 km/h; event recorders on every locomotive; whistle posts a quarter-mile before public crossings. | d3-03b |
-| **Northmark Transport** | The province's transport regulator; reviews level crossings. | d3-03b |
-| **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. | d3-05a |
+| **Northmark Transport** | The province's transport regulator; reviews level crossings. Audits carriers' safety records; a rating can go to "conditional" and be restored after a follow-up (s4-04b). | d3-03b, s4-04b |
+| **Junction 16 Travel Centre** | Highway 6 truck stop between Carrow and Greyhorn: fuel, coffee, a till and a time-locked safe; a height strip on the door frame; sells grey Junction 16 hoodies (312 last year, one free to every employee); a rewards card. Pump and counter cameras; the overnight Prairie Coach stops at 11:45 p.m. for the washrooms (s4-05a). | d3-05a, s4-05a |
 | **Greyhorn community hall** | Hall weddings with drink tickets, five per guest, and a bartender who watches the best man. | d3-05b |
 | **Northbrook Potash** | Underground potash mine at Pellam, 900 metres down. Rooms are numbered by panel (14-7). Every miner hangs a brass check tag on the board going down. Pleaded guilty to safety charges and paid $1.2 million after the room 14-7 roof fall. Every badge in and out is logged; the north gate has no guard after 10 p.m.; the shop keeps a sign-out sheet for fuel cans (c3-07a). | d3-06a |
 | **The Carrow Ledger** | The city's daily paper. Iris Bellweather writes its restaurant column; stars out of five. | d3-06b |
@@ -137,6 +141,19 @@ Provincial Police, which has a marine unit on the lake.
 | **Northmark Securities Commission** | The province's securities regulator. Its investigators run trading analyses after every big announcement and "request" interviews by letter, with a summons as the next step. | s4-03a |
 | **Sallow Securities** | Retail brokerage downtown; advisers keep a dated note of every client call; every order and change kept to the second. Hamish Pryor is an adviser there. | s4-03a |
 | **Hearthline Appliances** | Maker of small heaters and fans. The Snug 1500 space heater (sold at Ashdown Hardware) has a tip-over switch; in 2023 its plunger changed from rev A to rev B, glass-filled nylon, as a running change with no recall, after an engineering memo that rev A could stick on carpet (3 in 20). About 90,000 rev A heaters are still in homes. | s4-03b |
+| **Greyhorn Medical Clinic** | Family practice in Greyhorn with walk-in hours; a printed "Fever in young children" sheet for parents. Dr. Kamran Rezaei works there. | s4-04a |
+| **Greyhorn EMS** | The ambulance service for Greyhorn and the farms around it; paramedics write a patient care report on every call. About twenty minutes to an acreage off the grid roads. | s4-04a |
+| **Aucoin Transport** | Trucking company founded by Hervé Aucoin in 1979 with one truck: 38 tractors and about 70 trailers out of a yard in Ironbridge; grain and flatbed hauls. Estate freeze in 2016 (Class A voting to Gaétan, Class B non-voting to Rémi, equal in value). Albert Fong has been its accountant for thirty years. | s4-04b |
+| **Lacombe Leasing** | Incorporated the day after Rémi Aucoin was fired; sole director Danielle Lacombe, Gaétan Aucoin's wife. Bought fourteen Aucoin tractors at book value and leased them back above market. | s4-04b |
+| **Northend Disposal** | Waste hauler; contracts owner-operators with roll-off trucks to carry bins, mostly to the Carrow East Landfill. | s4-05a |
+| **Carrow East Landfill** | The city landfill off Highway 6 east; gated and closed at night, every hauler's card logged at the gate. Police searched its active cell for nineteen days in s4-05a and found nothing. | s4-05a |
+| **Prairie Coach Lines** | Intercity coaches from a downtown depot (a camera over the ticket window; cash tickets carry no name). The 11:15 p.m. overnight runs out Highway 6, stops at Junction 16 at 11:45, and goes on through Greyhorn to the end of the line. | s4-05a |
+| **Prairie Fair Rides** | Travelling carnival company owned by Boyd Hartigan; runs the midway rides at the Carrow Summer Fair. Owned two Tempest rides (T-0412, sold in 2022; T-0388, whose arm 6 failed). | s4-05b |
+| **Brannigan Ride Works** | American maker of the Tempest, a spinning ride with eight steel arms and a three-seat tub on each; out of business since 2019. Bulletin 2016-04: ultrasonic test of every arm root weld before each season. | s4-05b |
+| **Northmark Technical Safety** | The province's inspectors for amusement rides, elevators and boilers; a setup inspection of every ride at every fair, which reviews logs and "sights" weld test certificates. | s4-05b |
+| **Carrow Summer Fair** | A week in July at the exhibition grounds, run by the Carrow Exhibition Association, which hires the midway and leaves each ride company responsible for its own rides. | s4-05b |
+| **Gaudry Hardware & Feed** | Armand Gaudry's hardware and farm supply store on Main Street, Pellam, for thirty years; spring chicks in a brooder pen under four clamp-on heat lamps beside the pine shavings; burned to its foundation on an April night (s4-07a). | s4-07a |
+| **Corbel Resources** | Oil company; head office at Corbel House, downtown Carrow; a produced-water line (the salty water that comes up with oil) runs up the slope from Merrin's well. The firm's biggest corporate client in stage 4; Gideon Marr's group did its work for six years before that (s4-07b). | s4-07b |
 
 ## The justice system (simplified on purpose)
 
@@ -147,12 +164,13 @@ recognisably Canadian, never a law lesson.
 | --- | --- |
 | **Provincial Court of Northmark** | Stage 1 and 2. Summary and smaller matters, judge alone, suits not robes. |
 | **Court of King's Bench for Northmark** | Stage 3 and 4. Serious trials, juries from stage 3, robes. |
-| **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
+| **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses unless fresh evidence is admitted. The bench: Chief Justice Margaret Strathearn, Justices Anders Holmgren, Ravi Kalsi and Irina Ivanova (s4-06a on). Holmgren presides when the Chief Justice doesn't sit (s4-07a). Fresh evidence is heard from the witness box before the court decides whether to admit it (s4-07a). |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit, a property crimes unit. Licence plate readers on the main arteries (Tamblyn Road among them, d3-09b). |
 | **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). The first crew's captain writes a run report that night (s4-03b). |
-| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b) and, under a warrant, truck engine modules (c3-03b); photo lineups run double-blind (d3-05a). |
-| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). |
+| **Northmark Fire Marshal's Office** | Investigates fires outside Carrow. Keeps the wiring and panels from every death fire, for years. Adopted the current edition of the national investigators' guide two years after R. v. Gaudry's trial. Clement Rusnak, its retired deputy fire marshal, taught the provincial origin-and-cause course for nineteen years (s4-07a). |
+| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b) and, under a warrant, truck engine modules (c3-03b); photo lineups run double-blind (d3-05a). Greyhorn detachment: a phone room with a free duty counsel line, a booking log kept to the minute (s4-06b). |
+| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). Its firearms section dropped "to the exclusion of all other firearms" from its written reports a year before s4-06b, and has never measured its own error rate. |
 | **Legal Aid Northmark** | Where many first clients come from. |
 | **Law Society of Northmark** | Licensing; the articling year. |
 
@@ -204,6 +222,7 @@ a villain in stage 1.
 | "Close it on the street" gone too far: a knee on a cuffed man, a body camera switched off | c2-10 (Kell, a constable Hask trained) |
 | "The cellmate": an informant moved into the accused's cell "at police request" | d3-07a (Hask) |
 | "Mr. Big": a five-month undercover operation that scripts the detail it later calls the one only the killer knew | d3-10a (Hask's unit) |
+| The field-training binder, page 14: the show-up written as a "spontaneous identification"; an anonymous tip marked "NFA" once someone was in custody | s4-08a, s4-08b (Hask, on the stand in both) |
 
 ## Out of scope
 

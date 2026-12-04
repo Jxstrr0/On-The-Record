@@ -16,6 +16,8 @@ export interface PersonManifest {
   glb: string;
   morphs: string[];
   clips: string[];
+  /** The gown's mesh, for people who appear in a robed court (build.py add_robe). */
+  robe?: string;
   bones: { head: string; neck: string; leftEye: string; rightEye: string };
 }
 
@@ -63,6 +65,11 @@ export class Person {
   lookAt: THREE.Vector3 | null = null;
   /** Called once when a line finishes (sound and mouth). */
   onDone: (() => void) | null = null;
+  /** A juror's visible reaction (see react()), and when it started. */
+  private reaction: { cue: Reaction; start: number; side: number } | null = null;
+  private spine: THREE.Object3D | null = null;
+  /** The gown, collar and tabs: hidden unless the court is a robed one. */
+  private robe: THREE.Object3D | null = null;
 
   private constructor(id: string, gltf: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }, manifest: PersonManifest) {
     this.id = id;
@@ -82,9 +89,17 @@ export class Person {
         m.side = THREE.DoubleSide;
         m.depthWrite = true;
       }
-      m.roughness = kind === 'skin' ? 0.55 : 0.75;
+      if (kind === 'robe') {
+        // Keep the roughness built in (wool, and glossier silk facings);
+        // both sides, so the inside of a sleeve is never a hole.
+        m.side = THREE.DoubleSide;
+      } else m.roughness = kind === 'skin' ? 0.55 : 0.75;
       m.metalness = 0;
     });
+    if (manifest.robe) {
+      this.robe = this.body.getObjectByName(boneNode(manifest.robe)) ?? null;
+      if (this.robe) this.robe.visible = false;
+    }
     const dict = (this.face?.morphTargetDictionary ?? {}) as Record<string, number>;
     for (const [k, v] of Object.entries(dict)) this.morph.set(k, v);
     this.bones = {
@@ -92,6 +107,8 @@ export class Person {
       leftEye: this.body.getObjectByName(boneNode(manifest.bones.leftEye)) ?? null,
       rightEye: this.body.getObjectByName(boneNode(manifest.bones.rightEye)) ?? null,
     };
+    // The upper spine, for leaning in (Rocketbox's Biped name).
+    this.spine = this.body.getObjectByName(boneNode('Bip01 Spine2')) ?? null;
     this.mixer = new THREE.AnimationMixer(this.body);
     for (const name of manifest.clips) {
       const c = gltf.animations.find((a) => a.name === name);
@@ -122,6 +139,16 @@ export class Person {
     this.body.lookAt(face[0], feet[1], face[2]);
     this.seated = seated && 'sit' in this.actions;
     this.fadeTo(this.seated ? 'sit' : 'listen', 0);
+  }
+
+  /** Put the gown on or take it off (King's Bench and the Court of Appeal
+   *  are robed; the Provincial Court isn't). People without one ignore it. */
+  setRobe(on: boolean): void {
+    if (this.robe) this.robe.visible = on;
+  }
+
+  get hasRobe(): boolean {
+    return this.robe !== null;
   }
 
   setExpression(e: Emotion | undefined): void {
@@ -237,6 +264,7 @@ export class Person {
       this.aim(this.bones.leftEye, 1, 0.3);
       this.aim(this.bones.rightEye, 1, 0.3);
     }
+    this.applyReaction(inf);
   }
 
   /** Turn a bone (in world space) by part of the angle between the body's
@@ -253,6 +281,63 @@ export class Person {
     bone.getWorldQuaternion(Q2);
     bone.parent?.getWorldQuaternion(Q3);
     bone.quaternion.copy(Q3.invert().multiply(Q1).multiply(Q2));
+  }
+
+  /** A small visible reaction, as jurors give (game/rules/jury.ts JuryCue):
+   *  lean in, fidget and look away, look down to take notes, frown, or nod.
+   *  It plays over whatever the body is doing and fades out by itself. */
+  react(cue: Reaction): void {
+    this.reaction = { cue, start: this.clock, side: Math.random() < 0.5 ? -1 : 1 };
+  }
+
+  /** How far into its reaction a person is: 0 to 1 and back, over its length. */
+  private reactionWeight(): number {
+    const r = this.reaction;
+    if (!r) return 0;
+    const t = this.clock - r.start;
+    const length = REACTION_SECONDS[r.cue];
+    if (t >= length) {
+      this.reaction = null;
+      return 0;
+    }
+    const ease = (x: number) => x * x * (3 - 2 * x);
+    return ease(Math.min(1, t / 0.35, (length - t) / 0.6));
+  }
+
+  /** Lay the reaction over the pose, after the clip and the eyes. */
+  private applyReaction(inf: number[] | undefined): void {
+    const r = this.reaction;
+    const w = this.reactionWeight();
+    if (!r || w <= 0) return;
+    const t = this.clock - r.start;
+    V3.set(1, 0, 0).applyQuaternion(this.body.quaternion);
+    switch (r.cue) {
+      case 'lean-in':
+        turnWorld(this.spine, V3, 0.14 * w);
+        turnWorld(this.bones.head, V3, 0.06 * w);
+        break;
+      case 'notes':
+        turnWorld(this.bones.head, V3, 0.42 * w);
+        break;
+      case 'nod':
+        // two small nods, then still
+        turnWorld(this.bones.head, V3, 0.16 * w * Math.max(0, Math.sin(t * 9)) * (t < 1.4 ? 1 : 0));
+        break;
+      case 'restless':
+        // a look off to one side and a shift of the shoulders
+        turnWorld(this.bones.head, V1.set(0, 1, 0), 0.45 * w * r.side);
+        turnWorld(this.spine, V1.set(0, 1, 0), 0.08 * w * r.side);
+        break;
+      case 'frown':
+        turnWorld(this.bones.head, V3, -0.05 * w);
+        break;
+    }
+    if (inf && r.cue === 'frown') {
+      for (const n of ['AK_01_BrowDownLeft', 'AK_02_BrowDownRight', 'AK_30_MouthFrownLeft', 'AK_31_MouthFrownRight']) this.set(n, 0.7 * w, inf);
+    }
+    if (inf && r.cue === 'nod') {
+      for (const n of ['AK_44_MouthSmileLeft', 'AK_45_MouthSmileRight']) this.set(n, 0.25 * w, inf);
+    }
   }
 
   /** Where the head is, for cameras and other people's eyes. */
@@ -274,6 +359,20 @@ export class Person {
       m.dispose();
     });
   }
+}
+
+export type Reaction = 'lean-in' | 'restless' | 'notes' | 'frown' | 'nod';
+const REACTION_SECONDS: Record<Reaction, number> = { 'lean-in': 4, restless: 3, notes: 3.2, frown: 2.6, nod: 2 };
+
+/** Turn a bone by an angle about an axis given in world space. */
+function turnWorld(bone: THREE.Object3D | null, axis: THREE.Vector3, angle: number): void {
+  if (!bone || !angle) return;
+  bone.getWorldQuaternion(Q2);
+  Q1.setFromAxisAngle(axis, angle).multiply(Q2);
+  if (bone.parent) bone.parent.getWorldQuaternion(Q3);
+  else Q3.identity();
+  bone.quaternion.copy(Q3.invert().multiply(Q1));
+  bone.updateMatrixWorld(true);
 }
 
 const V1 = new THREE.Vector3();

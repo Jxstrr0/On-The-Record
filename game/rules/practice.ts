@@ -86,6 +86,32 @@ export function chooseFocus(career: Career, area: Area): boolean {
   return true;
 }
 
+/** The longest firm name, in characters. */
+export const FIRM_NAME_MAX = 40;
+
+/**
+ * A typed firm name, tidied: one line, single spaces, no control characters,
+ * at most FIRM_NAME_MAX characters. Empty when nothing usable is left.
+ */
+export function cleanFirmName(raw: string): string {
+  const one = raw.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim();
+  return [...one].slice(0, FIRM_NAME_MAX).join('').trim();
+}
+
+/** The firm's name, once the founder has given it one. Voiced lines never say it; they say "the firm". */
+export function firmName(career: Career): string | undefined {
+  const name = cleanFirmName(firmOf(career).name ?? '');
+  return name || undefined;
+}
+
+/** Name the firm, or rename it (it can change any time). Returns false for a name with nothing usable in it. */
+export function nameFirm(career: Career, raw: string): boolean {
+  const name = cleanFirmName(raw);
+  if (!name) return false;
+  career.firm = { ...firmOf(career), name };
+  return true;
+}
+
 /** The staff hired so far, in the order of the slots they were hired after (up to and including `before`, if given). */
 export function hired(career: Career, data: PracticeData, slots: Slot[], before?: string): Staff[] {
   const hires = firmOf(career).hires ?? {};

@@ -9,7 +9,9 @@
 //   `<key>.mp3`, the others `<key>.t2.mp3`, `<key>.t3.mp3`.
 // - "key": a case's big beats, one take: the briefing, the first lead
 //   interview, the judge's pretrial ruling, the first line of the other
-//   side's opening and closing, each witness breaking, and the verdict.
+//   side's opening and closing, each witness breaking, and the verdict. In
+//   the Court of Appeal, where there are usually no witnesses to break, the
+//   justices' questions from the bench and the dissent take that place.
 // - "bark": short case-specific stock lines (calling a witness, resting, a
 //   witness refusing to say more), one take. Cheap, and heard often.
 // Anything else is "text": shown on screen, not recorded.
@@ -29,7 +31,7 @@ export type Plan = 'library' | 'key' | 'bark' | 'text' | 'player';
 export const LIBRARY_TAKES = 3;
 
 /** Every non-player line in these scenes is a key moment. */
-const ALL_OF: ReadonlySet<string> = new Set(['intake', 'motion', 'broken', 'outcome']);
+const ALL_OF: ReadonlySet<string> = new Set(['intake', 'motion', 'broken', 'question', 'dissent', 'outcome']);
 /** Only the first non-player line in these scenes is. */
 const FIRST_OF: ReadonlySet<string> = new Set(['lead', 'opening', 'closing']);
 

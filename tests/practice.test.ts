@@ -193,6 +193,23 @@ describe('your own firm', () => {
     expect(firmHealth(star, PRACTICE, many, many.map(() => ({ area: 'injury' as const, outcome: 'win' as const }))).value).toBe(100);
   });
 
+  it('sends a passed file outside the firm when acting on both would be a conflict, and leaves it out of firm health', () => {
+    const S1 = file('s1', 4, 5, { referredTo: 'Outside Counsel' });
+    const S2 = file('s2', 4, 5, { referredTo: 'Union Counsel' });
+    const docket: DocketManifest = { paths: { defence: [{ stage: 4, planned: 1, cases: [['s1', 's2']] }], crown: [] }, secondChance: {} };
+    const conflictCat = new Catalog([S1, S2], docket, [], FIRM);
+    const s = conflictCat.allSlots('defence')[0]!;
+    // Before the pick, the choice card can tell the player.
+    expect(conflictCat.plans(newCareer())[0]!.cases[0]!.slot?.options.map((o) => o.referredTo)).toEqual(['Outside Counsel', 'Union Counsel']);
+    const career = newCareer();
+    pick(career, s, 's1', 'seed');
+    finish(career, S1, 'win');
+    const theirs = conflictCat.passedFiles(career)[0]!;
+    expect(theirs).toMatchObject({ id: 's2', by: 'Union Counsel', referred: true });
+    // Only the founder's own result counts.
+    expect(conflictCat.health(career)?.value).toBe(TUNING.practice.start + TUNING.practice.mine.win);
+  });
+
   it('works out the same health through the catalogue', () => {
     const career = newCareer();
     pick(career, slot('4-1'), 'p1', 'seed');
