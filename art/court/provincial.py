@@ -140,6 +140,11 @@ CAMERAS = [
     _cam("defence_cross", (-2.45, -3.15, 1.8), (3.85, 1.2, 1.75), 14, (960, 800)),
     _cam("gallery", (0.6, 2.0, 2.4), (-0.4, -5.6, 1.0), 42),
     _cam("bench_wide", (0.0, -3.9, 1.9), (0.3, 2.6, 1.5), 42),
+    # the bench view (Bench mode): from the judge's chair, just in front of
+    # their eyes, out over the well to both counsel tables
+    _cam("chair", (0.0, 3.25, 2.0), (0.0, -2.4, 1.25), 42),
+    # from the chair, turned to the witness box and the nearer counsel
+    _cam("chair_witness", (0.15, 3.25, 2.0), (2.57, 0.04, 1.45), 42),
 ]
 
 

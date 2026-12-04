@@ -404,12 +404,19 @@ Each step is its own pull request, merged on green:
    courtroom with the rulings and step-ins, findings, charge or vote, the
    result) and appeals from other judges in `game/ui/review-screen.ts`. The
    sitting in progress saves after every call. Every call's buttons look
-   the same, so the screen never hints at the right one. Until step 8, the
-   bench's lines are said from the judge's seat and the chair's counsel
-   wears the other look. Still to come with real players: the reason picked
+   the same, so the screen never hints at the right one. The chair's
+   counsel wears the other look. Still to come with real players: the reason picked
    after each ruling (section 2), and tuning the careful judge toward 9 in
    10.
 8. 3D: the bench camera in each courtroom, the player in robes, chambers.
+   **Part one done (0.99.0.0)**: the player's own look takes the judge's
+   seat (robed where the court is), and three cameras from the chair
+   (`chair` over the counsel tables, `chair_witness` turned to the witness
+   box, `chair_jury` in King's Bench) carry the bench's lines, every call
+   and the decision. One camera can't take in both tables, the witness box
+   and the jury from where a judge sits (the box and the jury are each
+   about 60 degrees off to the side), so the view turns the way a judge's
+   head would. Still to come: chambers, the room.
 9. Writing pass: the scenes in section 9, read for legal sense and
    continuity.
 

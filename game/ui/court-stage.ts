@@ -89,7 +89,9 @@ export function benchSeats(c: CaseFile): { castId: string; mark: string }[] {
  *  box), the accused beside the defence (a civil client beside their own
  *  counsel), the clerk and sheriff, and every
  *  witness waiting to be called. Only people with a 3D model are seated;
- *  the rest are heard, not seen. */
+ *  the rest are heard, not seen. `look` is the player's look, for their
+ *  counsel table; on the bench (Bench mode) `chair` is the player's look
+ *  instead, in the judge's seat, and `look` is the other one. */
 export function courtSeats(
   c: CaseFile,
   people: Set<string>,
@@ -97,6 +99,7 @@ export function courtSeats(
   casting: Casting = {},
   jury: JurySeat[] = [],
   gallery: GallerySeat[] = [],
+  chair?: string,
 ): Seat[] {
   const person = (id: string) => (id === 'player' ? look : id);
   // A witness, accused or client without their own person borrows a pool
@@ -109,7 +112,8 @@ export function courtSeats(
   const crown = c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent;
   const defence = c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player;
   const seats: Seat[] = [
-    ...benchSeats(c).map((b) => ({ ...b, person: b.castId })),
+    // in Bench mode the player's own look takes the judge's seat (`chair`)
+    ...benchSeats(c).map((b) => ({ ...b, person: chair && b.mark === 'judge' ? chair : b.castId })),
     { castId: crown, person: person(crown), mark: 'crown' },
     { castId: defence, person: person(defence), mark: 'defence' },
     { castId: '_clerk', person: 'clerk', mark: 'clerk' },
@@ -156,8 +160,11 @@ export interface StageEvents {
   /**
    * Bench mode (docs/BENCH.md): the player is the judge. The bench's lines
    * (speaker "bench", BENCH_SPEAKER in game/rules/trial.ts) are said from the
-   * judge's seat, and the chair's counsel table gets the other look, so it
-   * isn't the player's own face. (The player in robes is step 8.)
+   * judge's seat by the player's own look (robed in a robed court), and
+   * seen from the judge's chair (the "chair" cameras, render/court.ts);
+   * the chair's counsel table gets the other look, so it isn't the player's
+   * own face. When it's the player's call, the camera looks out from the
+   * chair.
    */
   bench?: boolean;
 }
@@ -248,12 +255,17 @@ export class CourtStage {
       ]);
       const people = new Set(cast.people.map((p) => p.id));
       const c = this.c;
+      // the player's look: at their counsel table, or on the bench in the judge's seat
+      const mine = stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a';
+      const other = mine === 'player_b' ? 'player_a' : 'player_b';
+      const bench = !!this.events.bench;
       const view = await CourtView.open({
         base,
         room: courtRoom(c),
         robed: robedCourt(courtRoom(c)),
-        seats: courtSeats(c, people, (stored(LOOK_KEY) === 'player_b') !== !!this.events.bench ? 'player_b' : 'player_a', casting, juries[c.id] ?? [], gallery[c.id] ?? []),
+        seats: courtSeats(c, people, bench ? other : mine, casting, juries[c.id] ?? [], gallery[c.id] ?? [], bench ? mine : undefined),
         judge: c.judge.id,
+        bench,
         counsel: {
           crown: c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent,
           defence: c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player,
@@ -277,7 +289,7 @@ export class CourtStage {
       else if (this.playing) {
         const step = this.step;
         window.setTimeout(() => step === this.step && this.next(), 1200);
-      }
+      } else if (this.events.bench) view.toChair();
       requestAnimationFrame(() => this.el.classList.add('stage--ready'));
     } catch {
       // No WebGL or no files: the trial goes on as text over the plain backdrop.
@@ -363,6 +375,8 @@ export class CourtStage {
     const item = this.queue.shift();
     if (!item) {
       this.playing = false;
+      // Bench mode: the player's call, seen from their chair
+      if (this.events.bench && !this.held) this.view?.toChair();
       this.events.onIdle();
       return;
     }
