@@ -1419,9 +1419,82 @@ html.has-set #app { position: relative; z-index: 1; }
 .say--ruling .say__text, .say--verdict .say__text { font-weight: 700; }
 .moves { flex: none; display: grid; gap: 0.45rem; padding: 0.55rem; max-height: 46svh; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 .moves[hidden] { display: none; }
-.moves__head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.1rem 0.25rem 0; font-size: 0.86rem; }
+.moves__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.35rem 0.6rem; padding: 0.1rem 0.25rem 0; font-size: 0.86rem; }
 .moves__prompt { font-weight: 600; }
 .moves__ap { flex: none; color: var(--set-muted); font-variant-numeric: tabular-nums; }
+
+/* ---- the trial's numbers: what moved, and why (game/ui/scores.ts) ---- */
+/* a change beside a number: +6 / −5 (the words in the subtitle chips say good or bad) */
+.delta {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: delta-in 0.35s ease-out;
+}
+.delta--good { background: rgb(180 140 232 / 0.25); color: var(--ll-lilac); }
+.delta--bad { background: rgb(232 147 111 / 0.22); color: #f0a988; }
+.hud__pill .delta { margin: 0 0 0 0.35rem; }
+.strip__item--moved .meter__fill { box-shadow: 0 0 0 2px rgb(250 249 245 / 0.35); }
+.meter--strip .meter__fill { transition: width 0.6s ease; }
+@keyframes delta-in { from { transform: translateY(-0.3rem); opacity: 0; } to { transform: none; opacity: 1; } }
+/* chips under a line: "▲ Identity +6 · good for you" */
+.say__chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: -0.15rem 0 0.1rem; }
+.score {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  color: var(--set-muted);
+  animation: delta-in 0.35s ease-out;
+}
+.score b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.score--good { border-color: rgb(180 140 232 / 0.6); }
+.score--good b { color: var(--ll-lilac); }
+.score--bad { border-color: rgb(232 147 111 / 0.6); }
+.score--bad b { color: #f0a988; }
+.say__budget { margin: -0.2rem 0 0.1rem; font-size: 0.95rem; line-height: 1.45; }
+/* the actions left this part, as dots: filled are left, hollow are spent */
+.actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: rgb(250 249 245 / 0.05);
+  color: var(--set-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.actions:focus-visible { outline: 3px solid var(--ll-lilac); outline-offset: 2px; }
+.actions__label { font-weight: 600; color: var(--set-text); }
+.actions__dots { display: inline-flex; flex-wrap: wrap; gap: 0.18rem; max-width: 7.5rem; }
+.actions__dots i { width: 0.45rem; height: 0.45rem; border-radius: 999px; border: 1.5px solid rgb(250 249 245 / 0.45); }
+.actions__dots i.on { background: var(--ll-lilac); border-color: var(--ll-lilac); }
+.actions__dots i.spent { animation: spent 0.9s ease-out; }
+.actions__count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@keyframes spent { from { background: var(--ll-lilac); border-color: var(--ll-lilac); transform: scale(1.4); } to { background: transparent; } }
+/* "How the numbers work" in the Board drawer */
+.how { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--glass-edge); }
+.how__title { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.how__list { margin: 0; display: grid; gap: 0.6rem; }
+.how__item dt { font-weight: 700; font-size: 0.88rem; }
+.how__item dd { margin: 0.1rem 0 0; font-size: 0.84rem; line-height: 1.45; color: var(--set-muted); }
+/* the verdict's points scale: Record points  Win 10 · Partial 4 · [Loss 0 ✓] */
+.points-scale { margin: 0.1rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.3rem; }
+.points-scale__label { font-size: 0.8rem; font-weight: 600; margin-right: 0.15rem; }
+.points-scale__step { font-size: 0.8rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--glass-edge); color: var(--set-muted); font-variant-numeric: tabular-nums; }
+.points-scale__step--got { border: 2px solid var(--ll-ivory); color: var(--ll-ivory); font-weight: 700; font-size: 0.95rem; }
+@media (prefers-reduced-motion: reduce) {
+  .delta, .score, .actions__dots i.spent { animation: none; }
+  .meter--strip .meter__fill { transition: none; }
+}
 .moves__note { margin: -0.2rem 0 0; padding: 0 0.25rem; font-size: 0.8rem; color: var(--set-muted); }
 .moves__list { display: grid; gap: 0.4rem; }
 .moves__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
@@ -1520,7 +1593,7 @@ html.has-set #app { position: relative; z-index: 1; }
   flex-direction: column;
 }
 .result-screen > :not(.stage) { position: relative; z-index: 1; }
-.verdict { flex: none; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: 64svh; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+.verdict { flex: none; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: 70svh; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
 .verdict__pages { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .verdict__page { display: none; align-content: start; gap: 0.5rem; }
 .verdict[data-page='0'] .verdict__page--0,

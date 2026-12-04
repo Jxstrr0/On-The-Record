@@ -45,6 +45,13 @@ Each side gets its own action points (AP) per phase: 3 plus 2 per witness in
 a witness phase, 3 in closing. A patient judge gives more: every 20 points of
 patience above 50 adds 1 AP, every 20 below takes 1 away.
 
+On screen they are called **actions** (dots that empty as you spend them, and
+"1 action" on each move's button). Each phase's log entry carries both sides'
+budget and how it was worked out (`TrialEvent.budget`), and every patience
+change is logged with why (`kind: 'tally'`), so the trial screen can show
+"Patience −5 · objection overruled" under the ruling that caused it
+(`game/ui/scores.ts`).
+
 | Action | Cost | What it does |
 | --- | --- | --- |
 | Question | 1 | Direct: elicit testimony. Cross: a line of questioning. Moves an issue a little, scaled by the witness's credibility. A question that moves nothing wastes the court's time (−2 patience). |

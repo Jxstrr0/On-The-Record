@@ -117,8 +117,10 @@ export function courtSeats(c: CaseFile, people: Set<string>, look: string, casti
 }
 
 export interface StageEvents {
-  /** An event starts playing: show it in the subtitle box. */
-  onShow: (e: TrialEvent) => void;
+  /** An event starts playing: show it in the subtitle box. `upTo` counts the
+   *  log entries it reveals: the event itself and the unplayed ones after it
+   *  (the proof and patience it moved), so the scores change in step with it. */
+  onShow: (e: TrialEvent, upTo: number) => void;
   /** Nothing left to play: the player's move can show. */
   onIdle: () => void;
   /** How far to lift the speaker up the screen (tall screens, under the panels). */
@@ -142,7 +144,7 @@ export class CourtStage {
   private opening = false;
   private closed = false;
   private seen = 0;
-  private queue: TrialEvent[] = [];
+  private queue: { e: TrialEvent; upTo: number }[] = [];
   private playing = false;
   /** Bumped on every step, so a timer from a skipped line does nothing. */
   private step = 0;
@@ -277,7 +279,13 @@ export class CourtStage {
     this.trial = t;
     const log = t.state.log;
     if (this.seen > log.length) this.seen = 0;
-    const fresh = log.slice(this.seen).filter(plays);
+    // Each playing event reveals everything up to the next one that plays.
+    const fresh: { e: TrialEvent; upTo: number }[] = [];
+    for (let i = this.seen; i < log.length; i++) {
+      const e = log[i] as TrialEvent;
+      if (plays(e)) fresh.push({ e, upTo: i + 1 });
+      else if (fresh.length) (fresh[fresh.length - 1] as { upTo: number }).upTo = i + 1;
+    }
     this.seen = log.length;
     this.view?.setStand(t.state.stand);
     this.queue.push(...fresh);
@@ -295,29 +303,32 @@ export class CourtStage {
   skipAll(): void {
     if (!this.playing) return;
     this.view?.hush();
-    const said = [...this.queue].reverse().find((e) => e.kind === 'line' || e.kind === 'verdict' || e.kind === 'ruling');
+    const said = [...this.queue].reverse().find(({ e }) => e.kind === 'line' || e.kind === 'verdict' || e.kind === 'ruling');
+    const upTo = this.trial?.state.log.length ?? 0;
     this.queue = [];
-    if (said) this.events.onShow(said);
+    if (said) this.events.onShow(said.e, upTo);
     this.next();
   }
 
   private next(): void {
     const step = ++this.step;
-    const e = this.queue.shift();
-    if (!e) {
+    const item = this.queue.shift();
+    if (!item) {
       this.playing = false;
       this.events.onIdle();
       return;
     }
+    const e = item.e;
     this.playing = true;
-    this.events.onShow(e);
+    this.events.onShow(e, item.upTo);
     const view = this.view;
     // With 3D off, the player taps to move on (skip()), like turning a page.
     if (!view) return;
     const after = (ms: number) => window.setTimeout(() => step === this.step && this.next(), ms);
     if (e.kind === 'phase') {
       view.cut('wide');
-      after(1400);
+      // A new part of the trial says how many actions each side gets: time to read it.
+      after(e.budget ? 5000 : 1400);
       return;
     }
     if (e.kind === 'jury') {
