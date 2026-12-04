@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
-| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0) |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0); stage 2 has both (sc2-01 and sc2-02, 0.78.0.0); stage 3's pair is next |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
 | Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
@@ -43,6 +43,28 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.78.0.0.** Stage 2's second-chance files, so a
+  player passed over at the end of stage 2 now gets two shared files
+  instead of going straight through. Both play from either chair in
+  Provincial Court, judge alone, difficulty 3. *R. v. Aasen*
+  (`sc2-01-the-auger`, Bergeron; Crake or Haldane): a son takes back his
+  late father's grain auger from the neighbour who bought the farm, three
+  weeks after the buyer's deadline, cutting the padlock at 1:40 a.m. Theft
+  needs no claim of right: did he honestly believe it was still the
+  family's, after his mother's "take whatever you want" and the buyer's "no
+  rush"? *R. v. Boychuk* (`sc2-02-the-balcony`, Okafor; Achterberg or
+  Feist): a dog left on a seventh-floor balcony at minus thirty-eight when
+  the sitter's car won't start. The charge's twist is the rule that a
+  failure of reasonable care proves the suffering was wilful unless there's
+  evidence to the contrary; the owner's late-night call to the building's
+  answering service is that evidence, and its recording ("she can't be out
+  there all night") cuts both ways. Balance (bots, 300 runs): Aasen 85%
+  defence and 77% Crown with planned prep; Boychuk 86% defence and 82%
+  Crown; no prep loses in every chair. Eight new characters cast from free
+  library voices (no credits spent). New places: Pasichnyk Auction
+  Services, the Pellam feed mill, the Whitlock, Nightline Property
+  Services, Northmark Animal Protection.
+
 - **4 December 2026, 0.77.0.0.** The career's ending. Stage 4 is now the
   last stage: once its make-or-break is on the record there's no promotion,
   just the ending (`game/rules/ending.ts`, `cases/career/endings.json`).
@@ -53,9 +75,9 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   (Amadi or Vance), then the slot 8 client's last word, won or lost. The
   founder can now name the firm on the "Your firm" card; the name heads the
   card and appears in the ending, and voiced lines never say it. No hire is
-  offered after the last file. These follow the options recommended to
-  Kelbo, waiting on his pick. The 18 ending lines aren't in the voice plan
-  yet, like the stage review scenes.
+  offered after the last file. Both are Kelbo's choices (4 December 2026).
+  The 18 ending lines aren't in the voice plan yet, like the stage review
+  scenes.
 
 - **4 December 2026, 0.76.0.0.** Stage 4, slot 8, the career's
   make-or-break, and the last pair of stage 4 files. *R. v. Penhallow*

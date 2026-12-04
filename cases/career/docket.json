@@ -15,6 +15,7 @@
     ]
   },
   "secondChance": {
-    "1": ["sc1-01-parkade", "sc1-02-coat-room"]
+    "1": ["sc1-01-parkade", "sc1-02-coat-room"],
+    "2": ["sc2-01-the-auger", "sc2-02-the-balcony"]
   }
 }

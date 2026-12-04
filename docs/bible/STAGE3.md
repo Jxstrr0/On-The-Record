@@ -127,7 +127,12 @@ player leaves the Crown (stage 4 opens on their own defence firm).
 
 Two shared files for a player passed over at the end of stage 2, played from
 their own chair as in stage 1 (`docs/CASE-FORMAT.md`, "Shared files").
-Provincial Court, judge alone, difficulty 3. Planned after the stage 3 files.
+Provincial Court, judge alone, difficulty 3. Written in 0.78.0.0:
+
+| File | Judge | Rivals (defence chair / Crown chair) | Story |
+| --- | --- | --- | --- |
+| `sc2-01-the-auger` *R. v. Aasen* | Bergeron | Crake / Haldane | Theft under $5,000: a son takes back his late father's grain auger from the neighbour who bought the farm, after the buyer's deadline. Claim of right: did he honestly believe it was still the family's? |
+| `sc2-02-the-balcony` *R. v. Boychuk* | Okafor | Achterberg / Feist | Causing unnecessary suffering to an animal: a dog left on a balcony at minus thirty-eight when the sitter's car won't start. A failure of reasonable care proves wilful unless there's evidence to the contrary; his late-night call to the building is that evidence, and it cuts both ways. |
 
 ## Names
 

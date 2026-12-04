@@ -153,6 +153,11 @@ Provincial Police, which has a marine unit on the lake.
 | **Northmark Technical Safety** | The province's inspectors for amusement rides, elevators and boilers; a setup inspection of every ride at every fair, which reviews logs and "sights" weld test certificates. | s4-05b |
 | **Carrow Summer Fair** | A week in July at the exhibition grounds, run by the Carrow Exhibition Association, which hires the midway and leaves each ride company responsible for its own rides. | s4-05b |
 | **Gaudry Hardware & Feed** | Armand Gaudry's hardware and farm supply store on Main Street, Pellam, for thirty years; spring chicks in a brooder pen under four clamp-on heat lamps beside the pine shavings; burned to its foundation on an April night (s4-07a). | s4-07a |
+| **Pasichnyk Auction Services** | Darlene Pasichnyk's farm auction company in Pellam: estate and equipment sales on the yard, a printed catalogue with lot numbers, and a reminder phone call about every buyer's deadline. Lot 48 at the Aasen sale, a grain auger, drew no bids. | sc2-01 |
+| **The Pellam feed mill** | Mixes livestock feed on the edge of Pellam; an evening shift runs four to midnight, and Kris Aasen works it. | sc2-01 |
+| **The Whitlock** | Eight-storey apartment building in Westbank with balconies on the river side; the building manager holds a key to every suite, and after hours the phones go to an answering service. | sc2-02 |
+| **Nightline Property Services** | After-hours answering service for Carrow apartment buildings; logs every call with the time and a priority, and passes "non-urgent" calls to the manager at 8 a.m. | sc2-02 |
+| **Northmark Animal Protection** | The province's animal protection officers, with an after-hours line; they can take an animal in distress to the emergency animal hospital in Westbank. | sc2-02 |
 | **Corbel Resources** | Oil company; head office at Corbel House, downtown Carrow; a produced-water line (the salty water that comes up with oil) runs up the slope from Merrin's well. The firm's biggest corporate client in stage 4; Gideon Marr's group did its work for six years before that (s4-07b). | s4-07b |
 
 ## The justice system (simplified on purpose)

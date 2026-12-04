@@ -1,0 +1,2080 @@
+{
+  "id": "sc2-01-the-auger",
+  "title": "R. v. Aasen",
+  "kind": "criminal",
+  "court": "provincial",
+  "path": "shared",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "cast": [
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "kris",
+      "name": "Kristoffer Aasen",
+      "role": "the accused, 34, evening shift at the Pellam feed mill"
+    },
+    {
+      "id": "toews",
+      "name": "Murray Toews",
+      "role": "the complainant, 51, bought the Aasen land"
+    },
+    {
+      "id": "pasichnyk",
+      "name": "Darlene Pasichnyk",
+      "role": "auctioneer, Pasichnyk Auction Services, Pellam"
+    },
+    {
+      "id": "gretchen",
+      "name": "Gretchen Aasen",
+      "role": "Kris's mother, 66; executor of her late husband's estate"
+    }
+  ],
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "issues": [
+    {
+      "id": "took",
+      "name": "He took it",
+      "question": "Did Kris Aasen take the auger from the quonset?",
+      "start": 90
+    },
+    {
+      "id": "owned",
+      "name": "Toews's auger",
+      "question": "Did the auger belong to Murray Toews when Kris took it?",
+      "start": 66
+    },
+    {
+      "id": "right",
+      "name": "No claim of right",
+      "question": "Did Kris take it knowing he had no right to it, with no honest belief it was his family's?",
+      "start": 58
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "toews",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 62,
+      "direct": [
+        {
+          "id": "tw-yard",
+          "topic": "The yard",
+          "effects": {
+            "took": 6,
+            "owned": 4
+          },
+          "lines": [
+            "sc2-01.direct.claim.01",
+            "sc2-01.direct.toews.01"
+          ]
+        },
+        {
+          "id": "tw-clause",
+          "topic": "The fifteenth of July",
+          "effects": {
+            "owned": 7
+          },
+          "requires": [
+            "ev:agreement"
+          ],
+          "lines": [
+            "sc2-01.direct.claim.02",
+            "sc2-01.direct.toews.02"
+          ]
+        },
+        {
+          "id": "tw-cam",
+          "topic": "The camera",
+          "effects": {
+            "took": 6,
+            "right": 4
+          },
+          "requires": [
+            "ev:trailcam"
+          ],
+          "lines": [
+            "sc2-01.direct.claim.03",
+            "sc2-01.direct.toews.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "tw-x-call",
+          "kind": "question",
+          "topic": "\"No rush\"",
+          "effects": {
+            "owned": -6
+          },
+          "requires": [
+            "fact:phone-call"
+          ],
+          "lines": [
+            "sc2-01.cross.defence.01",
+            "sc2-01.cross.toews.01"
+          ]
+        },
+        {
+          "id": "tw-x-price",
+          "kind": "question",
+          "topic": "Three thousand dollars",
+          "effects": {
+            "right": -4
+          },
+          "requires": [
+            "fact:offered-back"
+          ],
+          "lines": [
+            "sc2-01.cross.defence.02",
+            "sc2-01.cross.toews.02"
+          ]
+        },
+        {
+          "id": "tw-x-press",
+          "kind": "press",
+          "topic": "A widow's quonset",
+          "effects": {
+            "owned": -4
+          },
+          "composure": 45,
+          "lines": [
+            "sc2-01.cross.defence.03",
+            "sc2-01.cross.toews.03"
+          ],
+          "holdLines": [
+            "sc2-01.cross.toews.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pasichnyk",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 72,
+      "credibility": 72,
+      "direct": [
+        {
+          "id": "ps-lot",
+          "topic": "Lot 48",
+          "effects": {
+            "owned": 5
+          },
+          "requires": [
+            "ev:catalogue"
+          ],
+          "lines": [
+            "sc2-01.direct.claim.04",
+            "sc2-01.direct.pasichnyk.01"
+          ]
+        },
+        {
+          "id": "ps-told",
+          "topic": "The phone call",
+          "effects": {
+            "right": 6
+          },
+          "requires": [
+            "fact:deadline-call"
+          ],
+          "lines": [
+            "sc2-01.direct.claim.05",
+            "sc2-01.direct.pasichnyk.02"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ps-x-common",
+          "kind": "question",
+          "topic": "More time",
+          "effects": {
+            "owned": -4
+          },
+          "requires": [
+            "fact:phone-call"
+          ],
+          "lines": [
+            "sc2-01.cross.defence.04",
+            "sc2-01.cross.pasichnyk.01"
+          ]
+        },
+        {
+          "id": "ps-x-quonset",
+          "kind": "question",
+          "topic": "In the quonset",
+          "effects": {
+            "right": -3
+          },
+          "requires": [
+            "ev:lot-photo"
+          ],
+          "lines": [
+            "sc2-01.cross.defence.05",
+            "sc2-01.cross.pasichnyk.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gretchen",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 74,
+      "direct": [
+        {
+          "id": "gr-text",
+          "topic": "\"Take whatever you want\"",
+          "effects": {
+            "right": -6
+          },
+          "requires": [
+            "ev:may-text"
+          ],
+          "lines": [
+            "sc2-01.direct.defence.01",
+            "sc2-01.direct.gretchen.01"
+          ]
+        },
+        {
+          "id": "gr-call",
+          "topic": "The fourteenth of July",
+          "effects": {
+            "owned": -7,
+            "right": -3
+          },
+          "requires": [
+            "fact:phone-call"
+          ],
+          "lines": [
+            "sc2-01.direct.defence.02",
+            "sc2-01.direct.gretchen.02"
+          ]
+        },
+        {
+          "id": "gr-olav",
+          "topic": "Olav's auger",
+          "effects": {
+            "right": -4
+          },
+          "lines": [
+            "sc2-01.direct.defence.03",
+            "sc2-01.direct.gretchen.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "gr-x-signed",
+          "kind": "question",
+          "topic": "Clause nine",
+          "effects": {
+            "owned": 5
+          },
+          "requires": [
+            "ev:agreement"
+          ],
+          "lines": [
+            "sc2-01.cross.claim.01",
+            "sc2-01.cross.gretchen.01"
+          ]
+        },
+        {
+          "id": "gr-x-before",
+          "kind": "question",
+          "topic": "Before the sale",
+          "effects": {
+            "right": 3
+          },
+          "requires": [
+            "fact:take-whatever"
+          ],
+          "lines": [
+            "sc2-01.cross.claim.02",
+            "sc2-01.cross.gretchen.02"
+          ]
+        },
+        {
+          "id": "gr-x-night",
+          "kind": "question",
+          "topic": "Two in the morning",
+          "effects": {
+            "right": 4
+          },
+          "lines": [
+            "sc2-01.cross.claim.03",
+            "sc2-01.cross.gretchen.03"
+          ]
+        },
+        {
+          "id": "gr-x-press",
+          "kind": "press",
+          "topic": "A mother's story",
+          "effects": {
+            "right": 3
+          },
+          "composure": 40,
+          "lines": [
+            "sc2-01.cross.claim.04",
+            "sc2-01.cross.gretchen.04"
+          ],
+          "holdLines": [
+            "sc2-01.cross.gretchen.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kris",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 58,
+      "direct": [
+        {
+          "id": "kr-dad",
+          "topic": "Dad's auger",
+          "effects": {
+            "right": -6
+          },
+          "requires": [
+            "fact:motor-mount"
+          ],
+          "lines": [
+            "sc2-01.direct.defence.04",
+            "sc2-01.direct.kris.01"
+          ]
+        },
+        {
+          "id": "kr-night",
+          "topic": "Why at night",
+          "effects": {
+            "right": -5
+          },
+          "requires": [
+            "fact:shift"
+          ],
+          "lines": [
+            "sc2-01.direct.defence.05",
+            "sc2-01.direct.kris.02"
+          ]
+        },
+        {
+          "id": "kr-lock",
+          "topic": "The padlock",
+          "effects": {
+            "right": -3
+          },
+          "requires": [
+            "fact:shift"
+          ],
+          "lines": [
+            "sc2-01.direct.defence.06",
+            "sc2-01.direct.kris.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kr-x-lights",
+          "kind": "question",
+          "topic": "Lights off",
+          "effects": {
+            "right": 6
+          },
+          "lines": [
+            "sc2-01.cross.claim.05",
+            "sc2-01.cross.kris.01"
+          ]
+        },
+        {
+          "id": "kr-x-told",
+          "kind": "impeach",
+          "topic": "The fifteenth",
+          "effects": {
+            "right": 6,
+            "owned": 3
+          },
+          "credibility": 45,
+          "requires": [
+            "fact:deadline-call"
+          ],
+          "after": "said:kr-dad",
+          "lines": [
+            "sc2-01.cross.claim.06",
+            "sc2-01.cross.kris.02"
+          ]
+        },
+        {
+          "id": "kr-x-text",
+          "kind": "question",
+          "topic": "\"Don't tell Mom how\"",
+          "effects": {
+            "right": 5
+          },
+          "requires": [
+            "ev:text"
+          ],
+          "excludedBy": "exclude-phone",
+          "lines": [
+            "sc2-01.cross.claim.07",
+            "sc2-01.cross.kris.03"
+          ]
+        },
+        {
+          "id": "kr-x-price",
+          "kind": "press",
+          "topic": "Three thousand dollars",
+          "effects": {
+            "right": 4
+          },
+          "composure": 35,
+          "lines": [
+            "sc2-01.cross.claim.08",
+            "sc2-01.cross.kris.04"
+          ],
+          "holdLines": [
+            "sc2-01.cross.kris.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "sc2-01.broken.kris.01"
+        ],
+        "effects": {
+          "right": 7,
+          "owned": 3
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cam-ex",
+      "name": "the trail camera stills",
+      "description": "August 9, 1:40 a.m.: a pickup and flat-deck trailer on the yard road, headlights off. 1:58 a.m.: leaving with a long auger on the deck.",
+      "side": "claim",
+      "through": [
+        "toews",
+        "kris"
+      ],
+      "effects": {
+        "took": 5,
+        "right": 3
+      },
+      "requires": [
+        "ev:trailcam"
+      ],
+      "lines": [
+        "sc2-01.exhibit.claim.01"
+      ]
+    },
+    {
+      "id": "clause-ex",
+      "name": "the land sale agreement, clause 9",
+      "description": "\"Any equipment remaining on the yard site after July 15 becomes the property of the Buyer.\" Signed by Gretchen Aasen, executor, and Murray Toews.",
+      "side": "claim",
+      "through": [
+        "toews",
+        "gretchen"
+      ],
+      "effects": {
+        "owned": 5
+      },
+      "requires": [
+        "ev:agreement"
+      ],
+      "lines": [
+        "sc2-01.exhibit.claim.02"
+      ]
+    },
+    {
+      "id": "lot-ex",
+      "name": "the auction results",
+      "description": "Lot 48, \"52 ft auger, homemade electric drive, sold as is\": no bids. A notice to the seller: unsold lots are the seller's responsibility.",
+      "side": "claim",
+      "through": [
+        "pasichnyk",
+        "kris"
+      ],
+      "effects": {
+        "owned": 3,
+        "right": 2
+      },
+      "requires": [
+        "ev:catalogue"
+      ],
+      "lines": [
+        "sc2-01.exhibit.claim.03"
+      ]
+    },
+    {
+      "id": "text-ex",
+      "name": "the text to his sister",
+      "description": "2:31 a.m., August 9: \"Got Dad's auger back. Don't tell Mom how.\" Photographed from his phone at the roadside.",
+      "side": "claim",
+      "through": [
+        "kris"
+      ],
+      "effects": {
+        "right": 5
+      },
+      "requires": [
+        "ev:text"
+      ],
+      "excludedBy": "exclude-phone",
+      "lines": [
+        "sc2-01.exhibit.claim.04"
+      ]
+    },
+    {
+      "id": "may-ex",
+      "name": "Gretchen Aasen's text in May",
+      "description": "\"Take whatever you want from the quonset before the sale. It's yours more than anyone's.\"",
+      "side": "defence",
+      "through": [
+        "gretchen",
+        "kris"
+      ],
+      "effects": {
+        "right": -5
+      },
+      "requires": [
+        "ev:may-text"
+      ],
+      "lines": [
+        "sc2-01.exhibit.defence.01"
+      ]
+    },
+    {
+      "id": "call-ex",
+      "name": "Gretchen Aasen's phone bill",
+      "description": "July 14, 7:12 p.m.: a four-minute call to Murray Toews's number.",
+      "side": "defence",
+      "through": [
+        "gretchen",
+        "toews"
+      ],
+      "effects": {
+        "owned": -4
+      },
+      "requires": [
+        "ev:call-log"
+      ],
+      "lines": [
+        "sc2-01.exhibit.defence.02"
+      ]
+    },
+    {
+      "id": "photo-ex",
+      "name": "the auction photo of lot 48",
+      "description": "The auger against the north wall of the quonset. On the welded motor mount, hand-painted: \"O.A.\" and under it a smaller \"K\".",
+      "side": "defence",
+      "through": [
+        "pasichnyk",
+        "gretchen",
+        "kris"
+      ],
+      "effects": {
+        "right": -3
+      },
+      "requires": [
+        "ev:lot-photo"
+      ],
+      "lines": [
+        "sc2-01.exhibit.defence.03"
+      ]
+    },
+    {
+      "id": "email-ex",
+      "name": "his email to the detachment",
+      "description": "Sent the morning after his arrest: \"I took my father's auger from my mother's quonset. I cut a lock I thought was there for her. I'll pay for the lock.\"",
+      "side": "defence",
+      "through": [
+        "kris"
+      ],
+      "effects": {
+        "right": -3
+      },
+      "requires": [
+        "ev:email"
+      ],
+      "excludedBy": "exclude-email",
+      "lines": [
+        "sc2-01.exhibit.defence.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-dark",
+      "party": "claim",
+      "label": "Lights off",
+      "issue": "right",
+      "delta": 6,
+      "needs": [
+        "said:tw-cam"
+      ],
+      "lines": [
+        "sc2-01.closing.claim.01"
+      ]
+    },
+    {
+      "id": "k-fifteenth",
+      "party": "claim",
+      "label": "He was told",
+      "issue": "right",
+      "delta": 5,
+      "needs": [
+        "said:ps-told"
+      ],
+      "lines": [
+        "sc2-01.closing.claim.02"
+      ]
+    },
+    {
+      "id": "k-clause",
+      "party": "claim",
+      "label": "Clause nine",
+      "issue": "owned",
+      "delta": 6,
+      "needs": [
+        "exhibit:clause-ex"
+      ],
+      "lines": [
+        "sc2-01.closing.claim.03"
+      ]
+    },
+    {
+      "id": "k-lock",
+      "party": "claim",
+      "label": "A cut lock",
+      "issue": "right",
+      "delta": 4,
+      "needs": [
+        "said:kr-lock"
+      ],
+      "lines": [
+        "sc2-01.closing.claim.04"
+      ]
+    },
+    {
+      "id": "d-no-rush",
+      "party": "defence",
+      "label": "\"No rush\"",
+      "issue": "owned",
+      "delta": -7,
+      "needs": [
+        "said:gr-call"
+      ],
+      "lines": [
+        "sc2-01.closing.defence.01"
+      ]
+    },
+    {
+      "id": "d-take",
+      "party": "defence",
+      "label": "It's yours",
+      "issue": "right",
+      "delta": -6,
+      "needs": [
+        "exhibit:may-ex"
+      ],
+      "lines": [
+        "sc2-01.closing.defence.02"
+      ]
+    },
+    {
+      "id": "d-price",
+      "party": "defence",
+      "label": "His own father's auger",
+      "issue": "right",
+      "delta": -4,
+      "needs": [
+        "said:tw-x-price"
+      ],
+      "lines": [
+        "sc2-01.closing.defence.03"
+      ]
+    },
+    {
+      "id": "d-dad",
+      "party": "defence",
+      "label": "Bringing it home",
+      "issue": "right",
+      "delta": -5,
+      "needs": [
+        "said:kr-dad"
+      ],
+      "lines": [
+        "sc2-01.closing.defence.04"
+      ]
+    }
+  ],
+  "chairs": {
+    "defence": {
+      "playerParty": "defence",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "associate, Ostrander Bell LLP"
+        },
+        {
+          "id": "amadi",
+          "name": "Celeste Amadi",
+          "role": "senior associate, Ostrander Bell LLP",
+          "recurring": true
+        },
+        {
+          "id": "crake",
+          "name": "Fiona Crake",
+          "role": "Crown prosecutor",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "crake"
+      },
+      "intake": {
+        "charge": "Theft under $5,000 (a grain auger)",
+        "summary": "Olav Aasen farmed near Pellam until he died in February. His widow, Gretchen, sold the home quarter and the yard to the neighbour, Murray Toews, and auctioned the equipment in June. One lot didn't sell: a fifty-two-foot grain auger with a drive Olav built with their son. Under the land deal, anything left on the yard after July 15 became Toews's. At 1:40 a.m. on August 9, Toews's trail camera caught Kristoffer Aasen, 34, driving up the yard road with his lights off. He cut Toews's padlock on the quonset and took the auger home. He told police: \"It's ours.\"",
+        "client": "kris",
+        "prepDays": 4,
+        "lines": [
+          "sc2-01.intake.amadi.01",
+          "sc2-01.intake.amadi.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc2-01.outcome.bergeron.01",
+          "sc2-01.outcome.kris.01",
+          "sc2-01.outcome.amadi.01"
+        ],
+        "partial": [
+          "sc2-01.outcome.bergeron.02",
+          "sc2-01.outcome.amadi.02"
+        ],
+        "loss": [
+          "sc2-01.outcome.bergeron.03",
+          "sc2-01.outcome.kris.02",
+          "sc2-01.outcome.amadi.03"
+        ]
+      },
+      "opponent": {
+        "id": "crake",
+        "style": "grinder",
+        "knows": [
+          "ev:trailcam",
+          "ev:agreement",
+          "ev:catalogue",
+          "ev:text",
+          "fact:deadline-call",
+          "fact:take-whatever"
+        ],
+        "themes": [
+          {
+            "id": "clause-nine",
+            "label": "Clause nine",
+            "issues": [
+              "owned"
+            ],
+            "lines": [
+              "sc2-01.opening.crake.01"
+            ]
+          },
+          {
+            "id": "at-night",
+            "label": "At night",
+            "issues": [
+              "right"
+            ],
+            "lines": [
+              "sc2-01.opening.crake.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {
+        "owned": 69,
+        "right": 62
+      },
+      "investigation": {
+        "start": [
+          "ev:trailcam",
+          "ev:agreement",
+          "ev:catalogue",
+          "ev:text"
+        ],
+        "leads": [
+          {
+            "id": "meet-kris",
+            "label": "Meet Kris Aasen",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Quiet, stubborn, and not sorry.",
+            "summary": "Kris works four to midnight at the Pellam feed mill, so he went after his shift. His father built the auger's drive with him the winter he was fifteen. Mr. Toews offered to sell it to him for $3,000 in July, and Kris hung up. \"Mom said it was mine. Ask her.\"",
+            "reveals": [
+              "fact:motor-mount",
+              "fact:shift",
+              "fact:offered-back",
+              "fact:mentions-mom"
+            ],
+            "lines": [
+              "sc2-01.lead.kris.01"
+            ]
+          },
+          {
+            "id": "gretchen",
+            "label": "Visit Gretchen Aasen",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "The executor, in a rented condo in Carrow.",
+            "requires": [
+              "fact:mentions-mom"
+            ],
+            "summary": "She texted Kris in May to take whatever he wanted from the quonset. On July 14 she phoned Murray Toews for more time, and he said \"no rush, Gretchen, whenever you're ready\". She told Kris that night.",
+            "reveals": [
+              "ev:may-text",
+              "fact:phone-call"
+            ],
+            "lines": [
+              "sc2-01.lead.gretchen.01"
+            ]
+          },
+          {
+            "id": "phone-bill",
+            "label": "Get Mrs. Aasen's phone bill",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Proof of a phone call.",
+            "requires": [
+              "fact:phone-call"
+            ],
+            "summary": "July 14, 7:12 p.m.: four minutes to Murray Toews's number. It doesn't say what was said, but it says they talked the day before the deadline.",
+            "reveals": [
+              "ev:call-log"
+            ],
+            "lines": [
+              "sc2-01.lead.player.01"
+            ]
+          },
+          {
+            "id": "auction-photos",
+            "label": "Get the auctioneer's photos",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Every lot is photographed.",
+            "summary": "Lot 48 was photographed inside the quonset against the north wall. On the welded motor mount, hand-painted, \"O.A.\" and a smaller \"K\" under it.",
+            "reveals": [
+              "ev:lot-photo"
+            ],
+            "lines": [
+              "sc2-01.lead.player.02"
+            ]
+          },
+          {
+            "id": "arrest",
+            "label": "Read the arrest report",
+            "kind": "records",
+            "days": 1,
+            "teaser": "How did the police get his texts?",
+            "summary": "Cst. Rolf Nakonechny stopped Kris on the grid road at 2:40 a.m., took his phone \"to check the time of any messages\", scrolled to the text to his sister and photographed it. No warrant, no consent, nothing urgent. Kris also emailed the detachment the next morning to explain.",
+            "reveals": [
+              "fact:phone-search",
+              "ev:email"
+            ],
+            "lines": [
+              "sc2-01.lead.player.03"
+            ]
+          },
+          {
+            "id": "neighbours",
+            "label": "Ask the neighbours what they saw",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "It's a quiet road.",
+            "summary": "The nearest yard is two miles off. Nobody saw anything, and everybody has an opinion about Murray Toews.",
+            "reveals": [],
+            "deadEnd": true,
+            "lines": [
+              "sc2-01.lead.player.04"
+            ]
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-phone",
+          "label": "Keep out the text found on his phone",
+          "argument": "The officer took Mr. Aasen's phone at the roadside and read his messages with no warrant, no consent and no urgency. The photograph of the text should be excluded.",
+          "requires": [
+            "fact:phone-search"
+          ],
+          "grantedLines": [
+            "sc2-01.motion.bergeron.01"
+          ],
+          "deniedLines": [
+            "sc2-01.motion.bergeron.02"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Give the auger back and keep the peace",
+        "terms": "The charge is withdrawn. Kris returns the auger to Mr. Toews, pays $350 for the lock and hasp, and enters a peace bond for six months.",
+        "pressure": {
+          "ids": [
+            "ev:may-text",
+            "fact:phone-call",
+            "fact:phone-search"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc2-01.offer.crake.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "dads-auger",
+          "label": "His father's auger",
+          "summary": "Kris honestly believed the auger was his family's: his mother, the executor, gave it to him in writing.",
+          "themes": [
+            {
+              "id": "take-it",
+              "label": "\"Take whatever you want\"",
+              "issues": [
+                "right"
+              ],
+              "lines": [
+                "sc2-01.opening.defence.01"
+              ]
+            },
+            {
+              "id": "initials",
+              "label": "O.A. and K",
+              "issues": [
+                "right"
+              ],
+              "lines": [
+                "sc2-01.opening.defence.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "no-rush",
+          "label": "\"No rush\"",
+          "requires": [
+            "fact:phone-call"
+          ],
+          "shift": {
+            "owned": -3
+          },
+          "summary": "Mr. Toews gave the family more time the day before his deadline, so the auger was still theirs, and Kris knew he had.",
+          "themes": [
+            {
+              "id": "whenever",
+              "label": "Whenever you're ready",
+              "issues": [
+                "owned"
+              ],
+              "lines": [
+                "sc2-01.opening.defence.03"
+              ]
+            },
+            {
+              "id": "his-word",
+              "label": "His word",
+              "issues": [
+                "owned",
+                "right"
+              ],
+              "lines": [
+                "sc2-01.opening.defence.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:bergeron:bully"
+          ],
+          "lines": [
+            "sc2-01.recall.bergeron.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:bergeron:respect"
+          ],
+          "unless": [
+            "memory:bergeron:bully"
+          ],
+          "lines": [
+            "sc2-01.recall.bergeron.02"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:bergeron:wary"
+          ],
+          "unless": [
+            "memory:bergeron:bully"
+          ],
+          "lines": [
+            "sc2-01.recall.bergeron.03"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:crake:beaten"
+          ],
+          "lines": [
+            "sc2-01.recall.crake.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:crake:lost"
+          ],
+          "unless": [
+            "memory:crake:beaten"
+          ],
+          "lines": [
+            "sc2-01.recall.crake.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "motor-mount-bolt",
+        "name": "A bolt from a motor mount",
+        "description": "A rusty half-inch bolt from Olav Aasen's welded motor mount, mailed in a feed mill envelope. Kris's note: \"Murray sold it back to me for a dollar. Don't ask. Thank you.\""
+      }
+    },
+    "crown": {
+      "playerParty": "claim",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "Crown prosecutor, Northmark Prosecution Service"
+        },
+        {
+          "id": "crake",
+          "name": "Fiona Crake",
+          "role": "Crown prosecutor, down the hall",
+          "recurring": true
+        },
+        {
+          "id": "haldane",
+          "name": "Ines Haldane",
+          "role": "defence counsel, private practice",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "haldane"
+      },
+      "intake": {
+        "charge": "Theft under $5,000 (a grain auger)",
+        "summary": "Olav Aasen farmed near Pellam until he died in February. His widow, Gretchen, sold the home quarter and the yard to the neighbour, Murray Toews, and auctioned the equipment in June. One lot didn't sell: a fifty-two-foot grain auger with a drive Olav built with their son. Under the land deal, anything left on the yard after July 15 became Toews's. At 1:40 a.m. on August 9, Toews's trail camera caught Kristoffer Aasen, 34, driving up the yard road with his lights off. He cut Toews's padlock on the quonset and took the auger home. He told police: \"It's ours.\"",
+        "client": "toews",
+        "prepDays": 4,
+        "lines": [
+          "sc2-01.intake.crake.01",
+          "sc2-01.intake.crake.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc2-01.outcome.bergeron.04",
+          "sc2-01.outcome.toews.01",
+          "sc2-01.outcome.crake.01"
+        ],
+        "partial": [
+          "sc2-01.outcome.bergeron.05",
+          "sc2-01.outcome.crake.02"
+        ],
+        "loss": [
+          "sc2-01.outcome.bergeron.06",
+          "sc2-01.outcome.kris.03",
+          "sc2-01.outcome.crake.03"
+        ],
+        "withdrawn": [
+          "sc2-01.outcome.bergeron.07",
+          "sc2-01.outcome.crake.04"
+        ]
+      },
+      "opponent": {
+        "id": "haldane",
+        "style": "showman",
+        "knows": [
+          "ev:may-text",
+          "fact:phone-call",
+          "fact:motor-mount",
+          "fact:shift",
+          "fact:offered-back",
+          "ev:lot-photo",
+          "ev:call-log",
+          "ev:email"
+        ],
+        "themes": [
+          {
+            "id": "olavs-auger",
+            "label": "Olav's auger",
+            "issues": [
+              "right"
+            ],
+            "lines": [
+              "sc2-01.opening.haldane.01"
+            ]
+          },
+          {
+            "id": "no-rush",
+            "label": "\"No rush\"",
+            "issues": [
+              "owned"
+            ],
+            "lines": [
+              "sc2-01.opening.haldane.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {
+        "owned": 76,
+        "right": 69
+      },
+      "investigation": {
+        "start": [
+          "ev:trailcam"
+        ],
+        "leads": [
+          {
+            "id": "toews",
+            "label": "Meet Murray Toews",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "The complainant, and a neighbour of thirty years.",
+            "summary": "Toews has the land sale agreement: clause 9 makes anything left on the yard after July 15 his. He put his own padlock on the quonset in late July. He mentions he offered the auger to Kris for $3,000, and Kris hung up.",
+            "reveals": [
+              "ev:agreement",
+              "fact:lock"
+            ],
+            "disclose": {
+              "ids": [
+                "fact:offered-back"
+              ],
+              "note": "Murray Toews offered to sell the auger to Kris Aasen for $3,000 in late July; Kris said Toews couldn't sell him his own father's auger."
+            },
+            "lines": [
+              "sc2-01.lead.toews.01"
+            ]
+          },
+          {
+            "id": "auction",
+            "label": "Get the auction records",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Pasichnyk Auction Services keeps everything.",
+            "summary": "Lot 48 had no bids. Darlene Pasichnyk's call log shows she phoned Kris on June 30, and her note says: \"Told K. lot 48 must be off by July 15 or goes with land. He said he'd sort it.\"",
+            "reveals": [
+              "ev:catalogue",
+              "fact:deadline-call"
+            ],
+            "lines": [
+              "sc2-01.lead.pasichnyk.01"
+            ]
+          },
+          {
+            "id": "arrest",
+            "label": "Read the arrest report and the phone photo",
+            "kind": "records",
+            "days": 1,
+            "teaser": "What did he say at the roadside?",
+            "summary": "Kris told Cst. Nakonechny \"It's ours\" at the roadside. The officer photographed a text on Kris's phone to his sister at 2:31 a.m.: \"Got Dad's auger back. Don't tell Mom how.\" Kris emailed the detachment the next morning with his own account.",
+            "reveals": [
+              "ev:text",
+              "fact:email"
+            ],
+            "lines": [
+              "sc2-01.lead.player.05"
+            ]
+          },
+          {
+            "id": "gretchen-statement",
+            "label": "Read Gretchen Aasen's statement",
+            "kind": "records",
+            "days": 1,
+            "teaser": "The executor talked to the police.",
+            "summary": "Gretchen Aasen told police she texted Kris in May to take whatever he wanted from the quonset, and that she phoned Murray Toews on July 14 for more time and he said \"no rush\". It has to go to the defence.",
+            "reveals": [
+              "fact:take-whatever"
+            ],
+            "disclose": {
+              "ids": [
+                "fact:phone-call"
+              ],
+              "note": "Gretchen Aasen told police she phoned Murray Toews on July 14 for more time, and he said \"no rush, whenever you're ready\"."
+            },
+            "lines": [
+              "sc2-01.lead.player.06"
+            ]
+          },
+          {
+            "id": "canvass",
+            "label": "Canvass the grid road",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Did anyone see the truck?",
+            "summary": "The nearest yard is two miles off. Nobody saw anything, and everybody has an opinion about the Aasens.",
+            "reveals": [],
+            "deadEnd": true,
+            "lines": [
+              "sc2-01.lead.player.07"
+            ]
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-email",
+          "label": "Keep out his email to the police",
+          "argument": "The defence wants to put in Mr. Aasen's own account, written the morning after his arrest. It's a self-serving statement; if he wants the court to hear his side, he can testify and be cross-examined.",
+          "requires": [
+            "fact:email"
+          ],
+          "grantedLines": [
+            "sc2-01.motion.bergeron.03"
+          ],
+          "deniedLines": [
+            "sc2-01.motion.bergeron.04"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Accept the return of the auger and a peace bond",
+        "terms": "The charge is withdrawn. Kris returns the auger to Mr. Toews, pays $350 for the lock and hasp, and enters a peace bond for six months.",
+        "pressure": {
+          "ids": [
+            "ev:agreement",
+            "fact:deadline-call",
+            "ev:text"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc2-01.offer.haldane.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "in-the-dark",
+          "label": "Taken in the dark",
+          "summary": "He came at night with his lights off and cut the owner's lock: a man who knew the auger wasn't his.",
+          "themes": [
+            {
+              "id": "two-am",
+              "label": "Twenty to two",
+              "issues": [
+                "right"
+              ],
+              "lines": [
+                "sc2-01.opening.claim.01"
+              ]
+            },
+            {
+              "id": "the-lock",
+              "label": "The lock",
+              "issues": [
+                "right",
+                "took"
+              ],
+              "lines": [
+                "sc2-01.opening.claim.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "the-fifteenth",
+          "label": "He was told the fifteenth",
+          "requires": [
+            "fact:deadline-call"
+          ],
+          "shift": {
+            "right": 2
+          },
+          "summary": "The auctioneer told him in June that the auger went with the land after July 15. He waited until August and went at night.",
+          "themes": [
+            {
+              "id": "june-thirty",
+              "label": "June thirtieth",
+              "issues": [
+                "right"
+              ],
+              "lines": [
+                "sc2-01.opening.claim.03"
+              ]
+            },
+            {
+              "id": "clause-nine",
+              "label": "Clause nine",
+              "issues": [
+                "owned"
+              ],
+              "lines": [
+                "sc2-01.opening.claim.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:bergeron:bully"
+          ],
+          "lines": [
+            "sc2-01.recall.bergeron.04"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:bergeron:respect"
+          ],
+          "unless": [
+            "memory:bergeron:bully"
+          ],
+          "lines": [
+            "sc2-01.recall.bergeron.05"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:bergeron:wary"
+          ],
+          "unless": [
+            "memory:bergeron:bully"
+          ],
+          "lines": [
+            "sc2-01.recall.bergeron.06"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:haldane:beaten"
+          ],
+          "lines": [
+            "sc2-01.recall.haldane.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:haldane:lost"
+          ],
+          "unless": [
+            "memory:haldane:beaten"
+          ],
+          "lines": [
+            "sc2-01.recall.haldane.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "cut-padlock",
+        "name": "A cut padlock",
+        "description": "Murray Toews's padlock, the shackle cut clean, released from evidence. Crake's sticky note on the bag: \"What he knew, not what he felt. You proved the right thing.\""
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "sc2-01.direct.claim.01",
+      "speaker": "claim",
+      "text": "Mr. Toews, what did you buy from the Aasen family?"
+    },
+    {
+      "id": "sc2-01.direct.toews.01",
+      "speaker": "toews",
+      "text": "The home quarter. The house, the yard site, the bins and the quonset. I farm the land next to it, always have. Olav and I were neighbours thirty years."
+    },
+    {
+      "id": "sc2-01.direct.claim.02",
+      "speaker": "claim",
+      "text": "What did the agreement say about equipment left on the yard?"
+    },
+    {
+      "id": "sc2-01.direct.toews.02",
+      "speaker": "toews",
+      "text": "Clause nine. Whatever didn't sell at the auction had to be off the yard by the fifteenth of July, or it came with the land. My lawyer put it in so I wouldn't have a yard full of somebody else's junk. Nobody took anything off by the fifteenth."
+    },
+    {
+      "id": "sc2-01.direct.claim.03",
+      "speaker": "claim",
+      "text": "What did your trail camera catch on the ninth of August?"
+    },
+    {
+      "id": "sc2-01.direct.toews.03",
+      "speaker": "toews",
+      "text": "A pickup and a flat-deck coming up my yard road at twenty to two in the morning with the lights off. Eighteen minutes later it went out with the auger on the deck. The padlock I'd put on the quonset was cut and lying in the dirt."
+    },
+    {
+      "id": "sc2-01.cross.defence.01",
+      "speaker": "defence",
+      "text": "Gretchen Aasen phoned you on the fourteenth of July, the day before your deadline. What did you tell her?"
+    },
+    {
+      "id": "sc2-01.cross.toews.01",
+      "speaker": "toews",
+      "text": "She said she couldn't face the quonset yet. I said something like, no rush, Gretchen, whenever you're ready. You say that to a widow. I didn't mean the auger was hers forever."
+    },
+    {
+      "id": "sc2-01.cross.defence.02",
+      "speaker": "defence",
+      "text": "In late July, Kris asked you about the auger. What did you say?"
+    },
+    {
+      "id": "sc2-01.cross.toews.02",
+      "speaker": "toews",
+      "text": "I said he could have it for three thousand. That's fair for a working auger. He said I couldn't sell him his own father's auger and hung up on me."
+    },
+    {
+      "id": "sc2-01.cross.defence.03",
+      "speaker": "defence",
+      "text": "You told a grieving widow there was no rush, and three weeks later you put your own padlock on her family's things."
+    },
+    {
+      "id": "sc2-01.cross.toews.03",
+      "speaker": "toews",
+      "text": "It was my quonset by then! I put a lock on it because there's thieves on these roads. Turns out I was right.",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc2-01.cross.toews.04",
+      "speaker": "toews",
+      "text": "I bought that yard, Counsel. Clause nine and all. I'm not going to apologise for reading what I signed.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc2-01.direct.claim.04",
+      "speaker": "claim",
+      "text": "What happened to lot 48 at the Aasen sale?"
+    },
+    {
+      "id": "sc2-01.direct.pasichnyk.01",
+      "speaker": "pasichnyk",
+      "text": "A fifty-two-foot auger with a homemade electric drive. Opening bid two hundred dollars. No bids. It closed unsold on the twenty-eighth of June, and the family was responsible for it after that."
+    },
+    {
+      "id": "sc2-01.direct.claim.05",
+      "speaker": "claim",
+      "text": "Did you tell anyone in the family about the deadline?"
+    },
+    {
+      "id": "sc2-01.direct.pasichnyk.02",
+      "speaker": "pasichnyk",
+      "text": "I phoned Kris on the thirtieth of June, because Gretchen asked me to deal with him. I told him lot 48 didn't sell and it had to be off the yard by the fifteenth of July or it went with the land. He said he'd sort it out."
+    },
+    {
+      "id": "sc2-01.cross.defence.04",
+      "speaker": "defence",
+      "text": "In twenty years of farm sales, how often does a buyer give a family more time to clear the yard?"
+    },
+    {
+      "id": "sc2-01.cross.pasichnyk.01",
+      "speaker": "pasichnyk",
+      "text": "Most sales. Somebody's in the hospital, the trailer's broken, it's harvest. It's usually a phone call. I can't remember anybody writing it down."
+    },
+    {
+      "id": "sc2-01.cross.defence.05",
+      "speaker": "defence",
+      "text": "Where was lot 48 when you photographed it?"
+    },
+    {
+      "id": "sc2-01.cross.pasichnyk.02",
+      "speaker": "pasichnyk",
+      "text": "Inside the quonset, against the north wall. With Olav's initials painted on the motor mount. I remember, because I asked Gretchen if she wanted it in the sale at all."
+    },
+    {
+      "id": "sc2-01.direct.defence.01",
+      "speaker": "defence",
+      "text": "What did you tell your son about the things in the quonset?"
+    },
+    {
+      "id": "sc2-01.direct.gretchen.01",
+      "speaker": "gretchen",
+      "text": "In May I texted him: take whatever you want from the quonset before the sale, it's yours more than anyone's. He didn't come. He couldn't go in there either, not then."
+    },
+    {
+      "id": "sc2-01.direct.defence.02",
+      "speaker": "defence",
+      "text": "Did you speak to Mr. Toews before the fifteenth of July?"
+    },
+    {
+      "id": "sc2-01.direct.gretchen.02",
+      "speaker": "gretchen",
+      "text": "On the fourteenth. I asked if I could have a few more weeks for the quonset. Murray said no rush, Gretchen, whenever you're ready. I told Kris that night. I thought that was the end of it."
+    },
+    {
+      "id": "sc2-01.direct.defence.03",
+      "speaker": "defence",
+      "text": "Why that auger?"
+    },
+    {
+      "id": "sc2-01.direct.gretchen.03",
+      "speaker": "gretchen",
+      "text": "Olav built the drive for it the winter Kris was fifteen. The two of them in the quonset every night with the welder. Olav painted his initials on the mount and Kris painted the K under it. It isn't worth anything to anyone else. Nobody bid.",
+      "emotion": "sad"
+    },
+    {
+      "id": "sc2-01.cross.claim.01",
+      "speaker": "claim",
+      "text": "You signed the agreement, Mrs. Aasen. Your lawyer explained clause nine to you?"
+    },
+    {
+      "id": "sc2-01.cross.gretchen.01",
+      "speaker": "gretchen",
+      "text": "He did. I signed a lot of things that spring. I'm not pretending I didn't sign it."
+    },
+    {
+      "id": "sc2-01.cross.claim.02",
+      "speaker": "claim",
+      "text": "Your text in May said take whatever you want before the sale. He didn't. By August the sale was long over, wasn't it?"
+    },
+    {
+      "id": "sc2-01.cross.gretchen.02",
+      "speaker": "gretchen",
+      "text": "It was. I didn't think of it as an expiry date. I was his mother, not a lawyer."
+    },
+    {
+      "id": "sc2-01.cross.claim.03",
+      "speaker": "claim",
+      "text": "Did you tell Kris to cut a lock and take the auger at two in the morning?"
+    },
+    {
+      "id": "sc2-01.cross.gretchen.03",
+      "speaker": "gretchen",
+      "text": "No. I didn't know about the lock. I didn't know he'd gone until the police phoned me."
+    },
+    {
+      "id": "sc2-01.cross.claim.04",
+      "speaker": "claim",
+      "text": "You'd say anything to keep your son from a theft conviction, wouldn't you?"
+    },
+    {
+      "id": "sc2-01.cross.gretchen.04",
+      "speaker": "gretchen",
+      "text": "I'd say anything true. Murray said no rush. Ask him. He's sitting right there.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc2-01.cross.gretchen.05",
+      "speaker": "gretchen",
+      "text": "I buried my husband in February, Counsel. I'm not going to lie under oath for an auger.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc2-01.direct.defence.04",
+      "speaker": "defence",
+      "text": "Why did you take the auger, Mr. Aasen?"
+    },
+    {
+      "id": "sc2-01.direct.kris.01",
+      "speaker": "kris",
+      "text": "Because it was Dad's, and Mom told me it was mine. Nobody bid on it. It was going to sit in Murray's quonset until he scrapped it. I wasn't stealing it. I was bringing it home."
+    },
+    {
+      "id": "sc2-01.direct.defence.05",
+      "speaker": "defence",
+      "text": "Why go at twenty to two in the morning?"
+    },
+    {
+      "id": "sc2-01.direct.kris.02",
+      "speaker": "kris",
+      "text": "My shift at the mill ends at midnight. I hitched up the flat-deck at my place first. It's a forty-minute drive. I killed the lights coming up the yard road because I didn't want to wake the house. That's the house I grew up in. Somebody else sleeps in it now."
+    },
+    {
+      "id": "sc2-01.direct.defence.06",
+      "speaker": "defence",
+      "text": "What did you think when you saw the padlock?"
+    },
+    {
+      "id": "sc2-01.direct.kris.03",
+      "speaker": "kris",
+      "text": "That Murray had locked it up for Mom. Like a favour. I didn't have a key, so I cut it. I'd have bought him a new one. I said so in my email to the police."
+    },
+    {
+      "id": "sc2-01.cross.claim.05",
+      "speaker": "claim",
+      "text": "You drove up another man's yard road with your headlights off, Mr. Aasen. People do that when they don't want to be seen."
+    },
+    {
+      "id": "sc2-01.cross.kris.01",
+      "speaker": "kris",
+      "text": "People do that when they don't want to wake a family up. I know every rut in that road. I didn't need the lights."
+    },
+    {
+      "id": "sc2-01.cross.claim.06",
+      "speaker": "claim",
+      "text": "Darlene Pasichnyk phoned you on the thirtieth of June and told you the auger went with the land after the fifteenth. You knew it was Mr. Toews's."
+    },
+    {
+      "id": "sc2-01.cross.kris.02",
+      "speaker": "kris",
+      "text": "She told me. And then Mom told me Murray said no rush. Which one am I supposed to believe, the auctioneer or the man who owns the yard?"
+    },
+    {
+      "id": "sc2-01.cross.claim.07",
+      "speaker": "claim",
+      "text": "At 2:31 that morning you texted your sister: got Dad's auger back, don't tell Mom how. Why not tell her how?"
+    },
+    {
+      "id": "sc2-01.cross.kris.03",
+      "speaker": "kris",
+      "text": "Because she'd have worried about me driving out there at two in the morning after a shift. She worries about everything since Dad."
+    },
+    {
+      "id": "sc2-01.cross.claim.08",
+      "speaker": "claim",
+      "text": "Mr. Toews told you in July the auger was his and you could buy it for three thousand dollars. Two weeks later you cut his lock. You knew exactly whose it was."
+    },
+    {
+      "id": "sc2-01.cross.kris.04",
+      "speaker": "kris",
+      "text": "He didn't own it! He told my mother no rush!",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc2-01.cross.kris.05",
+      "speaker": "kris",
+      "text": "Murray wanting it doesn't make it his. My mother had his word. That's what I had.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc2-01.broken.kris.01",
+      "speaker": "kris",
+      "text": "I don't know whose it was, all right? I knew Murray thought it was his. I didn't care. It was Dad's. I'd have taken it out of a bank vault.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc2-01.exhibit.claim.01",
+      "speaker": "claim",
+      "text": "The stills from Mr. Toews's trail camera."
+    },
+    {
+      "id": "sc2-01.exhibit.claim.02",
+      "speaker": "claim",
+      "text": "The agreement of purchase and sale, clause nine."
+    },
+    {
+      "id": "sc2-01.exhibit.claim.03",
+      "speaker": "claim",
+      "text": "The auction results for the Aasen sale."
+    },
+    {
+      "id": "sc2-01.exhibit.claim.04",
+      "speaker": "claim",
+      "text": "A photograph of a text message on the accused's phone."
+    },
+    {
+      "id": "sc2-01.exhibit.defence.01",
+      "speaker": "defence",
+      "text": "Mrs. Aasen's text message to her son, in May."
+    },
+    {
+      "id": "sc2-01.exhibit.defence.02",
+      "speaker": "defence",
+      "text": "Mrs. Aasen's phone bill for July."
+    },
+    {
+      "id": "sc2-01.exhibit.defence.03",
+      "speaker": "defence",
+      "text": "The auctioneer's photograph of lot 48."
+    },
+    {
+      "id": "sc2-01.exhibit.defence.04",
+      "speaker": "defence",
+      "text": "Mr. Aasen's email to the Pellam detachment."
+    },
+    {
+      "id": "sc2-01.closing.claim.01",
+      "speaker": "claim",
+      "text": "An honest man fetching his own auger drives up in daylight and knocks on the door. This one came at twenty to two with his lights off."
+    },
+    {
+      "id": "sc2-01.closing.claim.02",
+      "speaker": "claim",
+      "text": "The auctioneer told him in June: off the yard by the fifteenth, or it goes with the land. He waited until August."
+    },
+    {
+      "id": "sc2-01.closing.claim.03",
+      "speaker": "claim",
+      "text": "Clause nine is plain, Your Honour. On the sixteenth of July that auger was Mr. Toews's."
+    },
+    {
+      "id": "sc2-01.closing.claim.04",
+      "speaker": "claim",
+      "text": "He found another man's padlock on the door and cut it. That's an answer to the question of whose quonset it was."
+    },
+    {
+      "id": "sc2-01.closing.defence.01",
+      "speaker": "defence",
+      "text": "The day before his deadline, Mr. Toews told the seller: no rush, whenever you're ready. A deadline he waived can't make him the owner."
+    },
+    {
+      "id": "sc2-01.closing.defence.02",
+      "speaker": "defence",
+      "text": "His mother, the executor, told him in writing: take whatever you want, it's yours. The Crown has to prove he didn't believe her."
+    },
+    {
+      "id": "sc2-01.closing.defence.03",
+      "speaker": "defence",
+      "text": "When Mr. Toews offered to sell it to him, Kris said you can't sell me my own father's auger. That's what an honest claim of right sounds like, even a mistaken one."
+    },
+    {
+      "id": "sc2-01.closing.defence.04",
+      "speaker": "defence",
+      "text": "Theft needs a dishonest mind. Kris wasn't stealing an auger. He was bringing his father's home."
+    },
+    {
+      "id": "sc2-01.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Two more files and you're through. Theft is taking something knowing you've no right to it. Being wrong about the right isn't theft, if you honestly believed it."
+    },
+    {
+      "id": "sc2-01.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "So the question isn't whose auger it was. It's what was in his head at twenty to two in the morning. Find out who told him what, and when."
+    },
+    {
+      "id": "sc2-01.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Mr. Aasen, I have a doubt that you knew you had no right to that auger. Your mother told you it was yours, and Mr. Toews told her there was no rush. Not guilty."
+    },
+    {
+      "id": "sc2-01.outcome.kris.01",
+      "speaker": "kris",
+      "text": "Can I keep it? No, I know. Somebody else decides that. I just wanted to hear somebody say I'm not a thief."
+    },
+    {
+      "id": "sc2-01.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That's the hard one done. You made the judge see a son, not a trailer. One more."
+    },
+    {
+      "id": "sc2-01.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn on the terms agreed: the auger goes back to Mr. Toews, Mr. Aasen pays for the lock, and keeps the peace for six months."
+    },
+    {
+      "id": "sc2-01.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record, and he'll have to buy his father's auger from the neighbour if he wants it. Sometimes that's the best day a client gets."
+    },
+    {
+      "id": "sc2-01.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Mr. Aasen, the auctioneer told you about the deadline, and you came at night and cut a lock. I don't accept that you believed it was yours. Guilty. I'll impose a conditional discharge."
+    },
+    {
+      "id": "sc2-01.outcome.kris.02",
+      "speaker": "kris",
+      "text": "A discharge. So I'm a thief, but a cheap one. Tell Mom I'm sorry. I'll tell her myself."
+    },
+    {
+      "id": "sc2-01.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "A discharge isn't the end of him, or you. Read the reasons tonight and find the line that lost it."
+    },
+    {
+      "id": "sc2-01.opening.crake.01",
+      "speaker": "crake",
+      "text": "Your Honour, the auger went with the land on the fifteenth of July. The family signed that."
+    },
+    {
+      "id": "sc2-01.opening.crake.02",
+      "speaker": "crake",
+      "text": "And the accused knew it. He was told the deadline, and he came for it at night, with his lights off, and cut the owner's lock."
+    },
+    {
+      "id": "sc2-01.lead.kris.01",
+      "speaker": "kris",
+      "text": "I'm not sorry, if that's what you need. I'm sorry about the lock. I'll pay for the lock."
+    },
+    {
+      "id": "sc2-01.lead.gretchen.01",
+      "speaker": "gretchen",
+      "text": "Murray's not a bad man. He said no rush. I believed him. So did Kris."
+    },
+    {
+      "id": "sc2-01.lead.player.01",
+      "speaker": "player",
+      "text": "Four minutes on the fourteenth. Long enough for no rush."
+    },
+    {
+      "id": "sc2-01.lead.player.02",
+      "speaker": "player",
+      "text": "His father's initials, and his. That auger was never just equipment."
+    },
+    {
+      "id": "sc2-01.lead.player.03",
+      "speaker": "player",
+      "text": "He scrolled through a man's phone at the side of a grid road because he was curious. That's not a search the law allows."
+    },
+    {
+      "id": "sc2-01.lead.player.04",
+      "speaker": "player",
+      "text": "Two miles of opinions and no witnesses."
+    },
+    {
+      "id": "sc2-01.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Granted. Curiosity isn't a lawful search, Ms. Crake. The text stays out.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc2-01.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Denied. I'll hear the text and decide what it's worth."
+    },
+    {
+      "id": "sc2-01.offer.crake.01",
+      "speaker": "crake",
+      "text": "He gives the auger back, pays for the lock, keeps the peace for six months, and I withdraw. No record. He can make Mr. Toews an offer for it like anyone else."
+    },
+    {
+      "id": "sc2-01.opening.defence.01",
+      "speaker": "defence",
+      "text": "Your Honour, his mother told him in writing to take whatever he wanted from that quonset. It was his more than anyone's."
+    },
+    {
+      "id": "sc2-01.opening.defence.02",
+      "speaker": "defence",
+      "text": "His father's initials are on that auger, and so are his. He wasn't stealing it. He was bringing it home."
+    },
+    {
+      "id": "sc2-01.opening.defence.03",
+      "speaker": "defence",
+      "text": "The day before his deadline, Mr. Toews told the widow: no rush, whenever you're ready."
+    },
+    {
+      "id": "sc2-01.opening.defence.04",
+      "speaker": "defence",
+      "text": "Kris acted on Mr. Toews's own word. You can't steal what the owner told your mother she could keep."
+    },
+    {
+      "id": "sc2-01.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I remember how you've handled witnesses here. Mr. Toews is a farmer, not a defendant. Mind it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc2-01.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Counsel. Good to see you back. I hear the review went badly. Your work in here never did."
+    },
+    {
+      "id": "sc2-01.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Counsel. I'll listen. Keep it to what you can prove."
+    },
+    {
+      "id": "sc2-01.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. A hard review, I hear. You beat me last time, so I'm not taking a grain auger lightly."
+    },
+    {
+      "id": "sc2-01.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. Second chances. I'm still going to try to win it."
+    },
+    {
+      "id": "sc2-01.intake.crake.01",
+      "speaker": "crake",
+      "text": "Vance gave you two second-chance files and this is the first. Don't treat it as small. Haldane will make the judge cry about a dead farmer."
+    },
+    {
+      "id": "sc2-01.intake.crake.02",
+      "speaker": "crake",
+      "text": "Theft means he knew he had no right. If he honestly thought it was his, even wrongly, he walks. You have to prove what he knew, and you have to disclose everything that says otherwise."
+    },
+    {
+      "id": "sc2-01.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "Mr. Aasen, you were told the deadline, you were told the price, and you came at night and cut a lock. Whatever you felt about that auger, you knew it wasn't yours. Guilty. A conditional discharge, and the auger goes back."
+    },
+    {
+      "id": "sc2-01.outcome.toews.01",
+      "speaker": "toews",
+      "text": "I'd have sold it to him for less, you know. If he'd knocked on the door in daylight."
+    },
+    {
+      "id": "sc2-01.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Clean. You proved what he knew without making him a villain. Vance will read that transcript. One more."
+    },
+    {
+      "id": "sc2-01.outcome.bergeron.05",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn on the terms agreed: the auger goes back to Mr. Toews, Mr. Aasen pays for the lock and keeps the peace for six months."
+    },
+    {
+      "id": "sc2-01.outcome.crake.02",
+      "speaker": "crake",
+      "text": "No record, the property back, a peace bond. That's a sensible end to a sad file."
+    },
+    {
+      "id": "sc2-01.outcome.bergeron.06",
+      "speaker": "bergeron",
+      "text": "I have a doubt about what Mr. Aasen believed. His mother gave it to him, and Mr. Toews told her there was no rush. Not guilty."
+    },
+    {
+      "id": "sc2-01.outcome.kris.03",
+      "speaker": "kris",
+      "text": "Thank you. I'll take the lock money to Murray myself. I owe him that much."
+    },
+    {
+      "id": "sc2-01.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Claim of right is the hardest thing to disprove in this building. You'll get another one. Make it count."
+    },
+    {
+      "id": "sc2-01.outcome.bergeron.07",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn."
+    },
+    {
+      "id": "sc2-01.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Withdrawn. Honest, if the claim of right was that strong. Vance will want to know why you charged it in the first place."
+    },
+    {
+      "id": "sc2-01.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Your Honour, this is a story about a son and his father's auger. The Crown calls it a theft. His mother calls it a gift."
+    },
+    {
+      "id": "sc2-01.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "And the complainant himself told the family there was no rush. Hold him to his word."
+    },
+    {
+      "id": "sc2-01.lead.toews.01",
+      "speaker": "toews",
+      "text": "I'm not out to ruin the kid. I'm out to not have people driving up my yard at two in the morning."
+    },
+    {
+      "id": "sc2-01.lead.pasichnyk.01",
+      "speaker": "pasichnyk",
+      "text": "I told him myself. I tell every family the same thing."
+    },
+    {
+      "id": "sc2-01.lead.player.05",
+      "speaker": "player",
+      "text": "\"Don't tell Mom how.\" He knew exactly how it would look."
+    },
+    {
+      "id": "sc2-01.lead.player.06",
+      "speaker": "player",
+      "text": "If Toews said no rush, the deadline's in trouble. The defence gets this today."
+    },
+    {
+      "id": "sc2-01.lead.player.07",
+      "speaker": "player",
+      "text": "Nobody saw a thing, and everybody liked Olav."
+    },
+    {
+      "id": "sc2-01.motion.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Granted. Mr. Aasen can tell me himself, under oath."
+    },
+    {
+      "id": "sc2-01.motion.bergeron.04",
+      "speaker": "bergeron",
+      "text": "Denied. I'll hear it, and give it what it's worth."
+    },
+    {
+      "id": "sc2-01.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "He'll give the auger back and pay for the lock. Peace bond, six months, withdraw it. You don't want to explain to a judge why the Crown is prosecuting grief."
+    },
+    {
+      "id": "sc2-01.opening.claim.01",
+      "speaker": "claim",
+      "text": "Your Honour, at twenty to two in the morning, the accused drove up Mr. Toews's yard road with his lights off."
+    },
+    {
+      "id": "sc2-01.opening.claim.02",
+      "speaker": "claim",
+      "text": "He found the owner's padlock on the quonset, cut it, and took an auger that had been Mr. Toews's for three weeks."
+    },
+    {
+      "id": "sc2-01.opening.claim.03",
+      "speaker": "claim",
+      "text": "On the thirtieth of June the auctioneer told him: off the yard by the fifteenth, or it goes with the land."
+    },
+    {
+      "id": "sc2-01.opening.claim.04",
+      "speaker": "claim",
+      "text": "His mother signed that clause. On the sixteenth of July the auger belonged to Mr. Toews."
+    },
+    {
+      "id": "sc2-01.recall.bergeron.04",
+      "speaker": "bergeron",
+      "text": "Counsel, I remember how you've treated witnesses here. Mrs. Aasen buried her husband this year. Mind it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc2-01.recall.bergeron.05",
+      "speaker": "bergeron",
+      "text": "Counsel. Good to see you back. Whatever the review said, your work in here was careful."
+    },
+    {
+      "id": "sc2-01.recall.bergeron.06",
+      "speaker": "bergeron",
+      "text": "Counsel. I'll listen. Keep to what you can prove."
+    },
+    {
+      "id": "sc2-01.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "Counsel. I hear you had a hard review. You beat me anyway, last time. I'd like that back."
+    },
+    {
+      "id": "sc2-01.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Counsel. A second chance. How generous of the Crown. I'm not feeling generous."
+    }
+  ]
+}
