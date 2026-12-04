@@ -1,0 +1,335 @@
+// Casting: give every witness, accused and civil client a body from the
+// shared pool, with their own clothes and hair colours.
+//   node tools/casting.ts            fill in anyone new, keep everyone cast
+//   node tools/casting.ts --check    only report (exit 1 on a broken rule)
+//   node tools/casting.ts --recast   cast everyone again from scratch
+// Plain Node (Node 22 runs TypeScript directly).
+//
+// Reads every case in cases/career/docket.json (in the order a career plays
+// them), the pool bodies in art/people/cast.json and art/people/casting.json
+// (the hand-checked sex of each character, plus the casting so far). Writes
+// art/people/casting.json and the game's copy, public/proof/people/casting.json.
+//
+// Rules (tests/casting.test.ts checks them too):
+// - a body plays someone of the same sex, a child body only a child;
+// - never two characters on one body in the same case;
+// - a body that also sits in the jury box testifies in a jury trial only
+//   when no other body fits (women: Rocketbox has few in everyday clothes);
+// - uniforms (police, security, doctors, paramedics, cooks) only for those jobs;
+// - someone 58 or older prefers a body whose hair can go grey;
+// - repeats are kept apart: a body is avoided in the cases just before and
+//   after (the next slot, either file), then spread as evenly as possible.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { forChair, isShared } from '../game/rules/shared.ts';
+import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
+import { courtParties, type Casting, type CastingEntry } from '../game/casting.ts';
+
+type Age = 'child' | 'young' | 'mid' | 'old';
+interface PoolBody {
+  id: string;
+  sex: 'f' | 'm';
+  age: Age;
+  tags: string[];
+  /** the same avatar sits in the jury box */
+  juror: boolean;
+}
+interface CastPerson {
+  id: string;
+  avatar: string;
+  sex: 'f' | 'm';
+  background?: boolean;
+  pool?: { age: Age; tags?: string[] };
+}
+
+const args = new Set(process.argv.slice(2));
+const CHECK = args.has('--check');
+const RECAST = args.has('--recast');
+
+const castFile = JSON.parse(readFileSync('art/people/cast.json', 'utf8')) as { people: CastPerson[] };
+const jurorAvatars = new Set(castFile.people.filter((p) => p.background).map((p) => p.avatar));
+const POOL: PoolBody[] = castFile.people
+  .filter((p) => p.pool)
+  .map((p) => ({ id: p.id, sex: p.sex, age: p.pool!.age, tags: p.pool!.tags ?? [], juror: jurorAvatars.has(p.avatar) }));
+// Bodies whose hair can change colour (the built manifest has a hair
+// average; fair hair on fair skin, bald heads and hats can't): an older
+// character goes grey, so they prefer these.
+const greyable = new Set(
+  POOL.filter((b) => {
+    try {
+      const m = JSON.parse(readFileSync(`public/proof/people/${b.id}.json`, 'utf8')) as { looks?: { lum?: { hair?: number } } };
+      return m.looks?.lum?.hair !== undefined;
+    } catch {
+      return false; // not built yet
+    }
+  }).map((b) => b.id),
+);
+const OWN = new Set(castFile.people.filter((p) => !p.pool && !p.background).map((p) => p.id));
+
+const castingPath = 'art/people/casting.json';
+const castingFile = JSON.parse(readFileSync(castingPath, 'utf8')) as { about: string; characters: Casting };
+const old = castingFile.characters;
+
+// ---- the cases, in the order each path plays them --------------------------
+
+const docket = JSON.parse(readFileSync('cases/career/docket.json', 'utf8')) as {
+  paths: Record<string, { stage: number; cases: (string | string[])[] }[]>;
+  secondChance: Record<string, string[]>;
+};
+const files = new Map<string, CaseFile[]>(); // a shared file is one case per chair
+function load(id: string): CaseFile[] {
+  if (!files.has(id)) {
+    const raw = JSON.parse(readFileSync(`cases/${id}/case.json`, 'utf8')) as CaseFile | SharedCaseFile;
+    files.set(id, isShared(raw) ? [forChair(raw, 'defence'), forChair(raw, 'crown')] : [raw]);
+  }
+  return files.get(id)!;
+}
+/** Each path as a list of groups: the files a player could be in at that
+ *  point (both files of a slot, or one second-chance file). */
+const sequences: string[][][] = Object.values(docket.paths).map((stages) => {
+  const groups: string[][] = [];
+  for (const s of stages) {
+    for (const entry of s.cases) groups.push(Array.isArray(entry) ? entry : [entry]);
+    for (const sc of docket.secondChance[String(s.stage)] ?? []) groups.push([sc]);
+  }
+  return groups;
+});
+/** Cases next to each case on any path (the slot before and after). */
+const neighbours = new Map<string, Set<string>>();
+for (const groups of sequences) {
+  groups.forEach((g, i) => {
+    for (const id of g) {
+      const n = neighbours.get(id) ?? new Set<string>();
+      for (const j of [i - 1, i + 1]) for (const other of groups[j] ?? []) n.add(other);
+      neighbours.set(id, n);
+    }
+  });
+}
+const order = [...new Set(sequences.flat(2))];
+
+// ---- who each character is ---------------------------------------------------
+
+interface Character {
+  id: string;
+  cases: string[];
+  /** the case roles and the voice note, for the age */
+  text: string;
+  /** the case roles alone, for the job (a voice note says things like
+   *  "picked the wrong man at a police car window") */
+  roles: string[];
+  sex?: 'f' | 'm';
+  age?: number;
+}
+const voices = JSON.parse(readFileSync('cases/voices.json', 'utf8')).characters as Record<string, { direction?: string }>;
+const chars = new Map<string, Character>();
+const jury = new Set<string>(); // cases tried by a jury
+for (const id of order) {
+  for (const c of load(id)) {
+    if (c.verdictBy === 'jury') jury.add(id);
+    for (const pid of courtParties(c)) {
+      if (OWN.has(pid)) continue;
+      const m = c.cast.find((x) => x.id === pid);
+      const ch = chars.get(pid) ?? { id: pid, cases: [], text: '', roles: [] };
+      if (!ch.cases.includes(id)) ch.cases.push(id);
+      ch.text += `. ${m?.role ?? ''}`;
+      if (m?.role) ch.roles.push(m.role);
+      chars.set(pid, ch);
+    }
+  }
+}
+const DECADES: Record<string, number> = { twenties: 20, thirties: 30, forties: 40, fifties: 50, sixties: 60, seventies: 70, eighties: 80 };
+const TENS: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80 };
+const UNITS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
+const YOUNG: Record<string, number> = { eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17 };
+/** An age from a role or voice note: "your client, 29, roofer", "Twenty-four,
+ *  ...", "Sixties.", "eight years old", "retired". */
+function ageOf(text: string): number | undefined {
+  for (const part of text.split(/(?<=[.;])\s+|\s{2,}/)) {
+    // a number standing on its own between commas: "the accused, 52, ..."
+    const num = part.match(/(?:^|,)\s*(\d{1,2})\s*(?=[,.;)]|$)/);
+    if (num && Number(num[1]) >= 5) return Number(num[1]);
+  }
+  const t = text.toLowerCase();
+  const words = t.match(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty)(?:-(one|two|three|four|five|six|seven|eight|nine))?\b(?=[,.;])/);
+  if (words) return TENS[words[1]!]! + (words[2] ? UNITS[words[2]]! : 0);
+  const yrs = t.match(/\b(eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen) years old\b/);
+  if (yrs) return YOUNG[yrs[1]!];
+  const dec = t.match(/\b(early |mid-?|late )?(twenties|thirties|forties|fifties|sixties|seventies|eighties)\b/);
+  if (dec) return DECADES[dec[2]!]! + (dec[1]?.startsWith('early') ? 2 : dec[1]?.startsWith('late') ? 8 : 5);
+  if (/\bgrand(mother|father|ma|pa)\b|\bgramma\b/.test(t) && !/grandson|granddaughter/.test(t)) return 72;
+  if (/\bretired\b/.test(t)) return 66;
+  return undefined;
+}
+for (const ch of chars.values()) {
+  ch.text += `. ${voices[ch.id]?.direction ?? ''}`;
+  ch.sex = old[ch.id]?.sex;
+  ch.age = old[ch.id]?.age ?? ageOf(ch.text);
+}
+
+function bracket(age: number | undefined): Age {
+  if (age === undefined) return 'mid';
+  if (age <= 16) return 'child';
+  if (age < 35) return 'young';
+  if (age < 56) return 'mid';
+  return 'old';
+}
+const AGES: Age[] = ['child', 'young', 'mid', 'old'];
+
+// Jobs that wear something in court a body's clothes have to match.
+const JOBS: [string, RegExp][] = [
+  ['police', /\b(police|constable|cst\.|det\.|detective|sergeant|sgt\.|corporal|cpl\.|s\/sgt\.?|lieutenant|lt\.)\b/i],
+  ['security', /\b(security guard|night security|loss prevention|correctional officer|animal control|bylaw officer)\b/i],
+  ['doctor', /\b(physician|surgeon|neurologist|ophthalmologist|endocrinologist|physiatrist|pediatric|family doctor|pathologist)\b/i],
+  ['paramedic', /\b(paramedic|ems)\b/i],
+  ['cook', /\b(line cook|cook\b|chef|baker)\b/i],
+  ['suit', /\b(engineer|expert|accountant|valuator|analyst|consultant|manager|director|executive|president|inspector|investigator|adviser|advisor|professor|scientist|examiner|toxicologist|geneticist|biologist|chemist|auditor|receiver|controller|agent|lending officer|administrator|chair)\b/i],
+];
+const UNIFORMS = new Set(['police', 'security', 'doctor', 'paramedic', 'cook']);
+function jobsOf(ch: Character): string[] {
+  // a retired officer comes to court in plain clothes
+  const jobs = new Set<string>();
+  for (const role of ch.roles) {
+    const retired = /\bretired\b/i.test(role);
+    for (const [tag, re] of JOBS) if (re.test(role) && !(retired && UNIFORMS.has(tag))) jobs.add(tag);
+  }
+  return [...jobs];
+}
+
+// ---- casting -----------------------------------------------------------------
+
+const out: Casting = {};
+const used = new Map<string, Map<string, string>>(); // case -> body -> character
+const count = new Map<string, number>();
+const missingSex: string[] = [];
+
+function fits(b: PoolBody, ch: Character, jobs: string[]): boolean {
+  if (b.sex !== ch.sex) return false;
+  if ((b.age === 'child') !== (bracket(ch.age) === 'child')) return false;
+  const uniform = b.tags.filter((t) => UNIFORMS.has(t));
+  if (uniform.length && !uniform.some((t) => jobs.includes(t))) return false;
+  for (const id of ch.cases) {
+    const other = used.get(id)?.get(b.id);
+    if (other && other !== ch.id) return false;
+  }
+  return true;
+}
+function cost(b: PoolBody, ch: Character, jobs: string[]): number {
+  let c = 0;
+  for (const id of ch.cases) {
+    for (const n of neighbours.get(id) ?? []) {
+      const other = used.get(n)?.get(b.id);
+      if (other && other !== ch.id) c += 100;
+    }
+  }
+  // the same avatar sits in the jury box: only when nobody else fits (the
+  // juror and the witness wear different colours)
+  if (b.juror) for (const id of ch.cases) if (jury.has(id)) c += 60;
+  c += 12 * Math.abs(AGES.indexOf(b.age) - AGES.indexOf(bracket(ch.age)));
+  const uniformJob = jobs.find((t) => UNIFORMS.has(t));
+  if (uniformJob && !b.tags.includes(uniformJob)) c += 30;
+  if (b.tags.includes('suit') !== jobs.includes('suit')) c += b.tags.includes('suit') ? 25 : 4;
+  if ((ch.age ?? 0) >= 58 && !greyable.has(b.id)) c += 25;
+  c += 3 * (count.get(b.id) ?? 0);
+  c += hash(`${ch.id}:${b.id}`) % 3; // break ties the same way every run
+  return c;
+}
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+function take(b: PoolBody, ch: Character): void {
+  for (const id of ch.cases) {
+    const m = used.get(id) ?? new Map<string, string>();
+    m.set(b.id, ch.id);
+    used.set(id, m);
+  }
+  count.set(b.id, (count.get(b.id) ?? 0) + 1);
+}
+
+// Clothes: muted, believable colours, chosen per character from their id.
+const TOPS = ['#2f3e5c', '#6b2b2b', '#4a5a3a', '#8a6a44', '#5b6f82', '#3d3d42', '#7a4e63', '#a88b5a', '#c9c2b4', '#2e5a57', '#8c3f2f', '#566270', '#b5a27a', '#43354f'];
+const BOTTOMS = ['#2b3442', '#1f1f24', '#4b4033', '#3a4a5e', '#55504a', '#2a3a2e', '#6a6560', '#33302c'];
+const SUITS = ['#26282e', '#1e2433', '#2e2b29', '#3a3d44', '#2a2f3a'];
+const HAIR = ['#1c1714', '#2e221a', '#4a3424', '#6b4a2e', '#8a5a33', '#a07a4a', '#c2a06a', '#5a2e1e'];
+const GREY = ['#8e8a84', '#a9a6a0', '#c8c5bf', '#6f6c68'];
+function pick<T>(list: T[], key: string): T {
+  return list[hash(key) % list.length]!;
+}
+function dress(ch: Character, b: PoolBody): CastingEntry {
+  const e: CastingEntry = { sex: ch.sex!, ...(ch.age !== undefined ? { age: ch.age } : {}), body: b.id };
+  const uniform = b.tags.some((t) => UNIFORMS.has(t));
+  if (!uniform) {
+    if (b.tags.includes('suit')) {
+      e.top = e.bottom = pick(SUITS, `${ch.id}:suit`);
+    } else {
+      e.top = pick(TOPS, `${ch.id}:top`);
+      e.bottom = pick(BOTTOMS, `${ch.id}:bottom`);
+    }
+  }
+  e.hair = (ch.age ?? 40) >= 58 ? pick(GREY, `${ch.id}:hair`) : pick(HAIR, `${ch.id}:hair`);
+  return e;
+}
+
+// Keep everyone already cast (unless --recast or a rule now breaks), then
+// cast the rest: the most constrained first (uniforms, children, women,
+// people in many cases), in docket order.
+const todo: Character[] = [];
+for (const ch of chars.values()) {
+  if (!ch.sex) {
+    missingSex.push(ch.id);
+    continue;
+  }
+  const prev = old[ch.id];
+  const b = prev && !RECAST ? POOL.find((p) => p.id === prev.body) : undefined;
+  if (b && fits(b, ch, jobsOf(ch))) {
+    take(b, ch);
+    out[ch.id] = { ...prev!, sex: ch.sex };
+  } else todo.push(ch);
+}
+const rank = (ch: Character) => {
+  const jobs = jobsOf(ch);
+  return (jobs.some((t) => UNIFORMS.has(t)) ? 0 : 4) + (bracket(ch.age) === 'child' ? 0 : 2) + (ch.sex === 'f' ? 0 : 1) - ch.cases.length * 0.1;
+};
+todo.sort((a, b) => rank(a) - rank(b) || order.indexOf(a.cases[0]!) - order.indexOf(b.cases[0]!));
+const uncast: string[] = [];
+for (const ch of todo) {
+  const jobs = jobsOf(ch);
+  const options = POOL.filter((b) => fits(b, ch, jobs)).sort((a, b) => cost(a, ch, jobs) - cost(b, ch, jobs));
+  const b = options[0];
+  if (!b) {
+    uncast.push(ch.id);
+    continue;
+  }
+  take(b, ch);
+  out[ch.id] = dress(ch, b);
+}
+
+// ---- report ------------------------------------------------------------------
+
+let nextTo = 0;
+for (const [id, bodies] of used) {
+  for (const n of neighbours.get(id) ?? []) {
+    for (const [body, who] of bodies) {
+      const other = used.get(n)?.get(body);
+      if (other && other !== who && id < n) nextTo++;
+    }
+  }
+}
+const sorted: Casting = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+const usedBodies = [...new Set(Object.values(sorted).map((e) => e.body))].sort();
+console.log(`${Object.keys(sorted).length} characters cast on ${usedBodies.length} of ${POOL.length} pool bodies`);
+console.log(`same body in neighbouring cases: ${nextTo}`);
+for (const b of POOL) console.log(`  ${b.id.padEnd(24)} ${count.get(b.id) ?? 0}`);
+if (missingSex.length) console.log(`no sex set in ${castingPath} (add "sex": "f" or "m"): ${missingSex.join(', ')}`);
+if (uncast.length) console.log(`nobody in the pool fits: ${uncast.join(', ')}`);
+if (CHECK) process.exit(missingSex.length || uncast.length ? 1 : 0);
+
+// Characters no longer in any case keep their entry, so a cut scene can come
+// back; anyone who couldn't be cast keeps their sex for next time.
+for (const [id, e] of Object.entries(old)) if (!sorted[id]) sorted[id] = e;
+const result = { about: castingFile.about, characters: Object.fromEntries(Object.entries(sorted).sort(([a], [b]) => a.localeCompare(b))) };
+// one character a line, so a change reads well in a diff
+const lines = Object.entries(result.characters).map(([id, e]) => `  ${JSON.stringify(id)}: ${JSON.stringify(e)}`);
+const json = `{\n "about": ${JSON.stringify(result.about)},\n "characters": {\n${lines.join(',\n')}\n }\n}\n`;
+writeFileSync(castingPath, json);
+writeFileSync('public/proof/people/casting.json', `${JSON.stringify(result.characters)}\n`);

@@ -1,7 +1,9 @@
 // Pipeline proof: the baked courtroom corner and one talking witness, who
 // can be anyone in the recurring cast (people/cast.json, built from
 // art/people/cast.json; ?who=<id> picks one, ?robe=1 puts on the King's
-// Bench gown for those who have one).
+// Bench gown for those who have one). ?as=<character> puts a witness from
+// the cases on the stand: their pool body in their own clothes
+// (people/casting.json).
 // Opened with ?proof=1 (or the link on the title card). It loads only when
 // asked for, so the text game never downloads three.js.
 //
@@ -20,6 +22,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { el } from '../ui/dom.ts';
 import { visemeTrack, type VisemeKey, type WordTiming } from './visemes.ts';
+import { dressPerson, type Look, type LooksManifest } from './person.ts';
 
 interface CornerManifest {
   lightmapScale: number;
@@ -41,6 +44,7 @@ interface PersonManifest {
   morphs: string[];
   clips: string[];
   bones: { head: string; neck: string; leftEye: string; rightEye: string };
+  looks?: LooksManifest;
 }
 
 // Lines from case 1 (Amira Haddad, the night dispatcher, on the stand).
@@ -135,7 +139,17 @@ export async function startProof(root: HTMLElement): Promise<void> {
   } catch {
     // No timings: fine.
   }
-  const asked = new URLSearchParams(location.search).get('who');
+  // ?as=<character>: a witness from the cases, in their pool body
+  const as = new URLSearchParams(location.search).get('as');
+  let dressAs: { id: string; look: Look } | null = null;
+  if (as) {
+    const casting = (await fetch(`${dir}people/casting.json`)
+      .then((r) => r.json())
+      .catch(() => ({}))) as Record<string, Look & { body: string }>;
+    const c = casting[as];
+    if (c) dressAs = { id: c.body, look: c };
+  }
+  const asked = dressAs?.id ?? new URLSearchParams(location.search).get('who');
   const firstId = cast.some((c) => c.id === asked) ? (asked as string) : (cast.find((c) => c.id === 'haddad') ?? cast[0])?.id;
   for (const c of cast) {
     const o = el('option', { value: c.id }, c.name) as HTMLOptionElement;
@@ -198,6 +212,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
   let actions: Record<string, THREE.AnimationAction> = {};
   let current: THREE.AnimationAction | undefined;
   let lines: string[] = [];
+  let lookMask: THREE.Texture | null = null;
   const fadeTo = (name: string) => {
     const next = actions[name];
     if (!next || next === current) return;
@@ -236,6 +251,11 @@ export async function startProof(root: HTMLElement): Promise<void> {
     body = gltf.scene;
     body.position.copy(w);
     scene.add(body);
+    // ?as=: dressed as that character (the first time only; picking someone
+    // else from the list brings in the body as it comes)
+    lookMask?.dispose();
+    lookMask = dressAs && dressAs.id === id && person.looks ? await dressPerson(body, dir, person.looks, dressAs.look) : null;
+    dressAs = null;
     face = null;
     body.traverse((o) => {
       const mesh = o as THREE.SkinnedMesh;

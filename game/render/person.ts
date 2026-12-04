@@ -18,7 +18,27 @@ export interface PersonManifest {
   clips: string[];
   /** The gown's mesh, for people who appear in a robed court (build.py add_robe). */
   robe?: string;
+  /** A pool body's clothes and hair mask (art/people/looks.py). */
+  looks?: LooksManifest;
   bones: { head: string; neck: string; leftEye: string; rightEye: string };
+}
+
+export interface LooksManifest {
+  /** <id>_looks.png: body texture's mask on the left half, head's on the
+   *  right; red = top, green = bottom, blue = hair */
+  mask: string;
+  /** material names: body, head and (if the hair can change) the hair cards */
+  materials: { body: string; head: string; hair?: string };
+  /** each region's average linear brightness in the original texture; a
+   *  region that's missing can't change colour */
+  lum: { top?: number; collar?: number; bottom?: number; hair?: number; backHair?: number; hairCards?: number };
+}
+
+/** A character's clothes and hair, as #rrggbb (art/people/casting.json). */
+export interface Look {
+  top?: string;
+  bottom?: string;
+  hair?: string;
 }
 
 const VISEME_MORPHS: Record<VisemeKey, string> = {
@@ -70,6 +90,8 @@ export class Person {
   private spine: THREE.Object3D | null = null;
   /** The gown, collar and tabs: hidden unless the court is a robed one. */
   private robe: THREE.Object3D | null = null;
+  /** A pool body's clothes mask, when dressed as a character. */
+  private mask: THREE.Texture | null = null;
 
   private constructor(id: string, gltf: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }, manifest: PersonManifest) {
     this.id = id;
@@ -123,13 +145,17 @@ export class Person {
     }
   }
 
-  static async load(loader: GLTFLoader, dir: string, id: string): Promise<Person> {
+  /** Load a person. A pool body (one with a looks mask) can be dressed as a
+   *  particular character: their top, bottom and hair colours. */
+  static async load(loader: GLTFLoader, dir: string, id: string, look?: Look): Promise<Person> {
     const manifest = (await fetch(`${dir}people/${id}.json`).then((r) => {
       if (!r.ok) throw new Error(`No 3D person "${id}"`);
       return r.json();
     })) as PersonManifest;
     const gltf = await loader.loadAsync(`${dir}people/${manifest.glb}`);
-    return new Person(id, gltf, manifest);
+    const person = new Person(id, gltf, manifest);
+    if (look && manifest.looks) person.mask = await dressPerson(person.body, dir, manifest.looks, look);
+    return person;
   }
 
   /** Stand (or sit) at a spot, facing a point (three.js coordinates).
@@ -358,7 +384,119 @@ export class Person {
       for (const tex of [m.map, m.normalMap]) tex?.dispose();
       m.dispose();
     });
+    this.mask?.dispose();
   }
+}
+
+// ---- clothes and hair colours -------------------------------------------
+//
+// A pool body plays a different witness in each case, so its clothes and
+// hair take that character's colours. The mask (art/people/looks.py) says
+// how much each texel is top, bottom or hair; there the texture's own
+// colour is swapped for the new one, scaled by how much lighter or darker
+// that texel is than the region's average, so folds, seams and stitching
+// stay. Skin, shoes, belts, stripes and the like keep their colour.
+
+/** Dress a loaded person (its glTF scene) as a character: loads the mask
+ *  and recolours the materials. Returns the mask, for dispose(); null when
+ *  there was nothing to change or the mask didn't load (they keep the
+ *  body's own clothes, which is fine). */
+export async function dressPerson(root: THREE.Object3D, dir: string, looks: LooksManifest, look: Look): Promise<THREE.Texture | null> {
+  if (!look.top && !look.bottom && !look.hair) return null;
+  const mask = await new THREE.TextureLoader().loadAsync(`${dir}people/${looks.mask}`).catch(() => null);
+  if (!mask) return null;
+  mask.flipY = false; // the same UV layout as the glTF's own textures
+  mask.colorSpace = THREE.NoColorSpace;
+  mask.generateMipmaps = false;
+  mask.minFilter = THREE.LinearFilter;
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const m = mesh.material as THREE.MeshStandardMaterial;
+    if (m.name === looks.materials.body) dressMaterial(m, looks, look, mask, 0);
+    else if (m.name === looks.materials.head) dressMaterial(m, looks, look, mask, 0.5);
+    else if (m.name === looks.materials.hair && look.hair && looks.lum.hairCards) dressHairCards(m, looks.lum.hairCards, look.hair);
+  });
+  return mask;
+}
+
+const LUMA = '0.2126, 0.7152, 0.0722';
+
+/** Brightness relative to the region's average, on a perceptual scale (so
+ *  dark fabrics keep the same depth of folds as light ones), back to
+ *  linear. Clamped so a white zip on black cloth can't blow out, and
+ *  softened (k under 1): a dark original's highlights are strong next to
+ *  its average, which overdoes them in a lighter colour (hair most). */
+const SHADE = /* glsl */ `
+float lookShade(vec3 c, float avg, float k) {
+  float l = pow(max(dot(c, vec3(${LUMA})), 1e-5), 1.0 / 2.2);
+  return pow(clamp(l / pow(max(avg, 1e-5), 1.0 / 2.2), 0.0, 2.0), 2.2 * k);
+}
+`;
+const CLOTH_K = '0.85';
+const HAIR_K = '0.8';
+/** Hair reads lighter on the model than its swatch (the cards catch the
+ *  light), so it's painted a little darker. */
+const HAIR_GAIN = 0.8;
+
+function dressMaterial(m: THREE.MeshStandardMaterial, looks: LooksManifest, look: Look, mask: THREE.Texture, offset: number): void {
+  const region = (hex: string | undefined, avg: number | undefined) =>
+    hex && avg ? { colour: new THREE.Color(hex), avg, on: 1 } : { colour: new THREE.Color(), avg: 1, on: 0 };
+  // the head texture's top is the neckline, its hair the head's; the body
+  // texture's hair is any painted down the back
+  const head = offset > 0;
+  const top = region(look.top, head ? looks.lum.collar : looks.lum.top);
+  const bottom = region(look.bottom, head ? undefined : looks.lum.bottom);
+  const hair = region(look.hair, head ? looks.lum.hair : looks.lum.backHair);
+  if (!top.on && !bottom.on && !hair.on) return;
+  const uniforms = {
+    lookMask: { value: mask },
+    lookOffset: { value: offset },
+    lookTop: { value: top.colour },
+    lookBottom: { value: bottom.colour },
+    lookHair: { value: hair.colour.multiplyScalar(HAIR_GAIN) },
+    lookAvg: { value: new THREE.Vector3(top.avg, bottom.avg, hair.avg) },
+    lookOn: { value: new THREE.Vector3(top.on, bottom.on, hair.on) },
+  };
+  m.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+uniform sampler2D lookMask;
+uniform float lookOffset;
+uniform vec3 lookTop, lookBottom, lookHair, lookAvg, lookOn;
+${SHADE}`,
+      )
+      .replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
+{
+  vec2 luv = clamp(vMapUv, 0.0, 1.0);
+  vec3 w = texture2D(lookMask, vec2(luv.x * 0.5 + lookOffset, luv.y)).rgb * lookOn;
+  vec3 c = diffuseColor.rgb;
+  diffuseColor.rgb = mix(diffuseColor.rgb, lookTop * lookShade(c, lookAvg.x, ${CLOTH_K}), w.r);
+  diffuseColor.rgb = mix(diffuseColor.rgb, lookBottom * lookShade(c, lookAvg.y, ${CLOTH_K}), w.g);
+  diffuseColor.rgb = mix(diffuseColor.rgb, lookHair * lookShade(c, lookAvg.z, ${HAIR_K}), w.b);
+}`,
+      );
+  };
+  m.customProgramCacheKey = () => 'look-mask';
+  m.needsUpdate = true;
+}
+
+/** The hair cards are all hair: no mask, just the new colour. */
+function dressHairCards(m: THREE.MeshStandardMaterial, avg: number, hex: string): void {
+  const uniforms = { lookHair: { value: new THREE.Color(hex).multiplyScalar(HAIR_GAIN) }, lookAvg: { value: avg } };
+  m.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\nuniform vec3 lookHair;\nuniform float lookAvg;\n${SHADE}`)
+      .replace('#include <map_fragment>', `#include <map_fragment>\ndiffuseColor.rgb = lookHair * lookShade(diffuseColor.rgb, lookAvg, ${HAIR_K});`);
+  };
+  m.customProgramCacheKey = () => 'look-hair';
+  m.needsUpdate = true;
 }
 
 export type Reaction = 'lean-in' | 'restless' | 'notes' | 'frown' | 'nod';
