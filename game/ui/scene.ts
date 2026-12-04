@@ -20,9 +20,11 @@ import { officeRoom } from './office-screen.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
+type Volume = import('../render/office.ts').Volume;
 
 export interface SceneRequest {
-  room: 'office';
+  /** The lawyer's office for the path and stage, or a judge's chambers (Bench mode) for the court `stage` (1 to 3). */
+  room: 'office' | 'chambers';
   /** A camera in the room's manifest ("casefile", "board", "desk", "wide", ...). */
   shot: string;
   path: CareerPath;
@@ -47,6 +49,14 @@ export interface SceneRequest {
   firm?: string | null;
   /** The staff at their desks (stage 4), by id; remembered like the name. */
   staff?: string[];
+  /** Chambers: a bound volume on the shelves for each judgment. */
+  judgments?: Volume[];
+}
+
+/** The room file a request wants: chambers1 to chambers3 (art/office/chambers.py), or the office. */
+export function roomFor(req: SceneRequest): string {
+  if (req.room === 'chambers') return `chambers${Math.min(3, Math.max(1, req.stage))}`;
+  return officeRoom(req.path, req.stage);
 }
 
 
@@ -92,12 +102,13 @@ function dress(req: SceneRequest): void {
   if (req.staff) staff = req.staff;
   view?.setSign(firm);
   void view?.setStaff(staff);
-  if (!view || (!req.record && !req.mementos)) return;
-  const key = JSON.stringify([req.record ?? null, req.mementos ?? null]);
+  if (!view || (!req.record && !req.mementos && !req.judgments)) return;
+  const key = JSON.stringify([req.record ?? null, req.mementos ?? null, req.judgments ?? null]);
   if (key === dressed) return;
   dressed = key;
   if (req.record) view.setRecord(req.record);
   if (req.mementos) void view.setMementos(req.mementos);
+  if (req.judgments) view.setJudgments(req.judgments);
 }
 
 function aim(req: SceneRequest): void {
@@ -128,7 +139,7 @@ export function setScene(req: SceneRequest | null): void {
     el.classList.add('set--plain');
     return;
   }
-  const room = officeRoom(req.path, req.stage);
+  const room = roomFor(req);
   if (view && viewRoom === room) {
     aim(req);
     return;
@@ -143,7 +154,7 @@ export function setScene(req: SceneRequest | null): void {
       const { OfficeView } = await import('../render/office.ts');
       const v = await OfficeView.open(import.meta.env.BASE_URL, room, { idle: true, interactive: false });
       // The player may have left (or asked for another room) while it loaded.
-      if (!wanted || !host || officeRoom(wanted.path, wanted.stage) !== room) {
+      if (!wanted || !host || roomFor(wanted) !== room) {
         v.dispose();
         return;
       }
@@ -161,7 +172,7 @@ export function setScene(req: SceneRequest | null): void {
       host?.classList.remove('set--loading');
       loading = null;
       // A request for a different room arrived mid-load: load that one now.
-      if (wanted && officeRoom(wanted.path, wanted.stage) !== viewRoom && wantsLive()) setScene(wanted);
+      if (wanted && roomFor(wanted) !== viewRoom && wantsLive()) setScene(wanted);
     }
   })();
 }

@@ -64,6 +64,7 @@ CROWN = False
 # Bench mode's chambers (chambers2, chambers3): CROWN is set too in
 # chambers2, for the beige and the shared dressing.
 CHAMBERS = False
+APPEAL = False
 
 QUALITY = stage1.QUALITY
 
@@ -194,6 +195,9 @@ RECORD = {"origin": (-1.25, Y0 + 0.035, 0.95), "width": 3.1, "height": 1.4}
 JUDGMENTS_AT = (-0.95, Y0, 0.0)
 JUDGMENTS_LEN = 2.7
 judgment_slots: list[tuple[float, float, float]] = []
+# Chambers' view of the room (the chambers screen's court tabs): from by the
+# meeting table, south-west across the room to the arms and the judgments
+ROOM_CAM = ((2.35, 0.95, 1.65), (-2.2, -1.95, 1.15))
 # The gown on its stand, where the case board stood, facing the room (-x)
 ROBE_AT = (2.86, -2.2)
 # A Court of Appeal justice's chambers: walnut, and the west wall in limestone
@@ -472,7 +476,13 @@ def build_chambers_dressing(b: kit.Builder) -> None:
     (the game shelves a volume for each judgment), and the judge's gown on
     a valet stand where the case board stood."""
     global judgment_slots
-    m = chambers.wall_frame(JUDGMENTS_AT, (0.0, 1.0))
+    at = JUDGMENTS_AT
+    if APPEAL:
+        # the Court of Appeal's limestone on the south wall too, behind the
+        # judgments (the case stands on it)
+        b.box("accent", (X0, SIDELIGHT_X[0] - 0.025), (Y0, Y0 + 0.012), (0, H), skip="nbt")
+        at = (at[0], at[1] + 0.012, at[2])
+    m = chambers.wall_frame(at, (0.0, 1.0))
     judgment_slots = chambers.judgments_case(b, m, JUDGMENTS_LEN, "walnut", top=2.1, shelves=(0.05, 0.42, 0.79, 1.16, 1.53, 1.9), judgment_shelves=4, seed=11)
     # the stand's front (local +y) turned to face west, into the room
     chambers.robe_stand(b, Matrix.Translation((*ROBE_AT, 0.0)) @ Matrix.Rotation(math.radians(90), 4, "Z"))
@@ -653,7 +663,7 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
 
 
 def main() -> None:
-    global NAME, CROWN, CHAMBERS
+    global NAME, CROWN, CHAMBERS, APPEAL
     args = parse_args()
     if args.crown or (args.chambers and not args.appeal):
         CROWN = True
@@ -666,7 +676,11 @@ def main() -> None:
         # and brass for the files and the name plate
         MATERIALS.update(chambers.MATERIALS)
         if args.appeal:
+            APPEAL = True
             MATERIALS.update(APPEAL_MATERIALS)
+        # chambers' own view of the room, from by the meeting table: the
+        # arms over the sofa, the judgments by the door
+        CAMERAS.append(_cam("room", ROOM_CAM[0], ROOM_CAM[1], 62, (1280, 720)))
         for c in CAMERAS:
             # the record shot looks at the judgments' shelves, a little lower;
             # the board shot at the gown

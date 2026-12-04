@@ -1,14 +1,18 @@
 // Chambers: Bench mode's home screen (docs/BENCH.md section 8). A judge's
 // docket, court by court: what needs you now, every case with how its
 // judgment fared, the reviews between courts, and the bench record. Glass
-// panels over the empty courtroom (the chambers room itself comes with the
-// 3D work, step 8). Tapping a case opens its file, with the button that
-// sits it.
+// panels over the judge's chambers for the court they sit in now
+// (art/office/chambers.py: a bound volume on the shelves for each
+// judgment, the mementos from the lawyer's career on theirs), or over the
+// empty courtroom with 3D scenes off. Tapping a case opens its file, with
+// the button that sits it.
 
 import { COURTS, type BenchCareer } from '../rules/benchcareer.ts';
 import { benchTally } from '../rules/benchcareer.ts';
 import type { Progress, Section } from '../rules/promotion.ts';
 import type { DocketEntry } from '../rules/docket.ts';
+import type { CareerPath } from '../rules/career.ts';
+import { settings } from '../settings.ts';
 import { el } from './dom.ts';
 import { setScene } from './scene.ts';
 
@@ -31,6 +35,11 @@ export interface ChambersOptions {
   /** Sit a case (or hear an appeal). `fresh` starts again instead of picking up the sitting in progress. */
   onSit: (id: string, fresh: boolean) => void;
   onBack: () => void;
+  /** The lawyer's career: its path, and the mementos for the shelf (by id, in order). */
+  path: CareerPath;
+  mementos: string[];
+  /** The court each judgment on the bench record was given in (1 to 3), in order: a bound volume each. */
+  judgments: number[];
 }
 
 /** How a judgment fared, as a stamp: the word is always there, never colour alone. */
@@ -39,8 +48,12 @@ export const STANDING_WORD: Record<string, string> = { standing: 'Stands', harml
 const COURT_TAB = ['Provincial', "King's Bench", 'Appeal'];
 
 export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
-  setScene(null);
   const { bench, progress: prog } = opts;
+  // the chambers of the court the judge sits in now; the camera follows the tab
+  const room = Math.min(COURTS.length, Math.max(1, prog.stage));
+  const live = settings.view3d;
+  const aim = (shot: string): void =>
+    setScene({ room: 'chambers', shot, path: opts.path, stage: room, tallFocus: 0.2, wideFocus: 0.3, mementos: opts.mementos, judgments: opts.judgments.map((court) => ({ court })) });
   const t = benchTally(bench);
   const court = COURTS[Math.min(COURTS.length, prog.stage) - 1] ?? COURTS[0];
   const sitting = bench.sitting?.caseId ?? null;
@@ -73,6 +86,8 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
     if (picked) body.replaceChildren(fileView(picked));
     else if (tab === 'record') body.replaceChildren(recordView());
     else body.replaceChildren(courtView(tab));
+    // the file on the desk, the judgments on their shelves, or the room
+    aim(picked ? 'desk' : tab === 'record' ? 'record' : 'room');
     body.scrollTop = 0;
   };
 
@@ -205,7 +220,7 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
     el(
       'div',
       { class: 'screen screen--set play chambers' },
-      backdrop(),
+      live ? null : backdrop(),
       el(
         'header',
         { class: 'hud glass' },

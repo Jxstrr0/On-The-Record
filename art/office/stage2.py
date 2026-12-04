@@ -579,6 +579,10 @@ def main() -> None:
         for c in CAMERAS:
             if c["name"] == "record":
                 c["target"] = (X0, 0.15, 1.2)
+        # chambers' view of the room (the chambers screen's court tabs): the
+        # wide shot already takes in the judgments and the arms
+        wide = next(c for c in CAMERAS if c["name"] == "wide")
+        CAMERAS.append({**wide, "name": "room"})
     if args.manifest_only:
         old = json.loads((OUT_GAME / f"{NAME}.json").read_text())
         write_manifest(old["quality"], old["baked"], QUALITY[old["quality"]], old["lightmapScale"])
