@@ -63,8 +63,10 @@ own read of the diff is the real check.
 - **Versions:** four numbers in `VERSION` (`Major.Minor.Patch.Build`).
   `package.json` keeps a three-number version players never see. Changing
   `VERSION` on `main` publishes a GitHub Release (`release.yml`).
-- **Storage names (reserved):** localStorage `otr.*`, IndexedDB `otr`, caches
-  `otr-`, save code `OTR1:`, backup file `on-the-record-backup-YYYY-MM-DD.txt`.
+- **Storage names (reserved):** localStorage `otr.*` (each chair's career
+  under `otr.career.defence` / `otr.career.crown`, `otr.slot` the one in
+  play), IndexedDB `otr`, caches `otr-`, save code `OTR1:`, backup file
+  `on-the-record-backup-YYYY-MM-DD.txt`.
   Never clear anything outside the `otr` prefix.
 - **Longlight Passport:** the stamp lives under `otr.passport`
   (`game/ui/passport.ts`), rebuilt from the career on every save; it is not
@@ -75,8 +77,9 @@ own read of the diff is the real check.
   `Jxstrr0/longlight-assets` under `files/ontherecord/`, served from
   `https://assets.longlight.games/ontherecord/`. Kelbo OK'd the game loading
   from that host on 3 December 2026 (voice lines first, in `voice/`, named by
-  line ID). It is the game's only outside host for files. The one outside
-  script is Cloudflare Web Analytics, the cookieless visit counter at the end
+  line ID; sound effects and music in `sound/` since 4 December 2026,
+  `docs/SOUND.md`). It is the game's only outside host for files. The one
+  outside script is Cloudflare Web Analytics, the cookieless visit counter at the end
   of `index.html`, like every Longlight game (4 December 2026).
 - **Page policy:** the build writes a Content-Security-Policy into
   `dist/index.html` (`scripts/page-policy.mjs`, run by `npm run build`). The

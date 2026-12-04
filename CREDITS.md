@@ -139,6 +139,22 @@ which is a picture the script paints, and the city seen from the corner office (
 office shelves (`art/office/mementos.py`) and the things on the player's desk:
 the laptop, desk phone, case file and mug (`art/office/desk.py`).
 
+## Sound and music
+
+Generated with ElevenLabs on Kelbo's account on 4 December 2026 (player
+experience suggestion 2; Kelbo chose ElevenLabs for all of it, with a cap of
+63,000 credits; 24,779 were used). The cue sheet with every prompt is
+`art/sound/cues.json`; `art/sound/prep.mjs` picked and levelled the takes.
+The audio lives in `Jxstrr0/longlight-assets` under
+`files/ontherecord/sound/`, served from
+`https://assets.longlight.games/ontherecord/sound/<cue>.mp3`.
+
+| Asset | Author | Licence | Notes |
+| --- | --- | --- | --- |
+| Room tones and weather (10 loops) | ElevenLabs Sound Effects v3, generated for Longlight Interactive | ElevenLabs terms, paid plan (commercial use) | Made seamless and levelled to -30 LUFS |
+| Sound effects (25: gavel, doors, stamp, jury, rulings, applause and more) | ElevenLabs Sound Effects v3, generated for Longlight Interactive | ElevenLabs terms, paid plan (commercial use) | Trimmed, levelled to -20 LUFS, mono |
+| Music (19 pieces: the theme, four stage themes, three trial beds, stings, three endings, credits, the bench) | ElevenLabs Music v2.5, generated for Longlight Interactive | ElevenLabs terms, paid plan (indie games allowed) | Instrumental; levelled to -18 LUFS with a 2 s fade out |
+
 ## Voice
 
 Generated with ElevenLabs on Kelbo's account, one line at a time after his

@@ -34,6 +34,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded in full (0.90.8.0): case 1 in full, the shared courtroom library (3 takes a line), and the key moments of every case and second-chance file in stages 2 to 4, 3,019 files on the asset host. The player stays silent; their voices are cast for later. Plan and how-to: `docs/VOICE.md` |
+| Sound and music | Done (0.99.0.0): room tones, 25 effects and 19 pieces of music from ElevenLabs, with Sound effects and Music sliders. How it works: `docs/SOUND.md` |
+| Player experience suggestions 1, 3, 5 | Done (0.99.0.0): from stage 2 the objection stop folds into the line (Next or Object); stage reviews and the ending play as scenes; each chair keeps its own career |
 | Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
@@ -44,6 +46,29 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.99.0.0.** Player experience suggestions 1, 2, 3 and
+  5 (Kelbo's picks from the suggestions doc).
+  - **Sound** (2): Kelbo chose ElevenLabs for all of it, capped at 63,000
+    credits; 24,779 were used. Ten room tones and weather beds, 25 effects
+    and 19 pieces of music (a theme, one per stage, three trial beds that
+    follow the issues board, stings, three endings, credits, the bench),
+    on the asset host under `ontherecord/sound/`. Settings gains Sound
+    effects and Music sliders. `docs/SOUND.md`.
+  - **Objections** (1): stage 1 keeps the full "Object before the answer?"
+    prompt on every question (Kelbo's round 2 call). From stage 2 it folds
+    into the line: Next lets the witness answer, Object opens the grounds.
+    No rule changed.
+  - **Promotions and the ending** (3): a stage review plays line by line
+    over the office, then the promotion with its sting, the walk into the
+    new office and its name plate on the door. The ending plays the
+    mentor's scene, a walk through the suite, the record wall and the
+    credits. Both stay written on the docket, with "Watch it again".
+  - **A career per chair** (5): the Defence and Crown careers keep their
+    own saves (`otr.career.defence`, `otr.career.crown`, with `otr.slot`
+    naming the one in play; the old `otr.career.v1` moves into its chair's
+    slot once). The home menu offers the other career once it has begun,
+    and starting over, or loading a code, replaces only that chair's career.
 
 - **4 December 2026, 0.98.0.0.** Bench mode, step 7: the screens, first
   pass. Once the lawyer's career is over, "The bench" on the home menu
@@ -1849,7 +1874,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   and moves it between devices: a save code (`OTR1:` + base64url JSON + a
   checksum that refuses damaged codes) to copy, a backup file
   (`on-the-record-backup-YYYY-MM-DD.txt`) to download, and paste or pick a
-  file to load one. The device save is now `otr.career.v1` (holds the record
+  file to load one. The device save is now `otr.career.v1` (since 0.99.0.0 one per chair, `otr.career.defence` and `otr.career.crown`; holds the record
   and the case in progress); an old `otr.run.v1` save is carried over.
 
 - **3 December 2026, 0.2.1.0.** The 3D test's files are packed by
