@@ -5,9 +5,10 @@ player presides over the cases that already exist: rules on objections and
 motions, charges juries, decides judge-alone trials, and is scored on whether
 those rulings survive appeal. It reuses every case, room and voice line.
 
-Written 4 December 2026. The choices marked **(Kelbo to choose)** are on
-decision cards in the project thread; the plan follows the recommended option
-until he picks, and this file is updated with his answers.
+Written 4 December 2026. Kelbo made the three design choices the same day:
+a judge's career from the bottom (section 3), rulings plus running the
+courtroom (section 4), and the issues board hidden in judge-alone trials,
+with a bench book instead (section 6).
 
 ---
 
@@ -49,7 +50,7 @@ don't investigate.
      the player's: after ruling, they pick the reason (or it's filled in from
      the ground at easier difficulties). A right ruling with the wrong reason
      still stands, but costs a little on the score.
-   - **Running the courtroom (Kelbo to choose).** See section 4.
+   - **Running the courtroom.** See section 4.
 4. **The charge or the verdict.**
    - **A jury trial:** the player charges the jury (section 5). The jury then
      decides exactly as it does now, but with the charge the player gave.
@@ -74,9 +75,9 @@ start, they play as subtitles only, exactly as the player's lines do today.
 Voicing them would be a separate quote and a separate yes from Kelbo
 (section 10).
 
-## 3. The bench career (Kelbo to choose)
+## 3. The bench career
 
-**Recommended: a judge's career, from the bottom.**
+**A judge's career, from the bottom** (Kelbo, 4 December 2026).
 
 | Court | Cases | The judge does |
 | --- | --- | --- |
@@ -96,13 +97,14 @@ Voicing them would be a separate quote and a separate yes from Kelbo
   player sits on the panel. The appeal engine already knows which errors were
   decisive, so the "right" answer exists for all 94 cases without new writing.
 
-Other options on the card: the ending sets the starting court (a managing
-partner goes straight to King's Bench, others start in Provincial Court), or
-an open docket with no ladder.
+Every finished career starts in Provincial Court, whatever its ending. Not
+chosen: the ending setting the starting court, or an open docket with no
+ladder.
 
-## 4. Running the courtroom (Kelbo to choose)
+## 4. Running the courtroom
 
-**Recommended: rulings, charge and verdict, plus running the courtroom.**
+**Rulings, charge and verdict, plus running the courtroom** (Kelbo, 4
+December 2026).
 
 Real judges don't just answer objections. With this option the player can
 also step in during the trial:
@@ -119,8 +121,7 @@ a ground of appeal ("the judge's interventions made the trial unfair"), the
 same way a real appeal court looks at a trial judge who entered the arena.
 So the skill is balance: step in when it's needed, stay out when it isn't.
 
-The simpler option on the card leaves these out: rulings, motions, the jury
-charge and judge-alone verdicts only.
+Not chosen: rulings, motions, the jury charge and judge-alone verdicts only.
 
 ## 5. Charging the jury
 
@@ -183,12 +184,12 @@ the record they rely on.
   the evidence wrongly. It needs an error of law: a bad ruling, a bad reason.
   So acquittals are safer than convictions, as they are in court.
 
-**The issues board (Kelbo to choose).** Recommended: hidden while the judge
+**The issues board** (Kelbo, 4 December 2026): hidden while the judge
 hears the case. Instead, a **bench book** lists what each witness said and
 each exhibit, grouped by issue, with which side it helps, but no numbers.
 The board appears with the appeal, so the player sees how close they were.
-Other options on the card: the board shown up to difficulty 3 and hidden
-from 4 (like the jury's meters), or always shown.
+Not chosen: the board shown up to difficulty 3 and hidden from 4, or always
+shown.
 
 ## 7. The appeal and the score
 
@@ -204,7 +205,7 @@ mode adds the judge's own errors to the kinds it weighs:
 | A missing or wrong instruction in the charge | Running the jury's vote again with the right charge |
 | An unreasonable finding (judge alone) | How far the finding sits from the board |
 | A reason that relies on something that isn't evidence | Whether the finding still stands without it |
-| Unfair interventions (if section 4 is in) | How lopsided the fairness count is |
+| Unfair interventions | How lopsided the fairness count is |
 
 The side the errors hurt appeals on its strongest grounds (the AI appeals the
 way the player does today, padding counts against it too), and the panel
@@ -219,8 +220,8 @@ roll comes from the case seed, so a sitting replays exactly.
 | Upheld, but the panel notes a harmless error | 60% |
 | Overturned (a new trial or a substituted verdict) | 0 |
 
-Plus two numbers on the bench record: rulings right (out of all rulings) and,
-if section 4 is in, the fairness count. The verdict page shows every ruling
+Plus two numbers on the bench record: rulings right (out of all rulings) and
+the fairness count. The verdict page shows every ruling
 with the right call and the judge's reason, like the "What you missed" page
 does for lawyers.
 
@@ -296,7 +297,7 @@ Each step is its own pull request, merged on green:
    appeal of a judge; judge bots and tests. Playable in the text trial.
 2. Judge-alone verdicts with reasons, and the bench book.
 3. The jury charge.
-4. Running the courtroom and the fairness count (if chosen).
+4. Running the courtroom and the fairness count.
 5. The bench career: courts, promotion, saves, the appointment after the
    ending.
 6. The Court of Appeal seat: the written appeals and appeals from other
