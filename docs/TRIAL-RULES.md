@@ -399,3 +399,42 @@ Each ending is a paragraph about what became of the firm (with its name, if
 it has one) and a scene with the player's old mentor (Celeste Amadi on the
 defence path, Margot Vance on the Crown path). The record stays as it is,
 and every case can still be replayed for practice.
+
+## Bench mode (being built)
+
+The player as judge (`game/rules/bench.ts`, plan `docs/BENCH.md`). Step 1
+of the plan is in the engine, with no screens yet:
+
+- **A sitting.** Any trial case (not the Court of Appeal hearings yet) can
+  be sat from the bench. AI counsel take both tables: the case's own
+  opposing counsel, and in the player's usual chair a counsel with a seeded
+  style (grinder, showman or technician) and a seeded preparation. Most
+  sittings that chair follows the useful leads; the rest it follows them at
+  random (`TUNING.bench.plannedPrep`), so some trials come in well prepared
+  and some don't.
+- **Motions.** Each side may bring one of the case's motions: one it has
+  the basis for (90%), one it holds part of the basis for (50%), or one it
+  has nothing for (15%). The judge grants or denies each. Granting one
+  without its basis, or denying one with it, is an error against the side
+  it hurt.
+- **Objections.** The trial stops only when counsel object. The judge
+  sustains or overrules (`{ type: 'rule', sustain }`). Overruling a proper
+  objection, or sustaining one the question didn't deserve, is an error.
+  The judge's random `errorRate` is off: the only errors are the player's.
+  In front of the bench both tables object to proper questions at least 8%
+  of the time (`TUNING.bench.frivolous`), so there's something to overrule.
+  The judge is silent, like the player as counsel: rulings are text only
+  (speaker `bench`).
+- **The appeal.** The losing side appeals on the judge's errors against it,
+  strongest first. Each is weighed as in a career appeal: undo it (take the
+  answer back out, or put the kept-out answer back in), decide again, and
+  see if the result changes for the appellant. Several errors are also
+  weighed together. The chance comes from the strongest (decisive 85%,
+  material 35%, slight 10%). A hung jury is a mistrial: nothing to appeal.
+- **The score.** The judgment stands (no appeal: full points), stands with
+  a harmless error noted (60%) or is overturned (0), times difficulty as in
+  the career. Plus rulings right out of rulings made, objections and
+  motions apiece.
+- **Judge bots.** `node tools/bench.ts --runs 20` sits every case with four
+  judges (right 100%, 95%, 75% and 50% of the time) and prints how their
+  judgments fare and how many rulings each trial asks for.

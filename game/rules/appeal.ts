@@ -41,7 +41,7 @@ export interface AppealResult {
 type CaseError = TrialError | RunError;
 
 /** Effects of a testimony, cross line or exhibit, by id. */
-function itemEffects(c: CaseFile, id: string): { effects: Effects; label: string } | null {
+export function itemEffects(c: CaseFile, id: string): { effects: Effects; label: string } | null {
   for (const w of c.witnesses) {
     for (const t of w.direct) if (t.id === id) return { effects: t.effects, label: t.topic.toLowerCase() };
     for (const x of w.cross) if (x.id === id) return { effects: x.effects, label: x.topic.toLowerCase() };
@@ -51,7 +51,7 @@ function itemEffects(c: CaseFile, id: string): { effects: Effects; label: string
 }
 
 /** Items a motion would have kept out, that actually came in at trial. */
-function excludedItems(c: CaseFile, motion: string, trial: TrialState): string[] {
+export function excludedItems(c: CaseFile, motion: string, trial: TrialState): string[] {
   const out: string[] = [];
   const heard = new Set(trial.record);
   for (const w of c.witnesses) {
@@ -92,6 +92,7 @@ function weigh(c: CaseFile, trial: TrialState, items: string[]): Strength {
 export function appealGrounds(c: CaseFile, trial: TrialState, errors: CaseError[]): AppealGround[] {
   const grounds: AppealGround[] = [];
   errors.forEach((e, i) => {
+    // A bad objection sustained only happens on the bench (game/rules/bench.ts weighs those).
     if (e.kind === 'good-objection-overruled') {
       if (e.against !== c.playerParty) return;
       const item = itemEffects(c, e.item);
@@ -101,7 +102,7 @@ export function appealGrounds(c: CaseFile, trial: TrialState, errors: CaseError[
         detail: `You objected (${GROUND_LABEL[e.ground].toLowerCase()}) and the judge overruled it, so the answer went on the record.`,
         strength: weigh(c, trial, [e.item]),
       });
-    } else {
+    } else if (e.kind === 'motion-wrongly-denied') {
       const motion = c.motions?.find((m) => m.id === e.motion);
       const items = excludedItems(c, e.motion, trial);
       grounds.push({
