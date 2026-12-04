@@ -37,6 +37,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Sound and music | Done (0.99.1.0): room tones, 25 effects and 19 pieces of music from ElevenLabs, with Sound effects and Music sliders. How it works: `docs/SOUND.md` |
 | Player experience suggestions 1, 3, 5 | Done (0.99.1.0): from stage 2 the objection stop folds into the line (Next or Object); stage reviews and the ending play as scenes; each chair keeps its own career |
 | Player experience suggestion 4 (buttons that say what they do) | Done (0.99.4.0): opening themes name the issues they strengthen, each issue shows its plain question (on the issue strip through the openings, always on the Board), a press says its odds in words and warns on a sympathetic witness, and everyone's role shows under their name on their first line, on "Call" buttons and in a Who's who list (case board File tab, the Board) |
+| Player looks (how you look in court) | Done (0.99.6.0): twelve looks (two Rocketbox, ten MakeHuman) with hair colour, skin tone and beard on top; the look follows the player to the counsel table, the bench and every scene. `game/looks.ts` |
 | Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), step 8 part two chambers, the room (0.99.5.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
@@ -47,6 +48,25 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.99.6.0.** More ways to look like yourself (Kelbo:
+  neither of the two looks fit him). Ten new player looks from MakeHuman,
+  with a real spread of build, height, skin, hair, age and presentation:
+  tall and broad with a full beard, long braids, a fade with a beard, a
+  petite blunt bob, glasses and a side part, a silver bob, grey hair and
+  beard, a braid on a fuller figure, a slight short crop, and a lean goatee.
+  On top of any look the player can pick one of ten hair colours, eight
+  skin tones and, on the looks with facial hair, beard on or off; it's
+  painted in the game, so no new files per choice (`otr.look` the body,
+  `otr.look.tweak` the colours, both checked against the lists when read).
+  The career screen's Look tab shows a live 3D preview (a still picture
+  with 3D off), with an "In robes" switch. The look sits at the player's
+  counsel table and, robed, in the judge's seat in Bench mode, with the
+  hair, skin and beard carried through. New MakeHuman tools behind it:
+  heavier and curvier builds, beards that hold up at a distance, glasses,
+  garment recolouring. A headscarf was tried and left out (the free one
+  doesn't fit and a hand-made one didn't look right); a beanie and a
+  forearm tattoo were left out because court dress hides or forbids them.
 
 - **4 December 2026, 0.99.5.0.** Bench mode, step 8 part two: chambers,
   the room. The chambers screen now sits over the judge's own chambers for

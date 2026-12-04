@@ -13,6 +13,7 @@ import type { CaseFile } from '../rules/types.ts';
 import { el } from './dom.ts';
 import { partyInCourt, type Casting, type Gallery, type GallerySeat, type Juries, type JurySeat } from '../casting.ts';
 import type { Look } from '../render/person.ts';
+import { counselLook, lookFor, myLook } from '../looks.ts';
 import { voiceKey } from '../voice/lines.ts';
 import { playTake, preset, recordedTakes, stopVoice } from '../voice/player.ts';
 import { ASK_TEXT, askKey, benchCounselKey, benchSide, clerkKey } from '../voice/extras.ts';
@@ -35,8 +36,6 @@ export interface Seat {
 /** localStorage key for the 3D view switch ("off" to hide it); the same
  *  switch as "3D scenes" in Settings (game/settings.ts). */
 const VIEW_KEY = 'otr.view3d';
-/** localStorage key for the player's look: "player_a" or "player_b". */
-const LOOK_KEY = 'otr.look';
 
 function stored(key: string): string | null {
   try {
@@ -100,7 +99,8 @@ export function benchSeats(c: CaseFile): { castId: string; mark: string }[] {
  *  witness waiting to be called. Only people with a 3D model are seated;
  *  the rest are heard, not seen. `look` is the player's look, for their
  *  counsel table; on the bench (Bench mode) `chair` is the player's look
- *  instead, in the judge's seat, and `look` is the other one. */
+ *  instead, in the judge's seat, and `look` is one of the original two.
+ *  `mine` is how the player changed their own look (game/looks.ts). */
 export function courtSeats(
   c: CaseFile,
   people: Set<string>,
@@ -109,8 +109,12 @@ export function courtSeats(
   jury: JurySeat[] = [],
   gallery: GallerySeat[] = [],
   chair?: string,
+  mine: Look = {},
 ): Seat[] {
   const person = (id: string) => (id === 'player' ? look : id);
+  // the player's own hair colour, skin tone and beard (game/looks.ts) go
+  // with their own look: at their table, or in the judge's seat
+  const own = (): Pick<Seat, 'look'> => (Object.keys(mine).length ? { look: mine } : {});
   // A witness, accused or client without their own person borrows a pool
   // body, dressed in their own colours (art/people/casting.json).
   const cast = (castId: string, mark: string): Seat => {
@@ -123,9 +127,9 @@ export function courtSeats(
   const defence = c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player;
   const seats: Seat[] = [
     // in Bench mode the player's own look takes the judge's seat (`chair`)
-    ...benchSeats(c).map((b) => ({ ...b, person: chair && b.mark === 'judge' ? chair : b.castId })),
-    { castId: crown, person: person(crown), mark: 'crown' },
-    { castId: defence, person: person(defence), mark: 'defence' },
+    ...benchSeats(c).map((b) => (chair && b.mark === 'judge' ? { ...b, person: chair, ...own() } : { ...b, person: b.castId })),
+    { castId: crown, person: person(crown), mark: 'crown', ...(crown === 'player' && !chair ? own() : {}) },
+    { castId: defence, person: person(defence), mark: 'defence', ...(defence === 'player' && !chair ? own() : {}) },
     { castId: '_clerk', person: 'clerk', mark: 'clerk' },
     { castId: '_sheriff', person: 'sheriff', mark: 'sheriff' },
   ];
@@ -393,15 +397,17 @@ export class CourtStage {
       ]);
       const people = new Set(cast.people.map((p) => p.id));
       const c = this.c;
-      // the player's look: at their counsel table, or on the bench in the judge's seat
-      const mine = stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a';
-      const other = mine === 'player_b' ? 'player_a' : 'player_b';
+      // the player's look: at their counsel table, or on the bench in the
+      // judge's seat (their chair's counsel then wears an original look)
+      const me = myLook();
+      const mine = me.id;
+      const other = counselLook(mine);
       const bench = !!this.events.bench;
       const view = await CourtView.open({
         base,
         room: courtRoom(c),
         robed: robedCourt(courtRoom(c)),
-        seats: courtSeats(c, people, bench ? other : mine, casting, juries[c.id] ?? [], gallery[c.id] ?? [], bench ? mine : undefined),
+        seats: courtSeats(c, people, bench ? other : mine, casting, juries[c.id] ?? [], gallery[c.id] ?? [], bench ? mine : undefined, lookFor(me)),
         judge: c.judge.id,
         bench,
         counsel: {

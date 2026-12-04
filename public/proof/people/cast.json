@@ -121,6 +121,66 @@
       "line": "Nothing further, Your Honour."
     },
     {
+      "id": "player_c",
+      "name": "You (tall and broad, beard)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_d",
+      "name": "You (long braids)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_e",
+      "name": "You (fade, beard)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_f",
+      "name": "You (blunt bob)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_g",
+      "name": "You (glasses)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_h",
+      "name": "You (silver bob)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_i",
+      "name": "You (grey hair, grey beard)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_j",
+      "name": "You (braid, fuller figure)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_k",
+      "name": "You (short crop, slight)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
+      "id": "player_m",
+      "name": "You (goatee)",
+      "role": "The player's lawyer",
+      "line": "Nothing further, Your Honour."
+    },
+    {
       "id": "venn",
       "name": "Justice Harold Venn",
       "role": "Court of King's Bench",
