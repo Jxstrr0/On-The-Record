@@ -809,6 +809,7 @@ describe('the seat on the Court of Appeal (bench mode step 6)', () => {
         } else {
           const outvoted = others[0] === 'allow' ? no : yes;
           expect(outvoted.trial.state.verdict!.panel!.dissent, c.id).toBe(c.judge.id);
+          expect(outvoted.trial.state.verdict!.label, c.id).toContain('the presiding justice dissenting');
           dissents++;
         }
       }

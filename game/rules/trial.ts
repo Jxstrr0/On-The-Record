@@ -1456,6 +1456,11 @@ export class Trial {
     const s = this.state;
     const seat = { justice: this.c.judge.id, accepts: Object.fromEntries(this.c.issues.map((i) => [i.id, accepts[i.id] as boolean])) };
     s.verdict = verdictFromPanel(this.c, panelDecision(this.c, s.jury as JuryState, TUNING.panel.bar, seat));
+    // The player sits in the presiding justice's seat: their own dissent is theirs, not hers.
+    if (s.verdict.panel?.dissent === seat.justice) {
+      const name = this.c.cast.find((m) => m.id === seat.justice)?.name ?? seat.justice;
+      s.verdict.label = s.verdict.label.replace(`${name} dissenting`, 'the presiding justice dissenting');
+    }
     this.announce();
     return s.verdict;
   }

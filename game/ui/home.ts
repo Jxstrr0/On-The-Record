@@ -31,6 +31,8 @@ export interface HomeCareer {
   finished: number;
   saved: { caseId: string; title: string; appeal?: boolean } | null;
   next: { number: number; title: string; second?: boolean } | null;
+  /** Bench mode, once the career is over: the court reached and the judgments so far ("Judge of the Provincial Court · 3 judgments"). */
+  bench?: string | null;
 }
 
 export interface HomeOptions {
@@ -39,6 +41,8 @@ export interface HomeOptions {
   /** Resume the case in progress, or open the docket. */
   onContinue: () => void;
   onDesk: () => void;
+  /** Bench mode's chambers (only offered once the career is over). */
+  onBench?: () => void;
   /** The record and save code screen. */
   onCareer: () => void;
   /** Start a fresh career on a path (the caller saves it and opens the docket). */
@@ -137,6 +141,11 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     const career = menuButton('Your record', [c.record ? `${c.record} · your save code` : 'Your verdicts, who remembers you, your save code']);
     career.addEventListener('click', leave(opts.onCareer));
     items.push(desk, career);
+    if (c.bench && opts.onBench) {
+      const bench = menuButton('The bench', [c.bench]);
+      bench.addEventListener('click', leave(opts.onBench));
+      items.unshift(bench);
+    }
   }
 
   const small = (label: string, panel: Panel) => {

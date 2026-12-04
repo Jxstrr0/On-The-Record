@@ -153,6 +153,13 @@ export interface StageEvents {
   /** Where the panels leave the room showing (screen pixels), so each shot
    *  keeps its speaker in view (render/framing.ts). */
   gap?: () => { top: number; bottom: number } | null;
+  /**
+   * Bench mode (docs/BENCH.md): the player is the judge. The bench's lines
+   * (speaker "bench", BENCH_SPEAKER in game/rules/trial.ts) are said from the
+   * judge's seat, and the chair's counsel table gets the other look, so it
+   * isn't the player's own face. (The player in robes is step 8.)
+   */
+  bench?: boolean;
 }
 
 /** The kinds of log events that play in the subtitle box (the rest are in the log). */
@@ -245,7 +252,7 @@ export class CourtStage {
         base,
         room: courtRoom(c),
         robed: robedCourt(courtRoom(c)),
-        seats: courtSeats(c, people, stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a', casting, juries[c.id] ?? [], gallery[c.id] ?? []),
+        seats: courtSeats(c, people, (stored(LOOK_KEY) === 'player_b') !== !!this.events.bench ? 'player_b' : 'player_a', casting, juries[c.id] ?? [], gallery[c.id] ?? []),
         judge: c.judge.id,
         counsel: {
           crown: c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent,
@@ -384,7 +391,7 @@ export class CourtStage {
       after(readingMs(e.text));
       return;
     }
-    const speaker = e.speaker;
+    const speaker = this.events.bench && e.speaker === 'bench' ? this.c.judge.id : e.speaker;
     const cross = this.trial?.state.exam === 'cross';
     const voice = e.lineId ? voiceKey(e.lineId, speaker, this.c.counsel.player, preset()) : undefined;
     const done = view.speak(speaker, e.text, { ...(voice ? { voice } : {}), ...(e.emotion ? { emotion: e.emotion } : {}), cross });
