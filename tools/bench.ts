@@ -5,7 +5,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { benchable, judgeSitting, sitCase, type JudgePolicy } from '../game/rules/bench.ts';
-import { benchPlans, benchProgress, finishSitting, newBench, startSitting } from '../game/rules/benchcareer.ts';
+import { benchPlans, benchProgress, finishReview, finishSitting, newBench, REVIEW_PREFIX, reviewDocket, startReview, startSitting } from '../game/rules/benchcareer.ts';
+import { botVote, PLAYER, Review } from '../game/rules/review.ts';
+import { Rng } from '../game/rules/rng.ts';
 import { Catalog, type DocketManifest } from '../game/rules/catalog.ts';
 import { expand } from '../game/rules/shared.ts';
 import { TUNING } from '../game/rules/tuning.ts';
@@ -108,8 +110,36 @@ if (!only) {
     .map((d) => JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile);
   const catalog = new Catalog(files, JSON.parse(readFileSync(join(DIR, 'career', 'docket.json'), 'utf8')) as DocketManifest);
   const plans = benchPlans(catalog);
+
+  // Appeals from other judges (game/rules/review.ts): each docket slot heard
+  // RUNS times, each from a trial below of its own.
+  const docket = reviewDocket(catalog);
+  const hit: Record<string, number> = {};
+  for (const slot of docket) {
+    for (let i = 0; i < RUNS; i++) {
+      const r = new Review(catalog.get(slot.caseId, 'defence')!, `bench-review-${i}`, slot.target);
+      const kind = r.strength === 'none' ? 'slight' : r.strength;
+      hit[kind === slot.target ? 'as planned' : 'other'] = (hit[kind === slot.target ? 'as planned' : 'other'] ?? 0) + 1;
+    }
+  }
+  console.log(`\nappeals from other judges: ${docket.length} on the docket, ${pct(hit['as planned'] ?? 0, docket.length * RUNS)} of hearings the kind of appeal the slot calls for`);
+  for (const policy of policies) {
+    const t = { n: 0, right: 0, clean: 0, outvoted: 0 };
+    for (const slot of docket) {
+      for (let i = 0; i < RUNS; i++) {
+        const r = new Review(catalog.get(slot.caseId, 'defence')!, `bench-review-${i}`, slot.target);
+        const v = r.vote(botVote(r, new Rng(`${r.seed}::vote::${policy}`), TUNING.bench.bots[policy]));
+        t.n++;
+        if (v.score.result) t.right++;
+        if (v.score.standing === 'standing') t.clean++;
+        if (v.dissent === PLAYER) t.outvoted++;
+      }
+    }
+    console.log(`${policy.padEnd(10)} right result ${pct(t.right, t.n)}, every ground right ${pct(t.clean, t.n)}, outvoted ${pct(t.outvoted, t.n)}`);
+  }
+
   const careers = Math.max(1, Math.min(10, RUNS));
-  console.log(`\nbench career (${careers} each): promoted out of Provincial Court on time / late, then out of King's Bench on time / late, then appeals sat with the right result`);
+  console.log(`\nbench career (${careers} each): promoted out of Provincial Court on time / late, then out of King's Bench on time / late, then Court of Appeal votes with the right result`);
   for (const policy of policies) {
     const n = { p1: 0, p1late: 0, p2: 0, p2late: 0, appeals: 0, right: 0 };
     for (let k = 0; k < careers; k++) {
@@ -118,6 +148,12 @@ if (!only) {
       for (let guard = 0; guard < 200; guard++) {
         const next = benchProgress(bench, plans).next;
         if (!next) break;
+        if (next.id.startsWith(REVIEW_PREFIX)) {
+          const r = startReview(bench, catalog, next.id)!;
+          r.vote(botVote(r, new Rng(`${r.seed}::vote::${policy}`), TUNING.bench.bots[policy]));
+          finishReview(bench, r);
+          continue;
+        }
         finishSitting(bench, judgeSitting(startSitting(bench, catalog.get(next.id, 'defence')!), policy));
       }
       const p = benchProgress(bench, plans);

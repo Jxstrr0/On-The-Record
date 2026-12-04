@@ -5,7 +5,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { judgeSitting } from '../game/rules/bench.ts';
-import { benchOpen, benchPlans, benchProgress, benchTally, courtOf, finishSitting, newBench, resumeSitting, startSitting, type BenchCareer, type BenchEntry } from '../game/rules/benchcareer.ts';
+import { benchOpen, benchPlans, benchProgress, benchTally, courtOf, finishReview, finishSitting, newBench, REVIEW_PREFIX, reviewDocket, REVIEWS_PER_APPEAL, resumeSitting, startReview, startSitting, type BenchCareer, type BenchEntry } from '../game/rules/benchcareer.ts';
+import { botVote, PLAYER, Review, reviewable } from '../game/rules/review.ts';
+import { Rng } from '../game/rules/rng.ts';
 import { Catalog, type DocketManifest } from '../game/rules/catalog.ts';
 import { decodeSave, encodeSave, newCareer, tidyCareer } from '../game/rules/career.ts';
 import type { Progress } from '../game/rules/promotion.ts';
@@ -24,7 +26,7 @@ const get = (id: string): CaseFile => cat.get(id, 'defence')!;
 
 /** A record entry made by hand, for the promotion rules. */
 const entry = (caseId: string, standing: BenchEntry['standing'], points: number): BenchEntry => ({ caseId, title: caseId, standing, points, rulings: 4, right: 3, fairness: { claim: 0, defence: 0 } });
-const full = (id: string): number => get(id).difficulty * TUNING.pointsPerDifficulty;
+const full = (id: string): number => (plans.flatMap((p) => p.cases).find((c) => c.id === id)?.difficulty ?? get(id).difficulty) * TUNING.pointsPerDifficulty;
 
 describe('the bench career', () => {
   it('Provincial Court sits every stage 1 and 2 case from both paths, taking turns', () => {
@@ -37,14 +39,18 @@ describe('the bench career', () => {
     expect(provincial.secondChance.map((c) => c.id)).toEqual(['sc1-01-parkade', 'sc1-02-coat-room', 'sc2-01-the-auger', 'sc2-02-the-balcony']);
   });
 
-  it("King's Bench sits every stage 3 and 4 trial; the Court of Appeal hears the written appeals", () => {
+  it("King's Bench sits every stage 3 and 4 trial; the Court of Appeal hears the written appeals and appeals from other judges", () => {
     expect(kingsBench.cases.length).toBeGreaterThan(45);
     expect(kingsBench.cases.every((c) => [3, 4].includes(get(c.id).stage) && get(c.id).verdictBy !== 'panel')).toBe(true);
     expect(kingsBench.cases.some((c) => get(c.id).verdictBy === 'jury')).toBe(true);
     expect(kingsBench.cases.some((c) => get(c.id).verdictBy === 'judge')).toBe(true);
     expect(new Set(plans.flatMap((p) => p.cases.map((c) => c.id))).size).toBe(provincial.cases.length + kingsBench.cases.length + appeal.cases.length);
-    expect(appeal).toMatchObject({ stage: 3, final: true, planned: 5 });
-    expect(appeal.cases.every((c) => get(c.id).verdictBy === 'panel')).toBe(true);
+    expect(appeal).toMatchObject({ stage: 3, final: true, planned: 15 });
+    // Two appeals from other judges before each written appeal; the last written appeal is the make-or-break.
+    const written = appeal.cases.filter((c) => !c.id.startsWith(REVIEW_PREFIX));
+    expect(written.length).toBe(5);
+    expect(written.every((c) => get(c.id).verdictBy === 'panel')).toBe(true);
+    appeal.cases.forEach((c, i) => expect(c.id.startsWith(REVIEW_PREFIX), c.id).toBe(i % (REVIEWS_PER_APPEAL + 1) !== REVIEWS_PER_APPEAL));
     expect(appeal.cases.at(-1)!.id).toBe('s4-08a-the-corner');
     expect(courtOf(plans, 'c3-07b-one-punch')).toBe(2);
     expect(courtOf(plans, 'sc1-01-parkade')).toBe(1);
@@ -166,5 +172,104 @@ describe('bench career save safety', () => {
       expect(out.sitting).toBeNull();
       expect(out.record.length).toBe(2);
     }
+  });
+});
+
+describe('appeals from other judges (bench mode step 6)', () => {
+  const docket = reviewDocket(cat);
+  const rng = (r: Review): Rng => new Rng(`${r.seed}::test`);
+
+  it('ten trials, spread through both trial courts, each sat by a trial judge who can make mistakes', () => {
+    expect(docket.length).toBe(10);
+    expect(new Set(docket.map((d) => d.caseId)).size).toBe(10);
+    const trials = [...provincial.cases, ...kingsBench.cases].map((c) => c.id);
+    expect(docket.some((d) => courtOf(plans, d.caseId) === 1)).toBe(true);
+    expect(docket.some((d) => courtOf(plans, d.caseId) === 2)).toBe(true);
+    for (const d of docket) {
+      expect(d.id).toBe(`${REVIEW_PREFIX}${d.caseId}`);
+      expect(trials).toContain(d.caseId);
+      expect(reviewable(get(d.caseId))).toBe(true);
+      expect(courtOf(plans, d.id)).toBe(3);
+    }
+    // Every trial judge can slip; a judge who never does would leave nothing to appeal.
+    const first = get(docket[0]!.caseId);
+    const perfect = { ...first, judge: { ...first.judge, errorRate: 0 } };
+    expect(reviewable(perfect)).toBe(false);
+    expect(() => new Review(perfect, 'x')).toThrow("can't come up on appeal");
+  });
+
+  it('the trial below is played again from its seed: the same trial, errors and grounds every time', () => {
+    for (const d of docket.slice(0, 4)) {
+      const a = new Review(get(d.caseId), 'same', d.target);
+      const b = new Review(get(d.caseId), 'same', d.target);
+      expect(b.seed).toBe(a.seed);
+      expect(b.grounds()).toEqual(a.grounds());
+      expect(b.record()).toEqual(a.record());
+      expect(b.panel).toEqual(a.panel);
+      expect(a.panel.length).toBe(2);
+      // The side that lost below appeals, on the trial judge's errors against it.
+      const v = a.below.state.trial!.verdict!;
+      if (v.result !== 'partial') expect(a.appellant).not.toBe(v.result);
+      expect(a.grounds().length).toBeGreaterThan(0);
+      expect(a.below.errors().filter((e) => e.against === a.appellant).length).toBeGreaterThanOrEqual(a.grounds().length);
+    }
+  });
+
+  it('most hearings give the kind of appeal the slot calls for', () => {
+    let planned = 0;
+    for (const d of docket) {
+      const r = new Review(get(d.caseId), 'kind', d.target);
+      const kind = r.strength === 'none' ? 'slight' : r.strength;
+      if (kind === d.target) planned++;
+    }
+    expect(planned).toBeGreaterThanOrEqual(8);
+  });
+
+  it('a sound vote stands; a vote for the wrong result is overturned; the vote is one of three', () => {
+    let wrong = 0;
+    for (const d of docket) {
+      const right = new Review(get(d.caseId), 'vote', d.target);
+      expect(() => right.vote({})).toThrow('Vote on every ground');
+      const v = right.vote(botVote(right, rng(right), 1));
+      expect(v.score).toMatchObject({ standing: 'standing', result: true, groundsRight: right.grounds().length });
+      expect(v.score.points).toBe(full(d.caseId));
+      expect(Object.keys(v.votes).sort()).toEqual([PLAYER, ...right.panel].sort());
+      expect(v.allowed).toBe(Object.values(v.votes).filter((x) => x === 'allow').length >= 2);
+      if (v.dissent) expect(v.votes[v.dissent]).toBe(v.allowed ? 'dismiss' : 'allow');
+      expect(v.label).toMatch(v.allowed ? /^The appeal is allowed/ : /^The appeal is dismissed/);
+      expect(() => right.vote({})).toThrow('already decided');
+
+      // Allowing a slight appeal, or dismissing a decisive one, is the wrong result.
+      const again = new Review(get(d.caseId), 'vote', d.target);
+      if (again.strength === 'material') continue;
+      const allow = again.strength !== 'decisive';
+      const v2 = again.vote(Object.fromEntries(again.grounds().map((g) => [g.id, allow])));
+      expect(v2.score).toMatchObject({ standing: 'overturned', points: 0, result: false });
+      wrong++;
+    }
+    expect(wrong).toBeGreaterThan(5);
+  });
+
+  it('the first hearing waits for the vote; it goes on the record once, and later hearings are practice', () => {
+    const bench = newBench();
+    const id = docket[0]!.id;
+    const a = startReview(bench, cat, id)!;
+    const b = startReview(bench, cat, id)!;
+    expect(b.seed).toBe(a.seed);
+    expect(finishReview(bench, b)).toBeNull();
+    b.vote(botVote(b, rng(b), 1));
+    const e = finishReview(bench, b)!;
+    expect(e).toMatchObject({ caseId: id, standing: 'standing', rulings: 0 });
+    expect(e.title).toMatch(/\(appeal\)$/);
+    const practice = startReview(bench, cat, id)!;
+    expect(practice.seed).not.toBe(a.seed);
+    practice.vote(botVote(practice, rng(practice), 1));
+    expect(finishReview(bench, practice)).toBeNull();
+    expect(bench.record).toEqual([e]);
+    expect(startReview(bench, cat, 'ca-nothing')).toBeNull();
+    // The entry survives a save code.
+    const career = { ...newCareer('defence'), bench };
+    const back = decodeSave(encodeSave(career));
+    expect(back.ok && back.career.bench!.record).toEqual([e]);
   });
 });
