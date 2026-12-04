@@ -514,6 +514,23 @@ def encode_png(rgb: np.ndarray, path: Path, size: int) -> float:
 THREE_TO_BLENDER = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
 
 
+def gallery_marks(rows: list[float], benches: list[tuple[float, float]], spacing: float = 0.62) -> dict:
+    """A seat mark on every gallery bench place ("gallery1", "gallery2", ...,
+    front row first), for the spectators the game seats there: each sits
+    at the place's centre, facing the bench (+y)."""
+    marks = {}
+    n = 0
+    for y in rows:
+        for x0, x1 in benches:
+            room = x1 - x0 - 0.2
+            k = int(room // spacing)
+            for i in range(k):
+                x = round(x0 + 0.1 + (room - k * spacing) / 2 + spacing * (i + 0.5), 3)
+                n += 1
+                marks[f"gallery{n}"] = {"feet": (x, y - 0.02, 0.0), "face": (x, y + 4.0, 1.2), "seated": True}
+    return marks
+
+
 def to_three(v: tuple[float, float, float]) -> list[float]:
     x, y, z = v
     return [round(x, 4), round(z, 4), round(-y, 4)]

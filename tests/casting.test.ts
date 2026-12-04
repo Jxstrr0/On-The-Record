@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { forChair, isShared } from '../game/rules/shared.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
-import { bodyFor, courtParties, type Casting, type JurySeat } from '../game/casting.ts';
+import { bodyFor, courtParties, type Casting, type GallerySeat, type JurySeat } from '../game/casting.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const cast = read('art/people/cast.json') as {
@@ -141,5 +141,42 @@ describe('juries', () => {
       for (const s of seats)
         for (const k of ['top', 'bottom', 'hair'] as const) if (s[k] !== undefined) expect(s[k], `${id} ${s.body} ${k}`).toMatch(/^#[0-9a-f]{6}$/);
     expect(read('public/proof/people/juries.json')).toEqual(juries);
+  });
+});
+
+describe('the public gallery', () => {
+  const gallery = (read('art/people/gallery.json') as { cases: Record<string, GallerySeat[]> }).cases;
+  const juries = (read('art/people/juries.json') as { cases: Record<string, JurySeat[]> }).cases;
+  const jurors = new Map(cast.people.filter((p) => p.juror).map((p) => [p.id, p]));
+  const crowd: Record<string, [number, number]> = { provincial: [3, 5], 'kings-bench': [6, 9], appeal: [2, 4] };
+
+  it('fills every gallery with a few different juror bodies, more in the bigger court', () => {
+    for (const { id, files } of cases) {
+      const seats = gallery[id] ?? [];
+      const [lo, hi] = crowd[files[0]!.court ?? 'provincial'] ?? crowd.provincial!;
+      expect(seats.length, id).toBeGreaterThanOrEqual(lo);
+      expect(seats.length, id).toBeLessThanOrEqual(hi);
+      expect(new Set(seats.map((s) => s.body)).size, `${id}: one body twice`).toBe(seats.length);
+      expect(new Set(seats.map((s) => s.seat)).size, `${id}: two on one place`).toBe(seats.length);
+      for (const s of seats) expect(jurors.has(s.body), `${id}: ${s.body} is a juror body`).toBe(true);
+    }
+  });
+
+  it("never puts the case's own jurors or a witness's body in the gallery", () => {
+    for (const { id, files } of cases) {
+      const box = new Set((juries[id] ?? []).map((s) => s.body));
+      const bodies = new Set(files.flatMap((c) => courtParties(c)).map((pid) => casting[pid]?.body));
+      for (const s of gallery[id] ?? []) {
+        expect(box.has(s.body), `${id}: ${s.body} is on the jury`).toBe(false);
+        expect(bodies.has(jurors.get(s.body)?.juror), `${id}: ${s.body}`).toBe(false);
+      }
+    }
+  });
+
+  it('dresses each spectator in real colours and ships the game the same gallery', () => {
+    for (const [id, seats] of Object.entries(gallery))
+      for (const s of seats)
+        for (const k of ['top', 'bottom', 'hair'] as const) if (s[k] !== undefined) expect(s[k], `${id} ${s.body} ${k}`).toMatch(/^#[0-9a-f]{6}$/);
+    expect(read('public/proof/people/gallery.json')).toEqual(gallery);
   });
 });

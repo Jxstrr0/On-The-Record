@@ -42,6 +42,8 @@ export interface CourtOptions {
 type Cam = RoomCamera & { aspect?: number };
 
 const isJuror = (s: Seat): boolean => s.mark.startsWith('juror');
+/** The public in the gallery (court-stage.ts courtSeats, art/people/gallery.json). */
+const isSpectator = (s: Seat): boolean => s.mark.startsWith('gallery');
 /** The marks whose people are robed in a robed court: the bench and the bar. */
 const ROBED_MARK = /^(judge|crown|defence)\d*$/;
 
@@ -77,7 +79,8 @@ export class CourtView {
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, opts: CourtOptions, manifest: RoomManifest) {
     this.el = el;
     this.opts = opts;
-    this.seats = new Map(opts.seats.map((s) => [s.castId, s]));
+    // a spectator needs a gallery place in this room (an older room file has none)
+    this.seats = new Map(opts.seats.filter((s) => !isSpectator(s) || manifest.marks?.[s.mark]).map((s) => [s.castId, s]));
     this.renderer = makeRenderer(canvas);
     this.loaders = makeLoaders(this.renderer, opts.base);
     this.marks = manifest.marks ?? {};
@@ -108,8 +111,8 @@ export class CourtView {
     const [group] = await Promise.all([
       loadRoom(view.renderer, view.loaders, dir, manifest),
       view.loadTimings(),
-      // Witnesses and jurors come in the background (preload).
-      ...opts.seats.filter((s) => s.mark !== 'witness' && !isJuror(s)).map((s) => view.bring(s.castId)),
+      // Witnesses, jurors and the gallery come in the background (preload).
+      ...opts.seats.filter((s) => s.mark !== 'witness' && !isJuror(s) && !isSpectator(s)).map((s) => view.bring(s.castId)),
     ]);
     view.scene.add(group);
     view.cut('wide');
@@ -153,11 +156,29 @@ export class CourtView {
     return p;
   }
 
-  /** Load the jury, then every witness, in the background, so the box
-   *  fills while the trial opens and calling a witness is instant. */
+  /** Load the jury, then every witness, then the public gallery, in the
+   *  background, so the box fills while the trial opens and calling a
+   *  witness is instant. */
   preload(): void {
     for (const s of this.seats.values()) if (isJuror(s)) void this.bring(s.castId);
     for (const s of this.seats.values()) if (s.mark === 'witness') void this.bring(s.castId);
+    for (const s of this.seats.values()) if (isSpectator(s)) void this.bring(s.castId);
+  }
+
+  /** When someone in the gallery next stirs (seconds on this.time). */
+  private nextStir = 8;
+
+  /** Now and then one of the public shifts in their seat, nods or leans in.
+   *  Only the gallery: in the jury box those are clues (game/rules/jury.ts),
+   *  so jurors move only on their cues. */
+  private stir(): void {
+    if (this.time < this.nextStir) return;
+    this.nextStir = this.time + 6 + Math.random() * 14;
+    const ids = [...this.seats.values()].filter(isSpectator).map((s) => s.castId);
+    const p = this.people.get(ids[Math.floor(Math.random() * ids.length)] ?? '');
+    if (!p?.body.parent || p === this.people.get(this.speaker ?? '')) return;
+    const moves: Reaction[] = ['restless', 'restless', 'nod', 'lean-in'];
+    p.react(moves[Math.floor(Math.random() * moves.length)]!);
   }
 
   /** Jurors react (game/rules/jury.ts cues): cut to the jury box and play
@@ -367,6 +388,7 @@ export class CourtView {
       const dt = Math.min(this.timer.getDelta(), 0.1);
       this.time += dt;
       this.aimEyes();
+      this.stir();
       for (const p of this.people.values()) if (p.body.parent) p.update(dt);
       this.renderer.render(this.scene, this.camera);
     });
