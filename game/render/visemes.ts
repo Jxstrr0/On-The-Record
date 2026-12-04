@@ -95,6 +95,38 @@ function guessedSlots(text: string): { slots: Slot[]; end: number } {
   return { slots, end: time };
 }
 
+/** When each word of a line is said: the recorded timings when there are
+ *  some, otherwise guessed at the same pace as the mouth (guessedSlots).
+ *  A guessed word keeps the punctuation after it ("ready," "Honour."), so
+ *  the hand gestures (gestures.ts) can tell where a phrase ends. */
+export function wordTimes(text: string, words?: WordTiming[]): WordTiming[] {
+  if (words?.length) return words;
+  const out: WordTiming[] = [];
+  let time = 0.05;
+  for (const part of text.split(/(\s+|[.!?,;:]+)/)) {
+    if (!part) continue;
+    const last = out[out.length - 1];
+    if (/[.!?]/.test(part)) {
+      time += STOP;
+      if (last) last.word += part;
+      continue;
+    }
+    if (/[,;:]/.test(part)) {
+      time += COMMA;
+      if (last) last.word += part;
+      continue;
+    }
+    if (/^\s+$/.test(part)) {
+      time += 0.02;
+      continue;
+    }
+    const start = time;
+    for (const key of wordShapes(part)) time += VOWELS.has(key) ? VOWEL : CONSONANT;
+    out.push({ word: part, start, end: time });
+  }
+  return out;
+}
+
 /** Real timing: spread each word's sounds across the time the voice spent
  *  on it, vowels getting half again as long as consonants. */
 function timedSlots(words: WordTiming[]): { slots: Slot[]; end: number } {
