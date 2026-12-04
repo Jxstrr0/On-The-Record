@@ -1930,3 +1930,51 @@ html.has-set #app { position: relative; z-index: 1; }
 .moves__fold { display: grid; grid-template-columns: 2fr 1fr; gap: 0.5rem; }
 .moves__fold .btn { min-height: 2.9rem; font-size: 1.05rem; }
 .moves__object { border-color: var(--ll-clay); color: var(--ll-ivory); font-weight: 700; }
+
+/* ---- Moments: stage reviews and the ending as scenes (suggestion 3, game/ui/moment.ts) ---- */
+.moment { display: flex; flex-direction: column; }
+.moment__top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex: none; }
+.moment__kicker {
+  padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-edge);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ll-lilac);
+}
+.moment__skip {
+  min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--glass-edge);
+  background: var(--glass); color: var(--set-text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.moment__skip:focus-visible { outline: 3px solid var(--ll-lilac); outline-offset: 2px; }
+.moment__box {
+  position: relative; flex: none; display: grid; gap: 0.45rem; width: 100%; max-width: 46rem; margin: 0.8rem auto 0;
+  padding: 1.15rem 1rem 0.75rem; animation: moment-in 0.45s ease-out;
+}
+.moment__box[hidden] { display: none; }
+.moment__box--card { padding-top: 0.9rem; }
+.moment__title { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); line-height: 1.1; }
+.moment__text { margin: 0; color: var(--set-muted); line-height: 1.5; }
+.moment__count { font-size: 0.78rem; color: var(--set-muted); }
+.moment__box--credits { max-height: 70svh; grid-template-rows: 1fr auto; }
+.moment__scroll { overflow-y: auto; overscroll-behavior: contain; max-height: 58svh; padding-right: 0.3rem; }
+.moment__roll { display: grid; gap: 1.1rem; padding: 0.4rem 0 2rem; }
+.moment__roll .credits__game { font-size: 1.6rem; }
+.moment__end { padding-top: 1rem; }
+/* The name on the door: a brass plate over the door shot. */
+.moment__plate {
+  position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%) scale(0.96);
+  display: grid; justify-items: center; gap: 0.15rem; min-width: min(78vw, 20rem); padding: 0.85rem 1.4rem;
+  border-radius: 6px; border: 1px solid rgb(90 62 26 / 0.8);
+  background: linear-gradient(160deg, #e9cf8f, #b98a3c 45%, #d9b46a 70%, #8f6826);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: #2b1d08; text-align: center; opacity: 0; transition: opacity 0.9s ease, transform 0.9s ease;
+  pointer-events: none;
+}
+.moment__plate--in { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.moment__plate[hidden] { display: none; }
+.moment__plate-title { font-size: clamp(1.2rem, 4.5vw, 1.7rem); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.moment__plate-sub { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.moment { position: relative; }
+@keyframes moment-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .moment__box { animation: none; }
+  .moment__plate { transition: none; }
+}
+.home__menu > .menu__switch { grid-column: 1 / -1; }

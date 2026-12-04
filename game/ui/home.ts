@@ -159,7 +159,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     // Each chair keeps its own career: offer the other one when it has begun.
     const other = otherSlot();
     if (other) {
-      const sw = menuButton(`Switch to your ${PATHS[other.path].name} career`, [slotLine(other).replace(/^s/, 'S')]);
+      const sw = menuButton(`Switch to your ${PATHS[other.path].name} career`, [slotLine(other).replace(/^s/, 'S')], 'menu__switch');
       sw.addEventListener('click', leave(() => opts.onSwitch(other.path)));
       items.push(sw);
     }

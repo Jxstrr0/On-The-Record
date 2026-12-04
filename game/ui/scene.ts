@@ -47,6 +47,8 @@ export interface SceneRequest {
   firm?: string | null;
   /** The staff at their desks (stage 4), by id; remembered like the name. */
   staff?: string[];
+  /** False: leave the sound alone (a promotion or the ending plays its own music). */
+  sound?: false;
 }
 
 
@@ -124,7 +126,7 @@ export function setScene(req: SceneRequest | null): void {
     return;
   }
   // Sound plays with or without the 3D room.
-  officeSound(req.path, req.stage);
+  if (req.sound !== false) officeSound(req.path, req.stage);
   const el = ensureHost();
   if (!wantsLive()) {
     el.classList.add('set--plain');
