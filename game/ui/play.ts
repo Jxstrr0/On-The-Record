@@ -49,7 +49,11 @@ export class PlayScreen {
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
   /** A scene playing over the board (a lead just followed, or a note read again). */
-  private scene: { lines: string[]; note?: { text: string; disclosed?: string }; then: 'board' | 'pretrial'; at: number } | null = null;
+  private scene: { lines: string[]; note?: { text: string; disclosed?: string }; then: 'board' | 'pretrial' | 'stay'; at: number; label?: string } | null = null;
+  /** Pretrial: the tab showing, the motion picked to read, and whether the offer's scene has played. */
+  private pretrialTab: 'offer' | 'theory' | 'motion' = 'theory';
+  private pickedMotion: string | null = null;
+  private offerHeard = false;
   /** The intake scene's line showing, so a redraw keeps the place. */
   private intakeAt = 0;
 
@@ -133,8 +137,9 @@ export class PlayScreen {
     const stage = this.run.state.stage;
     // Intake and the case board sit on the set, in the office; the rest are
     // still pages of their own (they move onto the set next, docs/MENUS.md).
-    const onSet = stage === 'intake' || stage === 'investigation' || !!this.scene;
-    if (onSet) setScene({ room: 'office', shot: stage === 'intake' ? 'desk' : 'board', ...this.seat, tallFocus: 0.17 });
+    const onSet = stage === 'intake' || stage === 'investigation' || stage === 'pretrial' || !!this.scene;
+    const shot = stage === 'intake' ? 'desk' : stage === 'pretrial' ? (this.scene?.then === 'pretrial' ? 'board' : 'laptop') : 'board';
+    if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17 });
     else setScene(null);
     if (this.scene) this.renderScene();
     else if (stage === 'intake') this.renderIntake();
@@ -392,7 +397,8 @@ export class PlayScreen {
       this.scene = null;
       this.render();
     };
-    const label = sc.then === 'pretrial' ? (appeal ? 'Write the factum ›' : 'Go to pretrial ›') : 'Back to the board';
+    const label = sc.label ?? (sc.then === 'pretrial' ? (appeal ? 'Write the factum ›' : 'Go to pretrial ›') : 'Back to the board');
+    const inPretrial = this.run.state.stage === 'pretrial' && sc.then === 'stay';
     const finish = this.button(label, done, 'btn btn--primary say__done');
     const learned = sc.note
       ? el(
@@ -421,8 +427,8 @@ export class PlayScreen {
     const page = el(
       'div',
       { class: 'screen screen--set play play--board' },
-      this.hud(appeal ? 'The record' : 'Investigation', this.daysPill()),
-      this.steps(1),
+      inPretrial ? this.hud(appeal ? 'The factum' : 'Pretrial', null) : this.hud(appeal ? 'The record' : 'Investigation', this.daysPill()),
+      this.steps(inPretrial ? 2 : 1),
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       learned,
       talk,
@@ -430,108 +436,227 @@ export class PlayScreen {
     this.root.replaceChildren(page);
   }
 
-  // ---- Pretrial ------------------------------------------------------------------
+  // ---- Pretrial: the offer, your theory, one motion ----------------------------------
 
   private renderPretrial(): void {
     const s = this.run.state;
-    const offer = this.c.offer;
-    const theories = this.run.availableTheories().map((t) =>
-      el(
-        'label',
-        { class: `card choice${s.theory === t.id ? ' choice--on' : ''}` },
-        el('input', { type: 'radio', name: 'theory', value: t.id, checked: s.theory === t.id }),
-        el('span', {}, el('b', {}, t.label), el('br', {}), t.summary),
-      ),
-    );
-    const motions = s.motionRuled
-      ? [el('p', { class: 'card' }, s.motion ? `${this.c.motions.find((m) => m.id === s.motion)?.label}: ${s.granted.includes(s.motion) ? 'granted' : 'denied'}.` : 'No motion brought.'), this.dialogue(this.motionLines())]
-      : [
-          ...this.run.motions().map((m) =>
-            el(
-              'article',
-              { class: 'card' },
-              el('h3', {}, m.label),
-              el('p', {}, m.argument),
-              this.button('Bring this motion', () => {
-                this.run.bringMotion(m.id);
-                this.render();
-              }),
-            ),
-          ),
-          this.button('No motion', () => {
-            this.run.bringMotion(null);
-            this.render();
-          }, 'btn btn--quiet'),
-        ];
-    const offerCard =
-      offer && s.offer === 'open'
-        ? el(
-            'article',
-            { class: 'card offer' },
-            el('p', { class: 'kicker' }, this.c.kind === 'civil' ? 'The other side offers to settle' : this.c.playerParty === 'defence' ? 'The Crown makes an offer' : 'The defence offers a plea'),
-            el('h3', {}, offer.label),
-            el('p', {}, offer.terms),
-            this.dialogue(offer.lines),
-            el('p', { class: 'muted' }, `Taking it counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
-            el(
-              'div',
-              { class: 'row' },
-              this.button('Take the deal', () => {
-                this.run.acceptOffer();
-                this.render();
-              }),
-              this.button('Turn it down', () => {
-                this.run.declineOffer();
-                this.render();
-              }, 'btn btn--quiet'),
-            ),
-          )
-        : null;
+    const c = this.c;
+    const appeal = c.court === 'appeal';
+    const offer = c.offer;
+    const offerOpen = !!offer && s.offer === 'open';
+    // An offer on the table is read out first, like a call to your desk.
+    if (offerOpen && !this.offerHeard && offer.lines?.length) {
+      this.offerHeard = true;
+      this.pretrialTab = 'offer';
+      this.scene = { lines: offer.lines, then: 'stay', at: 0, label: 'Read the offer ›' };
+      this.render();
+      return;
+    }
+    if (this.pretrialTab === 'offer' && !offerOpen) this.pretrialTab = 'theory';
+    if (offerOpen && !this.offerHeard) {
+      this.offerHeard = true;
+      this.pretrialTab = 'offer';
+    }
     const ready = !!s.theory && s.motionRuled && s.offer !== 'open';
-    // The Crown may withdraw a charge it can't prove: an honourable partial result.
-    const withdraw = this.run.canWithdraw()
-      ? el(
-          'section',
-          { class: 'card stack' },
-          el('h2', { class: 'section' }, 'Or withdraw the charge'),
-          el('p', { class: 'muted' }, `If the case won't stand up, the Crown can withdraw it before trial. It counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
-          this.button('Withdraw the charge', () => {
-            if (!window.confirm('Withdraw the charge? The case ends here as a partial result.')) return;
+
+    const tab = (id: 'offer' | 'theory' | 'motion', label: string, done: boolean) => {
+      const on = this.pretrialTab === id;
+      const b = el(
+        'button',
+        { class: `tabs__tab${on ? ' tabs__tab--on' : ''}`, type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false' },
+        label,
+        el('span', { class: `tabs__mark${done ? ' tabs__mark--done' : ''}`, 'aria-label': done ? 'done' : 'to do' }, done ? '✓' : '•'),
+      );
+      b.addEventListener('click', () => {
+        this.pretrialTab = id;
+        this.pickedMotion = null;
+        this.render();
+      });
+      return b;
+    };
+
+    let content: HTMLElement;
+    let sheet: HTMLElement | null = null;
+    if (this.pretrialTab === 'offer' && offer) {
+      content = el(
+        'div',
+        { class: 'note-list' },
+        el(
+          'div',
+          { class: 'offer-card' },
+          el('p', { class: 'kicker' }, c.kind === 'civil' ? 'The other side offers to settle' : c.playerParty === 'defence' ? 'The Crown makes an offer' : 'The defence offers a plea'),
+          el('h2', { class: 'offer-card__title' }, offer.label),
+          el('p', { class: 'offer-card__terms' }, offer.terms),
+          el('p', { class: 'offer-card__note' }, `Taking it counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
+          offer.lines?.length
+            ? this.button('Hear it again', () => {
+                this.scene = { lines: offer.lines ?? [], then: 'stay', at: 0, label: 'Back to the offer' };
+                this.render();
+              }, 'folder__link offer-card__again')
+            : null,
+        ),
+      );
+      sheet = el(
+        'div',
+        { class: 'glass sheet' },
+        el(
+          'div',
+          { class: 'sheet__row' },
+          this.button('Take the deal', () => {
+            if (!window.confirm(`Take the deal? ${offer.label}. The case ends here as a partial result.`)) return;
+            this.run.acceptOffer();
+            this.render();
+          }, 'btn btn--primary'),
+          this.button('Turn it down', () => {
+            this.run.declineOffer();
+            this.pretrialTab = 'theory';
+            this.render();
+          }, 'btn btn--set'),
+        ),
+      );
+    } else if (this.pretrialTab === 'theory') {
+      content = el(
+        'div',
+        { class: 'note-list', role: 'radiogroup', 'aria-label': appeal ? 'Your lead argument' : 'Theory of the case' },
+        ...this.run.availableTheories().map((t) => {
+          const on = s.theory === t.id;
+          const b = el(
+            'button',
+            { class: `pick-card${on ? ' pick-card--on' : ''}`, type: 'button', role: 'radio', 'aria-checked': on ? 'true' : 'false' },
+            el('span', { class: 'pick-card__dot', 'aria-hidden': 'true' }),
+            el('span', { class: 'pick-card__body' }, el('span', { class: 'pick-card__title' }, t.label), el('span', { class: 'pick-card__text' }, t.summary)),
+          );
+          b.addEventListener('click', () => {
+            this.run.chooseTheory(t.id);
+            this.render();
+          });
+          return b;
+        }),
+      );
+    } else {
+      // One motion (on appeal, one application).
+      if (s.motionRuled) {
+        const m = c.motions.find((x) => x.id === s.motion);
+        const lines = this.motionLines();
+        content = el(
+          'div',
+          { class: 'note-list' },
+          el(
+            'div',
+            { class: 'offer-card' },
+            el('p', { class: 'kicker' }, appeal ? 'Your application' : 'Your motion'),
+            el('h2', { class: 'offer-card__title' }, m ? m.label : 'No motion brought'),
+            m ? el('p', { class: `ruling ruling--${s.granted.includes(m.id) ? 'granted' : 'denied'}` }, s.granted.includes(m.id) ? 'Granted' : 'Denied') : null,
+            lines?.length
+              ? this.button('Hear the ruling again', () => {
+                  this.scene = { lines, then: 'stay', at: 0, label: 'Back to pretrial' };
+                  this.render();
+                }, 'folder__link offer-card__again')
+              : null,
+          ),
+        );
+      } else {
+        const motions = this.run.motions();
+        if (this.pickedMotion && !motions.some((m) => m.id === this.pickedMotion)) this.pickedMotion = null;
+        content = el(
+          'div',
+          { class: 'note-list' },
+          el('p', { class: 'board__intro' }, appeal ? 'You can bring one application before the hearing, or none.' : 'You can bring one motion before trial, or none. The judge rules on it at once.'),
+          ...motions.map((m) => {
+            const on = this.pickedMotion === m.id;
+            const b = el(
+              'button',
+              { class: `lead-card${on ? ' lead-card--on' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false' },
+              el('span', { class: 'lead-card__title' }, m.label),
+              el('span', { class: 'lead-card__teaser' }, m.argument),
+            );
+            b.addEventListener('click', () => {
+              this.pickedMotion = on ? null : m.id;
+              this.render();
+            });
+            return b;
+          }),
+        );
+        const picked = motions.find((m) => m.id === this.pickedMotion);
+        sheet = picked
+          ? el(
+              'section',
+              { class: 'glass sheet', 'aria-live': 'polite' },
+              el('p', { class: 'kicker' }, appeal ? 'Application' : 'Motion'),
+              el('h2', { class: 'sheet__title' }, picked.label),
+              el('p', { class: 'sheet__text' }, picked.argument),
+              el(
+                'div',
+                { class: 'sheet__row' },
+                this.button(appeal ? 'Bring this application' : 'Bring this motion', () => {
+                  this.run.bringMotion(picked.id);
+                  this.pickedMotion = null;
+                  const lines = this.motionLines();
+                  if (lines?.length) this.scene = { lines, then: 'stay', at: 0, label: 'Back to pretrial' };
+                  this.render();
+                }, 'btn btn--primary'),
+                this.button('Not now', () => {
+                  this.pickedMotion = null;
+                  this.render();
+                }, 'btn btn--quiet'),
+              ),
+            )
+          : el(
+              'div',
+              { class: 'sheet sheet--bare' },
+              this.button(appeal ? 'No application' : 'No motion', () => {
+                this.run.bringMotion(null);
+                this.render();
+              }, 'btn btn--set'),
+            );
+      }
+    }
+
+    // The way to court, once everything's settled; until then, what's left.
+    if (!sheet) {
+      const missing = [
+        s.offer === 'open' ? 'answer the offer' : null,
+        !s.theory ? (appeal ? 'pick a lead argument' : 'pick a theory') : null,
+        !s.motionRuled ? (appeal ? 'decide on an application' : 'decide on a motion') : null,
+      ].filter(Boolean);
+      const go = this.button(appeal ? 'Go to the Court of Appeal ›' : 'Go to court ›', () => {
+        if (!ready) return;
+        this.run.startTrial();
+        this.drawn = 0;
+        this.render();
+      }, 'btn btn--primary', { disabled: !ready });
+      const withdraw = this.run.canWithdraw()
+        ? this.button('Withdraw the charge instead', () => {
+            if (!window.confirm(`Withdraw the charge? The case ends here as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`)) return;
             this.run.withdraw();
             this.render();
-          }, 'btn btn--quiet'),
-        )
-      : null;
+          }, 'folder__link sheet__withdraw')
+        : null;
+      sheet = el('div', { class: 'glass sheet' }, missing.length ? el('p', { class: 'sheet__text' }, `Before court: ${missing.join(', ')}.`) : null, go, withdraw);
+    }
+
+    const panel = el(
+      'section',
+      { class: 'glass set__panel board-panel', 'aria-label': appeal ? 'The factum' : 'Pretrial' },
+      el(
+        'div',
+        { class: 'tabs', role: 'tablist' },
+        offerOpen ? tab('offer', 'Offer', false) : null,
+        tab('theory', appeal ? 'Argument' : 'Theory', !!s.theory),
+        tab('motion', appeal ? 'Application' : 'Motion', s.motionRuled),
+      ),
+      el('div', { class: 'board__content' }, content),
+    );
     const page = el(
       'div',
-      { class: 'screen' },
-      this.header(this.c.court === 'appeal' ? 'The factum' : 'Pretrial'),
-      el(
-        'main',
-        { class: 'body' },
-        offerCard,
-        el('h2', { class: 'section' }, this.c.court === 'appeal' ? 'Your lead argument' : 'Theory of the case'),
-        el('p', { class: 'muted' }, 'Your theory decides which themes you can open with.'),
-        el('div', { class: 'stack', role: 'radiogroup' }, ...theories),
-        el('h2', { class: 'section' }, this.c.court === 'appeal' ? 'One application' : 'One motion'),
-        ...motions,
-        this.button(ready ? (this.c.court === 'appeal' ? 'Go to the Court of Appeal' : 'Go to court') : s.offer === 'open' ? 'Answer the offer first' : this.c.court === 'appeal' ? 'Pick a lead argument and decide on an application' : 'Pick a theory and decide on a motion', () => {
-          if (!ready) return;
-          this.run.startTrial();
-          this.drawn = 0;
-          this.render();
-        }, 'btn btn--primary', { disabled: !ready }),
-        withdraw,
-      ),
-    );
-    page.querySelectorAll<HTMLInputElement>('input[name="theory"]').forEach((input) =>
-      input.addEventListener('change', () => {
-        this.run.chooseTheory(input.value);
-        this.render();
-      }),
+      { class: 'screen screen--set play play--board' },
+      this.hud(appeal ? 'The factum' : 'Pretrial', null),
+      this.steps(2),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      panel,
+      sheet,
     );
     this.root.replaceChildren(page);
-    this.wireBack(page);
   }
 
   private motionLines(): string[] | undefined {
