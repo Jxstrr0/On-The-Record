@@ -3292,6 +3292,62 @@
       "status": "cast",
       "voice": "Luna - Soft and Grounded",
       "voice_id": "9y5orTvZLjmmE6TiJJob"
+    },
+    "kris": {
+      "name": "Kristoffer Aasen",
+      "direction": "The accused, 34, evening shift at a feed mill. Stubborn, grieving his father, quick to bristle, ashamed underneath.",
+      "status": "cast",
+      "voice": "Hussein",
+      "voice_id": "Lcy5kkLckO3NCrnvaHJe"
+    },
+    "toews": {
+      "name": "Murray Toews",
+      "direction": "The complainant, 51, bought the Aasen land. Plain-spoken farmer, fair-minded, worn out by the fuss.",
+      "status": "cast",
+      "voice": "chris",
+      "voice_id": "7NAR159DmExgkYINWjq5"
+    },
+    "pasichnyk": {
+      "name": "Darlene Pasichnyk",
+      "direction": "Rural auctioneer. Brisk, practical, warm, has seen every family fight over an estate sale.",
+      "status": "cast",
+      "voice": "Lena - Relatable Mom",
+      "voice_id": "roYauZ4bOLAKvVZTPLre"
+    },
+    "gretchen": {
+      "name": "Gretchen Aasen",
+      "direction": "The accused's mother, 66, a widow and executor. Gentle, tired, protective of her son.",
+      "status": "cast",
+      "voice": "Storyteller Mom",
+      "voice_id": "Itr6exdQTrvjpW1lNztS"
+    },
+    "dmitri": {
+      "name": "Dmitri Boychuk",
+      "direction": "The accused, 31, pipefitter. Plain, decent, ashamed and defensive about his dog; grief close to the surface.",
+      "status": "cast",
+      "voice": "Joe Scott",
+      "voice_id": "0l6EZBgVj5gBcvxdAQTR"
+    },
+    "haverly": {
+      "name": "Rae Haverly",
+      "direction": "Animal protection officer. Steady, practical, a little defensive about her own notes.",
+      "status": "cast",
+      "voice": "Amy",
+      "voice_id": "GK3PVraRp55gJ5YApnGn"
+    },
+    "anand": {
+      "name": "Dr. Nalini Anand",
+      "direction": "Emergency veterinarian. Precise, warm, unhurried; explains without talking down.",
+      "status": "cast",
+      "voice": "Meena (the professor)",
+      "voice_id": "Ef6tv6FUXRMBcjAe28N6"
+    },
+    "shayla": {
+      "name": "Shayla Wilcox",
+      "direction": "The dog sitter, 22, a veterinary technician student. Earnest, guilty, close to tears.",
+      "status": "cast",
+      "voice": "Jill - Young Adult Fiction Audiobook",
+      "voice_id": "6huUjqFda1PpVDkZqmbk"
     }
   }
 }
