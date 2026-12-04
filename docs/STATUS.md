@@ -51,7 +51,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   Cycles hid with the carpet's faint shine. The game now uses AgX at the
   previews' exposure, and every carpet uses an evened, grey copy of the
   photo (`kit.even_texture`) so its tint sets the colour. The nine rooms
-  with carpet were rebaked.
+  with carpet were rebaked, and the home screen's two still pictures re-rendered.
 
 - **4 December 2026, 0.86.0.0.** The firm's staff in 3D. Orla Ishikawa,
   Obi Abara, Zofia Brandao and Lucien Halasz each have a 3D person made with
