@@ -236,6 +236,10 @@ class Builder:
 
 def box_project_uv(bm: bmesh.types.BMesh, layer, tiles: list[float]) -> None:
     """uv0 from the dominant face axis: world metres / the material's texture tile."""
+    # New bmesh faces start with a zero normal: work them out from the
+    # winding first (this doesn't flip anything), or every face would be
+    # projected as if it faced x and floors and back walls would smear.
+    bm.normal_update()
     for f in bm.faces:
         k = 1.0 / tiles[f.material_index]
         n = f.normal

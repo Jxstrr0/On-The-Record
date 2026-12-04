@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Next: the Court of Appeal room, the stage 4 office, jurors from the pool |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Next: appeals heard in the new room with the justices in 3D, the stage 4 office, jurors from the pool |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -44,6 +44,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.83.5.0.** Every room's textures fixed: the build
+  script mapped every surface as if it were a side wall, so floors, ceilings,
+  desk tops and back walls showed smeared stripes instead of stone tiles,
+  carpet and wood grain (`art/lib/kit.py`). All nine rooms rebuilt at final
+  quality, and the home screen's two pictures re-rendered from the new
+  Provincial Court. The Court of Appeal room is built and baked
+  (`art/court/appeal.py`): a three-section oak bench for the panel, a
+  limestone wall under a skylight, a lectern between the counsel tables, a
+  seat for the appellant (no dock) and a small witness box for fresh
+  evidence. The game starts using it in the next version.
 - **4 December 2026, 0.83.4.0.** The Longlight Passport: the career keeps a
   small stamp (cases, wins, partial wins, losses, record points, stage) under
   `otr.passport` every time it saves, and Credits has an **Add to Longlight
