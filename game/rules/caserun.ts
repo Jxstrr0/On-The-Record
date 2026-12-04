@@ -193,6 +193,11 @@ export class CaseRun {
     return this.c.motions.filter((m) => (m.party ?? this.c.playerParty) === this.c.playerParty);
   }
 
+  /** Has the player found what a motion needs? (The judge grants it only then, bar a mistake.) */
+  backed(m: Motion): boolean {
+    return this.knows(m.requires);
+  }
+
   /** Bring one motion, or none. The judge grants it only if it has a basis. */
   bringMotion(id: string | null): boolean {
     this.expect('pretrial');

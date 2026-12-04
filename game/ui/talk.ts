@@ -8,6 +8,7 @@
 
 import { el } from './dom.ts';
 import { voiceButton } from '../voice/player.ts';
+import { settings } from '../settings.ts';
 
 export interface TalkLine {
   /** Display name ("You" for the player). */
@@ -32,7 +33,8 @@ export interface TalkOptions {
 
 export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
   let at = Math.min(Math.max(0, opts.start ?? 0), Math.max(0, lines.length - 1));
-  let all = false;
+  // "All lines" is remembered from scene to scene (playtest round 1).
+  let all = settings.allLines;
 
   const plate = el('span', { class: 'say__name' });
   const text = el('p', { class: 'say__text', 'aria-live': 'polite' });
@@ -93,6 +95,7 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
   text.addEventListener('click', advance);
   toggle.addEventListener('click', () => {
     all = !all;
+    settings.allLines = all;
     draw();
   });
   if (lines.length === 0) box.hidden = true;

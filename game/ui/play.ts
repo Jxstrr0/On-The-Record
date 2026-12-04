@@ -55,6 +55,8 @@ export class PlayScreen {
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
+  /** Leads the last one followed opened up: tagged "New" until opened (playtest round 1). */
+  private freshLeads = new Set<string>();
   /** A scene playing over the board (a lead just followed, or a note read again). */
   private scene: { lines: string[]; note?: { text: string; disclosed?: string }; then: 'board' | 'pretrial' | 'stay'; at: number; label?: string } | null = null;
   /** Pretrial: the tab showing, the motion picked to read, and whether the offer's scene has played. */
@@ -274,17 +276,20 @@ export class PlayScreen {
     let content: HTMLElement;
     if (this.boardTab === 'leads') {
       const cards = [
-        ...leads.map((l) => {
+        // Leads just opened up come first.
+        ...[...leads].sort((a, b) => Number(this.freshLeads.has(b.id)) - Number(this.freshLeads.has(a.id))).map((l) => {
           const on = this.pickedLead === l.id;
+          const fresh = this.freshLeads.has(l.id);
           const b = el(
             'button',
-            { class: `lead-card${on ? ' lead-card--on' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false' },
-            el('span', { class: 'lead-card__kind' }, `${KIND_LABEL[l.kind]} · ${l.days} ${l.days === 1 ? 'day' : 'days'}`),
+            { class: `lead-card${on ? ' lead-card--on' : ''}${fresh ? ' lead-card--new' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false' },
+            el('span', { class: 'lead-card__kind' }, fresh ? el('b', { class: 'lead-card__new' }, 'New') : null, `${KIND_LABEL[l.kind]} · ${l.days} ${l.days === 1 ? 'day' : 'days'}`),
             el('span', { class: 'lead-card__title' }, l.label),
             el('span', { class: 'lead-card__teaser' }, l.teaser),
           );
           b.addEventListener('click', () => {
             this.pickedLead = on ? null : l.id;
+            this.freshLeads.delete(l.id);
             this.render();
           });
           return b;
@@ -337,7 +342,7 @@ export class PlayScreen {
     const board = el(
       'section',
       { class: 'glass set__panel board-panel', 'aria-label': appeal ? 'The record' : 'Case board' },
-      el('div', { class: 'tabs', role: 'tablist' }, tab('leads', 'Leads', leads.length), tab('notes', 'Notes', s.notes.length), tab('file', 'File')),
+      el('div', { class: 'tabs', role: 'tablist' }, tab('leads', [...this.freshLeads].some((id) => leads.some((l) => l.id === id)) ? 'Leads · new' : 'Leads', leads.length), tab('notes', 'Notes', s.notes.length), tab('file', 'File')),
       el('p', { class: 'board__intro' }, intro),
       el('div', { class: 'board__content' }, content),
     );
@@ -355,7 +360,10 @@ export class PlayScreen {
             'div',
             { class: 'sheet__row' },
             this.button('Follow this lead', () => {
+              const before = new Set(this.run.availableLeads().map((l) => l.id));
               const lead = this.run.follow(picked.id);
+              // What this lead opened up gets a "New" tag on the board.
+              this.freshLeads = new Set([...this.run.availableLeads(), ...this.run.unaffordableLeads()].map((l) => l.id).filter((id) => !before.has(id)));
               this.pickedLead = null;
               this.boardTab = 'leads';
               const note = s.notes[s.notes.length - 1];
@@ -377,6 +385,9 @@ export class PlayScreen {
           'div',
           { class: 'sheet sheet--bare' },
           this.button(appeal ? 'Done reading: write the factum ›' : 'Done investigating: go to pretrial ›', () => {
+            // Days left and leads to chase: check before they're given up (playtest round 1).
+            const left = s.daysLeft;
+            if (left > 0 && leads.length && !window.confirm(`You still have ${left} prep ${left === 1 ? 'day' : 'days'} and ${plural(leads.length, 'lead', 'leads')} you could follow. ${appeal ? 'Write the factum' : 'Go to pretrial'} anyway? Unused days are lost.`)) return;
             this.run.endInvestigation();
             this.render();
           }, 'btn btn--set'),
@@ -573,7 +584,7 @@ export class PlayScreen {
               'button',
               { class: `lead-card${on ? ' lead-card--on' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false' },
               el('span', { class: 'lead-card__title' }, m.label),
-              el('span', { class: 'lead-card__teaser' }, m.argument),
+              el('span', { class: 'lead-card__teaser' }, this.motionText(m)),
             );
             b.addEventListener('click', () => {
               this.pickedMotion = on ? null : m.id;
@@ -589,7 +600,7 @@ export class PlayScreen {
               { class: 'glass sheet', 'aria-live': 'polite' },
               el('p', { class: 'kicker' }, appeal ? 'Application' : 'Motion'),
               el('h2', { class: 'sheet__title' }, picked.label),
-              el('p', { class: 'sheet__text' }, picked.argument),
+              el('p', { class: 'sheet__text' }, this.motionText(picked)),
               el(
                 'div',
                 { class: 'sheet__row' },
@@ -662,6 +673,19 @@ export class PlayScreen {
       sheet,
     );
     this.root.replaceChildren(page);
+  }
+
+  /**
+   * A motion's argument, once the player has found what backs it. Before
+   * that, the argument would give away facts they haven't found (playtest
+   * round 1: "shown one young man, cuffed" before talking to Reyes), so it
+   * only says that nothing in their notes backs it yet.
+   */
+  private motionText(m: CaseFile['motions'][number]): string {
+    if (this.run.backed(m)) return m.argument;
+    return this.c.court === 'appeal'
+      ? 'Nothing in your notes backs this yet. You can still bring it, but the court will want more than you have.'
+      : 'Nothing in your notes backs this yet. You can still bring it, but the judge will want proof you haven\'t found.';
   }
 
   private motionLines(): string[] | undefined {
@@ -757,8 +781,8 @@ export class PlayScreen {
         this.drawSay();
         this.drawMoves(t);
       },
-      // On a phone the panels cover the bottom: the speaker sits higher.
-      lift: () => (window.innerHeight > window.innerWidth * 1.1 ? 0.5 : 0),
+      // On a phone the panels cover the top and bottom: aim the speaker at the gap between them.
+      lift: () => gapLift(this.trialUi?.page, 0.5),
     });
     return this.stage;
   }
@@ -832,7 +856,10 @@ export class PlayScreen {
       b.addEventListener('click', () => this.openDrawer(this.drawer === id ? null : id));
       return b;
     };
-    node.replaceChildren(tool('record', `Record ${t.state.record.length}`), tool('board', 'Board'), tool('log', 'Log'));
+    // "On the record", not "Record": record points are something else (playtest round 1).
+    const rec = tool('record', `On the record ${t.state.record.length}`);
+    rec.setAttribute('aria-label', `On the record: ${plural(t.state.record.length, 'item', 'items')}`);
+    node.replaceChildren(rec, tool('board', 'Board'), tool('log', 'Log'));
   }
 
   private openDrawer(which: 'record' | 'board' | 'log' | null): void {
@@ -916,7 +943,9 @@ export class PlayScreen {
       text,
       fresh,
       this.scoreChips(t),
-      el('div', { class: 'say__bar' }, voice ?? '', log, busy ? skip : '', el('span', { class: 'say__actions' }, busy ? next : '')),
+      // Once the lines have played and your moves show, the bar only keeps a
+      // voice button: Log is in the top row too, and the moves need the room.
+      busy || voice ? el('div', { class: 'say__bar' }, voice ?? '', busy ? log : '', busy ? skip : '', el('span', { class: 'say__actions' }, busy ? next : '')) : '',
     );
     // Keep the keyboard on Next while lines play.
     if (busy && node.contains(document.activeElement)) next.focus();
@@ -1022,6 +1051,24 @@ export class PlayScreen {
         item(
           'Patience',
           `How ${judge} feels about you, from 0 to 100. Sustained objections and resting early raise it; overruled objections, questions that go nowhere, bullying a witness and points that aren't on the record lower it. It changes how many actions you get at the start of each part.`,
+        ),
+        item(
+          'Composure and credibility',
+          `Every witness has both, from 0 to 100, shown above your moves while they're on the stand. Composure is how steady they are: pressing and impeaching wear it down, a recess restores it, and a witness at 0 breaks and gives up what they were holding back. Credibility is how far the court believes them: it scales how much each answer moves the meters, and an impeachment cuts it (taking back part of what they already said).`,
+        ),
+        item(
+          'Moves',
+          `Question: ask for an answer (1 action). Press: push a weak point hard (2): it lands more often on a shaken witness, but a calm one can hold firm and it swings back; pressing a sympathetic witness costs patience. Impeach: confront the witness with something you found that contradicts them (2); if they haven't said the thing yet, you pin them to it first. Exhibit: put evidence on the record through the witness on the stand (1). Object: before an answer, name the ground (1); a wrong one costs patience. Recess: once a trial, steady your own witness (3).`,
+        ),
+        item(
+          appeal ? 'Your argument' : 'Theory and themes',
+          appeal
+            ? `The lead argument you picked in the factum shifts where the grounds start. Your two opening themes make your helpful moves on their grounds count 20% more.`
+            : `The theory you picked in pretrial is your story of the case: it shifts where the meters start and decides which themes you can open on. Your two opening themes make your helpful moves on their issues count 20% more for the whole trial, closing included.`,
+        ),
+        item(
+          'On the record',
+          `Everything said in court, every exhibit entered and every impeachment. The "On the record" button lists it. ${appeal ? 'Only submissions the record supports land.' : 'A closing argument lands only if what it needs is on that list; the rest backfire.'}`,
         ),
         item(
           'Record points',
@@ -1148,7 +1195,10 @@ export class PlayScreen {
     if (!node) return;
     const busy = this.stage?.busy ?? false;
     node.hidden = busy;
+    const was = this.trialUi!.page.classList.contains('trial--busy');
     this.trialUi!.page.classList.toggle('trial--busy', busy);
+    // The gap the room shows through changes size with the moves: re-aim.
+    if (was !== busy) requestAnimationFrame(() => this.stage?.refit());
     if (busy) return;
     const prompt = t.prompt;
     const choices = t.choices();
@@ -1156,6 +1206,9 @@ export class PlayScreen {
     const stand = s.stand ? this.name(s.stand) : '';
     const ap = Math.max(0, s.ap[t.player]);
     const parts: (HTMLElement | null)[] = [];
+    // The button that confirms a pick (the opening, the closing) sits under
+    // the list, never inside it, so a long list can't push it off screen.
+    let foot: HTMLElement | null = null;
     let head = '';
     let note = '';
     switch (prompt) {
@@ -1173,7 +1226,7 @@ export class PlayScreen {
             }, on),
           );
         }
-        parts.push(this.button(`Make the opening (${this.picks.size} of ${need})`, () => this.act({ type: 'themes', ids: [...this.picks] }), 'btn btn--primary', { disabled: this.picks.size !== need }));
+        foot = this.button(`Make the opening (${this.picks.size} of ${need})`, () => this.act({ type: 'themes', ids: [...this.picks] }), 'btn btn--primary', { disabled: this.picks.size !== need });
         break;
       }
       case 'objection': {
@@ -1205,7 +1258,9 @@ export class PlayScreen {
         // "Arguments", not "points": record points are something else.
         head = t.panel ? `Submissions: up to ${ap}, in order (1 action each)` : `Closing: pick up to ${plural(ap, 'argument', 'arguments')} (1 action each)`;
         note = t.panel ? 'A justice may stop you with a question. Only what the record supports lands.' : "Only what's on the record lands; the rest backfires.";
-        for (const c of choices) {
+        // Arguments the player could never have proved with what they found stay hidden:
+        // their labels would give away facts (playtest round 1).
+        for (const c of choices.filter((ch) => t.earnable(t.player, this.c.closing.find((pt) => pt.id === (ch.action as { ids: string[] }).ids[0])?.needs))) {
           const id = (c.action as { ids: string[] }).ids[0] as string;
           const on = this.picks.has(id);
           const order = on ? [...this.picks].indexOf(id) + 1 : 0;
@@ -1217,7 +1272,7 @@ export class PlayScreen {
             }, on),
           );
         }
-        parts.push(this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary'));
+        foot = this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary');
         break;
       }
       case 'done':
@@ -1230,11 +1285,23 @@ export class PlayScreen {
         );
         break;
     }
+    // Only the list scrolls. A fade and "More below" show while some of it is
+    // out of sight, so a long list never just ends at the edge (playtest round 1).
+    const list = el('div', { class: 'moves__list' }, ...parts.filter((p): p is HTMLElement => !!p));
+    const more = el('p', { class: 'moves__more', 'aria-hidden': 'true' }, 'More below ↓');
+    const scroller = el('div', { class: 'moves__scroll' }, list, more);
+    const hint = () => {
+      const hidden = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 4;
+      scroller.classList.toggle('moves__scroll--more', hidden);
+    };
+    scroller.addEventListener('scroll', hint, { passive: true });
     node.replaceChildren(
       el('div', { class: 'moves__head' }, el('span', { class: 'moves__prompt' }, head), prompt !== 'done' && prompt !== 'themes' ? this.actionsMeter(t) : ''),
       note ? el('p', { class: 'moves__note' }, note) : '',
-      el('div', { class: 'moves__list' }, ...parts.filter((p): p is HTMLElement => !!p)),
+      scroller,
+      foot ? el('div', { class: 'moves__foot' }, foot) : '',
     );
+    requestAnimationFrame(hint);
   }
 
   /** The player's actions this part, as dots: filled ones are left, hollow ones spent. Tap for how they work. */
@@ -1556,7 +1623,7 @@ export class PlayScreen {
       el('p', { class: 'kicker' }, 'Appeal'),
       el('h3', {}, 'Take it to the Court of Appeal?'),
       el('p', {}, errors ? 'The trial judge may have made a mistake that hurt your client. ' : 'You can appeal, though nothing obvious went wrong at trial. '),
-      el('p', { class: 'muted' }, `A win on appeal is worth ${Math.round(T.outcomeWeight.appealWin * 100)}% of a trial win. You get one appeal.`),
+      el('p', { class: 'muted' }, `A win on appeal is worth ${Math.round(T.outcomeWeight.appealWin * 100)}% of a trial win. Each case can be appealed once.`),
       this.button('Consider an appeal', () => this.renderAppeal(), 'btn btn--primary'),
       this.button('Accept the verdict', () => {
         // Closing the door on an appeal: finish with the loss as it stands.
@@ -1617,6 +1684,22 @@ export class PlayScreen {
     this.wireBack(page);
     window.scrollTo(0, 0);
   }
+}
+
+/**
+ * How far to lift the shot on a tall screen so its subject sits in the
+ * middle of the gap between the panels (the set's window), not behind the
+ * issue strip (playtest round 1). The camera puts its subject at
+ * (1 - lift) / 2 of the screen's height from the top. Wide screens: 0.
+ */
+export function gapLift(page: HTMLElement | undefined | null, fallback: number): number {
+  const h = window.innerHeight;
+  if (!(h > window.innerWidth * 1.1)) return 0;
+  const gap = page?.querySelector('.set__window')?.getBoundingClientRect();
+  if (!gap || gap.height < 40) return fallback;
+  // The subject is a person's head and shoulders: aim a little above the middle.
+  const y = gap.top + gap.height * 0.45;
+  return Math.min(0.6, Math.max(0, 1 - (2 * y) / h));
 }
 
 /** A move's cost on its button: "1 action", "3 actions". */

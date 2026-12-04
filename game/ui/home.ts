@@ -14,7 +14,7 @@ import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.t
 import { playVoice } from '../voice/player.ts';
 import { el } from './dom.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
-import { loadCareer, saveCareer } from './save.ts';
+import { loadCareer, loadedWords, saveCareer } from './save.ts';
 
 type Backdrop = import('../render/backdrop.ts').Backdrop;
 
@@ -66,6 +66,8 @@ const SAMPLE_LINE = 'stock.okafor.overruled';
 
 let backdrop: Backdrop | null = null;
 let backdropLoading = false;
+/** Said once on the next home screen ("Career loaded: ..."), then cleared. */
+let flash = '';
 
 /** The live 3D backdrop is skipped on Save-Data connections and when 3D
  *  scenes are off; the still picture stays. */
@@ -151,7 +153,10 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     small('Case packs', 'packs'),
   );
 
-  const menu = el('nav', { class: 'home__menu', 'aria-label': 'Main menu' }, hero, ...items, more);
+  // A career just loaded says so (playtest round 1: "Load this career" said nothing).
+  const said = flash ? el('p', { class: 'home__flash menu__more', role: 'status' }, flash) : null;
+  flash = '';
+  const menu = el('nav', { class: 'home__menu', 'aria-label': 'Main menu' }, said, hero, ...items, more);
   const panel = el('section', { class: 'home__panel', 'aria-live': 'polite' });
   panel.hidden = true;
 
@@ -274,6 +279,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
       const n = result.career.record.length;
       if (c.started && !window.confirm(`Replace the career on this device with the one in the code (${n} finished case${n === 1 ? '' : 's'})? This can’t be undone.`)) return;
       saveCareer(result.career);
+      flash = loadedWords(result.career);
       leave(opts.onLoaded)();
     });
     return [

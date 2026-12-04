@@ -7,11 +7,13 @@
 //   otr.sound     "off" mutes the cast's recorded voices
 //   otr.volume    voice volume, 0 to 100 (default 80)
 //   otr.textsize  "1", "1.125" or "1.25": the interface's text scale
+//   otr.alllines  "on" shows a scene's lines as one list ("All lines") until switched back
 
 const VIEW_KEY = 'otr.view3d';
 const SOUND_KEY = 'otr.sound';
 const VOLUME_KEY = 'otr.volume';
 const TEXT_KEY = 'otr.textsize';
+const ALL_LINES_KEY = 'otr.alllines';
 
 function read(key: string): string | null {
   try {
@@ -58,6 +60,13 @@ export const settings = {
   },
   set volume(v: number) {
     write(VOLUME_KEY, String(Math.round(Math.min(1, Math.max(0, v)) * 100)));
+  },
+  /** Scenes read as one list ("All lines") rather than a line at a time. */
+  get allLines(): boolean {
+    return read(ALL_LINES_KEY) === 'on';
+  },
+  set allLines(on: boolean) {
+    write(ALL_LINES_KEY, on ? 'on' : 'off');
   },
   /** The text scale, one of TEXT_SIZES. */
   get textScale(): number {

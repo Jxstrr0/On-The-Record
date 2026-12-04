@@ -52,5 +52,14 @@ project files (`ontherecord/menus/`).
 - `game/ui/talk.ts`: `subtitles(lines, { playerId, done })`, a scene one line
   at a time with a nameplate, its voice, Next, and "All lines" to read it as a
   list.
+- The trial's moves panel (`.moves`) never pushes its button off a phone:
+  the list scrolls inside `.moves__scroll` with a "More below ↓" hint, and
+  the confirm button (Make the opening, Close) sits pinned in `.moves__foot`.
+  The camera aims the speaker at the gap the panels leave (`gapLift` in
+  `game/ui/play.ts`), so larger text never hides a face. The docket's
+  "Open the file" sticks to the bottom of the front page.
+- Leads a scene just opened carry a "New" tag and sort first on the board
+  (the tab reads "Leads · new"). Leaving investigation with days and leads
+  left asks first.
 - A screen that isn't on the set yet calls `setScene(null)` (see
   `game/main.ts`).
