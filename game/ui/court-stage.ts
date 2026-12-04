@@ -14,7 +14,10 @@ import { el } from './dom.ts';
 import { partyInCourt, type Casting, type Gallery, type GallerySeat, type Juries, type JurySeat } from '../casting.ts';
 import type { Look } from '../render/person.ts';
 import { voiceKey } from '../voice/lines.ts';
-import { preset } from '../voice/player.ts';
+import { playTake, preset, recordedTakes, stopVoice } from '../voice/player.ts';
+import { ASK_TEXT, askKey, benchCounselKey, benchSide, clerkKey } from '../voice/extras.ts';
+import { STOCK } from '../rules/stock.ts';
+import type { Party } from '../rules/types.ts';
 import { preload, setLoops, setMusic, sfx } from '../sound/engine.ts';
 import { courtLoops, REST_SECS, type MusicId } from '../sound/mix.ts';
 import { threshold } from '../rules/verdict.ts';
@@ -56,6 +59,9 @@ export function courtRoom(c: CaseFile): string {
   if (c.court === 'appeal') return 'appeal';
   return c.court === 'kings-bench' ? 'kingsbench' : 'provincial';
 }
+
+/** The court's clerk, by court (cases/career/bench-voice.json). */
+const CLERK_COURT: Record<string, string> = { provincial: 'provincial', kingsbench: 'kings-bench', appeal: 'appeal' };
 
 /** Counsel and the bench are robed in King's Bench and the Court of
  *  Appeal; the Provincial Court sits in suits. */
@@ -213,7 +219,7 @@ export class CourtStage {
     window.addEventListener('resize', this.onResize);
     // The room's hum (with the public gallery's murmur where there's a gallery)
     // and the trial's music, quiet until the case tightens (trialBed).
-    setLoops(courtLoops(courtRoom(c), c.court !== 'appeal'));
+    setLoops(courtLoops(courtRoom(c), this.gallery));
     preload(['shot.allrise', 'shot.gavel', 'shot.gavel2', 'shot.sustained', 'shot.overruled', 'shot.exhibit', 'shot.steps.wood', 'shot.chair']);
   }
 
@@ -238,13 +244,26 @@ export class CourtStage {
       const x = log[i] as TrialEvent | undefined;
       if (!x) continue;
       if (x.kind === 'ruling') sfx(x.text === 'Sustained' ? 'shot.sustained' : 'shot.overruled', { delay: 0.2 });
-      else if (x.kind === 'note' && x.text.endsWith('entered as an exhibit.')) sfx('shot.exhibit');
-      else if (x.kind === 'note' && x.text.endsWith('breaks down.')) sfx('shot.gasp', { delay: 0.3 });
+      else if (x.kind === 'note' && x.text.endsWith('entered as an exhibit.')) {
+        sfx('shot.exhibit');
+        if (this.gallery) sfx('shot.gallery.whisper', { delay: 0.9 });
+      } else if (x.kind === 'note' && x.text.endsWith('breaks down.')) sfx('shot.gasp', { delay: 0.3 });
+      // An impeachment lands: a sharp breath from the seats.
+      else if (x.kind === 'note' && this.gallery && x.text.includes('credibility drops')) sfx('shot.gallery.gasp.small', { delay: 0.2 });
     }
     if (e.kind === 'phase') {
       if (e.text === 'Openings') {
-        // Court in session: all rise, then the gavel.
-        sfx('shot.allrise');
+        // Court in session: all rise as the clerk opens court, the gavel, then
+        // "Please be seated" (without the clerk's recording, just the room).
+        // The gallery's murmur dies away first.
+        if (this.gallery) sfx('shot.gallery.hush');
+        sfx('shot.allrise', { delay: this.gallery ? 0.6 : 0 });
+        const open = this.clerk('open');
+        const seated = this.clerk('seated');
+        if (open && playTake(open, () => {
+          sfx('shot.gavel');
+          if (seated) window.setTimeout(() => !this.closed && playTake(seated), 700);
+        })) return;
         sfx('shot.gavel', { delay: 3.2 });
       } else sfx('shot.papers', { level: 0.7 });
     } else if (e.kind === 'verdict') {
@@ -252,6 +271,78 @@ export class CourtStage {
       setMusic(null);
       sfx('shot.gavel2', { delay: 0.4 });
     }
+  }
+
+  /** A public gallery sits in this court (not in the Court of Appeal). */
+  private get gallery(): boolean {
+    return this.c.court !== 'appeal';
+  }
+
+  /** This court's clerk's key for a line ('open', 'recess', ...), when it's recorded. */
+  private clerk(line: string): string | null {
+    const key = clerkKey(CLERK_COURT[courtRoom(this.c)] ?? '', line);
+    return key && recordedTakes(key).length ? key : null;
+  }
+
+  /** The counsel for a side, as cast in this case. */
+  private counselFor(p: Party): string {
+    return p === this.c.playerParty ? this.c.counsel.player : this.c.counsel.opponent;
+  }
+
+  /**
+   * The voice file for a line. On the bench the player's old table is someone
+   * else (docs/BENCH.md): its stock lines (objections, calls, resting) take the
+   * bench counsel's voice for its side instead of the player's.
+   */
+  private voiceFor(e: TrialEvent, speaker: string): string | undefined {
+    if (!e.lineId) return undefined;
+    const own = `stock.${this.c.counsel.player}.`;
+    if (this.events.bench && speaker === this.c.counsel.player && e.lineId.startsWith(own)) return benchCounselKey(benchSide(this.c.playerParty), e.lineId.slice(own.length));
+    return voiceKey(e.lineId, speaker, this.c.counsel.player, preset());
+  }
+
+  /** On the bench, after "Move on, Counsel.": the counsel told to move on says so. */
+  private movedOnBy(): string | null {
+    const last = this.trial?.state.bench?.stepIns?.at(-1);
+    if (!last || last.kind !== 'move-on' || last.choice !== 'move-on' || !last.against) return null;
+    return this.counselFor(last.against);
+  }
+
+  /**
+   * After the verdict is read: the gallery's answer to it (relief at an
+   * acquittal or a claim dismissed, shock at a conviction or a finding of
+   * liability, a split murmur at a partial result; a sob and an outburst
+   * and the clerk calling for order at a conviction), then the clerk
+   * adjourns court and the seats empty. The appeal court only adjourns.
+   */
+  verdictSounds(v: { result: 'claim' | 'defence' | 'partial' }): void {
+    const adjourn = this.clerk('adjourn');
+    const close = (delay: number) =>
+      window.setTimeout(() => {
+        if (this.closed) return;
+        if (adjourn) playTake(adjourn);
+        if (this.gallery) sfx('shot.gallery.leave', { delay: 1.8 });
+      }, delay * 1000);
+    if (!this.gallery) {
+      close(2.5);
+      return;
+    }
+    // Under every reaction, the murmur swelling as the room takes it in.
+    sfx('shot.murmur', { delay: 0.8, level: 0.6 });
+    if (v.result === 'partial') {
+      sfx('shot.verdict.split', { delay: 0.8 });
+      close(5);
+      return;
+    }
+    const forClaim = v.result === 'claim';
+    sfx(forClaim ? 'shot.verdict.shock' : 'shot.verdict.relief', { delay: 0.8 });
+    if (forClaim && this.c.kind === 'criminal') {
+      sfx('shot.gallery.sob', { delay: 2.2 });
+      sfx('shot.gallery.outburst', { delay: 3.4 });
+      const order = this.clerk('order');
+      if (order) window.setTimeout(() => !this.closed && playTake(order), 4800);
+      close(8);
+    } else close(5);
   }
 
   /** 3D on in Settings (the same switch as the office and home screen). */
@@ -399,7 +490,12 @@ export class CourtStage {
     if (stand && stand !== this.stand && this.seen > 0) {
       sfx('shot.steps.wood');
       sfx('shot.chair', { delay: 2.2 });
+      // The seats turn to watch the new witness.
+      if (this.gallery) sfx('shot.gallery.stir', { delay: 0.4, level: 0.8 });
     }
+    // The gallery holds its breath through closings and the verdict.
+    const phase = t.state.phase;
+    setLoops(courtLoops(courtRoom(this.c), this.gallery, phase === 'closing' || phase === 'verdict'));
     this.stand = stand;
     if (!this.held && !t.state.verdict) setMusic(this.trialBed(t), REST_SECS.trial);
     this.seen = log.length;
@@ -412,6 +508,7 @@ export class CourtStage {
   skip(): void {
     if (!this.playing) return;
     this.view?.hush();
+    stopVoice();
     this.next();
   }
 
@@ -419,6 +516,7 @@ export class CourtStage {
   skipAll(): void {
     if (!this.playing) return;
     this.view?.hush();
+    stopVoice();
     // The verdict, if it's waiting, is what the player skipped to; otherwise the last thing said.
     const waiting = [...this.queue].reverse();
     const said = waiting.find(({ e }) => e.kind === 'verdict') ?? waiting.find(({ e }) => e.kind === 'line');
@@ -466,11 +564,29 @@ export class CourtStage {
     }
     const speaker = this.events.bench && e.speaker === 'bench' ? this.c.judge.id : e.speaker;
     const cross = this.trial?.state.exam === 'cross';
-    const voice = e.lineId ? voiceKey(e.lineId, speaker, this.c.counsel.player, preset()) : undefined;
+    const voice = this.voiceFor(e, speaker);
     const done = view.speak(speaker, e.text, { ...(voice ? { voice } : {}), ...(e.emotion ? { emotion: e.emotion } : {}), cross });
+    // What the room says back: the clerk calls the recess the judge just
+    // granted; on the bench, counsel told to move on acknowledge it.
+    const reply = (): Promise<void> | null => {
+      if (step !== this.step || e.kind !== 'line') return null;
+      if (e.text === STOCK.recess) {
+        const key = this.clerk('recess');
+        return key ? new Promise((r) => void playTake(key, () => r())) : null;
+      }
+      const by = this.events.bench && e.text === 'Move on, Counsel.' ? this.movedOnBy() : null;
+      if (!by) return null;
+      const side = by === this.c.counsel.player ? benchSide(this.c.playerParty) : undefined;
+      return view.speak(by, ASK_TEXT.moveOn, { voice: askKey(by, 'moveOn', side) });
+    };
     // Let each line breathe a moment before the next one; never hang on a
     // voice that doesn't finish.
-    void Promise.race([done, new Promise((r) => window.setTimeout(r, 20000))]).then(() => after(350));
+    const cap = <T,>(p: Promise<T>) => Promise.race([p, new Promise((r) => window.setTimeout(r, 20000))]);
+    void cap(done).then(() => {
+      const more = reply();
+      if (more) void cap(more).then(() => after(350));
+      else after(350);
+    });
   }
 
   close(): void {
@@ -478,6 +594,7 @@ export class CourtStage {
     window.removeEventListener('resize', this.onResize);
     this.queue = [];
     this.step++;
+    stopVoice();
     this.view?.dispose();
     this.view = null;
     this.el.remove();

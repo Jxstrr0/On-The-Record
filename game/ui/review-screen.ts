@@ -10,6 +10,8 @@ import { el } from './dom.ts';
 import { backdrop, STANDING_WORD } from './chambers.ts';
 import { counselName } from './bench-screen.ts';
 import { setScene } from './scene.ts';
+import { playInTurn } from '../voice/player.ts';
+import { voteKeys } from '../voice/extras.ts';
 
 export interface ReviewScreenOptions {
   review: Review;
@@ -98,6 +100,8 @@ export function renderReview(root: HTMLElement, opts: ReviewScreenOptions): void
   const drawResult = (): void => {
     const v = r.verdict!;
     sub.textContent = 'The court’s decision';
+    // The other two justices give their votes aloud.
+    playInTurn(voteKeys(v.votes, PLAYER, v.dissent));
     body.replaceChildren(
       el(
         'div',

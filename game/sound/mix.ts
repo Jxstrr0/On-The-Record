@@ -34,6 +34,17 @@ export const SHOTS = {
   'shot.exhibit': 0.55,
   'shot.frame': 0.6,
   'shot.applause': 0.65,
+  // The public gallery (King's Bench and Provincial Court; the appeal court has none).
+  'shot.gallery.hush': 0.45,
+  'shot.gallery.stir': 0.4,
+  'shot.gallery.whisper': 0.35,
+  'shot.gallery.gasp.small': 0.5,
+  'shot.gallery.sob': 0.45,
+  'shot.gallery.outburst': 0.55,
+  'shot.gallery.leave': 0.45,
+  'shot.verdict.relief': 0.55,
+  'shot.verdict.shock': 0.6,
+  'shot.verdict.split': 0.5,
 } as const;
 
 /** Room tones and weather, looped under everything. */
@@ -42,9 +53,15 @@ export const LOOPS = {
   'room.kingsbench': 0.7,
   'room.appeal': 0.7,
   'room.gallery': 0.45,
+  'room.gallery.full': 0.45,
+  'room.gallery.tense': 0.4,
   'room.office': 0.6,
   'room.tower': 0.6,
   'room.suite': 0.6,
+  // Indistinct talk and phones through the office walls, under the room tone.
+  'room.office.talk': 0.3,
+  'room.tower.talk': 0.25,
+  'room.suite.talk': 0.3,
   'weather.city': 0.35,
   'weather.rain': 0.4,
   'weather.wind': 0.35,
@@ -80,16 +97,21 @@ export type MusicId = keyof typeof MUSIC;
 /** How long a music bed rests in silence before it plays again, in seconds. */
 export const REST_SECS = { scene: 40, trial: 3 } as const;
 
-/** The room tone for a courtroom (game/ui/court-stage.ts courtRoom). */
-export function courtLoops(room: string, gallery: boolean): LoopId[] {
+/**
+ * The room tone for a courtroom (game/ui/court-stage.ts courtRoom), with the
+ * public gallery where there is one: fuller in King's Bench, and holding its
+ * breath (`tense`) through closings and the verdict.
+ */
+export function courtLoops(room: string, gallery: boolean, tense = false): LoopId[] {
   const tone: LoopId = room === 'appeal' ? 'room.appeal' : room === 'kingsbench' ? 'room.kingsbench' : 'room.provincial';
-  return gallery ? [tone, 'room.gallery'] : [tone];
+  const crowd: LoopId = tense ? 'room.gallery.tense' : room === 'kingsbench' ? 'room.gallery.full' : 'room.gallery';
+  return gallery ? [tone, crowd] : [tone];
 }
 
-/** The room tone and the weather on the glass for an office room (game/ui/office-screen.ts officeRoom). */
+/** The room tone, the office's background talk and the weather on the glass for an office room (game/ui/office-screen.ts officeRoom). */
 export function officeLoops(room: string, weather: 'city' | 'rain' | 'wind'): LoopId[] {
-  const tone: LoopId = room === 'office4' ? 'room.suite' : room.startsWith('office3') ? 'room.tower' : 'room.office';
-  return [tone, `weather.${weather}`];
+  const tone = room === 'office4' ? 'room.suite' : room.startsWith('office3') ? 'room.tower' : 'room.office';
+  return [tone, `${tone}.talk`, `weather.${weather}`];
 }
 
 /** Each stage's theme for the office and the case work. */

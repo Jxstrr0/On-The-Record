@@ -9,16 +9,22 @@
 // title card, or the credits. Lines move on by themselves after a reading
 // pause, and Next moves on at once; Skip leaves for the docket, where the
 // review or ending stays written out as before. With 3D off the same steps
-// play over the plain backdrop.
+// play over the plain backdrop. A line with a recording (its `voice` key,
+// see game/voice/extras.ts) is spoken, and moves on a beat after the voice
+// ends instead of after the reading pause.
 
 import { el } from './dom.ts';
 import { setScene, type SceneRequest } from './scene.ts';
 import { setMusic, sfx, sting, stopSting } from '../sound/engine.ts';
 import type { MusicId, ShotId } from '../sound/mix.ts';
+import { playTake, stopVoice } from '../voice/player.ts';
+import { holdChatter } from '../sound/chatter.ts';
 
 export interface MomentLine {
   speaker: string;
   text: string;
+  /** The line's voice file key, when it has one (a career scene line's id). */
+  voice?: string;
 }
 
 interface StepBase {
@@ -88,7 +94,9 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     done = true;
     window.clearTimeout(timer);
     document.removeEventListener('keydown', onKey);
+    stopVoice();
     stopSting();
+    holdChatter(false);
     opts.onDone();
   };
   skip.addEventListener('click', finish);
@@ -113,6 +121,7 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
 
   const advance = (): void => {
     if (done) return;
+    stopVoice();
     const s = opts.steps[step];
     if (s?.kind === 'talk' && line < s.lines.length - 1) {
       line++;
@@ -133,7 +142,18 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
       text,
       el('div', { class: 'say__bar' }, el('span', { class: 'moment__count' }, `${line + 1} of ${s.lines.length}`), el('span', { class: 'say__actions' }, nextButton('Next ›', advance))),
     );
-    later(readingMs(l.text), advance);
+    // Spoken: move on a beat after the voice ends (the reading pause is the
+    // fallback if it never starts). The guard drops a late end from a line
+    // the player already skipped past.
+    const at = { step, line };
+    const spoken =
+      !!l.voice &&
+      playTake(l.voice, (played) => {
+        if (done || at.step !== step || at.line !== line) return;
+        later(played ? 900 : readingMs(l.text), advance);
+      });
+    if (spoken) later(readingMs(l.text) + 20000, advance);
+    else later(readingMs(l.text), advance);
   };
 
   const drawCard = (s: Extract<MomentStep, { kind: 'card' }>): void => {
@@ -201,5 +221,6 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     else drawCredits(s);
   }
 
+  holdChatter(true);
   begin(0);
 }
