@@ -125,12 +125,24 @@ export function chooseOpponentAction(t: Trial, rng: Rng): OpponentMove {
     options.push({ move: { type: 'exhibit', id: e.id }, value: weightedValue(t, me, e.effects) / TUNING.cost.exhibit });
   }
 
+  const noisy = options.map((o) => ({ move: o.move, value: o.value + (rng.next() - 0.5) }));
   let best: { move: OpponentMove; value: number } | null = null;
-  for (const o of options) {
-    const noisy = o.value + (rng.next() - 0.5);
-    if (!best || noisy > best.value) best = { move: o.move, value: noisy };
-  }
+  for (const o of noisy) if (!best || o.value > best.value) best = o;
   if (!best || best.value <= 0.5) return { type: 'finish' };
+  // In direct, counsel tells the witness's story in order: of the questions
+  // nearly as good as its best, it asks the one the file lists first, so
+  // "What did you see?" comes before "What were your injuries?". A question
+  // worth far more can still jump the queue, as a real lawyer's would.
+  if (best.move.type === 'ask') {
+    const room = Math.max(1, Math.floor(budget / TUNING.cost.question));
+    const order = (m: OpponentMove): number => (m.type === 'ask' ? w.direct.findIndex((d) => d.id === m.id) : Infinity);
+    const bar = Math.max(0.5, best.value * TUNING.storyOrder);
+    const near = noisy
+      .filter((o) => o.move.type === 'ask' && o.value >= bar)
+      .sort((a, b) => b.value - a.value)
+      .slice(0, room);
+    return near.reduce((a, b) => (order(b.move) < order(a.move) ? b : a)).move;
+  }
   return best.move;
 }
 

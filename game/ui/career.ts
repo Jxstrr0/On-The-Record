@@ -6,13 +6,15 @@
 import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
 import { el } from './dom.ts';
-import { loadCareer, saveCareer } from './save.ts';
+import { loadCareer, loadedWords, saveCareer } from './save.ts';
 import { setScene } from './scene.ts';
 
 type CareerCase = CaseFacts & { cast?: { id: string; name: string }[]; memento?: { id: string } };
 type Tab = 'record' | 'people' | 'look' | 'saves';
 /** The tab showing, kept while the game is open. */
 let shown: Tab = 'record';
+/** Said once under "Load this career" after a career loads, then cleared. */
+let justLoaded = '';
 
 const OUTCOME = { win: 'Win', partial: 'Partial', loss: 'Loss' } as const;
 
@@ -77,12 +79,22 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   const copyNote = el('p', { class: 'saves__note', role: 'status' });
   const copy = el('button', { class: 'btn btn--primary', type: 'button' }, 'Copy the save code');
   copy.addEventListener('click', async () => {
+    const done = 'Copied. Paste it into the game on your other device.';
     try {
       await navigator.clipboard.writeText(code);
-      copyNote.textContent = 'Copied. Paste it into the game on your other device.';
+      copyNote.textContent = done;
     } catch {
+      // No clipboard permission (some browsers, private windows): copy the
+      // selected text the old way, and only then ask the player to do it.
+      codeBox.focus();
       codeBox.select();
-      copyNote.textContent = 'Select the code above and copy it.';
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      copyNote.textContent = copied ? done : 'This browser won’t let the game copy. The code is selected above: copy it from there.';
     }
   });
   const download = el('button', { class: 'btn', type: 'button' }, 'Download a backup file');
@@ -98,7 +110,8 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   // ---- import ----
   const paste = el('textarea', { class: 'code', rows: '4', 'aria-label': 'Paste a save code', placeholder: 'OTR1:…', spellcheck: 'false' }) as HTMLTextAreaElement;
   const file = el('input', { type: 'file', accept: '.txt,text/plain', class: 'file' }) as HTMLInputElement;
-  const importNote = el('p', { class: 'saves__note', role: 'status' });
+  const importNote = el('p', { class: 'saves__note', role: 'status' }, justLoaded);
+  justLoaded = '';
   const load = el('button', { class: 'btn', type: 'button' }, 'Load this career');
   file.addEventListener('change', async () => {
     const f = file.files?.[0];
@@ -114,6 +127,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     const ok = window.confirm(`Replace the career on this device with the one in the code (${n} finished case${n === 1 ? '' : 's'})? This can’t be undone.`);
     if (!ok) return;
     saveCareer(result.career);
+    justLoaded = loadedWords(result.career);
     renderCareer(root, onBack, cases);
   });
 

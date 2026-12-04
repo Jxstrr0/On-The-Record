@@ -1125,7 +1125,8 @@
       },
       "lines": [
         "d1-02.exhibit.achterberg.01",
-        "d1-02.exhibit.voss.01"
+        "d1-02.exhibit.voss.01",
+        "d1-02.exhibit.natarajan.01"
       ]
     },
     {
@@ -1199,7 +1200,8 @@
       ],
       "lines": [
         "d1-02.exhibit.player.03",
-        "d1-02.exhibit.dacosta.01"
+        "d1-02.exhibit.dacosta.01",
+        "d1-02.exhibit.bly.01"
       ]
     }
   ],
@@ -2097,6 +2099,11 @@
       "text": "That's her at the outer doors. That's the heater, bottom rack."
     },
     {
+      "id": "d1-02.exhibit.natarajan.01",
+      "speaker": "natarajan",
+      "text": "That's the still Mr. Voss gave me. The accused at the outer doors, nine fifty-three, the heater on the bottom rack."
+    },
+    {
       "id": "d1-02.exhibit.achterberg.02",
       "speaker": "achterberg",
       "text": "Exhibit two, the statement the accused signed in the store office."
@@ -2120,6 +2127,11 @@
       "id": "d1-02.exhibit.dacosta.01",
       "speaker": "dacosta",
       "text": "That's the machine's own record. Nobody types it. It writes itself."
+    },
+    {
+      "id": "d1-02.exhibit.bly.01",
+      "speaker": "bly",
+      "text": "That's my badge. Zero four one seven. I didn't know it wrote down every button."
     },
     {
       "id": "d1-02.closing.player.01",

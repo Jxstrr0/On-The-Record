@@ -63,6 +63,12 @@ export const TUNING = {
 
   /** A chosen theme multiplies a side's own helpful effects on its issues. */
   themeBonus: 1.2,
+  /**
+   * Opposing counsel's direct follows the witness's story: among questions
+   * worth at least this share of its best one, it asks the earliest in the
+   * file (game/rules/opponent.ts). 1 would be pure value order, 0 pure file order.
+   */
+  storyOrder: 0.6,
   /** Share of a closing point's delta that swings back when it isn't proved. */
   unprovenBackfire: 0.5,
   /** Recess restores this much composure to the witness on the stand. */

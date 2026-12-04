@@ -169,6 +169,13 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     excl(e.excludedBy, at);
     if (e.through.length === 0) err(`${at} has no witness to enter it through`);
     for (const w of e.through) if (!witnessIds.has(w)) err(`${at} is entered through "${w}", who isn't a witness`);
+    // A witness's line in an exhibit plays only while that witness is on the
+    // stand, so one speaking for the exhibit needs every "through" witness to
+    // have a line of their own (playtest round 1: a witness who had stepped
+    // down described the door camera still).
+    const speakers = new Set((e.lines ?? []).map((id) => c.lines.find((l) => l.id === id)?.speaker).filter((s): s is string => !!s && witnessIds.has(s)));
+    if (speakers.size) for (const w of e.through) if (!speakers.has(w)) err(`${at} has a line for ${[...speakers].join(', ')} but none for "${w}", who can also enter it`);
+    for (const s of speakers) if (!e.through.includes(s)) err(`${at} has a line for "${s}", who can't enter it`);
     reqs(e.requires, partyKnows(e.side), at);
     if (e.side === c.playerParty && !e.requires?.length && !c.investigation.start.length) {
       warn(`${at} needs no investigation: the player always has it`);
