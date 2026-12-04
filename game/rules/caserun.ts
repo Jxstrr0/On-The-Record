@@ -144,6 +144,14 @@ export class CaseRun {
     return !ids || ids.every((id) => this.state.found.includes(id) || mem.includes(id));
   }
 
+  /** The intake scene for this career: the first matching variant, or the usual lines. */
+  intakeLines(): string[] {
+    const mem = this.state.memory?.ids ?? [];
+    const known = (id: string): boolean => this.state.found.includes(id) || mem.includes(id);
+    const v = (this.c.intake.variants ?? []).find((x) => (x.requires ?? []).every(known) && !(x.unless ?? []).some(known));
+    return v ? v.lines : (this.c.intake.lines ?? []);
+  }
+
   /** Remembered scenes that play at this point (game/rules/memory.ts). */
   recallLines(at: Recall['at']): string[] {
     const mem = this.state.memory?.ids ?? [];

@@ -1736,7 +1736,7 @@ export class Trial {
   private overruleReason(kind: Pending['kind'], ground: Ground, proper: Ground | undefined, judgeErrs: boolean): string {
     if (judgeErrs) return REASON.judgeErrs;
     if (ground === 'leading' && kind === 'cross') return REASON.leadingOnCross;
-    if (proper) return REASON.otherGround(ground);
+    if (proper && proper !== ground) return REASON.otherGround(ground);
     return REASON.wrongGround[ground];
   }
 

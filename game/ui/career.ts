@@ -6,6 +6,7 @@
 import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
 import { el } from './dom.ts';
+import { lookPanel } from './look-picker.ts';
 import { loadCareer, loadedWords, loadSlot, saveCareer, started } from './save.ts';
 import { setScene } from './scene.ts';
 
@@ -148,36 +149,8 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     shown = 'record';
     onBack();
   });
-  // How the player looks in the 3D courtroom (read by court-stage.ts).
-  const LOOKS = [
-    { id: 'player_a', label: 'Look A: long hair, blue shirt' },
-    { id: 'player_b', label: 'Look B: short hair, dark suit' },
-  ];
-  const currentLook = (): string => {
-    try {
-      return localStorage.getItem('otr.look') === 'player_b' ? 'player_b' : 'player_a';
-    } catch {
-      return 'player_a';
-    }
-  };
-  const lookButtons = LOOKS.map((l) => {
-    const b = el(
-      'button',
-      { class: 'look', type: 'button', 'aria-pressed': String(currentLook() === l.id) },
-      el('img', { src: `${import.meta.env.BASE_URL}looks/${l.id}.webp`, alt: '', width: '90', height: '98' }),
-      el('span', {}, l.label),
-    );
-    b.addEventListener('click', () => {
-      try {
-        localStorage.setItem('otr.look', l.id);
-      } catch {
-        // Private mode: it just won't be remembered.
-      }
-      for (const o of lookButtons) o.setAttribute('aria-pressed', String(o === b));
-    });
-    return b;
-  });
-  const looks = el('div', { class: 'note-list' }, el('p', { class: 'board__intro' }, 'How you look in the courtroom. Your choice is kept on this device.'), el('div', { class: 'looks' }, ...lookButtons));
+  // How the player looks in the 3D courtroom (game/looks.ts, read by court-stage.ts).
+  const looks = lookPanel();
 
   const saves = el(
     'div',
@@ -204,7 +177,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   const TABS: { id: Tab; label: string; content: HTMLElement }[] = [
     { id: 'record', label: 'Record', content: record },
     { id: 'people', label: 'People', content: remember },
-    { id: 'look', label: 'Look', content: looks },
+    { id: 'look', label: 'Look', content: looks.el },
     { id: 'saves', label: 'Saves', content: saves },
   ];
   const show = () => {
@@ -221,6 +194,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     );
     body.replaceChildren(TABS.find((t) => t.id === shown)!.content);
     body.scrollTop = 0;
+    if (shown === 'look') looks.shown();
   };
   show();
 

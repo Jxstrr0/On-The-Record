@@ -1868,9 +1868,19 @@
       "emotion": "smug"
     },
     {
+      "id": "d1-05.recall.achterberg.03",
+      "speaker": "achterberg",
+      "text": "I said I'd remember you. I've had the Bhullar transcript on my desk for a month."
+    },
+    {
       "id": "d1-05.recall.achterberg.02",
       "speaker": "achterberg",
       "text": "Again, Counsel. Pelletier went my way, and breath cases are kinder to me still."
+    },
+    {
+      "id": "d1-05.recall.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Again, Counsel. Bhullar went my way, and breath cases are kinder to me still."
     },
     {
       "id": "d1-05.bench.achterberg.01",
@@ -1908,7 +1918,8 @@
     {
       "at": "trial",
       "requires": [
-        "memory:achterberg:beaten"
+        "memory:achterberg:beaten",
+        "past:d1-02-bottom-rack"
       ],
       "lines": [
         "d1-05.recall.achterberg.01"
@@ -1917,10 +1928,31 @@
     {
       "at": "trial",
       "requires": [
-        "memory:achterberg:lost"
+        "memory:achterberg:beaten",
+        "past:d1-02b-the-snowblower"
+      ],
+      "lines": [
+        "d1-05.recall.achterberg.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost",
+        "past:d1-02-bottom-rack"
       ],
       "lines": [
         "d1-05.recall.achterberg.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost",
+        "past:d1-02b-the-snowblower"
+      ],
+      "lines": [
+        "d1-05.recall.achterberg.04"
       ]
     }
   ],

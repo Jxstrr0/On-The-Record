@@ -22,7 +22,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Home screen, settings, credits, app icon | Done (0.45.0.0): live courtroom backdrop, Continue / new career / load / settings / credits / case packs, installable with its own icon |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06). File pairs in slots 2 to 5 (1.0 prep, 4 December 2026): 4 more per path (d1-02b to d1-05b, c1-02b to c1-05b); the file the player passes goes to an early colleague (Ruiz or Achterberg). Stage 2 pairs next |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0); stage 2 has both (sc2-01 and sc2-02, 0.79.0.0); stage 3 has both (sc3-01 and sc3-02, King's Bench juries, 0.80.0.0) |
@@ -37,7 +37,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Sound and music | Done (0.99.1.0): room tones, 25 effects and 19 pieces of music from ElevenLabs, with Sound effects and Music sliders. How it works: `docs/SOUND.md` |
 | Player experience suggestions 1, 3, 5 | Done (0.99.1.0): from stage 2 the objection stop folds into the line (Next or Object); stage reviews and the ending play as scenes; each chair keeps its own career |
 | Player experience suggestion 4 (buttons that say what they do) | Done (0.99.4.0): opening themes name the issues they strengthen, each issue shows its plain question (on the issue strip through the openings, always on the Board), a press says its odds in words and warns on a sympathetic witness, and everyone's role shows under their name on their first line, on "Call" buttons and in a Who's who list (case board File tab, the Board) |
-| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), step 8 part two chambers, the room (0.99.5.0), finished with the reason for each ruling and tuning (0.99.6.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
+| Player looks (how you look in court) | Done (0.99.6.0): twelve looks (two Rocketbox, ten MakeHuman) with hair colour, skin tone and beard on top; the look follows the player to the counsel table, the bench and every scene. `game/looks.ts` |
+| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), step 8 part two chambers, the room (0.99.5.0), finished with the reason for each ruling and tuning (0.99.8.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
 
@@ -48,7 +49,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **4 December 2026, 0.99.6.0.** Bench mode finished (Kelbo's call: finish
+- **4 December 2026, 0.99.8.0.** Bench mode finished (Kelbo's call: finish
   it before the writing pass). From case difficulty 3, each ruling takes
   two taps: Sustained or Overruled, then the reason, from three (the
   right one, one that misreads the law, one from another ground). The
@@ -60,10 +61,45 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   curative proviso, judge-alone reasons showing what the judge relied on,
   and losing sides skipping most appeals on slight grounds alone, a
   careful judge's judgments stand 88% of the time and a random judge's
-  31% (targets 9 and 3 in 10). The bench's promotion bar is now 70% of the
+  32% (targets 9 and 3 in 10). The bench's promotion bar is now 70% of the
   points, so a guessing judge no longer moves up on time. Appeals from
   other judges whose errors only add up together are scored at the
   strength of the whole. `docs/BENCH.md` section 13.
+
+- **4 December 2026, 0.99.7.0.** Stage 1 file pairs (Kelbo: alternate
+  cases so replays stay fresh). Slots 2 to 5 of stage 1 now offer two files
+  on each path, like stage 3; the tutorial and the make-or-break stay fixed.
+  Eight new cases: Bhullar (a snowblower off Swapline), Fediuk (a note on
+  the wrong windshield), Lessard v. Beaulac (a photographer who missed the
+  vows) and Redekop (a dog taken back over a fence) for the defence; Varden
+  (voids on a bar till), Strathy (concert tickets sold twice), Kovacs (bear
+  spray on a tow driver) and Hiebert (a lake cottage break-in) for the
+  Crown. Each has bench-only questions and bot win rates close to its
+  partner's. The file the player passes goes to Ruiz or Achterberg, rolled
+  once from the firm seed. Intake scenes and later callbacks that named one
+  file now have a line for its partner (`intake.variants`, `past:<case>`).
+  Old saves keep the files they played. 39 new speakers cast, text only for
+  now; their voice lines come with stage 2's. The bench career now has 40
+  Provincial Court cases.
+
+- **4 December 2026, 0.99.6.0.** More ways to look like yourself (Kelbo:
+  neither of the two looks fit him). Ten new player looks from MakeHuman,
+  with a real spread of build, height, skin, hair, age and presentation:
+  tall and broad with a full beard, long braids, a fade with a beard, a
+  petite blunt bob, glasses and a side part, a silver bob, grey hair and
+  beard, a braid on a fuller figure, a slight short crop, and a lean goatee.
+  On top of any look the player can pick one of ten hair colours, eight
+  skin tones and, on the looks with facial hair, beard on or off; it's
+  painted in the game, so no new files per choice (`otr.look` the body,
+  `otr.look.tweak` the colours, both checked against the lists when read).
+  The career screen's Look tab shows a live 3D preview (a still picture
+  with 3D off), with an "In robes" switch. The look sits at the player's
+  counsel table and, robed, in the judge's seat in Bench mode, with the
+  hair, skin and beard carried through. New MakeHuman tools behind it:
+  heavier and curvier builds, beards that hold up at a distance, glasses,
+  garment recolouring. A headscarf was tried and left out (the free one
+  doesn't fit and a hand-made one didn't look right); a beanie and a
+  forearm tattoo were left out because court dress hides or forbids them.
 
 - **4 December 2026, 0.99.5.0.** Bench mode, step 8 part two: chambers,
   the room. The chambers screen now sits over the judge's own chambers for

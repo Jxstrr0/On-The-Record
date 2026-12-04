@@ -13,7 +13,7 @@
 
 import type { Career, CareerPath } from './career.ts';
 import type { DocketCase, SlotInfo } from './docket.ts';
-import { colleagueResult, firmMemory, passed, picked, type FirmData, type Slot } from './firm.ts';
+import { colleagueResult, firmMemory, passed, picked, playedBefore, type FirmData, type Slot } from './firm.ts';
 import { TUNING } from './tuning.ts';
 import { areaOf, delegatedResult, delegateFor, firmHealth, pendingPhase, practiceIds, staffPerks, type Area, type Health } from './practice.ts';
 import type { Outcome } from './verdict.ts';
@@ -109,9 +109,10 @@ export class Catalog {
   }
 
   /**
-   * The files the player passed: who took each and how they did. In stage 3
-   * a colleague; from stage 4, the founder's own firm (an associate, or a
-   * contract lawyer while there's none: game/rules/practice.ts).
+   * The files the player passed: who took each and how they did. In stages 1
+   * and 2 an early colleague (`FirmData.early`), in stage 3 a colleague; from
+   * stage 4, the founder's own firm (an associate, or a contract lawyer while
+   * there's none: game/rules/practice.ts).
    */
   passedFiles(career: Career): PassedFile[] {
     const path = career.path;
@@ -131,9 +132,11 @@ export class Catalog {
         out.push({ slot: slot.id, id: c.id, title: c.title, stage: c.stage, area, by: who.name, outcome, ...(referred ? { referred } : {}) });
         continue;
       }
-      const colleague = this.firm?.colleagues[path];
+      const colleague = this.firm?.early?.[String(c.stage)]?.[path] ?? this.firm?.colleagues[path];
       if (!colleague) continue;
-      out.push({ slot: slot.id, id: c.id, title: c.title, stage: c.stage, area, by: colleague.name, outcome: colleagueResult(career, c.id, c.difficulty, colleague) });
+      // A slot played before it offered two files keeps one fixed result, whatever seed the career gets later.
+      const seed = playedBefore(career, slot) ? 'played-before' : undefined;
+      out.push({ slot: slot.id, id: c.id, title: c.title, stage: c.stage, area, by: colleague.name, outcome: colleagueResult(career, c.id, c.difficulty, colleague, seed) });
     }
     return out;
   }

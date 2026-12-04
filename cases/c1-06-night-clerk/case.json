@@ -2033,6 +2033,11 @@
       "text": "Crown. Your Sandvik trial was tidy. I'd like tidy again."
     },
     {
+      "id": "c1-06.recall.okafor.04",
+      "speaker": "okafor",
+      "text": "Crown. Your Strathy trial was tidy. I'd like tidy again."
+    },
+    {
       "id": "c1-06.recall.okafor.02",
       "speaker": "okafor",
       "text": "Crown, last time you tested my patience. Today it's shorter.",
@@ -2048,6 +2053,11 @@
       "id": "c1-06.recall.marr.01",
       "speaker": "marr",
       "text": "You beat me on the deposit, Counsel. I've billed forty hours making sure you don't do it twice."
+    },
+    {
+      "id": "c1-06.recall.marr.03",
+      "speaker": "marr",
+      "text": "You beat me on the concert tickets, Counsel. I've billed forty hours making sure you don't do it twice."
     },
     {
       "id": "c1-06.recall.marr.02",
@@ -2130,13 +2140,27 @@
     {
       "at": "trial",
       "requires": [
-        "memory:okafor:respect"
+        "memory:okafor:respect",
+        "past:c1-03-deposit"
       ],
       "unless": [
         "memory:okafor:bully"
       ],
       "lines": [
         "c1-06.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect",
+        "past:c1-03b-the-tickets"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c1-06.recall.okafor.04"
       ]
     },
     {
@@ -2163,10 +2187,21 @@
     {
       "at": "trial",
       "requires": [
-        "memory:marr:beaten"
+        "memory:marr:beaten",
+        "past:c1-03-deposit"
       ],
       "lines": [
         "c1-06.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten",
+        "past:c1-03b-the-tickets"
+      ],
+      "lines": [
+        "c1-06.recall.marr.03"
       ]
     },
     {

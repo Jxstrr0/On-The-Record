@@ -211,6 +211,41 @@ when the career remembers something.
 | Justice Colm Fairweather | Court of King's Bench | d3-02a | Heard R. v. Nyberg; excludes the roadside answers given after "Can I call a lawyer?" on a defence motion. Heard R. v. Achebe (a jury) and R. v. Gendron (a jury); excludes breath readings taken after a 47-minute wait for a tow truck on a defence motion. Heard R. v. Boyko (a jury); excludes texts read off a phone at the roadside without notes, on a defence motion. Heard R. v. Wiebe (d3-09a, a jury); keeps out the accused's 2024 workplace write-up as propensity evidence, on a defence motion. Crown path: heard R. v. Garnet (c3-02a); rules on the warrantless entry into bay 6 at trial, and on the Crown's motion that Garnet's words at the bench were voluntary (Engstrom's body camera). Crown path: heard R. v. Penfold (c3-03b); qualifies Cpl. Mbeki on the engine module if the Crown asks. Farmed till he was twenty; "I've driven harvest roads myself, and I've driven them tired." Crown path: heard R. v. Ingram (c3-05a, a jury); admits the parentage DNA report on notice if the Crown asks. Crown path: heard R. v. Pratt (c3-06b, a jury); lets the jury use a civilian transcript of the wire as an aid if the Crown asks; on a conviction, notes on the record that the Crown's disclosure was complete and early. Crown path: heard R. v. Moreland (c3-08a, a jury); admits the June charge at the gate and the August bite to show what Moreland knew, with a warning against propensity reasoning, if the Crown asks. Crown path: heard R. v. Ellery (c3-09b, a jury); admits the Sallow River Casino records to trace the money, with a warning that they are not proof of character, if the Crown asks. | Folksy; strict on disclosure and the Charter. |
 | Rafael Duquette | Crown, King's Bench (showman) | d3-02a | Prosecuted Nyberg; offered simple possession and probation, "never generous twice". Prosecuted Achebe in front of his first jury; offered bodily harm and a year at home "before the jury sees Mr. Lindahl's eye patch". Prosecuted Tran for second-degree murder on Lyle Pask's word; offered manslaughter and six years less remand. Prosecuted Gendron; offered impaired operation without the death, a year and a three-year ban. Shakes the hand of counsel who beats him. Prosecuted Curtis Wiebe (d3-09a) for manslaughter after a restraint death at Lantern House; offered assault, probation and "another line of work". Prosecuted Garrett Faraday (d3-10a) for second-degree murder on a Mr. Big confession; offered manslaughter and seven years, "gone once the jury is sworn". | Wants a rematch in front of a jury. |
 
+### Stage 1 file pairs (defence)
+
+Slots 2 to 5 of stage 1 offer a second file (4 December 2026); the one the
+player passes goes to Benedikt Ruiz. Recurring people: Lisle heard Bhullar
+(d1-02b) and Redekop (d1-05b), with Achterberg prosecuting both (he offered a
+withdrawal for a statement about the seller, then a peace bond if Juno goes
+back); Bergeron heard Fediuk
+(d1-03b), Crake prosecuting (she offered a traffic ticket for failing to
+leave information); Okafor
+heard Lessard v. Beaulac (d1-04b), Strand for the photographer. Later scenes
+that mention a stage 1 file hang on `past:<case id>`, with a line for its
+partner.
+
+| Character | Role | First case | What they know | Standing with the player |
+| --- | --- | --- | --- | --- |
+| Ravi Bhullar | Client, 31, shift lead at a parcel depot | d1-02b | Bought a red snowblower for $450 cash from "Kyle" in a doughnut shop lot; listed it on Swapline in March. Gail Vandermeer knew it by her late husband's chute guard. Leaves a bag of shear pins (memento). | Grateful, careful with money. |
+| Gail Vandermeer | Complainant, 66, retired school secretary, Calder Heights | d1-02b | The snowblower was taken from her garage in December. Wants it back more than a conviction. | Kind. If bullied, the judge remembers. |
+| Wanda Hrynchuk | Ravi's neighbour, 79 | d1-02b | Watched him clear the walk all winter. | Sharp, on Ravi's side. |
+| Arlo Petrenko | Small engine mechanic, Ironbridge | d1-02b | Twenty-two years of small engine repair; prices a used snowblower: $450 is low but real when a seller is moving. | Plain-spoken. |
+| Abena Mensah | Records officer, Swapline | d1-02b | Pulls listing and message records on a production order. | Neutral; useful for any later Swapline case. |
+| Lorraine Fediuk | Client, 71, retired piano teacher | d1-03b | Backed into Dustin Moar's pickup in the Riverbend Foods lot and says she left a note under the wiper. Leaves her glovebox notepad (memento). | Proper, mortified. |
+| Dustin Moar | Truck owner, 38, electrician | d1-03b | Found a $2,800 dent and no note. | Annoyed, fair. |
+| Hal Brickman | Shopper, 67 | d1-03b | Wrote down her plate. | Certain, softens on cross. |
+| Cecile Martel | Night nurse; owns the other black pickup | d1-03b | Found a note under her own wiper the next morning: a name, a number and "so sorry". Kept it. | Tired, honest. |
+| Jolene Beaulac | Client, 29, dental hygienist, the bride | d1-04b | Refused to pay a photographer who arrived after the vows. Leaves a framed print of the vows from a phone video (memento). | Grateful if the claim fails. |
+| Corinne Lessard | Plaintiff, Lessard Wedding Photography | d1-04b | Arrived at 3:25 for a 3:00 ceremony; sues for $3,600. | Hostile, proud of her work. |
+| Tyson Bray | Ms. Lessard's assistant, 19 | d1-04b | Second shooter; there at 2:30 and filmed from the back. Heard the "bride said no rush" call. | Nervous, honest. |
+| Gerald Pyne | Marriage commissioner | d1-04b | Gave the bride two minutes; vows at 3:02 in his notebook. | Precise. |
+| Shannon Bekkers | Events coordinator, the Sallow Grand Hotel | d1-04b | Her event log: at 11:58 the best man, Brent Kwasniak, asked the photographer to keep going and said he'd pay. | Professional. |
+| Mason Redekop | Client, 27, apprentice electrician | d1-05b | Took Juno, the husky cross he and Tara adopted, over her fence in November. Leaves a bone-shaped licence tag (memento). | Grateful; still misses the dog. |
+| Tara Fitzpatrick | Complainant, 26, barista, his former partner | d1-05b | The adoption contract is in her name. | Hurt, firm. |
+| Gus Boudreau | Tara's neighbour, 58 | d1-05b | Saw Mason lift the dog over the fence. | Gruff. |
+| Dr. Sunniva Ferraro | Veterinarian, Gault Street Animal Clinic | d1-05b | Both names on Juno's file; Mason brought her to eleven of fourteen visits and paid most of the bills. | Neutral expert. |
+| Bev Cheung | Adoption coordinator, Sallow Valley Animal Rescue | d1-05b | Wrote the adoption contract. | Neutral; loves the dog. |
+
 ## Crown path
 
 The Crown path is a separate career: the same city and many of the same
@@ -418,6 +453,39 @@ people, met from the other chair. Rows here are what changes on that path.
 | Cst. Tegan Yarrow | Constable, 26, drove the cruiser | c3-10b | Asked "No rush call?" and was told "Get over there now. I don't care how." Pleaded guilty to dangerous driving causing death (joint submission two years less a day, five-year driving prohibition). Merriman told her at the scene: "I'll handle the witness." | Devastated, honest. |
 | S/Sgt. Garvin Stroud | Retired staff sergeant; a defence witness | c3-10b | Supervised Merriman nine years; agrees an officer should read a statement to a witness without her glasses. | Loyal, straight. |
 | Sgt. Glenn Merriman | Accused, 52, night shift patrol sergeant | c3-10b | Twenty-six years in. Changed Hester Lumley's statement at 4:52 after typing her words at 4:40. If broken: he heard how "I don't care how" would sound next to "no lights". | Paternal, cornered. |
+
+### Stage 1 file pairs (Crown)
+
+Slots 2 to 5 of stage 1 offer a second file (4 December 2026); the one the
+player passes goes to Desmond Achterberg. Recurring people: Lisle heard
+Varden (c1-02b) and Hiebert (c1-05b), Haldane defending both; Okafor heard
+Strathy (c1-03b), Marr defending; Bergeron heard Kovacs (c1-04b), Lorna Feist
+(Legal Aid Northmark) defending. Purcell investigated Varden and Strathy.
+Later scenes that mention a stage 1 file hang on `past:<case id>`, with a
+line for its partner.
+
+| Character | Role | First case | What they know | Standing with the player |
+| --- | --- | --- | --- | --- |
+| Brynn Varden | Accused, 31, bartender at the Gantry | c1-02b | Thirty-one of thirty-eight voided cash sales were under her login; says four people use the till and the codes are no secret. | Wary. |
+| Declan Bachand | Owner, the Gantry | c1-02b | Found the voids from his short cash counts; his last bar went under in 2019. | Defensive about his books. |
+| Aimee Trudel | Bartender, the Gantry | c1-02b | Says she saw Brynn put a cash twenty in her apron; Brynn took her Saturdays. | Bitter. |
+| Ray Dubois | Friday regular at the Gantry, 64 | c1-02b | Tips Brynn twenty dollars cash every Friday, like half the Friday crowd. | Friendly, talkative. |
+| Grady Strathy | Accused, 28, warehouse picker | c1-03b | Sold six already-scanned Halyards tickets on Swapline for $1,140; says he was cheated too. | Smooth. |
+| Shauna Mapplebeck | Complainant, 23, dental assistant | c1-03b | Turned away at the Ironbridge rink gate. | Angry, then embarrassed. |
+| Iris Tennant | Box office manager, Ironbridge rink | c1-03b | Has the scan logs. | Precise. |
+| Devin Quast | Another buyer, 34, roofer | c1-03b | Turned away with the same seat number; Strathy texted back "first one in gets it". | Blunt. |
+| Tanner Wolfe | Strathy's roommate | c1-03b | Saw an email of PDF tickets; says Strathy was home the night of the show. | Reluctant. |
+| Dani Kovacs | Accused, 41, home-care aide | c1-04b | Bear-sprayed tow driver Troy Sawchyn in the Tamblyn Road lot; says he blocked her door. | Frightened, defiant. |
+| Troy Sawchyn | Complainant, 38, Sabre Towing | c1-04b | Burns to both eyes; a night in emergency. | Hard-edged; not all he says holds up. |
+| Hamid Sadeghi | Bystander, 17, noodle shop | c1-04b | Filmed part of it. | Shy. If bullied, the judge remembers. |
+| Cst. Carys Whitecalf | Carrow Police Service patrol | c1-04b | First on scene; Kovacs handed her the canister and said "he had it coming". | Professional. |
+| Marnie Kalyniuk | Kovacs's friend and coworker | c1-04b | Came out of the pharmacy behind her; drove her to the impound lot. | Loyal. |
+| Kyler Hiebert | Accused, 20, docks and boat lifts at Duckwater | c1-05b | His thumbprint is on the rum bottle in Paula Nordstrom's cottage; he has worked her dock four years. | Sullen. |
+| Dr. Paula Nordstrom | Cottage owner, a Carrow dentist | c1-05b | Lost an outboard and a television. | Brisk. |
+| Cst. Tess Janzen | Northmark Provincial Police, Duckwater | c1-05b | Found the thumbprint on the bottle and a size eleven boot print on the deck. | Careful. |
+| Remi Desjarlais | Fishing guide, Duckwater Lake | c1-05b | Bought a 9.9 Yamaha from Kyler on November 12, serial plate scratched off. | Calm, observant. |
+| Finn Nordstrom | The owner's son, 21 | c1-05b | Closed the cottage on November 1, alone, and had a couple of drinks. | Evasive. |
+| Lloyd Hiebert | Kyler's grandfather | c1-05b | Says Kyler was home watching hockey; sleeps with his hearing aids on the dresser. | Proud, stubborn. |
 
 ## Second-chance files (either chair)
 

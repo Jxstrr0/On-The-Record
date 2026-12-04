@@ -327,6 +327,15 @@ on the trial engine:
 
 ## The firm
 
+**Early file pairs** (stages 1 and 2, 4 December 2026). Slots 2 to 5 of
+stage 1 and 2 to 9 of stage 2 also offer two files. The slot's first and
+last files stay fixed (the tutorial, the make-or-break, the stage finale).
+The file the player passes goes to an early colleague (`firm.json`
+`early`): Benedikt Ruiz on the defence path, Desmond Achterberg (a senior Crown) on
+the Crown path, at their stage's skill, rolled
+from the firm seed the same way as below. A career saved before the pairs
+existed keeps the files it already played (`playedBefore`).
+
 Stage 3 opens the firm, light (`game/rules/firm.ts`, `cases/career/firm.json`):
 
 - **Two files per slot** (Kelbo, 3 December 2026). Each stage 3 slot puts two

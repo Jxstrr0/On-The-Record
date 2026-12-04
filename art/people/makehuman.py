@@ -14,6 +14,10 @@ A cast.json entry says who the person is:
       "race": {"african": 0.1, "asian": 0.1, "caucasian": 0.8},
       "weight": 0.5, "muscle": 0.5, "height": 0.5,
       "face": 0.6,                              how far the seeded face wanders from average
+      "build": "big", "buildAmount": 1.0,       optional: a fuller build (BUILDS), scaled
+      "shape": {"torso/measure-waist-circ-incr": 0.6},   optional: single targets/ by weight
+      "beard": "beard", "beardColour": "#6b4a30",  optional: facial hair (mh-assets.json, part "beard")
+      "clothesTint": {"suit_f2": "#2b3445"},    optional: a garment's main colour changed
       "skin": "middleage_caucasian_male",       skins/<name>
       "skinColour": "#a57858",                  optional: the skin moved to this tone
       "eyes": "brown",                          eyes/materials/<name>
@@ -240,8 +244,35 @@ ROBE_RIG = {
 }
 
 
+def _both(path: str, weight: float) -> dict[str, float]:
+    """A target with a left and a right, both alike."""
+    folder, name = path.split("/")
+    return {f"{folder}/l-{name}": weight, f"{folder}/r-{name}": weight}
+
+
+# Builds the macro sliders can't reach (a cast.json "build", scaled by
+# "buildAmount"): big = broad and heavy-set all over, from the neck to the
+# calves; curvy = full hips, thighs and arms with a softer waist.
+BUILDS: dict[str, dict[str, float]] = {
+    "big": {
+        "torso/measure-waist-circ-incr": 0.9, "stomach/stomach-pregnant-incr": 0.35,
+        "torso/torso-scale-horiz-incr": 0.45, "torso/torso-scale-depth-incr": 0.4,
+        "torso/measure-shoulder-dist-incr": 0.4, "hip/hip-scale-horiz-incr": 0.35, "hip/hip-scale-depth-incr": 0.3,
+        **_both("arms/upperarm-fat-incr", 0.7), **_both("arms/lowerarm-fat-incr", 0.4),
+        **_both("legs/upperleg-fat-incr", 0.6), **_both("legs/lowerleg-fat-incr", 0.3), "legs/measure-thigh-circ-incr": 0.4,
+        "neck/measure-neck-circ-incr": 0.7, "head/head-fat-incr": 0.5, **_both("cheek/cheek-volume-incr", 0.4),
+    },
+    "curvy": {
+        "torso/measure-hips-circ-incr": 0.8, "hip/hip-scale-horiz-incr": 0.5, "torso/measure-waist-circ-incr": 0.45,
+        "stomach/stomach-pregnant-incr": 0.15, **_both("legs/upperleg-fat-incr", 0.6), "legs/measure-thigh-circ-incr": 0.5,
+        **_both("arms/upperarm-fat-incr", 0.5), "neck/measure-neck-circ-incr": 0.3,
+        "head/head-fat-incr": 0.3, **_both("cheek/cheek-volume-incr", 0.3),
+    },
+}
+
+
 def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, pool: dict | None = None,
-                 background: bool = False) -> None:
+                 background: bool = False, player: bool = False) -> None:
     """background: a juror (build.py's background people): smaller textures,
     blinks and a few reaction shapes, the seated clip only. The face is drawn
     from `pid`, so a juror copied from a pool body has a face of its own."""
@@ -258,8 +289,8 @@ def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, p
     for role, o in proxies.items():
         if role.startswith("clothes:") and COMMUNITY.get(role[8:], {}).get("part") in ("top", "bottom", "suit", "coat"):
             tuck(o, human, gap=0.004, below=True)
-    materials(human, proxies, spec, tex)
-    looks = pool_looks(spec, proxies) if pool else None
+    masks = materials(human, proxies, spec, tex, player)
+    looks = pool_looks(spec, proxies) if pool else player_looks(pid, human, spec, proxies, masks) if player else None
     cut_hidden(human)
     mesh = join(human, proxies, pid)
     rig.name = pid
@@ -281,6 +312,13 @@ def make_body(pid: str, spec: dict) -> bpy.types.Object:
     human = HumanService.create_human(macro_detail_dict=macro, scale=0.1)
     for path, weight in face_targets(pid, float(spec.get("face", 0.6))):
         TargetService.load_target(human, str(data("targets/" + path)), weight=weight)
+    # "build": more of a build than the macro sliders give (MakeHuman's own
+    # weight slider barely fills a waist), and "shape" for single targets
+    amount = float(spec.get("buildAmount", 1.0))
+    shape = {k: v * amount for k, v in BUILDS.get(spec.get("build", ""), {}).items()}
+    shape.update(spec.get("shape", {}))
+    for path, weight in shape.items():
+        TargetService.load_target(human, str(data(f"targets/{path}.target.gz")), weight=float(weight))
     # Fold every slider into the mesh: the face shapes added later are
     # offsets from this final shape.
     TargetService.bake_targets(human)
@@ -302,6 +340,9 @@ def dress(human: bpy.types.Object, spec: dict) -> dict[str, bpy.types.Object]:
     if spec.get("hair"):
         h = spec["hair"]
         items.append(("hair", f"community:{h}" if h in COMMUNITY else f"hair/{h}/{h}.mhclo", "Hair"))
+    if spec.get("beard"):
+        # facial hair is a community "clothes" item that follows the face
+        items.append(("beard", f"community:{spec['beard']}", "Clothes"))
     for c in spec.get("clothes", []):
         path = f"community:{c}" if c in COMMUNITY else f"clothes/{c}/{c}.mhclo"
         items.append((f"clothes:{c}", path, "Clothes"))
@@ -466,7 +507,9 @@ def add_face_shapes(human: bpy.types.Object, proxies: dict[str, bpy.types.Object
         add_identity_shapes(human)
     morphs = [kb.name for kb in keys][1:]
     # Every proxy that sits on the face follows it.
-    followers = [proxies[r] for r in ("eyebrows", "eyelashes", "teeth", "tongue", "hair") if r in proxies]
+    followers = [proxies[r] for r in ("eyebrows", "eyelashes", "teeth", "tongue", "hair", "beard") if r in proxies]
+    # so does anything worn round the face (a hijab)
+    followers += [o for r, o in proxies.items() if r.startswith("clothes:") and COMMUNITY.get(r[8:], {}).get("part") == "head"]
     rest = {o.name: [v.co.copy() for v in o.data.vertices] for o in followers}
     shapes: dict[str, dict[str, list[Vector]]] = {o.name: {} for o in followers}
     # MPFB finds an asset's fitting file by name only among its own assets;
@@ -497,18 +540,33 @@ def add_face_shapes(human: bpy.types.Object, proxies: dict[str, bpy.types.Object
 
 
 def _image(path: Path, size: int, tint: tuple[float, float, float] | None = None, ao: Path | None = None,
-           alpha_gain: float = 1.0, scalp: tuple[np.ndarray, tuple[float, float, float]] | None = None) -> bpy.types.Image:
+           alpha_gain: float = 1.0, scalp: list[tuple[np.ndarray, tuple[float, float, float]]] | None = None,
+           dilate: int = 0, retint: tuple[float, float, float] | None = None) -> bpy.types.Image:
     """Load an MPFB texture, shrink it, optionally multiply in an ambient
     occlusion map and a colour, and save it into the cache for the glTF.
     alpha_gain thickens soft see-through strands (brows, lashes) so they
-    survive the game's alpha cut-off (person.ts: 0.4). scalp is a mask and
-    a colour to paint under the hair (scalp_mask)."""
+    survive the game's alpha cut-off (person.ts: 0.4). scalp is a list of
+    masks and colours to paint under the hair and beard (scalp_mask), after
+    any tint, so the skin's new tone doesn't move them."""
     im = Image.open(path)
     has_alpha = im.mode in ("RGBA", "LA") or "transparency" in im.info
     im = im.convert("RGBA" if has_alpha else "RGB")
     if im.size[0] > size:
         im = im.resize((size, size * im.size[1] // im.size[0]), Image.LANCZOS)
-    if tint or ao or alpha_gain != 1.0 or scalp is not None or has_alpha:
+    if has_alpha and dilate:
+        # fatten fine strands (a beard's) so they survive the smaller mip
+        # levels a face seen across a room is drawn from
+        from PIL import ImageFilter
+
+        rgba = np.asarray(im).astype(np.float32)
+        thin = rgba[..., 3] < 128
+        if (~thin).any():
+            # the texels the strands grow into take the strands' colour, not
+            # whatever the clear part held (it reads as pale specks)
+            rgba[thin, :3] = rgba[~thin, :3].mean(0)
+        r, g, b, al = Image.fromarray(rgba.astype(np.uint8)).split()
+        im = Image.merge("RGBA", (r, g, b, al.filter(ImageFilter.MaxFilter(dilate))))
+    if tint or ao or alpha_gain != 1.0 or scalp or has_alpha or retint:
         a = np.asarray(im).astype(np.float32) / 255.0
         if has_alpha:
             a[..., 3] = np.clip(a[..., 3] * alpha_gain, 0, 1)
@@ -517,20 +575,21 @@ def _image(path: Path, size: int, tint: tuple[float, float, float] | None = None
             solid = a[..., 3] > 0.5
             if solid.any():
                 a[~solid, :3] = a[solid, :3].mean(0)
-        if scalp is not None:
-            mask, colour = scalp
-            m = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).resize(im.size, Image.BILINEAR)).astype(np.float32)[..., None] / 255
-            a[..., :3] = a[..., :3] * (1 - m) + np.array(colour, np.float32) * m
         rgb = a[..., :3]
         if ao:
             occ = np.asarray(Image.open(ao).convert("L").resize(im.size, Image.LANCZOS)).astype(np.float32) / 255.0
             rgb *= (0.35 + 0.65 * occ)[..., None]
         if tint:
             rgb = recolour(rgb, a[..., 3] if has_alpha else None, tint)
+        if retint:
+            rgb = recolour_main(rgb, retint)
+        for mask, colour in scalp or []:
+            m = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).resize(im.size, Image.BILINEAR)).astype(np.float32)[..., None] / 255
+            rgb = rgb * (1 - m) + np.array(colour, np.float32) * m
         a[..., :3] = rgb
         im = Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
-    extra = hashlib.sha1(scalp[0].tobytes()).hexdigest()[:8] if scalp is not None else ""
-    tag = hashlib.sha1(f"{path}{size}{tint}{ao}{alpha_gain}{extra}".encode()).hexdigest()[:8]
+    extra = hashlib.sha1(b"".join(m.tobytes() + repr(c).encode() for m, c in scalp)).hexdigest()[:8] if scalp else ""
+    tag = hashlib.sha1(f"{path}{size}{tint}{ao}{alpha_gain}{extra}{dilate or ''}{retint or ''}".encode()).hexdigest()[:8]
     out = TEX / f"{path.stem}_{size}_{tag}.{'png' if has_alpha else 'jpg'}"
     out.parent.mkdir(parents=True, exist_ok=True)
     if not out.exists():
@@ -557,12 +616,34 @@ def recolour(rgb: np.ndarray, alpha: np.ndarray | None, colour: tuple[float, flo
     return np.clip(shade[..., None] * np.array(colour, np.float32)[None, None, :], 0, 1)
 
 
+def recolour_main(rgb: np.ndarray, colour: tuple[float, float, float]) -> np.ndarray:
+    """Give a garment's main colour (its most common strong hue: a pink
+    suit's pink) a new one, leaving the rest (the shirt, buttons, stitching)
+    as it is: a cast.json "clothesTint". Each texel of that hue keeps its
+    lightness relative to the hue's average, as recolour() does."""
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    sat = np.where(mx > 1e-4, (mx - mn) / np.maximum(mx, 1e-4), 0)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    d = np.maximum(mx - mn, 1e-4)
+    hue = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) / 6
+    strong = sat > 0.25
+    hist, edges = np.histogram(hue[strong], bins=36, range=(0, 1))
+    main = (edges[hist.argmax()] + edges[hist.argmax() + 1]) / 2
+    off = np.abs(((hue - main) + 0.5) % 1 - 0.5)
+    weight = np.clip((0.09 - off) / 0.04, 0, 1) * np.clip((sat - 0.1) / 0.15, 0, 1)
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    avg = max(1e-4, float((lum * weight).sum() / max(weight.sum(), 1e-4)))
+    shade = np.clip(lum / avg, 0, 2.0) ** 0.85
+    new = np.clip(shade[..., None] * np.array(colour, np.float32)[None, None, :], 0, 1)
+    return rgb * (1 - weight[..., None]) + new * weight[..., None]
+
+
 def _average(path: Path) -> tuple[float, float, float]:
     a = np.asarray(Image.open(path).convert("RGBA")).astype(np.float32) / 255
     return tuple(a[a[..., 3] > 0.5, :3].mean(0))  # type: ignore[return-value]
 
 
-def scalp_mask(human: bpy.types.Object, hair: bpy.types.Object, hair_tex: Path, size: int) -> np.ndarray:
+def scalp_mask(human: bpy.types.Object, hair: bpy.types.Object, hair_tex: Path, size: int, floor: float = 0.0) -> np.ndarray:
     """Where the hair covers the skin, as a soft mask over the skin texture.
     The game cuts hair strands off sharply, so bare skin showing between
     them reads as a bald band; painting the scalp in the hair's colour (as
@@ -588,11 +669,13 @@ def scalp_mask(human: bpy.types.Object, hair: bpy.types.Object, hair_tex: Path, 
         if hit[0] is None:
             continue
         poly = hm.polygons[hit[2]]
-        # the corner of the hit face nearest the hit point stands for its texel
-        li = min(poly.loop_indices, key=lambda i: (hw[hm.loops[i].vertex_index] - hit[0]).length)
-        u, vv = huv[li].uv
+        # the texel under the hit point: its place in the face's texture
+        # (a strand card's corners sit on its clear edges, so a corner
+        # won't do; beards come out bare that way)
+        u, vv = _uv_at(hit[0], poly, hm, hw, huv)
         # any hair at all over it: the strands' own gaps should look dark
-        cover[v.index] = min(1.0, 3 * alpha[min(ah - 1, max(0, int((1 - vv) * ah))), min(aw - 1, max(0, int(u * aw)))])
+        # (floor: a beard's sparse strands are painted as a whole under it)
+        cover[v.index] = min(1.0, floor + 3 * alpha[min(ah - 1, max(0, int((1 - vv) * ah))), min(aw - 1, max(0, int(u * aw)))])
     from PIL import ImageDraw, ImageFilter
 
     img = Image.new("L", (size, size), 0)
@@ -606,6 +689,25 @@ def scalp_mask(human: bpy.types.Object, hair: bpy.types.Object, hair_tex: Path, 
         draw.polygon(pts, fill=int(c * 255))
     img = img.filter(ImageFilter.GaussianBlur(size / 256))
     return np.asarray(img).astype(np.float32) / 255
+
+
+def _uv_at(point, poly, mesh, world: list, uv) -> tuple[float, float]:
+    """The texture coordinate at a point on a face (fan-triangulated)."""
+    from mathutils import geometry
+
+    loops = list(poly.loop_indices)
+    best = None
+    for k in range(1, len(loops) - 1):
+        tri = [loops[0], loops[k], loops[k + 1]]
+        a, b, c = (world[mesh.loops[i].vertex_index] for i in tri)
+        near = geometry.closest_point_on_tri(point, a, b, c)
+        d = (near - point).length
+        if best is None or d < best[0]:
+            best = (d, tri, a, b, c)
+    _, tri, a, b, c = best
+    ua, ub, uc = (Vector((uv[i].uv.x, uv[i].uv.y, 0.0)) for i in tri)
+    t = geometry.barycentric_transform(point, a, b, c, ua, ub, uc)
+    return float(t.x), float(t.y)
 
 
 def _hex(c: str) -> tuple[float, float, float]:
@@ -646,23 +748,38 @@ def _mhmat(path: Path) -> dict[str, str]:
     return out
 
 
-def materials(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], spec: dict, tex: int) -> None:
+def materials(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], spec: dict, tex: int,
+              player: bool = False) -> dict[str, np.ndarray]:
     """Plain glTF materials from the MakeHuman textures: skin, eyes, the
-    alpha-cut brows, lashes and hair (hair in the person's colour), and the
-    clothes with their occlusion baked into the colour."""
+    alpha-cut brows, lashes, hair and beard (in the person's colour), and the
+    clothes with their occlusion baked into the colour.
+
+    The skin under the hair and beard is painted their colour (scalp_mask).
+    For a player look (player=True) it isn't: the game paints it, so the
+    player can change the hair colour or take the beard off (person.ts
+    dressPlayer). Returns those masks, {"hair": ..., "beard": ...}."""
     skin_dir = data(f"skins/{spec['skin']}")
     skin = _mhmat(next(skin_dir.glob("*.mhmat")))
     human.data.materials.clear()
-    under = None
-    if "hair" in proxies:
-        hair_dir = data(proxies["hair"]["mh_asset"]).parent
-        hair_tex = hair_dir / _mhmat(next(hair_dir.glob("*.mhmat")))["diffuseTexture"]
-        colour = _hex(spec["hairColour"]) if spec.get("hairColour") else _average(hair_tex)
-        under = (scalp_mask(human, proxies["hair"], hair_tex, 512), tuple(c * 0.75 for c in colour))
+    masks: dict[str, np.ndarray] = {}
+    under = []
+    for role, key in (("hair", "hairColour"), ("beard", "beardColour")):
+        if role not in proxies:
+            continue
+        folder = data(proxies[role]["mh_asset"]).parent
+        role_tex = folder / _mhmat(next(folder.glob("*.mhmat")))["diffuseTexture"]
+        hexc = spec.get(key) or spec.get("hairColour")
+        colour = _hex(hexc) if hexc else _average(role_tex)
+        masks[role] = scalp_mask(human, proxies[role], role_tex, 512, floor=0.7 if role == "beard" else 0.0)
+        if role == "beard":
+            # solid under the beard: its strands add texture over a full
+            # shadow, or it reads as spots from across the room
+            masks[role] = np.clip(masks[role] * 1.8, 0, 1)
+        under.append((masks[role], tuple(c * 0.75 for c in colour)))
     # "skinColour" moves the skin texture to another tone, keeping its detail
     # (MakeHuman's skins come in three backgrounds; this fills the gaps)
     tone = _hex(spec["skinColour"]) if spec.get("skinColour") else None
-    human.data.materials.append(_material("skin", _image(skin_dir / skin["diffuseTexture"], tex, tint=tone, scalp=under), "skin"))
+    human.data.materials.append(_material("skin", _image(skin_dir / skin["diffuseTexture"], tex, tint=tone, scalp=None if player else under), "skin"))
     eye = data(f"eyes/materials/{spec.get('eyes', 'brown')}_eye.png")
     for role, obj in proxies.items():
         folder = data(obj["mh_asset"]).parent
@@ -682,20 +799,34 @@ def materials(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], spe
         elif role == "eyelashes":
             m = _mhmat(next(folder.glob("*.mhmat")))
             mat = _material(role, _image(folder / m["diffuseTexture"], 512, alpha_gain=1.6), "cutout")
+        elif role == "beard":
+            # the beard in its own colour, or the hair's
+            m = _mhmat(next(folder.glob("*.mhmat")))
+            colour = spec.get("beardColour") or spec.get("hairColour")
+            # fine strands: full size and thickened, or the alpha cut-off
+            # leaves only stubble
+            mat = _material("beard", _image(folder / m["diffuseTexture"], tex, _hex(colour) if colour else None, alpha_gain=2.2, dilate=3), "cutout")
         elif role == "hair":
             m = _mhmat(next(folder.glob("*.mhmat")))
             tint = _hex(spec["hairColour"]) if spec.get("hairColour") else None
             mat = _material("hair", _image(folder / m["diffuseTexture"], tex // 2, tint), "cutout")
+        elif COMMUNITY.get(role.split(":")[1], {}).get("part") == "glasses":
+            # frames only: the lenses are clear in the texture, so cut away
+            m = _mhmat(next(folder.glob("*.mhmat")))
+            mat = _material(role.split(":")[1], _image(folder / m["diffuseTexture"], 512), "cutout")
         else:
             m = _mhmat(next(folder.glob("*.mhmat")))
             ao = folder / m["aoTexture"] if "aoTexture" in m else None
             normal = _image(folder / m["normalmapTexture"], tex // 2) if "normalmapTexture" in m else None
             if normal:
                 normal.colorspace_settings.name = "Non-Color"
-            diffuse = _image(folder / m["diffuseTexture"], tex, None, ao if ao and ao.exists() else None)
-            mat = _material(role.split(":")[1], diffuse, "cloth", normal)
+            name = role.split(":")[1]
+            diffuse = _image(folder / m["diffuseTexture"], tex, None, ao if ao and ao.exists() else None,
+                             retint=_hex(spec["clothesTint"][name]) if name in spec.get("clothesTint", {}) else None)
+            mat = _material(name, diffuse, "cloth", normal)
         obj.data.materials.clear()
         obj.data.materials.append(mat)
+    return masks
 
 
 def pool_looks(spec: dict, proxies: dict[str, bpy.types.Object]) -> dict:
@@ -727,6 +858,62 @@ def pool_looks(spec: dict, proxies: dict[str, bpy.types.Object]) -> dict:
         if values:
             lum[part] = round(sum(values) / len(values), 4)
     return {"parts": {k: v for k, v in parts.items() if k in lum}, "lum": lum}
+
+
+def _lum_of(proxies: dict[str, bpy.types.Object], names: list[str]) -> float | None:
+    """The average linear brightness of the named materials' textures (their
+    opaque texels), which the game's recolour keeps folds and strands
+    relative to."""
+    values = []
+    for o in proxies.values():
+        for m in o.data.materials:
+            if m and m.name in names:
+                img = next(n.image for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image)
+                a = np.asarray(Image.open(bpy.path.abspath(img.filepath)).convert("RGBA")).astype(np.float32) / 255
+                rgb = a[a[..., 3] > 0.5, :3]
+                lin = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+                values.append(float((lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()))
+    return round(sum(values) / len(values), 4) if values else None
+
+
+def player_looks(pid: str, human: bpy.types.Object, spec: dict, proxies: dict[str, bpy.types.Object],
+                 masks: dict[str, np.ndarray]) -> dict:
+    """For a player look (cast.json "player": true), what the game needs to
+    let the player change it (person.ts dressPlayer): which materials are the
+    hair, brows and beard and how bright each is; the skin's average colour,
+    for moving it to another tone; the default hair and beard colours; and
+    <id>_scalp.png, where the hair (red) and the beard (green) cover the
+    skin, which the game paints in their colour."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    size = 512
+    rgb = np.zeros((size, size, 3), np.uint8)
+    for channel, role in ((0, "hair"), (1, "beard")):
+        if role in masks:
+            m = Image.fromarray((masks[role] * 255).astype(np.uint8)).resize((size, size), Image.BILINEAR)
+            rgb[..., channel] = np.asarray(m)
+    Image.fromarray(rgb).save(OUT / f"{pid}_scalp.png", optimize=True)
+    # the skin's average colour, linear, over bare skin only
+    skin = next(m for m in human.data.materials if m and m.name == "skin")
+    img = next(n.image for n in skin.node_tree.nodes if n.type == "TEX_IMAGE" and n.image)
+    a = np.asarray(Image.open(bpy.path.abspath(img.filepath)).convert("RGB")).astype(np.float32) / 255
+    lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    cover = np.asarray(Image.fromarray(rgb).resize(a.shape[1::-1], Image.BILINEAR)).astype(np.float32)[..., :2].max(-1) / 255
+    bare = (cover < 0.05) & (lin.mean(-1) > 0.01)
+    avg = lin[bare].mean(0)
+    parts = {"hair": ["hair"], "brows": ["eyebrows"], **({"beard": ["beard"]} if "beard" in proxies else {})}
+    lum = {k: _lum_of(proxies, v) for k, v in parts.items()}
+    return {
+        "parts": {k: v for k, v in parts.items() if lum[k]},
+        "lum": {k: v for k, v in lum.items() if v},
+        "player": {
+            "scalp": f"{pid}_scalp.png",
+            "skin": [round(float(c), 4) for c in avg],
+            "hair": spec.get("hairColour", "#3a2a1f"),
+            **({"beard": spec.get("beardColour") or spec.get("hairColour", "#3a2a1f")} if "beard" in proxies else {}),
+            # a beard the look goes without unless the player turns it on
+            **({"beardOff": True} if "beard" in proxies and spec.get("beardOff") else {}),
+        },
+    }
 
 
 def cut_hidden(human: bpy.types.Object) -> None:
@@ -975,6 +1162,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--id", help="a cast.json id")
     p.add_argument("--spec", help="a makehuman spec as JSON, for trying one out (with --id and --sex)")
     p.add_argument("--sex", choices=["f", "m"])
+    p.add_argument("--player", action="store_true", help="with --spec: build it as a player look (robed, changeable)")
     p.add_argument("--tex", type=int, default=1024, help="texture size")
     p.add_argument("--blend", default="", help="also save the scene as this .blend")
     return p.parse_args(argv)
@@ -989,15 +1177,15 @@ def main() -> None:
         for p in people.values():
             if args.jurors and "juror" not in p:
                 continue
-            build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"), bool(p.get("background")))
+            build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"), bool(p.get("background")), bool(p.get("player")))
         return
     if args.spec:
-        build_person(args.id, json.loads(args.spec), args.sex or "m", args.tex)
+        build_person(args.id, json.loads(args.spec), args.sex or "m", args.tex, robe=args.player, player=args.player)
         return
     p = people.get(args.id)
     if not p:
         raise SystemExit(f"{args.id} has no makehuman entry in cast.json")
-    build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"), bool(p.get("background")))
+    build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"), bool(p.get("background")), bool(p.get("player")))
 
 
 if __name__ == "__main__":

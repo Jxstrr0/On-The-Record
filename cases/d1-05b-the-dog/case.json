@@ -1,0 +1,2309 @@
+{
+  "id": "d1-05b-the-dog",
+  "title": "R. v. Redekop",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft under $5,000 (a dog)",
+    "summary": "Mason Redekop, 27, and Tara Fitzpatrick, 26, adopted Juno, a husky cross, two years ago. They split up in September and Tara kept her. In November, while Tara was at work, Mason lifted Juno over the fence of her yard in the Flats and took her home. Tara called the police. The adoption contract is in Tara's name. Mason says Juno is his dog too, and always was.",
+    "client": "redekop",
+    "prepDays": 4,
+    "lines": [
+      "d1-05b.intake.amadi.01",
+      "d1-05b.intake.amadi.02",
+      "d1-05b.intake.player.01",
+      "d1-05b.intake.amadi.03",
+      "d1-05b.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-05b.outcome.lisle.01",
+      "d1-05b.outcome.redekop.01",
+      "d1-05b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d1-05b.outcome.lisle.02",
+      "d1-05b.outcome.redekop.02",
+      "d1-05b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d1-05b.outcome.lisle.03",
+      "d1-05b.outcome.redekop.03",
+      "d1-05b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "redekop",
+      "name": "Mason Redekop",
+      "role": "the accused, 27, apprentice electrician"
+    },
+    {
+      "id": "fitzpatrick",
+      "name": "Tara Fitzpatrick",
+      "role": "the complainant, 26, barista, his former partner"
+    },
+    {
+      "id": "boudreau",
+      "name": "Gus Boudreau",
+      "role": "Tara's neighbour, 58"
+    },
+    {
+      "id": "natarajan",
+      "name": "Constable Meera Natarajan",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "ferraro",
+      "name": "Dr. Sunniva Ferraro",
+      "role": "veterinarian, Gault Street Animal Clinic"
+    },
+    {
+      "id": "cheung",
+      "name": "Bev Cheung",
+      "role": "adoption coordinator, Sallow Valley Animal Rescue"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:fence",
+      "fact:said-fight",
+      "fact:peace-bond"
+    ],
+    "themes": [
+      {
+        "id": "her-name",
+        "label": "Her name on the contract",
+        "issues": [
+          "owner"
+        ],
+        "lines": [
+          "d1-05b.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "over-fence",
+        "label": "Over the fence while she was at work",
+        "issues": [
+          "right"
+        ],
+        "lines": [
+          "d1-05b.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "fight-me",
+        "label": "\"She can fight me for her\"",
+        "issues": [
+          "right"
+        ],
+        "lines": [
+          "d1-05b.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "taking",
+      "name": "The taking",
+      "question": "Did Mason take Juno from Tara's yard?",
+      "start": 96
+    },
+    {
+      "id": "owner",
+      "name": "Tara's dog",
+      "question": "Was Juno Tara's property, not his?",
+      "start": 82
+    },
+    {
+      "id": "right",
+      "name": "Colour of right",
+      "question": "Did he take her without an honest belief that he had the right?",
+      "start": 90
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-report"
+    ],
+    "leads": [
+      {
+        "id": "meet-mason",
+        "label": "Meet Mason, and Juno",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has Juno back at his place while the Crown decides what to do with her. She will sit on your feet.",
+        "summary": "Mason did the home visit for the rescue, paid most of the vet bills and walked Juno every morning. After the split Tara texted that Juno was his too and he could have her on weekends. Then she stopped answering. He took Juno from the yard and taped a note to Tara's door: \"Juno's with me. She's mine too. Call me.\" The peace bond in his file is from a bar fight five years ago.",
+        "reveals": [
+          "fact:note",
+          "fact:weekends",
+          "fact:bond-old"
+        ],
+        "lines": [
+          "d1-05b.lead.redekop.01",
+          "d1-05b.lead.player.01",
+          "d1-05b.lead.redekop.02",
+          "d1-05b.lead.redekop.03"
+        ]
+      },
+      {
+        "id": "city-licence",
+        "label": "Check the city's dog licence",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every dog in Carrow needs a licence. Somebody renews it every January.",
+        "summary": "The City of Carrow dog licence for Juno: owner Mason Redekop, his address, renewed by him three Januaries running, the last one two weeks before the split.",
+        "reveals": [
+          "ev:licence"
+        ],
+        "lines": [
+          "d1-05b.lead.player.02"
+        ]
+      },
+      {
+        "id": "vet",
+        "label": "Get Juno's records from the vet",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Two years of vaccines, one sock, a cut paw. Somebody paid for all of it.",
+        "summary": "Gault Street Animal Clinic lists both of them as owners. Mason brought Juno to eleven of fourteen visits and paid $2,240 of the $2,610. Dr. Sunniva Ferraro will say so.",
+        "reveals": [
+          "ev:vet-records",
+          "fact:vet"
+        ],
+        "lines": [
+          "d1-05b.lead.ferraro.01"
+        ]
+      },
+      {
+        "id": "chip",
+        "label": "Look up the microchip history",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Juno has a chip. Chip registries keep a history of every change.",
+        "summary": "The microchip was registered to both Mason and Tara from adoption day. On September 22, the week after the split, Tara removed Mason's name.",
+        "reveals": [
+          "ev:chip-history"
+        ],
+        "lines": [
+          "d1-05b.lead.player.03"
+        ]
+      },
+      {
+        "id": "pull-texts",
+        "label": "Pull Mason's texts with Tara from the fall",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Breakups leave a paper trail. Usually a long one.",
+        "summary": "September 18, from Tara: \"she's yours too, I know that. take her weekends.\" Mason's six texts in October asking about Saturday go unanswered.",
+        "requires": [
+          "fact:weekends"
+        ],
+        "reveals": [
+          "ev:texts"
+        ],
+        "lines": [
+          "d1-05b.lead.player.04"
+        ]
+      },
+      {
+        "id": "rescue",
+        "label": "Ask the rescue who adopted Juno",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The adoption contract has one name. The rescue's file might say more.",
+        "summary": "Bev Cheung at Sallow Valley Animal Rescue: the form only takes one name, but her notes say \"co-adopters\", and Mason did the home visit. \"We adopt to households, not to credit cards.\"",
+        "reveals": [
+          "fact:co-adopters"
+        ],
+        "lines": [
+          "d1-05b.lead.cheung.01"
+        ]
+      },
+      {
+        "id": "neighbour-camera",
+        "label": "Get the neighbour's doorbell video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Mr. Boudreau next door saw Mason at the fence. His doorbell camera saw the rest.",
+        "summary": "The neighbour's doorbell video: Mason lifts Juno over the fence, walks to Tara's door, tapes a note to it, looks straight at the camera and waves.",
+        "reveals": [
+          "ev:doorbell"
+        ],
+        "lines": [
+          "d1-05b.lead.player.05"
+        ]
+      },
+      {
+        "id": "dog-park",
+        "label": "Ask the dog park regulars who Juno belongs to",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Every dog at the Ferry Street off-leash park has a fan club.",
+        "summary": "Everybody knows Juno. Nobody knows anybody's last name. Half of them think Juno belongs to a woman called \"Juno's mom\".",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-05b.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-bond",
+      "label": "Keep out the old peace bond",
+      "argument": "The Crown wants Mason's five-year-old peace bond in, to show he takes what he wants. It's from a bar fight with a stranger, nothing to do with Tara or Juno. Its only use is to make him look bad. Needs his account of it.",
+      "requires": [
+        "fact:bond-old"
+      ],
+      "grantedLines": [
+        "d1-05b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d1-05b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Return Juno to Tara and enter a peace bond",
+    "result": "Juno returned to Tara; a peace bond, and the charge withdrawn",
+    "terms": "Juno goes back to Tara, Mason enters a twelve-month peace bond to stay away from her, and the Crown withdraws the theft charge. No record, but no dog.",
+    "pressure": {
+      "ids": [
+        "ev:licence",
+        "ev:vet-records",
+        "ev:chip-history",
+        "ev:texts"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-05b.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "his-dog-too",
+      "label": "His dog too",
+      "summary": "Mason helped choose Juno, did the home visit, walked her every morning and paid her bills. When he took her, he believed with his whole heart that she was his dog too. That is colour of right, whatever a form says.",
+      "themes": [
+        {
+          "id": "home-visit",
+          "label": "He did the home visit",
+          "issues": [
+            "right"
+          ],
+          "lines": [
+            "d1-05b.opening.player.01"
+          ]
+        },
+        {
+          "id": "every-morning",
+          "label": "Every morning for two years",
+          "issues": [
+            "right"
+          ],
+          "lines": [
+            "d1-05b.opening.player.02"
+          ]
+        },
+        {
+          "id": "one-line",
+          "label": "A form with one line",
+          "issues": [
+            "owner"
+          ],
+          "lines": [
+            "d1-05b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-says",
+      "label": "The city, the vet and the chip say he's an owner",
+      "requires": [
+        "ev:licence"
+      ],
+      "shift": {
+        "right": -3
+      },
+      "summary": "Juno's city licence is in Mason's name. The vet lists both of them. The microchip had both names until Tara took his off a week after the split. Every official record says he's an owner.",
+      "themes": [
+        {
+          "id": "licence",
+          "label": "Licensed to Mason, every January",
+          "issues": [
+            "right",
+            "owner"
+          ],
+          "lines": [
+            "d1-05b.opening.player.04"
+          ]
+        },
+        {
+          "id": "vet-file",
+          "label": "Both names at the vet",
+          "issues": [
+            "owner"
+          ],
+          "lines": [
+            "d1-05b.opening.player.05"
+          ]
+        },
+        {
+          "id": "chip",
+          "label": "She took his name off the chip",
+          "issues": [
+            "right"
+          ],
+          "lines": [
+            "d1-05b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "she-said",
+      "label": "She told him Juno was his too",
+      "requires": [
+        "ev:texts"
+      ],
+      "shift": {
+        "right": -2,
+        "owner": -2
+      },
+      "summary": "Tara told Mason in writing that Juno was his too and he could have her on weekends. Then she stopped answering. He took Juno in daylight, left a note and waved at the camera. That's a man who thinks he's in the right.",
+      "themes": [
+        {
+          "id": "yours-too",
+          "label": "\"She's yours too, I know that\"",
+          "issues": [
+            "right",
+            "owner"
+          ],
+          "lines": [
+            "d1-05b.opening.player.07"
+          ]
+        },
+        {
+          "id": "six-saturdays",
+          "label": "Six Saturdays without an answer",
+          "issues": [
+            "right"
+          ],
+          "lines": [
+            "d1-05b.opening.player.08"
+          ]
+        },
+        {
+          "id": "waved",
+          "label": "He left a note and waved at the camera",
+          "issues": [
+            "right"
+          ],
+          "lines": [
+            "d1-05b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "fitzpatrick",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "kin-adopt",
+          "topic": "Adopting Juno",
+          "lines": [
+            "d1-05b.direct.achterberg.01",
+            "d1-05b.direct.fitzpatrick.01"
+          ],
+          "effects": {
+            "owner": 5
+          }
+        },
+        {
+          "id": "kin-kept",
+          "topic": "After the split",
+          "lines": [
+            "d1-05b.direct.achterberg.02",
+            "d1-05b.direct.fitzpatrick.02"
+          ],
+          "effects": {
+            "owner": 3
+          }
+        },
+        {
+          "id": "kin-came-home",
+          "topic": "Coming home to an empty yard",
+          "lines": [
+            "d1-05b.direct.achterberg.03",
+            "d1-05b.direct.fitzpatrick.03"
+          ],
+          "effects": {
+            "right": 4
+          }
+        },
+        {
+          "id": "kin-mine",
+          "topic": "Whose dog Juno is",
+          "lines": [
+            "d1-05b.direct.achterberg.04",
+            "d1-05b.direct.fitzpatrick.04"
+          ],
+          "effects": {
+            "owner": 6
+          },
+          "objection": "leading"
+        },
+        {
+          "id": "kin-bench-mom",
+          "topic": "What her mother said about the accused",
+          "lines": [
+            "d1-05b.bench.achterberg.01",
+            "d1-05b.bench.fitzpatrick.01"
+          ],
+          "effects": {
+            "right": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "kin-weekends",
+          "kind": "question",
+          "topic": "\"Take her weekends\"",
+          "lines": [
+            "d1-05b.cross.player.01",
+            "d1-05b.cross.fitzpatrick.01"
+          ],
+          "effects": {
+            "right": -4,
+            "owner": -2
+          },
+          "requires": [
+            "fact:weekends"
+          ]
+        },
+        {
+          "id": "kin-chip",
+          "kind": "question",
+          "topic": "The microchip",
+          "lines": [
+            "d1-05b.cross.player.02",
+            "d1-05b.cross.fitzpatrick.02"
+          ],
+          "effects": {
+            "right": -3,
+            "owner": -3
+          },
+          "requires": [
+            "ev:chip-history"
+          ]
+        },
+        {
+          "id": "kin-note",
+          "kind": "question",
+          "topic": "The note on her door",
+          "lines": [
+            "d1-05b.cross.player.03",
+            "d1-05b.cross.fitzpatrick.03"
+          ],
+          "effects": {
+            "right": -3
+          }
+        },
+        {
+          "id": "kin-alone",
+          "kind": "impeach",
+          "topic": "Mason did most of the vet visits",
+          "lines": [
+            "d1-05b.cross.player.04",
+            "d1-05b.cross.fitzpatrick.04"
+          ],
+          "effects": {
+            "owner": -5,
+            "right": -3
+          },
+          "credibility": 30,
+          "requires": [
+            "ev:vet-records"
+          ],
+          "after": "said:kin-mine"
+        },
+        {
+          "id": "kin-push",
+          "kind": "press",
+          "topic": "Why she stopped answering",
+          "lines": [
+            "d1-05b.cross.player.05",
+            "d1-05b.cross.fitzpatrick.05"
+          ],
+          "effects": {
+            "right": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "d1-05b.cross.fitzpatrick.06"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "owner": -5,
+          "right": -3
+        },
+        "lines": [
+          "d1-05b.broken.fitzpatrick.01"
+        ]
+      }
+    },
+    {
+      "id": "boudreau",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "fer-saw",
+          "topic": "What he saw",
+          "lines": [
+            "d1-05b.direct.achterberg.05",
+            "d1-05b.direct.boudreau.01"
+          ],
+          "effects": {
+            "taking": 4,
+            "right": 3
+          }
+        },
+        {
+          "id": "fer-sneak",
+          "topic": "How he moved",
+          "lines": [
+            "d1-05b.direct.achterberg.06",
+            "d1-05b.direct.boudreau.02"
+          ],
+          "effects": {
+            "right": 5
+          },
+          "objection": "speculation"
+        },
+        {
+          "id": "fer-bench-said",
+          "topic": "What the other neighbours said",
+          "lines": [
+            "d1-05b.bench.achterberg.02",
+            "d1-05b.bench.boudreau.01"
+          ],
+          "effects": {
+            "right": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "fer-door",
+          "kind": "question",
+          "topic": "What he did at the door",
+          "lines": [
+            "d1-05b.cross.player.06",
+            "d1-05b.cross.boudreau.01"
+          ],
+          "effects": {
+            "right": -3
+          }
+        },
+        {
+          "id": "fer-wave",
+          "kind": "impeach",
+          "topic": "He waved at the camera",
+          "lines": [
+            "d1-05b.cross.player.07",
+            "d1-05b.cross.boudreau.02"
+          ],
+          "effects": {
+            "right": -6
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:doorbell"
+          ],
+          "after": "said:fer-sneak"
+        },
+        {
+          "id": "fer-know",
+          "kind": "question",
+          "topic": "Whether he knew who it was",
+          "lines": [
+            "d1-05b.cross.player.08",
+            "d1-05b.cross.boudreau.03"
+          ],
+          "effects": {
+            "owner": -1
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "right": -4
+        },
+        "lines": [
+          "d1-05b.broken.boudreau.01"
+        ]
+      }
+    },
+    {
+      "id": "natarajan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "nat-call",
+          "topic": "The call",
+          "lines": [
+            "d1-05b.direct.achterberg.07",
+            "d1-05b.direct.natarajan.01"
+          ],
+          "effects": {
+            "taking": 3
+          }
+        },
+        {
+          "id": "nat-fight",
+          "topic": "What he said on the phone",
+          "lines": [
+            "d1-05b.direct.achterberg.08",
+            "d1-05b.direct.natarajan.02"
+          ],
+          "effects": {
+            "right": 6
+          }
+        },
+        {
+          "id": "nat-contract",
+          "topic": "The adoption contract",
+          "lines": [
+            "d1-05b.direct.achterberg.09",
+            "d1-05b.direct.natarajan.03"
+          ],
+          "effects": {
+            "owner": 5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "nat-note",
+          "kind": "question",
+          "topic": "The note on the door",
+          "lines": [
+            "d1-05b.cross.player.09",
+            "d1-05b.cross.natarajan.01"
+          ],
+          "effects": {
+            "right": -3
+          }
+        },
+        {
+          "id": "nat-licence",
+          "kind": "question",
+          "topic": "Who the city licenses Juno to",
+          "lines": [
+            "d1-05b.cross.player.10",
+            "d1-05b.cross.natarajan.02"
+          ],
+          "effects": {
+            "owner": -3,
+            "right": -3
+          },
+          "requires": [
+            "ev:licence"
+          ]
+        },
+        {
+          "id": "nat-also-said",
+          "kind": "question",
+          "topic": "The rest of the call",
+          "lines": [
+            "d1-05b.cross.player.11",
+            "d1-05b.cross.natarajan.03"
+          ],
+          "effects": {
+            "right": -4
+          },
+          "requires": [
+            "fact:weekends"
+          ]
+        },
+        {
+          "id": "nat-bench-hask",
+          "kind": "question",
+          "topic": "What her sergeant says about domestic property calls",
+          "lines": [
+            "d1-05b.bench.player.01",
+            "d1-05b.bench.natarajan.01"
+          ],
+          "effects": {
+            "right": -2
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "right": -3
+        },
+        "lines": [
+          "d1-05b.broken.natarajan.01"
+        ]
+      }
+    },
+    {
+      "id": "redekop",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 70,
+      "requires": [
+        "lead:meet-mason"
+      ],
+      "direct": [
+        {
+          "id": "red-juno",
+          "topic": "Choosing Juno",
+          "lines": [
+            "d1-05b.direct.player.01",
+            "d1-05b.direct.redekop.01"
+          ],
+          "effects": {
+            "owner": -3
+          }
+        },
+        {
+          "id": "red-care",
+          "topic": "Two years of mornings",
+          "lines": [
+            "d1-05b.direct.player.02",
+            "d1-05b.direct.redekop.02"
+          ],
+          "effects": {
+            "owner": -3,
+            "right": -2
+          }
+        },
+        {
+          "id": "red-believed",
+          "topic": "Why he took her",
+          "lines": [
+            "d1-05b.direct.player.03",
+            "d1-05b.direct.redekop.03"
+          ],
+          "effects": {
+            "right": -6
+          },
+          "requires": [
+            "fact:weekends"
+          ]
+        },
+        {
+          "id": "red-note",
+          "topic": "The note",
+          "lines": [
+            "d1-05b.direct.player.04",
+            "d1-05b.direct.redekop.04"
+          ],
+          "effects": {
+            "right": -4
+          },
+          "requires": [
+            "fact:note"
+          ]
+        },
+        {
+          "id": "red-sorry",
+          "topic": "That he meant no harm",
+          "lines": [
+            "d1-05b.direct.player.05",
+            "d1-05b.direct.redekop.05"
+          ],
+          "effects": {
+            "right": -5
+          },
+          "objection": "leading"
+        }
+      ],
+      "cross": [
+        {
+          "id": "red-fence",
+          "kind": "question",
+          "topic": "Over the fence",
+          "lines": [
+            "d1-05b.cross.achterberg.01",
+            "d1-05b.cross.redekop.01"
+          ],
+          "effects": {
+            "right": 5
+          },
+          "requires": [
+            "fact:fence"
+          ]
+        },
+        {
+          "id": "red-fight",
+          "kind": "press",
+          "topic": "\"She can fight me for her\"",
+          "lines": [
+            "d1-05b.cross.achterberg.02",
+            "d1-05b.cross.redekop.02"
+          ],
+          "effects": {
+            "right": 6
+          },
+          "composure": 40,
+          "requires": [
+            "fact:said-fight"
+          ],
+          "holdLines": [
+            "d1-05b.cross.redekop.03"
+          ]
+        },
+        {
+          "id": "red-contract",
+          "kind": "question",
+          "topic": "The contract in her name",
+          "lines": [
+            "d1-05b.cross.achterberg.03",
+            "d1-05b.cross.redekop.04"
+          ],
+          "effects": {
+            "owner": 5
+          }
+        },
+        {
+          "id": "red-bond",
+          "kind": "press",
+          "topic": "The peace bond",
+          "lines": [
+            "d1-05b.cross.achterberg.04",
+            "d1-05b.cross.redekop.05"
+          ],
+          "effects": {
+            "right": 4
+          },
+          "composure": 35,
+          "requires": [
+            "fact:peace-bond"
+          ],
+          "excludedBy": "exclude-bond",
+          "holdLines": [
+            "d1-05b.cross.redekop.06"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "right": 6
+        },
+        "lines": [
+          "d1-05b.broken.redekop.01"
+        ]
+      }
+    },
+    {
+      "id": "ferraro",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "fact:vet"
+      ],
+      "direct": [
+        {
+          "id": "ferraro-file",
+          "topic": "Her clinic file",
+          "lines": [
+            "d1-05b.direct.player.06",
+            "d1-05b.direct.ferraro.01"
+          ],
+          "effects": {
+            "owner": -4
+          }
+        },
+        {
+          "id": "ferraro-visits",
+          "topic": "Who brought her in",
+          "lines": [
+            "d1-05b.direct.player.07",
+            "d1-05b.direct.ferraro.02"
+          ],
+          "effects": {
+            "owner": -3,
+            "right": -3
+          }
+        },
+        {
+          "id": "ferraro-bench-loves",
+          "topic": "Who Juno loves more",
+          "lines": [
+            "d1-05b.bench.player.02",
+            "d1-05b.bench.ferraro.01"
+          ],
+          "effects": {
+            "owner": -4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "ferraro-both",
+          "kind": "question",
+          "topic": "Both names",
+          "lines": [
+            "d1-05b.cross.achterberg.05",
+            "d1-05b.cross.ferraro.01"
+          ],
+          "effects": {
+            "owner": 3
+          }
+        },
+        {
+          "id": "ferraro-pay",
+          "kind": "question",
+          "topic": "Who pays",
+          "lines": [
+            "d1-05b.cross.achterberg.06",
+            "d1-05b.cross.ferraro.02"
+          ],
+          "effects": {
+            "owner": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "owner": 2
+        },
+        "lines": [
+          "d1-05b.broken.ferraro.01"
+        ]
+      }
+    },
+    {
+      "id": "cheung",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "requires": [
+        "fact:co-adopters"
+      ],
+      "direct": [
+        {
+          "id": "thi-form",
+          "topic": "The adoption form",
+          "lines": [
+            "d1-05b.direct.player.08",
+            "d1-05b.direct.cheung.01"
+          ],
+          "effects": {
+            "owner": -4
+          }
+        },
+        {
+          "id": "thi-visit",
+          "topic": "The home visit",
+          "lines": [
+            "d1-05b.direct.player.09",
+            "d1-05b.direct.cheung.02"
+          ],
+          "effects": {
+            "owner": -3,
+            "right": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "thi-fee",
+          "kind": "question",
+          "topic": "Who paid the fee",
+          "lines": [
+            "d1-05b.cross.achterberg.07",
+            "d1-05b.cross.cheung.01"
+          ],
+          "effects": {
+            "owner": 4
+          }
+        },
+        {
+          "id": "thi-legal",
+          "kind": "question",
+          "topic": "Her notes and the law",
+          "lines": [
+            "d1-05b.cross.achterberg.08",
+            "d1-05b.cross.cheung.02"
+          ],
+          "effects": {
+            "owner": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "owner": 2
+        },
+        "lines": [
+          "d1-05b.broken.cheung.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "contract",
+      "name": "the adoption contract",
+      "description": "Sallow Valley Animal Rescue's adoption contract for Juno: one name, Tara Fitzpatrick, and a receipt for $350 on her card.",
+      "side": "claim",
+      "through": [
+        "fitzpatrick",
+        "natarajan"
+      ],
+      "effects": {
+        "owner": 5
+      },
+      "lines": [
+        "d1-05b.exhibit.achterberg.01",
+        "d1-05b.exhibit.fitzpatrick.01",
+        "d1-05b.exhibit.natarajan.01"
+      ]
+    },
+    {
+      "id": "licence",
+      "name": "the city dog licence",
+      "description": "City of Carrow dog licence for Juno: owner Mason Redekop, renewed by him three Januaries running.",
+      "side": "defence",
+      "through": [
+        "redekop",
+        "natarajan"
+      ],
+      "effects": {
+        "owner": -3,
+        "right": -3
+      },
+      "requires": [
+        "ev:licence"
+      ],
+      "lines": [
+        "d1-05b.exhibit.player.01",
+        "d1-05b.exhibit.redekop.01",
+        "d1-05b.exhibit.natarajan.02"
+      ]
+    },
+    {
+      "id": "vet-records",
+      "name": "the vet records",
+      "description": "Gault Street Animal Clinic's file for Juno: both owners listed; Mason brought her to eleven of fourteen visits and paid $2,240 of $2,610.",
+      "side": "defence",
+      "through": [
+        "ferraro",
+        "fitzpatrick"
+      ],
+      "effects": {
+        "owner": -3
+      },
+      "requires": [
+        "ev:vet-records"
+      ],
+      "lines": [
+        "d1-05b.exhibit.player.02",
+        "d1-05b.exhibit.ferraro.01",
+        "d1-05b.exhibit.fitzpatrick.02"
+      ]
+    },
+    {
+      "id": "texts",
+      "name": "the September texts",
+      "description": "Tara to Mason, September 18: \"she's yours too, I know that. take her weekends.\" Then six unanswered texts from Mason, one each Saturday in October.",
+      "side": "defence",
+      "through": [
+        "redekop",
+        "fitzpatrick"
+      ],
+      "effects": {
+        "right": -4,
+        "owner": -3
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "lines": [
+        "d1-05b.exhibit.player.03",
+        "d1-05b.exhibit.redekop.02",
+        "d1-05b.exhibit.fitzpatrick.03"
+      ]
+    },
+    {
+      "id": "doorbell",
+      "name": "the doorbell video",
+      "description": "The neighbour's doorbell camera: Mason lifts Juno over the fence, tapes a note to Tara's door, looks into the camera and waves.",
+      "side": "defence",
+      "through": [
+        "boudreau",
+        "redekop"
+      ],
+      "effects": {
+        "right": -4
+      },
+      "requires": [
+        "ev:doorbell"
+      ],
+      "lines": [
+        "d1-05b.exhibit.player.04",
+        "d1-05b.exhibit.boudreau.01",
+        "d1-05b.exhibit.redekop.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-believed",
+      "party": "defence",
+      "label": "He believed she was his dog too",
+      "issue": "right",
+      "delta": -5,
+      "needs": [
+        "said:red-believed"
+      ],
+      "lines": [
+        "d1-05b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-texts",
+      "party": "defence",
+      "label": "\"She's yours too, I know that\"",
+      "issue": "right",
+      "delta": -5,
+      "needs": [
+        "exhibit:texts"
+      ],
+      "lines": [
+        "d1-05b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-licence",
+      "party": "defence",
+      "label": "The city licenses Juno to him",
+      "issue": "owner",
+      "delta": -4,
+      "needs": [
+        "exhibit:licence"
+      ],
+      "lines": [
+        "d1-05b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-vet",
+      "party": "defence",
+      "label": "Both names at the vet; his money",
+      "issue": "owner",
+      "delta": -3,
+      "needs": [
+        "exhibit:vet-records"
+      ],
+      "lines": [
+        "d1-05b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-chip",
+      "party": "defence",
+      "label": "She took his name off the chip",
+      "issue": "right",
+      "delta": -4,
+      "needs": [
+        "said:kin-chip"
+      ],
+      "lines": [
+        "d1-05b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-wave",
+      "party": "defence",
+      "label": "He left a note and waved",
+      "issue": "right",
+      "delta": -4,
+      "needs": [
+        "exhibit:doorbell"
+      ],
+      "lines": [
+        "d1-05b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-boudreau",
+      "party": "defence",
+      "label": "Not sneaking, waving",
+      "issue": "right",
+      "delta": -4,
+      "needs": [
+        "impeached:fer-wave"
+      ],
+      "lines": [
+        "d1-05b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-hers-too",
+      "party": "defence",
+      "label": "Tara admitted Juno is his too",
+      "issue": "owner",
+      "delta": -5,
+      "needs": [
+        "broken:fitzpatrick"
+      ],
+      "lines": [
+        "d1-05b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-household",
+      "party": "defence",
+      "label": "The rescue adopted to a household",
+      "issue": "owner",
+      "delta": -3,
+      "needs": [
+        "said:thi-form"
+      ],
+      "lines": [
+        "d1-05b.closing.player.09"
+      ]
+    },
+    {
+      "id": "k-contract",
+      "party": "claim",
+      "label": "Her name, her card",
+      "issue": "owner",
+      "delta": 5,
+      "needs": [
+        "said:kin-adopt"
+      ],
+      "lines": [
+        "d1-05b.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-fence",
+      "party": "claim",
+      "label": "Over the fence while she worked",
+      "issue": "right",
+      "delta": 5,
+      "needs": [
+        "said:red-fence"
+      ],
+      "lines": [
+        "d1-05b.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-fight",
+      "party": "claim",
+      "label": "\"She can fight me for her\"",
+      "issue": "right",
+      "delta": 6,
+      "needs": [
+        "said:nat-fight"
+      ],
+      "lines": [
+        "d1-05b.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-empty-yard",
+      "party": "claim",
+      "label": "An hour driving the Flats, calling her",
+      "issue": "right",
+      "delta": 4,
+      "needs": [
+        "said:kin-came-home"
+      ],
+      "lines": [
+        "d1-05b.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "k-lived",
+      "party": "claim",
+      "label": "Juno lived with Tara",
+      "issue": "owner",
+      "delta": 4,
+      "needs": [
+        "said:kin-kept"
+      ],
+      "lines": [
+        "d1-05b.closing.achterberg.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-05b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Theft under five thousand. The property is a husky cross named Juno, and the accused says she's his."
+    },
+    {
+      "id": "d1-05b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Mason Redekop. He and his ex adopted her together. They split, she kept the dog, and in November he took the dog out of her yard while she was at work."
+    },
+    {
+      "id": "d1-05b.intake.player.01",
+      "speaker": "player",
+      "text": "Can you steal your own dog?"
+    },
+    {
+      "id": "d1-05b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "You can steal anything that isn't yours. The question is whether he honestly believed she was. The law calls it colour of right. Lisle calls it the dog defence and rolls his eyes.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-05b.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Achterberg has the adoption contract with her name on it. Find out what has his."
+    },
+    {
+      "id": "d1-05b.lead.redekop.01",
+      "speaker": "redekop",
+      "text": "I did the home visit. The rescue lady sat on our couch and asked me what I'd do if Juno ate a sock. I said take her to the vet and buy cheaper socks."
+    },
+    {
+      "id": "d1-05b.lead.player.01",
+      "speaker": "player",
+      "text": "Why did you take her out of the yard?"
+    },
+    {
+      "id": "d1-05b.lead.redekop.02",
+      "speaker": "redekop",
+      "text": "Six weeks of no answer. Tara said weekends. Then she just stopped. I taped a note to her door so she'd know Juno was safe. I wasn't hiding anything.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.lead.redekop.03",
+      "speaker": "redekop",
+      "text": "The peace bond's from when I was twenty-two, a guy at the Gantry. Nothing to do with Tara. Nothing to do with anything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05b.lead.player.02",
+      "speaker": "player",
+      "text": "Juno, husky cross, spayed. Owner: Mason Redekop. Renewed every January by him, the last time two weeks before they split."
+    },
+    {
+      "id": "d1-05b.lead.ferraro.01",
+      "speaker": "ferraro",
+      "text": "Both names on the file. He brought her in most times. He's the one who held her for the sock surgery and cried in the waiting room. I remember the sock."
+    },
+    {
+      "id": "d1-05b.lead.player.03",
+      "speaker": "player",
+      "text": "Registered to both of them from adoption day. September twenty-second, the week after the split: Mason's name removed by the other owner."
+    },
+    {
+      "id": "d1-05b.lead.player.04",
+      "speaker": "player",
+      "text": "September eighteenth, from Tara: she's yours too, I know that, take her weekends. Then six Saturdays of Mason asking and no answer."
+    },
+    {
+      "id": "d1-05b.lead.cheung.01",
+      "speaker": "cheung",
+      "text": "The form takes one name because the form was designed in two thousand nine. My notes say co-adopters. He did the home visit. She paid the fee. We adopt to households, not to credit cards."
+    },
+    {
+      "id": "d1-05b.lead.player.05",
+      "speaker": "player",
+      "text": "There's Juno over the fence. There's Mason at the door, taping something to it. And there he is looking straight at the doorbell camera. Waving."
+    },
+    {
+      "id": "d1-05b.lead.player.06",
+      "speaker": "player",
+      "text": "Seven people who adore Juno. None of them can tell you who owns her. One calls Tara Juno's mom and Mason Juno's other mom."
+    },
+    {
+      "id": "d1-05b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "A bar fight five years ago tells me nothing about a dog last November, Mr. Achterberg. It stays out."
+    },
+    {
+      "id": "d1-05b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "I'll hear it and give it what it's worth, which is probably nothing. Denied. Move along."
+    },
+    {
+      "id": "d1-05b.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Juno goes back to Ms. Fitzpatrick, your client keeps away from her for a year, and I withdraw. The dog question can go to small claims, where dog questions belong."
+    },
+    {
+      "id": "d1-05b.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The adoption contract has one name on it, and the fee came off one credit card. Both are Ms. Fitzpatrick's."
+    },
+    {
+      "id": "d1-05b.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "He waited until she was at work, climbed into her yard, and lifted her dog over the fence. People who believe they're in the right use the front door."
+    },
+    {
+      "id": "d1-05b.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "When the constable called him, he said: she can fight me for her. That isn't a man with a claim. That's a man with a grudge."
+    },
+    {
+      "id": "d1-05b.opening.player.01",
+      "speaker": "player",
+      "text": "Your Honour, when the rescue came to see if Juno's new home was good enough, it was Mason they interviewed."
+    },
+    {
+      "id": "d1-05b.opening.player.02",
+      "speaker": "player",
+      "text": "For two years, Mason walked Juno every morning before work. You'll hear that from more than one person."
+    },
+    {
+      "id": "d1-05b.opening.player.03",
+      "speaker": "player",
+      "text": "The adoption form has one line for a name. That's a problem with the form, not a fact about the dog."
+    },
+    {
+      "id": "d1-05b.opening.player.04",
+      "speaker": "player",
+      "text": "The City of Carrow licenses Juno to Mason Redekop. He renewed it three years running."
+    },
+    {
+      "id": "d1-05b.opening.player.05",
+      "speaker": "player",
+      "text": "The vet's file lists both of them as owners. He paid most of the bills."
+    },
+    {
+      "id": "d1-05b.opening.player.06",
+      "speaker": "player",
+      "text": "Until a week after they split, Juno's microchip was registered to both of them. Then Ms. Fitzpatrick removed his name."
+    },
+    {
+      "id": "d1-05b.opening.player.07",
+      "speaker": "player",
+      "text": "In September Ms. Fitzpatrick wrote to Mason: she's yours too, I know that, take her weekends."
+    },
+    {
+      "id": "d1-05b.opening.player.08",
+      "speaker": "player",
+      "text": "Six Saturdays in a row he asked. Six times there was no answer."
+    },
+    {
+      "id": "d1-05b.opening.player.09",
+      "speaker": "player",
+      "text": "He taped a note to her door and waved at her neighbour's camera. Thieves don't sign their work."
+    },
+    {
+      "id": "d1-05b.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Ms. Fitzpatrick, how did Juno come to live with you?"
+    },
+    {
+      "id": "d1-05b.direct.fitzpatrick.01",
+      "speaker": "fitzpatrick",
+      "text": "I found her on the rescue's site and I applied. I paid the three-hundred-and-fifty-dollar fee. My name's on the contract."
+    },
+    {
+      "id": "d1-05b.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What happened to Juno after you and the accused separated?"
+    },
+    {
+      "id": "d1-05b.direct.fitzpatrick.02",
+      "speaker": "fitzpatrick",
+      "text": "She stayed with me. I have a yard. He has a basement suite with a landlord who hates dogs."
+    },
+    {
+      "id": "d1-05b.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "What did you find when you got home from work in November?"
+    },
+    {
+      "id": "d1-05b.direct.fitzpatrick.03",
+      "speaker": "fitzpatrick",
+      "text": "The gate shut and no Juno. I thought she'd got out. I drove around the Flats for an hour calling her before I checked the doorbell video.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Juno is your dog and only yours, isn't she?"
+    },
+    {
+      "id": "d1-05b.direct.fitzpatrick.04",
+      "speaker": "fitzpatrick",
+      "text": "Yes."
+    },
+    {
+      "id": "d1-05b.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What did your mother tell you about the accused and the dog?"
+    },
+    {
+      "id": "d1-05b.bench.fitzpatrick.01",
+      "speaker": "fitzpatrick",
+      "text": "That he told her at Easter he'd get Juno one way or another. Those words. One way or another."
+    },
+    {
+      "id": "d1-05b.cross.player.01",
+      "speaker": "player",
+      "text": "In September you texted Mason that Juno was his too and he could take her on weekends, didn't you?"
+    },
+    {
+      "id": "d1-05b.cross.fitzpatrick.01",
+      "speaker": "fitzpatrick",
+      "text": "I did say that. I was trying to be nice. Then it got too hard, seeing him every Saturday.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05b.cross.player.02",
+      "speaker": "player",
+      "text": "Juno's microchip was registered to both of you until you removed Mason's name the week after you split, wasn't it?"
+    },
+    {
+      "id": "d1-05b.cross.fitzpatrick.02",
+      "speaker": "fitzpatrick",
+      "text": "Yes. Because I was the one with her. I didn't think it was a big deal.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.cross.player.03",
+      "speaker": "player",
+      "text": "When you got home there was a note taped to your door, wasn't there?"
+    },
+    {
+      "id": "d1-05b.cross.fitzpatrick.03",
+      "speaker": "fitzpatrick",
+      "text": "There was. Juno's with me, she's mine too, call me. I didn't call. I called the police."
+    },
+    {
+      "id": "d1-05b.cross.player.04",
+      "speaker": "player",
+      "text": "You told us Juno was only yours. Your vet's file lists you both as owners, and Mason brought her to eleven of fourteen visits. Is the vet's file wrong?"
+    },
+    {
+      "id": "d1-05b.cross.fitzpatrick.04",
+      "speaker": "fitzpatrick",
+      "text": "No. He took her to the vet. He was good with her. That's not the point, she lives with me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.cross.player.05",
+      "speaker": "player",
+      "text": "You stopped answering him because you wanted Juno all to yourself, didn't you?"
+    },
+    {
+      "id": "d1-05b.cross.fitzpatrick.05",
+      "speaker": "fitzpatrick",
+      "text": "I stopped answering him because he kept turning up at my work!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-05b.cross.fitzpatrick.06",
+      "speaker": "fitzpatrick",
+      "text": "I'm not doing this. I'm not crying about a dog in front of him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.broken.fitzpatrick.01",
+      "speaker": "fitzpatrick",
+      "text": "She's his too. Okay? She's his too. I just couldn't stand watching her go to him every Saturday and come back smelling like his laundry soap.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Mr. Boudreau, what did you see on the afternoon of November the eighth?"
+    },
+    {
+      "id": "d1-05b.direct.boudreau.01",
+      "speaker": "boudreau",
+      "text": "A young fella climbed the fence into Tara's yard, picked up the dog and lifted her over. Then off down the lane."
+    },
+    {
+      "id": "d1-05b.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "How did he behave?"
+    },
+    {
+      "id": "d1-05b.direct.boudreau.02",
+      "speaker": "boudreau",
+      "text": "Sneaky. Looking around. Like he knew he shouldn't be there."
+    },
+    {
+      "id": "d1-05b.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did the other neighbours tell you about him afterwards?"
+    },
+    {
+      "id": "d1-05b.bench.boudreau.01",
+      "speaker": "boudreau",
+      "text": "That he'd been seen driving past her place at night, more than once. Everybody on the lane was talking about it."
+    },
+    {
+      "id": "d1-05b.cross.player.06",
+      "speaker": "player",
+      "text": "Before he left, he went to Ms. Fitzpatrick's front door and taped something to it, didn't he?"
+    },
+    {
+      "id": "d1-05b.cross.boudreau.01",
+      "speaker": "boudreau",
+      "text": "He did, now you mention it. I thought it was a flyer."
+    },
+    {
+      "id": "d1-05b.cross.player.07",
+      "speaker": "player",
+      "text": "You told us he was sneaky, looking around. Your own doorbell camera shows him walk up to the door, tape a note to it, look into your camera and wave. Is that sneaky?"
+    },
+    {
+      "id": "d1-05b.cross.boudreau.02",
+      "speaker": "boudreau",
+      "text": "Well. No. I suppose he wasn't sneaking. He waved. I forgot he waved.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05b.cross.player.08",
+      "speaker": "player",
+      "text": "You didn't know who he was, did you, Mr. Boudreau?"
+    },
+    {
+      "id": "d1-05b.cross.boudreau.03",
+      "speaker": "boudreau",
+      "text": "Not then. I'd seen him walk the dog with Tara in the summer, mind."
+    },
+    {
+      "id": "d1-05b.broken.boudreau.01",
+      "speaker": "boudreau",
+      "text": "He wasn't sneaking. He waved at me through the camera like we were pals. The dog was wagging so hard she nearly fell off the fence."
+    },
+    {
+      "id": "d1-05b.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Constable, how did you become involved?"
+    },
+    {
+      "id": "d1-05b.direct.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Ms. Fitzpatrick reported her dog stolen at 6:10 p.m. I watched the doorbell video and phoned the accused."
+    },
+    {
+      "id": "d1-05b.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "What did the accused say when you phoned him?"
+    },
+    {
+      "id": "d1-05b.direct.natarajan.02",
+      "speaker": "natarajan",
+      "text": "He said, quote, she's my dog, she can fight me for her."
+    },
+    {
+      "id": "d1-05b.direct.achterberg.09",
+      "speaker": "achterberg",
+      "text": "What did Ms. Fitzpatrick show you about ownership?"
+    },
+    {
+      "id": "d1-05b.direct.natarajan.03",
+      "speaker": "natarajan",
+      "text": "The adoption contract, in her name, and a receipt for the adoption fee on her credit card."
+    },
+    {
+      "id": "d1-05b.cross.player.09",
+      "speaker": "player",
+      "text": "Did you see the note he taped to Ms. Fitzpatrick's door?"
+    },
+    {
+      "id": "d1-05b.cross.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I saw it on the video. Ms. Fitzpatrick had thrown it out by the time I arrived."
+    },
+    {
+      "id": "d1-05b.cross.player.10",
+      "speaker": "player",
+      "text": "Did you check who the City of Carrow licenses Juno to?"
+    },
+    {
+      "id": "d1-05b.cross.natarajan.02",
+      "speaker": "natarajan",
+      "text": "No. I had the adoption contract."
+    },
+    {
+      "id": "d1-05b.cross.player.11",
+      "speaker": "player",
+      "text": "He also told you on that call that Tara had agreed he could have Juno on weekends, didn't he?"
+    },
+    {
+      "id": "d1-05b.cross.natarajan.03",
+      "speaker": "natarajan",
+      "text": "He did say that. I wrote it down. I didn't have the texts."
+    },
+    {
+      "id": "d1-05b.bench.player.01",
+      "speaker": "player",
+      "text": "What does Sergeant Hask say about calls where exes fight over property?"
+    },
+    {
+      "id": "d1-05b.bench.natarajan.01",
+      "speaker": "natarajan",
+      "text": "That you pick the one with the paperwork and let a judge sort it out."
+    },
+    {
+      "id": "d1-05b.broken.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I charged him because she had a contract and he had a smart mouth. I didn't look at the dog's licence. I didn't think to.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Redekop, how did Juno come into your life?"
+    },
+    {
+      "id": "d1-05b.direct.redekop.01",
+      "speaker": "redekop",
+      "text": "Tara found her online and I drove us out to the rescue. Juno climbed into my lap in the truck and that was it. I did the home visit the next week."
+    },
+    {
+      "id": "d1-05b.direct.player.02",
+      "speaker": "player",
+      "text": "Who looked after Juno day to day?"
+    },
+    {
+      "id": "d1-05b.direct.redekop.02",
+      "speaker": "redekop",
+      "text": "We both did. I walked her every morning before work, six a.m., every day, two years. Tara did nights."
+    },
+    {
+      "id": "d1-05b.direct.player.03",
+      "speaker": "player",
+      "text": "Why did you take Juno from the yard?"
+    },
+    {
+      "id": "d1-05b.direct.redekop.03",
+      "speaker": "redekop",
+      "text": "Because she's my dog too. Tara said so. Then she stopped answering me and I hadn't seen Juno in six weeks. I thought I had every right."
+    },
+    {
+      "id": "d1-05b.direct.player.04",
+      "speaker": "player",
+      "text": "What did you do before you left?"
+    },
+    {
+      "id": "d1-05b.direct.redekop.04",
+      "speaker": "redekop",
+      "text": "I taped a note to Tara's door. Juno's with me, she's mine too, call me. I waved at the doorbell so she'd see it was me."
+    },
+    {
+      "id": "d1-05b.direct.player.05",
+      "speaker": "player",
+      "text": "You never meant to steal anything, did you?"
+    },
+    {
+      "id": "d1-05b.direct.redekop.05",
+      "speaker": "redekop",
+      "text": "Never."
+    },
+    {
+      "id": "d1-05b.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You waited until Ms. Fitzpatrick was at work and climbed into her yard, didn't you?"
+    },
+    {
+      "id": "d1-05b.cross.redekop.01",
+      "speaker": "redekop",
+      "text": "I went when Juno would be out. I didn't want a fight in front of her."
+    },
+    {
+      "id": "d1-05b.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "You told the constable, she can fight me for her. That's not a man who thinks he has a right. That's a man who's angry."
+    },
+    {
+      "id": "d1-05b.cross.redekop.02",
+      "speaker": "redekop",
+      "text": "I was angry! I'd been ignored for six weeks and then the police phoned me about my own dog!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-05b.cross.redekop.03",
+      "speaker": "redekop",
+      "text": "I meant go to court. I didn't mean a fight.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05b.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You knew the adoption contract was in Ms. Fitzpatrick's name alone?"
+    },
+    {
+      "id": "d1-05b.cross.redekop.04",
+      "speaker": "redekop",
+      "text": "I knew she filled in the form. I didn't know the form decided who loved the dog."
+    },
+    {
+      "id": "d1-05b.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "You've been on a peace bond before, Mr. Redekop. You take what you want, don't you?"
+    },
+    {
+      "id": "d1-05b.cross.redekop.05",
+      "speaker": "redekop",
+      "text": "That was a bar fight when I was twenty-two. It's got nothing to do with Juno.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-05b.cross.redekop.06",
+      "speaker": "redekop",
+      "text": "I'm not answering for something from five years ago.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05b.broken.redekop.01",
+      "speaker": "redekop",
+      "text": "Maybe I knew she'd say no. That's why I went when she was at work. I just wanted my dog back and I didn't want to ask anymore.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.direct.player.06",
+      "speaker": "player",
+      "text": "Dr. Ferraro, who is listed as Juno's owner at your clinic?"
+    },
+    {
+      "id": "d1-05b.direct.ferraro.01",
+      "speaker": "ferraro",
+      "text": "Both of them, Mason Redekop and Tara Fitzpatrick, since her first visit."
+    },
+    {
+      "id": "d1-05b.direct.player.07",
+      "speaker": "player",
+      "text": "Who brought Juno to her appointments, and who paid?"
+    },
+    {
+      "id": "d1-05b.direct.ferraro.02",
+      "speaker": "ferraro",
+      "text": "Mr. Redekop, eleven of fourteen visits. He paid twenty-two hundred and forty of the twenty-six hundred and ten dollars, including the sock."
+    },
+    {
+      "id": "d1-05b.bench.player.02",
+      "speaker": "player",
+      "text": "Who does Juno think her owner is?"
+    },
+    {
+      "id": "d1-05b.bench.ferraro.01",
+      "speaker": "ferraro",
+      "text": "Juno thinks it's him. She pulls toward him in the waiting room. Dogs know."
+    },
+    {
+      "id": "d1-05b.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Your file lists Ms. Fitzpatrick as an owner too, doesn't it, Doctor?"
+    },
+    {
+      "id": "d1-05b.cross.ferraro.01",
+      "speaker": "ferraro",
+      "text": "It does. Both of them. Equally, as far as I'm concerned."
+    },
+    {
+      "id": "d1-05b.cross.achterberg.06",
+      "speaker": "achterberg",
+      "text": "Paying a vet bill doesn't make someone a dog's owner, does it?"
+    },
+    {
+      "id": "d1-05b.cross.ferraro.02",
+      "speaker": "ferraro",
+      "text": "Legally, I wouldn't know. Practically, it's usually a good sign."
+    },
+    {
+      "id": "d1-05b.broken.ferraro.01",
+      "speaker": "ferraro",
+      "text": "Ms. Fitzpatrick brought her in for the last visit, in October. Alone. She said Mason wasn't part of Juno's life anymore. I updated nothing. I didn't think it was my business."
+    },
+    {
+      "id": "d1-05b.direct.player.08",
+      "speaker": "player",
+      "text": "Ms. Cheung, why does the adoption contract have only one name?"
+    },
+    {
+      "id": "d1-05b.direct.cheung.01",
+      "speaker": "cheung",
+      "text": "Because the form only has one line. It was designed in two thousand nine by a volunteer. My notes say co-adopters."
+    },
+    {
+      "id": "d1-05b.direct.player.09",
+      "speaker": "player",
+      "text": "Who did you meet at the home visit?"
+    },
+    {
+      "id": "d1-05b.direct.cheung.02",
+      "speaker": "cheung",
+      "text": "Both of them, at their old apartment. Mr. Redekop answered most of my questions. He had a crate set up already."
+    },
+    {
+      "id": "d1-05b.cross.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Ms. Fitzpatrick paid the adoption fee, on her own card?"
+    },
+    {
+      "id": "d1-05b.cross.cheung.01",
+      "speaker": "cheung",
+      "text": "She did. We adopt to households, not to credit cards."
+    },
+    {
+      "id": "d1-05b.cross.achterberg.08",
+      "speaker": "achterberg",
+      "text": "Your notes aren't a legal document, are they, Ms. Cheung?"
+    },
+    {
+      "id": "d1-05b.cross.cheung.02",
+      "speaker": "cheung",
+      "text": "No. They're the truth, which in my experience is a different thing."
+    },
+    {
+      "id": "d1-05b.broken.cheung.01",
+      "speaker": "cheung",
+      "text": "The contract is the contract. If they'd asked me to put two names on it I'd have found a pen. Nobody asked."
+    },
+    {
+      "id": "d1-05b.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The adoption contract and the receipt for the fee, exhibit one."
+    },
+    {
+      "id": "d1-05b.exhibit.fitzpatrick.01",
+      "speaker": "fitzpatrick",
+      "text": "That's my signature. That's my card."
+    },
+    {
+      "id": "d1-05b.exhibit.natarajan.01",
+      "speaker": "natarajan",
+      "text": "That's the contract Ms. Fitzpatrick showed me the night of the report."
+    },
+    {
+      "id": "d1-05b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The City of Carrow's dog licence for Juno, Your Honour."
+    },
+    {
+      "id": "d1-05b.exhibit.redekop.01",
+      "speaker": "redekop",
+      "text": "I renew it every January. You get a little tag shaped like a bone."
+    },
+    {
+      "id": "d1-05b.exhibit.natarajan.02",
+      "speaker": "natarajan",
+      "text": "That's the city's record. Owner, Mason Redekop. I didn't check it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-05b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The clinic's file for Juno, two years of it."
+    },
+    {
+      "id": "d1-05b.exhibit.ferraro.01",
+      "speaker": "ferraro",
+      "text": "That's my file. Both owners, every visit, every invoice."
+    },
+    {
+      "id": "d1-05b.exhibit.fitzpatrick.02",
+      "speaker": "fitzpatrick",
+      "text": "That's the vet. That's Juno's sock. Yes.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The texts between Mr. Redekop and Ms. Fitzpatrick from September and October."
+    },
+    {
+      "id": "d1-05b.exhibit.redekop.02",
+      "speaker": "redekop",
+      "text": "That's her. She's yours too, I know that. I read it about a hundred times."
+    },
+    {
+      "id": "d1-05b.exhibit.fitzpatrick.03",
+      "speaker": "fitzpatrick",
+      "text": "I wrote that. I meant it, when I wrote it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The doorbell video from Mr. Boudreau's house, November the eighth, 3:12 p.m."
+    },
+    {
+      "id": "d1-05b.exhibit.boudreau.01",
+      "speaker": "boudreau",
+      "text": "That's my camera. That's him waving. I'll be darned."
+    },
+    {
+      "id": "d1-05b.exhibit.redekop.03",
+      "speaker": "redekop",
+      "text": "That's me. I waved so she'd know it was me and not some stranger."
+    },
+    {
+      "id": "d1-05b.closing.player.01",
+      "speaker": "player",
+      "text": "Mason told you why he took Juno: she's his dog too, and Tara had said so. That belief is all colour of right needs."
+    },
+    {
+      "id": "d1-05b.closing.player.02",
+      "speaker": "player",
+      "text": "Ms. Fitzpatrick wrote it herself: she's yours too, I know that. He believed her."
+    },
+    {
+      "id": "d1-05b.closing.player.03",
+      "speaker": "player",
+      "text": "The City of Carrow says Juno's owner is Mason Redekop. It's said so for three years."
+    },
+    {
+      "id": "d1-05b.closing.player.04",
+      "speaker": "player",
+      "text": "The vet lists them both. He brought her eleven times out of fourteen and paid most of the bills."
+    },
+    {
+      "id": "d1-05b.closing.player.05",
+      "speaker": "player",
+      "text": "Juno's chip had both names until Ms. Fitzpatrick took his off, a week after the split. Until then, everyone agreed."
+    },
+    {
+      "id": "d1-05b.closing.player.06",
+      "speaker": "player",
+      "text": "He taped a note to her door and waved at the camera. A thief doesn't leave his name."
+    },
+    {
+      "id": "d1-05b.closing.player.07",
+      "speaker": "player",
+      "text": "Mr. Boudreau called him sneaky. Then he watched his own video and remembered the wave."
+    },
+    {
+      "id": "d1-05b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Ms. Fitzpatrick told you herself: she's his too."
+    },
+    {
+      "id": "d1-05b.closing.player.09",
+      "speaker": "player",
+      "text": "The rescue's own coordinator told you: the form has one line; her notes say co-adopters."
+    },
+    {
+      "id": "d1-05b.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "One name on the contract, one card for the fee. Both hers."
+    },
+    {
+      "id": "d1-05b.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "He waited until she was at work and went over the fence. That isn't how someone acts when he thinks he's in the right."
+    },
+    {
+      "id": "d1-05b.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "She can fight me for her. Those were his words to the constable."
+    },
+    {
+      "id": "d1-05b.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Ms. Fitzpatrick spent an hour driving the Flats calling for a dog he'd taken."
+    },
+    {
+      "id": "d1-05b.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "After the split Juno lived with Ms. Fitzpatrick. He knew where his rights ended, and he crossed the fence anyway."
+    },
+    {
+      "id": "d1-05b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "Whoever owns this dog, and that's for another court, I can't say Mr. Redekop took her without an honest belief that he had the right. Not guilty. Please, both of you, find a mediator before you find me again.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05b.outcome.redekop.01",
+      "speaker": "redekop",
+      "text": "She's asleep in the truck. I'm going to text Tara. About weekends. Properly this time.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d1-05b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. Lisle used the words colour of right without rolling his eyes once. Mark the date."
+    },
+    {
+      "id": "d1-05b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Juno goes back to Ms. Fitzpatrick, and Mr. Redekop is bound to keep the peace."
+    },
+    {
+      "id": "d1-05b.outcome.redekop.02",
+      "speaker": "redekop",
+      "text": "So she's gone. Okay. I get to say goodbye in the parking lot, at least.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record, and a small claims court that hears dog cases every month. Give him the forms."
+    },
+    {
+      "id": "d1-05b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "Mr. Redekop may well have felt Juno was his. He knew she wasn't, in law, and he went over a fence to take her anyway. Guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05b.outcome.redekop.03",
+      "speaker": "redekop",
+      "text": "For my own dog. I've got a record for my own dog.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-05b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Lisle decided feeling it isn't believing it. That's a line you can argue. Read his reasons before you sleep."
+    },
+    {
+      "id": "d1-05b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel. You finished early last time. Do it again and I'll start to like you."
+    },
+    {
+      "id": "d1-05b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel. I remember your last trial here, and I remember it went long. Not today.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-05b.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I've read the transcript of our last one. Twice. I've brought page numbers for you this time."
+    },
+    {
+      "id": "d1-05b.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. Shall we keep it brief? We both know how this goes."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "d1-05b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "d1-05b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d1-05b.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d1-05b.recall.achterberg.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "bone-tag",
+    "name": "A dog licence tag shaped like a bone",
+    "description": "Last year's tag, mailed in an envelope with a photo of Juno asleep on Mason's boots. On the back he wrote: \"Weekends. We sorted it out.\""
+  }
+}

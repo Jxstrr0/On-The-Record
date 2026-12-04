@@ -294,6 +294,13 @@ export interface Recall {
   lines: string[];
 }
 
+/** A version of the intake scene for a career that remembers something different (`CaseFile.intake.variants`). */
+export interface IntakeVariant {
+  requires?: Requires;
+  unless?: Requires;
+  lines: string[];
+}
+
 /** What the recurring cast remembers going into a case (game/rules/memory.ts). */
 export interface Memory {
   /** Ids both sides know: "memory:<cast id>:<tag>", "past:<case id>:<outcome>". */
@@ -337,6 +344,14 @@ export interface CaseFile {
     prepDays: number;
     /** The intake scene: the file handed over, the first meeting. */
     lines?: string[];
+    /**
+     * Other versions of the intake scene for careers that remember something
+     * different: the first whose `requires` all hold and whose `unless` none
+     * hold plays instead of `lines`. Use it when the briefing assumes an
+     * earlier case the player may have passed to a colleague (stages 1 and 2
+     * offer two files a slot), e.g. `"unless": ["past:d1-02-bottom-rack"]`.
+     */
+    variants?: IntakeVariant[];
   };
   /**
    * Scenes after the verdict or deal, by the player's outcome. `withdrawn`

@@ -18,6 +18,19 @@
       "d2-04.intake.player.01",
       "d2-04.intake.amadi.02",
       "d2-04.intake.amadi.03"
+    ],
+    "variants": [
+      {
+        "unless": [
+          "past:d1-02-bottom-rack"
+        ],
+        "lines": [
+          "d2-04.intake.amadi.04",
+          "d2-04.intake.player.02",
+          "d2-04.intake.amadi.02",
+          "d2-04.intake.amadi.03"
+        ]
+      }
     ]
   },
   "outcomes": {
@@ -1257,6 +1270,16 @@
       "id": "d2-04.intake.amadi.03",
       "speaker": "amadi",
       "text": "It's seventeen hundred dollars. To an eighteen-year-old it's rent and the first month of college. Take it as seriously as a murder."
+    },
+    {
+      "id": "d2-04.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Kieran Bly phoned the office. The self-checkout attendant from the Pelletier trial, Ruiz's file. Ruiz is in Greyhorn all month, so it's yours."
+    },
+    {
+      "id": "d2-04.intake.player.02",
+      "speaker": "player",
+      "text": "The kid who voided the heater? Ruiz told that story for a week."
     },
     {
       "id": "d2-04.outcome.okafor.01",

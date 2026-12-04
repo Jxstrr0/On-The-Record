@@ -4,6 +4,7 @@
 // found, every lead can be reached within the prep days, and ids are unique.
 // Run by tests/cases.test.ts on every case in cases/.
 
+import { GROUNDS } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import type { CaseFile, Requires } from './types.ts';
 
@@ -131,6 +132,10 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     ...c.witnesses.flatMap((w) => [...(w.requires ?? []), ...w.direct.flatMap((t) => t.requires ?? []), ...w.cross.flatMap((x) => [...(x.requires ?? []), ...(x.after ? [x.after] : [])])]),
     ...c.evidence.flatMap((e) => e.requires ?? []),
   ];
+  // Every objection is on one of the four grounds the court knows (the judge's lines and reasons are written for those).
+  const ground = (objection: string | undefined, at: string): void => {
+    if (objection !== undefined && !(GROUNDS as string[]).includes(objection)) err(`${at} objects on "${objection}", which isn't a ground (${GROUNDS.join(', ')})`);
+  };
   const bench = (id: string, objection: string | undefined, at: string): void => {
     if (!objection) err(`${at} is bench-only, so it must be improper on a ground ("objection")`);
     if (careerNeeds.includes(`said:${id}`)) err(`${at} is bench-only, but something else needs "said:${id}"`);
@@ -151,6 +156,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
       effects(t.effects, at);
       reqs(t.requires, partyKnows(w.calledBy), at);
       excl(t.excludedBy, at);
+      ground(t.objection, at);
       if (t.bench) bench(t.id, t.objection, at);
     }
     for (const x of w.cross) {
@@ -161,6 +167,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
       effects(x.effects, at);
       reqs(x.requires, partyKnows(crosser), at);
       excl(x.excludedBy, at);
+      ground(x.objection, at);
       if (x.bench) {
         bench(x.id, x.objection, at);
         if (x.kind !== 'question') err(`${at} is bench-only, so it must be a plain question (not a ${x.kind})`);
@@ -304,6 +311,14 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   if (c.lesser) for (const i of c.lesser.issues) if (!issues.has(i)) err(`The lesser offence names "${i}", which isn't an issue`);
 
   needLines(c.intake.lines, 'The intake');
+  for (const [i, v] of (c.intake.variants ?? []).entries()) {
+    const at = `Intake variant ${i + 1}`;
+    if (!v.lines.length) err(`${at} has no lines`);
+    needLines(v.lines, at);
+    reqs(v.requires, fromInvestigation, at);
+    reqs(v.unless, fromInvestigation, `${at} (unless)`);
+    if (![...(v.requires ?? []), ...(v.unless ?? [])].some(fromCareer)) warn(`${at} names no memory or past-case id, so it always or never plays`);
+  }
   for (const [i, r] of (c.recall ?? []).entries()) {
     const at = `Recall scene ${i + 1} (${r.at})`;
     if (!['intake', 'trial', 'result'].includes(r.at)) err(`${at} plays at "${r.at}"; use intake, trial or result`);

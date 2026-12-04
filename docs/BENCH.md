@@ -88,7 +88,7 @@ Voicing them would be a separate quote and a separate yes from Kelbo
 
 - Promotion to the next court comes from a record that holds up on appeal,
   using the same promotion rules as the career (`game/rules/promotion.ts`):
-  70% of the points on offer (raised from the career's half in 0.99.6.0,
+  70% of the points on offer (raised from the career’s half in 0.99.8.0,
   section 13), and the last case of the court upheld.
 - Once a court is reached, every case in it can be sat again for practice,
   as career cases can.
@@ -406,7 +406,7 @@ Each step is its own pull request, merged on green:
    result) and appeals from other judges in `game/ui/review-screen.ts`. The
    sitting in progress saves after every call. Every call's buttons look
    the same, so the screen never hints at the right one. The chair's
-   counsel wears the other look. **Finished (0.99.6.0)**: the reason
+   counsel wears the other look. **Finished (0.99.8.0)**: the reason
    picked after each ruling (section 3) and the careful judge tuned to
    about 9 in 10 (below).
 8. 3D: the bench camera in each courtroom, the player in robes, chambers.
@@ -431,7 +431,7 @@ Each step is its own pull request, merged on green:
 - **Writing cases for judges.** Bench mode reuses the 94 cases; none are
   written only for it.
 
-## 13. Finishing touches (0.99.6.0)
+## 13. Finishing touches (0.99.8.0)
 
 Kelbo's call (4 December 2026): finish Bench mode before the writing pass.
 
@@ -451,7 +451,7 @@ Kelbo's call (4 December 2026): finish Bench mode before the writing pass.
   on the same few seeds, so each appeal's roll was shared by every case;
   with the game's own seeds (one per case) a careful judge stood 74% of
   the time, not 82%. Four changes, each from how an appeal court or a
-  judge really works, brought it to 88% and a random judge to 31% (its 3
+  judge really works, brought it to 88% and a random judge to 32% (its 3
   in 10 target), over 20 sittings of every case:
   1. The model charge: the charge screen starts with what every jury
      hears ticked (the burden, the elements, the lesser offence when
@@ -471,8 +471,8 @@ Kelbo's call (4 December 2026): finish Bench mode before the writing pass.
   Provincial Court on time 6 careers in 10. The bench now has its own
   bar, 70% (`TUNING.bench.promotionShare`): over ten careers each, a
   careful judge still moves up out of Provincial Court at the review
-  every time (and out of King's Bench 8 times in 10, as before), an
-  average one 6 times in 10, a random one once.
+  every time (and out of King's Bench 9 times in 10, as before), an
+  average one 5 times in 10, a random one never.
 
   An appeal from other judges whose errors only add up together is now
   scored at the strength of the whole (a vote to allow on any of its

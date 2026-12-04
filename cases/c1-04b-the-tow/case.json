@@ -1,0 +1,2092 @@
+{
+  "id": "c1-04b-the-tow",
+  "title": "R. v. Kovacs",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Assault with a weapon (bear spray)",
+    "summary": "In the lot behind the Tamblyn Road strip in Calder Heights, tow driver Troy Sawchyn was hooking up Dani Kovacs's car for parking past the two-hour limit when she came out of the pharmacy. They argued over the fee and her son's car seat. She sprayed him in the face with bear spray. He spent the night in emergency with burns to both eyes. Dani, 41, says he blocked her door and she was afraid of him.",
+    "client": "kovacs",
+    "prepDays": 4,
+    "lines": [
+      "c1-04b.intake.crake.01",
+      "c1-04b.intake.crake.02",
+      "c1-04b.intake.player.01",
+      "c1-04b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-04b.outcome.bergeron.01",
+      "c1-04b.outcome.sawchyn.01",
+      "c1-04b.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-04b.outcome.bergeron.02",
+      "c1-04b.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-04b.outcome.bergeron.03",
+      "c1-04b.outcome.sawchyn.02",
+      "c1-04b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-04b.outcome.bergeron.04",
+      "c1-04b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "kovacs",
+      "name": "Dani Kovacs",
+      "role": "the accused, 41, home-care aide"
+    },
+    {
+      "id": "sawchyn",
+      "name": "Troy Sawchyn",
+      "role": "the complainant, 38, tow truck driver, Sabre Towing"
+    },
+    {
+      "id": "sadeghi",
+      "name": "Hamid Sadeghi",
+      "role": "a bystander, 17, works at the noodle shop in the strip"
+    },
+    {
+      "id": "whitecalf",
+      "name": "Constable Carys Whitecalf",
+      "role": "Carrow Police Service, patrol"
+    },
+    {
+      "id": "kalyniuk",
+      "name": "Marnie Kalyniuk",
+      "role": "the accused's friend and coworker"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "fact:blocked",
+      "fact:called-911",
+      "fact:cash"
+    ],
+    "themes": [
+      {
+        "id": "blocked",
+        "label": "Between a mother and her son's seat",
+        "issues": [
+          "threat"
+        ],
+        "lines": [
+          "c1-04b.opening.feist.01"
+        ]
+      },
+      {
+        "id": "words",
+        "label": "\"See what happens\"",
+        "issues": [
+          "threat",
+          "toofar"
+        ],
+        "lines": [
+          "c1-04b.opening.feist.02"
+        ]
+      },
+      {
+        "id": "once",
+        "label": "One burst, then she called 911",
+        "issues": [
+          "toofar"
+        ],
+        "lines": [
+          "c1-04b.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "spray",
+      "name": "The spray",
+      "question": "Did she spray him in the face with bear spray?",
+      "start": 82
+    },
+    {
+      "id": "threat",
+      "name": "No real threat",
+      "question": "Was there no real threat to her when she sprayed him?",
+      "start": 80
+    },
+    {
+      "id": "toofar",
+      "name": "Too far",
+      "question": "Was bear spray to the face more than the moment called for?",
+      "start": 76
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "truck-camera",
+        "label": "Get the tow truck's rear camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Sabre Towing puts a camera on the back of every truck, mostly to win arguments like this one.",
+        "summary": "No sound. Troy hooks the car. Dani comes out at a run, opens the back door and leans in for the car seat. Troy steps over and puts his hand on the door frame, above her. She straightens up with the canister already in her hand and sprays him from about a metre. She steps back, puts the spray down on the roof, and phones someone.",
+        "reveals": [
+          "ev:tow-camera",
+          "fact:canister-ready"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:hand-on-door"
+          ],
+          "note": "The tow truck camera: Mr. Sawchyn's hand is on her car's door frame, between her and the street, when she sprays."
+        },
+        "lines": [
+          "c1-04b.lead.player.01"
+        ]
+      },
+      {
+        "id": "ask-whitecalf",
+        "label": "Ask Constable Whitecalf what Dani said",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The first officer on scene hears things before a lawyer can stop them.",
+        "summary": "Dani was crying and had already called 911 herself. She told Whitecalf: \"He had it coming. They robbed me last time.\" A minute later: \"He wouldn't let me get Eli's seat.\"",
+        "reveals": [
+          "fact:had-it-coming"
+        ],
+        "lines": [
+          "c1-04b.lead.whitecalf.01",
+          "c1-04b.lead.whitecalf.02"
+        ]
+      },
+      {
+        "id": "find-filmer",
+        "label": "Find the teenager who filmed it",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody in the noodle shop window had a phone up. Somebody always does.",
+        "summary": "Hamid Sadeghi, 17, started filming four seconds before the spray. On the audio, Troy says: \"Two-eighty cash or it goes. Touch that car again and see what happens.\" Dani shouts: \"My son's seat is in there!\" Then the spray, and Troy screaming.",
+        "reveals": [
+          "ev:phone-video"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:his-words"
+          ],
+          "note": "Hamid Sadeghi's video: Mr. Sawchyn says \"Touch that car again and see what happens\" four seconds before the spray."
+        },
+        "lines": [
+          "c1-04b.lead.sadeghi.01",
+          "c1-04b.lead.sadeghi.02"
+        ]
+      },
+      {
+        "id": "meet-sawchyn",
+        "label": "Meet Troy Sawchyn",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has a patch over one eye and opinions about the other.",
+        "summary": "Troy says Dani came at him screaming and reached into his truck's tow controls, not her car. He admits he asked for cash and \"might've said something\". He has had one complaint from a driver he towed, last year, who said Troy grabbed his arm. No charge was laid.",
+        "reveals": [
+          "fact:cash"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:prior-complaint"
+          ],
+          "note": "A 2025 complaint against Mr. Sawchyn by another driver, who said Troy grabbed his arm during a tow. No charge was laid."
+        },
+        "lines": [
+          "c1-04b.lead.sawchyn.01",
+          "c1-04b.lead.player.02",
+          "c1-04b.lead.sawchyn.02"
+        ]
+      },
+      {
+        "id": "hospital",
+        "label": "Get Troy's emergency record",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Bear spray is made for bears. The record will say what it does to a person.",
+        "summary": "Chemical burns to both corneas. Eyes flushed for ninety minutes. Off work three days. The doctor's note: \"Sprayed at close range, full face.\"",
+        "reveals": [
+          "ev:er-record"
+        ],
+        "lines": [
+          "c1-04b.lead.player.03"
+        ]
+      },
+      {
+        "id": "trace-spray",
+        "label": "Find out where she got the spray",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Bear spray isn't something most people keep for a trip to the pharmacy.",
+        "summary": "Dani bought the canister at Dunlop Outfitters on October 9, two days after Sabre Towing took her car from the same lot and charged her $340 to get it back. On the receipt there's a handwritten note from the clerk: \"for tow guys lol\".",
+        "reveals": [
+          "ev:receipt",
+          "fact:earlier-tow"
+        ],
+        "lines": [
+          "c1-04b.lead.player.04"
+        ]
+      },
+      {
+        "id": "canvass",
+        "label": "Canvass the stores in the strip",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A pharmacy, a noodle shop, a vape store, a tax preparer.",
+        "summary": "Nobody in the pharmacy, the vape store or the tax office saw anything. The noodle shop owner saw his employee filming and told him to get back to work.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-04b.lead.player.05"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-complaint",
+      "label": "Keep out the old complaint against Troy",
+      "argument": "The defence wants to tell the court that another driver once complained Troy grabbed his arm. Dani had never heard of it, no charge was laid, and one complaint doesn't show a violent man. Needs to know about the complaint.",
+      "requires": [
+        "fact:prior-complaint"
+      ],
+      "grantedLines": [
+        "c1-04b.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "c1-04b.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to simple assault",
+    "result": "Plea to simple assault; conditional discharge",
+    "terms": "Dani pleads guilty to simple assault, not assault with a weapon. Conditional discharge, probation for a year, no weapons, and she pays Troy's lost wages. No conviction once she finishes probation.",
+    "pressure": {
+      "ids": [
+        "ev:receipt",
+        "fact:had-it-coming",
+        "ev:er-record",
+        "ev:tow-camera"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-04b.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-spray",
+      "label": "A car seat is not a reason to blind a man",
+      "summary": "Troy never touched Dani. He put a hand on a door frame. She came up out of that car with the canister already in her hand, and gave a man a full-face burst of bear spray from a metre away.",
+      "themes": [
+        {
+          "id": "never-touched",
+          "label": "He never touched her",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "c1-04b.opening.player.01"
+          ]
+        },
+        {
+          "id": "ready",
+          "label": "The canister was already in her hand",
+          "issues": [
+            "threat",
+            "toofar"
+          ],
+          "lines": [
+            "c1-04b.opening.player.02"
+          ]
+        },
+        {
+          "id": "options",
+          "label": "She had other choices",
+          "issues": [
+            "toofar"
+          ],
+          "lines": [
+            "c1-04b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-grudge",
+      "label": "She bought it for tow drivers",
+      "requires": [
+        "ev:receipt"
+      ],
+      "shift": {
+        "threat": 4
+      },
+      "summary": "Two days after Sabre Towing took her car from the same lot, Dani bought bear spray, and the clerk wrote on the receipt what it was for. When it happened again, she used it, and told the officer he had it coming.",
+      "themes": [
+        {
+          "id": "receipt",
+          "label": "\"For tow guys\"",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "c1-04b.opening.player.04"
+          ]
+        },
+        {
+          "id": "had-it-coming",
+          "label": "\"He had it coming\"",
+          "issues": [
+            "threat",
+            "toofar"
+          ],
+          "lines": [
+            "c1-04b.opening.player.05"
+          ]
+        },
+        {
+          "id": "last-time",
+          "label": "This was about last time",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "c1-04b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-injury",
+      "label": "Burns to both eyes",
+      "requires": [
+        "ev:er-record"
+      ],
+      "shift": {
+        "toofar": 2
+      },
+      "summary": "Bear spray is made to stop a grizzly. Dani used a full burst on a man's face from a metre away, and he spent ninety minutes having his eyes flushed. Whatever she felt, that was too much.",
+      "themes": [
+        {
+          "id": "corneas",
+          "label": "Burns to both corneas",
+          "issues": [
+            "spray",
+            "toofar"
+          ],
+          "lines": [
+            "c1-04b.opening.player.07"
+          ]
+        },
+        {
+          "id": "grizzly",
+          "label": "Made to stop a bear",
+          "issues": [
+            "toofar"
+          ],
+          "lines": [
+            "c1-04b.opening.player.08"
+          ]
+        },
+        {
+          "id": "a-car",
+          "label": "Over a car seat and a fee",
+          "issues": [
+            "toofar"
+          ],
+          "lines": [
+            "c1-04b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sawchyn",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "saw-spray",
+          "topic": "Being sprayed",
+          "lines": [
+            "c1-04b.direct.player.01",
+            "c1-04b.direct.sawchyn.01"
+          ],
+          "effects": {
+            "spray": 7
+          }
+        },
+        {
+          "id": "saw-hand",
+          "topic": "His hand on the door",
+          "lines": [
+            "c1-04b.direct.player.02",
+            "c1-04b.direct.sawchyn.02"
+          ],
+          "effects": {
+            "threat": 6
+          }
+        },
+        {
+          "id": "saw-after",
+          "topic": "The hospital",
+          "lines": [
+            "c1-04b.direct.player.03",
+            "c1-04b.direct.sawchyn.03"
+          ],
+          "effects": {
+            "toofar": 5
+          }
+        },
+        {
+          "id": "saw-bench-crazy",
+          "topic": "What she was like",
+          "lines": [
+            "c1-04b.bench.player.01",
+            "c1-04b.bench.sawchyn.01"
+          ],
+          "effects": {
+            "threat": 6
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "saw-words",
+          "kind": "question",
+          "topic": "\"See what happens\"",
+          "lines": [
+            "c1-04b.cross.feist.01",
+            "c1-04b.cross.sawchyn.01"
+          ],
+          "effects": {
+            "threat": -6
+          },
+          "requires": [
+            "fact:his-words"
+          ]
+        },
+        {
+          "id": "saw-cash",
+          "kind": "question",
+          "topic": "Two-eighty cash",
+          "lines": [
+            "c1-04b.cross.feist.02",
+            "c1-04b.cross.sawchyn.02"
+          ],
+          "effects": {
+            "threat": -3,
+            "toofar": -2
+          },
+          "requires": [
+            "fact:cash"
+          ]
+        },
+        {
+          "id": "saw-arm",
+          "kind": "press",
+          "topic": "The driver whose arm he grabbed",
+          "lines": [
+            "c1-04b.cross.feist.03",
+            "c1-04b.cross.sawchyn.03"
+          ],
+          "effects": {
+            "threat": -5
+          },
+          "composure": 40,
+          "requires": [
+            "fact:prior-complaint"
+          ],
+          "excludedBy": "exclude-complaint",
+          "holdLines": [
+            "c1-04b.cross.sawchyn.04"
+          ]
+        },
+        {
+          "id": "saw-size",
+          "kind": "question",
+          "topic": "His size",
+          "lines": [
+            "c1-04b.cross.feist.04",
+            "c1-04b.cross.sawchyn.05"
+          ],
+          "effects": {
+            "threat": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": -5
+        },
+        "lines": [
+          "c1-04b.broken.sawchyn.01"
+        ]
+      }
+    },
+    {
+      "id": "sadeghi",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 75,
+      "requires": [
+        "lead:find-filmer"
+      ],
+      "direct": [
+        {
+          "id": "sad-saw",
+          "topic": "What he saw",
+          "lines": [
+            "c1-04b.direct.player.04",
+            "c1-04b.direct.sadeghi.01"
+          ],
+          "effects": {
+            "spray": 5,
+            "threat": 4
+          }
+        },
+        {
+          "id": "sad-before",
+          "topic": "Before the spray",
+          "lines": [
+            "c1-04b.direct.player.05",
+            "c1-04b.direct.sadeghi.02"
+          ],
+          "effects": {
+            "threat": 5
+          }
+        },
+        {
+          "id": "sad-bench-felt",
+          "topic": "How scared she was",
+          "lines": [
+            "c1-04b.bench.player.02",
+            "c1-04b.bench.sadeghi.01"
+          ],
+          "effects": {
+            "threat": -1,
+            "toofar": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "sad-start",
+          "kind": "question",
+          "topic": "When he started filming",
+          "lines": [
+            "c1-04b.cross.feist.05",
+            "c1-04b.cross.sadeghi.01"
+          ],
+          "effects": {
+            "threat": -4
+          }
+        },
+        {
+          "id": "sad-close",
+          "kind": "question",
+          "topic": "How close Troy was",
+          "lines": [
+            "c1-04b.cross.feist.06",
+            "c1-04b.cross.sadeghi.02"
+          ],
+          "effects": {
+            "threat": -4
+          },
+          "requires": [
+            "fact:hand-on-door"
+          ]
+        },
+        {
+          "id": "sad-heard",
+          "kind": "question",
+          "topic": "What Troy said",
+          "lines": [
+            "c1-04b.cross.feist.07",
+            "c1-04b.cross.sadeghi.03"
+          ],
+          "effects": {
+            "threat": -5
+          },
+          "requires": [
+            "fact:his-words"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": -3
+        },
+        "lines": [
+          "c1-04b.broken.sadeghi.01"
+        ]
+      }
+    },
+    {
+      "id": "whitecalf",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "whi-scene",
+          "topic": "The scene",
+          "lines": [
+            "c1-04b.direct.player.06",
+            "c1-04b.direct.whitecalf.01"
+          ],
+          "effects": {
+            "spray": 4
+          }
+        },
+        {
+          "id": "whi-said",
+          "topic": "What the accused said",
+          "lines": [
+            "c1-04b.direct.player.07",
+            "c1-04b.direct.whitecalf.02"
+          ],
+          "effects": {
+            "threat": 7,
+            "toofar": 4
+          },
+          "requires": [
+            "fact:had-it-coming"
+          ]
+        },
+        {
+          "id": "whi-canister",
+          "topic": "The canister",
+          "lines": [
+            "c1-04b.direct.player.08",
+            "c1-04b.direct.whitecalf.03"
+          ],
+          "effects": {
+            "toofar": 5
+          }
+        },
+        {
+          "id": "whi-bench-plan",
+          "topic": "Whether she planned it",
+          "lines": [
+            "c1-04b.bench.player.03",
+            "c1-04b.bench.whitecalf.01"
+          ],
+          "effects": {
+            "threat": 6
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "whi-911",
+          "kind": "question",
+          "topic": "Who called 911",
+          "lines": [
+            "c1-04b.cross.feist.08",
+            "c1-04b.cross.whitecalf.01"
+          ],
+          "effects": {
+            "toofar": -5
+          },
+          "requires": [
+            "fact:called-911"
+          ]
+        },
+        {
+          "id": "whi-seat",
+          "kind": "question",
+          "topic": "The car seat",
+          "lines": [
+            "c1-04b.cross.feist.09",
+            "c1-04b.cross.whitecalf.02"
+          ],
+          "effects": {
+            "threat": -4
+          }
+        },
+        {
+          "id": "whi-crying",
+          "kind": "question",
+          "topic": "How she was",
+          "lines": [
+            "c1-04b.cross.feist.10",
+            "c1-04b.cross.whitecalf.03"
+          ],
+          "effects": {
+            "threat": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": -3
+        },
+        "lines": [
+          "c1-04b.broken.whitecalf.01"
+        ]
+      }
+    },
+    {
+      "id": "kovacs",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "kov-seat",
+          "topic": "Her son's car seat",
+          "lines": [
+            "c1-04b.direct.feist.01",
+            "c1-04b.direct.kovacs.01"
+          ],
+          "effects": {
+            "threat": -6
+          }
+        },
+        {
+          "id": "kov-afraid",
+          "topic": "Why she sprayed",
+          "lines": [
+            "c1-04b.direct.feist.02",
+            "c1-04b.direct.kovacs.02"
+          ],
+          "effects": {
+            "threat": -6,
+            "toofar": -3
+          }
+        },
+        {
+          "id": "kov-after",
+          "topic": "Afterward",
+          "lines": [
+            "c1-04b.direct.feist.03",
+            "c1-04b.direct.kovacs.03"
+          ],
+          "effects": {
+            "toofar": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kov-receipt",
+          "kind": "question",
+          "topic": "\"For tow guys\"",
+          "lines": [
+            "c1-04b.cross.player.01",
+            "c1-04b.cross.kovacs.01"
+          ],
+          "effects": {
+            "threat": 7
+          },
+          "requires": [
+            "ev:receipt"
+          ]
+        },
+        {
+          "id": "kov-coming",
+          "kind": "question",
+          "topic": "\"He had it coming\"",
+          "lines": [
+            "c1-04b.cross.player.02",
+            "c1-04b.cross.kovacs.02"
+          ],
+          "effects": {
+            "threat": 7,
+            "toofar": 4
+          },
+          "requires": [
+            "fact:had-it-coming"
+          ]
+        },
+        {
+          "id": "kov-ready",
+          "kind": "press",
+          "topic": "The canister in her hand",
+          "lines": [
+            "c1-04b.cross.player.03",
+            "c1-04b.cross.kovacs.03"
+          ],
+          "effects": {
+            "threat": 6,
+            "toofar": 4
+          },
+          "composure": 35,
+          "requires": [
+            "fact:canister-ready"
+          ],
+          "holdLines": [
+            "c1-04b.cross.kovacs.04"
+          ]
+        },
+        {
+          "id": "kov-step",
+          "kind": "question",
+          "topic": "Stepping back",
+          "lines": [
+            "c1-04b.cross.player.04",
+            "c1-04b.cross.kovacs.05"
+          ],
+          "effects": {
+            "toofar": 5
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": 7,
+          "toofar": 5
+        },
+        "lines": [
+          "c1-04b.broken.kovacs.01"
+        ]
+      }
+    },
+    {
+      "id": "kalyniuk",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "kal-saw",
+          "topic": "What she saw",
+          "lines": [
+            "c1-04b.direct.feist.04",
+            "c1-04b.direct.kalyniuk.01"
+          ],
+          "effects": {
+            "threat": -5
+          }
+        },
+        {
+          "id": "kal-yell",
+          "topic": "What he said",
+          "lines": [
+            "c1-04b.direct.feist.05",
+            "c1-04b.direct.kalyniuk.02"
+          ],
+          "effects": {
+            "threat": -4
+          }
+        },
+        {
+          "id": "kal-bench-good",
+          "topic": "Dani at work",
+          "lines": [
+            "c1-04b.bench.feist.01",
+            "c1-04b.bench.kalyniuk.01"
+          ],
+          "effects": {
+            "threat": -5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "kal-oct",
+          "kind": "question",
+          "topic": "The October tow",
+          "lines": [
+            "c1-04b.cross.player.05",
+            "c1-04b.cross.kalyniuk.01"
+          ],
+          "effects": {
+            "threat": 5
+          },
+          "requires": [
+            "fact:earlier-tow"
+          ]
+        },
+        {
+          "id": "kal-far",
+          "kind": "question",
+          "topic": "Where she was standing",
+          "lines": [
+            "c1-04b.cross.player.06",
+            "c1-04b.cross.kalyniuk.02"
+          ],
+          "effects": {
+            "threat": 4
+          }
+        },
+        {
+          "id": "kal-said",
+          "kind": "press",
+          "topic": "What Dani said in October",
+          "lines": [
+            "c1-04b.cross.player.07",
+            "c1-04b.cross.kalyniuk.03"
+          ],
+          "effects": {
+            "threat": 6
+          },
+          "composure": 40,
+          "requires": [
+            "fact:earlier-tow"
+          ],
+          "holdLines": [
+            "c1-04b.cross.kalyniuk.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": 5
+        },
+        "lines": [
+          "c1-04b.broken.kalyniuk.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "tow-camera",
+      "name": "the tow truck camera",
+      "description": "Sabre Towing's rear camera, no sound: Dani leans into the back seat; Troy puts his hand on the door frame above her; she straightens with the canister in hand and sprays him; then sets it on the roof and phones.",
+      "side": "claim",
+      "through": [
+        "sawchyn",
+        "whitecalf"
+      ],
+      "effects": {
+        "spray": 5,
+        "threat": 4
+      },
+      "requires": [
+        "ev:tow-camera"
+      ],
+      "lines": [
+        "c1-04b.exhibit.player.01",
+        "c1-04b.exhibit.sawchyn.01",
+        "c1-04b.exhibit.whitecalf.01"
+      ]
+    },
+    {
+      "id": "phone-video",
+      "name": "the phone video",
+      "description": "Hamid Sadeghi's video, four seconds before the spray: \"Two-eighty cash or it goes. Touch that car again and see what happens.\" \"My son's seat is in there!\"",
+      "side": "claim",
+      "through": [
+        "sadeghi",
+        "whitecalf"
+      ],
+      "effects": {
+        "spray": 5
+      },
+      "requires": [
+        "ev:phone-video"
+      ],
+      "lines": [
+        "c1-04b.exhibit.player.02",
+        "c1-04b.exhibit.sadeghi.01",
+        "c1-04b.exhibit.whitecalf.02"
+      ]
+    },
+    {
+      "id": "er-record",
+      "name": "the emergency record",
+      "description": "Troy Sawchyn's emergency record: chemical burns to both corneas; eyes flushed for ninety minutes; three days off work; \"sprayed at close range, full face.\"",
+      "side": "claim",
+      "through": [
+        "sawchyn",
+        "whitecalf"
+      ],
+      "effects": {
+        "toofar": 7
+      },
+      "requires": [
+        "ev:er-record"
+      ],
+      "lines": [
+        "c1-04b.exhibit.player.03",
+        "c1-04b.exhibit.sawchyn.02",
+        "c1-04b.exhibit.whitecalf.03"
+      ]
+    },
+    {
+      "id": "receipt",
+      "name": "the receipt",
+      "description": "Dunlop Outfitters, October 9: one bear deterrent spray, 325 g. Handwritten by the clerk: \"for tow guys lol\". Two days after Sabre towed Dani's car from the same lot.",
+      "side": "claim",
+      "through": [
+        "whitecalf"
+      ],
+      "effects": {
+        "threat": 7
+      },
+      "requires": [
+        "ev:receipt"
+      ],
+      "lines": [
+        "c1-04b.exhibit.player.04",
+        "c1-04b.exhibit.whitecalf.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-spray",
+      "party": "claim",
+      "label": "She sprayed him in the face",
+      "issue": "spray",
+      "delta": 5,
+      "needs": [
+        "said:saw-spray"
+      ],
+      "lines": [
+        "c1-04b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-never",
+      "party": "claim",
+      "label": "He never touched her",
+      "issue": "threat",
+      "delta": 6,
+      "needs": [
+        "said:sad-before"
+      ],
+      "lines": [
+        "c1-04b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-ready",
+      "party": "claim",
+      "label": "The canister was already in her hand",
+      "issue": "threat",
+      "delta": 6,
+      "needs": [
+        "exhibit:tow-camera"
+      ],
+      "lines": [
+        "c1-04b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-receipt",
+      "party": "claim",
+      "label": "She bought it for tow drivers",
+      "issue": "threat",
+      "delta": 7,
+      "needs": [
+        "exhibit:receipt"
+      ],
+      "lines": [
+        "c1-04b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-coming",
+      "party": "claim",
+      "label": "\"He had it coming\"",
+      "issue": "threat",
+      "delta": 7,
+      "needs": [
+        "said:whi-said"
+      ],
+      "lines": [
+        "c1-04b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-eyes",
+      "party": "claim",
+      "label": "Burns to both eyes",
+      "issue": "toofar",
+      "delta": 7,
+      "needs": [
+        "exhibit:er-record"
+      ],
+      "lines": [
+        "c1-04b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-label",
+      "party": "claim",
+      "label": "\"Do not use on people\"",
+      "issue": "toofar",
+      "delta": 5,
+      "needs": [
+        "said:whi-canister"
+      ],
+      "lines": [
+        "c1-04b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "She told you herself",
+      "issue": "threat",
+      "delta": 8,
+      "needs": [
+        "broken:kovacs"
+      ],
+      "lines": [
+        "c1-04b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-words",
+      "party": "defence",
+      "label": "\"See what happens\"",
+      "issue": "threat",
+      "delta": -6,
+      "needs": [
+        "said:saw-words"
+      ],
+      "lines": [
+        "c1-04b.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-911",
+      "party": "defence",
+      "label": "She called 911 herself",
+      "issue": "toofar",
+      "delta": -5,
+      "needs": [
+        "said:whi-911"
+      ],
+      "lines": [
+        "c1-04b.closing.feist.02"
+      ]
+    },
+    {
+      "id": "d-seat",
+      "party": "defence",
+      "label": "Her son's seat",
+      "issue": "threat",
+      "delta": -4,
+      "needs": [
+        "said:kov-seat"
+      ],
+      "lines": [
+        "c1-04b.closing.feist.03"
+      ]
+    },
+    {
+      "id": "d-afraid",
+      "party": "defence",
+      "label": "She was afraid",
+      "issue": "threat",
+      "delta": -5,
+      "needs": [
+        "said:kov-afraid"
+      ],
+      "lines": [
+        "c1-04b.closing.feist.04"
+      ]
+    },
+    {
+      "id": "d-friend",
+      "party": "defence",
+      "label": "He went right up on her",
+      "issue": "threat",
+      "delta": -4,
+      "needs": [
+        "said:kal-saw"
+      ],
+      "lines": [
+        "c1-04b.closing.feist.05"
+      ]
+    },
+    {
+      "id": "d-hamid",
+      "party": "defence",
+      "label": "Right over her",
+      "issue": "threat",
+      "delta": -4,
+      "needs": [
+        "said:sad-close"
+      ],
+      "lines": [
+        "c1-04b.closing.feist.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-04b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Assault with a weapon. Bear spray, in the face, at a tow truck driver behind the Tamblyn Road strip. He was in emergency all night."
+    },
+    {
+      "id": "c1-04b.intake.crake.02",
+      "speaker": "crake",
+      "text": "She says self-defence. That means it's on us to show it wasn't, beyond a reasonable doubt. Not on her to show it was."
+    },
+    {
+      "id": "c1-04b.intake.player.01",
+      "speaker": "player",
+      "text": "And everyone in the city hates tow trucks."
+    },
+    {
+      "id": "c1-04b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Everyone, including Judge Bergeron, who once had her car towed from outside her own courthouse. Walter Feist will know that. Don't prosecute the tow truck. Prosecute the spray."
+    },
+    {
+      "id": "c1-04b.lead.player.01",
+      "speaker": "player",
+      "text": "She opens the back door, leans in. He walks over and puts his hand on the door frame, above her head. She comes up with the canister already in her hand. One long burst. Then she puts it on the roof and phones someone."
+    },
+    {
+      "id": "c1-04b.lead.whitecalf.01",
+      "speaker": "whitecalf",
+      "text": "She'd already called it in herself. She was crying, holding the canister out to me by the nozzle like it was a dead mouse."
+    },
+    {
+      "id": "c1-04b.lead.whitecalf.02",
+      "speaker": "whitecalf",
+      "text": "First thing she said was, he had it coming, they robbed me last time. Then, he wouldn't let me get Eli's seat."
+    },
+    {
+      "id": "c1-04b.lead.sadeghi.01",
+      "speaker": "sadeghi",
+      "text": "I only started when they started yelling. Four seconds, then the spray. You can hear him, though. Two-eighty cash or it goes."
+    },
+    {
+      "id": "c1-04b.lead.sadeghi.02",
+      "speaker": "sadeghi",
+      "text": "And touch that car again and see what happens. That part's pretty clear. I turned it up."
+    },
+    {
+      "id": "c1-04b.lead.sawchyn.01",
+      "speaker": "sawchyn",
+      "text": "She came out of that pharmacy like a missile. I put my hand on the door so she wouldn't take off with the car half hooked. That's my job."
+    },
+    {
+      "id": "c1-04b.lead.player.02",
+      "speaker": "player",
+      "text": "Did you tell her the fee had to be cash?"
+    },
+    {
+      "id": "c1-04b.lead.sawchyn.02",
+      "speaker": "sawchyn",
+      "text": "Machine's broken. I might've said something about cash. I might've said something else. It's a tow, people yell, I yell.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04b.lead.player.03",
+      "speaker": "player",
+      "text": "Burns to both corneas, ninety minutes of flushing, three days off work. Sprayed at close range, full face."
+    },
+    {
+      "id": "c1-04b.lead.player.04",
+      "speaker": "player",
+      "text": "October ninth, two days after Sabre towed her from the same lot. And the clerk wrote on the receipt: for tow guys, lol."
+    },
+    {
+      "id": "c1-04b.lead.player.05",
+      "speaker": "player",
+      "text": "Four stores, one employee who was filming instead of working, and nobody else who looked up."
+    },
+    {
+      "id": "c1-04b.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Ms. Kovacs knew nothing about it, and an unproven complaint about a different afternoon won't tell me what happened on this one. Excluded."
+    },
+    {
+      "id": "c1-04b.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "On a self-defence claim I'll hear about Mr. Sawchyn's past and decide what it's worth. Denied."
+    },
+    {
+      "id": "c1-04b.offer.feist.01",
+      "speaker": "feist",
+      "text": "Simple assault, a conditional discharge, and she pays his three days. You don't want Judge Bergeron watching that video of him threatening a mother, Counsel. Nobody wants that."
+    },
+    {
+      "id": "c1-04b.opening.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Sawchyn put his body between Ms. Kovacs and her son's car seat, and his hand on her door. What was she supposed to think?"
+    },
+    {
+      "id": "c1-04b.opening.feist.02",
+      "speaker": "feist",
+      "text": "He demanded cash he wasn't owed and told her to touch the car again and see what happens. That's a threat, Your Honour, from a man twice her size."
+    },
+    {
+      "id": "c1-04b.opening.feist.03",
+      "speaker": "feist",
+      "text": "One burst. Then she put the canister down and called the police herself. That's not an attacker. That's a frightened woman."
+    },
+    {
+      "id": "c1-04b.opening.player.01",
+      "speaker": "player",
+      "text": "Mr. Sawchyn never laid a finger on Ms. Kovacs. His hand was on a door frame."
+    },
+    {
+      "id": "c1-04b.opening.player.02",
+      "speaker": "player",
+      "text": "She came up out of that car with the canister already in her hand."
+    },
+    {
+      "id": "c1-04b.opening.player.03",
+      "speaker": "player",
+      "text": "She could have stepped back. She could have called 911 first, as she did after. She chose the spray."
+    },
+    {
+      "id": "c1-04b.opening.player.04",
+      "speaker": "player",
+      "text": "Two days after her last tow from that lot, she bought bear spray. For tow guys, the receipt says."
+    },
+    {
+      "id": "c1-04b.opening.player.05",
+      "speaker": "player",
+      "text": "Her first words to the officer: he had it coming. They robbed me last time."
+    },
+    {
+      "id": "c1-04b.opening.player.06",
+      "speaker": "player",
+      "text": "This wasn't fear. It was October."
+    },
+    {
+      "id": "c1-04b.opening.player.07",
+      "speaker": "player",
+      "text": "Burns to both corneas. Ninety minutes of flushing."
+    },
+    {
+      "id": "c1-04b.opening.player.08",
+      "speaker": "player",
+      "text": "That canister is made to stop a bear."
+    },
+    {
+      "id": "c1-04b.opening.player.09",
+      "speaker": "player",
+      "text": "Over a car seat and a two-hundred-and-eighty-dollar fee."
+    },
+    {
+      "id": "c1-04b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Sawchyn, what happened when Ms. Kovacs stood up from the back seat?"
+    },
+    {
+      "id": "c1-04b.direct.sawchyn.01",
+      "speaker": "sawchyn",
+      "text": "She turned around and sprayed me right in the face. Like being set on fire from the eyes in."
+    },
+    {
+      "id": "c1-04b.direct.player.02",
+      "speaker": "player",
+      "text": "What were you doing with your hand?"
+    },
+    {
+      "id": "c1-04b.direct.sawchyn.02",
+      "speaker": "sawchyn",
+      "text": "Resting it on the door frame. So she wouldn't jump in and drive off with my hook on her bumper. I never touched her."
+    },
+    {
+      "id": "c1-04b.direct.player.03",
+      "speaker": "player",
+      "text": "What happened afterward?"
+    },
+    {
+      "id": "c1-04b.direct.sawchyn.03",
+      "speaker": "sawchyn",
+      "text": "Ambulance. Ninety minutes with water running in my eyes. Three days I couldn't drive."
+    },
+    {
+      "id": "c1-04b.bench.player.01",
+      "speaker": "player",
+      "text": "What kind of person did Ms. Kovacs seem to be?"
+    },
+    {
+      "id": "c1-04b.bench.sawchyn.01",
+      "speaker": "sawchyn",
+      "text": "Unhinged. You could see it. Some people just want a fight with a tow guy."
+    },
+    {
+      "id": "c1-04b.cross.feist.01",
+      "speaker": "feist",
+      "text": "You told her, touch that car again and see what happens, didn't you, Mr. Sawchyn?"
+    },
+    {
+      "id": "c1-04b.cross.sawchyn.01",
+      "speaker": "sawchyn",
+      "text": "I might've said that. It's a thing you say.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04b.cross.feist.02",
+      "speaker": "feist",
+      "text": "You demanded two hundred and eighty dollars, cash, on the spot?"
+    },
+    {
+      "id": "c1-04b.cross.sawchyn.02",
+      "speaker": "sawchyn",
+      "text": "The card machine was broken."
+    },
+    {
+      "id": "c1-04b.cross.feist.03",
+      "speaker": "feist",
+      "text": "Last year another driver complained you grabbed his arm during a tow. This is how you work, isn't it?"
+    },
+    {
+      "id": "c1-04b.cross.sawchyn.03",
+      "speaker": "sawchyn",
+      "text": "He swung at me first. Nobody charged anybody.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04b.cross.sawchyn.04",
+      "speaker": "sawchyn",
+      "text": "I don't grab people.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04b.cross.feist.04",
+      "speaker": "feist",
+      "text": "You're six foot two and about two hundred and forty pounds, aren't you?"
+    },
+    {
+      "id": "c1-04b.cross.sawchyn.05",
+      "speaker": "sawchyn",
+      "text": "Two thirty. I've been trying."
+    },
+    {
+      "id": "c1-04b.broken.sawchyn.01",
+      "speaker": "sawchyn",
+      "text": "I was right over her. I can see how it looked from where she was. I was angry about the cash.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04b.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Sadeghi, what did you see from the noodle shop window?"
+    },
+    {
+      "id": "c1-04b.direct.sadeghi.01",
+      "speaker": "sadeghi",
+      "text": "The tow guy standing at her door and her leaning in the back. Then she came up and sprayed him. He went down on his knees."
+    },
+    {
+      "id": "c1-04b.direct.player.05",
+      "speaker": "player",
+      "text": "Did he touch her before she sprayed him?"
+    },
+    {
+      "id": "c1-04b.direct.sadeghi.02",
+      "speaker": "sadeghi",
+      "text": "No. He was close, but he didn't touch her. Not that I saw."
+    },
+    {
+      "id": "c1-04b.bench.player.02",
+      "speaker": "player",
+      "text": "Was she frightened?"
+    },
+    {
+      "id": "c1-04b.bench.sadeghi.01",
+      "speaker": "sadeghi",
+      "text": "Nah. She looked mad, not scared. Like she'd been waiting."
+    },
+    {
+      "id": "c1-04b.cross.feist.05",
+      "speaker": "feist",
+      "text": "Your video only starts four seconds before the spray. You don't know what happened before that?"
+    },
+    {
+      "id": "c1-04b.cross.sadeghi.01",
+      "speaker": "sadeghi",
+      "text": "No. I looked up when they got loud."
+    },
+    {
+      "id": "c1-04b.cross.feist.06",
+      "speaker": "feist",
+      "text": "Mr. Sawchyn was close enough to touch her. Right over her?"
+    },
+    {
+      "id": "c1-04b.cross.sadeghi.02",
+      "speaker": "sadeghi",
+      "text": "Pretty close. Yeah. Right over her."
+    },
+    {
+      "id": "c1-04b.cross.feist.07",
+      "speaker": "feist",
+      "text": "On your video, he says touch that car again and see what happens?"
+    },
+    {
+      "id": "c1-04b.cross.sadeghi.03",
+      "speaker": "sadeghi",
+      "text": "Yeah. That's on there. Clear as anything."
+    },
+    {
+      "id": "c1-04b.broken.sadeghi.01",
+      "speaker": "sadeghi",
+      "text": "I don't actually know if she was scared. I was behind glass with a phone. I just thought it would get views.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04b.direct.player.06",
+      "speaker": "player",
+      "text": "Constable, what did you find when you arrived?"
+    },
+    {
+      "id": "c1-04b.direct.whitecalf.01",
+      "speaker": "whitecalf",
+      "text": "The complainant on the ground by the truck, eyes streaming. The accused by her car, holding the canister out to me nozzle first."
+    },
+    {
+      "id": "c1-04b.direct.player.07",
+      "speaker": "player",
+      "text": "What did the accused say to you?"
+    },
+    {
+      "id": "c1-04b.direct.whitecalf.02",
+      "speaker": "whitecalf",
+      "text": "He had it coming. They robbed me last time."
+    },
+    {
+      "id": "c1-04b.direct.player.08",
+      "speaker": "player",
+      "text": "Tell the court about the canister."
+    },
+    {
+      "id": "c1-04b.direct.whitecalf.03",
+      "speaker": "whitecalf",
+      "text": "Three hundred and twenty-five grams. Bear deterrent. Label says do not use on people. About a third of it was gone."
+    },
+    {
+      "id": "c1-04b.bench.player.03",
+      "speaker": "player",
+      "text": "In your view, did the accused plan to use that spray on the tow driver?"
+    },
+    {
+      "id": "c1-04b.bench.whitecalf.01",
+      "speaker": "whitecalf",
+      "text": "I think she'd been thinking about it for a while, yes."
+    },
+    {
+      "id": "c1-04b.cross.feist.08",
+      "speaker": "feist",
+      "text": "Ms. Kovacs called 911 herself, before anyone else did, didn't she?"
+    },
+    {
+      "id": "c1-04b.cross.whitecalf.01",
+      "speaker": "whitecalf",
+      "text": "She did. Hers was the first call."
+    },
+    {
+      "id": "c1-04b.cross.feist.09",
+      "speaker": "feist",
+      "text": "She also told you, he wouldn't let me get Eli's seat?"
+    },
+    {
+      "id": "c1-04b.cross.whitecalf.02",
+      "speaker": "whitecalf",
+      "text": "She did. A minute later."
+    },
+    {
+      "id": "c1-04b.cross.feist.10",
+      "speaker": "feist",
+      "text": "She was crying and shaking when you got there?"
+    },
+    {
+      "id": "c1-04b.cross.whitecalf.03",
+      "speaker": "whitecalf",
+      "text": "Crying, yes. Shaking, yes."
+    },
+    {
+      "id": "c1-04b.broken.whitecalf.01",
+      "speaker": "whitecalf",
+      "text": "I wrote down the first thing she said because it was the worst thing she said. The second thing was about her son."
+    },
+    {
+      "id": "c1-04b.direct.feist.01",
+      "speaker": "feist",
+      "text": "Ms. Kovacs, why did you lean into the back of your car?"
+    },
+    {
+      "id": "c1-04b.direct.kovacs.01",
+      "speaker": "kovacs",
+      "text": "To get Eli's car seat. If they took the car, I couldn't get him from daycare. He's four."
+    },
+    {
+      "id": "c1-04b.direct.feist.02",
+      "speaker": "feist",
+      "text": "Why did you use the spray?"
+    },
+    {
+      "id": "c1-04b.direct.kovacs.02",
+      "speaker": "kovacs",
+      "text": "He was right over me with his hand on the door and he said see what happens. I couldn't get out. I was scared of him."
+    },
+    {
+      "id": "c1-04b.direct.feist.03",
+      "speaker": "feist",
+      "text": "What did you do after?"
+    },
+    {
+      "id": "c1-04b.direct.kovacs.03",
+      "speaker": "kovacs",
+      "text": "Put it down and called 911. I told them I'd sprayed someone and they needed an ambulance."
+    },
+    {
+      "id": "c1-04b.cross.player.01",
+      "speaker": "player",
+      "text": "You bought that bear spray two days after Sabre towed you from the same lot. The receipt says, for tow guys."
+    },
+    {
+      "id": "c1-04b.cross.kovacs.01",
+      "speaker": "kovacs",
+      "text": "The clerk wrote that. It was a joke. I bought it for walking to the bus at night.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04b.cross.player.02",
+      "speaker": "player",
+      "text": "Your first words to Constable Whitecalf were, he had it coming. They robbed me last time."
+    },
+    {
+      "id": "c1-04b.cross.kovacs.02",
+      "speaker": "kovacs",
+      "text": "I was angry. I'd just sprayed someone. I said a stupid thing.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-04b.cross.player.03",
+      "speaker": "player",
+      "text": "When you stood up from that back seat, the canister was already in your hand. You took it out before he said a word to you, didn't you?"
+    },
+    {
+      "id": "c1-04b.cross.kovacs.03",
+      "speaker": "kovacs",
+      "text": "I had it in my purse. My purse was in my hand.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04b.cross.kovacs.04",
+      "speaker": "kovacs",
+      "text": "I grabbed it when he came at me.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04b.cross.player.04",
+      "speaker": "player",
+      "text": "You could have stepped back from the car and called 911 first. You did it after."
+    },
+    {
+      "id": "c1-04b.cross.kovacs.05",
+      "speaker": "kovacs",
+      "text": "I didn't think of it. I thought of Eli's seat.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-04b.broken.kovacs.01",
+      "speaker": "kovacs",
+      "text": "I had it out before I turned around. I'd been holding it since I saw the truck. I thought, not again, not this time. I'm sorry about his eyes. I am.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-04b.direct.feist.04",
+      "speaker": "feist",
+      "text": "Ms. Kalyniuk, where were you?"
+    },
+    {
+      "id": "c1-04b.direct.kalyniuk.01",
+      "speaker": "kalyniuk",
+      "text": "Coming out of the pharmacy behind her. I saw him go right up on her. He's huge. She's tiny."
+    },
+    {
+      "id": "c1-04b.direct.feist.05",
+      "speaker": "feist",
+      "text": "What did he say?"
+    },
+    {
+      "id": "c1-04b.direct.kalyniuk.02",
+      "speaker": "kalyniuk",
+      "text": "He was yelling about cash, and see what happens. She was yelling about the seat."
+    },
+    {
+      "id": "c1-04b.bench.feist.01",
+      "speaker": "feist",
+      "text": "What do Dani's clients say about her?"
+    },
+    {
+      "id": "c1-04b.bench.kalyniuk.01",
+      "speaker": "kalyniuk",
+      "text": "They ask for her by name. Old ladies call the office and say send the nice one."
+    },
+    {
+      "id": "c1-04b.cross.player.05",
+      "speaker": "player",
+      "text": "You were with her in October, too, when Sabre towed her from the same lot?"
+    },
+    {
+      "id": "c1-04b.cross.kalyniuk.01",
+      "speaker": "kalyniuk",
+      "text": "I was. She cried in my car the whole way to the impound. Three hundred and forty dollars."
+    },
+    {
+      "id": "c1-04b.cross.player.06",
+      "speaker": "player",
+      "text": "You were back at the pharmacy door. That's forty metres away?"
+    },
+    {
+      "id": "c1-04b.cross.kalyniuk.02",
+      "speaker": "kalyniuk",
+      "text": "About that. I could see."
+    },
+    {
+      "id": "c1-04b.cross.player.07",
+      "speaker": "player",
+      "text": "In October, on the drive to the impound, Ms. Kovacs said the next tow guy who touches her car gets it. Didn't she?"
+    },
+    {
+      "id": "c1-04b.cross.kalyniuk.03",
+      "speaker": "kalyniuk",
+      "text": "She was upset. People say things.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04b.cross.kalyniuk.04",
+      "speaker": "kalyniuk",
+      "text": "She never said that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04b.broken.kalyniuk.01",
+      "speaker": "kalyniuk",
+      "text": "She said next time she'd be ready. I thought she meant with the money.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-04b.exhibit.player.01",
+      "speaker": "player",
+      "text": "I show the witness the rear camera footage from the tow truck."
+    },
+    {
+      "id": "c1-04b.exhibit.sawchyn.01",
+      "speaker": "sawchyn",
+      "text": "That's my truck. That's me with my hand on the door. And that's her."
+    },
+    {
+      "id": "c1-04b.exhibit.whitecalf.01",
+      "speaker": "whitecalf",
+      "text": "That's the footage Sabre gave me. The canister's in her hand when she stands up."
+    },
+    {
+      "id": "c1-04b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The video Mr. Sadeghi took from the noodle shop."
+    },
+    {
+      "id": "c1-04b.exhibit.sadeghi.01",
+      "speaker": "sadeghi",
+      "text": "That's mine. You can hear him."
+    },
+    {
+      "id": "c1-04b.exhibit.whitecalf.02",
+      "speaker": "whitecalf",
+      "text": "That's the video the young man sent me that night."
+    },
+    {
+      "id": "c1-04b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Mr. Sawchyn's emergency department record."
+    },
+    {
+      "id": "c1-04b.exhibit.sawchyn.02",
+      "speaker": "sawchyn",
+      "text": "That's from that night. Ninety minutes."
+    },
+    {
+      "id": "c1-04b.exhibit.whitecalf.03",
+      "speaker": "whitecalf",
+      "text": "I collected that record with the complainant's consent."
+    },
+    {
+      "id": "c1-04b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The receipt for the bear spray, from Dunlop Outfitters."
+    },
+    {
+      "id": "c1-04b.exhibit.whitecalf.04",
+      "speaker": "whitecalf",
+      "text": "October ninth. Two days after her first tow. The note's in the clerk's writing."
+    },
+    {
+      "id": "c1-04b.closing.player.01",
+      "speaker": "player",
+      "text": "Nobody disputes it: she sprayed a man in the face with bear spray."
+    },
+    {
+      "id": "c1-04b.closing.player.02",
+      "speaker": "player",
+      "text": "The Crown's independent witness, a teenager with no side in this, says Mr. Sawchyn never touched her."
+    },
+    {
+      "id": "c1-04b.closing.player.03",
+      "speaker": "player",
+      "text": "The tow camera shows the canister in her hand the moment she stands up."
+    },
+    {
+      "id": "c1-04b.closing.player.04",
+      "speaker": "player",
+      "text": "She bought it two days after her last tow. For tow guys."
+    },
+    {
+      "id": "c1-04b.closing.player.05",
+      "speaker": "player",
+      "text": "Her first words to the officer: he had it coming."
+    },
+    {
+      "id": "c1-04b.closing.player.06",
+      "speaker": "player",
+      "text": "Burns to both corneas. Bear spray is meant for bears, not for a man with his hand on a door."
+    },
+    {
+      "id": "c1-04b.closing.player.07",
+      "speaker": "player",
+      "text": "The label on that canister says do not use on people."
+    },
+    {
+      "id": "c1-04b.closing.player.08",
+      "speaker": "player",
+      "text": "Ms. Kovacs told you she had it out before she turned around. Not again, not this time."
+    },
+    {
+      "id": "c1-04b.closing.feist.01",
+      "speaker": "feist",
+      "text": "He told her to touch the car again and see what happens. Then he stood over her."
+    },
+    {
+      "id": "c1-04b.closing.feist.02",
+      "speaker": "feist",
+      "text": "One burst, then she put it down and called 911 herself. Attackers don't call for the ambulance."
+    },
+    {
+      "id": "c1-04b.closing.feist.03",
+      "speaker": "feist",
+      "text": "She was reaching for her son's car seat, and a man twice her size stood over her."
+    },
+    {
+      "id": "c1-04b.closing.feist.04",
+      "speaker": "feist",
+      "text": "She told you she was scared of him, and the Crown has to prove she wasn't."
+    },
+    {
+      "id": "c1-04b.closing.feist.05",
+      "speaker": "feist",
+      "text": "Her friend saw him go right up on her."
+    },
+    {
+      "id": "c1-04b.closing.feist.06",
+      "speaker": "feist",
+      "text": "Even the Crown's own witness says Mr. Sawchyn was right over her."
+    },
+    {
+      "id": "c1-04b.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Crown, the last time you were before me a witness was handled roughly. Ms. Kovacs will not be.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04b.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Crown. You were fair to everyone in the Pruden trial. I noticed."
+    },
+    {
+      "id": "c1-04b.recall.feist.01",
+      "speaker": "feist",
+      "text": "You beat me on the bike. This one has a tow truck in it, Counsel. Nobody likes a tow truck."
+    },
+    {
+      "id": "c1-04b.recall.feist.02",
+      "speaker": "feist",
+      "text": "Last time a constable did my work for me. Let's see who does it today."
+    },
+    {
+      "id": "c1-04b.recall.feist.03",
+      "speaker": "feist",
+      "text": "You took my deal last time. I've brought another. Don't get used to it."
+    },
+    {
+      "id": "c1-04b.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Mr. Sawchyn behaved badly, and Ms. Kovacs had every right to be angry. But she had that canister ready before he spoke, and she used it for October. That isn't self-defence. Guilty."
+    },
+    {
+      "id": "c1-04b.outcome.sawchyn.01",
+      "speaker": "sawchyn",
+      "text": "I'm not saying I was nice. I'm saying I can see again, and I didn't have to find out.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-04b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You didn't prosecute the tow truck. You prosecuted the spray. That's the whole lesson."
+    },
+    {
+      "id": "c1-04b.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "On the plea to simple assault, a conditional discharge, a year's probation, no weapons, and three days' wages to Mr. Sawchyn."
+    },
+    {
+      "id": "c1-04b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Fair to both of them, I think. Make sure you'd have offered the same thing if the video were kinder to us."
+    },
+    {
+      "id": "c1-04b.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "A man twice her size stood over her, demanding cash, telling her to see what happens. I can't say she wasn't afraid, and the Crown had to. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-04b.outcome.sawchyn.02",
+      "speaker": "sawchyn",
+      "text": "So you can spray anybody now. Good to know.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-04b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Self-defence is ours to disprove. Next time, take her fear apart before Feist builds it up."
+    },
+    {
+      "id": "c1-04b.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn. Ms. Kovacs, you're free to go."
+    },
+    {
+      "id": "c1-04b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Mr. Sawchyn and tell him why. Be kind about it. He can't see very well yet."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c1-04b.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c1-04b.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c1-04b.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c1-04b.recall.feist.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:deal"
+      ],
+      "unless": [
+        "memory:feist:beaten",
+        "memory:feist:lost"
+      ],
+      "lines": [
+        "c1-04b.recall.feist.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "sabre-sign",
+    "name": "A Sabre Towing lot sign, with a new line",
+    "description": "From Troy, after Sabre took card payments and put the drop fee on every sign: \"$95 drop fee. Card only. Car seats always released.\""
+  }
+}

@@ -2,8 +2,8 @@
 
 One data file per case, read by the engine and editable without touching
 code. The format is `docs/CASE-FORMAT.md`; `tests/cases.test.ts` runs the
-validator on every case here. The play order of each path, the stage 3 file
-pairs and the second-chance files are in `career/docket.json`; adding a case
+validator on every case here. The play order of each path, the file pairs
+(the middle slots of stages 1 and 2, every slot from stage 3) and the second-chance files are in `career/docket.json`; adding a case
 never needs a code change (the game loads every `cases/*/case.json`). The
 firm's juniors and colleagues are in `career/firm.json`, the stage review
 scenes in `career/stages.json`, the career's endings in `career/endings.json`. Extra packs of files go in `packs/`.
@@ -12,15 +12,23 @@ scenes in `career/stages.json`, the career's endings in `career/endings.json`. E
 | --- | --- | --- | --- |
 | `d1-01-porch-light` | Defence, 1 | R. v. Dupuis | Mischief under $5,000 |
 | `d1-02-bottom-rack` | Defence, 1 | R. v. Pelletier | Theft under $5,000 |
+| `d1-02b-the-snowblower` | Defence, 1 (pair) | R. v. Bhullar | Possession of stolen property under $5,000 (a snowblower) |
 | `d1-03-last-call` | Defence, 1 | R. v. Thibodeau | Assault causing bodily harm (self-defence) |
+| `d1-03b-the-note` | Defence, 1 (pair) | R. v. Fediuk | Failing to stop at the scene of an accident (a note on a windshield) |
 | `d1-04-cold-snap` | Defence, 1 | Rennick Holdings v. Fairbairn | Civil: a landlord's small claim for a burst pipe |
+| `d1-04b-the-vows` | Defence, 1 (pair) | Lessard Photography v. Beaulac | Civil: a wedding photographer's small claim for $3,600 |
 | `d1-05-warm-car` | Defence, 1 | R. v. Arcand | Care or control over the limit |
+| `d1-05b-the-dog` | Defence, 1 (pair) | R. v. Redekop | Theft under $5,000 (a dog) |
 | `d1-06-one-photo` | Defence, 1 | R. v. Brandvold | Fraud under $5,000 (forged cheques) |
 | `c1-01-bike-rack` | Crown, 1 | R. v. Pruden | Theft under $5,000 (an e-bike) |
 | `c1-02-bench-door` | Crown, 1 | R. v. Kostiuk | Assault (a minor hockey referee) |
+| `c1-02b-the-till` | Crown, 1 (pair) | R. v. Varden | Theft under $5,000 (from a bar till) |
 | `c1-03-deposit` | Crown, 1 | R. v. Sandvik | Fraud under $5,000 (a renovation deposit) |
+| `c1-03b-the-tickets` | Crown, 1 (pair) | R. v. Strathy | Fraud under $5,000 (concert tickets) |
 | `c1-04-snowbank` | Crown, 1 | R. v. Haugen | Uttering threats (burn, or bury?) |
+| `c1-04b-the-tow` | Crown, 1 (pair) | R. v. Kovacs | Assault with a weapon (bear spray on a tow driver) |
 | `c1-05-bus-shelter` | Crown, 1 | R. v. Strom | Impaired driving, cannabis (who was driving?) |
+| `c1-05b-the-cabin` | Crown, 1 (pair) | R. v. Hiebert | Break and enter of a dwelling, and theft (a lake cottage) |
 | `c1-06-night-clerk` | Crown, 1 | R. v. Vantassel | Robbery (a knife, and a question asked before the caution) |
 | `d2-01-swallow` | Defence, 2 | R. v. Lusk | Fraud under $5,000 (two forged cheques) |
 | `c2-01-bike-shop` | Crown, 2 | R. v. Pruden | Break and enter (a bike shop) |

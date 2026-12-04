@@ -1,0 +1,2009 @@
+{
+  "id": "c1-02b-the-till",
+  "title": "R. v. Varden",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft under $5,000 (from a bar till)",
+    "summary": "Over six weeks last fall, $1,940 went missing from the till at the Gantry, a bar in Old Market, through drinks rung in and then voided after the customer paid cash. Thirty-one of the thirty-eight voids were made under bartender Brynn Varden's login. Brynn, 31, says four people use that till, the codes are no secret, and her cash deposits are tips.",
+    "client": "varden",
+    "prepDays": 3,
+    "lines": [
+      "c1-02b.intake.crake.01",
+      "c1-02b.intake.crake.02",
+      "c1-02b.intake.player.01",
+      "c1-02b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-02b.outcome.lisle.01",
+      "c1-02b.outcome.bachand.01",
+      "c1-02b.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-02b.outcome.lisle.02",
+      "c1-02b.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-02b.outcome.lisle.03",
+      "c1-02b.outcome.bachand.02",
+      "c1-02b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-02b.outcome.lisle.04",
+      "c1-02b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel",
+      "recurring": true
+    },
+    {
+      "id": "varden",
+      "name": "Brynn Varden",
+      "role": "the accused, 31, bartender at the Gantry"
+    },
+    {
+      "id": "bachand",
+      "name": "Declan Bachand",
+      "role": "owner of the Gantry"
+    },
+    {
+      "id": "trudel",
+      "name": "Aimee Trudel",
+      "role": "bartender at the Gantry"
+    },
+    {
+      "id": "purcell",
+      "name": "Detective Constable Leanne Purcell",
+      "role": "Carrow Police Service, property crimes",
+      "recurring": true
+    },
+    {
+      "id": "dubois",
+      "name": "Ray Dubois",
+      "role": "a Friday regular at the Gantry, 64"
+    },
+    {
+      "id": "fournier",
+      "name": "Jace Fournier",
+      "role": "bartender at the Gantry"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "fact:four-staff",
+      "fact:tips",
+      "fact:bankrupt"
+    ],
+    "themes": [
+      {
+        "id": "four-staff",
+        "label": "Four people, one till",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c1-02b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "tips",
+        "label": "Tips, not theft",
+        "issues": [
+          "identity",
+          "intent"
+        ],
+        "lines": [
+          "c1-02b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "blame",
+        "label": "A boss who needed someone to blame",
+        "issues": [
+          "shortfall"
+        ],
+        "lines": [
+          "c1-02b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "shortfall",
+      "name": "The shortfall",
+      "question": "Was $1,940 taken from the till?",
+      "start": 78
+    },
+    {
+      "id": "identity",
+      "name": "Brynn's hands",
+      "question": "Was it Brynn Varden who took it?",
+      "start": 70
+    },
+    {
+      "id": "intent",
+      "name": "Theft, not mistakes",
+      "question": "Did she take it on purpose?",
+      "start": 76
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-bachand",
+        "label": "Meet the owner, Declan Bachand, at the bar before opening",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He will have a spreadsheet and opinions. Mostly opinions.",
+        "summary": "Since October all tips at the Gantry go on the card machine and into a pool paid on payroll, so bartenders shouldn't have much cash. Each bartender logs in with a four-digit code: their birthday. Bachand admits the staff know each other's. He also tells you, before you find it, that his last bar went bankrupt in 2019.",
+        "reveals": [
+          "fact:pooled",
+          "fact:bankrupt"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:codes-known"
+          ],
+          "note": "Mr. Bachand's statement: every bartender logs in with their birthday, and the staff know each other's codes."
+        },
+        "lines": [
+          "c1-02b.lead.bachand.01",
+          "c1-02b.lead.player.01",
+          "c1-02b.lead.bachand.02",
+          "c1-02b.lead.bachand.03"
+        ]
+      },
+      {
+        "id": "till-log",
+        "label": "Pull the till's void report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The till writes down every void, with a time and a login.",
+        "summary": "Thirty-eight voids over six weeks, all cash drinks voided after the cash was taken. Thirty-one under login 07, Brynn Varden. Most between 12:40 and 1:15 a.m., at close, when she runs the till alone.",
+        "reveals": [
+          "ev:void-log",
+          "fact:at-close"
+        ],
+        "lines": [
+          "c1-02b.lead.player.02"
+        ]
+      },
+      {
+        "id": "bar-camera",
+        "label": "Watch the bar camera for the void times",
+        "kind": "records",
+        "days": 1,
+        "teaser": "There's a camera over the bar. It doesn't see the till screen, but it sees who's standing at it.",
+        "summary": "On twenty-two of the thirty-one voids, Brynn is at the till. On nine the camera is blocked by a stack of glass racks. On two, a coworker, Jace Fournier, is at the till when a void goes through under her login.",
+        "reveals": [
+          "ev:camera",
+          "fact:fournier-login"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:fournier-seen"
+          ],
+          "note": "The bar camera: on two nights a coworker, Jace Fournier, is at the till when voids go through under Brynn's login."
+        },
+        "lines": [
+          "c1-02b.lead.player.03"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Get a production order for Brynn's bank records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A judge has to sign it and the bank takes its time. Two days.",
+        "summary": "Since the first week of October, Brynn has deposited $300 to $420 in cash every Monday morning at the Ferry Street branch: $2,310 over the six weeks. Before October she deposited almost no cash at all.",
+        "reveals": [
+          "ev:deposits"
+        ],
+        "lines": [
+          "c1-02b.lead.player.04"
+        ]
+      },
+      {
+        "id": "talk-trudel",
+        "label": "Talk to Aimee Trudel, the other closing bartender",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She closes two nights a week. Bartenders notice where other bartenders put things.",
+        "summary": "Aimee Trudel saw Brynn fold a twenty into her apron pocket at close in November. She also tells you, when you ask, that she and Brynn have been fighting over the Saturday shifts since September.",
+        "reveals": [
+          "fact:apron"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:feud"
+          ],
+          "note": "Aimee Trudel's statement, including that she and Brynn have fought over the Saturday shifts since September."
+        },
+        "lines": [
+          "c1-02b.lead.trudel.01",
+          "c1-02b.lead.player.05",
+          "c1-02b.lead.trudel.02"
+        ]
+      },
+      {
+        "id": "ask-fournier",
+        "label": "Ask Jace Fournier about the two nights",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Before Haldane asks him in front of Judge Lisle, somebody should ask him first.",
+        "summary": "Jace used Brynn's login twice because he forgot his own code. Both voids were a spilled pitcher he remade, and he wrote them in the shift book. The other twenty-nine voids under her login aren't his.",
+        "requires": [
+          "fact:fournier-login"
+        ],
+        "reveals": [
+          "fact:fournier-explains",
+          "ev:shift-book"
+        ],
+        "lines": [
+          "c1-02b.lead.fournier.01",
+          "c1-02b.lead.fournier.02"
+        ]
+      },
+      {
+        "id": "regulars",
+        "label": "Ask the regulars about Brynn",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A Friday crowd that has been sitting at the same stools since the bar opened.",
+        "summary": "The regulars won't talk to the Crown. One of them says, \"Brynn's a sweetheart,\" and goes back to his crossword.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-02b.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-bankrupt",
+      "label": "Keep out Mr. Bachand's old bankruptcy",
+      "argument": "The defence wants to ask Mr. Bachand about his last bar's bankruptcy in 2019, to suggest he's taking money and blaming his staff. It has nothing to do with this till, and its only purpose is to embarrass him. Needs to know about it before the defence uses it.",
+      "requires": [
+        "fact:bankrupt"
+      ],
+      "grantedLines": [
+        "c1-02b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c1-02b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take restitution and a conditional discharge",
+    "result": "Plea with restitution; a conditional discharge",
+    "terms": "Brynn pleads guilty, repays the $1,940 and gets a conditional discharge: no conviction on her record once she finishes a year of probation.",
+    "pressure": {
+      "ids": [
+        "ev:deposits",
+        "ev:camera",
+        "ev:void-log",
+        "fact:apron"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-02b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "her-login",
+      "label": "Her login, her shift, her till",
+      "summary": "Thirty-one of thirty-eight voids are under Brynn's login, almost all at close, when she runs the till alone. Whoever else could have used her code didn't have her shifts.",
+      "themes": [
+        {
+          "id": "thirty-one",
+          "label": "Thirty-one of thirty-eight",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-02b.opening.player.01"
+          ]
+        },
+        {
+          "id": "at-close",
+          "label": "At close, when she was alone",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-02b.opening.player.02"
+          ]
+        },
+        {
+          "id": "after-cash",
+          "label": "Voided after the cash was taken",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "c1-02b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-money",
+      "label": "The money went into her account",
+      "requires": [
+        "ev:deposits"
+      ],
+      "shift": {
+        "identity": 3
+      },
+      "summary": "Tips at the Gantry go on the card machine and onto payroll. Yet every Monday since October, Brynn has deposited three or four hundred dollars in cash. The till lost $1,940; her account gained $2,310.",
+      "themes": [
+        {
+          "id": "mondays",
+          "label": "Every Monday morning",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-02b.opening.player.04"
+          ]
+        },
+        {
+          "id": "pooled",
+          "label": "Tips go on the card",
+          "issues": [
+            "identity",
+            "intent"
+          ],
+          "lines": [
+            "c1-02b.opening.player.05"
+          ]
+        },
+        {
+          "id": "before",
+          "label": "Almost nothing before October",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-02b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-camera",
+      "label": "The camera puts her at the till",
+      "requires": [
+        "ev:camera"
+      ],
+      "shift": {
+        "identity": 2
+      },
+      "summary": "The bar camera shows Brynn at the till for twenty-two of the voids. The two nights a coworker used her login are in his shift book, explained. The rest are hers.",
+      "themes": [
+        {
+          "id": "twenty-two",
+          "label": "Twenty-two times at the till",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-02b.opening.player.07"
+          ]
+        },
+        {
+          "id": "explained",
+          "label": "The coworker's two nights, explained",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c1-02b.opening.player.08"
+          ]
+        },
+        {
+          "id": "apron",
+          "label": "The twenty in the apron",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "c1-02b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "bachand",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "bachand-short",
+          "topic": "The shortfall",
+          "lines": [
+            "c1-02b.direct.player.01",
+            "c1-02b.direct.bachand.01"
+          ],
+          "effects": {
+            "shortfall": 6
+          }
+        },
+        {
+          "id": "bachand-tips",
+          "topic": "How tips work at the Gantry",
+          "lines": [
+            "c1-02b.direct.player.02",
+            "c1-02b.direct.bachand.02"
+          ],
+          "effects": {
+            "identity": 5,
+            "intent": 2
+          },
+          "requires": [
+            "fact:pooled"
+          ]
+        },
+        {
+          "id": "bachand-her",
+          "topic": "Who he thinks did it",
+          "lines": [
+            "c1-02b.direct.player.03",
+            "c1-02b.direct.bachand.03"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "objection": "speculation"
+        },
+        {
+          "id": "bachand-bench-staff",
+          "topic": "What the staff told him",
+          "lines": [
+            "c1-02b.bench.player.01",
+            "c1-02b.bench.bachand.01"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "bachand-codes",
+          "kind": "question",
+          "topic": "The birthday codes",
+          "lines": [
+            "c1-02b.cross.haldane.01",
+            "c1-02b.cross.bachand.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:codes-known"
+          ]
+        },
+        {
+          "id": "bachand-cash-tips",
+          "kind": "question",
+          "topic": "Customers who tip in cash",
+          "lines": [
+            "c1-02b.cross.haldane.02",
+            "c1-02b.cross.bachand.02"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:tips"
+          ]
+        },
+        {
+          "id": "bachand-bankrupt",
+          "kind": "press",
+          "topic": "His last bar",
+          "lines": [
+            "c1-02b.cross.haldane.03",
+            "c1-02b.cross.bachand.03"
+          ],
+          "effects": {
+            "shortfall": -4
+          },
+          "composure": 40,
+          "requires": [
+            "fact:bankrupt"
+          ],
+          "excludedBy": "exclude-bankrupt",
+          "holdLines": [
+            "c1-02b.cross.bachand.04"
+          ]
+        },
+        {
+          "id": "bachand-bench-why",
+          "kind": "question",
+          "topic": "Why he thinks she did it",
+          "lines": [
+            "c1-02b.bench.haldane.01",
+            "c1-02b.bench.bachand.02"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": -4
+        },
+        "lines": [
+          "c1-02b.broken.bachand.01"
+        ]
+      }
+    },
+    {
+      "id": "trudel",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "requires": [
+        "lead:talk-trudel"
+      ],
+      "direct": [
+        {
+          "id": "tru-apron",
+          "topic": "The twenty in the apron",
+          "lines": [
+            "c1-02b.direct.player.04",
+            "c1-02b.direct.trudel.01"
+          ],
+          "effects": {
+            "intent": 7,
+            "identity": 5
+          }
+        },
+        {
+          "id": "tru-voids",
+          "topic": "The voids at close",
+          "lines": [
+            "c1-02b.direct.player.05",
+            "c1-02b.direct.trudel.02"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        },
+        {
+          "id": "tru-bench-feel",
+          "topic": "What Brynn was thinking",
+          "lines": [
+            "c1-02b.bench.player.02",
+            "c1-02b.bench.trudel.01"
+          ],
+          "effects": {
+            "intent": 6
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "tru-feud",
+          "kind": "question",
+          "topic": "The Saturday shifts",
+          "lines": [
+            "c1-02b.cross.haldane.04",
+            "c1-02b.cross.trudel.01"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:feud"
+          ]
+        },
+        {
+          "id": "tru-change",
+          "kind": "question",
+          "topic": "Making change",
+          "lines": [
+            "c1-02b.cross.haldane.05",
+            "c1-02b.cross.trudel.02"
+          ],
+          "effects": {
+            "intent": -4
+          }
+        },
+        {
+          "id": "tru-sure",
+          "kind": "press",
+          "topic": "What she really saw",
+          "lines": [
+            "c1-02b.cross.haldane.06",
+            "c1-02b.cross.trudel.03"
+          ],
+          "effects": {
+            "intent": -4,
+            "identity": -2
+          },
+          "composure": 35,
+          "holdLines": [
+            "c1-02b.cross.trudel.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "intent": -5
+        },
+        "lines": [
+          "c1-02b.broken.trudel.01"
+        ]
+      }
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "pur-arrest",
+          "topic": "Her investigation",
+          "lines": [
+            "c1-02b.direct.player.06",
+            "c1-02b.direct.purcell.01"
+          ],
+          "effects": {
+            "shortfall": 3
+          }
+        },
+        {
+          "id": "pur-deposits",
+          "topic": "The bank records",
+          "lines": [
+            "c1-02b.direct.player.07",
+            "c1-02b.direct.purcell.02"
+          ],
+          "effects": {
+            "identity": 8
+          },
+          "requires": [
+            "ev:deposits"
+          ]
+        },
+        {
+          "id": "pur-said",
+          "topic": "What the accused told her",
+          "lines": [
+            "c1-02b.direct.player.08",
+            "c1-02b.direct.purcell.03"
+          ],
+          "effects": {
+            "identity": 3,
+            "intent": 3
+          }
+        },
+        {
+          "id": "pur-sure",
+          "topic": "Whether it was the accused",
+          "lines": [
+            "c1-02b.direct.player.09",
+            "c1-02b.direct.purcell.04"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "objection": "leading"
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-fournier",
+          "kind": "question",
+          "topic": "The coworker on her login",
+          "lines": [
+            "c1-02b.cross.haldane.07",
+            "c1-02b.cross.purcell.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:fournier-seen"
+          ]
+        },
+        {
+          "id": "pur-blocked",
+          "kind": "question",
+          "topic": "The nine blocked voids",
+          "lines": [
+            "c1-02b.cross.haldane.08",
+            "c1-02b.cross.purcell.02"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "requires": [
+            "fact:fournier-seen"
+          ]
+        },
+        {
+          "id": "pur-tips",
+          "kind": "question",
+          "topic": "Whether she asked the regulars",
+          "lines": [
+            "c1-02b.cross.haldane.09",
+            "c1-02b.cross.purcell.03"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": -4
+        },
+        "lines": [
+          "c1-02b.broken.purcell.01"
+        ]
+      }
+    },
+    {
+      "id": "varden",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "oak-codes",
+          "topic": "The codes",
+          "lines": [
+            "c1-02b.direct.haldane.01",
+            "c1-02b.direct.varden.01"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "oak-tips",
+          "topic": "Her cash deposits",
+          "lines": [
+            "c1-02b.direct.haldane.02",
+            "c1-02b.direct.varden.02"
+          ],
+          "effects": {
+            "identity": -5
+          }
+        },
+        {
+          "id": "oak-never",
+          "topic": "Whether she took money",
+          "lines": [
+            "c1-02b.direct.haldane.03",
+            "c1-02b.direct.varden.03"
+          ],
+          "effects": {
+            "identity": -6,
+            "intent": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "oak-deposits",
+          "kind": "question",
+          "topic": "Twenty-three hundred in six weeks",
+          "lines": [
+            "c1-02b.cross.player.01",
+            "c1-02b.cross.varden.01"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "requires": [
+            "ev:deposits"
+          ]
+        },
+        {
+          "id": "oak-before",
+          "kind": "question",
+          "topic": "Before October",
+          "lines": [
+            "c1-02b.cross.player.02",
+            "c1-02b.cross.varden.02"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "requires": [
+            "ev:deposits"
+          ]
+        },
+        {
+          "id": "oak-pool",
+          "kind": "press",
+          "topic": "The tip pool",
+          "lines": [
+            "c1-02b.cross.player.03",
+            "c1-02b.cross.varden.03"
+          ],
+          "effects": {
+            "intent": 6
+          },
+          "composure": 35,
+          "requires": [
+            "fact:pooled"
+          ],
+          "holdLines": [
+            "c1-02b.cross.varden.04"
+          ]
+        },
+        {
+          "id": "oak-alone",
+          "kind": "question",
+          "topic": "Closing alone",
+          "lines": [
+            "c1-02b.cross.player.04",
+            "c1-02b.cross.varden.05"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "requires": [
+            "fact:at-close"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": 7,
+          "intent": 5
+        },
+        "lines": [
+          "c1-02b.broken.varden.01"
+        ]
+      }
+    },
+    {
+      "id": "dubois",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "dub-twenty",
+          "topic": "His Friday twenty",
+          "lines": [
+            "c1-02b.direct.haldane.04",
+            "c1-02b.direct.dubois.01"
+          ],
+          "effects": {
+            "identity": -5
+          }
+        },
+        {
+          "id": "dub-others",
+          "topic": "Other regulars",
+          "lines": [
+            "c1-02b.direct.haldane.05",
+            "c1-02b.direct.dubois.02"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "dub-bench-honest",
+          "topic": "Her reputation",
+          "lines": [
+            "c1-02b.bench.haldane.02",
+            "c1-02b.bench.dubois.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "dub-math",
+          "kind": "question",
+          "topic": "Twenty a week",
+          "lines": [
+            "c1-02b.cross.player.05",
+            "c1-02b.cross.dubois.01"
+          ],
+          "effects": {
+            "identity": 6
+          }
+        },
+        {
+          "id": "dub-fond",
+          "kind": "question",
+          "topic": "His fondness for her",
+          "lines": [
+            "c1-02b.cross.player.06",
+            "c1-02b.cross.dubois.02"
+          ],
+          "effects": {
+            "identity": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": 3
+        },
+        "lines": [
+          "c1-02b.broken.dubois.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "void-log",
+      "name": "the void report",
+      "description": "The till's void report: thirty-eight cash voids over six weeks, thirty-one under login 07 (Brynn Varden), most between 12:40 and 1:15 a.m.",
+      "side": "claim",
+      "through": [
+        "bachand",
+        "purcell"
+      ],
+      "effects": {
+        "shortfall": 5,
+        "identity": 5
+      },
+      "requires": [
+        "ev:void-log"
+      ],
+      "lines": [
+        "c1-02b.exhibit.player.01",
+        "c1-02b.exhibit.bachand.01",
+        "c1-02b.exhibit.purcell.01"
+      ]
+    },
+    {
+      "id": "deposits",
+      "name": "the bank records",
+      "description": "Brynn Varden's bank records: a cash deposit every Monday from October, $300 to $420, $2,310 in all; almost no cash deposits before.",
+      "side": "claim",
+      "through": [
+        "purcell"
+      ],
+      "effects": {
+        "identity": 7
+      },
+      "requires": [
+        "ev:deposits"
+      ],
+      "lines": [
+        "c1-02b.exhibit.player.02",
+        "c1-02b.exhibit.purcell.02"
+      ]
+    },
+    {
+      "id": "camera",
+      "name": "the bar camera",
+      "description": "The bar camera at the void times: Brynn at the till for twenty-two voids; a stack of racks blocks nine; Jace Fournier at the till for two.",
+      "side": "claim",
+      "through": [
+        "bachand",
+        "purcell"
+      ],
+      "effects": {
+        "identity": 5
+      },
+      "requires": [
+        "ev:camera"
+      ],
+      "lines": [
+        "c1-02b.exhibit.player.03",
+        "c1-02b.exhibit.bachand.02",
+        "c1-02b.exhibit.purcell.03"
+      ]
+    },
+    {
+      "id": "shift-book",
+      "name": "the shift book",
+      "description": "The Gantry's shift book: two entries by Jace Fournier, each \"spilled pitcher, remade, used B's code\", matching his two voids.",
+      "side": "claim",
+      "through": [
+        "bachand",
+        "purcell"
+      ],
+      "effects": {
+        "identity": 5
+      },
+      "requires": [
+        "ev:shift-book"
+      ],
+      "lines": [
+        "c1-02b.exhibit.player.04",
+        "c1-02b.exhibit.bachand.03",
+        "c1-02b.exhibit.purcell.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-login",
+      "party": "claim",
+      "label": "Thirty-one of thirty-eight under her login",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "exhibit:void-log"
+      ],
+      "lines": [
+        "c1-02b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-mondays",
+      "party": "claim",
+      "label": "Cash every Monday since October",
+      "issue": "identity",
+      "delta": 7,
+      "needs": [
+        "said:pur-deposits"
+      ],
+      "lines": [
+        "c1-02b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-camera",
+      "party": "claim",
+      "label": "She was at the till for twenty-two of them",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "exhibit:camera"
+      ],
+      "lines": [
+        "c1-02b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-explained",
+      "party": "claim",
+      "label": "The coworker's two nights are explained",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "exhibit:shift-book"
+      ],
+      "lines": [
+        "c1-02b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-pooled",
+      "party": "claim",
+      "label": "Tips go on the card",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "said:bachand-tips"
+      ],
+      "lines": [
+        "c1-02b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-apron",
+      "party": "claim",
+      "label": "A twenty into the apron",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "said:tru-apron"
+      ],
+      "lines": [
+        "c1-02b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-before",
+      "party": "claim",
+      "label": "Almost nothing before October",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "said:oak-before"
+      ],
+      "lines": [
+        "c1-02b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "She admitted some of it",
+      "issue": "intent",
+      "delta": 8,
+      "needs": [
+        "broken:varden"
+      ],
+      "lines": [
+        "c1-02b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-codes",
+      "party": "defence",
+      "label": "Everyone knew everyone's code",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "said:bachand-codes"
+      ],
+      "lines": [
+        "c1-02b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-fournier",
+      "party": "defence",
+      "label": "Someone else used her login",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "said:pur-fournier"
+      ],
+      "lines": [
+        "c1-02b.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-nine",
+      "party": "defence",
+      "label": "Nine voids nobody can see",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:pur-blocked"
+      ],
+      "lines": [
+        "c1-02b.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-ray",
+      "party": "defence",
+      "label": "Regulars tip her in cash",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:dub-twenty"
+      ],
+      "lines": [
+        "c1-02b.closing.haldane.04"
+      ]
+    },
+    {
+      "id": "d-feud",
+      "party": "defence",
+      "label": "The witness wanted her Saturdays",
+      "issue": "intent",
+      "delta": -4,
+      "needs": [
+        "said:tru-feud"
+      ],
+      "lines": [
+        "c1-02b.closing.haldane.05"
+      ]
+    },
+    {
+      "id": "d-never",
+      "party": "defence",
+      "label": "She never took a dollar",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:oak-never"
+      ],
+      "lines": [
+        "c1-02b.closing.haldane.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-02b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Theft under five thousand. A bartender at the Gantry, voids on the till, nineteen hundred and forty dollars over six weeks."
+    },
+    {
+      "id": "c1-02b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Thirty-one of the voids are under her login. Ines Haldane is defending, so you'll hear the word login a great deal, said very slowly."
+    },
+    {
+      "id": "c1-02b.intake.player.01",
+      "speaker": "player",
+      "text": "Four bartenders, one till?"
+    },
+    {
+      "id": "c1-02b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Four bartenders, one till, and an owner who wants someone convicted by Christmas. Prove it was her, or don't charge it. Those are the only two choices."
+    },
+    {
+      "id": "c1-02b.lead.bachand.01",
+      "speaker": "bachand",
+      "text": "Since October every tip goes on the card machine, into the pool, paid out on payroll. Nobody walks out with a pocket full of twenties anymore. Except somebody does."
+    },
+    {
+      "id": "c1-02b.lead.player.01",
+      "speaker": "player",
+      "text": "How do the bartenders log in?"
+    },
+    {
+      "id": "c1-02b.lead.bachand.02",
+      "speaker": "bachand",
+      "text": "Four digits. Their birthday. Yes, I know. They all know each other's, because they all have a cake for each other's. It's a bar.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02b.lead.bachand.03",
+      "speaker": "bachand",
+      "text": "And before somebody else tells you: my last place went under in twenty nineteen. That's got nothing to do with this, but Haldane will find it."
+    },
+    {
+      "id": "c1-02b.lead.player.02",
+      "speaker": "player",
+      "text": "Thirty-eight voids. Thirty-one on login zero seven. Almost all between twelve-forty and one-fifteen, when she closes alone."
+    },
+    {
+      "id": "c1-02b.lead.player.03",
+      "speaker": "player",
+      "text": "Twenty-two voids, Brynn at the till. Nine, a rack of glasses in the way. And two where Jace Fournier is at the till and the void is on her login."
+    },
+    {
+      "id": "c1-02b.lead.player.04",
+      "speaker": "player",
+      "text": "Every Monday since October, three to four hundred dollars, cash. Twenty-three hundred and ten over the six weeks. Before October, almost nothing."
+    },
+    {
+      "id": "c1-02b.lead.trudel.01",
+      "speaker": "trudel",
+      "text": "End of the night, first week of November. She rang a pint, took the twenty, and it went in the apron. Not the till. The apron."
+    },
+    {
+      "id": "c1-02b.lead.player.05",
+      "speaker": "player",
+      "text": "How do you two get along?"
+    },
+    {
+      "id": "c1-02b.lead.trudel.02",
+      "speaker": "trudel",
+      "text": "We don't. She took my Saturdays. That doesn't mean I didn't see what I saw.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-02b.lead.fournier.01",
+      "speaker": "fournier",
+      "text": "Yeah, I used her code. Twice. I can never remember mine, it's my birthday and I'm bad at my birthday."
+    },
+    {
+      "id": "c1-02b.lead.fournier.02",
+      "speaker": "fournier",
+      "text": "Both times was a pitcher I knocked over. I wrote it in the shift book. It's in the binder under the bar. The other ones aren't me."
+    },
+    {
+      "id": "c1-02b.lead.player.06",
+      "speaker": "player",
+      "text": "Four regulars, one crossword, no statements. Brynn's a sweetheart, apparently, and the Crown can see itself out."
+    },
+    {
+      "id": "c1-02b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "A business that failed seven years ago tells me nothing about a till last fall, Ms. Haldane. Leave it alone."
+    },
+    {
+      "id": "c1-02b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "Ms. Haldane can ask, and I'll stop her if it goes nowhere. Denied."
+    },
+    {
+      "id": "c1-02b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "She pays it back, every cent, and you agree to a conditional discharge. No conviction. Mr. Bachand gets his money, my client gets her life, and Judge Lisle gets lunch."
+    },
+    {
+      "id": "c1-02b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Four bartenders shared that till, and their codes were their birthdays, written on a cake every year. A login is not a person, Your Honour."
+    },
+    {
+      "id": "c1-02b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "The Crown will show you cash in my client's bank account. Bartenders get cash. Some customers don't trust a card machine with their tip."
+    },
+    {
+      "id": "c1-02b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "Mr. Bachand's till was short and his bar was losing money. He needed a name. Ms. Varden is the bartender who closes."
+    },
+    {
+      "id": "c1-02b.opening.player.01",
+      "speaker": "player",
+      "text": "Thirty-one of thirty-eight voids, Your Honour, under one bartender's login."
+    },
+    {
+      "id": "c1-02b.opening.player.02",
+      "speaker": "player",
+      "text": "Nearly every one was rung between twelve-forty and one-fifteen, when Ms. Varden closed the bar alone."
+    },
+    {
+      "id": "c1-02b.opening.player.03",
+      "speaker": "player",
+      "text": "Every void was a cash drink, voided after the customer paid. That isn't a mistake. It's a method."
+    },
+    {
+      "id": "c1-02b.opening.player.04",
+      "speaker": "player",
+      "text": "Every Monday morning since October, Ms. Varden walked into the Ferry Street branch with three or four hundred dollars in cash."
+    },
+    {
+      "id": "c1-02b.opening.player.05",
+      "speaker": "player",
+      "text": "Since October, every tip at the Gantry goes on the card machine and into a pool. The cash had to come from somewhere."
+    },
+    {
+      "id": "c1-02b.opening.player.06",
+      "speaker": "player",
+      "text": "Before the voids started, she deposited almost no cash at all."
+    },
+    {
+      "id": "c1-02b.opening.player.07",
+      "speaker": "player",
+      "text": "On twenty-two of those voids, the camera shows Ms. Varden at the till."
+    },
+    {
+      "id": "c1-02b.opening.player.08",
+      "speaker": "player",
+      "text": "Twice, a coworker used her code. He wrote down why, that night, in the shift book. Nobody wrote down the other twenty-nine."
+    },
+    {
+      "id": "c1-02b.opening.player.09",
+      "speaker": "player",
+      "text": "A coworker watched a twenty go into an apron pocket instead of a till."
+    },
+    {
+      "id": "c1-02b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Bachand, how did you find out money was missing?"
+    },
+    {
+      "id": "c1-02b.direct.bachand.01",
+      "speaker": "bachand",
+      "text": "My cash counts were short every week from October. Fifty, eighty, a hundred. I pulled the void report and there it was."
+    },
+    {
+      "id": "c1-02b.direct.player.02",
+      "speaker": "player",
+      "text": "How are bartenders tipped at the Gantry?"
+    },
+    {
+      "id": "c1-02b.direct.bachand.02",
+      "speaker": "bachand",
+      "text": "On the card machine, into a pool, paid on payroll. Since October. Nobody should be going home with cash."
+    },
+    {
+      "id": "c1-02b.direct.player.03",
+      "speaker": "player",
+      "text": "Who do you believe took the money?"
+    },
+    {
+      "id": "c1-02b.direct.bachand.03",
+      "speaker": "bachand",
+      "text": "Brynn. It's her login and her shifts. I liked her, too. That's the worst part."
+    },
+    {
+      "id": "c1-02b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other staff tell you about Ms. Varden?"
+    },
+    {
+      "id": "c1-02b.bench.bachand.01",
+      "speaker": "bachand",
+      "text": "That she'd been flashing money around. New boots, a weekend in Duckwater. They all noticed."
+    },
+    {
+      "id": "c1-02b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Every bartender's code is their birthday, and they all know each other's birthdays, don't they, Mr. Bachand?"
+    },
+    {
+      "id": "c1-02b.cross.bachand.01",
+      "speaker": "bachand",
+      "text": "There's a cake. They sing. Yes, they'd know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "Some customers still tip in cash, whatever your policy says?"
+    },
+    {
+      "id": "c1-02b.cross.bachand.02",
+      "speaker": "bachand",
+      "text": "Some. A few old-timers. I've told the staff to put it in the pool."
+    },
+    {
+      "id": "c1-02b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "Your last bar went bankrupt in twenty nineteen, didn't it, Mr. Bachand? Money has a way of going missing around you."
+    },
+    {
+      "id": "c1-02b.cross.bachand.03",
+      "speaker": "bachand",
+      "text": "My last bar went under because the city dug up the street for eleven weeks. Ask anybody on that street.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-02b.cross.bachand.04",
+      "speaker": "bachand",
+      "text": "I'm not answering that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "Why did you decide so quickly it was Ms. Varden?"
+    },
+    {
+      "id": "c1-02b.bench.bachand.02",
+      "speaker": "bachand",
+      "text": "Because she's the one who closes, and because Aimee told me she'd seen her pocket a twenty. Aimee doesn't lie."
+    },
+    {
+      "id": "c1-02b.broken.bachand.01",
+      "speaker": "bachand",
+      "text": "I don't know it was her. I know it was her login. I needed it to be somebody, and she's the one who closes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02b.direct.player.04",
+      "speaker": "player",
+      "text": "Ms. Trudel, what did you see at close in the first week of November?"
+    },
+    {
+      "id": "c1-02b.direct.trudel.01",
+      "speaker": "trudel",
+      "text": "Brynn rang a pint, took a twenty, and put it in her apron pocket instead of the till. I was restocking the fridge two metres away."
+    },
+    {
+      "id": "c1-02b.direct.player.05",
+      "speaker": "player",
+      "text": "Who runs the till at close?"
+    },
+    {
+      "id": "c1-02b.direct.trudel.02",
+      "speaker": "trudel",
+      "text": "Whoever's closing. Brynn closes Friday and Saturday. I close Tuesday and Wednesday."
+    },
+    {
+      "id": "c1-02b.bench.player.02",
+      "speaker": "player",
+      "text": "What was Ms. Varden thinking when she put the twenty in her apron?"
+    },
+    {
+      "id": "c1-02b.bench.trudel.01",
+      "speaker": "trudel",
+      "text": "That nobody was watching. She looked right at the camera to check it was blocked."
+    },
+    {
+      "id": "c1-02b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "You and Ms. Varden have been fighting over the Saturday shifts since September, haven't you?"
+    },
+    {
+      "id": "c1-02b.cross.trudel.01",
+      "speaker": "trudel",
+      "text": "She took my Saturdays. Saturday's where the money is. I'm still allowed to see things.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-02b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Bartenders keep a float of change in their aprons for busy nights, don't they?"
+    },
+    {
+      "id": "c1-02b.cross.trudel.02",
+      "speaker": "trudel",
+      "text": "Some do. I don't. I suppose she does."
+    },
+    {
+      "id": "c1-02b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "From behind a fridge door, two metres away, at one in the morning, you're sure it was a twenty and not change?"
+    },
+    {
+      "id": "c1-02b.cross.trudel.03",
+      "speaker": "trudel",
+      "text": "It was green. Twenties are green.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-02b.cross.trudel.04",
+      "speaker": "trudel",
+      "text": "I know what I saw.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02b.broken.trudel.01",
+      "speaker": "trudel",
+      "text": "It might have been her float. She keeps change in there. I wanted Saturdays back. I wanted it to be a twenty.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02b.direct.player.06",
+      "speaker": "player",
+      "text": "Detective Constable, what did your investigation involve?"
+    },
+    {
+      "id": "c1-02b.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "I reviewed the void report, interviewed Mr. Bachand and the staff, and arrested the accused at the bar on November the twenty-ninth."
+    },
+    {
+      "id": "c1-02b.direct.player.07",
+      "speaker": "player",
+      "text": "What did the accused's bank records show?"
+    },
+    {
+      "id": "c1-02b.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "Cash deposits every Monday from October, three to four hundred dollars each, twenty-three hundred and ten in all. Almost none before."
+    },
+    {
+      "id": "c1-02b.direct.player.08",
+      "speaker": "player",
+      "text": "What did the accused say when you arrested her?"
+    },
+    {
+      "id": "c1-02b.direct.purcell.03",
+      "speaker": "purcell",
+      "text": "That it was tips and I could ask anybody. Then that she wanted a lawyer, so I stopped."
+    },
+    {
+      "id": "c1-02b.direct.player.09",
+      "speaker": "player",
+      "text": "You're satisfied it was the accused at that till every time, aren't you?"
+    },
+    {
+      "id": "c1-02b.direct.purcell.04",
+      "speaker": "purcell",
+      "text": "Yes."
+    },
+    {
+      "id": "c1-02b.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "On two nights the bar camera shows Jace Fournier at the till when voids go through on Ms. Varden's login, doesn't it?"
+    },
+    {
+      "id": "c1-02b.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "It does. Mr. Fournier says he forgot his own code and wrote both down."
+    },
+    {
+      "id": "c1-02b.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "For nine of the voids, a stack of glass racks blocks the camera, so nobody knows who was at the till?"
+    },
+    {
+      "id": "c1-02b.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "That's right. Nine."
+    },
+    {
+      "id": "c1-02b.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "Did you ask any of the regulars whether they tip Ms. Varden in cash?"
+    },
+    {
+      "id": "c1-02b.cross.purcell.03",
+      "speaker": "purcell",
+      "text": "I asked. None of them would give a statement."
+    },
+    {
+      "id": "c1-02b.broken.purcell.01",
+      "speaker": "purcell",
+      "text": "I didn't look at anyone else. I had her login and her bank. That's usually enough.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Ms. Varden, how do bartenders log in to the till?"
+    },
+    {
+      "id": "c1-02b.direct.varden.01",
+      "speaker": "varden",
+      "text": "Birthdays. Everybody knows everybody's. Jace forgets his own and uses mine half the time."
+    },
+    {
+      "id": "c1-02b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Where did the cash you deposited come from?"
+    },
+    {
+      "id": "c1-02b.direct.varden.02",
+      "speaker": "varden",
+      "text": "Tips. Regulars who don't trust the card machine. Ray Dubois gives me a twenty every Friday and says don't you dare put it in the pool."
+    },
+    {
+      "id": "c1-02b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Did you ever take money from the till?"
+    },
+    {
+      "id": "c1-02b.direct.varden.03",
+      "speaker": "varden",
+      "text": "No. Never. I've worked bars for twelve years and I've never been short a dollar."
+    },
+    {
+      "id": "c1-02b.cross.player.01",
+      "speaker": "player",
+      "text": "Twenty-three hundred and ten dollars in cash in six weeks, Ms. Varden, when tips go on the card machine?"
+    },
+    {
+      "id": "c1-02b.cross.varden.01",
+      "speaker": "varden",
+      "text": "I work Fridays and Saturdays. Some people tip cash. It adds up.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02b.cross.player.02",
+      "speaker": "player",
+      "text": "Before October, you deposited almost no cash at all, did you?"
+    },
+    {
+      "id": "c1-02b.cross.varden.02",
+      "speaker": "varden",
+      "text": "Before October I didn't have Saturdays.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-02b.cross.player.03",
+      "speaker": "player",
+      "text": "Your boss told every bartender to put cash tips in the pool. You kept yours. That's taking from your coworkers, isn't it?"
+    },
+    {
+      "id": "c1-02b.cross.varden.03",
+      "speaker": "varden",
+      "text": "Ray's twenty is Ray's twenty. He tells me to keep it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-02b.cross.varden.04",
+      "speaker": "varden",
+      "text": "I'm not a thief because I kept a man's tip.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02b.cross.player.04",
+      "speaker": "player",
+      "text": "Nearly every void was rung between twelve-forty and one-fifteen, when you closed alone?"
+    },
+    {
+      "id": "c1-02b.cross.varden.05",
+      "speaker": "varden",
+      "text": "When I closed. Alone with the till, and with whatever Jace left on my login."
+    },
+    {
+      "id": "c1-02b.broken.varden.01",
+      "speaker": "varden",
+      "text": "Okay, some of it. Some of the voids. My rent went up in October and Declan cut my hours and I thought nobody counts a pint. I'm sorry. Not all of it. Some.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-02b.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Mr. Dubois, how do you tip Ms. Varden?"
+    },
+    {
+      "id": "c1-02b.direct.dubois.01",
+      "speaker": "dubois",
+      "text": "Twenty dollars cash every Friday, into her hand. I don't trust those card machines. The money goes God knows where."
+    },
+    {
+      "id": "c1-02b.direct.haldane.05",
+      "speaker": "haldane",
+      "text": "Do other regulars tip her in cash?"
+    },
+    {
+      "id": "c1-02b.direct.dubois.02",
+      "speaker": "dubois",
+      "text": "Half the Friday crowd. We're old. We like paper."
+    },
+    {
+      "id": "c1-02b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What do the people at the bar say about Brynn's honesty?"
+    },
+    {
+      "id": "c1-02b.bench.dubois.01",
+      "speaker": "dubois",
+      "text": "That she'd chase you down the street with your change. Everybody says it."
+    },
+    {
+      "id": "c1-02b.cross.player.05",
+      "speaker": "player",
+      "text": "Twenty dollars a Friday, Mr. Dubois. That's eighty dollars a month, not three hundred a week."
+    },
+    {
+      "id": "c1-02b.cross.dubois.01",
+      "speaker": "dubois",
+      "text": "Well, I'm not the only one. I'm the only one who came."
+    },
+    {
+      "id": "c1-02b.cross.player.06",
+      "speaker": "player",
+      "text": "You're very fond of Ms. Varden, aren't you?"
+    },
+    {
+      "id": "c1-02b.cross.dubois.02",
+      "speaker": "dubois",
+      "text": "She remembers my wife's name and asks after her. I'm fond of anyone who does that."
+    },
+    {
+      "id": "c1-02b.broken.dubois.01",
+      "speaker": "dubois",
+      "text": "Half the Friday crowd might be a bit much. Me and Lorne. Lorne sometimes."
+    },
+    {
+      "id": "c1-02b.exhibit.player.01",
+      "speaker": "player",
+      "text": "I show the witness the till's void report for October and November."
+    },
+    {
+      "id": "c1-02b.exhibit.bachand.01",
+      "speaker": "bachand",
+      "text": "That's the report. Login zero seven is Brynn."
+    },
+    {
+      "id": "c1-02b.exhibit.purcell.01",
+      "speaker": "purcell",
+      "text": "That's the void report Mr. Bachand gave me. Thirty-one on login zero seven."
+    },
+    {
+      "id": "c1-02b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The accused's bank records, obtained under a production order."
+    },
+    {
+      "id": "c1-02b.exhibit.purcell.02",
+      "speaker": "purcell",
+      "text": "Every Monday from October. Twenty-three hundred and ten dollars."
+    },
+    {
+      "id": "c1-02b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Clips from the bar camera, at the times the voids were rung."
+    },
+    {
+      "id": "c1-02b.exhibit.bachand.02",
+      "speaker": "bachand",
+      "text": "That's Brynn at the till. That's the racks. Somebody should move those racks."
+    },
+    {
+      "id": "c1-02b.exhibit.purcell.03",
+      "speaker": "purcell",
+      "text": "Twenty-two voids, the accused at the till. Two, Mr. Fournier. Nine, the racks."
+    },
+    {
+      "id": "c1-02b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The Gantry's shift book, for the two nights Mr. Fournier used the accused's login."
+    },
+    {
+      "id": "c1-02b.exhibit.bachand.03",
+      "speaker": "bachand",
+      "text": "That's Jace's writing. Spilled pitcher. He spills a lot of pitchers."
+    },
+    {
+      "id": "c1-02b.exhibit.purcell.04",
+      "speaker": "purcell",
+      "text": "Both entries match Mr. Fournier's two voids to the minute."
+    },
+    {
+      "id": "c1-02b.closing.player.01",
+      "speaker": "player",
+      "text": "Thirty-one of the thirty-eight voids are under Ms. Varden's login, nearly all when she closed alone."
+    },
+    {
+      "id": "c1-02b.closing.player.02",
+      "speaker": "player",
+      "text": "Every Monday since October, three to four hundred dollars in cash, at a bar where tips go on the card."
+    },
+    {
+      "id": "c1-02b.closing.player.03",
+      "speaker": "player",
+      "text": "The camera shows her at the till for twenty-two of the voids. Not a login. Her."
+    },
+    {
+      "id": "c1-02b.closing.player.04",
+      "speaker": "player",
+      "text": "The two nights someone else used her code, he wrote down why, that night. Nobody wrote anything for the rest."
+    },
+    {
+      "id": "c1-02b.closing.player.05",
+      "speaker": "player",
+      "text": "Since October tips go on the card machine and onto payroll. Cash tips are the exception, not twenty-three hundred dollars."
+    },
+    {
+      "id": "c1-02b.closing.player.06",
+      "speaker": "player",
+      "text": "A coworker saw a cash drink go into an apron instead of a till."
+    },
+    {
+      "id": "c1-02b.closing.player.07",
+      "speaker": "player",
+      "text": "Before the voids began, she deposited almost no cash. Then, suddenly, every Monday."
+    },
+    {
+      "id": "c1-02b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Ms. Varden told you herself: some of it. Theft doesn't come in a smaller size."
+    },
+    {
+      "id": "c1-02b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "The codes were birthdays, sung over cake. A login proves a birthday, not a hand."
+    },
+    {
+      "id": "c1-02b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "The Crown's own camera shows another bartender ringing voids on my client's login."
+    },
+    {
+      "id": "c1-02b.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "For nine of these voids, nobody knows who stood at that till."
+    },
+    {
+      "id": "c1-02b.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "Mr. Dubois puts twenty dollars in her hand every Friday and tells her not to pool it."
+    },
+    {
+      "id": "c1-02b.closing.haldane.05",
+      "speaker": "haldane",
+      "text": "Ms. Trudel wants her Saturdays back. Judge that twenty in the apron with that in mind."
+    },
+    {
+      "id": "c1-02b.closing.haldane.06",
+      "speaker": "haldane",
+      "text": "Twelve years of bars and never a dollar short. She told you, and she looked you in the eye."
+    },
+    {
+      "id": "c1-02b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "The voids, the camera and the deposits all point the same way, and the explanations point nowhere. Guilty. Ms. Varden, I'll hear about restitution before sentence."
+    },
+    {
+      "id": "c1-02b.outcome.bachand.01",
+      "speaker": "bachand",
+      "text": "I'll get the money back. I won't get the bartender back. She was good, you know. That's the stupid part.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-02b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You took the coworker's two nights out of Haldane's hands before she could wave them around. That's how it's done."
+    },
+    {
+      "id": "c1-02b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the plea, a conditional discharge, a year's probation, and nineteen hundred and forty dollars to Mr. Bachand within six months."
+    },
+    {
+      "id": "c1-02b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "He gets his money and she gets a second chance. Make sure you'd have chosen that even if the trial looked easy."
+    },
+    {
+      "id": "c1-02b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "Four people knew the code, a camera was blocked nine times, and cash tips are a fact of life. I'm left with a doubt. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-02b.outcome.bachand.02",
+      "speaker": "bachand",
+      "text": "So nobody took it. Nineteen hundred dollars walked out by itself.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-02b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Logins are not people. Next time, find the person before you charge the login."
+    },
+    {
+      "id": "c1-02b.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Ms. Varden, you're free to go."
+    },
+    {
+      "id": "c1-02b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Mr. Bachand yourself and tell him why. He'll shout. Let him."
+    }
+  ],
+  "memento": {
+    "id": "gantry-coaster",
+    "name": "A Gantry beer coaster with a note on the back",
+    "description": "From Mr. Bachand, after he moved the glass racks and changed every code: \"New rule. Nobody's birthday. Thanks for not letting it be whoever was handy.\""
+  }
+}
