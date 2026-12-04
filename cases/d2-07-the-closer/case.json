@@ -516,6 +516,20 @@
           "holdLines": [
             "d2-07.cross.sarna.05"
           ]
+        },
+        {
+          "id": "sar-bench-photos",
+          "kind": "question",
+          "topic": "Why the detective showed her no photos",
+          "lines": [
+            "d2-07.bench.player.01",
+            "d2-07.bench.sarna.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -567,6 +581,19 @@
           "effects": {
             "identity": 3
           }
+        },
+        {
+          "id": "has-bench-tipster",
+          "topic": "What the tipster said about Seaborn",
+          "lines": [
+            "d2-07.bench.crake.01",
+            "d2-07.bench.hask.01"
+          ],
+          "effects": {
+            "identity": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -713,6 +740,19 @@
           "effects": {
             "identity": -3
           }
+        },
+        {
+          "id": "sea-bench-bus",
+          "topic": "That he was on the bus at 8:47",
+          "lines": [
+            "d2-07.bench.player.02",
+            "d2-07.bench.seaborn.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -841,6 +881,20 @@
           "effects": {
             "identity": 2
           }
+        },
+        {
+          "id": "rho-bench-where",
+          "kind": "question",
+          "topic": "Where Danny was before nine",
+          "lines": [
+            "d2-07.bench.crake.02",
+            "d2-07.bench.rhonda.01"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1689,6 +1743,46 @@
       "id": "d2-07.recall.crake.03",
       "speaker": "crake",
       "text": "Counsel. You lost to me last time on preparation. Watch the tape. I mean it."
+    },
+    {
+      "id": "d2-07.bench.crake.01",
+      "speaker": "crake",
+      "text": "What did the tipster tell you about Mr. Seaborn?"
+    },
+    {
+      "id": "d2-07.bench.hask.01",
+      "speaker": "hask",
+      "text": "That he'd been bragging at a party about a pharmacy job up the bluff."
+    },
+    {
+      "id": "d2-07.bench.crake.02",
+      "speaker": "crake",
+      "text": "Where do you suppose Danny was between half past eight and nine that night?"
+    },
+    {
+      "id": "d2-07.bench.rhonda.01",
+      "speaker": "rhonda",
+      "text": "On the bus, he says. I wasn't with him. I can't swear to it."
+    },
+    {
+      "id": "d2-07.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think the detective never showed you any photographs?"
+    },
+    {
+      "id": "d2-07.bench.sarna.01",
+      "speaker": "sarna",
+      "text": "I think he'd already decided, and didn't want me muddling it."
+    },
+    {
+      "id": "d2-07.bench.player.02",
+      "speaker": "player",
+      "text": "At 8:47 you were on the 9 bus, nowhere near that pharmacy, weren't you?"
+    },
+    {
+      "id": "d2-07.bench.seaborn.01",
+      "speaker": "seaborn",
+      "text": "Yes. On the bus."
     }
   ],
   "recall": [

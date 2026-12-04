@@ -511,6 +511,20 @@
           "holdLines": [
             "d2-05.cross.desrosiers.05"
           ]
+        },
+        {
+          "id": "des-bench-passengers",
+          "kind": "question",
+          "topic": "What the other passengers said",
+          "lines": [
+            "d2-05.bench.player.01",
+            "d2-05.bench.desrosiers.01"
+          ],
+          "effects": {
+            "voluntary": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -552,6 +566,19 @@
           "effects": {
             "act": 3
           }
+        },
+        {
+          "id": "fer-bench-mind",
+          "topic": "What Pahl was thinking when he grabbed her",
+          "lines": [
+            "d2-05.bench.crake.01",
+            "d2-05.bench.ferreira.01"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -654,6 +681,20 @@
           "effects": {
             "intent": -3
           }
+        },
+        {
+          "id": "pah-bench-never",
+          "topic": "That he'd never have touched her but for his sugar",
+          "lines": [
+            "d2-05.bench.player.02",
+            "d2-05.bench.pahl.01"
+          ],
+          "effects": {
+            "voluntary": -5,
+            "intent": -2
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -768,6 +809,20 @@
           "effects": {
             "voluntary": 2
           }
+        },
+        {
+          "id": "fai-bench-medics",
+          "kind": "question",
+          "topic": "What the paramedics told him",
+          "lines": [
+            "d2-05.bench.crake.02",
+            "d2-05.bench.fairbairn.01"
+          ],
+          "effects": {
+            "voluntary": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -1706,6 +1761,46 @@
       "id": "d2-05.recall.crake.03",
       "speaker": "crake",
       "text": "Counsel. I'm not out to jail a diabetic. I am out to beat you. Those aren't the same thing."
+    },
+    {
+      "id": "d2-05.bench.crake.01",
+      "speaker": "crake",
+      "text": "What was going through Mr. Pahl's mind when he grabbed the driver?"
+    },
+    {
+      "id": "d2-05.bench.ferreira.01",
+      "speaker": "ferreira",
+      "text": "He wanted off that bus, and she was in his way."
+    },
+    {
+      "id": "d2-05.bench.crake.02",
+      "speaker": "crake",
+      "text": "What did the paramedics tell you about how he was when they reached him?"
+    },
+    {
+      "id": "d2-05.bench.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "That he was talking to them. Answering questions, knew his own name."
+    },
+    {
+      "id": "d2-05.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other passengers say to you about him afterwards?"
+    },
+    {
+      "id": "d2-05.bench.desrosiers.01",
+      "speaker": "desrosiers",
+      "text": "One lady said he wasn't right. That he'd been mumbling to himself since he got on."
+    },
+    {
+      "id": "d2-05.bench.player.02",
+      "speaker": "player",
+      "text": "You'd never have laid a hand on her if your sugar hadn't crashed, would you?"
+    },
+    {
+      "id": "d2-05.bench.pahl.01",
+      "speaker": "pahl",
+      "text": "Never."
     }
   ],
   "recall": [

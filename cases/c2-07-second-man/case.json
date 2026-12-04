@@ -663,6 +663,19 @@
           "requires": [
             "fact:hask-chat"
           ]
+        },
+        {
+          "id": "has-bench-street",
+          "topic": "What people outside the store told him",
+          "lines": [
+            "c2-07.bench.player.02",
+            "c2-07.bench.hask.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -714,6 +727,20 @@
           "holdLines": [
             "c2-07.cross.hask.04"
           ]
+        },
+        {
+          "id": "has-bench-expected",
+          "kind": "question",
+          "topic": "What Lauzon expected for naming Okoro",
+          "lines": [
+            "c2-07.bench.haldane.02",
+            "c2-07.bench.hask.02"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -808,6 +835,20 @@
           "effects": {
             "identity": -2
           }
+        },
+        {
+          "id": "bri-bench-neighbours",
+          "kind": "question",
+          "topic": "What Okoro's neighbours told her",
+          "lines": [
+            "c2-07.bench.haldane.01",
+            "c2-07.bench.brightwater.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -975,6 +1016,20 @@
           "effects": {
             "identity": 2
           }
+        },
+        {
+          "id": "qui-bench-where",
+          "kind": "question",
+          "topic": "Where Isaac was after she fell asleep",
+          "lines": [
+            "c2-07.bench.player.01",
+            "c2-07.bench.quill.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1895,6 +1950,46 @@
       "id": "c2-07.recall.haldane.03",
       "speaker": "haldane",
       "text": "You've taken my deals before. You'll like this one."
+    },
+    {
+      "id": "c2-07.bench.player.01",
+      "speaker": "player",
+      "text": "After you fell asleep, where do you think Isaac really was?"
+    },
+    {
+      "id": "c2-07.bench.quill.01",
+      "speaker": "quill",
+      "text": "I don't know. I suppose he could have gone out. I was asleep."
+    },
+    {
+      "id": "c2-07.bench.player.02",
+      "speaker": "player",
+      "text": "What did the people outside the store tell you about the man at the door?"
+    },
+    {
+      "id": "c2-07.bench.hask.01",
+      "speaker": "hask",
+      "text": "That he limped off toward the car park. Bad leg, they said."
+    },
+    {
+      "id": "c2-07.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "What did Mr. Okoro's neighbours tell you about that night?"
+    },
+    {
+      "id": "c2-07.bench.brightwater.01",
+      "speaker": "brightwater",
+      "text": "Two of them said his car was gone, but the lights and the television were on in his place all evening."
+    },
+    {
+      "id": "c2-07.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What do you think Mr. Lauzon expected to get for naming Mr. Okoro, Sergeant?"
+    },
+    {
+      "id": "c2-07.bench.hask.02",
+      "speaker": "hask",
+      "text": "A break, I'd imagine. They usually do."
     }
   ],
   "recall": [

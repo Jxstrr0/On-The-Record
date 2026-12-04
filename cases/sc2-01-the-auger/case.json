@@ -109,6 +109,19 @@
             "sc2-01.direct.claim.03",
             "sc2-01.direct.toews.03"
           ]
+        },
+        {
+          "id": "tw-bench-coffee",
+          "topic": "What the neighbours said about Kris",
+          "lines": [
+            "sc2-01.bench.claim.01",
+            "sc2-01.bench.toews.01"
+          ],
+          "effects": {
+            "right": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -226,6 +239,20 @@
             "sc2-01.cross.defence.05",
             "sc2-01.cross.pasichnyk.02"
           ]
+        },
+        {
+          "id": "ps-bench-murray",
+          "kind": "question",
+          "topic": "What Toews said about lot 48 after the sale",
+          "lines": [
+            "sc2-01.bench.defence.01",
+            "sc2-01.bench.pasichnyk.01"
+          ],
+          "effects": {
+            "owned": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -335,6 +362,20 @@
           "holdLines": [
             "sc2-01.cross.gretchen.05"
           ]
+        },
+        {
+          "id": "gr-bench-why",
+          "kind": "question",
+          "topic": "Why Kris went at night",
+          "lines": [
+            "sc2-01.bench.claim.02",
+            "sc2-01.bench.gretchen.01"
+          ],
+          "effects": {
+            "right": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -386,6 +427,19 @@
             "sc2-01.direct.defence.06",
             "sc2-01.direct.kris.03"
           ]
+        },
+        {
+          "id": "kr-bench-believed",
+          "topic": "That he believed the auger was his",
+          "lines": [
+            "sc2-01.bench.defence.02",
+            "sc2-01.bench.kris.01"
+          ],
+          "effects": {
+            "right": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -2075,6 +2129,46 @@
       "id": "sc2-01.recall.haldane.02",
       "speaker": "haldane",
       "text": "Counsel. A second chance. How generous of the Crown. I'm not feeling generous."
+    },
+    {
+      "id": "sc2-01.bench.claim.01",
+      "speaker": "claim",
+      "text": "What did the other neighbours tell you about Kris and that auger?"
+    },
+    {
+      "id": "sc2-01.bench.toews.01",
+      "speaker": "toews",
+      "text": "That he'd been at the coffee shop in town saying he'd get it back, one way or another."
+    },
+    {
+      "id": "sc2-01.bench.claim.02",
+      "speaker": "claim",
+      "text": "Why do you think Kris went out there at night instead of asking Mr. Toews for a key?"
+    },
+    {
+      "id": "sc2-01.bench.gretchen.01",
+      "speaker": "gretchen",
+      "text": "I don't know. Maybe he thought Murray would say no."
+    },
+    {
+      "id": "sc2-01.bench.defence.01",
+      "speaker": "defence",
+      "text": "What did Mr. Toews say to you about lot 48 after the sale?"
+    },
+    {
+      "id": "sc2-01.bench.pasichnyk.01",
+      "speaker": "pasichnyk",
+      "text": "That he didn't want it. He said the family could come for it whenever they liked."
+    },
+    {
+      "id": "sc2-01.bench.defence.02",
+      "speaker": "defence",
+      "text": "You honestly believed that auger was yours to take, didn't you?"
+    },
+    {
+      "id": "sc2-01.bench.kris.01",
+      "speaker": "kris",
+      "text": "I did."
     }
   ]
 }

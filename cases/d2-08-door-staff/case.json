@@ -620,6 +620,20 @@
           "effects": {
             "damages": 4
           }
+        },
+        {
+          "id": "bro-bench-regulars",
+          "topic": "What the regulars said about that night",
+          "lines": [
+            "d2-08.bench.strand.01",
+            "d2-08.bench.brodeur.01"
+          ],
+          "effects": {
+            "force": 5,
+            "fall": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -651,6 +665,20 @@
           "effects": {
             "damages": -6
           }
+        },
+        {
+          "id": "bro-bench-why",
+          "kind": "question",
+          "topic": "Why Pruitt went back to the bar",
+          "lines": [
+            "d2-08.bench.player.01",
+            "d2-08.bench.brodeur.02"
+          ],
+          "effects": {
+            "force": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -696,6 +724,19 @@
           "effects": {
             "fall": -7
           }
+        },
+        {
+          "id": "mar-bench-never",
+          "topic": "That he never pushed Pruitt",
+          "lines": [
+            "d2-08.bench.player.02",
+            "d2-08.bench.marangoni.01"
+          ],
+          "effects": {
+            "fall": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -824,6 +865,20 @@
           "effects": {
             "fall": 3
           }
+        },
+        {
+          "id": "abe-bench-fedup",
+          "kind": "question",
+          "topic": "How the doorman felt walking Pruitt out",
+          "lines": [
+            "d2-08.bench.strand.02",
+            "d2-08.bench.abernathy.01"
+          ],
+          "effects": {
+            "force": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1769,6 +1824,46 @@
       "speaker": "strand",
       "text": "Counsel! How lovely. I'll try to keep it short.",
       "emotion": "smug"
+    },
+    {
+      "id": "d2-08.bench.strand.01",
+      "speaker": "strand",
+      "text": "What did the other regulars tell you about that night?"
+    },
+    {
+      "id": "d2-08.bench.brodeur.01",
+      "speaker": "brodeur",
+      "text": "That the doorman threw Shane down those steps like a sack of road salt."
+    },
+    {
+      "id": "d2-08.bench.strand.02",
+      "speaker": "strand",
+      "text": "How was Mr. Marangoni feeling, walking Mr. Pruitt out, after everything last year?"
+    },
+    {
+      "id": "d2-08.bench.abernathy.01",
+      "speaker": "abernathy",
+      "text": "Fed up, I'd imagine. Anybody would be, with Shane."
+    },
+    {
+      "id": "d2-08.bench.player.01",
+      "speaker": "player",
+      "text": "What do you think Mr. Pruitt went back to the Ballast Room for that night?"
+    },
+    {
+      "id": "d2-08.bench.brodeur.02",
+      "speaker": "brodeur",
+      "text": "Trouble, probably. He'd been stewing about that bar all year."
+    },
+    {
+      "id": "d2-08.bench.player.02",
+      "speaker": "player",
+      "text": "You never pushed him, did you?"
+    },
+    {
+      "id": "d2-08.bench.marangoni.01",
+      "speaker": "marangoni",
+      "text": "Never."
     }
   ],
   "recall": [

@@ -696,6 +696,20 @@
           "holdLines": [
             "d2-03.cross.natarajan.04"
           ]
+        },
+        {
+          "id": "nat-bench-chat",
+          "kind": "question",
+          "topic": "What the group chat did to her investigation",
+          "lines": [
+            "d2-03.bench.player.01",
+            "d2-03.bench.natarajan.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -753,6 +767,19 @@
             "entered": -5,
             "intent": -4
           }
+        },
+        {
+          "id": "mwa-bench-never",
+          "topic": "That he never went into the garage",
+          "lines": [
+            "d2-03.bench.player.02",
+            "d2-03.bench.mwangi.01"
+          ],
+          "effects": {
+            "entered": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -856,6 +883,20 @@
           "effects": {
             "identity": 3
           }
+        },
+        {
+          "id": "pel-bench-hurry",
+          "kind": "question",
+          "topic": "Whether Joseph might have forgotten to wave",
+          "lines": [
+            "d2-03.bench.achterberg.01",
+            "d2-03.bench.pelly.01"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1738,6 +1779,36 @@
       "id": "d2-03.recall.achterberg.03",
       "speaker": "achterberg",
       "text": "You took my offer last time. It was a good offer. So is this one."
+    },
+    {
+      "id": "d2-03.bench.player.01",
+      "speaker": "player",
+      "text": "What do you think that group chat did to your investigation, Constable?"
+    },
+    {
+      "id": "d2-03.bench.natarajan.01",
+      "speaker": "natarajan",
+      "text": "Pointed me at him before I'd looked at anyone else, probably."
+    },
+    {
+      "id": "d2-03.bench.player.02",
+      "speaker": "player",
+      "text": "You never set foot in Mr. Ostlund's garage, did you?"
+    },
+    {
+      "id": "d2-03.bench.mwangi.01",
+      "speaker": "mwangi",
+      "text": "Never."
+    },
+    {
+      "id": "d2-03.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mightn't Joseph just have been in too much of a hurry to wave that day? What do you think?"
+    },
+    {
+      "id": "d2-03.bench.pelly.01",
+      "speaker": "pelly",
+      "text": "I suppose a boy in a hurry might forget. I'd still say it wasn't him."
     }
   ],
   "recall": [

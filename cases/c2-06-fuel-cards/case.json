@@ -520,6 +520,20 @@
           "effects": {
             "identity": -2
           }
+        },
+        {
+          "id": "dun-bench-doing",
+          "kind": "question",
+          "topic": "What the pickup's driver was doing with the diesel",
+          "lines": [
+            "c2-06.bench.marr.01",
+            "c2-06.bench.dunmore.01"
+          ],
+          "effects": {
+            "taking": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -583,6 +597,20 @@
           "effects": {
             "identity": 6
           }
+        },
+        {
+          "id": "hav-bench-drivers",
+          "topic": "What the drivers said about Brennan's diesel",
+          "lines": [
+            "c2-06.bench.player.01",
+            "c2-06.bench.haverstock.01"
+          ],
+          "effects": {
+            "taking": 5,
+            "dishonest": 3
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -896,6 +924,19 @@
           "effects": {
             "identity": -3
           }
+        },
+        {
+          "id": "pea-bench-always",
+          "topic": "That Brennan did what foremen always did",
+          "lines": [
+            "c2-06.bench.marr.02",
+            "c2-06.bench.peake.02"
+          ],
+          "effects": {
+            "dishonest": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -939,6 +980,20 @@
           "effects": {
             "dishonest": 2
           }
+        },
+        {
+          "id": "pea-bench-why",
+          "kind": "question",
+          "topic": "Why Brennan never signed the book",
+          "lines": [
+            "c2-06.bench.player.02",
+            "c2-06.bench.peake.01"
+          ],
+          "effects": {
+            "dishonest": 6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1855,6 +1910,46 @@
       "id": "c2-06.recall.marr.03",
       "speaker": "marr",
       "text": "You took my number last time. I've brought a smaller one."
+    },
+    {
+      "id": "c2-06.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other drivers tell you about Mr. Brennan and diesel?"
+    },
+    {
+      "id": "c2-06.bench.haverstock.01",
+      "speaker": "haverstock",
+      "text": "That he'd been selling it out of that pickup all winter. Everybody in the yard knew but me."
+    },
+    {
+      "id": "c2-06.bench.player.02",
+      "speaker": "player",
+      "text": "Why do you think Mr. Brennan never signed the fuel book for his fills?"
+    },
+    {
+      "id": "c2-06.bench.peake.01",
+      "speaker": "peake",
+      "text": "I suppose he didn't want them written down."
+    },
+    {
+      "id": "c2-06.bench.marr.01",
+      "speaker": "marr",
+      "text": "What do you think the driver of that pickup was doing with all that diesel?"
+    },
+    {
+      "id": "c2-06.bench.dunmore.01",
+      "speaker": "dunmore",
+      "text": "Could be anything. Plenty of outfits fill a transfer tank for their yard machines."
+    },
+    {
+      "id": "c2-06.bench.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Brennan was only doing what every foreman at Northline had always done, wasn't he?"
+    },
+    {
+      "id": "c2-06.bench.peake.02",
+      "speaker": "peake",
+      "text": "That's right."
     }
   ],
   "recall": [
