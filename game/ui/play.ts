@@ -97,16 +97,6 @@ export class PlayScreen {
     return l ? { speaker: this.name(l.speaker), text: l.text, who: l.speaker } : { speaker: '', text: id, who: '' };
   }
 
-  private dialogue(ids: string[] | undefined): HTMLElement {
-    return el(
-      'div',
-      { class: 'talk' },
-      ...(ids ?? []).map((id) => {
-        const { speaker, text, who } = this.lineText(id);
-        return el('p', { class: 'talk__line' }, el('b', {}, `${speaker}: `), text, voiceButton(id, who, this.c.counsel.player));
-      }),
-    );
-  }
 
   private header(step: string): HTMLElement {
     return el(
@@ -133,17 +123,22 @@ export class PlayScreen {
 
   render(): void {
     // The trial screen stays up while the verdict plays, until "See the verdict".
-    const inCourt = this.run.state.stage === 'trial' || (this.holdTrial && !!this.run.state.trial);
-    if (!inCourt && this.stage) {
+    const st = this.run.state;
+    const inCourt = st.stage === 'trial' || (this.holdTrial && !!st.trial);
+    // A trial's result keeps the courtroom behind it (held on the judge).
+    const courtBehind = inCourt || (st.stage === 'done' && st.result?.via === 'trial' && !!st.trial);
+    if (!courtBehind && this.stage) {
       this.stage.close();
       this.stage = null;
       this.trialUi = null;
     }
-    const stage = inCourt ? 'trial' : this.run.state.stage;
-    // Intake and the case board sit on the set, in the office; the rest are
-    // still pages of their own (they move onto the set next, docs/MENUS.md).
-    const onSet = stage === 'intake' || stage === 'investigation' || stage === 'pretrial' || !!this.scene;
-    const shot = stage === 'intake' ? 'desk' : stage === 'pretrial' ? (this.scene?.then === 'pretrial' ? 'board' : 'laptop') : 'board';
+    if (!inCourt) this.trialUi = null;
+    const stage = inCourt ? 'trial' : st.stage;
+    if (stage !== 'done') this.resultPage = 0;
+    // Everything before court sits on the set in the office, and so does a
+    // result reached without a trial (a deal, a withdrawn charge).
+    const onSet = stage === 'intake' || stage === 'investigation' || stage === 'pretrial' || !!this.scene || (stage === 'done' && !courtBehind);
+    const shot = stage === 'intake' || stage === 'done' ? 'desk' : stage === 'pretrial' ? (this.scene?.then === 'pretrial' ? 'board' : 'laptop') : 'board';
     if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17, wideFocus: 0.32 });
     else setScene(null);
     if (this.scene) this.renderScene();
@@ -1184,6 +1179,14 @@ export class PlayScreen {
   }
 
   // ---- Result ----------------------------------------------------------------------
+  //
+  // On the set: after a trial, over the courtroom with the camera on the
+  // judge; after a deal or a withdrawn charge, over your desk. Three pages
+  // (the verdict, how the issues landed and the memento, what people said),
+  // paged on a phone; on a PC the first two sit side by side.
+
+  /** The result page showing (0 the verdict, 1 how it landed, 2 what they said). */
+  private resultPage = 0;
 
   private renderResult(): void {
     const s = this.run.state;
@@ -1199,57 +1202,141 @@ export class PlayScreen {
       this.save();
     }
     const kept = onRecord(career, this.c.id);
-    const recordNote = this.counted
-      ? el('p', { class: 'muted' }, 'Added to your record.')
-      : el('p', { class: 'muted' }, `Practice run: your record keeps your first result (${kept?.label ?? 'earlier'}).`);
+    const appeal = this.c.court === 'appeal';
     const verdict = s.trial?.verdict;
+
+    // The courtroom stays behind a trial's result, held on the judge.
+    let backdrop: HTMLElement | null = null;
+    if (r.via === 'trial' && s.trial) {
+      if (!this.stage) {
+        this.stage = new CourtStage(this.c, { onShow: () => {}, onIdle: () => {}, lift: () => (window.innerHeight > window.innerWidth * 1.1 ? 0.45 : 0) });
+      }
+      this.stage.hold('judge', this.run.trial);
+      backdrop = this.stage.el;
+    }
+
+    // ---- page 1: the verdict ----
+    const kicker =
+      r.via === 'deal' ? 'The deal' : r.via !== 'trial' ? 'Withdrawn' : appeal ? `Court of Appeal · ${this.name(this.c.judge.id)} presiding` : verdict?.jury ? 'Verdict · the jury' : `Verdict · ${this.name(this.c.judge.id)}`;
+    const recordNote = this.counted ? 'Added to your record.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
+    const first = el(
+      'div',
+      { class: 'verdict__page verdict__page--0' },
+      el('p', { class: 'kicker' }, kicker),
+      el('p', { class: `stamp stamp--${r.outcome}${r.label.length > 22 ? ' stamp--long' : ''}` }, r.label.replace(/[.!]$/, '')),
+      el('p', { class: 'verdict__outcome' }, `${outcomeLabel} · ${r.points} record points`),
+      el('p', { class: 'verdict__note' }, recordNote),
+      this.appealCard(),
+    );
+
+    // ---- page 2: how it landed, and the memento ----
     const bar = threshold(this.c);
-    const issues = verdict
+    const meters = verdict
       ? el(
-          'ul',
-          { class: 'plain' },
+          'div',
+          { class: 'verdict__issues' },
           ...this.c.issues.map((i) => {
             // Round down, so a 74.6 shows as 74 and never reads "75, not proved".
             const p = Math.floor(s.trial?.proof[i.id] ?? 0);
             const proved = verdict.proved[i.id] ?? p >= bar;
-            const words = this.c.court === 'appeal' ? (proved ? 'accepted by the court' : 'not accepted') : proved ? 'proved' : 'not proved';
-            return el('li', {}, `${i.name}: ${p} (${words})`);
+            const words = appeal ? (proved ? 'accepted' : 'not accepted') : proved ? 'proved' : 'not proved';
+            return el(
+              'div',
+              { class: `issue${proved ? ' issue--proved' : ' issue--doubt'}` },
+              el('div', { class: 'issue__top' }, el('span', { class: 'issue__name' }, i.name), el('span', { class: 'issue__val' }, `${p} · ${words}`)),
+              el(
+                'div',
+                { class: 'meter meter--strip', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(p), 'aria-label': `${i.name}: ${p} of the ${bar} needed, ${words}` },
+                el('span', { class: 'meter__fill', style: `width:${p}%` }),
+                el('span', { class: 'meter__bar', style: `left:${bar}%` }),
+              ),
+            );
           }),
         )
-      : null;
+      : el('p', { class: 'verdict__note' }, r.via === 'deal' ? 'No trial: the case ended with the deal, so the issues were never decided.' : 'No trial: the charge was withdrawn before court.');
+    const second = el(
+      'div',
+      { class: 'verdict__page verdict__page--1' },
+      el('p', { class: 'kicker' }, appeal ? 'How the grounds landed' : 'How the issues landed'),
+      meters,
+      this.juryVotes(),
+      this.benchVotes(),
+      el('p', { class: 'kicker' }, 'For the office'),
+      el('div', { class: 'memento' }, el('b', {}, this.c.memento.name), el('span', {}, this.c.memento.description)),
+    );
+
+    // ---- page 3: what they said ----
+    const ids = [...outcomeScene(this.c, r.outcome, r.via, r.via === 'trial' && !!verdict?.jury?.hung), ...this.run.recallLines('result')];
+    const third = el(
+      'div',
+      { class: 'verdict__page verdict__page--2' },
+      el('p', { class: 'kicker' }, 'What they said'),
+      ids.length
+        ? el(
+            'ol',
+            { class: 'verdict__talk' },
+            ...ids.map((id) => {
+              const { speaker, text, who } = this.lineText(id);
+              return el('li', {}, el('b', {}, `${speaker}: `), text, voiceButton(id, who, this.c.counsel.player));
+            }),
+          )
+        : el('p', { class: 'verdict__note' }, 'Nobody had much to say.'),
+    );
+
+    // ---- the panel, its pages and buttons ----
+    const panel = el('section', { class: 'verdict glass', 'aria-label': 'The result' });
+    const nav = el('div', { class: 'verdict__nav' });
+    const go = (page: number) => {
+      this.resultPage = page;
+      draw();
+      (panel.querySelector('.verdict__nav button') as HTMLElement | null)?.focus();
+    };
+    const quit = () => {
+      this.stage?.close();
+      this.stage = null;
+      this.onQuit();
+    };
+    const again = () => {
+      this.stage?.close();
+      this.stage = null;
+      clearRun();
+      const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, this.seat);
+      void fresh;
+    };
+    const draw = () => {
+      const page = this.resultPage;
+      panel.dataset.page = String(page);
+      const back = this.button('‹ Back', () => go(page - 1), 'btn btn--set only-narrow');
+      const next = this.button(page === 0 ? 'How it landed ›' : 'What they said ›', () => go(page + 1), 'btn btn--primary only-narrow');
+      const wideToggle = this.button(page === 2 ? '‹ The verdict' : 'What they said ›', () => go(page === 2 ? 0 : 2), 'btn btn--set only-wide');
+      const home = this.button('Back to your docket', quit, 'btn btn--primary');
+      const replay = this.button('Play again', again, 'btn btn--set');
+      // On a phone: page by page, the way home on the last page. On a PC: always there.
+      nav.replaceChildren(
+        el('div', { class: 'verdict__dots only-narrow', 'aria-hidden': 'true' }, ...[0, 1, 2].map((i) => el('i', { class: i === page ? 'on' : '' }))),
+        el(
+          'div',
+          { class: 'verdict__buttons' },
+          page > 0 ? back : null,
+          page < 2 ? next : null,
+          wideToggle,
+          el('span', { class: page === 2 ? 'verdict__home' : 'verdict__home only-wide' }, home, replay),
+        ),
+      );
+    };
+    panel.append(el('div', { class: 'verdict__pages' }, first, second, third), nav);
+    draw();
+
+    const step = r.via === 'trial' ? (appeal ? 'Decision' : 'Verdict') : 'Result';
     const page = el(
       'div',
-      { class: 'screen' },
-      this.header('Result'),
-      el(
-        'main',
-        { class: 'body' },
-        el(
-          'section',
-          { class: `card result result--${r.outcome}` },
-          el('p', { class: 'kicker' }, r.via === 'trial' ? (this.c.court === 'appeal' ? 'Court of Appeal' : 'Verdict') : r.via === 'deal' ? 'Deal' : 'Withdrawn'),
-          el('h2', {}, r.label),
-          el('p', { class: 'result__outcome' }, `${outcomeLabel} · ${r.points} record points`),
-          issues,
-          this.juryVotes(),
-          this.benchVotes(),
-          recordNote,
-        ),
-        this.appealCard(),
-        // A withdrawn charge and a hung jury have their own scenes: the partial one is written for the deal or the lesser offence.
-        this.dialogue([...outcomeScene(this.c, r.outcome, r.via, r.via === 'trial' && !!this.run.state.trial?.verdict?.jury?.hung), ...this.run.recallLines('result')]),
-        el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),
-        this.button('Play the case again', () => {
-          clearRun();
-          const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, this.seat);
-          void fresh;
-        }, 'btn btn--primary'),
-        this.button('Back to your docket', () => this.onQuit(), 'btn btn--quiet'),
-      ),
+      { class: 'screen screen--set result-screen' },
+      backdrop,
+      this.hud(step, null),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      panel,
     );
     this.root.replaceChildren(page);
-    this.wireBack(page);
-    window.scrollTo(0, 0);
   }
 
   /** How each justice voted, and who dissented. */
@@ -1325,6 +1412,9 @@ export class PlayScreen {
   }
 
   private renderAppeal(): void {
+    this.stage?.close();
+    this.stage = null;
+    setScene(null);
     const grounds = this.run.appealGrounds();
     const picked = new Set<string>();
     const max = T.appeal.maxGrounds;

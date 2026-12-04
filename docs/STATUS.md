@@ -32,7 +32,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: all 8 slots written (0.76.0.0); in slot 8 the passed client goes to outside counsel (a conflict of interest), not an associate. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
 | Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
-| Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Next: the verdict. Plan: `docs/MENUS.md` |
+| Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
@@ -43,6 +43,15 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.82.0.0.** Menus over 3D: the verdict, the last
+  screen in the plan. After a trial the courtroom stays behind the result
+  with the camera held on the judge; after a deal or a withdrawn charge it's
+  your desk. The result is three short pages: the stamp with your points
+  and the appeal card, how the issues landed with the memento for your
+  office, and what people said (with their voices). A phone pages through
+  them with dots and Next; a PC shows the first two side by side with
+  "What they said" one tap away, and the way home is always there.
 
 - **4 December 2026, 0.81.1.0.** The courtroom seats the shared-pool
   people: every witness takes the stand and the accused sits in the dock

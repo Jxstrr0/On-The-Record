@@ -1508,3 +1508,85 @@ html.has-set #app { position: relative; z-index: 1; }
   .trial .moves { grid-column: 2; grid-row: 3 / 5; align-self: end; max-height: calc(100svh - 12rem); }
   .drawer { left: auto; width: min(30rem, 40vw); right: 1.25rem; top: 5rem; bottom: 1.25rem; }
 }
+
+/* ---- The result over the courtroom or the desk (game/ui/play.ts) ---- */
+.result-screen {
+  --accent: var(--ll-lilac);
+  --accent-2: #e8936f;
+  --line: rgb(250 249 245 / 0.18);
+  --muted: var(--set-muted);
+  --text: var(--set-text);
+  display: flex;
+  flex-direction: column;
+}
+.result-screen > :not(.stage) { position: relative; z-index: 1; }
+.verdict { flex: none; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: 64svh; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+.verdict__pages { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.verdict__page { display: none; align-content: start; gap: 0.5rem; }
+.verdict[data-page='0'] .verdict__page--0,
+.verdict[data-page='1'] .verdict__page--1,
+.verdict[data-page='2'] .verdict__page--2 { display: grid; }
+.verdict .kicker { margin: 0.2rem 0 0; color: #e8936f; font-weight: 700; }
+.verdict__page--0 { justify-items: center; text-align: center; padding: 0.3rem 0 0.2rem; }
+.stamp {
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.25rem 0.8rem;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+.stamp--long { font-size: 1.15rem; }
+.stamp--win { color: var(--ll-lilac); }
+.stamp--partial { color: #e0b46a; }
+.stamp--loss { color: #c9ccd1; }
+.verdict__outcome { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.verdict__note { margin: 0; font-size: 0.86rem; color: var(--set-muted); }
+.verdict .card { margin: 0.4rem 0 0; width: 100%; text-align: left; background: rgb(36 35 31 / 0.92); border: 1px solid var(--glass-edge); border-radius: 12px; color: var(--set-text); padding: 0.75rem 0.85rem; display: grid; gap: 0.35rem; }
+.verdict .card h3, .verdict .card p { margin: 0; }
+.verdict .card .muted { color: var(--set-muted); font-size: 0.85rem; }
+.verdict__issues { display: grid; gap: 0.6rem; }
+.verdict__issues .issue__top { font-size: 0.88rem; }
+.verdict__issues .meter--strip { height: 6px; }
+.verdict .jury, .verdict__page--1 > div:not(.verdict__issues):not(.memento) { font-size: 0.86rem; color: var(--set-muted); }
+.verdict .plain { margin: 0.2rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.2rem; }
+.memento { display: grid; gap: 0.15rem; padding: 0.65rem 0.8rem; border: 1px solid var(--glass-edge); border-radius: 12px; background: rgb(36 35 31 / 0.92); font-size: 0.86rem; color: var(--set-muted); }
+.memento b { color: var(--set-text); font-size: 0.95rem; }
+.verdict__talk { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; font-size: 0.92rem; }
+.verdict__nav { display: grid; gap: 0.5rem; }
+.verdict__dots { display: flex; justify-content: center; gap: 0.35rem; }
+.verdict__dots i { width: 0.4rem; height: 0.4rem; border-radius: 999px; background: rgb(250 249 245 / 0.3); }
+.verdict__dots i.on { width: 1.1rem; background: var(--ll-ivory); }
+.verdict__buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.verdict__buttons > .btn { flex: 1 1 8rem; margin: 0; }
+.verdict__home { display: flex; gap: 0.45rem; flex: 1 1 100%; }
+.verdict__home .btn { flex: 1; margin: 0; }
+.only-wide { display: none !important; }
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .only-narrow { display: none !important; }
+  .only-wide { display: flex !important; }
+  .verdict__buttons > .btn.only-wide { display: inline-flex !important; justify-content: center; }
+  .result-screen .verdict { align-self: center; width: min(56rem, 100%); max-height: calc(100svh - 9rem); margin-bottom: 4svh; }
+  .verdict[data-page='0'] .verdict__pages, .verdict[data-page='1'] .verdict__pages { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .verdict[data-page='0'] .verdict__page--1, .verdict[data-page='1'] .verdict__page--0 { display: grid; }
+  .verdict[data-page='0'] .verdict__page--0, .verdict[data-page='1'] .verdict__page--0 { padding-top: 1.2rem; border-right: 1px solid var(--glass-edge); padding-right: 1.5rem; }
+  .verdict__buttons { justify-content: flex-end; }
+  .verdict__buttons > .btn { flex: 0 1 auto; }
+  .verdict__home { flex: 0 1 auto; }
+  .stamp { font-size: 2.3rem; }
+}
+.verdict__buttons .btn { width: auto; }
+.verdict__home .btn { white-space: nowrap; padding-inline: 0.6rem; }
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  /* low enough that the judge's face shows above it */
+  .result-screen .verdict { align-self: center; margin-top: auto; margin-bottom: 2svh; max-height: 62svh; }
+  .result-screen .set__window { flex: 1 1 auto; }
+  /* tighter verdict side, so the appeal card fits without scrolling */
+  .verdict[data-page='0'] .verdict__page--0, .verdict[data-page='1'] .verdict__page--0 { padding-top: 0.3rem; }
+  .result-screen .stamp { font-size: 1.55rem; margin-top: 0.2rem; }
+  .result-screen .stamp--long { font-size: 1.15rem; }
+}
