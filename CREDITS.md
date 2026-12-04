@@ -31,6 +31,8 @@ Textures and models (Poly Haven, CC0). Downloaded at build time by
 | Plastered Wall 04 | Poly Haven | https://polyhaven.com/a/plastered_wall_04 | CC0 | Colour map only, 1k, tinted warm white |
 | Large Floor Tiles 02 | Poly Haven | https://polyhaven.com/a/large_floor_tiles_02 | CC0 | Colour map only, 1k, tinted lighter |
 | Dirty Carpet | Poly Haven | https://polyhaven.com/a/dirty_carpet | CC0 | Colour map only, 1k, tinted grey for the office floor |
+| Oak Veneer 01 | Poly Haven | https://polyhaven.com/a/oak_veneer_01 | CC0 | Colour map only, 1k, tinted; the Court of Appeal's bench, lectern and bar |
+| Marble 01 | Poly Haven | https://polyhaven.com/a/marble_01 | CC0 | Colour map only, 1k, tinted; the limestone wall behind the Court of Appeal's bench |
 | Modern Arm Chair 01 (model) | Poly Haven | https://polyhaven.com/a/modern_arm_chair_01 | CC0 | 1k textures; triangles cut to 45%; the courtroom's counsel and clerk chairs |
 | Office Notepads (model) | Poly Haven | https://polyhaven.com/a/office_notepads | CC0 | 1k textures; scaled to 60% on the counsel tables and clerk's desk |
 | Stationery Supplies (model) | Poly Haven | https://polyhaven.com/a/stationery_supplies | CC0 | 1k textures; triangles cut to 35% |
