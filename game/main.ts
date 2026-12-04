@@ -22,6 +22,10 @@ import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
 import { renderOffice } from './ui/office-screen.ts';
 import { setScene } from './ui/scene.ts';
+import { benchOpen, benchPlans, benchProgress, benchTally, courtOf, COURTS, finishReview, finishSitting, newBench, resumeSitting, REVIEW_PREFIX, reviewDocket, startReview, startSitting } from './rules/benchcareer.ts';
+import { renderChambers, type BenchBrief } from './ui/chambers.ts';
+import { BenchScreen } from './ui/bench-screen.ts';
+import { renderReview } from './ui/review-screen.ts';
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
@@ -109,7 +113,9 @@ function home(): void {
       finished: career.record.length,
       saved,
       next: prog.next ? { number: prog.next.number, title: prog.next.title, ...(prog.next.second ? { second: true } : {}) } : null,
+      bench: benchOpen(prog) ? benchLine(career) : null,
     },
+    onBench: bench,
     onContinue: () => (saved ? play(saved.caseId, false) : docket()),
     onDesk: desk,
     onCareer: () => renderCareer(app, home, all(career.path)),
@@ -264,6 +270,84 @@ function desk(): void {
     onBack: home,
   });
   window.scrollTo(0, 0);
+}
+
+// ---- Bench mode (docs/BENCH.md): the judge's career, once the lawyer's is over ----
+
+/** The bench's courts and their dockets (worked out from the catalogue once). */
+const BENCH_PLANS = benchPlans(CATALOG);
+
+/** The home menu's line for the bench: the court reached and the judgments so far. */
+function benchLine(career: ReturnType<typeof loadCareer>): string {
+  const b = career.bench ?? newBench();
+  const prog = benchProgress(b, BENCH_PLANS);
+  const court = COURTS[Math.min(COURTS.length, prog.stage) - 1] ?? COURTS[0];
+  const n = benchTally(b).sittings;
+  return `${court.title} · ${n ? `${n} ${n === 1 ? 'judgment' : 'judgments'}` : 'your first case is waiting'}`;
+}
+
+/** A case's file for chambers: a trial, a written appeal, or an appeal from another judge's trial. */
+function benchBrief(id: string): BenchBrief | null {
+  const slot = id.startsWith(REVIEW_PREFIX) ? reviewDocket(CATALOG).find((r) => r.id === id) : undefined;
+  const c = CATALOG.get(slot ? slot.caseId : id, 'defence');
+  if (!c) return null;
+  const n = courtOf(BENCH_PLANS, id) ?? 1;
+  const judge = c.cast.find((m) => m.id === c.judge.id)?.name ?? 'the trial judge';
+  const how = c.verdictBy === 'jury' ? 'jury' : c.verdictBy === 'panel' ? 'appeal, you presiding' : 'judge alone';
+  return {
+    title: slot ? slot.title : c.title,
+    charge: c.intake.charge,
+    summary: c.intake.summary,
+    court: slot ? `Court of Appeal · from ${judge}’s trial` : `${COURTS[n - 1]?.name ?? ''} · ${how}`,
+    difficulty: c.difficulty,
+  };
+}
+
+/** Chambers: the bench career's home. Only open once the lawyer's career is over. */
+function bench(): void {
+  if (!app) return;
+  const career = loadCareer();
+  if (!benchOpen(progress(career, CATALOG.plans(career)))) return home();
+  const b = (career.bench ??= newBench());
+  renderChambers(app, { bench: b, progress: benchProgress(b, BENCH_PLANS), brief: benchBrief, onSit: sit, onBack: home });
+}
+
+/** Sit a case from chambers (or pick up the sitting in progress), or hear an appeal from another judge. */
+function sit(id: string, fresh: boolean): void {
+  if (!app) return;
+  const career = loadCareer();
+  const b = (career.bench ??= newBench());
+  if (id.startsWith(REVIEW_PREFIX)) {
+    const review = startReview(b, CATALOG, id);
+    if (!review) return bench();
+    saveCareer(career);
+    renderReview(app, {
+      review,
+      onFinish: (r) => {
+        finishReview(b, r);
+        saveCareer(career);
+      },
+      onQuit: bench,
+    });
+    return;
+  }
+  const c = CATALOG.get(id, 'defence');
+  if (!c) return bench();
+  const sitting = (!fresh && resumeSitting(b, c)) || startSitting(b, c);
+  saveCareer(career);
+  new BenchScreen(app, {
+    sitting,
+    court: COURTS[(courtOf(BENCH_PLANS, id) ?? 1) - 1]?.name ?? '',
+    onSave: (s) => {
+      b.sitting = { caseId: c.id, seed: s.state.seed, state: s.state };
+      saveCareer(career);
+    },
+    onFinish: (s) => {
+      finishSitting(b, s);
+      saveCareer(career);
+    },
+    onQuit: bench,
+  });
 }
 
 // ?proof=1 opens the 3D pipeline test instead (loaded only when asked for).

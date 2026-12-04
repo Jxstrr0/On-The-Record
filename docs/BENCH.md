@@ -398,7 +398,17 @@ Each step is its own pull request, merged on green:
    (the two material appeals are sound either way).
 7. Screens on the menus-over-3D layout (`docs/MENUS.md`): chambers, the bench
    trial, the ruling buttons, the charge builder, the verdict with reasons,
-   the appeal result.
+   the appeal result. **First pass done (0.98.0.0)**: "The bench" on the home
+   menu once the career is over opens chambers (`game/ui/chambers.ts`); a
+   sitting plays in `game/ui/bench-screen.ts` (motions, the trial in the
+   courtroom with the rulings and step-ins, findings, charge or vote, the
+   result) and appeals from other judges in `game/ui/review-screen.ts`. The
+   sitting in progress saves after every call. Every call's buttons look
+   the same, so the screen never hints at the right one. Until step 8, the
+   bench's lines are said from the judge's seat and the chair's counsel
+   wears the other look. Still to come with real players: the reason picked
+   after each ruling (section 2), and tuning the careful judge toward 9 in
+   10.
 8. 3D: the bench camera in each courtroom, the player in robes, chambers.
 9. Writing pass: the scenes in section 9, read for legal sense and
    continuity.

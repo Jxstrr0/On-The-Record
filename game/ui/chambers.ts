@@ -1,0 +1,262 @@
+// Chambers: Bench mode's home screen (docs/BENCH.md section 8). A judge's
+// docket, court by court: what needs you now, every case with how its
+// judgment fared, the reviews between courts, and the bench record. Glass
+// panels over the empty courtroom (the chambers room itself comes with the
+// 3D work, step 8). Tapping a case opens its file, with the button that
+// sits it.
+
+import { COURTS, type BenchCareer } from '../rules/benchcareer.ts';
+import { benchTally } from '../rules/benchcareer.ts';
+import type { Progress, Section } from '../rules/promotion.ts';
+import type { DocketEntry } from '../rules/docket.ts';
+import { el } from './dom.ts';
+import { setScene } from './scene.ts';
+
+/** A case's file, as chambers shows it. */
+export interface BenchBrief {
+  /** "R. v. Dupuis" or "R. v. Dupuis (appeal)". */
+  title: string;
+  /** The charge or claim, or the grounds for an appeal. */
+  charge: string;
+  summary: string;
+  /** "Provincial Court · judge alone", "King's Bench · jury", "Court of Appeal · from Judge Okafor's trial". */
+  court: string;
+  difficulty: number;
+}
+
+export interface ChambersOptions {
+  bench: BenchCareer;
+  progress: Progress;
+  brief: (id: string) => BenchBrief | null;
+  /** Sit a case (or hear an appeal). `fresh` starts again instead of picking up the sitting in progress. */
+  onSit: (id: string, fresh: boolean) => void;
+  onBack: () => void;
+}
+
+/** How a judgment fared, as a stamp: the word is always there, never colour alone. */
+export const STANDING_WORD: Record<string, string> = { standing: 'Stands', harmless: 'Harmless error', overturned: 'Overturned' };
+
+const COURT_TAB = ['Provincial', "King's Bench", 'Appeal'];
+
+export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
+  setScene(null);
+  const { bench, progress: prog } = opts;
+  const t = benchTally(bench);
+  const court = COURTS[Math.min(COURTS.length, prog.stage) - 1] ?? COURTS[0];
+  const sitting = bench.sitting?.caseId ?? null;
+  let tab: number | 'record' = prog.finished ? 'record' : prog.stage - 1;
+  let picked: string | null = null;
+
+  const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back' }, '‹');
+  back.addEventListener('click', opts.onBack);
+
+  const tabs = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Your courts' });
+  const body = el('div', { class: 'board__content' });
+  const panel = el('section', { class: 'glass set__panel board-panel chambers__panel', 'aria-label': 'Your docket' }, tabs, body);
+
+  const draw = (): void => {
+    tabs.replaceChildren(
+      ...COURT_TAB.map((label, i) => {
+        const reached = i < prog.stage;
+        return tabButton(reached ? label : `${label} 🔒`, tab === i, () => {
+          tab = i;
+          picked = null;
+          draw();
+        }, !reached);
+      }),
+      tabButton('Record', tab === 'record', () => {
+        tab = 'record';
+        picked = null;
+        draw();
+      }),
+    );
+    if (picked) body.replaceChildren(fileView(picked));
+    else if (tab === 'record') body.replaceChildren(recordView());
+    else body.replaceChildren(courtView(tab));
+    body.scrollTop = 0;
+  };
+
+  /** One court: what needs you now, then each case in docket order, the review and any second-chance files. */
+  const courtView = (i: number): HTMLElement => {
+    const n = i + 1;
+    const out = el('div', { class: 'chambers__court' });
+    const info = COURTS[i];
+    out.append(el('p', { class: 'board__intro' }, `${info?.name ?? ''}: ${INTRO[i] ?? ''}`));
+    if (n > prog.stage) {
+      out.append(el('p', { class: 'board__empty' }, 'Not yet. A judge is appointed here on a record that holds up on appeal.'));
+      return out;
+    }
+    const next = prog.next && sectionsOf(prog, n).some((s) => 'entries' in s && s.entries.some((e) => e.id === prog.next?.id)) ? prog.next : null;
+    if (next) out.append(nowCard(next));
+    for (const s of sectionsOf(prog, n)) {
+      if (s.kind === 'stage') {
+        if (s.standing) out.append(el('p', { class: 'chambers__standing' }, `${s.standing.points} of ${s.standing.max} points · ${s.standing.threshold} for promotion · the last case must hold up`));
+        out.append(entryList(s.entries));
+      } else if (s.kind === 'review') {
+        const r = s.review;
+        const to = COURTS[r.stage]?.name ?? '';
+        out.append(
+          el(
+            'div',
+            { class: 'chambers__review' },
+            el('b', {}, r.promoted ? `Appointed to the ${to}` : 'Passed over this time'),
+            el('span', {}, r.promoted ? `${r.points} points, and the last judgment held up.` : `${r.short ? `${r.points} points of the ${r.threshold} needed.` : ''}${r.lostMakeOrBreak ? ' The last judgment was overturned.' : ''} Sit the second-chance files, then move up.`),
+          ),
+        );
+      } else if (s.kind === 'ending') {
+        out.append(el('div', { class: 'chambers__review' }, el('b', {}, 'The bench career is complete'), el('span', {}, `Your record: ${t.standing} stand, ${t.harmless} with a harmless error, ${t.overturned} overturned. Every case can still be sat for practice.`)));
+      } else if (s.kind === 'second-chance') {
+        out.append(el('h3', { class: 'chambers__h' }, 'Second-chance files'), entryList(s.entries));
+      }
+    }
+    return out;
+  };
+
+  /** The case that needs you now, with the button that sits it. */
+  const nowCard = (e: DocketEntry): HTMLElement => {
+    const b = opts.brief(e.id);
+    const go = el('button', { class: 'btn btn--primary', type: 'button' }, sitting === e.id ? 'Back to court' : e.id.startsWith('ca-') ? 'Hear the appeal' : 'Take the bench');
+    go.addEventListener('click', () => opts.onSit(e.id, false));
+    return el(
+      'div',
+      { class: 'chambers__now' },
+      el('p', { class: 'kicker' }, sitting === e.id ? 'In progress' : 'Next on your docket'),
+      el('h2', { class: 'chambers__title' }, b?.title ?? e.title),
+      b ? el('p', { class: 'chambers__sub' }, `${b.court} · difficulty ${b.difficulty} of 5`) : null,
+      b ? el('p', { class: 'chambers__charge' }, b.charge) : null,
+      go,
+    );
+  };
+
+  const entryList = (entries: DocketEntry[]): HTMLElement =>
+    el(
+      'ol',
+      { class: 'record-list chambers__list' },
+      ...entries.map((e) => {
+        const label = e.result ? STANDING_WORD[e.result.label] ?? e.result.label : e.status === 'open' ? (sitting === e.id ? 'In progress' : 'Next') : 'Later';
+        const row = el(
+          'button',
+          { class: `record-row chambers__row chambers__row--${e.status}`, type: 'button', disabled: e.status === 'locked' && !e.result },
+          el('span', { class: `record-row__stamp chambers__stamp--${e.result?.label ?? e.status}` }, label),
+          el('span', { class: 'record-row__body' }, el('b', {}, opts.brief(e.id)?.title ?? e.title), e.result ? el('span', {}, `${e.result.points} points`) : null),
+        );
+        row.addEventListener('click', () => {
+          picked = e.id;
+          draw();
+        });
+        return el('li', {}, row);
+      }),
+    );
+
+  /** A case's file in full, with the button that sits it. */
+  const fileView = (id: string): HTMLElement => {
+    const b = opts.brief(id);
+    const entry = prog.sections.flatMap((s) => ('entries' in s ? s.entries : [])).find((e) => e.id === id);
+    const backBtn = el('button', { class: 'btn btn--quiet btn--small', type: 'button' }, '‹ Back to the docket');
+    backBtn.addEventListener('click', () => {
+      picked = null;
+      draw();
+    });
+    const done = !!entry?.result;
+    const label = sitting === id ? 'Back to court' : done ? 'Sit it again (practice)' : id.startsWith('ca-') ? 'Hear the appeal' : 'Take the bench';
+    const go = el('button', { class: 'btn btn--primary', type: 'button', disabled: entry?.status === 'locked' && !done }, label);
+    go.addEventListener('click', () => opts.onSit(id, done));
+    return el(
+      'div',
+      { class: 'casefile chambers__file' },
+      backBtn,
+      el('p', { class: 'kicker' }, b?.court ?? ''),
+      el('h2', { class: 'casefile__charge' }, b?.title ?? id),
+      b ? el('p', { class: 'casefile__summary' }, el('b', {}, b.charge)) : null,
+      b ? el('p', { class: 'casefile__summary' }, b.summary) : null,
+      el('p', { class: 'chambers__sub' }, `Difficulty ${b?.difficulty ?? 1} of 5${entry?.result ? ` · ${STANDING_WORD[entry.result.label] ?? ''}, ${entry.result.points} points (practice changes nothing)` : ''}`),
+      entry?.status === 'locked' && !done ? el('p', { class: 'board__empty' }, 'It comes up after the cases before it.') : null,
+      go,
+    );
+  };
+
+  /** The bench record: every judgment, newest first. */
+  const recordView = (): HTMLElement => {
+    if (!bench.record.length) return el('p', { class: 'board__empty' }, 'No judgments yet. Each one goes here, with how it fared on appeal.');
+    return el(
+      'ol',
+      { class: 'record-list' },
+      ...bench.record
+        .slice()
+        .reverse()
+        .map((e) =>
+          el(
+            'li',
+            { class: 'record-row' },
+            el('span', { class: `record-row__stamp chambers__stamp--${e.standing}` }, STANDING_WORD[e.standing] ?? e.standing),
+            el(
+              'span',
+              { class: 'record-row__body' },
+              el('b', {}, e.title),
+              el('span', {}, `${e.points} points${e.rulings ? ` · ${e.right} of ${e.rulings} rulings right` : ''}${e.fairness.claim + e.fairness.defence ? ` · stepped in ${e.fairness.claim + e.fairness.defence} times` : ''}`),
+            ),
+          ),
+        ),
+    );
+  };
+
+  draw();
+  root.replaceChildren(
+    el(
+      'div',
+      { class: 'screen screen--set play chambers' },
+      backdrop(),
+      el(
+        'header',
+        { class: 'hud glass' },
+        back,
+        el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Chambers'), el('span', { class: 'hud__sub' }, court.title)),
+        el('span', { class: 'hud__pill' }, `${t.points} points`),
+      ),
+      el(
+        'div',
+        { class: 'career__tally glass' },
+        el('span', {}, el('b', {}, String(t.standing)), ' stand'),
+        el('span', {}, el('b', {}, String(t.harmless)), ' harmless'),
+        el('span', {}, el('b', {}, String(t.overturned)), ' overturned'),
+        el('span', {}, el('b', {}, t.rulings ? `${Math.round((100 * t.right) / t.rulings)}%` : '–'), ' rulings right'),
+      ),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      panel,
+    ),
+  );
+  window.scrollTo(0, 0);
+}
+
+const INTRO = [
+  'every stage 1 and 2 case, judge alone. Rule on the motions and objections, run the courtroom, and decide each issue with reasons.',
+  'every stage 3 and 4 trial. Juries now: charge them on the law, and they decide.',
+  'the written appeals, presiding, and appeals from other judges’ trials. Your vote is one of three.',
+];
+
+/** The sections of the progress that belong to one court. */
+function sectionsOf(prog: Progress, court: number): Section[] {
+  return prog.sections.filter((s) => (s.kind === 'stage' || s.kind === 'second-chance' ? s.stage : s.review.stage) === court);
+}
+
+function tabButton(label: string, on: boolean, onClick: () => void, disabled = false): HTMLButtonElement {
+  const b = el('button', { class: `tabs__tab${on ? ' tabs__tab--on' : ''}`, type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false', disabled }, label);
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+/** The empty courtroom behind chambers, the same picture as the home screen's. */
+export function backdrop(): HTMLElement {
+  const base = import.meta.env.BASE_URL;
+  return el(
+    'div',
+    { class: 'chambers__backdrop', 'aria-hidden': 'true' },
+    el(
+      'picture',
+      {},
+      el('source', { media: '(max-aspect-ratio: 11/10), (max-width: 639px)', srcset: `${base}home/court-tall.webp` }),
+      el('img', { src: `${base}home/court-wide.webp`, alt: '', width: '1920', height: '1080', decoding: 'async' }),
+    ),
+    el('div', { class: 'home__scrim' }),
+  );
+}

@@ -1850,3 +1850,74 @@ html.has-set #app { position: relative; z-index: 1; }
 @media (max-width: 430px) {
   html[data-textsize='large'] .docket .hud__pill { display: none; }
 }
+
+/* ---- Bench mode (game/ui/chambers.ts, bench-screen.ts, review-screen.ts) ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* The screen makes its own stacking context, so the backdrop sits behind the
+   panels but above the page's light background. */
+.screen--set.chambers, .screen--set.bench, .screen--set.bench-result { position: relative; z-index: 0; }
+.chambers__backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #2a2724; }
+.chambers__backdrop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.chambers__panel, .bench__panel { max-height: 78svh; }
+.bench .set__window { min-height: 1rem; }
+.chambers__court { display: grid; gap: 0.5rem; }
+.chambers__now { display: grid; gap: 0.3rem; padding: 0.7rem; border: 1px solid var(--ll-lilac); border-radius: 12px; background: rgb(123 63 196 / 0.16); }
+.chambers__now .kicker { margin: 0; color: var(--ll-lilac); }
+.chambers__title { margin: 0; font-size: 1.15rem; }
+.chambers__sub { margin: 0; font-size: 0.82rem; color: var(--set-muted); }
+.chambers__charge { margin: 0; font-size: 0.88rem; }
+.chambers__standing { margin: 0; font-size: 0.8rem; color: var(--set-muted); }
+.chambers__h { margin: 0.6rem 0 0.1rem; font-size: 0.95rem; }
+.chambers__list { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.chambers__row { width: 100%; font: inherit; text-align: left; color: inherit; cursor: pointer; }
+.chambers__row:disabled { cursor: default; opacity: 0.55; }
+.chambers__review { display: grid; gap: 0.15rem; padding: 0.55rem 0.7rem; border-left: 3px solid var(--ll-clay); background: rgb(250 249 245 / 0.05); border-radius: 0 10px 10px 0; font-size: 0.85rem; color: var(--set-muted); }
+.chambers__review b { color: var(--set-text); }
+.chambers__file { gap: 0.5rem; }
+.chambers__file .btn--small { justify-self: start; }
+.chambers__stamp--standing { color: var(--ll-lilac); }
+.chambers__stamp--harmless { color: #e0b46a; }
+.chambers__stamp--overturned { color: #c9ccd1; }
+.chambers__stamp--open { color: var(--ll-clay); }
+.chambers__stamp--locked { color: var(--set-muted); }
+
+.bench-motion { display: grid; gap: 0.35rem; margin-top: 0.6rem; padding: 0.7rem; border: 1px solid var(--glass-edge); border-radius: 12px; background: rgb(36 35 31 / 0.9); }
+.bench-motion .kicker { margin: 0; }
+.bench-motion__label { margin: 0; font-size: 1rem; }
+.bench-motion__arg { margin: 0; font-size: 0.88rem; color: var(--set-muted); }
+.bench-motion__calls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.bench-motion__ruled { margin: 0; font-weight: 700; }
+.bench-basis__list { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.bench-basis--held { color: var(--set-text); }
+.bench-basis--gap { color: var(--set-muted); font-style: italic; }
+
+.bench-calls { display: grid; gap: 0.4rem; }
+.move--call { justify-content: center; font-weight: 600; }
+.moves__help { display: block; margin-top: 0.25rem; font-style: italic; }
+
+.bench-issue { display: grid; gap: 0.4rem; margin-top: 0.7rem; padding: 0.7rem; border: 1px solid var(--glass-edge); border-radius: 12px; background: rgb(36 35 31 / 0.9); }
+.bench-issue__name { margin: 0; font-size: 1rem; }
+.bench-issue__calls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.bench-issue__calls .move { justify-content: center; text-align: center; font-size: 0.88rem; }
+.bench-reasons { display: grid; gap: 0.35rem; margin: 0; padding: 0; border: 0; }
+.bench-reasons legend { padding: 0; margin-bottom: 0.3rem; font-size: 0.8rem; color: var(--set-muted); }
+.bench-reason { font-size: 0.86rem; min-height: 2.5rem; }
+.bench-instruction { align-items: flex-start; margin-top: 0.45rem; }
+.bench-instruction .move__label { display: grid; gap: 0.2rem; }
+.bench-instruction__text { font-size: 0.82rem; color: var(--set-muted); }
+
+.bench-book { display: grid; gap: 0.3rem; }
+.bench-book__q { margin: 0; font-size: 0.82rem; color: var(--set-muted); }
+.bench-book__list { margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; display: grid; gap: 0.2rem; }
+.bench-book__side { color: var(--set-muted); }
+.bench-book__fold { margin-top: 0.5rem; padding: 0.4rem 0.6rem; border: 1px solid var(--glass-edge); border-radius: 10px; }
+.bench-book__fold summary { cursor: pointer; font-weight: 600; min-height: 2rem; display: flex; align-items: center; }
+
+.bench-result__head { display: grid; justify-items: start; gap: 0.35rem; }
+.bench-result__verdict { margin: 0; font-size: 1rem; font-weight: 600; }
+.bench-result__reasons { margin: 0.4rem 0 0; font-size: 0.88rem; }
+.bench-stamp--standing { color: var(--ll-lilac); }
+.bench-stamp--harmless { color: #e0b46a; }
+.bench-stamp--overturned { color: #c9ccd1; }
+.bench-list { display: grid; gap: 0.3rem; margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: 0.86rem; }
+.bench-list__why { display: block; color: var(--set-muted); font-size: 0.82rem; }
