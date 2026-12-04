@@ -974,6 +974,19 @@
       ]
     },
     {
+      "id": "p-dispatch",
+      "party": "defence",
+      "label": "Woken at 3:30",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:mer-home"
+      ],
+      "lines": [
+        "d3-05a.closing.player.06"
+      ]
+    },
+    {
       "id": "c-picked",
       "party": "claim",
       "label": "She picked him",
@@ -1604,6 +1617,11 @@
       "id": "d3-05a.closing.player.05",
       "speaker": "player",
       "text": "The robber never asked about the safe. Ask yourself who knew not to."
+    },
+    {
+      "id": "d3-05a.closing.player.06",
+      "speaker": "player",
+      "text": "Lucas told you where he was: asleep in Greyhorn, until dispatch woke him at half past three for a rollover on the 6."
     },
     {
       "id": "d3-05a.closing.achterberg.01",

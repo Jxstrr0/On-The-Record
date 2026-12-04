@@ -1294,6 +1294,19 @@
       ]
     },
     {
+      "id": "p-which-green",
+      "party": "defence",
+      "label": "Which green",
+      "issue": "gave",
+      "delta": -2,
+      "needs": [
+        "said:ma-jug"
+      ],
+      "lines": [
+        "s4-01a.closing.player.07"
+      ]
+    },
+    {
       "id": "c-money",
       "party": "claim",
       "label": "Seven hundred and fifty thousand",
@@ -2118,6 +2131,11 @@
       "id": "s4-01a.closing.player.06",
       "speaker": "player",
       "text": "Tor raised that policy himself, alone, the week he buried his brother. It was a gift to his wife, not her motive."
+    },
+    {
+      "id": "s4-01a.closing.player.07",
+      "speaker": "player",
+      "text": "She bought the green jug because he texted her to: the green one, sled's running hot. She had to ask the kid at the till which green."
     },
     {
       "id": "s4-01a.closing.crake.01",

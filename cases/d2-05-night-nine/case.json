@@ -1023,6 +1023,19 @@
       ]
     },
     {
+      "id": "d-nothing-between",
+      "party": "defence",
+      "label": "Nothing between",
+      "issue": "voluntary",
+      "delta": -3,
+      "needs": [
+        "said:pah-remember"
+      ],
+      "lines": [
+        "d2-05.closing.player.07"
+      ]
+    },
+    {
       "id": "k-looked",
       "party": "claim",
       "label": "He looked at her",
@@ -1615,6 +1628,11 @@
       "id": "d2-05.closing.player.06",
       "speaker": "player",
       "text": "He was calling for his wife on a bus floor."
+    },
+    {
+      "id": "d2-05.closing.player.07",
+      "speaker": "player",
+      "text": "Mr. Pahl told you what he remembers: getting on, paying, then a paramedic saying his name. Nothing between. That is what low blood sugar takes from a man."
     },
     {
       "id": "d2-05.closing.crake.01",

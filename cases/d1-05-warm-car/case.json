@@ -1107,6 +1107,19 @@
       ]
     },
     {
+      "id": "d-seat-back",
+      "party": "defence",
+      "label": "Seat back, files in the back",
+      "issue": "control",
+      "delta": -3,
+      "needs": [
+        "said:sim-car"
+      ],
+      "lines": [
+        "d1-05.closing.player.09"
+      ]
+    },
+    {
       "id": "k-seat",
       "party": "claim",
       "label": "Driver's seat, engine running",
@@ -1758,6 +1771,11 @@
       "id": "d1-05.closing.player.08",
       "speaker": "player",
       "text": "Before any of this, she told Declan exactly what she was going to do: wait in the car where it was warm."
+    },
+    {
+      "id": "d1-05.closing.player.09",
+      "speaker": "player",
+      "text": "She sat in front because the back was full of files, and she put the seat back. Nobody reclines the seat to drive. She reclined it to wait."
     },
     {
       "id": "d1-05.closing.achterberg.01",

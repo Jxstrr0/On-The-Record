@@ -1418,6 +1418,19 @@
       ]
     },
     {
+      "id": "p-suitcase",
+      "party": "defence",
+      "label": "The little blue suitcase",
+      "issue": "killed",
+      "delta": -1,
+      "needs": [
+        "said:ru-gone"
+      ],
+      "lines": [
+        "s4-05a.closing.player.08"
+      ]
+    },
+    {
       "id": "k-life",
       "party": "claim",
       "label": "Seven months",
@@ -2364,6 +2377,11 @@
       "id": "s4-05a.closing.player.07",
       "speaker": "player",
       "text": "The cleaning was booked on the twelfth for a buyer on the eighteenth. Nobody books a cover-up four days ahead and then invites a stranger to look."
+    },
+    {
+      "id": "s4-05a.closing.player.08",
+      "speaker": "player",
+      "text": "Her parka was gone off the hook. The little blue suitcase was gone from the closet. He drove to her friend's, past the tavern, out Highway 6 to her sister's. That is a man looking for his wife."
     },
     {
       "id": "s4-05a.closing.crake.01",

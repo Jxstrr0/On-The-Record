@@ -674,6 +674,19 @@
       "lines": [
         "sc1-01.closing.defence.04"
       ]
+    },
+    {
+      "id": "d-the-note",
+      "party": "defence",
+      "label": "Angry enough for a note",
+      "issue": "wilful",
+      "delta": -3,
+      "needs": [
+        "said:ruu-note"
+      ],
+      "lines": [
+        "sc1-01.closing.defence.05"
+      ]
     }
   ],
   "lines": [
@@ -1025,6 +1038,11 @@
       "id": "sc1-01.closing.defence.04",
       "speaker": "defence",
       "text": "Her own car is silver, and scraped. So is her key."
+    },
+    {
+      "id": "sc1-01.closing.defence.05",
+      "speaker": "defence",
+      "text": "She told you about the note herself, and why: he'd folded her mirror in. She isn't proud of it. Being angry enough to write a note is not the same as keying a truck."
     },
     {
       "id": "sc1-01.intake.amadi.01",

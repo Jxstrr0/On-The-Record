@@ -970,6 +970,19 @@
       ]
     },
     {
+      "id": "p-stay-in-van",
+      "party": "defence",
+      "label": "Stay with the van",
+      "issue": "purpose",
+      "delta": -2,
+      "needs": [
+        "said:kav-cab"
+      ],
+      "lines": [
+        "d3-09b.closing.player.05"
+      ]
+    },
+    {
       "id": "c-cash",
       "party": "claim",
       "label": "Two thousand",
@@ -1577,6 +1590,11 @@
       "id": "d3-09b.closing.player.04",
       "speaker": "player",
       "text": "Eighteen minutes, and the driver's door never opens."
+    },
+    {
+      "id": "d3-09b.closing.player.05",
+      "speaker": "player",
+      "text": "Rick told him his guys would load and he should stay with the van. Some clients are like that. A mover who never sees the load can't mean to help with what's in it."
     },
     {
       "id": "d3-09b.closing.achterberg.01",

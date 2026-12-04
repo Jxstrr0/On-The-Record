@@ -24,6 +24,11 @@ In detail: every non-player line in the `intake`, `motion`, `broken`,
 non-player line is. `cases/voice-plan.json` can add (`add`) or drop (`drop`)
 single lines for one case, by line ID, when the rule picks the wrong beat.
 
+The judge's one-line reason after each ruling (`REASON` in
+`game/rules/stock.ts`, playtest round 1) has no line ID, so it is text only
+and costs nothing. To voice it later, give each reason a stock key per judge
+and add the keys to `LIBRARY_KEYS`: ten short lines per judge.
+
 Library lines have three takes so repeats don't sound canned. The game plays a
 random recorded take (`game/voice/player.ts`); the courtroom does the same when
 it finds the extra keys in `public/voice/timings.json`.
@@ -40,10 +45,12 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | Library plus key moments for 14 more cases (0.43.1.0) | 505 | 39,108 |
 | Key moments for `d2-03`, `d2-04`, `d2-05` (0.43.1.0) | 76 | 6,358 |
 | Briefings for `d2-06` and `d2-07`, the last of the month's credits (0.43.1.0) | 6 | 773 |
+| Key moments for the rest of stage 2, both stage 2 second-chance files and the first four stage 3 cases (`c3-01a` to `c3-02b`) (0.89.2.0) | 580 | 53,744 |
 
-Still to record on 3 December 2026 (waiting for next month's credits):
-the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02` (15 cases), 405 files, about 36,500 credits. Every
-speaker in them is already cast.
+Recording is going on in play order with December's credits (4 December
+2026): stage 3 and its second-chance files next, then stage 4, until about
+2,000 credits are left. Every speaker is already cast. Solberg (`c2-04`) was
+recast to Julie Schneck because her first voice left the ElevenLabs library.
 
 ## Recording more
 

@@ -968,6 +968,19 @@
       ]
     },
     {
+      "id": "p-conveyor",
+      "party": "defence",
+      "label": "It meant the conveyor",
+      "issue": "departure",
+      "delta": -4,
+      "needs": [
+        "said:arc-conveyor"
+      ],
+      "lines": [
+        "d3-06a.closing.player.06"
+      ]
+    },
+    {
       "id": "c-flag",
       "party": "claim",
       "label": "The flag",
@@ -1593,6 +1606,11 @@
       "id": "d3-06a.closing.player.05",
       "speaker": "player",
       "text": "The Crown's own engineer told you her bolts wouldn't have reached the seam."
+    },
+    {
+      "id": "d3-06a.closing.player.06",
+      "speaker": "player",
+      "text": "Silvio told you what 'no excuses' meant: fix the conveyor the mechanics had put off three shifts running. It was about a belt, not about the back."
     },
     {
       "id": "d3-06a.closing.achterberg.01",

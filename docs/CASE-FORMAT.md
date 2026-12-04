@@ -65,6 +65,8 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `memento` | what the case leaves in the office: `id`, `name`, `description` |
 | `jury` | King's Bench criminal trials with `"verdictBy": "jury"`: the blocs (see "Jury" below) |
 
+In a criminal file played from the defence chair where the client can take the stand, at least one defence closing argument needs the client's own direct testimony (`said:<client's testimony>`): staying silent costs the accused nothing, but some arguments only land if they testify (Kelbo, 4 December 2026). `tests/playtest-r1.test.ts` checks it.
+
 An exhibit's witness lines play only from the witness on the stand. If any witness speaks for an exhibit, every witness in its `through` list needs a line of their own, and each speaking witness must be in `through` (the validator checks both).
 
 ## Leads
