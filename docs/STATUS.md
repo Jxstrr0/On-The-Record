@@ -34,7 +34,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded in full (0.90.8.0): case 1 in full, the shared courtroom library (3 takes a line), and the key moments of every case and second-chance file in stages 2 to 4, 3,019 files on the asset host. The player stays silent; their voices are cast for later. Plan and how-to: `docs/VOICE.md` |
-| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0): `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
+| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0): `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
 
@@ -45,7 +45,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **4 December 2026, 0.91.1.0.** The night clerk (*R. v. Vantassel*, the
+- **4 December 2026, 0.92.1.0.** The night clerk (*R. v. Vantassel*, the
   Crown's stage 1 make-or-break) a touch easier (Kelbo). Four numbers: the
   couch video's unchecked timestamp moves Who by 4, not 6; Marr's "Before
   the caution" moves Who by 4 on cross and 3 in closing, not 6 and 5 (it
@@ -58,6 +58,17 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   wins 15% instead of never. Defence case 6 (*R. v. Brandvold*) checked and
   left alone: planned prep wins 80% / 68%, no prep loses. A test in
   `tests/playtest-r2.test.ts` keeps those shapes.
+- **4 December 2026, 0.92.0.0.** Bench mode, step 2: judge-alone verdicts
+  with reasons, and the bench book, in the engine. In a judge-alone trial
+  the issues board stays hidden; the judge reads a bench book of the
+  evidence by issue (which side each piece helps, no numbers), finds each
+  issue proved or not, and gives one or two reasons from a list that mixes
+  the evidence with struck answers and points counsel never proved. A
+  finding the evidence can't support, or a reason that isn't evidence, is
+  an error the losing side can appeal; a criminal acquittal can only be
+  appealed on a bad reason, as in real appeal law. A careful judge's
+  judge-alone judgments stand 89% of the time, a random judge's 20%.
+  Screens come in step 7.
 - **4 December 2026, 0.91.0.0.** Playtest round 2 fixes (Crown path,
   findings 21 to 34), with Kelbo's calls on 25 to 28. A Crown appeal now
   reads from the Crown's side (an acquittal set aside, old saves fixed).

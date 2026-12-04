@@ -329,7 +329,16 @@ Each step is its own pull request, merged on green:
      a trial, 46% of them to be sustained. The Court of Appeal hearings
      and the panel case aren't sat from the bench yet, so they have none.
      Every trial in the game now has bench-only questions.
-2. Judge-alone verdicts with reasons, and the bench book.
+2. Judge-alone verdicts with reasons, and the bench book. **Done
+   (0.92.0.0)**, in the engine (`find`, `book()` and `reasons()` in
+   `game/rules/bench.ts`; the rules in `docs/TRIAL-RULES.md`, "Bench mode").
+   One addition to section 6: besides the burden of proof (for a finding of
+   not proved), the reasons list offers "It was never really in dispute"
+   (for proved), sound only when the case opened with that issue past the
+   bar, so a finding on an issue no witness spoke to still has an honest
+   reason. With the judge bots, a careful judge's judge-alone judgments
+   stand 89% of the time and a random judge's 20%; each issue offers about
+   10 reasons, about 2 of them not evidence.
 3. The jury charge.
 4. Running the courtroom and the fairness count.
 5. The bench career: courts, promotion, saves, the appointment after the

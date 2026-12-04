@@ -60,6 +60,15 @@ export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?:
   }
   const proved: Record<string, boolean> = {};
   for (const issue of c.issues) proved[issue.id] = (proof[issue.id] ?? 0) >= bar;
+  return verdictFromFindings(c, proved);
+}
+
+/**
+ * A judge's verdict from a finding on each issue (proved or not): what a
+ * judge-alone trial decides from the board, and what the player decides from
+ * the bench (game/rules/bench.ts).
+ */
+export function verdictFromFindings(c: CaseFile, proved: Record<string, boolean>): Verdict {
   const all = c.issues.every((i) => proved[i.id]);
   const none = c.issues.every((i) => !proved[i.id]);
 
