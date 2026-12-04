@@ -1,0 +1,1359 @@
+{
+  "id": "s4-06a-the-charge",
+  "title": "R. v. Fontenot (appeal)",
+  "kind": "criminal",
+  "court": "appeal",
+  "playerParty": "claim",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "panel",
+  "intake": {
+    "charge": "Appeal from a conviction for second-degree murder",
+    "summary": "Two years ago, at 1:38 on a Sunday morning, Luc Fontenot, a 29-year-old roofer, fought Darryl Guthrie beside the pool table at the Railhead, a tavern by the Ironbridge rail yards. Guthrie went down, hit his head on the edge of a steel table, and Luc kicked him twice as he lay there. Guthrie died two days later of bleeding on the brain. Luc had drunk about twelve beers and says he remembers the pool cue and the punch but not the kicks. A jury convicted him of second-degree murder: life in prison, no parole for twelve years. He has asked your firm to take his appeal. The record is fixed: the transcript, the exhibits, the judge's charge to the jury. You win if you can persuade two of the three justices that the trial went wrong in a way that matters.",
+    "client": "luc",
+    "prepDays": 6,
+    "lines": [
+      "s4-06a.intake.player.01",
+      "s4-06a.intake.luc.01",
+      "s4-06a.intake.player.02",
+      "s4-06a.intake.luc.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "counsel for the appellant; founder of your own firm"
+    },
+    {
+      "id": "strathearn",
+      "name": "Chief Justice Margaret Strathearn",
+      "role": "Chief Justice of Northmark, presiding",
+      "recurring": true
+    },
+    {
+      "id": "holmgren",
+      "name": "Justice Anders Holmgren",
+      "role": "Court of Appeal justice",
+      "recurring": true
+    },
+    {
+      "id": "ivanova",
+      "name": "Justice Irina Ivanova",
+      "role": "Court of Appeal justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Crown counsel, for the respondent",
+      "recurring": true
+    },
+    {
+      "id": "luc",
+      "name": "Luc Fontenot",
+      "role": "your client, the appellant, 31; a roofer"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "strathearn",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:as-a-whole",
+      "fact:kicks",
+      "fact:tactic"
+    ],
+    "themes": [
+      {
+        "id": "as-a-whole",
+        "label": "Read as a whole",
+        "issues": [
+          "charge"
+        ],
+        "lines": [
+          "s4-06a.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "on-the-floor",
+        "label": "A man on the floor",
+        "issues": [
+          "selfdefence"
+        ],
+        "lines": [
+          "s4-06a.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "no-objection",
+        "label": "No objection",
+        "issues": [
+          "silence"
+        ],
+        "lines": [
+          "s4-06a.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "charge",
+      "name": "What he meant",
+      "question": "Did the trial judge misdirect the jury on intoxication, asking whether Luc could form the intent for murder rather than whether he actually had it?",
+      "start": 46,
+      "remedy": {
+        "kind": "substitute",
+        "label": "The murder conviction is set aside. The jury necessarily found that he unlawfully caused Mr. Guthrie's death, so a conviction for manslaughter is substituted, and the matter goes back for sentence."
+      }
+    },
+    {
+      "id": "selfdefence",
+      "name": "The pool cue",
+      "question": "Was the trial judge wrong to keep self-defence from the jury?",
+      "start": 42,
+      "remedy": {
+        "kind": "new-trial",
+        "label": "The conviction is set aside and a new trial is ordered, with self-defence left to the jury."
+      }
+    },
+    {
+      "id": "silence",
+      "name": "He chose not to tell you",
+      "question": "Did the Crown's comment on Luc's choice not to testify, left uncorrected by the judge, make the trial unfair?",
+      "start": 47,
+      "remedy": {
+        "kind": "new-trial",
+        "label": "The conviction is set aside and a new trial is ordered."
+      }
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-luc",
+        "label": "Visit Luc at the penitentiary",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Two years inside. He has read his transcript more times than you will.",
+        "summary": "Luc remembers losing a game of eight-ball for twenty dollars, Guthrie calling him a cheat, Guthrie grabbing a cue, ducking, and punching once. After that, nothing until the police car. \"If the video says I kicked him, I kicked him. I don't remember it, and I won't say I do.\" He didn't testify because his lawyer said the Crown would make him watch the video in front of the jury.",
+        "reveals": [
+          "fact:luc"
+        ],
+        "lines": [
+          "s4-06a.lead.luc.01"
+        ]
+      },
+      {
+        "id": "charge",
+        "label": "Read the judge's charge to the jury",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Ninety-one pages.",
+        "summary": "On intoxication, at pages 208, 211 and 214, Justice Hume told the jury the question was \"whether Mr. Fontenot was so intoxicated that he was incapable of forming the intent\". Once, at page 212, he said to consider the drinking \"together with all the evidence, in deciding whether he had the intent\". The jury had the written copy in the room.",
+        "reveals": [
+          "fact:capacity"
+        ],
+        "lines": [
+          "s4-06a.lead.player.01"
+        ]
+      },
+      {
+        "id": "question",
+        "label": "Find the jury's question during deliberations",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:capacity"
+        ],
+        "teaser": "Juries send notes.",
+        "summary": "Day two of deliberations, a note from the jury: \"If he was drunk but could still form the intent, do we have to find he did?\" Justice Hume answered by reading page 211 again, \"so intoxicated that he was incapable of forming the intent\", and sent them back out. They returned a verdict of second-degree murder ninety minutes later.",
+        "reveals": [
+          "fact:jury-question"
+        ],
+        "lines": [
+          "s4-06a.lead.player.02"
+        ]
+      },
+      {
+        "id": "bartender",
+        "label": "Read the bartender's evidence",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Jolene Nadeau was pouring that night.",
+        "summary": "Jolene Nadeau, in chief and in cross: \"Darryl grabbed a cue off the rack and swung it at Luc's head, two hands, like a bat. Luc ducked and hit him once. Darryl went down backwards and his head hit the edge of the steel table. Then Luc kicked him. Twice. Then he just stood there.\"",
+        "reveals": [
+          "fact:cue"
+        ],
+        "lines": [
+          "s4-06a.lead.player.03"
+        ]
+      },
+      {
+        "id": "conference",
+        "label": "Read the pre-charge conference",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Where the lawyers and the judge settle what the jury will hear.",
+        "summary": "Trial counsel asked for self-defence to go to the jury. Justice Hume refused: \"There's no air of reality to it. The deceased was on the floor when the kicks were delivered, and the kicks are what the Crown says killed him.\" He didn't mention the punch or the cue.",
+        "reveals": [
+          "fact:refused"
+        ],
+        "lines": [
+          "s4-06a.lead.player.04"
+        ]
+      },
+      {
+        "id": "pathology",
+        "label": "Read the pathologist's evidence",
+        "kind": "records",
+        "days": 1,
+        "teaser": "What killed Darryl Guthrie?",
+        "summary": "The forensic pathologist, in cross: \"The fatal bleed is consistent with the head striking the table edge, or with the kicks, or both. I can't separate them.\" The Crown didn't come back to it in re-examination, and it isn't in the judge's summary of the evidence.",
+        "reveals": [
+          "fact:pathology"
+        ],
+        "lines": [
+          "s4-06a.lead.player.05"
+        ]
+      },
+      {
+        "id": "closings",
+        "label": "Read the trial Crown's closing",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Bastien Rocheleau prosecuted the trial.",
+        "summary": "Near the end of his closing, the trial Crown told the jury: \"Only one man in this room knows what he meant when he kicked Darryl Guthrie, and he has chosen not to tell you.\" There was no objection. The judge's charge never mentioned it, and gave only the standard words about the accused not having to testify, fifty pages earlier.",
+        "reveals": [
+          "fact:silence"
+        ],
+        "lines": [
+          "s4-06a.lead.player.06"
+        ]
+      },
+      {
+        "id": "wexler",
+        "label": "Call trial counsel",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Harriet Wexler defended Luc at trial.",
+        "summary": "Wexler didn't object because she didn't want the jury to hear the comment twice. \"I raised it with the judge at the charge conference and he said he'd deal with it in his charge. He never did. I should have stood up anyway.\" Her notes of the conference say the same.",
+        "reveals": [
+          "fact:expected"
+        ],
+        "lines": [
+          "s4-06a.lead.player.07"
+        ]
+      },
+      {
+        "id": "video",
+        "label": "Watch the bar video, frame by frame",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Exhibit 14, a ceiling camera over the pool table.",
+        "summary": "1:38:12: a cue rises behind Guthrie's shoulder. 1:38:13: Luc ducks and punches. 1:38:14: Guthrie falls; his head strikes the table edge. 1:38:19 and 1:38:21: two kicks. Eleven seconds from the cue to the last kick.",
+        "reveals": [
+          "fact:video"
+        ],
+        "lines": [
+          "s4-06a.lead.player.08"
+        ]
+      },
+      {
+        "id": "regulars",
+        "label": "Ask the Railhead regulars if anyone filmed it",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "There was a rumour about a phone video.",
+        "summary": "Nobody filmed it. The rumour was about a different fight, in a different year. Nothing you could bring as fresh evidence.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-06a.lead.player.09"
+        ]
+      }
+    ]
+  },
+  "motions": [],
+  "theories": [
+    {
+      "id": "a-fair-trial",
+      "label": "A trial that went wrong",
+      "summary": "Luc was tried for murder on a confused instruction, without his only defence, after the Crown told the jury his silence meant something.",
+      "shift": {
+        "silence": 3
+      },
+      "themes": [
+        {
+          "id": "his-silence",
+          "label": "His silence",
+          "issues": [
+            "silence"
+          ],
+          "lines": [
+            "s4-06a.opening.player.01"
+          ]
+        },
+        {
+          "id": "three-errors",
+          "label": "Three errors",
+          "issues": [
+            "charge",
+            "selfdefence"
+          ],
+          "lines": [
+            "s4-06a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-he-meant",
+      "label": "Could, not did",
+      "summary": "The judge asked the jury whether Luc could form the intent for murder, not whether he did, and when the jury asked about exactly that, he gave them the wrong question again.",
+      "requires": [
+        "fact:capacity"
+      ],
+      "shift": {
+        "charge": 3
+      },
+      "themes": [
+        {
+          "id": "could-not-did",
+          "label": "Could, not did",
+          "issues": [
+            "charge"
+          ],
+          "lines": [
+            "s4-06a.opening.player.03"
+          ]
+        },
+        {
+          "id": "twelve-beers",
+          "label": "Twelve beers",
+          "issues": [
+            "charge"
+          ],
+          "lines": [
+            "s4-06a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cue",
+      "label": "The pool cue",
+      "summary": "The Crown's own witness saw Guthrie swing a pool cue at Luc's head. The punch was self-defence, and the pathologist couldn't say whether the punch's fall or the kicks killed him.",
+      "requires": [
+        "fact:cue"
+      ],
+      "shift": {
+        "selfdefence": 4
+      },
+      "themes": [
+        {
+          "id": "like-a-bat",
+          "label": "Like a bat",
+          "issues": [
+            "selfdefence"
+          ],
+          "lines": [
+            "s4-06a.opening.player.05"
+          ]
+        },
+        {
+          "id": "the-table-edge",
+          "label": "The table edge",
+          "issues": [
+            "selfdefence"
+          ],
+          "lines": [
+            "s4-06a.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [],
+  "evidence": [],
+  "closing": [
+    {
+      "id": "s-capacity",
+      "party": "claim",
+      "label": "Could, not did",
+      "issue": "charge",
+      "delta": 8,
+      "needs": [
+        "fact:capacity"
+      ],
+      "lines": [
+        "s4-06a.closing.player.01"
+      ]
+    },
+    {
+      "id": "s-question",
+      "party": "claim",
+      "label": "The jury's question",
+      "issue": "charge",
+      "delta": 8,
+      "needs": [
+        "fact:jury-question"
+      ],
+      "lines": [
+        "s4-06a.closing.player.02"
+      ]
+    },
+    {
+      "id": "s-cue",
+      "party": "claim",
+      "label": "An air of reality",
+      "issue": "selfdefence",
+      "delta": 9,
+      "needs": [
+        "fact:cue"
+      ],
+      "lines": [
+        "s4-06a.closing.player.03"
+      ]
+    },
+    {
+      "id": "s-edge",
+      "party": "claim",
+      "label": "The table edge",
+      "issue": "selfdefence",
+      "delta": 8,
+      "needs": [
+        "fact:pathology",
+        "fact:refused"
+      ],
+      "lines": [
+        "s4-06a.closing.player.04"
+      ]
+    },
+    {
+      "id": "s-silence",
+      "party": "claim",
+      "label": "He chose not to tell you",
+      "issue": "silence",
+      "delta": 10,
+      "needs": [
+        "fact:silence"
+      ],
+      "lines": [
+        "s4-06a.closing.player.05"
+      ]
+    },
+    {
+      "id": "s-promise",
+      "party": "claim",
+      "label": "A promise not kept",
+      "issue": "silence",
+      "delta": 7,
+      "needs": [
+        "fact:expected"
+      ],
+      "lines": [
+        "s4-06a.closing.player.06"
+      ]
+    },
+    {
+      "id": "s-boilerplate",
+      "party": "claim",
+      "label": "Fifty pages earlier",
+      "issue": "silence",
+      "delta": 5,
+      "needs": [
+        "fact:silence"
+      ],
+      "lines": [
+        "s4-06a.closing.player.07"
+      ]
+    },
+    {
+      "id": "r-whole",
+      "party": "defence",
+      "label": "Read as a whole",
+      "issue": "charge",
+      "delta": -8,
+      "needs": [
+        "fact:as-a-whole"
+      ],
+      "lines": [
+        "s4-06a.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "r-kicks",
+      "party": "defence",
+      "label": "Two kicks",
+      "issue": "selfdefence",
+      "delta": -7,
+      "needs": [
+        "fact:kicks"
+      ],
+      "lines": [
+        "s4-06a.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "r-tactic",
+      "party": "defence",
+      "label": "A tactical choice",
+      "issue": "silence",
+      "delta": -6,
+      "needs": [
+        "fact:tactic"
+      ],
+      "lines": [
+        "s4-06a.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "r-proviso",
+      "party": "defence",
+      "label": "The same verdict",
+      "issue": "silence",
+      "delta": -5,
+      "needs": [],
+      "lines": [
+        "s4-06a.closing.achterberg.04"
+      ]
+    }
+  ],
+  "panel": {
+    "justices": [
+      {
+        "id": "strathearn",
+        "lean": 0,
+        "listens": [
+          "selfdefence",
+          "charge"
+        ],
+        "dissent": [
+          "s4-06a.dissent.strathearn.01"
+        ]
+      },
+      {
+        "id": "holmgren",
+        "lean": 2,
+        "listens": [
+          "charge"
+        ],
+        "dissent": [
+          "s4-06a.dissent.holmgren.01"
+        ]
+      },
+      {
+        "id": "ivanova",
+        "lean": -3,
+        "listens": [
+          "silence",
+          "selfdefence"
+        ],
+        "dissent": [
+          "s4-06a.dissent.ivanova.01"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-page-212",
+        "justice": "holmgren",
+        "after": "s-capacity",
+        "lines": [
+          "s4-06a.question.holmgren.01"
+        ],
+        "answers": [
+          {
+            "id": "a-the-note",
+            "label": "The jury's note shows the confusion",
+            "lines": [
+              "s4-06a.answer.player.01"
+            ],
+            "effects": {
+              "charge": 5
+            },
+            "needs": [
+              "fact:jury-question"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-three-to-one",
+            "label": "Three wrong, one right",
+            "lines": [
+              "s4-06a.answer.player.02"
+            ],
+            "effects": {
+              "charge": 4
+            },
+            "needs": [
+              "fact:capacity"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-212",
+            "label": "Concede page 212 helps the Crown",
+            "lines": [
+              "s4-06a.answer.player.03"
+            ],
+            "effects": {
+              "charge": -2
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-on-the-floor",
+        "justice": "ivanova",
+        "after": "s-cue",
+        "lines": [
+          "s4-06a.question.ivanova.01"
+        ],
+        "answers": [
+          {
+            "id": "a-the-edge",
+            "label": "The fall may have killed him",
+            "lines": [
+              "s4-06a.answer.player.04"
+            ],
+            "effects": {
+              "selfdefence": 5
+            },
+            "needs": [
+              "fact:pathology"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-eleven-seconds",
+            "label": "Eleven seconds, one fight",
+            "lines": [
+              "s4-06a.answer.player.05"
+            ],
+            "effects": {
+              "selfdefence": 3
+            },
+            "needs": [
+              "fact:video"
+            ],
+            "sway": 0
+          },
+          {
+            "id": "a-never-claimed",
+            "label": "He has never defended the kicks",
+            "lines": [
+              "s4-06a.answer.player.06"
+            ],
+            "effects": {
+              "selfdefence": 2
+            },
+            "needs": [
+              "fact:luc"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-concede-kicks",
+            "label": "Concede the kicks",
+            "lines": [
+              "s4-06a.answer.player.07"
+            ],
+            "effects": {
+              "selfdefence": 1
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-no-objection",
+        "justice": "strathearn",
+        "after": "s-silence",
+        "lines": [
+          "s4-06a.question.strathearn.01"
+        ],
+        "answers": [
+          {
+            "id": "a-promised",
+            "label": "The judge promised to fix it",
+            "lines": [
+              "s4-06a.answer.player.08"
+            ],
+            "effects": {
+              "silence": 5
+            },
+            "needs": [
+              "fact:expected"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-judges-duty",
+            "label": "It's the judge's duty",
+            "lines": [
+              "s4-06a.answer.player.09"
+            ],
+            "effects": {
+              "silence": 2
+            },
+            "sway": 0
+          },
+          {
+            "id": "a-concede-tactic",
+            "label": "Concede it may have been tactics",
+            "lines": [
+              "s4-06a.answer.player.10"
+            ],
+            "effects": {
+              "silence": -3
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-the-answer",
+        "justice": "holmgren",
+        "after": "r-whole",
+        "lines": [
+          "s4-06a.question.holmgren.02"
+        ],
+        "answers": [
+          {
+            "id": "r-full-charge",
+            "label": "It sent them back to the full charge",
+            "lines": [
+              "s4-06a.answer.achterberg.01"
+            ],
+            "effects": {
+              "charge": -3
+            },
+            "needs": [
+              "fact:as-a-whole"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "r-admit-211",
+            "label": "It repeated page 211",
+            "lines": [
+              "s4-06a.answer.achterberg.02"
+            ],
+            "effects": {
+              "charge": 3
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-cause",
+        "justice": "strathearn",
+        "after": "r-kicks",
+        "lines": [
+          "s4-06a.question.strathearn.02"
+        ],
+        "answers": [
+          {
+            "id": "r-deliberate",
+            "label": "The kicks were what mattered",
+            "lines": [
+              "s4-06a.answer.achterberg.03"
+            ],
+            "effects": {
+              "selfdefence": -3
+            },
+            "needs": [
+              "fact:kicks"
+            ],
+            "sway": 0
+          },
+          {
+            "id": "r-it-does",
+            "label": "Concede it might",
+            "lines": [
+              "s4-06a.answer.achterberg.04"
+            ],
+            "effects": {
+              "selfdefence": 2
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-necessarily",
+        "justice": "ivanova",
+        "after": "r-proviso",
+        "lines": [
+          "s4-06a.question.ivanova.02"
+        ],
+        "answers": [
+          {
+            "id": "r-video",
+            "label": "The video shows the kicks",
+            "lines": [
+              "s4-06a.answer.achterberg.05"
+            ],
+            "effects": {
+              "silence": -3
+            },
+            "needs": [
+              "fact:kicks"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "r-say-so",
+            "label": "Simply say so",
+            "lines": [
+              "s4-06a.answer.achterberg.06"
+            ],
+            "effects": {
+              "silence": 1
+            },
+            "sway": -1
+          }
+        ]
+      }
+    ]
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-06a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-06a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-06a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-06a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-06a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-06a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "s4-06a.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:met"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "s4-06a.recall.achterberg.02"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-06a.outcome.strathearn.01",
+      "s4-06a.outcome.luc.01",
+      "s4-06a.outcome.achterberg.01"
+    ],
+    "partial": [
+      "s4-06a.outcome.strathearn.02",
+      "s4-06a.outcome.luc.02",
+      "s4-06a.outcome.achterberg.02"
+    ],
+    "loss": [
+      "s4-06a.outcome.strathearn.03",
+      "s4-06a.outcome.luc.03",
+      "s4-06a.outcome.achterberg.03"
+    ]
+  },
+  "memento": {
+    "id": "flagged-charge",
+    "name": "A flagged copy of the charge",
+    "description": "Luc's own copy of the judge's charge to the jury, soft from handling, with pages 208, 211 and 214 marked with torn strips of a canteen order form. His note with it: \"You found the same pages I did. Keep it.\""
+  },
+  "lines": [
+    {
+      "id": "s4-06a.intake.player.01",
+      "speaker": "player",
+      "text": "No witnesses, no jury. Three justices, a transcript and whatever the trial got wrong. We need one good ground, and two of the three to accept it."
+    },
+    {
+      "id": "s4-06a.intake.luc.01",
+      "speaker": "luc",
+      "text": "My lawyer at trial said the judge got the drinking part wrong. Then she said I'd probably lose the appeal anyway. Are you going to say that too?",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06a.intake.player.02",
+      "speaker": "player",
+      "text": "There are three places to look: what the judge told the jury about intoxication, why he kept self-defence from them, and what the Crown said in closing about you not testifying."
+    },
+    {
+      "id": "s4-06a.intake.luc.02",
+      "speaker": "luc",
+      "text": "His sister sends me a letter every Christmas. She wants to know why. I write back that I don't know. That's the truth and she hates it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06a.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "A charge to a jury is read as a whole, not picked apart line by line. Read as a whole, this one told the jury what it needed to know."
+    },
+    {
+      "id": "s4-06a.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Whatever happened with the pool cue, the appellant kicked a man who was lying on the floor. Nobody defends himself against a man on the floor."
+    },
+    {
+      "id": "s4-06a.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Experienced defence counsel heard the Crown's closing and didn't object. This court shouldn't object for her two years later."
+    },
+    {
+      "id": "s4-06a.lead.luc.01",
+      "speaker": "luc",
+      "text": "I've watched that video maybe a hundred times on the laptop they let me use. I keep waiting to remember. I never do.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06a.lead.player.01",
+      "speaker": "player",
+      "text": "\"Incapable of forming the intent.\" Three times. The question is whether he had it, not whether he could have had it."
+    },
+    {
+      "id": "s4-06a.lead.player.02",
+      "speaker": "player",
+      "text": "The jury asked exactly the right question. The judge answered it with exactly the wrong one. Ninety minutes later, murder."
+    },
+    {
+      "id": "s4-06a.lead.player.03",
+      "speaker": "player",
+      "text": "A pool cue swung at his head like a bat. That's the Crown's own witness. That alone is an air of reality for the punch."
+    },
+    {
+      "id": "s4-06a.lead.player.04",
+      "speaker": "player",
+      "text": "He refused self-defence because of the kicks, and never dealt with the punch. But did the kicks kill him?"
+    },
+    {
+      "id": "s4-06a.lead.player.05",
+      "speaker": "player",
+      "text": "\"I can't separate them.\" If the table edge killed him, the punch matters, and the punch was the one thing that might have been self-defence."
+    },
+    {
+      "id": "s4-06a.lead.player.06",
+      "speaker": "player",
+      "text": "\"He has chosen not to tell you.\" A prosecutor can't say that. A judge has to fix it when one does."
+    },
+    {
+      "id": "s4-06a.lead.player.07",
+      "speaker": "player",
+      "text": "She raised it, and the judge said he'd fix it. That isn't a tactical silence. That's a judge's promise not kept."
+    },
+    {
+      "id": "s4-06a.lead.player.08",
+      "speaker": "player",
+      "text": "Eleven seconds from the cue to the last kick. One fight, not two."
+    },
+    {
+      "id": "s4-06a.lead.player.09",
+      "speaker": "player",
+      "text": "No phone, no video, no fresh evidence. The appeal is the record, and only the record."
+    },
+    {
+      "id": "s4-06a.opening.player.01",
+      "speaker": "player",
+      "text": "The trial Crown told the jury that only Luc knew what he meant, and that he'd chosen not to tell them. No one corrected him."
+    },
+    {
+      "id": "s4-06a.opening.player.02",
+      "speaker": "player",
+      "text": "This trial went wrong three ways, Chief Justice. Any one of them is enough. Together they leave a verdict this court can't trust."
+    },
+    {
+      "id": "s4-06a.opening.player.03",
+      "speaker": "player",
+      "text": "Three times the jury was asked whether Luc was capable of forming the intent. The law asks whether he had it. Those are different questions."
+    },
+    {
+      "id": "s4-06a.opening.player.04",
+      "speaker": "player",
+      "text": "Twelve beers in six hours, by the bar's own till. Whether a man that drunk actually meant to kill was the real question in this trial."
+    },
+    {
+      "id": "s4-06a.opening.player.05",
+      "speaker": "player",
+      "text": "Darryl Guthrie swung a pool cue at Luc's head with both hands, like a bat. Those are the Crown's own witness's words."
+    },
+    {
+      "id": "s4-06a.opening.player.06",
+      "speaker": "player",
+      "text": "The fatal injury may have come from the table edge, after the punch. The jury never got to ask whether that punch was self-defence."
+    },
+    {
+      "id": "s4-06a.closing.player.01",
+      "speaker": "player",
+      "text": "Three times, the jury was told the question was whether Luc was capable of forming the intent. A man can be capable and still not mean it. That instruction took away the question that mattered most."
+    },
+    {
+      "id": "s4-06a.closing.player.02",
+      "speaker": "player",
+      "text": "The jury asked: if he could form the intent, do we have to find he did? The right answer was no. They were read the wrong instruction again, and convicted ninety minutes later."
+    },
+    {
+      "id": "s4-06a.closing.player.03",
+      "speaker": "player",
+      "text": "A pool cue swung at his head, a duck and one punch. On the Crown's own evidence, that is an air of reality. The jury should have decided whether that punch was self-defence."
+    },
+    {
+      "id": "s4-06a.closing.player.04",
+      "speaker": "player",
+      "text": "The judge refused self-defence because, he said, the kicks killed Mr. Guthrie. The pathologist said she couldn't tell whether it was the kicks or the table edge. The judge's reason was not the evidence."
+    },
+    {
+      "id": "s4-06a.closing.player.05",
+      "speaker": "player",
+      "text": "\"He has chosen not to tell you.\" The Crown turned Luc's right to stay silent into evidence against him, on the very question the jury had to decide."
+    },
+    {
+      "id": "s4-06a.closing.player.06",
+      "speaker": "player",
+      "text": "Trial counsel raised the comment at the conference. The judge said he would deal with it. He didn't. Her silence was trust in the judge, not tactics."
+    },
+    {
+      "id": "s4-06a.closing.player.07",
+      "speaker": "player",
+      "text": "The only words the jury heard about his right not to testify were the standard ones, fifty pages before the end of the charge. Nothing told them the Crown's comment was wrong, or that they must put it out of their minds."
+    },
+    {
+      "id": "s4-06a.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "At page 212 the judge told the jury to consider the drinking with all the evidence in deciding whether he had the intent. Read as a whole, the charge was right."
+    },
+    {
+      "id": "s4-06a.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Two kicks to the head of a man lying on the floor. No reasonable jury could find that was self-defence, and a judge doesn't leave a defence that has no air of reality."
+    },
+    {
+      "id": "s4-06a.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Defence counsel chose not to object, so as not to draw attention to it. That was her call, and a reasonable one. The appellant can't now complain of it."
+    },
+    {
+      "id": "s4-06a.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Even if the comment was improper, the evidence of the kicks was overwhelming. The verdict would necessarily have been the same."
+    },
+    {
+      "id": "s4-06a.dissent.strathearn.01",
+      "speaker": "strathearn",
+      "text": "With respect for my colleagues, I'd have decided this appeal the other way. For me the question was always whether the error, if there was one, could have changed what the jury did."
+    },
+    {
+      "id": "s4-06a.dissent.holmgren.01",
+      "speaker": "holmgren",
+      "text": "I've read the charge on intoxication four times, aloud, as the jury would have heard it. I come out where my colleagues don't, and I'd have said so in fewer words than this."
+    },
+    {
+      "id": "s4-06a.dissent.ivanova.01",
+      "speaker": "ivanova",
+      "text": "A jury heard this case and a judge who saw every witness ran the trial. This court should be slow to undo that. On this record I part company with the majority."
+    },
+    {
+      "id": "s4-06a.question.holmgren.01",
+      "speaker": "holmgren",
+      "text": "Counsel, page 212: \"together with all the evidence, in deciding whether he had the intent.\" That's the right question, in the judge's own words. Read as a whole, why isn't the charge adequate?"
+    },
+    {
+      "id": "s4-06a.answer.player.01",
+      "speaker": "player",
+      "text": "Because the jury told us it wasn't, Justice. Their note asked exactly that question, and the answer they got was page 211, the wrong one, read aloud. That was the last word they heard."
+    },
+    {
+      "id": "s4-06a.answer.player.02",
+      "speaker": "player",
+      "text": "Three times wrong and once right, Justice. A jury given two tests can't know which is the law, and the written copy in the jury room had all four."
+    },
+    {
+      "id": "s4-06a.answer.player.03",
+      "speaker": "player",
+      "text": "Page 212 is right, Justice, and it helps my friend. I can only say it's one passage against three."
+    },
+    {
+      "id": "s4-06a.question.ivanova.01",
+      "speaker": "ivanova",
+      "text": "The cue explains the punch, counsel. It doesn't explain two kicks to a man lying on the floor. Where's the air of reality for those?"
+    },
+    {
+      "id": "s4-06a.answer.player.04",
+      "speaker": "player",
+      "text": "There may be none for the kicks, Justice. But the pathologist couldn't say the kicks killed him. If the table edge did, the jury had to decide whether the punch that put him there was self-defence."
+    },
+    {
+      "id": "s4-06a.answer.player.05",
+      "speaker": "player",
+      "text": "Eleven seconds from the cue to the last kick, Justice. One continuous event, with a man who'd just swung at his head. The jury could have seen it that way."
+    },
+    {
+      "id": "s4-06a.answer.player.06",
+      "speaker": "player",
+      "text": "He has never claimed the kicks were self-defence, Justice. He doesn't remember them and won't pretend to. The ground is the punch, and only the punch."
+    },
+    {
+      "id": "s4-06a.answer.player.07",
+      "speaker": "player",
+      "text": "I won't pretend the kicks were self-defence, Justice. My ground is the punch."
+    },
+    {
+      "id": "s4-06a.question.strathearn.01",
+      "speaker": "strathearn",
+      "text": "Trial counsel sat through that comment and said nothing. Why should this court do what she chose not to?"
+    },
+    {
+      "id": "s4-06a.answer.player.08",
+      "speaker": "player",
+      "text": "She didn't choose silence, Chief Justice. She raised it at the charge conference, and the judge said he would deal with it in his charge. Her notes say so. He never did."
+    },
+    {
+      "id": "s4-06a.answer.player.09",
+      "speaker": "player",
+      "text": "Because the duty to correct it was the judge's, Chief Justice, objection or no objection. It went to the presumption of innocence."
+    },
+    {
+      "id": "s4-06a.answer.player.10",
+      "speaker": "player",
+      "text": "It may have been a tactical choice, Chief Justice. I can't rule that out."
+    },
+    {
+      "id": "s4-06a.question.holmgren.02",
+      "speaker": "holmgren",
+      "text": "Mr. Achterberg, the jury asked precisely this question in their note. What did the answer they were given tell them?"
+    },
+    {
+      "id": "s4-06a.answer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "It sent them back to the charge as a whole, Justice, which they had in writing, page 212 included."
+    },
+    {
+      "id": "s4-06a.answer.achterberg.02",
+      "speaker": "achterberg",
+      "text": "It repeated page 211, Justice. I accept that."
+    },
+    {
+      "id": "s4-06a.question.strathearn.02",
+      "speaker": "strathearn",
+      "text": "Mr. Achterberg, the pathologist couldn't say whether the kicks or the table edge caused the fatal bleed. Doesn't that put the punch back in play?"
+    },
+    {
+      "id": "s4-06a.answer.achterberg.03",
+      "speaker": "achterberg",
+      "text": "The jury found murder on the kicks, Chief Justice: deliberate blows to the head of a man who was down. The punch was never the Crown's case."
+    },
+    {
+      "id": "s4-06a.answer.achterberg.04",
+      "speaker": "achterberg",
+      "text": "It might, Chief Justice. But only on a view of the evidence the jury plainly didn't take."
+    },
+    {
+      "id": "s4-06a.question.ivanova.02",
+      "speaker": "ivanova",
+      "text": "\"Necessarily the same,\" Mr. Achterberg. That's a high bar on a question of intent. Can you meet it?"
+    },
+    {
+      "id": "s4-06a.answer.achterberg.05",
+      "speaker": "achterberg",
+      "text": "The video shows two aimed kicks, Justice. Whatever was said in closing, the jury saw that."
+    },
+    {
+      "id": "s4-06a.answer.achterberg.06",
+      "speaker": "achterberg",
+      "text": "The Crown says it can, Justice."
+    },
+    {
+      "id": "s4-06a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Read the jury's notes first. They're the only window you'll ever get into that room."
+    },
+    {
+      "id": "s4-06a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "On intoxication, the question for murder is whether he actually had the intent, not whether he was capable of it. Look for the word \"capable\" in the charge."
+    },
+    {
+      "id": "s4-06a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Holmgren will read the charge back to you, out loud. Know every page number before he does."
+    },
+    {
+      "id": "s4-06a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "As a Crown I was trained never to go near the accused's silence in a closing. If a Crown did, the judge has to say something. Check whether he did."
+    },
+    {
+      "id": "s4-06a.recall.brady.01",
+      "speaker": "brady",
+      "text": "When a judge refuses self-defence, read his reasons against the pathologist's evidence. Judges summarize. Pathologists hedge."
+    },
+    {
+      "id": "s4-06a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Ivanova was a Crown for twenty years. Concede what you have to and she'll listen to the rest. Overreach and she won't."
+    },
+    {
+      "id": "s4-06a.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. Different court, same habit: I've read every page. I expect you have too."
+    },
+    {
+      "id": "s4-06a.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. No witnesses to rattle today. Just ninety-one pages of charge, and you and me reading them."
+    },
+    {
+      "id": "s4-06a.outcome.strathearn.01",
+      "speaker": "strathearn",
+      "text": "The appeal is allowed. The conviction for second-degree murder is set aside, and Mr. Fontenot will be tried again."
+    },
+    {
+      "id": "s4-06a.outcome.luc.01",
+      "speaker": "luc",
+      "text": "Another trial. That's two more years, maybe. But this time somebody gets to ask about the cue.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06a.outcome.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. A new trial is a new trial. I'll read the transcript again tonight, and so will whoever gets it."
+    },
+    {
+      "id": "s4-06a.outcome.strathearn.02",
+      "speaker": "strathearn",
+      "text": "The appeal is allowed in part. The conviction for murder is set aside and a conviction for manslaughter is substituted. The matter returns to the trial court for sentence."
+    },
+    {
+      "id": "s4-06a.outcome.luc.02",
+      "speaker": "luc",
+      "text": "Manslaughter. That's the word I'd have said myself if anyone had asked me. I killed him. I didn't mean to.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06a.outcome.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Manslaughter's the right word for a lot of bar fights, Counsel. I won't argue with it."
+    },
+    {
+      "id": "s4-06a.outcome.strathearn.03",
+      "speaker": "strathearn",
+      "text": "The appeal is dismissed. The conviction stands."
+    },
+    {
+      "id": "s4-06a.outcome.luc.03",
+      "speaker": "luc",
+      "text": "Okay. Okay. Tell his sister I'm sorry. I'll keep telling her. That's all I've got.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-06a.outcome.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Close, Counsel. Closer than I'd have liked. That's not much comfort to your client."
+    }
+  ]
+}

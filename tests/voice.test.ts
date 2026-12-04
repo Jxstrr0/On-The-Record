@@ -72,7 +72,8 @@ describe('voice lines', () => {
       expect(key.length).toBeGreaterThanOrEqual(10);
       expect(key.length).toBeLessThanOrEqual(30);
       expect(key.some((l) => l.scene === 'outcome')).toBe(true);
-      expect(key.some((l) => l.scene === 'broken')).toBe(true);
+      // A witness breaking; in an appeal with no witnesses, the bench's questions.
+      expect(key.some((l) => l.scene === (c.witnesses.length ? 'broken' : 'question'))).toBe(true);
       for (const l of plan) {
         if (l.speaker === c.counsel.player) expect(l.plan, l.id).toBe('player');
         if (l.plan === 'library') expect(takesFor(l.plan)).toBe(3);

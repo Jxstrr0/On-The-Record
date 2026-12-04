@@ -54,6 +54,8 @@ scenes in `career/stages.json`. Extra packs of files go in `packs/`.
 | `s4-04b-the-brothers` | Shared, 4 (plaintiff, both paths) | Aucoin v. Aucoin | Shareholder oppression in a family trucking company (corporate) |
 | `s4-05a-no-body` | Shared, 4 (defence chair, both paths) | R. v. Gunnarson | First-degree murder with no body (a wife gone, a cleaned truck, a bus at 11:15; jury) |
 | `s4-05b-the-midway` | Shared, 4 (plaintiff, both paths) | Kittredge v. Prairie Fair Rides | Negligence (a fairground ride's arm fails; six riders hurt) |
+| `s4-06a-the-charge` | Shared, 4 (appellant, both paths) | R. v. Fontenot (appeal) | Appeal from a second-degree murder conviction (the charge on intoxication; Court of Appeal) |
+| `s4-06b-the-acquittal` | Shared, 4 (respondent, both paths) | R. v. Mireault (Crown appeal) | Crown appeal from acquittals of attempted murder and pointing a firearm (a confession and a firearms examiner kept out; Court of Appeal) |
 
 Balance a case with `node tools/bots.ts cases/<id>/case.json --runs 400`.
 ## Voice
