@@ -416,7 +416,9 @@ Each step is its own pull request, merged on green:
    and the decision. One camera can't take in both tables, the witness box
    and the jury from where a judge sits (the box and the jury are each
    about 60 degrees off to the side), so the view turns the way a judge's
-   head would. Still to come: chambers, the room.
+   head would. **Part two done (0.99.5.0)**: chambers, the room, in three
+   versions (`art/office/chambers.py`), with a bound volume on the shelves
+   for each judgment.
 9. Writing pass: the scenes in section 9, read for legal sense and
    continuity.
 
