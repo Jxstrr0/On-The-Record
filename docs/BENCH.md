@@ -294,7 +294,12 @@ All in `game/rules/` (pure, seeded, tested):
 Each step is its own pull request, merged on green:
 
 1. The engine: the player rules on objections and motions; errors; the
-   appeal of a judge; judge bots and tests. Playable in the text trial.
+   appeal of a judge; judge bots and tests. **Done (0.90.0.0)**, in the
+   engine only (screens are step 7). What it found: the cases were written
+   for lawyers and hold under one improper question each, so a judge rules
+   on about 1.6 objections a trial (`node tools/bench.ts`). How to give the
+   bench more to rule on is a question for Kelbo (more writing, or more
+   baseless objections from counsel).
 2. Judge-alone verdicts with reasons, and the bench book.
 3. The jury charge.
 4. Running the courtroom and the fairness count.

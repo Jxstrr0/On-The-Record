@@ -1,0 +1,52 @@
+// Bench mode balance: sit every case from the bench with each judge bot and
+// report how the judgments fare on appeal (docs/BENCH.md).
+//   node tools/bench.ts [--runs 20] [--case <id>] [--each]
+// Plain Node (Node 22 runs TypeScript directly). --each prints a line per case.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { benchable, sitCase, type JudgePolicy } from '../game/rules/bench.ts';
+import { expand } from '../game/rules/shared.ts';
+import { TUNING } from '../game/rules/tuning.ts';
+import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
+
+const arg = (name: string): string | undefined => {
+  const i = process.argv.indexOf(name);
+  return i > 0 ? process.argv[i + 1] : undefined;
+};
+const RUNS = Number(arg('--runs') ?? 20);
+const only = arg('--case');
+const each = process.argv.includes('--each');
+
+const DIR = new URL('../cases/', import.meta.url).pathname;
+const cases: CaseFile[] = readdirSync(DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && existsSync(join(DIR, d.name, 'case.json')))
+  // A shared (second-chance) file is the same trial from the bench: sit it once.
+  .map((d) => expand(JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile)[0] as CaseFile)
+  .filter((c) => benchable(c) && (!only || c.id === only));
+
+const policies = Object.keys(TUNING.bench.bots) as JudgePolicy[];
+const pct = (n: number, d: number): string => `${d ? Math.round((100 * n) / d) : 0}%`.padStart(5);
+
+console.log(`${cases.length} cases, ${RUNS} sittings each per judge\n`);
+console.log('judge      stands harmless overturned  rulings/trial  motions/trial  appealed');
+for (const policy of policies) {
+  const tally = { standing: 0, harmless: 0, overturned: 0, rulings: 0, motions: 0, n: 0 };
+  for (const c of cases) {
+    const per = { standing: 0, harmless: 0, overturned: 0, rulings: 0 };
+    for (let i = 0; i < RUNS; i++) {
+      const s = sitCase(c, `bench-${i}`, policy);
+      const sc = s.state.score!;
+      tally[sc.standing]++;
+      per[sc.standing]++;
+      tally.rulings += sc.rulings;
+      per.rulings += sc.rulings;
+      tally.motions += sc.motions;
+      tally.n++;
+    }
+    if (each) console.log(`  ${policy.padEnd(8)} ${c.id.padEnd(28)} stands ${pct(per.standing, RUNS)} overturned ${pct(per.overturned, RUNS)} rulings ${(per.rulings / RUNS).toFixed(1)}`);
+  }
+  const appealed = tally.harmless + tally.overturned;
+  console.log(
+    `${policy.padEnd(10)} ${pct(tally.standing, tally.n)}   ${pct(tally.harmless, tally.n)}     ${pct(tally.overturned, tally.n)}        ${(tally.rulings / tally.n).toFixed(1).padStart(5)}          ${(tally.motions / tally.n).toFixed(1).padStart(5)}   ${pct(appealed, tally.n)}`,
+  );
+}

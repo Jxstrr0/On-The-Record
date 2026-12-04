@@ -4,6 +4,10 @@
 - `bots.ts`: balance bots. `node tools/bots.ts cases/<id>/case.json --runs 500`
   plays the case with every skill level and investigation strategy and prints
   win, partial and loss rates.
+- `bench.ts`: Bench mode balance. `node tools/bench.ts --runs 20 [--each]`
+  sits every trial case from the bench with four judge bots and prints how
+  often each judge's judgments stand, survive with a harmless error, or are
+  overturned, and how many rulings a trial asks for.
 
 - `shots.cjs`: screenshot tour of the text prototype (needs Playwright).
 - `pack.mjs`: compresses the Blender exports in `art/out/tmp/raw/` into `public/proof/` (see `art/README.md`).
