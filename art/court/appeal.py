@@ -121,6 +121,8 @@ MARKS = {
     "accused": {"feet": (-2.6, -3.2, 0.0), "face": (-2.0, 3.0, 1.4), "seated": True},
     "sheriff": {"feet": (-3.9, -3.25, 0.0), "face": (-1.0, -0.5, 1.4), "seated": True},
 }
+# the public gallery's places, for the spectators (court-stage.ts gallerySeats)
+MARKS.update(kit.gallery_marks(GALLERY_ROWS, [(X0 + 0.6, -0.8), (0.8, X1 - 0.6)]))
 
 
 def _cam(name, position, target, fov, preview=(1280, 720)):

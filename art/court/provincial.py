@@ -113,6 +113,8 @@ MARKS = {
     "accused": {"feet": (-3.3, -2.42, 0.0), "face": (-3.0, 3.0, 1.5), "seated": True},
     "sheriff": {"feet": (-4.85, 0.2, 0.0), "face": (0.0, -1.0, 1.6), "seated": True},
 }
+# the public gallery's places, for the spectators (court-stage.ts gallerySeats)
+MARKS.update(kit.gallery_marks(GALLERY_ROWS, [(X0 + 0.5, -0.75), (0.75, X1 - 0.5)]))
 
 def mark_eye(name: str) -> tuple[float, float, float]:
     """Roughly where a person's eyes are at a mark (for aiming cameras)."""

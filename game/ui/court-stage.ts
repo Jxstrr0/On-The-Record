@@ -11,7 +11,7 @@
 import type { Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile } from '../rules/types.ts';
 import { el } from './dom.ts';
-import { partyInCourt, type Casting, type Juries, type JurySeat } from '../casting.ts';
+import { partyInCourt, type Casting, type Gallery, type GallerySeat, type Juries, type JurySeat } from '../casting.ts';
 import type { Look } from '../render/person.ts';
 import { voiceKey } from '../voice/lines.ts';
 import { preset } from '../voice/player.ts';
@@ -90,7 +90,14 @@ export function benchSeats(c: CaseFile): { castId: string; mark: string }[] {
  *  counsel), the clerk and sheriff, and every
  *  witness waiting to be called. Only people with a 3D model are seated;
  *  the rest are heard, not seen. */
-export function courtSeats(c: CaseFile, people: Set<string>, look: string, casting: Casting = {}, jury: JurySeat[] = []): Seat[] {
+export function courtSeats(
+  c: CaseFile,
+  people: Set<string>,
+  look: string,
+  casting: Casting = {},
+  jury: JurySeat[] = [],
+  gallery: GallerySeat[] = [],
+): Seat[] {
   const person = (id: string) => (id === 'player' ? look : id);
   // A witness, accused or client without their own person borrows a pool
   // body, dressed in their own colours (art/people/casting.json).
@@ -124,6 +131,11 @@ export function courtSeats(c: CaseFile, people: Set<string>, look: string, casti
       if (j) seats.push({ castId: id, person: j.body, mark: `juror${n}`, look: { top: j.top, bottom: j.bottom, hair: j.hair } });
     }
   }
+  // the public watching from the gallery (art/people/gallery.json), each on
+  // their own gallery place
+  gallery.forEach((g, i) => {
+    seats.push({ castId: `_gallery${i + 1}`, person: g.body, mark: `gallery${g.seat}`, look: { top: g.top, bottom: g.bottom, hair: g.hair } });
+  });
   return seats.filter((s) => people.has(s.person));
 }
 
@@ -203,7 +215,7 @@ export class CourtStage {
     this.el.classList.add('stage--loading');
     try {
       const base = import.meta.env.BASE_URL;
-      const [{ CourtView }, cast, casting, juries] = await Promise.all([
+      const [{ CourtView }, cast, casting, juries, gallery] = await Promise.all([
         import('../render/court.ts'),
         fetch(`${base}proof/people/cast.json`).then((r) => r.json() as Promise<{ people: { id: string }[] }>),
         // who plays each witness from the shared pool; without it they just
@@ -215,6 +227,10 @@ export class CourtStage {
         fetch(`${base}proof/people/juries.json`)
           .then((r) => r.json() as Promise<Juries>)
           .catch(() => ({}) as Juries),
+        // who watches from the public gallery; without it the benches are bare
+        fetch(`${base}proof/people/gallery.json`)
+          .then((r) => r.json() as Promise<Gallery>)
+          .catch(() => ({}) as Gallery),
       ]);
       const people = new Set(cast.people.map((p) => p.id));
       const c = this.c;
@@ -222,7 +238,7 @@ export class CourtStage {
         base,
         room: courtRoom(c),
         robed: robedCourt(courtRoom(c)),
-        seats: courtSeats(c, people, stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a', casting, juries[c.id] ?? []),
+        seats: courtSeats(c, people, stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a', casting, juries[c.id] ?? [], gallery[c.id] ?? []),
         judge: c.judge.id,
         counsel: {
           crown: c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent,

@@ -114,6 +114,8 @@ MARKS = {
     "accused": {"feet": (-2.9, -5.05, DOCK_FLOOR), "face": (-1.0, 3.0, 1.5), "seated": True},
     "sheriff": {"feet": (-4.75, -5.0, 0.0), "face": (0.0, -1.0, 1.6), "seated": True},
 }
+# the public gallery's places, for the spectators (court-stage.ts gallerySeats)
+MARKS.update(kit.gallery_marks(GALLERY_ROWS, [(X0 + 0.6, -0.8), (0.8, X1 - 0.6)]))
 # The twelve jurors, front row first, each turned a little toward the witness.
 for _row, (_x, _z) in enumerate((JURY_FRONT, JURY_BACK)):
     for _i, _y in enumerate(JURY_SEATS_Y):

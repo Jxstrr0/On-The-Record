@@ -14,6 +14,15 @@
 // - the next jury case on any path seats as few of the same jurors as it can,
 //   then every juror is used about as often as the others.
 //
+// And it fills the public gallery: a few spectators per case on the same
+// juror bodies, more in the bigger court (provincial three to five, King's
+// Bench six to nine, the Court of Appeal two to four), each on one of the
+// room's gallery places (the "gallery<n>" marks in public/proof/court/<room>.json),
+// front rows first. Writes art/people/gallery.json and
+// public/proof/people/gallery.json. No spectator is on that case's jury or
+// copies a body a witness or the accused plays in it, and the cases next to
+// it seat other faces where they can.
+//
 // Reads every case in cases/career/docket.json (in the order a career plays
 // them), the pool bodies in art/people/cast.json and art/people/casting.json
 // (the hand-checked sex of each character, plus the casting so far). Writes
@@ -31,7 +40,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { forChair, isShared } from '../game/rules/shared.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
-import { courtParties, type Casting, type CastingEntry } from '../game/casting.ts';
+import { courtParties, type Casting, type CastingEntry, type GallerySeat } from '../game/casting.ts';
 
 type Age = 'child' | 'young' | 'mid' | 'old';
 interface PoolBody {
@@ -418,6 +427,82 @@ for (const id of juryCases)
   for (const n of juryNext.get(id) ?? [])
     if (id < n) juryRepeats += (juries[id] ?? []).filter((s) => (juries[n] ?? []).some((t) => t.body === s.body)).length;
 
+// ---- the public gallery --------------------------------------------------------
+
+const galleryPath = 'art/people/gallery.json';
+const galleryFile = JSON.parse(readFileSync(galleryPath, 'utf8')) as { about: string; cases: Record<string, GallerySeat[]> };
+/** How many sit in the gallery, by courtroom: the bigger court draws more. */
+const CROWD: Record<string, [number, number]> = { provincial: [3, 5], kingsbench: [6, 9], appeal: [2, 4] };
+const roomOf = (id: string): string => {
+  const court = load(id)[0]!.court;
+  return court === 'appeal' ? 'appeal' : court === 'kings-bench' ? 'kingsbench' : 'provincial';
+};
+/** Each room's gallery places, by number, with their row (0 = front). */
+const places = new Map<string, { n: number; row: number }[]>();
+for (const room of Object.keys(CROWD)) {
+  const marks = (JSON.parse(readFileSync(`public/proof/court/${room}.json`, 'utf8')) as { marks: Record<string, { feet: number[] }> }).marks;
+  const seats = Object.entries(marks)
+    .filter(([k]) => /^gallery\d+$/.test(k))
+    .map(([k, m]) => ({ n: Number(k.slice('gallery'.length)), z: m.feet[2]! }));
+  const rows = [...new Set(seats.map((s) => s.z))].sort((a, b) => a - b); // the bench is at -z: front row first
+  places.set(room, seats.map((s) => ({ n: s.n, row: rows.indexOf(s.z) })).sort((a, b) => a.n - b.n));
+}
+const gallery: Record<string, GallerySeat[]> = {};
+const watcherCount = new Map<string, number>();
+/** Who can't sit in this case's gallery: its jurors, and anyone copying a
+ *  body a witness or the accused plays. */
+function barred(caseId: string): (j: Juror) => boolean {
+  const taken = bodiesIn(caseId);
+  const box = new Set((juries[caseId] ?? []).map((s) => s.body));
+  return (j) => box.has(j.id) || taken.has(j.source);
+}
+function galleryOk(caseId: string, seats: GallerySeat[]): boolean {
+  const [lo, hi] = CROWD[roomOf(caseId)]!;
+  const free = new Set((places.get(roomOf(caseId)) ?? []).map((p) => p.n));
+  const no = barred(caseId);
+  return (
+    seats.length >= lo &&
+    seats.length <= hi &&
+    new Set(seats.map((s) => s.body)).size === seats.length &&
+    new Set(seats.map((s) => s.seat)).size === seats.length &&
+    seats.every((s) => free.has(s.seat) && jurorById.has(s.body) && !no(jurorById.get(s.body)!))
+  );
+}
+function fillGallery(caseId: string): GallerySeat[] {
+  const room = roomOf(caseId);
+  const [lo, hi] = CROWD[room]!;
+  const free = places.get(room) ?? [];
+  const n = Math.min(free.length, lo + (hash(`${caseId}:crowd`) % (hi - lo + 1)));
+  const no = barred(caseId);
+  // the cases just before and after (either file) show other faces
+  const near = new Set([...(neighbours.get(caseId) ?? [])].flatMap((x) => (gallery[x] ?? []).map((s) => s.body)));
+  const cost = (j: Juror) => (near.has(j.id) ? 100 : 0) + 4 * (watcherCount.get(j.id) ?? 0) + (hash(`${caseId}:watch:${j.id}`) % 6);
+  const who = JURORS.filter((j) => !no(j)).sort((a, b) => cost(a) - cost(b) || a.id.localeCompare(b.id)).slice(0, n);
+  // places: front rows fill first, scattered along each row
+  const where = [...free].sort((a, b) => a.row * 5 + (hash(`${caseId}:place:${a.n}`) % 9) - (b.row * 5 + (hash(`${caseId}:place:${b.n}`) % 9)) || a.n - b.n);
+  return who.map((j, i) => ({
+    body: j.id,
+    seat: where[i]!.n,
+    top: pick(TOPS, `${caseId}:watcher${i}:top`),
+    bottom: pick(BOTTOMS, `${caseId}:watcher${i}:bottom`),
+    hair: j.age === 'old' ? pick(GREY, `${caseId}:watcher${i}:hair`) : pick(HAIR, `${caseId}:watcher${i}:hair`),
+  }));
+}
+// keep the galleries already filled, then fill the rest in docket order
+for (const id of order) {
+  const prev = galleryFile.cases[id];
+  if (prev && !RECAST && galleryOk(id, prev)) {
+    gallery[id] = prev;
+    for (const s of prev) watcherCount.set(s.body, (watcherCount.get(s.body) ?? 0) + 1);
+  }
+}
+for (const id of order) {
+  if (gallery[id]) continue;
+  gallery[id] = fillGallery(id);
+  for (const s of gallery[id]) watcherCount.set(s.body, (watcherCount.get(s.body) ?? 0) + 1);
+}
+const thinGallery = order.filter((id) => (gallery[id]?.length ?? 0) < CROWD[roomOf(id)]![0]);
+
 // ---- report ------------------------------------------------------------------
 
 let nextTo = 0;
@@ -438,7 +523,9 @@ if (missingSex.length) console.log(`no sex set in ${castingPath} (add "sex": "f"
 if (uncast.length) console.log(`nobody in the pool fits: ${uncast.join(', ')}`);
 console.log(`${Object.keys(juries).length} juries seated from ${JURORS.length} jurors; the same juror in the next jury case: ${juryRepeats}`);
 if (unseated.length) console.log(`not enough jurors for: ${unseated.join(', ')}`);
-if (CHECK) process.exit(missingSex.length || uncast.length || unseated.length ? 1 : 0);
+console.log(`${Object.values(gallery).reduce((n, g) => n + g.length, 0)} spectators in ${Object.keys(gallery).length} galleries`);
+if (thinGallery.length) console.log(`too few spectators for: ${thinGallery.join(', ')}`);
+if (CHECK) process.exit(missingSex.length || uncast.length || unseated.length || thinGallery.length ? 1 : 0);
 
 // Characters no longer in any case keep their entry, so a cut scene can come
 // back; anyone who couldn't be cast keeps their sex for next time.
@@ -456,3 +543,10 @@ const juryLines = Object.entries(juries)
   .map(([id, seats]) => `  ${JSON.stringify(id)}: ${JSON.stringify(seats)}`);
 writeFileSync(juriesPath, `{\n "about": ${JSON.stringify(juriesFile.about)},\n "cases": {\n${juryLines.join(',\n')}\n }\n}\n`);
 writeFileSync('public/proof/people/juries.json', `${JSON.stringify(Object.fromEntries(Object.entries(juries).sort(([a], [b]) => a.localeCompare(b))))}\n`);
+
+// one case a line
+const galleryLines = Object.entries(gallery)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([id, seats]) => `  ${JSON.stringify(id)}: ${JSON.stringify(seats)}`);
+writeFileSync(galleryPath, `{\n "about": ${JSON.stringify(galleryFile.about)},\n "cases": {\n${galleryLines.join(',\n')}\n }\n}\n`);
+writeFileSync('public/proof/people/gallery.json', `${JSON.stringify(Object.fromEntries(Object.entries(gallery).sort(([a], [b]) => a.localeCompare(b))))}\n`);

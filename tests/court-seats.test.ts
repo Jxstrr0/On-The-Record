@@ -98,6 +98,30 @@ describe('courtSeats', () => {
     }
   });
 
+  it('seats the public on their gallery places, in their own colours', () => {
+    const c = c1 as unknown as CaseFile;
+    const gallery = [
+      { body: 'j_a', seat: 7, top: '#2f3e5c', bottom: '#2b3442', hair: '#4a3424' },
+      { body: 'j_b', seat: 2 },
+    ];
+    const seats = courtSeats(c, new Set([...everyone(c), 'j_a']), 'player_a', {}, [], gallery).filter((s) => s.mark.startsWith('gallery'));
+    // only bodies the cast has built
+    expect(seats).toEqual([{ castId: '_gallery1', person: 'j_a', mark: 'gallery7', look: { top: '#2f3e5c', bottom: '#2b3442', hair: '#4a3424' } }]);
+  });
+
+  it("puts every case's spectators on gallery places the room has", () => {
+    const gallery = JSON.parse(readFileSync('public/proof/people/gallery.json', 'utf8')) as Record<string, { seat: number }[]>;
+    const rooms = new Map(
+      ['provincial', 'kingsbench', 'appeal'].map((r) => [r, JSON.parse(readFileSync(`public/proof/court/${r}.json`, 'utf8')).marks as Record<string, unknown>]),
+    );
+    for (const [id, seats] of Object.entries(gallery)) {
+      // a shared file names its court at the top too
+      const c = JSON.parse(readFileSync(`cases/${id}/case.json`, 'utf8')) as CaseFile;
+      const marks = rooms.get(courtRoom(c))!;
+      for (const s of seats) expect(marks[`gallery${s.seat}`], `${id}: gallery${s.seat}`).toBeDefined();
+    }
+  });
+
   it('hears an appeal in the Court of Appeal, the presiding justice in the middle of the panel', () => {
     const c = s406a as unknown as CaseFile;
     expect(courtRoom(c)).toBe('appeal');

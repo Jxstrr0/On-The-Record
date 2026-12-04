@@ -37,6 +37,16 @@ export interface JurySeat {
 /** Each jury case's twelve, in seat order (juror1 to juror12), by case id. */
 export type Juries = Record<string, JurySeat[]>;
 
+/** A spectator in the public gallery: a juror body (the same light copies)
+ *  in their own colours, on the room's gallery place `seat` (mark
+ *  "gallery<seat>"), as art/people/gallery.json lists them. */
+export interface GallerySeat extends JurySeat {
+  seat: number;
+}
+
+/** Each case's spectators, by case id. */
+export type Gallery = Record<string, GallerySeat[]>;
+
 /** The accused (criminal) or the player's client (civil) who sits in court:
  *  named "the accused" on the Crown path, "your client" on the defence path,
  *  "the defendant" in some civil files. */
