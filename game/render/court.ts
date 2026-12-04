@@ -13,6 +13,7 @@ import type { Emotion } from '../rules/types.ts';
 import { Person, type Look, type Reaction } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { visemeTrack, type WordTiming } from './visemes.ts';
+import { frameShot, screenWindow, type ScreenGap } from './framing.ts';
 
 /** Recorded lines live on the studio's asset host, named by line ID
  *  (Kelbo OK'd loading voice from there on 3 December 2026). */
@@ -75,6 +76,15 @@ export class CourtView {
   private time = 0;
   /** How far the shot's subject is lifted on tall screens, clear of the trial's panels (0 = as designed). */
   private lift = 0;
+  /** Who the shot is of (cast ids): kept whole inside the gap the panels leave (framing.ts). */
+  private subjects: string[] = [];
+  /** Where the panels leave the room showing, asked on each framing. */
+  private gap: (() => ScreenGap | null) | null = null;
+  /** The gap as last framed, and when to look again (seconds on this.time). */
+  private lastGap = '';
+  private nextGapCheck = 0;
+  /** The framing the camera eases to when the screen changes mid-shot. */
+  private aim = { q: new THREE.Quaternion(), at: new THREE.Vector3(), fov: 40, easing: false };
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, opts: CourtOptions, manifest: RoomManifest) {
     this.el = el;
@@ -149,6 +159,8 @@ export class CourtView {
         this.people.set(castId, person);
         // Witnesses wait outside until called.
         if (seat.mark !== 'witness' || this.stand === castId) this.scene.add(person.body);
+        // the shot was waiting on them: frame it now they're here
+        if (this.subjects.includes(castId) && person.body.parent) this.fit(true);
         return person;
       })
       .catch(() => null);
@@ -212,6 +224,7 @@ export class CourtView {
       // a witness box is stood in; the Court of Appeal's witness table is sat at
       if (box) p.place(box.feet, box.face, box.seated);
       this.scene.add(p.body);
+      if (this.subjects.includes(castId)) this.fit(true);
     });
   }
 
@@ -222,7 +235,9 @@ export class CourtView {
     for (const p of this.people.values()) p.stop();
     this.speaker = castId;
     this.toLectern(castId);
-    this.cut(this.shotFor(castId, opts.cross ?? false));
+    const shot = this.shotFor(castId, opts.cross ?? false);
+    // a speaker with no camera of their own is the wide shot's subject
+    this.cut(shot, shot === 'bench_wide' ? [castId] : undefined);
     const person = this.people.get(castId);
     // Library lines (objections, rulings) have up to three takes: pick one.
     const takes = opts.voice ? [opts.voice, `${opts.voice}.t2`, `${opts.voice}.t3`].filter((k) => this.timings.has(k)) : [];
@@ -284,20 +299,44 @@ export class CourtView {
     this.fit();
   }
 
-  /** Cut to a named camera. */
-  cut(name: string): void {
-    const c = this.cams.get(name) ?? this.cams.get('wide');
-    if (!c) return;
-    this.shot = c;
-    this.camera.position.set(...c.position);
-    this.target.set(...c.target);
-    this.camera.lookAt(this.target);
+  /** Where the trial's panels leave the room showing (screen pixels), so
+   *  each shot keeps its subject in that gap. */
+  setGap(gap: () => ScreenGap | null): void {
+    this.gap = gap;
     this.fit();
   }
 
+  /** Cut to a named camera. `subjects` are who the shot is of (cast ids);
+   *  by default the person the camera was made for (subjectsFor). */
+  cut(name: string, subjects?: string[]): void {
+    const c = this.cams.get(name) ?? this.cams.get('wide');
+    if (!c) return;
+    this.shot = c;
+    this.subjects = subjects ?? this.subjectsFor(c.name);
+    this.fit(true);
+  }
+
+  /** Who a camera is of, when the cut doesn't say: the judge for "judge",
+   *  the witness for the witness box and for counsel's cross shots, and so
+   *  on. Wide shots and the jury box have no one subject. */
+  private subjectsFor(shot: string): string[] {
+    const at = (mark: string) => [...this.seats.values()].filter((s) => s.mark === mark).map((s) => s.castId);
+    if (shot === 'judge') return [this.opts.judge];
+    if (/^judge\d+$/.test(shot)) return at(shot);
+    if (shot === 'panel') return [this.opts.judge, ...at('judge2'), ...at('judge3')];
+    if (shot === 'witness' || shot.endsWith('_cross')) return this.stand ? [this.stand] : [];
+    if (shot === 'crown' || shot === 'defence') return [this.opts.counsel[shot]];
+    if (shot === 'lectern') return this.atLectern ? [this.atLectern] : [];
+    if (shot === 'dock') return at('accused');
+    return [];
+  }
+
   /** Size the canvas, and widen the lens on a tall phone screen so a shot
-   *  framed for a wide screen still shows most of what it should. */
-  private fit(): void {
+   *  framed for a wide screen still shows most of what it should; then
+   *  frame its people (framing.ts). `snap` on a cut; otherwise the camera
+   *  eases to the new framing (the panels changed, the phone turned). */
+  private fit(snap = false): void {
+    const was = { q: this.camera.quaternion.clone(), at: this.camera.position.clone(), fov: this.camera.fov };
     const w = this.el.clientWidth || 1;
     const h = this.el.clientHeight || 1;
     this.renderer.setSize(w, h, false);
@@ -317,8 +356,68 @@ export class CourtView {
       const fov = Math.min(Math.max(v, need), THREE.MathUtils.degToRad(75));
       // the taller virtual screen needs a wider lens to keep the same scale
       this.camera.fov = THREE.MathUtils.radToDeg(this.lift > 0 ? 2 * Math.atan(Math.tan(fov / 2) * (1 + this.lift)) : fov);
+      this.camera.position.set(...c.position);
+      this.target.set(...c.target);
+      this.camera.lookAt(this.target);
     }
     this.camera.updateProjectionMatrix();
+    if (c) this.frame(snap, was);
+  }
+
+  /** Point the camera so the shot's subjects sit whole in the gap the
+   *  panels leave and nobody's face is half cut off (framing.ts). */
+  private frame(snap: boolean, was: { q: THREE.Quaternion; at: THREE.Vector3; fov: number }): void {
+    const heads = new Map<string, THREE.Vector3>();
+    for (const [id, p] of this.people) {
+      if (!p.body.parent) continue;
+      p.body.updateMatrixWorld(true);
+      heads.set(id, p.headPosition(new THREE.Vector3()));
+    }
+    const subjects = this.subjects.filter((id) => heads.has(id));
+    const r = frameShot({
+      camera: this.camera,
+      subjects: subjects.map((id) => heads.get(id)!),
+      others: [...heads].filter(([id]) => !subjects.includes(id)).map(([, h]) => h),
+      window: screenWindow(this.el.getBoundingClientRect(), this.gap?.() ?? null),
+    });
+    this.aim.q.copy(r.quaternion);
+    this.aim.at.copy(r.position);
+    this.aim.fov = r.fov;
+    this.aim.easing = !snap;
+    if (snap) {
+      this.camera.quaternion.copy(r.quaternion);
+      this.camera.position.copy(r.position);
+      this.camera.fov = r.fov;
+    } else {
+      this.camera.quaternion.copy(was.q);
+      this.camera.position.copy(was.at);
+      this.camera.fov = was.fov;
+    }
+    this.camera.updateProjectionMatrix();
+  }
+
+  /** The panels open and close as the trial goes (the moves, a drawer):
+   *  a few times a second, check the gap and reframe when it moved. */
+  private watchGap(): void {
+    if (!this.gap || this.time < this.nextGapCheck) return;
+    this.nextGapCheck = this.time + 0.25;
+    const g = this.gap();
+    const key = g ? `${Math.round(g.top / 8)}:${Math.round(g.bottom / 8)}` : '';
+    if (key === this.lastGap) return;
+    this.lastGap = key;
+    this.fit();
+  }
+
+  /** One frame of easing to a new framing. */
+  private ease(dt: number): void {
+    if (!this.aim.easing) return;
+    const k = 1 - Math.exp(-dt * 6);
+    this.camera.quaternion.slerp(this.aim.q, k);
+    this.camera.position.lerp(this.aim.at, k);
+    this.camera.fov += (this.aim.fov - this.camera.fov) * k;
+    this.camera.updateProjectionMatrix();
+    const near = this.camera.position.distanceToSquared(this.aim.at) < 1e-6;
+    if (near && this.camera.quaternion.angleTo(this.aim.q) < 1e-3 && Math.abs(this.aim.fov - this.camera.fov) < 0.01) this.aim.easing = false;
   }
 
   /** Who each person looks at: the speaker, or the witness, or the judge,
@@ -389,6 +488,8 @@ export class CourtView {
       this.time += dt;
       this.aimEyes();
       this.stir();
+      this.watchGap();
+      this.ease(dt);
       for (const p of this.people.values()) if (p.body.parent) p.update(dt);
       this.renderer.render(this.scene, this.camera);
     });

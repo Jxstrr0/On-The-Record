@@ -306,7 +306,7 @@ Each step is its own pull request, merged on green:
    for lawyers and hold under one improper question each, so a judge rules
    on about 1.6 objections a trial (`node tools/bench.ts`). Kelbo chose to
    write bench-only questions (section 9).
-   - **Bench-only questions, stage 1: done (0.90.1.0).** 48 questions in 13 stage 1
+   - **Bench-only questions, stage 1: done (0.90.2.0).** 48 questions in 13 stage 1
      cases (the 14th already had plenty). In front of a new judge both tables also object to an improper
      question at least 80% of the time, to a proper one 12% of the time, and
      risk improper questions more readily (`TUNING.bench`). Stage 1 now
