@@ -8,7 +8,8 @@
 
 import * as THREE from 'three';
 import type { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { visemeTrack, type VisemeKey, type WordTiming } from './visemes.ts';
+import { visemeTrack, wordTimes, type VisemeKey, type WordTiming } from './visemes.ts';
+import { Hands, planGestures } from './gestures.ts';
 import type { Emotion } from '../rules/types.ts';
 import { voiceVolume } from '../settings.ts';
 
@@ -126,6 +127,10 @@ export class Person {
   private robe: THREE.Object3D | null = null;
   /** A pool body's clothes mask, when dressed as a character. */
   private mask: THREE.Texture | null = null;
+  /** The arms, for hand gestures in time with a line (gestures.ts). */
+  private hands: Hands | null = null;
+  /** How far into the line the voice (or the guessed timing) is, seconds. */
+  private speechAt = -1;
 
   private constructor(id: string, gltf: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }, manifest: PersonManifest) {
     this.id = id;
@@ -168,6 +173,8 @@ export class Person {
     // The upper spine, for leaning in (Rocketbox's Biped name unless the
     // manifest names another).
     this.spine = this.body.getObjectByName(boneNode(manifest.bones.spine ?? 'Bip01 Spine2')) ?? null;
+    const hands = new Hands(this.body);
+    this.hands = hands.ready ? hands : null;
     this.mixer = new THREE.AnimationMixer(this.body);
     for (const name of manifest.clips) {
       const c = gltf.animations.find((a) => a.name === name);
@@ -272,6 +279,7 @@ export class Person {
     this.setExpression(emotion);
     this.speech = visemeTrack(text, words);
     this.speechStart = this.clock;
+    this.hands?.play(planGestures(text, wordTimes(text, words)));
     if (audioUrl) {
       const audio = new Audio(audioUrl);
       audio.volume = voiceVolume();
@@ -295,6 +303,7 @@ export class Person {
 
   /** Stop talking at once (anyone waiting on the line is told it ended). */
   stop(): void {
+    this.hands?.stop();
     this.voice?.pause();
     this.voice = null;
     if (this.speech) {
@@ -342,12 +351,14 @@ export class Person {
         // it loads, closed once it ends. Without audio, the person's clock.
         let at = t - this.speechStart;
         if (this.voice) at = this.voice.ended ? Infinity : this.voice.currentTime > 0 ? this.voice.currentTime : -1;
+        this.speechAt = at;
         const weights = at < 0 ? {} : this.speech.at(at);
         if (weights) {
           for (const [key, v] of Object.entries(weights)) this.set(VISEME_MORPHS[key as VisemeKey], v, inf);
         } else {
           this.speech = null;
           this.voice = null;
+          this.hands?.stop();
           this.fadeTo('listen');
           const done = this.onDone;
           this.onDone = null;
@@ -368,6 +379,9 @@ export class Person {
       this.set('AK_09_EyeBlinkLeft', blink, inf);
       this.set('AK_10_EyeBlinkRight', blink, inf);
     }
+    // hands in time with the line; seated people get the full size (their
+    // clip only breathes), standing ones a smaller one over the talk clip
+    const nod = this.hands ? this.hands.apply(this.body, this.speech ? this.speechAt : -1, this.seated ? 1 : 0.55, this.seated) : 0;
     this.steerGaze(dt);
     if (this.gazeWeight > 0) {
       const w = this.gazeWeight;
@@ -378,6 +392,8 @@ export class Person {
       this.aim(this.bones.rightEye, this.eyeGaze, w, 0.3);
     }
     this.applyReaction(inf);
+    // a small nod on a stressed word
+    if (nod > 0) turnWorld(this.bones.head, V3.set(1, 0, 0).applyQuaternion(this.body.quaternion), 0.07 * nod);
     if (inf) follow(inf, this.followers);
   }
 
