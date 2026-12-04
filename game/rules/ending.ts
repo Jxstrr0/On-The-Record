@@ -2,7 +2,7 @@
 // Pure (no storage, no DOM), worked out from the record every time, like
 // promotion. Three endings, one for each title the founder's firm reaches
 // (Founder, Named partner, Managing partner), and the slot 8 make-or-break
-// changes the last scene (the option recommended to Kelbo, 4 December 2026).
+// changes the last scene (Kelbo's choice, 4 December 2026).
 //
 // - The title comes from firm health at the end of stage 4
 //   (game/rules/practice.ts).

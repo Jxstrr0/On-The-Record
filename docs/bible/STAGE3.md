@@ -127,7 +127,25 @@ player leaves the Crown (stage 4 opens on their own defence firm).
 
 Two shared files for a player passed over at the end of stage 2, played from
 their own chair as in stage 1 (`docs/CASE-FORMAT.md`, "Shared files").
-Provincial Court, judge alone, difficulty 3. Planned after the stage 3 files.
+Provincial Court, judge alone, difficulty 3. Written in 0.79.0.0:
+
+| File | Judge | Rivals (defence chair / Crown chair) | Story |
+| --- | --- | --- | --- |
+| `sc2-01-the-auger` *R. v. Aasen* | Bergeron | Crake / Haldane | Theft under $5,000: a son takes back his late father's grain auger from the neighbour who bought the farm, after the buyer's deadline. Claim of right: did he honestly believe it was still the family's? |
+| `sc2-02-the-balcony` *R. v. Boychuk* | Okafor | Achterberg / Feist | Causing unnecessary suffering to an animal: a dog left on a balcony at minus thirty-eight when the sitter's car won't start. A failure of reasonable care proves wilful unless there's evidence to the contrary; his late-night call to the building is that evidence, and it cuts both ways. |
+
+## Second-chance files (stage 3)
+
+Two shared files for a player passed over at the end of stage 3, played from
+their own chair. Court of King's Bench, **jury**, difficulty 4, meters shown.
+The defence chair speaks as a partner at Ostrander Bell (Amadi advises: "the
+partnership table passed you over"); the Crown chair as a Senior Crown (Crake,
+down the hall: "Vance passed you over"). Written in 0.80.0.0:
+
+| File | Judge | Rivals (defence chair / Crown chair) | Story |
+| --- | --- | --- | --- |
+| `sc3-01-the-fuel-tank` *R. v. Vandergrift* | Fairweather | Duquette / Marr | Unlawful confinement and pointing a firearm: a farmer east of Greyhorn catches a fuel thief at 3 a.m., ties him with baler twine and holds him ninety minutes for the only police car in the district. The citizen's arrest was lawful; the questions are the force, the time, and whether the shotgun ever touched the thief's head. Lesser verdict: confinement only. |
+| `sc3-02-the-leaver-job` *R. v. Gorecki* | Rao | Achterberg / Haldane | Mischief to computer data and unauthorized use of a computer: a fired IT manager logs back in at 1:47 a.m. for his daughter's photos; at 2:00 a cleanup job he wrote deletes the company's files, because its shared folders sat under his own account and he had taken out the safety check. Did his job cause it, or the new IT firm's Friday evening, and did he mean it? Lesser verdict: the login only. |
 
 ## Names
 

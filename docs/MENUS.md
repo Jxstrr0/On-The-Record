@@ -29,7 +29,7 @@ project files (`ontherecord/menus/`).
 | Docket | Office, `desk` | Case folder: a tab per stage (plus Firm, Extras), the front page shows what needs you now or the file you tapped, file tabs below. Dock: Your desk, Your record | Done (0.78.0.0) |
 | Intake and investigation | Office, `desk` then `board` | Client across the desk in subtitles; the case board with Leads, Notes and File tabs and a follow sheet; each lead plays as a scene, then pins its note | Done (0.78.0.0) |
 | Pretrial | Office, `laptop` | The offer plays as a scene first; Offer, Theory and Motion tabs with ✓ marks; a ruling plays as a scene; the bottom sheet lists what's missing before court | Done (0.78.0.0) |
-| Trial | Courtroom (each case's own court), full screen | Subtitles play each line as the room does; your move shows as a short list of buttons once the lines have played (Next, or Skip to my move); a slim issues strip; Record, Board and Log drawers. With 3D off, the lines step through on a tap | Done (0.79.0.0) |
+| Trial | Courtroom (each case's own court), full screen | Subtitles play each line as the room does; your move shows as a short list of buttons once the lines have played (Next, or Skip to my move); a slim issues strip; Record, Board and Log drawers. With 3D off, the lines step through on a tap | Done (0.81.0.0) |
 | Verdict | Courtroom, `judge` | Three pages: the stamp, how the issues landed and the memento, what people said | To do |
 | Career and record | Office, `record` | Every verdict framed on the wall, mementos on the shelf; a win/partial/loss tally; Record, People, Look and Saves tabs | Done (0.78.0.0) |
 
