@@ -210,6 +210,14 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .issue__top { display: flex; justify-content: space-between; font-size: 0.9rem; }
 .issue__name { font-weight: 700; }
 .issue__from { margin: 0.2rem 0 0; font-size: 0.78rem; color: var(--muted); }
+/* The issue's plain question, under its name (player experience suggestion 4). */
+.issue__q { margin: 0.1rem 0 0.25rem; font-size: 0.82rem; font-style: italic; }
+.board__themes { margin: 0.4rem 0 0; font-size: 0.82rem; }
+/* Who's who: everyone met so far and their role (game/ui/roles.ts). */
+.whos__list { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 0.2rem 0.8rem; margin: 0.2rem 0 0; font-size: 0.84rem; }
+.whos__list dt { font-weight: 600; }
+.whos__list dd { margin: 0; color: var(--set-muted, var(--muted)); }
+.casefile + .whos { margin-top: 0.4rem; }
 .issue--proved .issue__val { color: var(--accent); }
 .issue--doubt .issue__val { color: var(--accent-2); }
 .meter {
@@ -1220,6 +1228,10 @@ html.has-set #app { position: relative; z-index: 1; }
 .say__name--me { background: var(--ll-lilac); }
 .say__text { margin: 0; font-size: 1.08rem; line-height: 1.45; min-height: 3em; cursor: pointer; }
 .say__text:empty { display: none; }
+/* Who's speaking, on their first line (game/ui/roles.ts). */
+.say__role { margin: 0; font-size: 0.78rem; color: var(--set-muted); letter-spacing: 0.02em; }
+.say__role:empty { display: none; }
+.say__all-role { color: var(--set-muted); font-size: 0.85em; }
 .say__all { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; max-height: 40svh; overflow-y: auto; overscroll-behavior: contain; font-size: 0.92rem; }
 .say__all:empty { display: none; }
 .say__bar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -1465,11 +1477,14 @@ html.has-set #app { position: relative; z-index: 1; }
 .strip__val { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; color: var(--set-muted); }
 .strip__delta { min-width: 0; text-align: left; }
 .strip__delta .delta { margin: 0; }
+/* The plain question, while the trial opens: its own row under the issue. */
+.strip__q { grid-column: 1 / -1; margin: -0.15rem 0 0.15rem; font-size: 0.74rem; font-style: italic; color: var(--set-muted); line-height: 1.25; }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   .strip { flex: 1 1 18rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.35rem 0.9rem; }
   .strip__item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.25rem 0.35rem; min-width: 0; }
   .strip__item .meter { grid-column: 1 / -1; grid-row: 2; }
   .strip__delta:empty { display: none; }
+  .strip__q { grid-row: 3; margin: 0; }
 }
 .issue--proved .strip__val { color: var(--ll-lilac); font-weight: 700; }
 .meter--strip { height: 5px; border-radius: 3px; overflow: visible; }

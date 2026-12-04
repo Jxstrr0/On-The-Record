@@ -230,6 +230,15 @@ export interface Choice {
   tag?: string;
 }
 
+/**
+ * The chance a press lands on this witness: TUNING's base chance on a calm
+ * witness, rising as their composure drops; certain once they've broken.
+ * The interface shows it in words on the button (player experience suggestion 4).
+ */
+export function pressChance(ws: Pick<WitnessState, 'composure' | 'broken'>): number {
+  return ws.broken ? 1 : TUNING.press.baseChance + TUNING.press.shakenBonus * (1 - ws.composure / 100);
+}
+
 const other = (p: Party): Party => (p === 'claim' ? 'defence' : 'claim');
 /** The speaker id for the player on the bench (docs/BENCH.md). */
 export const BENCH_SPEAKER = 'bench';
@@ -1235,8 +1244,8 @@ export class Trial {
       return;
     }
     if (x.kind === 'press') {
-      const chance = TUNING.press.baseChance + TUNING.press.shakenBonus * (1 - ws.composure / 100);
-      if (ws.broken || this.rng.chance(chance)) {
+      // A broken witness never draws from the stream (pressChance is 1 then).
+      if (ws.broken || this.rng.chance(pressChance(ws))) {
         for (const id of x.lines.slice(1)) this.line(id);
         this.addRecord(`said:${x.id}`);
         this.applyEffects(x.effects, asker, 1);
