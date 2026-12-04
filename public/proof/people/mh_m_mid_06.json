@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "id": "mh_m_mid_06",
+  "source": "MakeHuman (CC0), built by art/people/makehuman.py",
+  "glb": "mh_m_mid_06.glb",
+  "morphs": [
+    "AA_VI_10_aa",
+    "AA_VI_06_CH",
+    "AA_VI_04_DD",
+    "AA_VI_11_E",
+    "AA_VI_02_FF",
+    "AA_VI_12_I",
+    "AA_VI_05_KK",
+    "AA_VI_08_nn",
+    "AA_VI_13_O",
+    "AA_VI_01_PP",
+    "AA_VI_09_RR",
+    "AA_VI_00_Sil",
+    "AA_VI_07_SS",
+    "AA_VI_03_TH",
+    "AA_VI_14_U",
+    "AK_01_BrowDownLeft",
+    "AK_02_BrowDownRight",
+    "AK_03_BrowInnerUp",
+    "AK_04_BrowOuterUpLeft",
+    "AK_05_BrowOuterUpRight",
+    "AK_09_EyeBlinkLeft",
+    "AK_10_EyeBlinkRight",
+    "AK_19_EyeSquintLeft",
+    "AK_20_EyeSquintRight",
+    "AK_21_EyeWideLeft",
+    "AK_22_EyeWideRight",
+    "AK_30_MouthFrownLeft",
+    "AK_31_MouthFrownRight",
+    "AK_36_MouthPressLeft",
+    "AK_37_MouthPressRight",
+    "AK_44_MouthSmileLeft",
+    "AK_45_MouthSmileRight"
+  ],
+  "clips": [
+    "idle",
+    "talk",
+    "listen",
+    "sit"
+  ],
+  "bones": {
+    "head": "head",
+    "neck": "neck_01",
+    "leftEye": "eye_l",
+    "rightEye": "eye_r",
+    "spine": "spine_03"
+  },
+  "looks": {
+    "parts": {
+      "top": [
+        "polo"
+      ],
+      "bottom": [
+        "jeans"
+      ],
+      "hair": [
+        "hair"
+      ],
+      "brows": [
+        "eyebrows"
+      ]
+    },
+    "lum": {
+      "top": 0.285,
+      "bottom": 0.1955,
+      "hair": 0.0039,
+      "brows": 0.003
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_note": "Clothes and hair from the MakeHuman community asset repository (makehumancommunity.org), every one CC0, used by art/people/makehuman.py: a cast.json makehuman entry's \"clothes\" and \"hair\" can name these as well as MPFB's own. Downloaded once into the git-ignored cache. \"part\" says what a pool body's colours do to it: a top or bottom takes the character's colour, a suit and shoes keep their own; \"hair\" items are hair styles. Add one by its node id (nid) from the repository's assets.json; keep only CC0 ones, and add a line to CREDITS.md.",
+  "_note": "Clothes and hair from the MakeHuman community asset repository (makehumancommunity.org), every one CC0, used by art/people/makehuman.py: a cast.json makehuman entry's \"clothes\" and \"hair\" can name these as well as MPFB's own. Downloaded once into the git-ignored cache. \"part\" says what a pool body's colours do to it: a top or bottom takes the character's colour, a suit, a coat and shoes keep their own (a coat, such as a lab coat or overalls, is worn over the top and bottom); \"hair\" items are hair styles. Add one by its node id (nid) from the repository's assets.json; keep only CC0 ones, and add a line to CREDITS.md. \"alias\" gives a downloaded file a second name, for a material that asks for a file under another name than the one uploaded.",
   "assets": {
     "suit_tie": {
       "nid": 1265,
@@ -319,6 +319,103 @@
         "http://files.makehumancommunity.org/sites/default/files/clothes/536/538966523/hair_bun_brown.mhclo"
       ],
       "part": "hair"
+    },
+    "jeans": {
+      "nid": 807,
+      "title": "Bootcut Jeans",
+      "author": "vitalemarco",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1894/733447824/jeans.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1894/354091200/jeans.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1894/2114107974/jeans.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1894/1182291684/Jeans_diffuse.png"
+      ],
+      "part": "bottom"
+    },
+    "cargo_pants": {
+      "nid": 2798,
+      "title": "Cargo Pants",
+      "author": "Cortu",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4298/613080488/cargo_pants.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4298/2121884150/cargo_pants.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4298/1509251512/cargo_pants_norm.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4298/355634570/cargo_pants.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4298/370141969/cargo_pants_diff.png"
+      ],
+      "part": "bottom"
+    },
+    "labcoat_m": {
+      "nid": 1412,
+      "title": "Male Crude Labcoat",
+      "author": "Elvaerwyn",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/2512/1026388437/male_crude_labcoatop.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/2512/17962101/male_crude_labcoatop.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/2512/782291216/male_crude_labcoatop.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/2512/933348106/whiteclothtile.png"
+      ],
+      "part": "coat"
+    },
+    "labcoat_f": {
+      "nid": 157,
+      "title": "Crude lab coat open (female)",
+      "author": "Joel Palmius",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1/1405995134/crudelabcoatopen.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1/1282161064/crudelabcoatopen.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1/1798072530/crudelabcoatopen.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1/1939352706/CrudeLabCoatOpenDiffuse.png"
+      ],
+      "part": "coat"
+    },
+    "overalls": {
+      "nid": 593,
+      "title": "Working_suit",
+      "author": "Marco_105",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/942/180131207/working_suit.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/942/272161225/working_suit.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/942/128753622/AOmap8b_2k_nb.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/942/1498401265/Worksuit_NRM.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/942/847010670/working_suit.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/942/409204357/WorkSuit_diff.png"
+      ],
+      "part": "coat",
+      "alias": {
+        "Worksuit_grey_NRM.png": "Worksuit_NRM.png"
+      }
+    },
+    "skirt_long": {
+      "nid": 1727,
+      "title": "Long Full Skirt",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1262602720/skirt_full_long.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/431952758/skirt_full_long.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/822388727/skirt_full_long.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1030216481/skirtFullLong.png"
+      ],
+      "part": "bottom"
+    },
+    "skirt_tiered": {
+      "nid": 1641,
+      "title": "Tiered Skirt",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/83767338/tier_skirt.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1345972452/tier_skirt.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1195803132/tier_skirt.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1134220730/ShadesTex-PINK.png"
+      ],
+      "part": "bottom"
     }
   }
 }

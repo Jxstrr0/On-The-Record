@@ -189,15 +189,21 @@ const JOBS: [string, RegExp][] = [
   ['doctor', /\b(physician|surgeon|neurologist|ophthalmologist|endocrinologist|physiatrist|pediatric|family doctor|pathologist)\b/i],
   ['paramedic', /\b(paramedic|ems)\b/i],
   ['cook', /\b(line cook|cook\b|chef|baker)\b/i],
+  ['trades', /\b(mechanic|welder|plumber|electrician|roofer|carpenter|framer|labourer|millwright|pipefitter|farmhand|foreman|heavy-equipment operator|hoist operator)\b/i],
   ['suit', /\b(engineer|expert|accountant|valuator|analyst|consultant|manager|director|executive|president|inspector|investigator|adviser|advisor|professor|scientist|examiner|toxicologist|geneticist|biologist|chemist|auditor|receiver|controller|agent|lending officer|administrator|chair)\b/i],
 ];
-const UNIFORMS = new Set(['police', 'security', 'doctor', 'paramedic', 'cook']);
+const UNIFORMS = new Set(['police', 'security', 'doctor', 'paramedic', 'cook', 'trades']);
 function jobsOf(ch: Character): string[] {
   // a retired officer comes to court in plain clothes
   const jobs = new Set<string>();
   for (const role of ch.roles) {
     const retired = /\bretired\b/i.test(role);
-    for (const [tag, re] of JOBS) if (re.test(role) && !(retired && UNIFORMS.has(tag))) jobs.add(tag);
+    // the accused and clients dress for court: no overalls in the dock
+    const dressedUp = /\b(accused|client|appellant|respondent)\b/i.test(role);
+    for (const [tag, re] of JOBS) {
+      if (!re.test(role) || (retired && UNIFORMS.has(tag)) || (dressedUp && tag === 'trades')) continue;
+      jobs.add(tag);
+    }
   }
   return [...jobs];
 }
