@@ -154,6 +154,8 @@ The audio lives in `Jxstrr0/longlight-assets` under
 | Room tones and weather (10 loops) | ElevenLabs Sound Effects v3, generated for Longlight Interactive | ElevenLabs terms, paid plan (commercial use) | Made seamless and levelled to -30 LUFS |
 | Sound effects (25: gavel, doors, stamp, jury, rulings, applause and more) | ElevenLabs Sound Effects v3, generated for Longlight Interactive | ElevenLabs terms, paid plan (commercial use) | Trimmed, levelled to -20 LUFS, mono |
 | Music (19 pieces: the theme, four stage themes, three trial beds, stings, three endings, credits, the bench) | ElevenLabs Music v2.5, generated for Longlight Interactive | ElevenLabs terms, paid plan (indie games allowed) | Instrumental; levelled to -18 LUFS with a 2 s fade out |
+| Courtroom crowd (10 reactions and 2 gallery loops: hush, stir, whispers, gasp, sob, outburst, filing out, verdict relief, shock and split) | ElevenLabs Sound Effects v3, generated for Longlight Interactive, 4 December 2026 (career, bench and office extras; Kelbo's cap 45,000 credits) | ElevenLabs terms, paid plan (commercial use) | Shots levelled to -20 LUFS mono, loops seamless at -30 LUFS |
+| Office talk (3 loops: voices through the wall, behind glass, staff in the next room) | ElevenLabs Sound Effects v3, generated for Longlight Interactive, 4 December 2026 (same extras) | ElevenLabs terms, paid plan (commercial use) | Seamless, levelled to -30 LUFS |
 
 ## Voice
 
@@ -3186,6 +3188,724 @@ word timings are here, in `public/voice/timings.json`.
 | s4-08a.question.ivanova.02 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 134 credits | |
 | s4-08a.question.ivanova.03 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 83 credits | |
 | stock.liang.hold (liang) | ElevenLabs voice "Exodus - Middle Aged Canadian", eleven_v4 | 4 December 2026, 26 credits | |
+| bench.crown.call.abbey (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.abernathy (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.adeyemi (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ainsley (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.amundsen (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.anjali (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.annelise (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.annika (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.arbuckle (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.beaulieu (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.belisle (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.bellamy (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.benedek (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.bly (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.boateng (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.brandvold (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.breck (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.brightwater (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.brisbois (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.brisebois (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.corbett (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.corliss (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.coutu (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.dacosta (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.delacruz (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.delisle (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.demchuk (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.denis (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.dhaliwal (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.dhillon (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.dombrowski (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.dorrie (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.dube (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.dunmore (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.engstrom (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.evan (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.fenn (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.fennell (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.fenske (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ferreira (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ferris (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.friesen (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.fyfe (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.gagnon (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.gisele (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.greer (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.grier (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.haddad (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.haines (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.halberg (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.hargrove (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.hartle (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.hartwell (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.hask (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.haskett (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.haugland (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.haverstock (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.haverty (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.holm (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.holtby (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.hovland (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.jaycee (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.kaminski (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.kenzie (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.kerri (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.kinney (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.kostecki (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.kusch (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lacasse (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lachlan (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lacroix (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lasko (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lauzon (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lindell (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lockhart (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lou (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lumley (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.mackie (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.marlowe (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.mbeki (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.mehta (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.meunier (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.moffat (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.morrow (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.natarajan (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.nate (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ncube (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ngozi (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.nygaard (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.odell (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.oduya (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.okonjo (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.okonkwo (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.osei (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ostapovich (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ostergaard (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.oyelaran (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.pankiw (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.pankratz (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.pelchat (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.petrosyan (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.poppy (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.pruett (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.purcell (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.quintero (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.rahimi (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ramsaran (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.raskin (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.rasko (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.rautio (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.remi (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.rempel (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.reyes (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.rourke (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.rusk (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.ruthven (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sabourin (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sato (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.shaw (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.siobhan (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sobczak (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sokolowski (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.solberg (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sood (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sorensen (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sutter (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.teagan (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.teodora (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.tessaro (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.tessier (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.thakkar (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.theo (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.thorsby (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.thorvaldson (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.tkachuk (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.tolland (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.tremblay (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.tymchuk (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.unger (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.varga (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.varnum (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.vesey (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.vesna (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.vickery (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.vold (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.wexford (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.whitfield (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.wierzba (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.wojcik (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.wollaston (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.wozniak (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.yarrow (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.moveOn (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.moveOn.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.moveOn.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.noFurther (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.noFurther.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.noFurther.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.hearsay (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.hearsay.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.hearsay.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.leading (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.leading.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.leading.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.relevance (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.relevance.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.relevance.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.speculation (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.speculation.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.object.speculation.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.recess (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.recess.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.recess.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.recess2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.recess2.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.recess2.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.rest.crown (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.rest.crown.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.rest.crown.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.rest.plaintiff (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.rest.plaintiff.t2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.rest.plaintiff.t3 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.abernathy (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.achari (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.achebe (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.ahlquist (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.arcand (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.arcuri (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.asante (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.bello (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.bellweather (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.boyko (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.brandvold (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.calloway (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.corrigan (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.dacosta (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.demir (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.duchene (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.dupuis (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.dyck (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.fairbairn (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.faraday (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.ferland (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.fiorillo (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.gagnon (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.gendron (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.haddad (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.halvorsen (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.holm (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.holowka (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.ivey (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.jasper (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kasprzak (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kaur (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kavanagh (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kerekes (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kirby (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kostash (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kyla (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.lam (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.lapointe (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.lavigne (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.liang (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.lindgren (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.lusk (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.maeve (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.marangoni (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.marchetti (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.marit (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.mercer (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.morin (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.moss (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.mulvaney (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.mwangi (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.nand (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.nyambura (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.nyberg (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.nyquist (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.oduro (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.opal (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.pahl (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.pelletier (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.pelly (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.rasmussen (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.rhonda (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.rostami (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.roux (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.sadowski (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.saskia (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.seaborn (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.solheim (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.synnott (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.tanaka (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.tessa (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.thibodeau (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.tollefson (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.tran (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.ulrich (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.vigneault (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.vukovic (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.wexford (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.wiebe (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.moveOn (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.moveOn.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.moveOn.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.noFurther (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.noFurther.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.noFurther.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.hearsay (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.hearsay.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.hearsay.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.leading (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.leading.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.leading.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.relevance (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.relevance.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.relevance.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.speculation (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.speculation.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.object.speculation.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.recess (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.recess.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.recess.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.recess2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.recess2.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.recess2.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.rest.defence (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.rest.defence.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.rest.defence.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.rest.defendant (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.rest.defendant.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.rest.defendant.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.calla (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.hennessey (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.kirby (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lakhani (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.mercredi (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.quaile (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.raman (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sorley (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.arlen (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.ashworth (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.devin (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.dmitri (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.elaine (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.gretchen (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kovach (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kris (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kuzyk (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.lowry (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.natarajan (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.oakes (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.oskar (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.reyes (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.rutger (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.ruud (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.shayla (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.01.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.01.t3 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.02.t2 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.02.t3 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.03 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.03.t2 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.03.t3 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.04 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.04.t2 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.04.t3 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.cleared (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.cleared.t2 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c1.crake.cleared.t3 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c2.crake.01 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c2.crake.01.t2 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c2.crake.01.t3 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.01 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.01.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.01.t3 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.02 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.02.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.02.t3 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.03 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.03.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.03.t3 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.cleared (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.cleared.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c2.vance.cleared.t3 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.crake.01 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c3.crake.01.t2 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c3.crake.01.t3 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.01 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.01.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.01.t3 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.02 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.02.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.02.t3 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.03 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.03.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.03.t3 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.cleared (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.cleared.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| career.c3.vance.cleared.t3 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.01.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.01.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.02.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.02.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.03.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.03.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.cleared (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.cleared.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d1.amadi.cleared.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d1.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d1.ostrander.01.t2 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d1.ostrander.01.t3 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d1.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d1.ostrander.02.t2 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d1.ostrander.02.t3 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.01.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.01.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.02.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.02.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.03.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.03.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.cleared (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.cleared.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.amadi.cleared.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d2.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d2.ostrander.01.t2 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d2.ostrander.01.t3 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d2.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d2.ostrander.02.t2 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d2.ostrander.02.t3 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.01.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.01.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.02.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.02.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.03.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.03.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.cleared (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.cleared.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.amadi.cleared.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| career.d3.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d3.ostrander.01.t2 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d3.ostrander.01.t3 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d3.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d3.ostrander.02.t2 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| career.d3.ostrander.02.t3 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| ending.capped.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.capped.amadi.01.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.capped.amadi.01.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.capped.vance.01 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.capped.vance.01.t2 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.capped.vance.01.t3 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.coda.darnell.01 (darnell) | ElevenLabs voice "Alaric - Intense and Theatrical ", eleven_v4 | 4 December 2026 | |
+| ending.coda.darnell.01.t2 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026 | |
+| ending.coda.darnell.01.t3 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026 | |
+| ending.coda.darnell.02 (darnell) | ElevenLabs voice "Alaric - Intense and Theatrical ", eleven_v4 | 4 December 2026 | |
+| ending.coda.darnell.02.t2 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026 | |
+| ending.coda.darnell.02.t3 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026 | |
+| ending.coda.reyes.01 (reyes) | ElevenLabs voice "Matthew calm Canadian next door", eleven_v4 | 4 December 2026 | |
+| ending.coda.reyes.01.t2 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026 | |
+| ending.coda.reyes.01.t3 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026 | |
+| ending.coda.reyes.02 (reyes) | ElevenLabs voice "Matthew calm Canadian next door", eleven_v4 | 4 December 2026 | |
+| ending.coda.reyes.02.t2 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026 | |
+| ending.coda.reyes.02.t3 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026 | |
+| ending.founder.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.founder.amadi.01.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.founder.amadi.01.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.founder.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.founder.amadi.02.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.founder.amadi.02.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.founder.vance.01 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.founder.vance.01.t2 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.founder.vance.01.t3 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.founder.vance.02 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.founder.vance.02.t2 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.founder.vance.02.t3 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.managing.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.managing.amadi.01.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.managing.amadi.01.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.managing.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.managing.amadi.02.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.managing.amadi.02.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.managing.vance.01 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.managing.vance.01.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.managing.vance.01.t3 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.managing.vance.02 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.managing.vance.02.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.managing.vance.02.t3 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.named.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.named.amadi.01.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.named.amadi.01.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.named.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.named.amadi.02.t2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny, Real", eleven_v4 | 4 December 2026 | |
+| ending.named.amadi.02.t3 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| ending.named.vance.01 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.named.vance.01.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.named.vance.01.t3 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| ending.named.vance.02 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.named.vance.02.t2 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| ending.named.vance.02.t3 (vance) | ElevenLabs voice "Christina - Natural and Conversational", eleven_v4 | 4 December 2026 | |
+| firm.junior.brady.01 (brady) | ElevenLabs voice "Reynie - Carefree & Casual", eleven_v4 | 4 December 2026 | |
+| firm.junior.brady.01.t2 (brady) | ElevenLabs voice "Reynie - Carefree & Casual", eleven_v4 | 4 December 2026 | |
+| firm.junior.brady.01.t3 (brady) | ElevenLabs voice "Reynie - Carefree & Casual", eleven_v4 | 4 December 2026 | |
+| firm.junior.dufort.01 (dufort) | ElevenLabs voice "Elizabeth - Hearfelt Storyteller, Warm", eleven_v4 | 4 December 2026 | |
+| firm.junior.dufort.01.t2 (dufort) | ElevenLabs voice "Elizabeth - Hearfelt Storyteller, Warm", eleven_v4 | 4 December 2026 | |
+| firm.junior.dufort.01.t3 (dufort) | ElevenLabs voice "Elizabeth - Hearfelt Storyteller, Warm", eleven_v4 | 4 December 2026 | |
+| firm.junior.kwan.01 (kwan) | ElevenLabs voice "Cristina - Kind & Knowledgable", eleven_v4 | 4 December 2026 | |
+| firm.junior.kwan.01.t2 (kwan) | ElevenLabs voice "Cristina - Kind & Knowledgable", eleven_v4 | 4 December 2026 | |
+| firm.junior.kwan.01.t3 (kwan) | ElevenLabs voice "Cristina - Kind & Knowledgable", eleven_v4 | 4 December 2026 | |
+| firm.junior.petrakis.01 (petrakis) | ElevenLabs voice "Bri - Calm, Warm, Reassuring", eleven_v4 | 4 December 2026 | |
+| firm.junior.petrakis.01.t2 (petrakis) | ElevenLabs voice "Bri - Calm, Warm, Reassuring", eleven_v4 | 4 December 2026 | |
+| firm.junior.petrakis.01.t3 (petrakis) | ElevenLabs voice "Bri - Calm, Warm, Reassuring", eleven_v4 | 4 December 2026 | |
+| firm.junior.saleh.01 (saleh) | ElevenLabs voice "Emma - Wry, Gritty Hero", eleven_v4 | 4 December 2026 | |
+| firm.junior.saleh.01.t2 (saleh) | ElevenLabs voice "Emma - Wry, Gritty Hero", eleven_v4 | 4 December 2026 | |
+| firm.junior.saleh.01.t3 (saleh) | ElevenLabs voice "Emma - Wry, Gritty Hero", eleven_v4 | 4 December 2026 | |
+| firm.junior.takeda.01 (takeda) | ElevenLabs voice "Aman - Conversational", eleven_v4 | 4 December 2026 | |
+| firm.junior.takeda.01.t2 (takeda) | ElevenLabs voice "Aman - Conversational", eleven_v4 | 4 December 2026 | |
+| firm.junior.takeda.01.t3 (takeda) | ElevenLabs voice "Aman - Conversational", eleven_v4 | 4 December 2026 | |
+| firm.staff.abara.01 (abara) | ElevenLabs voice "Easton - The Conversationalist", eleven_v4 | 4 December 2026 | |
+| firm.staff.abara.01.t2 (abara) | ElevenLabs voice "Easton - The Conversationalist", eleven_v4 | 4 December 2026 | |
+| firm.staff.abara.01.t3 (abara) | ElevenLabs voice "Easton - The Conversationalist", eleven_v4 | 4 December 2026 | |
+| firm.staff.brandao.01 (brandao) | ElevenLabs voice "Kate - Warm, Rich, Subtle Rasp", eleven_v4 | 4 December 2026 | |
+| firm.staff.brandao.01.t2 (brandao) | ElevenLabs voice "Kate - Warm, Rich, Subtle Rasp", eleven_v4 | 4 December 2026 | |
+| firm.staff.brandao.01.t3 (brandao) | ElevenLabs voice "Kate - Warm, Rich, Subtle Rasp", eleven_v4 | 4 December 2026 | |
+| firm.staff.halasz.01 (halasz) | ElevenLabs voice "David Baker confident calm mature male", eleven_v4 | 4 December 2026 | |
+| firm.staff.halasz.01.t2 (halasz) | ElevenLabs voice "David Baker confident calm mature male", eleven_v4 | 4 December 2026 | |
+| firm.staff.halasz.01.t3 (halasz) | ElevenLabs voice "David Baker confident calm mature male", eleven_v4 | 4 December 2026 | |
+| firm.staff.ishikawa.01 (ishikawa) | ElevenLabs voice "Lauren - Immersive, Gripping Narrator", eleven_v4 | 4 December 2026 | |
+| firm.staff.ishikawa.01.t2 (ishikawa) | ElevenLabs voice "Lauren - Immersive, Gripping Narrator", eleven_v4 | 4 December 2026 | |
+| firm.staff.ishikawa.01.t3 (ishikawa) | ElevenLabs voice "Lauren - Immersive, Gripping Narrator", eleven_v4 | 4 December 2026 | |
+| office.abara.01 (abara) | ElevenLabs voice "Easton - The Conversationalist", eleven_v4 | 4 December 2026 | |
+| office.abara.02 (abara) | ElevenLabs voice "Easton - The Conversationalist", eleven_v4 | 4 December 2026 | |
+| office.abara.03 (abara) | ElevenLabs voice "Easton - The Conversationalist", eleven_v4 | 4 December 2026 | |
+| office.abara.04 (abara) | ElevenLabs voice "Easton - The Conversationalist", eleven_v4 | 4 December 2026 | |
+| office.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| office.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| office.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| office.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026 | |
+| office.brady.01 (brady) | ElevenLabs voice "Reynie - Carefree & Casual", eleven_v4 | 4 December 2026 | |
+| office.brady.02 (brady) | ElevenLabs voice "Reynie - Carefree & Casual", eleven_v4 | 4 December 2026 | |
+| office.brady.03 (brady) | ElevenLabs voice "Reynie - Carefree & Casual", eleven_v4 | 4 December 2026 | |
+| office.brady.04 (brady) | ElevenLabs voice "Reynie - Carefree & Casual", eleven_v4 | 4 December 2026 | |
+| office.brandao.01 (brandao) | ElevenLabs voice "Kate - Warm, Rich, Subtle Rasp", eleven_v4 | 4 December 2026 | |
+| office.brandao.02 (brandao) | ElevenLabs voice "Kate - Warm, Rich, Subtle Rasp", eleven_v4 | 4 December 2026 | |
+| office.brandao.03 (brandao) | ElevenLabs voice "Kate - Warm, Rich, Subtle Rasp", eleven_v4 | 4 December 2026 | |
+| office.brandao.04 (brandao) | ElevenLabs voice "Kate - Warm, Rich, Subtle Rasp", eleven_v4 | 4 December 2026 | |
+| office.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| office.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| office.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| office.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| office.dufort.01 (dufort) | ElevenLabs voice "Elizabeth - Hearfelt Storyteller, Warm", eleven_v4 | 4 December 2026 | |
+| office.dufort.02 (dufort) | ElevenLabs voice "Elizabeth - Hearfelt Storyteller, Warm", eleven_v4 | 4 December 2026 | |
+| office.dufort.03 (dufort) | ElevenLabs voice "Elizabeth - Hearfelt Storyteller, Warm", eleven_v4 | 4 December 2026 | |
+| office.dufort.04 (dufort) | ElevenLabs voice "Elizabeth - Hearfelt Storyteller, Warm", eleven_v4 | 4 December 2026 | |
+| office.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| office.duquette.02 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| office.duquette.03 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| office.halasz.01 (halasz) | ElevenLabs voice "David Baker confident calm mature male", eleven_v4 | 4 December 2026 | |
+| office.halasz.02 (halasz) | ElevenLabs voice "David Baker confident calm mature male", eleven_v4 | 4 December 2026 | |
+| office.halasz.03 (halasz) | ElevenLabs voice "David Baker confident calm mature male", eleven_v4 | 4 December 2026 | |
+| office.halasz.04 (halasz) | ElevenLabs voice "David Baker confident calm mature male", eleven_v4 | 4 December 2026 | |
+| office.ishikawa.01 (ishikawa) | ElevenLabs voice "Lauren - Immersive, Gripping Narrator", eleven_v4 | 4 December 2026 | |
+| office.ishikawa.02 (ishikawa) | ElevenLabs voice "Lauren - Immersive, Gripping Narrator", eleven_v4 | 4 December 2026 | |
+| office.ishikawa.03 (ishikawa) | ElevenLabs voice "Lauren - Immersive, Gripping Narrator", eleven_v4 | 4 December 2026 | |
+| office.ishikawa.04 (ishikawa) | ElevenLabs voice "Lauren - Immersive, Gripping Narrator", eleven_v4 | 4 December 2026 | |
+| office.kwan.01 (kwan) | ElevenLabs voice "Cristina - Kind & Knowledgable", eleven_v4 | 4 December 2026 | |
+| office.kwan.02 (kwan) | ElevenLabs voice "Cristina - Kind & Knowledgable", eleven_v4 | 4 December 2026 | |
+| office.kwan.03 (kwan) | ElevenLabs voice "Cristina - Kind & Knowledgable", eleven_v4 | 4 December 2026 | |
+| office.kwan.04 (kwan) | ElevenLabs voice "Cristina - Kind & Knowledgable", eleven_v4 | 4 December 2026 | |
+| office.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| office.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| office.ostrander.03 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| office.ostrander.04 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026 | |
+| office.petrakis.01 (petrakis) | ElevenLabs voice "Bri - Calm, Warm, Reassuring", eleven_v4 | 4 December 2026 | |
+| office.petrakis.02 (petrakis) | ElevenLabs voice "Bri - Calm, Warm, Reassuring", eleven_v4 | 4 December 2026 | |
+| office.petrakis.03 (petrakis) | ElevenLabs voice "Bri - Calm, Warm, Reassuring", eleven_v4 | 4 December 2026 | |
+| office.petrakis.04 (petrakis) | ElevenLabs voice "Bri - Calm, Warm, Reassuring", eleven_v4 | 4 December 2026 | |
+| office.saleh.01 (saleh) | ElevenLabs voice "Emma - Wry, Gritty Hero", eleven_v4 | 4 December 2026 | |
+| office.saleh.02 (saleh) | ElevenLabs voice "Emma - Wry, Gritty Hero", eleven_v4 | 4 December 2026 | |
+| office.saleh.03 (saleh) | ElevenLabs voice "Emma - Wry, Gritty Hero", eleven_v4 | 4 December 2026 | |
+| office.saleh.04 (saleh) | ElevenLabs voice "Emma - Wry, Gritty Hero", eleven_v4 | 4 December 2026 | |
+| office.takeda.01 (takeda) | ElevenLabs voice "Aman - Conversational", eleven_v4 | 4 December 2026 | |
+| office.takeda.02 (takeda) | ElevenLabs voice "Aman - Conversational", eleven_v4 | 4 December 2026 | |
+| office.takeda.03 (takeda) | ElevenLabs voice "Aman - Conversational", eleven_v4 | 4 December 2026 | |
+| office.takeda.04 (takeda) | ElevenLabs voice "Aman - Conversational", eleven_v4 | 4 December 2026 | |
+| office.vance.01 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| office.vance.02 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| office.vance.03 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| office.vance.04 (vance) | ElevenLabs voice "Christina - Natural Conversational American Female Narrator", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.moveOn (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.moveOn.t2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.moveOn.t3 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.recess (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.recess.t2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.recess.t3 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.recess2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.recess2.t2 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.achterberg.bench.recess2.t3 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.adjourn (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.adjourn.t2 (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.adjourn.t3 (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.open (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.open.t2 (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.open.t3 (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.rise (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.rise.t2 (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.rise.t3 (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.seated (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.seated.t2 (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.appeal.seated.t3 (clerk.appeal) | ElevenLabs voice "David Castlemore - Newsreader and Educator", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.adjourn (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.adjourn.t2 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.adjourn.t3 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.jury (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.jury.t2 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.jury.t3 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.open (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.open.t2 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.open.t3 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.order (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.order.t2 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.order.t3 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.recess (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.recess.t2 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.recess.t3 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.rise (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.rise.t2 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.rise.t3 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.seated (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.seated.t2 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.kingsbench.seated.t3 (clerk.kingsbench) | ElevenLabs voice "Austin - A Formal, Clear, American Voice Great For Narratives", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.adjourn (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.adjourn.t2 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.adjourn.t3 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.open (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.open.t2 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.open.t3 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.order (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.order.t2 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.order.t3 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.recess (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.recess.t2 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.recess.t3 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.rise (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.rise.t2 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.rise.t3 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.seated (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.seated.t2 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.clerk.provincial.seated.t3 (clerk.provincial) | ElevenLabs voice "Eryn - Professional IVR Voicemail On Hold", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.moveOn (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.moveOn.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.moveOn.t3 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.recess (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.recess.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.recess.t3 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.recess2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.recess2.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.crake.bench.recess2.t3 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.moveOn (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.moveOn.t2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.moveOn.t3 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.recess (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.recess.t2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.recess.t3 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.recess2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.recess2.t2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.duquette.bench.recess2.t3 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.moveOn (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.moveOn.t2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.moveOn.t3 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.recess (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.recess.t2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.recess.t3 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.recess2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.recess2.t2 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.feist.bench.recess2.t3 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.moveOn (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.moveOn.t2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.moveOn.t3 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.recess (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.recess.t2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.recess.t3 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.recess2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.recess2.t2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.haldane.bench.recess2.t3 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.agree (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.agree.t2 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.agree.t3 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.allow (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.allow.t2 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.allow.t3 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.dismiss (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.dismiss.t2 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.dismiss.t3 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.dissent (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.dissent.t2 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.holmgren.vote.dissent.t3 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.agree (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.agree.t2 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.agree.t3 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.allow (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.allow.t2 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.allow.t3 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.dismiss (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.dismiss.t2 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.dismiss.t3 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.dissent (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.dissent.t2 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.ivanova.vote.dissent.t3 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.agree (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.agree.t2 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.agree.t3 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.allow (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.allow.t2 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.allow.t3 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.dismiss (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.dismiss.t2 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.dismiss.t3 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.dissent (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.dissent.t2 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.kalsi.vote.dissent.t3 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.moveOn (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.moveOn.t2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.moveOn.t3 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.recess (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.recess.t2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.recess.t3 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.recess2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.recess2.t2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.marr.bench.recess2.t3 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.moveOn (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.moveOn.t2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.moveOn.t3 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.recess (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.recess.t2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.recess.t3 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.recess2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.recess2.t2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strand.bench.recess2.t3 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.allowed (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.allowed.t2 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.allowed.t3 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.dismissed (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.dismissed.t2 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.dismissed.t3 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.harmless (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.harmless.t2 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| stock.strathearn.appeal.harmless.t3 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
 
 ## Code
 

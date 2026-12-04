@@ -1534,6 +1534,8 @@ export class PlayScreen {
   private objecting = false;
   /** The result's music sting has played. */
   private stung = false;
+  /** The gallery and the clerk have answered the verdict (once, not on every page turn). */
+  private reacted = false;
   /** The case file's opening sound has played. */
   private fileOpened = false;
 
@@ -1581,7 +1583,6 @@ export class PlayScreen {
     if (!this.stung) {
       this.stung = true;
       sting(`music.verdict.${r.outcome}`);
-      if (r.via === 'trial' && this.c.court !== 'appeal') sfx('shot.murmur', { delay: 0.8 });
     }
     const kept = onRecord(career, this.c.id);
     const appeal = this.c.court === 'appeal';
@@ -1596,6 +1597,11 @@ export class PlayScreen {
       }
       this.stage.hold(appeal ? 'panel' : 'judge', this.run.trial);
       backdrop = this.stage.el;
+      // The gallery answers the verdict and the clerk adjourns, once.
+      if (!this.reacted && verdict) {
+        this.reacted = true;
+        this.stage.verdictSounds(verdict);
+      }
     }
 
     // ---- page 1: the verdict ----

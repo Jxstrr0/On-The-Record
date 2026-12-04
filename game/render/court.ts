@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { VOICE_HOST } from '../voice/lines.ts';
 import { voiceVolume } from '../settings.ts';
+import { playVoice, stopVoice } from '../voice/player.ts';
 import type { Emotion } from '../rules/types.ts';
 import { Person, type Look, type Reaction } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
@@ -255,7 +256,9 @@ export class CourtView {
     const voice = takes[Math.floor(Math.random() * takes.length)];
     const words = voice ? this.timings.get(voice) : undefined;
     if (!person || !person.body.parent) {
-      // Heard, not seen: give the caption time to be read.
+      // Heard, not seen (a clerk, counsel off camera): the recording plays
+      // with no mouth to follow it; without one, give the caption time to be read.
+      if (words && voice && voiceVolume() > 0) return new Promise((done) => void playVoice(voice, () => done()));
       const ms = visemeTrack(text, words).duration * 1000;
       return new Promise((done) => window.setTimeout(done, ms));
     }
@@ -313,6 +316,7 @@ export class CourtView {
   /** Everyone stops talking (the player skipped ahead). */
   hush(): void {
     for (const p of this.people.values()) p.stop();
+    stopVoice();
   }
 
   /**

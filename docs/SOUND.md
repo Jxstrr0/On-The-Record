@@ -9,6 +9,15 @@ Everything the game plays besides the voices (player experience suggestion
   of 63,000 credits; 24,779 were used). Sound Effects v3 for the room tones
   and effects, Music v2.5 (instrumental) for the music. Credited in
   `CREDITS.md`, "Sound and music".
+- **The crowd and office talk** (15 cues, the `shot.gallery.*`,
+  `shot.verdict.*`, `room.gallery.full`, `room.gallery.tense` and
+  `room.*.talk` entries in the cue sheet) came later the same day, with the
+  career, bench and office voice extras (Kelbo's cap for that work: 45,000
+  credits, `docs/VOICE.md`). Same model, same levelling, except that one loud
+  clatter in `room.suite.talk` was softened by hand afterwards (ffmpeg
+  `volume=2.3dB,alimiter=limit=0.2`), so re-running the prep script alone
+  won't match the live file. The breakdown gasp stays `shot.gasp`; a
+  separate big gasp was dropped.
 - **The cue sheet** is `art/sound/cues.json`: one entry per cue with its
   kind (`loop`, `shot`, `music`), length, what it's for, the prompt it was
   made from, and `pick`, the take the game uses. Every music prompt shares
@@ -47,19 +56,38 @@ Where each sound comes in:
 
 - **Home screen:** the Provincial Court's hum and the main theme.
 - **Office screens** (docket, case work, desk, record): the office's tone
-  (stages 1 and 2 the open office, stage 3 the tower, stage 4 the suite),
-  the weather on the glass (wind from November to March, otherwise the city
-  with rain one day in four) and the stage's theme.
+  (stages 1 and 2 the open office, stage 3 the tower, stage 4 the suite)
+  with its background talk through the walls (`room.office.talk`,
+  `room.tower.talk`, `room.suite.talk`), the weather on the glass (wind from
+  November to March, otherwise the city with rain one day in four) and the
+  stage's theme.
+- **Office chatter** (`game/sound/chatter.ts`): every 40 to 80 seconds or
+  so, someone in the office says one of the overheard lines in
+  `cases/career/office-chatter.json`, quietly (0.4 of the voice volume):
+  the colleagues of that path and stage, the junior the player mentors
+  (stage 3 on) and the staff hired for the suite. Only over an office's
+  room tone, never over another voice or during a review or the ending,
+  never with voices off, and no line comes round again until the others
+  have.
 - **The trial:** the courtroom's tone (with the public gallery's murmur in
-  the trial courts), all rise and the gavel at the openings, footsteps and a
-  chair when a witness takes the stand, a soft knock under Sustained or
-  Overruled, a thud when an exhibit goes in, a gasp when a witness breaks,
-  and two raps for the verdict. The music follows the issues board: low
+  the trial courts: fuller in King's Bench, holding its breath through
+  closings and the verdict), the gallery hushing, all rise and the clerk
+  opening court, the gavel and "Please be seated" at the openings,
+  footsteps, a chair and the gallery stirring when a witness takes the
+  stand, a soft knock under Sustained or Overruled, a thud and whispers when
+  an exhibit goes in, a sharp breath when an impeachment lands, a gasp when
+  a witness breaks, the clerk calling a recess, and two raps for the
+  verdict. The music follows the issues board: low
   through the first side's case, middle through the second, high in
   closings, one step higher whenever an issue is within ten points of its
   bar. It falls silent for the verdict.
-- **The result:** a win, partial or loss sting, the gallery stirring, and
-  the stamp as the case goes on the record.
+- **The result:** a win, partial or loss sting and the stamp as the case
+  goes on the record. In the trial courts the gallery answers the verdict
+  (relief at an acquittal or a claim dismissed, shock at a conviction or a
+  finding of liability, a split murmur at a partial result; at a
+  conviction, a sob, an outburst and the clerk calling for order), then the
+  clerk adjourns court and the seats empty. The Court of Appeal only
+  adjourns.
 - **Promotions and the ending** (`game/ui/moment.ts`): the stage's theme
   under the review, the promotion sting with the stamp and applause, the
   door into the new office; the ending's own piece by title (managing,
@@ -85,10 +113,10 @@ address (CORS):
   iPhones ignore volume levels on audio elements, so there the sliders only
   mute or unmute, and a room tone may have a tiny gap where it loops.
 
-On 4 December 2026 the asset bucket shared only with `longlight.games`, so
-the game used the second way until the game's own address is added to the
-bucket's CORS list (Kelbo's call). The page policy
-(`scripts/page-policy.mjs`) already lets the game fetch from
-`/ontherecord/sound/` for the first way.
+The asset bucket's CORS list includes `https://ontherecord.longlight.games`
+(added 4 December 2026, Kelbo's yes), so the live game plays the first way.
+A copy served from anywhere else (a preview, `npm run dev` on another port)
+falls back to the second. The page policy (`scripts/page-policy.mjs`) lets
+the game fetch from `/ontherecord/sound/` for the first way.
 
 A hidden tab goes quiet and picks up where it was.

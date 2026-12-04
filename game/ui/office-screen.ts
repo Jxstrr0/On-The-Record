@@ -11,6 +11,7 @@ import { entryName, type DocketEntry } from '../rules/docket.ts';
 import { el } from './dom.ts';
 import { settings } from '../settings.ts';
 import { setLoops, setMusic } from '../sound/engine.ts';
+import { officeChatter } from '../sound/chatter.ts';
 import { officeLoops, stageMusic, weatherOn } from '../sound/mix.ts';
 
 type View = import('../render/office.ts').OfficeView;
@@ -130,6 +131,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
 export function officeSound(path: CareerPath, stage: number): void {
   setLoops(officeLoops(officeRoom(path, stage), weatherOn(new Date())));
   setMusic(stageMusic(stage));
+  officeChatter(path, stage);
 }
 
 export function officeRoom(path: CareerPath, stage: number): string {
