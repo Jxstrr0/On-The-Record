@@ -3201,6 +3201,48 @@
       "status": "cast",
       "voice": "Georgette",
       "voice_id": "U9wZcIMsTMePT3LhQocN"
+    },
+    "strathearn": {
+      "name": "Chief Justice Margaret Strathearn",
+      "direction": "Chief Justice of Northmark, presides at the Court of Appeal (stage 4). Courteous and brisk; asks the last question and the hardest. Low, calm authority, never raised.",
+      "status": "cast",
+      "voice": "Aunt Annie - calm and professional",
+      "voice_id": "y2TOWGCXSYEgBanvKsYJ"
+    },
+    "holmgren": {
+      "name": "Justice Anders Holmgren",
+      "direction": "Court of Appeal justice (stage 4), a former trial judge. Reads the transcript aloud back to counsel, word for word. Precise, dry, unhurried.",
+      "status": "cast",
+      "voice": "Father Ambrose",
+      "voice_id": "gRPwZFYxBbXTrxXJzU6u"
+    },
+    "kalsi": {
+      "name": "Justice Ravi Kalsi",
+      "direction": "Court of Appeal justice (stage 4), a former Legal Aid lawyer. Kind to the people in the case, merciless to weak science. Warm, steady, deep.",
+      "status": "cast",
+      "voice": "Ashok - Steady and Resonant",
+      "voice_id": "c9rzJynhJUXvORAG7eac"
+    },
+    "ivanova": {
+      "name": "Justice Irina Ivanova",
+      "direction": "Court of Appeal justice (stage 4), twenty years a Crown. Defers to juries and trial judges unless shown why not; the likeliest dissent. Firm, exact, a light accent.",
+      "status": "cast",
+      "voice": "Ms O - Confident & Steady",
+      "voice_id": "irzJynhJUXvORAG7eac"
+    },
+    "luc": {
+      "name": "Luc Fontenot",
+      "direction": "Appellant, 31, a roofer two years into a life sentence (s4-06a). Plain-spoken, worn down, honest to a fault about what he cannot remember.",
+      "status": "cast",
+      "voice": "Dante",
+      "voice_id": "VcZKkumgN1LMDqM9wOU6"
+    },
+    "gilles": {
+      "name": "Gilles Mireault",
+      "direction": "Respondent, 58, a grain farmer near Greyhorn (s4-06b). Slow, plain, tired; a man who wants his field back and his chores done.",
+      "status": "cast",
+      "voice": "Al Farmer professional voice clone",
+      "voice_id": "CFzEhenng42ZaONMJkzs"
     }
   }
 }

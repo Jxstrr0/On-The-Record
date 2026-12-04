@@ -97,6 +97,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Kestrel Auction Mart** | Livestock auction in Kestrel, a ranch town about 240 kilometres west of Greyhorn; a provincial brand inspector checks every load at the ring and can hold the proceeds. | c3-05a |
 | **Northmark Livestock Inspection** | The province's brand inspectors; every calf carries a registry ear tag from birth, and brands are on file. | c3-05a |
 | **The Ferry Street Tavern** | Old bar at the top of the Ferry Street landing in the Flats, its door facing the river path; pool table, a till that logs every drink, Gil Odell behind the bar for thirty years. | d3-07a, c3-05b |
+| **The Railhead** | A newer tavern by the Ironbridge rail yards: a pool table with steel-edged tables beside it, a till that logs every round, a ceiling camera over the table (exhibit 14 in R. v. Fontenot). Jolene Nadeau tends bar. | s4-06a |
 | **The Sallow river trail** | Groomed every winter by a volunteer trail club: a classic ski track and a snowmobile lane four metres apart with reflector wands between, crossing at the Ferry Street landing; club speed limit 30 km/h near the landings. Ice-fishing shacks below the rail bridge. | c3-05b |
 | **Willowbend Lodge** | 64-bed private care home on the west side of Carrow, begun in its owner's mother's house; two wings (Birch, memory care, 18 residents; Spruce) joined by a long hallway; an access system logs every exit door. | c3-06a |
 | **Pratt's phone repair** | One-counter phone and laptop repair shop on Quarter Street in the Flats, with a back room. | c3-06b |
@@ -158,12 +159,12 @@ recognisably Canadian, never a law lesson.
 | --- | --- |
 | **Provincial Court of Northmark** | Stage 1 and 2. Summary and smaller matters, judge alone, suits not robes. |
 | **Court of King's Bench for Northmark** | Stage 3 and 4. Serious trials, juries from stage 3, robes. |
-| **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses. |
+| **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses unless fresh evidence is admitted. The bench: Chief Justice Margaret Strathearn, Justices Anders Holmgren, Ravi Kalsi and Irina Ivanova (s4-06a on). |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit, a property crimes unit. Licence plate readers on the main arteries (Tamblyn Road among them, d3-09b). |
 | **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). The first crew's captain writes a run report that night (s4-03b). |
-| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b) and, under a warrant, truck engine modules (c3-03b); photo lineups run double-blind (d3-05a). |
-| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). |
+| **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b) and, under a warrant, truck engine modules (c3-03b); photo lineups run double-blind (d3-05a). Greyhorn detachment: a phone room with a free duty counsel line, a booking log kept to the minute (s4-06b). |
+| **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). Its firearms section dropped "to the exclusion of all other firearms" from its written reports a year before s4-06b, and has never measured its own error rate. |
 | **Legal Aid Northmark** | Where many first clients come from. |
 | **Law Society of Northmark** | Licensing; the articling year. |
 
