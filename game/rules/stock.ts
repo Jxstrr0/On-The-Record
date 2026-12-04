@@ -25,6 +25,34 @@ export const STOCK = {
   cutOff: "Counsel, I've heard enough on that. Move along.",
 } as const;
 
+/**
+ * The judge's one-line reason after a ruling (playtest round 1, finding 6), so
+ * each ruling teaches the four grounds. Text only for now: no line id, so
+ * nothing new to record (docs/VOICE.md).
+ */
+export const REASON = {
+  /** Sustained on the right ground. */
+  sustained: {
+    hearsay: "The witness is repeating what someone said outside this court. That's hearsay.",
+    relevance: "That has nothing to do with the issues I have to decide.",
+    leading: "Counsel is putting the answer in the witness's mouth. Ask it properly.",
+    speculation: "The witness can't know that. It asks for a guess.",
+  } satisfies Record<Ground, string>,
+  /** Overruled: the question was fine on the ground given. */
+  wrongGround: {
+    hearsay: "The witness is telling us what they saw and heard themselves. That isn't hearsay.",
+    relevance: 'It goes to the issues before me. It is relevant.',
+    leading: "The question doesn't suggest its answer. It isn't leading.",
+    speculation: "The witness can answer that from what they know. It isn't a guess.",
+  } satisfies Record<Ground, string>,
+  /** Overruled: leading is allowed on cross-examination. */
+  leadingOnCross: 'Counsel may lead on cross-examination.',
+  /** Overruled: a proper question on a ground it has (rare: the question was improper on another ground). */
+  otherGround: (ground: Ground): string => `Not on ${GROUND_LABEL[ground].toLowerCase()}, Counsel.`,
+  /** Overruled although the objection was good: the judge gets it wrong (an appealable error). */
+  judgeErrs: "I'll allow it.",
+} as const;
+
 /** Line id for a stock line, so voice sheets can list them per character. */
 export function stockId(speaker: string, key: string): string {
   return `stock.${speaker}.${key}`;

@@ -44,6 +44,17 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.89.0.0.** Four of the playtest's design calls, as
+  Kelbo chose them. Closing arguments say "On the record" or "Not yet" with
+  what's missing, at closing and in the On the record drawer. The judge gives
+  a one-line reason after every ruling (text only, nothing to record), and a
+  wrong objection costs 3 patience in stage 1 instead of 5 (the bots' win
+  rates on all 16 stage 1 files didn't move). A "What you missed" page
+  follows a loss (a button after a win). A phone held sideways shows "Turn
+  your phone upright", and the installed app locks upright on phones. Still
+  to come: arguments that only land if your client testifies, in the cases
+  that have none (Kelbo's fifth pick).
+
 - **4 December 2026, 0.88.0.0.** Playtest round 1 fixes (defence path,
   findings in Kelbo's report). New **Pin** move: when you hold an
   impeachment but the Crown never asked the question it needs, ask it

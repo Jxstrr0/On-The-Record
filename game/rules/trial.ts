@@ -9,7 +9,7 @@
 import { chooseOpponentAction, chooseOpponentThemes, opponentAnswer, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
 import { hasPanel, seatPanel } from './panel.ts';
 import { Rng, type RngState } from './rng.ts';
-import { GROUNDS, STOCK, STOCK_KEY, stockId } from './stock.ts';
+import { GROUNDS, REASON, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, type Verdict } from './verdict.ts';
 import { cueText, hasJury, hear, initJury, react, type JuryCue, type JuryEvent, type JuryState } from './jury.ts';
@@ -821,17 +821,21 @@ export class Trial {
       const judgeErrs = right && this.rng.chance(this.c.judge.errorRate);
       if (right && !judgeErrs) {
         this.say(this.c.judge.id, STOCK.sustained, stockId(this.c.judge.id, 'sustained'), 'stern');
+        this.say(this.c.judge.id, REASON.sustained[ground]);
         this.bumpPatience(objector, TUNING.patience.goodObjection, 'objection sustained');
         ws.used.push(item.id); // struck: it can't be asked again, but a proper version can
         this.emit({ kind: 'ruling', text: 'Sustained' });
         return;
       }
       this.say(this.c.judge.id, STOCK.overruled, stockId(this.c.judge.id, 'overruled'));
+      this.say(this.c.judge.id, this.overruleReason(pending.kind, ground, item.objection, judgeErrs));
       this.emit({ kind: 'ruling', text: 'Overruled' });
       if (judgeErrs) {
         s.errors.push({ kind: 'good-objection-overruled', against: objector, ground, item: item.id, witness: stand });
       } else {
-        this.bumpPatience(objector, -this.penalty(TUNING.patience.wrongObjection), 'objection overruled');
+        // Gentler in stage 1, where players learn the grounds.
+        const base = this.c.stage === 1 ? TUNING.patience.wrongObjectionStage1 : TUNING.patience.wrongObjection;
+        this.bumpPatience(objector, -this.penalty(base), 'objection overruled');
         if (objector === this.player && s.conduct) s.conduct.overruled++;
         this.juryEvent({ kind: 'overruled', by: objector });
       }
@@ -1147,6 +1151,14 @@ export class Trial {
 
   private wasted(party: Party): void {
     this.bumpPatience(party, -this.penalty(TUNING.patience.wastedQuestion), 'a question that moved nothing');
+  }
+
+  /** Why the judge overruled: the judge's one-line reason (game/rules/stock.ts REASON). */
+  private overruleReason(kind: Pending['kind'], ground: Ground, proper: Ground | undefined, judgeErrs: boolean): string {
+    if (judgeErrs) return REASON.judgeErrs;
+    if (ground === 'leading' && kind === 'cross') return REASON.leadingOnCross;
+    if (proper) return REASON.otherGround(ground);
+    return REASON.wrongGround[ground];
   }
 
   private penalty(base: number): number {
