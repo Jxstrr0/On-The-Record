@@ -139,7 +139,7 @@ export class PlayScreen {
     // still pages of their own (they move onto the set next, docs/MENUS.md).
     const onSet = stage === 'intake' || stage === 'investigation' || stage === 'pretrial' || !!this.scene;
     const shot = stage === 'intake' ? 'desk' : stage === 'pretrial' ? (this.scene?.then === 'pretrial' ? 'board' : 'laptop') : 'board';
-    if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17 });
+    if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17, wideFocus: 0.32 });
     else setScene(null);
     if (this.scene) this.renderScene();
     else if (stage === 'intake') this.renderIntake();

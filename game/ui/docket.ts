@@ -137,7 +137,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
   const sections = opts.progress.sections;
 
   // The office, the camera on your desk (the case file, phone and laptop).
-  setScene({ room: 'office', shot: 'desk', path: opts.path, stage: opts.progress.stage, tallFocus: 0.2 });
+  setScene({ room: 'office', shot: 'desk', path: opts.path, stage: opts.progress.stage, tallFocus: 0.2, wideFocus: 0.3 });
 
   // What has to be settled before the next file can be opened.
   const waiting = opts.juniors ? 'Choose your junior first.' : firm?.focusChoices ? "Choose your firm's focus first." : firm?.hiring ? 'Settle the hire first.' : null;

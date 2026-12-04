@@ -18,6 +18,7 @@ import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
+type Frame = import('../render/office.ts').Frame;
 
 export interface SceneRequest {
   room: 'office';
@@ -31,6 +32,15 @@ export interface SceneRequest {
    * the bottom. 0.5 leaves the camera as designed.
    */
   tallFocus?: number;
+  /**
+   * Where the subject should sit, as a fraction of the screen's width from
+   * the left, on wide screens (PCs) where a panel covers the right side.
+   * 0.5 leaves the camera as designed.
+   */
+  wideFocus?: number;
+  /** The record wall's frames and the shelf's mementos (only screens that show them need to pass them). */
+  record?: Frame[];
+  mementos?: string[];
 }
 
 /** The office room for a career: the Crown's dressing on the Crown path.
@@ -63,15 +73,30 @@ function ensureHost(): HTMLElement {
   return host;
 }
 
-/** Tall screens get the subject lifted above the panels. */
-function lift(req: SceneRequest): number {
+/** Tall screens get the subject lifted above the panels, wide ones moved left of them. */
+function lift(req: SceneRequest): [number, number] {
   const tall = window.innerHeight > window.innerWidth * 1.1;
-  return tall ? 1 - 2 * (req.tallFocus ?? 0.5) : 0;
+  // The same test as the CSS that puts panels on the right (style.css).
+  const wide = window.innerWidth >= 900 && window.innerWidth >= window.innerHeight * 1.1;
+  return [tall ? 1 - 2 * (req.tallFocus ?? 0.5) : 0, wide ? 1 - 2 * (req.wideFocus ?? 0.5) : 0];
+}
+
+/** What's hung on the record wall and set on the shelf, so it's only redone when it changes. */
+let dressed = '';
+
+function dress(req: SceneRequest): void {
+  if (!view || (!req.record && !req.mementos)) return;
+  const key = JSON.stringify([req.record ?? null, req.mementos ?? null]);
+  if (key === dressed) return;
+  dressed = key;
+  if (req.record) view.setRecord(req.record);
+  if (req.mementos) void view.setMementos(req.mementos);
 }
 
 function aim(req: SceneRequest): void {
   if (!view) return;
-  view.setLift(lift(req));
+  dress(req);
+  view.setLift(...lift(req));
   view.go(req.shot);
 }
 
@@ -86,6 +111,7 @@ export function setScene(req: SceneRequest | null): void {
     view?.dispose();
     view = null;
     viewRoom = '';
+    dressed = '';
     host?.remove();
     host = null;
     return;
@@ -103,6 +129,7 @@ export function setScene(req: SceneRequest | null): void {
   if (loading) return; // the load in flight picks up the newest request
   view?.dispose();
   view = null;
+  dressed = '';
   el.classList.add('set--loading');
   loading = (async () => {
     try {
@@ -115,8 +142,10 @@ export function setScene(req: SceneRequest | null): void {
       }
       view = v;
       viewRoom = room;
+      dressed = '';
       host.prepend(v.el);
-      v.setLift(lift(wanted));
+      dress(wanted);
+      v.setLift(...lift(wanted));
       v.go(wanted.shot, true);
       requestAnimationFrame(() => host?.classList.add('set--ready'));
     } catch {
@@ -134,6 +163,6 @@ export function setScene(req: SceneRequest | null): void {
 // (Guarded so the tests can import screens without a browser.)
 if (typeof window !== 'undefined') {
   window.addEventListener('resize', () => {
-    if (wanted && view) view.setLift(lift(wanted));
+    if (wanted && view) view.setLift(...lift(wanted));
   });
 }

@@ -1,15 +1,23 @@
-// "Your career": the record so far, and moving it between devices with a
-// save code or a backup file.
+// "Your career": the record so far, who remembers you, how you look in
+// court, and moving the career between devices with a save code or a
+// backup file. On the set: panels with tabs over the record wall in your
+// office (game/ui/scene.ts), where every verdict hangs in a frame.
 
 import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
 import { el } from './dom.ts';
 import { loadCareer, saveCareer } from './save.ts';
+import { setScene } from './scene.ts';
+
+type CareerCase = CaseFacts & { cast?: { id: string; name: string }[]; memento?: { id: string } };
+type Tab = 'record' | 'people' | 'look' | 'saves';
+/** The tab showing, kept while the game is open. */
+let shown: Tab = 'record';
 
 const OUTCOME = { win: 'Win', partial: 'Partial', loss: 'Loss' } as const;
 
 /** Cast names for the standings list: the cases carry them. */
-function castName(cases: (CaseFacts & { cast?: { id: string; name: string }[] })[], id: string): string {
+function castName(cases: CareerCase[], id: string): string {
   for (const c of cases) {
     const m = c.cast?.find((x) => x.id === id);
     if (m) return m.name;
@@ -17,37 +25,56 @@ function castName(cases: (CaseFacts & { cast?: { id: string; name: string }[] })
   return id;
 }
 
-export function renderCareer(root: HTMLElement, onBack: () => void, cases: (CaseFacts & { cast?: { id: string; name: string }[] })[] = []): void {
+export function renderCareer(root: HTMLElement, onBack: () => void, cases: CareerCase[] = []): void {
   const career = loadCareer();
+  // The office, the camera on the record wall, every verdict framed on it.
+  setScene({
+    room: 'office',
+    shot: 'record',
+    path: career.path,
+    stage: career.stage,
+    tallFocus: 0.22,
+    wideFocus: 0.32,
+    record: career.record.map((e) => ({ title: e.title, outcome: e.outcome, label: e.label.replace(/[.!]$/, ''), memento: e.memento })),
+    mementos: career.record.map((e) => cases.find((c) => c.id === e.caseId)?.memento?.id ?? e.memento),
+  });
   // Who remembers you: every judge and rival met so far.
   const known = standings(career, cases);
   const remember = known.length
     ? el(
         'ul',
-        { class: 'record' },
-        ...known.map((s) => el('li', {}, el('strong', {}, castName(cases, s.id)), ` · ${s.kind === 'judge' ? 'Judge' : 'Opposing counsel'}`, el('br'), el('span', { class: 'muted' }, describeStanding(s)))),
+        { class: 'record-list' },
+        ...known.map((s) => el('li', { class: 'record-row' }, el('span', { class: 'record-row__body' }, el('b', {}, castName(cases, s.id)), el('span', {}, s.kind === 'judge' ? 'Judge' : 'Opposing counsel'), el('span', { class: 'record-row__memento' }, describeStanding(s))))),
       )
-    : el('p', { class: 'muted' }, 'Nobody yet. Judges and opposing counsel remember how you treat them, and who wins.');
+    : el('p', { class: 'board__empty' }, 'Nobody yet. Judges and opposing counsel remember how you treat them, and who wins.');
   const t = tally(career);
   const code = encodeSave(career);
 
-  const back = el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back' }, '‹');
+  const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back' }, '‹');
   back.addEventListener('click', onBack);
 
   const record = career.record.length
     ? el(
-        'ul',
-        { class: 'record' },
-        ...career.record.map((e) =>
-          el('li', {}, el('strong', {}, e.title), ` · ${OUTCOME[e.outcome]} · ${e.points} points`, el('br'), el('span', { class: 'muted' }, `${e.label.replace(/[.!]$/, '')}. For the office: ${e.memento.replace(/[.!]$/, '')}.`)),
-        ),
+        'ol',
+        { class: 'record-list' },
+        ...career.record
+          .slice()
+          .reverse()
+          .map((e) =>
+            el(
+              'li',
+              { class: 'record-row' },
+              el('span', { class: `record-row__stamp record-row__stamp--${e.outcome}` }, OUTCOME[e.outcome]),
+              el('span', { class: 'record-row__body' }, el('b', {}, e.title), el('span', {}, `${e.label.replace(/[.!]$/, '')} · ${e.points} points`), el('span', { class: 'record-row__memento' }, `For the office: ${e.memento.replace(/[.!]$/, '')}`)),
+            ),
+          ),
       )
-    : el('p', { class: 'muted' }, 'No finished cases yet.');
+    : el('p', { class: 'board__empty' }, 'No finished cases yet. Every verdict goes up on this wall, win or lose.');
 
   // ---- export ----
   const codeBox = el('textarea', { class: 'code', readonly: '', rows: '4', 'aria-label': 'Your save code', spellcheck: 'false' }) as HTMLTextAreaElement;
   codeBox.value = code;
-  const copyNote = el('p', { class: 'muted', role: 'status' });
+  const copyNote = el('p', { class: 'saves__note', role: 'status' });
   const copy = el('button', { class: 'btn btn--primary', type: 'button' }, 'Copy the save code');
   copy.addEventListener('click', async () => {
     try {
@@ -71,7 +98,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: (Case
   // ---- import ----
   const paste = el('textarea', { class: 'code', rows: '4', 'aria-label': 'Paste a save code', placeholder: 'OTR1:…', spellcheck: 'false' }) as HTMLTextAreaElement;
   const file = el('input', { type: 'file', accept: '.txt,text/plain', class: 'file' }) as HTMLInputElement;
-  const importNote = el('p', { role: 'status' });
+  const importNote = el('p', { class: 'saves__note', role: 'status' });
   const load = el('button', { class: 'btn', type: 'button' }, 'Load this career');
   file.addEventListener('change', async () => {
     const f = file.files?.[0];
@@ -87,7 +114,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: (Case
     const ok = window.confirm(`Replace the career on this device with the one in the code (${n} finished case${n === 1 ? '' : 's'})? This can’t be undone.`);
     if (!ok) return;
     saveCareer(result.career);
-    renderCareer(root, onBack);
+    renderCareer(root, onBack, cases);
   });
 
   // ---- start over ----
@@ -96,6 +123,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: (Case
     const ok = window.confirm('Start a new career? Your record on this device is replaced. Copy your save code first if you want to keep it.');
     if (!ok) return;
     saveCareer(newCareer());
+    shown = 'record';
     onBack();
   });
   // How the player looks in the 3D courtroom (read by court-stage.ts).
@@ -127,62 +155,73 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: (Case
     });
     return b;
   });
-  const looks = el(
-    'section',
-    { class: 'card stack' },
-    el('h2', { class: 'section' }, 'How you look in court'),
-    el('div', { class: 'looks' }, ...lookButtons),
-  );
+  const looks = el('div', { class: 'note-list' }, el('p', { class: 'board__intro' }, 'How you look in the courtroom. Your choice is kept on this device.'), el('div', { class: 'looks' }, ...lookButtons));
 
-  const fresh = el(
-    'section',
-    { class: 'card stack' },
-    el('h2', { class: 'section' }, 'Start over'),
-    el('p', { class: 'muted' }, 'A new career starts with an empty record, and you can pick the defence or the Crown again.'),
+  const saves = el(
+    'div',
+    { class: 'note-list saves' },
+    el('h2', { class: 'saves__h' }, 'Move to another device'),
+    el('p', { class: 'saves__text' }, 'Your career is saved on this device. To play on another, copy this code and paste it there, or keep the backup file somewhere safe.'),
+    codeBox,
+    copy,
+    copyNote,
+    download,
+    el('h2', { class: 'saves__h' }, 'Load a career'),
+    el('p', { class: 'saves__text' }, 'Paste a save code, or pick a backup file.'),
+    paste,
+    file,
+    load,
+    importNote,
+    el('h2', { class: 'saves__h' }, 'Start over'),
+    el('p', { class: 'saves__text' }, 'A new career starts with an empty record, and you can pick the defence or the Crown again.'),
     restart,
   );
+
+  const body = el('div', { class: 'board__content' });
+  const tabs = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Your career' });
+  const TABS: { id: Tab; label: string; content: HTMLElement }[] = [
+    { id: 'record', label: 'Record', content: record },
+    { id: 'people', label: 'People', content: remember },
+    { id: 'look', label: 'Look', content: looks },
+    { id: 'saves', label: 'Saves', content: saves },
+  ];
+  const show = () => {
+    tabs.replaceChildren(
+      ...TABS.map((t) => {
+        const on = t.id === shown;
+        const b = el('button', { class: `tabs__tab${on ? ' tabs__tab--on' : ''}`, type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false' }, t.label);
+        b.addEventListener('click', () => {
+          shown = t.id;
+          show();
+        });
+        return b;
+      }),
+    );
+    body.replaceChildren(TABS.find((t) => t.id === shown)!.content);
+    body.scrollTop = 0;
+  };
+  show();
 
   root.replaceChildren(
     el(
       'div',
-      { class: 'screen' },
-      el('header', { class: 'bar' }, back, el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, 'Your career'), el('span', { class: 'bar__step' }, 'Record and saves'))),
+      { class: 'screen screen--set play career' },
       el(
-        'main',
-        { class: 'body' },
-        el(
-          'section',
-          { class: 'card' },
-          el('p', { class: 'kicker' }, `${career.path === 'crown' ? 'Crown' : 'Defence'} · stage ${career.stage}`),
-          el('h2', {}, `${t.wins} won · ${t.partials} partial · ${t.losses} lost`),
-          el('p', {}, `${t.points} record points`),
-          record,
-        ),
-        el('section', { class: 'card' }, el('h2', { class: 'section' }, 'Who remembers you'), remember),
-        looks,
-        el(
-          'section',
-          { class: 'card stack' },
-          el('h2', { class: 'section' }, 'Move to another device'),
-          el('p', { class: 'muted' }, 'Your career is saved on this device. To play on another, copy this code and paste it there, or keep the backup file somewhere safe.'),
-          codeBox,
-          copy,
-          copyNote,
-          download,
-        ),
-        el(
-          'section',
-          { class: 'card stack' },
-          el('h2', { class: 'section' }, 'Load a career'),
-          el('p', { class: 'muted' }, 'Paste a save code, or pick a backup file.'),
-          paste,
-          file,
-          load,
-          importNote,
-        ),
-        fresh,
+        'header',
+        { class: 'hud glass' },
+        back,
+        el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your career'), el('span', { class: 'hud__sub' }, `${career.path === 'crown' ? 'Crown' : 'Defence'} · stage ${career.stage}`)),
+        el('span', { class: 'hud__pill' }, `${t.points} points`),
       ),
+      el(
+        'div',
+        { class: 'career__tally glass' },
+        el('span', {}, el('b', {}, String(t.wins)), ' won'),
+        el('span', {}, el('b', {}, String(t.partials)), ' partial'),
+        el('span', {}, el('b', {}, String(t.losses)), ' lost'),
+      ),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      el('section', { class: 'glass set__panel board-panel', 'aria-label': 'Your career' }, tabs, body),
     ),
   );
-  window.scrollTo(0, 0);
 }

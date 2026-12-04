@@ -27,20 +27,25 @@ project files (`ontherecord/menus/`).
 | Screen | Room and camera | Layout | State |
 | --- | --- | --- | --- |
 | Docket | Office, `desk` | Case folder: a tab per stage (plus Firm, Extras), the front page shows what needs you now or the file you tapped, file tabs below. Dock: Your desk, Your record | Done (0.72.0.0) |
-| Intake and investigation | Office, `desk` then `board` | Client across the desk in subtitles; the case board with Leads, Notes and File tabs and a follow sheet | Next |
-| Pretrial | Office | Theory, motion and offer as tabs | To do |
+| Intake and investigation | Office, `desk` then `board` | Client across the desk in subtitles; the case board with Leads, Notes and File tabs and a follow sheet; each lead plays as a scene, then pins its note | Built (next PR) |
+| Pretrial | Office, `laptop` | The offer plays as a scene first; Offer, Theory and Motion tabs with ✓ marks; a ruling plays as a scene; the bottom sheet lists what's missing before court | Built (next PR) |
 | Trial | Courtroom | Subtitle box with a nameplate, up to four choice buttons, slim issues strip, drawers for the log, record and board | To do |
 | Verdict | Courtroom, `judge` | Three pages: the stamp, how the issues landed and the memento, what people said | To do |
-| Career and record | Office, record wall | Panels over the wall | To do |
+| Career and record | Office, `record` | Every verdict framed on the wall, mementos on the shelf; a win/partial/loss tally; Record, People, Look and Saves tabs | Built (next PR) |
 
 ## Code
 
-- `game/ui/scene.ts`: `setScene({ room, shot, path, stage, tallFocus })` and
-  `setScene(null)`. `tallFocus` lifts the shot's subject up the screen on
-  phones, where panels cover the bottom (`OfficeView.setLift`, a view offset,
-  so the room's cameras don't change). The set renders only while the camera
+- `game/ui/scene.ts`: `setScene({ room, shot, path, stage, tallFocus, wideFocus, record, mementos })`
+  and `setScene(null)`. `tallFocus` lifts the shot's subject up the screen on
+  phones, where panels cover the bottom; `wideFocus` slides it left on PCs,
+  where panels sit on the right (`OfficeView.setLift`, a view offset, so the
+  room's cameras don't change). `record` and `mementos` dress the record wall
+  and shelf (the career screen passes them). The set renders only while the camera
   moves (`idle`), and ignores taps (`interactive: false`).
 - Shared pieces in `game/style.css` under "The set": `.screen--set`, `.glass`,
   `.hud`, `.dock`, `.set__window` (the gap the room shows through).
+- `game/ui/talk.ts`: `subtitles(lines, { playerId, done })`, a scene one line
+  at a time with a nameplate, its voice, Next, and "All lines" to read it as a
+  list.
 - A screen that isn't on the set yet calls `setScene(null)` (see
   `game/main.ts`).

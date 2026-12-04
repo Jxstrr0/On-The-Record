@@ -69,6 +69,8 @@ export class OfficeView {
   private dirty = true;
   /** How far the shot's subject is lifted on tall screens (0 = as designed). */
   private lift = 0;
+  /** How far the shot's subject is moved left on wide screens, clear of a panel on the right. */
+  private shift = 0;
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, manifest: OfficeManifest) {
     this.el = el;
@@ -130,11 +132,14 @@ export class OfficeView {
 
   /**
    * Lift the shot's subject up the screen by a share of its height (0 to
-   * 0.6), for tall screens where menus cover the bottom. Uses a view offset,
-   * so the camera's position and framing in the manifest don't change.
+   * 0.6), for tall screens where menus cover the bottom, and/or move it left
+   * by a share of the width (0 to 0.6), for wide screens with a panel on the
+   * right. Uses a view offset, so the camera's position and framing in the
+   * manifest don't change.
    */
-  setLift(s: number): void {
+  setLift(s: number, shift = 0): void {
     this.lift = Math.min(0.6, Math.max(0, s));
+    this.shift = Math.min(0.6, Math.max(0, shift));
     this.fit();
   }
 
@@ -297,10 +302,11 @@ export class OfficeView {
     const w = this.el.clientWidth || 1;
     const h = this.el.clientHeight || 1;
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / (h * (1 + this.lift));
-    // A taller virtual screen whose top part is cut off: the subject (the
-    // centre of the virtual screen) rides up by half the extra height.
-    if (this.lift > 0) this.camera.setViewOffset(w, h * (1 + this.lift), 0, h * this.lift, w, h);
+    this.camera.aspect = (w * (1 + this.shift)) / (h * (1 + this.lift));
+    // A bigger virtual screen with the top (lift) or left (shift) part cut
+    // off: the subject (the centre of the virtual screen) rides up by half
+    // the extra height, or left by half the extra width.
+    if (this.lift > 0 || this.shift > 0) this.camera.setViewOffset(w * (1 + this.shift), h * (1 + this.lift), w * this.shift, h * this.lift, w, h);
     else this.camera.clearViewOffset();
     this.dirty = true;
     if (this.shot) {
