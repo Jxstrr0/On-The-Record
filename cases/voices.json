@@ -3243,6 +3243,27 @@
       "status": "cast",
       "voice": "Al Farmer professional voice clone",
       "voice_id": "CFzEhenng42ZaONMJkzs"
+    },
+    "gaudry": {
+      "name": "Armand Gaudry",
+      "direction": "63, a Prairie hardware man with a light French-Canadian lilt; weary, gentle, never self-pitying; six years of saying the same true thing",
+      "status": "cast",
+      "voice": "Don Boucher",
+      "voice_id": "4a0Khp1o5b79lIkuf4ia"
+    },
+    "rusnak": {
+      "name": "Clement Rusnak",
+      "direction": "Late sixties, retired deputy fire marshal; gravelly, unhurried authority of a man who taught a province, cracking when he admits doubt",
+      "status": "cast",
+      "voice": "Frederick - Old Gnarly Narrator",
+      "voice_id": "uVKHymY7OYMd6OailpG5"
+    },
+    "babineau": {
+      "name": "Céline Babineau",
+      "direction": "50s, general counsel of a resource company; polished, crisp, dryly candid, never raises her voice",
+      "status": "cast",
+      "voice": "Deborah - Trustworthy, confident",
+      "voice_id": "lVpo6IOLjDX4LxkYRZyj"
     }
   }
 }

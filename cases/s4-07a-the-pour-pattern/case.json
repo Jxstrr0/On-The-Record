@@ -1,0 +1,2043 @@
+{
+  "id": "s4-07a-the-pour-pattern",
+  "title": "R. v. Gaudry (appeal)",
+  "kind": "criminal",
+  "court": "appeal",
+  "playerParty": "claim",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "panel",
+  "intake": {
+    "charge": "Appeal from convictions for manslaughter and arson, with an application to admit fresh evidence",
+    "summary": "Seven and a half years ago, on an April night, Gaudry Hardware & Feed on Main Street in Pellam burned to its foundation. Armand Gaudry, who had run it for thirty years, had locked up at six, come back at 9:04 to check the spring chicks under their heat lamps, and walked home at 9:21 without setting the alarm. Smoke was seen at 9:44. His truck was still behind the store, so the Pellam volunteers went in to look for him, and the roof came down on Dale Hamelin, 34. The province's senior fire investigator, Clement Rusnak, found a pour trail on the floor and called the fire set. A jury convicted Gaudry of arson and manslaughter, and he was sentenced to ten years. His first appeal was dropped when Legal Aid wouldn't pay for a fire expert; the court has now let him revive it. He will be out on statutory release in eight months whatever happens. He says he wants his name back.",
+    "client": "gaudry",
+    "prepDays": 6,
+    "lines": [
+      "s4-07a.intake.player.01",
+      "s4-07a.intake.gaudry.01",
+      "s4-07a.intake.player.02",
+      "s4-07a.intake.gaudry.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "counsel for the appellant; founder of your own firm"
+    },
+    {
+      "id": "holmgren",
+      "name": "Justice Anders Holmgren",
+      "role": "Court of Appeal justice, presiding",
+      "recurring": true
+    },
+    {
+      "id": "kalsi",
+      "name": "Justice Ravi Kalsi",
+      "role": "Court of Appeal justice",
+      "recurring": true
+    },
+    {
+      "id": "ivanova",
+      "name": "Justice Irina Ivanova",
+      "role": "Court of Appeal justice",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown counsel, for the respondent",
+      "recurring": true
+    },
+    {
+      "id": "gaudry",
+      "name": "Armand Gaudry",
+      "role": "your client, the appellant, 63; ran Gaudry Hardware & Feed in Pellam"
+    },
+    {
+      "id": "kirby",
+      "name": "Dr. Rhiannon Kirby",
+      "role": "fire scientist, witness on the fresh-evidence application",
+      "recurring": true
+    },
+    {
+      "id": "rusnak",
+      "name": "Clement Rusnak",
+      "role": "retired deputy fire marshal, Northmark Fire Marshal's Office; the trial's fire investigator"
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brandao",
+      "name": "Zofia Brandao",
+      "role": "investigator at your firm",
+      "recurring": true
+    },
+    {
+      "id": "halasz",
+      "name": "Lucien Halasz",
+      "role": "paralegal at your firm",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "holmgren",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:diligence-gap",
+      "fact:qualified",
+      "fact:alarm-off",
+      "fact:distillate"
+    ],
+    "themes": [
+      {
+        "id": "the-key",
+        "label": "The only key",
+        "issues": [
+          "nocase"
+        ],
+        "lines": [
+          "s4-07a.opening.crake.01"
+        ]
+      },
+      {
+        "id": "the-trail",
+        "label": "The trail",
+        "issues": [
+          "fresh",
+          "rusnak"
+        ],
+        "lines": [
+          "s4-07a.opening.crake.02"
+        ]
+      },
+      {
+        "id": "second-look",
+        "label": "A second look",
+        "issues": [
+          "fresh"
+        ],
+        "lines": [
+          "s4-07a.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "fresh",
+      "name": "The fire science",
+      "question": "Should the court admit Dr. Kirby's evidence, and could it reasonably have changed the verdict?",
+      "start": 36,
+      "remedy": {
+        "kind": "new-trial",
+        "label": "The fresh evidence is admitted. The convictions are set aside and a new trial is ordered."
+      }
+    },
+    {
+      "id": "rusnak",
+      "name": "Someone with a key",
+      "question": "Did the trial judge let the fire investigator go beyond his expertise, into who set the fire and whether Mr. Gaudry was telling the truth, and fail to warn the jury about it?",
+      "start": 46,
+      "remedy": {
+        "kind": "new-trial",
+        "label": "The convictions are set aside and a new trial is ordered."
+      }
+    },
+    {
+      "id": "nocase",
+      "name": "Nothing left",
+      "question": "Without the pour trail, is there any case on which a jury, acting reasonably, could convict?",
+      "start": 42,
+      "remedy": {
+        "kind": "acquittal",
+        "label": "The convictions are set aside and acquittals are entered on both counts."
+      }
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-gaudry",
+        "label": "Visit Armand at the penitentiary",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Six years in a medium-security cell block, and the same story every time.",
+        "summary": "Every April the store sold spring chicks, kept in a brooder pen in the back corner under four clamp-on heat lamps, beside the pallet of pine shavings. One chick was sick that day, so he went back at nine to check on it. He forgot the alarm because he was thinking about the chick, and he told the police so the next morning, before anyone called the fire suspicious. \"I left my truck there every night. It's two blocks. Dale knew that. Everybody knew that, except that night.\"",
+        "reveals": [
+          "fact:gaudry"
+        ],
+        "lines": [
+          "s4-07a.lead.gaudry.01"
+        ]
+      },
+      {
+        "id": "rusnak-evidence",
+        "label": "Read Clement Rusnak's evidence at trial",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Two days in the witness box.",
+        "summary": "Rusnak described an irregular burn \"trail\" on the floor from the paint aisle to the back door, a deep burn under the paint shelves, and his method: \"I eliminated every accidental cause. When you've eliminated the accidents, what's left is a set fire.\" He ruled out the brooder because the lamps were found still clamped to the pen rail. The store burned for about forty minutes after flashover before the roof fell.",
+        "reveals": [
+          "fact:patterns"
+        ],
+        "lines": [
+          "s4-07a.lead.player.01"
+        ]
+      },
+      {
+        "id": "opinion",
+        "label": "Read the end of Rusnak's evidence in chief",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:patterns"
+        ],
+        "teaser": "The last ten minutes, after the photographs.",
+        "summary": "Asked for his conclusion, at page 412, Rusnak said: \"This fire was set, and set by someone with a key to that back door.\" Then, at page 413: \"I've read Mr. Gaudry's statement. His account doesn't fit the fire. In thirty-one years I've learned the fire tells you who's lying.\" No objection. He was qualified as an expert in fire origin and cause, nothing more.",
+        "reveals": [
+          "fact:key"
+        ],
+        "lines": [
+          "s4-07a.lead.player.02"
+        ]
+      },
+      {
+        "id": "charge",
+        "label": "Read the judge's charge on the expert",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Justice Paul Dorval, since retired.",
+        "summary": "Justice Dorval told the jury Rusnak was \"the most experienced fire investigator in this province\" and that they \"may give his opinion considerable weight\". He never told them that an expert can't tell them who set a fire or whether the accused is truthful, and never mentioned the \"someone with a key\" answer at all.",
+        "reveals": [
+          "fact:no-caution"
+        ],
+        "lines": [
+          "s4-07a.lead.player.03"
+        ]
+      },
+      {
+        "id": "lab",
+        "label": "Read the provincial lab's report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Six debris samples from the store floor.",
+        "summary": "Five of the six samples are negative for any ignitable liquid. One, from under the paint shelves, shows a medium petroleum distillate. Rusnak's own scene notes list the stock on those shelves: forty-one litres of mineral spirits and paint thinner, in cans found burst.",
+        "reveals": [
+          "fact:samples"
+        ],
+        "lines": [
+          "s4-07a.lead.player.04"
+        ]
+      },
+      {
+        "id": "kirby",
+        "label": "Retain Dr. Rhiannon Kirby to review the fire",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "A fire scientist. She'll need everything Rusnak had.",
+        "summary": "Dr. Kirby's report: a store packed with stock reaches flashover, every surface burning at once, within minutes of a fire getting going, and this one burned for forty minutes after that. Floor patterns after that long can't be read as a pour; the back door the crews opened would draw the burn toward it. Ruling a fire set because no accident was found is now called \"negative corpus\", and the field rejects it. The brooder corner can't be excluded as the origin. Her conclusion: cause undetermined.",
+        "reveals": [
+          "fact:report"
+        ],
+        "lines": [
+          "s4-07a.lead.kirby.01"
+        ]
+      },
+      {
+        "id": "wiring",
+        "label": "Ask the Fire Marshal's Office for the wiring it kept",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "fact:report"
+        ],
+        "teaser": "A death fire. Somebody may have kept the evidence.",
+        "summary": "The Fire Marshal's Office kept the store's panel and branch wiring, as it does after every death fire. Dr. Kirby maps the arcs: the arc damage clusters on the brooder circuit, at the outlet behind the pen and along the cord run to the lamps. Nobody examined the wiring at the time; the technique wasn't routine yet.",
+        "reveals": [
+          "fact:arc"
+        ],
+        "lines": [
+          "s4-07a.lead.player.05"
+        ]
+      },
+      {
+        "id": "guide",
+        "label": "Find the investigators' guide that came after the trial",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Fire investigators work from a national guide, revised every few years.",
+        "summary": "The edition published two years after the trial says that irregular floor patterns after flashover can't on their own be read as an ignitable liquid, and that a fire may not be called set merely because no accidental cause was found. It cites full-scale test burns in which experienced investigators, shown rooms burned past flashover with no liquid, called most of them poured. The Fire Marshal's Office adopted it that year.",
+        "reveals": [
+          "fact:guide"
+        ],
+        "lines": [
+          "s4-07a.lead.player.06"
+        ]
+      },
+      {
+        "id": "neufeld",
+        "label": "Call trial counsel",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Ruth Neufeld defended him for Legal Aid.",
+        "summary": "Neufeld asked Legal Aid twice for money to retain a fire expert and was refused both times: \"The Crown's expert is the province's senior investigator. You won't find anyone to contradict him.\" She kept both letters. \"I cross-examined Clement Rusnak with a textbook from the library. He was very patient with me.\"",
+        "reveals": [
+          "fact:diligence"
+        ],
+        "lines": [
+          "s4-07a.lead.player.07"
+        ]
+      },
+      {
+        "id": "alarm",
+        "label": "Rebuild the timeline from the trial exhibits",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The alarm company, the 911 call, the hotel across the street.",
+        "summary": "Alarm log: disarmed 9:04, never re-armed. A patron on the Pellam Hotel's front patio, across Main Street, saw nothing until \"a little smoke at the back\" at 9:44. The 911 call came at 9:47, and the front windows let go at 9:58. Twenty-three minutes between Gaudry leaving and the first smoke, in full view of the street.",
+        "reveals": [
+          "fact:timeline"
+        ],
+        "lines": [
+          "s4-07a.lead.player.08"
+        ]
+      },
+      {
+        "id": "volunteers",
+        "label": "Talk to the Pellam volunteers about that night",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The fire hall is on the next block.",
+        "summary": "Nobody at the fire hall will talk about the night Dale Hamelin died. The chief asks you, quietly, not to come back. Nothing here you could use.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-07a.lead.player.09"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "fresh",
+      "label": "Apply to admit fresh evidence",
+      "argument": "Dr. Kirby's evidence answers Mr. Rusnak's at trial and rests on the investigators' guide published two years after it; it is credible, it goes to the decisive issue, and it could reasonably have changed the verdict.",
+      "requires": [
+        "fact:patterns",
+        "fact:report",
+        "fact:guide"
+      ],
+      "grantedLines": [
+        "s4-07a.motion.holmgren.01",
+        "s4-07a.motion.crake.01"
+      ],
+      "deniedLines": [
+        "s4-07a.motion.holmgren.02",
+        "s4-07a.motion.crake.02"
+      ]
+    }
+  ],
+  "theories": [
+    {
+      "id": "unsafe",
+      "label": "A verdict built on old science",
+      "summary": "Armand Gaudry was convicted on a reading of a burnt floor that the fire investigation field has since given up, by an expert allowed to tell the jury he was lying.",
+      "shift": {
+        "fresh": 2
+      },
+      "themes": [
+        {
+          "id": "old-science",
+          "label": "Old science",
+          "issues": [
+            "fresh"
+          ],
+          "lines": [
+            "s4-07a.opening.player.01"
+          ]
+        },
+        {
+          "id": "two-blocks",
+          "label": "Two blocks",
+          "issues": [
+            "nocase"
+          ],
+          "lines": [
+            "s4-07a.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-floor",
+      "label": "Forty minutes past flashover",
+      "summary": "The store burned for forty minutes after flashover. The floor patterns the jury was told were a pour trail are what that kind of fire leaves behind, and the investigators' own guide now says so.",
+      "requires": [
+        "fact:report"
+      ],
+      "shift": {
+        "fresh": 3
+      },
+      "themes": [
+        {
+          "id": "flashover",
+          "label": "Flashover",
+          "issues": [
+            "fresh"
+          ],
+          "lines": [
+            "s4-07a.opening.player.03"
+          ]
+        },
+        {
+          "id": "negative-corpus",
+          "label": "Ruled out",
+          "issues": [
+            "fresh",
+            "nocase"
+          ],
+          "lines": [
+            "s4-07a.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "his-key",
+      "label": "Someone with a key",
+      "summary": "An expert in where fires start told the jury who started this one, and that the accused's account didn't fit. The judge called him the most experienced investigator in the province and never warned the jury.",
+      "requires": [
+        "fact:key"
+      ],
+      "shift": {
+        "rusnak": 3
+      },
+      "themes": [
+        {
+          "id": "who-is-lying",
+          "label": "Who is lying",
+          "issues": [
+            "rusnak"
+          ],
+          "lines": [
+            "s4-07a.opening.player.05"
+          ]
+        },
+        {
+          "id": "no-warning",
+          "label": "No warning",
+          "issues": [
+            "rusnak"
+          ],
+          "lines": [
+            "s4-07a.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-chicks",
+      "label": "The brooder corner",
+      "summary": "Twenty-three minutes of nothing, then smoke from the back, where four heat lamps hung over a pen of chicks and a pallet of pine shavings. A slow fire, not a poured one.",
+      "requires": [
+        "fact:timeline"
+      ],
+      "shift": {
+        "nocase": 3
+      },
+      "themes": [
+        {
+          "id": "twenty-three",
+          "label": "Twenty-three minutes",
+          "issues": [
+            "nocase"
+          ],
+          "lines": [
+            "s4-07a.opening.player.07"
+          ]
+        },
+        {
+          "id": "heat-lamps",
+          "label": "Heat lamps",
+          "issues": [
+            "nocase"
+          ],
+          "lines": [
+            "s4-07a.opening.player.08"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "kirby",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "granted:fresh"
+      ],
+      "direct": [
+        {
+          "id": "ki-flashover",
+          "topic": "Forty minutes",
+          "lines": [
+            "s4-07a.direct.player.01",
+            "s4-07a.direct.kirby.01"
+          ],
+          "effects": {
+            "fresh": 5
+          }
+        },
+        {
+          "id": "ki-elimination",
+          "topic": "Ruling out",
+          "lines": [
+            "s4-07a.direct.player.02",
+            "s4-07a.direct.kirby.02"
+          ],
+          "effects": {
+            "fresh": 3,
+            "rusnak": 2
+          }
+        },
+        {
+          "id": "ki-arc",
+          "topic": "The arcs",
+          "requires": [
+            "fact:arc"
+          ],
+          "lines": [
+            "s4-07a.direct.player.03",
+            "s4-07a.direct.kirby.03"
+          ],
+          "effects": {
+            "nocase": 5
+          }
+        },
+        {
+          "id": "ki-timeline",
+          "topic": "Twenty-three minutes",
+          "requires": [
+            "fact:timeline"
+          ],
+          "lines": [
+            "s4-07a.direct.player.04",
+            "s4-07a.direct.kirby.04"
+          ],
+          "effects": {
+            "nocase": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kx-photos",
+          "kind": "question",
+          "topic": "Never there",
+          "lines": [
+            "s4-07a.cross.crake.01",
+            "s4-07a.cross.kirby.01"
+          ],
+          "effects": {
+            "fresh": 2
+          }
+        },
+        {
+          "id": "kx-exclude",
+          "kind": "question",
+          "topic": "Can't exclude it",
+          "lines": [
+            "s4-07a.cross.crake.02",
+            "s4-07a.cross.kirby.02"
+          ],
+          "effects": {
+            "nocase": 2,
+            "fresh": 1
+          }
+        },
+        {
+          "id": "kx-press",
+          "kind": "press",
+          "topic": "Her living",
+          "composure": 35,
+          "holdLines": [
+            "s4-07a.cross.kirby.03"
+          ],
+          "lines": [
+            "s4-07a.cross.crake.03",
+            "s4-07a.cross.kirby.04"
+          ],
+          "effects": {
+            "fresh": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "rusnak",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "granted:fresh"
+      ],
+      "direct": [
+        {
+          "id": "ru-career",
+          "topic": "Thirty-one years",
+          "lines": [
+            "s4-07a.direct.crake.01",
+            "s4-07a.direct.rusnak.01"
+          ],
+          "effects": {
+            "fresh": -4
+          }
+        },
+        {
+          "id": "ru-trail",
+          "topic": "The trail",
+          "lines": [
+            "s4-07a.direct.crake.02",
+            "s4-07a.direct.rusnak.02"
+          ],
+          "effects": {
+            "fresh": -3,
+            "nocase": -2
+          }
+        },
+        {
+          "id": "ru-sample",
+          "topic": "The sample",
+          "lines": [
+            "s4-07a.direct.crake.03",
+            "s4-07a.direct.rusnak.03"
+          ],
+          "effects": {
+            "nocase": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rx-guide",
+          "kind": "question",
+          "topic": "The guide",
+          "requires": [
+            "fact:guide"
+          ],
+          "lines": [
+            "s4-07a.cross.player.01",
+            "s4-07a.cross.rusnak.01"
+          ],
+          "effects": {
+            "fresh": 5
+          }
+        },
+        {
+          "id": "rx-brooder",
+          "kind": "question",
+          "topic": "The lamps",
+          "lines": [
+            "s4-07a.cross.player.02",
+            "s4-07a.cross.rusnak.02"
+          ],
+          "effects": {
+            "nocase": 3,
+            "fresh": 2
+          }
+        },
+        {
+          "id": "rx-thinner",
+          "kind": "question",
+          "topic": "The paint aisle",
+          "requires": [
+            "fact:samples"
+          ],
+          "lines": [
+            "s4-07a.cross.player.03",
+            "s4-07a.cross.rusnak.03"
+          ],
+          "effects": {
+            "nocase": 4
+          }
+        },
+        {
+          "id": "rx-press",
+          "kind": "press",
+          "topic": "Who's lying",
+          "composure": 40,
+          "holdLines": [
+            "s4-07a.cross.rusnak.04"
+          ],
+          "lines": [
+            "s4-07a.cross.player.04",
+            "s4-07a.cross.rusnak.05"
+          ],
+          "effects": {
+            "rusnak": 4
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-07a.broken.rusnak.01"
+        ],
+        "effects": {
+          "fresh": 4,
+          "nocase": 2
+        }
+      }
+    }
+  ],
+  "evidence": [],
+  "closing": [
+    {
+      "id": "s-flashover",
+      "party": "claim",
+      "label": "Forty minutes past flashover",
+      "issue": "fresh",
+      "delta": 8,
+      "needs": [
+        "fact:report"
+      ],
+      "lines": [
+        "s4-07a.closing.player.01"
+      ]
+    },
+    {
+      "id": "s-guide",
+      "party": "claim",
+      "label": "The guide",
+      "issue": "fresh",
+      "delta": 7,
+      "needs": [
+        "fact:guide"
+      ],
+      "lines": [
+        "s4-07a.closing.player.02"
+      ]
+    },
+    {
+      "id": "s-heard",
+      "party": "claim",
+      "label": "He voted for it",
+      "issue": "fresh",
+      "delta": 6,
+      "needs": [
+        "said:rx-guide"
+      ],
+      "lines": [
+        "s4-07a.closing.player.03"
+      ]
+    },
+    {
+      "id": "s-key",
+      "party": "claim",
+      "label": "Someone with a key",
+      "issue": "rusnak",
+      "delta": 9,
+      "needs": [
+        "fact:key"
+      ],
+      "lines": [
+        "s4-07a.closing.player.04"
+      ]
+    },
+    {
+      "id": "s-caution",
+      "party": "claim",
+      "label": "No warning",
+      "issue": "rusnak",
+      "delta": 7,
+      "needs": [
+        "fact:no-caution"
+      ],
+      "lines": [
+        "s4-07a.closing.player.05"
+      ]
+    },
+    {
+      "id": "s-samples",
+      "party": "claim",
+      "label": "Inventory",
+      "issue": "nocase",
+      "delta": 7,
+      "needs": [
+        "fact:samples"
+      ],
+      "lines": [
+        "s4-07a.closing.player.06"
+      ]
+    },
+    {
+      "id": "s-timeline",
+      "party": "claim",
+      "label": "Twenty-three minutes",
+      "issue": "nocase",
+      "delta": 8,
+      "needs": [
+        "fact:timeline"
+      ],
+      "lines": [
+        "s4-07a.closing.player.07"
+      ]
+    },
+    {
+      "id": "s-arc",
+      "party": "claim",
+      "label": "The arcs",
+      "issue": "nocase",
+      "delta": 8,
+      "needs": [
+        "said:ki-arc"
+      ],
+      "lines": [
+        "s4-07a.closing.player.08"
+      ]
+    },
+    {
+      "id": "r-diligence",
+      "party": "defence",
+      "label": "It was there to be found",
+      "issue": "fresh",
+      "delta": -7,
+      "needs": [
+        "fact:diligence-gap"
+      ],
+      "lines": [
+        "s4-07a.closing.crake.01"
+      ]
+    },
+    {
+      "id": "r-qualified",
+      "party": "defence",
+      "label": "Qualified without objection",
+      "issue": "rusnak",
+      "delta": -6,
+      "needs": [
+        "fact:qualified"
+      ],
+      "lines": [
+        "s4-07a.closing.crake.02"
+      ]
+    },
+    {
+      "id": "r-alarm",
+      "party": "defence",
+      "label": "The alarm",
+      "issue": "nocase",
+      "delta": -6,
+      "needs": [
+        "fact:alarm-off"
+      ],
+      "lines": [
+        "s4-07a.closing.crake.03"
+      ]
+    },
+    {
+      "id": "r-distillate",
+      "party": "defence",
+      "label": "The distillate",
+      "issue": "nocase",
+      "delta": -4,
+      "needs": [
+        "fact:distillate"
+      ],
+      "lines": [
+        "s4-07a.closing.crake.04"
+      ]
+    },
+    {
+      "id": "r-same",
+      "party": "defence",
+      "label": "The same verdict",
+      "issue": "rusnak",
+      "delta": -5,
+      "needs": [],
+      "lines": [
+        "s4-07a.closing.crake.05"
+      ]
+    }
+  ],
+  "panel": {
+    "justices": [
+      {
+        "id": "holmgren",
+        "lean": 0,
+        "listens": [
+          "rusnak",
+          "nocase"
+        ],
+        "dissent": [
+          "s4-07a.dissent.holmgren.01"
+        ]
+      },
+      {
+        "id": "kalsi",
+        "lean": 2,
+        "listens": [
+          "fresh",
+          "rusnak"
+        ],
+        "dissent": [
+          "s4-07a.dissent.kalsi.01"
+        ]
+      },
+      {
+        "id": "ivanova",
+        "lean": -3,
+        "listens": [
+          "fresh",
+          "nocase"
+        ],
+        "dissent": [
+          "s4-07a.dissent.ivanova.01"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "q-diligence",
+        "justice": "ivanova",
+        "after": "s-flashover",
+        "lines": [
+          "s4-07a.question.ivanova.01"
+        ],
+        "answers": [
+          {
+            "id": "a-refused",
+            "label": "Legal Aid refused twice",
+            "lines": [
+              "s4-07a.answer.player.01"
+            ],
+            "effects": {
+              "fresh": 5
+            },
+            "needs": [
+              "fact:diligence"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-guide-came-after",
+            "label": "The guide came after",
+            "lines": [
+              "s4-07a.answer.player.02"
+            ],
+            "effects": {
+              "fresh": 3
+            },
+            "needs": [
+              "fact:guide"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-diligence",
+            "label": "Concede it isn't decisive",
+            "lines": [
+              "s4-07a.answer.player.03"
+            ],
+            "effects": {
+              "fresh": 1
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-guide",
+        "justice": "kalsi",
+        "after": "s-guide",
+        "lines": [
+          "s4-07a.question.kalsi.01"
+        ],
+        "answers": [
+          {
+            "id": "a-he-voted",
+            "label": "Rusnak voted for it",
+            "lines": [
+              "s4-07a.answer.player.04"
+            ],
+            "effects": {
+              "fresh": 5
+            },
+            "needs": [
+              "said:rx-guide"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-test-burns",
+            "label": "The test burns",
+            "lines": [
+              "s4-07a.answer.player.05"
+            ],
+            "effects": {
+              "fresh": 3
+            },
+            "needs": [
+              "fact:guide"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-guide",
+            "label": "Concede it isn't law",
+            "lines": [
+              "s4-07a.answer.player.06"
+            ],
+            "effects": {
+              "fresh": 1
+            },
+            "sway": 1
+          }
+        ]
+      },
+      {
+        "id": "q-identity",
+        "justice": "holmgren",
+        "after": "s-key",
+        "lines": [
+          "s4-07a.question.holmgren.01"
+        ],
+        "answers": [
+          {
+            "id": "a-nowhere",
+            "label": "Nowhere",
+            "lines": [
+              "s4-07a.answer.player.07"
+            ],
+            "effects": {
+              "rusnak": 5
+            },
+            "needs": [
+              "fact:key"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-the-charge",
+            "label": "And the charge made it worse",
+            "lines": [
+              "s4-07a.answer.player.08"
+            ],
+            "effects": {
+              "rusnak": 4
+            },
+            "needs": [
+              "fact:no-caution"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-objection",
+            "label": "Concede no one objected",
+            "lines": [
+              "s4-07a.answer.player.09"
+            ],
+            "effects": {
+              "rusnak": -1
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-the-sample",
+        "justice": "kalsi",
+        "after": "s-timeline",
+        "lines": [
+          "s4-07a.question.kalsi.02"
+        ],
+        "answers": [
+          {
+            "id": "a-stock",
+            "label": "Forty-one litres of thinner",
+            "lines": [
+              "s4-07a.answer.player.10"
+            ],
+            "effects": {
+              "nocase": 5
+            },
+            "needs": [
+              "fact:samples"
+            ],
+            "sway": 2
+          },
+          {
+            "id": "a-undetermined",
+            "label": "It proves only that thinner burned",
+            "lines": [
+              "s4-07a.answer.player.11"
+            ],
+            "effects": {
+              "nocase": 3
+            },
+            "needs": [
+              "fact:report"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-sample",
+            "label": "Concede it's the Crown's best fact",
+            "lines": [
+              "s4-07a.answer.player.12"
+            ],
+            "effects": {
+              "nocase": -2
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-the-alarm",
+        "justice": "ivanova",
+        "after": "s-samples",
+        "lines": [
+          "s4-07a.question.ivanova.02"
+        ],
+        "answers": [
+          {
+            "id": "a-sick-chick",
+            "label": "He went back for a sick chick",
+            "lines": [
+              "s4-07a.answer.player.13"
+            ],
+            "effects": {
+              "nocase": 4
+            },
+            "needs": [
+              "fact:gaudry"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "a-concede-alarm",
+            "label": "Concede it's unexplained",
+            "lines": [
+              "s4-07a.answer.player.14"
+            ],
+            "effects": {
+              "nocase": -1
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-lane",
+        "justice": "holmgren",
+        "after": "r-qualified",
+        "lines": [
+          "s4-07a.question.holmgren.02"
+        ],
+        "answers": [
+          {
+            "id": "r-context",
+            "label": "It was said in context",
+            "lines": [
+              "s4-07a.answer.crake.01"
+            ],
+            "effects": {
+              "rusnak": -3
+            },
+            "needs": [
+              "fact:qualified"
+            ],
+            "sway": 0
+          },
+          {
+            "id": "r-too-far",
+            "label": "Concede it went too far",
+            "lines": [
+              "s4-07a.answer.crake.02"
+            ],
+            "effects": {
+              "rusnak": 2
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-legal-aid",
+        "justice": "kalsi",
+        "after": "r-diligence",
+        "lines": [
+          "s4-07a.question.kalsi.03"
+        ],
+        "answers": [
+          {
+            "id": "r-available",
+            "label": "The science was available",
+            "lines": [
+              "s4-07a.answer.crake.03"
+            ],
+            "effects": {
+              "fresh": -3
+            },
+            "needs": [
+              "fact:diligence-gap"
+            ],
+            "sway": 0
+          },
+          {
+            "id": "r-not-on-him",
+            "label": "Concede it isn't on him",
+            "lines": [
+              "s4-07a.answer.crake.04"
+            ],
+            "effects": {
+              "fresh": 3
+            },
+            "sway": 2
+          }
+        ]
+      },
+      {
+        "id": "q-what-else",
+        "justice": "ivanova",
+        "after": "r-alarm",
+        "lines": [
+          "s4-07a.question.ivanova.03"
+        ],
+        "answers": [
+          {
+            "id": "r-enough",
+            "label": "Opportunity, the sample, the store",
+            "lines": [
+              "s4-07a.answer.crake.05"
+            ],
+            "effects": {
+              "nocase": -3
+            },
+            "needs": [
+              "fact:alarm-off"
+            ],
+            "sway": 1
+          },
+          {
+            "id": "r-thinner",
+            "label": "Concede it is thinner",
+            "lines": [
+              "s4-07a.answer.crake.06"
+            ],
+            "effects": {
+              "nocase": 3
+            },
+            "sway": 2
+          }
+        ]
+      }
+    ]
+  },
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-07a.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-07a.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-07a.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-07a.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-07a.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:staff:brandao"
+      ],
+      "lines": [
+        "s4-07a.recall.brandao.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:staff:halasz"
+      ],
+      "lines": [
+        "s4-07a.recall.halasz.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-07a.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d3-04b-upstairs"
+      ],
+      "lines": [
+        "s4-07a.recall.kirby.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c2-05-garage-fire"
+      ],
+      "lines": [
+        "s4-07a.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "s4-07a.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:met"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "s4-07a.recall.crake.03"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-07a.outcome.holmgren.01",
+      "s4-07a.outcome.gaudry.01",
+      "s4-07a.outcome.crake.01"
+    ],
+    "loss": [
+      "s4-07a.outcome.holmgren.02",
+      "s4-07a.outcome.gaudry.02",
+      "s4-07a.outcome.crake.02"
+    ]
+  },
+  "memento": {
+    "id": "store-key",
+    "name": "The back-door key",
+    "description": "A brass key on a cracked Gaudry Hardware & Feed tag, to a door that burned down seven years ago. Armand's note with it: \"The Crown said only somebody with a key. Here's the key. I won't need it now.\""
+  },
+  "lines": [
+    {
+      "id": "s4-07a.intake.player.01",
+      "speaker": "player",
+      "text": "Six years served, eight months to go, and he could do those standing on his head. He's not here to get out. He's here because he says he didn't do it."
+    },
+    {
+      "id": "s4-07a.intake.gaudry.01",
+      "speaker": "gaudry",
+      "text": "The parole board asks me every time if I understand the harm I caused. I tell them I do. Dale Hamelin went into my store looking for me. Then I tell them I didn't light it, and they send me back.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-07a.intake.player.02",
+      "speaker": "player",
+      "text": "Fire science has changed since that trial. If we can show the court it would have changed the verdict, they'll hear it. That's the fresh-evidence application. Then the grounds on the record."
+    },
+    {
+      "id": "s4-07a.intake.gaudry.02",
+      "speaker": "gaudry",
+      "text": "I'm sixty-three. I don't need a store. I need my granddaughter to stop hearing it at school.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-07a.opening.crake.01",
+      "speaker": "crake",
+      "text": "He came back to his store at nine o'clock at night, alone, with the only key. He left at 9:21 without setting the alarm. Twenty-three minutes later it was burning."
+    },
+    {
+      "id": "s4-07a.opening.crake.02",
+      "speaker": "crake",
+      "text": "Clement Rusnak walked that floor the morning after. Thirty-one years and eleven hundred fires. He saw a trail from the paint aisle to the back door, and he told the jury what it was."
+    },
+    {
+      "id": "s4-07a.opening.crake.03",
+      "speaker": "crake",
+      "text": "Every expert can be second-guessed from a desk years later. A verdict isn't a draft. The jury heard this case, and it decided it."
+    },
+    {
+      "id": "s4-07a.lead.gaudry.01",
+      "speaker": "gaudry",
+      "text": "Thirty years I sold chicks every spring. The heat lamps were the same ones every year. I clamped them myself. I've thought about those lamps every night since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-07a.lead.player.01",
+      "speaker": "player",
+      "text": "\"When you've eliminated the accidents, what's left is a set fire.\" That's not finding the cause. That's running out of ideas."
+    },
+    {
+      "id": "s4-07a.lead.player.02",
+      "speaker": "player",
+      "text": "Qualified to say where a fire started and how. He told the jury who started it and that my client was lying. Nobody stood up."
+    },
+    {
+      "id": "s4-07a.lead.player.03",
+      "speaker": "player",
+      "text": "\"The most experienced fire investigator in this province.\" Not one word about what his experience didn't qualify him to say."
+    },
+    {
+      "id": "s4-07a.lead.player.04",
+      "speaker": "player",
+      "text": "The one positive sample came from under forty-one litres of paint thinner. In a hardware store. That's not an accelerant. That's inventory."
+    },
+    {
+      "id": "s4-07a.lead.kirby.01",
+      "speaker": "kirby",
+      "text": "Forty minutes past flashover, Counsel. Everything in that store burned, and the floor shows where the air came from, not where anyone poured anything."
+    },
+    {
+      "id": "s4-07a.lead.player.05",
+      "speaker": "player",
+      "text": "Seven years in an evidence locker, and the arcs cluster on the circuit to the chicks."
+    },
+    {
+      "id": "s4-07a.lead.player.06",
+      "speaker": "player",
+      "text": "Published two years after the verdict, and adopted by the same office Rusnak ran. That's what makes it fresh."
+    },
+    {
+      "id": "s4-07a.lead.player.07",
+      "speaker": "player",
+      "text": "She asked for an expert twice and was told no twice. That isn't a lack of diligence. That's a lack of money."
+    },
+    {
+      "id": "s4-07a.lead.player.08",
+      "speaker": "player",
+      "text": "Twenty-three minutes of nothing, with people on a patio across the street. A poured fire doesn't wait twenty-three minutes."
+    },
+    {
+      "id": "s4-07a.lead.player.09",
+      "speaker": "player",
+      "text": "His picture is still on the wall by the trucks. I'm not going to ask them to help me with this. Not here."
+    },
+    {
+      "id": "s4-07a.motion.holmgren.01",
+      "speaker": "holmgren",
+      "text": "The court will hear Dr. Kirby, and Mr. Rusnak in reply, before it decides whether to admit the evidence. Call your witness, Counsel."
+    },
+    {
+      "id": "s4-07a.motion.crake.01",
+      "speaker": "crake",
+      "text": "The Crown will be calling Mr. Rusnak, Justice. He's asked to be heard."
+    },
+    {
+      "id": "s4-07a.motion.holmgren.02",
+      "speaker": "holmgren",
+      "text": "On what's before us, the court isn't persuaded the evidence is new, rather than a new opinion on old facts. The application is dismissed. The appeal proceeds on the record."
+    },
+    {
+      "id": "s4-07a.motion.crake.02",
+      "speaker": "crake",
+      "text": "Thank you, Justice. The record is the record."
+    },
+    {
+      "id": "s4-07a.opening.player.01",
+      "speaker": "player",
+      "text": "The science the jury relied on has changed, Justice. The question isn't whether Mr. Rusnak was honest. He was. It's whether he was right."
+    },
+    {
+      "id": "s4-07a.opening.player.02",
+      "speaker": "player",
+      "text": "He walked the two blocks home that night as he did every night, and left his truck behind the store. Dale Hamelin went in looking for a man who wasn't there."
+    },
+    {
+      "id": "s4-07a.opening.player.03",
+      "speaker": "player",
+      "text": "A hardware store full of stock, burning for forty minutes past flashover. Every surface on fire at once. That floor was always going to look poured."
+    },
+    {
+      "id": "s4-07a.opening.player.04",
+      "speaker": "player",
+      "text": "Mr. Rusnak called this fire set because he couldn't find an accident. His own field now says that's not a finding. It's a guess with a uniform on."
+    },
+    {
+      "id": "s4-07a.opening.player.05",
+      "speaker": "player",
+      "text": "\"The fire tells you who's lying.\" A fire investigator said that to a jury about the man on trial. Whether he was lying was their question, not his."
+    },
+    {
+      "id": "s4-07a.opening.player.06",
+      "speaker": "player",
+      "text": "The judge told the jury this was the most experienced fire investigator in the province. He never told them where that experience stopped."
+    },
+    {
+      "id": "s4-07a.opening.player.07",
+      "speaker": "player",
+      "text": "Mr. Gaudry walked away at 9:21. Smoke was first seen at 9:44, from a patio across the street. A poured fire doesn't sit quietly for twenty-three minutes."
+    },
+    {
+      "id": "s4-07a.opening.player.08",
+      "speaker": "player",
+      "text": "Four heat lamps over a pen of chicks, beside a pallet of pine shavings, in the back corner where the smoke was first seen. Nobody ever looked hard at that corner."
+    },
+    {
+      "id": "s4-07a.direct.player.01",
+      "speaker": "player",
+      "text": "Dr. Kirby, what does the floor of a store look like after it burns for forty minutes past flashover?"
+    },
+    {
+      "id": "s4-07a.direct.kirby.01",
+      "speaker": "kirby",
+      "text": "Like a map of the air. Burns run toward the doors and vents that fed the fire, deep wherever burning stock fell. In a room that far gone, you can't tell a pour from a draft by looking."
+    },
+    {
+      "id": "s4-07a.direct.player.02",
+      "speaker": "player",
+      "text": "Mr. Rusnak said that once he'd eliminated the accidental causes, what was left was a set fire. What's wrong with that?"
+    },
+    {
+      "id": "s4-07a.direct.kirby.02",
+      "speaker": "kirby",
+      "text": "It calls a fire set without a single piece of evidence that anyone set it. The guide calls it negative corpus and tells investigators not to do it. If you can't find the cause, the honest answer is \"undetermined\"."
+    },
+    {
+      "id": "s4-07a.direct.player.03",
+      "speaker": "player",
+      "text": "What did the wiring the Fire Marshal's Office kept tell you?"
+    },
+    {
+      "id": "s4-07a.direct.kirby.03",
+      "speaker": "kirby",
+      "text": "The arc sites cluster on the brooder circuit, at the outlet behind the pen. Live wiring arcs where the fire first reaches it, so the arcs map where a fire began. It doesn't prove the lamps started it. It puts that corner first in line."
+    },
+    {
+      "id": "s4-07a.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Gaudry left at 9:21. The first smoke was seen at 9:44. What does that gap tell you?"
+    },
+    {
+      "id": "s4-07a.direct.kirby.04",
+      "speaker": "kirby",
+      "text": "A poured liquid fire in a closed store would have been showing at the windows within a few minutes. Twenty-three minutes of nothing fits something slow: shavings smouldering under a lamp, then catching."
+    },
+    {
+      "id": "s4-07a.cross.crake.01",
+      "speaker": "crake",
+      "text": "You never stood in that store, Doctor."
+    },
+    {
+      "id": "s4-07a.cross.kirby.01",
+      "speaker": "kirby",
+      "text": "Nobody has stood in it for seven years. I've stood in Mr. Rusnak's photographs, his notes and the wiring his office kept. The jury had the photographs and the notes. They never had the wiring."
+    },
+    {
+      "id": "s4-07a.cross.crake.02",
+      "speaker": "crake",
+      "text": "You can't tell this court the fire wasn't set."
+    },
+    {
+      "id": "s4-07a.cross.kirby.02",
+      "speaker": "kirby",
+      "text": "No. And nobody can tell this court it was. On this evidence, the honest word is undetermined. It was undetermined then, too. Nobody said so."
+    },
+    {
+      "id": "s4-07a.cross.kirby.03",
+      "speaker": "kirby",
+      "text": "I'll answer any question about the fire, Ms. Crake."
+    },
+    {
+      "id": "s4-07a.cross.crake.03",
+      "speaker": "crake",
+      "text": "You make your living telling courts that fire investigators got it wrong, don't you, Doctor?"
+    },
+    {
+      "id": "s4-07a.cross.kirby.04",
+      "speaker": "kirby",
+      "text": "I've testified for the Crown eleven times. I told those juries their fires were set, because they were. I'm telling this court I don't know how this one started. Neither did he.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-07a.direct.crake.01",
+      "speaker": "crake",
+      "text": "Mr. Rusnak, how many fire scenes have you examined?"
+    },
+    {
+      "id": "s4-07a.direct.rusnak.01",
+      "speaker": "rusnak",
+      "text": "About eleven hundred, over thirty-one years. I taught the provincial origin-and-cause course for nineteen of them. Most of the investigators working in Northmark today sat in my classroom."
+    },
+    {
+      "id": "s4-07a.direct.crake.02",
+      "speaker": "crake",
+      "text": "What did you see on the floor of that store?"
+    },
+    {
+      "id": "s4-07a.direct.rusnak.02",
+      "speaker": "rusnak",
+      "text": "A burn trail from the paint aisle to the back door, low and deep, unbroken. A fire doesn't walk to the exit on its own. Somebody leaves that way."
+    },
+    {
+      "id": "s4-07a.direct.crake.03",
+      "speaker": "crake",
+      "text": "And what did the lab find where the trail began?"
+    },
+    {
+      "id": "s4-07a.direct.rusnak.03",
+      "speaker": "rusnak",
+      "text": "A petroleum distillate. Under the paint shelves, where I said it started."
+    },
+    {
+      "id": "s4-07a.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Rusnak, the guide your office adopted two years after this trial. What does it say about irregular floor patterns after flashover?"
+    },
+    {
+      "id": "s4-07a.cross.rusnak.01",
+      "speaker": "rusnak",
+      "text": "That they can't be read as a liquid pour on their own. I sat on the committee that reviewed that chapter. I voted for it."
+    },
+    {
+      "id": "s4-07a.cross.player.02",
+      "speaker": "player",
+      "text": "You ruled out the brooder because the lamps were still clamped to the rail. Does a 250-watt heat lamp have to fall to set pine shavings smouldering?"
+    },
+    {
+      "id": "s4-07a.cross.rusnak.02",
+      "speaker": "rusnak",
+      "text": "No. Not if the shavings are close enough, for long enough. I didn't test how close they were. Nobody did then."
+    },
+    {
+      "id": "s4-07a.cross.player.03",
+      "speaker": "player",
+      "text": "Your own notes list forty-one litres of mineral spirits and paint thinner on the shelves over that sample, in cans that burst. That's where your distillate came from, isn't it?"
+    },
+    {
+      "id": "s4-07a.cross.rusnak.03",
+      "speaker": "rusnak",
+      "text": "It could have. I knew the stock was there. I thought he'd started it there because he could use his own stock and nobody would wonder."
+    },
+    {
+      "id": "s4-07a.cross.rusnak.04",
+      "speaker": "rusnak",
+      "text": "I believed it for thirty-one years, Counsel."
+    },
+    {
+      "id": "s4-07a.cross.player.04",
+      "speaker": "player",
+      "text": "\"The fire tells you who's lying.\" You said that to the jury about the man on trial. Do you still believe it?"
+    },
+    {
+      "id": "s4-07a.cross.rusnak.05",
+      "speaker": "rusnak",
+      "text": "I don't know what I believe about that sentence any more. I know I shouldn't have said it in a courtroom.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-07a.broken.rusnak.01",
+      "speaker": "rusnak",
+      "text": "I taught that method to a whole province. If I was wrong about Armand's floor, I taught them all to be wrong the same way. I've been going back through my files since her report came. I'm not finished.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-07a.closing.player.01",
+      "speaker": "player",
+      "text": "Dr. Kirby's evidence is that a store burning forty minutes past flashover leaves exactly the floor Mr. Rusnak called a pour trail. That was the heart of the Crown's case. If it's gone, the verdict can't be trusted."
+    },
+    {
+      "id": "s4-07a.closing.player.02",
+      "speaker": "player",
+      "text": "Two years after this verdict, the investigators' own guide said floor patterns after flashover can't be read as a pour, and that a fire may not be called set because no accident was found. That is new, it is credible, and it goes to the only issue that mattered."
+    },
+    {
+      "id": "s4-07a.closing.player.03",
+      "speaker": "player",
+      "text": "You heard Mr. Rusnak this morning. He sat on the committee that rewrote the chapter on floor patterns, and he voted for it. The Crown's own expert no longer stands behind the method that convicted Mr. Gaudry."
+    },
+    {
+      "id": "s4-07a.closing.player.04",
+      "speaker": "player",
+      "text": "Qualified to speak to origin and cause, Mr. Rusnak told the jury the fire was set by someone with a key, and that the accused's account didn't fit. That is identity and credibility. Neither was his to give."
+    },
+    {
+      "id": "s4-07a.closing.player.05",
+      "speaker": "player",
+      "text": "The trial judge called him the most experienced fire investigator in the province, told the jury they could give him considerable weight, and never warned them where his expertise stopped. A gatekeeper's duty doesn't wait for an objection."
+    },
+    {
+      "id": "s4-07a.closing.player.06",
+      "speaker": "player",
+      "text": "Five samples out of six were clean. The sixth came from under forty-one litres of paint thinner, in a hardware store. Without the trail, the Crown has a man who came back to check his chicks and forgot the alarm."
+    },
+    {
+      "id": "s4-07a.closing.player.07",
+      "speaker": "player",
+      "text": "He left at 9:21. People on a patio across the street saw nothing until 9:44. A poured fire doesn't wait twenty-three minutes. A slow one in a pile of shavings does."
+    },
+    {
+      "id": "s4-07a.closing.player.08",
+      "speaker": "player",
+      "text": "The arc damage in that building clusters on the circuit to the brooder lamps. On this record, no jury acting reasonably could be sure this fire was set at all, let alone by him."
+    },
+    {
+      "id": "s4-07a.closing.crake.01",
+      "speaker": "crake",
+      "text": "The science my friend relies on was in the journals before this trial. Defence counsel could have found an expert. Fresh evidence isn't a second chance to run the defence that wasn't run."
+    },
+    {
+      "id": "s4-07a.closing.crake.02",
+      "speaker": "crake",
+      "text": "Mr. Rusnak was qualified without objection, cross-examined at length, and nobody objected to a word of his conclusion. Read in context, he was explaining his opinion on origin. The jury was told the decision was theirs."
+    },
+    {
+      "id": "s4-07a.closing.crake.03",
+      "speaker": "crake",
+      "text": "He went back to his store at nine at night, alone. He left without arming the alarm he'd armed every night for years. The jury was entitled to ask why, and it did."
+    },
+    {
+      "id": "s4-07a.closing.crake.04",
+      "speaker": "crake",
+      "text": "The lab found a petroleum distillate exactly where Mr. Rusnak said the fire began. That was true at trial and it's true today."
+    },
+    {
+      "id": "s4-07a.closing.crake.05",
+      "speaker": "crake",
+      "text": "Take out the sentence my friend complains of and the jury still had the trail, the sample, the key and the alarm. The verdict would necessarily have been the same."
+    },
+    {
+      "id": "s4-07a.dissent.holmgren.01",
+      "speaker": "holmgren",
+      "text": "I've read Mr. Rusnak's evidence aloud, the way the jury heard it, and the charge that followed it. I can't join my colleagues. I'll say why in as few words as the question allows."
+    },
+    {
+      "id": "s4-07a.dissent.kalsi.01",
+      "speaker": "kalsi",
+      "text": "I part company with the majority on what this science shows, and what it doesn't. Expert evidence is only as good as its method, and the method is what this appeal was about."
+    },
+    {
+      "id": "s4-07a.dissent.ivanova.01",
+      "speaker": "ivanova",
+      "text": "A jury heard Mr. Rusnak tested at length and decided. A later edition of a guide is not a reason to try every fire again. On this record I would have decided otherwise."
+    },
+    {
+      "id": "s4-07a.question.ivanova.01",
+      "speaker": "ivanova",
+      "text": "Counsel, much of Dr. Kirby's science was in the journals before this trial. Why didn't trial counsel call it? Due diligence still counts for something."
+    },
+    {
+      "id": "s4-07a.answer.player.01",
+      "speaker": "player",
+      "text": "She tried, Justice. She asked Legal Aid twice for a fire expert and was refused both times, in writing, because the Crown's expert was the province's senior investigator. She cross-examined him with a library textbook."
+    },
+    {
+      "id": "s4-07a.answer.player.02",
+      "speaker": "player",
+      "text": "Because the field hadn't settled it yet, Justice. The guide that did came two years after the verdict, and Mr. Rusnak's own office adopted it."
+    },
+    {
+      "id": "s4-07a.answer.player.03",
+      "speaker": "player",
+      "text": "It might have been found, Justice. But in a criminal appeal diligence isn't applied strictly, and it can't outweigh evidence that could have changed the verdict."
+    },
+    {
+      "id": "s4-07a.question.kalsi.01",
+      "speaker": "kalsi",
+      "text": "A guide is a guide, Counsel. Investigators still exercise judgment. Why should a later edition undo a jury's verdict?"
+    },
+    {
+      "id": "s4-07a.answer.player.04",
+      "speaker": "player",
+      "text": "Because the man whose judgment the jury relied on helped write the later edition, Justice. He told you so this morning. He voted for the chapter that rejects his own method."
+    },
+    {
+      "id": "s4-07a.answer.player.05",
+      "speaker": "player",
+      "text": "Because of the test burns behind it, Justice. Experienced investigators, shown rooms burned past flashover with no liquid at all, called most of them poured. That's not a change of style. It's a method that failed when it was tested."
+    },
+    {
+      "id": "s4-07a.answer.player.06",
+      "speaker": "player",
+      "text": "It isn't law, Justice. It's the field's best current understanding, and it's the only evidence on this point that this jury never heard."
+    },
+    {
+      "id": "s4-07a.question.holmgren.01",
+      "speaker": "holmgren",
+      "text": "Mr. Rusnak was qualified in origin and cause, without objection. Read me where in that qualification identity comes in, Counsel."
+    },
+    {
+      "id": "s4-07a.answer.player.07",
+      "speaker": "player",
+      "text": "Nowhere, Justice. Page 412: \"set by someone with a key to that back door.\" Page 413: \"his account doesn't fit the fire.\" The first is identity, the second is credibility, and he was qualified for neither."
+    },
+    {
+      "id": "s4-07a.answer.player.08",
+      "speaker": "player",
+      "text": "It doesn't, Justice. And the charge then told the jury he was the most experienced investigator in the province, with no word about what that experience didn't cover."
+    },
+    {
+      "id": "s4-07a.answer.player.09",
+      "speaker": "player",
+      "text": "Trial counsel didn't object, Justice, and I accept that makes my task harder. It doesn't relieve the judge of the duty to keep an expert in his lane."
+    },
+    {
+      "id": "s4-07a.question.kalsi.02",
+      "speaker": "kalsi",
+      "text": "Counsel, one sample in six was positive, and it came from where Mr. Rusnak says the fire began. How do you get around that?"
+    },
+    {
+      "id": "s4-07a.answer.player.10",
+      "speaker": "player",
+      "text": "It came from under forty-one litres of mineral spirits and paint thinner, Justice, on the shelves above it, in cans Mr. Rusnak's own notes record as burst. In a hardware store, that's inventory."
+    },
+    {
+      "id": "s4-07a.answer.player.11",
+      "speaker": "player",
+      "text": "Dr. Kirby's answer, Justice: a store full of solvents will show solvents. It tells you what burned. It doesn't tell you how the fire started."
+    },
+    {
+      "id": "s4-07a.answer.player.12",
+      "speaker": "player",
+      "text": "It's the Crown's best fact, Justice. I won't pretend otherwise."
+    },
+    {
+      "id": "s4-07a.question.ivanova.02",
+      "speaker": "ivanova",
+      "text": "He armed that alarm every night for years, Counsel. On the one night his store burned, he didn't. What is the court to make of that?"
+    },
+    {
+      "id": "s4-07a.answer.player.13",
+      "speaker": "player",
+      "text": "He went back that night because one of the chicks was sick, Justice, and he left thinking about it. He told the police that the next morning, before anyone told him the fire was suspicious. He left his truck there too, as he did every night. A man setting a fire doesn't leave his truck where the crews will think he's inside."
+    },
+    {
+      "id": "s4-07a.answer.player.14",
+      "speaker": "player",
+      "text": "I can't explain it beyond what he said, Justice. People forget. Forgetting isn't arson."
+    },
+    {
+      "id": "s4-07a.question.holmgren.02",
+      "speaker": "holmgren",
+      "text": "Ms. Crake, experience qualifies a man to read a fire. Does it qualify him to say who lit it, and who's lying about it?"
+    },
+    {
+      "id": "s4-07a.answer.crake.01",
+      "speaker": "crake",
+      "text": "It was said in the course of explaining his origin opinion, Justice, and the jury was told the ultimate decision was theirs."
+    },
+    {
+      "id": "s4-07a.answer.crake.02",
+      "speaker": "crake",
+      "text": "Those two sentences went too far, Justice. The Crown accepts they shouldn't have been said."
+    },
+    {
+      "id": "s4-07a.question.kalsi.03",
+      "speaker": "kalsi",
+      "text": "Ms. Crake, if Legal Aid refused to pay for an expert, is that a want of diligence by the accused?"
+    },
+    {
+      "id": "s4-07a.answer.crake.03",
+      "speaker": "crake",
+      "text": "The science was published, Justice. Counsel could have found someone to say it, funded or not."
+    },
+    {
+      "id": "s4-07a.answer.crake.04",
+      "speaker": "crake",
+      "text": "No, Justice. That isn't on him."
+    },
+    {
+      "id": "s4-07a.question.ivanova.03",
+      "speaker": "ivanova",
+      "text": "He came back, and he left the alarm off. That's opportunity, Ms. Crake. What else does the Crown have without the trail?"
+    },
+    {
+      "id": "s4-07a.answer.crake.05",
+      "speaker": "crake",
+      "text": "Opportunity, the sample, and a store that had been for sale two years without an offer, Justice. Juries have convicted on less."
+    },
+    {
+      "id": "s4-07a.answer.crake.06",
+      "speaker": "crake",
+      "text": "Without the trail the Crown's case is much thinner, Justice. I won't pretend it isn't."
+    },
+    {
+      "id": "s4-07a.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Read the expert's last ten minutes in chief twice. That's where they stop describing and start concluding."
+    },
+    {
+      "id": "s4-07a.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "On a fresh-evidence application the court asks four things: could it have been found, does it matter, is it believable, and could it have changed the result. Have an answer for each before you stand up."
+    },
+    {
+      "id": "s4-07a.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Holmgren will read the transcript back to you with page numbers. Have the page numbers first."
+    },
+    {
+      "id": "s4-07a.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "When I was a Crown, the fire investigators were the witnesses we never worried about. That should have worried us."
+    },
+    {
+      "id": "s4-07a.recall.brady.01",
+      "speaker": "brady",
+      "text": "Read the lab report before the expert's report. Experts explain. Labs just count."
+    },
+    {
+      "id": "s4-07a.recall.brandao.01",
+      "speaker": "brandao",
+      "text": "I worked a death fire with the Fire Marshal's people once. They keep everything from a death fire, for years. Ask them for the wiring."
+    },
+    {
+      "id": "s4-07a.recall.halasz.01",
+      "speaker": "halasz",
+      "text": "I took down Clement Rusnak's evidence in a dozen trials. Juries loved him. Judges did too. I never once heard anyone ask him the same hard question twice."
+    },
+    {
+      "id": "s4-07a.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "Kalsi loves good science and hates bad science. Don't oversell yours, or he'll treat it like theirs."
+    },
+    {
+      "id": "s4-07a.recall.kirby.01",
+      "speaker": "kirby",
+      "text": "Willow Street all over again, Counsel. Except this man has had six years inside to wait for us."
+    },
+    {
+      "id": "s4-07a.recall.crake.01",
+      "speaker": "crake",
+      "text": "You prosecuted a fire with Margit Sorensen once, down the hall from me. She learned the trade in Clement Rusnak's classroom. So did everyone who's testified for us since."
+    },
+    {
+      "id": "s4-07a.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. I read this file twice before I agreed to defend the verdict. I'll tell you now, I didn't enjoy the second read."
+    },
+    {
+      "id": "s4-07a.recall.crake.03",
+      "speaker": "crake",
+      "text": "Counsel. No jury to talk to today. Just three justices and a burnt floor."
+    },
+    {
+      "id": "s4-07a.outcome.holmgren.01",
+      "speaker": "holmgren",
+      "text": "The appeal is allowed. The order of the court will be read into the record now, and our reasons will follow in writing."
+    },
+    {
+      "id": "s4-07a.outcome.gaudry.01",
+      "speaker": "gaudry",
+      "text": "Seven years I've said I didn't. Today three judges wrote down that maybe I didn't. I'm going to go and stand by Dale's stone. I never got to.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-07a.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. I'll call Dale Hamelin's widow tonight. That part's my job, not yours."
+    },
+    {
+      "id": "s4-07a.outcome.holmgren.02",
+      "speaker": "holmgren",
+      "text": "The appeal is dismissed. The convictions stand."
+    },
+    {
+      "id": "s4-07a.outcome.gaudry.02",
+      "speaker": "gaudry",
+      "text": "The parole board doesn't matter now. I'm out in the spring either way. I'll still be the man who burned his store and killed a fireman. That's the part that's for life.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-07a.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. Mr. Rusnak asked me afterward whether he'd been right. I didn't know what to tell him."
+    }
+  ]
+}
