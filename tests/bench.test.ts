@@ -31,6 +31,7 @@ function rightStep(t: Trial): StepChoice {
   const step = t.state.bench!.step!;
   if (step.kind === 'move-on') return step.should ? 'move-on' : 'let-go';
   if (step.kind === 'recess') return step.allowed ? 'grant' : 'refuse';
+  if (step.kind === 'ask') return 'ask';
   const p = step.qualify[0];
   return p ? (p === 'claim' ? 'warn-claim' : 'warn-defence') : 'carry-on';
 }
@@ -753,5 +754,109 @@ describe('running the courtroom (bench mode step 4)', () => {
     const c = load('d1-01-porch-light');
     const t = playTrial(c, benchPrep(c, 'career'), 'career', 'average');
     expect(t.state.log.some((e) => e.text === 'Move on, Counsel.')).toBe(false);
+  });
+});
+
+describe('the seat on the Court of Appeal (bench mode step 6)', () => {
+  const appeals = cases.filter((c) => c.verdictBy === 'panel');
+
+  /** Sit a written appeal to the vote, putting every question. */
+  function toVote(c: CaseFile, seed: string): BenchSitting {
+    const s = new BenchSitting(c, seed);
+    for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
+    s.startTrial();
+    settle(s);
+    expect(s.trial.prompt, c.id).toBe('vote');
+    return s;
+  }
+  const accept = (s: BenchSitting, yes: (issue: string) => boolean): Finding[] =>
+    s.c.issues.map((i) => {
+      const proved = yes(i.id);
+      return { issue: i.id, proved, reasons: [s.reasons(i.id).find((o) => o.id !== (proved ? BURDEN : AGREED))!.id] };
+    });
+
+  it('the player presides over every written appeal, and votes with the panel', () => {
+    expect(appeals.length).toBe(5);
+    for (const c of appeals) {
+      expect(benchable(c), c.id).toBe(true);
+      const s = toVote(c, 'seat');
+      expect(s.trial.state.verdict).toBeNull();
+      expect(() => s.trial.vote({})).toThrow('Vote on every ground');
+      s.find(accept(s, () => false));
+      const v = s.trial.state.verdict!;
+      expect(v.panel!.votes[c.judge.id], c.id).toBe('dismiss');
+      expect(Object.keys(v.panel!.votes).length).toBe(3);
+      // Nobody reviews the Court of Appeal: no appeal, and the vote itself is the score.
+      expect(s.state.appeal).toBeNull();
+      expect(s.state.score!.findings).toBe(c.issues.length);
+    }
+  });
+
+  it("the player's vote counts as one of three: it decides a split court, and a dissent when outvoted", () => {
+    let decided = 0;
+    let dissents = 0;
+    for (const c of appeals) {
+      for (const seed of ['v1', 'v2', 'v3']) {
+        const yes = toVote(c, seed);
+        yes.find(accept(yes, () => true));
+        const no = toVote(c, seed);
+        no.find(accept(no, () => false));
+        const others = Object.entries(yes.trial.state.verdict!.panel!.votes).filter(([j]) => j !== c.judge.id).map(([, v]) => v);
+        if (others[0] !== others[1]) {
+          decided++;
+          expect(yes.trial.state.verdict!.result, c.id).not.toBe('defence');
+          expect(no.trial.state.verdict!.result, c.id).toBe('defence');
+        } else {
+          const outvoted = others[0] === 'allow' ? no : yes;
+          expect(outvoted.trial.state.verdict!.panel!.dissent, c.id).toBe(c.judge.id);
+          dissents++;
+        }
+      }
+    }
+    expect(decided + dissents).toBe(15);
+  });
+
+  it("the player's own questions wait for them: put, the answer is heard; passed, it never is", () => {
+    const c = appeals.find((x) => x.panel!.questions.some((q) => q.justice === x.judge.id))!;
+    const run = (choice: 'ask' | 'pass'): BenchSitting => {
+      const s = new BenchSitting(c, 'ask');
+      for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
+      s.startTrial();
+      for (let guard = 0; guard < 300; guard++) {
+        const t = s.trial;
+        if (t.prompt === 'step-in') t.act({ type: 'step-in', choice: t.state.bench!.step!.kind === 'ask' ? choice : rightStep(t) });
+        else if (t.prompt === 'ruling') t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
+        else break;
+        s.update();
+      }
+      return s;
+    };
+    const asked = run('ask');
+    const passed = run('pass');
+    const mine = (s: BenchSitting) => (s.trial.state.bench!.stepIns ?? []).filter((x) => x.kind === 'ask');
+    expect(mine(asked).length).toBeGreaterThan(0);
+    expect(mine(asked).every((x) => x.right && x.against === null)).toBe(true);
+    const q = c.panel!.questions.find((x) => x.id === mine(asked)[0]!.item)!;
+    const said = (s: BenchSitting) => s.trial.state.log.some((e) => e.lineId === q.lines[0]);
+    expect(said(asked)).toBe(true);
+    expect(said(passed)).toBe(false);
+    // Questions aren't calls with a right answer: they stay off the step-in score.
+    expect(asked.trial.prompt).toBe('vote');
+  });
+
+  it('voting against the hearing is the wrong result; a slip on the way is a harmless one', () => {
+    let wrong = 0;
+    for (const c of appeals) for (const seed of ['wrong', 'w2', 'w3']) {
+      const s = toVote(c, seed);
+      const proof = s.trial.state.proof;
+      const top = Math.max(...c.issues.map((i) => proof[i.id] ?? 0));
+      if (Math.abs(top - TUNING.panel.bar) < TUNING.bench.findings.close) continue;
+      const allows = top >= TUNING.panel.bar;
+      s.find(accept(s, () => !allows));
+      expect(s.state.score!.standing, c.id).toBe('overturned');
+      expect(s.state.score!.points, c.id).toBe(0);
+      wrong++;
+    }
+    expect(wrong).toBeGreaterThan(5);
   });
 });

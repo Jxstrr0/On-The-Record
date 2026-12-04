@@ -379,7 +379,15 @@ Each step is its own pull request, merged on green:
    leaves Provincial Court on time 10 times in 10 and King's Bench 9; an
    average judge 8 and 3; a random judge 2 and none, and moves up late.
 6. The Court of Appeal seat: the written appeals and appeals from other
-   judges.
+   judges. **Part one done (0.96.0.0)**: the player presides over the five
+   written appeals, the Court of Appeal's docket in the bench career (the
+   rules in `docs/TRIAL-RULES.md`, "Bench mode"). The player puts or passes
+   the presiding justice's questions and votes on each ground with a
+   reason; the vote is one of three, and an outvoted player dissents. With
+   the judge bots: a careful judge votes for the right result 96% of the
+   time and is outvoted 4%; a random one is right 54% (some appeals are
+   close enough that either result is sound) and outvoted 48%. Part two,
+   appeals from the AI judges' trials, is next.
 7. Screens on the menus-over-3D layout (`docs/MENUS.md`): chambers, the bench
    trial, the ruling buttons, the charge builder, the verdict with reasons,
    the appeal result.

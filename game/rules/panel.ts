@@ -64,22 +64,28 @@ export function seatPanel(c: CaseFile): CaseFile {
 
 const RANK: Record<Remedy['kind'], number> = { acquittal: 3, 'new-trial': 2, substitute: 1 };
 
+/** A seat taken by the player (Bench mode): that justice votes the grounds the player accepts. */
+export interface Seat {
+  justice: string;
+  accepts: Record<string, boolean>;
+}
+
 /** The court's decision: each justice votes, and the majority carries it. */
-export function panelDecision(c: CaseFile, jury: JuryState, bar: number = TUNING.panel.bar): PanelDecision {
+export function panelDecision(c: CaseFile, jury: JuryState, bar: number = TUNING.panel.bar, seat?: Seat): PanelDecision {
   const justices = c.panel?.justices ?? [];
+  // Does this justice accept this ground?
+  const accepts = (id: string, issue: string): boolean => {
+    if (seat && seat.justice === id) return !!seat.accepts[issue];
+    const s = jury[id];
+    return !!s && perceived(s, issue) >= bar;
+  };
   const votes: Record<string, PanelVote> = {};
-  for (const j of justices) {
-    const s = jury[j.id];
-    votes[j.id] = s && c.issues.some((i) => perceived(s, i.id) >= bar) ? 'allow' : 'dismiss';
-  }
+  for (const j of justices) votes[j.id] = c.issues.some((i) => accepts(j.id, i.id)) ? 'allow' : 'dismiss';
   const allowing = justices.filter((j) => votes[j.id] === 'allow').length;
   const allowed = allowing * 2 > justices.length;
   const proved: Record<string, boolean> = {};
   for (const i of c.issues) {
-    const yes = justices.filter((j) => {
-      const s = jury[j.id];
-      return !!s && perceived(s, i.id) >= bar;
-    }).length;
+    const yes = justices.filter((j) => accepts(j.id, i.id)).length;
     proved[i.id] = yes * 2 > justices.length;
   }
   const grounds = c.issues.filter((i) => proved[i.id]).map((i) => i.id);

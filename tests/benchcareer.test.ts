@@ -37,13 +37,15 @@ describe('the bench career', () => {
     expect(provincial.secondChance.map((c) => c.id)).toEqual(['sc1-01-parkade', 'sc1-02-coat-room', 'sc2-01-the-auger', 'sc2-02-the-balcony']);
   });
 
-  it("King's Bench sits every stage 3 and 4 trial; the appeal hearings wait for the Court of Appeal", () => {
+  it("King's Bench sits every stage 3 and 4 trial; the Court of Appeal hears the written appeals", () => {
     expect(kingsBench.cases.length).toBeGreaterThan(45);
     expect(kingsBench.cases.every((c) => [3, 4].includes(get(c.id).stage) && get(c.id).verdictBy !== 'panel')).toBe(true);
     expect(kingsBench.cases.some((c) => get(c.id).verdictBy === 'jury')).toBe(true);
     expect(kingsBench.cases.some((c) => get(c.id).verdictBy === 'judge')).toBe(true);
-    expect(new Set(plans.flatMap((p) => p.cases.map((c) => c.id))).size).toBe(provincial.cases.length + kingsBench.cases.length);
-    expect(appeal).toMatchObject({ stage: 3, cases: [], final: true, planned: 5 });
+    expect(new Set(plans.flatMap((p) => p.cases.map((c) => c.id))).size).toBe(provincial.cases.length + kingsBench.cases.length + appeal.cases.length);
+    expect(appeal).toMatchObject({ stage: 3, final: true, planned: 5 });
+    expect(appeal.cases.every((c) => get(c.id).verdictBy === 'panel')).toBe(true);
+    expect(appeal.cases.at(-1)!.id).toBe('s4-08a-the-corner');
     expect(courtOf(plans, 'c3-07b-one-punch')).toBe(2);
     expect(courtOf(plans, 'sc1-01-parkade')).toBe(1);
   });
@@ -77,13 +79,17 @@ describe('the bench career', () => {
     expect(p.late).toEqual([1]);
   });
 
-  it('can reach the Court of Appeal, which has no cases until step 6', () => {
+  it('reaches the Court of Appeal, and ends the bench career after its last appeal', () => {
     const bench = newBench();
     for (const plan of [provincial, kingsBench]) for (const c of plan.cases) bench.record.push(entry(c.id, 'standing', full(c.id)));
-    const p = benchProgress(bench, plans);
+    let p = benchProgress(bench, plans);
     expect(p.stage).toBe(3);
     expect(p.finished).toBeUndefined();
-    expect(p.next).toBeUndefined();
+    expect(p.next?.id).toBe(appeal.cases[0]!.id);
+    for (const c of appeal.cases) bench.record.push(entry(c.id, 'harmless', full(c.id)));
+    p = benchProgress(bench, plans);
+    expect(p.finished).toBe(true);
+    expect(p.sections.at(-1)?.kind).toBe('ending');
   });
 
   it('records the first sitting of a case; later sittings are practice', () => {

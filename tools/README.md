@@ -5,9 +5,9 @@
   plays the case with every skill level and investigation strategy and prints
   win, partial and loss rates.
 - `bench.ts`: Bench mode balance. `node tools/bench.ts --runs 20 [--each]`
-  sits every trial case from the bench with four judge bots (making the judge-alone findings, charging the juries and stepping in too) and prints how
+  sits every trial case from the bench with four judge bots (making the judge-alone findings, charging the juries, stepping in and voting in the Court of Appeal too) and prints how
   often each judge's judgments stand, survive with a harmless error, or are
-  overturned, and how many rulings a trial asks for. It ends with ten bench careers per judge: how many are promoted out of each trial court on time or late.
+  overturned, and how many rulings a trial asks for. It ends with ten bench careers per judge: how many are promoted out of each trial court on time or late, and how many of their Court of Appeal votes got the result right.
 
 - `shots.cjs`: screenshot tour of the text prototype (needs Playwright).
 - `pack.mjs`: compresses the Blender exports in `art/out/tmp/raw/` into `public/proof/` (see `art/README.md`).
