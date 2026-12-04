@@ -44,6 +44,17 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.83.4.0.** Every room's textures fixed: the build
+  script mapped every surface as if it were a side wall, so floors, ceilings,
+  desk tops and back walls showed smeared stripes instead of stone tiles,
+  carpet and wood grain (`art/lib/kit.py`). All nine rooms rebuilt at final
+  quality, and the home screen's two pictures re-rendered from the new
+  Provincial Court. The Court of Appeal room is built and baked
+  (`art/court/appeal.py`): a three-section oak bench for the panel, a
+  limestone wall under a skylight, a lectern between the counsel tables, a
+  seat for the appellant (no dock) and a small witness box for fresh
+  evidence. The game starts using it in the next version.
+
 - **4 December 2026, 0.83.3.0.** 24 new people with faces of their own
   join the shared witness pool (MakeHuman, free, CC0): old, middle-aged and
   young women and men in sweaters, polos, a turtleneck, a shift dress,
