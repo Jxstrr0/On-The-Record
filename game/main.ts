@@ -461,7 +461,19 @@ function bench(): void {
   const career = loadCareer();
   if (!benchOpen(progress(career, CATALOG.plans(career)))) return home();
   const b = (career.bench ??= newBench());
-  renderChambers(app, { bench: b, progress: benchProgress(b, BENCH_PLANS), brief: benchBrief, onSit: sit, onBack: home });
+  const ALL = all(career.path);
+  renderChambers(app, {
+    bench: b,
+    progress: benchProgress(b, BENCH_PLANS),
+    brief: benchBrief,
+    onSit: sit,
+    onBack: home,
+    path: career.path,
+    // the lawyer's mementos come along to chambers, on their own shelf
+    mementos: career.record.map((e) => ALL.find((c) => c.id === e.caseId)?.memento?.id ?? e.memento),
+    // a bound volume for each judgment, in its court's binding
+    judgments: b.record.map((e) => (e.caseId.startsWith(REVIEW_PREFIX) ? 3 : (courtOf(BENCH_PLANS, e.caseId) ?? 1))),
+  });
 }
 
 /** Sit a case from chambers (or pick up the sitting in progress), or hear an appeal from another judge. */

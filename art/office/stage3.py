@@ -12,7 +12,14 @@ corner office at the Crown's offices downtown. The same glass and the same
 view, government beige and ash instead of walnut, the arms of Northmark,
 red-taped files and a name plate on the door.
 
-    python3 art/office/stage3.py [--crown] [--quality preview|full] [--no-bake] [--no-previews] [--only cams] [--manifest-only]
+`--chambers` builds "chambers2" for Bench mode: a King's Bench judge's
+chambers high in the courthouse tower (chambers.py), the Senior Crown's
+beige and ash with a bookcase of bound judgments where the record wall was
+and the judge's gown on a valet stand where the case board stood.
+`--chambers --appeal` builds "chambers3", a Court of Appeal justice's: the
+same, in walnut, with a limestone wall.
+
+    python3 art/office/stage3.py [--crown | --chambers [--appeal]] [--quality preview|full] [--no-bake] [--no-previews] [--only cams] [--manifest-only]
 
 Writes (then run `node tools/pack.mjs`):
     art/out/tmp/raw/court/office3.glb, office3_props.glb, office3_lightmap.png, office3.json
@@ -45,6 +52,7 @@ import desk as desk_things  # noqa: E402  (the laptop, phone, case file)
 import kit  # noqa: E402
 import skyline  # noqa: E402  (the city and river outside)
 import stage1  # noqa: E402  (banker's boxes, Crown files, open-plan desks)
+import chambers  # noqa: E402  (a judge's chambers: the judgments, the gown)
 from corner import shield_outline, star, wave_band  # noqa: E402  (the Northmark arms)
 from provincial import decimate  # noqa: E402
 from stage2 import office_chair, slab, turned, visitor_chair  # noqa: E402
@@ -53,6 +61,10 @@ OUT_GAME = kit.ART / "out" / "tmp" / "raw" / "court"
 OUT_PREVIEW = kit.ART / "out" / "office"
 NAME = "office3"
 CROWN = False
+# Bench mode's chambers (chambers2, chambers3): CROWN is set too in
+# chambers2, for the beige and the shared dressing.
+CHAMBERS = False
+APPEAL = False
 
 QUALITY = stage1.QUALITY
 
@@ -177,6 +189,23 @@ SOFA_Y = (-2.35, -0.65)
 # frame per case there.
 RECORD = {"origin": (-1.25, Y0 + 0.035, 0.95), "width": 3.1, "height": 1.4}
 
+# Chambers (Bench mode): the bookcase of bound judgments takes the record
+# wall's place on the south wall, facing north, between the sofa and the
+# sidelight. Its slots are filled in as it's built, for the manifest.
+JUDGMENTS_AT = (-0.95, Y0, 0.0)
+JUDGMENTS_LEN = 2.7
+judgment_slots: list[tuple[float, float, float]] = []
+# Chambers' view of the room (the chambers screen's court tabs): from by the
+# meeting table, south-west across the room to the arms and the judgments
+ROOM_CAM = ((2.35, 0.95, 1.65), (-2.2, -1.95, 1.15))
+# The gown on its stand, where the case board stood, facing the room (-x)
+ROBE_AT = (2.86, -2.2)
+# A Court of Appeal justice's chambers: walnut, and the west wall in limestone
+APPEAL_MATERIALS = {
+    "accent": {"texture": "marble_01", "tile": 2.6, "tint": "#f0eadf", "roughness": 0.7},
+    "rug_edge": {"color": "#5b2f2b", "roughness": 0.98},
+}
+
 
 def _cam(name, position, target, fov, preview=(900, 1000)):
     return {"name": name, "position": position, "target": target, "fov": fov, "preview": preview}
@@ -212,6 +241,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--quality", choices=list(QUALITY), default="preview")
     p.add_argument("--no-bake", action="store_true")
     p.add_argument("--crown", action="store_true", help="the Senior Crown's office (office3c)")
+    p.add_argument("--chambers", action="store_true", help="a King's Bench judge's chambers (chambers2)")
+    p.add_argument("--appeal", action="store_true", help="with --chambers: a Court of Appeal justice's (chambers3)")
     p.add_argument("--no-previews", action="store_true")
     p.add_argument("--only", help="render just these previews, comma separated")
     p.add_argument("--manifest-only", action="store_true", help="rewrite cameras and objects, keep the last bake")
@@ -308,7 +339,7 @@ def build_desk(b: kit.Builder) -> None:
     for k in range(4):
         xa = -2.2 + k * 0.85
         b.box("steel", (xa + 0.35, xa + 0.5), (cy0 - 0.015, cy0), (0.55, 0.565))
-    if CROWN:
+    if CROWN or CHAMBERS:
         for x, turn in ((-1.8, 4), (-1.45, -6)):
             stage1.crown_files(b, x, (cy0 + cy1) / 2, 0.66, turn)
     else:
@@ -440,14 +471,33 @@ def build_record_wall(b: kit.Builder) -> None:
     b.box("linen", (ox - w / 2 - m + 0.015, ox + w / 2 + m - 0.015), (Y0 + 0.03, Y0 + 0.035), (oz - m + 0.015, oz + h + m - 0.015), skip="n")
 
 
+def build_chambers_dressing(b: kit.Builder) -> None:
+    """Chambers: the bookcase of bound judgments in the record wall's place
+    (the game shelves a volume for each judgment), and the judge's gown on
+    a valet stand where the case board stood."""
+    global judgment_slots
+    at = JUDGMENTS_AT
+    if APPEAL:
+        # the Court of Appeal's limestone on the south wall too, behind the
+        # judgments (the case stands on it)
+        b.box("accent", (X0, SIDELIGHT_X[0] - 0.025), (Y0, Y0 + 0.012), (0, H), skip="nbt")
+        at = (at[0], at[1] + 0.012, at[2])
+    m = chambers.wall_frame(at, (0.0, 1.0))
+    judgment_slots = chambers.judgments_case(b, m, JUDGMENTS_LEN, "walnut", top=2.0, seed=11)
+    # the stand's front (local +y) turned to face west, into the room
+    chambers.robe_stand(b, Matrix.Translation((*ROBE_AT, 0.0)) @ Matrix.Rotation(math.radians(90), 4, "Z"))
+
+
 def build_crown_dressing(b: kit.Builder) -> None:
     """The Senior Crown's office: the arms of Northmark over the sofa, and a
     brass name plate beside the door."""
     place = (
         Matrix.Translation((X0 + 0.04, sum(SOFA_Y) / 2, 1.75))
-        # local x along the wall (-y, as seen from the room), local y up,
-        # the extrusion toward the room (+x)
-        @ Matrix(((0, 0, 1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+        # local x along the wall (+y: left to right as seen from the room),
+        # local y up, the extrusion toward the room (+x). A proper rotation:
+        # with -y here the arms were mirrored and turned inside out, and
+        # drew black in the game.
+        @ Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
         @ Matrix.Scale(0.5, 4)
     )
     b.prism("bronze", shield_outline(), 0.04, place)
@@ -600,9 +650,13 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
             }
             for c in CAMERAS
         ],
-        "objects": [{**o, "at": kit.to_three(o["at"])} for o in OBJECTS],
-        # the record wall faces north (Blender +y, three's -z)
-        "record": {"origin": kit.to_three((ox, oy + 0.01, oz)), "normal": [0, 0, -1], "width": RECORD["width"], "height": RECORD["height"]},
+        "objects": [{**o, "at": kit.to_three(o["at"])} for o in OBJECTS if not (CHAMBERS and o["name"] in ("board", "record"))],
+        **(
+            {"judgments": chambers.manifest_judgments(judgment_slots, (0.0, 1.0))}
+            if CHAMBERS
+            # the record wall faces north (Blender +y, three's -z)
+            else {"record": {"origin": kit.to_three((ox, oy + 0.01, oz)), "normal": [0, 0, -1], "width": RECORD["width"], "height": RECORD["height"]}}
+        ),
         # The bookcase faces east (+x), so the models (which face -y) turn
         # by 90 degrees.
         "mementos": {"file": "mementos_props.glb", "slots": [{"at": kit.to_three(p), "turn": 90} for p in MEMENTO_SLOTS]},
@@ -611,12 +665,32 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
 
 
 def main() -> None:
-    global NAME, CROWN
+    global NAME, CROWN, CHAMBERS, APPEAL
     args = parse_args()
-    if args.crown:
+    if args.crown or (args.chambers and not args.appeal):
         CROWN = True
         NAME = "office3c"
         MATERIALS.update(CROWN_MATERIALS)
+    if args.chambers:
+        CHAMBERS = True
+        NAME = "chambers3" if args.appeal else "chambers2"
+        # the chambers dressing's own materials, plus the Crown's red tape
+        # and brass for the files and the name plate
+        MATERIALS.update(chambers.MATERIALS)
+        if args.appeal:
+            APPEAL = True
+            MATERIALS.update(APPEAL_MATERIALS)
+        # chambers' own view of the room, from by the meeting table: the
+        # arms over the sofa, the judgments by the door
+        CAMERAS.append(_cam("room", ROOM_CAM[0], ROOM_CAM[1], 62, (1280, 720)))
+        for c in CAMERAS:
+            # the record shot looks at the judgments' shelves, a little lower;
+            # the board shot at the gown
+            if c["name"] == "record":
+                c["target"] = (JUDGMENTS_AT[0], Y0, 1.25)
+                c["position"] = (JUDGMENTS_AT[0], 0.6, 1.6)
+            if c["name"] == "board":
+                c["target"] = (ROBE_AT[0], ROBE_AT[1], 1.2)
     if args.manifest_only:
         old = json.loads((OUT_GAME / f"{NAME}.json").read_text())
         write_manifest(old["quality"], old["baked"], QUALITY[old["quality"]], old["lightmapScale"])
@@ -635,9 +709,12 @@ def main() -> None:
     build_desk(b)
     build_furniture(b)
     build_bookcase(b)
-    build_board(b)
-    build_record_wall(b)
-    if CROWN:
+    if CHAMBERS:
+        build_chambers_dressing(b)
+    else:
+        build_board(b)
+        build_record_wall(b)
+    if CROWN or CHAMBERS:
         build_crown_dressing(b)
     room = b.finish(NAME)
     extras = build_extras()
@@ -655,7 +732,7 @@ def main() -> None:
         scale = kit.bake_lightmap(room, [extras, view], q["size"], q["margin"], OUT_GAME, NAME)
     room.data.uv_layers.active = room.data.uv_layers["uv0"]
     kit.export_glb(OUT_GAME / f"{NAME}.glb", [room, extras, view])
-    if not CROWN:
+    if not CROWN and not CHAMBERS:
         kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props, normals=True)
     write_manifest(args.quality, not args.no_bake, q, scale)
 

@@ -26,3 +26,24 @@ describe('officeRoom', () => {
     }
   });
 });
+
+describe('roomFor (the set behind the menus)', () => {
+  it("gives Bench mode's chambers a room for each court, whatever the lawyer's path", async () => {
+    const { roomFor } = await import('../game/ui/scene.ts');
+    for (const path of ['defence', 'crown'] as const) {
+      expect([1, 2, 3].map((stage) => roomFor({ room: 'chambers', shot: 'wide', path, stage }))).toEqual(['chambers1', 'chambers2', 'chambers3']);
+      expect(roomFor({ room: 'office', shot: 'wide', path, stage: 2 })).toBe(officeRoom(path, 2));
+    }
+  });
+
+  it('has each chambers built and packed, with the bound judgments’ shelves and no record wall', async () => {
+    const { readFileSync } = await import('node:fs');
+    for (const room of ['chambers1', 'chambers2', 'chambers3']) {
+      const m = JSON.parse(readFileSync(`public/proof/court/${room}.json`, 'utf8')) as { record?: unknown; judgments?: { slots: unknown[] }; cameras: { name: string }[] };
+      expect(m.record, room).toBeUndefined();
+      // room enough for every judgment a bench career gives, and more
+      expect(m.judgments?.slots.length ?? 0, room).toBeGreaterThan(100);
+      for (const shot of ['room', 'desk', 'record']) expect(m.cameras.some((c) => c.name === shot), `${room} ${shot}`).toBe(true);
+    }
+  });
+});

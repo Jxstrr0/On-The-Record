@@ -22,7 +22,10 @@ export interface OfficeObject {
 
 interface OfficeManifest extends RoomManifest {
   objects: OfficeObject[];
-  record: { origin: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
+  /** The record wall (the lawyer's offices; chambers have the judgments instead). */
+  record?: { origin: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
+  /** Chambers (art/office/chambers.py): a place on the shelves for each bound judgment, filled in order, the way their spines face, and the volume's size. */
+  judgments?: { slots: THREE.Vector3Tuple[]; normal: THREE.Vector3Tuple; size: THREE.Vector3Tuple };
   /** Places on the shelves for mementos, filled in order (art/office/mementos.py). */
   mementos?: { file: string; slots: { at: THREE.Vector3Tuple; turn: number }[] };
   /** Where the firm's name goes on the reception wall (the stage 4 suite only). */
@@ -30,6 +33,14 @@ interface OfficeManifest extends RoomManifest {
   /** The staff's seats at their desks, by staff id (the stage 4 suite only). */
   marks?: Record<string, Mark>;
 }
+
+/** One bound judgment on the chambers shelves: the court it was given in (1 to 3). */
+export interface Volume {
+  court: number;
+}
+
+/** Each court's binding (navy, oxblood, slate), with a gilt band. */
+const BINDING = ['#22324f', '#5e2622', '#2a2a30'];
 
 /** One framed result on the record wall. */
 export interface Frame {
@@ -72,6 +83,7 @@ export class OfficeView {
   private disposed = false;
   private frames = new THREE.Group();
   private shelf = new THREE.Group();
+  private volumes = new THREE.Group();
   private sign: THREE.Mesh | null = null;
   private staff = new Map<string, Person>();
   /** What each of the staff is doing at their desk (staff-life.ts). */
@@ -101,7 +113,7 @@ export class OfficeView {
     this.renderer = makeRenderer(canvas);
     for (const c of manifest.cameras) this.cams.set(c.name, c);
     this.scene.background = new THREE.Color('#b9c6d6');
-    this.scene.add(this.frames, this.shelf);
+    this.scene.add(this.frames, this.shelf, this.volumes);
     this.resize = new ResizeObserver(() => this.fit());
     this.resize.observe(el);
     canvas.addEventListener('click', (e) => this.tap(e));
@@ -210,6 +222,7 @@ export class OfficeView {
     }
     this.frames.clear();
     const rec = this.manifest.record;
+    if (!rec) return;
     const cols = 4;
     const fw = 0.46;
     const fh = 0.35;
@@ -234,6 +247,42 @@ export class OfficeView {
       // a slight hand-hung tilt
       mesh.rotateZ(((i * 37) % 5 - 2) * 0.004);
       this.frames.add(mesh);
+    });
+    this.dirty = true;
+  }
+
+  /**
+   * Chambers: shelve a bound volume for each judgment, in order, each in its
+   * court's binding with a gilt band. Does nothing in a room without the
+   * judgments' shelves. More judgments than places fill every place.
+   */
+  setJudgments(vols: Volume[]): void {
+    const spec = this.manifest.judgments;
+    // each shelving makes its own volumes and materials: let the last go
+    this.volumes.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+    });
+    this.volumes.clear();
+    if (!spec) return;
+    const [w, h, d] = spec.size;
+    const normal = new THREE.Vector3(...spec.normal);
+    const gilt = new THREE.MeshStandardMaterial({ color: '#b39352', roughness: 0.35, metalness: 0.3 });
+    const cloth = BINDING.map((color) => new THREE.MeshStandardMaterial({ color, roughness: 0.6 }));
+    vols.slice(0, spec.slots.length).forEach((v, i) => {
+      const at = spec.slots[i]!;
+      // a little variety in height, as bound volumes have
+      const vh = h * (1 - ((i * 7) % 5) * 0.012);
+      const book = new THREE.Mesh(new THREE.BoxGeometry(w * 0.94, vh, d), cloth[Math.min(2, Math.max(0, v.court - 1))]!);
+      book.position.set(at[0], at[1] + vh / 2, at[2]);
+      book.lookAt(book.position.clone().add(normal));
+      // the gilt band across the spine, near the top
+      const band = new THREE.Mesh(new THREE.BoxGeometry(w * 0.96, 0.014, 0.004), gilt);
+      band.position.set(0, vh / 2 - 0.045, d / 2 + 0.001);
+      book.add(band);
+      this.volumes.add(book);
     });
     this.dirty = true;
   }
