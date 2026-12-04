@@ -3,6 +3,7 @@
 // the result as its own page for now. With 3D off the same panels sit on a
 // plain backdrop. The rules underneath (game/rules/caserun.ts) are the same.
 
+import { debrief, isEmpty, type Debrief } from '../rules/debrief.ts';
 import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
@@ -890,6 +891,7 @@ export class PlayScreen {
     const body = el('div', { class: 'drawer__body' });
     if (which === 'record') {
       body.append(el('p', { class: 'board__intro' }, t.panel ? 'What the trial record holds. Only answers it supports land.' : 'What the court has heard. Only points on the record land in a closing.'), this.recordList(t));
+      if (!t.panel) body.append(...this.closingCheck(t));
     } else if (which === 'board') {
       const board = el('div', { class: 'board' });
       this.drawBoard(board, t);
@@ -1264,13 +1266,15 @@ export class PlayScreen {
           const id = (c.action as { ids: string[] }).ids[0] as string;
           const on = this.picks.has(id);
           const order = on ? [...this.picks].indexOf(id) + 1 : 0;
-          parts.push(
-            this.move(on && t.panel ? String(order) : null, c.label, '', () => {
-              if (on) this.picks.delete(id);
-              else if (this.picks.size < ap) this.picks.add(id);
-              this.drawMoves(t);
-            }, on),
-          );
+          const b = this.move(on && t.panel ? String(order) : null, c.label, '', () => {
+            if (on) this.picks.delete(id);
+            else if (this.picks.size < ap) this.picks.add(id);
+            this.drawMoves(t);
+          }, on);
+          // Each argument says whether it's on the record, and what's missing if
+          // not (playtest round 1, finding 1): the rule stays, the surprise goes.
+          b.querySelector('.move__label')?.append(this.closingStatus(t, this.c.closing.find((pt) => pt.id === id)?.needs, true));
+          parts.push(b);
         }
         foot = this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary');
         break;
@@ -1362,6 +1366,42 @@ export class PlayScreen {
     }
     const tag = c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
     return this.move(tag, c.label, c.cost ? cost(c.cost) : '', () => this.act(c.action));
+  }
+
+  /** A record id in words, for what an argument still needs, matching the record list: "Lorraine Becker · Her glasses". */
+  private needName(id: string): string {
+    const [kind, ref] = id.split(':') as [string, string];
+    const w = this.c.witnesses.find((x) => x.direct.some((d) => d.id === ref) || x.cross.some((d) => d.id === ref));
+    const line = w?.direct.find((d) => d.id === ref) ?? w?.cross.find((d) => d.id === ref);
+    if (kind === 'said' && w && line) return `${this.name(w.id)} · ${line.topic}`;
+    if (kind === 'impeached' && w && line) return `${this.name(w.id)} impeached · ${line.topic}`;
+    if (kind === 'exhibit') return `Exhibit · ${this.c.evidence.find((e) => e.id === ref)?.name ?? ref}`;
+    if (kind === 'broken') return `${this.name(ref)} breaking down`;
+    if (kind === 'granted') return 'The motion granted';
+    return id;
+  }
+
+  /**
+   * "✓ On the record", or "Not yet. Needs ..." for a closing argument. At
+   * closing (`final`) a missing piece can't come any more, so it says the
+   * argument would backfire. Words and a mark, never colour alone.
+   */
+  private closingStatus(t: Trial, needs: string[] | undefined, final: boolean): HTMLElement {
+    const missing = (needs ?? []).filter((n) => !t.state.record.includes(n));
+    if (!missing.length) return el('span', { class: 'move__status move__status--on' }, '✓ On the record');
+    const what = missing.map((n) => this.needName(n)).join('; ');
+    return el('span', { class: 'move__status move__status--off' }, final ? `Not on the record, so it would backfire. Needs ${what}` : `Not yet. Needs ${what}`);
+  }
+
+  /** The record drawer's list of your closing arguments and what each still needs. */
+  private closingCheck(t: Trial): HTMLElement[] {
+    const mine = this.c.closing.filter((pt) => pt.party === t.player && t.earnable(t.player, pt.needs));
+    if (!mine.length) return [];
+    return [
+      el('h3', { class: 'drawer__h' }, 'Your closing arguments'),
+      el('p', { class: 'board__intro' }, 'From what you found. Each lands only once what it needs is on the record.'),
+      el('ul', { class: 'closing-check' }, ...mine.map((pt) => el('li', {}, el('span', {}, pt.label), this.closingStatus(t, pt.needs, false)))),
+    ];
   }
 
   private recordList(t: Trial): HTMLElement {
@@ -1506,6 +1546,12 @@ export class PlayScreen {
         : el('p', { class: 'verdict__note' }, 'Nobody had much to say.'),
     );
 
+    // ---- page 4: what you missed (playtest round 1, finding 9) ----
+    // Part of the way through after a loss; a button after a win or partial.
+    const missed = r.via === 'trial' && s.trial ? debrief(this.c, s) : null;
+    const loss = !!missed && r.outcome === 'loss';
+    const fourth = missed ? this.debriefPage(missed) : null;
+
     // ---- the panel, its pages and buttons ----
     const panel = el('section', { class: 'verdict glass', 'aria-label': 'The result' });
     const nav = el('div', { class: 'verdict__nav' });
@@ -1529,25 +1575,32 @@ export class PlayScreen {
     const draw = () => {
       const page = this.resultPage;
       panel.dataset.page = String(page);
+      // After a loss the pages run verdict, landed, said, missed; otherwise
+      // "What you missed" (page 3) is an extra a button opens from page 2.
+      const last = loss ? 3 : 2;
       const back = this.button('‹ Back', () => go(page - 1), 'btn btn--set only-narrow');
-      const next = this.button(page === 0 ? 'How it landed ›' : 'What they said ›', () => go(page + 1), 'btn btn--primary only-narrow');
-      const wideToggle = this.button(page === 2 ? '‹ The verdict' : 'What they said ›', () => go(page === 2 ? 0 : 2), 'btn btn--set only-wide');
+      const next = this.button(page === 0 ? 'How it landed ›' : page === 1 ? 'What they said ›' : 'What you missed ›', () => go(page + 1), 'btn btn--primary only-narrow');
+      const toMissed = loss && page === 2;
+      const wideToggle = this.button(toMissed ? 'What you missed ›' : page >= 2 ? '‹ The verdict' : 'What they said ›', () => go(toMissed ? 3 : page >= 2 ? 0 : 2), 'btn btn--set only-wide');
+      const optional = missed && !loss && page === 2 ? this.button('What you missed', () => go(3), 'btn btn--set') : null;
       const home = this.button('Back to your docket', quit, 'btn btn--primary');
       const replay = this.button('Play again', again, 'btn btn--set');
+      const homeHere = page === 3 || (page === 2 && !loss);
       // On a phone: page by page, the way home on the last page. On a PC: always there.
       nav.replaceChildren(
-        el('div', { class: 'verdict__dots only-narrow', 'aria-hidden': 'true' }, ...[0, 1, 2].map((i) => el('i', { class: i === page ? 'on' : '' }))),
+        el('div', { class: 'verdict__dots only-narrow', 'aria-hidden': 'true' }, ...Array.from({ length: last + 1 }, (_, i) => el('i', { class: i === page ? 'on' : '' }))),
         el(
           'div',
           { class: 'verdict__buttons' },
           page > 0 ? back : null,
-          page < 2 ? next : null,
+          page < last ? next : null,
           wideToggle,
-          el('span', { class: page === 2 ? 'verdict__home' : 'verdict__home only-wide' }, home, replay),
+          optional,
+          el('span', { class: homeHere ? 'verdict__home' : 'verdict__home only-wide' }, home, replay),
         ),
       );
     };
-    panel.append(el('div', { class: 'verdict__pages' }, first, second, third), nav);
+    panel.append(el('div', { class: 'verdict__pages' }, first, second, third, fourth), nav);
     draw();
 
     const step = r.via === 'trial' ? (appeal ? 'Decision' : 'Verdict') : 'Result';
@@ -1560,6 +1613,38 @@ export class PlayScreen {
       panel,
     );
     this.root.replaceChildren(page);
+  }
+
+  /** The "What you missed" page: the mentor's short debrief (game/rules/debrief.ts). */
+  private debriefPage(d: Debrief): HTMLElement {
+    const section = (title: string, items: (string | Node)[][], more: number) =>
+      items.length
+        ? [
+            el('h3', { class: 'debrief__h' }, title),
+            el('ul', { class: 'debrief__list' }, ...items.map((parts) => el('li', {}, ...parts)), more ? el('li', { class: 'debrief__more' }, `and ${more} more`) : null),
+          ]
+        : [];
+    const page = el(
+      'div',
+      { class: 'verdict__page verdict__page--3 debrief' },
+      el('p', { class: 'kicker' }, 'What you missed'),
+      el('p', { class: 'verdict__note' }, isEmpty(d) ? 'A clean run: nothing that mattered was left on the table.' : 'A few things to look at before the next one.'),
+      ...section('Leads you never followed', d.leads.map((l) => [l.label]), d.more.leads),
+      ...section(
+        this.c.court === 'appeal' ? 'Submissions the record never supported' : 'Arguments that never got on the record',
+        d.arguments.map((a) => [el('b', {}, a.point.label), el('span', { class: 'debrief__why' }, `Needed ${a.missing.map((n) => this.needName(n)).join('; ')}`)]),
+        d.more.arguments,
+      ),
+      ...section(
+        'Impeachments you never used',
+        d.impeachments.map((m) => [
+          el('b', {}, `${this.name(m.witness)}: ${m.line.topic}`),
+          el('span', { class: 'debrief__why' }, m.found ? 'You had what it needs; it was never put to them.' : "It needed something you didn't find."),
+        ]),
+        d.more.impeachments,
+      ),
+    );
+    return page;
   }
 
   /** How each justice voted, and who dissented. */

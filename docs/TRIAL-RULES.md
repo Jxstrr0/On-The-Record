@@ -59,7 +59,7 @@ change is logged with why (`kind: 'tally'`), so the trial screen can show
 | Enter exhibit | 1 | Put evidence on the record. The right witness must be on the stand. |
 | Impeach | 2 | Confront the witness with a prior statement or an exhibit found in investigation. Only after they've said the thing it contradicts, in their own testimony. Big swing, credibility drops, and part of everything they said earlier is taken back. |
 | Pin | 1 | Cross only, player only. When you hold an impeachment but the other side never asked the question it needs, ask it yourself: the witness gives the answer they'd have given on direct, it goes on the record, and the impeachment opens (playtest round 1, finding 3). Shown with a "Pin" tag. |
-| Object | 1 | Before the answer: pick the ground (hearsay, relevance, leading, speculation). Right ground: sustained, the answer is struck (+1 patience). Wrong ground or a proper question: overruled, −5 patience. |
+| Object | 1 | Before the answer: pick the ground (hearsay, relevance, leading, speculation). Right ground: sustained, the answer is struck (+1 patience). Wrong ground or a proper question: overruled, −5 patience (−3 in stage 1, where players learn the grounds). The judge gives a one-line reason after every ruling (`REASON` in `game/rules/stock.ts`). |
 | Recess | 3 | Once per trial, while your own witness is on the stand: +40 composure. |
 | Rest | 0 | End your part of the phase early. Each unused AP banks +2 patience. |
 
@@ -68,7 +68,8 @@ contradiction the writer gave them. **Credibility** scales how much their
 answers move the board.
 
 A struck improper question is used up, but a proper version of it (same
-group) can still be asked. When an answer covers the same ground as another
+group) can still be asked. That's the risk of leading your own witness: a
+bigger effect if it gets through, a wasted AP if it doesn't. When an answer covers the same ground as another
 question in its group, that question goes, and the log says so ("... is
 covered: same ground as that answer.").
 
@@ -79,9 +80,21 @@ play either way.
 **Nothing vanishes without a word.** The log says when a side has no
 actions left to cross-examine, and when a side has no witnesses to call. A
 closing argument shows only if the player could have proved it (everything
-it needs is on the record or comes from something they found), and a motion
-the player's notes don't back yet says so before they bring it. That's the risk of leading your own witness: a
-bigger effect if it gets through, a wasted AP if it doesn't.
+it needs is on the record or comes from something they found), and each one
+is marked "On the record" or "Not yet" with what's missing, at closing and in
+the On the record drawer during the trial (Kelbo chose this over letting an
+exhibit count, 4 December 2026). A motion the player's notes don't back yet
+says so before they bring it.
+
+**The client's own story.** In a criminal trial, not calling the accused
+costs nothing: silence can't count against them. But every defence file has
+at least one closing argument that needs the client's own testimony, so
+calling them is a real choice between that argument and the risk of the
+Crown's cross (Kelbo, 4 December 2026).
+
+After a trial, a "What you missed" page (`game/rules/debrief.ts`) lists leads
+never followed, arguments that never got on the record and impeachments never
+used. It follows a loss and is a button after a win or partial.
 
 ## Playing the Crown
 

@@ -36,6 +36,8 @@ export const TUNING = {
     max: 100,
     /** Lost for an objection the judge overrules (scaled up by strictness). */
     wrongObjection: 5,
+    /** The same in stage 1, where players learn the grounds (playtest round 1, finding 6). */
+    wrongObjectionStage1: 3,
     /** Gained when an objection is sustained. */
     goodObjection: 1,
     /** Lost for a question that moves nothing. */

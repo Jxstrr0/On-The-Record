@@ -1383,6 +1383,19 @@
       ]
     },
     {
+      "id": "p-first-words",
+      "party": "defence",
+      "label": "Somebody's been in it",
+      "issue": "knew",
+      "delta": -3,
+      "needs": [
+        "said:te-words"
+      ],
+      "lines": [
+        "s4-02a.closing.player.07"
+      ]
+    },
+    {
       "id": "c-words",
       "party": "claim",
       "label": "The lie at the table",
@@ -2284,6 +2297,11 @@
       "id": "s4-02a.closing.player.06",
       "speaker": "player",
       "text": "Six hours in a locker that doesn't lock, and a seal number that changed on the way to the lab. The Crown has to prove what it tested."
+    },
+    {
+      "id": "s4-02a.closing.player.07",
+      "speaker": "player",
+      "text": "Her first words at that table, twenty hours awake, with a brick in front of her: that's not my bag, that's not how I packed it, somebody's been in it. Those are not the words of someone who knew."
     },
     {
       "id": "s4-02a.closing.duquette.01",

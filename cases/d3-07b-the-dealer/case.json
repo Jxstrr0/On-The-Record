@@ -929,6 +929,20 @@
       ]
     },
     {
+      "id": "p-candour",
+      "party": "defence",
+      "label": "He told you the hard part too",
+      "issue": "cause",
+      "delta": -3,
+      "needs": [
+        "said:boy-sold",
+        "said:boy-stronger"
+      ],
+      "lines": [
+        "d3-07b.closing.player.05"
+      ]
+    },
+    {
       "id": "c-sale",
       "party": "claim",
       "label": "Four pills",
@@ -1538,6 +1552,11 @@
       "id": "d3-07b.closing.player.04",
       "speaker": "player",
       "text": "Jory's fentanyl was two days old and mostly gone."
+    },
+    {
+      "id": "d3-07b.closing.player.05",
+      "speaker": "player",
+      "text": "He told you the truth about Friday when it hurt him: four pills, fentanyl, sold as 80s. So believe him about Saturday. Asked for something stronger, he said no, and he said be careful."
     },
     {
       "id": "d3-07b.closing.crake.01",

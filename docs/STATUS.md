@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Appeals heard in the Court of Appeal, with its four justices in 3D, counsel at the lectern and fresh evidence from the witness box (0.84.0.0). The stage 4 suite, the player's own firm on the top floor: the corner office over Carrow, the boardroom, four staff desks and reception with the firm's name on the wall (0.85.0.0). The staff the player has hired sit at their desks in 3D (0.86.0.0). Carpets that read as carpet, and the game's colours matching the art build (0.86.1.0). Each jury case seats its own twelve jurors from 39 lighter copies of the pool bodies, in their own colours, and everyone seated sits in their chair instead of perching on it (0.87.0.0). Next: slimmer MakeHuman bodies |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Appeals heard in the Court of Appeal, with its four justices in 3D, counsel at the lectern and fresh evidence from the witness box (0.84.0.0). The stage 4 suite, the player's own firm on the top floor: the corner office over Carrow, the boardroom, four staff desks and reception with the firm's name on the wall (0.85.0.0). The staff the player has hired sit at their desks in 3D (0.86.0.0). Carpets that read as carpet, and the game's colours matching the art build (0.86.1.0). Each jury case seats its own twelve jurors from 39 lighter copies of the pool bodies, in their own colours, and everyone seated sits in their chair instead of perching on it (0.87.0.0). MakeHuman people and jurors build on GitHub like the rooms (0.88.1.0) |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -33,7 +33,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
-| Voice (key moments, silent player) | Recorded (0.88.1.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the first four stage 3 cases (`c3-01a` to `c3-02b`), 1,306 files on the asset host. Recording continues in play order (stage 3, its second chances, then stage 4) with December's credits, stopping about 2,000 short of the limit. Plan and how-to: `docs/VOICE.md` |
+| Voice (key moments, silent player) | Recorded (0.89.2.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the first four stage 3 cases (`c3-01a` to `c3-02b`), 1,306 files on the asset host. Recording continues in play order (stage 3, its second chances, then stage 4) with December's credits, stopping about 2,000 short of the limit. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
 
@@ -44,7 +44,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **4 December 2026, 0.88.1.0.** Voice: 580 more key-moment files with
+- **4 December 2026, 0.89.2.0.** Voice: 580 more key-moment files with
   December's credits (53,744 credits, `eleven_v4`): the rest of stage 2
   (`c2-03` to `c2-10`, `d2-06` to `d2-10`), the second-chance files
   `sc1-01` and `sc1-02`, and stage 3's first four cases (`c3-01a` to
@@ -54,6 +54,31 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   case writers: the shared line `stock.crake.call.hask` is written "Det.
   Sgt." in one case and "Detective Sergeant" in another; the recording says
   the full rank and its captions follow the game's text.
+
+- **4 December 2026, 0.89.1.0.** The client's own story (Kelbo's fifth pick
+  from the playtest). Staying silent still costs the accused nothing, but 22
+  defence files that had no argument resting on the client's testimony now
+  have one, written from what the client says on the stand (d1-01's "A
+  temper, not a plan", for example). Win rates for the bots didn't move; the
+  one that did, s4-05a, has its new argument at −2 instead of −3. A test
+  keeps every future defence file the same way.
+
+- **4 December 2026, 0.89.0.0.** Four of the playtest's design calls, as
+  Kelbo chose them. Closing arguments say "On the record" or "Not yet" with
+  what's missing, at closing and in the On the record drawer. The judge gives
+  a one-line reason after every ruling (text only, nothing to record), and a
+  wrong objection costs 3 patience in stage 1 instead of 5 (the bots' win
+  rates on all 16 stage 1 files didn't move). A "What you missed" page
+  follows a loss (a button after a win). A phone held sideways shows "Turn
+  your phone upright", and the installed app locks upright on phones. The fifth
+  pick, the client's own story, followed in 0.89.1.0.
+
+- **4 December 2026, 0.88.1.0.** MakeHuman people build on GitHub. Build 3D
+  gains two jobs: `makehuman` (every MakeHuman person: the staff, the
+  justices, the MakeHuman pool) and `jurors` (all 39 jurors). Each installs
+  MPFB and the CC0 asset packs with `setup_makehuman.py` (pinned and
+  checked) first. Thinning MakeHuman clothes to make the files smaller was
+  tried and dropped: about 11% smaller, with a visible seam at the collar.
 - **4 December 2026, 0.88.0.0.** Playtest round 1 fixes (defence path,
   findings in Kelbo's report). New **Pin** move: when you hold an
   impeachment but the Crown never asked the question it needs, ask it

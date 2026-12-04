@@ -1218,6 +1218,19 @@
       ]
     },
     {
+      "id": "d-temper",
+      "party": "defence",
+      "label": "A temper, not a plan",
+      "issue": "intent",
+      "delta": -3,
+      "needs": [
+        "said:dupuis-feud"
+      ],
+      "lines": [
+        "d1-01.closing.player.10"
+      ]
+    },
+    {
       "id": "k-knows",
       "party": "claim",
       "label": "She has known him since he was a child",
@@ -1977,6 +1990,11 @@
       "id": "d1-01.closing.player.09",
       "speaker": "player",
       "text": "A stone chip, lower left, since November. Minus thirty-eight, truck unplugged. Glass does what glass does."
+    },
+    {
+      "id": "d1-01.closing.player.10",
+      "speaker": "player",
+      "text": "Tyler told you himself: Mr. Szabo parks across his family's driveway, and once, he lost his temper. Words said in anger are not a plan."
     },
     {
       "id": "d1-01.closing.crake.01",

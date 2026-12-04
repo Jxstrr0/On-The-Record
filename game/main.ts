@@ -26,6 +26,20 @@ import { setScene } from './ui/scene.ts';
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
 
+/**
+ * The installed app on a phone stays upright (playtest round 1, finding 10).
+ * Only when it runs full screen from the home screen, and only on a phone
+ * (shorter side under 600 px), so tablets and PCs turn freely. Browsers that
+ * can't lock just say no, and the "Turn your phone upright" message covers them.
+ */
+function lockUpright(): void {
+  const installed = window.matchMedia('(display-mode: standalone)').matches;
+  const phone = Math.min(window.screen.width, window.screen.height) < 600;
+  const orientation = window.screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+  if (installed && phone && typeof orientation?.lock === 'function') orientation.lock('portrait').catch(() => {});
+}
+lockUpright();
+
 /** Every case a career on this path can open (its stages, both files of each slot, second-chance files, packs). */
 const all = (path: CareerPath): CaseFile[] => CATALOG.all(path);
 

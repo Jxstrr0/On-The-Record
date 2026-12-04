@@ -61,5 +61,16 @@ project files (`ontherecord/menus/`).
 - Leads a scene just opened carry a "New" tag and sort first on the board
   (the tab reads "Leads · new"). Leaving investigation with days and leads
   left asks first.
+- Closing arguments carry a status line (`.move__status`): "✓ On the record"
+  or what's still missing. The On the record drawer lists your closing
+  arguments the same way during the trial (`closingCheck`).
+- After a trial the result has a fourth page, "What you missed"
+  (`debriefPage`): after a loss it's part of the way through (verdict, how it
+  landed, what they said, what you missed); after a win or partial it's a
+  button on the last page.
+- A phone held sideways (landscape, under 500 px tall, touch) sees "Turn your
+  phone upright to play" (`.turn` in `index.html`) instead of the game. The
+  installed app on a phone also locks upright (`lockUpright` in
+  `game/main.ts`). Tablets and PCs turn freely.
 - A screen that isn't on the set yet calls `setScene(null)` (see
   `game/main.ts`).

@@ -946,6 +946,19 @@
       ]
     },
     {
+      "id": "p-every-guide",
+      "party": "defence",
+      "label": "Same as every guide",
+      "issue": "manner",
+      "delta": -3,
+      "needs": [
+        "said:ahl-line"
+      ],
+      "lines": [
+        "d3-08a.closing.player.05"
+      ]
+    },
+    {
       "id": "c-bay",
       "party": "claim",
       "label": "The busiest bay",
@@ -1561,6 +1574,11 @@
       "id": "d3-08a.closing.player.04",
       "speaker": "player",
       "text": "His own client told you: lifejackets on, slowing for every boat. That's not a reckless man."
+    },
+    {
+      "id": "d3-08a.closing.player.05",
+      "speaker": "player",
+      "text": "Down the middle of the lake, well off both shores, at running speed. The same line every guide on that water runs, and the one he's run since he was twenty-seven."
     },
     {
       "id": "d3-08a.closing.achterberg.01",

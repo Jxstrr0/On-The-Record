@@ -1100,6 +1100,19 @@
       ]
     },
     {
+      "id": "p-dead-men",
+      "party": "defence",
+      "label": "Dead men don't pay",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:tra-money"
+      ],
+      "lines": [
+        "d3-07a.closing.player.06"
+      ]
+    },
+    {
       "id": "c-words",
       "party": "claim",
       "label": "His own words",
@@ -1824,6 +1837,11 @@
       "id": "d3-07a.closing.player.05",
       "speaker": "player",
       "text": "If you find it was Danh, and you shouldn't, it was one blow in a drunken scuffle. That isn't murder."
+    },
+    {
+      "id": "d3-07a.closing.player.06",
+      "speaker": "player",
+      "text": "Wes Kalinowski owed Danh three thousand dollars. Danh said it plainly: dead men don't pay. He needed Wes alive."
     },
     {
       "id": "d3-07a.closing.duquette.01",
