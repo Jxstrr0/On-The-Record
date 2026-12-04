@@ -674,6 +674,20 @@
             "planned": -1,
             "killed": -1
           }
+        },
+        {
+          "id": "pr-bench-leaving",
+          "kind": "question",
+          "topic": "What other neighbours said about Della leaving",
+          "lines": [
+            "s4-05a.bench.player.01",
+            "s4-05a.bench.prystupa.01"
+          ],
+          "effects": {
+            "dead": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -753,6 +767,20 @@
           "effects": {
             "killed": -2
           }
+        },
+        {
+          "id": "en-bench-coach",
+          "kind": "question",
+          "topic": "Whether Della could have been on the coach",
+          "lines": [
+            "s4-05a.bench.player.02",
+            "s4-05a.bench.engquist.01"
+          ],
+          "effects": {
+            "dead": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -929,6 +957,21 @@
           "effects": {
             "killed": 1
           }
+        },
+        {
+          "id": "lo-bench-twice",
+          "kind": "question",
+          "topic": "Why he asked her twice about the parka",
+          "lines": [
+            "s4-05a.bench.crake.02",
+            "s4-05a.bench.lowry.01"
+          ],
+          "effects": {
+            "killed": 4,
+            "planned": 2
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -992,6 +1035,20 @@
           "effects": {
             "killed": 1
           }
+        },
+        {
+          "id": "kv-bench-shop",
+          "kind": "question",
+          "topic": "What the detail shop staff said about the cab",
+          "lines": [
+            "s4-05a.bench.crake.01",
+            "s4-05a.bench.kovach.01"
+          ],
+          "effects": {
+            "killed": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -2531,6 +2588,46 @@
       "id": "s4-05a.outcome.crake.04",
       "speaker": "crake",
       "text": "Twenty-five years, Counsel, and her daughter still has nowhere to put flowers."
+    },
+    {
+      "id": "s4-05a.bench.crake.01",
+      "speaker": "crake",
+      "text": "What did the detail shop staff tell you about the cab when it came in?"
+    },
+    {
+      "id": "s4-05a.bench.kovach.01",
+      "speaker": "kovach",
+      "text": "That it smelled like a butcher's. One of them said that."
+    },
+    {
+      "id": "s4-05a.bench.crake.02",
+      "speaker": "crake",
+      "text": "Why do you think Mr. Gunnarson asked you twice about a woman in a grey parka?"
+    },
+    {
+      "id": "s4-05a.bench.lowry.01",
+      "speaker": "lowry",
+      "text": "So I'd remember him asking, maybe. I've wondered."
+    },
+    {
+      "id": "s4-05a.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other neighbours tell you about Della, afterwards?"
+    },
+    {
+      "id": "s4-05a.bench.prystupa.01",
+      "speaker": "prystupa",
+      "text": "One said she'd talked about leaving for good, that summer."
+    },
+    {
+      "id": "s4-05a.bench.player.02",
+      "speaker": "player",
+      "text": "Could Mrs. Gunnarson have been on that overnight coach, do you think?"
+    },
+    {
+      "id": "s4-05a.bench.engquist.01",
+      "speaker": "engquist",
+      "text": "It's possible. The coach passed through the same wedge."
     }
   ]
 }

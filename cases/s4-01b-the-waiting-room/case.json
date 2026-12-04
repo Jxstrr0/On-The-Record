@@ -773,6 +773,20 @@
             "doctor": -3,
             "triage": -3
           }
+        },
+        {
+          "id": "bo-bench-parttime",
+          "kind": "question",
+          "topic": "Whether she could work part-time",
+          "lines": [
+            "s4-01b.bench.marr.02",
+            "s4-01b.bench.boateng.01"
+          ],
+          "effects": {
+            "career": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -855,6 +869,20 @@
           "effects": {
             "triage": 2
           }
+        },
+        {
+          "id": "eb-bench-others",
+          "kind": "question",
+          "topic": "What other triage nurses said about the chart",
+          "lines": [
+            "s4-01b.bench.player.01",
+            "s4-01b.bench.ebbels.01"
+          ],
+          "effects": {
+            "triage": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -1025,6 +1053,21 @@
             "doctor": 2,
             "triage": 2
           }
+        },
+        {
+          "id": "tu-bench-admitted",
+          "kind": "question",
+          "topic": "What would have happened had she been admitted",
+          "lines": [
+            "s4-01b.bench.player.02",
+            "s4-01b.bench.thursby.01"
+          ],
+          "effects": {
+            "doctor": 4,
+            "triage": 2
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -2071,6 +2114,36 @@
       "id": "s4-01b.outcome.marr.03",
       "speaker": "marr",
       "text": "Counsel. For what it's worth, I'd have hated to be the one telling her."
+    },
+    {
+      "id": "s4-01b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other triage nurses say about Mrs. Sabourin's chart, afterwards?"
+    },
+    {
+      "id": "s4-01b.bench.ebbels.01",
+      "speaker": "ebbels",
+      "text": "One said she'd have sent her straight to a bed with those symptoms."
+    },
+    {
+      "id": "s4-01b.bench.player.02",
+      "speaker": "player",
+      "text": "What do you think would have happened if she'd been admitted that night?"
+    },
+    {
+      "id": "s4-01b.bench.thursby.01",
+      "speaker": "thursby",
+      "text": "Possibly we catch it early. I can't say more than possibly."
+    },
+    {
+      "id": "s4-01b.bench.marr.02",
+      "speaker": "marr",
+      "text": "Could Mrs. Sabourin go back to work part-time, do you think?"
+    },
+    {
+      "id": "s4-01b.bench.boateng.01",
+      "speaker": "boateng",
+      "text": "A few hours, maybe. I'd like to think so."
     }
   ]
 }

@@ -664,6 +664,20 @@
           "effects": {
             "cause": -2
           }
+        },
+        {
+          "id": "so-bench-office",
+          "kind": "question",
+          "topic": "What other investigators said about the carpet",
+          "lines": [
+            "s4-03b.bench.marr.01",
+            "s4-03b.bench.sorensen.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -810,6 +824,20 @@
           "effects": {
             "defect": -2
           }
+        },
+        {
+          "id": "wo-bench-angle",
+          "kind": "question",
+          "topic": "What other engineers said about his tilt angle",
+          "lines": [
+            "s4-03b.bench.marr.02",
+            "s4-03b.bench.wojcik.01"
+          ],
+          "effects": {
+            "defect": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -1004,6 +1032,20 @@
           "effects": {
             "defect": 2
           }
+        },
+        {
+          "id": "kl-bench-recall",
+          "kind": "question",
+          "topic": "Why Hearthline didn't recall the heaters",
+          "lines": [
+            "s4-03b.bench.player.02",
+            "s4-03b.bench.klassen.01"
+          ],
+          "effects": {
+            "defect": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -1063,6 +1105,20 @@
           "effects": {
             "cause": 5
           }
+        },
+        {
+          "id": "vo-bench-crew",
+          "kind": "question",
+          "topic": "What his crew said about the heater",
+          "lines": [
+            "s4-03b.bench.player.01",
+            "s4-03b.bench.voth.01"
+          ],
+          "effects": {
+            "cause": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -2223,6 +2279,46 @@
       "id": "s4-03b.outcome.marr.03",
       "speaker": "marr",
       "text": "I'm sorry, Counsel. I mean that, for whatever an apology from me is worth today."
+    },
+    {
+      "id": "s4-03b.bench.player.01",
+      "speaker": "player",
+      "text": "What did your crew tell you about where the heater was when they came in?"
+    },
+    {
+      "id": "s4-03b.bench.voth.01",
+      "speaker": "voth",
+      "text": "One said it was already on its side when he got through the door."
+    },
+    {
+      "id": "s4-03b.bench.player.02",
+      "speaker": "player",
+      "text": "Why do you think Hearthline never recalled the ninety thousand already sold?"
+    },
+    {
+      "id": "s4-03b.bench.klassen.01",
+      "speaker": "klassen",
+      "text": "Cost, I'd imagine, if you're asking me to guess."
+    },
+    {
+      "id": "s4-03b.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did the other investigators in your office say about that carpet?"
+    },
+    {
+      "id": "s4-03b.bench.sorensen.01",
+      "speaker": "sorensen",
+      "text": "One thought the heater could have gone over late in the fire. I disagreed."
+    },
+    {
+      "id": "s4-03b.bench.marr.02",
+      "speaker": "marr",
+      "text": "What did other engineers tell you about your tilt angle?"
+    },
+    {
+      "id": "s4-03b.bench.wojcik.01",
+      "speaker": "wojcik",
+      "text": "One said it was steeper than any heater would really land. I chose it on purpose."
     }
   ]
 }

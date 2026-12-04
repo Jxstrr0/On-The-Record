@@ -748,6 +748,20 @@
           "effects": {
             "traded": -3
           }
+        },
+        {
+          "id": "is-bench-joke",
+          "kind": "question",
+          "topic": "Whether her dad was joking",
+          "lines": [
+            "s4-03a.bench.player.01",
+            "s4-03a.bench.isla.01"
+          ],
+          "effects": {
+            "told": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -801,6 +815,20 @@
           "effects": {
             "traded": -2
           }
+        },
+        {
+          "id": "pr-bench-clients",
+          "kind": "question",
+          "topic": "What other clients said about the drill results",
+          "lines": [
+            "s4-03a.bench.player.02",
+            "s4-03a.bench.pryor.01"
+          ],
+          "effects": {
+            "traded": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -875,6 +903,20 @@
           "effects": {
             "traded": 2
           }
+        },
+        {
+          "id": "od-bench-why",
+          "kind": "question",
+          "topic": "Why Jasper quadrupled his order",
+          "lines": [
+            "s4-03a.bench.achterberg.01",
+            "s4-03a.bench.oduro.01"
+          ],
+          "effects": {
+            "traded": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -946,6 +988,20 @@
           "effects": {
             "told": 2
           }
+        },
+        {
+          "id": "mv-bench-mother",
+          "kind": "question",
+          "topic": "What the family said after the announcement",
+          "lines": [
+            "s4-03a.bench.achterberg.02",
+            "s4-03a.bench.maeve.01"
+          ],
+          "effects": {
+            "told": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -2348,6 +2404,46 @@
       "id": "s4-03a.outcome.achterberg.03",
       "speaker": "achterberg",
       "text": "The dock and the forty thousand, Counsel. In the end the jury put them side by side."
+    },
+    {
+      "id": "s4-03a.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Why do you think Mr. Castellane quadrupled his order that Tuesday?"
+    },
+    {
+      "id": "s4-03a.bench.oduro.01",
+      "speaker": "oduro",
+      "text": "The drill results, I'd say. Or he knew more. I can't tell you which."
+    },
+    {
+      "id": "s4-03a.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did the family say at the cabin after the announcement?"
+    },
+    {
+      "id": "s4-03a.bench.maeve.01",
+      "speaker": "maeve",
+      "text": "My mother said Jasper must have known. My mother says things."
+    },
+    {
+      "id": "s4-03a.bench.player.01",
+      "speaker": "player",
+      "text": "Do you think your dad was joking when he said he didn't say anything?"
+    },
+    {
+      "id": "s4-03a.bench.isla.01",
+      "speaker": "isla",
+      "text": "Probably. He laughs at everything Uncle Jasper says."
+    },
+    {
+      "id": "s4-03a.bench.player.02",
+      "speaker": "player",
+      "text": "What did your other clients say about the drill results that morning?"
+    },
+    {
+      "id": "s4-03a.bench.pryor.01",
+      "speaker": "pryor",
+      "text": "That they were the best they'd seen from a junior. Half my book called."
     }
   ]
 }

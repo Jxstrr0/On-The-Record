@@ -595,6 +595,20 @@
           "effects": {
             "knew": -2
           }
+        },
+        {
+          "id": "mt-bench-handlers",
+          "kind": "question",
+          "topic": "What the baggage handlers said about the bags",
+          "lines": [
+            "s4-02a.bench.player.01",
+            "s4-02a.bench.mattila.01"
+          ],
+          "effects": {
+            "packed": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -694,6 +708,21 @@
           "effects": {
             "packed": -2
           }
+        },
+        {
+          "id": "is-bench-prints",
+          "kind": "question",
+          "topic": "Whose prints were on the tape",
+          "lines": [
+            "s4-02a.bench.player.02",
+            "s4-02a.bench.iskander.01"
+          ],
+          "effects": {
+            "packed": -3,
+            "knew": -3
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -910,6 +939,20 @@
           "effects": {
             "packed": 3
           }
+        },
+        {
+          "id": "ky-bench-coworkers",
+          "kind": "question",
+          "topic": "What Tessa's coworkers said about money",
+          "lines": [
+            "s4-02a.bench.duquette.02",
+            "s4-02a.bench.kyla.01"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -982,6 +1025,20 @@
           "effects": {
             "knew": 2
           }
+        },
+        {
+          "id": "be-bench-informant",
+          "kind": "question",
+          "topic": "What the informant said about the 447 bag",
+          "lines": [
+            "s4-02a.bench.duquette.01",
+            "s4-02a.bench.bello.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -2420,6 +2477,46 @@
       "id": "s4-02a.outcome.duquette.03",
       "speaker": "duquette",
       "text": "Four kilos, Counsel. In the end the jury couldn't get past four kilos."
+    },
+    {
+      "id": "s4-02a.bench.duquette.01",
+      "speaker": "duquette",
+      "text": "What did your source down south tell you about the 447 bag?"
+    },
+    {
+      "id": "s4-02a.bench.bello.01",
+      "speaker": "bello",
+      "text": "That its owner was expecting it."
+    },
+    {
+      "id": "s4-02a.bench.duquette.02",
+      "speaker": "duquette",
+      "text": "What did Tessa's coworkers at the hotel say about her, before the trip?"
+    },
+    {
+      "id": "s4-02a.bench.kyla.01",
+      "speaker": "kyla",
+      "text": "One of them said she'd been flashing money around. I didn't see it."
+    },
+    {
+      "id": "s4-02a.bench.player.01",
+      "speaker": "player",
+      "text": "What did the baggage handlers tell you about that flight's bags?"
+    },
+    {
+      "id": "s4-02a.bench.mattila.01",
+      "speaker": "mattila",
+      "text": "That a few had been sitting off the belt before customs."
+    },
+    {
+      "id": "s4-02a.bench.player.02",
+      "speaker": "player",
+      "text": "Whose prints do you think those were on the tape?"
+    },
+    {
+      "id": "s4-02a.bench.iskander.01",
+      "speaker": "iskander",
+      "text": "Whoever wrapped it. Not hers. That much I can tell you."
     }
   ]
 }
