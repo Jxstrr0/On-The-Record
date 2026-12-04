@@ -3348,6 +3348,62 @@
       "status": "cast",
       "voice": "Jill - Young Adult Fiction Audiobook",
       "voice_id": "6huUjqFda1PpVDkZqmbk"
+    },
+    "arlen": {
+      "name": "Arlen Vandergrift",
+      "direction": "The accused, 49, grain farmer east of Greyhorn. Proud, plain-spoken, angry underneath, frightened about losing his guns. Short sentences; cracks once.",
+      "status": "cast",
+      "voice": "Justin (friendly midwest)",
+      "voice_id": "9vM4b3wwAqkNGbidD7Mi"
+    },
+    "elaine": {
+      "name": "Elaine Vandergrift",
+      "direction": "Arlen's wife, 47, a school bus driver. Warm, careful, torn between the boy on the gravel and the truck on the road.",
+      "status": "cast",
+      "voice": "Sandra - Warm & Soothing",
+      "voice_id": "PtAEeZ6bHB6UxPL8CyWP"
+    },
+    "lukas": {
+      "name": "Lukas Fedoruk",
+      "direction": "The complainant, 24, caught stealing diesel. Owns it, defensive, still frightened by the gun; not polished.",
+      "status": "cast",
+      "voice": "Jojo",
+      "voice_id": "46f8102Y5TGK19SDXXPR"
+    },
+    "odegaard": {
+      "name": "Constable Myrna Odegaard",
+      "direction": "Provincial Police, Greyhorn detachment. Steady, firm, tired of being the only car; honest about what she got wrong.",
+      "status": "cast",
+      "voice": "Eryn - Strong Female Military Commander",
+      "voice_id": "wa4sQVgbDDzUDEzJwch3"
+    },
+    "devin": {
+      "name": "Devin Gorecki",
+      "direction": "The accused, 34, fired IT manager. Clever, bitter, defensive, a father; quiet until he is pushed.",
+      "status": "cast",
+      "voice": "Jace",
+      "voice_id": "tUo6cBFZYtczNKnxX3Ru"
+    },
+    "verna": {
+      "name": "Verna Kesteven",
+      "direction": "Owner of Kesteven Mechanical, 61. Brisk, proud of her father's company, hurt, ashamed of how she fired him.",
+      "status": "cast",
+      "voice": "The Michelle",
+      "voice_id": "WRyB8bURxluBJ96MGJiS"
+    },
+    "oskar": {
+      "name": "Oskar Bjornson",
+      "direction": "Northgate Managed IT technician, 27. Easygoing, uneasy on the stand, knows he may have made it worse.",
+      "status": "cast",
+      "voice": "Brock - Calm & Relaxed",
+      "voice_id": "9y21fr6xHTsnvrCz9bGK"
+    },
+    "mirza": {
+      "name": "Detective Constable Farah Mirza",
+      "direction": "Carrow Police digital forensics. Plain, exact, fair; no flourish.",
+      "status": "cast",
+      "voice": "Emma - Professional Commercial Voice",
+      "voice_id": "9HBoEQ8LqyvVZFYDodnr"
     }
   }
 }
