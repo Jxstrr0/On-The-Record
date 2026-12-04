@@ -483,7 +483,7 @@ def build_chambers_dressing(b: kit.Builder) -> None:
         b.box("accent", (X0, SIDELIGHT_X[0] - 0.025), (Y0, Y0 + 0.012), (0, H), skip="nbt")
         at = (at[0], at[1] + 0.012, at[2])
     m = chambers.wall_frame(at, (0.0, 1.0))
-    judgment_slots = chambers.judgments_case(b, m, JUDGMENTS_LEN, "walnut", top=2.1, shelves=(0.05, 0.42, 0.79, 1.16, 1.53, 1.9), judgment_shelves=4, seed=11)
+    judgment_slots = chambers.judgments_case(b, m, JUDGMENTS_LEN, "walnut", top=2.0, seed=11)
     # the stand's front (local +y) turned to face west, into the room
     chambers.robe_stand(b, Matrix.Translation((*ROBE_AT, 0.0)) @ Matrix.Rotation(math.radians(90), 4, "Z"))
 
@@ -493,9 +493,11 @@ def build_crown_dressing(b: kit.Builder) -> None:
     brass name plate beside the door."""
     place = (
         Matrix.Translation((X0 + 0.04, sum(SOFA_Y) / 2, 1.75))
-        # local x along the wall (-y, as seen from the room), local y up,
-        # the extrusion toward the room (+x)
-        @ Matrix(((0, 0, 1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+        # local x along the wall (+y: left to right as seen from the room),
+        # local y up, the extrusion toward the room (+x). A proper rotation:
+        # with -y here the arms were mirrored and turned inside out, and
+        # drew black in the game.
+        @ Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
         @ Matrix.Scale(0.5, 4)
     )
     b.prism("bronze", shield_outline(), 0.04, place)
