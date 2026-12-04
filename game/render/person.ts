@@ -93,8 +93,26 @@ export class Person {
   private blinkStart = -1;
   private clock = 0;
   private seated = false;
-  /** Where to look: a point in the world, or null to look ahead. */
+  /** Where to look: a point in the world, or null to look ahead. The head
+   *  and eyes follow it smoothly (see steerGaze), not in one jump. */
   lookAt: THREE.Vector3 | null = null;
+  /** Where the eyes and the head point now. The eyes catch up with lookAt
+   *  in a tenth of a second, the head over about half a second, as people
+   *  do: the eyes lead and the head follows. */
+  private eyeGaze = new THREE.Vector3();
+  private headGaze = new THREE.Vector3();
+  /** 0 = looking straight ahead, 1 = fully on the target. */
+  private gazeWeight = 0;
+  /** lookAt as it was last frame, to notice when it jumps to someone else. */
+  private lastLook = new THREE.Vector3();
+  /** A short pause before following a new target, different every time,
+   *  so a room of people never turns in step. */
+  private gazeHold = 0;
+  /** How quickly this person's head turns (some are brisker than others). */
+  private headRate = 2.5 + Math.random() * 2.5;
+  /** The eyes' small flicks around the face they're looking at. */
+  private flick = new THREE.Vector3();
+  private nextFlick = Math.random() * 2;
   /** Called once when a line finishes (sound and mouth). */
   onDone: (() => void) | null = null;
   /** A juror's visible reaction (see react()), and when it started. */
@@ -346,24 +364,60 @@ export class Person {
       this.set('AK_09_EyeBlinkLeft', blink, inf);
       this.set('AK_10_EyeBlinkRight', blink, inf);
     }
-    if (this.lookAt) {
+    this.steerGaze(dt);
+    if (this.gazeWeight > 0) {
+      const w = this.gazeWeight;
       this.body.updateMatrixWorld(true);
-      this.aim(this.bones.head, 0.5, 0.45);
+      this.aim(this.bones.head, this.headGaze, 0.5 * w, 0.45);
       this.bones.head?.updateMatrixWorld(true);
-      this.aim(this.bones.leftEye, 1, 0.3);
-      this.aim(this.bones.rightEye, 1, 0.3);
+      this.aim(this.bones.leftEye, this.eyeGaze, w, 0.3);
+      this.aim(this.bones.rightEye, this.eyeGaze, w, 0.3);
     }
     this.applyReaction(inf);
     if (inf) follow(inf, this.followers);
   }
 
+  /** Move the eyes' and the head's aim towards lookAt. When lookAt jumps
+   *  (someone else starts speaking), wait a moment, often blink, then turn:
+   *  the eyes first, the head after. Between jumps the eyes flick a few
+   *  centimetres around the face, as eyes never quite hold still. */
+  private steerGaze(dt: number): void {
+    const target = this.lookAt;
+    if (!target) {
+      this.gazeWeight = Math.max(0, this.gazeWeight - dt * 1.5);
+      return;
+    }
+    if (this.gazeWeight === 0) {
+      // the first look (or after looking ahead): start on the target and
+      // ease the turn in by weight
+      this.eyeGaze.copy(target);
+      this.headGaze.copy(target);
+    } else if (target.distanceToSquared(this.lastLook) > 0.25) {
+      this.gazeHold = 0.08 + Math.random() * 0.32;
+      if (Math.random() < 0.6) this.nextBlink = Math.min(this.nextBlink, this.clock + this.gazeHold);
+    }
+    this.lastLook.copy(target);
+    this.gazeWeight = Math.min(1, this.gazeWeight + dt * 2);
+    if (this.gazeHold > 0) {
+      this.gazeHold -= dt;
+      return;
+    }
+    if (this.clock > this.nextFlick) {
+      const reach = 0.02 * Math.max(1, this.body.position.distanceTo(target));
+      this.flick.set(Math.random() - 0.5, (Math.random() - 0.5) * 0.6, Math.random() - 0.5).multiplyScalar(reach * 2);
+      this.nextFlick = this.clock + 0.4 + Math.random() * 1.6;
+    }
+    this.eyeGaze.lerp(V4.copy(target).add(this.flick), 1 - Math.exp(-dt * 22));
+    this.headGaze.lerp(target, 1 - Math.exp(-dt * this.headRate));
+  }
+
   /** Turn a bone (in world space) by part of the angle between the body's
    *  facing and the target, limited so it never cranks round. */
-  private aim(bone: THREE.Object3D | null, share: number, limit: number): void {
-    if (!bone || !this.lookAt) return;
+  private aim(bone: THREE.Object3D | null, at: THREE.Vector3, share: number, limit: number): void {
+    if (!bone) return;
     fromClip(bone);
     bone.getWorldPosition(V1);
-    V2.copy(this.lookAt).sub(V1).normalize();
+    V2.copy(at).sub(V1).normalize();
     V3.set(0, 0, 1).applyQuaternion(this.body.quaternion);
     Q1.setFromUnitVectors(V3, V2);
     const angle = 2 * Math.acos(Math.min(1, Math.abs(Q1.w)));
@@ -619,6 +673,7 @@ function turnWorld(bone: THREE.Object3D | null, axis: THREE.Vector3, angle: numb
 const V1 = new THREE.Vector3();
 const V2 = new THREE.Vector3();
 const V3 = new THREE.Vector3();
+const V4 = new THREE.Vector3();
 const Q1 = new THREE.Quaternion();
 const Q2 = new THREE.Quaternion();
 const Q3 = new THREE.Quaternion();
