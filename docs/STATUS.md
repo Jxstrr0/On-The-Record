@@ -33,7 +33,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
-| Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
+| Voice (key moments, silent player) | Recorded (0.88.1.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the first four stage 3 cases (`c3-01a` to `c3-02b`), 1,306 files on the asset host. Recording continues in play order (stage 3, its second chances, then stage 4) with December's credits, stopping about 2,000 short of the limit. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
 
@@ -44,6 +44,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.88.1.0.** Voice: 580 more key-moment files with
+  December's credits (53,744 credits, `eleven_v4`): the rest of stage 2
+  (`c2-03` to `c2-10`, `d2-06` to `d2-10`), the second-chance files
+  `sc1-01` and `sc1-02`, and stage 3's first four cases (`c3-01a` to
+  `c3-02b`). Audio on the asset host under `ontherecord/voice/`, timings in
+  `public/voice/timings.json`, a credit line each. Solberg (`c2-04`) recast
+  to Julie Schneck: her old voice is gone from the library. Note for the
+  case writers: the shared line `stock.crake.call.hask` is written "Det.
+  Sgt." in one case and "Detective Sergeant" in another; the recording says
+  the full rank and its captions follow the game's text.
 - **4 December 2026, 0.88.0.0.** Playtest round 1 fixes (defence path,
   findings in Kelbo's report). New **Pin** move: when you hold an
   impeachment but the Crown never asked the question it needs, ask it
