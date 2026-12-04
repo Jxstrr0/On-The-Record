@@ -55,9 +55,9 @@ NAME = "office4"
 QUALITY = stage1.QUALITY
 
 MATERIALS: dict[str, dict] = {
-    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#5c5a66", "roughness": 0.95},
-    "carpet_floor": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#85828d", "roughness": 0.95},
-    "carpet_board": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#4e4c58", "roughness": 0.95},
+    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#7d7a86", "roughness": 0.95},
+    "carpet_floor": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#a29fa9", "roughness": 0.95},
+    "carpet_board": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#6d6a78", "roughness": 0.95},
     "stone_floor": {"texture": "marble_01", "tile": 1.6, "tint": "#d9d4cb", "roughness": 0.35},
     "limestone": {"texture": "marble_01", "tile": 2.4, "tint": "#efe8dc", "roughness": 0.6},
     "wall": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#ece9e2", "roughness": 0.9},
