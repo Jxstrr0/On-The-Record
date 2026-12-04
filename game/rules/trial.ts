@@ -11,7 +11,7 @@ import { hasPanel, seatPanel } from './panel.ts';
 import { Rng, type RngState } from './rng.ts';
 import { GROUNDS, REASON, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
-import { decideVerdict, type Verdict } from './verdict.ts';
+import { decideVerdict, verdictFromFindings, type Verdict } from './verdict.ts';
 import { cueText, hasJury, hear, initJury, react, type JuryCue, type JuryEvent, type JuryState } from './jury.ts';
 import type { CaseFile, CounselStyle, CrossLine, Effects, Emotion, Evidence, Ground, Motion, PanelAnswer, PanelQuestion, Party, Prep, Requires, Testimony, Theme, Witness } from './types.ts';
 
@@ -174,7 +174,7 @@ export type Action =
   /** Bench mode: the judge rules on the objection in front of them. */
   | { type: 'rule'; sustain: boolean };
 
-export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'done';
+export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'findings' | 'done';
 
 export interface Choice {
   action: Action;
@@ -489,7 +489,11 @@ export class Trial {
   get prompt(): Prompt {
     const s = this.state;
     if (s.verdict) return 'done';
-    if (s.bench) return s.pending?.ground ? 'ruling' : 'done';
+    if (s.bench) {
+      if (s.pending?.ground) return 'ruling';
+      // A judge-alone trial from the bench: the evidence is in and the player decides.
+      return s.phase === 'verdict' ? 'findings' : 'done';
+    }
     if (s.pending) return 'objection';
     if (s.question) return 'question';
     if (s.phase === 'opening') return 'themes';
@@ -552,6 +556,7 @@ export class Trial {
         out.push({ action: { type: 'rule', sustain: false }, label: 'Overruled', cost: 0, tag: 'overrule' });
         break;
       }
+      case 'findings': // made on the sitting (game/rules/bench.ts), not as a trial action
       case 'done':
         break;
     }
@@ -1185,7 +1190,31 @@ export class Trial {
   private finishTrial(): void {
     const s = this.state;
     s.phase = 'verdict';
+    // From the bench, a judge-alone trial waits for the player's findings
+    // (game/rules/bench.ts); a jury still decides on its own.
+    if (s.bench && this.c.verdictBy === 'judge') return;
     s.verdict = decideVerdict(this.c, s.proof, s.jury);
+    this.announce();
+  }
+
+  /**
+   * Bench mode, judge alone: the player's finding on each issue (proved or
+   * not) becomes the verdict. Their reasons and the appeal are the sitting's
+   * business (game/rules/bench.ts).
+   */
+  deliver(proved: Record<string, boolean>): Verdict {
+    if (this.prompt !== 'findings') throw new Error('No findings to make now');
+    const missing = this.c.issues.filter((i) => typeof proved[i.id] !== 'boolean');
+    if (missing.length) throw new Error(`Make a finding on every issue (${missing.map((i) => i.id).join(', ')})`);
+    const s = this.state;
+    s.verdict = verdictFromFindings(this.c, Object.fromEntries(this.c.issues.map((i) => [i.id, proved[i.id] as boolean])));
+    this.announce();
+    return s.verdict;
+  }
+
+  private announce(): void {
+    const s = this.state;
+    if (!s.verdict) return;
     this.emit({ kind: 'phase', text: this.panel ? 'Decision' : 'Verdict' });
     this.emit({ kind: 'verdict', text: s.verdict.label, speaker: this.judgeSpeaker });
     // A split court: the dissenting justice gives their reasons.

@@ -4,11 +4,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BenchSitting, backed, benchable, benchPrep, pendingRuling, sitCase } from '../game/rules/bench.ts';
+import { AGREED, BURDEN, BenchSitting, backed, benchable, benchPrep, pendingRuling, sitCase, type Finding } from '../game/rules/bench.ts';
 import { playTrial } from '../game/rules/bots.ts';
 import { expand } from '../game/rules/shared.ts';
 import { validateCase } from '../game/rules/validate.ts';
 import { BENCH_SPEAKER } from '../game/rules/trial.ts';
+import { TUNING } from '../game/rules/tuning.ts';
+import { threshold } from '../game/rules/verdict.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
 
 const DIR = new URL('../cases/', import.meta.url).pathname;
@@ -31,6 +33,30 @@ function toFirstRuling(c: CaseFile, maxSeeds = 60): BenchSitting | null {
     if (t.prompt === 'ruling') return s;
   }
   return null;
+}
+
+/** Sit a judge-alone case to its findings, ruling right on everything. */
+function toFindings(c: CaseFile, seed: string): BenchSitting {
+  const s = new BenchSitting(c, seed);
+  for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
+  const t = s.startTrial();
+  while (t.prompt === 'ruling') {
+    t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
+    s.update();
+  }
+  return s;
+}
+
+/** A sound finding on every issue: the way the board leans, resting on evidence for that side (or the burden, or the facts never in dispute). */
+function soundFindings(s: BenchSitting): Finding[] {
+  const bar = threshold(s.c);
+  const book = s.book();
+  return s.c.issues.map((i) => {
+    const proved = (s.trial.state.proof[i.id] ?? 0) >= bar;
+    const side = proved ? 'claim' : 'defence';
+    const ev = book.find((p) => p.issue === i.id)!.entries.find((e) => e.helps === side)?.id;
+    return { issue: i.id, proved, reasons: [ev ?? (proved ? AGREED : BURDEN)] };
+  });
 }
 
 describe('bench mode', () => {
@@ -166,6 +192,179 @@ describe('bench mode', () => {
     const t = playTrial(c, benchPrep(c, 'career'), 'career', 'average');
     expect(t.state.bench).toBeUndefined();
     expect(t.state.log.some((e) => e.speaker === BENCH_SPEAKER)).toBe(false);
+  });
+
+  describe('judge-alone findings and the bench book', () => {
+    const alone = cases.filter((c) => c.verdictBy === 'judge');
+    const bar = (c: CaseFile): number => threshold(c);
+    const { close } = TUNING.bench.findings;
+
+    it('a judge-alone trial waits for the findings; a jury decides on its own', () => {
+      expect(alone.length).toBeGreaterThan(40);
+      for (const c of alone.slice(0, 12)) {
+        const s = toFindings(c, 'wait');
+        expect(s.trial.prompt, c.id).toBe('findings');
+        expect(s.trial.state.verdict, c.id).toBeNull();
+        expect(s.state.stage, c.id).toBe('trial');
+      }
+      const jury = cases.find((c) => c.verdictBy === 'jury')!;
+      const j = new BenchSitting(jury, 'wait');
+      for (const m of j.unruled()) j.ruleMotion(m.id, backed(m));
+      const t = j.startTrial();
+      while (t.prompt === 'ruling') t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
+      expect(t.prompt).toBe('done');
+      expect(t.state.verdict).toBeTruthy();
+    });
+
+    it('the bench book holds only what is in evidence, by issue and side, with no numbers', () => {
+      for (const c of alone.slice(0, 15)) {
+        const s = toFindings(c, 'book');
+        const record = new Set(s.trial.state.record);
+        const book = s.book();
+        expect(book.map((p) => p.issue)).toEqual(c.issues.map((i) => i.id));
+        for (const page of book) {
+          for (const e of page.entries) {
+            expect(record.has(e.id), `${c.id} ${e.id}`).toBe(true);
+            expect(Object.keys(e).sort()).toEqual(['helps', 'id', 'label', 'who']);
+          }
+        }
+        expect(book.some((p) => p.entries.length > 0), c.id).toBe(true);
+      }
+    });
+
+    it('offers the evidence mixed with things that are not evidence, in a seeded order', () => {
+      let decoys = 0;
+      for (const c of alone.slice(0, 20)) {
+        const s = toFindings(c, 'reasons');
+        const record = new Set(s.trial.state.record);
+        for (const page of s.book()) {
+          const opts = s.reasons(page.issue);
+          expect(opts.map((o) => o.id)).toEqual(s.reasons(page.issue).map((o) => o.id));
+          for (const e of page.entries) expect(opts.some((o) => o.id === e.id)).toBe(true);
+          expect(opts.slice(-2).map((o) => o.id)).toEqual([AGREED, BURDEN]);
+          decoys += opts.filter((o) => o.id !== AGREED && o.id !== BURDEN && !record.has(o.id)).length;
+        }
+      }
+      expect(decoys).toBeGreaterThan(10);
+    });
+
+    it('wants one finding per issue with one or two reasons on offer, and the burden only for not proved', () => {
+      const c = alone[0]!;
+      const s = toFindings(c, 'rules');
+      const good = soundFindings(s);
+      expect(() => s.find(good.slice(1))).toThrow();
+      expect(() => s.find(good.map((f, i) => (i ? f : { ...f, reasons: [] })))).toThrow();
+      expect(() => s.find(good.map((f, i) => (i ? f : { ...f, reasons: ['said:nothing'] })))).toThrow();
+      expect(() => s.find(good.map((f, i) => (i ? f : { ...f, proved: true, reasons: [BURDEN] })))).toThrow();
+      expect(() => s.find(good.map((f, i) => (i ? f : { ...f, proved: false, reasons: [AGREED] })))).toThrow();
+      s.find(good);
+      expect(s.state.stage).toBe('done');
+      expect(s.trial.state.verdict).toBeTruthy();
+    });
+
+    it('sound findings with sound reasons are no error, and the judgment stands', () => {
+      for (const c of alone) {
+        const s = toFindings(c, 'sound');
+        s.find(soundFindings(s));
+        expect(s.errors(), c.id).toEqual([]);
+        expect(s.state.score?.standing, c.id).toBe('standing');
+        expect(s.state.score?.findingsRight, c.id).toBe(c.issues.length);
+      }
+    });
+
+    it('a conviction the evidence cannot support is an error the accused appeals', () => {
+      let found = 0;
+      for (const c of alone.filter((x) => x.kind === 'criminal')) {
+        const s = toFindings(c, 'convict');
+        const weak = c.issues.find((i) => (s.trial.state.proof[i.id] ?? 0) < bar(c) - close);
+        if (!weak) continue;
+        const f = soundFindings(s).map((x) => ({ ...x, proved: true, reasons: [s.reasons(x.issue)[0]!.id === BURDEN ? AGREED : s.reasons(x.issue).find((o) => o.id !== BURDEN)!.id] }));
+        s.find(f);
+        expect(s.errors().some((e) => e.kind === 'unreasonable-finding' && e.issue === weak.id && e.against === 'defence'), c.id).toBe(true);
+        expect(s.state.appeal?.appellant, c.id).toBe('defence');
+        expect(s.state.appeal?.grounds[0]?.strength, c.id).not.toBe('slight');
+        if (++found >= 6) break;
+      }
+      expect(found).toBeGreaterThan(0);
+    });
+
+    it('the Crown cannot appeal an acquittal on the weighing alone, but can on a reason that is not evidence', () => {
+      let clean = 0;
+      let tainted = 0;
+      for (const c of alone.filter((x) => x.kind === 'criminal')) {
+        for (const seed of ['acquit', 'acquit-2']) {
+          const s = toFindings(c, seed);
+          const strong = c.issues.filter((i) => (s.trial.state.proof[i.id] ?? 0) >= bar(c) + close);
+          if (strong.length !== c.issues.length) continue;
+          const record = new Set(s.trial.state.record);
+          const decoy = s.reasons(c.issues[0]!.id).find((o) => o.id !== AGREED && o.id !== BURDEN && !record.has(o.id));
+          const sat = new BenchSitting(c, seed, JSON.parse(JSON.stringify(s.state)));
+          // An acquittal on every issue, resting on the burden: a finding of fact, so nothing to appeal.
+          s.find(c.issues.map((i) => ({ issue: i.id, proved: false, reasons: [BURDEN] })));
+          expect(s.errors(), c.id).toEqual([]);
+          expect(s.state.score?.standing, c.id).toBe('standing');
+          clean++;
+          if (!decoy) continue;
+          // The same acquittal, resting on something that isn't evidence: an error of law, and the finding can't stand without it.
+          sat.find(c.issues.map((i, n) => ({ issue: i.id, proved: false, reasons: [n === 0 ? decoy.id : BURDEN] })));
+          expect(sat.errors().some((e) => e.kind === 'reason-not-evidence' && e.against === 'claim'), c.id).toBe(true);
+          expect(sat.state.appeal?.appellant, c.id).toBe('claim');
+          // How strong depends on how far the board sits past the bar: material, or decisive when far.
+          expect(['material', 'decisive'], c.id).toContain(sat.state.appeal?.grounds[0]?.strength);
+          tainted++;
+        }
+      }
+      expect(clean).toBeGreaterThan(0);
+      expect(tainted).toBeGreaterThan(0);
+    });
+
+    it('a reason that is not evidence, behind a finding the evidence bears out anyway, is a slight error', () => {
+      let found = 0;
+      for (const c of alone) {
+        const s = toFindings(c, 'slight');
+        const record = new Set(s.trial.state.record);
+        const good = soundFindings(s);
+        const at = good.findIndex((f) => s.reasons(f.issue).some((o) => o.id !== AGREED && o.id !== BURDEN && !record.has(o.id)));
+        if (at < 0) continue;
+        const f = good[at]!;
+        const decoy = s.reasons(f.issue).find((o) => o.id !== AGREED && o.id !== BURDEN && !record.has(o.id))!;
+        s.find(good.map((x, i) => (i === at ? { ...x, reasons: [x.reasons[0]!, decoy.id] } : x)));
+        const errs = s.errors();
+        expect(errs, c.id).toEqual([{ kind: 'reason-not-evidence', issue: f.issue, reason: decoy.id, against: f.proved ? 'defence' : 'claim' }]);
+        if (s.state.appeal) expect(s.state.appeal.grounds[0]?.strength, c.id).toBe('slight');
+        expect(s.state.score?.reasonsSound, c.id).toBe((s.state.score?.reasons ?? 0) - 1);
+        if (++found >= 8) break;
+      }
+      expect(found).toBeGreaterThan(3);
+    });
+
+    it('a close call stands either way', () => {
+      let found = 0;
+      for (const c of alone) {
+        for (const seed of ['close-1', 'close-2', 'close-3']) {
+          const s = toFindings(c, seed);
+          const near = c.issues.find((i) => Math.abs((s.trial.state.proof[i.id] ?? 0) - bar(c)) < close);
+          if (!near) continue;
+          const f = soundFindings(s).map((x) => (x.issue === near.id ? { ...x, proved: !x.proved, reasons: [x.proved ? BURDEN : (s.book().find((p) => p.issue === x.issue)!.entries.find((e) => e.helps === 'claim')?.id ?? AGREED)] } : x));
+          s.find(f);
+          expect(s.errors().filter((e) => e.kind === 'unreasonable-finding'), c.id).toEqual([]);
+          found++;
+        }
+      }
+      expect(found).toBeGreaterThan(0);
+    });
+
+    it('picks up at the findings from a saved sitting', () => {
+      const c = alone[3]!;
+      const a = toFindings(c, 'resume');
+      const b = new BenchSitting(c, 'resume', JSON.parse(JSON.stringify(a.state)));
+      expect(b.trial.prompt).toBe('findings');
+      expect(b.reasons(c.issues[0]!.id)).toEqual(a.reasons(c.issues[0]!.id));
+      a.find(soundFindings(a));
+      b.find(soundFindings(b));
+      expect(b.state.score).toEqual(a.state.score);
+      expect(b.state.trial?.verdict).toEqual(a.state.trial?.verdict);
+    });
   });
 
   describe('bench-only questions', () => {
