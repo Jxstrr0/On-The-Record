@@ -44,7 +44,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **4 December 2026, 0.83.4.0.** Every room's textures fixed: the build
+- **4 December 2026, 0.83.5.0.** Every room's textures fixed: the build
   script mapped every surface as if it were a side wall, so floors, ceilings,
   desk tops and back walls showed smeared stripes instead of stone tiles,
   carpet and wood grain (`art/lib/kit.py`). All nine rooms rebuilt at final
@@ -54,6 +54,20 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   limestone wall under a skylight, a lectern between the counsel tables, a
   seat for the appellant (no dock) and a small witness box for fresh
   evidence. The game starts using it in the next version.
+- **4 December 2026, 0.83.4.0.** The Longlight Passport: the career keeps a
+  small stamp (cases, wins, partial wins, losses, record points, stage) under
+  `otr.passport` every time it saves, and Credits has an **Add to Longlight
+  Passport** button. `game/ui/passportStamp.ts` and
+  `public/passport-stamp.html` are the studio kit, copied in unchanged but
+  for the page's key.
+
+- **4 December 2026, 0.83.3.1.** Studio security setup (no change to play):
+  the built page carries a Content-Security-Policy
+  (`scripts/page-policy.mjs`), every saved career and pasted code is rebuilt
+  field by field before use (`tidyCareer`), the cookieless visit counter is
+  on like the other Longlight games, Dependabot proposes one grouped
+  update a month (npm and the workflow actions), and `.env` files are
+  git-ignored.
 
 - **4 December 2026, 0.83.3.0.** 24 new people with faces of their own
   join the shared witness pool (MakeHuman, free, CC0): old, middle-aged and

@@ -1,0 +1,80 @@
+// Writes the page's Content-Security-Policy into dist/index.html after a build.
+// The policy is a list the browser enforces: which files the page may run and
+// where it may send anything. A script slipped in from anywhere else (a
+// tampered package, markup from a save) is refused, and so is sending a save
+// to an outside address.
+//
+// Any inline script in the built page is allowed by its fingerprint, worked
+// out here from the page as built, so editing one needs no change here.
+// `npm run dev` has no policy; only builds do. A new outside address, or a new
+// kind of thing the page loads, must be added here in the same PR.
+//
+// Adapted from Hull Down scripts/page-policy.mjs (4 December 2026).
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+/** Cloudflare Web Analytics, the cookieless visit counter (CLAUDE.md, Tech). */
+const COUNTER_SCRIPT = 'https://static.cloudflareinsights.com';
+const COUNTER_REPORT = 'https://cloudflareinsights.com';
+/** The studio's asset host: the recorded voice lines (CLAUDE.md, Tech). */
+const ASSETS = 'https://assets.longlight.games';
+
+/** The sha256 fingerprint of each inline script in the page, in the form the policy wants. */
+export function inlineScriptHashes(html) {
+  const hashes = [];
+  for (const match of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    const attrs = match[1] ?? '';
+    if (/\ssrc\s*=/.test(attrs)) continue;
+    hashes.push(`'sha256-${createHash('sha256').update(match[2]).digest('base64')}'`);
+  }
+  return hashes;
+}
+
+/** The policy for a built page. Everything is the game's own files unless a line says otherwise. */
+export function pagePolicy(html) {
+  return [
+    "default-src 'self'",
+    // The game's own scripts, any inline script by fingerprint, and the visit counter.
+    // 'wasm-unsafe-eval' lets the 3D kit start its WebAssembly decoders (meshopt and the
+    // KTX2 texture transcoder). 'unsafe-eval' is there only because three.js's KTX2
+    // transcoder (public/basis/basis_transcoder.js) builds functions from strings and every
+    // room's textures fail without it (the same allowance Season Ticket makes).
+    // Inline scripts and outside scripts stay refused, which is what stops injected markup.
+    ['script-src', "'self'", "'wasm-unsafe-eval'", "'unsafe-eval'", ...inlineScriptHashes(html), COUNTER_SCRIPT].join(' '),
+    // Screens set sizes and colours with style attributes.
+    "style-src 'self' 'unsafe-inline'",
+    // The 3D kit's textures are pictures made in the browser (blob: and data:).
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    // Voice lines play from the asset host.
+    `media-src 'self' blob: ${ASSETS}`,
+    // The game fetches only its own files; blob: and data: are the 3D kit reading its own textures.
+    `connect-src 'self' blob: data: ${COUNTER_REPORT}`,
+    // The texture transcoder runs in workers the 3D kit builds in the browser (blob:).
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "frame-src 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+  ].join('; ');
+}
+
+/** The page with the policy as the first thing after the charset line, before any script. */
+export function withPolicy(html) {
+  if (html.includes('http-equiv="Content-Security-Policy"')) throw new Error('The page already has a policy.');
+  const charset = /<meta charset="[^"]*"\s*\/?>/i;
+  if (!charset.test(html)) throw new Error('No charset line to put the policy after.');
+  const policy = pagePolicy(html).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return html.replace(charset, (line) => `${line}\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`);
+}
+
+function main() {
+  const page = fileURLToPath(new URL('../dist/index.html', import.meta.url));
+  const html = readFileSync(page, 'utf8');
+  writeFileSync(page, withPolicy(html));
+  console.log(`Page policy: written, ${inlineScriptHashes(html).length} inline scripts allowed by fingerprint.`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();

@@ -8,3 +8,7 @@ audio/
 art/out/tmp/
 shots/
 __pycache__/
+# Keys never go in git (the repo is public).
+.env
+.env.*
+!.env.example
