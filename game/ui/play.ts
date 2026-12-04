@@ -784,6 +784,7 @@ export class PlayScreen {
       },
       // On a phone the panels cover the top and bottom: aim the speaker at the gap between them.
       lift: () => gapLift(this.trialUi?.page, 0.5),
+      gap: () => trialGap(this.trialUi?.page),
     });
     return this.stage;
   }
@@ -1785,6 +1786,22 @@ export function gapLift(page: HTMLElement | undefined | null, fallback: number):
   // The subject is a person's head and shoulders: aim a little above the middle.
   const y = gap.top + gap.height * 0.45;
   return Math.min(0.6, Math.max(0, 1 - (2 * y) / h));
+}
+
+/** The band of the trial screen the courtroom shows through: below the
+ *  top panels (the case bar, the issues strip and its buttons) and above
+ *  the lowest-reaching bottom panel (the subtitles, the moves or an open
+ *  drawer). On a wide screen those sit side by side, so the gap ends at
+ *  whichever starts highest. Null when the trial isn't showing. */
+export function trialGap(page: HTMLElement | undefined | null): { top: number; bottom: number } | null {
+  if (!page?.isConnected) return null;
+  const shown = (sel: string) =>
+    [...page.querySelectorAll<HTMLElement>(sel)].filter((e) => !e.hidden).map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0 && r.width > 0);
+  const tops = shown(':scope > .hud, :scope > .trial__top');
+  const bottoms = shown(':scope > .say, :scope > .moves, :scope > .drawer');
+  const top = Math.max(0, ...tops.map((r) => r.bottom));
+  const bottom = Math.min(window.innerHeight, ...bottoms.map((r) => r.top));
+  return bottom > top ? { top, bottom } : null;
 }
 
 /** A move's cost on its button: "1 action", "3 actions". */
