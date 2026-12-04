@@ -192,7 +192,7 @@ function play(caseId: string, fresh: boolean): void {
   const ALL = all(career.path);
   const c = ALL.find((x) => x.id === caseId);
   // What the judge, the rival and the firm remember from this career's earlier cases.
-  if (app && c) new PlayScreen(app, c, docket, fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, CATALOG.plans(career)).stage });
+  if (app && c) new PlayScreen(app, c, docket, fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, CATALOG.plans(career)).stage, firm: firmName(career) ?? null });
 }
 
 /** A seed for the colleagues' results: made once per career, when the first file is picked. */
@@ -210,6 +210,7 @@ function desk(): void {
   renderOffice(app, {
     path: career.path,
     stage: prog.stage,
+    firm: firmName(career) ?? null,
     record: career.record,
     mementos: career.record.map((e) => ALL.find((c) => c.id === e.caseId)?.memento ?? { id: e.memento, name: e.memento, description: '' }),
     next: prog.next ?? null,

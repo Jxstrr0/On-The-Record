@@ -17,6 +17,8 @@ type OfficeObject = import('../render/office.ts').OfficeObject;
 export interface OfficeOptions {
   path: CareerPath;
   stage: number;
+  /** The firm's name (stage 4, once the player has chosen one). */
+  firm?: string | null;
   record: RecordEntry[];
   /** What clients left behind, one per finished case, in order. */
   mementos: { id: string; name: string; description: string }[];
@@ -55,7 +57,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
     el(
       'div',
       { class: 'screen screen--office' },
-      el('header', { class: 'bar' }, back, el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, 'Your desk'), el('span', { class: 'bar__step' }, `${opts.path === 'crown' ? 'Crown office' : 'Ostrander Bell LLP'}, stage ${opts.stage}`))),
+      el('header', { class: 'bar' }, back, el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, 'Your desk'), el('span', { class: 'bar__step' }, `${opts.stage >= 4 ? opts.firm || 'Your firm' : opts.path === 'crown' ? 'Crown office' : 'Ostrander Bell LLP'}, stage ${opts.stage}`))),
       stage,
       buttons,
       sheet,
@@ -103,6 +105,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
         opts.record.map((e) => ({ title: e.title, outcome: e.outcome, label: e.label.replace(/[.!]$/, ''), memento: e.memento })),
       );
       void v.setMementos(opts.mementos.map((m) => m.id));
+      v.setSign(opts.firm ?? '');
       v.onPick = (o) => show(o.name);
       addButtons(v.objects);
       show('casefile');
@@ -114,11 +117,12 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
   })();
 }
 
-/** Which baked office a career sits in: one room per stage (the stage 3
- *  corner office from stage 3 on, until stage 4's is built), the Crown's
- *  dressing of the same room on the Crown path. */
+/** Which baked office a career sits in: one room per stage, the Crown's
+ *  dressing of the same room on the Crown path, until stage 4, when both
+ *  paths run their own firm from the same top-floor suite. */
 export function officeRoom(path: CareerPath, stage: number): string {
-  const room = stage >= 3 ? 'office3' : stage === 2 ? 'office2' : 'office1';
+  if (stage >= 4) return 'office4';
+  const room = stage === 3 ? 'office3' : stage === 2 ? 'office2' : 'office1';
   return path === 'crown' ? `${room}c` : room;
 }
 
