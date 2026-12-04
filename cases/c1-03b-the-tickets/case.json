@@ -1,0 +1,2233 @@
+{
+  "id": "c1-03b-the-tickets",
+  "title": "R. v. Strathy",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud under $5,000 (concert tickets)",
+    "summary": "The Halyards sold out the Ironbridge rink in two minutes. Grady Strathy, 28, listed six tickets on Swapline the same night and sold them for $1,140 by e-transfer. On the night of the show, six buyers were turned away at the gates: their barcodes had already been scanned. Grady says he bought the tickets from another seller in good faith and was cheated too.",
+    "client": "strathy",
+    "prepDays": 3,
+    "lines": [
+      "c1-03b.intake.crake.01",
+      "c1-03b.intake.crake.02",
+      "c1-03b.intake.player.01",
+      "c1-03b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-03b.outcome.okafor.01",
+      "c1-03b.outcome.mapplebeck.01",
+      "c1-03b.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-03b.outcome.okafor.02",
+      "c1-03b.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-03b.outcome.okafor.03",
+      "c1-03b.outcome.mapplebeck.02",
+      "c1-03b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-03b.outcome.okafor.04",
+      "c1-03b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, a big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "strathy",
+      "name": "Grady Strathy",
+      "role": "the accused, 28, warehouse picker"
+    },
+    {
+      "id": "mapplebeck",
+      "name": "Shauna Mapplebeck",
+      "role": "the complainant, 23, dental assistant"
+    },
+    {
+      "id": "tennant",
+      "name": "Iris Tennant",
+      "role": "box office manager, Ironbridge rink"
+    },
+    {
+      "id": "purcell",
+      "name": "Detective Constable Leanne Purcell",
+      "role": "Carrow Police Service, property crimes",
+      "recurring": true
+    },
+    {
+      "id": "quast",
+      "name": "Devin Quast",
+      "role": "another buyer, 34, roofer"
+    },
+    {
+      "id": "wolfe",
+      "name": "Tanner Wolfe",
+      "role": "the accused's roommate"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:duped",
+      "fact:screenshot"
+    ],
+    "themes": [
+      {
+        "id": "duped",
+        "label": "He was cheated too",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "c1-03b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "screenshot",
+        "label": "Anyone could copy a barcode",
+        "issues": [
+          "sold",
+          "knew"
+        ],
+        "lines": [
+          "c1-03b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "refund",
+        "label": "A refund dispute, not a crime",
+        "issues": [
+          "loss"
+        ],
+        "lines": [
+          "c1-03b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "sold",
+      "name": "Fake tickets",
+      "question": "Did he sell tickets that would never get anyone in?",
+      "start": 78
+    },
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did he know they were worthless when he sold them?",
+      "start": 64
+    },
+    {
+      "id": "loss",
+      "name": "The buyers paid",
+      "question": "Did the buyers lose their money?",
+      "start": 82
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-shauna",
+        "label": "Meet Shauna Mapplebeck, who bought two",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She took her sister for her birthday. They got as far as the turnstile.",
+        "summary": "Shauna paid Grady $380 for two tickets. When she asked if they were real, he wrote: \"Legit, bought them at presale, I'll send the receipt.\" He never did. The PDFs say Section 104, Row J, Seats 9 and 10. At the gate, both were rejected as already scanned. Two days later Grady offered her half her money back if she \"dropped it\".",
+        "reveals": [
+          "ev:messages",
+          "fact:turned-away"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:half-refund"
+          ],
+          "note": "Ms. Mapplebeck's messages, including Grady's offer two days later to refund half her money."
+        },
+        "lines": [
+          "c1-03b.lead.mapplebeck.01",
+          "c1-03b.lead.mapplebeck.02",
+          "c1-03b.lead.player.01",
+          "c1-03b.lead.mapplebeck.03"
+        ]
+      },
+      {
+        "id": "box-office",
+        "label": "Get the scan log from the Ironbridge box office",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every barcode at the turnstiles gets logged: when, which gate, accepted or not.",
+        "summary": "One barcode, for Section 104, Row J, Seat 9, was accepted at Gate B at 7:04 p.m. The same barcode was then rejected nine times at Gates A and C between 7:31 and 9:10. No barcode for Seat 10 was ever issued: Row J, Seat 10 doesn't exist. Row J ends at Seat 9.",
+        "reveals": [
+          "ev:scan-log",
+          "fact:first-scan",
+          "fact:no-seat-ten"
+        ],
+        "lines": [
+          "c1-03b.lead.tennant.01",
+          "c1-03b.lead.tennant.02"
+        ]
+      },
+      {
+        "id": "presale",
+        "label": "Get his order history from the official ticket seller",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The presale was through the rink's own ticket seller. They keep orders.",
+        "summary": "Grady's account bought exactly one ticket in the presale: Section 104, Row J, Seat 9, $95. No other orders, no transfers in.",
+        "reveals": [
+          "ev:order",
+          "fact:one-ticket"
+        ],
+        "lines": [
+          "c1-03b.lead.player.02"
+        ]
+      },
+      {
+        "id": "gate-camera",
+        "label": "Watch the Gate B camera at 7:04",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody walked in on that barcode before the buyers got there.",
+        "summary": "At 7:04 p.m. a man in a grey Halyards toque and a scarf scans in at Gate B. Jacket, build and walk match Grady's arrest photos. The scarf hides most of his face.",
+        "requires": [
+          "fact:first-scan"
+        ],
+        "reveals": [
+          "ev:gate-clip"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:face-hidden"
+          ],
+          "note": "The Gate B clip: the man's face is mostly hidden by a scarf; the identification rests on his jacket, build and walk."
+        },
+        "lines": [
+          "c1-03b.lead.player.03"
+        ]
+      },
+      {
+        "id": "talk-quast",
+        "label": "Talk to Devin Quast, another buyer",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He texted Grady from the gate that night. He kept the reply.",
+        "summary": "Devin Quast paid $190 for one ticket. His PDF also says Section 104, Row J, Seat 9: the same seat as Shauna's. From the gate he texted Grady; Grady wrote back: \"not my problem, first one in gets it.\" Devin then posted Grady's name and photo on Swapline with a threat, and was suspended.",
+        "reveals": [
+          "fact:same-seat",
+          "fact:reply"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:quast-threat"
+          ],
+          "note": "Devin Quast's statement, including the threat he posted about Grady on Swapline and his suspension."
+        },
+        "lines": [
+          "c1-03b.lead.quast.01",
+          "c1-03b.lead.quast.02",
+          "c1-03b.lead.quast.03"
+        ]
+      },
+      {
+        "id": "swapline",
+        "label": "Ask Swapline about the seller Grady blames",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Grady told police he bought the tickets from a Swapline seller called jaybird_77.",
+        "summary": "Swapline has never had an account called jaybird_77, or anything close to it. Grady's account shows one purchase in his history: a used bike rack, last summer.",
+        "reveals": [
+          "fact:no-jaybird"
+        ],
+        "lines": [
+          "c1-03b.lead.player.04"
+        ]
+      },
+      {
+        "id": "band",
+        "label": "Ask the Halyards' management about counterfeit tickets",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Bands hate counterfeits. Their managers hate phone calls more.",
+        "summary": "The band's management sends a press statement about fans and official resale, and nothing you can use.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-03b.lead.player.05"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-jaybird",
+      "label": "Keep out the 'jaybird' screenshots",
+      "argument": "The defence wants to show screenshots of chats with a seller called jaybird_77 to prove Grady bought the tickets in good faith. Nobody can say who jaybird is or test a word of it, and Swapline says the account never existed. Needs Swapline's answer.",
+      "requires": [
+        "fact:no-jaybird"
+      ],
+      "grantedLines": [
+        "c1-03b.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "c1-03b.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea with restitution and probation",
+    "result": "Plea with full restitution; suspended sentence and probation",
+    "terms": "Grady pleads guilty to fraud under $5,000, repays all six buyers ($1,140) within ninety days, and gets a suspended sentence with eighteen months' probation.",
+    "pressure": {
+      "ids": [
+        "ev:order",
+        "fact:same-seat",
+        "ev:gate-clip",
+        "fact:no-jaybird"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-03b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "one-seat",
+      "label": "One ticket, sold six times",
+      "summary": "Grady bought one ticket. Then he sold six, every one of them for Section 104, Row J, Seat 9. A man doesn't do that by accident.",
+      "themes": [
+        {
+          "id": "six-buyers",
+          "label": "Six buyers, $1,140",
+          "issues": [
+            "sold",
+            "loss"
+          ],
+          "lines": [
+            "c1-03b.opening.player.01"
+          ]
+        },
+        {
+          "id": "legit",
+          "label": "\"Legit, bought them at presale\"",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c1-03b.opening.player.02"
+          ]
+        },
+        {
+          "id": "half",
+          "label": "Half back if she dropped it",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c1-03b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-ticket",
+      "label": "He only ever had one ticket",
+      "requires": [
+        "ev:order"
+      ],
+      "shift": {
+        "knew": 4
+      },
+      "summary": "The ticket seller's records show Grady bought exactly one ticket, Seat 9. Every PDF he sold was that seat, and the one marked Seat 10 is for a seat that doesn't exist.",
+      "themes": [
+        {
+          "id": "order",
+          "label": "One order, one seat",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c1-03b.opening.player.04"
+          ]
+        },
+        {
+          "id": "same-seat",
+          "label": "Every buyer got Seat 9",
+          "issues": [
+            "sold",
+            "knew"
+          ],
+          "lines": [
+            "c1-03b.opening.player.05"
+          ]
+        },
+        {
+          "id": "no-ten",
+          "label": "Seat 10 doesn't exist",
+          "issues": [
+            "sold",
+            "knew"
+          ],
+          "lines": [
+            "c1-03b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-in",
+      "label": "He went in first",
+      "requires": [
+        "ev:gate-clip"
+      ],
+      "shift": {
+        "knew": 2
+      },
+      "summary": "The real barcode went through Gate B at 7:04, half an hour before any buyer arrived, on a man in Grady's jacket. Then he told a buyer at the gate: first one in gets it.",
+      "themes": [
+        {
+          "id": "gate-b",
+          "label": "Gate B, 7:04 p.m.",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c1-03b.opening.player.07"
+          ]
+        },
+        {
+          "id": "jacket",
+          "label": "His jacket",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c1-03b.opening.player.08"
+          ]
+        },
+        {
+          "id": "first-one",
+          "label": "\"First one in gets it\"",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c1-03b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "mapplebeck",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "map-paid",
+          "topic": "What she paid",
+          "lines": [
+            "c1-03b.direct.player.01",
+            "c1-03b.direct.mapplebeck.01"
+          ],
+          "effects": {
+            "loss": 7,
+            "sold": 3
+          }
+        },
+        {
+          "id": "map-gate",
+          "topic": "The turnstile",
+          "lines": [
+            "c1-03b.direct.player.02",
+            "c1-03b.direct.mapplebeck.02"
+          ],
+          "effects": {
+            "sold": 6
+          }
+        },
+        {
+          "id": "map-legit",
+          "topic": "What he told her",
+          "lines": [
+            "c1-03b.direct.player.03",
+            "c1-03b.direct.mapplebeck.03"
+          ],
+          "effects": {
+            "knew": 7
+          },
+          "requires": [
+            "ev:messages"
+          ]
+        },
+        {
+          "id": "map-half",
+          "topic": "The offer to drop it",
+          "lines": [
+            "c1-03b.direct.player.04",
+            "c1-03b.direct.mapplebeck.04"
+          ],
+          "effects": {
+            "knew": 5,
+            "loss": 2
+          },
+          "requires": [
+            "ev:messages"
+          ]
+        },
+        {
+          "id": "map-bench-others",
+          "topic": "What other buyers told her",
+          "lines": [
+            "c1-03b.bench.player.01",
+            "c1-03b.bench.mapplebeck.01"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "map-half-fair",
+          "kind": "question",
+          "topic": "The refund offer",
+          "lines": [
+            "c1-03b.cross.marr.01",
+            "c1-03b.cross.mapplebeck.01"
+          ],
+          "effects": {
+            "loss": -4
+          },
+          "requires": [
+            "fact:half-refund"
+          ]
+        },
+        {
+          "id": "map-screens",
+          "kind": "question",
+          "topic": "Photos of tickets online",
+          "lines": [
+            "c1-03b.cross.marr.02",
+            "c1-03b.cross.mapplebeck.02"
+          ],
+          "effects": {
+            "sold": -2,
+            "knew": -2
+          }
+        },
+        {
+          "id": "map-warned",
+          "kind": "press",
+          "topic": "The venue's warning",
+          "lines": [
+            "c1-03b.cross.marr.03",
+            "c1-03b.cross.mapplebeck.03"
+          ],
+          "effects": {
+            "loss": -4
+          },
+          "composure": 40,
+          "holdLines": [
+            "c1-03b.cross.mapplebeck.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "loss": -3
+        },
+        "lines": [
+          "c1-03b.broken.mapplebeck.01"
+        ]
+      }
+    },
+    {
+      "id": "tennant",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "ten-log",
+          "topic": "The scan log",
+          "lines": [
+            "c1-03b.direct.player.05",
+            "c1-03b.direct.tennant.01"
+          ],
+          "effects": {
+            "sold": 6,
+            "knew": 2
+          },
+          "requires": [
+            "ev:scan-log"
+          ]
+        },
+        {
+          "id": "ten-seat",
+          "topic": "Row J, Seat 10",
+          "lines": [
+            "c1-03b.direct.player.06",
+            "c1-03b.direct.tennant.02"
+          ],
+          "effects": {
+            "sold": 5,
+            "knew": 5
+          },
+          "requires": [
+            "fact:no-seat-ten"
+          ]
+        },
+        {
+          "id": "ten-copies",
+          "topic": "How a barcode works",
+          "lines": [
+            "c1-03b.direct.player.07",
+            "c1-03b.direct.tennant.03"
+          ],
+          "effects": {
+            "sold": 3
+          }
+        },
+        {
+          "id": "ten-bench-who",
+          "topic": "Who the first person was",
+          "lines": [
+            "c1-03b.bench.player.02",
+            "c1-03b.bench.tennant.01"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "ten-copy",
+          "kind": "question",
+          "topic": "Copying a barcode from a photo",
+          "lines": [
+            "c1-03b.cross.marr.04",
+            "c1-03b.cross.tennant.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "fact:screenshot"
+          ]
+        },
+        {
+          "id": "ten-face",
+          "kind": "question",
+          "topic": "Who scanned at Gate B",
+          "lines": [
+            "c1-03b.cross.marr.05",
+            "c1-03b.cross.tennant.02"
+          ],
+          "effects": {
+            "knew": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -3
+        },
+        "lines": [
+          "c1-03b.broken.tennant.01"
+        ]
+      }
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "pur-arrest",
+          "topic": "The arrest",
+          "lines": [
+            "c1-03b.direct.player.08",
+            "c1-03b.direct.purcell.01"
+          ],
+          "effects": {
+            "sold": 3
+          }
+        },
+        {
+          "id": "pur-said",
+          "topic": "What the accused said",
+          "lines": [
+            "c1-03b.direct.player.09",
+            "c1-03b.direct.purcell.02"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "pur-order",
+          "topic": "The order history",
+          "lines": [
+            "c1-03b.direct.player.10",
+            "c1-03b.direct.purcell.03"
+          ],
+          "effects": {
+            "knew": 8
+          },
+          "requires": [
+            "ev:order"
+          ]
+        },
+        {
+          "id": "pur-jaybird",
+          "topic": "The seller called jaybird_77",
+          "lines": [
+            "c1-03b.direct.player.11",
+            "c1-03b.direct.purcell.04"
+          ],
+          "effects": {
+            "knew": 7
+          },
+          "requires": [
+            "fact:no-jaybird"
+          ]
+        },
+        {
+          "id": "pur-lying",
+          "topic": "Whether the accused lied",
+          "lines": [
+            "c1-03b.direct.player.12",
+            "c1-03b.direct.purcell.05"
+          ],
+          "effects": {
+            "knew": 7
+          },
+          "objection": "leading"
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-photo",
+          "kind": "question",
+          "topic": "His posted photo",
+          "lines": [
+            "c1-03b.cross.marr.06",
+            "c1-03b.cross.purcell.01"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:screenshot"
+          ]
+        },
+        {
+          "id": "pur-face",
+          "kind": "question",
+          "topic": "The face in the gate clip",
+          "lines": [
+            "c1-03b.cross.marr.07",
+            "c1-03b.cross.purcell.02"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:face-hidden"
+          ]
+        },
+        {
+          "id": "pur-bench-sure",
+          "kind": "question",
+          "topic": "Why she's sure it's him",
+          "lines": [
+            "c1-03b.bench.marr.01",
+            "c1-03b.bench.purcell.01"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -4
+        },
+        "lines": [
+          "c1-03b.broken.purcell.01"
+        ]
+      }
+    },
+    {
+      "id": "quast",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "requires": [
+        "lead:talk-quast"
+      ],
+      "direct": [
+        {
+          "id": "qua-seat",
+          "topic": "His seat",
+          "lines": [
+            "c1-03b.direct.player.13",
+            "c1-03b.direct.quast.01"
+          ],
+          "effects": {
+            "sold": 4,
+            "knew": 6
+          },
+          "requires": [
+            "fact:same-seat"
+          ]
+        },
+        {
+          "id": "qua-reply",
+          "topic": "The text from the gate",
+          "lines": [
+            "c1-03b.direct.player.14",
+            "c1-03b.direct.quast.02"
+          ],
+          "effects": {
+            "knew": 8
+          },
+          "requires": [
+            "fact:reply"
+          ]
+        },
+        {
+          "id": "qua-bench-angry",
+          "topic": "How the other buyers felt",
+          "lines": [
+            "c1-03b.bench.player.03",
+            "c1-03b.bench.quast.01"
+          ],
+          "effects": {
+            "loss": 4
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "qua-threat",
+          "kind": "question",
+          "topic": "What he posted",
+          "lines": [
+            "c1-03b.cross.marr.08",
+            "c1-03b.cross.quast.01"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:quast-threat"
+          ]
+        },
+        {
+          "id": "qua-meaning",
+          "kind": "question",
+          "topic": "What \"first one in\" means",
+          "lines": [
+            "c1-03b.cross.marr.09",
+            "c1-03b.cross.quast.02"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "qua-grudge",
+          "kind": "press",
+          "topic": "His grudge",
+          "lines": [
+            "c1-03b.cross.marr.10",
+            "c1-03b.cross.quast.03"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "c1-03b.cross.quast.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -4
+        },
+        "lines": [
+          "c1-03b.broken.quast.01"
+        ]
+      }
+    },
+    {
+      "id": "strathy",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "str-jaybird",
+          "topic": "Where he got the tickets",
+          "lines": [
+            "c1-03b.direct.marr.01",
+            "c1-03b.direct.strathy.01"
+          ],
+          "effects": {
+            "knew": -6
+          }
+        },
+        {
+          "id": "str-believed",
+          "topic": "Whether he believed they were real",
+          "lines": [
+            "c1-03b.direct.marr.02",
+            "c1-03b.direct.strathy.02"
+          ],
+          "effects": {
+            "knew": -6
+          }
+        },
+        {
+          "id": "str-refund",
+          "topic": "The refund offer",
+          "lines": [
+            "c1-03b.direct.marr.03",
+            "c1-03b.direct.strathy.03"
+          ],
+          "effects": {
+            "loss": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "str-one",
+          "kind": "question",
+          "topic": "One ticket in his order history",
+          "lines": [
+            "c1-03b.cross.player.01",
+            "c1-03b.cross.strathy.01"
+          ],
+          "effects": {
+            "knew": 7
+          },
+          "requires": [
+            "ev:order"
+          ]
+        },
+        {
+          "id": "str-same",
+          "kind": "question",
+          "topic": "Every PDF the same seat",
+          "lines": [
+            "c1-03b.cross.player.02",
+            "c1-03b.cross.strathy.02"
+          ],
+          "effects": {
+            "knew": 7
+          },
+          "requires": [
+            "fact:same-seat"
+          ]
+        },
+        {
+          "id": "str-jaybird-x",
+          "kind": "question",
+          "topic": "An account that never existed",
+          "lines": [
+            "c1-03b.cross.player.03",
+            "c1-03b.cross.strathy.03"
+          ],
+          "effects": {
+            "knew": 7
+          },
+          "requires": [
+            "fact:no-jaybird"
+          ]
+        },
+        {
+          "id": "str-gate",
+          "kind": "press",
+          "topic": "Gate B at 7:04",
+          "lines": [
+            "c1-03b.cross.player.04",
+            "c1-03b.cross.strathy.04"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "composure": 35,
+          "requires": [
+            "ev:gate-clip"
+          ],
+          "holdLines": [
+            "c1-03b.cross.strathy.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 8,
+          "sold": 3
+        },
+        "lines": [
+          "c1-03b.broken.strathy.01"
+        ]
+      }
+    },
+    {
+      "id": "wolfe",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "wol-email",
+          "topic": "The bundle email",
+          "lines": [
+            "c1-03b.direct.marr.04",
+            "c1-03b.direct.wolfe.01"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "wol-home",
+          "topic": "Where Grady was that night",
+          "lines": [
+            "c1-03b.direct.marr.05",
+            "c1-03b.direct.wolfe.02"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "wol-bench-character",
+          "topic": "What people say about Grady",
+          "lines": [
+            "c1-03b.bench.marr.02",
+            "c1-03b.bench.wolfe.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "wol-attach",
+          "kind": "question",
+          "topic": "How many attachments",
+          "lines": [
+            "c1-03b.cross.player.05",
+            "c1-03b.cross.wolfe.01"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        },
+        {
+          "id": "wol-work",
+          "kind": "question",
+          "topic": "He was at work",
+          "lines": [
+            "c1-03b.cross.player.06",
+            "c1-03b.cross.wolfe.02"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "wol-hum",
+          "kind": "press",
+          "topic": "The encore",
+          "lines": [
+            "c1-03b.cross.player.07",
+            "c1-03b.cross.wolfe.03"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "composure": 40,
+          "holdLines": [
+            "c1-03b.cross.wolfe.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 5
+        },
+        "lines": [
+          "c1-03b.broken.wolfe.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "messages",
+      "name": "the Swapline messages",
+      "description": "Shauna Mapplebeck's messages with Grady: \"Legit, bought them at presale, I'll send the receipt\"; two days after the show, half her money back if she \"dropped it\".",
+      "side": "claim",
+      "through": [
+        "mapplebeck",
+        "purcell"
+      ],
+      "effects": {
+        "knew": 6
+      },
+      "requires": [
+        "ev:messages"
+      ],
+      "lines": [
+        "c1-03b.exhibit.player.01",
+        "c1-03b.exhibit.mapplebeck.01",
+        "c1-03b.exhibit.purcell.01"
+      ]
+    },
+    {
+      "id": "scan-log",
+      "name": "the scan log",
+      "description": "The Ironbridge box office scan log: Section 104, Row J, Seat 9 accepted at Gate B at 7:04 p.m., then rejected nine times at Gates A and C until 9:10.",
+      "side": "claim",
+      "through": [
+        "tennant",
+        "purcell"
+      ],
+      "effects": {
+        "sold": 5
+      },
+      "requires": [
+        "ev:scan-log"
+      ],
+      "lines": [
+        "c1-03b.exhibit.player.02",
+        "c1-03b.exhibit.tennant.01",
+        "c1-03b.exhibit.purcell.02"
+      ]
+    },
+    {
+      "id": "order",
+      "name": "the order history",
+      "description": "The official ticket seller's records for Grady's account: one presale ticket, Section 104, Row J, Seat 9, $95. No other orders or transfers.",
+      "side": "claim",
+      "through": [
+        "purcell"
+      ],
+      "effects": {
+        "knew": 7
+      },
+      "requires": [
+        "ev:order"
+      ],
+      "lines": [
+        "c1-03b.exhibit.player.03",
+        "c1-03b.exhibit.purcell.03"
+      ]
+    },
+    {
+      "id": "gate-clip",
+      "name": "the Gate B clip",
+      "description": "The Gate B camera at 7:04 p.m.: a man in a grey Halyards toque, a scarf and a black jacket with a torn left pocket scans in.",
+      "side": "claim",
+      "through": [
+        "tennant",
+        "purcell"
+      ],
+      "effects": {
+        "knew": 5
+      },
+      "requires": [
+        "ev:gate-clip"
+      ],
+      "lines": [
+        "c1-03b.exhibit.player.04",
+        "c1-03b.exhibit.tennant.02",
+        "c1-03b.exhibit.purcell.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-six",
+      "party": "claim",
+      "label": "Six buyers, $1,140, nobody got in",
+      "issue": "loss",
+      "delta": 5,
+      "needs": [
+        "said:map-paid"
+      ],
+      "lines": [
+        "c1-03b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-legit",
+      "party": "claim",
+      "label": "\"Legit, bought them at presale\"",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:messages"
+      ],
+      "lines": [
+        "c1-03b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-one",
+      "party": "claim",
+      "label": "One ticket in his order history",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "exhibit:order"
+      ],
+      "lines": [
+        "c1-03b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-pillar",
+      "party": "claim",
+      "label": "A ticket for a pillar",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "said:ten-seat"
+      ],
+      "lines": [
+        "c1-03b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-jaybird",
+      "party": "claim",
+      "label": "The seller who never existed",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "said:pur-jaybird"
+      ],
+      "lines": [
+        "c1-03b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-first",
+      "party": "claim",
+      "label": "\"First one in gets it\"",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "said:qua-reply"
+      ],
+      "lines": [
+        "c1-03b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-gate",
+      "party": "claim",
+      "label": "Gate B at 7:04",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "exhibit:gate-clip"
+      ],
+      "lines": [
+        "c1-03b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "He told you himself",
+      "issue": "knew",
+      "delta": 8,
+      "needs": [
+        "broken:strathy"
+      ],
+      "lines": [
+        "c1-03b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-photo",
+      "party": "defence",
+      "label": "He posted the barcode online",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:pur-photo"
+      ],
+      "lines": [
+        "c1-03b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-face",
+      "party": "defence",
+      "label": "Nobody can see the man's face",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:pur-face"
+      ],
+      "lines": [
+        "c1-03b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-believed",
+      "party": "defence",
+      "label": "He believed they were real",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:str-believed"
+      ],
+      "lines": [
+        "c1-03b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-quast",
+      "party": "defence",
+      "label": "A witness with a grudge",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:qua-threat"
+      ],
+      "lines": [
+        "c1-03b.closing.marr.04"
+      ]
+    },
+    {
+      "id": "d-refund",
+      "party": "defence",
+      "label": "He tried to make it right",
+      "issue": "loss",
+      "delta": -4,
+      "needs": [
+        "said:str-refund"
+      ],
+      "lines": [
+        "c1-03b.closing.marr.05"
+      ]
+    },
+    {
+      "id": "d-bundle",
+      "party": "defence",
+      "label": "His roommate saw the bundle",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:wol-email"
+      ],
+      "lines": [
+        "c1-03b.closing.marr.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-03b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fraud under five thousand. Concert tickets. Six people paid a man named Grady Strathy, and six people stood outside the Ironbridge rink in February listening to the encore through a wall."
+    },
+    {
+      "id": "c1-03b.intake.crake.02",
+      "speaker": "crake",
+      "text": "He says somebody sold him bad tickets and he passed them on without knowing. Gideon Marr is defending, and Marr will want the word knowing to carry the whole trial."
+    },
+    {
+      "id": "c1-03b.intake.player.01",
+      "speaker": "player",
+      "text": "Then I need to show what he knew."
+    },
+    {
+      "id": "c1-03b.intake.crake.03",
+      "speaker": "crake",
+      "text": "You need to show it to Judge Okafor, who has no patience for a hunch dressed up as a fact. Bring her paper."
+    },
+    {
+      "id": "c1-03b.lead.mapplebeck.01",
+      "speaker": "mapplebeck",
+      "text": "It was my sister's birthday. We'd been playing the album in the car the whole way. The turnstile went red and the man said already scanned."
+    },
+    {
+      "id": "c1-03b.lead.mapplebeck.02",
+      "speaker": "mapplebeck",
+      "text": "I asked him if they were real before I paid. He said legit, bought them at presale, he'd send the receipt. I'm still waiting on the receipt."
+    },
+    {
+      "id": "c1-03b.lead.player.01",
+      "speaker": "player",
+      "text": "Did he ever offer you anything back?"
+    },
+    {
+      "id": "c1-03b.lead.mapplebeck.03",
+      "speaker": "mapplebeck",
+      "text": "Half. Two days later. If I dropped it. I didn't drop it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-03b.lead.tennant.01",
+      "speaker": "tennant",
+      "text": "One barcode, scanned in at Gate B at seven-oh-four. Then the same code rejected nine times, Gates A and C, until ten past nine."
+    },
+    {
+      "id": "c1-03b.lead.tennant.02",
+      "speaker": "tennant",
+      "text": "And this one says Seat ten. Row J ends at nine. There's a pillar where ten would be. I've been asked to sit on that pillar before."
+    },
+    {
+      "id": "c1-03b.lead.player.02",
+      "speaker": "player",
+      "text": "One ticket. Section one-oh-four, Row J, Seat nine, ninety-five dollars. That's every ticket Grady Strathy ever bought for that show."
+    },
+    {
+      "id": "c1-03b.lead.player.03",
+      "speaker": "player",
+      "text": "Seven-oh-four. Grey Halyards toque, scarf, a black jacket with a torn left pocket. Grady's jacket has a torn left pocket."
+    },
+    {
+      "id": "c1-03b.lead.quast.01",
+      "speaker": "quast",
+      "text": "Section one-oh-four, Row J, Seat nine. Same as hers? Huh. Same as everybody's, I'd bet."
+    },
+    {
+      "id": "c1-03b.lead.quast.02",
+      "speaker": "quast",
+      "text": "I texted him from the gate. He wrote back, not my problem, first one in gets it. First one in. He knew."
+    },
+    {
+      "id": "c1-03b.lead.quast.03",
+      "speaker": "quast",
+      "text": "I might have said some things about him online after. They took my account down. Worth it.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-03b.lead.player.04",
+      "speaker": "player",
+      "text": "No jaybird underscore seventy-seven. Not now, not ever. Grady's Swapline history has one purchase: a bike rack."
+    },
+    {
+      "id": "c1-03b.lead.player.05",
+      "speaker": "player",
+      "text": "One press release about loving our fans, one link to official resale, and nobody who'll take a subpoena."
+    },
+    {
+      "id": "c1-03b.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "A conversation with someone the defence can't produce, on an account that never existed, offered for its truth. No, Mr. Marr. Mr. Strathy can tell me himself what he did."
+    },
+    {
+      "id": "c1-03b.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "I'll let the screenshots in and decide what they're worth, which may be very little. Denied."
+    },
+    {
+      "id": "c1-03b.offer.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Strathy pleads, every buyer is repaid within ninety days, and you suggest a suspended sentence with probation. I bill in six-minute units, Counsel. I'd rather not bill a trial over eleven hundred dollars."
+    },
+    {
+      "id": "c1-03b.opening.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Strathy bought those tickets in good faith and sold them in good faith. A man who's been fooled is not a fraudster."
+    },
+    {
+      "id": "c1-03b.opening.marr.02",
+      "speaker": "marr",
+      "text": "Mr. Strathy posted a photo of his own ticket the night he bought it. Anyone with a phone could have copied that barcode and walked in first."
+    },
+    {
+      "id": "c1-03b.opening.marr.03",
+      "speaker": "marr",
+      "text": "He offered refunds. That's a customer service problem, Your Honour, not a criminal one."
+    },
+    {
+      "id": "c1-03b.opening.player.01",
+      "speaker": "player",
+      "text": "Six people paid Grady Strathy eleven hundred and forty dollars, and six people stood outside."
+    },
+    {
+      "id": "c1-03b.opening.player.02",
+      "speaker": "player",
+      "text": "When asked if the tickets were real, he wrote, legit, bought them at presale. He'd bought one."
+    },
+    {
+      "id": "c1-03b.opening.player.03",
+      "speaker": "player",
+      "text": "Two days later, he offered half the money back if she would drop it. People who've been fooled don't bargain."
+    },
+    {
+      "id": "c1-03b.opening.player.04",
+      "speaker": "player",
+      "text": "His order history shows one ticket. One. Section one-oh-four, Row J, Seat nine."
+    },
+    {
+      "id": "c1-03b.opening.player.05",
+      "speaker": "player",
+      "text": "Every buyer's ticket was for the same seat."
+    },
+    {
+      "id": "c1-03b.opening.player.06",
+      "speaker": "player",
+      "text": "And the ticket marked Seat ten is for a seat where there's a pillar."
+    },
+    {
+      "id": "c1-03b.opening.player.07",
+      "speaker": "player",
+      "text": "At seven-oh-four, the one real barcode went through Gate B."
+    },
+    {
+      "id": "c1-03b.opening.player.08",
+      "speaker": "player",
+      "text": "On a man in a black jacket with a torn left pocket, like the one Mr. Strathy was arrested in."
+    },
+    {
+      "id": "c1-03b.opening.player.09",
+      "speaker": "player",
+      "text": "And when a buyer texted him from the gate, he wrote back: first one in gets it."
+    },
+    {
+      "id": "c1-03b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Mapplebeck, what did you pay the accused?"
+    },
+    {
+      "id": "c1-03b.direct.mapplebeck.01",
+      "speaker": "mapplebeck",
+      "text": "Three hundred and eighty dollars, by e-transfer, for two tickets. My sister's birthday present."
+    },
+    {
+      "id": "c1-03b.direct.player.02",
+      "speaker": "player",
+      "text": "What happened at the gate?"
+    },
+    {
+      "id": "c1-03b.direct.mapplebeck.02",
+      "speaker": "mapplebeck",
+      "text": "The turnstile went red. The man scanned them again, then he said already scanned and asked us to step aside. We listened to the encore from the parking lot."
+    },
+    {
+      "id": "c1-03b.direct.player.03",
+      "speaker": "player",
+      "text": "Before you paid, did you ask about the tickets?"
+    },
+    {
+      "id": "c1-03b.direct.mapplebeck.03",
+      "speaker": "mapplebeck",
+      "text": "I asked if they were real. He wrote, legit, bought them at presale, I'll send the receipt."
+    },
+    {
+      "id": "c1-03b.direct.player.04",
+      "speaker": "player",
+      "text": "Did you hear from him after the concert?"
+    },
+    {
+      "id": "c1-03b.direct.mapplebeck.04",
+      "speaker": "mapplebeck",
+      "text": "Two days later. Half my money back if I dropped it."
+    },
+    {
+      "id": "c1-03b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other people turned away tell you?"
+    },
+    {
+      "id": "c1-03b.bench.mapplebeck.01",
+      "speaker": "mapplebeck",
+      "text": "That they'd all bought from the same guy on Swapline. One of them said he'd done it before, at a hockey game."
+    },
+    {
+      "id": "c1-03b.cross.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Strathy offered to give you money back, didn't he?"
+    },
+    {
+      "id": "c1-03b.cross.mapplebeck.01",
+      "speaker": "mapplebeck",
+      "text": "Half. If I dropped it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-03b.cross.marr.02",
+      "speaker": "marr",
+      "text": "People post photos of their tickets online all the time, don't they, Ms. Mapplebeck?"
+    },
+    {
+      "id": "c1-03b.cross.mapplebeck.02",
+      "speaker": "mapplebeck",
+      "text": "I suppose. I wouldn't. Not now."
+    },
+    {
+      "id": "c1-03b.cross.marr.03",
+      "speaker": "marr",
+      "text": "The rink's own website warns buyers to use official resale only. You chose not to. You took that risk, didn't you?"
+    },
+    {
+      "id": "c1-03b.cross.mapplebeck.03",
+      "speaker": "mapplebeck",
+      "text": "I took the risk that he was lying. He was.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03b.cross.mapplebeck.04",
+      "speaker": "mapplebeck",
+      "text": "He told me they were legit.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03b.broken.mapplebeck.01",
+      "speaker": "mapplebeck",
+      "text": "I know. I should have used the official site. I wanted my sister to have a good birthday and his were cheaper.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03b.direct.player.05",
+      "speaker": "player",
+      "text": "Ms. Tennant, what does the scan log show for Section 104, Row J, Seat 9?"
+    },
+    {
+      "id": "c1-03b.direct.tennant.01",
+      "speaker": "tennant",
+      "text": "Accepted at Gate B at seven-oh-four p.m. Then rejected nine times at Gates A and C, between seven thirty-one and ten past nine."
+    },
+    {
+      "id": "c1-03b.direct.player.06",
+      "speaker": "player",
+      "text": "Is there a Seat 10 in Row J of Section 104?"
+    },
+    {
+      "id": "c1-03b.direct.tennant.02",
+      "speaker": "tennant",
+      "text": "No. Row J ends at Seat nine. There's a pillar."
+    },
+    {
+      "id": "c1-03b.direct.player.07",
+      "speaker": "player",
+      "text": "Can one barcode get more than one person in?"
+    },
+    {
+      "id": "c1-03b.direct.tennant.03",
+      "speaker": "tennant",
+      "text": "No. The first scan wins. Every copy after that is a red light."
+    },
+    {
+      "id": "c1-03b.bench.player.02",
+      "speaker": "player",
+      "text": "Who scanned in on that barcode at 7:04?"
+    },
+    {
+      "id": "c1-03b.bench.tennant.01",
+      "speaker": "tennant",
+      "text": "The fellow who sold them, obviously. Who else would have the real one?"
+    },
+    {
+      "id": "c1-03b.cross.marr.04",
+      "speaker": "marr",
+      "text": "If someone posted a clear photo of their ticket online, anyone could copy the barcode, couldn't they?"
+    },
+    {
+      "id": "c1-03b.cross.tennant.01",
+      "speaker": "tennant",
+      "text": "If the photo showed the barcode, yes. We tell people not to. They do it anyway."
+    },
+    {
+      "id": "c1-03b.cross.marr.05",
+      "speaker": "marr",
+      "text": "Your log tells us a barcode went through. It can't tell us who was holding the phone?"
+    },
+    {
+      "id": "c1-03b.cross.tennant.02",
+      "speaker": "tennant",
+      "text": "No. A barcode doesn't have a face."
+    },
+    {
+      "id": "c1-03b.broken.tennant.01",
+      "speaker": "tennant",
+      "text": "I couldn't tell you who went in at seven-oh-four. I see four thousand people a night."
+    },
+    {
+      "id": "c1-03b.direct.player.08",
+      "speaker": "player",
+      "text": "Detective Constable, how did your investigation start?"
+    },
+    {
+      "id": "c1-03b.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "Six complaints in two days, all naming the same Swapline seller. I arrested the accused at his apartment on February the twenty-third."
+    },
+    {
+      "id": "c1-03b.direct.player.09",
+      "speaker": "player",
+      "text": "What did the accused say when arrested?"
+    },
+    {
+      "id": "c1-03b.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "That he'd bought the tickets from a Swapline seller called jaybird_77 and was a victim too. He showed me screenshots. Then he asked for a lawyer."
+    },
+    {
+      "id": "c1-03b.direct.player.10",
+      "speaker": "player",
+      "text": "What did the official ticket seller's records show?"
+    },
+    {
+      "id": "c1-03b.direct.purcell.03",
+      "speaker": "purcell",
+      "text": "One ticket bought on the accused's account. Section one-oh-four, Row J, Seat nine. Nothing else."
+    },
+    {
+      "id": "c1-03b.direct.player.11",
+      "speaker": "player",
+      "text": "What did Swapline say about jaybird_77?"
+    },
+    {
+      "id": "c1-03b.direct.purcell.04",
+      "speaker": "purcell",
+      "text": "That no such account has ever existed."
+    },
+    {
+      "id": "c1-03b.direct.player.12",
+      "speaker": "player",
+      "text": "The accused lied to you about jaybird, didn't he?"
+    },
+    {
+      "id": "c1-03b.direct.purcell.05",
+      "speaker": "purcell",
+      "text": "Yes."
+    },
+    {
+      "id": "c1-03b.cross.marr.06",
+      "speaker": "marr",
+      "text": "Mr. Strathy posted a photo of his ticket online the night he bought it, didn't he? Barcode and all?"
+    },
+    {
+      "id": "c1-03b.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "He did. On his own page. For about an hour."
+    },
+    {
+      "id": "c1-03b.cross.marr.07",
+      "speaker": "marr",
+      "text": "In the Gate B clip, a scarf covers most of the man's face, doesn't it?"
+    },
+    {
+      "id": "c1-03b.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "It does. I relied on the jacket, the build and the walk."
+    },
+    {
+      "id": "c1-03b.bench.marr.01",
+      "speaker": "marr",
+      "text": "How can you be sure it's Mr. Strathy in that clip?"
+    },
+    {
+      "id": "c1-03b.bench.purcell.01",
+      "speaker": "purcell",
+      "text": "His roommate told me it was his jacket, and that he came home that night humming the encore."
+    },
+    {
+      "id": "c1-03b.broken.purcell.01",
+      "speaker": "purcell",
+      "text": "I didn't ask Swapline about the photo he posted. I should have. Anybody could have saved it in that hour.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03b.direct.player.13",
+      "speaker": "player",
+      "text": "Mr. Quast, what seat was your ticket for?"
+    },
+    {
+      "id": "c1-03b.direct.quast.01",
+      "speaker": "quast",
+      "text": "Section one-oh-four, Row J, Seat nine. Same as hers, it turns out."
+    },
+    {
+      "id": "c1-03b.direct.player.14",
+      "speaker": "player",
+      "text": "What did you text the accused from the gate, and what did he say?"
+    },
+    {
+      "id": "c1-03b.direct.quast.02",
+      "speaker": "quast",
+      "text": "I said your ticket's no good, I'm standing here like an idiot. He wrote back, not my problem, first one in gets it."
+    },
+    {
+      "id": "c1-03b.bench.player.03",
+      "speaker": "player",
+      "text": "How did the other people turned away feel about the accused?"
+    },
+    {
+      "id": "c1-03b.bench.quast.01",
+      "speaker": "quast",
+      "text": "Like killing him. Not literally. Mostly not literally."
+    },
+    {
+      "id": "c1-03b.cross.marr.08",
+      "speaker": "marr",
+      "text": "You posted Mr. Strathy's name and photo online with a threat, and Swapline suspended you for it?"
+    },
+    {
+      "id": "c1-03b.cross.quast.01",
+      "speaker": "quast",
+      "text": "I said I'd find him at his work. I didn't. I'm here instead.",
+      "emotion": "smug"
+    },
+    {
+      "id": "c1-03b.cross.marr.09",
+      "speaker": "marr",
+      "text": "First one in gets it. That's what a man says when he's just found out the tickets were copied, isn't it? He's as surprised as you."
+    },
+    {
+      "id": "c1-03b.cross.quast.02",
+      "speaker": "quast",
+      "text": "That's not how it read."
+    },
+    {
+      "id": "c1-03b.cross.marr.10",
+      "speaker": "marr",
+      "text": "You'd say anything to see Mr. Strathy convicted, wouldn't you?"
+    },
+    {
+      "id": "c1-03b.cross.quast.03",
+      "speaker": "quast",
+      "text": "I'd say what he wrote. It's on my phone.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-03b.cross.quast.04",
+      "speaker": "quast",
+      "text": "I'll read it to you if you like.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03b.broken.quast.01",
+      "speaker": "quast",
+      "text": "Okay. I wanted him to pay. I might be reading the text the way I want to read it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Strathy, where did you get the six tickets?"
+    },
+    {
+      "id": "c1-03b.direct.strathy.01",
+      "speaker": "strathy",
+      "text": "From a seller on Swapline, jaybird_77. Six PDFs for six hundred dollars. I paid cash at the Ferry Street station."
+    },
+    {
+      "id": "c1-03b.direct.marr.02",
+      "speaker": "marr",
+      "text": "Did you believe the tickets were real when you sold them?"
+    },
+    {
+      "id": "c1-03b.direct.strathy.02",
+      "speaker": "strathy",
+      "text": "Yes. I'd never have sold them otherwise. I lost six hundred dollars too."
+    },
+    {
+      "id": "c1-03b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Why did you offer Ms. Mapplebeck money back?"
+    },
+    {
+      "id": "c1-03b.direct.strathy.03",
+      "speaker": "strathy",
+      "text": "Because I felt terrible. Half was all I had."
+    },
+    {
+      "id": "c1-03b.cross.player.01",
+      "speaker": "player",
+      "text": "The ticket seller's records show you bought exactly one ticket, Mr. Strathy. Seat nine."
+    },
+    {
+      "id": "c1-03b.cross.strathy.01",
+      "speaker": "strathy",
+      "text": "At presale, yes. The other six were from jaybird.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03b.cross.player.02",
+      "speaker": "player",
+      "text": "Every ticket you sold was for Seat nine. Your seat. How did jaybird sell you six copies of the ticket you already had?"
+    },
+    {
+      "id": "c1-03b.cross.strathy.02",
+      "speaker": "strathy",
+      "text": "I don't... I didn't look at the seat numbers.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03b.cross.player.03",
+      "speaker": "player",
+      "text": "Swapline says jaybird_77 never existed."
+    },
+    {
+      "id": "c1-03b.cross.strathy.03",
+      "speaker": "strathy",
+      "text": "Maybe he deleted it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03b.cross.player.04",
+      "speaker": "player",
+      "text": "You were at Gate B at seven-oh-four, in your black jacket with the torn pocket, scanning in on the only real ticket. Weren't you?"
+    },
+    {
+      "id": "c1-03b.cross.strathy.04",
+      "speaker": "strathy",
+      "text": "I wasn't even at the concert.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-03b.cross.strathy.05",
+      "speaker": "strathy",
+      "text": "That's not me.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03b.broken.strathy.01",
+      "speaker": "strathy",
+      "text": "There was no jaybird. I had one ticket and I owed money, and I thought, six people, by the time they figure it out I'm inside. I went in first. I'm sorry. I'm so sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Mr. Wolfe, did Grady show you anything about the tickets?"
+    },
+    {
+      "id": "c1-03b.direct.wolfe.01",
+      "speaker": "wolfe",
+      "text": "An email with a bunch of PDF tickets attached. He was excited. He said he got a deal."
+    },
+    {
+      "id": "c1-03b.direct.marr.05",
+      "speaker": "marr",
+      "text": "Where was Grady on the night of the concert?"
+    },
+    {
+      "id": "c1-03b.direct.wolfe.02",
+      "speaker": "wolfe",
+      "text": "Home, I think. I was at work till ten, but his jacket was on the hook when I got in."
+    },
+    {
+      "id": "c1-03b.bench.marr.02",
+      "speaker": "marr",
+      "text": "What do your friends say about Grady's honesty?"
+    },
+    {
+      "id": "c1-03b.bench.wolfe.01",
+      "speaker": "wolfe",
+      "text": "Everybody says he'd give you his last dollar. He's that guy."
+    },
+    {
+      "id": "c1-03b.cross.player.05",
+      "speaker": "player",
+      "text": "You didn't count the attachments, did you, Mr. Wolfe? It might have been one PDF?"
+    },
+    {
+      "id": "c1-03b.cross.wolfe.01",
+      "speaker": "wolfe",
+      "text": "I didn't count. It was on his phone for a second."
+    },
+    {
+      "id": "c1-03b.cross.player.06",
+      "speaker": "player",
+      "text": "You were at work until ten. You have no idea where Grady was at seven, do you?"
+    },
+    {
+      "id": "c1-03b.cross.wolfe.02",
+      "speaker": "wolfe",
+      "text": "No. Not at seven."
+    },
+    {
+      "id": "c1-03b.cross.player.07",
+      "speaker": "player",
+      "text": "When you got home, Grady was humming the Halyards' encore, wasn't he?"
+    },
+    {
+      "id": "c1-03b.cross.wolfe.03",
+      "speaker": "wolfe",
+      "text": "He hums all the time. He'd been playing the album for weeks.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03b.cross.wolfe.04",
+      "speaker": "wolfe",
+      "text": "He hums. That's not evidence.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03b.broken.wolfe.01",
+      "speaker": "wolfe",
+      "text": "It was one PDF. One. He showed me his ticket and said he'd got a deal on it. I didn't want to say that.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-03b.exhibit.player.01",
+      "speaker": "player",
+      "text": "I show the witness her messages with the accused on Swapline."
+    },
+    {
+      "id": "c1-03b.exhibit.mapplebeck.01",
+      "speaker": "mapplebeck",
+      "text": "That's him. Legit, bought at presale. And that's the one about half."
+    },
+    {
+      "id": "c1-03b.exhibit.purcell.01",
+      "speaker": "purcell",
+      "text": "Those are the messages Ms. Mapplebeck gave me. I matched the account to the accused."
+    },
+    {
+      "id": "c1-03b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The box office scan log for the night of the concert."
+    },
+    {
+      "id": "c1-03b.exhibit.tennant.01",
+      "speaker": "tennant",
+      "text": "That's our log. One accepted, nine red."
+    },
+    {
+      "id": "c1-03b.exhibit.purcell.02",
+      "speaker": "purcell",
+      "text": "That's the log Ms. Tennant gave me."
+    },
+    {
+      "id": "c1-03b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The accused's order history from the official ticket seller."
+    },
+    {
+      "id": "c1-03b.exhibit.purcell.03",
+      "speaker": "purcell",
+      "text": "One order. One ticket. Seat nine."
+    },
+    {
+      "id": "c1-03b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The Gate B camera at seven-oh-four p.m."
+    },
+    {
+      "id": "c1-03b.exhibit.tennant.02",
+      "speaker": "tennant",
+      "text": "That's Gate B. That's the toque we sold at the merch table, half the building had one."
+    },
+    {
+      "id": "c1-03b.exhibit.purcell.04",
+      "speaker": "purcell",
+      "text": "The jacket, the torn left pocket, the build and the walk match the accused."
+    },
+    {
+      "id": "c1-03b.closing.player.01",
+      "speaker": "player",
+      "text": "Six buyers paid eleven hundred and forty dollars. Not one of them saw the show."
+    },
+    {
+      "id": "c1-03b.closing.player.02",
+      "speaker": "player",
+      "text": "He told a buyer the tickets were legit, bought at presale. He'd bought one."
+    },
+    {
+      "id": "c1-03b.closing.player.03",
+      "speaker": "player",
+      "text": "His order history shows one ticket. Every ticket he sold was a copy of it."
+    },
+    {
+      "id": "c1-03b.closing.player.04",
+      "speaker": "player",
+      "text": "He sold a ticket for Seat ten. Seat ten is a pillar. You can't be fooled into inventing a seat."
+    },
+    {
+      "id": "c1-03b.closing.player.05",
+      "speaker": "player",
+      "text": "The seller he blames never existed. That's not being cheated. That's a story."
+    },
+    {
+      "id": "c1-03b.closing.player.06",
+      "speaker": "player",
+      "text": "From the gate, a buyer texted him. He wrote back: first one in gets it. He knew exactly how it would go."
+    },
+    {
+      "id": "c1-03b.closing.player.07",
+      "speaker": "player",
+      "text": "The only real barcode went in at seven-oh-four, on a man in his jacket."
+    },
+    {
+      "id": "c1-03b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Mr. Strathy told you: there was no jaybird, and he went in first."
+    },
+    {
+      "id": "c1-03b.closing.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Strathy put a photo of his barcode online for an hour. Anyone could have walked in on it."
+    },
+    {
+      "id": "c1-03b.closing.marr.02",
+      "speaker": "marr",
+      "text": "The Crown's man at Gate B has a scarf where his face should be."
+    },
+    {
+      "id": "c1-03b.closing.marr.03",
+      "speaker": "marr",
+      "text": "He told you he believed they were real, and that he lost six hundred dollars too."
+    },
+    {
+      "id": "c1-03b.closing.marr.04",
+      "speaker": "marr",
+      "text": "Mr. Quast threatened my client online. Weigh his reading of one text with that in mind."
+    },
+    {
+      "id": "c1-03b.closing.marr.05",
+      "speaker": "marr",
+      "text": "He offered money back. Fraudsters don't."
+    },
+    {
+      "id": "c1-03b.closing.marr.06",
+      "speaker": "marr",
+      "text": "His roommate saw an email full of tickets, and a man who thought he'd got a deal."
+    },
+    {
+      "id": "c1-03b.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "One ticket bought, six sold, all for the same seat and one for a pillar, and a seller who never existed. Mr. Strathy knew. Guilty."
+    },
+    {
+      "id": "c1-03b.outcome.mapplebeck.01",
+      "speaker": "mapplebeck",
+      "text": "My sister's going to frame the verdict. She wanted to frame the ticket, but the ticket was fake.",
+      "emotion": "happy"
+    },
+    {
+      "id": "c1-03b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You brought Okafor paper and she read every page. Do that every time."
+    },
+    {
+      "id": "c1-03b.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On the plea, a suspended sentence, eighteen months' probation, and every buyer repaid within ninety days."
+    },
+    {
+      "id": "c1-03b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Six people get their money back without testifying. That's not nothing. Make sure it's what you'd have chosen if the trial looked easy."
+    },
+    {
+      "id": "c1-03b.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "A photo of the barcode was online, the man at the gate has no face, and the Crown's best witness threatened the accused. I can't be sure he knew. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-03b.outcome.mapplebeck.02",
+      "speaker": "mapplebeck",
+      "text": "So it's just gone. Three hundred and eighty dollars and her birthday.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-03b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Knowledge is the whole case in a fraud. Next time, take the stories he tells away from him one at a time."
+    },
+    {
+      "id": "c1-03b.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn. Mr. Strathy, you're free to go."
+    },
+    {
+      "id": "c1-03b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Call Ms. Mapplebeck yourself. She'll want to know why, and she deserves to hear it from you."
+    }
+  ],
+  "memento": {
+    "id": "halyards-stub",
+    "name": "A real Halyards ticket stub",
+    "description": "From the spring show, mailed by Shauna with a photo of her and her sister in Row J: \"Seat 8 and 9. Real ones. Thank you.\""
+  }
+}

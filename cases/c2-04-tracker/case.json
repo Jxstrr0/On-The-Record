@@ -1928,6 +1928,11 @@
       "text": "You took my peace bond last time. I've brought you another. This one fits even better."
     },
     {
+      "id": "c2-04.recall.feist.04",
+      "speaker": "feist",
+      "text": "You took my offer last time. I've brought you another. Hear me out before you say no."
+    },
+    {
       "id": "c2-04.bench.player.01",
       "speaker": "player",
       "text": "Why does Trevor keep turning up wherever Ms. Solberg goes?"
@@ -2062,7 +2067,8 @@
     {
       "at": "trial",
       "requires": [
-        "memory:feist:deal"
+        "memory:feist:deal",
+        "past:c1-04-snowbank:partial"
       ],
       "unless": [
         "memory:feist:beaten",
@@ -2070,6 +2076,20 @@
       ],
       "lines": [
         "c2-04.recall.feist.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:deal"
+      ],
+      "unless": [
+        "memory:feist:beaten",
+        "memory:feist:lost",
+        "past:c1-04-snowbank:partial"
+      ],
+      "lines": [
+        "c2-04.recall.feist.04"
       ]
     }
   ],

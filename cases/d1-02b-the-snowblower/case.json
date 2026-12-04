@@ -1,0 +1,2278 @@
+{
+  "id": "d1-02b-the-snowblower",
+  "title": "R. v. Bhullar",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Possession of stolen property under $5,000",
+    "summary": "In March, Ravi Bhullar, 31, listed a red two-stage snowblower on Swapline for $1,100. Gail Vandermeer, 66, knew it from the photo: the plywood chute guard her late husband built, the broomstick pull handle. It had gone from her Calder Heights garage in December. Ravi says he bought it in December for $450 cash from a man named Kyle, in a doughnut shop parking lot, and used it all winter.",
+    "client": "bhullar",
+    "prepDays": 4,
+    "lines": [
+      "d1-02b.intake.amadi.01",
+      "d1-02b.intake.amadi.02",
+      "d1-02b.intake.player.01",
+      "d1-02b.intake.amadi.03",
+      "d1-02b.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-02b.outcome.lisle.01",
+      "d1-02b.outcome.bhullar.01",
+      "d1-02b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d1-02b.outcome.lisle.02",
+      "d1-02b.outcome.bhullar.02",
+      "d1-02b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d1-02b.outcome.lisle.03",
+      "d1-02b.outcome.bhullar.03",
+      "d1-02b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "bhullar",
+      "name": "Ravi Bhullar",
+      "role": "the accused, 31, shift lead at a parcel depot"
+    },
+    {
+      "id": "vandermeer",
+      "name": "Gail Vandermeer",
+      "role": "the complainant, 66, retired school secretary"
+    },
+    {
+      "id": "purcell",
+      "name": "Detective Constable Leanne Purcell",
+      "role": "Carrow Police Service, property crimes",
+      "recurring": true
+    },
+    {
+      "id": "hrynchuk",
+      "name": "Wanda Hrynchuk",
+      "role": "Ravi's next-door neighbour, 79"
+    },
+    {
+      "id": "petrenko",
+      "name": "Arlo Petrenko",
+      "role": "small engine mechanic, Ironbridge"
+    },
+    {
+      "id": "mensah",
+      "name": "Abena Mensah",
+      "role": "records officer, Swapline"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:relisted",
+      "fact:cash-lot"
+    ],
+    "themes": [
+      {
+        "id": "cash-lot",
+        "label": "Cash, at night, in a parking lot",
+        "issues": [
+          "knowledge"
+        ],
+        "lines": [
+          "d1-02b.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "flip",
+        "label": "Bought for $450, listed for $1,100",
+        "issues": [
+          "knowledge"
+        ],
+        "lines": [
+          "d1-02b.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "hers",
+        "label": "Her husband's chute guard, her broom handle",
+        "issues": [
+          "stolen"
+        ],
+        "lines": [
+          "d1-02b.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "possession",
+      "name": "Possession",
+      "question": "Did Ravi Bhullar have the snowblower?",
+      "start": 95
+    },
+    {
+      "id": "stolen",
+      "name": "Stolen",
+      "question": "Was it Gail Vandermeer's machine, taken from her garage?",
+      "start": 88
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "question": "Did he know it was stolen, or shut his eyes to it?",
+      "start": 89
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-report",
+      "fact:relisted"
+    ],
+    "leads": [
+      {
+        "id": "meet-ravi",
+        "label": "Meet Ravi in the depot break room",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has twenty minutes at two in the morning and a vending machine coffee for you.",
+        "summary": "Ravi saw the ad on Swapline in December: \"moving sale, need gone this week\". He asked the seller if it was stolen. He met \"Kyle\" in the Daybreak Donuts lot, paid $450 and used it all winter on his own drive and his neighbour's. When Purcell arrested him at the March meet-up, she asked questions before she told him he could call a lawyer.",
+        "reveals": [
+          "fact:asked",
+          "fact:used-it",
+          "fact:no-lawyer"
+        ],
+        "lines": [
+          "d1-02b.lead.bhullar.01",
+          "d1-02b.lead.player.01",
+          "d1-02b.lead.bhullar.02",
+          "d1-02b.lead.bhullar.03"
+        ]
+      },
+      {
+        "id": "chat",
+        "label": "Get the Swapline chat off Ravi's phone",
+        "kind": "records",
+        "days": 1,
+        "teaser": "If he really asked, it's still on his phone. People never delete anything.",
+        "summary": "December 17, 9:14 p.m.: \"is it stolen lol\". Reply: \"lol no its my dads hes moving to the coast\". Then: \"ok can u bring manual\". The seller did: the manual was in the tube on the handle.",
+        "requires": [
+          "fact:asked"
+        ],
+        "reveals": [
+          "ev:chat"
+        ],
+        "lines": [
+          "d1-02b.lead.player.02"
+        ]
+      },
+      {
+        "id": "swapline",
+        "label": "Ask Swapline for the seller's account records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A production order and a week of waiting. Marketplaces keep more than they admit.",
+        "summary": "The seller's account, \"kyle_sallow\", was opened in November and banned in January after fourteen listings of tools and machines reported stolen. Every ad said \"moving sale\". Swapline's records officer, Abena Mensah, can prove it.",
+        "requires": [
+          "ev:chat"
+        ],
+        "reveals": [
+          "fact:seller-banned",
+          "ev:seller-record"
+        ],
+        "lines": [
+          "d1-02b.lead.mensah.01",
+          "d1-02b.lead.mensah.02"
+        ]
+      },
+      {
+        "id": "serial-check",
+        "label": "Check whether the machine was ever registered",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Snowblowers come with a warranty card. Somebody might have filled it in.",
+        "summary": "Norcrest's warranty records: the serial number stamped on the frame was registered online on December 20, three days after the sale, to Ravi Bhullar, with his address and phone number. Mrs. Vandermeer's husband never registered it.",
+        "reveals": [
+          "ev:warranty"
+        ],
+        "lines": [
+          "d1-02b.lead.player.03"
+        ]
+      },
+      {
+        "id": "neighbour",
+        "label": "Talk to the neighbour, Mrs. Hrynchuk",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The house next door has the cleanest front walk on the street.",
+        "summary": "Wanda Hrynchuk, 79, watched Ravi clear her walk with the red snowblower every snowfall from December to March, at six in the morning, in full view of the street.",
+        "reveals": [
+          "fact:neighbour"
+        ],
+        "lines": [
+          "d1-02b.lead.hrynchuk.01",
+          "d1-02b.lead.hrynchuk.02"
+        ]
+      },
+      {
+        "id": "engine-shop",
+        "label": "Ask a small engine mechanic what it was worth",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "Somebody in Ironbridge fixes these for a living and knows what they go for.",
+        "summary": "Arlo Petrenko: new, $1,650. Six winters old, $700 to $900 in the fall, but private sellers in a hurry take less. $450 is a good deal, not an impossible one. And $1,100 in March is what everyone asks and nobody gets.",
+        "reveals": [
+          "fact:used-value"
+        ],
+        "lines": [
+          "d1-02b.lead.petrenko.01",
+          "d1-02b.lead.petrenko.02"
+        ]
+      },
+      {
+        "id": "arrest-video",
+        "label": "Get Purcell's body camera from the meet-up",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Disclosure has her notes. Her camera was on.",
+        "summary": "At the March meet-up, Detective Constable Purcell arrests Ravi and asks four questions about where he got the machine before she reads him his right to a lawyer. \"I knew it was cheap\" is the answer to the fourth.",
+        "reveals": [
+          "ev:arrest-video",
+          "fact:no-caution"
+        ],
+        "lines": [
+          "d1-02b.lead.player.04"
+        ]
+      },
+      {
+        "id": "donut-lot",
+        "label": "Look for the seller at Daybreak Donuts",
+        "kind": "scene",
+        "days": 1,
+        "teaser": "Maybe the staff remember a man selling a snowblower out of a truck.",
+        "summary": "Nobody remembers. The lot camera keeps thirty days, and December is long gone.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-02b.lead.player.05"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-statement",
+      "label": "Exclude what Ravi said at the arrest",
+      "argument": "Detective Constable Purcell asked Ravi four questions after arresting him and before telling him he could call a lawyer. Anything he said in those two minutes was taken in breach of his right to counsel. Needs his account and her own camera.",
+      "requires": [
+        "fact:no-lawyer",
+        "fact:no-caution"
+      ],
+      "grantedLines": [
+        "d1-02b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d1-02b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Withdraw the charge if Ravi gives a statement about the seller",
+    "result": "Charge withdrawn for a statement about the seller",
+    "terms": "Ravi gives Detective Constable Purcell a sworn statement about \"Kyle\" and the meeting, and the snowblower goes back to Mrs. Vandermeer. The Crown withdraws the charge. He loses the machine and the $450, but keeps his record clean.",
+    "pressure": {
+      "ids": [
+        "ev:chat",
+        "fact:seller-banned",
+        "ev:warranty",
+        "fact:no-caution"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-02b.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "honest-buyer",
+      "label": "A good deal, bought in the open",
+      "summary": "Ravi paid a low price for a used machine from someone moving away, then used it in front of the whole street all winter. That isn't how anyone treats a thing they know is stolen.",
+      "themes": [
+        {
+          "id": "cheap-not-free",
+          "label": "Cheap is not the same as stolen",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02b.opening.player.01"
+          ]
+        },
+        {
+          "id": "whole-street",
+          "label": "He used it in front of the whole street",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02b.opening.player.02"
+          ]
+        },
+        {
+          "id": "moving-sale",
+          "label": "Moving sales are cheap",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-asked",
+      "label": "He asked, in writing",
+      "requires": [
+        "ev:chat"
+      ],
+      "shift": {
+        "knowledge": -2
+      },
+      "summary": "Ravi asked the seller straight out if it was stolen, and kept the answer. Then he registered the machine with the manufacturer in his own name. A man shutting his eyes doesn't ask, and he doesn't sign.",
+      "themes": [
+        {
+          "id": "typed-it",
+          "label": "He typed the question",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02b.opening.player.04"
+          ]
+        },
+        {
+          "id": "own-name",
+          "label": "His name, his address, his phone",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02b.opening.player.05"
+          ]
+        },
+        {
+          "id": "manual",
+          "label": "He asked for the manual",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-pro",
+      "label": "The seller fooled fourteen people",
+      "requires": [
+        "fact:seller-banned"
+      ],
+      "shift": {
+        "knowledge": -2
+      },
+      "summary": "The seller was a professional: fourteen stolen machines in nine weeks, every ad the same, every buyer fooled. Ravi was one of his victims, not his partner.",
+      "themes": [
+        {
+          "id": "fourteen",
+          "label": "Fourteen listings in nine weeks",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02b.opening.player.07"
+          ]
+        },
+        {
+          "id": "looked-normal",
+          "label": "His ads looked like everyone else's",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-02b.opening.player.08"
+          ]
+        },
+        {
+          "id": "victim",
+          "label": "Ravi was robbed too",
+          "issues": [
+            "knowledge",
+            "stolen"
+          ],
+          "lines": [
+            "d1-02b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "vandermeer",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 85,
+      "direct": [
+        {
+          "id": "nyq-garage",
+          "topic": "The night it went",
+          "lines": [
+            "d1-02b.direct.achterberg.01",
+            "d1-02b.direct.vandermeer.01"
+          ],
+          "effects": {
+            "stolen": 3
+          }
+        },
+        {
+          "id": "nyq-knew",
+          "topic": "How she knew it in the ad",
+          "lines": [
+            "d1-02b.direct.achterberg.02",
+            "d1-02b.direct.vandermeer.02"
+          ],
+          "effects": {
+            "stolen": 6
+          }
+        },
+        {
+          "id": "nyq-only",
+          "topic": "Whether anyone else has one like it",
+          "lines": [
+            "d1-02b.direct.achterberg.03",
+            "d1-02b.direct.vandermeer.03"
+          ],
+          "effects": {
+            "stolen": 4
+          }
+        },
+        {
+          "id": "nyq-worth",
+          "topic": "What it meant to her",
+          "lines": [
+            "d1-02b.direct.achterberg.04",
+            "d1-02b.direct.vandermeer.04"
+          ],
+          "effects": {
+            "knowledge": 2
+          }
+        },
+        {
+          "id": "nyq-bench-son",
+          "topic": "What her son told her about the accused",
+          "lines": [
+            "d1-02b.bench.achterberg.01",
+            "d1-02b.bench.vandermeer.01"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "nyq-dark",
+          "kind": "question",
+          "topic": "The garage at night",
+          "lines": [
+            "d1-02b.cross.player.01",
+            "d1-02b.cross.vandermeer.01"
+          ],
+          "effects": {
+            "stolen": -1
+          }
+        },
+        {
+          "id": "nyq-serial",
+          "kind": "question",
+          "topic": "The serial number",
+          "lines": [
+            "d1-02b.cross.player.02",
+            "d1-02b.cross.vandermeer.02"
+          ],
+          "effects": {
+            "stolen": -3
+          }
+        },
+        {
+          "id": "nyq-relief",
+          "kind": "question",
+          "topic": "Ravi used it all winter",
+          "lines": [
+            "d1-02b.cross.player.03",
+            "d1-02b.cross.vandermeer.03"
+          ],
+          "effects": {
+            "knowledge": -2
+          },
+          "requires": [
+            "fact:used-it"
+          ]
+        },
+        {
+          "id": "nyq-push",
+          "kind": "press",
+          "topic": "Whether she's sure it's hers",
+          "lines": [
+            "d1-02b.cross.player.04",
+            "d1-02b.cross.vandermeer.04"
+          ],
+          "effects": {
+            "stolen": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "d1-02b.cross.vandermeer.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "stolen": -5
+        },
+        "lines": [
+          "d1-02b.broken.vandermeer.01"
+        ]
+      }
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "pur-sting",
+          "topic": "The March meet-up",
+          "lines": [
+            "d1-02b.direct.achterberg.05",
+            "d1-02b.direct.purcell.01"
+          ],
+          "effects": {
+            "possession": 4
+          }
+        },
+        {
+          "id": "pur-cheap",
+          "topic": "What he said about the price",
+          "lines": [
+            "d1-02b.direct.achterberg.06",
+            "d1-02b.direct.purcell.02"
+          ],
+          "effects": {
+            "knowledge": 7
+          },
+          "excludedBy": "exclude-statement"
+        },
+        {
+          "id": "pur-sticker",
+          "topic": "The missing serial sticker",
+          "lines": [
+            "d1-02b.direct.achterberg.07",
+            "d1-02b.direct.purcell.03"
+          ],
+          "effects": {
+            "knowledge": 4
+          }
+        },
+        {
+          "id": "pur-knew",
+          "topic": "Whether he knew it was stolen",
+          "lines": [
+            "d1-02b.direct.achterberg.08",
+            "d1-02b.direct.purcell.04"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "objection": "speculation"
+        },
+        {
+          "id": "pur-bench-hask",
+          "topic": "What a colleague said about Swapline sellers",
+          "lines": [
+            "d1-02b.bench.achterberg.02",
+            "d1-02b.bench.purcell.01"
+          ],
+          "effects": {
+            "knowledge": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-frame",
+          "kind": "question",
+          "topic": "The number stamped on the frame",
+          "lines": [
+            "d1-02b.cross.player.05",
+            "d1-02b.cross.purcell.01"
+          ],
+          "effects": {
+            "knowledge": -2,
+            "stolen": -1
+          }
+        },
+        {
+          "id": "pur-seller",
+          "kind": "question",
+          "topic": "Whether she looked for Kyle",
+          "lines": [
+            "d1-02b.cross.player.06",
+            "d1-02b.cross.purcell.02"
+          ],
+          "effects": {
+            "knowledge": -2
+          }
+        },
+        {
+          "id": "pur-banned",
+          "kind": "impeach",
+          "topic": "The seller was banned for fourteen stolen listings",
+          "lines": [
+            "d1-02b.cross.player.07",
+            "d1-02b.cross.purcell.03"
+          ],
+          "effects": {
+            "knowledge": -6
+          },
+          "credibility": 30,
+          "requires": [
+            "fact:seller-banned"
+          ],
+          "after": "said:pur-knew"
+        },
+        {
+          "id": "pur-order",
+          "kind": "press",
+          "topic": "The order of her questions",
+          "lines": [
+            "d1-02b.cross.player.08",
+            "d1-02b.cross.purcell.04"
+          ],
+          "effects": {
+            "knowledge": -3
+          },
+          "composure": 35,
+          "requires": [
+            "fact:no-caution"
+          ],
+          "holdLines": [
+            "d1-02b.cross.purcell.05"
+          ]
+        },
+        {
+          "id": "pur-files",
+          "kind": "question",
+          "topic": "Her forty files",
+          "lines": [
+            "d1-02b.cross.player.09",
+            "d1-02b.cross.purcell.06"
+          ],
+          "effects": {
+            "knowledge": -1
+          },
+          "objection": "relevance"
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": -4
+        },
+        "lines": [
+          "d1-02b.broken.purcell.01"
+        ]
+      }
+    },
+    {
+      "id": "bhullar",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 70,
+      "requires": [
+        "lead:meet-ravi"
+      ],
+      "direct": [
+        {
+          "id": "rav-who",
+          "topic": "Who he is",
+          "lines": [
+            "d1-02b.direct.player.01",
+            "d1-02b.direct.bhullar.01"
+          ],
+          "effects": {
+            "knowledge": -1
+          }
+        },
+        {
+          "id": "rav-why",
+          "topic": "Why he needed it",
+          "lines": [
+            "d1-02b.direct.player.02",
+            "d1-02b.direct.bhullar.02"
+          ],
+          "effects": {
+            "knowledge": -2
+          }
+        },
+        {
+          "id": "rav-asked",
+          "topic": "What he asked the seller",
+          "lines": [
+            "d1-02b.direct.player.03",
+            "d1-02b.direct.bhullar.03"
+          ],
+          "effects": {
+            "knowledge": -4
+          },
+          "requires": [
+            "fact:asked"
+          ]
+        },
+        {
+          "id": "rav-believed",
+          "topic": "That he believed the seller",
+          "lines": [
+            "d1-02b.direct.player.04",
+            "d1-02b.direct.bhullar.04"
+          ],
+          "effects": {
+            "knowledge": -5
+          },
+          "objection": "leading",
+          "group": "believed"
+        },
+        {
+          "id": "rav-thought",
+          "topic": "What he thought of the answer",
+          "lines": [
+            "d1-02b.direct.player.05",
+            "d1-02b.direct.bhullar.05"
+          ],
+          "effects": {
+            "knowledge": -3
+          },
+          "group": "believed"
+        },
+        {
+          "id": "rav-sold",
+          "topic": "Why he listed it in March",
+          "lines": [
+            "d1-02b.direct.player.06",
+            "d1-02b.direct.bhullar.06"
+          ],
+          "effects": {
+            "knowledge": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "rav-price",
+          "kind": "question",
+          "topic": "Four fifty for a sixteen-hundred-dollar machine",
+          "lines": [
+            "d1-02b.cross.achterberg.01",
+            "d1-02b.cross.bhullar.01"
+          ],
+          "effects": {
+            "knowledge": 6
+          }
+        },
+        {
+          "id": "rav-lot",
+          "kind": "question",
+          "topic": "Cash, at night, in a parking lot",
+          "lines": [
+            "d1-02b.cross.achterberg.02",
+            "d1-02b.cross.bhullar.02"
+          ],
+          "effects": {
+            "knowledge": 5
+          },
+          "requires": [
+            "fact:cash-lot"
+          ]
+        },
+        {
+          "id": "rav-profit",
+          "kind": "press",
+          "topic": "Listed at $1,100",
+          "lines": [
+            "d1-02b.cross.achterberg.03",
+            "d1-02b.cross.bhullar.03"
+          ],
+          "effects": {
+            "knowledge": 6
+          },
+          "composure": 35,
+          "requires": [
+            "fact:relisted"
+          ],
+          "holdLines": [
+            "d1-02b.cross.bhullar.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": 6
+        },
+        "lines": [
+          "d1-02b.broken.bhullar.01"
+        ]
+      }
+    },
+    {
+      "id": "hrynchuk",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "requires": [
+        "fact:neighbour"
+      ],
+      "direct": [
+        {
+          "id": "kow-walk",
+          "topic": "Her front walk",
+          "lines": [
+            "d1-02b.direct.player.07",
+            "d1-02b.direct.hrynchuk.01"
+          ],
+          "effects": {
+            "knowledge": -3
+          }
+        },
+        {
+          "id": "kow-open",
+          "topic": "Where everyone could see",
+          "lines": [
+            "d1-02b.direct.player.08",
+            "d1-02b.direct.hrynchuk.02"
+          ],
+          "effects": {
+            "knowledge": -4
+          }
+        },
+        {
+          "id": "kow-bench-good",
+          "topic": "Whether he's a thief",
+          "lines": [
+            "d1-02b.bench.player.01",
+            "d1-02b.bench.hrynchuk.01"
+          ],
+          "effects": {
+            "knowledge": -4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "kow-friend",
+          "kind": "question",
+          "topic": "She's fond of him",
+          "lines": [
+            "d1-02b.cross.achterberg.04",
+            "d1-02b.cross.hrynchuk.01"
+          ],
+          "effects": {
+            "knowledge": 2
+          }
+        },
+        {
+          "id": "kow-know",
+          "kind": "question",
+          "topic": "Where he got it",
+          "lines": [
+            "d1-02b.cross.achterberg.05",
+            "d1-02b.cross.hrynchuk.02"
+          ],
+          "effects": {
+            "knowledge": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": 2
+        },
+        "lines": [
+          "d1-02b.broken.hrynchuk.01"
+        ]
+      }
+    },
+    {
+      "id": "petrenko",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "fact:used-value"
+      ],
+      "direct": [
+        {
+          "id": "pet-trade",
+          "topic": "His trade",
+          "lines": [
+            "d1-02b.direct.player.09",
+            "d1-02b.direct.petrenko.01"
+          ],
+          "effects": {
+            "knowledge": -1
+          }
+        },
+        {
+          "id": "pet-value",
+          "topic": "What it was worth used",
+          "lines": [
+            "d1-02b.direct.player.10",
+            "d1-02b.direct.petrenko.02"
+          ],
+          "effects": {
+            "knowledge": -4
+          }
+        },
+        {
+          "id": "pet-march",
+          "topic": "Asking $1,100 in March",
+          "lines": [
+            "d1-02b.direct.player.11",
+            "d1-02b.direct.petrenko.03"
+          ],
+          "effects": {
+            "knowledge": -3
+          }
+        },
+        {
+          "id": "pet-bench-thought",
+          "topic": "What the buyer must have thought",
+          "lines": [
+            "d1-02b.bench.player.02",
+            "d1-02b.bench.petrenko.01"
+          ],
+          "effects": {
+            "knowledge": -4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "pet-sticker",
+          "kind": "question",
+          "topic": "A scraped serial sticker",
+          "lines": [
+            "d1-02b.cross.achterberg.06",
+            "d1-02b.cross.petrenko.01"
+          ],
+          "effects": {
+            "knowledge": 4
+          }
+        },
+        {
+          "id": "pet-friend",
+          "kind": "question",
+          "topic": "Who is paying him",
+          "lines": [
+            "d1-02b.cross.achterberg.07",
+            "d1-02b.cross.petrenko.02"
+          ],
+          "effects": {
+            "knowledge": 1
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": 3
+        },
+        "lines": [
+          "d1-02b.broken.petrenko.01"
+        ]
+      }
+    },
+    {
+      "id": "mensah",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 85,
+      "requires": [
+        "ev:seller-record"
+      ],
+      "direct": [
+        {
+          "id": "mensah-who",
+          "topic": "Her job",
+          "lines": [
+            "d1-02b.direct.player.12",
+            "d1-02b.direct.mensah.01"
+          ],
+          "effects": {
+            "knowledge": -1
+          }
+        },
+        {
+          "id": "mensah-seller",
+          "topic": "The account kyle_sallow",
+          "lines": [
+            "d1-02b.direct.player.13",
+            "d1-02b.direct.mensah.02"
+          ],
+          "effects": {
+            "knowledge": -4
+          }
+        },
+        {
+          "id": "mensah-ads",
+          "topic": "What the ads looked like",
+          "lines": [
+            "d1-02b.direct.player.14",
+            "d1-02b.direct.mensah.03"
+          ],
+          "effects": {
+            "knowledge": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mensah-not-all",
+          "kind": "question",
+          "topic": "Other buyers",
+          "lines": [
+            "d1-02b.cross.achterberg.08",
+            "d1-02b.cross.mensah.01"
+          ],
+          "effects": {
+            "knowledge": 2
+          }
+        },
+        {
+          "id": "mensah-low",
+          "kind": "question",
+          "topic": "Whether the price was low",
+          "lines": [
+            "d1-02b.cross.achterberg.09",
+            "d1-02b.cross.mensah.02"
+          ],
+          "effects": {
+            "knowledge": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": 2
+        },
+        "lines": [
+          "d1-02b.broken.mensah.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ad-photo",
+      "name": "the March ad",
+      "description": "Ravi's Swapline ad from March: the red snowblower on his front drive, plywood chute guard and broomstick handle, $1,100.",
+      "side": "claim",
+      "through": [
+        "vandermeer",
+        "purcell"
+      ],
+      "effects": {
+        "stolen": 5
+      },
+      "lines": [
+        "d1-02b.exhibit.achterberg.01",
+        "d1-02b.exhibit.vandermeer.01",
+        "d1-02b.exhibit.purcell.01"
+      ]
+    },
+    {
+      "id": "chat-log",
+      "name": "the December chat",
+      "description": "The Swapline messages, December 17: \"is it stolen lol\" / \"lol no its my dads hes moving to the coast\" / \"ok can u bring manual\".",
+      "side": "defence",
+      "through": [
+        "bhullar",
+        "mensah"
+      ],
+      "effects": {
+        "knowledge": -4
+      },
+      "requires": [
+        "ev:chat"
+      ],
+      "lines": [
+        "d1-02b.exhibit.player.01",
+        "d1-02b.exhibit.bhullar.01",
+        "d1-02b.exhibit.mensah.01"
+      ]
+    },
+    {
+      "id": "warranty",
+      "name": "the warranty registration",
+      "description": "Norcrest's warranty record: the frame serial number registered on December 20 to Ravi Bhullar, with his address and phone number.",
+      "side": "defence",
+      "through": [
+        "bhullar",
+        "purcell"
+      ],
+      "effects": {
+        "knowledge": -4
+      },
+      "requires": [
+        "ev:warranty"
+      ],
+      "lines": [
+        "d1-02b.exhibit.player.02",
+        "d1-02b.exhibit.bhullar.02",
+        "d1-02b.exhibit.purcell.02"
+      ]
+    },
+    {
+      "id": "seller-record",
+      "name": "the seller's account record",
+      "description": "Swapline's record for \"kyle_sallow\": fourteen listings in nine weeks, every one reported stolen, banned in January.",
+      "side": "defence",
+      "through": [
+        "mensah"
+      ],
+      "effects": {
+        "knowledge": -3
+      },
+      "requires": [
+        "ev:seller-record"
+      ],
+      "lines": [
+        "d1-02b.exhibit.player.03",
+        "d1-02b.exhibit.mensah.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-asked",
+      "party": "defence",
+      "label": "He asked if it was stolen, before he paid",
+      "issue": "knowledge",
+      "delta": -4,
+      "needs": [
+        "said:rav-asked"
+      ],
+      "lines": [
+        "d1-02b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-chat",
+      "party": "defence",
+      "label": "The question is in writing",
+      "issue": "knowledge",
+      "delta": -4,
+      "needs": [
+        "exhibit:chat-log"
+      ],
+      "lines": [
+        "d1-02b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-name",
+      "party": "defence",
+      "label": "He registered it in his own name",
+      "issue": "knowledge",
+      "delta": -4,
+      "needs": [
+        "exhibit:warranty"
+      ],
+      "lines": [
+        "d1-02b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-street",
+      "party": "defence",
+      "label": "He used it in front of the whole street",
+      "issue": "knowledge",
+      "delta": -3,
+      "needs": [
+        "said:kow-open"
+      ],
+      "lines": [
+        "d1-02b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-fair",
+      "party": "defence",
+      "label": "Four fifty was a deal, not a giveaway",
+      "issue": "knowledge",
+      "delta": -3,
+      "needs": [
+        "said:pet-value"
+      ],
+      "lines": [
+        "d1-02b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-pro",
+      "party": "defence",
+      "label": "The seller fooled fourteen buyers",
+      "issue": "knowledge",
+      "delta": -4,
+      "needs": [
+        "said:mensah-seller"
+      ],
+      "lines": [
+        "d1-02b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-purcell",
+      "party": "defence",
+      "label": "The officer never looked past him",
+      "issue": "knowledge",
+      "delta": -4,
+      "needs": [
+        "impeached:pur-banned"
+      ],
+      "lines": [
+        "d1-02b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-believed",
+      "party": "defence",
+      "label": "He believed the seller",
+      "issue": "knowledge",
+      "delta": -3,
+      "needs": [
+        "said:rav-thought"
+      ],
+      "lines": [
+        "d1-02b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-frame",
+      "party": "defence",
+      "label": "The number on the frame was there all along",
+      "issue": "knowledge",
+      "delta": -2,
+      "needs": [
+        "said:pur-frame"
+      ],
+      "lines": [
+        "d1-02b.closing.player.09"
+      ]
+    },
+    {
+      "id": "k-cash",
+      "party": "claim",
+      "label": "Cash, at night, from a stranger",
+      "issue": "knowledge",
+      "delta": 5,
+      "needs": [
+        "said:rav-lot"
+      ],
+      "lines": [
+        "d1-02b.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-cheap",
+      "party": "claim",
+      "label": "\"I knew it was cheap\"",
+      "issue": "knowledge",
+      "delta": 6,
+      "needs": [
+        "said:pur-cheap"
+      ],
+      "lines": [
+        "d1-02b.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-flip",
+      "party": "claim",
+      "label": "Bought for $450, listed for $1,100",
+      "issue": "knowledge",
+      "delta": 5,
+      "needs": [
+        "said:rav-profit"
+      ],
+      "lines": [
+        "d1-02b.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-hers",
+      "party": "claim",
+      "label": "Her husband's guard and broomstick",
+      "issue": "stolen",
+      "delta": 5,
+      "needs": [
+        "said:nyq-knew"
+      ],
+      "lines": [
+        "d1-02b.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "k-sticker",
+      "party": "claim",
+      "label": "The serial sticker was scraped off",
+      "issue": "knowledge",
+      "delta": 4,
+      "needs": [
+        "said:pur-sticker"
+      ],
+      "lines": [
+        "d1-02b.closing.achterberg.05"
+      ]
+    },
+    {
+      "id": "k-price",
+      "party": "claim",
+      "label": "Four fifty for sixteen hundred",
+      "issue": "knowledge",
+      "delta": 4,
+      "needs": [
+        "said:rav-price"
+      ],
+      "lines": [
+        "d1-02b.closing.achterberg.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-02b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Possession of stolen property. A snowblower, stolen from a garage in Calder Heights before Christmas, found in March in an ad with our client's name on it."
+    },
+    {
+      "id": "d1-02b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Ravi Bhullar. Thirty-one, runs a shift at a parcel depot, no record. He says he bought it from a stranger for four hundred and fifty dollars, cash."
+    },
+    {
+      "id": "d1-02b.intake.player.01",
+      "speaker": "player",
+      "text": "In a parking lot?"
+    },
+    {
+      "id": "d1-02b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "In a parking lot. Achterberg will say the whole case in that one sentence, so make him say it more than once.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-02b.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "The machine is hers. Don't waste a day on that. The question is what Ravi knew when he handed over the money."
+    },
+    {
+      "id": "d1-02b.lead.bhullar.01",
+      "speaker": "bhullar",
+      "text": "December, the big dump, the one that closed the schools. I'd been shovelling for two hours with a shovel that bent. I saw the ad and I thought, okay, God is real."
+    },
+    {
+      "id": "d1-02b.lead.player.01",
+      "speaker": "player",
+      "text": "Did you wonder why it was so cheap?"
+    },
+    {
+      "id": "d1-02b.lead.bhullar.02",
+      "speaker": "bhullar",
+      "text": "I asked him. In the app. I typed is this stolen, because I'm not an idiot. He said lol no, it's my dad's, he's moving to the coast.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02b.lead.bhullar.03",
+      "speaker": "bhullar",
+      "text": "Then in March the cop is asking me where I got it before she says anything about a lawyer. I said I knew it was cheap. Because it was cheap.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02b.lead.player.02",
+      "speaker": "player",
+      "text": "Nine fourteen p.m. Is it stolen, lol. Lol no, it's my dad's. And then he asks for the manual. Thieves don't ask for manuals."
+    },
+    {
+      "id": "d1-02b.lead.mensah.01",
+      "speaker": "mensah",
+      "text": "Fourteen listings in nine weeks. Two snowblowers, a generator, a compressor, a mitre saw. Every ad says moving sale, need gone this week."
+    },
+    {
+      "id": "d1-02b.lead.mensah.02",
+      "speaker": "mensah",
+      "text": "We banned him in January after the third police request. The account was opened with a prepaid phone. People bought from him because his ads looked like everyone else's."
+    },
+    {
+      "id": "d1-02b.lead.player.03",
+      "speaker": "player",
+      "text": "Registered on December twentieth. Owner: Ravi Bhullar, his own address, his own phone number. He put his name on it with the manufacturer three days after he bought it."
+    },
+    {
+      "id": "d1-02b.lead.hrynchuk.01",
+      "speaker": "hrynchuk",
+      "text": "Every snowfall. Six in the morning, that racket, and my walk done before I'd found my teeth. In front of God and the whole street."
+    },
+    {
+      "id": "d1-02b.lead.hrynchuk.02",
+      "speaker": "hrynchuk",
+      "text": "If that boy stole it, he's the worst thief in Carrow. You don't hide a thing by using it on an old lady's sidewalk."
+    },
+    {
+      "id": "d1-02b.lead.petrenko.01",
+      "speaker": "petrenko",
+      "text": "Six years old, two-stage, twenty-eight inch? Seven, eight hundred, private sale. Somebody moving takes what they can get. Four fifty, I'd buy it and not lose sleep."
+    },
+    {
+      "id": "d1-02b.lead.petrenko.02",
+      "speaker": "petrenko",
+      "text": "And eleven hundred in March? Everybody lists high in March. Nobody's shovelling in March."
+    },
+    {
+      "id": "d1-02b.lead.player.04",
+      "speaker": "player",
+      "text": "Arrest at two fifty-one. Four questions. I knew it was cheap at two fifty-three. The right to a lawyer at two fifty-five."
+    },
+    {
+      "id": "d1-02b.lead.player.05",
+      "speaker": "player",
+      "text": "Thirty days of footage, overwritten twice since Christmas. Nobody remembers a snowblower. Everybody remembers the doughnuts."
+    },
+    {
+      "id": "d1-02b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Arrested, questioned, and told about a lawyer two minutes later. That's the wrong order, Mr. Achterberg, and the camera says so. The statement is excluded."
+    },
+    {
+      "id": "d1-02b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "I have counsel's word for the timing and nothing to check it against. Denied.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02b.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Your client tells Detective Constable Purcell everything about Kyle, under oath, and the machine goes home to Mrs. Vandermeer. I withdraw. That offer lasts until His Honour sits down, which with Judge Lisle is not long."
+    },
+    {
+      "id": "d1-02b.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Four hundred and fifty dollars, cash, at night, in a doughnut shop parking lot, from a man he knew only as Kyle. Your Honour can decide what a reasonable person would have known."
+    },
+    {
+      "id": "d1-02b.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "He paid four hundred and fifty dollars in December and asked eleven hundred in March. That isn't a man who needed to clear his driveway. That's a business."
+    },
+    {
+      "id": "d1-02b.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Mrs. Vandermeer will tell you about a plywood chute guard and a broomstick pull handle. Her husband made both. Nobody else in Carrow has that machine."
+    },
+    {
+      "id": "d1-02b.opening.player.01",
+      "speaker": "player",
+      "text": "Your Honour, a cheap snowblower is not a crime. Every one of us has bought something used and been pleased with the price."
+    },
+    {
+      "id": "d1-02b.opening.player.02",
+      "speaker": "player",
+      "text": "For three months Ravi cleared his drive and his neighbour's with that machine, at six in the morning, in plain view."
+    },
+    {
+      "id": "d1-02b.opening.player.03",
+      "speaker": "player",
+      "text": "The ad said moving sale, need gone this week. People in a hurry take less. You'll hear how much less."
+    },
+    {
+      "id": "d1-02b.opening.player.04",
+      "speaker": "player",
+      "text": "Before he paid a cent, Ravi asked the seller in writing: is it stolen. You'll see the question and the lie that answered it."
+    },
+    {
+      "id": "d1-02b.opening.player.05",
+      "speaker": "player",
+      "text": "Three days after he bought it, Ravi registered that machine with the manufacturer, under his own name, his own address, his own phone number."
+    },
+    {
+      "id": "d1-02b.opening.player.06",
+      "speaker": "player",
+      "text": "He asked for the owner's manual. People buying a stolen machine don't ask for paperwork."
+    },
+    {
+      "id": "d1-02b.opening.player.07",
+      "speaker": "player",
+      "text": "The man who sold Ravi that machine sold fourteen stolen machines in nine weeks, and Swapline banned him. Ravi was customer number six."
+    },
+    {
+      "id": "d1-02b.opening.player.08",
+      "speaker": "player",
+      "text": "Every ad said moving sale. Every ad looked like the ones you and I scroll past on a Sunday. That was the point."
+    },
+    {
+      "id": "d1-02b.opening.player.09",
+      "speaker": "player",
+      "text": "Ravi lost four hundred and fifty dollars to the same man who robbed Mrs. Vandermeer. There are two victims in this courtroom, and only one of them is charged."
+    },
+    {
+      "id": "d1-02b.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mrs. Vandermeer, when did you last see your snowblower?"
+    },
+    {
+      "id": "d1-02b.direct.vandermeer.01",
+      "speaker": "vandermeer",
+      "text": "December the fourteenth. I'd used it that afternoon. In the morning the side door was open and the snowblower was gone."
+    },
+    {
+      "id": "d1-02b.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "How did you recognise it in the March ad?"
+    },
+    {
+      "id": "d1-02b.direct.vandermeer.02",
+      "speaker": "vandermeer",
+      "text": "The plywood guard on the chute. Gord cut it out of an old sign the winter before he died. And the broomstick on the pull cord, because the handle broke and he refused to pay eleven dollars for a new one.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02b.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Could another machine look like that?"
+    },
+    {
+      "id": "d1-02b.direct.vandermeer.03",
+      "speaker": "vandermeer",
+      "text": "Not with Gord's broomstick on it. It still says Kitchen Pro down the side."
+    },
+    {
+      "id": "d1-02b.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "What was the machine worth to you?"
+    },
+    {
+      "id": "d1-02b.direct.vandermeer.04",
+      "speaker": "vandermeer",
+      "text": "Sixteen hundred dollars new. I'm on a pension. I shovelled the rest of the winter by hand."
+    },
+    {
+      "id": "d1-02b.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What did your son tell you about the man in the ad?"
+    },
+    {
+      "id": "d1-02b.bench.vandermeer.01",
+      "speaker": "vandermeer",
+      "text": "That he looked the man up and he sells things all the time. That he's one of those people who buys things cheap and sells them dear."
+    },
+    {
+      "id": "d1-02b.cross.player.01",
+      "speaker": "player",
+      "text": "You didn't see who took it, did you, Mrs. Vandermeer?"
+    },
+    {
+      "id": "d1-02b.cross.vandermeer.01",
+      "speaker": "vandermeer",
+      "text": "No. I was asleep. I only know it was gone."
+    },
+    {
+      "id": "d1-02b.cross.player.02",
+      "speaker": "player",
+      "text": "You never registered the machine, and you don't know its serial number, do you?"
+    },
+    {
+      "id": "d1-02b.cross.vandermeer.02",
+      "speaker": "vandermeer",
+      "text": "Gord did the paperwork. I don't know what he did with it. I know my broomstick."
+    },
+    {
+      "id": "d1-02b.cross.player.03",
+      "speaker": "player",
+      "text": "When you found the ad, the photo showed it on a front drive in the Flats, in daylight, didn't it?"
+    },
+    {
+      "id": "d1-02b.cross.vandermeer.03",
+      "speaker": "vandermeer",
+      "text": "It was in front of a little blue house, yes. With the house number showing. I suppose he wasn't hiding it."
+    },
+    {
+      "id": "d1-02b.cross.player.04",
+      "speaker": "player",
+      "text": "Plywood and a broomstick, Mrs. Vandermeer: anybody with a saw could make that guard, couldn't they?"
+    },
+    {
+      "id": "d1-02b.cross.vandermeer.04",
+      "speaker": "vandermeer",
+      "text": "Anybody could. Gord did. I watched him do it at the kitchen table and get sawdust in the butter.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-02b.cross.vandermeer.05",
+      "speaker": "vandermeer",
+      "text": "It's mine. I'd know it in the dark.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02b.broken.vandermeer.01",
+      "speaker": "vandermeer",
+      "text": "I don't know. I wanted it to be his. I wanted something of Gord's back. I don't know anything about serial numbers.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02b.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Detective Constable, how did you come to arrest the accused?"
+    },
+    {
+      "id": "d1-02b.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "Mrs. Vandermeer reported the ad. I answered it as a buyer and met him at his own house. He had the machine on the drive with a sign on it."
+    },
+    {
+      "id": "d1-02b.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "What did the accused tell you about the price he paid?"
+    },
+    {
+      "id": "d1-02b.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "He said, quote, I knew it was cheap. Four hundred and fifty, from some guy named Kyle."
+    },
+    {
+      "id": "d1-02b.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Was anything missing from the machine?"
+    },
+    {
+      "id": "d1-02b.direct.purcell.03",
+      "speaker": "purcell",
+      "text": "The serial sticker on the handle had been scraped off. That's common with stolen equipment."
+    },
+    {
+      "id": "d1-02b.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "In your experience, did he know it was stolen?"
+    },
+    {
+      "id": "d1-02b.direct.purcell.04",
+      "speaker": "purcell",
+      "text": "In my experience, nobody pays four fifty for a sixteen-hundred-dollar machine in a parking lot and doesn't know."
+    },
+    {
+      "id": "d1-02b.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did Sergeant Hask tell you about people who buy from Swapline at night?"
+    },
+    {
+      "id": "d1-02b.bench.purcell.01",
+      "speaker": "purcell",
+      "text": "That they always know. He said the price is the confession."
+    },
+    {
+      "id": "d1-02b.cross.player.05",
+      "speaker": "player",
+      "text": "The sticker was gone, but the serial number stamped into the frame was untouched, wasn't it?"
+    },
+    {
+      "id": "d1-02b.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "Yes. The stamped number was there. I didn't check it against anything."
+    },
+    {
+      "id": "d1-02b.cross.player.06",
+      "speaker": "player",
+      "text": "Did you ever try to find the man who sold it to him?"
+    },
+    {
+      "id": "d1-02b.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "No. I had the machine and the person who had it. I have forty files on my desk, Counsel."
+    },
+    {
+      "id": "d1-02b.cross.player.07",
+      "speaker": "player",
+      "text": "You told us nobody buys a machine like this and doesn't know. Swapline banned this seller in January for fourteen stolen machines, after your own service's requests. Did you know that?"
+    },
+    {
+      "id": "d1-02b.cross.purcell.03",
+      "speaker": "purcell",
+      "text": "I didn't. That wasn't my request. If that's right, then, yes, he was selling to a lot of people.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02b.cross.player.08",
+      "speaker": "player",
+      "text": "You asked him four questions about where he got it before you told him he could call a lawyer, didn't you?"
+    },
+    {
+      "id": "d1-02b.cross.purcell.04",
+      "speaker": "purcell",
+      "text": "I was confirming I had the right machine. I gave him his rights as soon as it was an arrest.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02b.cross.purcell.05",
+      "speaker": "purcell",
+      "text": "I followed procedure, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02b.cross.player.09",
+      "speaker": "player",
+      "text": "You have forty files on your desk; how many of them did you close last month?"
+    },
+    {
+      "id": "d1-02b.cross.purcell.06",
+      "speaker": "purcell",
+      "text": "All the ones that were as simple as this one.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-02b.broken.purcell.01",
+      "speaker": "purcell",
+      "text": "Fine. I never looked past him. He had the machine, he had the ad, he said it was cheap. Sergeant Hask always says the simplest file is usually the right one.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Bhullar, what do you do for a living?"
+    },
+    {
+      "id": "d1-02b.direct.bhullar.01",
+      "speaker": "bhullar",
+      "text": "Shift lead at the parcel depot on Coupler Road. Nights. Eight years. I've never been in trouble, not even a ticket."
+    },
+    {
+      "id": "d1-02b.direct.player.02",
+      "speaker": "player",
+      "text": "Why did you need a snowblower in December?"
+    },
+    {
+      "id": "d1-02b.direct.bhullar.02",
+      "speaker": "bhullar",
+      "text": "My shovel broke in the big storm. I've got a corner lot. That's two driveways of sidewalk, and my neighbour is seventy-nine."
+    },
+    {
+      "id": "d1-02b.direct.player.03",
+      "speaker": "player",
+      "text": "Before you paid, did you ask the seller anything?"
+    },
+    {
+      "id": "d1-02b.direct.bhullar.03",
+      "speaker": "bhullar",
+      "text": "I asked him straight out if it was stolen. In the app. He said no, it was his dad's, his dad was moving to the coast."
+    },
+    {
+      "id": "d1-02b.direct.player.04",
+      "speaker": "player",
+      "text": "You believed him completely, didn't you?"
+    },
+    {
+      "id": "d1-02b.direct.bhullar.04",
+      "speaker": "bhullar",
+      "text": "Yes."
+    },
+    {
+      "id": "d1-02b.direct.player.05",
+      "speaker": "player",
+      "text": "What did you make of his answer?"
+    },
+    {
+      "id": "d1-02b.direct.bhullar.05",
+      "speaker": "bhullar",
+      "text": "I believed him. He had the manual, he showed me how to start it, he even told me to change the oil. Thieves don't give you maintenance tips."
+    },
+    {
+      "id": "d1-02b.direct.player.06",
+      "speaker": "player",
+      "text": "Why did you put it up for sale in March?"
+    },
+    {
+      "id": "d1-02b.direct.bhullar.06",
+      "speaker": "bhullar",
+      "text": "I'm moving into an apartment in May. No driveway. I listed it high because everybody lists high. I'd have taken six hundred."
+    },
+    {
+      "id": "d1-02b.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You paid four hundred and fifty dollars for a machine that sells new for sixteen hundred, Mr. Bhullar?"
+    },
+    {
+      "id": "d1-02b.cross.bhullar.01",
+      "speaker": "bhullar",
+      "text": "It wasn't new. It was six years old with a broomstick on it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02b.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Cash, at nine-thirty at night, in a doughnut shop parking lot, from a man with no last name?"
+    },
+    {
+      "id": "d1-02b.cross.bhullar.02",
+      "speaker": "bhullar",
+      "text": "That's how Swapline works. Half of Carrow buys their kids' skates in that lot."
+    },
+    {
+      "id": "d1-02b.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You bought it for four fifty and tried to sell it for eleven hundred, didn't you? That's a six-hundred-and-fifty-dollar profit."
+    },
+    {
+      "id": "d1-02b.cross.bhullar.03",
+      "speaker": "bhullar",
+      "text": "I used it for three months! On my neighbour's walk! What's that worth?",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-02b.cross.bhullar.04",
+      "speaker": "bhullar",
+      "text": "I asked what everybody asks. I'd have taken less.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02b.broken.bhullar.01",
+      "speaker": "bhullar",
+      "text": "Okay, I thought it was a really good price. Like, really good. I asked if it was stolen because part of me wondered. And then I stopped wondering, because I wanted it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02b.direct.player.07",
+      "speaker": "player",
+      "text": "Mrs. Hrynchuk, who cleared your walk this winter?"
+    },
+    {
+      "id": "d1-02b.direct.hrynchuk.01",
+      "speaker": "hrynchuk",
+      "text": "Ravi. With that red machine, every snowfall since before Christmas. Six in the morning."
+    },
+    {
+      "id": "d1-02b.direct.player.08",
+      "speaker": "player",
+      "text": "Where could people see him using it?"
+    },
+    {
+      "id": "d1-02b.direct.hrynchuk.02",
+      "speaker": "hrynchuk",
+      "text": "From the street, from the bus stop, from the windows of every house on the block. He waved at the mail carrier with it."
+    },
+    {
+      "id": "d1-02b.bench.player.01",
+      "speaker": "player",
+      "text": "What do the neighbours think of Ravi?"
+    },
+    {
+      "id": "d1-02b.bench.hrynchuk.01",
+      "speaker": "hrynchuk",
+      "text": "They think he's a lovely boy. Mr. Dyck across the road says he's the only one on the street who'd never steal anything."
+    },
+    {
+      "id": "d1-02b.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "You're very fond of Mr. Bhullar, aren't you, Mrs. Hrynchuk?"
+    },
+    {
+      "id": "d1-02b.cross.hrynchuk.01",
+      "speaker": "hrynchuk",
+      "text": "I'm seventy-nine and he does my walk. I'd be fond of the devil if he did my walk."
+    },
+    {
+      "id": "d1-02b.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "You don't know where he got the machine or what he paid, do you?"
+    },
+    {
+      "id": "d1-02b.cross.hrynchuk.02",
+      "speaker": "hrynchuk",
+      "text": "No. I know where he used it."
+    },
+    {
+      "id": "d1-02b.broken.hrynchuk.01",
+      "speaker": "hrynchuk",
+      "text": "He did say it was a steal. That's just a thing people say, isn't it?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02b.direct.player.09",
+      "speaker": "player",
+      "text": "Mr. Petrenko, what do you do?"
+    },
+    {
+      "id": "d1-02b.direct.petrenko.01",
+      "speaker": "petrenko",
+      "text": "Small engine repair, Ironbridge, twenty-two years. Snowblowers, mowers, a lot of chainsaws in the fall."
+    },
+    {
+      "id": "d1-02b.direct.player.10",
+      "speaker": "player",
+      "text": "What would a six-year-old two-stage snowblower sell for privately in December?"
+    },
+    {
+      "id": "d1-02b.direct.petrenko.02",
+      "speaker": "petrenko",
+      "text": "Seven to nine hundred if the seller has time. Somebody moving that week takes four or five. I see it every winter."
+    },
+    {
+      "id": "d1-02b.direct.player.11",
+      "speaker": "player",
+      "text": "And an asking price of eleven hundred in March?"
+    },
+    {
+      "id": "d1-02b.direct.petrenko.03",
+      "speaker": "petrenko",
+      "text": "Wishful. Everybody lists high in March, because there's no snow to make anybody want one."
+    },
+    {
+      "id": "d1-02b.bench.player.02",
+      "speaker": "player",
+      "text": "What would Mr. Bhullar have thought when he saw that price?"
+    },
+    {
+      "id": "d1-02b.bench.petrenko.01",
+      "speaker": "petrenko",
+      "text": "He'd have thought, good deal, that's all. Nobody thinks stolen at four fifty."
+    },
+    {
+      "id": "d1-02b.cross.achterberg.06",
+      "speaker": "achterberg",
+      "text": "When the serial sticker on the handle is scraped off, what does that usually mean in your trade?"
+    },
+    {
+      "id": "d1-02b.cross.petrenko.01",
+      "speaker": "petrenko",
+      "text": "Usually that someone scraped it off. Sometimes it's just been rained on for six winters. I couldn't tell you which."
+    },
+    {
+      "id": "d1-02b.cross.achterberg.07",
+      "speaker": "achterberg",
+      "text": "The defence asked you here, Mr. Petrenko?"
+    },
+    {
+      "id": "d1-02b.cross.petrenko.02",
+      "speaker": "petrenko",
+      "text": "They did. Nobody's paying me. I closed the shop for this, so ask quick.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-02b.broken.petrenko.01",
+      "speaker": "petrenko",
+      "text": "Four fifty is low. It's the low end of low. I'd have asked a question or two. I'd have asked more than one."
+    },
+    {
+      "id": "d1-02b.direct.player.12",
+      "speaker": "player",
+      "text": "Ms. Mensah, what do you do at Swapline?"
+    },
+    {
+      "id": "d1-02b.direct.mensah.01",
+      "speaker": "mensah",
+      "text": "I answer production orders and police requests for the company's records in Northmark."
+    },
+    {
+      "id": "d1-02b.direct.player.13",
+      "speaker": "player",
+      "text": "What do your records show about the account that sold Mr. Bhullar the snowblower?"
+    },
+    {
+      "id": "d1-02b.direct.mensah.02",
+      "speaker": "mensah",
+      "text": "Opened in November with a prepaid phone. Fourteen listings in nine weeks, every one a tool or a machine, every one reported stolen afterward. Banned in January."
+    },
+    {
+      "id": "d1-02b.direct.player.14",
+      "speaker": "player",
+      "text": "What did those ads look like to a buyer?"
+    },
+    {
+      "id": "d1-02b.direct.mensah.03",
+      "speaker": "mensah",
+      "text": "Like anyone's. Moving sale, need gone this week, a fair price but not a silly one. That's what made them work."
+    },
+    {
+      "id": "d1-02b.cross.achterberg.08",
+      "speaker": "achterberg",
+      "text": "You can't tell us what any of those fourteen buyers knew, can you?"
+    },
+    {
+      "id": "d1-02b.cross.mensah.01",
+      "speaker": "mensah",
+      "text": "No. I can tell you what they saw. Only what they saw."
+    },
+    {
+      "id": "d1-02b.cross.achterberg.09",
+      "speaker": "achterberg",
+      "text": "His prices were low for the market, weren't they?"
+    },
+    {
+      "id": "d1-02b.cross.mensah.02",
+      "speaker": "mensah",
+      "text": "A little low. Low enough to sell fast. Not so low that anybody would report it."
+    },
+    {
+      "id": "d1-02b.broken.mensah.01",
+      "speaker": "mensah",
+      "text": "Three of the buyers did report him, within a day. They looked at the price and phoned the police."
+    },
+    {
+      "id": "d1-02b.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "I show the witness the advertisement posted on Swapline on March the ninth."
+    },
+    {
+      "id": "d1-02b.exhibit.vandermeer.01",
+      "speaker": "vandermeer",
+      "text": "That's ours. That's Gord's guard. That's his broomstick."
+    },
+    {
+      "id": "d1-02b.exhibit.purcell.01",
+      "speaker": "purcell",
+      "text": "That's the ad Mrs. Vandermeer reported, and the ad I answered as a buyer."
+    },
+    {
+      "id": "d1-02b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The messages between Mr. Bhullar and the seller, December the seventeenth, from Mr. Bhullar's phone."
+    },
+    {
+      "id": "d1-02b.exhibit.bhullar.01",
+      "speaker": "bhullar",
+      "text": "That's me. Is it stolen, lol. I put the lol so he wouldn't be offended."
+    },
+    {
+      "id": "d1-02b.exhibit.mensah.01",
+      "speaker": "mensah",
+      "text": "That matches our copy of the conversation, to the second."
+    },
+    {
+      "id": "d1-02b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The manufacturer's warranty record for the serial number stamped on the frame."
+    },
+    {
+      "id": "d1-02b.exhibit.bhullar.02",
+      "speaker": "bhullar",
+      "text": "I did that on my phone. You get a free extra year if you register."
+    },
+    {
+      "id": "d1-02b.exhibit.purcell.02",
+      "speaker": "purcell",
+      "text": "That's the frame number. Registered to the accused, his own address. I didn't know that.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Swapline's account record for the seller, kyle underscore sallow."
+    },
+    {
+      "id": "d1-02b.exhibit.mensah.02",
+      "speaker": "mensah",
+      "text": "That's our record. Every listing, every report, the date we banned him."
+    },
+    {
+      "id": "d1-02b.closing.player.01",
+      "speaker": "player",
+      "text": "Before he paid a cent, Ravi asked if it was stolen. A man closing his eyes doesn't ask the question."
+    },
+    {
+      "id": "d1-02b.closing.player.02",
+      "speaker": "player",
+      "text": "You have the question in his own words, typed at nine fourteen at night, and the lie that answered it."
+    },
+    {
+      "id": "d1-02b.closing.player.03",
+      "speaker": "player",
+      "text": "Three days after he bought it, Ravi put his name, his address and his phone number on that machine with the company that made it."
+    },
+    {
+      "id": "d1-02b.closing.player.04",
+      "speaker": "player",
+      "text": "He cleared an old woman's walk at six in the morning, in front of every window on the block. That's not hiding."
+    },
+    {
+      "id": "d1-02b.closing.player.05",
+      "speaker": "player",
+      "text": "A mechanic with twenty-two years told you four fifty is what a hurried seller takes. A good deal is not a guilty mind."
+    },
+    {
+      "id": "d1-02b.closing.player.06",
+      "speaker": "player",
+      "text": "The seller sold fourteen stolen machines in nine weeks with ads like everyone else's. Ravi was fooled the way he was built to fool people."
+    },
+    {
+      "id": "d1-02b.closing.player.07",
+      "speaker": "player",
+      "text": "The detective was sure nobody could be fooled. She didn't know the seller was banned for fooling fourteen people."
+    },
+    {
+      "id": "d1-02b.closing.player.08",
+      "speaker": "player",
+      "text": "Ravi told you why he believed the man: the manual, the starting lesson, the advice about the oil."
+    },
+    {
+      "id": "d1-02b.closing.player.09",
+      "speaker": "player",
+      "text": "The serial number was stamped on the frame the whole time. Nobody tried to hide what this machine was."
+    },
+    {
+      "id": "d1-02b.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Cash, at night, in a parking lot, from a man with no last name. The accused told you so himself."
+    },
+    {
+      "id": "d1-02b.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "He told the officer, in his own words: I knew it was cheap."
+    },
+    {
+      "id": "d1-02b.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Four fifty in December, eleven hundred in March. He knew exactly what he had."
+    },
+    {
+      "id": "d1-02b.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Mrs. Vandermeer knew her husband's work on sight. It was her machine, taken from her garage."
+    },
+    {
+      "id": "d1-02b.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Someone scraped the serial sticker off that handle. Anyone buying it could see that."
+    },
+    {
+      "id": "d1-02b.closing.achterberg.06",
+      "speaker": "achterberg",
+      "text": "He paid less than a third of what it cost new and asked no more questions than he had to."
+    },
+    {
+      "id": "d1-02b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "I'm left with a reasonable doubt that Mr. Bhullar knew the machine was stolen, or shut his eyes to it. He's acquitted. The snowblower goes home to Mrs. Vandermeer. We're done."
+    },
+    {
+      "id": "d1-02b.outcome.bhullar.01",
+      "speaker": "bhullar",
+      "text": "I'm buying a new one. From a store. With a receipt. I'm framing the receipt.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d1-02b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. And you were kind to Mrs. Vandermeer. Lisle noticed, though he'd sooner die than say so."
+    },
+    {
+      "id": "d1-02b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. The machine is returned to Mrs. Vandermeer. Next matter."
+    },
+    {
+      "id": "d1-02b.outcome.bhullar.02",
+      "speaker": "bhullar",
+      "text": "So I'm out four fifty and a snowblower, and I'm the one who had to say sorry. Okay. Okay. No record.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-02b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record is a good day. Purcell has a name to chase now, too. Whether she chases it is another matter."
+    },
+    {
+      "id": "d1-02b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "A man who buys a machine like that, for that price, in that place, and asks no more than one question, has shut his eyes. Guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-02b.outcome.bhullar.03",
+      "speaker": "bhullar",
+      "text": "I asked. I asked him. What else was I supposed to do?",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-02b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Lisle made a finding about wilful blindness. That's law as much as fact. Read his reasons twice tonight and we'll talk appeal in the morning."
+    }
+  ],
+  "memento": {
+    "id": "shear-pins",
+    "name": "A bag of snowblower shear pins with a note",
+    "description": "Ravi left them at reception: \"Every machine eats these. Keep them for whoever you help next. Bought from a store. Receipt enclosed.\""
+  }
+}

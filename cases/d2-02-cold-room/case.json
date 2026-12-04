@@ -1888,6 +1888,11 @@
       "emotion": "smug"
     },
     {
+      "id": "d2-02.recall.strand.04",
+      "speaker": "strand",
+      "text": "Counsel! Suing people now. How the worm turns. I still have the letter I wrote you after the wedding photographs. I never sent it. I may yet."
+    },
+    {
       "id": "d2-02.recall.strand.02",
       "speaker": "strand",
       "text": "Oh, it's you. Associate, is it? I'll try to remember.",
@@ -2008,10 +2013,21 @@
     {
       "at": "trial",
       "requires": [
-        "memory:strand:beaten"
+        "memory:strand:beaten",
+        "past:d1-04-cold-snap"
       ],
       "lines": [
         "d2-02.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten",
+        "past:d1-04b-the-vows"
+      ],
+      "lines": [
+        "d2-02.recall.strand.04"
       ]
     },
     {

@@ -1,0 +1,2079 @@
+{
+  "id": "d1-03b-the-note",
+  "title": "R. v. Fediuk",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Failing to stop at the scene of an accident",
+    "summary": "At 5:40 on a December evening, in the icy lot of Riverbend Foods on Gault Street, Lorraine Fediuk, 71, backed her Buick into the tailgate of Dustin Moar's black pickup. A shopper saw her get out, look, get back in and drive away, and wrote down her plate. The dent is $2,800. Lorraine says she left a note under the wiper.",
+    "client": "fediuk",
+    "prepDays": 4,
+    "lines": [
+      "d1-03b.intake.amadi.01",
+      "d1-03b.intake.amadi.02",
+      "d1-03b.intake.player.01",
+      "d1-03b.intake.amadi.03",
+      "d1-03b.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-03b.outcome.bergeron.01",
+      "d1-03b.outcome.fediuk.01",
+      "d1-03b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d1-03b.outcome.bergeron.02",
+      "d1-03b.outcome.fediuk.02",
+      "d1-03b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d1-03b.outcome.bergeron.03",
+      "d1-03b.outcome.fediuk.03",
+      "d1-03b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "fediuk",
+      "name": "Lorraine Fediuk",
+      "role": "the accused, 71, retired piano teacher"
+    },
+    {
+      "id": "moar",
+      "name": "Dustin Moar",
+      "role": "the truck owner, 38, electrician"
+    },
+    {
+      "id": "brickman",
+      "name": "Hal Brickman",
+      "role": "a shopper who wrote down her plate, 67"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "martel",
+      "name": "Cecile Martel",
+      "role": "owner of the other black pickup, a night nurse"
+    },
+    {
+      "id": "ruel",
+      "name": "Jayden Ruel",
+      "role": "cart attendant, Riverbend Foods, 17"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.06
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:old-claims",
+      "fact:dark-lot"
+    ],
+    "themes": [
+      {
+        "id": "drove-off",
+        "label": "She looked, and she drove away",
+        "issues": [
+          "escape"
+        ],
+        "lines": [
+          "d1-03b.opening.crake.01"
+        ]
+      },
+      {
+        "id": "no-note",
+        "label": "There was no note",
+        "issues": [
+          "escape",
+          "knowledge"
+        ],
+        "lines": [
+          "d1-03b.opening.crake.02"
+        ]
+      },
+      {
+        "id": "felt-it",
+        "label": "She felt it and she saw it",
+        "issues": [
+          "knowledge"
+        ],
+        "lines": [
+          "d1-03b.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "collision",
+      "name": "The collision",
+      "question": "Did Lorraine Fediuk's car hit Dustin Moar's truck?",
+      "start": 92
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "question": "Did she know, or not care, that she had damaged it?",
+      "start": 86
+    },
+    {
+      "id": "escape",
+      "name": "Escaping liability",
+      "question": "Did she leave to avoid paying for it?",
+      "start": 94
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-report"
+    ],
+    "leads": [
+      {
+        "id": "meet-lorraine",
+        "label": "Meet Lorraine in her living room",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "There are two pianos in the living room and a plate of shortbread that is not optional.",
+        "summary": "Lorraine felt a bump backing out, got out with her flashlight, saw a scuff on a black pickup's bumper and wrote a note on the pad she keeps in the glovebox: her name, her phone number, \"I'm so sorry.\" She tucked it under the wiper and drove home. There were two black trucks side by side.",
+        "reveals": [
+          "fact:wrote-note",
+          "fact:two-trucks"
+        ],
+        "lines": [
+          "d1-03b.lead.fediuk.01",
+          "d1-03b.lead.player.01",
+          "d1-03b.lead.fediuk.02",
+          "d1-03b.lead.fediuk.03"
+        ]
+      },
+      {
+        "id": "store-camera",
+        "label": "Get the store's parking lot camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Grocery stores watch their lots. Not well, but they watch.",
+        "summary": "The lot camera is grainy and far away, but at 5:41 it shows Lorraine at the trucks with a flashlight for forty seconds, bending at a windshield, then driving off. At this distance you can't tell which truck's windshield.",
+        "reveals": [
+          "ev:lot-video"
+        ],
+        "lines": [
+          "d1-03b.lead.player.02"
+        ]
+      },
+      {
+        "id": "cart-boy",
+        "label": "Talk to the cart attendant who works evenings",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody pushes the carts across that lot every night. Somebody sees everything.",
+        "summary": "Jayden Ruel, 17, knows the other black truck: it belongs to a night nurse, Cecile Martel, who shops at 5:30 before her shift at Westbank General. She parks in the same corner every time.",
+        "reveals": [
+          "fact:martel",
+          "fact:two-trucks"
+        ],
+        "lines": [
+          "d1-03b.lead.ruel.01",
+          "d1-03b.lead.ruel.02"
+        ]
+      },
+      {
+        "id": "find-martel",
+        "label": "Find Cecile Martel and ask about a note",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "If the note went to the wrong truck, it went to hers.",
+        "summary": "Cecile Martel found a note under her wiper that December night: Lorraine's name and phone number, \"I'm so sorry,\" sorry underlined. Her truck wasn't damaged, so she thought it was a mistake and kept it in her glovebox. She still has it.",
+        "requires": [
+          "fact:martel"
+        ],
+        "reveals": [
+          "ev:note"
+        ],
+        "lines": [
+          "d1-03b.lead.martel.01",
+          "d1-03b.lead.martel.02"
+        ]
+      },
+      {
+        "id": "claims",
+        "label": "Look into the two old insurance claims in disclosure",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown disclosed two old parking lot claims on her insurance. Find out what they actually were.",
+        "summary": "Both old claims were reported by Lorraine herself, the same day, by phone. In one of them she phoned the other driver before her insurer did. They're the opposite of running away.",
+        "reveals": [
+          "fact:claims-reported"
+        ],
+        "lines": [
+          "d1-03b.lead.player.03"
+        ]
+      },
+      {
+        "id": "reyes-notes",
+        "label": "Ask Constable Reyes what he did with \"I left a note\"",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "His notes say she told him at her door that she left a note. They don't say what he did about it.",
+        "summary": "Reyes wrote down \"states she left a note\" and asked Mr. Moar, who said there wasn't one. He didn't check the store camera or the other truck. He had three calls waiting.",
+        "reveals": [
+          "fact:no-follow-up"
+        ],
+        "lines": [
+          "d1-03b.lead.reyes.01",
+          "d1-03b.lead.reyes.02"
+        ]
+      },
+      {
+        "id": "body-shop",
+        "label": "Ask the body shop about the $2,800 estimate",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "Somebody wrote that estimate. Maybe they'll say what a Buick bumper does to a tailgate.",
+        "summary": "The body shop won't discuss a customer's estimate without his signature. Mr. Moar won't sign.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-03b.lead.player.04"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-claims",
+      "label": "Keep her old insurance claims out",
+      "argument": "The Crown wants Lorraine's two old parking lot claims in, to say she's a careless driver. Old accidents don't prove what she knew this time, and these two prove the opposite: she reported both herself. Needs the claims and what they really were.",
+      "requires": [
+        "fact:claims-reported"
+      ],
+      "grantedLines": [
+        "d1-03b.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "d1-03b.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to the traffic ticket: failing to leave her information",
+    "result": "Plea to a traffic ticket; the criminal charge withdrawn",
+    "terms": "Lorraine pleads guilty to the provincial offence of failing to leave her information after striking an unattended vehicle: a $230 fine, and her insurance pays the dent. Crake withdraws the criminal charge.",
+    "pressure": {
+      "ids": [
+        "ev:note",
+        "ev:lot-video",
+        "fact:no-follow-up",
+        "fact:claims-reported"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-03b.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "honest-bump",
+      "label": "An honest woman and a little bump",
+      "summary": "Lorraine felt a bump, got out and looked, and saw a scuff in the dark. She did what she's done all her life: she owned up. Nobody who means to run gets out with a flashlight.",
+      "themes": [
+        {
+          "id": "flashlight",
+          "label": "She got out with a flashlight",
+          "issues": [
+            "escape"
+          ],
+          "lines": [
+            "d1-03b.opening.player.01"
+          ]
+        },
+        {
+          "id": "fifty-years",
+          "label": "Fifty years of owning up",
+          "issues": [
+            "escape"
+          ],
+          "lines": [
+            "d1-03b.opening.player.02"
+          ]
+        },
+        {
+          "id": "dark-lot",
+          "label": "A dark lot, two black trucks",
+          "issues": [
+            "knowledge"
+          ],
+          "lines": [
+            "d1-03b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-truck",
+      "label": "She left a note on the wrong truck",
+      "requires": [
+        "ev:note"
+      ],
+      "shift": {
+        "escape": -3
+      },
+      "summary": "Lorraine wrote her name, her number and \"I'm so sorry\", and put it under the wiper of the black truck beside Mr. Moar's. The other owner kept it. The presumption ends where her note begins.",
+      "themes": [
+        {
+          "id": "the-note",
+          "label": "The note exists",
+          "issues": [
+            "escape"
+          ],
+          "lines": [
+            "d1-03b.opening.player.04"
+          ]
+        },
+        {
+          "id": "underlined",
+          "label": "Sorry, underlined twice",
+          "issues": [
+            "escape",
+            "knowledge"
+          ],
+          "lines": [
+            "d1-03b.opening.player.05"
+          ]
+        },
+        {
+          "id": "two-trucks",
+          "label": "Two black trucks, side by side",
+          "issues": [
+            "escape"
+          ],
+          "lines": [
+            "d1-03b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-camera",
+      "label": "The camera saw her stop",
+      "requires": [
+        "ev:lot-video"
+      ],
+      "shift": {
+        "escape": -2
+      },
+      "summary": "The store's own camera shows Lorraine at the trucks with a flashlight for forty seconds, bending at a windshield. That is what stopping looks like. The police never watched it.",
+      "themes": [
+        {
+          "id": "forty-seconds",
+          "label": "Forty seconds at the trucks",
+          "issues": [
+            "escape"
+          ],
+          "lines": [
+            "d1-03b.opening.player.07"
+          ]
+        },
+        {
+          "id": "at-the-glass",
+          "label": "Bending at a windshield",
+          "issues": [
+            "escape"
+          ],
+          "lines": [
+            "d1-03b.opening.player.08"
+          ]
+        },
+        {
+          "id": "nobody-watched",
+          "label": "Nobody watched it",
+          "issues": [
+            "escape"
+          ],
+          "lines": [
+            "d1-03b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "brickman",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "bri-saw",
+          "topic": "What he saw",
+          "lines": [
+            "d1-03b.direct.crake.01",
+            "d1-03b.direct.brickman.01"
+          ],
+          "effects": {
+            "collision": 4,
+            "escape": 4
+          }
+        },
+        {
+          "id": "bri-plate",
+          "topic": "Writing down the plate",
+          "lines": [
+            "d1-03b.direct.crake.02",
+            "d1-03b.direct.brickman.02"
+          ],
+          "effects": {
+            "collision": 5
+          }
+        },
+        {
+          "id": "bri-meant",
+          "topic": "Why she drove off",
+          "lines": [
+            "d1-03b.direct.crake.03",
+            "d1-03b.direct.brickman.03"
+          ],
+          "effects": {
+            "escape": 6
+          },
+          "objection": "speculation"
+        },
+        {
+          "id": "bri-bench-wife",
+          "topic": "What his wife said about the driver",
+          "lines": [
+            "d1-03b.bench.crake.01",
+            "d1-03b.bench.brickman.01"
+          ],
+          "effects": {
+            "escape": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "bri-groceries",
+          "kind": "question",
+          "topic": "What he was doing",
+          "lines": [
+            "d1-03b.cross.player.01",
+            "d1-03b.cross.brickman.01"
+          ],
+          "effects": {
+            "escape": -3
+          }
+        },
+        {
+          "id": "bri-windshield",
+          "kind": "question",
+          "topic": "Whether she went to the windshield",
+          "lines": [
+            "d1-03b.cross.player.02",
+            "d1-03b.cross.brickman.02"
+          ],
+          "effects": {
+            "escape": -5
+          }
+        },
+        {
+          "id": "bri-cool",
+          "kind": "impeach",
+          "topic": "He was loading his trunk",
+          "lines": [
+            "d1-03b.cross.player.03",
+            "d1-03b.cross.brickman.03"
+          ],
+          "effects": {
+            "escape": -7
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:lot-video"
+          ],
+          "after": "said:bri-saw"
+        },
+        {
+          "id": "bri-city",
+          "kind": "press",
+          "topic": "Thirty-one years of noticing",
+          "lines": [
+            "d1-03b.cross.player.04",
+            "d1-03b.cross.brickman.04"
+          ],
+          "effects": {
+            "escape": -3
+          },
+          "composure": 35,
+          "holdLines": [
+            "d1-03b.cross.brickman.05"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "escape": -5
+        },
+        "lines": [
+          "d1-03b.broken.brickman.01"
+        ]
+      }
+    },
+    {
+      "id": "moar",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "moar-dent",
+          "topic": "What he found",
+          "lines": [
+            "d1-03b.direct.crake.04",
+            "d1-03b.direct.moar.01"
+          ],
+          "effects": {
+            "collision": 5
+          }
+        },
+        {
+          "id": "moar-note",
+          "topic": "Whether there was a note",
+          "lines": [
+            "d1-03b.direct.crake.05",
+            "d1-03b.direct.moar.02"
+          ],
+          "effects": {
+            "escape": 7
+          }
+        },
+        {
+          "id": "moar-cost",
+          "topic": "What it cost",
+          "lines": [
+            "d1-03b.direct.crake.06",
+            "d1-03b.direct.moar.03"
+          ],
+          "effects": {
+            "collision": 2,
+            "escape": 2
+          }
+        },
+        {
+          "id": "moar-bench-shop",
+          "topic": "What the body shop said about her driving",
+          "lines": [
+            "d1-03b.bench.crake.02",
+            "d1-03b.bench.moar.01"
+          ],
+          "effects": {
+            "escape": 4,
+            "knowledge": 3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "moar-next",
+          "kind": "question",
+          "topic": "The truck parked beside his",
+          "lines": [
+            "d1-03b.cross.player.05",
+            "d1-03b.cross.moar.01"
+          ],
+          "effects": {
+            "escape": -3
+          },
+          "requires": [
+            "fact:two-trucks"
+          ]
+        },
+        {
+          "id": "moar-insured",
+          "kind": "question",
+          "topic": "Who paid for it",
+          "lines": [
+            "d1-03b.cross.player.06",
+            "d1-03b.cross.moar.02"
+          ],
+          "effects": {
+            "escape": -2
+          }
+        },
+        {
+          "id": "moar-angry",
+          "kind": "press",
+          "topic": "His temper",
+          "lines": [
+            "d1-03b.cross.player.07",
+            "d1-03b.cross.moar.03"
+          ],
+          "effects": {
+            "escape": -2
+          },
+          "composure": 35,
+          "holdLines": [
+            "d1-03b.cross.moar.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "escape": -3
+        },
+        "lines": [
+          "d1-03b.broken.moar.01"
+        ]
+      }
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "rey-door",
+          "topic": "Finding her",
+          "lines": [
+            "d1-03b.direct.crake.07",
+            "d1-03b.direct.reyes.01"
+          ],
+          "effects": {
+            "collision": 4
+          }
+        },
+        {
+          "id": "rey-said",
+          "topic": "What she said at the door",
+          "lines": [
+            "d1-03b.direct.crake.08",
+            "d1-03b.direct.reyes.02"
+          ],
+          "effects": {
+            "knowledge": 6
+          }
+        },
+        {
+          "id": "rey-no-note",
+          "topic": "Checking for a note",
+          "lines": [
+            "d1-03b.direct.crake.09",
+            "d1-03b.direct.reyes.03"
+          ],
+          "effects": {
+            "escape": 4
+          }
+        },
+        {
+          "id": "rey-admitted",
+          "topic": "Whether she admitted running",
+          "lines": [
+            "d1-03b.direct.crake.10",
+            "d1-03b.direct.reyes.04"
+          ],
+          "effects": {
+            "escape": 6
+          },
+          "objection": "leading"
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-told",
+          "kind": "question",
+          "topic": "What else she said",
+          "lines": [
+            "d1-03b.cross.player.08",
+            "d1-03b.cross.reyes.01"
+          ],
+          "effects": {
+            "escape": -7
+          }
+        },
+        {
+          "id": "rey-second",
+          "kind": "question",
+          "topic": "The other truck",
+          "lines": [
+            "d1-03b.cross.player.09",
+            "d1-03b.cross.reyes.02"
+          ],
+          "effects": {
+            "escape": -3
+          },
+          "requires": [
+            "fact:no-follow-up"
+          ]
+        },
+        {
+          "id": "rey-camera",
+          "kind": "question",
+          "topic": "The store camera",
+          "lines": [
+            "d1-03b.cross.player.10",
+            "d1-03b.cross.reyes.03"
+          ],
+          "effects": {
+            "escape": -4
+          }
+        },
+        {
+          "id": "rey-bench-hask",
+          "kind": "question",
+          "topic": "What his training sergeant thinks of hit-and-runs",
+          "lines": [
+            "d1-03b.bench.player.01",
+            "d1-03b.bench.reyes.01"
+          ],
+          "effects": {
+            "escape": -2
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "escape": -4
+        },
+        "lines": [
+          "d1-03b.broken.reyes.01"
+        ]
+      }
+    },
+    {
+      "id": "fediuk",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 75,
+      "requires": [
+        "lead:meet-lorraine"
+      ],
+      "direct": [
+        {
+          "id": "fed-who",
+          "topic": "Who she is",
+          "lines": [
+            "d1-03b.direct.player.01",
+            "d1-03b.direct.fediuk.01"
+          ],
+          "effects": {
+            "escape": -2
+          }
+        },
+        {
+          "id": "fed-bump",
+          "topic": "What she felt",
+          "lines": [
+            "d1-03b.direct.player.02",
+            "d1-03b.direct.fediuk.02"
+          ],
+          "effects": {
+            "knowledge": -2
+          }
+        },
+        {
+          "id": "fed-looked",
+          "topic": "What she did next",
+          "lines": [
+            "d1-03b.direct.player.03",
+            "d1-03b.direct.fediuk.03"
+          ],
+          "effects": {
+            "escape": -4
+          }
+        },
+        {
+          "id": "fed-note",
+          "topic": "The note",
+          "lines": [
+            "d1-03b.direct.player.04",
+            "d1-03b.direct.fediuk.04"
+          ],
+          "effects": {
+            "escape": -5
+          },
+          "requires": [
+            "fact:wrote-note"
+          ]
+        },
+        {
+          "id": "fed-meant",
+          "topic": "Whether she meant to pay",
+          "lines": [
+            "d1-03b.direct.player.05",
+            "d1-03b.direct.fediuk.05"
+          ],
+          "effects": {
+            "escape": -6
+          },
+          "objection": "leading",
+          "group": "meant"
+        },
+        {
+          "id": "fed-expect",
+          "topic": "What she expected to happen",
+          "lines": [
+            "d1-03b.direct.player.06",
+            "d1-03b.direct.fediuk.06"
+          ],
+          "effects": {
+            "escape": -3
+          },
+          "group": "meant"
+        }
+      ],
+      "cross": [
+        {
+          "id": "fed-eyes",
+          "kind": "question",
+          "topic": "Her eyes in the dark",
+          "lines": [
+            "d1-03b.cross.crake.01",
+            "d1-03b.cross.fediuk.01"
+          ],
+          "effects": {
+            "knowledge": 4
+          },
+          "requires": [
+            "fact:dark-lot"
+          ]
+        },
+        {
+          "id": "fed-knew",
+          "kind": "question",
+          "topic": "She knew she hit it",
+          "lines": [
+            "d1-03b.cross.crake.02",
+            "d1-03b.cross.fediuk.02"
+          ],
+          "effects": {
+            "knowledge": 5
+          }
+        },
+        {
+          "id": "fed-claims",
+          "kind": "press",
+          "topic": "Her two old claims",
+          "lines": [
+            "d1-03b.cross.crake.03",
+            "d1-03b.cross.fediuk.03"
+          ],
+          "effects": {
+            "knowledge": 4,
+            "escape": 3
+          },
+          "composure": 35,
+          "requires": [
+            "fact:old-claims"
+          ],
+          "excludedBy": "exclude-claims",
+          "holdLines": [
+            "d1-03b.cross.fediuk.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knowledge": 3,
+          "escape": 3
+        },
+        "lines": [
+          "d1-03b.broken.fediuk.01"
+        ]
+      }
+    },
+    {
+      "id": "martel",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 85,
+      "requires": [
+        "ev:note"
+      ],
+      "direct": [
+        {
+          "id": "mar-who",
+          "topic": "Who she is",
+          "lines": [
+            "d1-03b.direct.player.07",
+            "d1-03b.direct.martel.01"
+          ],
+          "effects": {
+            "escape": -1
+          }
+        },
+        {
+          "id": "mar-found",
+          "topic": "What she found under her wiper",
+          "lines": [
+            "d1-03b.direct.player.08",
+            "d1-03b.direct.martel.02"
+          ],
+          "effects": {
+            "escape": -6
+          }
+        },
+        {
+          "id": "mar-kept",
+          "topic": "Why she kept it",
+          "lines": [
+            "d1-03b.direct.player.09",
+            "d1-03b.direct.martel.03"
+          ],
+          "effects": {
+            "escape": -3
+          }
+        },
+        {
+          "id": "mar-bench-thought",
+          "topic": "What the writer was thinking",
+          "lines": [
+            "d1-03b.bench.player.02",
+            "d1-03b.bench.martel.01"
+          ],
+          "effects": {
+            "escape": -4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "mar-night",
+          "kind": "question",
+          "topic": "Which night",
+          "lines": [
+            "d1-03b.cross.crake.04",
+            "d1-03b.cross.martel.01"
+          ],
+          "effects": {
+            "escape": 3
+          }
+        },
+        {
+          "id": "mar-trucks",
+          "kind": "question",
+          "topic": "How alike the trucks are",
+          "lines": [
+            "d1-03b.cross.crake.05",
+            "d1-03b.cross.martel.02"
+          ],
+          "effects": {
+            "escape": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "escape": -3
+        },
+        "lines": [
+          "d1-03b.broken.martel.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "estimate",
+      "name": "the repair estimate",
+      "description": "The body shop's estimate for Mr. Moar's tailgate: $2,800 and three days' rental.",
+      "side": "claim",
+      "through": [
+        "moar",
+        "reyes"
+      ],
+      "effects": {
+        "collision": 3
+      },
+      "lines": [
+        "d1-03b.exhibit.crake.01",
+        "d1-03b.exhibit.moar.01",
+        "d1-03b.exhibit.reyes.01"
+      ]
+    },
+    {
+      "id": "the-note",
+      "name": "Lorraine's note",
+      "description": "A note on a small glovebox pad: her name, her phone number, \"I'm so sorry\", sorry underlined twice. Found under Cecile Martel's wiper.",
+      "side": "defence",
+      "through": [
+        "martel",
+        "fediuk"
+      ],
+      "effects": {
+        "escape": -3
+      },
+      "requires": [
+        "ev:note"
+      ],
+      "lines": [
+        "d1-03b.exhibit.player.01",
+        "d1-03b.exhibit.martel.01",
+        "d1-03b.exhibit.fediuk.01"
+      ]
+    },
+    {
+      "id": "lot-video",
+      "name": "the parking lot footage",
+      "description": "Riverbend Foods' lot camera, 5:41 p.m.: Lorraine at the trucks with a flashlight for forty seconds, bending at a windshield, then driving away.",
+      "side": "defence",
+      "through": [
+        "fediuk",
+        "brickman"
+      ],
+      "effects": {
+        "escape": -3
+      },
+      "requires": [
+        "ev:lot-video"
+      ],
+      "lines": [
+        "d1-03b.exhibit.player.02",
+        "d1-03b.exhibit.fediuk.02",
+        "d1-03b.exhibit.brickman.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-note",
+      "party": "defence",
+      "label": "She left a note, and it was found",
+      "issue": "escape",
+      "delta": -4,
+      "needs": [
+        "exhibit:the-note"
+      ],
+      "lines": [
+        "d1-03b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-martel",
+      "party": "defence",
+      "label": "The note went on the truck beside his",
+      "issue": "escape",
+      "delta": -4,
+      "needs": [
+        "said:mar-found"
+      ],
+      "lines": [
+        "d1-03b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-flashlight",
+      "party": "defence",
+      "label": "She got out and looked",
+      "issue": "escape",
+      "delta": -3,
+      "needs": [
+        "said:fed-looked"
+      ],
+      "lines": [
+        "d1-03b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-wrote",
+      "party": "defence",
+      "label": "She told you what she wrote",
+      "issue": "escape",
+      "delta": -4,
+      "needs": [
+        "said:fed-note"
+      ],
+      "lines": [
+        "d1-03b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-camera",
+      "party": "defence",
+      "label": "The camera shows forty seconds at the trucks",
+      "issue": "escape",
+      "delta": -3,
+      "needs": [
+        "exhibit:lot-video"
+      ],
+      "lines": [
+        "d1-03b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-brickman",
+      "party": "defence",
+      "label": "Mr. Brickman filled in the middle",
+      "issue": "escape",
+      "delta": -4,
+      "needs": [
+        "impeached:bri-cool"
+      ],
+      "lines": [
+        "d1-03b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-reyes",
+      "party": "defence",
+      "label": "She told the officer about the note that night",
+      "issue": "escape",
+      "delta": -5,
+      "needs": [
+        "said:rey-told"
+      ],
+      "lines": [
+        "d1-03b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-expect",
+      "party": "defence",
+      "label": "She expected a phone call",
+      "issue": "escape",
+      "delta": -3,
+      "needs": [
+        "said:fed-expect"
+      ],
+      "lines": [
+        "d1-03b.closing.player.08"
+      ]
+    },
+    {
+      "id": "k-drove",
+      "party": "claim",
+      "label": "She looked and drove away",
+      "issue": "escape",
+      "delta": 5,
+      "needs": [
+        "said:bri-saw"
+      ],
+      "lines": [
+        "d1-03b.closing.crake.01"
+      ]
+    },
+    {
+      "id": "k-no-note",
+      "party": "claim",
+      "label": "No note on his truck",
+      "issue": "escape",
+      "delta": 6,
+      "needs": [
+        "said:moar-note"
+      ],
+      "lines": [
+        "d1-03b.closing.crake.02"
+      ]
+    },
+    {
+      "id": "k-knew",
+      "party": "claim",
+      "label": "\"I knew I'd hit something\"",
+      "issue": "knowledge",
+      "delta": 6,
+      "needs": [
+        "said:rey-said"
+      ],
+      "lines": [
+        "d1-03b.closing.crake.03"
+      ]
+    },
+    {
+      "id": "k-felt",
+      "party": "claim",
+      "label": "She knew she hit it",
+      "issue": "knowledge",
+      "delta": 4,
+      "needs": [
+        "said:fed-knew"
+      ],
+      "lines": [
+        "d1-03b.closing.crake.04"
+      ]
+    },
+    {
+      "id": "k-claims",
+      "party": "claim",
+      "label": "Her third parking lot accident",
+      "issue": "knowledge",
+      "delta": 4,
+      "needs": [
+        "said:fed-claims"
+      ],
+      "lines": [
+        "d1-03b.closing.crake.05"
+      ]
+    },
+    {
+      "id": "k-dent",
+      "party": "claim",
+      "label": "A dent the size of a dinner plate",
+      "issue": "collision",
+      "delta": 4,
+      "needs": [
+        "said:moar-dent"
+      ],
+      "lines": [
+        "d1-03b.closing.crake.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-03b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Failing to stop at the scene of an accident. Not a traffic ticket: the criminal one. Seventy-one years old, retired piano teacher, a Buick and a dent."
+    },
+    {
+      "id": "d1-03b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "A shopper says she looked and drove off. She says she left a note. The truck owner says there was no note."
+    },
+    {
+      "id": "d1-03b.intake.player.01",
+      "speaker": "player",
+      "text": "Then where did it go?"
+    },
+    {
+      "id": "d1-03b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "That's your four days. Crake has the presumption: leave the scene, and the law assumes you meant to dodge it, unless there's evidence otherwise. Be the evidence otherwise."
+    },
+    {
+      "id": "d1-03b.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Judge Bergeron. Lovely to witnesses, hard on lawyers who aren't. Mr. Moar is angry, and he's allowed to be."
+    },
+    {
+      "id": "d1-03b.lead.fediuk.01",
+      "speaker": "fediuk",
+      "text": "I felt it. A little bump, like going over a curb. So I got out with my flashlight, because that's what you do."
+    },
+    {
+      "id": "d1-03b.lead.player.01",
+      "speaker": "player",
+      "text": "What did you see?"
+    },
+    {
+      "id": "d1-03b.lead.fediuk.02",
+      "speaker": "fediuk",
+      "text": "A black truck, very big, very shiny, with a scuff on it. I wrote my name and my telephone number and I'm so sorry. I underlined sorry."
+    },
+    {
+      "id": "d1-03b.lead.fediuk.03",
+      "speaker": "fediuk",
+      "text": "There were two of those trucks, side by side. They all look the same, those trucks. Like hockey players.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03b.lead.player.02",
+      "speaker": "player",
+      "text": "Five forty-one. There's her flashlight. Forty seconds at the trucks, bending at a windshield. Which windshield, though?"
+    },
+    {
+      "id": "d1-03b.lead.ruel.01",
+      "speaker": "ruel",
+      "text": "Two black trucks? That's Mr. Electrician and the nurse lady. She gets yogurt and those little pretzels before her night shift. Always parks in the corner."
+    },
+    {
+      "id": "d1-03b.lead.ruel.02",
+      "speaker": "ruel",
+      "text": "Her name's on her loyalty card, I just know her face. Martel? Something like that. She tips me in pretzels."
+    },
+    {
+      "id": "d1-03b.lead.martel.01",
+      "speaker": "martel",
+      "text": "Oh my goodness. That note. I found it at seven in the morning after my shift. My truck didn't have a mark on it, so I thought somebody was confused."
+    },
+    {
+      "id": "d1-03b.lead.martel.02",
+      "speaker": "martel",
+      "text": "I kept it in the glovebox because throwing away somebody's sorry felt rude. Here. Sorry is underlined twice."
+    },
+    {
+      "id": "d1-03b.lead.player.03",
+      "speaker": "player",
+      "text": "Two claims, two thousand nineteen and two thousand twenty-two. Both reported by the insured, same day. In one she phoned the other driver herself."
+    },
+    {
+      "id": "d1-03b.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "She said she left a note. I asked the complainant. He said there was no note. I had three calls holding and a dent with a plate number."
+    },
+    {
+      "id": "d1-03b.lead.reyes.02",
+      "speaker": "reyes",
+      "text": "I didn't think about a second truck. I should have thought about a second truck.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03b.lead.player.04",
+      "speaker": "player",
+      "text": "The shop manager says she can't discuss a customer's estimate. The customer says he doesn't see why he should help."
+    },
+    {
+      "id": "d1-03b.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Two old fender benders don't tell me what Ms. Fediuk knew in December, Ms. Crake, and from what I'm told she reported both herself. They stay out."
+    },
+    {
+      "id": "d1-03b.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I'll hear about the claims and give them the weight they deserve, which may be very little. Denied."
+    },
+    {
+      "id": "d1-03b.offer.crake.01",
+      "speaker": "crake",
+      "text": "A traffic ticket. Failing to leave her information, two hundred and thirty dollars, and her insurer fixes the tailgate. I withdraw the criminal charge. She never sees a courtroom again."
+    },
+    {
+      "id": "d1-03b.opening.crake.01",
+      "speaker": "crake",
+      "text": "Mr. Brickman watched Ms. Fediuk get out, look at the damage, get back in her car and drive away. The law has a word for that, and it's in the charge."
+    },
+    {
+      "id": "d1-03b.opening.crake.02",
+      "speaker": "crake",
+      "text": "Mr. Moar came back to his truck and found a dent and nothing else. No note, no name, no number."
+    },
+    {
+      "id": "d1-03b.opening.crake.03",
+      "speaker": "crake",
+      "text": "She felt the bump and she shone a flashlight on the truck. Whatever else she says, she knew."
+    },
+    {
+      "id": "d1-03b.opening.player.01",
+      "speaker": "player",
+      "text": "Your Honour, people trying to get away don't get out of the car with a flashlight. Lorraine Fediuk did."
+    },
+    {
+      "id": "d1-03b.opening.player.02",
+      "speaker": "player",
+      "text": "Lorraine has driven for fifty years. Both times she's dinged a car, she phoned it in herself the same day."
+    },
+    {
+      "id": "d1-03b.opening.player.03",
+      "speaker": "player",
+      "text": "It was dark, it was icy, and there were two black pickups side by side. You'll hear why that matters."
+    },
+    {
+      "id": "d1-03b.opening.player.04",
+      "speaker": "player",
+      "text": "The note Mr. Moar never found is in this courtroom. Another driver found it under her own wiper and kept it."
+    },
+    {
+      "id": "d1-03b.opening.player.05",
+      "speaker": "player",
+      "text": "It says her name, her telephone number, and sorry, underlined twice. That is not a woman escaping anything."
+    },
+    {
+      "id": "d1-03b.opening.player.06",
+      "speaker": "player",
+      "text": "Two black pickups, parked side by side, in the dark. She picked the wrong one. That's the whole case."
+    },
+    {
+      "id": "d1-03b.opening.player.07",
+      "speaker": "player",
+      "text": "The store camera shows forty seconds of Lorraine at those trucks with her flashlight. You'll watch every one."
+    },
+    {
+      "id": "d1-03b.opening.player.08",
+      "speaker": "player",
+      "text": "Watch her bend at a windshield. That's a woman leaving a note. The only question is which windshield."
+    },
+    {
+      "id": "d1-03b.opening.player.09",
+      "speaker": "player",
+      "text": "Nobody from the police ever asked the store for that footage."
+    },
+    {
+      "id": "d1-03b.direct.crake.01",
+      "speaker": "crake",
+      "text": "Mr. Brickman, what did you see in the Riverbend Foods lot?"
+    },
+    {
+      "id": "d1-03b.direct.brickman.01",
+      "speaker": "brickman",
+      "text": "The Buick backed into the black truck. Crunch. She got out, looked at it, got back in and drove off. Cool as you like."
+    },
+    {
+      "id": "d1-03b.direct.crake.02",
+      "speaker": "crake",
+      "text": "What did you do?"
+    },
+    {
+      "id": "d1-03b.direct.brickman.02",
+      "speaker": "brickman",
+      "text": "Wrote her plate on my grocery receipt. Thirty-one years with the city. You notice things."
+    },
+    {
+      "id": "d1-03b.direct.crake.03",
+      "speaker": "crake",
+      "text": "Why do you think she drove off?"
+    },
+    {
+      "id": "d1-03b.direct.brickman.03",
+      "speaker": "brickman",
+      "text": "So she wouldn't have to pay for it. That's why anybody drives off."
+    },
+    {
+      "id": "d1-03b.bench.crake.01",
+      "speaker": "crake",
+      "text": "What did your wife say about the driver, in the car on the way home?"
+    },
+    {
+      "id": "d1-03b.bench.brickman.01",
+      "speaker": "brickman",
+      "text": "She said she'd seen that woman do it before, at the church lot. Bang and gone."
+    },
+    {
+      "id": "d1-03b.cross.player.01",
+      "speaker": "player",
+      "text": "You were loading your groceries while this happened, weren't you, Mr. Brickman?"
+    },
+    {
+      "id": "d1-03b.cross.brickman.01",
+      "speaker": "brickman",
+      "text": "I was loading the trunk, yes. I looked over when I heard the crunch."
+    },
+    {
+      "id": "d1-03b.cross.player.02",
+      "speaker": "player",
+      "text": "Did you see her lean over the front of either truck?"
+    },
+    {
+      "id": "d1-03b.cross.brickman.02",
+      "speaker": "brickman",
+      "text": "I saw her go round the trucks. I was getting the eggs in. I suppose she might have."
+    },
+    {
+      "id": "d1-03b.cross.player.03",
+      "speaker": "player",
+      "text": "You told us she looked and drove off, cool as you like. The store camera shows forty seconds at the trucks, at a windshield, while you're bent into your trunk. What did you actually see?"
+    },
+    {
+      "id": "d1-03b.cross.brickman.03",
+      "speaker": "brickman",
+      "text": "The crunch, and her driving off. The middle bit, I was doing the eggs. I filled it in, I suppose.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03b.cross.player.04",
+      "speaker": "player",
+      "text": "Thirty-one years with the city, and you can't tell us whether she wrote anything down?"
+    },
+    {
+      "id": "d1-03b.cross.brickman.04",
+      "speaker": "brickman",
+      "text": "I can tell you she drove off.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03b.cross.brickman.05",
+      "speaker": "brickman",
+      "text": "I know what I saw.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03b.broken.brickman.01",
+      "speaker": "brickman",
+      "text": "I didn't see the whole thing. I saw the start and the end and I made a story out of it. My wife says I do that.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03b.direct.crake.04",
+      "speaker": "crake",
+      "text": "Mr. Moar, what did you find when you came out of the store?"
+    },
+    {
+      "id": "d1-03b.direct.moar.01",
+      "speaker": "moar",
+      "text": "A dent in my tailgate the size of a dinner plate. The truck's eight months old.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03b.direct.crake.05",
+      "speaker": "crake",
+      "text": "Was there a note on your truck?"
+    },
+    {
+      "id": "d1-03b.direct.moar.02",
+      "speaker": "moar",
+      "text": "No. Nothing on the windshield, nothing under the wipers, nothing on the ground. I looked."
+    },
+    {
+      "id": "d1-03b.direct.crake.06",
+      "speaker": "crake",
+      "text": "What did the repair cost?"
+    },
+    {
+      "id": "d1-03b.direct.moar.03",
+      "speaker": "moar",
+      "text": "Two thousand eight hundred. Plus three days with a rental, because the shop had to order a tailgate from Winnipeg."
+    },
+    {
+      "id": "d1-03b.bench.crake.02",
+      "speaker": "crake",
+      "text": "What did the body shop tell you about the kind of driver who does this?"
+    },
+    {
+      "id": "d1-03b.bench.moar.01",
+      "speaker": "moar",
+      "text": "That they see it every winter. Older drivers who back out blind and keep going."
+    },
+    {
+      "id": "d1-03b.cross.player.05",
+      "speaker": "player",
+      "text": "There was another black pickup parked right beside yours, wasn't there?"
+    },
+    {
+      "id": "d1-03b.cross.moar.01",
+      "speaker": "moar",
+      "text": "There's always another black pickup. It's Carrow."
+    },
+    {
+      "id": "d1-03b.cross.player.06",
+      "speaker": "player",
+      "text": "Mrs. Fediuk's insurance paid for your tailgate in full, didn't it?"
+    },
+    {
+      "id": "d1-03b.cross.moar.02",
+      "speaker": "moar",
+      "text": "Eventually. After four phone calls. That's not the point."
+    },
+    {
+      "id": "d1-03b.cross.player.07",
+      "speaker": "player",
+      "text": "You were too angry that night to look for anything but a culprit, weren't you, Mr. Moar?"
+    },
+    {
+      "id": "d1-03b.cross.moar.03",
+      "speaker": "moar",
+      "text": "I was angry. You'd be angry. It's eight months old.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-03b.cross.moar.04",
+      "speaker": "moar",
+      "text": "I looked for a note. There wasn't one.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03b.broken.moar.01",
+      "speaker": "moar",
+      "text": "Okay, I looked at my windshield. I didn't look at anybody else's. Why would I look at anybody else's?",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03b.direct.crake.07",
+      "speaker": "crake",
+      "text": "Constable, how did you find the accused?"
+    },
+    {
+      "id": "d1-03b.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "From the plate Mr. Brickman wrote down. I went to her house that evening. Her bumper had black paint on it."
+    },
+    {
+      "id": "d1-03b.direct.crake.08",
+      "speaker": "crake",
+      "text": "What did she say when you told her why you were there?"
+    },
+    {
+      "id": "d1-03b.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "She said, I knew I'd hit something. I didn't think it was much."
+    },
+    {
+      "id": "d1-03b.direct.crake.09",
+      "speaker": "crake",
+      "text": "Did you look into whether she'd left a note?"
+    },
+    {
+      "id": "d1-03b.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "I asked Mr. Moar. He told me there was no note on his truck."
+    },
+    {
+      "id": "d1-03b.direct.crake.10",
+      "speaker": "crake",
+      "text": "And she admitted she just drove away, didn't she?"
+    },
+    {
+      "id": "d1-03b.direct.reyes.04",
+      "speaker": "reyes",
+      "text": "Yes."
+    },
+    {
+      "id": "d1-03b.cross.player.08",
+      "speaker": "player",
+      "text": "At the door she also told you she'd left a note with her name and number, didn't she?"
+    },
+    {
+      "id": "d1-03b.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "She did. It's in my notes. States she left a note."
+    },
+    {
+      "id": "d1-03b.cross.player.09",
+      "speaker": "player",
+      "text": "Did you ever ask the store about the truck parked beside Mr. Moar's?"
+    },
+    {
+      "id": "d1-03b.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "No. I didn't think about a second truck."
+    },
+    {
+      "id": "d1-03b.cross.player.10",
+      "speaker": "player",
+      "text": "Did you ask the store for its parking lot footage?"
+    },
+    {
+      "id": "d1-03b.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "No. I had a plate and a dent and three calls holding."
+    },
+    {
+      "id": "d1-03b.bench.player.01",
+      "speaker": "player",
+      "text": "What does Sergeant Hask tell new constables about drivers who say they left a note?"
+    },
+    {
+      "id": "d1-03b.bench.reyes.01",
+      "speaker": "reyes",
+      "text": "That they all say they left a note.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d1-03b.broken.reyes.01",
+      "speaker": "reyes",
+      "text": "I wrote down that she said she left a note and then I never did anything with it. That's on me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03b.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Fediuk, tell the court a little about yourself."
+    },
+    {
+      "id": "d1-03b.direct.fediuk.01",
+      "speaker": "fediuk",
+      "text": "I taught piano for forty-four years, mostly to children who hadn't practised. I've driven since nineteen seventy-three."
+    },
+    {
+      "id": "d1-03b.direct.player.02",
+      "speaker": "player",
+      "text": "What happened as you backed out?"
+    },
+    {
+      "id": "d1-03b.direct.fediuk.02",
+      "speaker": "fediuk",
+      "text": "A little bump, like going over a curb. I stopped right away."
+    },
+    {
+      "id": "d1-03b.direct.player.03",
+      "speaker": "player",
+      "text": "What did you do after the bump?"
+    },
+    {
+      "id": "d1-03b.direct.fediuk.03",
+      "speaker": "fediuk",
+      "text": "I got out with my flashlight and looked. I saw a scuff on a black truck's bumper, low down. It didn't look like much in the dark."
+    },
+    {
+      "id": "d1-03b.direct.player.04",
+      "speaker": "player",
+      "text": "What did you do about the scuff?"
+    },
+    {
+      "id": "d1-03b.direct.fediuk.04",
+      "speaker": "fediuk",
+      "text": "I wrote a note on my glovebox pad: my name, my phone number, I'm so sorry. I underlined sorry. I put it under the wiper."
+    },
+    {
+      "id": "d1-03b.direct.player.05",
+      "speaker": "player",
+      "text": "You always meant to pay for it, didn't you?"
+    },
+    {
+      "id": "d1-03b.direct.fediuk.05",
+      "speaker": "fediuk",
+      "text": "Of course."
+    },
+    {
+      "id": "d1-03b.direct.player.06",
+      "speaker": "player",
+      "text": "What did you expect would happen after you left the note?"
+    },
+    {
+      "id": "d1-03b.direct.fediuk.06",
+      "speaker": "fediuk",
+      "text": "That the gentleman would phone me and I'd phone my insurance. That's what happened the other two times."
+    },
+    {
+      "id": "d1-03b.cross.crake.01",
+      "speaker": "crake",
+      "text": "You're seventy-one, it was dark, and you looked at the truck by flashlight. You couldn't really see the damage, could you?"
+    },
+    {
+      "id": "d1-03b.cross.fediuk.01",
+      "speaker": "fediuk",
+      "text": "I could see a scuff. I wear my glasses for driving. I'm not blind, Ms. Crake."
+    },
+    {
+      "id": "d1-03b.cross.crake.02",
+      "speaker": "crake",
+      "text": "You knew you'd hit something. You told the constable that."
+    },
+    {
+      "id": "d1-03b.cross.fediuk.02",
+      "speaker": "fediuk",
+      "text": "I did know. That's why I wrote the note."
+    },
+    {
+      "id": "d1-03b.cross.crake.03",
+      "speaker": "crake",
+      "text": "This is the third time you've backed into somebody in a parking lot, isn't it, Mrs. Fediuk?"
+    },
+    {
+      "id": "d1-03b.cross.fediuk.03",
+      "speaker": "fediuk",
+      "text": "It is. And I reported the other two myself, the same day.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03b.cross.fediuk.04",
+      "speaker": "fediuk",
+      "text": "I am a careful woman in a car park full of trucks I can't see over.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03b.broken.fediuk.01",
+      "speaker": "fediuk",
+      "text": "I didn't wait for him. I should have waited. I was cold and it was dark and I wanted to go home. I thought a note was enough.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03b.direct.player.07",
+      "speaker": "player",
+      "text": "Ms. Martel, what do you do?"
+    },
+    {
+      "id": "d1-03b.direct.martel.01",
+      "speaker": "martel",
+      "text": "Night nurse in the emergency department at Westbank General. I shop at Riverbend before every shift."
+    },
+    {
+      "id": "d1-03b.direct.player.08",
+      "speaker": "player",
+      "text": "What did you find on your truck the morning after December the ninth?"
+    },
+    {
+      "id": "d1-03b.direct.martel.02",
+      "speaker": "martel",
+      "text": "A note under my wiper. A name, a phone number, and I'm so sorry, sorry underlined twice. My truck didn't have a mark on it."
+    },
+    {
+      "id": "d1-03b.direct.player.09",
+      "speaker": "player",
+      "text": "Why did you keep it?"
+    },
+    {
+      "id": "d1-03b.direct.martel.03",
+      "speaker": "martel",
+      "text": "Throwing away someone's sorry felt rude. It's been in my glovebox with the ice scraper since December."
+    },
+    {
+      "id": "d1-03b.bench.player.02",
+      "speaker": "player",
+      "text": "What do you think the person who wrote it was feeling?"
+    },
+    {
+      "id": "d1-03b.bench.martel.01",
+      "speaker": "martel",
+      "text": "Mortified. You can tell from the underlining. That's a woman who'd lie awake about it."
+    },
+    {
+      "id": "d1-03b.cross.crake.04",
+      "speaker": "crake",
+      "text": "You can't say which night the note was put there, can you?"
+    },
+    {
+      "id": "d1-03b.cross.martel.01",
+      "speaker": "martel",
+      "text": "I found it after my shift on the tenth, so the night of the ninth. I park in the same corner every time."
+    },
+    {
+      "id": "d1-03b.cross.crake.05",
+      "speaker": "crake",
+      "text": "Your truck and Mr. Moar's don't look much alike in daylight, do they?"
+    },
+    {
+      "id": "d1-03b.cross.martel.02",
+      "speaker": "martel",
+      "text": "In daylight? Mine's older. In the dark with snow on them? I've tried to get into his."
+    },
+    {
+      "id": "d1-03b.broken.martel.01",
+      "speaker": "martel",
+      "text": "I almost phoned the number. I didn't, because I thought somebody else was having a worse day than me. I'm sorry I didn't."
+    },
+    {
+      "id": "d1-03b.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "I show the witness the body shop estimate, exhibit one."
+    },
+    {
+      "id": "d1-03b.exhibit.moar.01",
+      "speaker": "moar",
+      "text": "That's the estimate. Two thousand eight hundred, and they had to order the tailgate."
+    },
+    {
+      "id": "d1-03b.exhibit.reyes.01",
+      "speaker": "reyes",
+      "text": "That's the estimate Mr. Moar gave me for my report."
+    },
+    {
+      "id": "d1-03b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The note found under Ms. Martel's wiper, Your Honour. The name and telephone number have been covered for the court file."
+    },
+    {
+      "id": "d1-03b.exhibit.martel.01",
+      "speaker": "martel",
+      "text": "That's it. From my glovebox. You can see where the ice scraper bent the corner."
+    },
+    {
+      "id": "d1-03b.exhibit.fediuk.01",
+      "speaker": "fediuk",
+      "text": "That's my pad. That's my handwriting. I told you I underlined it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The store's parking lot footage from five forty-one p.m., which the police did not collect."
+    },
+    {
+      "id": "d1-03b.exhibit.fediuk.02",
+      "speaker": "fediuk",
+      "text": "That's me with my flashlight. That's me writing on my knee."
+    },
+    {
+      "id": "d1-03b.exhibit.brickman.01",
+      "speaker": "brickman",
+      "text": "That's her, at the trucks. That's me at my trunk. I didn't know she was there that long.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03b.closing.player.01",
+      "speaker": "player",
+      "text": "The note is in front of you: her name, her number, sorry underlined twice. You don't write that and run."
+    },
+    {
+      "id": "d1-03b.closing.player.02",
+      "speaker": "player",
+      "text": "Ms. Martel found it under her own wiper the next morning, on the black truck parked beside Mr. Moar's."
+    },
+    {
+      "id": "d1-03b.closing.player.03",
+      "speaker": "player",
+      "text": "She stopped, she got out, and she looked with a flashlight. People escaping don't stop to look."
+    },
+    {
+      "id": "d1-03b.closing.player.04",
+      "speaker": "player",
+      "text": "Mrs. Fediuk told you exactly what she wrote, before you ever saw the note, and the note says exactly that."
+    },
+    {
+      "id": "d1-03b.closing.player.05",
+      "speaker": "player",
+      "text": "Forty seconds at those trucks with a flashlight, bending at a windshield. That's on camera."
+    },
+    {
+      "id": "d1-03b.closing.player.06",
+      "speaker": "player",
+      "text": "Mr. Brickman saw the beginning and the end. He admitted he filled in the middle while he loaded his eggs."
+    },
+    {
+      "id": "d1-03b.closing.player.07",
+      "speaker": "player",
+      "text": "The same night, at her own door, she told the constable she'd left a note. He wrote it down and did nothing with it."
+    },
+    {
+      "id": "d1-03b.closing.player.08",
+      "speaker": "player",
+      "text": "She expected Mr. Moar to phone her, because that's what happened the other times. Her insurer paid every cent."
+    },
+    {
+      "id": "d1-03b.closing.crake.01",
+      "speaker": "crake",
+      "text": "Mr. Brickman watched her look at the damage and drive away. That is failing to stop."
+    },
+    {
+      "id": "d1-03b.closing.crake.02",
+      "speaker": "crake",
+      "text": "There was no note on Mr. Moar's truck. Whatever she meant to do, she didn't leave her name where it needed to be."
+    },
+    {
+      "id": "d1-03b.closing.crake.03",
+      "speaker": "crake",
+      "text": "She told the constable herself: I knew I'd hit something."
+    },
+    {
+      "id": "d1-03b.closing.crake.04",
+      "speaker": "crake",
+      "text": "She admitted in this courtroom that she knew she'd hit the truck."
+    },
+    {
+      "id": "d1-03b.closing.crake.05",
+      "speaker": "crake",
+      "text": "This is her third parking lot accident. A careful driver would have waited for the owner."
+    },
+    {
+      "id": "d1-03b.closing.crake.06",
+      "speaker": "crake",
+      "text": "A dent the size of a dinner plate is not a scuff, whatever it looked like by flashlight."
+    },
+    {
+      "id": "d1-03b.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Ms. Fediuk stopped, looked, and left her name and number, on the wrong truck. That's evidence to the contrary if I've ever heard it. Not guilty. And Ms. Martel, thank you for being polite to a stranger's apology."
+    },
+    {
+      "id": "d1-03b.outcome.fediuk.01",
+      "speaker": "fediuk",
+      "text": "I'm going to put a sticker on my bumper. If I hit you, check the truck beside you.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d1-03b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. You found a second truck nobody else looked for. That's the whole job, most days."
+    },
+    {
+      "id": "d1-03b.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Ms. Fediuk pleads guilty to failing to leave her information. Two hundred and thirty dollars. The criminal charge is withdrawn."
+    },
+    {
+      "id": "d1-03b.outcome.fediuk.02",
+      "speaker": "fediuk",
+      "text": "A traffic ticket at seventy-one. My students would laugh. I'll pay it in quarters.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-03b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No criminal record, and a story she'll tell at every recital. Not a bad afternoon."
+    },
+    {
+      "id": "d1-03b.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "I accept Ms. Fediuk is an honest woman. But she knew she'd struck the truck, and she left without making sure its owner could find her. The presumption hasn't been answered. Guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-03b.outcome.fediuk.03",
+      "speaker": "fediuk",
+      "text": "I wrote him a note. I underlined it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-03b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Bergeron didn't believe the note got to anybody. Read her reasons, then tell me what we didn't put in front of her."
+    },
+    {
+      "id": "d1-03b.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. You beat me on the porch light. I've read that file twice since. I don't make the same mistake three times."
+    },
+    {
+      "id": "d1-03b.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. Last time you learned something. Let's see if it took."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d1-03b.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "lines": [
+        "d1-03b.recall.crake.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "sticky-pad",
+    "name": "A glovebox notepad with a note on top",
+    "description": "Lorraine sent it with a box of shortbread. The top sheet says: \"If found on the wrong truck, please return to sender. Sorry.\" Sorry is underlined twice."
+  }
+}

@@ -1,9 +1,19 @@
 {
-  "about": "The firm, light (stage 3 on; game/rules/firm.ts). Each path has three juniors to mentor, each with one perk, and the colleague who takes the file the player passes in each slot. Line ids are voice file names; speakers are cast ids in cases/voices.json. practice is the founder's own firm (stage 4 on; game/rules/practice.ts): the staff the player can hire after each verdict, the contract lawyer who takes a passed file while the firm has no associate for it, and the words for each focus.",
+  "about": "The firm, light (stage 3 on; game/rules/firm.ts). Each path has three juniors to mentor, each with one perk, and the colleague who takes the file the player passes in each slot (early: the same for stages 1 and 2, whose middle slots offer two files too: Ruiz, the fellow articling student, or Achterberg down the hall). Line ids are voice file names; speakers are cast ids in cases/voices.json. practice is the founder's own firm (stage 4 on; game/rules/practice.ts): the staff the player can hire after each verdict, the contract lawyer who takes a passed file while the firm has no associate for it, and the words for each focus.",
   "opensAt": 3,
   "colleagues": {
     "defence": { "id": "ruiz", "name": "Benedikt Ruiz", "skill": 0.9 },
     "crown": { "id": "duquette", "name": "Rafael Duquette", "skill": 0.9 }
+  },
+  "early": {
+    "1": {
+      "defence": { "id": "ruiz", "name": "Benedikt Ruiz", "skill": 0.75 },
+      "crown": { "id": "achterberg", "name": "Desmond Achterberg", "skill": 0.85 }
+    },
+    "2": {
+      "defence": { "id": "ruiz", "name": "Benedikt Ruiz", "skill": 0.8 },
+      "crown": { "id": "achterberg", "name": "Desmond Achterberg", "skill": 0.85 }
+    }
   },
   "juniors": {
     "defence": [

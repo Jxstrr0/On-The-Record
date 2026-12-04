@@ -1,0 +1,2240 @@
+{
+  "id": "c1-05b-the-cabin",
+  "title": "R. v. Hiebert",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 1,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Break and enter of a dwelling, and theft",
+    "summary": "Some time on the night of November 8, someone smashed the lakeside window of Paula Nordstrom's cottage on Sandbar Bay at Duckwater. A 9.9-horsepower outboard was taken from the boathouse and a television from the wall, and someone sat at the kitchen table and drank from a bottle of rum. Kyler Hiebert's thumbprint is on the bottle. Kyler, 20, has put in and pulled out the Nordstroms' dock for four years, and says that's why.",
+    "client": "hiebert",
+    "prepDays": 4,
+    "lines": [
+      "c1-05b.intake.crake.01",
+      "c1-05b.intake.crake.02",
+      "c1-05b.intake.player.01",
+      "c1-05b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c1-05b.outcome.lisle.01",
+      "c1-05b.outcome.nordstrom.01",
+      "c1-05b.outcome.crake.01"
+    ],
+    "partial": [
+      "c1-05b.outcome.lisle.02",
+      "c1-05b.outcome.crake.02"
+    ],
+    "loss": [
+      "c1-05b.outcome.lisle.03",
+      "c1-05b.outcome.nordstrom.02",
+      "c1-05b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c1-05b.outcome.lisle.04",
+      "c1-05b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "junior Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, your supervisor",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "hiebert",
+      "name": "Kyler Hiebert",
+      "role": "the accused, 20, installs docks and boat lifts at Duckwater"
+    },
+    {
+      "id": "nordstrom",
+      "name": "Dr. Paula Nordstrom",
+      "role": "the cottage owner, a Carrow dentist"
+    },
+    {
+      "id": "janzen",
+      "name": "Constable Tess Janzen",
+      "role": "Northmark Provincial Police, Duckwater"
+    },
+    {
+      "id": "desjarlais",
+      "name": "Remi Desjarlais",
+      "role": "a fishing guide on Duckwater Lake"
+    },
+    {
+      "id": "finn",
+      "name": "Finn Nordstrom",
+      "role": "the owner's son, 21"
+    },
+    {
+      "id": "lloyd",
+      "name": "Lloyd Hiebert",
+      "role": "the accused's grandfather"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "fact:dock-man",
+      "fact:july-ad",
+      "fact:common-boot"
+    ],
+    "themes": [
+      {
+        "id": "dock-man",
+        "label": "He has been in that kitchen a hundred times",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c1-05b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "invited",
+        "label": "Invited, a week before",
+        "issues": [
+          "who",
+          "nolicence"
+        ],
+        "lines": [
+          "c1-05b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "his-motor",
+        "label": "His own motor",
+        "issues": [
+          "who"
+        ],
+        "lines": [
+          "c1-05b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "broke",
+      "name": "A break-in",
+      "question": "Was the cottage broken into and the motor and television stolen?",
+      "start": 84
+    },
+    {
+      "id": "who",
+      "name": "Kyler's hands",
+      "question": "Was it Kyler Hiebert?",
+      "start": 62
+    },
+    {
+      "id": "nolicence",
+      "name": "No business inside",
+      "question": "Did he go in without any right to be there, to steal?",
+      "start": 76
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-paula",
+        "label": "Meet Paula Nordstrom at the cottage",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She drove out from Carrow the morning after. She has not stopped sweeping glass.",
+        "summary": "Kyler did their dock for four years and had the lockbox code every summer; Paula changed it after Thanksgiving. The rum was a new bottle: her son Finn bought it in town on November 1, on a weekend he spent at the cottage alone.",
+        "reveals": [
+          "fact:new-bottle",
+          "fact:code-changed"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:finn-alone"
+          ],
+          "note": "Dr. Nordstrom's statement: her son Finn was alone at the cottage on the weekend of November 1, when the rum was bought."
+        },
+        "lines": [
+          "c1-05b.lead.nordstrom.01",
+          "c1-05b.lead.nordstrom.02",
+          "c1-05b.lead.player.01",
+          "c1-05b.lead.nordstrom.03"
+        ]
+      },
+      {
+        "id": "scene",
+        "label": "Read the provincial police scene report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Constable Janzen drove out the morning after and wrote everything down.",
+        "summary": "The lakeside window was smashed with a beach rock; glass inside. Boathouse padlock cut. The rum bottle on the kitchen table, a third gone; one glass. A thumbprint on the bottle matched to Kyler Hiebert after his arrest. Snow on the deck had a partial boot print, size 11.",
+        "reveals": [
+          "ev:scene-report",
+          "fact:print"
+        ],
+        "lines": [
+          "c1-05b.lead.janzen.01",
+          "c1-05b.lead.janzen.02"
+        ]
+      },
+      {
+        "id": "point-camera",
+        "label": "Pull the neighbour's trail camera on the point road",
+        "kind": "records",
+        "days": 1,
+        "teaser": "There is one road to the point. A neighbour watches it for deer.",
+        "summary": "At 1:52 a.m. on November 9 a white pickup with an orange ladder rack drives toward the point. At 2:41 it comes back with a load under a blue tarp. The plate isn't visible. Kyler drives a white pickup with an orange ladder rack.",
+        "reveals": [
+          "ev:trail-cam"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:other-racks"
+          ],
+          "note": "The trail camera: the plate isn't visible, and at least three other trucks on the lake have ladder racks."
+        },
+        "lines": [
+          "c1-05b.lead.player.02"
+        ]
+      },
+      {
+        "id": "ask-guides",
+        "label": "Ask the fishing guides about a 9.9 for sale",
+        "kind": "interview",
+        "days": 2,
+        "teaser": "A stolen outboard has to go somewhere, and the guides buy motors. Two days out at the lake.",
+        "summary": "Remi Desjarlais bought a 9.9-horsepower Yamaha from Kyler for $600 cash on November 12. The serial plate on the motor was scratched so badly he couldn't read it. Paula's was a 9.9 Yamaha.",
+        "reveals": [
+          "fact:sold-motor"
+        ],
+        "lines": [
+          "c1-05b.lead.desjarlais.01",
+          "c1-05b.lead.desjarlais.02"
+        ]
+      },
+      {
+        "id": "talk-finn",
+        "label": "Talk to Finn Nordstrom",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He was at the cottage a week before. His mother believes half of what he says.",
+        "summary": "Finn says he spent November 1 and 2 at the cottage alone, bought the rum in town, and never saw Kyler that weekend.",
+        "reveals": [
+          "fact:finn-denies"
+        ],
+        "lines": [
+          "c1-05b.lead.finn.01",
+          "c1-05b.lead.player.03",
+          "c1-05b.lead.finn.02"
+        ]
+      },
+      {
+        "id": "finn-phone",
+        "label": "Ask Finn for his texts from that weekend",
+        "kind": "records",
+        "days": 1,
+        "teaser": "If Finn is telling the truth, his phone will agree with him.",
+        "summary": "On November 1 at 8:40 p.m. Finn texted Kyler: \"come by mom's not here, bring ice\". Kyler replied: \"omw\". Finn lied about being alone. Kyler was in that kitchen a week before the break-in, the night the rum was opened.",
+        "requires": [
+          "fact:finn-denies"
+        ],
+        "reveals": [
+          "fact:finn-texts"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:finn-invited"
+          ],
+          "note": "Finn Nordstrom's texts: he invited Kyler to the cottage on November 1, the night the rum was opened."
+        },
+        "lines": [
+          "c1-05b.lead.player.04"
+        ]
+      },
+      {
+        "id": "store",
+        "label": "Ask at Sandbar General",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The only store on the lake sells bait, boots, gas and gossip.",
+        "summary": "The clerk says half the lake wears the same size 11 work boot, because it's the only one the store stocks. And everyone at the counter says the Larocque brothers did it; nobody can say why.",
+        "reveals": [
+          "fact:common-boot",
+          "fact:rumour"
+        ],
+        "lines": [
+          "c1-05b.lead.player.05"
+        ]
+      },
+      {
+        "id": "cottages",
+        "label": "Knock on the other cottages on the point",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "It is November.",
+        "summary": "Every cottage on the point is shut for the winter. You leave six cards in six doors.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c1-05b.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-rumour",
+      "label": "Keep out the Larocque brothers rumour",
+      "argument": "The defence wants a witness to say everyone at Sandbar General blames the Larocque brothers. Nobody who says it saw anything or can be cross-examined about it. It's gossip offered for its truth. Needs to know about the rumour.",
+      "requires": [
+        "fact:rumour"
+      ],
+      "grantedLines": [
+        "c1-05b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c1-05b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to theft under $5,000",
+    "result": "Plea to theft under $5,000; probation and restitution",
+    "terms": "Kyler pleads guilty to theft under $5,000. The break and enter charge is withdrawn. He repays Dr. Nordstrom for the motor, the TV and the window, and gets a year's probation.",
+    "pressure": {
+      "ids": [
+        "fact:sold-motor",
+        "ev:trail-cam",
+        "fact:code-changed",
+        "ev:scene-report"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c1-05b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-night",
+      "label": "A truck, a tarp and a print",
+      "summary": "Kyler's thumb is on a bottle opened in that kitchen. A white pickup with an orange ladder rack, like his, went to the point at 1:52 a.m. and came back with a load under a tarp.",
+      "themes": [
+        {
+          "id": "print",
+          "label": "His thumb on the bottle",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c1-05b.opening.player.01"
+          ]
+        },
+        {
+          "id": "code",
+          "label": "The code had been changed",
+          "issues": [
+            "nolicence"
+          ],
+          "lines": [
+            "c1-05b.opening.player.02"
+          ]
+        },
+        {
+          "id": "window",
+          "label": "A rock through the window",
+          "issues": [
+            "broke",
+            "nolicence"
+          ],
+          "lines": [
+            "c1-05b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-motor",
+      "label": "Four days later he sold a 9.9 Yamaha",
+      "requires": [
+        "fact:sold-motor"
+      ],
+      "shift": {
+        "who": 3
+      },
+      "summary": "Paula's 9.9 Yamaha went missing on November 8. On November 12 Kyler sold a 9.9 Yamaha for $600 cash in the marina lot, with its serial plate scratched off.",
+      "themes": [
+        {
+          "id": "twelfth",
+          "label": "November 12, the marina lot",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c1-05b.opening.player.04"
+          ]
+        },
+        {
+          "id": "scratched",
+          "label": "The serial scratched off",
+          "issues": [
+            "who",
+            "nolicence"
+          ],
+          "lines": [
+            "c1-05b.opening.player.05"
+          ]
+        },
+        {
+          "id": "same",
+          "label": "The same make and size",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c1-05b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-truck",
+      "label": "The only road to the point",
+      "requires": [
+        "ev:trail-cam"
+      ],
+      "shift": {
+        "who": 2
+      },
+      "summary": "There is one road to the point. At 1:52 a.m. a white pickup with an orange ladder rack drove it. At 2:41 it came back loaded under a tarp. Kyler drives that truck.",
+      "themes": [
+        {
+          "id": "one-road",
+          "label": "One road in",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c1-05b.opening.player.07"
+          ]
+        },
+        {
+          "id": "rack",
+          "label": "An orange ladder rack",
+          "issues": [
+            "who"
+          ],
+          "lines": [
+            "c1-05b.opening.player.08"
+          ]
+        },
+        {
+          "id": "tarp",
+          "label": "A load under a tarp",
+          "issues": [
+            "broke",
+            "who"
+          ],
+          "lines": [
+            "c1-05b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "nordstrom",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "nor-found",
+          "topic": "What she found",
+          "lines": [
+            "c1-05b.direct.player.01",
+            "c1-05b.direct.nordstrom.01"
+          ],
+          "effects": {
+            "broke": 6
+          }
+        },
+        {
+          "id": "nor-code",
+          "topic": "The lockbox code",
+          "lines": [
+            "c1-05b.direct.player.02",
+            "c1-05b.direct.nordstrom.02"
+          ],
+          "effects": {
+            "nolicence": 6
+          },
+          "requires": [
+            "fact:code-changed"
+          ]
+        },
+        {
+          "id": "nor-bottle",
+          "topic": "The bottle",
+          "lines": [
+            "c1-05b.direct.player.03",
+            "c1-05b.direct.nordstrom.03"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "requires": [
+            "fact:new-bottle"
+          ]
+        },
+        {
+          "id": "nor-bench-who",
+          "topic": "Who she thinks did it",
+          "lines": [
+            "c1-05b.bench.player.01",
+            "c1-05b.bench.nordstrom.01"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "nor-coffee",
+          "kind": "question",
+          "topic": "Kyler at her table",
+          "lines": [
+            "c1-05b.cross.haldane.01",
+            "c1-05b.cross.nordstrom.01"
+          ],
+          "effects": {
+            "who": -4
+          },
+          "requires": [
+            "fact:dock-man"
+          ]
+        },
+        {
+          "id": "nor-finn",
+          "kind": "question",
+          "topic": "Finn alone that weekend",
+          "lines": [
+            "c1-05b.cross.haldane.02",
+            "c1-05b.cross.nordstrom.02"
+          ],
+          "effects": {
+            "who": -4
+          },
+          "requires": [
+            "fact:finn-alone"
+          ]
+        },
+        {
+          "id": "nor-sure",
+          "kind": "press",
+          "topic": "Wanting it to be someone",
+          "lines": [
+            "c1-05b.cross.haldane.03",
+            "c1-05b.cross.nordstrom.03"
+          ],
+          "effects": {
+            "who": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "c1-05b.cross.nordstrom.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "who": -3
+        },
+        "lines": [
+          "c1-05b.broken.nordstrom.01"
+        ]
+      }
+    },
+    {
+      "id": "janzen",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "jan-scene",
+          "topic": "The scene",
+          "lines": [
+            "c1-05b.direct.player.04",
+            "c1-05b.direct.janzen.01"
+          ],
+          "effects": {
+            "broke": 6,
+            "nolicence": 3
+          }
+        },
+        {
+          "id": "jan-print",
+          "topic": "The thumbprint",
+          "lines": [
+            "c1-05b.direct.player.05",
+            "c1-05b.direct.janzen.02"
+          ],
+          "effects": {
+            "who": 7
+          },
+          "requires": [
+            "fact:print"
+          ]
+        },
+        {
+          "id": "jan-boot",
+          "topic": "The boot print",
+          "lines": [
+            "c1-05b.direct.player.06",
+            "c1-05b.direct.janzen.03"
+          ],
+          "effects": {
+            "who": 3
+          },
+          "requires": [
+            "ev:scene-report"
+          ]
+        },
+        {
+          "id": "jan-sure",
+          "topic": "Whether it was the accused",
+          "lines": [
+            "c1-05b.direct.player.07",
+            "c1-05b.direct.janzen.04"
+          ],
+          "effects": {
+            "who": 7
+          },
+          "objection": "leading"
+        }
+      ],
+      "cross": [
+        {
+          "id": "jan-common",
+          "kind": "question",
+          "topic": "The most common boot on the lake",
+          "lines": [
+            "c1-05b.cross.haldane.04",
+            "c1-05b.cross.janzen.01"
+          ],
+          "effects": {
+            "who": -4
+          },
+          "requires": [
+            "fact:common-boot"
+          ]
+        },
+        {
+          "id": "jan-racks",
+          "kind": "question",
+          "topic": "Other trucks with ladder racks",
+          "lines": [
+            "c1-05b.cross.haldane.05",
+            "c1-05b.cross.janzen.02"
+          ],
+          "effects": {
+            "who": -4
+          },
+          "requires": [
+            "fact:other-racks"
+          ]
+        },
+        {
+          "id": "jan-when",
+          "kind": "question",
+          "topic": "When the print went on",
+          "lines": [
+            "c1-05b.cross.haldane.06",
+            "c1-05b.cross.janzen.03"
+          ],
+          "effects": {
+            "who": -5
+          }
+        },
+        {
+          "id": "jan-bench-larocque",
+          "kind": "question",
+          "topic": "The Larocque brothers",
+          "lines": [
+            "c1-05b.bench.haldane.01",
+            "c1-05b.bench.janzen.01"
+          ],
+          "effects": {
+            "who": -2
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "who": -4
+        },
+        "lines": [
+          "c1-05b.broken.janzen.01"
+        ]
+      }
+    },
+    {
+      "id": "desjarlais",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:ask-guides"
+      ],
+      "direct": [
+        {
+          "id": "des-bought",
+          "topic": "The motor he bought",
+          "lines": [
+            "c1-05b.direct.player.08",
+            "c1-05b.direct.desjarlais.01"
+          ],
+          "effects": {
+            "who": 8
+          }
+        },
+        {
+          "id": "des-serial",
+          "topic": "The serial plate",
+          "lines": [
+            "c1-05b.direct.player.09",
+            "c1-05b.direct.desjarlais.02"
+          ],
+          "effects": {
+            "who": 5,
+            "nolicence": 3
+          }
+        },
+        {
+          "id": "des-bench-knew",
+          "topic": "Whether Kyler knew it was stolen",
+          "lines": [
+            "c1-05b.bench.player.02",
+            "c1-05b.bench.desjarlais.01"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "des-july",
+          "kind": "question",
+          "topic": "Kyler's July ad",
+          "lines": [
+            "c1-05b.cross.haldane.07",
+            "c1-05b.cross.desjarlais.01"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "requires": [
+            "fact:july-ad"
+          ]
+        },
+        {
+          "id": "des-cheap",
+          "kind": "question",
+          "topic": "Six hundred dollars",
+          "lines": [
+            "c1-05b.cross.haldane.08",
+            "c1-05b.cross.desjarlais.02"
+          ],
+          "effects": {
+            "who": -3
+          }
+        },
+        {
+          "id": "des-plate",
+          "kind": "press",
+          "topic": "The scratched plate",
+          "lines": [
+            "c1-05b.cross.haldane.09",
+            "c1-05b.cross.desjarlais.03"
+          ],
+          "effects": {
+            "who": -4
+          },
+          "composure": 40,
+          "holdLines": [
+            "c1-05b.cross.desjarlais.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "who": -4
+        },
+        "lines": [
+          "c1-05b.broken.desjarlais.01"
+        ]
+      }
+    },
+    {
+      "id": "finn",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 50,
+      "requires": [
+        "lead:talk-finn"
+      ],
+      "direct": [
+        {
+          "id": "fin-bought",
+          "topic": "The bottle",
+          "lines": [
+            "c1-05b.direct.player.10",
+            "c1-05b.direct.finn.01"
+          ],
+          "effects": {
+            "who": 5
+          }
+        },
+        {
+          "id": "fin-alone",
+          "topic": "That weekend",
+          "lines": [
+            "c1-05b.direct.player.11",
+            "c1-05b.direct.finn.02"
+          ],
+          "effects": {
+            "who": 5
+          }
+        },
+        {
+          "id": "fin-code",
+          "topic": "The new code",
+          "lines": [
+            "c1-05b.direct.player.12",
+            "c1-05b.direct.finn.03"
+          ],
+          "effects": {
+            "nolicence": 6,
+            "who": 2
+          },
+          "requires": [
+            "fact:finn-texts"
+          ]
+        },
+        {
+          "id": "fin-bench-kyler",
+          "topic": "What Kyler is like",
+          "lines": [
+            "c1-05b.bench.player.03",
+            "c1-05b.bench.finn.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "fin-texts",
+          "kind": "question",
+          "topic": "\"Come by, mom's not here\"",
+          "lines": [
+            "c1-05b.cross.haldane.10",
+            "c1-05b.cross.finn.01"
+          ],
+          "effects": {
+            "who": -7,
+            "nolicence": -2
+          },
+          "requires": [
+            "fact:finn-invited"
+          ]
+        },
+        {
+          "id": "fin-glass",
+          "kind": "question",
+          "topic": "One glass on the table",
+          "lines": [
+            "c1-05b.cross.haldane.11",
+            "c1-05b.cross.finn.02"
+          ],
+          "effects": {
+            "who": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "who": -6
+        },
+        "lines": [
+          "c1-05b.broken.finn.01"
+        ]
+      }
+    },
+    {
+      "id": "hiebert",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "hie-finn",
+          "topic": "November 1",
+          "lines": [
+            "c1-05b.direct.haldane.01",
+            "c1-05b.direct.hiebert.01"
+          ],
+          "effects": {
+            "who": -6
+          }
+        },
+        {
+          "id": "hie-motor",
+          "topic": "The motor he sold",
+          "lines": [
+            "c1-05b.direct.haldane.02",
+            "c1-05b.direct.hiebert.02"
+          ],
+          "effects": {
+            "who": -5
+          }
+        },
+        {
+          "id": "hie-night",
+          "topic": "November 8",
+          "lines": [
+            "c1-05b.direct.haldane.03",
+            "c1-05b.direct.hiebert.03"
+          ],
+          "effects": {
+            "who": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hie-rack",
+          "kind": "question",
+          "topic": "The truck on the point road",
+          "lines": [
+            "c1-05b.cross.player.01",
+            "c1-05b.cross.hiebert.01"
+          ],
+          "effects": {
+            "who": 7
+          },
+          "requires": [
+            "ev:trail-cam"
+          ]
+        },
+        {
+          "id": "hie-twelfth",
+          "kind": "question",
+          "topic": "Four days after",
+          "lines": [
+            "c1-05b.cross.player.02",
+            "c1-05b.cross.hiebert.02"
+          ],
+          "effects": {
+            "who": 7
+          },
+          "requires": [
+            "fact:sold-motor"
+          ]
+        },
+        {
+          "id": "hie-code",
+          "kind": "press",
+          "topic": "The changed code",
+          "lines": [
+            "c1-05b.cross.player.03",
+            "c1-05b.cross.hiebert.03"
+          ],
+          "effects": {
+            "nolicence": 6,
+            "who": 3
+          },
+          "composure": 35,
+          "requires": [
+            "fact:code-changed"
+          ],
+          "holdLines": [
+            "c1-05b.cross.hiebert.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "who": 7,
+          "nolicence": 5
+        },
+        "lines": [
+          "c1-05b.broken.hiebert.01"
+        ]
+      }
+    },
+    {
+      "id": "lloyd",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "llo-home",
+          "topic": "That night",
+          "lines": [
+            "c1-05b.direct.haldane.04",
+            "c1-05b.direct.lloyd.01"
+          ],
+          "effects": {
+            "who": -5
+          }
+        },
+        {
+          "id": "llo-motor",
+          "topic": "Kyler's old motor",
+          "lines": [
+            "c1-05b.direct.haldane.05",
+            "c1-05b.direct.lloyd.02"
+          ],
+          "effects": {
+            "who": -4
+          }
+        },
+        {
+          "id": "llo-bench-good",
+          "topic": "Kyler's reputation",
+          "lines": [
+            "c1-05b.bench.haldane.02",
+            "c1-05b.bench.lloyd.01"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "llo-sleep",
+          "kind": "question",
+          "topic": "A heavy sleeper",
+          "lines": [
+            "c1-05b.cross.player.04",
+            "c1-05b.cross.lloyd.01"
+          ],
+          "effects": {
+            "who": 6
+          }
+        },
+        {
+          "id": "llo-shop",
+          "kind": "question",
+          "topic": "The motor in the shop",
+          "lines": [
+            "c1-05b.cross.player.05",
+            "c1-05b.cross.lloyd.02"
+          ],
+          "effects": {
+            "who": 5
+          }
+        },
+        {
+          "id": "llo-tarp",
+          "kind": "press",
+          "topic": "The blue tarp",
+          "lines": [
+            "c1-05b.cross.player.06",
+            "c1-05b.cross.lloyd.03"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "composure": 40,
+          "holdLines": [
+            "c1-05b.cross.lloyd.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "who": 5
+        },
+        "lines": [
+          "c1-05b.broken.lloyd.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "scene-report",
+      "name": "the scene report",
+      "description": "Northmark Provincial Police scene report: lakeside window smashed with a beach rock, glass inside; boathouse padlock cut; motor and TV gone; rum bottle with one glass; Kyler Hiebert's thumbprint on the bottle; a partial size 11 boot print on the deck.",
+      "side": "claim",
+      "through": [
+        "janzen",
+        "nordstrom"
+      ],
+      "effects": {
+        "broke": 5,
+        "who": 3
+      },
+      "requires": [
+        "ev:scene-report"
+      ],
+      "lines": [
+        "c1-05b.exhibit.player.01",
+        "c1-05b.exhibit.janzen.01",
+        "c1-05b.exhibit.nordstrom.01"
+      ]
+    },
+    {
+      "id": "trail-cam",
+      "name": "the trail camera",
+      "description": "The neighbour's trail camera on the point road: a white pickup with an orange ladder rack at 1:52 a.m. heading to the point; back at 2:41 a.m. with a load under a blue tarp. No plate visible.",
+      "side": "claim",
+      "through": [
+        "janzen"
+      ],
+      "effects": {
+        "who": 6
+      },
+      "requires": [
+        "ev:trail-cam"
+      ],
+      "lines": [
+        "c1-05b.exhibit.player.02",
+        "c1-05b.exhibit.janzen.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-window",
+      "party": "claim",
+      "label": "A rock through the window",
+      "issue": "broke",
+      "delta": 5,
+      "needs": [
+        "said:jan-scene"
+      ],
+      "lines": [
+        "c1-05b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-code",
+      "party": "claim",
+      "label": "No right to be there",
+      "issue": "nolicence",
+      "delta": 7,
+      "needs": [
+        "said:nor-code"
+      ],
+      "lines": [
+        "c1-05b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-print",
+      "party": "claim",
+      "label": "His thumb on the bottle",
+      "issue": "who",
+      "delta": 6,
+      "needs": [
+        "said:jan-print"
+      ],
+      "lines": [
+        "c1-05b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-motor",
+      "party": "claim",
+      "label": "He sold a 9.9 four days later",
+      "issue": "who",
+      "delta": 7,
+      "needs": [
+        "said:des-bought"
+      ],
+      "lines": [
+        "c1-05b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-serial",
+      "party": "claim",
+      "label": "The serial scratched off",
+      "issue": "who",
+      "delta": 6,
+      "needs": [
+        "said:des-serial"
+      ],
+      "lines": [
+        "c1-05b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-truck",
+      "party": "claim",
+      "label": "His truck on the point road",
+      "issue": "who",
+      "delta": 6,
+      "needs": [
+        "exhibit:trail-cam"
+      ],
+      "lines": [
+        "c1-05b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-sleep",
+      "party": "claim",
+      "label": "His grandfather was asleep",
+      "issue": "who",
+      "delta": 5,
+      "needs": [
+        "said:llo-sleep"
+      ],
+      "lines": [
+        "c1-05b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "He told you himself",
+      "issue": "who",
+      "delta": 8,
+      "needs": [
+        "broken:hiebert"
+      ],
+      "lines": [
+        "c1-05b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-invited",
+      "party": "defence",
+      "label": "Invited, a week before",
+      "issue": "who",
+      "delta": -6,
+      "needs": [
+        "said:fin-texts"
+      ],
+      "lines": [
+        "c1-05b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-when",
+      "party": "defence",
+      "label": "A print can't tell time",
+      "issue": "who",
+      "delta": -5,
+      "needs": [
+        "said:jan-when"
+      ],
+      "lines": [
+        "c1-05b.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-july",
+      "party": "defence",
+      "label": "His own motor, for sale since July",
+      "issue": "who",
+      "delta": -5,
+      "needs": [
+        "said:hie-motor"
+      ],
+      "lines": [
+        "c1-05b.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-boots",
+      "party": "defence",
+      "label": "Half the lake wears that boot",
+      "issue": "who",
+      "delta": -4,
+      "needs": [
+        "said:jan-common"
+      ],
+      "lines": [
+        "c1-05b.closing.haldane.04"
+      ]
+    },
+    {
+      "id": "d-home",
+      "party": "defence",
+      "label": "Home with his grandfather",
+      "issue": "who",
+      "delta": -4,
+      "needs": [
+        "said:llo-home"
+      ],
+      "lines": [
+        "c1-05b.closing.haldane.05"
+      ]
+    },
+    {
+      "id": "d-dock",
+      "party": "defence",
+      "label": "Four years at that table",
+      "issue": "who",
+      "delta": -4,
+      "needs": [
+        "said:nor-coffee"
+      ],
+      "lines": [
+        "c1-05b.closing.haldane.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c1-05b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Break and enter of a dwelling, and theft. A cottage on Sandbar Bay, in November, when nobody's out there but the guides and the ice."
+    },
+    {
+      "id": "c1-05b.intake.crake.02",
+      "speaker": "crake",
+      "text": "His thumbprint is on a rum bottle at the kitchen table. He's done their dock for four years, so Ines Haldane will tell Judge Lisle the boy has been in that kitchen a hundred times."
+    },
+    {
+      "id": "c1-05b.intake.player.01",
+      "speaker": "player",
+      "text": "Then the print needs a date on it."
+    },
+    {
+      "id": "c1-05b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Everything needs a date on it. A print, a truck, a motor. Lake country cases are about calendars. Bring Lisle a calendar."
+    },
+    {
+      "id": "c1-05b.lead.nordstrom.01",
+      "speaker": "nordstrom",
+      "text": "Four years he's done our dock. He's had the lockbox code every summer. I changed it after Thanksgiving, the way I do every fall."
+    },
+    {
+      "id": "c1-05b.lead.nordstrom.02",
+      "speaker": "nordstrom",
+      "text": "That bottle was new. Finn bought it in town on November the first. He was out here on his own that weekend, closing up the water."
+    },
+    {
+      "id": "c1-05b.lead.player.01",
+      "speaker": "player",
+      "text": "On his own?"
+    },
+    {
+      "id": "c1-05b.lead.nordstrom.03",
+      "speaker": "nordstrom",
+      "text": "That's what he told me. He's twenty-one. I believe about half of what he tells me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.lead.janzen.01",
+      "speaker": "janzen",
+      "text": "Beach rock through the lakeside window. Padlock cut on the boathouse. The bottle on the table, one glass, a third gone."
+    },
+    {
+      "id": "c1-05b.lead.janzen.02",
+      "speaker": "janzen",
+      "text": "His thumb's on the bottle. And there's a size eleven boot print in the snow on the deck. Half of Duckwater wears a size eleven."
+    },
+    {
+      "id": "c1-05b.lead.player.02",
+      "speaker": "player",
+      "text": "One fifty-two a.m., a white pickup, orange ladder rack, heading for the point. Two forty-one, back again, a load under a blue tarp. No plate."
+    },
+    {
+      "id": "c1-05b.lead.desjarlais.01",
+      "speaker": "desjarlais",
+      "text": "Kyler sold me a nine-point-nine Yamaha on the twelfth. Six hundred, cash, in the marina lot."
+    },
+    {
+      "id": "c1-05b.lead.desjarlais.02",
+      "speaker": "desjarlais",
+      "text": "Serial plate was all scratched up. I asked. He said it came that way. I've got four kids and a boat with a dead motor. I didn't ask twice.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.lead.finn.01",
+      "speaker": "finn",
+      "text": "I was out there on my own. Shut off the water, drained the lines, had a couple of drinks, came home."
+    },
+    {
+      "id": "c1-05b.lead.player.03",
+      "speaker": "player",
+      "text": "Did you see Kyler that weekend?"
+    },
+    {
+      "id": "c1-05b.lead.finn.02",
+      "speaker": "finn",
+      "text": "No. Why would I?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.lead.player.04",
+      "speaker": "player",
+      "text": "Come by, mom's not here, bring ice. Eight-forty p.m., November first. And Kyler: on my way. So much for alone."
+    },
+    {
+      "id": "c1-05b.lead.player.05",
+      "speaker": "player",
+      "text": "Same boot on every shelf, because it's the only boot they sell. And a counter full of people sure it was the Larocque brothers, and nobody who knows why."
+    },
+    {
+      "id": "c1-05b.lead.player.06",
+      "speaker": "player",
+      "text": "Six cottages, six locked doors, six business cards in six screen doors. Nobody's here until May."
+    },
+    {
+      "id": "c1-05b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "What people at a bait counter believe is not evidence of anything except that they talk. Excluded."
+    },
+    {
+      "id": "c1-05b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "I'll hear it, Ms. Haldane, and give it the weight gossip deserves. Denied."
+    },
+    {
+      "id": "c1-05b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "Theft under, darling. The break-in goes away, Dr. Nordstrom gets every penny, and a twenty-year-old who puts in docks doesn't carry a house-breaking conviction for the rest of his life. Judge Lisle will thank you for the lunch hour."
+    },
+    {
+      "id": "c1-05b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Kyler has done that dock for four years. Of course his print is in that cottage. Ask the family how many coffees he's drunk at that table."
+    },
+    {
+      "id": "c1-05b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Finn Nordstrom invited Kyler out on November first. That's when the rum was opened, and that's when the print went on the bottle."
+    },
+    {
+      "id": "c1-05b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "Kyler had an old nine-point-nine of his own, and he'd been trying to sell it since July. You'll see the ad."
+    },
+    {
+      "id": "c1-05b.opening.player.01",
+      "speaker": "player",
+      "text": "Kyler Hiebert's thumbprint is on the bottle on that kitchen table."
+    },
+    {
+      "id": "c1-05b.opening.player.02",
+      "speaker": "player",
+      "text": "Dr. Nordstrom changed the lockbox code after Thanksgiving. Nobody came in through the door. They came through the window."
+    },
+    {
+      "id": "c1-05b.opening.player.03",
+      "speaker": "player",
+      "text": "A beach rock through the lakeside window, and the boathouse padlock cut."
+    },
+    {
+      "id": "c1-05b.opening.player.04",
+      "speaker": "player",
+      "text": "Four days later, Kyler sold a nine-point-nine Yamaha in the marina lot for six hundred dollars cash."
+    },
+    {
+      "id": "c1-05b.opening.player.05",
+      "speaker": "player",
+      "text": "The serial plate was scratched so badly it couldn't be read. Honest motors keep their numbers."
+    },
+    {
+      "id": "c1-05b.opening.player.06",
+      "speaker": "player",
+      "text": "The same make, the same size as the one taken from the boathouse."
+    },
+    {
+      "id": "c1-05b.opening.player.07",
+      "speaker": "player",
+      "text": "One road goes to the point. A camera watches it."
+    },
+    {
+      "id": "c1-05b.opening.player.08",
+      "speaker": "player",
+      "text": "A white pickup with an orange ladder rack. Kyler's truck is a white pickup with an orange ladder rack."
+    },
+    {
+      "id": "c1-05b.opening.player.09",
+      "speaker": "player",
+      "text": "Forty-nine minutes later it came back with a load under a blue tarp."
+    },
+    {
+      "id": "c1-05b.direct.player.01",
+      "speaker": "player",
+      "text": "Dr. Nordstrom, what did you find at the cottage on November 9?"
+    },
+    {
+      "id": "c1-05b.direct.nordstrom.01",
+      "speaker": "nordstrom",
+      "text": "Glass all over the floor. The window. The TV gone off the wall, and the boathouse open and the motor gone. And somebody had sat at my table and had a drink."
+    },
+    {
+      "id": "c1-05b.direct.player.02",
+      "speaker": "player",
+      "text": "Did Kyler have any permission to be in the cottage in November?"
+    },
+    {
+      "id": "c1-05b.direct.nordstrom.02",
+      "speaker": "nordstrom",
+      "text": "None. I changed the code after Thanksgiving. Our dock was out. There was no reason for anyone to be there."
+    },
+    {
+      "id": "c1-05b.direct.player.03",
+      "speaker": "player",
+      "text": "Tell the court about the rum bottle."
+    },
+    {
+      "id": "c1-05b.direct.nordstrom.03",
+      "speaker": "nordstrom",
+      "text": "It was new. Finn bought it on November the first. It wasn't in the cottage before that."
+    },
+    {
+      "id": "c1-05b.bench.player.01",
+      "speaker": "player",
+      "text": "Who do you believe broke into your cottage?"
+    },
+    {
+      "id": "c1-05b.bench.nordstrom.01",
+      "speaker": "nordstrom",
+      "text": "Kyler. He's the only one who knew where everything was. It breaks my heart, but it was Kyler."
+    },
+    {
+      "id": "c1-05b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "Kyler has sat at your kitchen table many times over four years, hasn't he, Dr. Nordstrom?"
+    },
+    {
+      "id": "c1-05b.cross.nordstrom.01",
+      "speaker": "nordstrom",
+      "text": "Dozens. I made him lunch. That's what makes this awful."
+    },
+    {
+      "id": "c1-05b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "You don't actually know your son was alone at the cottage on November the first, do you?"
+    },
+    {
+      "id": "c1-05b.cross.nordstrom.02",
+      "speaker": "nordstrom",
+      "text": "He told me he was.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "You've decided it was Kyler because he's the one you know, haven't you?"
+    },
+    {
+      "id": "c1-05b.cross.nordstrom.03",
+      "speaker": "nordstrom",
+      "text": "I don't want it to be Kyler.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05b.cross.nordstrom.04",
+      "speaker": "nordstrom",
+      "text": "I didn't decide anything. The police did.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05b.broken.nordstrom.01",
+      "speaker": "nordstrom",
+      "text": "I don't know who sat at my table. I know Finn lies to me about the cottage. I've known for years.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05b.direct.player.04",
+      "speaker": "player",
+      "text": "Constable, what did you find at the scene?"
+    },
+    {
+      "id": "c1-05b.direct.janzen.01",
+      "speaker": "janzen",
+      "text": "A beach rock through the lakeside window, glass inside. The boathouse padlock cut. The motor and the television gone."
+    },
+    {
+      "id": "c1-05b.direct.player.05",
+      "speaker": "player",
+      "text": "What did the identification unit find on the rum bottle?"
+    },
+    {
+      "id": "c1-05b.direct.janzen.02",
+      "speaker": "janzen",
+      "text": "The accused's right thumbprint."
+    },
+    {
+      "id": "c1-05b.direct.player.06",
+      "speaker": "player",
+      "text": "Was there anything else outside the window?"
+    },
+    {
+      "id": "c1-05b.direct.janzen.03",
+      "speaker": "janzen",
+      "text": "A partial boot print in the snow on the deck. A size eleven work boot. The accused wears a size eleven work boot."
+    },
+    {
+      "id": "c1-05b.direct.player.07",
+      "speaker": "player",
+      "text": "Everything you found points to the accused, doesn't it?"
+    },
+    {
+      "id": "c1-05b.direct.janzen.04",
+      "speaker": "janzen",
+      "text": "It does."
+    },
+    {
+      "id": "c1-05b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "Sandbar General only stocks one work boot, and half the lake wears it?"
+    },
+    {
+      "id": "c1-05b.cross.janzen.01",
+      "speaker": "janzen",
+      "text": "So I'm told."
+    },
+    {
+      "id": "c1-05b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "At least three other trucks on that lake have ladder racks, don't they, Constable? Including the marina's?"
+    },
+    {
+      "id": "c1-05b.cross.janzen.02",
+      "speaker": "janzen",
+      "text": "At least three. I didn't check where any of them were that night."
+    },
+    {
+      "id": "c1-05b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "A thumbprint can't tell you when it was left, can it, Constable?"
+    },
+    {
+      "id": "c1-05b.cross.janzen.03",
+      "speaker": "janzen",
+      "text": "No. It tells you whose thumb."
+    },
+    {
+      "id": "c1-05b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "What did people at the lake tell you about the Larocque brothers?"
+    },
+    {
+      "id": "c1-05b.bench.janzen.01",
+      "speaker": "janzen",
+      "text": "That they'd done it. Everybody said so. Nobody knew anything."
+    },
+    {
+      "id": "c1-05b.broken.janzen.01",
+      "speaker": "janzen",
+      "text": "I didn't look hard at anyone else. The print came back and that was the file."
+    },
+    {
+      "id": "c1-05b.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Desjarlais, what did you buy from the accused?"
+    },
+    {
+      "id": "c1-05b.direct.desjarlais.01",
+      "speaker": "desjarlais",
+      "text": "A nine-point-nine Yamaha. November twelfth, six hundred cash, in the marina lot."
+    },
+    {
+      "id": "c1-05b.direct.player.09",
+      "speaker": "player",
+      "text": "What did you notice about the motor?"
+    },
+    {
+      "id": "c1-05b.direct.desjarlais.02",
+      "speaker": "desjarlais",
+      "text": "The serial plate was scratched up so bad you couldn't read it. I asked him. He said it came that way."
+    },
+    {
+      "id": "c1-05b.bench.player.02",
+      "speaker": "player",
+      "text": "Did the accused know the motor was stolen?"
+    },
+    {
+      "id": "c1-05b.bench.desjarlais.01",
+      "speaker": "desjarlais",
+      "text": "He looked like he knew. He wouldn't look at me."
+    },
+    {
+      "id": "c1-05b.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Kyler had a nine-point-nine Yamaha listed on Swapline since July. Did you know that?"
+    },
+    {
+      "id": "c1-05b.cross.desjarlais.01",
+      "speaker": "desjarlais",
+      "text": "No. Lots of people sell nine-point-nines."
+    },
+    {
+      "id": "c1-05b.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "You paid six hundred dollars for a motor worth twice that. You didn't want to know, did you?"
+    },
+    {
+      "id": "c1-05b.cross.desjarlais.02",
+      "speaker": "desjarlais",
+      "text": "I've got four kids and a dead motor. No. I didn't.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "Plenty of old lake motors have plates you can't read. Rust, rocks, forty years of Duckwater."
+    },
+    {
+      "id": "c1-05b.cross.desjarlais.03",
+      "speaker": "desjarlais",
+      "text": "Not like that. That was a screwdriver.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-05b.cross.desjarlais.04",
+      "speaker": "desjarlais",
+      "text": "I know rust. That wasn't rust.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05b.broken.desjarlais.01",
+      "speaker": "desjarlais",
+      "text": "Could've been rust. I didn't look close. I wanted the motor.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.direct.player.10",
+      "speaker": "player",
+      "text": "Mr. Nordstrom, when did you buy the bottle of rum?"
+    },
+    {
+      "id": "c1-05b.direct.finn.01",
+      "speaker": "finn",
+      "text": "November first, in town, on my way out to the cottage."
+    },
+    {
+      "id": "c1-05b.direct.player.11",
+      "speaker": "player",
+      "text": "Was anyone with you at the cottage that weekend?"
+    },
+    {
+      "id": "c1-05b.direct.finn.02",
+      "speaker": "finn",
+      "text": "No. Just me."
+    },
+    {
+      "id": "c1-05b.direct.player.12",
+      "speaker": "player",
+      "text": "When Kyler came out on November first, did he ask you anything about the cottage?"
+    },
+    {
+      "id": "c1-05b.direct.finn.03",
+      "speaker": "finn",
+      "text": "He asked what the new lockbox code was. I didn't tell him. Mom would've killed me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.bench.player.03",
+      "speaker": "player",
+      "text": "What sort of person is Kyler?"
+    },
+    {
+      "id": "c1-05b.bench.finn.01",
+      "speaker": "finn",
+      "text": "He's always broke. He was always asking my mom for more work."
+    },
+    {
+      "id": "c1-05b.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "On November first at eight-forty p.m., you texted Kyler: come by, mom's not here, bring ice. And he came."
+    },
+    {
+      "id": "c1-05b.cross.finn.01",
+      "speaker": "finn",
+      "text": "Okay. Yes. He came over. We had a couple of drinks. Don't tell my mom.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05b.cross.haldane.11",
+      "speaker": "haldane",
+      "text": "When you left on November second, you didn't wash up, did you?"
+    },
+    {
+      "id": "c1-05b.cross.finn.02",
+      "speaker": "finn",
+      "text": "I never wash up. Ask my mom."
+    },
+    {
+      "id": "c1-05b.broken.finn.01",
+      "speaker": "finn",
+      "text": "Kyler drank from that bottle with me. Right at that table. A week before. I lied because I didn't want my mom to know I had people out.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Kyler, when were you last inside the Nordstrom cottage?"
+    },
+    {
+      "id": "c1-05b.direct.hiebert.01",
+      "speaker": "hiebert",
+      "text": "November first. Finn texted me to come by. We had a few drinks at the kitchen table. That's my thumb on that bottle."
+    },
+    {
+      "id": "c1-05b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Whose motor did you sell to Mr. Desjarlais?"
+    },
+    {
+      "id": "c1-05b.direct.hiebert.02",
+      "speaker": "hiebert",
+      "text": "Mine. My old nine-point-nine. I'd had it up on Swapline since July. The plate's been scratched up since I bought it off a guy in Pellam."
+    },
+    {
+      "id": "c1-05b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Where were you on the night of November eighth?"
+    },
+    {
+      "id": "c1-05b.direct.hiebert.03",
+      "speaker": "hiebert",
+      "text": "Home. Asleep. My grandpa's place. I was up at five to pull a boat lift."
+    },
+    {
+      "id": "c1-05b.cross.player.01",
+      "speaker": "player",
+      "text": "At one fifty-two a.m., a white pickup with an orange ladder rack drove to the point. You drive a white pickup with an orange ladder rack."
+    },
+    {
+      "id": "c1-05b.cross.hiebert.01",
+      "speaker": "hiebert",
+      "text": "So does Jimmy Larocque. So does the marina.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.cross.player.02",
+      "speaker": "player",
+      "text": "Four months that motor sat on Swapline, and you sold it four days after Dr. Nordstrom's was stolen. For half what you were asking."
+    },
+    {
+      "id": "c1-05b.cross.hiebert.02",
+      "speaker": "hiebert",
+      "text": "Remi needed one. I needed the money.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.cross.player.03",
+      "speaker": "player",
+      "text": "You knew she changed the code after Thanksgiving. You couldn't get in the door. So you went in the window."
+    },
+    {
+      "id": "c1-05b.cross.hiebert.03",
+      "speaker": "hiebert",
+      "text": "I never went in any window.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-05b.cross.hiebert.04",
+      "speaker": "hiebert",
+      "text": "I wasn't there.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05b.broken.hiebert.01",
+      "speaker": "hiebert",
+      "text": "I needed money. I knew the motor was just sitting there all winter and they wouldn't miss it till May. I didn't mean to break the window. It wouldn't open. I'm sorry. I'm so sorry about the table.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05b.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Mr. Hiebert, where was your grandson on November eighth?"
+    },
+    {
+      "id": "c1-05b.direct.lloyd.01",
+      "speaker": "lloyd",
+      "text": "Home with me. Watched the hockey, went to bed. His truck was in the yard in the morning, same as always."
+    },
+    {
+      "id": "c1-05b.direct.haldane.05",
+      "speaker": "haldane",
+      "text": "Did Kyler have an outboard of his own?"
+    },
+    {
+      "id": "c1-05b.direct.lloyd.02",
+      "speaker": "lloyd",
+      "text": "Had an old nine-point-nine in my shop all summer. Took up half my bench."
+    },
+    {
+      "id": "c1-05b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What do people at the lake say about Kyler?"
+    },
+    {
+      "id": "c1-05b.bench.lloyd.01",
+      "speaker": "lloyd",
+      "text": "Best dock man on Duckwater. Everybody says so. They all call him first."
+    },
+    {
+      "id": "c1-05b.cross.player.04",
+      "speaker": "player",
+      "text": "You were asleep by eleven. You'd have no idea if the truck left at one-thirty and came back before three, would you?"
+    },
+    {
+      "id": "c1-05b.cross.lloyd.01",
+      "speaker": "lloyd",
+      "text": "I sleep pretty sound. My hearing aids are on the dresser.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.cross.player.05",
+      "speaker": "player",
+      "text": "When did you last see that old motor on your bench?"
+    },
+    {
+      "id": "c1-05b.cross.lloyd.02",
+      "speaker": "lloyd",
+      "text": "Summer. I don't know. August, maybe."
+    },
+    {
+      "id": "c1-05b.cross.player.06",
+      "speaker": "player",
+      "text": "There's a blue tarp in the back of Kyler's truck, isn't there? Has been all fall?"
+    },
+    {
+      "id": "c1-05b.cross.lloyd.03",
+      "speaker": "lloyd",
+      "text": "Everybody's got a blue tarp.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.cross.lloyd.04",
+      "speaker": "lloyd",
+      "text": "It's a tarp. It's a lake.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05b.broken.lloyd.01",
+      "speaker": "lloyd",
+      "text": "I never saw his old motor after August. He sold it in the summer, I think. I don't know whose motor that was.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c1-05b.exhibit.player.01",
+      "speaker": "player",
+      "text": "I show the witness the scene report and photographs."
+    },
+    {
+      "id": "c1-05b.exhibit.janzen.01",
+      "speaker": "janzen",
+      "text": "That's my report. That's the window, and that's the bottle."
+    },
+    {
+      "id": "c1-05b.exhibit.nordstrom.01",
+      "speaker": "nordstrom",
+      "text": "That's my kitchen. That's my window."
+    },
+    {
+      "id": "c1-05b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Stills from the neighbour's trail camera on the point road."
+    },
+    {
+      "id": "c1-05b.exhibit.janzen.02",
+      "speaker": "janzen",
+      "text": "One fifty-two out, two forty-one back, loaded. The accused's truck has the same rack."
+    },
+    {
+      "id": "c1-05b.closing.player.01",
+      "speaker": "player",
+      "text": "A beach rock through the lakeside window, a padlock cut, a motor and a television gone."
+    },
+    {
+      "id": "c1-05b.closing.player.02",
+      "speaker": "player",
+      "text": "The code had been changed. The dock was out. Nobody had any business in that cottage in November."
+    },
+    {
+      "id": "c1-05b.closing.player.03",
+      "speaker": "player",
+      "text": "His thumbprint is on the bottle on that kitchen table."
+    },
+    {
+      "id": "c1-05b.closing.player.04",
+      "speaker": "player",
+      "text": "Four days later he sold a nine-point-nine Yamaha in the marina lot for cash."
+    },
+    {
+      "id": "c1-05b.closing.player.05",
+      "speaker": "player",
+      "text": "With the serial plate scratched off with a screwdriver."
+    },
+    {
+      "id": "c1-05b.closing.player.06",
+      "speaker": "player",
+      "text": "A truck like his on the only road to the point, at two in the morning, coming back loaded."
+    },
+    {
+      "id": "c1-05b.closing.player.07",
+      "speaker": "player",
+      "text": "His alibi is a grandfather asleep with his hearing aids on the dresser."
+    },
+    {
+      "id": "c1-05b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end, Kyler told you himself."
+    },
+    {
+      "id": "c1-05b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "Finn Nordstrom invited Kyler to that kitchen a week before. That's the print, and that's the whole of it."
+    },
+    {
+      "id": "c1-05b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "The Crown's own officer agrees: a thumbprint tells you whose thumb, not when."
+    },
+    {
+      "id": "c1-05b.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "Kyler sold his own motor, the one he'd been advertising since July."
+    },
+    {
+      "id": "c1-05b.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "Half the lake wears that boot, because it's the only one the store sells."
+    },
+    {
+      "id": "c1-05b.closing.haldane.05",
+      "speaker": "haldane",
+      "text": "His grandfather saw his truck in the yard that night and in the morning."
+    },
+    {
+      "id": "c1-05b.closing.haldane.06",
+      "speaker": "haldane",
+      "text": "Four years of lunches at that table. His prints are the least surprising thing in that cottage."
+    },
+    {
+      "id": "c1-05b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Crown. You were brisk last time. A cottage file has a great deal of lake in it. Stay brisk."
+    },
+    {
+      "id": "c1-05b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Crown, the last time you were here we ran long. Duckwater is a long way to run.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05b.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Crown, I recall how a witness was treated in that box the last time. Take more care today.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "I've been waiting for this, darling. Last time was a fluke. I've had it framed, so I'll never forget it."
+    },
+    {
+      "id": "c1-05b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Back for more? I'll be gentle. No, I won't."
+    },
+    {
+      "id": "c1-05b.recall.haldane.03",
+      "speaker": "haldane",
+      "text": "You took my deal last time. You have such good taste. I've brought another."
+    },
+    {
+      "id": "c1-05b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "The print may well be from the first of November. The motor, the scratched plate, the truck on the point road and the changed code are not. Guilty."
+    },
+    {
+      "id": "c1-05b.outcome.nordstrom.01",
+      "speaker": "nordstrom",
+      "text": "I'll still need someone to put the dock in in May. I don't know who I'll call.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c1-05b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You took the print away from yourself before Haldane could, and the rest of it still stood. That's lake country."
+    },
+    {
+      "id": "c1-05b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the plea to theft under, a year's probation and full restitution to Dr. Nordstrom within six months."
+    },
+    {
+      "id": "c1-05b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "No house-breaking record for a twenty-year-old, and the dentist gets her motor money. Make sure you'd have offered it if the trial looked easy."
+    },
+    {
+      "id": "c1-05b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "The print has an innocent explanation, the truck has no plate, and Mr. Hiebert had a motor of his own for sale. I'm left with a doubt. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c1-05b.outcome.nordstrom.02",
+      "speaker": "nordstrom",
+      "text": "So somebody drank my rum at my table and took my motor, and that's that.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c1-05b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Don't build a case on a thumbprint in a kitchen the accused was welcome in. Find what puts him there that night."
+    },
+    {
+      "id": "c1-05b.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charges are withdrawn. Mr. Hiebert, you're free to go."
+    },
+    {
+      "id": "c1-05b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Dr. Nordstrom yourself and tell her why. Mention her son's texts gently. She'll take that harder than the motor."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c1-05b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "lines": [
+        "c1-05b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "unless": [
+        "memory:lisle:wary"
+      ],
+      "lines": [
+        "c1-05b.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c1-05b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c1-05b.recall.haldane.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:deal"
+      ],
+      "unless": [
+        "memory:haldane:beaten",
+        "memory:haldane:lost"
+      ],
+      "lines": [
+        "c1-05b.recall.haldane.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "dock-cleat",
+    "name": "A dock cleat with a note tied to it",
+    "description": "From Paula Nordstrom, the next May: \"Finn put the dock in himself. It's crooked. He's grounded, at twenty-one. Thank you for being straight with me.\""
+  }
+}

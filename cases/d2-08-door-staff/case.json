@@ -18,6 +18,19 @@
       "d2-08.intake.player.01",
       "d2-08.intake.amadi.02",
       "d2-08.intake.amadi.03"
+    ],
+    "variants": [
+      {
+        "unless": [
+          "past:d1-03-last-call"
+        ],
+        "lines": [
+          "d2-08.intake.amadi.04",
+          "d2-08.intake.player.02",
+          "d2-08.intake.amadi.02",
+          "d2-08.intake.amadi.03"
+        ]
+      }
     ]
   },
   "outcomes": {
@@ -1219,6 +1232,16 @@
       "id": "d2-08.intake.amadi.03",
       "speaker": "amadi",
       "text": "Judge Bergeron. Strand will make it about a bar that handles things itself and a doorman who grabbed a drunk. Find out exactly what happened on those four steps."
+    },
+    {
+      "id": "d2-08.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Shane Pruitt is suing the Ballast Room. Last year he waited by its staff door with a grudge, and Marcus Thibodeau hit him. Ruiz had that trial."
+    },
+    {
+      "id": "d2-08.intake.player.02",
+      "speaker": "player",
+      "text": "The staff door again?"
     },
     {
       "id": "d2-08.outcome.bergeron.01",
