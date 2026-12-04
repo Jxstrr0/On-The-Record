@@ -45,7 +45,7 @@ Pillars:
 | Platform | Browser, three.js, on longlight.games |
 | Hosting | Code on GitHub. Voice and 3D files on Cloudflare storage |
 | Price | Completely free |
-| Release | Nothing public until 1.0. Stages reviewed by private link |
+| Release | Nothing public until 1.0. Stages reviewed by private link. (Kelbo changed this on 4 December 2026: listed on longlight.games at 0.90, before 1.0.) |
 | First milestone | One full case at final quality (vertical slice) |
 
 Out of scope: payroll, billing and lease screens; generated cases; real-world law (the province is fictional so rules can be simplified).

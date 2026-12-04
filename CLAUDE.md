@@ -8,9 +8,11 @@ career. Owner: Kelbo (GitHub `Jxstrr0`).
 - **Plan of record:** `docs/HANDOFF.md`. Section 2 is settled; don't reopen it.
   Section 12 lists what's still open. Progress lives in `docs/STATUS.md`.
 - **Live at** https://ontherecord.longlight.games/ (GitHub Pages from Actions;
-  DNS line in `Jxstrr0/longlight-assets` `dns/records.json`). Unreleased:
-  nothing is announced or linked until 1.0, and the page carries `noindex` plus
-  a `robots.txt` that asks search engines to stay away.
+  DNS line in `Jxstrr0/longlight-assets` `dns/records.json`). Listed on
+  longlight.games since 4 December 2026 (Kelbo), before 1.0, as the studio's
+  spotlight game: the page no longer carries `noindex`, `robots.txt` lets
+  search engines in, and the Longlight Passport bridge
+  (`public/passport-stamp.html`) is on.
 
 ## Working on this repo
 
