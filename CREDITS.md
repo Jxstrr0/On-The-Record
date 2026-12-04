@@ -1955,6 +1955,1221 @@ word timings are here, in `public/voice/timings.json`.
 | stock.haverty.hold (haverty) | ElevenLabs voice "Nicola", eleven_v4 | 4 December 2026, 28 credits | |
 | stock.marr.call.stroud (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 30 credits | |
 | stock.lumley.hold (lumley) | ElevenLabs voice "Maly", eleven_v4 | 4 December 2026, 28 credits | |
+| stock.yarrow.hold (yarrow) | ElevenLabs voice "Rachel - Young Energetic American Female", eleven_v4 | 4 December 2026, 28 credits | |
+| stock.merriman.hold (merriman) | ElevenLabs voice "James A. Spillane - Narrator", eleven_v4 | 4 December 2026, 28 credits | |
+| d3-01a.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-01a.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 117 credits | |
+| d3-01a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 116 credits | |
+| d3-01a.broken.paquin.01 (paquin) | ElevenLabs voice "Loyal - Conversational & Casual", eleven_v4 | 4 December 2026, 154 credits | |
+| d3-01a.intake.kerekes.01 (kerekes) | ElevenLabs voice "Q. Patrick - Raspy, Trustworthy, Unpretentious", eleven_v4 | 4 December 2026, 89 credits | |
+| d3-01a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 154 credits | |
+| d3-01a.broken.vachon.01 (vachon) | ElevenLabs voice "Ian F", eleven_v4 | 4 December 2026, 147 credits | |
+| d3-01a.lead.kerekes.01 (kerekes) | ElevenLabs voice "Q. Patrick - Raspy, Trustworthy, Unpretentious", eleven_v4 | 4 December 2026, 158 credits | |
+| d3-01a.motion.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 128 credits | |
+| d3-01a.motion.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 129 credits | |
+| d3-01a.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 277 credits | |
+| d3-01a.broken.kerekes.01 (kerekes) | ElevenLabs voice "Q. Patrick - Raspy, Trustworthy, Unpretentious", eleven_v4 | 4 December 2026, 183 credits | |
+| d3-01a.outcome.kerekes.01 (kerekes) | ElevenLabs voice "Q. Patrick - Raspy, Trustworthy, Unpretentious", eleven_v4 | 4 December 2026, 71 credits | |
+| d3-01a.outcome.kerekes.03 (kerekes) | ElevenLabs voice "Q. Patrick - Raspy, Trustworthy, Unpretentious", eleven_v4 | 4 December 2026, 57 credits | |
+| d3-01a.outcome.kerekes.02 (kerekes) | ElevenLabs voice "Q. Patrick - Raspy, Trustworthy, Unpretentious", eleven_v4 | 4 December 2026, 104 credits | |
+| d3-01a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 129 credits | |
+| d3-01a.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 143 credits | |
+| d3-01a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 117 credits | |
+| d3-01a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 126 credits | |
+| d3-01a.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 148 credits | |
+| stock.achterberg.call.paquin (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.paquin.hold (paquin) | ElevenLabs voice "Loyal - Conversational & Casual", eleven_v4 | 4 December 2026, 28 credits | |
+| stock.vachon.hold (vachon) | ElevenLabs voice "Ian F", eleven_v4 | 4 December 2026, 28 credits | |
+| d3-01b.intake.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 128 credits | |
+| d3-01b.intake.annelise.01 (annelise) | ElevenLabs voice "Keane", eleven_v4 | 4 December 2026, 145 credits | |
+| stock.achterberg.call.thorvaldson (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.fiorillo.hold (fiorillo) | ElevenLabs voice "Fred - calm and instructive", eleven_v4 | 4 December 2026, 28 credits | |
+| stock.achterberg.call.vachon (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.thorvaldson.hold (thorvaldson) | ElevenLabs voice "Aubrey- Warm, Natural", eleven_v4 | 4 December 2026, 28 credits | |
+| stock.kerekes.hold (kerekes) | ElevenLabs voice "Q. Patrick - Raspy, Trustworthy, Unpretentious", eleven_v4 | 4 December 2026, 28 credits | |
+| d3-01b.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 131 credits | |
+| d3-01b.intake.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-01b.outcome.annelise.02 (annelise) | ElevenLabs voice "Keane", eleven_v4 | 4 December 2026, 88 credits | |
+| d3-01b.lead.annelise.01 (annelise) | ElevenLabs voice "Keane", eleven_v4 | 4 December 2026, 139 credits | |
+| d3-01b.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 97 credits | |
+| d3-01b.outcome.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 110 credits | |
+| d3-01b.broken.annelise.01 (annelise) | ElevenLabs voice "Keane", eleven_v4 | 4 December 2026, 165 credits | |
+| d3-01b.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 267 credits | |
+| d3-01b.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 69 credits | |
+| d3-01b.broken.fontaine.01 (fontaine) | ElevenLabs voice "Rachelle -  warm, confident", eleven_v4 | 4 December 2026, 187 credits | |
+| d3-01b.outcome.annelise.01 (annelise) | ElevenLabs voice "Keane", eleven_v4 | 4 December 2026, 91 credits | |
+| stock.fontaine.hold (fontaine) | ElevenLabs voice "Rachelle -  warm, confident", eleven_v4 | 4 December 2026, 28 credits | |
+| d3-01b.outcome.annelise.03 (annelise) | ElevenLabs voice "Keane", eleven_v4 | 4 December 2026, 77 credits | |
+| d3-01b.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 195 credits | |
+| d3-01b.outcome.ostrander.03 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 77 credits | |
+| stock.osei.hold (osei) | ElevenLabs voice "Elizabeth - Warm, Friendly, Natural", eleven_v4 | 4 December 2026, 28 credits | |
+| stock.annelise.hold (annelise) | ElevenLabs voice "Keane", eleven_v4 | 4 December 2026, 28 credits | |
+| d3-01b.outcome.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 101 credits | |
+| stock.marr.call.rioux (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 23 credits | |
+| stock.marr.call.ogilvie (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 23 credits | |
+| stock.marr.rest.defendant (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 52 credits | |
+| stock.marr.call.fontaine (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 26 credits | |
+| d3-02a.intake.nyberg.01 (nyberg) | ElevenLabs voice "Isaac - Friendly, Kind & Conversational", eleven_v4 | 4 December 2026, 92 credits | |
+| d3-02a.lead.nyberg.01 (nyberg) | ElevenLabs voice "Isaac - Friendly, Kind & Conversational", eleven_v4 | 4 December 2026, 166 credits | |
+| stock.rioux.hold (rioux) | ElevenLabs voice "Linda – Gentle Mom Storytime Voice", eleven_v4 | 4 December 2026, 28 credits | |
+| d3-02a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 135 credits | |
+| d3-02a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 113 credits | |
+| d3-02a.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 84 credits | |
+| stock.ogilvie.hold (ogilvie) | ElevenLabs voice "Ashley Gordon - expressive, cool & clear", eleven_v4 | 4 December 2026, 28 credits | |
+| d3-02a.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 143 credits | |
+| d3-02a.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 100 credits | |
+| d3-02a.outcome.nyberg.01 (nyberg) | ElevenLabs voice "Isaac - Friendly, Kind & Conversational", eleven_v4 | 4 December 2026, 110 credits | |
+| d3-02a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 117 credits | |
+| d3-02a.broken.nyberg.01 (nyberg) | ElevenLabs voice "Isaac - Friendly, Kind & Conversational", eleven_v4 | 4 December 2026, 117 credits | |
+| d3-02a.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 62 credits | |
+| d3-02a.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 225 credits | |
+| d3-02a.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 90 credits | |
+| d3-02a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 110 credits | |
+| d3-02a.outcome.nyberg.03 (nyberg) | ElevenLabs voice "Isaac - Friendly, Kind & Conversational", eleven_v4 | 4 December 2026, 57 credits | |
+| d3-02a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 125 credits | |
+| d3-02a.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 117 credits | |
+| d3-02a.outcome.nyberg.02 (nyberg) | ElevenLabs voice "Isaac - Friendly, Kind & Conversational", eleven_v4 | 4 December 2026, 83 credits | |
+| d3-02b.broken.hartwell.01 (hartwell) | ElevenLabs voice "Greg Belanger", eleven_v4 | 4 December 2026, 156 credits | |
+| d3-02b.broken.huxley.01 (huxley) | ElevenLabs voice "Anthony - Customer Service and Podcast", eleven_v4 | 4 December 2026, 202 credits | |
+| d3-02b.closing.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 52 credits | |
+| d3-02b.intake.hartwell.01 (hartwell) | ElevenLabs voice "Greg Belanger", eleven_v4 | 4 December 2026, 89 credits | |
+| d3-02b.intake.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 119 credits | |
+| d3-02b.intake.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 111 credits | |
+| d3-02b.lead.hartwell.01 (hartwell) | ElevenLabs voice "Greg Belanger", eleven_v4 | 4 December 2026, 146 credits | |
+| d3-02b.opening.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 89 credits | |
+| d3-02b.outcome.hartwell.01 (hartwell) | ElevenLabs voice "Greg Belanger", eleven_v4 | 4 December 2026, 85 credits | |
+| d3-02b.outcome.hartwell.02 (hartwell) | ElevenLabs voice "Greg Belanger", eleven_v4 | 4 December 2026, 71 credits | |
+| d3-02b.outcome.hartwell.03 (hartwell) | ElevenLabs voice "Greg Belanger", eleven_v4 | 4 December 2026, 51 credits | |
+| d3-02b.outcome.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 91 credits | |
+| d3-02b.outcome.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 97 credits | |
+| d3-02b.outcome.ostrander.03 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 82 credits | |
+| d3-02b.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 250 credits | |
+| d3-02b.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 141 credits | |
+| d3-02b.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 158 credits | |
+| d3-03a.broken.duchene.01 (duchene) | ElevenLabs voice "Kevin - Midwest Storyteller", eleven_v4 | 4 December 2026, 188 credits | |
+| d3-03a.broken.gaudet.01 (gaudet) | ElevenLabs voice "Eddie - Good for everything", eleven_v4 | 4 December 2026, 181 credits | |
+| d3-03a.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 66 credits | |
+| d3-03a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 152 credits | |
+| d3-03a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 85 credits | |
+| d3-03a.intake.duchene.01 (duchene) | ElevenLabs voice "Kevin - Midwest Storyteller", eleven_v4 | 4 December 2026, 135 credits | |
+| d3-03a.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 96 credits | |
+| d3-03a.outcome.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 162 credits | |
+| d3-03a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 138 credits | |
+| d3-03a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 114 credits | |
+| d3-03a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 106 credits | |
+| d3-03a.outcome.duchene.01 (duchene) | ElevenLabs voice "Kevin - Midwest Storyteller", eleven_v4 | 4 December 2026, 69 credits | |
+| d3-03a.outcome.duchene.02 (duchene) | ElevenLabs voice "Kevin - Midwest Storyteller", eleven_v4 | 4 December 2026, 82 credits | |
+| d3-03a.outcome.duchene.03 (duchene) | ElevenLabs voice "Kevin - Midwest Storyteller", eleven_v4 | 4 December 2026, 41 credits | |
+| d3-03a.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 268 credits | |
+| d3-03a.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 189 credits | |
+| d3-03b.broken.sigurdson.01 (sigurdson) | ElevenLabs voice "Jim - Weathered, Calm Narrator", eleven_v4 | 4 December 2026, 211 credits | |
+| d3-03b.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 77 credits | |
+| d3-03b.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 128 credits | |
+| d3-03b.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 134 credits | |
+| d3-03b.intake.ngozi.01 (ngozi) | ElevenLabs voice "Chinasa - Engaging Nigerian Educator", eleven_v4 | 4 December 2026, 119 credits | |
+| d3-03b.lead.ngozi.01 (ngozi) | ElevenLabs voice "Chinasa - Engaging Nigerian Educator", eleven_v4 | 4 December 2026, 102 credits | |
+| d3-03b.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 95 credits | |
+| d3-03b.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 160 credits | |
+| d3-03b.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 118 credits | |
+| d3-03b.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 96 credits | |
+| d3-03b.outcome.ngozi.01 (ngozi) | ElevenLabs voice "Chinasa - Engaging Nigerian Educator", eleven_v4 | 4 December 2026, 115 credits | |
+| d3-03b.outcome.ngozi.02 (ngozi) | ElevenLabs voice "Chinasa - Engaging Nigerian Educator", eleven_v4 | 4 December 2026, 72 credits | |
+| d3-03b.outcome.ngozi.03 (ngozi) | ElevenLabs voice "Chinasa - Engaging Nigerian Educator", eleven_v4 | 4 December 2026, 72 credits | |
+| d3-03b.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 299 credits | |
+| d3-03b.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 142 credits | |
+| d3-03b.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 158 credits | |
+| d3-04a.broken.achebe.01 (achebe) | ElevenLabs voice "Chris- Clear & Friendly", eleven_v4 | 4 December 2026, 183 credits | |
+| d3-04a.broken.lindahl.01 (lindahl) | ElevenLabs voice "Brian R Faulkner", eleven_v4 | 4 December 2026, 187 credits | |
+| d3-04a.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 60 credits | |
+| d3-04a.intake.achebe.01 (achebe) | ElevenLabs voice "Chris- Clear & Friendly", eleven_v4 | 4 December 2026, 182 credits | |
+| d3-04a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 134 credits | |
+| d3-04a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 122 credits | |
+| d3-04a.lead.achebe.01 (achebe) | ElevenLabs voice "Chris- Clear & Friendly", eleven_v4 | 4 December 2026, 161 credits | |
+| d3-04a.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 98 credits | |
+| d3-04a.outcome.achebe.01 (achebe) | ElevenLabs voice "Chris- Clear & Friendly", eleven_v4 | 4 December 2026, 146 credits | |
+| d3-04a.outcome.achebe.02 (achebe) | ElevenLabs voice "Chris- Clear & Friendly", eleven_v4 | 4 December 2026, 125 credits | |
+| d3-04a.outcome.achebe.03 (achebe) | ElevenLabs voice "Chris- Clear & Friendly", eleven_v4 | 4 December 2026, 89 credits | |
+| d3-04a.outcome.achebe.04 (achebe) | ElevenLabs voice "Chris- Clear & Friendly", eleven_v4 | 4 December 2026, 106 credits | |
+| d3-04a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 166 credits | |
+| d3-04a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 100 credits | |
+| d3-04a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-04a.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 85 credits | |
+| d3-04a.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 146 credits | |
+| d3-04a.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 122 credits | |
+| d3-04a.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 123 credits | |
+| d3-04a.outcome.fairweather.04 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 76 credits | |
+| d3-04b.broken.boucher.01 (boucher) | ElevenLabs voice "Bonnie - Warm, Expressive, Friendly", eleven_v4 | 4 December 2026, 191 credits | |
+| d3-04b.broken.rasmussen.01 (rasmussen) | ElevenLabs voice "Alexander's Voice", eleven_v4 | 4 December 2026, 209 credits | |
+| d3-04b.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 51 credits | |
+| d3-04b.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 166 credits | |
+| d3-04b.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 128 credits | |
+| d3-04b.intake.rasmussen.01 (rasmussen) | ElevenLabs voice "Alexander's Voice", eleven_v4 | 4 December 2026, 127 credits | |
+| d3-04b.lead.rasmussen.01 (rasmussen) | ElevenLabs voice "Alexander's Voice", eleven_v4 | 4 December 2026, 110 credits | |
+| d3-04b.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 124 credits | |
+| d3-04b.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 152 credits | |
+| d3-04b.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 163 credits | |
+| d3-04b.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 129 credits | |
+| d3-04b.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 121 credits | |
+| d3-04b.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 110 credits | |
+| d3-04b.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-04b.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 110 credits | |
+| d3-04b.outcome.rao.04 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 81 credits | |
+| d3-04b.outcome.rasmussen.01 (rasmussen) | ElevenLabs voice "Alexander's Voice", eleven_v4 | 4 December 2026, 121 credits | |
+| d3-04b.outcome.rasmussen.02 (rasmussen) | ElevenLabs voice "Alexander's Voice", eleven_v4 | 4 December 2026, 122 credits | |
+| d3-04b.outcome.rasmussen.03 (rasmussen) | ElevenLabs voice "Alexander's Voice", eleven_v4 | 4 December 2026, 83 credits | |
+| d3-04b.outcome.rasmussen.04 (rasmussen) | ElevenLabs voice "Alexander's Voice", eleven_v4 | 4 December 2026, 62 credits | |
+| d3-05a.broken.lowry.01 (lowry) | ElevenLabs voice "Chrissy - Calm & Friendly", eleven_v4 | 4 December 2026, 178 credits | |
+| d3-05a.broken.mercer.01 (mercer) | ElevenLabs voice "Coleton", eleven_v4 | 4 December 2026, 205 credits | |
+| d3-05a.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 40 credits | |
+| d3-05a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-05a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 92 credits | |
+| d3-05a.intake.mercer.01 (mercer) | ElevenLabs voice "Coleton", eleven_v4 | 4 December 2026, 166 credits | |
+| d3-05a.lead.mercer.01 (mercer) | ElevenLabs voice "Coleton", eleven_v4 | 4 December 2026, 85 credits | |
+| d3-05a.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 119 credits | |
+| d3-05a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 142 credits | |
+| d3-05a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 120 credits | |
+| d3-05a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 126 credits | |
+| d3-05a.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 128 credits | |
+| d3-05a.outcome.mercer.01 (mercer) | ElevenLabs voice "Coleton", eleven_v4 | 4 December 2026, 118 credits | |
+| d3-05a.outcome.mercer.02 (mercer) | ElevenLabs voice "Coleton", eleven_v4 | 4 December 2026, 58 credits | |
+| d3-05a.outcome.mercer.03 (mercer) | ElevenLabs voice "Coleton", eleven_v4 | 4 December 2026, 114 credits | |
+| d3-05a.outcome.mercer.04 (mercer) | ElevenLabs voice "Coleton", eleven_v4 | 4 December 2026, 47 credits | |
+| d3-05a.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 115 credits | |
+| d3-05a.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 82 credits | |
+| d3-05a.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 113 credits | |
+| d3-05a.outcome.venn.04 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 103 credits | |
+| d3-05b.broken.gendron.01 (gendron) | ElevenLabs voice "JCPaquet - Narration", eleven_v4 | 4 December 2026, 218 credits | |
+| d3-05b.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 84 credits | |
+| d3-05b.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 200 credits | |
+| d3-05b.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 123 credits | |
+| d3-05b.intake.gendron.01 (gendron) | ElevenLabs voice "JCPaquet - Narration", eleven_v4 | 4 December 2026, 228 credits | |
+| d3-05b.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 203 credits | |
+| d3-05b.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 140 credits | |
+| d3-05b.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 101 credits | |
+| d3-05b.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 161 credits | |
+| d3-05b.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 93 credits | |
+| d3-05b.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 141 credits | |
+| d3-05b.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 138 credits | |
+| d3-05b.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 139 credits | |
+| d3-05b.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 112 credits | |
+| d3-05b.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 79 credits | |
+| d3-05b.outcome.fairweather.04 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 66 credits | |
+| d3-05b.outcome.gendron.01 (gendron) | ElevenLabs voice "JCPaquet - Narration", eleven_v4 | 4 December 2026, 104 credits | |
+| d3-05b.outcome.gendron.02 (gendron) | ElevenLabs voice "JCPaquet - Narration", eleven_v4 | 4 December 2026, 120 credits | |
+| d3-05b.outcome.gendron.03 (gendron) | ElevenLabs voice "JCPaquet - Narration", eleven_v4 | 4 December 2026, 62 credits | |
+| d3-05b.outcome.gendron.04 (gendron) | ElevenLabs voice "JCPaquet - Narration", eleven_v4 | 4 December 2026, 84 credits | |
+| d3-06a.broken.arcuri.01 (arcuri) | ElevenLabs voice "Bradley", eleven_v4 | 4 December 2026, 192 credits | |
+| d3-06a.broken.kosik.01 (kosik) | ElevenLabs voice "Chillexandra", eleven_v4 | 4 December 2026, 243 credits | |
+| d3-06a.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 75 credits | |
+| d3-06a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 127 credits | |
+| d3-06a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 165 credits | |
+| d3-06a.intake.arcuri.01 (arcuri) | ElevenLabs voice "Bradley", eleven_v4 | 4 December 2026, 242 credits | |
+| d3-06a.lead.arcuri.01 (arcuri) | ElevenLabs voice "Bradley", eleven_v4 | 4 December 2026, 119 credits | |
+| d3-06a.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 128 credits | |
+| d3-06a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 142 credits | |
+| d3-06a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-06a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 135 credits | |
+| d3-06a.outcome.arcuri.01 (arcuri) | ElevenLabs voice "Bradley", eleven_v4 | 4 December 2026, 112 credits | |
+| d3-06a.outcome.arcuri.02 (arcuri) | ElevenLabs voice "Bradley", eleven_v4 | 4 December 2026, 48 credits | |
+| d3-06a.outcome.arcuri.03 (arcuri) | ElevenLabs voice "Bradley", eleven_v4 | 4 December 2026, 67 credits | |
+| d3-06a.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 103 credits | |
+| d3-06a.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 91 credits | |
+| d3-06a.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 76 credits | |
+| d3-06b.broken.bellweather.01 (bellweather) | ElevenLabs voice "Dot", eleven_v4 | 4 December 2026, 180 credits | |
+| d3-06b.broken.thibodeau.01 (thibodeau) | ElevenLabs voice "Jax - Warm, Relaxed & Engaging", eleven_v4 | 4 December 2026, 187 credits | |
+| d3-06b.closing.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 67 credits | |
+| d3-06b.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 236 credits | |
+| d3-06b.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 122 credits | |
+| d3-06b.intake.bellweather.01 (bellweather) | ElevenLabs voice "Dot", eleven_v4 | 4 December 2026, 216 credits | |
+| d3-06b.lead.bellweather.01 (bellweather) | ElevenLabs voice "Dot", eleven_v4 | 4 December 2026, 179 credits | |
+| d3-06b.motion.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 140 credits | |
+| d3-06b.motion.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 96 credits | |
+| d3-06b.opening.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 117 credits | |
+| d3-06b.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 103 credits | |
+| d3-06b.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 92 credits | |
+| d3-06b.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 116 credits | |
+| d3-06b.outcome.bellweather.01 (bellweather) | ElevenLabs voice "Dot", eleven_v4 | 4 December 2026, 119 credits | |
+| d3-06b.outcome.bellweather.02 (bellweather) | ElevenLabs voice "Dot", eleven_v4 | 4 December 2026, 112 credits | |
+| d3-06b.outcome.bellweather.03 (bellweather) | ElevenLabs voice "Dot", eleven_v4 | 4 December 2026, 122 credits | |
+| d3-06b.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-06b.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 181 credits | |
+| d3-06b.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 115 credits | |
+| d3-07a.broken.pask.01 (pask) | ElevenLabs voice "Alex", eleven_v4 | 4 December 2026, 261 credits | |
+| d3-07a.broken.tran.01 (tran) | ElevenLabs voice "Luke Nguyen", eleven_v4 | 4 December 2026, 216 credits | |
+| d3-07a.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 55 credits | |
+| d3-07a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 110 credits | |
+| d3-07a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 107 credits | |
+| d3-07a.intake.tran.01 (tran) | ElevenLabs voice "Luke Nguyen", eleven_v4 | 4 December 2026, 226 credits | |
+| d3-07a.motion.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 147 credits | |
+| d3-07a.motion.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 130 credits | |
+| d3-07a.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 124 credits | |
+| d3-07a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 177 credits | |
+| d3-07a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 144 credits | |
+| d3-07a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 136 credits | |
+| d3-07a.outcome.tran.01 (tran) | ElevenLabs voice "Luke Nguyen", eleven_v4 | 4 December 2026, 93 credits | |
+| d3-07a.outcome.tran.02 (tran) | ElevenLabs voice "Luke Nguyen", eleven_v4 | 4 December 2026, 58 credits | |
+| d3-07a.outcome.tran.03 (tran) | ElevenLabs voice "Luke Nguyen", eleven_v4 | 4 December 2026, 74 credits | |
+| d3-07a.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 72 credits | |
+| d3-07a.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 104 credits | |
+| d3-07a.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 81 credits | |
+| d3-10a.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026 | |
+| d3-07a.outcome.venn.04 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 108 credits | |
+| stock.achebe.hold (achebe) | ElevenLabs voice "Chris- Clear & Friendly", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.achterberg.call.corwin (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 18 credits | |
+| stock.achterberg.call.gaudet (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.achterberg.call.holt (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.achterberg.call.kasper (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.achterberg.call.kosik (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.achterberg.call.leclair (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 25 credits | |
+| stock.achterberg.call.lowry (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 18 credits | |
+| stock.achterberg.call.strachan (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 27 credits | |
+| stock.achterberg.call.tobin (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 18 credits | |
+| stock.arcuri.hold (arcuri) | ElevenLabs voice "Bradley", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.arnason.hold (arnason) | ElevenLabs voice "Katherine - Calm & Serious", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.asante.hold (asante) | ElevenLabs voice "Okoduwa O.", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.beaudry.hold (beaudry) | ElevenLabs voice "Nicola", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.bellweather.hold (bellweather) | ElevenLabs voice "Dot", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.boucher.hold (boucher) | ElevenLabs voice "Bonnie - Warm, Expressive, Friendly", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.cormier.hold (cormier) | ElevenLabs voice "Allison", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.corwin.hold (corwin) | ElevenLabs voice "Jason P. Worobec", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.crake.call.boucher (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.crake.call.cormier (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.crake.call.sefton (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.demir.hold (demir) | ElevenLabs voice "SAG", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.duchene.hold (duchene) | ElevenLabs voice "Kevin - Midwest Storyteller", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.duquette.call.arnason (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 25 credits | |
+| stock.duquette.call.beaudry (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.duquette.call.ferrante (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.duquette.call.holtby (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 25 credits | |
+| stock.duquette.call.kowal (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 18 credits | |
+| stock.duquette.call.lindahl (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.duquette.call.mbeki (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 23 credits | |
+| stock.duquette.call.mott (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 16 credits | |
+| stock.duquette.call.vickery (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 27 credits | |
+| stock.duquette.noFurther (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 33 credits | |
+| stock.duquette.noFurther.t2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 33 credits | |
+| stock.duquette.noFurther.t3 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 33 credits | |
+| stock.duquette.object.hearsay (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.duquette.object.hearsay.t2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.duquette.object.hearsay.t3 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.duquette.object.leading (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.duquette.object.leading.t2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.duquette.object.leading.t3 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.duquette.object.relevance (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.duquette.object.relevance.t2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.duquette.object.relevance.t3 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.duquette.object.speculation (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 36 credits | |
+| stock.duquette.object.speculation.t2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 36 credits | |
+| stock.duquette.object.speculation.t3 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 36 credits | |
+| stock.duquette.rest.crown (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 44 credits | |
+| stock.esposito.hold (esposito) | ElevenLabs voice "Angela", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.ferland.hold (ferland) | ElevenLabs voice "Dan- Friendly next door guy", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.ferrante.hold (ferrante) | ElevenLabs voice "Bella - Professional, Bright, Warm", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.gaudet.hold (gaudet) | ElevenLabs voice "Eddie - Good for everything", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.gendron.hold (gendron) | ElevenLabs voice "JCPaquet - Narration", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.hartwell.hold (hartwell) | ElevenLabs voice "Greg Belanger", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.holt.hold (holt) | ElevenLabs voice "Simone", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.huxley.hold (huxley) | ElevenLabs voice "Anthony - Customer Service and Podcast", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.isfeld.hold (isfeld) | ElevenLabs voice "Basalt - Calm & Friendly", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kasper.hold (kasper) | ElevenLabs voice "Matilda - Knowledgable, Professional", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kirby.hold (kirby) | ElevenLabs voice "Lauren A - Calm and Natural", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kosik.hold (kosik) | ElevenLabs voice "Chillexandra", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kowal.hold (kowal) | ElevenLabs voice "Monica - Comforting informative friend", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.lapointe.hold (lapointe) | ElevenLabs voice "Antoine", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.leclair.hold (leclair) | ElevenLabs voice "JM Campbell - Audiobooks & More", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.lindahl.hold (lindahl) | ElevenLabs voice "Brian R Faulkner", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.lowry.hold (lowry) | ElevenLabs voice "Chrissy - Calm & Friendly", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marchetti.hold (marchetti) | ElevenLabs voice "Bernadette", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marr.call.isfeld (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.marr.call.sigurdson (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.mehta.hold (mehta) | ElevenLabs voice "Shahid - Indian American Accent", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.mercer.hold (mercer) | ElevenLabs voice "Coleton", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.morin.hold (morin) | ElevenLabs voice "Brittney - Conversational and Fun", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.mott.hold (mott) | ElevenLabs voice "Xander - Casual & Expressive", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.nand.hold (nand) | ElevenLabs voice "Vincent Nijjar", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.ngozi.hold (ngozi) | ElevenLabs voice "Chinasa - Engaging Nigerian Educator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.nyberg.hold (nyberg) | ElevenLabs voice "Isaac - Friendly, Kind & Conversational", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.rasmussen.hold (rasmussen) | ElevenLabs voice "Alexander's Voice", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.rempel.hold (rempel) | ElevenLabs voice "Gwendolyn Hart", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.roux.hold (roux) | ElevenLabs voice "Martyna", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.sefton.hold (sefton) | ElevenLabs voice "Chris - Dry Sarcastic Sardonic Straight", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.sigurdson.hold (sigurdson) | ElevenLabs voice "Jim - Weathered, Calm Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.strachan.hold (strachan) | ElevenLabs voice "Jeff - Smooth Canadian", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.strand.call.esposito (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 23 credits | |
+| stock.strand.call.huxley (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 18 credits | |
+| stock.strand.call.kostash (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.strand.call.thibodeau (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.strand.call.vey (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 18 credits | |
+| stock.synnott.hold (synnott) | ElevenLabs voice "Amber Casual, Lively, Expressive", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.tobin.hold (tobin) | ElevenLabs voice "George – Conversational Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.tremblay.hold (tremblay) | ElevenLabs voice "Jordan – Confident Male Social Creator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.ulrich.hold (ulrich) | ElevenLabs voice "Cathy - Education and Training", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.vey.hold (vey) | ElevenLabs voice "Nicolas", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.vigneault.hold (vigneault) | ElevenLabs voice "Rose - Gen Z & Upbeat", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.wollaston.hold (wollaston) | ElevenLabs voice "Victor - Documentary Voice", eleven_v4 | 4 December 2026, 26 credits | |
+| d3-07a.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 142 credits | |
+| d3-07a.outcome.tran.04 (tran) | ElevenLabs voice "Luke Nguyen", eleven_v4 | 4 December 2026, 67 credits | |
+| d3-07b.broken.boyko.01 (boyko) | ElevenLabs voice "Chris", eleven_v4 | 4 December 2026, 185 credits | |
+| d3-07b.broken.mahoney.01 (mahoney) | ElevenLabs voice "American Iron", eleven_v4 | 4 December 2026, 183 credits | |
+| d3-07b.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 48 credits | |
+| d3-07b.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 145 credits | |
+| d3-07b.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 154 credits | |
+| d3-07b.intake.boyko.01 (boyko) | ElevenLabs voice "Chris", eleven_v4 | 4 December 2026, 228 credits | |
+| d3-07b.lead.boyko.01 (boyko) | ElevenLabs voice "Chris", eleven_v4 | 4 December 2026, 108 credits | |
+| d3-07b.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 164 credits | |
+| d3-07b.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 103 credits | |
+| d3-07b.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 116 credits | |
+| d3-07b.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 84 credits | |
+| d3-07b.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 107 credits | |
+| d3-07b.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 117 credits | |
+| d3-07b.outcome.boyko.01 (boyko) | ElevenLabs voice "Chris", eleven_v4 | 4 December 2026, 103 credits | |
+| d3-07b.outcome.boyko.02 (boyko) | ElevenLabs voice "Chris", eleven_v4 | 4 December 2026, 27 credits | |
+| d3-07b.outcome.boyko.03 (boyko) | ElevenLabs voice "Chris", eleven_v4 | 4 December 2026, 65 credits | |
+| d3-07b.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 142 credits | |
+| d3-07b.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 112 credits | |
+| d3-07b.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 80 credits | |
+| d3-08a.broken.ahlquist.01 (ahlquist) | ElevenLabs voice "Alden", eleven_v4 | 4 December 2026, 178 credits | |
+| d3-08a.broken.osterberg.01 (osterberg) | ElevenLabs voice "David", eleven_v4 | 4 December 2026, 149 credits | |
+| d3-08a.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 60 credits | |
+| d3-08a.intake.ahlquist.01 (ahlquist) | ElevenLabs voice "Alden", eleven_v4 | 4 December 2026, 183 credits | |
+| d3-08a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 145 credits | |
+| d3-08a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 195 credits | |
+| d3-08a.lead.ahlquist.01 (ahlquist) | ElevenLabs voice "Alden", eleven_v4 | 4 December 2026, 132 credits | |
+| d3-08a.motion.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 154 credits | |
+| d3-08a.motion.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 251 credits | |
+| d3-08a.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 117 credits | |
+| d3-08a.outcome.ahlquist.01 (ahlquist) | ElevenLabs voice "Alden", eleven_v4 | 4 December 2026, 95 credits | |
+| d3-08a.outcome.ahlquist.02 (ahlquist) | ElevenLabs voice "Alden", eleven_v4 | 4 December 2026, 57 credits | |
+| d3-08a.outcome.ahlquist.03 (ahlquist) | ElevenLabs voice "Alden", eleven_v4 | 4 December 2026, 75 credits | |
+| d3-08a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 138 credits | |
+| d3-08a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 140 credits | |
+| d3-08a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 140 credits | |
+| d3-08a.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 100 credits | |
+| d3-08a.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 82 credits | |
+| d3-09b.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026 | |
+| d3-08a.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 78 credits | |
+| d3-08b.broken.wexford.01 (wexford) | ElevenLabs voice "Rusty Malone", eleven_v4 | 4 December 2026, 231 credits | |
+| d3-08b.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 42 credits | |
+| d3-08b.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 178 credits | |
+| d3-08b.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 185 credits | |
+| d3-08b.intake.wexford.01 (wexford) | ElevenLabs voice "Rusty Malone", eleven_v4 | 4 December 2026, 195 credits | |
+| d3-08b.lead.wexford.01 (wexford) | ElevenLabs voice "Rusty Malone", eleven_v4 | 4 December 2026, 116 credits | |
+| d3-08b.motion.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 220 credits | |
+| d3-08b.motion.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 240 credits | |
+| d3-08b.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 98 credits | |
+| d3-08b.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 183 credits | |
+| d3-08b.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 151 credits | |
+| d3-08b.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 145 credits | |
+| d3-08b.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 255 credits | |
+| d3-08b.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 242 credits | |
+| d3-08b.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 155 credits | |
+| d3-08b.outcome.wexford.01 (wexford) | ElevenLabs voice "Rusty Malone", eleven_v4 | 4 December 2026, 71 credits | |
+| d3-08b.outcome.wexford.02 (wexford) | ElevenLabs voice "Rusty Malone", eleven_v4 | 4 December 2026, 67 credits | |
+| d3-08b.outcome.wexford.03 (wexford) | ElevenLabs voice "Rusty Malone", eleven_v4 | 4 December 2026, 68 credits | |
+| d3-09a.broken.sandhu.01 (sandhu) | ElevenLabs voice "Ash", eleven_v4 | 4 December 2026, 201 credits | |
+| d3-09a.broken.wiebe.01 (wiebe) | ElevenLabs voice "Diego", eleven_v4 | 4 December 2026, 201 credits | |
+| d3-09a.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 54 credits | |
+| d3-09a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 112 credits | |
+| d3-09a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 242 credits | |
+| d3-09a.intake.wiebe.01 (wiebe) | ElevenLabs voice "Diego", eleven_v4 | 4 December 2026, 216 credits | |
+| d3-09a.lead.wiebe.01 (wiebe) | ElevenLabs voice "Diego", eleven_v4 | 4 December 2026, 128 credits | |
+| d3-09a.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 148 credits | |
+| d3-09a.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 193 credits | |
+| d3-09a.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 105 credits | |
+| d3-09a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 132 credits | |
+| d3-09a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 169 credits | |
+| d3-09a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-09a.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 187 credits | |
+| d3-09a.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 97 credits | |
+| d3-09a.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 120 credits | |
+| d3-09a.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 80 credits | |
+| d3-09a.outcome.fairweather.04 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 80 credits | |
+| d3-09a.outcome.wiebe.01 (wiebe) | ElevenLabs voice "Diego", eleven_v4 | 4 December 2026, 103 credits | |
+| d3-09a.outcome.wiebe.02 (wiebe) | ElevenLabs voice "Diego", eleven_v4 | 4 December 2026, 61 credits | |
+| d3-09a.outcome.wiebe.03 (wiebe) | ElevenLabs voice "Diego", eleven_v4 | 4 December 2026, 42 credits | |
+| d3-09a.outcome.wiebe.04 (wiebe) | ElevenLabs voice "Diego", eleven_v4 | 4 December 2026, 33 credits | |
+| d3-09b.broken.kavanagh.01 (kavanagh) | ElevenLabs voice "Christopher the Calm", eleven_v4 | 4 December 2026, 204 credits | |
+| d3-09b.broken.shaw.01 (shaw) | ElevenLabs voice "Lola", eleven_v4 | 4 December 2026, 175 credits | |
+| d3-09b.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 70 credits | |
+| d3-09b.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 98 credits | |
+| d3-09b.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 208 credits | |
+| d3-09b.intake.kavanagh.01 (kavanagh) | ElevenLabs voice "Christopher the Calm", eleven_v4 | 4 December 2026, 132 credits | |
+| d3-09b.lead.kavanagh.01 (kavanagh) | ElevenLabs voice "Christopher the Calm", eleven_v4 | 4 December 2026, 113 credits | |
+| d3-09b.motion.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 182 credits | |
+| d3-09b.motion.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 174 credits | |
+| d3-09b.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 89 credits | |
+| d3-09b.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 114 credits | |
+| d3-09b.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 137 credits | |
+| d3-09b.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 188 credits | |
+| d3-09b.outcome.kavanagh.01 (kavanagh) | ElevenLabs voice "Christopher the Calm", eleven_v4 | 4 December 2026, 87 credits | |
+| d3-09b.outcome.kavanagh.02 (kavanagh) | ElevenLabs voice "Christopher the Calm", eleven_v4 | 4 December 2026, 81 credits | |
+| d3-09b.outcome.kavanagh.03 (kavanagh) | ElevenLabs voice "Christopher the Calm", eleven_v4 | 4 December 2026, 78 credits | |
+| d3-09b.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 91 credits | |
+| d3-09b.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 82 credits | |
+| d3-10a.broken.faraday.01 (faraday) | ElevenLabs voice "Soap", eleven_v4 | 4 December 2026, 256 credits | |
+| d3-10a.broken.hask.01 (hask) | ElevenLabs voice "Henry - Conversational, authoritative.", eleven_v4 | 4 December 2026, 179 credits | |
+| d3-10a.broken.lou.01 (lou) | ElevenLabs voice "Romulus II", eleven_v4 | 4 December 2026, 143 credits | |
+| d3-10a.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 57 credits | |
+| d3-10a.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 179 credits | |
+| d3-10a.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 274 credits | |
+| d3-10a.intake.faraday.01 (faraday) | ElevenLabs voice "Soap", eleven_v4 | 4 December 2026, 190 credits | |
+| d3-10a.lead.faraday.01 (faraday) | ElevenLabs voice "Soap", eleven_v4 | 4 December 2026, 167 credits | |
+| d3-10a.motion.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 63 credits | |
+| d3-10a.motion.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 283 credits | |
+| d3-10a.motion.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 233 credits | |
+| d3-10a.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 106 credits | |
+| d3-10a.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 181 credits | |
+| d3-10a.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 189 credits | |
+| d3-10a.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 128 credits | |
+| d3-10a.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 204 credits | |
+| d3-10a.outcome.faraday.01 (faraday) | ElevenLabs voice "Soap", eleven_v4 | 4 December 2026, 81 credits | |
+| d3-10a.outcome.faraday.02 (faraday) | ElevenLabs voice "Soap", eleven_v4 | 4 December 2026, 74 credits | |
+| d3-10a.outcome.faraday.03 (faraday) | ElevenLabs voice "Soap", eleven_v4 | 4 December 2026, 43 credits | |
+| d3-10a.outcome.faraday.04 (faraday) | ElevenLabs voice "Soap", eleven_v4 | 4 December 2026, 47 credits | |
+| d3-10a.outcome.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 33 credits | |
+| d3-10a.outcome.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 73 credits | |
+| d3-10a.outcome.ostrander.03 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 75 credits | |
+| d3-10a.outcome.ostrander.04 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 101 credits | |
+| d3-10a.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 149 credits | |
+| d3-10a.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 101 credits | |
+| d3-10a.outcome.venn.04 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 126 credits | |
+| d3-10b.broken.corrigan.01 (corrigan) | ElevenLabs voice "Sloane - Bold and Polished", eleven_v4 | 4 December 2026, 215 credits | |
+| d3-10b.broken.halloran.01 (halloran) | ElevenLabs voice "Mike - Multi Trade Expert", eleven_v4 | 4 December 2026, 185 credits | |
+| d3-10b.broken.sadowski.01 (sadowski) | ElevenLabs voice "Jacob W", eleven_v4 | 4 December 2026, 159 credits | |
+| d3-10b.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 84 credits | |
+| d3-10b.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 263 credits | |
+| d3-10b.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 149 credits | |
+| d3-10b.intake.corrigan.01 (corrigan) | ElevenLabs voice "Sloane - Bold and Polished", eleven_v4 | 4 December 2026, 202 credits | |
+| d3-10b.intake.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 140 credits | |
+| d3-10b.lead.corrigan.01 (corrigan) | ElevenLabs voice "Sloane - Bold and Polished", eleven_v4 | 4 December 2026, 125 credits | |
+| d3-10b.motion.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 143 credits | |
+| d3-10b.motion.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 234 credits | |
+| d3-10b.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 91 credits | |
+| d3-10b.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 136 credits | |
+| d3-10b.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 113 credits | |
+| d3-10b.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 146 credits | |
+| d3-10b.outcome.corrigan.01 (corrigan) | ElevenLabs voice "Sloane - Bold and Polished", eleven_v4 | 4 December 2026, 131 credits | |
+| d3-10b.outcome.corrigan.02 (corrigan) | ElevenLabs voice "Sloane - Bold and Polished", eleven_v4 | 4 December 2026, 95 credits | |
+| d3-10b.outcome.corrigan.03 (corrigan) | ElevenLabs voice "Sloane - Bold and Polished", eleven_v4 | 4 December 2026, 68 credits | |
+| d3-10b.outcome.ostrander.01 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 97 credits | |
+| d3-10b.outcome.ostrander.02 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 88 credits | |
+| d3-10b.outcome.ostrander.03 (ostrander) | ElevenLabs voice "Tom", eleven_v4 | 4 December 2026, 159 credits | |
+| d3-10b.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 307 credits | |
+| d3-10b.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 300 credits | |
+| d3-10b.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 265 credits | |
+| sc2-01.broken.kris.01 (kris) | ElevenLabs voice "Hussein", eleven_v4 | 4 December 2026, 147 credits | |
+| sc2-01.closing.claim.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 134 credits | |
+| sc2-01.closing.defence.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026, 134 credits | |
+| sc2-01.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 161 credits | |
+| sc2-01.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 138 credits | |
+| sc2-01.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 139 credits | |
+| sc2-01.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 184 credits | |
+| sc2-01.lead.kris.01 (kris) | ElevenLabs voice "Hussein", eleven_v4 | 4 December 2026, 88 credits | |
+| sc2-01.lead.toews.01 (toews) | ElevenLabs voice "chris", eleven_v4 | 4 December 2026, 97 credits | |
+| sc2-01.motion.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 80 credits | |
+| sc2-01.motion.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 54 credits | |
+| sc2-01.motion.bergeron.03 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 51 credits | |
+| sc2-01.motion.bergeron.04 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 50 credits | |
+| sc2-01.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 91 credits | |
+| sc2-01.opening.haldane.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026, 120 credits | |
+| sc2-01.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 80 credits | |
+| sc2-01.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 131 credits | |
+| sc2-01.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 98 credits | |
+| sc2-01.outcome.bergeron.01 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 160 credits | |
+| sc2-01.outcome.bergeron.02 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 143 credits | |
+| sc2-01.outcome.bergeron.03 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 184 credits | |
+| sc2-01.outcome.bergeron.04 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 221 credits | |
+| sc2-01.outcome.bergeron.05 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 142 credits | |
+| sc2-01.outcome.bergeron.06 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 4 December 2026, 126 credits | |
+| sc2-01.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 103 credits | |
+| sc2-01.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 80 credits | |
+| sc2-01.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 104 credits | |
+| sc2-01.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 120 credits | |
+| sc2-01.outcome.kris.01 (kris) | ElevenLabs voice "Hussein", eleven_v4 | 4 December 2026, 106 credits | |
+| sc2-01.outcome.kris.02 (kris) | ElevenLabs voice "Hussein", eleven_v4 | 4 December 2026, 87 credits | |
+| sc2-01.outcome.kris.03 (kris) | ElevenLabs voice "Hussein", eleven_v4 | 4 December 2026, 74 credits | |
+| sc2-01.outcome.toews.01 (toews) | ElevenLabs voice "chris", eleven_v4 | 4 December 2026, 84 credits | |
+| sc2-02.broken.dmitri.01 (dmitri) | ElevenLabs voice "Joe Scott", eleven_v4 | 4 December 2026, 166 credits | |
+| sc2-02.closing.claim.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 118 credits | |
+| sc2-02.closing.defence.01 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026, 124 credits | |
+| sc2-02.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 205 credits | |
+| sc2-02.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 143 credits | |
+| sc2-02.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 183 credits | |
+| sc2-02.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 161 credits | |
+| sc2-02.lead.anand.01 (anand) | ElevenLabs voice "Meena (the professor)", eleven_v4 | 4 December 2026, 102 credits | |
+| sc2-02.lead.dmitri.01 (dmitri) | ElevenLabs voice "Joe Scott", eleven_v4 | 4 December 2026, 106 credits | |
+| sc2-02.motion.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026, 127 credits | |
+| sc2-02.motion.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026, 51 credits | |
+| sc2-02.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 130 credits | |
+| sc2-02.opening.feist.01 (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026, 138 credits | |
+| sc2-02.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 57 credits | |
+| sc2-02.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 65 credits | |
+| sc2-02.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 147 credits | |
+| sc2-02.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 103 credits | |
+| sc2-02.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 65 credits | |
+| sc2-02.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 97 credits | |
+| sc2-02.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 74 credits | |
+| sc2-02.outcome.dmitri.01 (dmitri) | ElevenLabs voice "Joe Scott", eleven_v4 | 4 December 2026, 53 credits | |
+| sc2-02.outcome.dmitri.02 (dmitri) | ElevenLabs voice "Joe Scott", eleven_v4 | 4 December 2026, 62 credits | |
+| sc2-02.outcome.dmitri.03 (dmitri) | ElevenLabs voice "Joe Scott", eleven_v4 | 4 December 2026, 59 credits | |
+| sc2-02.outcome.haverly.01 (haverly) | ElevenLabs voice "Amy", eleven_v4 | 4 December 2026, 80 credits | |
+| sc2-02.outcome.okafor.01 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026, 225 credits | |
+| sc2-02.outcome.okafor.07 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026 | |
+| sc2-02.outcome.okafor.02 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026, 77 credits | |
+| sc2-02.outcome.okafor.03 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026, 220 credits | |
+| sc2-02.outcome.okafor.06 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026 | |
+| sc2-02.outcome.okafor.04 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026, 200 credits | |
+| sc2-02.outcome.okafor.05 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026 | |
+| stock.achari.hold (achari) | ElevenLabs voice "Anjali", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.achterberg.call.anand (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.achterberg.call.basaraba (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 23 credits | |
+| stock.achterberg.call.haverly (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 19 credits | |
+| stock.achterberg.call.ingersoll (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.achterberg.call.moffat (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.achterberg.call.osterberg (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.achterberg.call.rennert (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.achterberg.call.shaw (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 29 credits | |
+| stock.achterberg.call.whitcombe (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.ahlquist.hold (ahlquist) | ElevenLabs voice "Alden", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.anand.hold (anand) | ElevenLabs voice "Meena (the professor)", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.banerjee.hold (banerjee) | ElevenLabs voice "Nayna", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.basaraba.hold (basaraba) | ElevenLabs voice "Viktor", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.boyko.hold (boyko) | ElevenLabs voice "Chris", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.corrigan.hold (corrigan) | ElevenLabs voice "Sloane - Bold and Polished", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.crake.call.banerjee (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.crake.call.esterhazy (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 29 credits | |
+| stock.crake.call.mahoney (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 30 credits | |
+| stock.crake.call.pasichnyk (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 25 credits | |
+| stock.crake.call.toews (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.dmitri.hold (dmitri) | ElevenLabs voice "Joe Scott", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.duquette.call.benedek (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 29 credits | |
+| stock.duquette.call.fenwick (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.duquette.call.hask (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 30 credits | |
+| stock.duquette.call.kincaid (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.duquette.call.lindqvist (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.duquette.call.lou (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 13 credits | |
+| stock.duquette.call.odell (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 17 credits | |
+| stock.duquette.call.pask (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 17 credits | |
+| stock.duquette.call.sandhu (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.duquette.call.thiessen (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.esterhazy.hold (esterhazy) | ElevenLabs voice "Gregory", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.faraday.hold (faraday) | ElevenLabs voice "Soap", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.fenwick.hold (fenwick) | ElevenLabs voice "Dusty Miller", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.gretchen.hold (gretchen) | ElevenLabs voice "Storyteller Mom", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.haldane.call.gretchen (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.haldane.call.kris (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.halloran.hold (halloran) | ElevenLabs voice "Mike - Multi Trade Expert", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.haverly.hold (haverly) | ElevenLabs voice "Amy", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.holowka.hold (holowka) | ElevenLabs voice "Tony", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.ingersoll.hold (ingersoll) | ElevenLabs voice "Mister Gruff", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kasprzak.hold (kasprzak) | ElevenLabs voice "Jacob L. - Instructional & Tutorial", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kaur.hold (kaur) | ElevenLabs voice "Megha Chopra", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kavanagh.hold (kavanagh) | ElevenLabs voice "Christopher the Calm", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kincaid.hold (kincaid) | ElevenLabs voice "Tiffany", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kris.hold (kris) | ElevenLabs voice "Hussein", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.lavigne.hold (lavigne) | ElevenLabs voice "Cathy", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.lindqvist.hold (lindqvist) | ElevenLabs voice "Simone", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.mahoney.hold (mahoney) | ElevenLabs voice "American Iron", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marchand.hold (marchand) | ElevenLabs voice "Vincent W. Davis Voice", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marr.call.halloran (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.marr.call.marchand (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.marr.call.raskin (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.marr.call.sobczak (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.marr.call.thorvaldson (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.marr.call.tolliver (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.marr.rest.plaintiff (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 48 credits | |
+| stock.mulvaney.hold (mulvaney) | ElevenLabs voice "Seth", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.osterberg.hold (osterberg) | ElevenLabs voice "David", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.pasichnyk.hold (pasichnyk) | ElevenLabs voice "Lena - Relatable Mom", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.pask.hold (pask) | ElevenLabs voice "Alex", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.rennert.hold (rennert) | ElevenLabs voice "Mimi", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.sadowski.hold (sadowski) | ElevenLabs voice "Jacob W", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.sandhu.hold (sandhu) | ElevenLabs voice "Ash", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.shayla.hold (shayla) | ElevenLabs voice "Jill - Young Adult Fiction Audiobook", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.thiessen.hold (thiessen) | ElevenLabs voice "Laurie", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.toews.hold (toews) | ElevenLabs voice "chris", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.tolliver.hold (tolliver) | ElevenLabs voice "Grandpa Dave", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.tran.hold (tran) | ElevenLabs voice "Luke Nguyen", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.vukovic.hold (vukovic) | ElevenLabs voice "Yuli", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.whitcombe.hold (whitcombe) | ElevenLabs voice "Allison", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.wiebe.hold (wiebe) | ElevenLabs voice "Diego", eleven_v4 | 4 December 2026, 26 credits | |
+| s4-01a.broken.brecken.01 (brecken) | ElevenLabs voice "Brian - Deep, Resonant and Comforting", eleven_v4 | 4 December 2026, 148 credits | |
+| s4-01a.broken.marit.01 (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 150 credits | |
+| s4-01a.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 80 credits | |
+| s4-01a.intake.marit.01 (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 186 credits | |
+| s4-01a.intake.marit.02 (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 75 credits | |
+| s4-01a.lead.marit.01 (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 135 credits | |
+| s4-01a.motion.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 59 credits | |
+| s4-01a.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 209 credits | |
+| s4-01a.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 179 credits | |
+| s4-01a.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 132 credits | |
+| s4-01a.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 69 credits | |
+| s4-01a.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 64 credits | |
+| s4-01a.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 64 credits | |
+| s4-01a.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 60 credits | |
+| s4-01a.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 100 credits | |
+| s4-01a.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 193 credits | |
+| s4-01a.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 164 credits | |
+| s4-01a.outcome.fairweather.04 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 146 credits | |
+| s4-01a.outcome.marit.01 (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 86 credits | |
+| s4-01a.outcome.marit.02 (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 95 credits | |
+| s4-01a.outcome.marit.03 (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 43 credits | |
+| s4-01a.outcome.marit.04 (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 68 credits | |
+| s4-01b.broken.thackeray.01 (thackeray) | ElevenLabs voice "David - Podcast Host", eleven_v4 | 4 December 2026, 163 credits | |
+| s4-01b.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 125 credits | |
+| s4-01b.intake.sabourin.01 (sabourin) | ElevenLabs voice "Nina's voice", eleven_v4 | 4 December 2026, 132 credits | |
+| s4-01b.lead.sabourin.01 (sabourin) | ElevenLabs voice "Nina's voice", eleven_v4 | 4 December 2026, 107 credits | |
+| s4-01b.motion.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 43 credits | |
+| s4-01b.motion.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 225 credits | |
+| s4-01b.motion.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 124 credits | |
+| s4-01b.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 120 credits | |
+| s4-01b.outcome.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 87 credits | |
+| s4-01b.outcome.marr.02 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 116 credits | |
+| s4-01b.outcome.marr.03 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 71 credits | |
+| s4-01b.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 222 credits | |
+| s4-01b.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 148 credits | |
+| s4-01b.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 166 credits | |
+| s4-01b.outcome.sabourin.01 (sabourin) | ElevenLabs voice "Nina's voice", eleven_v4 | 4 December 2026, 77 credits | |
+| s4-01b.outcome.sabourin.02 (sabourin) | ElevenLabs voice "Nina's voice", eleven_v4 | 4 December 2026, 69 credits | |
+| s4-01b.outcome.sabourin.03 (sabourin) | ElevenLabs voice "Nina's voice", eleven_v4 | 4 December 2026, 58 credits | |
+| s4-02a.broken.delahunt.01 (delahunt) | ElevenLabs voice "Manny - Mature New Yorker", eleven_v4 | 4 December 2026, 139 credits | |
+| s4-02a.broken.mattila.01 (mattila) | ElevenLabs voice "Veda Sky – Fast Warm Customer Care Agent", eleven_v4 | 4 December 2026, 140 credits | |
+| s4-02a.broken.tessa.01 (tessa) | ElevenLabs voice "Nichole - Warm, Bright, Relaxed", eleven_v4 | 4 December 2026, 150 credits | |
+| s4-02a.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 102 credits | |
+| s4-02a.intake.tessa.01 (tessa) | ElevenLabs voice "Nichole - Warm, Bright, Relaxed", eleven_v4 | 4 December 2026, 121 credits | |
+| s4-02a.intake.tessa.02 (tessa) | ElevenLabs voice "Nichole - Warm, Bright, Relaxed", eleven_v4 | 4 December 2026, 113 credits | |
+| s4-02a.lead.tessa.01 (tessa) | ElevenLabs voice "Nichole - Warm, Bright, Relaxed", eleven_v4 | 4 December 2026, 139 credits | |
+| s4-02a.motion.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 70 credits | |
+| s4-02a.motion.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 184 credits | |
+| s4-02a.motion.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 214 credits | |
+| s4-02a.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 137 credits | |
+| s4-02a.outcome.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 90 credits | |
+| s4-02a.outcome.duquette.02 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 71 credits | |
+| s4-02a.outcome.duquette.03 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 70 credits | |
+| s4-02a.outcome.tessa.01 (tessa) | ElevenLabs voice "Nichole - Warm, Bright, Relaxed", eleven_v4 | 4 December 2026, 77 credits | |
+| s4-02a.outcome.tessa.02 (tessa) | ElevenLabs voice "Nichole - Warm, Bright, Relaxed", eleven_v4 | 4 December 2026, 73 credits | |
+| s4-02a.outcome.tessa.03 (tessa) | ElevenLabs voice "Nichole - Warm, Bright, Relaxed", eleven_v4 | 4 December 2026, 80 credits | |
+| s4-02a.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 67 credits | |
+| s4-02a.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 177 credits | |
+| s4-02a.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 107 credits | |
+| s4-02b.broken.lockhart.01 (lockhart) | ElevenLabs voice "Max", eleven_v4 | 4 December 2026, 167 credits | |
+| s4-02b.broken.okerlund.01 (okerlund) | ElevenLabs voice "Adam - Dominant, Firm", eleven_v4 | 4 December 2026, 220 credits | |
+| s4-02b.closing.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 135 credits | |
+| s4-02b.intake.lockhart.01 (lockhart) | ElevenLabs voice "Max", eleven_v4 | 4 December 2026, 123 credits | |
+| s4-02b.intake.lockhart.02 (lockhart) | ElevenLabs voice "Max", eleven_v4 | 4 December 2026, 132 credits | |
+| s4-02b.lead.lockhart.01 (lockhart) | ElevenLabs voice "Max", eleven_v4 | 4 December 2026, 166 credits | |
+| s4-02b.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 242 credits | |
+| s4-02b.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 165 credits | |
+| s4-02b.motion.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 63 credits | |
+| s4-02b.opening.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 192 credits | |
+| s4-02b.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 291 credits | |
+| s4-02b.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 130 credits | |
+| s4-02b.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 93 credits | |
+| s4-02b.outcome.lockhart.01 (lockhart) | ElevenLabs voice "Max", eleven_v4 | 4 December 2026, 97 credits | |
+| s4-02b.outcome.lockhart.02 (lockhart) | ElevenLabs voice "Max", eleven_v4 | 4 December 2026, 97 credits | |
+| s4-02b.outcome.lockhart.03 (lockhart) | ElevenLabs voice "Max", eleven_v4 | 4 December 2026, 114 credits | |
+| s4-02b.outcome.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 105 credits | |
+| s4-02b.outcome.strand.02 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 89 credits | |
+| s4-02b.outcome.strand.03 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 64 credits | |
+| s4-03a.broken.ekholm.01 (ekholm) | ElevenLabs voice "Aaron - Educational", eleven_v4 | 4 December 2026, 187 credits | |
+| s4-03a.broken.jasper.01 (jasper) | ElevenLabs voice "Michael Bruce Currie", eleven_v4 | 4 December 2026, 172 credits | |
+| s4-03a.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 125 credits | |
+| s4-03a.intake.jasper.01 (jasper) | ElevenLabs voice "Michael Bruce Currie", eleven_v4 | 4 December 2026, 139 credits | |
+| s4-03a.intake.jasper.02 (jasper) | ElevenLabs voice "Michael Bruce Currie", eleven_v4 | 4 December 2026, 89 credits | |
+| s4-03a.lead.jasper.01 (jasper) | ElevenLabs voice "Michael Bruce Currie", eleven_v4 | 4 December 2026, 165 credits | |
+| s4-03a.motion.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 63 credits | |
+| s4-03a.motion.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 185 credits | |
+| s4-03a.motion.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 190 credits | |
+| s4-03a.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 156 credits | |
+| s4-03a.outcome.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 91 credits | |
+| s4-03a.outcome.achterberg.02 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 73 credits | |
+| s4-03a.outcome.achterberg.03 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 84 credits | |
+| s4-03a.outcome.jasper.01 (jasper) | ElevenLabs voice "Michael Bruce Currie", eleven_v4 | 4 December 2026, 95 credits | |
+| s4-03a.outcome.jasper.02 (jasper) | ElevenLabs voice "Michael Bruce Currie", eleven_v4 | 4 December 2026, 93 credits | |
+| s4-03a.outcome.jasper.03 (jasper) | ElevenLabs voice "Michael Bruce Currie", eleven_v4 | 4 December 2026, 84 credits | |
+| s4-03a.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 70 credits | |
+| s4-03a.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 182 credits | |
+| s4-03a.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 141 credits | |
+| s4-03b.broken.greer.01 (greer) | ElevenLabs voice "Maryanne", eleven_v4 | 4 December 2026, 134 credits | |
+| s4-03b.broken.klassen.01 (klassen) | ElevenLabs voice "Carri Wohlwend", eleven_v4 | 4 December 2026, 143 credits | |
+| s4-03b.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 134 credits | |
+| s4-03b.intake.greer.01 (greer) | ElevenLabs voice "Maryanne", eleven_v4 | 4 December 2026, 134 credits | |
+| s4-03b.lead.greer.01 (greer) | ElevenLabs voice "Maryanne", eleven_v4 | 4 December 2026, 128 credits | |
+| s4-03b.motion.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 52 credits | |
+| s4-03b.motion.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 238 credits | |
+| s4-03b.motion.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 217 credits | |
+| s4-03b.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 150 credits | |
+| s4-03b.outcome.greer.01 (greer) | ElevenLabs voice "Maryanne", eleven_v4 | 4 December 2026, 106 credits | |
+| s4-03b.outcome.greer.02 (greer) | ElevenLabs voice "Maryanne", eleven_v4 | 4 December 2026, 83 credits | |
+| s4-03b.outcome.greer.03 (greer) | ElevenLabs voice "Maryanne", eleven_v4 | 4 December 2026, 67 credits | |
+| s4-03b.outcome.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 98 credits | |
+| s4-03b.outcome.marr.02 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 70 credits | |
+| s4-03b.outcome.marr.03 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 80 credits | |
+| s4-03b.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 205 credits | |
+| s4-03b.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 135 credits | |
+| s4-03b.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 200 credits | |
+| s4-04a.broken.len.01 (len) | ElevenLabs voice "Jesse - Meditative", eleven_v4 | 4 December 2026, 140 credits | |
+| s4-04a.broken.saskia.01 (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 107 credits | |
+| s4-04a.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 92 credits | |
+| s4-04a.intake.saskia.01 (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 142 credits | |
+| s4-04a.intake.saskia.02 (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 74 credits | |
+| s4-04a.lead.saskia.01 (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 137 credits | |
+| s4-04a.motion.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 49 credits | |
+| s4-04a.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 182 credits | |
+| s4-04a.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 216 credits | |
+| s4-04a.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 138 credits | |
+| s4-04a.outcome.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 89 credits | |
+| s4-04a.outcome.duquette.02 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 82 credits | |
+| s4-04a.outcome.duquette.03 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 52 credits | |
+| s4-04a.outcome.duquette.04 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 40 credits | |
+| s4-04a.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 138 credits | |
+| s4-04a.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 168 credits | |
+| s4-04a.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 163 credits | |
+| s4-04a.outcome.fairweather.04 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 80 credits | |
+| s4-04a.outcome.saskia.01 (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 67 credits | |
+| s4-04a.outcome.saskia.02 (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 77 credits | |
+| s4-04a.outcome.saskia.03 (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 77 credits | |
+| s4-04a.outcome.saskia.04 (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 76 credits | |
+| s4-04b.broken.gaetan.01 (gaetan) | ElevenLabs voice "Jeff - Narrator", eleven_v4 | 4 December 2026, 169 credits | |
+| s4-04b.broken.remi.01 (remi) | ElevenLabs voice "Sam", eleven_v4 | 4 December 2026, 119 credits | |
+| s4-04b.closing.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 110 credits | |
+| s4-04b.intake.remi.01 (remi) | ElevenLabs voice "Sam", eleven_v4 | 4 December 2026, 97 credits | |
+| s4-04b.intake.remi.02 (remi) | ElevenLabs voice "Sam", eleven_v4 | 4 December 2026, 109 credits | |
+| s4-04b.lead.remi.01 (remi) | ElevenLabs voice "Sam", eleven_v4 | 4 December 2026, 135 credits | |
+| s4-04b.motion.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 208 credits | |
+| s4-04b.motion.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 233 credits | |
+| s4-04b.motion.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 48 credits | |
+| s4-04b.opening.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 102 credits | |
+| s4-04b.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 251 credits | |
+| s4-04b.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 129 credits | |
+| s4-04b.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 160 credits | |
+| s4-04b.outcome.remi.01 (remi) | ElevenLabs voice "Sam", eleven_v4 | 4 December 2026, 83 credits | |
+| s4-04b.outcome.remi.02 (remi) | ElevenLabs voice "Sam", eleven_v4 | 4 December 2026, 76 credits | |
+| s4-04b.outcome.remi.03 (remi) | ElevenLabs voice "Sam", eleven_v4 | 4 December 2026, 90 credits | |
+| s4-04b.outcome.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 97 credits | |
+| s4-04b.outcome.strand.02 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 84 credits | |
+| s4-04b.outcome.strand.03 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 100 credits | |
+| s4-05a.broken.kari.01 (kari) | ElevenLabs voice "Clara Louise - Clear, intimate, warm", eleven_v4 | 4 December 2026, 98 credits | |
+| s4-05a.broken.rutger.01 (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 160 credits | |
+| s4-05a.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 103 credits | |
+| s4-05a.intake.rutger.01 (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 162 credits | |
+| s4-05a.intake.rutger.02 (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 100 credits | |
+| s4-05a.lead.rutger.01 (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 135 credits | |
+| s4-05a.motion.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 44 credits | |
+| s4-05a.motion.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 79 credits | |
+| s4-05a.motion.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 208 credits | |
+| s4-05a.motion.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 207 credits | |
+| s4-05a.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 143 credits | |
+| s4-05a.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 125 credits | |
+| s4-05a.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 62 credits | |
+| s4-05a.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 53 credits | |
+| s4-05a.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 78 credits | |
+| s4-05a.outcome.rutger.01 (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 82 credits | |
+| s4-05a.outcome.rutger.02 (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 101 credits | |
+| s4-05a.outcome.rutger.03 (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 64 credits | |
+| s4-05a.outcome.rutger.04 (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 84 credits | |
+| s4-05a.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 114 credits | |
+| s4-05a.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 163 credits | |
+| s4-05a.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 157 credits | |
+| s4-05a.outcome.venn.04 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 120 credits | |
+| s4-05b.broken.calla.01 (calla) | ElevenLabs voice "Amelia", eleven_v4 | 4 December 2026, 112 credits | |
+| s4-05b.broken.hartigan.01 (hartigan) | ElevenLabs voice "Big Jim Edwards", eleven_v4 | 4 December 2026, 141 credits | |
+| s4-05b.closing.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 131 credits | |
+| s4-05b.intake.calla.01 (calla) | ElevenLabs voice "Amelia", eleven_v4 | 4 December 2026, 129 credits | |
+| s4-05b.intake.calla.02 (calla) | ElevenLabs voice "Amelia", eleven_v4 | 4 December 2026, 146 credits | |
+| s4-05b.lead.calla.01 (calla) | ElevenLabs voice "Amelia", eleven_v4 | 4 December 2026, 115 credits | |
+| s4-05b.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 177 credits | |
+| s4-05b.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 151 credits | |
+| s4-05b.motion.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 70 credits | |
+| s4-05b.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 144 credits | |
+| s4-05b.outcome.calla.01 (calla) | ElevenLabs voice "Amelia", eleven_v4 | 4 December 2026, 115 credits | |
+| s4-05b.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 263 credits | |
+| s4-05b.outcome.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 118 credits | |
+| sc2-02.motion.okafor.03 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026, 68 credits | |
+| sc2-02.motion.okafor.04 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 4 December 2026, 77 credits | |
+| stock.achterberg.call.ekholm (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 19 credits | |
+| stock.achterberg.call.isla (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 19 credits | |
+| stock.achterberg.call.pryor (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.achterberg.call.sokol (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 19 credits | |
+| stock.belisle.hold (belisle) | ElevenLabs voice "A. Michael Smith - iDJMic", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.bello.hold (bello) | ElevenLabs voice "Mama Adunni - Warm Nigerian Storyteller", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.boateng.hold (boateng) | ElevenLabs voice "funmi caim and friendly", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.brecken.hold (brecken) | ElevenLabs voice "Brian - Deep, Resonant and Comforting", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.crake.call.brecken (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.crake.call.engquist (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.crake.call.imrie (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 19 credits | |
+| stock.crake.call.kari (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.crake.call.paskal (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.crake.call.pasternak (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 23 credits | |
+| stock.crake.call.prystupa (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 25 credits | |
+| stock.crake.call.wenzel (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 31 credits | |
+| stock.delahunt.hold (delahunt) | ElevenLabs voice "Manny - Mature New Yorker", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.denis.hold (denis) | ElevenLabs voice "Ford", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.duquette.call.delahunt (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 33 credits | |
+| stock.duquette.call.iskander (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.duquette.call.len (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 19 credits | |
+| stock.duquette.call.mabry (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 27 credits | |
+| stock.duquette.call.mattila (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 29 credits | |
+| stock.duquette.call.ostrowski (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.duquette.call.rezaei (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 25 credits | |
+| stock.ebbels.hold (ebbels) | ElevenLabs voice "Callah- Calm & Social Media Friendly", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.ekholm.hold (ekholm) | ElevenLabs voice "Aaron - Educational", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.engquist.hold (engquist) | ElevenLabs voice "Justin - Narration, YouTube, Audiobooks", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.feist.call.dmitri (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.feist.call.shayla (feist) | ElevenLabs voice "Kathryn - Pro, Warm, Intelligent", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.fenske.hold (fenske) | ElevenLabs voice "Cainin voice", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.gaetan.hold (gaetan) | ElevenLabs voice "Jeff - Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.greer.hold (greer) | ElevenLabs voice "Maryanne", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.imrie.hold (imrie) | ElevenLabs voice "Gerard", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.iskander.hold (iskander) | ElevenLabs voice "Bryan - Calm, Warm Tech Explainer", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.isla.hold (isla) | ElevenLabs voice "Sweet Ivy", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.jasper.hold (jasper) | ElevenLabs voice "Michael Bruce Currie", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kari.hold (kari) | ElevenLabs voice "Clara Louise - Clear, intimate, warm", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.klassen.hold (klassen) | ElevenLabs voice "Carri Wohlwend", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kovach.hold (kovach) | ElevenLabs voice "Petr - Mature Russian-accented English", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.kyla.hold (kyla) | ElevenLabs voice "Elodie - Bubbly & Upbeat Social Media", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.lakhani.hold (lakhani) | ElevenLabs voice "Naresh - Calm and Corporate", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.len.hold (len) | ElevenLabs voice "Jesse - Meditative", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.lockhart.hold (lockhart) | ElevenLabs voice "Max", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.mabry.hold (mabry) | ElevenLabs voice "Hoa - Warm, Natural & Engaging Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.maeve.hold (maeve) | ElevenLabs voice "Katie - Expressive Audiobook Storyteller", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marit.hold (marit) | ElevenLabs voice "Sarah - Mature, Reassuring, Confident", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marr.call.ebbels (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.marr.call.klassen (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.marr.call.quenneville (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 31 credits | |
+| stock.marr.call.thackeray (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 27 credits | |
+| stock.marr.call.thursby (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 27 credits | |
+| stock.marr.call.voth (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.mattila.hold (mattila) | ElevenLabs voice "Veda Sky – Fast Warm Customer Care Agent", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.nyambura.hold (nyambura) | ElevenLabs voice "Sunshine", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.nyquist.hold (nyquist) | ElevenLabs voice "Paul - Calm Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.oduro.hold (oduro) | ElevenLabs voice "AmaraUg - Calm and Educative", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.okerlund.hold (okerlund) | ElevenLabs voice "Adam - Dominant, Firm", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.opal.hold (opal) | ElevenLabs voice "Tracey", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.ostrowski.hold (ostrowski) | ElevenLabs voice "Darren - Calm, Friendly, Warm", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.paskal.hold (paskal) | ElevenLabs voice "Alice", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.pasternak.hold (pasternak) | ElevenLabs voice "Natasha - Russian Accent", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.petley.hold (petley) | ElevenLabs voice "Vikky - Meditative", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.pryor.hold (pryor) | ElevenLabs voice "Dovvy west coast Canada/USA", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.prystupa.hold (prystupa) | ElevenLabs voice "Jon Peters - Confident, Gravely, Old", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.quenneville.hold (quenneville) | ElevenLabs voice "Owen - Calm, Trustworthy Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.rahimi.hold (rahimi) | ElevenLabs voice "Romana", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.remi.hold (remi) | ElevenLabs voice "Sam", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.rezaei.hold (rezaei) | ElevenLabs voice "Hassan (Pro) - Warm and patient", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.rusk.hold (rusk) | ElevenLabs voice "Russell Brooks Thriller Author", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.rutger.hold (rutger) | ElevenLabs voice "Jim R - Thriller Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.sabourin.hold (sabourin) | ElevenLabs voice "Nina's voice", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.saskia.hold (saskia) | ElevenLabs voice "Bella - Audio Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.sokol.hold (sokol) | ElevenLabs voice "Founder lisa", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.strand.call.gaetan (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.strand.call.okerlund (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.strand.call.petley (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 20 credits | |
+| stock.strand.call.thibert (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 24 credits | |
+| stock.strand.call.thorburn (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.strand.call.vasko (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.tessa.hold (tessa) | ElevenLabs voice "Nichole - Warm, Bright, Relaxed", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.thackeray.hold (thackeray) | ElevenLabs voice "David - Podcast Host", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.thibert.hold (thibert) | ElevenLabs voice "Celeste AI Voice", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.thorburn.hold (thorburn) | ElevenLabs voice "Brian McManaman", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.thursby.hold (thursby) | ElevenLabs voice "Sheldon - Authoritative & Confident", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.vasko.hold (vasko) | ElevenLabs voice "Ted X - Crisp, Modern Commercial & Ad", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.voth.hold (voth) | ElevenLabs voice "Johnny B - Mature Male Calm Confident", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.wenzel.hold (wenzel) | ElevenLabs voice "Carrie: Fun and Professional", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.wojcik.hold (wojcik) | ElevenLabs voice "Brett - Clear Articulate Intelligent", eleven_v4 | 4 December 2026, 26 credits | |
+| s4-05b.outcome.calla.02 (calla) | ElevenLabs voice "Amelia", eleven_v4 | 4 December 2026, 75 credits | |
+| s4-05b.outcome.calla.03 (calla) | ElevenLabs voice "Amelia", eleven_v4 | 4 December 2026, 90 credits | |
+| s4-05b.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 146 credits | |
+| s4-05b.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 251 credits | |
+| s4-05b.outcome.marr.02 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 88 credits | |
+| s4-05b.outcome.marr.03 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 93 credits | |
+| s4-06a.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 160 credits | |
+| s4-06a.dissent.holmgren.01 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 173 credits | |
+| s4-06a.dissent.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 181 credits | |
+| s4-06a.intake.luc.01 (luc) | ElevenLabs voice "Dante", eleven_v4 | 4 December 2026, 152 credits | |
+| s4-06a.intake.luc.02 (luc) | ElevenLabs voice "Dante", eleven_v4 | 4 December 2026, 143 credits | |
+| s4-06a.lead.luc.01 (luc) | ElevenLabs voice "Dante", eleven_v4 | 4 December 2026, 124 credits | |
+| s4-06a.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 133 credits | |
+| s4-06a.outcome.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 105 credits | |
+| s4-06a.outcome.achterberg.02 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 86 credits | |
+| s4-06a.outcome.achterberg.03 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 83 credits | |
+| s4-06a.outcome.luc.01 (luc) | ElevenLabs voice "Dante", eleven_v4 | 4 December 2026, 102 credits | |
+| s4-06a.outcome.luc.02 (luc) | ElevenLabs voice "Dante", eleven_v4 | 4 December 2026, 114 credits | |
+| s4-06a.outcome.luc.03 (luc) | ElevenLabs voice "Dante", eleven_v4 | 4 December 2026, 90 credits | |
+| s4-06a.outcome.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 114 credits | |
+| s4-06a.outcome.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 171 credits | |
+| s4-06a.outcome.strathearn.03 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 47 credits | |
+| s4-08a.outcome.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026 | |
+| s4-06a.question.holmgren.01 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 192 credits | |
+| s4-06a.question.holmgren.02 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 116 credits | |
+| s4-06a.question.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 104 credits | |
+| s4-06a.question.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 145 credits | |
+| s4-06b.closing.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 140 credits | |
+| s4-06b.dissent.kalsi.01 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 188 credits | |
+| s4-06b.dissent.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 161 credits | |
+| s4-06b.intake.gilles.01 (gilles) | ElevenLabs voice "Al Farmer professional voice clone", eleven_v4 | 4 December 2026, 127 credits | |
+| s4-06b.intake.gilles.02 (gilles) | ElevenLabs voice "Al Farmer professional voice clone", eleven_v4 | 4 December 2026, 118 credits | |
+| s4-06b.lead.gilles.01 (gilles) | ElevenLabs voice "Al Farmer professional voice clone", eleven_v4 | 4 December 2026, 102 credits | |
+| s4-06b.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 144 credits | |
+| s4-06b.outcome.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 119 credits | |
+| s4-06b.outcome.duquette.02 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 86 credits | |
+| s4-06b.outcome.duquette.03 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 87 credits | |
+| s4-06b.outcome.gilles.01 (gilles) | ElevenLabs voice "Al Farmer professional voice clone", eleven_v4 | 4 December 2026, 53 credits | |
+| s4-06b.outcome.gilles.02 (gilles) | ElevenLabs voice "Al Farmer professional voice clone", eleven_v4 | 4 December 2026, 101 credits | |
+| s4-06b.outcome.gilles.03 (gilles) | ElevenLabs voice "Al Farmer professional voice clone", eleven_v4 | 4 December 2026, 69 credits | |
+| s4-06b.outcome.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 46 credits | |
+| s4-06b.outcome.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 134 credits | |
+| s4-06b.outcome.strathearn.03 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 79 credits | |
+| s4-06b.question.kalsi.01 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 94 credits | |
+| s4-06b.question.kalsi.02 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 108 credits | |
+| s4-06b.question.kalsi.03 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 76 credits | |
+| s4-06b.question.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 95 credits | |
+| s4-06b.question.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 109 credits | |
+| s4-07a.broken.rusnak.01 (rusnak) | ElevenLabs voice "Frederick - Old Gnarly Narrator", eleven_v4 | 4 December 2026, 209 credits | |
+| s4-07a.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 187 credits | |
+| s4-07a.dissent.holmgren.01 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 179 credits | |
+| s4-07a.dissent.kalsi.01 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 174 credits | |
+| s4-07a.intake.gaudry.01 (gaudry) | ElevenLabs voice "Don Boucher", eleven_v4 | 4 December 2026, 203 credits | |
+| s4-07a.intake.gaudry.02 (gaudry) | ElevenLabs voice "Don Boucher", eleven_v4 | 4 December 2026, 100 credits | |
+| s4-07a.lead.gaudry.01 (gaudry) | ElevenLabs voice "Don Boucher", eleven_v4 | 4 December 2026, 167 credits | |
+| s4-07a.motion.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 70 credits | |
+| s4-07a.motion.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 45 credits | |
+| s4-07a.motion.holmgren.01 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 132 credits | |
+| s4-07a.motion.holmgren.02 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 172 credits | |
+| s4-07a.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 163 credits | |
+| s4-07a.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 79 credits | |
+| s4-07a.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 95 credits | |
+| s4-07a.outcome.gaudry.01 (gaudry) | ElevenLabs voice "Don Boucher", eleven_v4 | 4 December 2026, 149 credits | |
+| s4-07a.outcome.gaudry.02 (gaudry) | ElevenLabs voice "Don Boucher", eleven_v4 | 4 December 2026, 176 credits | |
+| s4-07a.outcome.holmgren.01 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 119 credits | |
+| s4-07a.outcome.holmgren.02 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 47 credits | |
+| s4-07a.question.holmgren.01 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 128 credits | |
+| s4-07a.question.holmgren.02 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 118 credits | |
+| s4-07a.question.kalsi.01 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 117 credits | |
+| s4-07a.question.kalsi.02 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 123 credits | |
+| s4-07a.question.kalsi.03 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 97 credits | |
+| s4-07b.closing.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 241 credits | |
+| s4-07b.dissent.holmgren.01 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 146 credits | |
+| s4-07b.dissent.kalsi.01 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 192 credits | |
+| s4-07b.dissent.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 181 credits | |
+| s4-07b.intake.babineau.01 (babineau) | ElevenLabs voice "Deborah - Trustworthy, confident", eleven_v4 | 4 December 2026, 139 credits | |
+| s4-07b.intake.babineau.02 (babineau) | ElevenLabs voice "Deborah - Trustworthy, confident", eleven_v4 | 4 December 2026, 82 credits | |
+| s4-07b.lead.babineau.01 (babineau) | ElevenLabs voice "Deborah - Trustworthy, confident", eleven_v4 | 4 December 2026, 157 credits | |
+| s4-07b.opening.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 174 credits | |
+| s4-07b.outcome.babineau.01 (babineau) | ElevenLabs voice "Deborah - Trustworthy, confident", eleven_v4 | 4 December 2026, 108 credits | |
+| s4-07b.outcome.babineau.02 (babineau) | ElevenLabs voice "Deborah - Trustworthy, confident", eleven_v4 | 4 December 2026, 112 credits | |
+| s4-07b.outcome.babineau.03 (babineau) | ElevenLabs voice "Deborah - Trustworthy, confident", eleven_v4 | 4 December 2026, 150 credits | |
+| s4-07b.outcome.strand.01 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 140 credits | |
+| s4-07b.outcome.strand.02 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 126 credits | |
+| s4-07b.outcome.strand.03 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 4 December 2026, 120 credits | |
+| s4-07b.outcome.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 106 credits | |
+| s4-07b.outcome.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 103 credits | |
+| s4-07b.outcome.strathearn.03 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 54 credits | |
+| s4-07b.question.holmgren.01 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 155 credits | |
+| s4-07b.question.holmgren.02 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 124 credits | |
+| s4-07b.question.kalsi.01 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 165 credits | |
+| s4-07b.question.kalsi.02 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 88 credits | |
+| s4-07b.question.kalsi.03 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 74 credits | |
+| s4-07b.question.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 157 credits | |
+| s4-07b.question.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 131 credits | |
+| s4-08a.broken.hask.01 (hask) | ElevenLabs voice "Henry - Conversational, authoritative.", eleven_v4 | 4 December 2026, 280 credits | |
+| s4-08a.broken.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 211 credits | |
+| s4-08a.closing.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 198 credits | |
+| s4-08a.dissent.kalsi.01 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 139 credits | |
+| s4-08a.dissent.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 153 credits | |
+| s4-08a.intake.darnell.01 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026, 204 credits | |
+| s4-08a.intake.darnell.02 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026, 102 credits | |
+| s4-08a.lead.darnell.01 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026, 172 credits | |
+| s4-08a.motion.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 120 credits | |
+| s4-08a.motion.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 25 credits | |
+| s4-08a.motion.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 177 credits | |
+| s4-08a.motion.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 160 credits | |
+| s4-08a.opening.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 158 credits | |
+| s4-08a.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 192 credits | |
+| s4-08a.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 143 credits | |
+| s4-08a.outcome.darnell.01 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026, 164 credits | |
+| s4-08a.outcome.darnell.02 (darnell) | ElevenLabs voice "Alaric - Intense and Measured", eleven_v4 | 4 December 2026, 171 credits | |
+| s4-08a.outcome.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 127 credits | |
+| s4-08a.question.kalsi.01 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 138 credits | |
+| s4-08a.question.kalsi.02 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 133 credits | |
+| s4-08a.question.kalsi.03 (kalsi) | ElevenLabs voice "Ashok - Steady and Resonant", eleven_v4 | 4 December 2026, 101 credits | |
+| s4-08a.question.strathearn.01 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 115 credits | |
+| s4-08a.question.strathearn.02 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 121 credits | |
+| s4-08b.broken.hask.01 (hask) | ElevenLabs voice "Henry - Conversational, authoritative.", eleven_v4 | 4 December 2026, 240 credits | |
+| s4-08b.broken.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 207 credits | |
+| s4-08b.closing.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 137 credits | |
+| s4-08b.intake.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 95 credits | |
+| s4-08b.intake.reyes.02 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 174 credits | |
+| s4-08b.lead.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 143 credits | |
+| s4-08b.motion.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 85 credits | |
+| s4-08b.motion.achterberg.02 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 28 credits | |
+| s4-08b.motion.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 236 credits | |
+| s4-08b.motion.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 165 credits | |
+| s4-08b.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 155 credits | |
+| s4-08b.outcome.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 146 credits | |
+| s4-08b.outcome.achterberg.02 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 105 credits | |
+| s4-08b.outcome.achterberg.03 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 91 credits | |
+| s4-08b.outcome.achterberg.04 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 128 credits | |
+| s4-08b.outcome.reyes.01 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 143 credits | |
+| s4-08b.outcome.reyes.02 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 134 credits | |
+| s4-08b.outcome.reyes.03 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 95 credits | |
+| s4-08b.outcome.reyes.04 (reyes) | ElevenLabs voice "Matthew - Calm Canadian", eleven_v4 | 4 December 2026, 135 credits | |
+| s4-08b.outcome.venn.01 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 127 credits | |
+| s4-08b.outcome.venn.02 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 179 credits | |
+| s4-08b.outcome.venn.03 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 159 credits | |
+| s4-08b.outcome.venn.04 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 4 December 2026, 130 credits | |
+| sc3-01.broken.arlen.01 (arlen) | ElevenLabs voice "Justin (friendly midwest)", eleven_v4 | 4 December 2026, 201 credits | |
+| sc3-01.closing.claim.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 157 credits | |
+| sc3-01.closing.defence.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 171 credits | |
+| sc3-01.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 141 credits | |
+| sc3-01.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 238 credits | |
+| sc3-01.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 137 credits | |
+| sc3-01.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 220 credits | |
+| sc3-01.lead.arlen.01 (arlen) | ElevenLabs voice "Justin (friendly midwest)", eleven_v4 | 4 December 2026, 104 credits | |
+| sc3-01.lead.lukas.01 (lukas) | ElevenLabs voice "Jojo", eleven_v4 | 4 December 2026, 98 credits | |
+| sc3-01.motion.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 89 credits | |
+| sc3-01.motion.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 83 credits | |
+| sc3-01.motion.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 90 credits | |
+| sc3-01.motion.fairweather.04 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 113 credits | |
+| sc3-01.opening.duquette.01 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 167 credits | |
+| sc3-01.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 146 credits | |
+| sc3-01.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 97 credits | |
+| sc3-01.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 88 credits | |
+| sc3-01.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 85 credits | |
+| sc3-01.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 95 credits | |
+| sc3-01.outcome.arlen.01 (arlen) | ElevenLabs voice "Justin (friendly midwest)", eleven_v4 | 4 December 2026, 121 credits | |
+| sc3-01.outcome.arlen.02 (arlen) | ElevenLabs voice "Justin (friendly midwest)", eleven_v4 | 4 December 2026, 97 credits | |
+| sc3-01.outcome.arlen.03 (arlen) | ElevenLabs voice "Justin (friendly midwest)", eleven_v4 | 4 December 2026, 93 credits | |
+| sc3-01.outcome.arlen.04 (arlen) | ElevenLabs voice "Justin (friendly midwest)", eleven_v4 | 4 December 2026, 72 credits | |
+| sc3-01.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 94 credits | |
+| sc3-01.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 104 credits | |
+| sc3-01.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 117 credits | |
+| sc3-01.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 152 credits | |
+| sc3-01.outcome.crake.05 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 88 credits | |
+| sc3-01.outcome.fairweather.01 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 74 credits | |
+| sc3-01.outcome.fairweather.08 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026 | |
+| sc3-01.outcome.fairweather.02 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 146 credits | |
+| sc3-01.outcome.fairweather.06 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026 | |
+| sc3-01.outcome.fairweather.03 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 114 credits | |
+| sc3-01.outcome.fairweather.04 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 137 credits | |
+| sc3-01.outcome.fairweather.05 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026 | |
+| sc3-01.outcome.fairweather.07 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 4 December 2026, 118 credits | |
+| sc3-01.outcome.lukas.01 (lukas) | ElevenLabs voice "Jojo", eleven_v4 | 4 December 2026, 86 credits | |
+| sc3-02.broken.devin.01 (devin) | ElevenLabs voice "Jace", eleven_v4 | 4 December 2026, 198 credits | |
+| sc3-02.closing.claim.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 140 credits | |
+| sc3-02.closing.defence.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026, 154 credits | |
+| sc3-02.intake.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 137 credits | |
+| sc3-02.intake.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 271 credits | |
+| sc3-02.intake.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 127 credits | |
+| sc3-02.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 200 credits | |
+| sc3-02.lead.devin.01 (devin) | ElevenLabs voice "Jace", eleven_v4 | 4 December 2026, 99 credits | |
+| sc3-02.lead.verna.01 (verna) | ElevenLabs voice "The Michelle", eleven_v4 | 4 December 2026, 78 credits | |
+| sc3-02.motion.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 101 credits | |
+| sc3-02.motion.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 113 credits | |
+| sc3-02.motion.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 99 credits | |
+| sc3-02.motion.rao.04 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 83 credits | |
+| sc3-02.opening.achterberg.01 (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 145 credits | |
+| sc3-02.opening.haldane.01 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026, 187 credits | |
+| sc3-02.outcome.amadi.01 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 84 credits | |
+| sc3-02.outcome.amadi.02 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 113 credits | |
+| sc3-02.outcome.amadi.03 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 107 credits | |
+| sc3-02.outcome.amadi.04 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 4 December 2026, 121 credits | |
+| sc3-02.outcome.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 90 credits | |
+| sc3-02.outcome.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 106 credits | |
+| sc3-02.outcome.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 117 credits | |
+| sc3-02.outcome.crake.04 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 102 credits | |
+| sc3-02.outcome.crake.05 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 99 credits | |
+| sc3-02.outcome.devin.01 (devin) | ElevenLabs voice "Jace", eleven_v4 | 4 December 2026, 130 credits | |
+| sc3-02.outcome.devin.02 (devin) | ElevenLabs voice "Jace", eleven_v4 | 4 December 2026, 70 credits | |
+| sc3-02.outcome.devin.03 (devin) | ElevenLabs voice "Jace", eleven_v4 | 4 December 2026, 58 credits | |
+| sc3-02.outcome.rao.01 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 63 credits | |
+| sc3-02.outcome.rao.08 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026 | |
+| sc3-02.outcome.rao.02 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 143 credits | |
+| sc3-02.outcome.rao.06 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026 | |
+| sc3-02.outcome.rao.03 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 120 credits | |
+| sc3-02.outcome.rao.04 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 139 credits | |
+| sc3-02.outcome.rao.05 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026 | |
+| sc3-02.outcome.rao.07 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 108 credits | |
+| sc3-02.outcome.rao.09 (rao) | ElevenLabs voice "Kayleigh - Poised Tech Tutorial Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| sc3-02.outcome.verna.01 (verna) | ElevenLabs voice "The Michelle", eleven_v4 | 4 December 2026, 133 credits | |
+| sc3-02.outcome.verna.02 (verna) | ElevenLabs voice "The Michelle", eleven_v4 | 4 December 2026, 60 credits | |
+| stock.achterberg.call.hask (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 30 credits | |
+| stock.achterberg.call.mercredi (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 23 credits | |
+| stock.achterberg.call.mirza (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 39 credits | |
+| stock.achterberg.call.nkemelu (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.achterberg.call.verna (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.achterberg.rest.defence (achterberg) | ElevenLabs voice "Bill - Wise, Mature, Balanced", eleven_v4 | 4 December 2026, 46 credits | |
+| stock.arlen.hold (arlen) | ElevenLabs voice "Justin (friendly midwest)", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.calla.hold (calla) | ElevenLabs voice "Amelia", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.crake.call.rusnak (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.crake.rest.defence (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026, 46 credits | |
+| stock.devin.hold (devin) | ElevenLabs voice "Jace", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.duquette.call.lukas (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.duquette.call.odegaard (duquette) | ElevenLabs voice "Jae", eleven_v4 | 4 December 2026, 32 credits | |
+| stock.elaine.hold (elaine) | ElevenLabs voice "Sandra - Warm & Soothing", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.ferro.hold (ferro) | ElevenLabs voice "Victor - Soothing and Clear Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.gallant.hold (gallant) | ElevenLabs voice "Georgette", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.haldane.call.devin (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.haldane.call.oskar (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.hartigan.hold (hartigan) | ElevenLabs voice "Big Jim Edwards", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.hennessey.hold (hennessey) | ElevenLabs voice "Nicole-Natural Narrative and Audiobook", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.holmgren.cutOff (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 55 credits | |
+| stock.holmgren.cutOff.t2 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 55 credits | |
+| stock.holmgren.cutOff.t3 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 55 credits | |
+| stock.holmgren.overruled (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.holmgren.overruled.t2 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.holmgren.overruled.t3 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.holmgren.recess (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 56 credits | |
+| stock.holmgren.recess.t2 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 56 credits | |
+| stock.holmgren.recess.t3 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 56 credits | |
+| stock.holmgren.sustained (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 52 credits | |
+| stock.holmgren.sustained.t2 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 52 credits | |
+| stock.holmgren.sustained.t3 (holmgren) | ElevenLabs voice "Father Ambrose", eleven_v4 | 4 December 2026, 52 credits | |
+| stock.lukas.hold (lukas) | ElevenLabs voice "Jojo", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marr.call.arlen (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 25 credits | |
+| stock.marr.call.elaine (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marr.call.ferro (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 22 credits | |
+| stock.marr.call.gallant (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.marr.call.hartigan (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 4 December 2026, 21 credits | |
+| stock.mercredi.hold (mercredi) | ElevenLabs voice "Luna - Soft and Grounded", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.mirza.hold (mirza) | ElevenLabs voice "Emma - Professional Commercial Voice", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.nkemelu.hold (nkemelu) | ElevenLabs voice "Temitope - Mature female voice Natural Nigerian English accent.", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.odegaard.hold (odegaard) | ElevenLabs voice "Eryn - Strong Female Military Commander", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.oskar.hold (oskar) | ElevenLabs voice "Brock - Calm & Relaxed", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.quaile.hold (quaile) | ElevenLabs voice "CALI", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.raman.hold (raman) | ElevenLabs voice "Shagun", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.rusnak.hold (rusnak) | ElevenLabs voice "Frederick - Old Gnarly Narrator", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.sorley.hold (sorley) | ElevenLabs voice "Kate", eleven_v4 | 4 December 2026, 26 credits | |
+| stock.strathearn.cutOff (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 55 credits | |
+| stock.strathearn.cutOff.t2 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 55 credits | |
+| stock.strathearn.cutOff.t3 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 55 credits | |
+| stock.strathearn.overruled (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.strathearn.overruled.t2 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.strathearn.overruled.t3 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 34 credits | |
+| stock.strathearn.recess (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 56 credits | |
+| stock.strathearn.recess.t2 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 56 credits | |
+| stock.strathearn.recess.t3 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 56 credits | |
+| stock.strathearn.sustained (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 52 credits | |
+| stock.strathearn.sustained.t2 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 52 credits | |
+| stock.strathearn.sustained.t3 (strathearn) | ElevenLabs voice "Aunt Annie - calm and professional", eleven_v4 | 4 December 2026, 52 credits | |
+| stock.verna.hold (verna) | ElevenLabs voice "The Michelle", eleven_v4 | 4 December 2026, 26 credits | |
+| d3-03a.lead.duchene.01 (duchene) | ElevenLabs voice "Kevin - Midwest Storyteller", eleven_v4 | 4 December 2026, 136 credits | |
+| d3-05b.lead.gendron.01 (gendron) | ElevenLabs voice "JCPaquet - Narration", eleven_v4 | 4 December 2026, 91 credits | |
+| d3-07a.lead.tran.01 (tran) | ElevenLabs voice "Luke Nguyen", eleven_v4 | 4 December 2026, 77 credits | |
+| s4-06a.dissent.ivanova.01 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 160 credits | |
+| s4-06a.question.ivanova.01 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 132 credits | |
+| s4-06a.question.ivanova.02 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 99 credits | |
+| s4-06b.dissent.ivanova.01 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 169 credits | |
+| s4-06b.question.ivanova.01 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 126 credits | |
+| s4-06b.question.ivanova.02 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 73 credits | |
+| s4-07a.dissent.ivanova.01 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 168 credits | |
+| s4-07a.question.ivanova.01 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 151 credits | |
+| s4-07a.question.ivanova.02 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 132 credits | |
+| s4-07a.question.ivanova.03 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 120 credits | |
+| s4-08a.dissent.ivanova.01 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 157 credits | |
+| s4-08a.question.ivanova.01 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 137 credits | |
+| s4-08a.question.ivanova.02 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 134 credits | |
+| s4-08a.question.ivanova.03 (ivanova) | ElevenLabs voice "Aurora - British female resonant, wise.", eleven_v4 | 4 December 2026, 83 credits | |
+| stock.liang.hold (liang) | ElevenLabs voice "Exodus - Middle Aged Canadian", eleven_v4 | 4 December 2026, 26 credits | |
 
 ## Code
 
