@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Appeals heard in the Court of Appeal, with its four justices in 3D, counsel at the lectern and fresh evidence from the witness box (0.84.0.0). Next: the stage 4 office, jurors from the pool |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Appeals heard in the Court of Appeal, with its four justices in 3D, counsel at the lectern and fresh evidence from the witness box (0.84.0.0). The stage 4 suite, the player's own firm on the top floor: the corner office over Carrow, the boardroom, four staff desks and reception with the firm's name on the wall (0.85.0.0). Next: the staff at their desks, jurors from the pool |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -43,6 +43,16 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.85.0.0.** Stage 4 has its own office: the firm's
+  top-floor suite (`art/office/stage4.py`, room "office4", the same for both
+  paths). The corner office has glass on two sides over Carrow, with the
+  desk, the case board, a sofa, the bookcase of mementos and the record
+  wall. Through a glass wall is the boardroom, its long table under the same
+  view. Through the door are four staff desks facing the office, and
+  reception, where the firm's name the player chose is written in bronze
+  letters on a limestone wall, with "Barristers & Solicitors" under it
+  (drawn live by `OfficeView.setSign`, so renaming the firm changes it).
 
 - **4 December 2026, 0.84.0.0.** Appeals are heard in the new Court of
   Appeal room instead of the borrowed Provincial Court. The four justices
