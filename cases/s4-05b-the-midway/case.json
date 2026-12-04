@@ -623,6 +623,20 @@
           "effects": {
             "future": -1
           }
+        },
+        {
+          "id": "he-bench-physio",
+          "kind": "question",
+          "topic": "What the physiotherapist said about progress",
+          "lines": [
+            "s4-05b.bench.marr.01",
+            "s4-05b.bench.hennessey.01"
+          ],
+          "effects": {
+            "future": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -770,6 +784,21 @@
           "effects": {
             "crack": -2
           }
+        },
+        {
+          "id": "qu-bench-bushing",
+          "kind": "question",
+          "topic": "Whether the knock could have been a bushing",
+          "lines": [
+            "s4-05b.bench.marr.02",
+            "s4-05b.bench.quaile.01"
+          ],
+          "effects": {
+            "crack": -4,
+            "log": -2
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -976,6 +1005,20 @@
           "effects": {
             "crack": 2
           }
+        },
+        {
+          "id": "fe-bench-why",
+          "kind": "question",
+          "topic": "Why the ultrasonic test was never run",
+          "lines": [
+            "s4-05b.bench.player.02",
+            "s4-05b.bench.ferro.01"
+          ],
+          "effects": {
+            "log": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1060,6 +1103,20 @@
           "effects": {
             "future": 2
           }
+        },
+        {
+          "id": "ga-bench-rest",
+          "kind": "question",
+          "topic": "What the investigators said about the rest of the night",
+          "lines": [
+            "s4-05b.bench.player.01",
+            "s4-05b.bench.gallant.01"
+          ],
+          "effects": {
+            "future": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -2288,6 +2345,46 @@
       "id": "s4-05b.outcome.marr.03",
       "speaker": "marr",
       "text": "I'm sorry, Counsel. Truly. I hope the province reads the transcript, even if my client won't."
+    },
+    {
+      "id": "s4-05b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the investigators who filmed Calla tell you about the rest of that night?"
+    },
+    {
+      "id": "s4-05b.bench.gallant.01",
+      "speaker": "gallant",
+      "text": "That she left early and sat in the car a while. I wasn't shown that part."
+    },
+    {
+      "id": "s4-05b.bench.player.02",
+      "speaker": "player",
+      "text": "Why do you think Mr. Hartigan never ran the ultrasonic test?"
+    },
+    {
+      "id": "s4-05b.bench.ferro.01",
+      "speaker": "ferro",
+      "text": "Cost, or habit. Ultrasound costs money and takes the ride down for a day."
+    },
+    {
+      "id": "s4-05b.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did Calla's physiotherapist report about her progress?"
+    },
+    {
+      "id": "s4-05b.bench.hennessey.01",
+      "speaker": "hennessey",
+      "text": "That she's improving faster than most. It's in the notes."
+    },
+    {
+      "id": "s4-05b.bench.marr.02",
+      "speaker": "marr",
+      "text": "Could that knocking have been a bushing, do you think?"
+    },
+    {
+      "id": "s4-05b.bench.quaile.01",
+      "speaker": "quaile",
+      "text": "Maybe. I'm not a mechanic. Boyd said it was."
     }
   ]
 }

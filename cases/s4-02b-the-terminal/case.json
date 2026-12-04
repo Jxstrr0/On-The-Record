@@ -665,6 +665,20 @@
           "effects": {
             "cause": -1
           }
+        },
+        {
+          "id": "fe-bench-signs",
+          "kind": "question",
+          "topic": "Whether Vaughn signed without checking",
+          "lines": [
+            "s4-02b.bench.strand.02",
+            "s4-02b.bench.fenske.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -737,6 +751,21 @@
           "effects": {
             "reprisal": -2
           }
+        },
+        {
+          "id": "th-bench-temper",
+          "kind": "question",
+          "topic": "What terminal staff said about his temper",
+          "lines": [
+            "s4-02b.bench.strand.01",
+            "s4-02b.bench.thorvaldson.01"
+          ],
+          "effects": {
+            "cause": -3,
+            "reprisal": -3
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -946,6 +975,20 @@
           "effects": {
             "reprisal": 4
           }
+        },
+        {
+          "id": "pe-bench-thursday",
+          "kind": "question",
+          "topic": "Why the plant manager wanted it by Thursday",
+          "lines": [
+            "s4-02b.bench.player.02",
+            "s4-02b.bench.petley.01"
+          ],
+          "effects": {
+            "reprisal": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1036,6 +1079,21 @@
             "mitigate": 4,
             "reprisal": 3
           }
+        },
+        {
+          "id": "va-bench-northline",
+          "kind": "question",
+          "topic": "What Northline said about withdrawing the offer",
+          "lines": [
+            "s4-02b.bench.player.01",
+            "s4-02b.bench.vasko.01"
+          ],
+          "effects": {
+            "reprisal": 5,
+            "mitigate": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -2216,6 +2274,46 @@
       "id": "s4-02b.outcome.strand.03",
       "speaker": "strand",
       "text": "I'll send the costs letter in the morning, Counsel. I always do."
+    },
+    {
+      "id": "s4-02b.bench.player.01",
+      "speaker": "player",
+      "text": "What did Northline's people tell you about why they withdrew the offer?"
+    },
+    {
+      "id": "s4-02b.bench.vasko.01",
+      "speaker": "vasko",
+      "text": "That someone at Prairie Gate had called them. I didn't put that in my report."
+    },
+    {
+      "id": "s4-02b.bench.player.02",
+      "speaker": "player",
+      "text": "Why do you think the plant manager wanted it done by Thursday?"
+    },
+    {
+      "id": "s4-02b.bench.petley.01",
+      "speaker": "petley",
+      "text": "Before the inspector came back, perhaps. I didn't ask."
+    },
+    {
+      "id": "s4-02b.bench.strand.01",
+      "speaker": "strand",
+      "text": "What did the terminal staff tell you about Mr. Lockhart's temper?"
+    },
+    {
+      "id": "s4-02b.bench.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "A few said he could be hard to work with. That's not unusual."
+    },
+    {
+      "id": "s4-02b.bench.strand.02",
+      "speaker": "strand",
+      "text": "Do you think Vaughn might have initialled that sheet without checking it?"
+    },
+    {
+      "id": "s4-02b.bench.fenske.01",
+      "speaker": "fenske",
+      "text": "He might. Everybody signs things at harvest."
     }
   ]
 }

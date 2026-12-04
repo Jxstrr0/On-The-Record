@@ -635,6 +635,20 @@
           "effects": {
             "expectation": -1
           }
+        },
+        {
+          "id": "be-bench-drivers",
+          "kind": "question",
+          "topic": "What the drivers said about the shop",
+          "lines": [
+            "s4-04b.bench.strand.01",
+            "s4-04b.bench.belisle.01"
+          ],
+          "effects": {
+            "conduct": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -707,6 +721,20 @@
           "effects": {
             "value": -2
           }
+        },
+        {
+          "id": "la-bench-firm",
+          "kind": "question",
+          "topic": "What other valuators thought of the add-backs",
+          "lines": [
+            "s4-04b.bench.strand.02",
+            "s4-04b.bench.lakhani.01"
+          ],
+          "effects": {
+            "value": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -895,6 +923,20 @@
           "effects": {
             "conduct": 4
           }
+        },
+        {
+          "id": "hu-bench-wife",
+          "kind": "question",
+          "topic": "Why Gaétan chose his wife's company",
+          "lines": [
+            "s4-04b.bench.player.02",
+            "s4-04b.bench.thibert.01"
+          ],
+          "effects": {
+            "conduct": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -968,6 +1010,21 @@
           "effects": {
             "value": 2
           }
+        },
+        {
+          "id": "th-bench-rates",
+          "kind": "question",
+          "topic": "What the company accountant said about the leases",
+          "lines": [
+            "s4-04b.bench.player.01",
+            "s4-04b.bench.thorburn.01"
+          ],
+          "effects": {
+            "conduct": 4,
+            "value": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -2142,6 +2199,46 @@
       "id": "s4-04b.outcome.strand.03",
       "speaker": "strand",
       "text": "My costs letter goes out in the morning, Counsel. Tell your client I'm sorry about his father. I am."
+    },
+    {
+      "id": "s4-04b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the company's own accountant tell you about the lease payments?"
+    },
+    {
+      "id": "s4-04b.bench.thorburn.01",
+      "speaker": "thorburn",
+      "text": "That she'd questioned the rates at the time. I didn't put it in my report."
+    },
+    {
+      "id": "s4-04b.bench.player.02",
+      "speaker": "player",
+      "text": "Why do you think Mr. Gaétan Aucoin picked his wife's company for the leases?"
+    },
+    {
+      "id": "s4-04b.bench.thibert.01",
+      "speaker": "thibert",
+      "text": "I'd only be guessing. It kept the money close to home, I suppose."
+    },
+    {
+      "id": "s4-04b.bench.strand.01",
+      "speaker": "strand",
+      "text": "What did the other drivers say about Rémi's shop after the audit?"
+    },
+    {
+      "id": "s4-04b.bench.belisle.01",
+      "speaker": "belisle",
+      "text": "That things had got sloppy. A few of them said that."
+    },
+    {
+      "id": "s4-04b.bench.strand.02",
+      "speaker": "strand",
+      "text": "What did the other valuators at your firm think of your add-backs?"
+    },
+    {
+      "id": "s4-04b.bench.lakhani.01",
+      "speaker": "lakhani",
+      "text": "One thought I'd been generous. I'd make them again."
     }
   ]
 }

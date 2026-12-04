@@ -323,7 +323,12 @@ Each step is its own pull request, merged on green:
      cases and both shared files. About 4.4 rulings a trial, 48% of them
      to be sustained. Where one side is comfortably ahead it hardly
      crosses at all, so in those cases (the fuel tank file) the questions
-     go in that side's own direct instead. Stage 4 next.
+     go in that side's own direct instead.
+   - **Stage 4: done (0.90.7.0).** 35 questions in 9 of the 10 stage 4
+     trials (the antifreeze case already had plenty). About 4.0 rulings
+     a trial, 46% of them to be sustained. The Court of Appeal hearings
+     and the panel case aren't sat from the bench yet, so they have none.
+     Every trial in the game now has bench-only questions.
 2. Judge-alone verdicts with reasons, and the bench book.
 3. The jury charge.
 4. Running the courtroom and the fairness count.

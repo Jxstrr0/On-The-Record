@@ -586,6 +586,20 @@
           "effects": {
             "signs": -2
           }
+        },
+        {
+          "id": "os-bench-hour",
+          "kind": "question",
+          "topic": "What other paramedics said about the rash",
+          "lines": [
+            "s4-04a.bench.player.01",
+            "s4-04a.bench.ostrowski.01"
+          ],
+          "effects": {
+            "signs": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -650,6 +664,21 @@
           "effects": {
             "signs": -3
           }
+        },
+        {
+          "id": "le-bench-anybody",
+          "kind": "question",
+          "topic": "Whether anyone would have known that night",
+          "lines": [
+            "s4-04a.bench.player.02",
+            "s4-04a.bench.len.01"
+          ],
+          "effects": {
+            "signs": -3,
+            "departure": -3
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -818,6 +847,21 @@
           "effects": {
             "departure": 4
           }
+        },
+        {
+          "id": "ny-bench-westbank",
+          "kind": "question",
+          "topic": "What the emergency doctors said about Finn",
+          "lines": [
+            "s4-04a.bench.duquette.01",
+            "s4-04a.bench.nyquist.01"
+          ],
+          "effects": {
+            "signs": 4,
+            "cause": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -880,6 +924,20 @@
           "effects": {
             "departure": 3
           }
+        },
+        {
+          "id": "op-bench-why",
+          "kind": "question",
+          "topic": "Why Saskia didn't call the Nurse Line again",
+          "lines": [
+            "s4-04a.bench.duquette.02",
+            "s4-04a.bench.opal.01"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -2235,6 +2293,46 @@
       "id": "s4-04a.outcome.duquette.04",
       "speaker": "duquette",
       "text": "Nobody wins these, Counsel. I mean that."
+    },
+    {
+      "id": "s4-04a.bench.duquette.01",
+      "speaker": "duquette",
+      "text": "What did the emergency doctors at Westbank tell you about Finn when he arrived?"
+    },
+    {
+      "id": "s4-04a.bench.nyquist.01",
+      "speaker": "nyquist",
+      "text": "That they'd rarely seen a child that far gone. They said it more than once."
+    },
+    {
+      "id": "s4-04a.bench.duquette.02",
+      "speaker": "duquette",
+      "text": "Why do you think Saskia didn't call the Nurse Line again on Tuesday?"
+    },
+    {
+      "id": "s4-04a.bench.opal.01",
+      "speaker": "opal",
+      "text": "Because of the file, I suppose. She was more frightened of them than of the fever."
+    },
+    {
+      "id": "s4-04a.bench.player.01",
+      "speaker": "player",
+      "text": "What have other paramedics told you about how fast that rash can come on?"
+    },
+    {
+      "id": "s4-04a.bench.ostrowski.01",
+      "speaker": "ostrowski",
+      "text": "That they've seen it go from nothing to everywhere in an hour."
+    },
+    {
+      "id": "s4-04a.bench.player.02",
+      "speaker": "player",
+      "text": "Do you think anyone in your place would have known Finn was dying that night?"
+    },
+    {
+      "id": "s4-04a.bench.len.01",
+      "speaker": "len",
+      "text": "No. I don't think anybody would. Not from what we saw."
     }
   ]
 }
