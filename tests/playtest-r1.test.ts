@@ -206,3 +206,30 @@ describe('what you missed (finding 9)', () => {
     expect(isEmpty(d)).toBe(false);
   });
 });
+
+describe("the client's own story (finding 8)", () => {
+  // Kelbo, 4 December 2026: staying silent costs the accused nothing, but some
+  // defence arguments only land if the client testifies. Every criminal file
+  // played from the defence chair, where the client can take the stand, has at
+  // least one closing argument that needs the client's own testimony.
+  it('every defence criminal file has an argument only the client can unlock', async () => {
+    const { readdirSync, existsSync } = await import('node:fs');
+    const { expand } = await import('../game/rules/shared.ts');
+    const root = new URL('../cases/', import.meta.url);
+    const files = readdirSync(root, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(new URL(`${d.name}/case.json`, root)))
+      .flatMap((d) => expand(JSON.parse(readFileSync(new URL(`${d.name}/case.json`, root), 'utf8'))));
+    const missing: string[] = [];
+    let checked = 0;
+    for (const c of files) {
+      if (c.kind !== 'criminal' || c.playerParty !== 'defence') continue;
+      const client = c.witnesses.find((w) => w.id === c.intake.client && w.calledBy === 'defence');
+      if (!client) continue;
+      checked++;
+      const own = new Set(client.direct.map((t) => `said:${t.id}`));
+      if (!c.closing.some((p) => p.party === 'defence' && p.needs.some((n) => own.has(n)))) missing.push(c.id);
+    }
+    expect(checked).toBeGreaterThan(30);
+    expect(missing).toEqual([]);
+  });
+});

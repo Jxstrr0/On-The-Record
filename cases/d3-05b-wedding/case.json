@@ -1000,6 +1000,19 @@
       ]
     },
     {
+      "id": "p-paced",
+      "party": "defence",
+      "label": "He knew he was driving",
+      "issue": "alcohol",
+      "delta": -4,
+      "needs": [
+        "said:gen-drinks"
+      ],
+      "lines": [
+        "d3-05b.closing.player.06"
+      ]
+    },
+    {
       "id": "c-readings",
       "party": "claim",
       "label": "Ninety and eighty",
@@ -1645,6 +1658,11 @@
       "id": "d3-05b.closing.player.05",
       "speaker": "player",
       "text": "The constable waited forty-seven minutes, for a tow truck, to ask for a breath sample."
+    },
+    {
+      "id": "d3-05b.closing.player.06",
+      "speaker": "player",
+      "text": "He counted it out for you: four beers over nearly five hours, coffee after, a little wine for his toast. He knew he was driving, and he paced himself like it."
     },
     {
       "id": "d3-05b.closing.duquette.01",

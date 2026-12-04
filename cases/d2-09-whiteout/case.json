@@ -1050,6 +1050,19 @@
       ]
     },
     {
+      "id": "d-feeling",
+      "party": "defence",
+      "label": "Feeling for the curb",
+      "issue": "driving",
+      "delta": -3,
+      "needs": [
+        "said:dyc-slow"
+      ],
+      "lines": [
+        "d2-09.closing.player.06"
+      ]
+    },
+    {
       "id": "k-fourteen",
       "party": "claim",
       "label": "Fourteen hours",
@@ -1656,6 +1669,11 @@
       "id": "d2-09.closing.player.05",
       "speaker": "player",
       "text": "The city pulled its own buses. It sent him back out."
+    },
+    {
+      "id": "d2-09.closing.player.06",
+      "speaker": "player",
+      "text": "Mr. Dyck told you how he drove that night: slower than he ever drives, feeling for the curb with the blade because he couldn't see it. That is a careful man in a whiteout."
     },
     {
       "id": "d2-09.closing.crake.01",

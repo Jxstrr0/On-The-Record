@@ -1055,6 +1055,19 @@
       ]
     },
     {
+      "id": "p-mr-henry",
+      "party": "defence",
+      "label": "Mr. Henry",
+      "issue": "life",
+      "delta": -4,
+      "needs": [
+        "said:ras-eli"
+      ],
+      "lines": [
+        "d3-04b.closing.player.07"
+      ]
+    },
+    {
       "id": "c-weekend",
       "party": "claim",
       "label": "The one weekend",
@@ -1750,6 +1763,11 @@
       "id": "d3-04b.closing.player.06",
       "speaker": "player",
       "text": "The man walking away from that fire was thin as a coat hanger. You've seen Henrik."
+    },
+    {
+      "id": "d3-04b.closing.player.07",
+      "speaker": "player",
+      "text": "Eli calls him Mr. Henry. In October he put the boy's chain back on his bicycle. Ask yourselves whether that man lit a fire under a sleeping child."
     },
     {
       "id": "d3-04b.closing.crake.01",

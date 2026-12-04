@@ -1244,6 +1244,19 @@
       ]
     },
     {
+      "id": "p-two-hours",
+      "party": "defence",
+      "label": "Every two hours",
+      "issue": "departure",
+      "delta": -3,
+      "needs": [
+        "said:sa-morning"
+      ],
+      "lines": [
+        "s4-04a.closing.player.07"
+      ]
+    },
+    {
       "id": "k-sheet",
       "party": "claim",
       "label": "The sheet",
@@ -2083,6 +2096,11 @@
       "id": "s4-04a.closing.player.06",
       "speaker": "player",
       "text": "The Crown's own doctor couldn't tell you he would have lived. \"More likely than not\" is not proof beyond a reasonable doubt."
+    },
+    {
+      "id": "s4-04a.closing.player.07",
+      "speaker": "player",
+      "text": "She checked him every two hours through the night. At one in the morning he was asleep and cooler. A mother doing that is watching her son, not ignoring him."
     },
     {
       "id": "s4-04a.closing.duquette.01",

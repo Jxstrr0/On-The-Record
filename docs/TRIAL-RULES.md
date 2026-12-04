@@ -86,6 +86,12 @@ the On the record drawer during the trial (Kelbo chose this over letting an
 exhibit count, 4 December 2026). A motion the player's notes don't back yet
 says so before they bring it.
 
+**The client's own story.** In a criminal trial, not calling the accused
+costs nothing: silence can't count against them. But every defence file has
+at least one closing argument that needs the client's own testimony, so
+calling them is a real choice between that argument and the risk of the
+Crown's cross (Kelbo, 4 December 2026).
+
 After a trial, a "What you missed" page (`game/rules/debrief.ts`) lists leads
 never followed, arguments that never got on the record and impeachments never
 used. It follows a loss and is a button after a win or partial.

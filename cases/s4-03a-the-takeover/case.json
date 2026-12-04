@@ -1353,6 +1353,19 @@
       ]
     },
     {
+      "id": "p-worrier",
+      "party": "defence",
+      "label": "Don't buy my company",
+      "issue": "told",
+      "delta": -2,
+      "needs": [
+        "said:ja-dock"
+      ],
+      "lines": [
+        "s4-03a.closing.player.07"
+      ]
+    },
+    {
       "id": "c-dock",
       "party": "claim",
       "label": "The dock",
@@ -2212,6 +2225,11 @@
       "id": "s4-03a.closing.player.06",
       "speaker": "player",
       "text": "Lars told you himself: he meant don't buy. A warning isn't a tip because it was ignored."
+    },
+    {
+      "id": "s4-03a.closing.player.07",
+      "speaker": "player",
+      "text": "Jasper told you what he heard in 'keep your money where it is': don't buy his brother-in-law's company and make him look bad. Hamish has been a worrier since he was twelve. That's nerves, not a tip."
     },
     {
       "id": "s4-03a.closing.achterberg.01",
