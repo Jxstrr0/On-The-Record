@@ -35,6 +35,7 @@ delivery apps are part of every case.
 **Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow, which leaves the city under the Coulee Road overpass, riprap on its ramps, c3-04b; the Linden Grain elevator; gravel grid roads with unsigned corners, such as Range Road 219 at Township Road 352, eleven kilometres west, c3-03b),
 **Duckwater** (lake cottages, summer; Sandbar Bay is the busiest bay on Duckwater Lake, paddleboards and a swim raft on August evenings, no speed limit outside the 10 km/h shoreline strip since council voted one down in 2024; fishing guides run the middle at 30 to 40 km/h). Rural policing is the Northmark
 Provincial Police, which has a marine unit on the lake.
+**Pellam** also has a volunteer fire department (the hall on the next block from Main Street; Dale Hamelin's picture on the wall by the trucks) and the Pellam Hotel, whose front patio faces Main Street (s4-07a). **Merrin** (about 1,400 people, in the oil country southwest of Carrow, two hours' drive; Merrin School; one drinking-water well, Well No. 2, shut for benzene, and the village on trucked water since; the old village landfill, closed twenty years, four hundred metres up the slope; s4-07b).
 
 ### Businesses
 
@@ -149,6 +150,8 @@ Provincial Police, which has a marine unit on the lake.
 | **Brannigan Ride Works** | American maker of the Tempest, a spinning ride with eight steel arms and a three-seat tub on each; out of business since 2019. Bulletin 2016-04: ultrasonic test of every arm root weld before each season. | s4-05b |
 | **Northmark Technical Safety** | The province's inspectors for amusement rides, elevators and boilers; a setup inspection of every ride at every fair, which reviews logs and "sights" weld test certificates. | s4-05b |
 | **Carrow Summer Fair** | A week in July at the exhibition grounds, run by the Carrow Exhibition Association, which hires the midway and leaves each ride company responsible for its own rides. | s4-05b |
+| **Gaudry Hardware & Feed** | Armand Gaudry's hardware and farm supply store on Main Street, Pellam, for thirty years; spring chicks in a brooder pen under four clamp-on heat lamps beside the pine shavings; burned to its foundation on an April night (s4-07a). | s4-07a |
+| **Corbel Resources** | Oil company; head office at Corbel House, downtown Carrow; a produced-water line (the salty water that comes up with oil) runs up the slope from Merrin's well. The firm's biggest corporate client in stage 4; Gideon Marr's group did its work for six years before that (s4-07b). | s4-07b |
 
 ## The justice system (simplified on purpose)
 
@@ -159,10 +162,11 @@ recognisably Canadian, never a law lesson.
 | --- | --- |
 | **Provincial Court of Northmark** | Stage 1 and 2. Summary and smaller matters, judge alone, suits not robes. |
 | **Court of King's Bench for Northmark** | Stage 3 and 4. Serious trials, juries from stage 3, robes. |
-| **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses unless fresh evidence is admitted. The bench: Chief Justice Margaret Strathearn, Justices Anders Holmgren, Ravi Kalsi and Irina Ivanova (s4-06a on). |
+| **Court of Appeal for Northmark** | Stage 4 and every appeal hearing. Three judges, no witnesses unless fresh evidence is admitted. The bench: Chief Justice Margaret Strathearn, Justices Anders Holmgren, Ravi Kalsi and Irina Ivanova (s4-06a on). Holmgren presides when the Chief Justice doesn't sit (s4-07a). Fresh evidence is heard from the witness box before the court decides whether to admit it (s4-07a). |
 | **Northmark Prosecution Service** | The Crown. Carrow office on the 9th floor of the courthouse. |
 | **Carrow Police Service** | City police. Patrol constables, the Major Crimes unit, a property crimes unit. Licence plate readers on the main arteries (Tamblyn Road among them, d3-09b). |
 | **Carrow Fire Department** | Firefighting and a small fire investigation unit that works out origin and cause (c2-05); an accelerant-detection dog, Juno; debris samples go to the provincial lab (d3-04b). The first crew's captain writes a run report that night (s4-03b). |
+| **Northmark Fire Marshal's Office** | Investigates fires outside Carrow. Keeps the wiring and panels from every death fire, for years. Adopted the current edition of the national investigators' guide two years after R. v. Gaudry's trial. Clement Rusnak, its retired deputy fire marshal, taught the provincial origin-and-cause course for nineteen years (s4-07a). |
 | **Northmark Provincial Police** | Rural policing; a Greyhorn detachment; collision reconstructionists who download airbag modules (d3-05b) and, under a warrant, truck engine modules (c3-03b); photo lineups run double-blind (d3-05a). Greyhorn detachment: a phone room with a free duty counsel line, a booking log kept to the minute (s4-06b). |
 | **Northmark Forensic Laboratory** | The province's lab: toxicology and chemistry for both police services (c2-02). Runs an extended panel (nitazenes included) but reports what it's asked about; a backlog of about six weeks (d3-07b). Its firearms section dropped "to the exclusion of all other firearms" from its written reports a year before s4-06b, and has never measured its own error rate. |
 | **Legal Aid Northmark** | Where many first clients come from. |
