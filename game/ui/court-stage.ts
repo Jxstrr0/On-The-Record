@@ -147,6 +147,8 @@ export class CourtStage {
   /** Bumped on every step, so a timer from a skipped line does nothing. */
   private step = 0;
   private trial: Trial | null = null;
+  /** A camera held still (the verdict page): no more lines play. */
+  private held: string | null = null;
   private events: StageEvents;
   /** A phone turned on its side changes how high the speaker should sit. */
   private onResize = (): void => this.refit();
@@ -221,9 +223,10 @@ export class CourtStage {
       if (new URLSearchParams(location.search).has('debug3d')) Object.assign(window, { otrCourt: view });
       view.preload();
       if (this.trial) view.setStand(this.trial.state.stand);
+      if (this.held) view.cut(this.held);
       // A line shown before the room arrived was waiting for a tap: now the
       // room plays on by itself, so move on after a beat.
-      if (this.playing) {
+      else if (this.playing) {
         const step = this.step;
         window.setTimeout(() => step === this.step && this.next(), 1200);
       }
@@ -235,6 +238,18 @@ export class CourtStage {
       this.opening = false;
       this.el.classList.remove('stage--loading');
     }
+  }
+
+  /** Hold one camera behind a page that isn't the trial (the verdict): nothing more plays. */
+  hold(shot: string, t?: Trial): void {
+    this.held = shot;
+    if (t) this.trial = t;
+    this.queue = [];
+    this.step++;
+    this.playing = false;
+    this.view?.hush();
+    this.view?.setLift(this.events.lift());
+    this.view?.cut(shot);
   }
 
   /** Turn the room on or off from the trial (the same switch as Settings). */
