@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Trial } from '../game/rules/trial.ts';
 import type { CaseFile, Prep } from '../game/rules/types.ts';
+import { REASON, STOCK } from '../game/rules/stock.ts';
+import { TUNING } from '../game/rules/tuning.ts';
+import { debrief, isEmpty } from '../game/rules/debrief.ts';
 
 const load = (id: string): CaseFile => JSON.parse(readFileSync(new URL(`../cases/${id}/case.json`, import.meta.url), 'utf8')) as CaseFile;
 
@@ -128,5 +131,78 @@ describe('nothing gives away facts the player never found (finding 7)', () => {
     expect(run.backed(m)).toBe(false);
     run.follow('ask-reyes');
     expect(run.backed(m)).toBe(true);
+  });
+});
+
+describe('the judge says why (finding 6)', () => {
+  const c = load('d1-01-porch-light');
+
+  /** Object on a wrong ground to the Crown's first proper question; returns the log after it and the patience lost. */
+  function wrongObjection(file: CaseFile) {
+    const t = new Trial(file, fullPrep(file), 'reason-1');
+    let found = false;
+    until(t, (x) => {
+      if (x.prompt !== 'objection' || !x.state.pending) return false;
+      const w = x.witness(x.state.stand!);
+      const item = [...w.direct, ...w.cross].find((d) => d.id === x.state.pending!.id);
+      return (found = !item?.objection);
+    });
+    expect(found).toBe(true);
+    const before = t.state.patience.defence;
+    const from = t.state.log.length;
+    t.act({ type: 'object', ground: 'hearsay' });
+    return { log: t.state.log.slice(from), lost: before - t.state.patience.defence, t };
+  }
+
+  it('gives a one-line reason after every ruling', () => {
+    const { log } = wrongObjection(c);
+    const said = log.filter((e) => e.kind === 'line').map((e) => e.text);
+    expect(said).toContain(STOCK.overruled);
+    expect(said[said.indexOf(STOCK.overruled) + 1]).toBe(REASON.wrongGround.hearsay);
+    // A whole trial: every ruling is followed by its reason.
+    const t = new Trial(c, fullPrep(c), 'reason-2');
+    until(t, () => false);
+    const lines = t.state.log.filter((e) => e.kind === 'line');
+    lines.forEach((e, i) => {
+      if (e.text === STOCK.sustained) expect(Object.values(REASON.sustained)).toContain(lines[i + 1]?.text);
+      if (e.text === STOCK.overruled) expect(lines[i + 1]?.speaker).toBe(c.judge.id);
+    });
+  });
+
+  it('costs less patience for a wrong objection in stage 1', () => {
+    expect(c.stage).toBe(1);
+    const { lost } = wrongObjection(c);
+    const strict = 1 + (TUNING.patience.strictScale - 1) * c.judge.strictness;
+    expect(lost).toBe(Math.round(TUNING.patience.wrongObjectionStage1 * strict));
+    const later = wrongObjection({ ...c, stage: 2 });
+    expect(later.lost).toBe(Math.round(TUNING.patience.wrongObjection * strict));
+  });
+});
+
+describe('what you missed (finding 9)', () => {
+  it('lists unfollowed leads, unproved arguments and unused impeachments', async () => {
+    const { CaseRun } = await import('../game/rules/caserun.ts');
+    const c = load('d1-01-porch-light');
+    const run = new CaseRun(c, 'debrief-1');
+    run.begin();
+    // Nothing followed.
+    run.endInvestigation();
+    const d0 = debrief(c, run.state);
+    expect(d0.leads.length).toBeGreaterThan(0);
+    expect(d0.leads.every((l) => !l.deadEnd)).toBe(true);
+    expect(d0.leads.length).toBeLessThanOrEqual(4);
+  });
+
+  it('finds the unused 911 call after a trial that never used it', () => {
+    const c = load('d1-01-porch-light');
+    const t = new Trial(c, fullPrep(c), 'debrief-2');
+    until(t, () => false);
+    const state = { found: fullPrep(c).found, followed: c.investigation.leads.map((l) => l.id), trial: t.state } as unknown as Parameters<typeof debrief>[1];
+    const d = debrief(c, state);
+    expect(d.leads).toEqual([]);
+    expect(d.impeachments.some((m) => m.line.id === 'becker-911' && m.found)).toBe(true);
+    expect(d.arguments.length).toBeGreaterThan(0);
+    expect(d.arguments.every((a) => a.missing.every((n) => !t.state.record.includes(n)))).toBe(true);
+    expect(isEmpty(d)).toBe(false);
   });
 });

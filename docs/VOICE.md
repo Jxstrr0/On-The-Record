@@ -24,6 +24,11 @@ In detail: every non-player line in the `intake`, `motion`, `broken`,
 non-player line is. `cases/voice-plan.json` can add (`add`) or drop (`drop`)
 single lines for one case, by line ID, when the rule picks the wrong beat.
 
+The judge's one-line reason after each ruling (`REASON` in
+`game/rules/stock.ts`, playtest round 1) has no line ID, so it is text only
+and costs nothing. To voice it later, give each reason a stock key per judge
+and add the keys to `LIBRARY_KEYS`: ten short lines per judge.
+
 Library lines have three takes so repeats don't sound canned. The game plays a
 random recorded take (`game/voice/player.ts`); the courtroom does the same when
 it finds the extra keys in `public/voice/timings.json`.

@@ -1590,6 +1590,13 @@ html.has-set #app { position: relative; z-index: 1; }
 /* Pin: ask the other side's witness the question they were never asked, so an impeachment can follow */
 .move__tag--pin { background: rgb(250 249 245 / 0.16); color: var(--ll-ivory); }
 .move__label { flex: 1; min-width: 0; }
+/* A closing argument's "On the record" / "Not yet" line (playtest round 1, finding 1). */
+.move__status { display: block; margin-top: 0.15rem; font-size: 0.78rem; color: var(--set-muted); }
+.move__status--on { color: var(--ll-lilac); }
+.drawer__h { margin: 1rem 0 0.2rem; font-size: 0.95rem; }
+.closing-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; font-size: 0.9rem; }
+.closing-check li { display: grid; gap: 0.1rem; padding: 0.45rem 0.6rem; border: 1px solid var(--glass-edge); border-radius: 10px; }
+.closing-check .move__status { margin-top: 0; }
 .move__cost { flex: none; font-size: 0.8rem; color: var(--set-muted); font-variant-numeric: tabular-nums; }
 .move--quiet { justify-content: center; background: rgb(250 249 245 / 0.06); color: var(--set-muted); }
 .move__check {
@@ -1659,7 +1666,8 @@ html.has-set #app { position: relative; z-index: 1; }
 .verdict__page { display: none; align-content: start; gap: 0.5rem; }
 .verdict[data-page='0'] .verdict__page--0,
 .verdict[data-page='1'] .verdict__page--1,
-.verdict[data-page='2'] .verdict__page--2 { display: grid; }
+.verdict[data-page='2'] .verdict__page--2,
+.verdict[data-page='3'] .verdict__page--3 { display: grid; }
 .verdict .kicker { margin: 0.2rem 0 0; color: #e8936f; font-weight: 700; }
 .verdict__page--0 { justify-items: center; text-align: center; padding: 0.3rem 0 0.2rem; }
 .stamp {
@@ -1724,3 +1732,49 @@ html.has-set #app { position: relative; z-index: 1; }
   .result-screen .stamp { font-size: 1.55rem; margin-top: 0.2rem; }
   .result-screen .stamp--long { font-size: 1.15rem; }
 }
+
+/* ---------- Turn your phone upright (playtest round 1, finding 10) ----------
+   Every screen is laid out for an upright phone, and a browser can't lock the
+   rotation, so a phone held sideways (short, touch-first) gets this message
+   in place of the game. The installed app also locks itself upright
+   (lockUpright in game/main.ts). PCs and tablets never see it. */
+.turn {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .turn {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--ll-slate);
+    color: var(--ll-ivory);
+    text-align: center;
+  }
+  .turn__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--ll-lilac);
+  }
+  .turn__text {
+    margin: 0;
+    font-size: calc(1.125rem * var(--text-scale));
+  }
+  /* Out of the way for screen readers and taps while it shows. */
+  #app {
+    visibility: hidden;
+  }
+}
+
+/* "What you missed" after a case (playtest round 1, finding 9). */
+.debrief__h { margin: 0.5rem 0 0; font-size: 0.92rem; }
+.debrief__list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.88rem; }
+.debrief__list b { font-weight: 600; }
+.debrief__why { display: block; color: var(--set-muted); font-size: 0.82rem; }
+.debrief__more { list-style: none; margin-left: -1.1rem; color: var(--set-muted); font-size: 0.82rem; }
