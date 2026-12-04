@@ -44,6 +44,13 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.83.4.0.** The Longlight Passport: the career keeps a
+  small stamp (cases, wins, partial wins, losses, record points, stage) under
+  `otr.passport` every time it saves, and Credits has an **Add to Longlight
+  Passport** button. `game/ui/passportStamp.ts` and
+  `public/passport-stamp.html` are the studio kit, copied in unchanged but
+  for the page's key.
+
 - **4 December 2026, 0.83.3.1.** Studio security setup (no change to play):
   the built page carries a Content-Security-Policy
   (`scripts/page-policy.mjs`), every saved career and pasted code is rebuilt

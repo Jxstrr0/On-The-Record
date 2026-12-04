@@ -5,6 +5,7 @@
 // game.
 
 import { newCareer, tidyCareer, type Career, type SavedRun } from '../rules/career.ts';
+import { syncPassport } from './passport.ts';
 
 export type { SavedRun } from '../rules/career.ts';
 
@@ -41,6 +42,8 @@ export function saveCareer(career: Career): void {
   } catch {
     // Storage full or blocked: the game keeps going without a save.
   }
+  // The Longlight Passport stamp, rebuilt from the career (never a save itself).
+  syncPassport(career);
 }
 
 export function loadRun(caseId: string): SavedRun | null {

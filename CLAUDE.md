@@ -64,6 +64,11 @@ own read of the diff is the real check.
 - **Storage names (reserved):** localStorage `otr.*`, IndexedDB `otr`, caches
   `otr-`, save code `OTR1:`, backup file `on-the-record-backup-YYYY-MM-DD.txt`.
   Never clear anything outside the `otr` prefix.
+- **Longlight Passport:** the stamp lives under `otr.passport`
+  (`game/ui/passport.ts`), rebuilt from the career on every save; it is not
+  a save and not in backups. `game/ui/passportStamp.ts` and
+  `public/passport-stamp.html` are the studio kit: change nothing in them
+  but the page's key (its script is allowed by fingerprint).
 - **Big files** (voice lines, 3D scenes over a few MB) go to
   `Jxstrr0/longlight-assets` under `files/ontherecord/`, served from
   `https://assets.longlight.games/ontherecord/`. Kelbo OK'd the game loading

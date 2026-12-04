@@ -13,6 +13,7 @@ import type { PackManifest } from '../rules/catalog.ts';
 import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
 import { playVoice } from '../voice/player.ts';
 import { el } from './dom.ts';
+import { canOpenPassport, openCareerPassport } from './passport.ts';
 import { loadCareer, saveCareer } from './save.ts';
 
 type Backdrop = import('../render/backdrop.ts').Backdrop;
@@ -357,9 +358,22 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         el('p', { class: 'credits__game' }, 'On the Record'),
         el('p', {}, 'A Longlight Interactive game by Kelbo.'),
         el('p', { class: 'panel__note' }, 'Northmark, Carrow and everyone in these cases are made up. Any likeness to real people or cases is a coincidence.'),
+        passportBlock(),
       ),
       list,
     ];
+  }
+
+  /** The Longlight Passport button (a studio piece, game/ui/passport.ts). */
+  function passportBlock(): HTMLElement | null {
+    if (!canOpenPassport()) return null;
+    const note = el('p', { class: 'panel__note', 'aria-live': 'polite' }, 'Collect a stamp for your record on longlight.games.');
+    const b = el('button', { class: 'btn btn--small', type: 'button' }, 'Add to Longlight Passport');
+    b.addEventListener('click', () => {
+      // Opened straight from the tap: browsers only allow a new tab that way.
+      if (!openCareerPassport(loadCareer())) note.textContent = 'Finish your first case first: the stamp shows your record.';
+    });
+    return el('div', { class: 'credits__passport' }, b, note);
   }
 
   function packsPanel(): HTMLElement[] {
