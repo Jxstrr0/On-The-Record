@@ -31,6 +31,8 @@ console.log(`${cases.length} cases, ${RUNS} sittings each per judge\n`);
 console.log('judge      stands harmless overturned  rulings/trial  motions/trial  appealed');
 for (const policy of policies) {
   const tally = { standing: 0, harmless: 0, overturned: 0, rulings: 0, motions: 0, n: 0 };
+  // Judge-alone trials on their own: how the findings and reasons fared.
+  const alone = { n: 0, standing: 0, findings: 0, findingsRight: 0, reasons: 0, reasonsSound: 0 };
   for (const c of cases) {
     const per = { standing: 0, harmless: 0, overturned: 0, rulings: 0 };
     for (let i = 0; i < RUNS; i++) {
@@ -42,6 +44,14 @@ for (const policy of policies) {
       per.rulings += sc.rulings;
       tally.motions += sc.motions;
       tally.n++;
+      if (sc.findings) {
+        alone.n++;
+        if (sc.standing === 'standing') alone.standing++;
+        alone.findings += sc.findings;
+        alone.findingsRight += sc.findingsRight;
+        alone.reasons += sc.reasons;
+        alone.reasonsSound += sc.reasonsSound;
+      }
     }
     if (each) console.log(`  ${policy.padEnd(8)} ${c.id.padEnd(28)} stands ${pct(per.standing, RUNS)} overturned ${pct(per.overturned, RUNS)} rulings ${(per.rulings / RUNS).toFixed(1)}`);
   }
@@ -49,4 +59,8 @@ for (const policy of policies) {
   console.log(
     `${policy.padEnd(10)} ${pct(tally.standing, tally.n)}   ${pct(tally.harmless, tally.n)}     ${pct(tally.overturned, tally.n)}        ${(tally.rulings / tally.n).toFixed(1).padStart(5)}          ${(tally.motions / tally.n).toFixed(1).padStart(5)}   ${pct(appealed, tally.n)}`,
   );
+  if (alone.n)
+    console.log(
+      `           judge alone: stands ${pct(alone.standing, alone.n)}, findings borne out ${pct(alone.findingsRight, alone.findings)}, reasons on the evidence ${pct(alone.reasonsSound, alone.reasons)}`,
+    );
 }

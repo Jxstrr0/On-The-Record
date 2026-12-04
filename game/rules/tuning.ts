@@ -252,6 +252,14 @@ export const TUNING = {
     bots: { perfect: 1, careful: 0.95, average: 0.75, random: 0.5 },
     /** A judgment's share of the points: no appeal (or nothing to appeal), upheld with a harmless error noted, overturned. */
     score: { standing: 1, harmless: 0.6, overturned: 0 },
+    /**
+     * Judge-alone findings (docs/BENCH.md section 6). Within `close` points of
+     * the bar a finding stands either way; past it, a finding against the
+     * board is unreasonable, and a material ground of appeal, until it is
+     * `unreasonable` points out, where it becomes a decisive one. Each
+     * finding rests on 1 to `maxReasons` reasons.
+     */
+    findings: { close: 5, unreasonable: 15, maxReasons: 2 },
   },
 
   /** Record points = difficulty x this x the outcome's weight. */

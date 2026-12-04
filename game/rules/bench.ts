@@ -8,11 +8,18 @@
 //   2. The trial: AI counsel play both tables (game/rules/opponent.ts). When
 //      counsel object, the trial waits for the judge to sustain or overrule
 //      (game/rules/trial.ts, the `bench` option).
-//   3. The appeal: the side that lost looks at the judge's errors and appeals
+//   3. Judge alone, the findings: the issues board stays hidden. The judge
+//      reads the bench book (what each witness said and each exhibit, by
+//      issue, with the side it helps but no numbers), finds each issue proved
+//      or not, and gives one or two reasons for each finding. A finding the
+//      evidence can't support, or a reason that isn't evidence (an answer that
+//      was struck, a point counsel never proved), is an error. A jury trial
+//      skips this: the jury decides (the charge comes in step 3 of the plan).
+//   4. The appeal: the side that lost looks at the judge's errors and appeals
 //      on the strongest. The appeal court asks the question it asks of every
 //      trial judge (game/rules/appeal.ts): without the error, would the result
 //      have been different?
-//   4. The score: the judgment stands, stands with a harmless error noted, or
+//   5. The score: the judgment stands, stands with a harmless error noted, or
 //      is overturned.
 //
 // Everything is seeded from the sitting's seed, so a sitting replays exactly.
@@ -24,7 +31,7 @@ import { Rng, stream } from './rng.ts';
 import { TUNING } from './tuning.ts';
 import { Trial, type BenchRuling, type TrialError, type TrialState } from './trial.ts';
 import type { CaseFile, CounselStyle, Effects, Motion, Party, Prep } from './types.ts';
-import { decideVerdict, type Verdict } from './verdict.ts';
+import { decideVerdict, threshold, verdictFromFindings, type Verdict } from './verdict.ts';
 
 export type SittingStage = 'motions' | 'trial' | 'done';
 
@@ -36,7 +43,60 @@ export interface MotionError {
   against: Party;
 }
 
-export type BenchError = TrialError | MotionError;
+/**
+ * A judge-alone finding went wrong (docs/BENCH.md section 6): a finding the
+ * evidence can't support, or a reason that relies on something that isn't
+ * evidence. Following appeal law, the Crown can't appeal an acquittal only
+ * because the judge weighed the evidence differently: a criminal acquittal
+ * is never "unreasonable", though a bad reason for one is still an error.
+ */
+export interface FindingError {
+  kind: 'unreasonable-finding' | 'reason-not-evidence';
+  issue: string;
+  /** The reason relied on (reason-not-evidence only). */
+  reason?: string;
+  /** The side the error hurt. */
+  against: Party;
+}
+
+export type BenchError = TrialError | MotionError | FindingError;
+
+/** The judge's finding on one issue, and the reasons for it (ids from `reasonOptions`). */
+export interface Finding {
+  issue: string;
+  proved: boolean;
+  reasons: string[];
+}
+
+/** One line of the bench book: something that is in evidence, and the side it helps on an issue. */
+export interface BookEntry {
+  /** The record id ("said:<line>", "impeached:<line>", "exhibit:<id>", "broken:<witness>"). */
+  id: string;
+  /** The witness's name, or "Exhibit". */
+  who: string;
+  label: string;
+  helps: Party;
+}
+
+/** The bench book's page for one issue. No numbers: the board stays hidden until the appeal. */
+export interface BookPage {
+  issue: string;
+  name: string;
+  question: string;
+  entries: BookEntry[];
+}
+
+/**
+ * A reason the judge can give for a finding. The list mixes the evidence with
+ * things that aren't evidence, and nothing on it says which is which: the
+ * bench book does.
+ */
+export interface ReasonOption {
+  id: string;
+  /** Who it comes from: a witness, "Exhibit", counsel, or "" for the burden of proof. */
+  who: string;
+  label: string;
+}
 
 /** A motion brought before the judge, and what the side bringing it can point to. */
 export interface BenchMotion {
@@ -84,6 +144,12 @@ export interface BenchScore {
   /** Motions ruled on, and how many were the right call. */
   motions: number;
   motionsRight: number;
+  /** Judge alone: findings made, and how many the board bears out (a close call counts either way). */
+  findings: number;
+  findingsRight: number;
+  /** Judge alone: reasons given, and how many rest on the evidence (or, for a finding of not proved, the burden). */
+  reasons: number;
+  reasonsSound: number;
 }
 
 export interface SittingState {
@@ -95,8 +161,11 @@ export interface SittingState {
   /** That counsel's preparation (the other side has its brief in the case file). */
   prep: Prep;
   motions: BenchMotion[];
-  errors: MotionError[];
+  /** The judge's own errors outside the trial: motions, then findings. */
+  errors: (MotionError | FindingError)[];
   trial: TrialState | null;
+  /** Judge alone: the findings and their reasons, once made. */
+  findings?: Finding[] | null;
   appeal: BenchAppeal | null;
   score: BenchScore | null;
 }
@@ -215,6 +284,7 @@ export class BenchSitting {
       motions: bringMotions(c, prep, seed),
       errors: [],
       trial: null,
+      findings: null,
       appeal: null,
       score: null,
     };
@@ -262,8 +332,43 @@ export class BenchSitting {
     this.state.trial = t.state;
     if (this.state.stage !== 'trial' || !t.state.verdict) return;
     this.state.stage = 'done';
-    this.state.appeal = hearAppeal(this.c, t.state, this.errors(), this.state.prep);
+    this.state.appeal = hearAppeal(this.c, t.state, this.errors(), this.state.prep, this.state.findings ?? undefined);
     this.state.score = score(this.c, this.state);
+  }
+
+  /** The bench book: the evidence so far, by issue (judge alone, but it reads the same in any trial). */
+  book(): BookPage[] {
+    return benchBook(this.c, this.trial.state);
+  }
+
+  /** The reasons on offer for a finding on this issue. */
+  reasons(issue: string): ReasonOption[] {
+    return reasonOptions(this.trial, issue, this.state.seed);
+  }
+
+  /**
+   * Judge alone: find each issue proved or not, with one or two reasons for
+   * each finding. The findings become the verdict; the appeal follows.
+   */
+  find(findings: Finding[]): void {
+    const t = this.trial;
+    if (t.prompt !== 'findings') throw new Error('No findings to make now');
+    const max = TUNING.bench.findings.maxReasons;
+    for (const issue of this.c.issues) {
+      const f = findings.filter((x) => x.issue === issue.id);
+      if (f.length !== 1) throw new Error(`Make one finding on "${issue.id}"`);
+      const { proved, reasons } = f[0] as Finding;
+      if (reasons.length < 1 || reasons.length > max || new Set(reasons).size !== reasons.length) throw new Error(`Give 1 to ${max} different reasons on "${issue.id}"`);
+      const offered = new Set(this.reasons(issue.id).map((o) => o.id));
+      for (const r of reasons) if (!offered.has(r)) throw new Error(`"${r}" isn't a reason on offer for "${issue.id}"`);
+      if (proved && reasons.includes(BURDEN)) throw new Error('The burden of proof is a reason for a finding of not proved');
+      if (!proved && reasons.includes(AGREED)) throw new Error('"Never in dispute" is a reason for a finding of proved');
+    }
+    if (findings.length !== this.c.issues.length) throw new Error('One finding per issue');
+    this.state.findings = findings.map((f) => ({ issue: f.issue, proved: f.proved, reasons: [...f.reasons] }));
+    this.state.errors.push(...findingErrors(this.c, t.state, this.state.findings));
+    t.deliver(Object.fromEntries(this.state.findings.map((f) => [f.issue, f.proved])));
+    this.update();
   }
 
   /** Every error the judge made, motions first. */
@@ -274,6 +379,146 @@ export class BenchSitting {
   rulings(): BenchRuling[] {
     return this.state.trial?.bench?.rulings ?? [];
   }
+}
+
+// -----------------------------------------------------------------------------
+// Judge alone: the bench book, the reasons and the findings
+
+/** The reason "the side with the burden hasn't proved it": only for a finding of not proved. */
+export const BURDEN = 'burden';
+/**
+ * The reason "it was never really in dispute": only for a finding of proved,
+ * and sound only when the case opened with that issue already past the bar
+ * (the facts the file starts from). Otherwise it relies on nothing in evidence.
+ */
+export const AGREED = 'agreed';
+
+/** Did the case open with this issue already past the bar? */
+function undisputed(c: CaseFile, issue: string): boolean {
+  return (c.issues.find((i) => i.id === issue)?.start ?? 0) >= threshold(c);
+}
+
+function castName(c: CaseFile, id: string): string {
+  return c.cast.find((m) => m.id === id)?.name ?? id;
+}
+
+/** What a record id put in evidence: who gave it, what it was, and how it moved the issues. */
+function recordItem(c: CaseFile, rec: string): { who: string; label: string; effects: Effects } | null {
+  const at = rec.indexOf(':');
+  if (at < 0) return null;
+  const tag = rec.slice(0, at);
+  const id = rec.slice(at + 1);
+  if (tag === 'exhibit') {
+    const e = c.evidence.find((x) => x.id === id);
+    return e ? { who: 'Exhibit', label: e.name, effects: e.effects } : null;
+  }
+  if (tag === 'broken') {
+    const w = c.witnesses.find((x) => x.id === id);
+    return w?.broken ? { who: castName(c, w.id), label: 'what came out when the witness broke down', effects: w.broken.effects } : null;
+  }
+  if (tag !== 'said' && tag !== 'impeached') return null;
+  for (const w of c.witnesses) {
+    const line = w.direct.find((x) => x.id === id) ?? w.cross.find((x) => x.id === id);
+    if (line) return { who: castName(c, w.id), label: line.topic, effects: line.effects };
+  }
+  return null;
+}
+
+const helps = (d: number | undefined): Party | null => (!d ? null : d > 0 ? 'claim' : 'defence');
+
+/**
+ * The bench book: everything in evidence, in the order it came in, on a page
+ * for each issue it bears on, with the side it helps there. No numbers: the
+ * issues board stays hidden until the appeal (Kelbo, 4 December 2026).
+ */
+export function benchBook(c: CaseFile, trial: TrialState): BookPage[] {
+  const pages: BookPage[] = c.issues.map((i) => ({ issue: i.id, name: i.name, question: i.question, entries: [] }));
+  for (const rec of trial.record) {
+    const item = recordItem(c, rec);
+    if (!item) continue;
+    for (const page of pages) {
+      const side = helps(item.effects[page.issue]);
+      if (side) page.entries.push({ id: rec, who: item.who, label: item.label, helps: side });
+    }
+  }
+  return pages;
+}
+
+/** Counsel's name for a side, on the reasons list. */
+function counselFor(c: CaseFile, party: Party): string {
+  if (party === 'claim') return c.kind === 'criminal' ? 'Crown counsel' : "The plaintiff's counsel";
+  return c.kind === 'criminal' ? 'Defence counsel' : "The defendant's counsel";
+}
+
+/**
+ * The reasons on offer for a finding on one issue, in a seeded order: the
+ * evidence on that issue (from the bench book), mixed with things that look
+ * like it but aren't evidence: answers the judge struck, and points counsel
+ * put in their briefs but never proved. Last comes the burden of proof.
+ */
+export function reasonOptions(t: Trial, issue: string, seed: string): ReasonOption[] {
+  const c = t.c;
+  const trial = t.state;
+  const out: ReasonOption[] = [];
+  const heard = new Set(trial.record);
+  for (const e of benchBook(c, trial).find((p) => p.issue === issue)?.entries ?? []) out.push({ id: e.id, who: e.who, label: e.label });
+  // Answers that were objected to and struck: they read like evidence, and aren't.
+  for (const r of trial.bench?.rulings ?? []) {
+    const id = `said:${r.item}`;
+    if (!r.sustained || heard.has(id) || out.some((o) => o.id === id)) continue;
+    const item = recordItem(c, id);
+    if (item && helps(item.effects[issue])) out.push({ id, who: item.who, label: item.label });
+  }
+  // Points that never got on the record: argument, not evidence. A couple at most.
+  const rng = stream(seed, `bench-reasons:${issue}`);
+  const points = c.closing.filter((p) => p.issue === issue && !t.supported(p.party, p.needs));
+  for (let n = 0; n < 2 && points.length; n++) {
+    const p = points.splice(Math.floor(rng.next() * points.length), 1)[0]!;
+    out.push({ id: `point:${p.id}`, who: counselFor(c, p.party), label: p.label });
+  }
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rng.next() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  const burden = c.kind === 'criminal' ? 'The Crown has not proved it beyond a reasonable doubt' : 'The plaintiff has not proved it on the balance of probabilities';
+  out.push({ id: AGREED, who: '', label: 'It was never really in dispute' });
+  out.push({ id: BURDEN, who: '', label: burden });
+  return out;
+}
+
+/** What the reason id refers to, in words, for the appeal court. */
+function reasonWords(c: CaseFile, trial: TrialState, id: string): string {
+  if (id === AGREED) return 'the issue never being in dispute, when it was';
+  if (id.startsWith('point:')) {
+    const p = c.closing.find((x) => x.id === id.slice('point:'.length));
+    return p ? `"${p.label}", a point that was never proved` : 'a point that was never proved';
+  }
+  const item = recordItem(c, id);
+  if (!item) return 'something that is not evidence';
+  return trial.record.includes(id) ? `${item.who}: ${item.label.toLowerCase()}` : `${item.who}'s answer on ${item.label.toLowerCase()}, which was struck`;
+}
+
+/**
+ * The errors in a set of findings. A finding past `close` points from the bar
+ * on the wrong side is unreasonable (except a criminal acquittal: the Crown
+ * can't appeal the weighing of the evidence). A reason that isn't in the
+ * record (nor the burden of proof) relies on something that isn't evidence.
+ */
+export function findingErrors(c: CaseFile, trial: TrialState, findings: Finding[]): FindingError[] {
+  const bar = threshold(c);
+  const { close } = TUNING.bench.findings;
+  const heard = new Set(trial.record);
+  const out: FindingError[] = [];
+  for (const f of findings) {
+    const p = trial.proof[f.issue] ?? 0;
+    const against: Party = f.proved ? 'defence' : 'claim';
+    if (f.proved ? p < bar - close : c.kind === 'civil' && p >= bar + close) out.push({ kind: 'unreasonable-finding', issue: f.issue, against });
+    for (const r of f.reasons) {
+      const sound = r === BURDEN || (r === AGREED ? undisputed(c, f.issue) : heard.has(r));
+      if (!sound) out.push({ kind: 'reason-not-evidence', issue: f.issue, reason: r, against });
+    }
+  }
+  return out;
 }
 
 // -----------------------------------------------------------------------------
@@ -323,9 +568,17 @@ function keptOut(c: CaseFile, motion: string, prep: Prep): string[] {
   return out;
 }
 
-/** Decide the case again with the error undone, from the appellant's side. */
-function weigh(c: CaseFile, trial: TrialState, appellant: Party, moves: { effects: Effects; sign: 1 | -1 }[]): Strength {
+/**
+ * Decide the case again with the errors undone, from the appellant's side.
+ * With a jury, the evidence errors are taken out of (or put back into) the
+ * board and the jury decides again. Judge alone, the judge's own findings
+ * stand unless the corrected evidence can no longer support one (it was
+ * within reach of the bar, and now isn't), or the finding is itself under
+ * appeal and the evidence doesn't bear it out: then it goes the other way.
+ */
+function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchError[], prep: Prep, findings?: Finding[]): Strength {
   if (!trial.verdict) return 'none';
+  const moves = errs.flatMap((e) => changes(c, trial, e, prep));
   const proof = { ...trial.proof };
   const jury = trial.jury ? (JSON.parse(JSON.stringify(trial.jury)) as typeof trial.jury) : undefined;
   let biggest = 0;
@@ -341,15 +594,44 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, moves: { effect
       }
     }
   }
-  const again = decideVerdict(c, proof, jury);
-  if (rank(appellant, again) > rank(appellant, trial.verdict)) return 'decisive';
-  if (biggest >= TUNING.appeal.material) return 'material';
-  return moves.length ? 'slight' : 'none';
+  let again: Verdict;
+  let flipped = false;
+  let far = false;
+  if (findings) {
+    const bar = threshold(c);
+    const { close, unreasonable } = TUNING.bench.findings;
+    const holds = (proved: boolean, p: number): boolean => (proved ? p >= bar - close : p < bar + close);
+    const appealed = new Set(errs.filter(isFindingError).map((e) => e.issue));
+    const proved: Record<string, boolean> = {};
+    for (const f of findings) {
+      const was = holds(f.proved, trial.proof[f.issue] ?? 0);
+      const now = holds(f.proved, proof[f.issue] ?? 0);
+      const flip = appealed.has(f.issue) ? !now : was && !now;
+      proved[f.issue] = flip ? !f.proved : f.proved;
+      if (flip) {
+        flipped = true;
+        if (Math.abs((proof[f.issue] ?? 0) - bar) >= unreasonable) far = true;
+      }
+    }
+    again = verdictFromFindings(c, proved);
+  } else {
+    again = decideVerdict(c, proof, jury);
+  }
+  if (rank(appellant, again) > rank(appellant, trial.verdict)) return moves.length || far ? 'decisive' : 'material';
+  if (biggest >= TUNING.appeal.material || flipped) return 'material';
+  // An evidence error that changed nothing (say, a motion over evidence that never came in) is no ground at all.
+  return moves.length || errs.some(isFindingError) ? 'slight' : 'none';
 }
 
 const isMotionError = (e: BenchError): e is MotionError => e.kind === 'motion-granted-without-basis' || e.kind === 'motion-denied-with-basis';
+const isFindingError = (e: BenchError): e is FindingError => e.kind === 'unreasonable-finding' || e.kind === 'reason-not-evidence';
 
-function title(c: CaseFile, e: BenchError): string {
+function title(c: CaseFile, e: BenchError, trial: TrialState): string {
+  if (isFindingError(e)) {
+    const name = (c.issues.find((i) => i.id === e.issue)?.name ?? e.issue).toLowerCase();
+    if (e.kind === 'unreasonable-finding') return `The finding on ${name} can't be supported by the evidence`;
+    return `The reasons on ${name} rely on ${reasonWords(c, trial, e.reason ?? '')}, which is not evidence`;
+  }
   if (!isMotionError(e)) {
     const label = itemEffects(c, e.item)?.label ?? 'a question';
     return `The objection to ${label} should have been ${e.kind === 'good-objection-overruled' ? 'sustained' : 'overruled'}`;
@@ -368,7 +650,7 @@ const ORDER: Record<Strength, number> = { decisive: 3, material: 2, slight: 1, n
  * hurt more by the judge's errors appeals. No errors against the loser: no
  * appeal.
  */
-export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[], prep?: Prep): BenchAppeal | null {
+export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[], prep?: Prep, findings?: Finding[]): BenchAppeal | null {
   const v = trial.verdict;
   if (!v || v.jury?.hung) return null;
   const base: Prep = prep ?? { found: [], theory: '', granted: [] };
@@ -376,7 +658,7 @@ export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[],
     errors
       .map((e, i) => ({ e, i }))
       .filter(({ e }) => e.against === party)
-      .map(({ e, i }) => ({ error: i, title: title(c, e), strength: weigh(c, trial, party, changes(c, trial, e, base)) }))
+      .map(({ e, i }) => ({ error: i, title: title(c, e, trial), strength: weigh(c, trial, party, [e], base, findings) }))
       .sort((a, b) => ORDER[b.strength] - ORDER[a.strength])
       .slice(0, TUNING.appeal.maxGrounds);
   let appellant: Party;
@@ -391,8 +673,8 @@ export function hearAppeal(c: CaseFile, trial: TrialState, errors: BenchError[],
   const lead = grounds[0] as BenchGround;
   // Several small errors can add up: the court also asks whether, taken
   // together, they could have changed the result.
-  const all = errors.filter((e) => e.against === appellant).flatMap((e) => changes(c, trial, e, base));
-  const together = grounds.length > 1 ? weigh(c, trial, appellant, all) : lead.strength;
+  const all = errors.filter((e) => e.against === appellant);
+  const together = grounds.length > 1 ? weigh(c, trial, appellant, all, base, findings) : lead.strength;
   const cumulative = ORDER[together] > ORDER[lead.strength];
   const strength = cumulative ? together : lead.strength;
   const chance = TUNING.appeal.chance[strength];
@@ -416,6 +698,11 @@ export function score(c: CaseFile, s: SittingState): BenchScore {
   const standing: Standing = !s.appeal ? 'standing' : s.appeal.allowed ? 'overturned' : 'harmless';
   const rulings = s.trial?.bench?.rulings ?? [];
   const ruled = s.motions.filter((m) => m.granted !== undefined);
+  const findings = s.findings ?? [];
+  const bar = threshold(c);
+  const proof = s.trial?.proof ?? {};
+  const record = new Set(s.trial?.record ?? []);
+  const reasons = findings.flatMap((f) => f.reasons.map((r) => (r === BURDEN ? !f.proved : r === AGREED ? f.proved && undisputed(c, f.issue) : record.has(r))));
   return {
     standing,
     points: Math.round(c.difficulty * TUNING.pointsPerDifficulty * TUNING.bench.score[standing]),
@@ -423,6 +710,13 @@ export function score(c: CaseFile, s: SittingState): BenchScore {
     right: rulings.filter((r) => r.right).length,
     motions: ruled.length,
     motionsRight: ruled.filter((m) => m.granted === backed(m)).length,
+    findings: findings.length,
+    findingsRight: findings.filter((f) => {
+      const p = proof[f.issue] ?? 0;
+      return Math.abs(p - bar) < TUNING.bench.findings.close || f.proved === p >= bar;
+    }).length,
+    reasons: reasons.length,
+    reasonsSound: reasons.filter(Boolean).length,
   };
 }
 
@@ -439,6 +733,10 @@ export function sitCase(c: CaseFile, seed: string, policy: JudgePolicy, chair?: 
   for (const m of sitting.unruled()) sitting.ruleMotion(m.id, call(backed(m)));
   const t = sitting.startTrial();
   for (let guard = 0; guard < 500 && t.prompt !== 'done'; guard++) {
+    if (t.prompt === 'findings') {
+      sitting.find(botFindings(sitting, rng, policy));
+      continue;
+    }
     const p = pendingRuling(t);
     if (!p) throw new Error('Bench trial stopped without an objection to rule on');
     t.act({ type: 'rule', sustain: call(p.right) });
@@ -447,4 +745,29 @@ export function sitCase(c: CaseFile, seed: string, policy: JudgePolicy, chair?: 
   if (t.prompt !== 'done') throw new Error('Bench trial did not finish');
   sitting.update();
   return sitting;
+}
+
+/**
+ * A judge bot's findings: each issue found the way the board leans with its
+ * policy's chance, and each finding given one reason: with the same chance,
+ * evidence that helps the side found for (or the burden, for not proved);
+ * otherwise any reason on the list.
+ */
+function botFindings(sitting: BenchSitting, rng: Rng, policy: JudgePolicy): Finding[] {
+  const p = TUNING.bench.bots[policy];
+  const c = sitting.c;
+  const t = sitting.trial;
+  const bar = threshold(c);
+  const book = sitting.book();
+  return c.issues.map((issue) => {
+    const leans = (t.state.proof[issue.id] ?? 0) >= bar;
+    const proved = rng.chance(p) ? leans : !leans;
+    const side: Party = proved ? 'claim' : 'defence';
+    const options = sitting.reasons(issue.id).filter((o) => o.id !== (proved ? BURDEN : AGREED));
+    const good = (book.find((x) => x.issue === issue.id)?.entries ?? []).filter((e) => e.helps === side).map((e) => e.id);
+    if (!proved) good.push(BURDEN);
+    else if (undisputed(c, issue.id)) good.push(AGREED);
+    const reason = good.length && rng.chance(p) ? rng.pick(good) : rng.pick(options).id;
+    return { issue: issue.id, proved, reasons: [reason] };
+  });
 }

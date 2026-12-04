@@ -423,8 +423,8 @@ and every case can still be replayed for practice.
 
 ## Bench mode (being built)
 
-The player as judge (`game/rules/bench.ts`, plan `docs/BENCH.md`). Step 1
-of the plan is in the engine, with no screens yet:
+The player as judge (`game/rules/bench.ts`, plan `docs/BENCH.md`). Steps 1
+and 2 of the plan are in the engine, with no screens yet:
 
 - **A sitting.** Any trial case (not the Court of Appeal hearings yet) can
   be sat from the bench. AI counsel take both tables: the case's own
@@ -451,6 +451,27 @@ of the plan is in the engine, with no screens yet:
   front of the player's bench; a career trial never offers them.
   The judge is silent, like the player as counsel: rulings are text only
   (speaker `bench`).
+- **Judge alone: the findings.** In a judge-alone trial the issues board
+  stays hidden and the trial stops at the end (prompt `findings`). The
+  judge reads the **bench book** (`book()`): everything in evidence, in the
+  order it came in, on a page for each issue it bears on, with the side it
+  helps but no numbers. The judge then finds each issue proved or not
+  (`find`), with one or two reasons each from the list `reasons(issue)`
+  offers: the evidence on that issue, mixed with answers the judge struck
+  and points counsel never proved (up to two), then "It was never really
+  in dispute" (for proved) and the burden of proof (for not proved). The
+  findings become the verdict. Errors, each against the side the finding
+  hurt:
+  - **An unreasonable finding:** more than 5 points from the bar on the
+    wrong side (`TUNING.bench.findings.close`). A criminal acquittal is
+    never unreasonable: the Crown can't appeal the weighing of the evidence.
+  - **A reason that isn't evidence:** a struck answer, a point never proved,
+    or "never in dispute" for an issue the case didn't open past the bar.
+  On appeal a finding goes the other way only if the evidence can't bear it
+  out (with any evidence errors undone). If that changes the result, the
+  ground is decisive when the board sits 15 or more points from the bar,
+  material when closer; a finding the evidence still supports makes a bad
+  reason slight. A jury trial skips the findings: the jury decides.
 - **The appeal.** The losing side appeals on the judge's errors against it,
   strongest first. Each is weighed as in a career appeal: undo it (take the
   answer back out, or put the kept-out answer back in), decide again, and
@@ -460,7 +481,8 @@ of the plan is in the engine, with no screens yet:
 - **The score.** The judgment stands (no appeal: full points), stands with
   a harmless error noted (60%) or is overturned (0), times difficulty as in
   the career. Plus rulings right out of rulings made, objections and
-  motions apiece.
+  motions apiece, and judge alone the findings the board bears out and the
+  reasons that rest on the evidence.
 - **Judge bots.** `node tools/bench.ts --runs 20` sits every case with four
   judges (right 100%, 95%, 75% and 50% of the time) and prints how their
   judgments fare and how many rulings each trial asks for.
