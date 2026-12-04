@@ -302,6 +302,12 @@ Stage 4: both paths found their own defence firm (`game/rules/practice.ts`,
   (skill 0.6) while the firm has none. The result is rolled once from the
   firm seed like a stage 3 colleague's, so it never changes, and cases can
   remember it the same way (`firm:colleague:<case id>:<outcome>`).
+- **Conflict.** A file with `referredTo` can't go to the firm if it's passed,
+  because acting on both files of the slot would be a conflict of interest
+  (slot 8: the firm can't defend Cst. Reyes and cross-examine him for
+  Darnell Penhallow). The choice card says so, the file goes to the outside
+  counsel it names at the contract lawyer's odds, and its result doesn't
+  count toward firm health.
 - **Focus.** Before the first stage 4 file the founder chooses, once, what
   the firm is known for. Files in that area get one more prep day (the
   referral arrives early), the firm's associates add 0.1 to their chance on

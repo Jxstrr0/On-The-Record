@@ -3264,6 +3264,34 @@
       "status": "cast",
       "voice": "Deborah - Trustworthy, confident",
       "voice_id": "lVpo6IOLjDX4LxkYRZyj"
+    },
+    "darnell": {
+      "name": "Darnell Penhallow",
+      "direction": "31, the appellant; convicted at 23 of a corner-store robbery he says he did not do, six years served, now on statutory release. Quiet, careful, held-down anger he has learned not to show.",
+      "status": "cast",
+      "voice": "Alaric - Intense and Measured",
+      "voice_id": "gUU37agQvEpxeWrZUIMk"
+    },
+    "raman": {
+      "name": "Dr. Kavita Raman",
+      "direction": "Forensic DNA scientist who ran the retest of the grey cap. Calm, precise, will not overstate a result.",
+      "status": "cast",
+      "voice": "Shagun",
+      "voice_id": "Zy5aDzNuthsu8tVZstqf"
+    },
+    "nkemelu": {
+      "name": "Adaeze Nkemelu",
+      "direction": "Investigator, Northmark Police Review Office. Measured, thorough, unimpressed by rank.",
+      "status": "cast",
+      "voice": "Temitope - Mature female voice Natural Nigerian English accent.",
+      "voice_id": "vinKo2zeIXmMFqY4Um07"
+    },
+    "mercredi": {
+      "name": "Esther Mercredi",
+      "direction": "79, the clerk who was robbed eight years ago; picked the wrong man at a police car window and has lived with it. Slow, gentle, steady, a little frail; honest to the bone.",
+      "status": "cast",
+      "voice": "Luna - Soft and Grounded",
+      "voice_id": "9y5orTvZLjmmE6TiJJob"
     }
   }
 }

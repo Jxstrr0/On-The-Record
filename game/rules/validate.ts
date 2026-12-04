@@ -77,6 +77,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   const fewest = appeal ? 2 : 3;
   if (strict && (c.issues.length < fewest || c.issues.length > 5)) err(`A ${appeal ? 'Court of Appeal file needs 2' : 'case needs 3'} to 5 ${appeal ? 'grounds' : 'issues'} (has ${c.issues.length})`);
   if (c.area && !['criminal', 'corporate', 'injury'].includes(c.area)) err(`Unknown practice area "${c.area}"`);
+  if (c.referredTo !== undefined && (typeof c.referredTo !== 'string' || !c.referredTo.trim() || c.stage < 4)) err('referredTo is a stage 4 name: who takes the file outside the firm');
   for (const i of c.issues) {
     if (i.start < 0 || i.start > 100) err(`Issue "${i.id}" starts outside 0 to 100`);
     if (i.remedy && !appeal) err(`Issue "${i.id}" has a remedy, but only a Court of Appeal ground has one`);

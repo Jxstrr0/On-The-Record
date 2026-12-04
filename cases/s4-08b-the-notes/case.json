@@ -1,0 +1,2237 @@
+{
+  "id": "s4-08b-the-notes",
+  "title": "R. v. Reyes",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "playerParty": "defence",
+  "path": "shared",
+  "stage": 4,
+  "difficulty": 5,
+  "verdictBy": "jury",
+  "referredTo": "Gideon Marr, for the police association",
+  "intake": {
+    "charge": "Obstructing justice",
+    "summary": "Eight years ago, Cst. Jordan Reyes, in his first year on patrol, stopped Darnell Penhallow four blocks from a robbed corner store on Tannery Street and walked him, in handcuffs, to the window where the beaten clerk, Esther Mercredi, sat with a paramedic. She said \"That's him.\" Reyes's notes call it a \"spontaneous identification\". At trial, asked if he'd said anything to her, he told the jury \"Only that I needed her to look.\" Penhallow did six years. Last month a DNA retest of the robber's cap matched another man, and Mrs. Mercredi told the Northmark Police Review Office that Reyes had said \"We've got him, I just need you to tell me it's him\" before she looked. The Crown has charged Reyes with obstructing justice. The police association offered him Gideon Marr; he came to you instead. Penhallow has asked your firm to take his appeal too; you can't act for both.",
+    "client": "reyes",
+    "prepDays": 7,
+    "lines": [
+      "s4-08b.intake.player.01",
+      "s4-08b.intake.reyes.01",
+      "s4-08b.intake.player.02",
+      "s4-08b.intake.reyes.02"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "founder of your own firm"
+    },
+    {
+      "id": "venn",
+      "name": "Justice Harold Venn",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "Crown, King's Bench",
+      "recurring": true
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "your client, Carrow Police Service patrol; suspended with pay",
+      "recurring": true
+    },
+    {
+      "id": "nkemelu",
+      "name": "Adaeze Nkemelu",
+      "role": "investigator, Northmark Police Review Office"
+    },
+    {
+      "id": "mercredi",
+      "name": "Esther Mercredi",
+      "role": "the robbery complainant, 79; ran the Tannery Street Confectionery"
+    },
+    {
+      "id": "hask",
+      "name": "Det. Sgt. Wendell Hask",
+      "role": "Carrow Police Service, Major Crimes; Reyes's field-training officer",
+      "recurring": true
+    },
+    {
+      "id": "natarajan",
+      "name": "Constable Meera Natarajan",
+      "role": "Carrow Police Service patrol; trained on the same course",
+      "recurring": true
+    },
+    {
+      "id": "kwan",
+      "name": "Odessa Kwan",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "takeda",
+      "name": "Jun Takeda",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "petrakis",
+      "name": "Sloane Petrakis",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "saleh",
+      "name": "Noor Saleh",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "brady",
+      "name": "Rhys Brady",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "dufort",
+      "name": "Beatrix Dufort",
+      "role": "associate, your junior",
+      "recurring": true
+    },
+    {
+      "id": "ishikawa",
+      "name": "Orla Ishikawa",
+      "role": "associate at your firm, criminal",
+      "recurring": true
+    },
+    {
+      "id": "brandao",
+      "name": "Zofia Brandao",
+      "role": "investigator at your firm",
+      "recurring": true
+    },
+    {
+      "id": "halasz",
+      "name": "Lucien Halasz",
+      "role": "paralegal at your firm",
+      "recurring": true
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "venn",
+    "patience": 55,
+    "strictness": 0.7,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [],
+    "themes": [
+      {
+        "id": "four-words",
+        "label": "Four words",
+        "issues": [
+          "said"
+        ],
+        "lines": [
+          "s4-08b.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "not-spontaneous",
+        "label": "Not spontaneous",
+        "issues": [
+          "false"
+        ],
+        "lines": [
+          "s4-08b.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "under-oath",
+        "label": "Under oath",
+        "issues": [
+          "wilful"
+        ],
+        "lines": [
+          "s4-08b.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "said",
+      "name": "\"We've got him\"",
+      "question": "Has the Crown proved that Cst. Reyes told Mrs. Mercredi \"We've got him\" before she looked?",
+      "start": 80
+    },
+    {
+      "id": "false",
+      "name": "A false account",
+      "question": "Has the Crown proved that his note and his evidence at trial were false, and apt to mislead the court?",
+      "start": 76
+    },
+    {
+      "id": "wilful",
+      "name": "He meant it",
+      "question": "Has the Crown proved that he wrote and repeated them meaning to mislead, not because it was how he had been trained?",
+      "start": 96
+    }
+  ],
+  "investigation": {
+    "start": [],
+    "leads": [
+      {
+        "id": "meet-reyes",
+        "label": "Go through it with Reyes, minute by minute",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's been suspended for a month. He's had time to think.",
+        "summary": "Twelve weeks of field training with Det. Sgt. Hask, then his first months alone on nights. \"We've got him\" was what you said to a victim at a show-up, to calm them: \"Hask said it, every training officer said it.\" He wrote \"spontaneous identification\" because the binder said to, every time. At trial, he heard the question as whether he'd told her who to pick: \"I hadn't. So I said I'd only asked her to look.\" He started writing whole statements in his second year, after a defence lawyer took a show-up apart.",
+        "reveals": [
+          "fact:account"
+        ],
+        "lines": [
+          "s4-08b.lead.reyes.01"
+        ]
+      },
+      {
+        "id": "binder",
+        "label": "Get Hask's field-training binder from disclosure",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Review Office seized it from the training office.",
+        "summary": "Page 14, \"Show-ups\": \"Do it at the scene, fast, while the memory's hot. Close it on the street. If the victim IDs, note it as 'spontaneous identification', in those words. Keep the note short. Long notes are for defence lawyers.\" Signed off by Det. Sgt. W. Hask, course lead. Reyes's own copy, seized from his locker, has page 14 dog-eared.",
+        "reveals": [
+          "ev:binder"
+        ],
+        "lines": [
+          "s4-08b.lead.player.01"
+        ]
+      },
+      {
+        "id": "evaluation",
+        "label": "Find Reyes's field-training evaluations",
+        "kind": "records",
+        "days": 1,
+        "requires": [
+          "ev:binder"
+        ],
+        "teaser": "Every trainee is graded weekly. Somebody kept them.",
+        "summary": "Week 6, in Hask's hand: \"Notes too long. Writes down everything the victim says, word for word. Fix: use show-up language, p. 14.\" Week 10: \"Fixed. Notes tight.\" Reyes passed field training in week 12. The robbery on Tannery Street was in his fourth month.",
+        "reveals": [
+          "ev:evaluation"
+        ],
+        "lines": [
+          "s4-08b.lead.player.02"
+        ]
+      },
+      {
+        "id": "notes",
+        "label": "Read the Review Office's comparison of show-up notes",
+        "kind": "records",
+        "days": 2,
+        "teaser": "They pulled every show-up note he ever wrote. And some others.",
+        "summary": "Forty-one show-up notes by Reyes in his first two years: all forty-one say \"spontaneous identification\", word for word. The Review Office pulled a sample from twenty-three other constables Hask trained in those years: every one uses the same two words. From his third year on, Reyes writes the victim's own words instead, at length.",
+        "reveals": [
+          "ev:notes"
+        ],
+        "lines": [
+          "s4-08b.lead.player.03"
+        ]
+      },
+      {
+        "id": "natarajan",
+        "label": "Talk to Cst. Meera Natarajan",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She took the same course, a year ahead of him.",
+        "summary": "Hask's course, page 14, the same words. \"We all wrote it. If you wrote anything else, he sent it back.\" She also used \"we've got him\" at show-ups: \"It's what you said to keep them calm.\" She changed how she writes notes after a defence lawyer took one apart, years ago. She'll testify, though her sergeant has told her it won't help her career.",
+        "reveals": [],
+        "lines": [
+          "s4-08b.lead.natarajan.01"
+        ]
+      },
+      {
+        "id": "statement",
+        "label": "Read Mrs. Mercredi's statement to the Review Office",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Taken the week after the DNA result.",
+        "summary": "Recorded interview, at her daughter's kitchen table: \"I think he said something like 'we've got him'. Something like that. It was a long time ago, dear.\" Asked if she was sure of the words: \"Fairly sure.\" The Crown's summary of the interview reads: \"Complainant states officer said 'We've got him, I just need you to tell me it's him.'\"",
+        "reveals": [
+          "ev:statement"
+        ],
+        "lines": [
+          "s4-08b.lead.player.04"
+        ]
+      },
+      {
+        "id": "transcript",
+        "label": "Read the whole of Reyes's evidence at the robbery trial",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown's exhibit is one answer. Read the question.",
+        "summary": "Page 86. Lorna Feist, for Penhallow: \"Constable, did you say anything to Mrs. Mercredi to suggest who she should pick?\" Reyes: \"Only that I needed her to look.\" The Crown's exhibit in this trial quotes the answer and not the question.",
+        "reveals": [
+          "ev:transcript"
+        ],
+        "lines": [
+          "s4-08b.lead.player.05"
+        ]
+      },
+      {
+        "id": "merriman",
+        "label": "Ask the Review Office for Reyes's file with them",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He's been in their records before, as a witness.",
+        "summary": "After a cruiser killed a pedestrian on Larch Avenue, Reyes heard Sgt. Glenn Merriman say at the next terminal, \"We'll write it up so it reads right.\" When the Review Office asked, he told them, and testified to it. The investigator's note: \"Witness volunteered detail against his own sergeant. Credible.\"",
+        "reveals": [
+          "ev:merriman"
+        ],
+        "lines": [
+          "s4-08b.lead.player.06"
+        ]
+      },
+      {
+        "id": "dna",
+        "label": "Read the Crown's witness list",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Who Achterberg means to call, and why.",
+        "summary": "Investigator Nkemelu will \"give evidence of the DNA retest and its result, and of the consequences of the identification for Mr. Penhallow\": the six years. None of it is an element of the charge. All of it will make a jury angry.",
+        "reveals": [
+          "fact:dna"
+        ],
+        "lines": [
+          "s4-08b.lead.player.07"
+        ]
+      },
+      {
+        "id": "ask-hask",
+        "label": "Ask Det. Sgt. Hask for an interview",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's on the Crown's list. You can still ask.",
+        "summary": "He returns your call within the hour, polite as ever: \"I'll be under subpoena, Counsel. Anything I have to say, I'll say there.\" Nothing here you could use.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "s4-08b.lead.player.08"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-dna",
+      "label": "Keep out the DNA result and the six years",
+      "argument": "Whether Mr. Penhallow was rightly convicted isn't an element of this charge. The Crown must prove what Constable Reyes said, what he wrote, and what he meant. A DNA match and six years in prison would invite the jury to punish him for a wrongful conviction, and nothing in them goes to what he intended eight years ago.",
+      "requires": [
+        "fact:dna"
+      ],
+      "grantedLines": [
+        "s4-08b.motion.venn.01",
+        "s4-08b.motion.achterberg.01"
+      ],
+      "deniedLines": [
+        "s4-08b.motion.venn.02",
+        "s4-08b.motion.achterberg.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead guilty, resign, no jail",
+    "terms": "Reyes pleads guilty to obstructing justice and resigns from the Carrow Police Service. The Crown joins in asking for a conditional sentence of eighteen months, served at home.",
+    "pressure": {
+      "ids": [
+        "ev:binder",
+        "ev:evaluation",
+        "ev:notes",
+        "ev:transcript"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "s4-08b.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "taught",
+      "label": "He did what he was taught",
+      "summary": "Jordan Reyes was four months out of field training. He said what training officers said and wrote what the binder told him to write. That's a bad course, not a crime.",
+      "shift": {
+        "wilful": -1
+      },
+      "themes": [
+        {
+          "id": "fourth-month",
+          "label": "His fourth month",
+          "issues": [
+            "wilful"
+          ],
+          "lines": [
+            "s4-08b.opening.player.01"
+          ]
+        },
+        {
+          "id": "not-on-trial",
+          "label": "Not the one on trial",
+          "issues": [
+            "wilful"
+          ],
+          "lines": [
+            "s4-08b.opening.player.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-fourteen",
+      "label": "Page fourteen",
+      "summary": "The words the Crown calls a lie came from a training binder: \"note it as 'spontaneous identification', in those words.\" The sergeant who wrote it graded him down until he used them.",
+      "requires": [
+        "ev:binder"
+      ],
+      "shift": {
+        "wilful": -2
+      },
+      "themes": [
+        {
+          "id": "in-those-words",
+          "label": "In those words",
+          "issues": [
+            "wilful"
+          ],
+          "lines": [
+            "s4-08b.opening.player.03"
+          ]
+        },
+        {
+          "id": "fix",
+          "label": "\"Fix\"",
+          "issues": [
+            "wilful",
+            "false"
+          ],
+          "lines": [
+            "s4-08b.opening.player.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-question",
+      "label": "The question he was asked",
+      "summary": "At the robbery trial he was asked whether he'd said anything to suggest who she should pick. He hadn't named anyone. His answer was true to the question; the Crown's exhibit leaves the question out.",
+      "requires": [
+        "ev:transcript"
+      ],
+      "shift": {
+        "false": -2
+      },
+      "themes": [
+        {
+          "id": "read-the-question",
+          "label": "Read the question",
+          "issues": [
+            "false"
+          ],
+          "lines": [
+            "s4-08b.opening.player.05"
+          ]
+        },
+        {
+          "id": "something-like",
+          "label": "\"Something like that\"",
+          "issues": [
+            "said"
+          ],
+          "lines": [
+            "s4-08b.opening.player.06"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "nkemelu",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "nk-seized",
+          "topic": "The file",
+          "lines": [
+            "s4-08b.direct.achterberg.01",
+            "s4-08b.direct.nkemelu.01"
+          ],
+          "effects": {
+            "false": 2
+          }
+        },
+        {
+          "id": "nk-note",
+          "topic": "The note",
+          "lines": [
+            "s4-08b.direct.achterberg.02",
+            "s4-08b.direct.nkemelu.02"
+          ],
+          "effects": {
+            "false": 4
+          }
+        },
+        {
+          "id": "nk-dna",
+          "topic": "The result",
+          "excludedBy": "exclude-dna",
+          "lines": [
+            "s4-08b.direct.achterberg.03",
+            "s4-08b.direct.nkemelu.03"
+          ],
+          "effects": {
+            "false": 4,
+            "wilful": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "nk-x-forty",
+          "kind": "question",
+          "topic": "Forty-one notes",
+          "requires": [
+            "ev:notes"
+          ],
+          "lines": [
+            "s4-08b.cross.player.01",
+            "s4-08b.cross.nkemelu.01"
+          ],
+          "effects": {
+            "wilful": -5
+          }
+        },
+        {
+          "id": "nk-x-summary",
+          "kind": "question",
+          "topic": "The summary",
+          "requires": [
+            "ev:statement"
+          ],
+          "lines": [
+            "s4-08b.cross.player.02",
+            "s4-08b.cross.nkemelu.02"
+          ],
+          "effects": {
+            "said": -3
+          }
+        },
+        {
+          "id": "nk-x-press",
+          "kind": "press",
+          "topic": "The sergeant",
+          "composure": 40,
+          "holdLines": [
+            "s4-08b.cross.nkemelu.03"
+          ],
+          "lines": [
+            "s4-08b.cross.player.03",
+            "s4-08b.cross.nkemelu.04"
+          ],
+          "effects": {
+            "wilful": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hask",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "hk-taught",
+          "topic": "What he taught",
+          "lines": [
+            "s4-08b.direct.achterberg.04",
+            "s4-08b.direct.hask.01"
+          ],
+          "effects": {
+            "wilful": 6
+          }
+        },
+        {
+          "id": "hk-never",
+          "topic": "Who to pick",
+          "lines": [
+            "s4-08b.direct.achterberg.05",
+            "s4-08b.direct.hask.02"
+          ],
+          "effects": {
+            "said": 2,
+            "wilful": 3
+          }
+        },
+        {
+          "id": "hk-trust",
+          "topic": "Trust",
+          "lines": [
+            "s4-08b.direct.achterberg.06",
+            "s4-08b.direct.hask.03"
+          ],
+          "effects": {
+            "false": 3,
+            "wilful": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hk-x-page14",
+          "kind": "impeach",
+          "topic": "Page fourteen",
+          "requires": [
+            "ev:binder"
+          ],
+          "after": "said:hk-taught",
+          "composure": 30,
+          "credibility": 35,
+          "lines": [
+            "s4-08b.cross.player.04",
+            "s4-08b.cross.hask.01"
+          ],
+          "effects": {
+            "wilful": -5
+          }
+        },
+        {
+          "id": "hk-x-fix",
+          "kind": "impeach",
+          "topic": "\"Fix\"",
+          "requires": [
+            "ev:evaluation"
+          ],
+          "after": "said:hk-taught",
+          "composure": 25,
+          "credibility": 30,
+          "lines": [
+            "s4-08b.cross.player.05",
+            "s4-08b.cross.hask.02"
+          ],
+          "effects": {
+            "wilful": -5,
+            "false": -2
+          }
+        },
+        {
+          "id": "hk-x-got-him",
+          "kind": "question",
+          "topic": "\"We've got him\"",
+          "lines": [
+            "s4-08b.cross.player.06",
+            "s4-08b.cross.hask.03"
+          ],
+          "effects": {
+            "wilful": -3,
+            "said": 1
+          }
+        },
+        {
+          "id": "hk-x-press",
+          "kind": "press",
+          "topic": "In the dock",
+          "requires": [
+            "ev:evaluation"
+          ],
+          "composure": 35,
+          "holdLines": [
+            "s4-08b.cross.hask.04"
+          ],
+          "lines": [
+            "s4-08b.cross.player.07",
+            "s4-08b.cross.hask.05"
+          ],
+          "effects": {
+            "wilful": -4
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-08b.broken.hask.01"
+        ],
+        "effects": {
+          "wilful": -5,
+          "false": -2
+        }
+      }
+    },
+    {
+      "id": "mercredi",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "me-said",
+          "topic": "What he said",
+          "lines": [
+            "s4-08b.direct.achterberg.07",
+            "s4-08b.direct.mercredi.01"
+          ],
+          "effects": {
+            "said": 6
+          }
+        },
+        {
+          "id": "me-asked",
+          "topic": "Nobody asked",
+          "lines": [
+            "s4-08b.direct.achterberg.08",
+            "s4-08b.direct.mercredi.02"
+          ],
+          "effects": {
+            "false": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "me-x-something",
+          "kind": "impeach",
+          "topic": "\"Something like that\"",
+          "requires": [
+            "ev:statement"
+          ],
+          "after": "said:me-said",
+          "composure": 25,
+          "credibility": 30,
+          "lines": [
+            "s4-08b.cross.player.08",
+            "s4-08b.cross.mercredi.01"
+          ],
+          "effects": {
+            "said": -4
+          }
+        },
+        {
+          "id": "me-x-calm",
+          "kind": "question",
+          "topic": "Kindly",
+          "lines": [
+            "s4-08b.cross.player.09",
+            "s4-08b.cross.mercredi.02"
+          ],
+          "effects": {
+            "wilful": -2
+          }
+        },
+        {
+          "id": "me-x-press",
+          "kind": "press",
+          "topic": "Eight years",
+          "composure": 30,
+          "holdLines": [
+            "s4-08b.cross.mercredi.03"
+          ],
+          "lines": [
+            "s4-08b.cross.player.10",
+            "s4-08b.cross.mercredi.04"
+          ],
+          "effects": {
+            "said": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "natarajan",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:natarajan"
+      ],
+      "direct": [
+        {
+          "id": "na-course",
+          "topic": "The course",
+          "lines": [
+            "s4-08b.direct.player.01",
+            "s4-08b.direct.natarajan.01"
+          ],
+          "effects": {
+            "wilful": -2
+          }
+        },
+        {
+          "id": "na-line",
+          "topic": "The line",
+          "lines": [
+            "s4-08b.direct.player.02",
+            "s4-08b.direct.natarajan.02"
+          ],
+          "effects": {
+            "wilful": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "na-x-knew",
+          "kind": "question",
+          "topic": "You changed",
+          "lines": [
+            "s4-08b.cross.achterberg.01",
+            "s4-08b.cross.natarajan.01"
+          ],
+          "effects": {
+            "wilful": -1
+          }
+        },
+        {
+          "id": "na-x-own",
+          "kind": "question",
+          "topic": "Your own words",
+          "lines": [
+            "s4-08b.cross.achterberg.02",
+            "s4-08b.cross.natarajan.02"
+          ],
+          "effects": {
+            "wilful": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "reyes",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "re-taught",
+          "topic": "Why those words",
+          "lines": [
+            "s4-08b.direct.player.03",
+            "s4-08b.direct.reyes.01"
+          ],
+          "effects": {
+            "wilful": -4
+          }
+        },
+        {
+          "id": "re-said",
+          "topic": "\"We've got him\"",
+          "requires": [
+            "fact:account"
+          ],
+          "lines": [
+            "s4-08b.direct.player.04",
+            "s4-08b.direct.reyes.02"
+          ],
+          "effects": {
+            "said": 2,
+            "wilful": -3
+          }
+        },
+        {
+          "id": "re-question",
+          "topic": "The question at trial",
+          "requires": [
+            "ev:transcript"
+          ],
+          "lines": [
+            "s4-08b.direct.player.05",
+            "s4-08b.direct.reyes.03"
+          ],
+          "effects": {
+            "false": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "re-x-trial",
+          "kind": "question",
+          "topic": "Under oath",
+          "lines": [
+            "s4-08b.cross.achterberg.03",
+            "s4-08b.cross.reyes.01"
+          ],
+          "effects": {
+            "false": 4
+          }
+        },
+        {
+          "id": "re-x-later",
+          "kind": "question",
+          "topic": "Your second year",
+          "lines": [
+            "s4-08b.cross.achterberg.04",
+            "s4-08b.cross.reyes.02"
+          ],
+          "effects": {
+            "wilful": 4,
+            "false": 2
+          }
+        },
+        {
+          "id": "re-x-press",
+          "kind": "press",
+          "topic": "Six years",
+          "composure": 35,
+          "holdLines": [
+            "s4-08b.cross.reyes.03"
+          ],
+          "lines": [
+            "s4-08b.cross.achterberg.05",
+            "s4-08b.cross.reyes.04"
+          ],
+          "effects": {
+            "wilful": 3
+          }
+        }
+      ],
+      "broken": {
+        "lines": [
+          "s4-08b.broken.reyes.01"
+        ],
+        "effects": {
+          "said": 3,
+          "false": 2,
+          "wilful": -3
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "note-ex",
+      "name": "the accused's notebook entry",
+      "description": "Cst. J. Reyes, notebook, eight years ago: \"23:14. Victim viewed suspect at store window. Spontaneous identification: 'That's him.'\"",
+      "side": "claim",
+      "through": [
+        "nkemelu",
+        "reyes",
+        "hask"
+      ],
+      "effects": {
+        "false": 3
+      },
+      "lines": [
+        "s4-08b.exhibit.achterberg.01"
+      ]
+    },
+    {
+      "id": "answer-ex",
+      "name": "the trial answer",
+      "description": "Transcript of R. v. Penhallow, page 86, the accused's answer: \"Only that I needed her to look.\"",
+      "side": "claim",
+      "through": [
+        "nkemelu",
+        "reyes"
+      ],
+      "effects": {
+        "false": 3
+      },
+      "lines": [
+        "s4-08b.exhibit.achterberg.02"
+      ]
+    },
+    {
+      "id": "call-ex",
+      "name": "the 911 call",
+      "description": "Esther Mercredi's 911 call, 10:53 p.m.: \"A young fellow, tall, in a grey cap.\" Darnell Penhallow is five foot eight and had no cap when stopped.",
+      "side": "claim",
+      "through": [
+        "nkemelu",
+        "mercredi",
+        "reyes"
+      ],
+      "effects": {
+        "false": 2
+      },
+      "lines": [
+        "s4-08b.exhibit.achterberg.03"
+      ]
+    },
+    {
+      "id": "dna-ex",
+      "name": "the DNA report",
+      "description": "Provincial lab: the DNA on the robber's cap matches another man; Darnell Penhallow is excluded as its main contributor.",
+      "side": "claim",
+      "through": [
+        "nkemelu"
+      ],
+      "effects": {
+        "false": 3,
+        "wilful": 1
+      },
+      "excludedBy": "exclude-dna",
+      "lines": [
+        "s4-08b.exhibit.achterberg.04"
+      ]
+    },
+    {
+      "id": "binder-ex",
+      "name": "page fourteen",
+      "description": "Field-training binder, Carrow Police Service, course lead Det. Sgt. W. Hask, page 14: \"If the victim IDs, note it as 'spontaneous identification', in those words. Keep the note short. Long notes are for defence lawyers.\"",
+      "side": "defence",
+      "through": [
+        "nkemelu",
+        "hask",
+        "natarajan",
+        "reyes"
+      ],
+      "effects": {
+        "wilful": -4
+      },
+      "requires": [
+        "ev:binder"
+      ],
+      "lines": [
+        "s4-08b.exhibit.player.01"
+      ]
+    },
+    {
+      "id": "eval-ex",
+      "name": "the week six evaluation",
+      "description": "Field-training evaluation, Cst. J. Reyes, week 6, Det. Sgt. W. Hask: \"Notes too long. Writes down everything the victim says, word for word. Fix: use show-up language, p. 14.\" Week 10: \"Fixed. Notes tight.\"",
+      "side": "defence",
+      "through": [
+        "hask",
+        "reyes",
+        "nkemelu"
+      ],
+      "effects": {
+        "wilful": -3
+      },
+      "requires": [
+        "ev:evaluation"
+      ],
+      "lines": [
+        "s4-08b.exhibit.player.02"
+      ]
+    },
+    {
+      "id": "notes-ex",
+      "name": "the forty-one notes",
+      "description": "Review Office comparison: forty-one show-up notes by Cst. Reyes in his first two years, all reading \"spontaneous identification\"; a sample from twenty-three other constables from the same course, the same.",
+      "side": "defence",
+      "through": [
+        "nkemelu",
+        "natarajan",
+        "reyes"
+      ],
+      "effects": {
+        "wilful": -3
+      },
+      "requires": [
+        "ev:notes"
+      ],
+      "lines": [
+        "s4-08b.exhibit.player.03"
+      ]
+    },
+    {
+      "id": "statement-ex",
+      "name": "Mrs. Mercredi's recorded interview",
+      "description": "Review Office interview: \"I think he said something like 'we've got him'. Something like that. It was a long time ago, dear.\" Asked if sure: \"Fairly sure.\"",
+      "side": "defence",
+      "through": [
+        "nkemelu",
+        "mercredi"
+      ],
+      "effects": {
+        "said": -3
+      },
+      "requires": [
+        "ev:statement"
+      ],
+      "lines": [
+        "s4-08b.exhibit.player.04"
+      ]
+    },
+    {
+      "id": "question-ex",
+      "name": "the question at page 86",
+      "description": "Transcript of R. v. Penhallow, page 86. Ms. Feist: \"Constable, did you say anything to Mrs. Mercredi to suggest who she should pick?\" The accused: \"Only that I needed her to look.\"",
+      "side": "defence",
+      "through": [
+        "nkemelu",
+        "reyes"
+      ],
+      "effects": {
+        "false": -4
+      },
+      "requires": [
+        "ev:transcript"
+      ],
+      "lines": [
+        "s4-08b.exhibit.player.05"
+      ]
+    },
+    {
+      "id": "merriman-ex",
+      "name": "the Merriman note",
+      "description": "Review Office file note, the Merriman investigation: Cst. Reyes reported Sgt. Glenn Merriman's \"We'll write it up so it reads right\" and testified to it. \"Witness volunteered detail against his own sergeant. Credible.\"",
+      "side": "defence",
+      "through": [
+        "nkemelu",
+        "reyes"
+      ],
+      "effects": {
+        "wilful": -2
+      },
+      "requires": [
+        "ev:merriman"
+      ],
+      "lines": [
+        "s4-08b.exhibit.player.06"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "c-page14",
+      "party": "defence",
+      "label": "In those words",
+      "issue": "wilful",
+      "delta": -3,
+      "needs": [
+        "exhibit:binder-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.player.01"
+      ]
+    },
+    {
+      "id": "c-fix",
+      "party": "defence",
+      "label": "\"Fix\"",
+      "issue": "wilful",
+      "delta": -4,
+      "needs": [
+        "exhibit:eval-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.player.02"
+      ]
+    },
+    {
+      "id": "c-forty",
+      "party": "defence",
+      "label": "Forty-one notes",
+      "issue": "wilful",
+      "delta": -3,
+      "needs": [
+        "exhibit:notes-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.player.03"
+      ]
+    },
+    {
+      "id": "c-hask",
+      "party": "defence",
+      "label": "Whose words",
+      "issue": "wilful",
+      "delta": -4,
+      "needs": [
+        "impeached:hk-x-page14"
+      ],
+      "lines": [
+        "s4-08b.closing.player.04"
+      ]
+    },
+    {
+      "id": "c-question",
+      "party": "defence",
+      "label": "Read the question",
+      "issue": "false",
+      "delta": -4,
+      "needs": [
+        "exhibit:question-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.player.05"
+      ]
+    },
+    {
+      "id": "c-something",
+      "party": "defence",
+      "label": "\"Something like that\"",
+      "issue": "said",
+      "delta": -3,
+      "needs": [
+        "exhibit:statement-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-credible",
+      "party": "defence",
+      "label": "Credible",
+      "issue": "wilful",
+      "delta": -3,
+      "needs": [
+        "exhibit:merriman-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-heard",
+      "party": "claim",
+      "label": "She heard it",
+      "issue": "said",
+      "delta": 4,
+      "needs": [
+        "said:me-said"
+      ],
+      "lines": [
+        "s4-08b.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "k-note",
+      "party": "claim",
+      "label": "Spontaneous",
+      "issue": "false",
+      "delta": 4,
+      "needs": [
+        "exhibit:note-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "k-oath",
+      "party": "claim",
+      "label": "Under oath",
+      "issue": "false",
+      "delta": 3,
+      "needs": [
+        "exhibit:answer-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "k-tall",
+      "party": "claim",
+      "label": "Tall, in a grey cap",
+      "issue": "false",
+      "delta": 3,
+      "needs": [
+        "exhibit:call-ex"
+      ],
+      "lines": [
+        "s4-08b.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "k-his-own",
+      "party": "claim",
+      "label": "His own words",
+      "issue": "wilful",
+      "delta": 4,
+      "needs": [
+        "said:hk-taught"
+      ],
+      "lines": [
+        "s4-08b.closing.achterberg.05"
+      ]
+    },
+    {
+      "id": "k-knew",
+      "party": "claim",
+      "label": "He knew by then",
+      "issue": "wilful",
+      "delta": 3,
+      "needs": [
+        "said:re-x-later"
+      ],
+      "lines": [
+        "s4-08b.closing.achterberg.06"
+      ]
+    }
+  ],
+  "recall": [
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:kwan"
+      ],
+      "lines": [
+        "s4-08b.recall.kwan.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:takeda"
+      ],
+      "lines": [
+        "s4-08b.recall.takeda.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:petrakis"
+      ],
+      "lines": [
+        "s4-08b.recall.petrakis.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:saleh"
+      ],
+      "lines": [
+        "s4-08b.recall.saleh.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:brady"
+      ],
+      "lines": [
+        "s4-08b.recall.brady.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:mentor:dufort"
+      ],
+      "lines": [
+        "s4-08b.recall.dufort.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:staff:ishikawa"
+      ],
+      "lines": [
+        "s4-08b.recall.ishikawa.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:staff:brandao"
+      ],
+      "lines": [
+        "s4-08b.recall.brandao.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "firm:staff:halasz"
+      ],
+      "lines": [
+        "s4-08b.recall.halasz.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d1-01-porch-light"
+      ],
+      "lines": [
+        "s4-08b.recall.reyes.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c1-01-bike-rack"
+      ],
+      "lines": [
+        "s4-08b.recall.reyes.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:c3-10b-the-sergeant"
+      ],
+      "lines": [
+        "s4-08b.recall.reyes.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "past:d2-07-the-closer"
+      ],
+      "lines": [
+        "s4-08b.recall.hask.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "s4-08b.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:met"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "s4-08b.recall.achterberg.02"
+      ]
+    }
+  ],
+  "outcomes": {
+    "win": [
+      "s4-08b.outcome.venn.01",
+      "s4-08b.outcome.reyes.01",
+      "s4-08b.outcome.achterberg.01"
+    ],
+    "partial": [
+      "s4-08b.outcome.venn.02",
+      "s4-08b.outcome.reyes.02",
+      "s4-08b.outcome.achterberg.02"
+    ],
+    "hung": [
+      "s4-08b.outcome.venn.03",
+      "s4-08b.outcome.reyes.03",
+      "s4-08b.outcome.achterberg.03"
+    ],
+    "loss": [
+      "s4-08b.outcome.venn.04",
+      "s4-08b.outcome.reyes.04",
+      "s4-08b.outcome.achterberg.04"
+    ]
+  },
+  "jury": {
+    "blocs": [
+      {
+        "id": "backers",
+        "label": "the four who'd back a cop",
+        "size": 4,
+        "lean": -2,
+        "attention": 60,
+        "listens": [
+          "wilful"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Two have police in the family. They'll forgive a rookie a lot, and they won't forgive a lawyer who's rough with the old woman."
+      },
+      {
+        "id": "stopped",
+        "label": "the three from the Flats",
+        "size": 3,
+        "lean": 2,
+        "attention": 70,
+        "listens": [
+          "said",
+          "false"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "Each of them has been stopped on the street at least once. They know what \"we've got him\" sounds like from the other side."
+      },
+      {
+        "id": "managers",
+        "label": "the office manager, the shift supervisor and the HR lead",
+        "size": 3,
+        "lean": 0,
+        "attention": 70,
+        "listens": [
+          "wilful"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "They've each written a rule someone else had to follow. They'll want to know who wrote page fourteen."
+      },
+      {
+        "id": "grandmothers",
+        "label": "the two grandmothers",
+        "size": 2,
+        "lean": 1,
+        "attention": 55,
+        "listens": [
+          "said"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They'll watch Mrs. Mercredi the whole time she's in the box. Be gentle with her."
+      }
+    ]
+  },
+  "memento": {
+    "id": "page-fourteen",
+    "name": "Page fourteen",
+    "description": "Reyes's own copy of page fourteen, torn out of his training binder, the corner still folded. His note on the back: \"I followed this for two years. Burn it, or frame it. Your call.\""
+  },
+  "lines": [
+    {
+      "id": "s4-08b.intake.player.01",
+      "speaker": "player",
+      "text": "Obstructing justice. The Crown has to prove he said it, that the note and his evidence were false, and that he meant them to mislead a court. The last one is the trial."
+    },
+    {
+      "id": "s4-08b.intake.reyes.01",
+      "speaker": "reyes",
+      "text": "Marr defended Merriman. I'm the one who reported Merriman. I'm not sitting next to him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.intake.player.02",
+      "speaker": "player",
+      "text": "Then tell me the truth, all of it, before the Crown does. Did you say \"we've got him\"?"
+    },
+    {
+      "id": "s4-08b.intake.reyes.02",
+      "speaker": "reyes",
+      "text": "Probably. I said it at every show-up. Everybody did. That's the thing nobody's going to believe: I didn't think it meant anything. I wrote what I was taught to write.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "\"We've got him. I just need you to tell me it's him.\" Mrs. Mercredi has remembered those words for eight years. The accused told a jury he never said them."
+    },
+    {
+      "id": "s4-08b.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "An identification a police officer asks for, with a man in handcuffs and the words \"we've got him\", is many things. Spontaneous is not one of them."
+    },
+    {
+      "id": "s4-08b.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Write a careless note, and you're a careless officer. Stand in a witness box and repeat it to a jury trying a man for robbery, and you've decided what that jury will hear."
+    },
+    {
+      "id": "s4-08b.lead.reyes.01",
+      "speaker": "reyes",
+      "text": "I'm not going to tell the jury I didn't say it. I probably did. I'm going to tell them I didn't know it was a thing you could do wrong.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.lead.player.01",
+      "speaker": "player",
+      "text": "\"In those words.\" The Crown says the words were a lie. The binder says they were an instruction."
+    },
+    {
+      "id": "s4-08b.lead.player.02",
+      "speaker": "player",
+      "text": "He used to write down every word the victim said. Hask graded it as a fault and told him to fix it. Four months later, Tannery Street."
+    },
+    {
+      "id": "s4-08b.lead.player.03",
+      "speaker": "player",
+      "text": "Forty-one notes, twenty-three constables, the same two words. That's not one man lying. That's a course."
+    },
+    {
+      "id": "s4-08b.lead.natarajan.01",
+      "speaker": "natarajan",
+      "text": "I'll say it under oath. I wrote those words for two years because a sergeant told me to. So did he. So did everybody."
+    },
+    {
+      "id": "s4-08b.lead.player.04",
+      "speaker": "player",
+      "text": "\"Something like that.\" \"Fairly sure.\" The Crown's summary turned it into a quotation."
+    },
+    {
+      "id": "s4-08b.lead.player.05",
+      "speaker": "player",
+      "text": "\"Anything to suggest who she should pick.\" He answered that question, not the one the Crown has put on its exhibit."
+    },
+    {
+      "id": "s4-08b.lead.player.06",
+      "speaker": "player",
+      "text": "The Review Office called him credible when he told the truth about a sergeant. Now it says he's a liar about himself."
+    },
+    {
+      "id": "s4-08b.lead.player.07",
+      "speaker": "player",
+      "text": "Whether Penhallow was innocent isn't the question. Whether Reyes meant to mislead is. The Crown wants the jury to answer the first one."
+    },
+    {
+      "id": "s4-08b.lead.player.08",
+      "speaker": "player",
+      "text": "Polite, quick and nothing. He's had thirty years of practice at being asked."
+    },
+    {
+      "id": "s4-08b.motion.venn.01",
+      "speaker": "venn",
+      "text": "The jury will hear that the identification has since been called into question, and no more. What happened to Mr. Penhallow afterwards proves nothing about what was in the constable's mind that night. Mr. Achterberg, keep to the charge."
+    },
+    {
+      "id": "s4-08b.motion.achterberg.01",
+      "speaker": "achterberg",
+      "text": "As Your Lordship pleases. The Crown has the note and the transcript. That's the case."
+    },
+    {
+      "id": "s4-08b.motion.venn.02",
+      "speaker": "venn",
+      "text": "The jury is entitled to know why this is before them. I'll admit the result briefly, and I'll tell them plainly that it is not evidence of what the accused intended."
+    },
+    {
+      "id": "s4-08b.motion.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Thank you, My Lord. Briefly."
+    },
+    {
+      "id": "s4-08b.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. He pleads, he resigns, and I'll join you in asking for eighteen months at home. No jail. I'd rather not put twenty-three constables' notes in front of a jury, and I suspect you'd rather not put him in the box."
+    },
+    {
+      "id": "s4-08b.opening.player.01",
+      "speaker": "player",
+      "text": "Jordan Reyes was in his fourth month as a police officer. He did exactly what he had been taught, in the words he'd been taught to use."
+    },
+    {
+      "id": "s4-08b.opening.player.02",
+      "speaker": "player",
+      "text": "You will hear from the man who taught him. Watch which one of them is sitting in the dock."
+    },
+    {
+      "id": "s4-08b.opening.player.03",
+      "speaker": "player",
+      "text": "Page fourteen of a police training binder: \"note it as 'spontaneous identification', in those words.\" The Crown calls those words a lie. The binder calls them an order."
+    },
+    {
+      "id": "s4-08b.opening.player.04",
+      "speaker": "player",
+      "text": "He used to write down every word a victim said. His training officer marked it as a fault and wrote one word beside it: fix."
+    },
+    {
+      "id": "s4-08b.opening.player.05",
+      "speaker": "player",
+      "text": "The Crown will show you an answer. Ask to see the question. He was asked if he told her who to pick. He didn't."
+    },
+    {
+      "id": "s4-08b.opening.player.06",
+      "speaker": "player",
+      "text": "Mrs. Mercredi is an honest woman who was badly hurt. Eight years later she told the Review Office he said \"something like\" it. Listen to her carefully."
+    },
+    {
+      "id": "s4-08b.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Investigator, what did the Review Office seize?"
+    },
+    {
+      "id": "s4-08b.direct.nkemelu.01",
+      "speaker": "nkemelu",
+      "text": "The accused's notebooks from his first two years, the robbery occurrence file, the trial transcript, and the field-training records. We interviewed Mrs. Mercredi on the eleventh of last month."
+    },
+    {
+      "id": "s4-08b.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What does the accused's note of the identification say?"
+    },
+    {
+      "id": "s4-08b.direct.nkemelu.02",
+      "speaker": "nkemelu",
+      "text": "\"23:14. Victim viewed suspect at store window. Spontaneous identification: 'That's him.'\" Nothing about anything he said to her first."
+    },
+    {
+      "id": "s4-08b.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "What happened when the robber's cap was retested?"
+    },
+    {
+      "id": "s4-08b.direct.nkemelu.03",
+      "speaker": "nkemelu",
+      "text": "The DNA on it matched another man. Mr. Penhallow had by then served six years for the robbery."
+    },
+    {
+      "id": "s4-08b.cross.player.01",
+      "speaker": "player",
+      "text": "Investigator, how many of my client's show-up notes from those two years say \"spontaneous identification\"?"
+    },
+    {
+      "id": "s4-08b.cross.nkemelu.01",
+      "speaker": "nkemelu",
+      "text": "All forty-one. And the twenty-three other constables we sampled from Det. Sgt. Hask's courses used the same two words, every time. From his third year on, his notes are some of the most complete in the sample."
+    },
+    {
+      "id": "s4-08b.cross.player.02",
+      "speaker": "player",
+      "text": "Your summary of Mrs. Mercredi's interview quotes her exactly. On the recording she says \"something like\" it, and \"fairly sure\". Why the difference?"
+    },
+    {
+      "id": "s4-08b.cross.nkemelu.02",
+      "speaker": "nkemelu",
+      "text": "The summary gives the substance. The recording is the evidence. The jury should rely on the recording."
+    },
+    {
+      "id": "s4-08b.cross.nkemelu.03",
+      "speaker": "nkemelu",
+      "text": "My office charged the officer whose note it was, Counsel."
+    },
+    {
+      "id": "s4-08b.cross.player.03",
+      "speaker": "player",
+      "text": "Page fourteen was written by Det. Sgt. Hask. Your office charged the constable who followed it, and called the sergeant who wrote it as a Crown witness. Why?"
+    },
+    {
+      "id": "s4-08b.cross.nkemelu.04",
+      "speaker": "nkemelu",
+      "text": "Writing a bad training binder isn't an offence. Writing a false note in a robbery file can be. I don't make the law, Counsel. I'd have liked a different one for this.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08b.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Detective Sergeant, what did you teach constables to write after a show-up?"
+    },
+    {
+      "id": "s4-08b.direct.hask.01",
+      "speaker": "hask",
+      "text": "What happened. That's always been the rule. The words in a constable's notebook are his. I can't write them for him."
+    },
+    {
+      "id": "s4-08b.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Did you ever teach anyone to tell a victim who to pick?"
+    },
+    {
+      "id": "s4-08b.direct.hask.02",
+      "speaker": "hask",
+      "text": "Never. A show-up is the victim's call. You stand the man in the light and you let them look."
+    },
+    {
+      "id": "s4-08b.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "Why does an officer's note matter so much in court?"
+    },
+    {
+      "id": "s4-08b.direct.hask.03",
+      "speaker": "hask",
+      "text": "Because the court can't be there. The note is the court's eyes. If an officer writes something that didn't happen, he's put out the court's eyes."
+    },
+    {
+      "id": "s4-08b.cross.player.04",
+      "speaker": "player",
+      "text": "Page fourteen of your binder, Sergeant, signed by you as course lead: \"If the victim IDs, note it as 'spontaneous identification', in those words.\" Those are your words, not his."
+    },
+    {
+      "id": "s4-08b.cross.hask.01",
+      "speaker": "hask",
+      "text": "Those are my words. I wrote them so the notes would hold up. I didn't write them so anyone would lie."
+    },
+    {
+      "id": "s4-08b.cross.player.05",
+      "speaker": "player",
+      "text": "Week six of his evaluation, in your hand: \"Notes too long. Writes down everything the victim says, word for word. Fix: use show-up language, page fourteen.\" He was writing what happened, Sergeant. You told him to stop."
+    },
+    {
+      "id": "s4-08b.cross.hask.02",
+      "speaker": "hask",
+      "text": "I told him to write tighter notes. That's what I wrote. I can see how it reads now."
+    },
+    {
+      "id": "s4-08b.cross.player.06",
+      "speaker": "player",
+      "text": "At a show-up, Sergeant, did you ever tell a victim \"we've got him\"?"
+    },
+    {
+      "id": "s4-08b.cross.hask.03",
+      "speaker": "hask",
+      "text": "Many times. It calms people down. A victim's frightened the man's still out there. You tell them he isn't."
+    },
+    {
+      "id": "s4-08b.cross.hask.04",
+      "speaker": "hask",
+      "text": "I listen, Counsel. That's all."
+    },
+    {
+      "id": "s4-08b.cross.player.07",
+      "speaker": "player",
+      "text": "You wrote page fourteen. You said \"we've got him\" for twenty years. You graded him down until he used your words. And you're the Crown's witness, and he's in the dock. Is that right, Sergeant?"
+    },
+    {
+      "id": "s4-08b.cross.hask.05",
+      "speaker": "hask",
+      "text": "No. It isn't right. It's the law, and the law didn't ask me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.broken.hask.01",
+      "speaker": "hask",
+      "text": "I taught him that. Every word of it, the show-up, the line to the victim, the two words in the notebook. He did it exactly the way I showed him. If it's a crime, it was mine first, and I've been calling it training for twenty years.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Mrs. Mercredi, what did the officer say to you before you looked at the young man at your window?"
+    },
+    {
+      "id": "s4-08b.direct.mercredi.01",
+      "speaker": "mercredi",
+      "text": "He bent down to me. He said, \"We've got him. I just need you to tell me it's him.\" So I told him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "Did anyone ask you about that, at the time or at the trial?"
+    },
+    {
+      "id": "s4-08b.direct.mercredi.02",
+      "speaker": "mercredi",
+      "text": "No. Not once, in eight years. I'd have told them. I thought it was what policemen said.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.cross.player.08",
+      "speaker": "player",
+      "text": "Mrs. Mercredi, last month you told the investigator, \"I think he said something like 'we've got him'. Something like that.\" Today you've given us every word."
+    },
+    {
+      "id": "s4-08b.cross.mercredi.01",
+      "speaker": "mercredi",
+      "text": "I did say that. I've been thinking about it ever since. I'm sure of \"we've got him\". The rest, I couldn't swear to."
+    },
+    {
+      "id": "s4-08b.cross.player.09",
+      "speaker": "player",
+      "text": "When he said it, how did he say it?"
+    },
+    {
+      "id": "s4-08b.cross.mercredi.02",
+      "speaker": "mercredi",
+      "text": "Kindly. He was very kind to me. He held my other hand till the ambulance men were ready. I thought he was being kind."
+    },
+    {
+      "id": "s4-08b.cross.mercredi.03",
+      "speaker": "mercredi",
+      "text": "I've told you what I remember. I'm not going to say it differently for you.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.cross.player.10",
+      "speaker": "player",
+      "text": "It's been eight years, Mrs. Mercredi, and you've just learned a young man may have gone to prison on your word. Isn't it possible you now remember what you wish you'd said then?"
+    },
+    {
+      "id": "s4-08b.cross.mercredi.04",
+      "speaker": "mercredi",
+      "text": "Don't you dare. I've remembered it every night. I just never knew it was wrong until they told me.",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08b.direct.player.01",
+      "speaker": "player",
+      "text": "Constable Natarajan, what were you taught to write after a show-up?"
+    },
+    {
+      "id": "s4-08b.direct.natarajan.01",
+      "speaker": "natarajan",
+      "text": "\"Spontaneous identification.\" Those two words. It was on page fourteen, and if you wrote anything else, Sergeant Hask sent it back."
+    },
+    {
+      "id": "s4-08b.direct.player.02",
+      "speaker": "player",
+      "text": "And what did you say to a victim before they looked?"
+    },
+    {
+      "id": "s4-08b.direct.natarajan.02",
+      "speaker": "natarajan",
+      "text": "\"We've got him.\" Or \"We think we've got him.\" To calm them. We all said it. Nobody ever told us it was suggestive. I found out from a defence lawyer."
+    },
+    {
+      "id": "s4-08b.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You changed how you write notes, Constable. So you knew those words could mislead."
+    },
+    {
+      "id": "s4-08b.cross.natarajan.01",
+      "speaker": "natarajan",
+      "text": "After a lawyer showed me, yes. So did he. Two years in, the same way. Nobody knew until somebody showed us."
+    },
+    {
+      "id": "s4-08b.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Nobody held your pen, Constable. You chose to write those words."
+    },
+    {
+      "id": "s4-08b.cross.natarajan.02",
+      "speaker": "natarajan",
+      "text": "I chose to pass field training, sir. That was the choice."
+    },
+    {
+      "id": "s4-08b.direct.player.03",
+      "speaker": "player",
+      "text": "Constable Reyes, why did you write \"spontaneous identification\"?"
+    },
+    {
+      "id": "s4-08b.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "Because that's what we wrote. Page fourteen. I'd been marked down for writing too much. I was four months in, and I wanted to do it right."
+    },
+    {
+      "id": "s4-08b.direct.player.04",
+      "speaker": "player",
+      "text": "Did you say \"we've got him\" to Mrs. Mercredi?"
+    },
+    {
+      "id": "s4-08b.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "I probably did. I said it at every show-up. It was what you said so they'd stop shaking. I didn't hear it as telling her anything. I hear it now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.direct.player.05",
+      "speaker": "player",
+      "text": "At the robbery trial, Ms. Feist asked if you'd said anything to suggest who she should pick. What did you understand her to be asking?"
+    },
+    {
+      "id": "s4-08b.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "Whether I'd told her it was him, by name, or pointed. I hadn't. So I said I'd only asked her to look. I didn't think of the other thing as an answer to that."
+    },
+    {
+      "id": "s4-08b.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You told that jury \"only that I needed her to look\". That wasn't true, was it, Constable?"
+    },
+    {
+      "id": "s4-08b.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "It wasn't the whole truth. I didn't know it wasn't. I'd said the other part a hundred times. I didn't hear myself say it any more."
+    },
+    {
+      "id": "s4-08b.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "You said a defence lawyer took a show-up apart in your second year, and you started writing whole statements. The robbery trial was in your second year too. Which came first?"
+    },
+    {
+      "id": "s4-08b.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "The other case. I'd started writing whole statements. I didn't go back and think about the old ones. I should have."
+    },
+    {
+      "id": "s4-08b.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "I've told you what I did and why.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "A young man did six years, Constable, because a jury trusted your notebook. You knew by then those words weren't true, and you read them out anyway."
+    },
+    {
+      "id": "s4-08b.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "I read out what I'd written! That's what you do! You read your notes! Nobody ever told me you could be wrong in your own notebook!",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08b.broken.reyes.01",
+      "speaker": "reyes",
+      "text": "I sat in that box and read my notes, because my notes were all I had, and I'd written them the way I was told. He did six years for it. I didn't mean it. I don't know if that's worth anything to him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Spontaneous, members of the jury. In his own hand."
+    },
+    {
+      "id": "s4-08b.exhibit.achterberg.02",
+      "speaker": "achterberg",
+      "text": "\"Only that I needed her to look.\" Under oath, to a jury."
+    },
+    {
+      "id": "s4-08b.exhibit.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Tall, in a grey cap. The man he brought to her window was neither."
+    },
+    {
+      "id": "s4-08b.exhibit.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Another man's cap. Another man's DNA."
+    },
+    {
+      "id": "s4-08b.exhibit.player.01",
+      "speaker": "player",
+      "text": "\"In those words.\" Signed by the sergeant."
+    },
+    {
+      "id": "s4-08b.exhibit.player.02",
+      "speaker": "player",
+      "text": "\"Writes down everything the victim says.\" Marked as a fault."
+    },
+    {
+      "id": "s4-08b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Forty-one notes. Twenty-three constables. Two words."
+    },
+    {
+      "id": "s4-08b.exhibit.player.04",
+      "speaker": "player",
+      "text": "\"Something like that.\" \"Fairly sure.\""
+    },
+    {
+      "id": "s4-08b.exhibit.player.05",
+      "speaker": "player",
+      "text": "The question the Crown left off its exhibit."
+    },
+    {
+      "id": "s4-08b.exhibit.player.06",
+      "speaker": "player",
+      "text": "Credible, in the Review Office's own words."
+    },
+    {
+      "id": "s4-08b.closing.player.01",
+      "speaker": "player",
+      "text": "\"Note it as 'spontaneous identification', in those words.\" Jordan Reyes did. That isn't an intent to mislead a court. It's a constable in his fourth month doing what the binder told him."
+    },
+    {
+      "id": "s4-08b.closing.player.02",
+      "speaker": "player",
+      "text": "He used to write down everything the victim said, word for word. His sergeant marked it as a fault and wrote \"fix\". If you want to know whose idea those two words were, read week six."
+    },
+    {
+      "id": "s4-08b.closing.player.03",
+      "speaker": "player",
+      "text": "Forty-one notes and twenty-three constables, the same two words. A man trying to mislead one court doesn't write the same sentence forty-one times. A man filling in a form does."
+    },
+    {
+      "id": "s4-08b.closing.player.04",
+      "speaker": "player",
+      "text": "Sergeant Hask told you the words in a constable's notebook are his own. Then he read you page fourteen, and admitted they were his. You decide which of them taught the other."
+    },
+    {
+      "id": "s4-08b.closing.player.05",
+      "speaker": "player",
+      "text": "He was asked whether he said anything to suggest who she should pick. He hadn't named anyone or pointed at anyone. The Crown's exhibit cut off the question so you'd only see the answer."
+    },
+    {
+      "id": "s4-08b.closing.player.06",
+      "speaker": "player",
+      "text": "Mrs. Mercredi is honest, and she was badly hurt. A month ago she said \"something like that\" and \"fairly sure\". You can believe every word she believes and still not be sure of the words."
+    },
+    {
+      "id": "s4-08b.closing.player.07",
+      "speaker": "player",
+      "text": "When Jordan Reyes heard a sergeant say \"we'll write it up so it reads right\", he told the Review Office, and they wrote down \"credible\". That's the man the Crown asks you to find set out to deceive a court."
+    },
+    {
+      "id": "s4-08b.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mrs. Mercredi has carried those words for eight years. She has no reason to invent them, and every reason to wish she'd never heard them."
+    },
+    {
+      "id": "s4-08b.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "An identification the officer asked for, of a man he'd brought in handcuffs, after telling her he'd got him. He wrote \"spontaneous\". That word was false the moment he wrote it."
+    },
+    {
+      "id": "s4-08b.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "\"Only that I needed her to look.\" He said it under oath, to a jury deciding whether a young man would go to prison."
+    },
+    {
+      "id": "s4-08b.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "She told 911 the man was tall, in a grey cap. He brought her a man of five foot eight with no cap, and wrote that she picked him spontaneously."
+    },
+    {
+      "id": "s4-08b.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "You heard the man who trained him: the words in a constable's notebook are the constable's own. Training doesn't hold the pen."
+    },
+    {
+      "id": "s4-08b.closing.achterberg.06",
+      "speaker": "achterberg",
+      "text": "By the time he testified, he'd already learned what was wrong with those words. He was writing whole statements. And he read out the old one anyway."
+    },
+    {
+      "id": "s4-08b.recall.kwan.01",
+      "speaker": "kwan",
+      "text": "Get every note he wrote in those two years. If the words never change, the jury will see a form, not a lie."
+    },
+    {
+      "id": "s4-08b.recall.takeda.01",
+      "speaker": "takeda",
+      "text": "Obstructing justice needs intent: a wilful act meant to mislead the course of justice. A false note isn't enough on its own. Everything turns on what he meant."
+    },
+    {
+      "id": "s4-08b.recall.petrakis.01",
+      "speaker": "petrakis",
+      "text": "Don't fight Mrs. Mercredi. Agree with her. Then show the jury what he was taught."
+    },
+    {
+      "id": "s4-08b.recall.saleh.01",
+      "speaker": "saleh",
+      "text": "As a Crown I'd have charged this too, and felt sick about it. Achterberg will feel the same. Use that."
+    },
+    {
+      "id": "s4-08b.recall.brady.01",
+      "speaker": "brady",
+      "text": "Training records are kept forever and read by nobody. Ask for his evaluations."
+    },
+    {
+      "id": "s4-08b.recall.dufort.01",
+      "speaker": "dufort",
+      "text": "The DNA has nothing to do with what he meant. Keep it out, or the jury will convict him for Penhallow."
+    },
+    {
+      "id": "s4-08b.recall.ishikawa.01",
+      "speaker": "ishikawa",
+      "text": "Lorna Feist asked him that question at page 86. Read it the way she asked it, not the way the Crown quotes it."
+    },
+    {
+      "id": "s4-08b.recall.brandao.01",
+      "speaker": "brandao",
+      "text": "I worked under Hask in Major Crimes. He'll be calm, warm and sure, and the jury will like him. Don't attack him. Read him his own binder."
+    },
+    {
+      "id": "s4-08b.recall.halasz.01",
+      "speaker": "halasz",
+      "text": "Venn will keep the Crown to the charge if you give him a reason. He hates a trial about something else."
+    },
+    {
+      "id": "s4-08b.recall.reyes.01",
+      "speaker": "reyes",
+      "text": "You were the lawyer on Gault Street, Counsel, my second year. You took my show-up apart, and I started writing whole statements. That's why I came to you.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.recall.reyes.02",
+      "speaker": "reyes",
+      "text": "You put me on the stand at your first trial, about a show-up at a corner, and Lorna Feist took it apart. You never said a word about it afterwards. I'm asking you to say a lot of words now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.recall.reyes.03",
+      "speaker": "reyes",
+      "text": "You asked me to tell the truth about Merriman, and I did. That's the other reason I came to you. You know what it cost."
+    },
+    {
+      "id": "s4-08b.recall.hask.01",
+      "speaker": "hask",
+      "text": "Counsel. Danny Seaborn's lawyer. You asked me once whose word the gym bag was. I imagine you'll ask me whose words these are."
+    },
+    {
+      "id": "s4-08b.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I've lost to you before. I didn't enjoy charging this one. I'll still prosecute it properly."
+    },
+    {
+      "id": "s4-08b.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. A police officer in the dock, and his sergeant on my list. Neither of us chose this seating plan."
+    },
+    {
+      "id": "s4-08b.outcome.venn.01",
+      "speaker": "venn",
+      "text": "Constable Reyes, the jury has found you not guilty. You're free to go. Members of the jury, thank you. This wasn't an easy one."
+    },
+    {
+      "id": "s4-08b.outcome.reyes.01",
+      "speaker": "reyes",
+      "text": "Not guilty. Darnell Penhallow still did six years. I'm going to write to him. I don't know what I'll say. Something better than a note.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.outcome.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. The jury put page fourteen on trial, and it lost. I'll be sending it to the Chief tomorrow with a letter. Someone ought to answer for it."
+    },
+    {
+      "id": "s4-08b.outcome.venn.02",
+      "speaker": "venn",
+      "text": "On the joint submission, eighteen months, served in the community, on the conditions read. Mr. Reyes, you've resigned from the service. I accept that it was the right thing to do."
+    },
+    {
+      "id": "s4-08b.outcome.reyes.02",
+      "speaker": "reyes",
+      "text": "I'll never wear the uniform again. Maybe that's right. I still don't think I meant it. I just don't think that matters to him.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.outcome.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. Nobody goes to jail, and nobody hears about page fourteen. I'm not sure that's a win for anyone."
+    },
+    {
+      "id": "s4-08b.outcome.venn.03",
+      "speaker": "venn",
+      "text": "The jury cannot agree, and I won't ask any more of them. I declare a mistrial. The Crown will say within thirty days whether it will try Constable Reyes again."
+    },
+    {
+      "id": "s4-08b.outcome.reyes.03",
+      "speaker": "reyes",
+      "text": "Twelve people, and they couldn't decide whether I'm a liar. Neither can I, some nights.",
+      "emotion": "upset"
+    },
+    {
+      "id": "s4-08b.outcome.achterberg.03",
+      "speaker": "achterberg",
+      "text": "I'll decide about a second trial, Counsel. I'll be reading page fourteen again before I do."
+    },
+    {
+      "id": "s4-08b.outcome.venn.04",
+      "speaker": "venn",
+      "text": "Guilty as charged. I'll hear sentencing submissions next month. Mr. Reyes, you're released on your existing conditions until then."
+    },
+    {
+      "id": "s4-08b.outcome.reyes.04",
+      "speaker": "reyes",
+      "text": "I wrote what he told me to write, and I'm the one who's guilty. He's walking out the front door. That's how it works, isn't it?",
+      "emotion": "angry"
+    },
+    {
+      "id": "s4-08b.outcome.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Counsel. The law asked about the constable. It never asked about the sergeant. I'll be thinking about that longer than you will."
+    }
+  ]
+}

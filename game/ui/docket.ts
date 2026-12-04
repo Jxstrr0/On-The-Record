@@ -96,10 +96,16 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     const open = c.status === 'open' && !waiting;
     // Stage 4: two clients want the founder; the other one goes to the firm.
     const own = !!firm && stage >= 4;
-    const kicker = own
+    // A conflict of interest: the firm can act for only one of them, so the other goes outside the firm.
+    const conflict = own && slot.options.some((o) => o.referredTo);
+    const kicker = conflict
+      ? `Case ${c.number}: two clients want you, and the firm can act for only one. The other goes to outside counsel.`
+      : own
       ? `Case ${c.number}: two clients want you. Take one; the firm takes the other.`
       : `Case ${c.number}: two files on your desk. Take one; ${opts.path === 'defence' ? 'a colleague' : 'another Crown'} takes the other.`;
-    const ask = own ? (title: string) => `Take ${title}? The other client goes to the firm, and you can't swap back.` : (title: string) => `Take ${title}? The other file goes to a colleague, and you can't swap back.`;
+    const ask = conflict
+      ? (title: string) => `Take ${title}? The other client goes outside the firm, and you can't swap back.`
+      : own ? (title: string) => `Take ${title}? The other client goes to the firm, and you can't swap back.` : (title: string) => `Take ${title}? The other file goes to a colleague, and you can't swap back.`;
     return el(
       'div',
       { class: 'card stack slot' },

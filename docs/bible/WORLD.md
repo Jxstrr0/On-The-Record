@@ -109,7 +109,9 @@ Provincial Police, which has a marine unit on the lake.
 | **Sallow River Casino** | Carrow's casino, with a high-limit room and player cards that log every visit. Clive Ellery lost $1.6 million there. | c3-09b |
 | **Kerrigan's rooming house** | Nine rooms on Willow Street in the Flats; a shared kitchen; an office by the front door with the rent book, a cash box and a brass doorstop. Stair light out since Christmas. | c3-10a |
 | **Larch Avenue** | A street in the Flats with a signalled crosswalk; a snow route, so no parking from midnight to six. The Larch Avenue Bakery's overnight baker takes the trash out the back at two. | c3-10b |
-| **Northmark Police Review Office** | The province's civilian office that investigates serious incidents involving police; seizes notebooks and cruiser data. | c3-10b |
+| **Northmark Police Review Office** | The province's civilian office that investigates serious incidents involving police; seizes notebooks and cruiser data. | Also reopens old files when new evidence points at police conduct, and can lay charges (R. v. Reyes). | c3-10b, s4-08b |
+| **Tannery Street Confectionery** | A corner store on Tannery Street in the Flats, run for decades by Esther Mercredi; robbed at 10:51 on a November night eight years before stage 4. Two timestamped cameras, one over the till and one on the door. Gault Street is two blocks over. | s4-08a, s4-08b |
+| **The convicted offender databank** | Northmark's DNA databank of profiles from people convicted of serious offences; a new profile from an old exhibit can be searched against it. | s4-08a |
 | **Span Concrete** | Concrete pumping; operators' phones on a company account. | d3-01a |
 | **Span & Line Rigging** | Rigging contractor; lifelines and anchors, taken down on a signed work order. | d3-01a |
 | **Northmark Occupational Safety** | The province's workplace safety inspectors; charges employers, interviews workers under compulsion. | d3-01a |
@@ -220,6 +222,7 @@ a villain in stage 1.
 | "Close it on the street" gone too far: a knee on a cuffed man, a body camera switched off | c2-10 (Kell, a constable Hask trained) |
 | "The cellmate": an informant moved into the accused's cell "at police request" | d3-07a (Hask) |
 | "Mr. Big": a five-month undercover operation that scripts the detail it later calls the one only the killer knew | d3-10a (Hask's unit) |
+| The field-training binder, page 14: the show-up written as a "spontaneous identification"; an anonymous tip marked "NFA" once someone was in custody | s4-08a, s4-08b (Hask, on the stand in both) |
 
 ## Out of scope
 

@@ -55,6 +55,8 @@ export interface PassedFile {
   area: Area;
   by: string;
   outcome: Outcome;
+  /** Stage 4: sent outside the firm over a conflict of interest (the file's `referredTo`); not the firm's result. */
+  referred?: boolean;
 }
 
 export class Catalog {
@@ -121,8 +123,11 @@ export class Catalog {
       const c = this.need(theirs, path);
       const area = areaOf(c);
       if (practice && c.stage >= practice.opensAt) {
-        const who = delegateFor(career, practice, slots, slot.id, area);
-        out.push({ slot: slot.id, id: c.id, title: c.title, stage: c.stage, area, by: who.name, outcome: delegatedResult(career, { id: c.id, difficulty: c.difficulty, area }, who) });
+        // A conflict of interest: the file goes to outside counsel, at a contract lawyer's odds, and isn't the firm's.
+        const referred = !!c.referredTo;
+        const who = referred ? { id: 'referral', name: c.referredTo!, skill: practice.contract.skill } : delegateFor(career, practice, slots, slot.id, area);
+        const outcome = delegatedResult(career, { id: c.id, difficulty: c.difficulty, area }, who);
+        out.push({ slot: slot.id, id: c.id, title: c.title, stage: c.stage, area, by: who.name, outcome, ...(referred ? { referred } : {}) });
         continue;
       }
       const colleague = this.firm?.colleagues[path];
@@ -156,7 +161,7 @@ export class Catalog {
       .map((id) => this.need(id, path))
       .filter((c) => c.stage >= practice.opensAt)
       .map((c) => ({ id: c.id, area: areaOf(c) }));
-    const delegated = this.passedFiles(career).filter((f) => f.stage >= practice.opensAt);
+    const delegated = this.passedFiles(career).filter((f) => f.stage >= practice.opensAt && !f.referred);
     return firmHealth(career, practice, mine, delegated);
   }
 
@@ -177,7 +182,7 @@ export class Catalog {
     const files = slot.options.map((id) => this.need(id, path));
     const info: SlotInfo = {
       id: slot.id,
-      options: files.map((c) => ({ id: c.id, title: c.title, difficulty: c.difficulty, charge: c.intake.charge, summary: c.intake.summary })),
+      options: files.map((c) => ({ id: c.id, title: c.title, difficulty: c.difficulty, charge: c.intake.charge, summary: c.intake.summary, ...(c.referredTo ? { referredTo: c.referredTo } : {}) })),
     };
     const mine = picked(career, slot);
     const theirs = this.passedFiles(career).find((f) => f.slot === slot.id);

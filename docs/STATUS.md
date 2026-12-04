@@ -29,8 +29,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
 | Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
-| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: slots 1 to 7 of 8 written (0.75.0.0). Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
-| Stage 4 cases (8 slots of two shared files: 16, play 8) | Slots 1 to 7 of 8 (`s4-01a` to `s4-07b`); four Court of Appeal files, the first with fresh evidence |
+| Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: all 8 slots written (0.76.0.0); in slot 8 the passed client goes to outside counsel (a conflict of interest), not an associate. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
+| Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
@@ -42,6 +42,31 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.76.0.0.** Stage 4, slot 8, the career's
+  make-or-break, and the last pair of stage 4 files. *R. v. Penhallow*
+  (`s4-08a-the-corner`): eight years ago Darnell Penhallow, then 23, was
+  convicted of robbing the Tannery Street Confectionery and hitting the
+  clerk, Esther Mercredi, then 71, after Cst. Reyes showed him to her
+  through a cruiser window and wrote "spontaneous identification". He
+  served six years of nine. A review of old exhibits retested the
+  robber's grey cap and the profile matched Dwight Maddock, who lived two
+  doors away; Hask's notebook holds an anonymous tip naming Maddock the
+  next morning, marked "NFA". A fresh-evidence appeal in the Court of
+  Appeal: Dr. Kavita Raman, Mrs. Mercredi, Reyes and Hask. Three grounds:
+  the DNA (an acquittal, the hardest), the show-up and the charge on it
+  (a new trial), and the tip never disclosed (a new trial). *R. v. Reyes*
+  (`s4-08b-the-notes`): the same DNA hit leads the Review Office to charge
+  Reyes with obstructing justice over his note. A jury trial with a plea
+  offer (resign, 18 months in the community); his defence is page 14 of
+  Hask's field-training binder, Hask's evaluation telling him to "use
+  show-up language", and the same two words in every note from his first
+  two years, and 23 other constables'. A hung jury now has its own ending.
+  New rule: because file A cross-examines Reyes and file B defends him, the
+  firm can act for only one, so the client passed in slot 8 goes to outside
+  counsel (`referredTo`), not an associate, and that result doesn't count
+  toward firm health. Penhallow, Raman, Nkemelu and Mercredi cast from free
+  library voices.
 
 - **4 December 2026, 0.75.0.0.** Stage 4, slot 7, both in the Court of
   Appeal. *R. v. Gaudry* (`s4-07a-the-pour-pattern`): a Pellam hardware
