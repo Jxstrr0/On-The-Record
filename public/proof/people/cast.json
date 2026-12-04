@@ -449,6 +449,12 @@
       "name": "Pool body Male Child 02",
       "role": "witness pool",
       "line": "I saw what I saw, and I told the officer the same thing that night."
+    },
+    {
+      "id": "mh_preview",
+      "name": "New face (MakeHuman preview)",
+      "role": "face test",
+      "line": "I was at the counter when he came in, and I remember the time because the till had just rolled over."
     }
   ]
 }

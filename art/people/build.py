@@ -480,7 +480,8 @@ def _fcurves(action: bpy.types.Action):
 def main() -> None:
     args = parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    people = {p["id"]: p for p in cast()}
+    # MakeHuman people are built by makehuman.py
+    people = {p["id"]: p for p in cast() if "makehuman" not in p}
     if args.all:
         for p in people.values():
             build_person(p["id"], p["avatar"], p["sex"], args.tex, bool(p.get("background")), bool(p.get("robe")), p.get("pool"))

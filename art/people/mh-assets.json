@@ -1,0 +1,236 @@
+{
+  "_note": "Clothes from the MakeHuman community asset repository (makehumancommunity.org), every one CC0, used by art/people/makehuman.py: a cast.json makehuman entry's \"clothes\" can name these as well as MPFB's own. Downloaded once into the git-ignored cache. Add one by its node id (nid) from the repository's assets.json; keep only CC0 ones, and add a line to CREDITS.md.",
+  "assets": {
+    "suit_tie": {
+      "nid": 1265,
+      "title": "Men's Suit Tie and Jacket",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1123714650/jacket_tie_pants.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/2004310191/jacket_tie_pants.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/436335329/Suit-tie-Jacket-diff.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/489317868/jacket_tie_pants.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/542298342/Suit-tie-Jacket-bump.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/88326358/Suit-tie-Jacket-spec.png"
+      ]
+    },
+    "suit_m3": {
+      "nid": 1733,
+      "title": "Men's Suit 3",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1446875473/suit3.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/388942934/NewSuit3.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/452774922/NewSuit3-spec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/510129102/suit3.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/897452461/suit3.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/981547466/NewSuit3-norm.png"
+      ]
+    },
+    "suit_double": {
+      "nid": 1740,
+      "title": "Mens' Double-breasted Suit",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1061930806/DB-suit-spec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/112206485/DB-suit.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1225819979/suit_double_breasted.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1303697806/suit_double_breasted.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/576229556/suit_double_breasted.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/695583191/DB-suit-norm.png"
+      ]
+    },
+    "suit_skirt": {
+      "nid": 1324,
+      "title": "Female Suit",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1214684505/MHSuitsFem-spec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1305677268/MHSuitsFem-bump.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1497429793/MHSuitsFem-diff.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1950347877/fem_suit.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/682730500/fem_suit.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/93080615/fem_suit.mhclo"
+      ]
+    },
+    "suit_f2": {
+      "nid": 1739,
+      "title": "Female Suit 2",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1127532502/fem_suit2.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1226282714/fem_suit2.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/498549891/fem_suit2.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/613712482/Fsuit2-spec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/648894738/Fsuit2.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/688993424/Fsuit2-norm.png"
+      ]
+    },
+    "suit_double_f": {
+      "nid": 1742,
+      "title": "Double-breasted Female Suit",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1502240289/fem_suit_double_breasted.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1549232102/DB-suit-Fem-norm.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1633111348/DB-suit-spec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1968763531/fem_suit_double_breasted.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1994547776/fem_suit_double_breasted.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/2144430453/DB-suit-Fem.png"
+      ]
+    },
+    "sweater": {
+      "nid": 1187,
+      "title": "Fisherman Sweater",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1275520825/sweater_fisherman.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1552483805/sweater_fisherman.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1877840273/sweater_fisherman.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/547018862/shirt-knit-NORM.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/550450202/shirt-knit.png"
+      ]
+    },
+    "wool_pants": {
+      "nid": 1194,
+      "title": "Wool Pants",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1155215400/Pants_wool.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1471644656/pants_wool.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/286296307/pants_wool.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/545215798/pants_wool.obj"
+      ]
+    },
+    "tee_tucked": {
+      "nid": 1203,
+      "title": "T-shirt Basic Tucked",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1087643281/T-shirt_basic-bump.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1325045904/t_shirt_basic_tucked.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1807494466/t_shirt_basic_tucked.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/2143882644/t_shirt_basic_tucked.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/361078542/T-shirt_basic.png"
+      ]
+    },
+    "turtleneck": {
+      "nid": 1104,
+      "title": "Turtle Neck",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1705980239/turtle_neck.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/745985932/TurtleNeck_teal.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/876388974/turtle_neck.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/887990814/TurtleNeckUV-norm.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/89835902/turtle_neck.obj"
+      ]
+    },
+    "shift_dress": {
+      "nid": 1724,
+      "title": "Shift Dress",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1198588559/dress_shift.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1207579778/dress_shift.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/2143449513/dress_shift.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/909870949/ShiftDress.png"
+      ]
+    },
+    "polo": {
+      "nid": 2909,
+      "title": "Male Polo Shirt",
+      "author": "namuhekam",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4402/1798875110/Polo_Height.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4402/1847474554/Polo_t-shirt.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4402/20313858/Polo_Roughness.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4402/221011069/Polo_Normal_OpenGL.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4402/487786859/Polo_t-shirt.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4402/585503850/Polo_Base_Color.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/4402/706596724/Polo_t-shirt.mhclo"
+      ]
+    },
+    "loafers_m": {
+      "nid": 1732,
+      "title": "Men's Loafers",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1420679582/LoafersNORM.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1692806016/shoes_loafers.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1711036613/shoes_loafers.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/740904737/Loafers.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/882317308/shoes_loafers.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/928264715/Loafers-spec.png"
+      ]
+    },
+    "loafers_f": {
+      "nid": 1741,
+      "title": "Women's Loafers",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1133297375/shoes_loafers_f.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/136643503/Loafers-spec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1491863854/LoafersNORM.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1598212986/shoes_loafers_f.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1749011617/LoafersF.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1893238737/shoes_loafers_f.obj"
+      ]
+    },
+    "boots_m": {
+      "nid": 1743,
+      "title": "Ankle Boots Male",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1391865318/boots_ankle_male.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1408591338/BootsAnkleM.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1532475373/boots_ankle_male.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1651252535/BootsAnkle-spec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/544421853/BootsAnkle-norm.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/720949648/boots_ankle_male.mhclo"
+      ]
+    },
+    "boots_f": {
+      "nid": 1738,
+      "title": "Ankle Boots Female",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1341113455/boots_ankle.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/315731864/boots_ankle.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/371057513/BootsAnkle-spec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/609559763/boots_ankle.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/634878814/BootsAnkle.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/847749664/BootsAnkle-norm.png"
+      ]
+    },
+    "flats": {
+      "nid": 1117,
+      "title": "Flats",
+      "author": "MargaretToigo",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1082831176/ShoeSpec.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1586006323/flats.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/367566022/flats.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/489340600/flats.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/1968/622618317/Shoe.png"
+      ]
+    }
+  }
+}

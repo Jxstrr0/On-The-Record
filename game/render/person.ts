@@ -20,7 +20,7 @@ export interface PersonManifest {
   robe?: string;
   /** A pool body's clothes and hair mask (art/people/looks.py). */
   looks?: LooksManifest;
-  bones: { head: string; neck: string; leftEye: string; rightEye: string };
+  bones: { head: string; neck: string; leftEye: string; rightEye: string; spine?: string };
 }
 
 export interface LooksManifest {
@@ -67,6 +67,10 @@ export class Person {
   readonly id: string;
   readonly body: THREE.Object3D;
   private face: THREE.Mesh | null = null;
+  /** The person's other meshes with face shapes (lashes, brows, teeth and
+   *  hair on a MakeHuman person; a Rocketbox person's lashes), each with
+   *  where its shapes sit in the face's list. They copy the face's weights. */
+  private followers: Follower[] = [];
   private morph = new Map<string, number>();
   private bones: { head: THREE.Object3D | null; leftEye: THREE.Object3D | null; rightEye: THREE.Object3D | null };
   private mixer: THREE.AnimationMixer;
@@ -96,11 +100,12 @@ export class Person {
   private constructor(id: string, gltf: { scene: THREE.Object3D; animations: THREE.AnimationClip[] }, manifest: PersonManifest) {
     this.id = id;
     this.body = gltf.scene;
+    const shaped: THREE.Mesh[] = [];
     this.body.traverse((o) => {
       const mesh = o as THREE.SkinnedMesh;
       if (!mesh.isMesh) return;
       mesh.frustumCulled = false;
-      if (mesh.morphTargetDictionary && Object.keys(mesh.morphTargetDictionary).length) this.face = mesh;
+      if (mesh.morphTargetDictionary && Object.keys(mesh.morphTargetDictionary).length) shaped.push(mesh);
       const m = mesh.material as THREE.MeshStandardMaterial;
       const kind = (m.userData as { kind?: string }).kind;
       if (kind === 'cutout') {
@@ -122,6 +127,7 @@ export class Person {
       this.robe = this.body.getObjectByName(boneNode(manifest.robe)) ?? null;
       if (this.robe) this.robe.visible = false;
     }
+    ({ face: this.face, followers: this.followers } = faceMeshes(shaped));
     const dict = (this.face?.morphTargetDictionary ?? {}) as Record<string, number>;
     for (const [k, v] of Object.entries(dict)) this.morph.set(k, v);
     this.bones = {
@@ -129,8 +135,9 @@ export class Person {
       leftEye: this.body.getObjectByName(boneNode(manifest.bones.leftEye)) ?? null,
       rightEye: this.body.getObjectByName(boneNode(manifest.bones.rightEye)) ?? null,
     };
-    // The upper spine, for leaning in (Rocketbox's Biped name).
-    this.spine = this.body.getObjectByName(boneNode('Bip01 Spine2')) ?? null;
+    // The upper spine, for leaning in (Rocketbox's Biped name unless the
+    // manifest names another).
+    this.spine = this.body.getObjectByName(boneNode(manifest.bones.spine ?? 'Bip01 Spine2')) ?? null;
     this.mixer = new THREE.AnimationMixer(this.body);
     for (const name of manifest.clips) {
       const c = gltf.animations.find((a) => a.name === name);
@@ -291,12 +298,14 @@ export class Person {
       this.aim(this.bones.rightEye, 1, 0.3);
     }
     this.applyReaction(inf);
+    if (inf) follow(inf, this.followers);
   }
 
   /** Turn a bone (in world space) by part of the angle between the body's
    *  facing and the target, limited so it never cranks round. */
   private aim(bone: THREE.Object3D | null, share: number, limit: number): void {
     if (!bone || !this.lookAt) return;
+    fromClip(bone);
     bone.getWorldPosition(V1);
     V2.copy(this.lookAt).sub(V1).normalize();
     V3.set(0, 0, 1).applyQuaternion(this.body.quaternion);
@@ -307,6 +316,7 @@ export class Person {
     bone.getWorldQuaternion(Q2);
     bone.parent?.getWorldQuaternion(Q3);
     bone.quaternion.copy(Q3.invert().multiply(Q1).multiply(Q2));
+    aimed(bone);
   }
 
   /** A small visible reaction, as jurors give (game/rules/jury.ts JuryCue):
@@ -519,3 +529,58 @@ const V3 = new THREE.Vector3();
 const Q1 = new THREE.Quaternion();
 const Q2 = new THREE.Quaternion();
 const Q3 = new THREE.Quaternion();
+
+/** The pose a bone had from its clip before the look-at turned it, and the
+ *  turn it was given. three.js only writes a bone when the clip's value
+ *  changes, so a bone the clip holds still (a MakeHuman person's eyes) keeps
+ *  last frame's turn; without this each frame would turn it again. */
+const AIMED = new WeakMap<THREE.Object3D, { base: THREE.Quaternion; turned: THREE.Quaternion }>();
+
+/** Before turning a bone: put back its clip pose if the clip left it alone. */
+export function fromClip(bone: THREE.Object3D): void {
+  const s = AIMED.get(bone);
+  if (s && bone.quaternion.equals(s.turned)) bone.quaternion.copy(s.base);
+  if (s) s.base.copy(bone.quaternion);
+  else AIMED.set(bone, { base: bone.quaternion.clone(), turned: new THREE.Quaternion(NaN) });
+}
+
+/** After turning it: remember the turn. */
+export function aimed(bone: THREE.Object3D): void {
+  AIMED.get(bone)?.turned.copy(bone.quaternion);
+}
+
+/** A mesh that copies the face's shape weights, and where each of its own
+ *  shapes sits in the face's list (-1: the face has none of that name). */
+export interface Follower {
+  mesh: THREE.Mesh;
+  from: number[];
+}
+
+/** Of a person's meshes with face shapes, the face is the one with the most
+ *  vertices; the rest (lashes, brows, teeth, hair) follow it. A MakeHuman
+ *  person is one mesh in many parts, every part with the face shapes. */
+export function faceMeshes(shaped: THREE.Mesh[]): { face: THREE.Mesh | null; followers: Follower[] } {
+  const size = (m: THREE.Mesh) => m.geometry.getAttribute('position')?.count ?? 0;
+  const face = shaped.reduce<THREE.Mesh | null>((best, m) => (!best || size(m) > size(best) ? m : best), null);
+  const dict = (face?.morphTargetDictionary ?? {}) as Record<string, number>;
+  const followers: Follower[] = [];
+  for (const mesh of shaped) {
+    if (mesh === face) continue;
+    const from: number[] = [];
+    for (const [k, i] of Object.entries(mesh.morphTargetDictionary ?? {})) from[i] = dict[k] ?? -1;
+    followers.push({ mesh, from });
+  }
+  return { face, followers };
+}
+
+/** Copy the face's weights onto its followers. */
+export function follow(inf: number[], followers: Follower[]): void {
+  for (const { mesh, from } of followers) {
+    const out = mesh.morphTargetInfluences;
+    if (!out) continue;
+    for (let i = 0; i < from.length; i++) {
+      const j = from[i] ?? -1;
+      out[i] = j >= 0 ? (inf[j] ?? 0) : 0;
+    }
+  }
+}
