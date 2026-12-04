@@ -3439,6 +3439,279 @@
       "status": "cast",
       "voice": "Joseph - The Persuasive Closer",
       "voice_id": "9d9E1kyVmmlSL5jJnkHu"
+    },
+    "bhullar": {
+      "name": "Ravi Bhullar",
+      "direction": "The accused, 31, shift lead at a parcel depot.",
+      "status": "cast",
+      "voice": "Jackson",
+      "voice_id": "ZthjuvLPty3kTMaNKVKb"
+    },
+    "vandermeer": {
+      "name": "Gail Vandermeer",
+      "direction": "The complainant, 66, retired school secretary.",
+      "status": "cast",
+      "voice": "Laura - a top narration voice",
+      "voice_id": "GZ4PpFJV8ikEGUtBrjK7"
+    },
+    "hrynchuk": {
+      "name": "Wanda Hrynchuk",
+      "direction": "Ravi's next-door neighbour, 79.",
+      "status": "cast",
+      "voice": "Angela",
+      "voice_id": "pELYl0F9HFykExYZefks"
+    },
+    "petrenko": {
+      "name": "Arlo Petrenko",
+      "direction": "Small engine mechanic, Ironbridge.",
+      "status": "cast",
+      "voice": "JM - Husky & Engaging",
+      "voice_id": "EkK5I93UQWFDigLMpZcX"
+    },
+    "mensah": {
+      "name": "Abena Mensah",
+      "direction": "Records officer, Swapline.",
+      "status": "cast",
+      "voice": "Natasha - African American Woman",
+      "voice_id": "h2sm0NbeIZXHBzJOMYcQ"
+    },
+    "fediuk": {
+      "name": "Lorraine Fediuk",
+      "direction": "The accused, 71, retired piano teacher.",
+      "status": "cast",
+      "voice": "Susie",
+      "voice_id": "gPe4h2IS1C7XHbnizzFa"
+    },
+    "moar": {
+      "name": "Dustin Moar",
+      "direction": "The truck owner, 38, electrician.",
+      "status": "cast",
+      "voice": "Adam",
+      "voice_id": "wBXNqKUATyqu0RtYt25i"
+    },
+    "brickman": {
+      "name": "Hal Brickman",
+      "direction": "A shopper who wrote down her plate, 67.",
+      "status": "cast",
+      "voice": "Bill L. Oxley",
+      "voice_id": "iiidtqDt9FBdT1vfBluA"
+    },
+    "martel": {
+      "name": "Cecile Martel",
+      "direction": "Owner of the other black pickup, a night nurse.",
+      "status": "cast",
+      "voice": "Annie K - Calm, Grounded",
+      "voice_id": "XW70ikSsadUbinwLMZ5w"
+    },
+    "beaulac": {
+      "name": "Jolene Beaulac",
+      "direction": "The defendant, 29, dental hygienist, the bride.",
+      "status": "cast",
+      "voice": "Victoria - Warm & Relatable",
+      "voice_id": "qSeXEcewz7tA0Q0qk9fH"
+    },
+    "lessard": {
+      "name": "Corinne Lessard",
+      "direction": "The plaintiff, wedding photographer.",
+      "status": "cast",
+      "voice": "Ziina - Confident & Clear",
+      "voice_id": "FaqthkZu1EWxXxUFbAfb"
+    },
+    "bray": {
+      "name": "Tyson Bray",
+      "direction": "Ms. Lessard's assistant, 19.",
+      "status": "cast",
+      "voice": "Hale v3 - Expressive",
+      "voice_id": "wWWn96OtTHu1sn8SRGEr"
+    },
+    "pyne": {
+      "name": "Gerald Pyne",
+      "direction": "Marriage commissioner.",
+      "status": "cast",
+      "voice": "Sully",
+      "voice_id": "wAGzRVkxKEs8La0lmdrE"
+    },
+    "bekkers": {
+      "name": "Shannon Bekkers",
+      "direction": "Events coordinator, the Sallow Grand Hotel.",
+      "status": "cast",
+      "voice": "Clara - Corporate & Training",
+      "voice_id": "tMXujoAjiboschVOhAnk"
+    },
+    "redekop": {
+      "name": "Mason Redekop",
+      "direction": "The accused, 27, apprentice electrician.",
+      "status": "cast",
+      "voice": "Hey Its Brad",
+      "voice_id": "Dslrhjl3ZpzrctukrQSN"
+    },
+    "fitzpatrick": {
+      "name": "Tara Fitzpatrick",
+      "direction": "The complainant, 26, barista, his former partner.",
+      "status": "cast",
+      "voice": "Alexandra - Conversational and Real",
+      "voice_id": "kdmDKE6EkgrWrrykO9Qt"
+    },
+    "boudreau": {
+      "name": "Gus Boudreau",
+      "direction": "Tara's neighbour, 58.",
+      "status": "cast",
+      "voice": "Declan Sage",
+      "voice_id": "kqVT88a5QfII1HNAEPTJ"
+    },
+    "ferraro": {
+      "name": "Dr. Sunniva Ferraro",
+      "direction": "Veterinarian, Gault Street Animal Clinic.",
+      "status": "cast",
+      "voice": "Maryanne - Clear, Smooth, Warm",
+      "voice_id": "rCuVrCHOUMY3OwyJBJym"
+    },
+    "cheung": {
+      "name": "Bev Cheung",
+      "direction": "Adoption coordinator, Sallow Valley Animal Rescue.",
+      "status": "cast",
+      "voice": "Lauren B - Warm, Humanlike",
+      "voice_id": "l4Coq6695JDX9xtLqXDE"
+    },
+    "varden": {
+      "name": "Brynn Varden",
+      "direction": "The accused, 31, bartender at the Gantry.",
+      "status": "cast",
+      "voice": "Sadie - Calm, Gritty, Warm",
+      "voice_id": "bD9maNcCuQQS75DGuteM"
+    },
+    "bachand": {
+      "name": "Declan Bachand",
+      "direction": "Owner of the Gantry.",
+      "status": "cast",
+      "voice": "Michael C. Vincent",
+      "voice_id": "uju3wxzG5OhpWcoi3SMy"
+    },
+    "trudel": {
+      "name": "Aimee Trudel",
+      "direction": "Bartender at the Gantry.",
+      "status": "cast",
+      "voice": "Anya - Casual and friendly",
+      "voice_id": "d3MFdIuCfbAIwiu7jC4a"
+    },
+    "dubois": {
+      "name": "Ray Dubois",
+      "direction": "A Friday regular at the Gantry, 64.",
+      "status": "cast",
+      "voice": "The Pharaoh - Old Storyteller",
+      "voice_id": "y2Y5MeVPm6ZQXK64WUui"
+    },
+    "strathy": {
+      "name": "Grady Strathy",
+      "direction": "The accused, 28, warehouse picker.",
+      "status": "cast",
+      "voice": "Ian Cartwell",
+      "voice_id": "e5WNhrdI30aXpS2RSGm1"
+    },
+    "mapplebeck": {
+      "name": "Shauna Mapplebeck",
+      "direction": "The complainant, 23, dental assistant.",
+      "status": "cast",
+      "voice": "Hope - The podcaster",
+      "voice_id": "zGjIP4SZlMnY9m93k97r"
+    },
+    "tennant": {
+      "name": "Iris Tennant",
+      "direction": "Box office manager, Ironbridge rink.",
+      "status": "cast",
+      "voice": "Trinity",
+      "voice_id": "2qfp6zPuviqeCOZIE9RZ"
+    },
+    "quast": {
+      "name": "Devin Quast",
+      "direction": "Another buyer, 34, roofer.",
+      "status": "cast",
+      "voice": "Burt - Good for narration",
+      "voice_id": "kdVjFjOXaqExaDvXZECX"
+    },
+    "wolfe": {
+      "name": "Tanner Wolfe",
+      "direction": "The accused's roommate.",
+      "status": "cast",
+      "voice": "Milo - Calm, Soothing",
+      "voice_id": "GUDYcgRAONiI1nXDcNQQ"
+    },
+    "kovacs": {
+      "name": "Dani Kovacs",
+      "direction": "The accused, 41, home-care aide.",
+      "status": "cast",
+      "voice": "Eve - Narrative",
+      "voice_id": "G4Wh6MqJNTzYtuAeMqv5"
+    },
+    "sawchyn": {
+      "name": "Troy Sawchyn",
+      "direction": "The complainant, 38, tow truck driver, Sabre Towing.",
+      "status": "cast",
+      "voice": "Donovan",
+      "voice_id": "DMyrgzQFny3JI1Y1paM5"
+    },
+    "sadeghi": {
+      "name": "Hamid Sadeghi",
+      "direction": "A bystander, 17, works at the noodle shop in the strip.",
+      "status": "cast",
+      "voice": "Joseph - Realistic Conversational Speech",
+      "voice_id": "J5iaaqzR5zn6HFG4jV3b"
+    },
+    "whitecalf": {
+      "name": "Constable Carys Whitecalf",
+      "direction": "Carrow Police Service, patrol.",
+      "status": "cast",
+      "voice": "Jessica Anne Bogart - Narration",
+      "voice_id": "lxYfHSkYm1EzQzGhdbfc"
+    },
+    "kalyniuk": {
+      "name": "Marnie Kalyniuk",
+      "direction": "The accused's friend and coworker.",
+      "status": "cast",
+      "voice": "Eryn",
+      "voice_id": "DXFkLCBUTmvXpp2QwZjA"
+    },
+    "hiebert": {
+      "name": "Kyler Hiebert",
+      "direction": "The accused, 20, installs docks and boat lifts at Duckwater.",
+      "status": "cast",
+      "voice": "Armando (realistic)",
+      "voice_id": "TWUKKXAylkYxxlPe4gx0"
+    },
+    "nordstrom": {
+      "name": "Dr. Paula Nordstrom",
+      "direction": "The cottage owner, a Carrow dentist.",
+      "status": "cast",
+      "voice": "Vivie",
+      "voice_id": "z7U1SjrEq4fDDDriOQEN"
+    },
+    "janzen": {
+      "name": "Constable Tess Janzen",
+      "direction": "Northmark Provincial Police, Duckwater.",
+      "status": "cast",
+      "voice": "Juniper",
+      "voice_id": "aMSt68OGf4xUZAnLpTU8"
+    },
+    "desjarlais": {
+      "name": "Remi Desjarlais",
+      "direction": "A fishing guide on Duckwater Lake.",
+      "status": "cast",
+      "voice": "Dallin - Storyteller",
+      "voice_id": "alFofuDn3cOwyoz1i44T"
+    },
+    "finn": {
+      "name": "Finn Nordstrom",
+      "direction": "The owner's son, 21.",
+      "status": "cast",
+      "voice": "Adam - Authentic & Engaging Conversationalist",
+      "voice_id": "s3TPKV1kjDlVtZbl4Ksh"
+    },
+    "lloyd": {
+      "name": "Lloyd Hiebert",
+      "direction": "The accused's grandfather.",
+      "status": "cast",
+      "voice": "Knox Dark",
+      "voice_id": "dPah2VEoifKnZT37774q"
     }
   }
 }

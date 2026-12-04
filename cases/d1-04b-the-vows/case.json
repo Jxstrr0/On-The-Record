@@ -1,0 +1,2106 @@
+{
+  "id": "d1-04b-the-vows",
+  "title": "Lessard Photography v. Beaulac",
+  "kind": "civil",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 1,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Civil: a wedding photographer's small claim for $3,600",
+    "summary": "Jolene Beaulac hired Corinne Lessard to photograph her wedding at the Sallow Grand Hotel: $4,800, with $1,200 paid up front. The ceremony started at 3:00. Ms. Lessard arrived at 3:25, after the vows. Jolene refused to pay the rest. Ms. Lessard sues for the wedding day balance ($2,600), the album ($700) and an hour of overtime ($300). Each is decided on the balance of probabilities.",
+    "client": "beaulac",
+    "prepDays": 4,
+    "lines": [
+      "d1-04b.intake.amadi.01",
+      "d1-04b.intake.amadi.02",
+      "d1-04b.intake.player.01",
+      "d1-04b.intake.amadi.03",
+      "d1-04b.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d1-04b.outcome.okafor.01",
+      "d1-04b.outcome.beaulac.01",
+      "d1-04b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d1-04b.outcome.okafor.02",
+      "d1-04b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d1-04b.outcome.okafor.03",
+      "d1-04b.outcome.beaulac.02",
+      "d1-04b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "articling student, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, your articling principal",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "Strand Property Law, for the photographer",
+      "recurring": true
+    },
+    {
+      "id": "beaulac",
+      "name": "Jolene Beaulac",
+      "role": "the defendant, 29, dental hygienist, the bride"
+    },
+    {
+      "id": "lessard",
+      "name": "Corinne Lessard",
+      "role": "the plaintiff, wedding photographer"
+    },
+    {
+      "id": "bray",
+      "name": "Tyson Bray",
+      "role": "Ms. Lessard's assistant, 19"
+    },
+    {
+      "id": "pyne",
+      "name": "Gerald Pyne",
+      "role": "marriage commissioner"
+    },
+    {
+      "id": "bekkers",
+      "name": "Shannon Bekkers",
+      "role": "events coordinator, the Sallow Grand Hotel"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:posted",
+      "fact:delivered"
+    ],
+    "themes": [
+      {
+        "id": "612",
+        "label": "Six hundred and twelve photographs",
+        "issues": [
+          "balance"
+        ],
+        "lines": [
+          "d1-04b.opening.strand.01"
+        ]
+      },
+      {
+        "id": "car",
+        "label": "A car that wouldn't start at minus twenty-eight",
+        "issues": [
+          "balance"
+        ],
+        "lines": [
+          "d1-04b.opening.strand.02"
+        ]
+      },
+      {
+        "id": "everyone-danced",
+        "label": "Everyone wanted the extra hour",
+        "issues": [
+          "overtime"
+        ],
+        "lines": [
+          "d1-04b.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "balance",
+      "name": "The wedding day balance",
+      "question": "Must Jolene pay $2,600 for the wedding day?",
+      "start": 50
+    },
+    {
+      "id": "album",
+      "name": "The album",
+      "question": "Must she pay $700 for an album she never got?",
+      "start": 58
+    },
+    {
+      "id": "overtime",
+      "name": "The overtime",
+      "question": "Must she pay $300 for an hour after midnight?",
+      "start": 58
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:contract"
+    ],
+    "leads": [
+      {
+        "id": "meet-jolene",
+        "label": "Meet Jolene at the dental office after hours",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She has her wedding album, or what there is of it, on a tablet in the staff room.",
+        "summary": "Jolene walked down the aisle at 3:00 with no photographer. Her cousin filmed it on a phone. Ms. Lessard came in during the register signing and shot everything after. Jolene never asked for overtime; the best man did, at midnight, very loudly. She did post some of the photos online, with a nice caption.",
+        "reveals": [
+          "fact:missed-vows",
+          "fact:best-man",
+          "fact:cousin"
+        ],
+        "lines": [
+          "d1-04b.lead.beaulac.01",
+          "d1-04b.lead.player.01",
+          "d1-04b.lead.beaulac.02",
+          "d1-04b.lead.beaulac.03"
+        ]
+      },
+      {
+        "id": "fine-print",
+        "label": "Read the contract line by line",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Four pages, signed in a hurry at a bridal show. Somebody wrote those terms for a reason.",
+        "summary": "Clause 3: the photographer arrives thirty minutes before the ceremony and covers it \"in full\". Clause 9: overtime only at the client's written request. Clause 11: the album is made within ninety days of final payment, and \"is not invoiced until delivered\".",
+        "reveals": [
+          "fact:arrive-clause",
+          "fact:overtime-clause",
+          "fact:album-clause"
+        ],
+        "lines": [
+          "d1-04b.lead.player.02"
+        ]
+      },
+      {
+        "id": "raw-files",
+        "label": "Ask for the camera's original files",
+        "kind": "records",
+        "days": 2,
+        "teaser": "Every digital photo knows when it was taken. Strand won't like the request.",
+        "summary": "The camera's own timestamps: the first frame of the day is 3:27 p.m., a blurry shot of the register table. Nothing earlier. The ceremony, by the hotel's schedule, ran 3:00 to 3:22.",
+        "reveals": [
+          "ev:timestamps"
+        ],
+        "lines": [
+          "d1-04b.lead.player.03"
+        ]
+      },
+      {
+        "id": "cousin",
+        "label": "Get the cousin's phone video of the ceremony",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody always films the aisle. In this family it was a cousin with a cracked phone.",
+        "summary": "Twenty-two minutes of the ceremony from the third row. No photographer anywhere. At the very end, a woman with two cameras hurries in through the side door as the couple sits down to sign.",
+        "requires": [
+          "fact:cousin"
+        ],
+        "reveals": [
+          "ev:cousin-video"
+        ],
+        "lines": [
+          "d1-04b.lead.player.04"
+        ]
+      },
+      {
+        "id": "commissioner",
+        "label": "Talk to the marriage commissioner",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has married four hundred couples. He remembers the ones with problems.",
+        "summary": "Gerald Pyne married them at 3:00 sharp because the hotel had a second wedding at 5:00. He noticed there was no photographer because the bride kept looking for one. He waited two minutes for her, then started.",
+        "reveals": [
+          "fact:pyne"
+        ],
+        "lines": [
+          "d1-04b.lead.pyne.01",
+          "d1-04b.lead.pyne.02"
+        ]
+      },
+      {
+        "id": "coordinator",
+        "label": "Ask the hotel who ordered the extra hour",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The overtime started at midnight. The hotel keeps a log of everything after eleven.",
+        "summary": "Shannon Bekkers, the hotel's events coordinator, logged it: at 11:58 the best man asked the DJ and the photographer to \"keep going, I'll pay\". Nobody asked the bride. The best man has not paid.",
+        "requires": [
+          "fact:best-man"
+        ],
+        "reveals": [
+          "fact:best-man-asked"
+        ],
+        "lines": [
+          "d1-04b.lead.bekkers.01",
+          "d1-04b.lead.bekkers.02"
+        ]
+      },
+      {
+        "id": "reviews",
+        "label": "Read Ms. Lessard's online reviews",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Photographers live and die by reviews. Some of them are long.",
+        "summary": "Most are glowing. Two couples from last summer say she arrived late; one says she missed the first dance. It's interesting, but it's other weddings.",
+        "reveals": [
+          "fact:late-before"
+        ],
+        "lines": [
+          "d1-04b.lead.player.05"
+        ]
+      },
+      {
+        "id": "assistant",
+        "label": "Ask her assistant for his side",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Tyson Bray carried the bags that day. He might talk.",
+        "summary": "Strand answers for him: Mr. Bray is her client's employee and won't be speaking to the defence before trial.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d1-04b.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-timesheet",
+      "label": "Exclude the photographer's typed timesheet",
+      "argument": "Ms. Lessard's \"time record\" says she arrived at 2:30. It was typed in March, after the claim was filed, and her own camera's first photo is 3:27. A record made for the lawsuit isn't a record. Needs the camera files.",
+      "requires": [
+        "ev:timestamps"
+      ],
+      "grantedLines": [
+        "d1-04b.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d1-04b.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle: Jolene pays $1,500 and gets the album",
+    "result": "Settled: Jolene pays $1,500 and gets the album",
+    "terms": "Jolene pays $1,500, Ms. Lessard makes the album, and both sides sign a release. No judgment.",
+    "pressure": {
+      "ids": [
+        "ev:timestamps",
+        "ev:cousin-video",
+        "fact:best-man-asked",
+        "fact:album-clause"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d1-04b.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-vows",
+      "label": "You hire a wedding photographer for the vows",
+      "summary": "The vows are the one part of a wedding you can't do again. Ms. Lessard missed them. Six hundred photos of the cake don't make up for the one thing she was hired to be there for.",
+      "themes": [
+        {
+          "id": "the-one-thing",
+          "label": "The one thing you hire them for",
+          "issues": [
+            "balance"
+          ],
+          "lines": [
+            "d1-04b.opening.player.01"
+          ]
+        },
+        {
+          "id": "not-the-cake",
+          "label": "Not six hundred photos of the cake",
+          "issues": [
+            "balance"
+          ],
+          "lines": [
+            "d1-04b.opening.player.02"
+          ]
+        },
+        {
+          "id": "never-asked",
+          "label": "Jolene never asked for overtime",
+          "issues": [
+            "overtime"
+          ],
+          "lines": [
+            "d1-04b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-contract",
+      "label": "The contract says so",
+      "requires": [
+        "fact:arrive-clause"
+      ],
+      "shift": {
+        "overtime": -3,
+        "album": -3
+      },
+      "summary": "Ms. Lessard wrote the contract herself. It says arrive thirty minutes early and cover the ceremony in full; overtime only at the client's written request; the album isn't billed until it's made. Hold her to her own words.",
+      "themes": [
+        {
+          "id": "clause-three",
+          "label": "Clause three: the ceremony, in full",
+          "issues": [
+            "balance"
+          ],
+          "lines": [
+            "d1-04b.opening.player.04"
+          ]
+        },
+        {
+          "id": "clause-nine",
+          "label": "Clause nine: overtime in writing",
+          "issues": [
+            "overtime"
+          ],
+          "lines": [
+            "d1-04b.opening.player.05"
+          ]
+        },
+        {
+          "id": "clause-eleven",
+          "label": "Clause eleven: no album, no bill",
+          "issues": [
+            "album"
+          ],
+          "lines": [
+            "d1-04b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-clock",
+      "label": "The camera's own clock",
+      "requires": [
+        "ev:timestamps"
+      ],
+      "shift": {
+        "balance": -3
+      },
+      "summary": "The camera knows when she arrived. Its first frame is 3:27, five minutes after the vows. Her timesheet says 2:30. The camera doesn't have a lawsuit.",
+      "themes": [
+        {
+          "id": "three-twenty-seven",
+          "label": "3:27, five minutes too late",
+          "issues": [
+            "balance"
+          ],
+          "lines": [
+            "d1-04b.opening.player.07"
+          ]
+        },
+        {
+          "id": "cousin-saw",
+          "label": "The cousin caught her arriving",
+          "issues": [
+            "balance"
+          ],
+          "lines": [
+            "d1-04b.opening.player.08"
+          ]
+        },
+        {
+          "id": "typed-later",
+          "label": "A timesheet typed for the lawsuit",
+          "issues": [
+            "balance"
+          ],
+          "lines": [
+            "d1-04b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "lessard",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "les-work",
+          "topic": "The work she delivered",
+          "lines": [
+            "d1-04b.direct.strand.01",
+            "d1-04b.direct.lessard.01"
+          ],
+          "effects": {
+            "balance": 6
+          }
+        },
+        {
+          "id": "les-car",
+          "topic": "Why she was late",
+          "lines": [
+            "d1-04b.direct.strand.02",
+            "d1-04b.direct.lessard.02"
+          ],
+          "effects": {
+            "balance": 4
+          }
+        },
+        {
+          "id": "les-time",
+          "topic": "Her time record",
+          "lines": [
+            "d1-04b.direct.strand.03",
+            "d1-04b.direct.lessard.03"
+          ],
+          "effects": {
+            "balance": 5
+          },
+          "excludedBy": "exclude-timesheet"
+        },
+        {
+          "id": "les-ot",
+          "topic": "The extra hour",
+          "lines": [
+            "d1-04b.direct.strand.04",
+            "d1-04b.direct.lessard.04"
+          ],
+          "effects": {
+            "overtime": 6
+          }
+        },
+        {
+          "id": "les-album",
+          "topic": "The album",
+          "lines": [
+            "d1-04b.direct.strand.05",
+            "d1-04b.direct.lessard.05"
+          ],
+          "effects": {
+            "album": 5
+          }
+        },
+        {
+          "id": "les-bench-happy",
+          "topic": "Whether the couple were happy",
+          "lines": [
+            "d1-04b.bench.strand.01",
+            "d1-04b.bench.lessard.01"
+          ],
+          "effects": {
+            "balance": 6
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "les-clause",
+          "kind": "question",
+          "topic": "Clause three of her own contract",
+          "lines": [
+            "d1-04b.cross.player.01",
+            "d1-04b.cross.lessard.01"
+          ],
+          "effects": {
+            "balance": -4
+          },
+          "requires": [
+            "fact:arrive-clause"
+          ]
+        },
+        {
+          "id": "les-who-ot",
+          "kind": "question",
+          "topic": "Who asked for the overtime",
+          "lines": [
+            "d1-04b.cross.player.02",
+            "d1-04b.cross.lessard.02"
+          ],
+          "effects": {
+            "overtime": -6
+          },
+          "requires": [
+            "fact:best-man"
+          ]
+        },
+        {
+          "id": "les-clock",
+          "kind": "impeach",
+          "topic": "The camera says 3:27",
+          "lines": [
+            "d1-04b.cross.player.03",
+            "d1-04b.cross.lessard.03"
+          ],
+          "effects": {
+            "balance": -8
+          },
+          "credibility": 35,
+          "requires": [
+            "ev:timestamps"
+          ],
+          "after": "said:les-time"
+        },
+        {
+          "id": "les-late-before",
+          "kind": "press",
+          "topic": "Two other couples say she was late",
+          "lines": [
+            "d1-04b.cross.player.04",
+            "d1-04b.cross.lessard.04"
+          ],
+          "effects": {
+            "balance": -3
+          },
+          "composure": 30,
+          "objection": "relevance",
+          "requires": [
+            "fact:late-before"
+          ],
+          "holdLines": [
+            "d1-04b.cross.lessard.05"
+          ]
+        },
+        {
+          "id": "les-missed",
+          "kind": "press",
+          "topic": "She missed the vows",
+          "lines": [
+            "d1-04b.cross.player.05",
+            "d1-04b.cross.lessard.06"
+          ],
+          "effects": {
+            "balance": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "d1-04b.cross.lessard.07"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "balance": -5
+        },
+        "lines": [
+          "d1-04b.broken.lessard.01"
+        ]
+      }
+    },
+    {
+      "id": "bray",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "bray-who",
+          "topic": "His job",
+          "lines": [
+            "d1-04b.direct.strand.06",
+            "d1-04b.direct.bray.01"
+          ],
+          "effects": {
+            "balance": 2
+          }
+        },
+        {
+          "id": "bray-early",
+          "topic": "When he got there",
+          "lines": [
+            "d1-04b.direct.strand.07",
+            "d1-04b.direct.bray.02"
+          ],
+          "effects": {
+            "balance": 5
+          }
+        },
+        {
+          "id": "bray-ceremony",
+          "topic": "What he shot of the ceremony",
+          "lines": [
+            "d1-04b.direct.strand.08",
+            "d1-04b.direct.bray.03"
+          ],
+          "effects": {
+            "balance": 4
+          }
+        },
+        {
+          "id": "bray-bench-text",
+          "topic": "What Ms. Lessard texted him",
+          "lines": [
+            "d1-04b.bench.strand.02",
+            "d1-04b.bench.bray.01"
+          ],
+          "effects": {
+            "balance": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "bray-back",
+          "kind": "question",
+          "topic": "Shooting from the back",
+          "lines": [
+            "d1-04b.cross.player.06",
+            "d1-04b.cross.bray.01"
+          ],
+          "effects": {
+            "balance": -3
+          }
+        },
+        {
+          "id": "bray-files",
+          "kind": "question",
+          "topic": "Where his ceremony photos are",
+          "lines": [
+            "d1-04b.cross.player.07",
+            "d1-04b.cross.bray.02"
+          ],
+          "effects": {
+            "balance": -3
+          }
+        },
+        {
+          "id": "bray-scared",
+          "kind": "press",
+          "topic": "Whether he was told what to say",
+          "lines": [
+            "d1-04b.cross.player.08",
+            "d1-04b.cross.bray.03"
+          ],
+          "effects": {
+            "balance": -2
+          },
+          "composure": 30,
+          "holdLines": [
+            "d1-04b.cross.bray.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "balance": -4
+        },
+        "lines": [
+          "d1-04b.broken.bray.01"
+        ]
+      }
+    },
+    {
+      "id": "beaulac",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 75,
+      "requires": [
+        "lead:meet-jolene"
+      ],
+      "direct": [
+        {
+          "id": "sza-aisle",
+          "topic": "Walking down the aisle",
+          "lines": [
+            "d1-04b.direct.player.01",
+            "d1-04b.direct.beaulac.01"
+          ],
+          "effects": {
+            "balance": -5
+          }
+        },
+        {
+          "id": "sza-why",
+          "topic": "Why she hired a photographer",
+          "lines": [
+            "d1-04b.direct.player.02",
+            "d1-04b.direct.beaulac.02"
+          ],
+          "effects": {
+            "balance": -3
+          }
+        },
+        {
+          "id": "sza-ot",
+          "topic": "The overtime",
+          "lines": [
+            "d1-04b.direct.player.03",
+            "d1-04b.direct.beaulac.03"
+          ],
+          "effects": {
+            "overtime": -7
+          },
+          "requires": [
+            "fact:best-man"
+          ]
+        },
+        {
+          "id": "sza-paid",
+          "topic": "What she offered to pay",
+          "lines": [
+            "d1-04b.direct.player.04",
+            "d1-04b.direct.beaulac.04"
+          ],
+          "effects": {
+            "balance": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sza-insta",
+          "kind": "question",
+          "topic": "Her online post",
+          "lines": [
+            "d1-04b.cross.strand.01",
+            "d1-04b.cross.beaulac.01"
+          ],
+          "effects": {
+            "balance": 6
+          },
+          "requires": [
+            "fact:posted"
+          ]
+        },
+        {
+          "id": "sza-used",
+          "kind": "question",
+          "topic": "Using the photos",
+          "lines": [
+            "d1-04b.cross.strand.02",
+            "d1-04b.cross.beaulac.02"
+          ],
+          "effects": {
+            "balance": 5
+          },
+          "requires": [
+            "fact:delivered"
+          ]
+        },
+        {
+          "id": "sza-text",
+          "kind": "press",
+          "topic": "The text at 2:40",
+          "lines": [
+            "d1-04b.cross.strand.03",
+            "d1-04b.cross.beaulac.03"
+          ],
+          "effects": {
+            "balance": 4
+          },
+          "composure": 35,
+          "holdLines": [
+            "d1-04b.cross.beaulac.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "balance": 5
+        },
+        "lines": [
+          "d1-04b.broken.beaulac.01"
+        ]
+      }
+    },
+    {
+      "id": "pyne",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 90,
+      "requires": [
+        "fact:pyne"
+      ],
+      "direct": [
+        {
+          "id": "pyne-who",
+          "topic": "His work",
+          "lines": [
+            "d1-04b.direct.player.05",
+            "d1-04b.direct.pyne.01"
+          ],
+          "effects": {
+            "balance": -1
+          }
+        },
+        {
+          "id": "pyne-start",
+          "topic": "When the ceremony started",
+          "lines": [
+            "d1-04b.direct.player.06",
+            "d1-04b.direct.pyne.02"
+          ],
+          "effects": {
+            "balance": -4
+          }
+        },
+        {
+          "id": "pyne-arrived",
+          "topic": "When the photographer arrived",
+          "lines": [
+            "d1-04b.direct.player.07",
+            "d1-04b.direct.pyne.03"
+          ],
+          "effects": {
+            "balance": -5
+          }
+        },
+        {
+          "id": "pyne-bench-hurt",
+          "topic": "How the bride felt",
+          "lines": [
+            "d1-04b.bench.player.01",
+            "d1-04b.bench.pyne.01"
+          ],
+          "effects": {
+            "balance": -4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "pyne-few",
+          "kind": "question",
+          "topic": "Only twenty minutes",
+          "lines": [
+            "d1-04b.cross.strand.04",
+            "d1-04b.cross.pyne.01"
+          ],
+          "effects": {
+            "balance": 3
+          }
+        },
+        {
+          "id": "pyne-bray",
+          "kind": "question",
+          "topic": "The young man with the bag",
+          "lines": [
+            "d1-04b.cross.strand.05",
+            "d1-04b.cross.pyne.02"
+          ],
+          "effects": {
+            "balance": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "balance": 2
+        },
+        "lines": [
+          "d1-04b.broken.pyne.01"
+        ]
+      }
+    },
+    {
+      "id": "bekkers",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 85,
+      "requires": [
+        "fact:best-man-asked"
+      ],
+      "direct": [
+        {
+          "id": "bek-log",
+          "topic": "Her after-eleven log",
+          "lines": [
+            "d1-04b.direct.player.08",
+            "d1-04b.direct.bekkers.01"
+          ],
+          "effects": {
+            "overtime": -7
+          }
+        },
+        {
+          "id": "bek-bride",
+          "topic": "Where the bride was",
+          "lines": [
+            "d1-04b.direct.player.09",
+            "d1-04b.direct.bekkers.02"
+          ],
+          "effects": {
+            "overtime": -6
+          }
+        },
+        {
+          "id": "bek-sched",
+          "topic": "The five o'clock wedding",
+          "lines": [
+            "d1-04b.direct.player.10",
+            "d1-04b.direct.bekkers.03"
+          ],
+          "effects": {
+            "balance": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bek-everyone",
+          "kind": "question",
+          "topic": "Everyone wanted the hour",
+          "lines": [
+            "d1-04b.cross.strand.06",
+            "d1-04b.cross.bekkers.01"
+          ],
+          "effects": {
+            "overtime": 3
+          }
+        },
+        {
+          "id": "bek-log-only",
+          "kind": "question",
+          "topic": "What she couldn't hear",
+          "lines": [
+            "d1-04b.cross.strand.07",
+            "d1-04b.cross.bekkers.02"
+          ],
+          "effects": {
+            "overtime": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "overtime": 2
+        },
+        "lines": [
+          "d1-04b.broken.bekkers.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "photos",
+      "name": "the delivered photographs",
+      "description": "A selection from the 612 edited photographs Ms. Lessard delivered, and the defendant's post of forty of them: \"obsessed with these\".",
+      "side": "claim",
+      "through": [
+        "lessard",
+        "beaulac"
+      ],
+      "effects": {
+        "balance": 5
+      },
+      "lines": [
+        "d1-04b.exhibit.strand.01",
+        "d1-04b.exhibit.lessard.01",
+        "d1-04b.exhibit.beaulac.01"
+      ]
+    },
+    {
+      "id": "contract",
+      "name": "the contract",
+      "description": "The four-page contract, signed at a bridal show. Clause 3: arrive thirty minutes early and cover the ceremony in full. Clause 9: overtime only at the client's written request. Clause 11: the album is invoiced on delivery.",
+      "side": "defence",
+      "through": [
+        "lessard",
+        "beaulac"
+      ],
+      "effects": {
+        "balance": -3,
+        "overtime": -3,
+        "album": -5
+      },
+      "requires": [
+        "fact:arrive-clause"
+      ],
+      "lines": [
+        "d1-04b.exhibit.player.01",
+        "d1-04b.exhibit.lessard.02",
+        "d1-04b.exhibit.beaulac.02"
+      ]
+    },
+    {
+      "id": "timestamps",
+      "name": "the camera's original files",
+      "description": "The camera's own timestamps for the wedding: first frame 3:27 p.m., the register table. Nothing earlier.",
+      "side": "defence",
+      "through": [
+        "lessard",
+        "pyne"
+      ],
+      "effects": {
+        "balance": -4
+      },
+      "requires": [
+        "ev:timestamps"
+      ],
+      "lines": [
+        "d1-04b.exhibit.player.02",
+        "d1-04b.exhibit.lessard.03",
+        "d1-04b.exhibit.pyne.01"
+      ]
+    },
+    {
+      "id": "cousin-video",
+      "name": "the cousin's video",
+      "description": "Twenty-two minutes of the ceremony from the third row, on a phone: no photographer, until a woman with two cameras hurries in through the side door as the couple sit down to sign.",
+      "side": "defence",
+      "through": [
+        "beaulac",
+        "pyne"
+      ],
+      "effects": {
+        "balance": -4
+      },
+      "requires": [
+        "ev:cousin-video"
+      ],
+      "lines": [
+        "d1-04b.exhibit.player.03",
+        "d1-04b.exhibit.beaulac.03",
+        "d1-04b.exhibit.pyne.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-missed",
+      "party": "defence",
+      "label": "She missed the vows",
+      "issue": "balance",
+      "delta": -4,
+      "needs": [
+        "said:pyne-arrived"
+      ],
+      "lines": [
+        "d1-04b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-clock",
+      "party": "defence",
+      "label": "The camera says 3:27",
+      "issue": "balance",
+      "delta": -4,
+      "needs": [
+        "exhibit:timestamps"
+      ],
+      "lines": [
+        "d1-04b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-video",
+      "party": "defence",
+      "label": "The cousin's phone caught her arriving",
+      "issue": "balance",
+      "delta": -3,
+      "needs": [
+        "exhibit:cousin-video"
+      ],
+      "lines": [
+        "d1-04b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-record",
+      "party": "defence",
+      "label": "Her timesheet was typed for the lawsuit",
+      "issue": "balance",
+      "delta": -4,
+      "needs": [
+        "impeached:les-clock"
+      ],
+      "lines": [
+        "d1-04b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-grandma",
+      "party": "defence",
+      "label": "Why Jolene hired her",
+      "issue": "balance",
+      "delta": -3,
+      "needs": [
+        "said:sza-why"
+      ],
+      "lines": [
+        "d1-04b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-clause9",
+      "party": "defence",
+      "label": "Overtime only on the client's written request",
+      "issue": "overtime",
+      "delta": -6,
+      "needs": [
+        "exhibit:contract"
+      ],
+      "lines": [
+        "d1-04b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-brent",
+      "party": "defence",
+      "label": "The best man ordered the hour",
+      "issue": "overtime",
+      "delta": -7,
+      "needs": [
+        "said:bek-log"
+      ],
+      "lines": [
+        "d1-04b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-album",
+      "party": "defence",
+      "label": "No album, no invoice",
+      "issue": "album",
+      "delta": -7,
+      "needs": [
+        "exhibit:contract"
+      ],
+      "lines": [
+        "d1-04b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-bray",
+      "party": "defence",
+      "label": "Even her assistant didn't get the vows",
+      "issue": "balance",
+      "delta": -3,
+      "needs": [
+        "said:bray-files"
+      ],
+      "lines": [
+        "d1-04b.closing.player.09"
+      ]
+    },
+    {
+      "id": "k-612",
+      "party": "claim",
+      "label": "612 photographs, posted and loved",
+      "issue": "balance",
+      "delta": 5,
+      "needs": [
+        "said:sza-insta"
+      ],
+      "lines": [
+        "d1-04b.closing.strand.01"
+      ]
+    },
+    {
+      "id": "k-work",
+      "party": "claim",
+      "label": "Eleven hours of work",
+      "issue": "balance",
+      "delta": 5,
+      "needs": [
+        "said:les-work"
+      ],
+      "lines": [
+        "d1-04b.closing.strand.02"
+      ]
+    },
+    {
+      "id": "k-car",
+      "party": "claim",
+      "label": "A Carrow winter, not a breach",
+      "issue": "balance",
+      "delta": 4,
+      "needs": [
+        "said:les-car"
+      ],
+      "lines": [
+        "d1-04b.closing.strand.03"
+      ]
+    },
+    {
+      "id": "k-ot",
+      "party": "claim",
+      "label": "The wedding party asked for the hour",
+      "issue": "overtime",
+      "delta": 5,
+      "needs": [
+        "said:les-ot"
+      ],
+      "lines": [
+        "d1-04b.closing.strand.04"
+      ]
+    },
+    {
+      "id": "k-album",
+      "party": "claim",
+      "label": "The album is part of the package",
+      "issue": "album",
+      "delta": 4,
+      "needs": [
+        "said:les-album"
+      ],
+      "lines": [
+        "d1-04b.closing.strand.05"
+      ]
+    },
+    {
+      "id": "k-used",
+      "party": "claim",
+      "label": "Her mother's fridge",
+      "issue": "balance",
+      "delta": 4,
+      "needs": [
+        "said:sza-used"
+      ],
+      "lines": [
+        "d1-04b.closing.strand.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d1-04b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Small claims. A wedding photographer is suing a bride for thirty-six hundred dollars. Pamela Strand acts for the photographer, so expect it to be the wedding of the century."
+    },
+    {
+      "id": "d1-04b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Jolene Beaulac. The photographer missed the vows. Jolene won't pay the balance. She has six hundred and twelve photos of everything except the part she cried at."
+    },
+    {
+      "id": "d1-04b.intake.player.01",
+      "speaker": "player",
+      "text": "Do we have to prove anything?"
+    },
+    {
+      "id": "d1-04b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Strand carries it. More likely than not, on each of her three bills. Your job is to make each one less likely."
+    },
+    {
+      "id": "d1-04b.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "Judge Okafor. She'll want the contract, not the feelings. Bring both, in that order."
+    },
+    {
+      "id": "d1-04b.lead.beaulac.01",
+      "speaker": "beaulac",
+      "text": "I walked down the aisle to my dad crying and no camera. Not one. I kept looking for her over his shoulder."
+    },
+    {
+      "id": "d1-04b.lead.player.01",
+      "speaker": "player",
+      "text": "When did she get there?"
+    },
+    {
+      "id": "d1-04b.lead.beaulac.02",
+      "speaker": "beaulac",
+      "text": "During the signing. Her car wouldn't start, she said. Then she shot everything after like nothing happened. The photos are gorgeous. Of my cake.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04b.lead.beaulac.03",
+      "speaker": "beaulac",
+      "text": "And the overtime, I never asked for. That was Brent. The best man. At midnight. Doing the worm.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04b.lead.player.02",
+      "speaker": "player",
+      "text": "Clause three: arrive thirty minutes early, cover the ceremony in full. Clause nine: overtime only at the client's written request. Clause eleven: the album isn't invoiced until it's delivered."
+    },
+    {
+      "id": "d1-04b.lead.player.03",
+      "speaker": "player",
+      "text": "First frame of the wedding: three twenty-seven p.m. A blurry register table. The ceremony was over at three twenty-two."
+    },
+    {
+      "id": "d1-04b.lead.player.04",
+      "speaker": "player",
+      "text": "Twenty-two minutes, third row, cracked screen. Vows, rings, the kiss. And at the very end, through the side door, the photographer. Running."
+    },
+    {
+      "id": "d1-04b.lead.pyne.01",
+      "speaker": "pyne",
+      "text": "I waited two minutes. The bride asked me to. Then the hotel woman tapped her watch, because there was another wedding at five, and I began."
+    },
+    {
+      "id": "d1-04b.lead.pyne.02",
+      "speaker": "pyne",
+      "text": "The photographer arrived as they sat down to sign. She said, did I miss it. I said, yes, I'm afraid you did."
+    },
+    {
+      "id": "d1-04b.lead.bekkers.01",
+      "speaker": "bekkers",
+      "text": "Eleven fifty-eight. The best man, on a chair, telling the DJ and the photographer to keep going and he'd pay. I wrote it down because I write everything down after eleven."
+    },
+    {
+      "id": "d1-04b.lead.bekkers.02",
+      "speaker": "bekkers",
+      "text": "The bride was in the lobby with her shoes off, eating a samosa. Nobody asked her anything."
+    },
+    {
+      "id": "d1-04b.lead.player.05",
+      "speaker": "player",
+      "text": "Forty-one five-star reviews. Two one-stars from last summer: late to the ceremony, missed the first dance. Other people's weddings, though."
+    },
+    {
+      "id": "d1-04b.lead.player.06",
+      "speaker": "player",
+      "text": "A letter from Strand: Mr. Bray will not be speaking to the defence. She signs it, warmest regards."
+    },
+    {
+      "id": "d1-04b.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "A timesheet typed four months later, for the lawsuit, that disagrees with the camera's own clock. It stays out, Ms. Strand. Your client can tell me herself."
+    },
+    {
+      "id": "d1-04b.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "I'll let it in and weigh it. Ms. Strand's client can be asked when she typed it. Denied."
+    },
+    {
+      "id": "d1-04b.offer.strand.01",
+      "speaker": "strand",
+      "text": "Here's a bargain, and I mean that word. Fifteen hundred dollars, and my client makes the album anyway, the full deluxe linen. Everybody goes home with a nice book about a lovely day."
+    },
+    {
+      "id": "d1-04b.opening.strand.01",
+      "speaker": "strand",
+      "text": "Your Honour, Ms. Lessard delivered six hundred and twelve finished photographs. The defendant posted forty of them online with the words, obsessed with these."
+    },
+    {
+      "id": "d1-04b.opening.strand.02",
+      "speaker": "strand",
+      "text": "It was minus twenty-eight. Her car wouldn't start. She texted, she got a cab, and she worked eleven hours. That isn't a breach, it's a Carrow winter."
+    },
+    {
+      "id": "d1-04b.opening.strand.03",
+      "speaker": "strand",
+      "text": "At midnight the whole room wanted another hour. Ms. Lessard gave it to them. Someone has to pay for that hour."
+    },
+    {
+      "id": "d1-04b.opening.player.01",
+      "speaker": "player",
+      "text": "Your Honour, people hire a wedding photographer for one moment above all others. Ms. Lessard missed it."
+    },
+    {
+      "id": "d1-04b.opening.player.02",
+      "speaker": "player",
+      "text": "Six hundred and twelve photographs, and not one of the bride coming down the aisle. Count is not the point."
+    },
+    {
+      "id": "d1-04b.opening.player.03",
+      "speaker": "player",
+      "text": "Jolene didn't ask for an extra hour. You'll hear who did, and that he's still welcome to pay for it."
+    },
+    {
+      "id": "d1-04b.opening.player.04",
+      "speaker": "player",
+      "text": "Clause three of Ms. Lessard's own contract: arrive thirty minutes early and cover the ceremony in full. She did neither."
+    },
+    {
+      "id": "d1-04b.opening.player.05",
+      "speaker": "player",
+      "text": "Clause nine: overtime only at the client's written request. There is no request, written or otherwise."
+    },
+    {
+      "id": "d1-04b.opening.player.06",
+      "speaker": "player",
+      "text": "Clause eleven: the album is not invoiced until it's delivered. It hasn't been made. She's suing for a book that doesn't exist."
+    },
+    {
+      "id": "d1-04b.opening.player.07",
+      "speaker": "player",
+      "text": "The first photograph of this wedding was taken at three twenty-seven. The ceremony ended at three twenty-two."
+    },
+    {
+      "id": "d1-04b.opening.player.08",
+      "speaker": "player",
+      "text": "A cousin's phone caught the whole ceremony, and the photographer running in at the end of it."
+    },
+    {
+      "id": "d1-04b.opening.player.09",
+      "speaker": "player",
+      "text": "You'll hear when Ms. Lessard typed her timesheet. It was after she decided to sue."
+    },
+    {
+      "id": "d1-04b.direct.strand.01",
+      "speaker": "strand",
+      "text": "Ms. Lessard, what did you deliver to the defendant?"
+    },
+    {
+      "id": "d1-04b.direct.lessard.01",
+      "speaker": "lessard",
+      "text": "Six hundred and twelve edited images, the getting-ready, the signing, the portraits on the river at golden hour, the speeches, the dancing. Eleven hours."
+    },
+    {
+      "id": "d1-04b.direct.strand.02",
+      "speaker": "strand",
+      "text": "What happened on the way to the ceremony?"
+    },
+    {
+      "id": "d1-04b.direct.lessard.02",
+      "speaker": "lessard",
+      "text": "It was minus twenty-eight and my car wouldn't turn over. I texted the bride at two-forty, got a cab, and came straight in."
+    },
+    {
+      "id": "d1-04b.direct.strand.03",
+      "speaker": "strand",
+      "text": "What does your time record show for your arrival?"
+    },
+    {
+      "id": "d1-04b.direct.lessard.03",
+      "speaker": "lessard",
+      "text": "Arrived two-thirty, ceremony prep. I keep a record of every job."
+    },
+    {
+      "id": "d1-04b.direct.strand.04",
+      "speaker": "strand",
+      "text": "Who asked you to stay past midnight?"
+    },
+    {
+      "id": "d1-04b.direct.lessard.04",
+      "speaker": "lessard",
+      "text": "The wedding party. Everyone was having a wonderful time. I was asked to keep going and I did."
+    },
+    {
+      "id": "d1-04b.direct.strand.05",
+      "speaker": "strand",
+      "text": "Why hasn't the album been made?"
+    },
+    {
+      "id": "d1-04b.direct.lessard.05",
+      "speaker": "lessard",
+      "text": "Because the balance wasn't paid. I don't make a two-hundred-dollar linen book for a client who won't pay me."
+    },
+    {
+      "id": "d1-04b.bench.strand.01",
+      "speaker": "strand",
+      "text": "The couple were thrilled with your photographs, weren't they?"
+    },
+    {
+      "id": "d1-04b.bench.lessard.01",
+      "speaker": "lessard",
+      "text": "Thrilled. She called them obsessed with these, online, in front of everybody."
+    },
+    {
+      "id": "d1-04b.cross.player.01",
+      "speaker": "player",
+      "text": "Your own contract says you'll arrive thirty minutes before the ceremony and cover it in full, doesn't it?"
+    },
+    {
+      "id": "d1-04b.cross.lessard.01",
+      "speaker": "lessard",
+      "text": "It does. Things happen in January."
+    },
+    {
+      "id": "d1-04b.cross.player.02",
+      "speaker": "player",
+      "text": "The person who asked you to keep going was the best man, standing on a chair, wasn't it?"
+    },
+    {
+      "id": "d1-04b.cross.lessard.02",
+      "speaker": "lessard",
+      "text": "He was very enthusiastic. He said he'd pay. I assumed the couple agreed.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04b.cross.player.03",
+      "speaker": "player",
+      "text": "You told us your record says you arrived at two-thirty. Your camera's first photograph of the day is three twenty-seven, of the register table. Which is right?"
+    },
+    {
+      "id": "d1-04b.cross.lessard.03",
+      "speaker": "lessard",
+      "text": "The camera. I typed the record from memory. In March. I was upset.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04b.cross.player.04",
+      "speaker": "player",
+      "text": "Two other couples from last summer say you arrived late to their weddings too, don't they?"
+    },
+    {
+      "id": "d1-04b.cross.lessard.04",
+      "speaker": "lessard",
+      "text": "Two out of forty-one. One of them was a hailstorm.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-04b.cross.lessard.05",
+      "speaker": "lessard",
+      "text": "I'm not here about other weddings.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04b.cross.player.05",
+      "speaker": "player",
+      "text": "You missed the processional, the vows, the rings and the kiss, didn't you, Ms. Lessard?"
+    },
+    {
+      "id": "d1-04b.cross.lessard.06",
+      "speaker": "lessard",
+      "text": "I missed twenty minutes out of eleven hours. I know which twenty. I've thought about them every day since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04b.cross.lessard.07",
+      "speaker": "lessard",
+      "text": "I delivered a wedding. A whole wedding.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04b.broken.lessard.01",
+      "speaker": "lessard",
+      "text": "I missed it. The only part that matters to the bride, and I missed it. I should have refunded her and I sued her instead, because the car cost me nine hundred dollars that week.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04b.direct.strand.06",
+      "speaker": "strand",
+      "text": "Mr. Bray, what did you do at the wedding?"
+    },
+    {
+      "id": "d1-04b.direct.bray.01",
+      "speaker": "bray",
+      "text": "Second shooter. I carry the bags and shoot the wide angles. It was my fourth wedding."
+    },
+    {
+      "id": "d1-04b.direct.strand.07",
+      "speaker": "strand",
+      "text": "When did you arrive?"
+    },
+    {
+      "id": "d1-04b.direct.bray.02",
+      "speaker": "bray",
+      "text": "Two-thirty. I got a ride with my mom. I shot the room and the flowers while we waited for Corinne."
+    },
+    {
+      "id": "d1-04b.direct.strand.08",
+      "speaker": "strand",
+      "text": "Did you photograph the ceremony?"
+    },
+    {
+      "id": "d1-04b.direct.bray.03",
+      "speaker": "bray",
+      "text": "Some. From the back, on the wide lens. Corinne said to save the good angles for her."
+    },
+    {
+      "id": "d1-04b.bench.strand.02",
+      "speaker": "strand",
+      "text": "What did Ms. Lessard text you from the cab?"
+    },
+    {
+      "id": "d1-04b.bench.bray.01",
+      "speaker": "bray",
+      "text": "That she was five minutes out and the bride had said no rush. That's what she said the bride said."
+    },
+    {
+      "id": "d1-04b.cross.player.06",
+      "speaker": "player",
+      "text": "From the back of the room, on a wide lens, you'd have caught the backs of a lot of heads, wouldn't you?"
+    },
+    {
+      "id": "d1-04b.cross.bray.01",
+      "speaker": "bray",
+      "text": "Mostly heads, yeah. And the commissioner's bald spot. The vows are kind of small.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04b.cross.player.07",
+      "speaker": "player",
+      "text": "None of your ceremony shots made it into the six hundred and twelve delivered photos, did they?"
+    },
+    {
+      "id": "d1-04b.cross.bray.02",
+      "speaker": "bray",
+      "text": "No. Corinne said they weren't up to standard. I was kind of hurt, honestly."
+    },
+    {
+      "id": "d1-04b.cross.player.08",
+      "speaker": "player",
+      "text": "Ms. Lessard told you what to say today, didn't she?"
+    },
+    {
+      "id": "d1-04b.cross.bray.03",
+      "speaker": "bray",
+      "text": "She told me to tell the truth. And that she might not be able to pay me for March if this goes badly.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04b.cross.bray.04",
+      "speaker": "bray",
+      "text": "Nobody told me what to say.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04b.broken.bray.01",
+      "speaker": "bray",
+      "text": "I was the only one with a camera when she walked in, and I froze because I didn't want to take Corinne's shots. So nobody got them. Nobody.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Beaulac, who was photographing you when you walked down the aisle?"
+    },
+    {
+      "id": "d1-04b.direct.beaulac.01",
+      "speaker": "beaulac",
+      "text": "Nobody. My cousin on his phone. I kept looking over my dad's shoulder for her."
+    },
+    {
+      "id": "d1-04b.direct.player.02",
+      "speaker": "player",
+      "text": "Why did you hire a photographer?"
+    },
+    {
+      "id": "d1-04b.direct.beaulac.02",
+      "speaker": "beaulac",
+      "text": "For the vows. My grandma's in a care home in Greyhorn and couldn't come. I wanted her to see my face when I said them."
+    },
+    {
+      "id": "d1-04b.direct.player.03",
+      "speaker": "player",
+      "text": "Did you ask Ms. Lessard to stay past midnight?"
+    },
+    {
+      "id": "d1-04b.direct.beaulac.03",
+      "speaker": "beaulac",
+      "text": "No. I was in the lobby with my shoes off. Brent asked. Brent asks everybody for everything after eleven."
+    },
+    {
+      "id": "d1-04b.direct.player.04",
+      "speaker": "player",
+      "text": "Did you offer Ms. Lessard anything after the wedding?"
+    },
+    {
+      "id": "d1-04b.direct.beaulac.04",
+      "speaker": "beaulac",
+      "text": "I offered her half the balance. She said full or nothing, and a week later I got the claim."
+    },
+    {
+      "id": "d1-04b.cross.strand.01",
+      "speaker": "strand",
+      "text": "You posted forty of Ms. Lessard's photographs with the caption obsessed with these, didn't you?"
+    },
+    {
+      "id": "d1-04b.cross.beaulac.01",
+      "speaker": "beaulac",
+      "text": "I did. They're beautiful. I'm allowed to like the cake photos and be heartbroken about the vows.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04b.cross.strand.02",
+      "speaker": "strand",
+      "text": "You've used her photographs on your thank-you cards, your Christmas cards and your mother's fridge?"
+    },
+    {
+      "id": "d1-04b.cross.beaulac.02",
+      "speaker": "beaulac",
+      "text": "My mother printed those. I can't control my mother."
+    },
+    {
+      "id": "d1-04b.cross.strand.03",
+      "speaker": "strand",
+      "text": "Ms. Lessard texted you at two-forty that she was running late. You could have waited ten minutes."
+    },
+    {
+      "id": "d1-04b.cross.beaulac.03",
+      "speaker": "beaulac",
+      "text": "I was in a dress in a hallway with a hundred and twenty people and a hotel woman tapping her watch. There was another wedding at five.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d1-04b.cross.beaulac.04",
+      "speaker": "beaulac",
+      "text": "I asked the commissioner to wait. He waited.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04b.broken.beaulac.01",
+      "speaker": "beaulac",
+      "text": "Maybe I'm punishing her because I can't punish the car. I don't know. The photos are so beautiful and I hate every one of them a little.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04b.direct.player.05",
+      "speaker": "player",
+      "text": "Mr. Pyne, what do you do?"
+    },
+    {
+      "id": "d1-04b.direct.pyne.01",
+      "speaker": "pyne",
+      "text": "Marriage commissioner, twenty-two years. Four hundred and some weddings. I keep a notebook."
+    },
+    {
+      "id": "d1-04b.direct.player.06",
+      "speaker": "player",
+      "text": "When did the ceremony start, and was there a photographer?"
+    },
+    {
+      "id": "d1-04b.direct.pyne.02",
+      "speaker": "pyne",
+      "text": "Three-oh-two. I gave the bride two minutes. No photographer, only a young man with a bag at the back."
+    },
+    {
+      "id": "d1-04b.direct.player.07",
+      "speaker": "player",
+      "text": "When did the photographer arrive?"
+    },
+    {
+      "id": "d1-04b.direct.pyne.03",
+      "speaker": "pyne",
+      "text": "As they sat down to sign the register, three twenty-three, twenty-four. She asked me if she'd missed it. I said yes, I'm afraid you have."
+    },
+    {
+      "id": "d1-04b.bench.player.01",
+      "speaker": "player",
+      "text": "How did the bride feel about it?"
+    },
+    {
+      "id": "d1-04b.bench.pyne.01",
+      "speaker": "pyne",
+      "text": "Gutted. You could see her deciding not to cry about it in front of her mother."
+    },
+    {
+      "id": "d1-04b.cross.strand.04",
+      "speaker": "strand",
+      "text": "The ceremony itself was only twenty minutes of an eleven-hour day, wasn't it, Mr. Pyne?"
+    },
+    {
+      "id": "d1-04b.cross.pyne.01",
+      "speaker": "pyne",
+      "text": "Twenty minutes. The same twenty minutes in every wedding. The ones people frame."
+    },
+    {
+      "id": "d1-04b.cross.strand.05",
+      "speaker": "strand",
+      "text": "The young man at the back had a camera, didn't he?"
+    },
+    {
+      "id": "d1-04b.cross.pyne.02",
+      "speaker": "pyne",
+      "text": "He had a camera. He mostly held it."
+    },
+    {
+      "id": "d1-04b.broken.pyne.01",
+      "speaker": "pyne",
+      "text": "I suppose I could have waited longer. The hotel was very insistent. Sometimes I let the hotel be in charge of my weddings, and I shouldn't."
+    },
+    {
+      "id": "d1-04b.direct.player.08",
+      "speaker": "player",
+      "text": "Ms. Bekkers, what does your log say happened at eleven fifty-eight?"
+    },
+    {
+      "id": "d1-04b.direct.bekkers.01",
+      "speaker": "bekkers",
+      "text": "The best man, Brent Kwasniak, stood on a chair and asked the DJ and the photographer to keep going, and said he'd pay. I wrote it down."
+    },
+    {
+      "id": "d1-04b.direct.player.09",
+      "speaker": "player",
+      "text": "Where was the bride when he asked?"
+    },
+    {
+      "id": "d1-04b.direct.bekkers.02",
+      "speaker": "bekkers",
+      "text": "In the lobby, with her shoes off, eating a samosa. She wasn't asked."
+    },
+    {
+      "id": "d1-04b.direct.player.10",
+      "speaker": "player",
+      "text": "Why did the ceremony have to start on time?"
+    },
+    {
+      "id": "d1-04b.direct.bekkers.03",
+      "speaker": "bekkers",
+      "text": "We had a second wedding in the Riverview Room at five. I asked the commissioner to begin. That's on me, not the bride."
+    },
+    {
+      "id": "d1-04b.cross.strand.06",
+      "speaker": "strand",
+      "text": "The room was full of people who wanted the party to go on, wasn't it?"
+    },
+    {
+      "id": "d1-04b.cross.bekkers.01",
+      "speaker": "bekkers",
+      "text": "The room was full of people who'd been at the open bar since four. They wanted a lot of things."
+    },
+    {
+      "id": "d1-04b.cross.strand.07",
+      "speaker": "strand",
+      "text": "You couldn't hear every conversation between the photographer and the couple that night, could you?"
+    },
+    {
+      "id": "d1-04b.cross.bekkers.02",
+      "speaker": "bekkers",
+      "text": "No. Only the ones on chairs."
+    },
+    {
+      "id": "d1-04b.broken.bekkers.01",
+      "speaker": "bekkers",
+      "text": "The groom did say keep going, once, on his way past. I didn't write it down. He was holding three drinks and I didn't think he was deciding anything."
+    },
+    {
+      "id": "d1-04b.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "I show the witness a selection from the six hundred and twelve photographs, and the defendant's own post of forty of them."
+    },
+    {
+      "id": "d1-04b.exhibit.lessard.01",
+      "speaker": "lessard",
+      "text": "That's the river at golden hour. That's the first dance. That's my work."
+    },
+    {
+      "id": "d1-04b.exhibit.beaulac.01",
+      "speaker": "beaulac",
+      "text": "That's the cake. That's my uncle asleep. There's not one of me saying anything.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The contract, Your Honour, clauses three, nine and eleven."
+    },
+    {
+      "id": "d1-04b.exhibit.lessard.02",
+      "speaker": "lessard",
+      "text": "That's my standard contract. I wrote it."
+    },
+    {
+      "id": "d1-04b.exhibit.beaulac.02",
+      "speaker": "beaulac",
+      "text": "That's my signature. At the bridal show. They gave us free macarons while we signed."
+    },
+    {
+      "id": "d1-04b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The camera's original files, with their timestamps, produced by the plaintiff on our request."
+    },
+    {
+      "id": "d1-04b.exhibit.lessard.03",
+      "speaker": "lessard",
+      "text": "Those are my originals. Three twenty-seven. Yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d1-04b.exhibit.pyne.01",
+      "speaker": "pyne",
+      "text": "That's the register table. That's my pen. That's after I'd pronounced them."
+    },
+    {
+      "id": "d1-04b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The ceremony, filmed by the defendant's cousin from the third row."
+    },
+    {
+      "id": "d1-04b.exhibit.beaulac.03",
+      "speaker": "beaulac",
+      "text": "That's Daniel's phone. You can hear him sniffling at the rings."
+    },
+    {
+      "id": "d1-04b.exhibit.pyne.02",
+      "speaker": "pyne",
+      "text": "That's me, three-oh-two. And that's the photographer, at the side door, at the end."
+    },
+    {
+      "id": "d1-04b.closing.player.01",
+      "speaker": "player",
+      "text": "The commissioner told you: she arrived as they sat down to sign, and asked if she'd missed it. She had."
+    },
+    {
+      "id": "d1-04b.closing.player.02",
+      "speaker": "player",
+      "text": "Her own camera's first photograph is three twenty-seven, five minutes after the vows."
+    },
+    {
+      "id": "d1-04b.closing.player.03",
+      "speaker": "player",
+      "text": "You watched twenty-two minutes of the ceremony without a photographer in it, and then her, running in."
+    },
+    {
+      "id": "d1-04b.closing.player.04",
+      "speaker": "player",
+      "text": "Ms. Lessard's own record said two-thirty. She admitted she typed it in March, from memory, upset."
+    },
+    {
+      "id": "d1-04b.closing.player.05",
+      "speaker": "player",
+      "text": "Jolene hired a photographer so her grandmother in Greyhorn could see her face at the vows. That was the job."
+    },
+    {
+      "id": "d1-04b.closing.player.06",
+      "speaker": "player",
+      "text": "Clause nine, in Ms. Lessard's own contract: overtime only at the client's written request. There isn't one."
+    },
+    {
+      "id": "d1-04b.closing.player.07",
+      "speaker": "player",
+      "text": "The hotel's log says who ordered the extra hour: the best man, on a chair. He can pay for it."
+    },
+    {
+      "id": "d1-04b.closing.player.08",
+      "speaker": "player",
+      "text": "Clause eleven: the album isn't invoiced until it's delivered. It doesn't exist. Neither does the debt."
+    },
+    {
+      "id": "d1-04b.closing.player.09",
+      "speaker": "player",
+      "text": "Not one of her assistant's ceremony shots was good enough to deliver. Nobody captured the vows."
+    },
+    {
+      "id": "d1-04b.closing.strand.01",
+      "speaker": "strand",
+      "text": "The defendant posted forty of these photographs and called herself obsessed with them."
+    },
+    {
+      "id": "d1-04b.closing.strand.02",
+      "speaker": "strand",
+      "text": "Ms. Lessard worked eleven hours and delivered six hundred and twelve images. That's a wedding, photographed."
+    },
+    {
+      "id": "d1-04b.closing.strand.03",
+      "speaker": "strand",
+      "text": "Her car wouldn't start at minus twenty-eight, and she texted and came by cab. That's January, not a breach."
+    },
+    {
+      "id": "d1-04b.closing.strand.04",
+      "speaker": "strand",
+      "text": "The wedding party asked her to stay. She stayed. That hour was worked and should be paid."
+    },
+    {
+      "id": "d1-04b.closing.strand.05",
+      "speaker": "strand",
+      "text": "The album is part of what the defendant bought. It's waiting for her the day she pays."
+    },
+    {
+      "id": "d1-04b.closing.strand.06",
+      "speaker": "strand",
+      "text": "Thank-you cards, Christmas cards, her mother's fridge. She's using the work she won't pay for."
+    },
+    {
+      "id": "d1-04b.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "A wedding photographer who misses the vows hasn't done the job she was hired for, whatever else she photographed beautifully. The deposit is fair payment for the rest. The claim is dismissed."
+    },
+    {
+      "id": "d1-04b.outcome.beaulac.01",
+      "speaker": "beaulac",
+      "text": "My grandma says the cousin's video is better anyway. You can hear him crying at the rings.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d1-04b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "That'll do. Strand will send a letter about the deposit. Don't answer it before lunch."
+    },
+    {
+      "id": "d1-04b.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "Ms. Beaulac will pay for part of what was claimed, and no more. That's the end of it."
+    },
+    {
+      "id": "d1-04b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Part of a bill for part of a job. Okafor likes things to come out even. So, mostly, do I."
+    },
+    {
+      "id": "d1-04b.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Ms. Lessard was late, for reasons beyond her control, and delivered the rest of the day in full. Judgment for the plaintiff, three thousand six hundred dollars.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d1-04b.outcome.beaulac.02",
+      "speaker": "beaulac",
+      "text": "I'm paying for the photos of the cake. Great.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d1-04b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Okafor thought one bad twenty minutes didn't cancel eleven good hours. Read her reasons. Then tell Jolene she gets the album."
+    },
+    {
+      "id": "d1-04b.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel. You were properly prepared last time. I've cleared the morning on that assumption."
+    },
+    {
+      "id": "d1-04b.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. Last time my patience ran out before your questions did. Let's reverse that.",
+      "emotion": "stern"
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "lines": [
+        "d1-04b.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:respect"
+      ],
+      "lines": [
+        "d1-04b.recall.okafor.02"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "vows-print",
+    "name": "A framed print of the vows, from a phone video",
+    "description": "Jolene sent a still from her cousin's video, grainy and a little crooked, framed in silver: \"The only photo of the best part. Thank you for fighting for it.\""
+  }
+}

@@ -245,7 +245,7 @@ export class PlayScreen {
   // ---- Intake ----------------------------------------------------------------
 
   private renderIntake(): void {
-    const lines = this.talkLines([...(this.c.intake.lines ?? []), ...this.run.recallLines('intake')]);
+    const lines = this.talkLines([...this.run.intakeLines(), ...this.run.recallLines('intake')]);
     const go = this.button('Open the case board ›', () => {
       this.intakeAt = 0;
       this.run.begin();

@@ -6,6 +6,12 @@
 //   takes one; a colleague takes the other and resolves it by skill. The
 //   colleague's result is worked out from the career's firm seed, so it never
 //   changes, and it never counts toward the player's record.
+// - Stages 1 and 2 offer two files in their middle slots too (Kelbo, 4
+//   December 2026), so a replay sees new cases. The file the player passes
+//   goes to an early colleague (`FirmData.early`: Ruiz, the fellow articling
+//   student, or Achterberg down the hall). A career saved before a slot
+//   became a pair already played one of its files: that file counts as its
+//   pick (`picked`).
 // - At the start of stage 3 the player picks one junior to mentor. The junior
 //   sits second chair and brings one perk to every case from then on.
 //
@@ -40,6 +46,8 @@ export interface Colleague {
 export interface FirmData {
   juniors: Record<CareerPath, Junior[]>;
   colleagues: Record<CareerPath, Colleague>;
+  /** Stages before the firm opens (1 and 2): who takes the file the player passes, by stage. */
+  early?: Record<string, Record<CareerPath, Colleague>>;
   /** The stage the firm opens at. */
   opensAt: number;
   lines: { id: string; speaker: string; text: string; emotion?: string }[];
@@ -76,7 +84,18 @@ export function firmOf(career: Career): FirmState {
 /** The case the player took in a slot, if they've chosen. */
 export function picked(career: Career, slot: Slot): string | undefined {
   const id = firmOf(career).picks?.[slot.id];
-  return id && slot.options.includes(id) ? id : undefined;
+  if (id && slot.options.includes(id)) return id;
+  return playedBefore(career, slot);
+}
+
+/**
+ * A file of the slot that this career already played or has in progress
+ * without picking it: a career saved before the slot offered two files. It
+ * counts as the pick, so the slot never asks again.
+ */
+export function playedBefore(career: Career, slot: Slot): string | undefined {
+  if (firmOf(career).picks?.[slot.id]) return undefined;
+  return slot.options.find((id) => career.record.some((e) => e.caseId === id) || career.run?.caseId === id);
 }
 
 /** Take one file of a slot. A slot can't be changed once picked. Returns false if it was already chosen. */
@@ -95,9 +114,12 @@ export function passed(career: Career, slot: Slot): string | undefined {
   return mine ? slot.options.find((id) => id !== mine) : undefined;
 }
 
-/** How the colleague did with a file the player passed. Fixed by the firm seed. */
-export function colleagueResult(career: Career, caseId: string, difficulty: number, colleague: Colleague): Outcome {
-  const seed = firmOf(career).seed ?? 'firm';
+/**
+ * How the colleague did with a file the player passed. Fixed by the firm
+ * seed; `seed` overrides it (a slot picked before pairs existed uses a fixed
+ * one, so its result doesn't change when the career's seed is set later).
+ */
+export function colleagueResult(career: Career, caseId: string, difficulty: number, colleague: Colleague, seed = firmOf(career).seed ?? 'firm'): Outcome {
   const rng = stream(`${seed}::${caseId}`, 'colleague');
   const win = Math.max(0.1, Math.min(0.9, colleague.skill - difficulty * TUNING.firm.perDifficulty));
   if (rng.chance(win)) return 'win';

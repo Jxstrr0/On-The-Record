@@ -1766,6 +1766,11 @@
       "text": "Crown. You were brisk in the Kostiuk matter. Be brisk again."
     },
     {
+      "id": "c1-05.recall.lisle.04",
+      "speaker": "lisle",
+      "text": "Crown. You were brisk in the Varden matter. Be brisk again."
+    },
+    {
       "id": "c1-05.recall.lisle.02",
       "speaker": "lisle",
       "text": "Crown, the last time you were here we ran long. We will not run long.",
@@ -1778,10 +1783,21 @@
       "emotion": "stern"
     },
     {
+      "id": "c1-05.recall.lisle.05",
+      "speaker": "lisle",
+      "text": "Crown, I recall how a bartender was treated in that box. Take more care today.",
+      "emotion": "stern"
+    },
+    {
       "id": "c1-05.recall.haldane.01",
       "speaker": "haldane",
       "text": "I've been waiting for this. The rink was a fluke, darling, and we both know it.",
       "emotion": "smug"
+    },
+    {
+      "id": "c1-05.recall.haldane.03",
+      "speaker": "haldane",
+      "text": "I've been waiting for this. The till was a fluke, darling, and we both know it."
     },
     {
       "id": "c1-05.recall.haldane.02",
@@ -1844,13 +1860,27 @@
     {
       "at": "trial",
       "requires": [
-        "memory:lisle:respect"
+        "memory:lisle:respect",
+        "past:c1-02-bench-door"
       ],
       "unless": [
         "memory:lisle:bully"
       ],
       "lines": [
         "c1-05.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect",
+        "past:c1-02b-the-till"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c1-05.recall.lisle.04"
       ]
     },
     {
@@ -1865,7 +1895,8 @@
     {
       "at": "trial",
       "requires": [
-        "memory:lisle:bully"
+        "memory:lisle:bully",
+        "past:c1-02-bench-door"
       ],
       "unless": [
         "memory:lisle:wary"
@@ -1877,10 +1908,34 @@
     {
       "at": "trial",
       "requires": [
-        "memory:haldane:beaten"
+        "memory:lisle:bully",
+        "past:c1-02b-the-till"
+      ],
+      "unless": [
+        "memory:lisle:wary"
+      ],
+      "lines": [
+        "c1-05.recall.lisle.05"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten",
+        "past:c1-02-bench-door"
       ],
       "lines": [
         "c1-05.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten",
+        "past:c1-02b-the-till"
+      ],
+      "lines": [
+        "c1-05.recall.haldane.03"
       ]
     },
     {

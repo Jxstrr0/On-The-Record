@@ -45,7 +45,7 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `area` | optional, stage 4: the practice area for the founder's firm, `criminal`, `corporate` or `injury`. Default: criminal for a criminal case, injury for a civil one (`docs/TRIAL-RULES.md` "Your own firm") |
 | `referredTo` | optional, stage 4: who takes the file if the founder passes it and the firm can't act on it, because acting on both files of the slot would be a conflict of interest (slot 8: the firm can't defend Reyes and cross-examine him for Penhallow). The file goes outside the firm at a contract lawyer's odds, and its result doesn't count toward firm health |
 | `verdictBy` | `judge` or `jury` |
-| `intake` | `charge`, `summary`, `client` (cast id), `prepDays` |
+| `intake` | `charge`, `summary`, `client` (cast id), `prepDays`, optional `lines` and `variants`: other versions of the intake scene, each `requires`, optional `unless`, `lines`. The first variant whose `requires` the career remembers (and none of its `unless`) plays instead of `lines`. Use it when the scene mentions a file the player may have skipped (an earlier file pair) |
 | `cast` | everyone who speaks: `id`, `name`, `role`, `recurring` |
 | `counsel` | cast ids of the player's counsel and the other side's |
 | `judge` | `id`, `patience` (0 to 100), `strictness` (0 to 1), `errorRate` (0 to 1) |
@@ -260,9 +260,13 @@ best answer it can support.
 
 `cases/career/docket.json` holds each path's stages in play order. A stage
 entry is a case id, or a pair `["d3-01a-...", "d3-01b-..."]`: a slot that
-offers two files (stage 3 on). The player takes one and a colleague takes the
-other; both files of a pair share the slot's difficulty. Write each file of a
-pair so it stands alone: the player may never see its partner.
+offers two files (the middle slots of stages 1 and 2, and every slot from
+stage 3 on). The player takes one and a colleague takes the other; both files
+of a pair share the slot's difficulty. Write each file of a pair so it stands
+alone: the player may never see its partner. A later case that mentions one
+file of a pair must hang that line on `past:<case id>` and give the other
+file its own line (a `recall` entry or an intake `variant`), or a general
+one.
 
 **Packs** (extra files, the way a DLC pack ships) live in
 `packs/<pack id>/`: a `pack.json` (`id`, `title`, `description`, `opensAt` a

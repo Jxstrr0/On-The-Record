@@ -22,7 +22,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Home screen, settings, credits, app icon | Done (0.45.0.0): live courtroom backdrop, Continue / new career / load / settings / credits / case packs, installable with its own icon |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06). File pairs in slots 2 to 5 (1.0 prep, 4 December 2026): 4 more per path (d1-02b to d1-05b, c1-02b to c1-05b); the file the player passes goes to an early colleague (Ruiz or Achterberg). Stage 2 pairs next |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0); stage 2 has both (sc2-01 and sc2-02, 0.79.0.0); stage 3 has both (sc3-01 and sc3-02, King's Bench juries, 0.80.0.0) |
@@ -48,6 +48,22 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.99.7.0.** Stage 1 file pairs (Kelbo: alternate
+  cases so replays stay fresh). Slots 2 to 5 of stage 1 now offer two files
+  on each path, like stage 3; the tutorial and the make-or-break stay fixed.
+  Eight new cases: Bhullar (a snowblower off Swapline), Fediuk (a note on
+  the wrong windshield), Lessard v. Beaulac (a photographer who missed the
+  vows) and Redekop (a dog taken back over a fence) for the defence; Varden
+  (voids on a bar till), Strathy (concert tickets sold twice), Kovacs (bear
+  spray on a tow driver) and Hiebert (a lake cottage break-in) for the
+  Crown. Each has bench-only questions and bot win rates close to its
+  partner's. The file the player passes goes to Ruiz or Achterberg, rolled
+  once from the firm seed. Intake scenes and later callbacks that named one
+  file now have a line for its partner (`intake.variants`, `past:<case>`).
+  Old saves keep the files they played. 39 new speakers cast, text only for
+  now; their voice lines come with stage 2's. The bench career now has 40
+  Provincial Court cases.
 
 - **4 December 2026, 0.99.6.0.** More ways to look like yourself (Kelbo:
   neither of the two looks fit him). Ten new player looks from MakeHuman,

@@ -304,6 +304,14 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
   if (c.lesser) for (const i of c.lesser.issues) if (!issues.has(i)) err(`The lesser offence names "${i}", which isn't an issue`);
 
   needLines(c.intake.lines, 'The intake');
+  for (const [i, v] of (c.intake.variants ?? []).entries()) {
+    const at = `Intake variant ${i + 1}`;
+    if (!v.lines.length) err(`${at} has no lines`);
+    needLines(v.lines, at);
+    reqs(v.requires, fromInvestigation, at);
+    reqs(v.unless, fromInvestigation, `${at} (unless)`);
+    if (![...(v.requires ?? []), ...(v.unless ?? [])].some(fromCareer)) warn(`${at} names no memory or past-case id, so it always or never plays`);
+  }
   for (const [i, r] of (c.recall ?? []).entries()) {
     const at = `Recall scene ${i + 1} (${r.at})`;
     if (!['intake', 'trial', 'result'].includes(r.at)) err(`${at} plays at "${r.at}"; use intake, trial or result`);

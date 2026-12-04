@@ -18,6 +18,19 @@
       "c2-03.intake.player.01",
       "c2-03.intake.crake.02",
       "c2-03.intake.crake.03"
+    ],
+    "variants": [
+      {
+        "unless": [
+          "past:c1-03-deposit"
+        ],
+        "lines": [
+          "c2-03.intake.crake.01",
+          "c2-03.intake.player.02",
+          "c2-03.intake.crake.04",
+          "c2-03.intake.crake.03"
+        ]
+      }
     ]
   },
   "outcomes": {
@@ -1254,6 +1267,16 @@
       "id": "c2-03.intake.crake.03",
       "speaker": "crake",
       "text": "The question is what Sandvik knew the day he took each cheque. And whether the court gets to hear about Mrs. Varga at all. That's a motion, and it's yours to win."
+    },
+    {
+      "id": "c2-03.intake.player.02",
+      "speaker": "player",
+      "text": "Same face?"
+    },
+    {
+      "id": "c2-03.intake.crake.04",
+      "speaker": "crake",
+      "text": "Achterberg prosecuted him last year for a bathroom he never built: Hilda Varga's. Gideon Marr defended him then and defends him now, in front of Judge Okafor. Marr will say a failed business is not a fraud, and he'll be right about that, as far as it goes."
     },
     {
       "id": "c2-03.outcome.okafor.01",
