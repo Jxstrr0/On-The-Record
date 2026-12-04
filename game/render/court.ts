@@ -64,6 +64,8 @@ export class CourtView {
   private resize: ResizeObserver;
   private disposed = false;
   private tmp = new THREE.Vector3();
+  /** How far the shot's subject is lifted on tall screens, clear of the trial's panels (0 = as designed). */
+  private lift = 0;
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, opts: CourtOptions, manifest: RoomManifest) {
     this.el = el;
@@ -219,6 +221,21 @@ export class CourtView {
     return 'bench_wide';
   }
 
+  /** Everyone stops talking (the player skipped ahead). */
+  hush(): void {
+    for (const p of this.people.values()) p.stop();
+  }
+
+  /**
+   * Lift the shot's subject up the screen by a share of its height (0 to
+   * 0.6), for tall screens where the trial's panels cover the bottom. A view
+   * offset, so the room's cameras don't change (as OfficeView.setLift).
+   */
+  setLift(s: number): void {
+    this.lift = Math.min(0.6, Math.max(0, s));
+    this.fit();
+  }
+
   /** Cut to a named camera. */
   cut(name: string): void {
     const c = this.cams.get(name) ?? this.cams.get('wide');
@@ -237,7 +254,11 @@ export class CourtView {
     const h = this.el.clientHeight || 1;
     this.renderer.setSize(w, h, false);
     const aspect = w / h;
-    this.camera.aspect = aspect;
+    // With a lift the camera draws a taller virtual screen and shows only
+    // its lower part, so the subject rides up by half the extra height.
+    this.camera.aspect = w / (h * (1 + this.lift));
+    if (this.lift > 0) this.camera.setViewOffset(w, h * (1 + this.lift), 0, h * this.lift, w, h);
+    else this.camera.clearViewOffset();
     const c = this.shot;
     if (c) {
       const designed = c.aspect ?? 16 / 9;
@@ -245,7 +266,9 @@ export class CourtView {
       // keep at least 80% of the designed horizontal view
       const hDesigned = 2 * Math.atan(Math.tan(v / 2) * designed);
       const need = 2 * Math.atan(Math.tan((hDesigned * 0.8) / 2) / aspect);
-      this.camera.fov = THREE.MathUtils.radToDeg(Math.min(Math.max(v, need), THREE.MathUtils.degToRad(75)));
+      const fov = Math.min(Math.max(v, need), THREE.MathUtils.degToRad(75));
+      // the taller virtual screen needs a wider lens to keep the same scale
+      this.camera.fov = THREE.MathUtils.radToDeg(this.lift > 0 ? 2 * Math.atan(Math.tan(fov / 2) * (1 + this.lift)) : fov);
     }
     this.camera.updateProjectionMatrix();
   }

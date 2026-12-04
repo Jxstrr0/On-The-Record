@@ -32,7 +32,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: all 8 slots written (0.76.0.0); in slot 8 the passed client goes to outside counsel (a conflict of interest), not an associate. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
 | Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
-| Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Next: trial and verdict. Plan: `docs/MENUS.md` |
+| Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Next: the verdict. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
@@ -43,6 +43,17 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.81.0.0.** Menus over 3D: the trial. The courtroom
+  fills the screen; each line plays as a subtitle with a nameplate while the
+  room cuts to the speaker, and your move shows as a few buttons once the
+  lines have played (Next, or Skip to my move). A slim strip along the top
+  shows each issue against the line it must reach; Record, Board (the full
+  meters, the jury or the bench) and Log (every line, plus a Text only
+  switch) open as drawers. The verdict now plays in the courtroom before
+  the result page. With 3D off the same lines step through on a tap over a
+  plain backdrop. `CourtStage` (`game/ui/court-stage.ts`) drives the subtitle
+  box instead of its own caption.
 
 - **4 December 2026, 0.80.1.0.** 3D bodies for every witness, accused and
   civil client (424 characters) who doesn't have their own person. They

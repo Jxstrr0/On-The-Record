@@ -1360,3 +1360,151 @@ html.has-set #app { position: relative; z-index: 1; }
 .folder .firm__name input { border-color: rgb(20 20 19 / 0.3); background: rgb(255 255 255 / 0.5); color: var(--ll-slate); }
 .folder__talk { display: grid; gap: 0.35rem; font-size: 0.9rem; }
 .folder__talk p { margin: 0; }
+/* ---- The trial over the courtroom (game/ui/play.ts, court-stage.ts) ---- */
+.trial {
+  /* the meters and log read the page's colours: give them the set's */
+  --accent: var(--ll-lilac);
+  --accent-2: #e8936f;
+  --line: rgb(250 249 245 / 0.18);
+  --muted: var(--set-muted);
+  --text: var(--set-text);
+  --surface: transparent;
+  display: flex;
+  flex-direction: column;
+}
+.trial > :not(.stage):not(.drawer) { position: relative; z-index: 1; }
+.stage--set {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  height: auto;
+  min-height: 0;
+  background:
+    radial-gradient(120% 80% at 50% 10%, rgb(123 63 196 / 0.16), transparent 60%),
+    radial-gradient(90% 70% at 80% 90%, rgb(217 119 87 / 0.1), transparent 60%),
+    #1f1d1a;
+}
+.stage--set .court__view, .stage--set > canvas, .stage--set > div:not(.stage__scrim) { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
+.stage--set.stage--ready > div:not(.stage__scrim) { opacity: 1; }
+.stage__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(20 20 19 / 0.55) 0%, rgb(20 20 19 / 0) 20%, rgb(20 20 19 / 0) 45%, rgb(20 20 19 / 0.5) 100%);
+}
+.trial__top { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: flex-start; flex: none; }
+.strip { flex: 1 1 18rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 0.35rem 0.8rem; padding: 0.45rem 0.7rem 0.55rem; }
+.strip__item { display: grid; gap: 0.25rem; min-width: 0; }
+.strip__top { display: flex; justify-content: space-between; gap: 0.3rem; font-size: 0.78rem; }
+.strip__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strip__val { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--set-muted); }
+.issue--proved .strip__val { color: var(--ll-lilac); font-weight: 700; }
+.meter--strip { height: 5px; border-radius: 3px; overflow: visible; }
+.meter--strip .meter__fill { border-radius: 3px; }
+.trial__tools { display: flex; gap: 0.35rem; flex: none; }
+.tool {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  color: var(--set-text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tool--on { background: var(--ll-ivory); color: var(--ll-slate); }
+.tool:focus-visible, .move:focus-visible, .drawer__close:focus-visible { outline: 3px solid var(--ll-lilac); outline-offset: 2px; }
+.say--live { margin-top: 0.8rem; }
+.say--phase .say__text { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ll-lilac); min-height: 0; }
+.say--note .say__text, .say--jury .say__text { font-style: italic; color: var(--set-muted); }
+.say--ruling .say__text, .say--verdict .say__text { font-weight: 700; }
+.moves { flex: none; display: grid; gap: 0.45rem; padding: 0.55rem; max-height: 46svh; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.moves[hidden] { display: none; }
+.moves__head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.1rem 0.25rem 0; font-size: 0.86rem; }
+.moves__prompt { font-weight: 600; }
+.moves__ap { flex: none; color: var(--set-muted); font-variant-numeric: tabular-nums; }
+.moves__note { margin: -0.2rem 0 0; padding: 0 0.25rem; font-size: 0.8rem; color: var(--set-muted); }
+.moves__list { display: grid; gap: 0.4rem; }
+.moves__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.moves__grid .move { padding-inline: 0.65rem; }
+.move {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 12px;
+  background: rgb(36 35 31 / 0.92);
+  color: var(--set-text);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+.move:hover { border-color: rgb(250 249 245 / 0.32); }
+.move__tag {
+  flex: none;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  background: rgb(123 63 196 / 0.4);
+  color: #ead9ff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.move__tag--impeach, .move__tag--object { background: rgb(217 119 87 / 0.32); color: #f8d3c4; }
+.move__label { flex: 1; min-width: 0; }
+.move__cost { flex: none; font-size: 0.8rem; color: var(--set-muted); font-variant-numeric: tabular-nums; }
+.move--quiet { justify-content: center; background: rgb(250 249 245 / 0.06); color: var(--set-muted); }
+.move__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1.5px solid var(--set-muted);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.move--on { border-color: var(--ll-lilac); background: rgb(123 63 196 / 0.22); }
+.move--on .move__check { border-color: var(--ll-lilac); background: var(--ll-lilac); color: var(--ll-slate); }
+.moves .btn--primary { margin: 0.1rem 0 0; }
+.drawer {
+  position: fixed;
+  z-index: 3 !important;
+  top: calc(max(0.6rem, env(safe-area-inset-top)) + 3.6rem);
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  background: rgb(22 21 19 / 0.95);
+}
+.drawer[hidden] { display: none; }
+.drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.6rem 0.4rem 0.9rem; border-bottom: 1px solid var(--glass-edge); }
+.drawer__title { margin: 0; font-size: 1rem; }
+.drawer__close { width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: rgb(250 249 245 / 0.1); color: var(--set-text); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.drawer__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.7rem 0.9rem 0.9rem; display: grid; align-content: start; gap: 0.6rem; }
+.drawer .board { padding: 0; background: none; border: 0; }
+.drawer .log { padding: 0; overflow: visible; }
+.drawer .record { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.9rem; }
+.drawer .jury { margin-top: 0.7rem; }
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .trial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 30rem);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 1rem;
+  }
+  .trial .hud { grid-column: 1 / -1; }
+  .trial__top { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
+  .trial .strip { flex: 0 1 34rem; }
+  .trial .set__window { grid-column: 1 / -1; grid-row: 3; }
+  .trial .say { grid-column: 1; grid-row: 4; align-self: end; width: min(52rem, 100%); }
+  .trial.trial--busy .say { grid-column: 1 / -1; justify-self: center; }
+  .trial .moves { grid-column: 2; grid-row: 3 / 5; align-self: end; max-height: calc(100svh - 12rem); }
+  .drawer { left: auto; width: min(30rem, 40vw); right: 1.25rem; top: 5rem; bottom: 1.25rem; }
+}

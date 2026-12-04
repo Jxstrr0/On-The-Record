@@ -1,6 +1,7 @@
-// The text prototype: plays a whole case on the phone with no graphics.
-// Intake, investigation, pretrial, trial, verdict. The 3D office and
-// courtroom replace the backdrop later; the rules underneath stay the same.
+// One case from intake to verdict: intake, investigation, pretrial and the
+// trial as glass panels over the 3D office and courtroom (docs/MENUS.md),
+// the result as its own page for now. With 3D off the same panels sit on a
+// plain backdrop. The rules underneath (game/rules/caserun.ts) are the same.
 
 import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
@@ -32,9 +33,10 @@ export class PlayScreen {
   private onQuit: () => void;
   /** Themes or closing points ticked but not yet confirmed. */
   private picks = new Set<string>();
-  /** How many trial log entries have been drawn already. */
-  private drawn = 0;
-  private recordOpen = false;
+  /** The trial: the event in the subtitle box, the drawer open, and whether the verdict is still playing in court. */
+  private shown: TrialEvent | null = null;
+  private drawer: 'record' | 'board' | 'log' | null = null;
+  private holdTrial = false;
   /** Set when this playthrough put the case on the career record. */
   private counted = false;
   /** The 3D courtroom over the trial text (null outside the trial). */
@@ -130,11 +132,14 @@ export class PlayScreen {
   }
 
   render(): void {
-    if (this.run.state.stage !== 'trial' && this.stage) {
+    // The trial screen stays up while the verdict plays, until "See the verdict".
+    const inCourt = this.run.state.stage === 'trial' || (this.holdTrial && !!this.run.state.trial);
+    if (!inCourt && this.stage) {
       this.stage.close();
       this.stage = null;
+      this.trialUi = null;
     }
-    const stage = this.run.state.stage;
+    const stage = inCourt ? 'trial' : this.run.state.stage;
     // Intake and the case board sit on the set, in the office; the rest are
     // still pages of their own (they move onto the set next, docs/MENUS.md).
     const onSet = stage === 'intake' || stage === 'investigation' || stage === 'pretrial' || !!this.scene;
@@ -545,7 +550,7 @@ export class PlayScreen {
             'div',
             { class: 'offer-card' },
             el('p', { class: 'kicker' }, appeal ? 'Your application' : 'Your motion'),
-            el('h2', { class: 'offer-card__title' }, m ? m.label : 'No motion brought'),
+            el('h2', { class: 'offer-card__title' }, m ? m.label : appeal ? 'No application brought' : 'No motion brought'),
             m ? el('p', { class: `ruling ruling--${s.granted.includes(m.id) ? 'granted' : 'denied'}` }, s.granted.includes(m.id) ? 'Granted' : 'Denied') : null,
             lines?.length
               ? this.button('Hear the ruling again', () => {
@@ -622,7 +627,7 @@ export class PlayScreen {
       const go = this.button(appeal ? 'Go to the Court of Appeal ›' : 'Go to court ›', () => {
         if (!ready) return;
         this.run.startTrial();
-        this.drawn = 0;
+        this.trialUi = null;
         this.render();
       }, 'btn btn--primary', { disabled: !ready });
       const withdraw = this.run.canWithdraw()
@@ -667,34 +672,211 @@ export class PlayScreen {
   }
 
   // ---- Trial -----------------------------------------------------------------------
+  //
+  // On the set: the courtroom fills the screen behind glass panels. A slim
+  // strip of the issues along the top, with Record, Board and Log drawers;
+  // a subtitle box that plays each line as the room does (game/ui/court-stage.ts);
+  // and the player's moves as up to a handful of buttons, shown once the
+  // lines have played.
+
+  /** The trial's panels, kept between moves so only their contents change. */
+  private trialUi: {
+    page: HTMLElement;
+    sub: HTMLElement;
+    pill: HTMLElement;
+    strip: HTMLElement;
+    tools: HTMLElement;
+    say: HTMLElement;
+    moves: HTMLElement;
+    drawer: HTMLElement;
+  } | null = null;
 
   private renderTrial(): void {
     const t = this.run.trial;
-    let page = this.root.querySelector<HTMLElement>('.screen--trial');
-    if (!page) {
-      page = el(
-        'div',
-        { class: 'screen screen--trial' },
-        this.header(this.c.court === 'appeal' ? 'Hearing' : 'Trial'),
-        this.courtStage().el,
-        el('section', { class: 'board', 'aria-label': 'Issues board' }),
-        el('main', { class: 'log', 'aria-live': 'polite' }),
-        el('section', { class: 'actions', 'aria-label': 'Your move' }),
-      );
-      this.root.replaceChildren(page);
-      this.wireBack(page);
-      this.drawn = 0;
-    }
-    this.drawBoard(page.querySelector('.board') as HTMLElement, t);
-    this.drawLog(page.querySelector('.log') as HTMLElement, t);
-    this.drawActions(page.querySelector('.actions') as HTMLElement, t);
+    if (!this.trialUi || !this.trialUi.page.isConnected) this.buildTrial(t);
+    const ui = this.trialUi!;
+    ui.sub.textContent = this.trialStep(t);
+    const patience = Math.round(t.state.patience[t.player]);
+    ui.pill.textContent = `Patience ${patience}`;
+    ui.pill.setAttribute('aria-label', `${t.panel ? "The bench's" : "The judge's"} patience with you: ${patience}`);
+    this.drawStrip(ui.strip, t);
+    this.drawTools(ui.tools, t);
     this.stage?.follow(t);
+    this.drawMoves(t);
+    if (this.drawer) this.drawDrawer(t);
+  }
+
+  private buildTrial(t: Trial): void {
+    const stage = this.courtStage();
+    // A new trial plays from its first line; one picked up again starts
+    // from its last line (the rest is in the log).
+    const log = t.state.log;
+    const started = log.some((e) => e.kind === 'line' && e.speaker === this.c.counsel.player);
+    let from = 0;
+    if (started) for (let i = log.length - 1; i >= 0; i--) if (log[i]?.kind === 'line') { from = i; break; }
+    stage.begin(t, from);
+    this.shown = null;
+    this.drawer = null;
+    const hud = this.hud('', '');
+    const ui = {
+      page: el('div', { class: 'screen screen--set trial' }),
+      sub: hud.querySelector('.hud__sub') as HTMLElement,
+      pill: (hud.querySelector('.hud__pill') ?? hud.appendChild(el('span', { class: 'hud__pill' }))) as HTMLElement,
+      strip: el('section', { class: 'strip glass', 'aria-label': t.panel ? 'Grounds of appeal' : 'Issues' }),
+      tools: el('div', { class: 'trial__tools' }),
+      say: el('section', { class: 'say say--live glass', 'aria-label': 'In court' }),
+      moves: el('section', { class: 'moves glass', 'aria-label': 'Your move' }),
+      drawer: el('section', { class: 'drawer glass', hidden: '' }),
+    };
+    ui.page.append(stage.el, hud, el('div', { class: 'trial__top' }, ui.strip, ui.tools), el('div', { class: 'set__window', 'aria-hidden': 'true' }), ui.say, ui.moves, ui.drawer);
+    // Escape closes a drawer.
+    ui.page.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && this.drawer) this.openDrawer(null);
+    });
+    this.trialUi = ui;
+    this.root.replaceChildren(ui.page);
+    this.drawSay();
   }
 
   private courtStage(): CourtStage {
     this.stage?.close();
-    this.stage = new CourtStage(this.c, new Map(this.c.cast.map((m) => [m.id, m.name])));
+    this.stage = new CourtStage(this.c, {
+      onShow: (e) => {
+        this.shown = e;
+        this.drawSay();
+      },
+      onIdle: () => {
+        this.drawSay();
+        this.drawMoves(this.run.trial);
+      },
+      // On a phone the panels cover the bottom: the speaker sits higher.
+      lift: () => (window.innerHeight > window.innerWidth * 1.1 ? 0.5 : 0),
+    });
     return this.stage;
+  }
+
+  /** Under the case name: where the trial is (the last phase, and who's on the stand). */
+  private trialStep(t: Trial): string {
+    const phase = [...t.state.log].reverse().find((e) => e.kind === 'phase')?.text ?? (t.panel ? 'Hearing' : 'Trial');
+    const stand = t.state.stand ? this.name(t.state.stand) : '';
+    if (t.prompt === 'direct' || t.prompt === 'objection') return stand ? `${phase} · ${stand} on the stand` : phase;
+    if (t.prompt === 'cross') return stand ? `Cross-examination · ${stand}` : phase;
+    return phase;
+  }
+
+  /** The issues as a slim strip: name, how far it's proved, and the line it must reach. */
+  private drawStrip(node: HTMLElement, t: Trial): void {
+    const bar = threshold(this.c);
+    const appeal = !!t.panel;
+    node.replaceChildren(
+      ...this.c.issues.map((i) => {
+        const p = t.state.proof[i.id] ?? 0;
+        const proved = p >= bar;
+        const shown = Math.floor(p);
+        const long = appeal ? (proved ? 'made out' : 'not made out') : proved ? 'proved' : 'reasonable doubt';
+        return el(
+          'div',
+          { class: `strip__item issue${proved ? ' issue--proved' : ' issue--doubt'}` },
+          el('span', { class: 'strip__top' }, el('span', { class: 'strip__name' }, i.name), el('span', { class: 'strip__val' }, proved ? `${shown} ✓` : String(shown))),
+          el(
+            'span',
+            { class: 'meter meter--strip', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(shown), 'aria-label': `${i.name}: ${shown} of the ${bar} needed, ${long}` },
+            el('span', { class: 'meter__fill', style: `width:${p}%` }),
+            el('span', { class: 'meter__bar', style: `left:${bar}%` }),
+          ),
+        );
+      }),
+    );
+  }
+
+  private drawTools(node: HTMLElement, t: Trial): void {
+    const tool = (id: 'record' | 'board' | 'log', label: string) => {
+      const b = el('button', { class: `tool glass${this.drawer === id ? ' tool--on' : ''}`, type: 'button', 'aria-expanded': this.drawer === id ? 'true' : 'false' }, label);
+      b.addEventListener('click', () => this.openDrawer(this.drawer === id ? null : id));
+      return b;
+    };
+    node.replaceChildren(tool('record', `Record ${t.state.record.length}`), tool('board', 'Board'), tool('log', 'Log'));
+  }
+
+  private openDrawer(which: 'record' | 'board' | 'log' | null): void {
+    const t = this.run.trial;
+    const back = this.drawer;
+    this.drawer = which;
+    if (this.trialUi) this.drawTools(this.trialUi.tools, t);
+    this.drawDrawer(t);
+    // Focus follows: into the drawer when it opens, back to its button when it closes.
+    if (which) (this.trialUi?.drawer.querySelector('.drawer__close') as HTMLElement | null)?.focus();
+    else if (back) (this.trialUi?.tools.children[['record', 'board', 'log'].indexOf(back)] as HTMLElement | undefined)?.focus();
+  }
+
+  /** The drawer: what's on the record, the full board, or every line so far. */
+  private drawDrawer(t: Trial): void {
+    const node = this.trialUi?.drawer;
+    if (!node) return;
+    const which = this.drawer;
+    node.hidden = !which;
+    this.trialUi!.page.classList.toggle('trial--drawer', !!which);
+    if (!which) {
+      node.replaceChildren();
+      return;
+    }
+    const close = el('button', { class: 'drawer__close', type: 'button', 'aria-label': 'Close' }, '×');
+    close.addEventListener('click', () => this.openDrawer(null));
+    const title = which === 'record' ? 'On the record' : which === 'board' ? (t.panel ? 'The grounds and the bench' : 'The board') : 'Everything said';
+    const body = el('div', { class: 'drawer__body' });
+    if (which === 'record') {
+      body.append(el('p', { class: 'board__intro' }, t.panel ? 'What the trial record holds. Only answers it supports land.' : 'What the court has heard. Only points on the record land in a closing.'), this.recordList(t));
+    } else if (which === 'board') {
+      const board = el('div', { class: 'board' });
+      this.drawBoard(board, t);
+      body.append(board);
+    } else {
+      const log = el('div', { class: 'log' }, ...t.state.log.map((e) => this.eventNode(e)));
+      const live = this.stage?.shown ?? false;
+      const toggle = el('button', { class: 'btn btn--quiet btn--small', type: 'button' }, live ? 'Text only (turn the courtroom off)' : 'Show the courtroom');
+      toggle.addEventListener('click', () => {
+        this.stage?.setLive(!live);
+        window.setTimeout(() => this.drawDrawer(this.run.trial), 50);
+      });
+      body.append(log, toggle);
+      requestAnimationFrame(() => (body.scrollTop = body.scrollHeight));
+    }
+    node.setAttribute('aria-label', title);
+    node.replaceChildren(el('div', { class: 'drawer__head' }, el('h2', { class: 'drawer__title' }, title), close), body);
+  }
+
+  /** The subtitle box: the event playing now, and Next while more are waiting. */
+  private drawSay(): void {
+    const node = this.trialUi?.say;
+    if (!node) return;
+    const e = this.shown;
+    const busy = this.stage?.busy ?? false;
+    const live = this.stage?.shown ?? false;
+    node.className = `say say--live glass${e ? ` say--${e.kind}` : ''}`;
+    if (!e) {
+      node.replaceChildren(el('p', { class: 'say__text' }, 'The court is in session.'));
+      return;
+    }
+    const me = e.speaker === this.c.counsel.player;
+    const plate =
+      e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'ruling' ? (t => (t.panel ? 'The court' : this.name(this.c.judge.id)))(this.run.trial) : e.kind === 'jury' ? 'The jury' : '';
+    const text = el('p', { class: 'say__text', 'aria-live': 'polite' }, e.text);
+    const next = el('button', { class: 'say__next', type: 'button' }, 'Next ›');
+    const skip = el('button', { class: 'say__tool', type: 'button' }, 'Skip to my move');
+    next.addEventListener('click', () => this.stage?.skip());
+    skip.addEventListener('click', () => this.stage?.skipAll());
+    text.addEventListener('click', () => this.stage?.skip());
+    const log = el('button', { class: 'say__tool', type: 'button' }, 'Log');
+    log.addEventListener('click', () => this.openDrawer('log'));
+    // With the room off, the recorded voice is a button (the room plays it itself).
+    const voice = !live && e.kind === 'line' ? voiceButton(e.lineId, e.speaker ?? '', this.c.counsel.player) : null;
+    node.replaceChildren(
+      el('span', { class: `say__name${me ? ' say__name--me' : ''}` }, plate),
+      text,
+      el('div', { class: 'say__bar' }, voice ?? '', log, busy ? skip : '', el('span', { class: 'say__actions' }, busy ? next : '')),
+    );
+    // Keep the keyboard on Next while lines play.
+    if (busy && node.contains(document.activeElement)) next.focus();
   }
 
   private drawBoard(node: HTMLElement, t: Trial): void {
@@ -816,15 +998,6 @@ export class PlayScreen {
     );
   }
 
-  private drawLog(node: HTMLElement, t: Trial): void {
-    const log = t.state.log;
-    for (; this.drawn < log.length; this.drawn++) {
-      const e = log[this.drawn] as TrialEvent;
-      node.append(this.eventNode(e));
-    }
-    node.scrollTop = node.scrollHeight;
-  }
-
   private eventNode(e: TrialEvent): HTMLElement {
     switch (e.kind) {
       case 'phase':
@@ -862,116 +1035,139 @@ export class PlayScreen {
     t.act(a);
     this.run.update();
     this.picks.clear();
+    // The verdict plays in the courtroom before the result page.
+    if (this.run.state.stage !== 'trial') this.holdTrial = true;
     this.render();
   }
 
-  private drawActions(node: HTMLElement, t: Trial): void {
+  /** The player's move: a prompt line, then up to a handful of buttons. Hidden while lines play. */
+  private drawMoves(t: Trial): void {
+    const node = this.trialUi?.moves;
+    if (!node) return;
+    const busy = this.stage?.busy ?? false;
+    node.hidden = busy;
+    this.trialUi!.page.classList.toggle('trial--busy', busy);
+    if (busy) return;
     const prompt = t.prompt;
     const choices = t.choices();
-    const parts: (HTMLElement | null)[] = [];
     const s = t.state;
     const stand = s.stand ? this.name(s.stand) : '';
+    const ap = Math.max(0, s.ap[t.player]);
+    const parts: (HTMLElement | null)[] = [];
+    let head = '';
+    let note = '';
     switch (prompt) {
       case 'themes': {
         const need = t.themeCount;
-        parts.push(el('p', { class: 'prompt' }, `Opening: pick ${need} themes. Your helpful moves on their issues count 20% more.`));
+        head = `Opening: pick ${need} themes`;
+        note = 'Your helpful moves on their issues count 20% more.';
         for (const th of t.theory.themes) {
           const on = this.picks.has(th.id);
           parts.push(
-            this.button(`${on ? '☑' : '☐'} ${th.label}`, () => {
+            this.move(null, th.label, '', () => {
               if (on) this.picks.delete(th.id);
               else if (this.picks.size < need) this.picks.add(th.id);
-              this.drawActions(node, t);
-            }, `btn btn--pick${on ? ' btn--on' : ''}`, { 'aria-pressed': on ? 'true' : 'false' }),
+              this.drawMoves(t);
+            }, on),
           );
         }
-        parts.push(this.button('Make the opening', () => this.act({ type: 'themes', ids: [...this.picks] }), 'btn btn--primary', { disabled: this.picks.size !== need }));
+        parts.push(this.button(`Make the opening (${this.picks.size} of ${need})`, () => this.act({ type: 'themes', ids: [...this.picks] }), 'btn btn--primary', { disabled: this.picks.size !== need }));
         break;
       }
       case 'objection': {
-        parts.push(el('p', { class: 'prompt' }, 'Object before the answer? A wrong ground costs patience.'));
+        head = 'Object before the answer?';
+        note = 'A wrong ground costs patience.';
         const grounds = choices.filter((c) => c.action.type === 'object');
-        if (grounds.length) {
-          parts.push(
-            el(
-              'div',
-              { class: 'grid2' },
-              ...grounds.map((c) => this.button(`${GROUND_LABEL[c.tag as Ground]} · ${c.cost} AP`, () => this.act(c.action), 'btn btn--object')),
-            ),
-          );
-        }
-        for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceButton(c));
+        if (grounds.length) parts.push(el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move(null, GROUND_LABEL[c.tag as Ground], `${c.cost} AP`, () => this.act(c.action), undefined, `Object: ${GROUND_LABEL[c.tag as Ground]}, ${c.cost} AP`))));
+        for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceMove(c));
         break;
       }
-      case 'call': {
-        parts.push(el('p', { class: 'prompt' }, 'Your case. Call a witness, or close your case.'));
-        for (const c of choices) parts.push(this.choiceButton(c));
+      case 'call':
+        head = 'Your case: call a witness, or close your case';
+        for (const c of choices) parts.push(this.choiceMove(c));
         break;
-      }
       case 'direct':
-      case 'cross': {
-        parts.push(el('p', { class: 'prompt' }, `${prompt === 'direct' ? 'Direct examination' : 'Cross-examination'}: ${stand}${this.witnessState(t)}`));
-        for (const c of choices) parts.push(this.choiceButton(c));
+      case 'cross':
+        head = `${prompt === 'direct' ? 'Direct examination' : 'Cross-examine'}: ${stand}`;
+        note = this.witnessState(t);
+        for (const c of choices) parts.push(this.choiceMove(c));
         break;
-      }
       case 'question': {
         const q = t.question;
-        parts.push(el('p', { class: 'prompt' }, `${q ? this.name(q.justice) : 'The bench'} has a question. Answer from the record: an answer it doesn't support backfires.`));
-        for (const c of choices) parts.push(this.choiceButton(c));
+        head = `${q ? this.name(q.justice) : 'The bench'} has a question`;
+        note = "Answer from the record: an answer it doesn't support backfires.";
+        for (const c of choices) parts.push(this.choiceMove(c));
         break;
       }
       case 'closing': {
-        const max = Math.max(0, s.ap[t.player]);
-        parts.push(
-          el(
-            'p',
-            { class: 'prompt' },
-            t.panel
-              ? `Submissions: pick up to ${max} points, in the order you'll make them. A justice may stop you with a question. Only what the record supports lands.`
-              : `Closing: pick up to ${max} points. Only what's on the record lands; the rest backfires.`,
-          ),
-        );
+        head = t.panel ? `Submissions: up to ${ap} points, in order` : `Closing: pick up to ${ap} points`;
+        note = t.panel ? 'A justice may stop you with a question. Only what the record supports lands.' : "Only what's on the record lands; the rest backfires.";
         for (const c of choices) {
           const id = (c.action as { ids: string[] }).ids[0] as string;
           const on = this.picks.has(id);
+          const order = on ? [...this.picks].indexOf(id) + 1 : 0;
           parts.push(
-            this.button(`${on ? '☑' : '☐'} ${c.label}`, () => {
+            this.move(on && t.panel ? String(order) : null, c.label, '', () => {
               if (on) this.picks.delete(id);
-              else if (this.picks.size < max) this.picks.add(id);
-              this.drawActions(node, t);
-            }, `btn btn--pick${on ? ' btn--on' : ''}`, { 'aria-pressed': on ? 'true' : 'false' }),
+              else if (this.picks.size < ap) this.picks.add(id);
+              this.drawMoves(t);
+            }, on),
           );
         }
-        parts.push(this.button(t.panel ? 'Make your submissions' : 'Close', () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary'));
+        parts.push(this.button(t.panel ? 'Make your submissions' : `Close (${this.picks.size} point${this.picks.size === 1 ? '' : 's'})`, () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary'));
         break;
       }
-      case 'done': {
-        parts.push(this.button('See the result', () => this.render(), 'btn btn--primary'));
+      case 'done':
+        head = t.panel ? 'The court has decided' : 'The verdict is in';
+        parts.push(
+          this.button(t.panel ? 'See the decision ›' : 'See the verdict ›', () => {
+            this.holdTrial = false;
+            this.render();
+          }, 'btn btn--primary'),
+        );
         break;
-      }
     }
-    const recordBtn = this.button(this.recordOpen ? 'Hide the record' : `The record (${s.record.length})`, () => {
-      this.recordOpen = !this.recordOpen;
-      this.drawActions(node, t);
-    }, 'btn btn--quiet btn--small');
-    node.replaceChildren(...parts.filter((p): p is HTMLElement => !!p), recordBtn, this.recordOpen ? this.recordList(t) : el('span', {}));
+    node.replaceChildren(
+      el('div', { class: 'moves__head' }, el('span', { class: 'moves__prompt' }, head), prompt !== 'done' ? el('span', { class: 'moves__ap' }, `Your AP ${ap}`) : ''),
+      note ? el('p', { class: 'moves__note' }, note) : '',
+      el('div', { class: 'moves__list' }, ...parts.filter((p): p is HTMLElement => !!p)),
+    );
   }
 
+  /** A witness's composure and credibility, for the moves' note. */
   private witnessState(t: Trial): string {
     const stand = t.state.stand;
     if (!stand) return '';
     const ws = t.ws(stand);
-    return ` (composure ${Math.round(ws.composure)}, credibility ${Math.round(ws.credibility)})`;
+    return `Composure ${Math.round(ws.composure)} · credibility ${Math.round(ws.credibility)}`;
   }
 
-  private choiceButton(c: Choice): HTMLButtonElement {
-    const tag = c.tag && c.tag !== 'question' && c.tag !== 'finish' && c.tag !== 'rest' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}: ` : '';
-    const cost = c.cost ? ` · ${c.cost} AP` : '';
-    const cls = c.action.type === 'finish' || c.action.type === 'rest' || c.action.type === 'allow' ? 'btn btn--quiet' : `btn btn--${c.tag ?? 'act'}`;
-    return this.button(`${tag}${c.label}${cost}`, () => this.act(c.action), cls);
+  /** One move button: a tag chip (Press, Impeach...), the label, the cost. `on` makes it a toggle. */
+  private move(tag: string | null, label: string, cost: string, onClick: () => void, on?: boolean, aria?: string): HTMLButtonElement {
+    const toggle = on !== undefined;
+    const b = el(
+      'button',
+      { class: `move${on ? ' move--on' : ''}${toggle ? ' move--pick' : ''}`, type: 'button', ...(toggle ? { 'aria-pressed': on ? 'true' : 'false' } : {}), ...(aria ? { 'aria-label': aria } : {}) },
+      toggle ? el('span', { class: 'move__check', 'aria-hidden': 'true' }, on ? (tag ?? '✓') : '') : null,
+      tag && !toggle ? el('span', { class: `move__tag move__tag--${tag.toLowerCase()}` }, tag) : null,
+      el('span', { class: 'move__label' }, label),
+      cost ? el('span', { class: 'move__cost' }, cost) : null,
+    );
+    b.addEventListener('click', onClick);
+    return b;
   }
 
-  /** Plain-language list of what's on the record, for building a closing. */
+  private choiceMove(c: Choice): HTMLButtonElement {
+    const quiet = c.action.type === 'finish' || c.action.type === 'rest' || c.action.type === 'allow';
+    if (quiet) {
+      const b = el('button', { class: 'move move--quiet', type: 'button' }, c.label);
+      b.addEventListener('click', () => this.act(c.action));
+      return b;
+    }
+    const tag = c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
+    return this.move(tag, c.label, c.cost ? `${c.cost} AP` : '', () => this.act(c.action));
+  }
+
   private recordList(t: Trial): HTMLElement {
     const items = t.state.record.map((id) => {
       const [kind, ref] = id.split(':') as [string, string];
