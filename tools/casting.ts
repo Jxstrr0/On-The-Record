@@ -3,6 +3,10 @@
 //   node tools/casting.ts            fill in anyone new, keep everyone cast
 //   node tools/casting.ts --check    only report (exit 1 on a broken rule)
 //   node tools/casting.ts --recast   cast everyone again from scratch
+//   node tools/casting.ts --redress  keep every body and seat, choose colours again
+//   node tools/casting.ts --faces    cast again anyone on an everyday body
+//                                    without identity shapes, so they move to
+//                                    a MakeHuman body with a face of their own
 // Plain Node (Node 22 runs TypeScript directly).
 //
 // It also seats each jury: twelve jurors per jury case, from the "juror"
@@ -48,6 +52,9 @@ interface PoolBody {
   sex: 'f' | 'm';
   age: Age;
   tags: string[];
+  /** a MakeHuman body: its identity shapes give each character on it their
+   *  own face (art/people/makehuman.py IDENTITY), so it's preferred */
+  faces: boolean;
 }
 interface CastPerson {
   id: string;
@@ -57,16 +64,19 @@ interface CastPerson {
   /** a juror: the pool body it's a lighter copy of */
   juror?: string;
   pool?: { age: Age; tags?: string[] };
+  makehuman?: unknown;
 }
 
 const args = new Set(process.argv.slice(2));
 const CHECK = args.has('--check');
 const RECAST = args.has('--recast');
+const FACES = args.has('--faces');
+const REDRESS = args.has('--redress');
 
 const castFile = JSON.parse(readFileSync('art/people/cast.json', 'utf8')) as { people: CastPerson[] };
 const POOL: PoolBody[] = castFile.people
   .filter((p) => p.pool)
-  .map((p) => ({ id: p.id, sex: p.sex, age: p.pool!.age, tags: p.pool!.tags ?? [] }));
+  .map((p) => ({ id: p.id, sex: p.sex, age: p.pool!.age, tags: p.pool!.tags ?? [], faces: !!p.makehuman }));
 // Bodies whose hair can change colour (the built manifest has a hair
 // average; fair hair on fair skin, bald heads and hats can't): an older
 // character goes grey, so they prefer these.
@@ -248,6 +258,8 @@ function cost(b: PoolBody, ch: Character, jobs: string[]): number {
   if (uniformJob && !b.tags.includes(uniformJob)) c += 30;
   if (b.tags.includes('suit') !== jobs.includes('suit')) c += b.tags.includes('suit') ? 25 : 4;
   if ((ch.age ?? 0) >= 58 && !greyable.has(b.id)) c += 25;
+  // a body whose face is the same for everyone on it, only when it fits better
+  if (!b.faces) c += 20;
   c += 3 * (count.get(b.id) ?? 0);
   c += hash(`${ch.id}:${b.id}`) % 3; // break ties the same way every run
   return c;
@@ -273,7 +285,18 @@ const SUITS = ['#26282e', '#1e2433', '#2e2b29', '#3a3d44', '#2a2f3a'];
 const HAIR = ['#1c1714', '#2e221a', '#4a3424', '#6b4a2e', '#8a5a33', '#a07a4a', '#c2a06a', '#5a2e1e'];
 const GREY = ['#8e8a84', '#a9a6a0', '#c8c5bf', '#6f6c68'];
 function pick<T>(list: T[], key: string): T {
-  return list[hash(key) % list.length]!;
+  return list[mix(hash(key)) % list.length]!;
+}
+/** Stir a hash's bits (murmur3's finish). FNV alone leaves keys that differ
+ *  only in their ending (":top", ":bottom") picking in step, so many people
+ *  wore the same top, bottom and hair together, two of them in one case. */
+function mix(h: number): number {
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
 }
 function dress(ch: Character, b: PoolBody): CastingEntry {
   const e: CastingEntry = { sex: ch.sex!, ...(ch.age !== undefined ? { age: ch.age } : {}), body: b.id };
@@ -300,10 +323,12 @@ for (const ch of chars.values()) {
     continue;
   }
   const prev = old[ch.id];
-  const b = prev && !RECAST ? POOL.find((p) => p.id === prev.body) : undefined;
+  let b = prev && !RECAST ? POOL.find((p) => p.id === prev.body) : undefined;
+  // --faces: an everyday Rocketbox body (no uniform, not a child's) is cast again
+  if (b && FACES && !b.faces && b.age !== 'child' && !b.tags.some((t) => UNIFORMS.has(t))) b = undefined;
   if (b && fits(b, ch, jobsOf(ch))) {
     take(b, ch);
-    out[ch.id] = { ...prev!, sex: ch.sex };
+    out[ch.id] = REDRESS ? { ...dress(ch, b), ...(prev!.age !== undefined ? { age: prev!.age } : {}) } : { ...prev!, sex: ch.sex };
   } else todo.push(ch);
 }
 const rank = (ch: Character) => {
@@ -322,6 +347,21 @@ for (const ch of todo) {
   }
   take(b, ch);
   out[ch.id] = dress(ch, b);
+}
+
+// Two people in one case never wear the same top and bottom: the later one
+// in docket order picks again (a suit or a uniform keeps its own colours).
+for (const id of order) {
+  const worn = new Set<string>();
+  for (const ch of [...chars.values()].filter((x) => x.cases.includes(id) && out[x.id])) {
+    const e = out[ch.id]!;
+    if (!e.top || e.top === e.bottom) continue;
+    for (let n = 2; worn.has(`${e.top}/${e.bottom}`) && n < 12; n++) {
+      e.top = pick(TOPS, `${ch.id}:top:${n}`);
+      e.bottom = pick(BOTTOMS, `${ch.id}:bottom:${n}`);
+    }
+    worn.add(`${e.top}/${e.bottom}`);
+  }
 }
 
 // ---- the jury box ------------------------------------------------------------
@@ -369,6 +409,16 @@ function juryOk(caseId: string, seats: JurySeat[]): boolean {
   const women = seats.filter((s) => jurorById.get(s.body)?.sex === 'f').length;
   return seats.every((s) => jurorById.has(s.body) && !taken.has(jurorById.get(s.body)!.source)) && women >= 5 && women <= 7;
 }
+/** A juror's or spectator's colours, by case and place. */
+function seatColours(caseId: string, kind: 'juror' | 'watcher', i: number, body: string): { top: string; bottom: string; hair: string } {
+  const old = JURORS.find((j) => j.id === body)?.age === 'old';
+  return {
+    top: pick(TOPS, `${caseId}:${kind}${i}:top`),
+    bottom: pick(BOTTOMS, `${caseId}:${kind}${i}:bottom`),
+    hair: old ? pick(GREY, `${caseId}:${kind}${i}:hair`) : pick(HAIR, `${caseId}:${kind}${i}:hair`),
+  };
+}
+
 function seatJury(caseId: string): JurySeat[] | null {
   const taken = bodiesIn(caseId);
   const near = new Set([...(juryNext.get(caseId) ?? [])].flatMap((n) => (juries[n] ?? []).map((s) => s.body)));
@@ -397,9 +447,7 @@ function seatJury(caseId: string): JurySeat[] | null {
   box.sort((a, b) => (hash(`${caseId}:seat:${a.id}`) % 5) - (hash(`${caseId}:seat:${b.id}`) % 5));
   return box.map((j, i) => ({
     body: j.id,
-    top: pick(TOPS, `${caseId}:juror${i}:top`),
-    bottom: pick(BOTTOMS, `${caseId}:juror${i}:bottom`),
-    hair: j.age === 'old' ? pick(GREY, `${caseId}:juror${i}:hair`) : pick(HAIR, `${caseId}:juror${i}:hair`),
+    ...seatColours(caseId, 'juror', i, j.id),
   }));
 }
 const unseated: string[] = [];
@@ -408,7 +456,7 @@ const juryCases = order.filter((id) => jury.has(id));
 for (const id of juryCases) {
   const prev = juriesFile.cases[id];
   if (prev && !RECAST && juryOk(id, prev)) {
-    juries[id] = prev;
+    juries[id] = REDRESS ? prev.map((seat, i) => ({ ...seat, ...seatColours(id, 'juror', i, seat.body) })) : prev;
     for (const s of prev) jurorCount.set(s.body, (jurorCount.get(s.body) ?? 0) + 1);
   }
 }
@@ -483,16 +531,14 @@ function fillGallery(caseId: string): GallerySeat[] {
   return who.map((j, i) => ({
     body: j.id,
     seat: where[i]!.n,
-    top: pick(TOPS, `${caseId}:watcher${i}:top`),
-    bottom: pick(BOTTOMS, `${caseId}:watcher${i}:bottom`),
-    hair: j.age === 'old' ? pick(GREY, `${caseId}:watcher${i}:hair`) : pick(HAIR, `${caseId}:watcher${i}:hair`),
+    ...seatColours(caseId, 'watcher', i, j.id),
   }));
 }
 // keep the galleries already filled, then fill the rest in docket order
 for (const id of order) {
   const prev = galleryFile.cases[id];
   if (prev && !RECAST && galleryOk(id, prev)) {
-    gallery[id] = prev;
+    gallery[id] = REDRESS ? prev.map((seat, i) => ({ ...seat, ...seatColours(id, 'watcher', i, seat.body) })) : prev;
     for (const s of prev) watcherCount.set(s.body, (watcherCount.get(s.body) ?? 0) + 1);
   }
 }

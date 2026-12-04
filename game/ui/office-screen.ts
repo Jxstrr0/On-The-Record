@@ -10,6 +10,9 @@ import type { CareerPath, RecordEntry } from '../rules/career.ts';
 import { entryName, type DocketEntry } from '../rules/docket.ts';
 import { el } from './dom.ts';
 import { settings } from '../settings.ts';
+import { setLoops, setMusic } from '../sound/engine.ts';
+import { officeChatter } from '../sound/chatter.ts';
+import { officeLoops, stageMusic, weatherOn } from '../sound/mix.ts';
 
 type View = import('../render/office.ts').OfficeView;
 type OfficeObject = import('../render/office.ts').OfficeObject;
@@ -41,6 +44,7 @@ const CALLER: Record<CareerPath, { name: string; line: string }> = {
 };
 
 export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
+  officeSound(opts.path, opts.stage);
   let view: View | null = null;
   const close = () => {
     view?.dispose();
@@ -123,6 +127,13 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
 /** Which baked office a career sits in: one room per stage, the Crown's
  *  dressing of the same room on the Crown path, until stage 4, when both
  *  paths run their own firm from the same top-floor suite. */
+/** The office's hum, the weather on the glass and the stage's theme. */
+export function officeSound(path: CareerPath, stage: number): void {
+  setLoops(officeLoops(officeRoom(path, stage), weatherOn(new Date())));
+  setMusic(stageMusic(stage));
+  officeChatter(path, stage);
+}
+
 export function officeRoom(path: CareerPath, stage: number): string {
   if (stage >= 4) return 'office4';
   const room = stage === 3 ? 'office3' : stage === 2 ? 'office2' : 'office1';

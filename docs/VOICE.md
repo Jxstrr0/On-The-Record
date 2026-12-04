@@ -48,6 +48,7 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | Key moments for the rest of stage 2, both stage 2 second-chance files and the first four stage 3 cases (`c3-01a` to `c3-02b`) (0.89.2.0) | 580 | 53,744 |
 | Key moments for the rest of the Crown's stage 3 cases (`c3-03a` to `c3-10b`) (0.89.4.0) | 498 | 59,798 |
 | The rest: the defence's stage 3 cases, the stage 3 second-chance files, stage 4 and the stage 4 second-chance files (0.90.8.0) | 1,215 | about 119,700 |
+| Career, bench and office extras (see below) | 718 | about 41,800 |
 
 Every key moment, bark and library take is now recorded (0.90.8.0): 3,019
 files. The last 1,147 went through the regular ElevenLabs API instead of
@@ -60,6 +61,54 @@ Solberg (`c2-04`) was recast to Julie Schneck because her first voice left
 the ElevenLabs library. Ben Liang (`d3-08a`) was recast to Exodus for the same
 reason, and Justice Ivanova (stage 4) to Aurora, because her first voice id
 in the cast list was cut short and never worked.
+
+## Career, bench and office extras
+
+Kelbo approved a second set on 4 December 2026 (cap 45,000 credits), lines
+that live outside the cases. `game/voice/extras.ts` lists them (pure, so the
+recording tool and the game read the same keys) and `tools/voice-extras.ts`
+writes Voice recorder jobs for whatever isn't recorded yet.
+
+| Group | Where the text lives | Keys | Takes |
+| --- | --- | --- | --- |
+| Stage reviews and endings | `cases/career/stages.json`, `endings.json` | the line's id (`career.d1.amadi.01`, `ending.named.vance.02`) | 3 |
+| Hiring lines (juniors, stage 4 staff) | `cases/career/firm.json` | the line's id (`firm.junior.kwan.01`) | 3 |
+| Court clerks, one per court | `cases/career/bench-voice.json` `clerks` | `stock.clerk.<court>.<line>` (open, seated, rise, recess, adjourn, order, jury) | 3 |
+| Bench counsel: the table the player sits at as a lawyer, voiced by someone else on the bench | `bench-voice.json` `counsel`, `counselLines` | `bench.<crown or defence>.<stock key>` | 3 |
+| Counsel's asks at a step-in moment (recess, a second recess, moving on) | `bench-voice.json` `asks` | `stock.<counsel>.bench.<ask>`, or `bench.<side>.<ask>` | 3 |
+| The appeal court's answer on the player's judgment (Strathearn) | `bench-voice.json` `appeal` | `stock.strathearn.appeal.<dismissed, harmless or allowed>` | 3 |
+| The justices' votes beside the player (Holmgren, Kalsi, Ivanova) | `bench-voice.json` `votes` | `stock.<justice>.vote.<dismiss, allow, agree or dissent>` | 3 |
+| "I call ..." for the bench counsel, one per witness the player's table calls | built from the cases | `bench.<side>.call.<witness id>` | 1 |
+| Office chatter | `cases/career/office-chatter.json` | `office.<speaker>.<nn>` | 1 |
+
+Five new voices: the three clerks (Eryn for the Provincial Court, Austin for
+King's Bench, David Castlemore for the Court of Appeal) and the two bench
+counsel (Jennifer for the Crown or plaintiff, Joseph for the defence or
+defendant).
+
+Recorded on 4 December 2026: 718 files. The reviews, endings and hiring
+lines went through Flows (125 takes, about 16,200 credits) until Flows hit
+its daily limit, and the rest went through the Voice recorder (562 files,
+25,000 characters). The last 25 of the 257 calls followed once the crowd
+sounds were done and the cap still had room (a second Voice recorder run,
+585 characters), so every call is spoken.
+
+How the game plays them:
+
+- **Stage reviews and the ending** (`game/ui/moment.ts`): each line is
+  spoken, and moves on a beat after the voice ends.
+- **Hiring:** a play button beside the junior's or the staff member's line.
+- **The courtroom** (`game/ui/court-stage.ts`): the clerk opens court ("Order.
+  All rise..."), the gavel, then "Please be seated"; calls the recess the
+  judge grants; calls for order after an outburst at a conviction; and
+  adjourns court after the verdict. A speaker who isn't in the 3D room (the
+  clerk) is heard without being seen (`render/court.ts`).
+- **Bench mode:** the player's old table speaks in the bench counsel's
+  voice for its side; counsel ask for a recess aloud and say "I'll move on"
+  when told to; the appeal court gives its answer on the result page, and in
+  the Court of Appeal the other justices give their votes.
+- **The office:** now and then someone in the office says one of the
+  overheard lines, quietly (`game/sound/chatter.ts`; see `docs/SOUND.md`).
 
 ## Recording more
 

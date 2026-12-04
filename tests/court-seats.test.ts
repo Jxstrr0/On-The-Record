@@ -13,6 +13,15 @@ import s406a from '../cases/s4-06a-the-charge/case.json';
 const everyone = (c: CaseFile) => new Set([...c.cast.map((m) => m.id), 'player_a', 'player_b', 'clerk', 'sheriff']);
 
 describe('courtSeats', () => {
+  it('dresses a witness on a pool body in their colours and their own face', () => {
+    const c = d1 as unknown as CaseFile;
+    const people = new Set([...everyone(c)].filter((id) => id !== 'becker'));
+    people.add('mh_f_old_01');
+    const casting: Casting = { becker: { sex: 'f', body: 'mh_f_old_01', top: '#334455', hair: '#cccccc' } };
+    const seat = courtSeats(c, people, 'player_a', casting).find((s) => s.castId === 'becker');
+    expect(seat).toEqual({ castId: 'becker', person: 'mh_f_old_01', mark: 'witness', look: { top: '#334455', bottom: undefined, hair: '#cccccc', face: 'becker' } });
+  });
+
   it('seats case 1 with the player at the defence table and the Crown opposite', () => {
     const c = d1 as unknown as CaseFile;
     const seats = courtSeats(c, everyone(c), 'player_a');

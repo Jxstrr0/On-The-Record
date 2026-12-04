@@ -16,19 +16,28 @@ import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
-import { loadCareer, loadRun, saveCareer } from './ui/save.ts';
+import { clearSlot, loadCareer, loadRun, loadSlot, saveCareer, started, useSlot } from './ui/save.ts';
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
+import { setChatterPeople } from './sound/chatter.ts';
 import { renderOffice } from './ui/office-screen.ts';
 import { setScene } from './ui/scene.ts';
 import { benchOpen, benchPlans, benchProgress, benchTally, courtOf, COURTS, finishReview, finishSitting, newBench, resumeSitting, REVIEW_PREFIX, reviewDocket, startReview, startSitting } from './rules/benchcareer.ts';
 import { renderChambers, type BenchBrief } from './ui/chambers.ts';
 import { BenchScreen } from './ui/bench-screen.ts';
 import { renderReview } from './ui/review-screen.ts';
+import { playMoment, type MomentLine, type MomentStep } from './ui/moment.ts';
+import type { Frame } from './render/office.ts';
+import { stageMusic, type MusicId } from './sound/mix.ts';
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
+// Who can be overheard in the office besides the colleagues: the junior and the stage 4 staff.
+setChatterPeople(() => {
+  const career = loadCareer();
+  return { junior: mentorOf(career, FIRM)?.id ?? null, staff: staffIds(career) };
+});
 
 /**
  * The installed app on a phone stays upright (playtest round 1, finding 10).
@@ -59,7 +68,7 @@ const SCENES = stages as StageScenes;
 const stageTitle = (path: CareerPath) => (stage: number): string => SCENES.titles[path]?.[String(stage)] ?? `Stage ${stage}`;
 const reviewScene = (path: CareerPath) => (r: Review, after?: 'late' | 'cleared') => {
   const ids = SCENES.reviews[path]?.[String(r.stage)]?.[after ?? (r.promoted ? 'promoted' : 'passed-over')] ?? [];
-  return ids.flatMap((id) => SCENES.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
+  return ids.flatMap((id) => SCENES.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text, voice: l.id })));
 };
 const ENDINGS = endings as EndingScenes;
 
@@ -73,7 +82,7 @@ function endingView(career: ReturnType<typeof loadCareer>, prog: Progress): Endi
   // The epilogue names the firm when it has a name ("{firm} takes the whole top floor").
   const name = firmName(career);
   const epilogue = tier.epilogue.replace(/(^|\. )\{firm\}/g, (_m, lead: string) => `${lead}${name ?? 'Your firm'}`).replaceAll('{firm}', name ?? 'your firm');
-  const lines = endingLines(ENDINGS, e, career.path).flatMap((id) => ENDINGS.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
+  const lines = endingLines(ENDINGS, e, career.path).flatMap((id) => ENDINGS.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text, voice: l.id })));
   return { title: tier.title, tier: e.tier, capped: e.capped, epilogue, lines };
 }
 
@@ -123,6 +132,11 @@ function home(): void {
       saveCareer(newCareer(path));
       docket();
     },
+    // Each chair keeps its own career (suggestion 5): switching just puts the other in play.
+    onSwitch: (path) => {
+      useSlot(path);
+      home();
+    },
     onLoaded: home,
     packs: CATALOG.packs,
   });
@@ -161,12 +175,26 @@ function docket(showReview?: number): void {
     // The path can change until the first case is started.
     paths: canChoosePath(career) ? ['defence', 'crown'] : null,
     onChoosePath: (p) => {
-      if (choosePath(career, p)) saveCareer(career);
+      if (started(loadSlot(p))) {
+        // That chair already has a career of its own: carry on with it.
+        useSlot(p);
+      } else {
+        const from = career.path;
+        // A career that hasn't started moves chairs, leaving its old slot empty.
+        if (choosePath(career, p)) {
+          saveCareer(career);
+          clearSlot(from);
+        }
+      }
       docket();
     },
     progress: prog,
     stageTitle: stageTitle(career.path),
     reviewScene: reviewScene(career.path),
+    onReplay: (stage) => {
+      const moment = momentFor(stage);
+      if (app && moment) playMoment(app, { ...moment, onDone: () => docket(stage) });
+    },
     saved: savedCase(career.path),
     brief: (id) => {
       const c = ALL.find((x) => x.id === id);
@@ -241,7 +269,131 @@ function play(caseId: string, fresh: boolean): void {
   const plans = CATALOG.plans(career);
   // The stage's last case decides the promotion (or, in the last stage, the career's last scene).
   const makeOrBreak = plans.some((p) => p.cases.length === p.planned && p.cases[p.cases.length - 1]?.id === caseId);
-  if (app && c) new PlayScreen(app, c, () => docket(reviewAfter(caseId)), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
+  if (app && c) new PlayScreen(app, c, () => afterCase(caseId), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
+}
+
+/**
+ * After a case: a stage review or the career's ending plays as a scene
+ * (player experience suggestion 3), then the docket opens on it, written out
+ * as before. Any other case goes straight back to the docket.
+ */
+function afterCase(caseId: string): void {
+  const stage = reviewAfter(caseId);
+  if (stage === undefined) return docket();
+  const moment = momentFor(stage);
+  if (!app || !moment) return docket(stage);
+  playMoment(app, { ...moment, onDone: () => docket(stage) });
+}
+
+/** The record wall's frames, one per case on the record. */
+function frames(career: ReturnType<typeof loadCareer>): Frame[] {
+  return career.record.map((e) => ({ title: e.title, outcome: e.outcome, label: e.label.replace(/[.!]$/, ''), memento: e.memento }));
+}
+
+const OUTCOME_WORDS = { win: 'won', partial: 'a partial result', loss: 'lost' } as const;
+const PLATE_SUB: Record<CareerPath, string> = { defence: 'Ostrander Bell LLP', crown: 'Northmark Prosecution Service' };
+
+/** The steps of a stage review, or of the ending, for the stage just decided. */
+function momentFor(stage: number): { label: string; steps: MomentStep[] } | null {
+  const career = loadCareer();
+  const prog = progress(career, CATALOG.plans(career));
+  const path = career.path;
+  const title = stageTitle(path);
+  const base = { room: 'office' as const, path, firm: firmName(career) ?? null, staff: staffIds(career), record: frames(career), tallFocus: 0.3, wideFocus: 0.32 };
+  const office = (st: number, shot: string) => ({ ...base, stage: st, shot });
+
+  // The ending: the mentor's scene, a walk through the suite, the record wall, the credits.
+  const end = prog.sections.find((x) => x.kind === 'ending' && x.review.stage === stage);
+  if (end) {
+    const e = endingView(career, prog);
+    if (!e) return null;
+    const t = tally(career);
+    const music = `music.ending.${e.tier}` as MusicId;
+    return {
+      label: 'The end of your career',
+      steps: [
+        { kind: 'talk', kicker: 'The end of your career', lines: e.lines, scene: office(stage, 'desk'), music },
+        { kind: 'look', kicker: e.title, secs: 4.5, scene: office(stage, 'reception') },
+        { kind: 'look', kicker: e.title, secs: 4, scene: office(stage, 'staff') },
+        { kind: 'card', kicker: 'What became of the firm', title: e.title, text: e.epilogue, secs: 16, scene: office(stage, 'boardroom') },
+        {
+          kind: 'card',
+          kicker: 'Your record',
+          title: `${t.wins} won · ${t.partials} partial · ${t.losses} lost`,
+          text: `${career.record.length} cases on the record, ${Math.round(t.points)} record points. Every one of them is on this wall.`,
+          secs: 9,
+          scene: office(stage, 'record'),
+          sfx: [{ id: 'shot.frame', delay: 1.2 }],
+        },
+        { kind: 'credits', lead: ['On the Record', 'A Longlight Interactive game by Kelbo.', 'Thank you for playing.'], scene: office(stage, 'window'), music: 'music.credits' },
+      ],
+    };
+  }
+
+  // A stage review: the make-or-break just decided it, or the second-chance files did.
+  const sec = prog.sections.find((x) => x.kind === 'review' && x.review.stage === stage);
+  if (!sec || sec.kind !== 'review') return null;
+  const r: Review = sec.review;
+  const late = !r.promoted && prog.late.includes(stage);
+  const cleared = !r.promoted && prog.cleared.includes(stage);
+  const scene = reviewScene(path);
+  const kicker = `Stage ${stage} review`;
+  const score = `${r.points} of ${r.max} points (${r.threshold} needed). Make-or-break: ${r.makeOrBreak.title}, ${OUTCOME_WORDS[r.result.outcome]}.`;
+  const talk = (lines: MomentLine[]): MomentStep => ({ kind: 'talk', kicker, lines, scene: office(stage, 'wide'), music: stageMusic(stage) });
+
+  if (!r.promoted && !late && !cleared) {
+    // Passed over: the scene, and what comes next.
+    return {
+      label: kicker,
+      steps: [
+        talk(scene(r)),
+        {
+          kind: 'card',
+          kicker,
+          title: 'Passed over',
+          text: `${score} Two second-chance files come next. Win both and the promotion is on time; otherwise it comes late.`,
+          secs: 10,
+          scene: office(stage, 'desk'),
+        },
+      ],
+    };
+  }
+  const next = stage + 1;
+  const lines = r.promoted ? scene(r) : scene(r, late ? 'late' : 'cleared');
+  const head = late ? `Promoted late: ${title(next)}` : `Promoted: ${title(next)}`;
+  const why = cleared ? 'Both second-chance files won: the promotion is not marked late.' : late ? 'Winning both second-chance files would have cleared the late mark.' : score;
+  return {
+    label: kicker,
+    steps: [
+      talk(lines),
+      {
+        kind: 'card',
+        kicker,
+        title: head,
+        text: why,
+        secs: 8,
+        scene: office(stage, 'record'),
+        sting: `music.promotion.${Math.min(4, next)}` as MusicId,
+        sfx: [
+          { id: 'shot.stamp', delay: 0.6 },
+          { id: 'shot.applause', delay: 1.4 },
+        ],
+      },
+      // The new office: in through the door, a look round, and the name on the door.
+      { kind: 'look', kicker: 'Your new office', secs: 4, scene: office(next, 'wide'), sfx: [{ id: 'shot.door.open' }] },
+      { kind: 'look', kicker: 'Your new office', secs: 3.5, scene: office(next, 'window') },
+      {
+        kind: 'card',
+        kicker: 'Your new office',
+        title: `Stage ${next} begins`,
+        text: next >= 4 ? 'Your own firm. Name it on the docket, and the name goes up in reception.' : 'Your next files are on the docket.',
+        plate: { title: title(next), sub: next >= 4 ? 'Barristers & Solicitors' : PLATE_SUB[path] },
+        secs: 8,
+        scene: office(next, 'door'),
+        music: stageMusic(next),
+      },
+    ],
+  };
 }
 
 /** A seed for the colleagues' results: made once per career, when the first file is picked. */

@@ -16,7 +16,7 @@
 
 import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
-import { officeRoom } from './office-screen.ts';
+import { officeRoom, officeSound } from './office-screen.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
@@ -51,6 +51,8 @@ export interface SceneRequest {
   staff?: string[];
   /** Chambers: a bound volume on the shelves for each judgment. */
   judgments?: Volume[];
+  /** False: leave the sound alone (a promotion or the ending plays its own music). */
+  sound?: false;
 }
 
 /** The room file a request wants: chambers1 to chambers3 (art/office/chambers.py), or the office. */
@@ -134,6 +136,8 @@ export function setScene(req: SceneRequest | null): void {
     host = null;
     return;
   }
+  // Sound plays with or without the 3D room.
+  if (req.sound !== false) officeSound(req.path, req.stage);
   const el = ensureHost();
   if (!wantsLive()) {
     el.classList.add('set--plain');

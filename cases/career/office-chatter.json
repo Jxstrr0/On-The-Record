@@ -1,0 +1,177 @@
+{
+ "about": "Overheard office chatter (docs/SOUND.md, 'Office chatter'; Kelbo approved recording it on 4 December 2026): short lines the people in the player's office say now and then, played quietly at random while the office is on screen. Keys: office.<speaker>.<nn>. at says who is heard where: office-<path>-<stage> for stages 1 to 3, junior for the junior the player hired (stage 3 on), staff for the stage 4 suite staff the player hired. Written to fit any case, so they never contradict the file in play. One take each.",
+ "speakers": {
+  "amadi": {
+   "at": [
+    "office-defence-1",
+    "office-defence-2",
+    "office-defence-3"
+   ],
+   "lines": {
+    "office.amadi.01": "If that's Hugh on line two, I'm in court. I'm always in court.",
+    "office.amadi.02": "Who took my good highlighter? I can see it from here.",
+    "office.amadi.03": "Read it again, slowly. The answer's in the second paragraph.",
+    "office.amadi.04": "No, tell them Thursday. Thursday or nothing."
+   }
+  },
+  "ostrander": {
+   "at": [
+    "office-defence-1",
+    "office-defence-2",
+    "office-defence-3"
+   ],
+   "lines": {
+    "office.ostrander.01": "Has anyone seen my blue binder? About this thick, my name on the spine.",
+    "office.ostrander.02": "Tell the client we'll call back after lunch. A long lunch.",
+    "office.ostrander.03": "Send it to accounts, and copy Celeste. She'll want to complain.",
+    "office.ostrander.04": "Who made this coffee? This is barely coffee."
+   }
+  },
+  "crake": {
+   "at": [
+    "office-crown-1",
+    "office-crown-2",
+    "office-crown-3"
+   ],
+   "lines": {
+    "office.crake.01": "Disclosure goes out Friday. Every page numbered. No exceptions.",
+    "office.crake.02": "Somebody's jammed the photocopier again. I know who you are.",
+    "office.crake.03": "Ask the detective to call me, not email. I want to hear him hesitate.",
+    "office.crake.04": "Order of witnesses on my desk by four, please."
+   }
+  },
+  "vance": {
+   "at": [
+    "office-crown-1",
+    "office-crown-2",
+    "office-crown-3"
+   ],
+   "lines": {
+    "office.vance.01": "Close the door on your way out. Thank you.",
+    "office.vance.02": "Tell the Deputy Attorney General I've read it. That's all he needs to know.",
+    "office.vance.03": "I'll take that call in my office.",
+    "office.vance.04": "Who's in court tomorrow morning? Hands up. Good."
+   }
+  },
+  "kwan": {
+   "at": [
+    "junior"
+   ],
+   "lines": {
+    "office.kwan.01": "Registry says the order's signed. I'll walk over and get it myself.",
+    "office.kwan.02": "Three subpoenas out, two served. The third one's hiding at his sister's.",
+    "office.kwan.03": "Coffee run. Anyone? Last chance.",
+    "office.kwan.04": "That's the wrong court file number. I'll fix it before anyone notices."
+   }
+  },
+  "takeda": {
+   "at": [
+    "junior"
+   ],
+   "lines": {
+    "office.takeda.01": "Found it. Court of Appeal, footnote twelve. You owe me lunch.",
+    "office.takeda.02": "I've tabbed the cross. Yellow is safe, red is dangerous.",
+    "office.takeda.03": "Can someone check my citation? I've read it so often it's stopped being words.",
+    "office.takeda.04": "Printer's out of toner. Again."
+   }
+  },
+  "petrakis": {
+   "at": [
+    "junior"
+   ],
+   "lines": {
+    "office.petrakis.01": "Jury lists came in. I'll go through them tonight.",
+    "office.petrakis.02": "He blinks when he's guessing. Watch the tape again, you'll see it.",
+    "office.petrakis.03": "Quiet, please. I'm listening to the recording.",
+    "office.petrakis.04": "Exhibit stickers are in the top drawer, not the bottom one."
+   }
+  },
+  "saleh": {
+   "at": [
+    "junior"
+   ],
+   "lines": {
+    "office.saleh.01": "Records request is in. They'll say six weeks. I'll have it in two.",
+    "office.saleh.02": "The detective's notes don't match the report. Page four, again.",
+    "office.saleh.03": "Who signed out the evidence log? It's not on the shelf.",
+    "office.saleh.04": "I'm going down to the property room. Back in twenty."
+   }
+  },
+  "brady": {
+   "at": [
+    "junior"
+   ],
+   "lines": {
+    "office.brady.01": "Exhibit list is done. Numbered, cross-referenced, colour-coded.",
+    "office.brady.02": "Are we doing the opening tonight, or first thing? I can do both.",
+    "office.brady.03": "Sorry, sorry. Wrong office. Hi.",
+    "office.brady.04": "Courtroom's booked for nine. I've checked twice."
+   }
+  },
+  "dufort": {
+   "at": [
+    "junior"
+   ],
+   "lines": {
+    "office.dufort.01": "Read it out loud. If it sounds like a textbook, the jury's gone.",
+    "office.dufort.02": "Breathe from here, not from your throat. Again.",
+    "office.dufort.03": "Who wants the last of the banana bread? I'm not taking it home.",
+    "office.dufort.04": "Pause after the date. Let them write it down."
+   }
+  },
+  "duquette": {
+   "at": [
+    "office-crown-3"
+   ],
+   "lines": {
+    "office.duquette.01": "Twelve faces. You don't talk to the room, you talk to each of them.",
+    "office.duquette.02": "Did anyone see the paper this morning? Page three. Page three!",
+    "office.duquette.03": "If I'm late, start without me. Then stop, and wait for me."
+   }
+  },
+  "ishikawa": {
+   "at": [
+    "staff"
+   ],
+   "lines": {
+    "office.ishikawa.01": "One more question. Just one. Then I'll leave the witness alone.",
+    "office.ishikawa.02": "Lorna would have caught that. I caught it. I'm counting that.",
+    "office.ishikawa.03": "Legal Aid called. They've got a file nobody wants. I said we'd look.",
+    "office.ishikawa.04": "I'm in the boardroom if anyone needs me. Please don't need me."
+   }
+  },
+  "abara": {
+   "at": [
+    "staff"
+   ],
+   "lines": {
+    "office.abara.01": "Disclosure came in. Nine boxes. I've already started.",
+    "office.abara.02": "They're burying us in paper. Good. Paper's where they hide things.",
+    "office.abara.03": "Somebody move the dolly. I'm bringing up the rest of the boxes.",
+    "office.abara.04": "That's a settlement offer dressed up as a threat."
+   }
+  },
+  "brandao": {
+   "at": [
+    "staff"
+   ],
+   "lines": {
+    "office.brandao.01": "Talked to the neighbour. She saw more than she told the police.",
+    "office.brandao.02": "Heading out to canvass. If I'm not back by six, I found something.",
+    "office.brandao.03": "Cameras on that block record over every seventy-two hours. We have a day.",
+    "office.brandao.04": "Never trust a timeline that fits too well."
+   }
+  },
+  "halasz": {
+   "at": [
+    "staff"
+   ],
+   "lines": {
+    "office.halasz.01": "Transcript's on your chair. Tabbed, of course.",
+    "office.halasz.02": "The reporter missed a word on page forty. I've marked it.",
+    "office.halasz.03": "Tomorrow's list is up. You're second, after a bail hearing.",
+    "office.halasz.04": "Twenty-two years, and they still spell my name wrong on the door pass."
+   }
+  }
+ }
+}

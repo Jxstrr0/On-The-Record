@@ -1,0 +1,95 @@
+{
+ "about": "Voiced lines for the bench's own world (docs/VOICE.md, 'Bench and courtroom extras'; Kelbo approved recording them on 4 December 2026). Keys are voice file names; library lines have three takes (<key>, <key>.t2, <key>.t3). clerks: one per court, said at the start and end of every sitting (both paths). counsel: the counsel at the table the player sits at as a lawyer, who is someone else when the player is on the bench, by side (crown: the Crown or the plaintiff; defence: the defence or the defendant). asks: what counsel say to the judge at a step-in moment, in every named counsel's voice (stock.<counsel>.bench.<ask>) and the bench counsel's (bench.<side>.<ask>). appeal: the appeal court's answer on the player's judgment. votes: the justices beside the player in the Court of Appeal seat (stock.<justice>.vote.<vote>). Calls ('I call ...') for the bench counsel are built from the cases (bench.<side>.call.<witness id>).",
+ "clerks": {
+  "provincial": {
+   "speaker": "clerk.provincial",
+   "lines": {
+    "open": "Order. All rise. The Provincial Court of Northmark is now in session.",
+    "seated": "Please be seated.",
+    "rise": "All rise.",
+    "recess": "All rise. This court stands in recess.",
+    "adjourn": "All rise. This court is adjourned.",
+    "order": "Order in the court, please."
+   }
+  },
+  "kings-bench": {
+   "speaker": "clerk.kingsbench",
+   "lines": {
+    "open": "Order. All rise. The Court of King's Bench for Northmark is now in session.",
+    "seated": "Please be seated.",
+    "rise": "All rise.",
+    "recess": "All rise. This court stands in recess.",
+    "adjourn": "All rise. This court is adjourned.",
+    "order": "Order in the court, please.",
+    "jury": "All rise for the jury."
+   }
+  },
+  "appeal": {
+   "speaker": "clerk.appeal",
+   "lines": {
+    "open": "Order. All rise. The Court of Appeal for Northmark is now in session.",
+    "seated": "Please be seated.",
+    "rise": "All rise.",
+    "adjourn": "All rise. This court is adjourned."
+   }
+  }
+ },
+ "counsel": {
+  "crown": {
+   "speaker": "bench.crown",
+   "rest": {
+    "crown": "The Crown has nothing further at this stage.",
+    "plaintiff": "The plaintiff has nothing further at this stage."
+   }
+  },
+  "defence": {
+   "speaker": "bench.defence",
+   "rest": {
+    "defence": "The defence has nothing further at this stage.",
+    "defendant": "The defendant has nothing further at this stage."
+   }
+  }
+ },
+ "counselLines": {
+  "object.hearsay": "Objection, Your Honour. Hearsay.",
+  "object.relevance": "Objection, Your Honour. Relevance.",
+  "object.leading": "Objection, Your Honour. Leading.",
+  "object.speculation": "Objection, Your Honour. Speculation.",
+  "noFurther": "Nothing further for this witness."
+ },
+ "asks": {
+  "recess": "Your Honour, may we have a short recess? The witness needs a moment.",
+  "recess2": "Your Honour, I'd ask for one more short break. The witness is still struggling.",
+  "moveOn": "Understood, Your Honour. I'll move on."
+ },
+ "askedBy": [
+  "feist",
+  "haldane",
+  "marr",
+  "crake",
+  "achterberg",
+  "strand",
+  "duquette"
+ ],
+ "appeal": {
+  "speaker": "strathearn",
+  "lines": {
+   "dismissed": "The appeal is dismissed. The judgment below stands.",
+   "harmless": "There was an error at trial, but it could not have changed the result. The appeal is dismissed.",
+   "allowed": "The appeal is allowed. The judgment is set aside, and a new trial is ordered."
+  }
+ },
+ "votes": {
+  "justices": [
+   "holmgren",
+   "kalsi",
+   "ivanova"
+  ],
+  "lines": {
+   "dismiss": "I would dismiss the appeal.",
+   "allow": "I would allow the appeal.",
+   "agree": "I agree with the presiding justice.",
+   "dissent": "With respect, I see it the other way."
+  }
+ }
+}

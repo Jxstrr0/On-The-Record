@@ -7,7 +7,7 @@ import { GROUNDS } from './stock.ts';
 import { TUNING, type StyleTuning } from './tuning.ts';
 import { threshold } from './verdict.ts';
 import type { Effects, Ground, PanelAnswer, PanelQuestion, Party } from './types.ts';
-import type { Trial } from './trial.ts';
+import { pressChance, type Trial } from './trial.ts';
 
 export type OpponentMove =
   | { type: 'ask'; id: string }
@@ -124,7 +124,7 @@ export function chooseOpponentAction(t: Trial, rng: Rng, me: Party = t.opponent)
       if (cost > budget) continue;
       let v = weightedValue(t, me, x.effects, x.kind === 'question' ? ws.credibility / 100 : 1);
       if (x.kind === 'press') {
-        const chance = ws.broken ? 1 : TUNING.press.baseChance + TUNING.press.shakenBonus * (1 - ws.composure / 100);
+        const chance = pressChance(ws);
         v = chance * v - (1 - chance) * v * TUNING.press.backlash;
         if (w.broken && !ws.broken && ws.composure - (x.composure ?? 25) <= 0) v += chance * weightedValue(t, me, w.broken.effects);
         if (w.sympathetic) v -= TUNING.patience.bullying * (st.pressTaste > 1 ? 0.2 : 0.6);

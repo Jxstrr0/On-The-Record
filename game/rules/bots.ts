@@ -11,7 +11,7 @@
 import { weightedValue } from './opponent.ts';
 import { Rng } from './rng.ts';
 import { TUNING } from './tuning.ts';
-import { Trial, type Action, type Choice } from './trial.ts';
+import { Trial, pressChance, type Action, type Choice } from './trial.ts';
 import type { CaseFile, Prep } from './types.ts';
 
 export type Policy = 'expert' | 'average' | 'random' | 'passive';
@@ -115,7 +115,7 @@ function scoreChoice(t: Trial, c: Choice, policy: Policy): number {
     if (!x) return 0;
     let v = weightedValue(t, p, x.effects, x.kind === 'question' ? ws.credibility / 100 : 1);
     if (x.kind === 'press') {
-      const chance = ws.broken ? 1 : TUNING.press.baseChance + TUNING.press.shakenBonus * (1 - ws.composure / 100);
+      const chance = pressChance(ws);
       v = chance * v - (1 - chance) * v * TUNING.press.backlash;
       if (w.broken && !ws.broken && ws.composure - (x.composure ?? 25) <= 0) v += chance * weightedValue(t, p, w.broken.effects);
       if (w.sympathetic) v -= TUNING.patience.bullying * 0.5;

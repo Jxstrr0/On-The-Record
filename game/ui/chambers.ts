@@ -15,6 +15,7 @@ import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
 import { el } from './dom.ts';
 import { setScene } from './scene.ts';
+import { setLoops, setMusic } from '../sound/engine.ts';
 
 /** A case's file, as chambers shows it. */
 export interface BenchBrief {
@@ -48,12 +49,16 @@ export const STANDING_WORD: Record<string, string> = { standing: 'Stands', harml
 const COURT_TAB = ['Provincial', "King's Bench", 'Appeal'];
 
 export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
+  // A judge's chambers: a quiet room and the bench's own theme (the set
+  // leaves the sound alone: `sound: false` below).
+  setLoops(['room.suite']);
+  setMusic('music.bench');
   const { bench, progress: prog } = opts;
   // the chambers of the court the judge sits in now; the camera follows the tab
   const room = Math.min(COURTS.length, Math.max(1, prog.stage));
   const live = settings.view3d;
   const aim = (shot: string): void =>
-    setScene({ room: 'chambers', shot, path: opts.path, stage: room, tallFocus: 0.2, wideFocus: 0.3, mementos: opts.mementos, judgments: opts.judgments.map((court) => ({ court })) });
+    setScene({ room: 'chambers', shot, path: opts.path, stage: room, sound: false, tallFocus: 0.2, wideFocus: 0.3, mementos: opts.mementos, judgments: opts.judgments.map((court) => ({ court })) });
   const t = benchTally(bench);
   const court = COURTS[Math.min(COURTS.length, prog.stage) - 1] ?? COURTS[0];
   const sitting = bench.sitting?.caseId ?? null;

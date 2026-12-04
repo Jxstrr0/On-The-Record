@@ -17,8 +17,10 @@ import { fileURLToPath } from 'node:url';
 /** Cloudflare Web Analytics, the cookieless visit counter (CLAUDE.md, Tech). */
 const COUNTER_SCRIPT = 'https://static.cloudflareinsights.com';
 const COUNTER_REPORT = 'https://cloudflareinsights.com';
-/** The studio's asset host: the recorded voice lines (CLAUDE.md, Tech). */
+/** The studio's asset host: the recorded voice lines, sound effects and music (CLAUDE.md, Tech). */
 const ASSETS = 'https://assets.longlight.games';
+/** The one folder on it the game reads with fetch: effects and room tones decoded for Web Audio (game/sound/engine.ts). */
+const SOUND = `${ASSETS}/ontherecord/sound/`;
 
 /** The sha256 fingerprint of each inline script in the page, in the form the policy wants. */
 export function inlineScriptHashes(html) {
@@ -47,10 +49,11 @@ export function pagePolicy(html) {
     // The 3D kit's textures are pictures made in the browser (blob: and data:).
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    // Voice lines play from the asset host.
+    // Voice lines, effects and music play from the asset host.
     `media-src 'self' blob: ${ASSETS}`,
-    // The game fetches only its own files; blob: and data: are the 3D kit reading its own textures.
-    `connect-src 'self' blob: data: ${COUNTER_REPORT}`,
+    // The game fetches its own files, and its sound folder on the asset host (Web Audio
+    // decodes effects from there); blob: and data: are the 3D kit reading its own textures.
+    `connect-src 'self' blob: data: ${SOUND} ${COUNTER_REPORT}`,
     // The texture transcoder runs in workers the 3D kit builds in the browser (blob:).
     "worker-src 'self' blob:",
     "manifest-src 'self'",

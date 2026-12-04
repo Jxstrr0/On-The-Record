@@ -6,12 +6,16 @@
 //   otr.view3d    "off" plays as text only: no 3D court, office or backdrop
 //   otr.sound     "off" mutes the cast's recorded voices
 //   otr.volume    voice volume, 0 to 100 (default 80)
+//   otr.sfx       sound effects and room tones, 0 to 100 (default 70)
+//   otr.music     music, 0 to 100 (default 50)
 //   otr.textsize  "1", "1.125" or "1.25": the interface's text scale
 //   otr.alllines  "on" shows a scene's lines as one list ("All lines") until switched back
 
 const VIEW_KEY = 'otr.view3d';
 const SOUND_KEY = 'otr.sound';
 const VOLUME_KEY = 'otr.volume';
+const SFX_KEY = 'otr.sfx';
+const MUSIC_KEY = 'otr.music';
 const TEXT_KEY = 'otr.textsize';
 const ALL_LINES_KEY = 'otr.alllines';
 
@@ -29,6 +33,13 @@ function write(key: string, value: string): void {
   } catch {
     // Private mode: the choice holds until the page closes.
   }
+}
+
+/** A 0-100 setting read as 0 to 1, with its default when unset or unreadable. */
+function level(key: string, fallback: number): number {
+  const raw = read(key);
+  const n = raw === null ? fallback : Number(raw);
+  return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) / 100 : fallback / 100;
 }
 
 /** The text sizes on offer, as a scale of the normal size. */
@@ -60,6 +71,20 @@ export const settings = {
   },
   set volume(v: number) {
     write(VOLUME_KEY, String(Math.round(Math.min(1, Math.max(0, v)) * 100)));
+  },
+  /** Sound effects and room tones, 0 to 1. */
+  get sfx(): number {
+    return level(SFX_KEY, 70);
+  },
+  set sfx(v: number) {
+    write(SFX_KEY, String(Math.round(Math.min(1, Math.max(0, v)) * 100)));
+  },
+  /** Music, 0 to 1. */
+  get music(): number {
+    return level(MUSIC_KEY, 50);
+  },
+  set music(v: number) {
+    write(MUSIC_KEY, String(Math.round(Math.min(1, Math.max(0, v)) * 100)));
   },
   /** Scenes read as one list ("All lines") rather than a line at a time. */
   get allLines(): boolean {

@@ -210,6 +210,14 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .issue__top { display: flex; justify-content: space-between; font-size: 0.9rem; }
 .issue__name { font-weight: 700; }
 .issue__from { margin: 0.2rem 0 0; font-size: 0.78rem; color: var(--muted); }
+/* The issue's plain question, under its name (player experience suggestion 4). */
+.issue__q { margin: 0.1rem 0 0.25rem; font-size: 0.82rem; font-style: italic; }
+.board__themes { margin: 0.4rem 0 0; font-size: 0.82rem; }
+/* Who's who: everyone met so far and their role (game/ui/roles.ts). */
+.whos__list { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 0.2rem 0.8rem; margin: 0.2rem 0 0; font-size: 0.84rem; }
+.whos__list dt { font-weight: 600; }
+.whos__list dd { margin: 0; color: var(--set-muted, var(--muted)); }
+.casefile + .whos { margin-top: 0.4rem; }
 .issue--proved .issue__val { color: var(--accent); }
 .issue--doubt .issue__val { color: var(--accent-2); }
 .meter {
@@ -1193,6 +1201,10 @@ html.has-set #app { position: relative; z-index: 1; }
 .say__name--me { background: var(--ll-lilac); }
 .say__text { margin: 0; font-size: 1.08rem; line-height: 1.45; min-height: 3em; cursor: pointer; }
 .say__text:empty { display: none; }
+/* Who's speaking, on their first line (game/ui/roles.ts). */
+.say__role { margin: 0; font-size: 0.78rem; color: var(--set-muted); letter-spacing: 0.02em; }
+.say__role:empty { display: none; }
+.say__all-role { color: var(--set-muted); font-size: 0.85em; }
 .say__all { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; max-height: 40svh; overflow-y: auto; overscroll-behavior: contain; font-size: 0.92rem; }
 .say__all:empty { display: none; }
 .say__bar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
@@ -1438,11 +1450,14 @@ html.has-set #app { position: relative; z-index: 1; }
 .strip__val { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; color: var(--set-muted); }
 .strip__delta { min-width: 0; text-align: left; }
 .strip__delta .delta { margin: 0; }
+/* The plain question, while the trial opens: its own row under the issue. */
+.strip__q { grid-column: 1 / -1; margin: -0.15rem 0 0.15rem; font-size: 0.74rem; font-style: italic; color: var(--set-muted); line-height: 1.25; }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   .strip { flex: 1 1 18rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.35rem 0.9rem; }
   .strip__item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.25rem 0.35rem; min-width: 0; }
   .strip__item .meter { grid-column: 1 / -1; grid-row: 2; }
   .strip__delta:empty { display: none; }
+  .strip__q { grid-row: 3; margin: 0; }
 }
 .issue--proved .strip__val { color: var(--ll-lilac); font-weight: 700; }
 .meter--strip { height: 5px; border-radius: 3px; overflow: visible; }
@@ -1921,3 +1936,60 @@ html.has-set #app { position: relative; z-index: 1; }
 .bench-stamp--overturned { color: #c9ccd1; }
 .bench-list { display: grid; gap: 0.3rem; margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: 0.86rem; }
 .bench-list__why { display: block; color: var(--set-muted); font-size: 0.82rem; }
+
+/* Each chair's own career on the path cards (player experience suggestion 5). */
+.path-card__saved { font-size: 0.85rem; font-weight: 600; margin-top: 0.3rem; color: var(--ll-ivory); }
+.panel__warn .row { flex-wrap: wrap; gap: 0.5rem; }
+
+/* From stage 2 the objection stop folds into the line (suggestion 1): Next beside Object. */
+.moves__fold { display: grid; grid-template-columns: 2fr 1fr; gap: 0.5rem; }
+.moves__fold .btn { min-height: 2.9rem; font-size: 1.05rem; }
+.moves__object { border-color: var(--ll-clay); color: var(--ll-ivory); font-weight: 700; }
+
+/* ---- Moments: stage reviews and the ending as scenes (suggestion 3, game/ui/moment.ts) ---- */
+.moment { display: flex; flex-direction: column; }
+.moment__top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex: none; }
+.moment__kicker {
+  padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-edge);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ll-lilac);
+}
+.moment__skip {
+  min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--glass-edge);
+  background: var(--glass); color: var(--set-text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.moment__skip:focus-visible { outline: 3px solid var(--ll-lilac); outline-offset: 2px; }
+.moment__box {
+  position: relative; flex: none; display: grid; gap: 0.45rem; width: 100%; max-width: 46rem; margin: 0.8rem auto 0;
+  padding: 1.15rem 1rem 0.75rem; animation: moment-in 0.45s ease-out;
+}
+.moment__box[hidden] { display: none; }
+.moment__box--card { padding-top: 0.9rem; }
+.moment__title { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); line-height: 1.1; }
+.moment__text { margin: 0; color: var(--set-muted); line-height: 1.5; }
+.moment__count { font-size: 0.78rem; color: var(--set-muted); }
+.moment__box--credits { max-height: 70svh; grid-template-rows: 1fr auto; }
+.moment__scroll { overflow-y: auto; overscroll-behavior: contain; max-height: 58svh; padding-right: 0.3rem; }
+.moment__roll { display: grid; gap: 1.1rem; padding: 0.4rem 0 2rem; }
+.moment__roll .credits__game { font-size: 1.6rem; }
+.moment__end { padding-top: 1rem; }
+/* The name on the door: a brass plate over the door shot. */
+.moment__plate {
+  position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%) scale(0.96);
+  display: grid; justify-items: center; gap: 0.15rem; min-width: min(78vw, 20rem); padding: 0.85rem 1.4rem;
+  border-radius: 6px; border: 1px solid rgb(90 62 26 / 0.8);
+  background: linear-gradient(160deg, #e9cf8f, #b98a3c 45%, #d9b46a 70%, #8f6826);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  color: #2b1d08; text-align: center; opacity: 0; transition: opacity 0.9s ease, transform 0.9s ease;
+  pointer-events: none;
+}
+.moment__plate--in { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.moment__plate[hidden] { display: none; }
+.moment__plate-title { font-size: clamp(1.2rem, 4.5vw, 1.7rem); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.moment__plate-sub { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.moment { position: relative; }
+@keyframes moment-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .moment__box { animation: none; }
+  .moment__plate { transition: none; }
+}
+.home__menu > .menu__switch { grid-column: 1 / -1; }

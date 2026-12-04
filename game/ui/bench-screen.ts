@@ -15,10 +15,13 @@ import { BENCH_SPEAKER, type Choice, type Trial, type TrialEvent } from '../rule
 import type { CaseFile, Ground, Party } from '../rules/types.ts';
 import type { Strength } from '../rules/appeal.ts';
 import { el } from './dom.ts';
+import { roleOf } from './roles.ts';
 import { CourtStage } from './court-stage.ts';
 import { backdrop, STANDING_WORD } from './chambers.ts';
 import { gapLift, trialGap } from './play.ts';
 import { setScene } from './scene.ts';
+import { playInTurn, playTake } from '../voice/player.ts';
+import { ASK_TEXT, appealKey, appealResult, askKey, benchSide, voteKeys } from '../voice/extras.ts';
 
 export interface BenchScreenOptions {
   sitting: BenchSitting;
@@ -66,6 +69,10 @@ export class BenchScreen {
   private drawer: 'book' | 'log' | null = null;
   /** The verdict phase's page is open (findings, charge or vote), and what's ticked so far. */
   private deciding = false;
+  /** The result has been read out (it reads once, however often the page draws). */
+  private resultSaid = false;
+  /** The step-in moment counsel last asked aloud (so a redraw doesn't ask again). */
+  private asked: string | null = null;
   private draft: Draft = {};
   private charge = new Set<InstructionId>();
   /** The trial's verdict is playing in court before the result page. */
@@ -365,8 +372,14 @@ export class BenchScreen {
     text.addEventListener('click', () => this.stage?.skip());
     const next = this.button('Next ›', () => this.stage?.skip(), 'say__next');
     const skip = this.button(this.s.trial.state.verdict ? 'Skip to the verdict' : 'Skip to my call', () => this.stage?.skipAll(), 'say__tool');
+    // Who they are, under the name, on each person's first line (game/ui/roles.ts).
+    const log = this.s.trial.state.log;
+    const at = log.indexOf(e);
+    const first = e.kind === 'line' && !me && at >= 0 && !log.slice(0, at).some((x) => x.kind === 'line' && x.speaker === e.speaker);
+    const role = first ? roleOf(this.c, e.speaker ?? '') : '';
     node.replaceChildren(
       el('span', { class: `say__name${me ? ' say__name--me' : ''}` }, plate),
+      role ? el('p', { class: 'say__role' }, role) : '',
       text,
       busy ? el('div', { class: 'say__bar' }, skip, el('span', { class: 'say__actions' }, next)) : '',
     );
@@ -419,6 +432,7 @@ export class BenchScreen {
         } else if (step.kind === 'recess') {
           head = 'A recess?';
           note = [`${counselName(c, step.party, this.panel)} asks for a short recess for the witness. Each side gets one when a witness is rattled.`];
+          this.askAloud(t, step.party, step.allowed ? 'recess' : 'recess2');
         } else if (step.kind === 'warn') {
           head = 'The witness steps down';
           note = ['Warn counsel who keep asking improper questions that nobody objects to. Warning a side that hasn’t can be appealed.'];
@@ -606,6 +620,16 @@ export class BenchScreen {
     return submit;
   }
 
+  /** Counsel ask for the moment out loud, in their own voice (the player's old table: the bench counsel's). */
+  private askAloud(t: Trial, party: Party, ask: keyof typeof ASK_TEXT): void {
+    const id = `${t.state.log.length}:${ask}`;
+    if (this.asked === id) return;
+    this.asked = id;
+    const c = this.c;
+    const speaker = party === c.playerParty ? c.counsel.player : c.counsel.opponent;
+    playTake(askKey(speaker, ask, party === c.playerParty ? benchSide(c.playerParty) : undefined));
+  }
+
   // ---- The result ------------------------------------------------------------------
 
   private renderResult(): void {
@@ -629,6 +653,13 @@ export class BenchScreen {
         el('p', { class: 'chambers__sub' }, `${sc.points} points`),
       ),
     );
+    if (!this.resultSaid) {
+      this.resultSaid = true;
+      // Read out: the other justices' votes in the player's own court, or the
+      // appeal court's answer on the player's judgment.
+      if (this.panel && v?.panel) playInTurn(voteKeys(v.panel.votes, c.judge.id, v.panel.dissent ?? null));
+      else if (appeal) playTake(appealKey(appealResult(appeal)));
+    }
     if (this.panel) {
       const votes = v?.panel?.votes ?? {};
       parts.push(

@@ -158,6 +158,68 @@ def face_targets(seed: str, strength: float) -> list[tuple[str, float]]:
     return picks
 
 
+# A pool body's identity shapes: a few face shapes that change who the face
+# is, not what it's doing. The game mixes them per character (seeded by the
+# character's id, game/render/person.ts `identityWeights`), so the people who
+# share a pool body each get a face of their own. Each shape is a few of
+# MakeHuman's sliders together, at these weights at full strength; the game
+# also runs them backwards (a weight below 0 gives the opposite face), as far
+# as each shape's range: a narrow jaw and a weak chin turn odd quickly, so
+# those go only halfway that way, and thinner lips part the mouth, so they go
+# less than half.
+# Nothing here moves the eyes themselves (the eyeballs aren't refitted); the
+# one head shape (squarer, or run backwards, rounder) moves the hair a little,
+# and the hair is refitted to it like every face shape.
+IDENTITY = (
+    ("ID_01_NoseSize", (-1.0, 1.0), (("nose", "nose-scale-horiz", 0.9), ("nose", "nose-scale-vert", 0.6), ("nose", "nose-volume", 0.7), ("nose", "nose-nostrils-width", 0.6))),
+    ("ID_02_NoseProfile", (-1.0, 1.0), (("nose", "nose-hump", 1.0), ("nose", "nose-scale-depth", 0.6), ("nose", "nose-point-width", 0.45))),
+    ("ID_03_Lips", (-0.4, 1.0), (("mouth", "mouth-upperlip-volume", 1.0), ("mouth", "mouth-lowerlip-volume", 1.0), ("mouth", "mouth-scale-horiz", 0.45))),
+    ("ID_04_Jaw", (-0.5, 1.0), (("chin", "chin-width", 1.0), ("chin", "chin-bones", 1.0))),
+    ("ID_05_Chin", (-0.5, 1.0), (("chin", "chin-prominent", 0.85), ("chin", "chin-height", 0.4))),
+    ("ID_06_Cheeks", (-1.0, 1.0), (("cheek", "cheek-bones", 1.0), ("cheek", "cheek-volume", 0.4))),
+    ("ID_07_Brows", (-1.0, 1.0), (("eyebrows", "eyebrows-angle", 0.9), ("eyebrows", "eyebrows-trans-down-up", 0.6))),
+    ("ID_08_Midface", (-1.0, 1.0), (("nose", "nose-trans-down-up", 0.6), ("mouth", "mouth-trans-down-up", 0.6))),
+    ("ID_09_FaceShape", (-1.0, 1.0), (("head", "head-square", 0.45),)),
+)
+
+
+def identity_targets(parts: tuple) -> list[tuple[str, float]]:
+    """[(target file under targets/, weight)] for one identity shape: each
+    slider's positive end (both sides for a left-and-right slider)."""
+    table = json.loads(data("targets/target.json").read_text())
+    out: list[tuple[str, float]] = []
+    for group, prefix, weight in parts:
+        cat = next(c for c in table[group]["categories"] if c["name"].startswith(prefix))
+        if "opposites" not in cat:  # a one-way slider (the head shapes)
+            names = [cat["targets"][0]]
+        elif cat["has_left_and_right"]:
+            names = [cat["opposites"]["positive-left"], cat["opposites"]["positive-right"]]
+        else:
+            names = [cat["opposites"]["positive-unsided"]]
+        out += [(f"{group}/{n}.target.gz", weight) for n in names]
+    return out
+
+
+def add_identity_shapes(human: bpy.types.Object) -> list[str]:
+    """Add the IDENTITY shapes to the body as shape keys (after the face
+    shapes, all at 0). Returns their names."""
+    keys = human.data.shape_keys.key_blocks
+    for kb in list(keys)[1:]:
+        kb.value = 0.0
+    names = []
+    for name, _range, parts in IDENTITY:
+        loaded = []
+        for path, weight in identity_targets(parts):
+            kb = TargetService.load_target(human, str(data("targets/" + path)), weight=weight, name=f"_part_{len(loaded)}")
+            loaded.append(kb.name)
+        human.shape_key_add(name=name, from_mix=True)
+        for n in loaded:
+            human.shape_key_remove(keys[n])
+        keys[name].value = 0.0
+        names.append(name)
+    return names
+
+
 # The gown (build.add_robe) on the game-engine skeleton: the same parts as
 # Rocketbox's under MakeHuman's bone names.
 ROBE_RIG = {
@@ -192,7 +254,7 @@ def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, p
     human = make_body(pid, spec)
     rig = human.parent
     proxies = dress(human, spec)
-    morphs = add_face_shapes(human, proxies, build.BACKGROUND_KEEP if background else build.KEEP)
+    morphs = add_face_shapes(human, proxies, build.BACKGROUND_KEEP if background else build.KEEP, identity=bool(pool) and not background)
     for role, o in proxies.items():
         if role.startswith("clothes:") and COMMUNITY.get(role[8:], {}).get("part") in ("top", "bottom", "suit", "coat"):
             tuck(o, human, gap=0.004, below=True)
@@ -382,10 +444,12 @@ def eye_bones(rig: bpy.types.Object, eyes: bpy.types.Object) -> None:
         g.add(ids, 1.0, "REPLACE")
 
 
-def add_face_shapes(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], keep: list[str]) -> list[str]:
+def add_face_shapes(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], keep: list[str],
+                    identity: bool = False) -> list[str]:
     """Load MakeHuman's visemes and ARKit face units, keep the ones the game
     drives under the game's names, and give the brows, lashes and hair the
-    same shapes by refitting them to the face in each one."""
+    same shapes by refitting them to the face in each one. identity: a pool
+    body, which also gets the IDENTITY shapes."""
     FaceService.load_targets(human, load_microsoft_visemes=False, load_meta_visemes=True, load_arkit_faceunits=True)
     keys = human.data.shape_keys.key_blocks
     wanted = {mh_shape_name(n): n for n in keep}
@@ -398,6 +462,8 @@ def add_face_shapes(human: bpy.types.Object, proxies: dict[str, bpy.types.Object
     for kb in list(keys)[1:]:
         kb.name = wanted[kb.name]
         kb.value = 0.0
+    if identity:
+        add_identity_shapes(human)
     morphs = [kb.name for kb in keys][1:]
     # Every proxy that sits on the face follows it.
     followers = [proxies[r] for r in ("eyebrows", "eyelashes", "teeth", "tongue", "hair") if r in proxies]
@@ -891,6 +957,10 @@ def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list
         "bones": {"head": "head", "neck": "neck_01", "leftEye": "eye_l", "rightEye": "eye_r", "spine": "spine_03"},
         **({"robe": robe.name} if robe else {}),
         **({"looks": looks} if looks else {}),
+        # the identity shapes the game mixes per character (IDENTITY)
+        # and how far each may go either way ([low, high], low below 0)
+        **({"identity": [m for m in morphs if m.startswith("ID_")],
+            "identityRange": [list(r) for n, r, _ in IDENTITY if n in morphs]} if any(m.startswith("ID_") for m in morphs) else {}),
         **({"background": True} if background else {}),
     }
     (OUT / f"{pid}.json").write_text(json.dumps(manifest, indent=2) + "\n")
