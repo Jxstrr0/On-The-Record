@@ -69,6 +69,8 @@ export class CourtView {
   private resize: ResizeObserver;
   private disposed = false;
   private tmp = new THREE.Vector3();
+  /** Seconds since the view opened, for the glances. */
+  private time = 0;
   /** How far the shot's subject is lifted on tall screens, clear of the trial's panels (0 = as designed). */
   private lift = 0;
 
@@ -298,7 +300,8 @@ export class CourtView {
     this.camera.updateProjectionMatrix();
   }
 
-  /** Who each person looks at: the speaker, or the witness, or the judge. */
+  /** Who each person looks at: the speaker, or the witness, or the judge,
+   *  and now and then someone else for a moment (see glance). */
   private aimEyes(): void {
     const judge = this.people.get(this.opts.judge);
     const stand = this.stand ? this.people.get(this.stand) : undefined;
@@ -309,12 +312,45 @@ export class CourtView {
       if (speaker && speaker !== p) look = speaker;
       else if (id === this.stand) look = this.people.get(this.questioner() ?? '') ?? judge;
       else look = stand ?? judge;
+      look = this.glance(id, p === speaker) ?? look;
       if (!look || look === p) {
         p.lookAt = null;
         continue;
       }
       p.lookAt = (p.lookAt ?? new THREE.Vector3()).copy(look.headPosition(this.tmp));
     }
+  }
+
+  /** Each person's glances: who they're glancing at, until when, and when
+   *  the next one comes. */
+  private glances = new Map<string, { at: string | null; until: number; next: number }>();
+
+  /** Now and then a person looks at someone else for a second or two (the
+   *  judge, a counsel, the witness), then back: a room where everyone
+   *  stares at one face looks like waxworks. Whoever is speaking glances
+   *  less often, at the judge or the jury. Only people who matter to the
+   *  hearing are glanced at, never off into space: a juror looking away is
+   *  how the jury shows boredom (Person.react 'restless'). */
+  private glance(id: string, speaking: boolean): Person | undefined {
+    let g = this.glances.get(id);
+    if (!g) {
+      g = { at: null, until: 0, next: this.time + 3 + Math.random() * 10 };
+      this.glances.set(id, g);
+    }
+    if (this.time >= g.next) {
+      const pick = speaking
+        ? [this.opts.judge, ...this.jurorIds()]
+        : [this.opts.judge, this.opts.counsel.crown, this.opts.counsel.defence, this.stand];
+      const choices = pick.filter((c): c is string => !!c && c !== id && c !== this.speaker && !!this.people.get(c)?.body.parent);
+      g.at = choices[Math.floor(Math.random() * choices.length)] ?? null;
+      g.until = this.time + 0.8 + Math.random() * 1.7;
+      g.next = g.until + (speaking ? 8 : 5) + Math.random() * 10;
+    }
+    return this.time < g.until && g.at ? this.people.get(g.at) : undefined;
+  }
+
+  private jurorIds(): string[] {
+    return [...this.seats.values()].filter(isJuror).map((s) => s.castId);
   }
 
   /** The counsel who last spoke, as the witness's questioner. */
@@ -329,6 +365,7 @@ export class CourtView {
       if (this.disposed) return;
       this.timer.update();
       const dt = Math.min(this.timer.getDelta(), 0.1);
+      this.time += dt;
       this.aimEyes();
       for (const p of this.people.values()) if (p.body.parent) p.update(dt);
       this.renderer.render(this.scene, this.camera);
