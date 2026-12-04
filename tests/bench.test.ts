@@ -4,13 +4,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AGREED, BURDEN, BenchSitting, backed, benchable, benchPrep, chargeErrors, pendingRuling, sitCase, type Finding } from '../game/rules/bench.ts';
+import { AGREED, BURDEN, BenchSitting, backed, benchable, benchPrep, chargeErrors, fairnessCount, pendingRuling, sitCase, stepInErrors, type Finding } from '../game/rules/bench.ts';
 import { accusedTestified, chargeJury, instructions, needed, WRONG, type InstructionId } from '../game/rules/charge.ts';
 import { juryVerdict } from '../game/rules/jury.ts';
 import { playTrial } from '../game/rules/bots.ts';
 import { expand } from '../game/rules/shared.ts';
 import { validateCase } from '../game/rules/validate.ts';
-import { BENCH_SPEAKER } from '../game/rules/trial.ts';
+import { BENCH_SPEAKER, type StepChoice, type Trial } from '../game/rules/trial.ts';
 import { TUNING } from '../game/rules/tuning.ts';
 import { threshold } from '../game/rules/verdict.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
@@ -26,13 +26,41 @@ const load = (id: string): CaseFile => {
   return c;
 };
 
+/** The right call on a moment to step in. */
+function rightStep(t: Trial): StepChoice {
+  const step = t.state.bench!.step!;
+  if (step.kind === 'move-on') return step.should ? 'move-on' : 'let-go';
+  if (step.kind === 'recess') return step.allowed ? 'grant' : 'refuse';
+  const p = step.qualify[0];
+  return p ? (p === 'claim' ? 'warn-claim' : 'warn-defence') : 'carry-on';
+}
+
+/** Make the right call on every moment to step in, until something else is waiting. */
+function stepRight(s: BenchSitting): void {
+  while (s.trial.prompt === 'step-in') {
+    s.trial.act({ type: 'step-in', choice: rightStep(s.trial) });
+    s.update();
+  }
+}
+
+/** Rule right and step in right on everything, until the trial wants something else. */
+function settle(s: BenchSitting): void {
+  for (;;) {
+    stepRight(s);
+    if (s.trial.prompt !== 'ruling') return;
+    s.trial.act({ type: 'rule', sustain: pendingRuling(s.trial)!.right });
+    s.update();
+  }
+}
+
 /** Sit a case until the first objection, ruling right on every motion. */
 function toFirstRuling(c: CaseFile, maxSeeds = 60): BenchSitting | null {
   for (let i = 0; i < maxSeeds; i++) {
     const s = new BenchSitting(c, `first-${i}`);
     for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
-    const t = s.startTrial();
-    if (t.prompt === 'ruling') return s;
+    s.startTrial();
+    stepRight(s);
+    if (s.trial.prompt === 'ruling') return s;
   }
   return null;
 }
@@ -41,11 +69,8 @@ function toFirstRuling(c: CaseFile, maxSeeds = 60): BenchSitting | null {
 function toFindings(c: CaseFile, seed: string): BenchSitting {
   const s = new BenchSitting(c, seed);
   for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
-  const t = s.startTrial();
-  while (t.prompt === 'ruling') {
-    t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
-    s.update();
-  }
+  s.startTrial();
+  settle(s);
   return s;
 }
 
@@ -82,7 +107,9 @@ describe('bench mode', () => {
     for (const c of cases) {
       for (const seed of ['a', 'b']) {
         const s = sitCase(c, seed, 'perfect');
-        expect(s.errors(), c.id).toEqual([]);
+        // (Right step-ins can still pile up against one side: see 'the fairness count'.)
+        expect(s.errors().filter((e) => e.kind !== 'unfair-trial'), c.id).toEqual([]);
+        if (s.errors().length) continue;
         expect(s.rulings().every((r) => r.right), c.id).toBe(true);
         expect(s.state.score?.standing, c.id).toBe('standing');
       }
@@ -170,20 +197,24 @@ describe('bench mode', () => {
     // The same sitting, stopped after its first ruling and rebuilt from a copy of its state.
     const s = new BenchSitting(c, 'saved');
     for (const m of s.unruled()) s.ruleMotion(m.id, whole.state.motions.find((x) => x.id === m.id)?.granted ?? false);
-    const t = s.startTrial();
+    s.startTrial();
+    // Replay the whole sitting's calls in order: its rulings and its step-ins.
     const calls = (whole.state.trial?.bench?.rulings ?? []).map((r) => r.sustained);
+    const steps = (whole.state.trial?.bench?.stepIns ?? []).map((x) => x.choice);
     let i = 0;
+    let j = 0;
+    const next = (x: BenchSitting): boolean => {
+      const p = x.trial.prompt;
+      if (p === 'ruling') x.trial.act({ type: 'rule', sustain: calls[i++] as boolean });
+      else if (p === 'step-in') x.trial.act({ type: 'step-in', choice: steps[j++] as StepChoice });
+      else return false;
+      x.update();
+      return true;
+    };
     let copy: BenchSitting | null = null;
-    while (t.prompt === 'ruling' && !copy) {
-      t.act({ type: 'rule', sustain: calls[i++] as boolean });
-      s.update();
-      copy = new BenchSitting(c, 'saved', JSON.parse(JSON.stringify(s.state)));
-    }
+    while (!copy && next(s)) copy = new BenchSitting(c, 'saved', JSON.parse(JSON.stringify(s.state)));
     const go = copy ?? s;
-    while (go.trial.prompt === 'ruling') {
-      go.trial.act({ type: 'rule', sustain: calls[i++] as boolean });
-      go.update();
-    }
+    while (next(go));
     if (go.trial.prompt === 'charge') go.charge(whole.state.charge ?? []);
     go.update();
     expect(go.state.trial?.verdict).toEqual(whole.state.trial?.verdict);
@@ -214,7 +245,7 @@ describe('bench mode', () => {
       const j = new BenchSitting(jury, 'wait');
       for (const m of j.unruled()) j.ruleMotion(m.id, backed(m));
       const t = j.startTrial();
-      while (t.prompt === 'ruling') t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
+      settle(j);
       expect(t.prompt).toBe('charge');
       expect(() => j.find([])).toThrow();
       j.charge([...needed(jury, t.state)]);
@@ -434,10 +465,7 @@ describe('the jury charge (bench mode step 3)', () => {
     const s = new BenchSitting(c, seed);
     for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
     const t = s.startTrial();
-    while (t.prompt === 'ruling') {
-      t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
-      s.update();
-    }
+    settle(s);
     expect(t.prompt, c.id).toBe('charge');
     return s;
   }
@@ -598,5 +626,132 @@ describe('the jury charge (bench mode step 3)', () => {
     };
     expect(tally('careful')).toBeGreaterThan(0.6);
     expect(tally('random')).toBeLessThan(0.2);
+  });
+});
+
+describe('running the courtroom (bench mode step 4)', () => {
+  type Kind = 'move-on' | 'recess' | 'warn';
+  /**
+   * Sit cases, ruling and stepping in right, until a moment of this kind
+   * comes up that `want` accepts. Returns the sitting paused on it.
+   */
+  function toMoment(kind: Kind, want: (s: BenchSitting) => boolean = () => true): BenchSitting {
+    for (const c of cases) {
+      for (const seed of ['m1', 'm2', 'm3', 'm4']) {
+        const s = new BenchSitting(c, seed);
+        for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
+        const t = s.startTrial();
+        for (let guard = 0; guard < 500; guard++) {
+          if (t.prompt === 'step-in') {
+            if (t.state.bench!.step!.kind === kind && want(s)) return s;
+            t.act({ type: 'step-in', choice: rightStep(t) });
+          } else if (t.prompt === 'ruling') {
+            t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
+          } else break;
+          s.update();
+        }
+      }
+    }
+    throw new Error(`no ${kind} moment found`);
+  }
+  const step = (s: BenchSitting) => s.trial.state.bench!.step!;
+
+  it('pauses for every kind of step-in, with the choices each one offers', () => {
+    const labels = (s: BenchSitting): string[] => s.trial.choices().map((x) => (x.action as { choice: string }).choice);
+    expect(labels(toMoment('move-on'))).toEqual(['move-on', 'let-go']);
+    expect(labels(toMoment('recess'))).toEqual(['grant', 'refuse']);
+    expect(labels(toMoment('warn'))).toEqual(['carry-on', 'warn-claim', 'warn-defence']);
+    const s = toMoment('move-on');
+    expect(() => s.trial.act({ type: 'step-in', choice: 'grant' })).toThrow('Move on, or let it go');
+    const done = sitCase(cases[0]!, 'done', 'perfect');
+    expect(() => done.trial.act({ type: 'step-in', choice: 'carry-on' })).toThrow('No moment to step in');
+  });
+
+  it('"Move on" cuts the question off; letting it go lets counsel ask it', () => {
+    const a = toMoment('move-on');
+    const { id } = step(a) as { id: string };
+    const stand = a.trial.state.stand!;
+    a.trial.act({ type: 'step-in', choice: 'move-on' });
+    a.update();
+    expect(a.trial.state.record.some((r) => r.endsWith(`:${id}`))).toBe(false);
+    expect(a.trial.state.witnesses[stand]!.used).toContain(id);
+    expect(a.trial.state.log.some((e) => e.speaker === BENCH_SPEAKER && e.text === 'Move on, Counsel.')).toBe(true);
+    const b = toMoment('move-on');
+    const other = (step(b) as { id: string }).id;
+    b.trial.act({ type: 'step-in', choice: 'let-go' });
+    expect(b.trial.state.log.some((e) => e.lineId && b.c.witnesses.some((w) => [...w.direct, ...w.cross].some((q) => q.id === other && q.lines[0] === e.lineId)))).toBe(true);
+  });
+
+  it('cutting off a line that was going somewhere is an error against the side asking', () => {
+    const s = toMoment('move-on', (x) => !(step(x) as { should: boolean }).should);
+    const { asker, id } = step(s) as { asker: 'claim' | 'defence'; id: string };
+    s.trial.act({ type: 'step-in', choice: 'move-on' });
+    s.update();
+    const e = s.errors().find((x) => x.kind === 'cut-off');
+    expect(e).toMatchObject({ kind: 'cut-off', against: asker, item: id });
+    settle(s);
+    if (s.trial.prompt === 'findings') s.find(soundFindings(s));
+    if (s.trial.prompt === 'charge') s.charge([...needed(s.c, s.trial.state)]);
+    expect(s.state.score!.stepInsRight).toBeLessThan(s.state.score!.stepIns);
+  });
+
+  it('a recess the rules allow is granted; refusing it, or granting a second, is an error', () => {
+    const a = toMoment('recess', (x) => (step(x) as { allowed: boolean }).allowed);
+    const owner = (step(a) as { party: 'claim' | 'defence' }).party;
+    a.trial.act({ type: 'step-in', choice: 'refuse' });
+    a.update();
+    expect(a.errors().find((e) => e.kind === 'recess-refused')).toMatchObject({ against: owner });
+    expect(a.trial.state.recessUsed[owner]).toBe(false);
+    const b = toMoment('recess', (x) => (step(x) as { allowed: boolean }).allowed);
+    const p = (step(b) as { party: 'claim' | 'defence' }).party;
+    b.trial.act({ type: 'step-in', choice: 'grant' });
+    b.update();
+    expect(b.trial.state.recessUsed[p]).toBe(true);
+    expect(b.errors().filter((e) => e.kind.startsWith('recess'))).toEqual([]);
+    const c = toMoment('recess', (x) => !(step(x) as { allowed: boolean }).allowed);
+    const q = (step(c) as { party: 'claim' | 'defence' }).party;
+    c.trial.act({ type: 'step-in', choice: 'grant' });
+    c.update();
+    expect(c.errors().find((e) => e.kind === 'recess-granted')).toMatchObject({ against: q === 'claim' ? 'defence' : 'claim' });
+  });
+
+  it('a warned side asks no more improper questions; a warning without cause is an error', () => {
+    const s = toMoment('warn', (x) => (step(x) as { qualify: string[] }).qualify.length === 0);
+    s.trial.act({ type: 'step-in', choice: 'warn-defence' });
+    s.update();
+    expect(s.errors().find((e) => e.kind === 'warned-without-cause')).toMatchObject({ against: 'defence' });
+    expect(s.trial.state.bench!.warned).toEqual(['defence']);
+    const before = s.trial.state.log.length;
+    settle(s);
+    const asked = s.trial.state.log.slice(before).filter((e) => e.kind === 'line' && e.lineId);
+    const improper = new Set(s.c.witnesses.flatMap((w) => (w.calledBy === 'defence' ? w.direct : w.cross)).filter((q) => q.objection).map((q) => q.lines[0]));
+    expect(asked.filter((e) => improper.has(e.lineId!))).toEqual([]);
+  });
+
+  it('the fairness count: too many step-ins against one side is a ground of its own', () => {
+    const s = sitCase(load('c3-07b-one-punch'), 'fair', 'perfect');
+    const t = JSON.parse(JSON.stringify(s.state.trial)) as NonNullable<typeof s.state.trial>;
+    const cut = (against: 'claim' | 'defence') => ({ kind: 'move-on' as const, choice: 'move-on' as const, right: true, against, item: 'x', witness: 'y' });
+    t.bench!.stepIns = [...Array(5)].map(() => cut('claim')).concat([cut('defence')]);
+    expect(fairnessCount(t)).toEqual({ claim: 5, defence: 1 });
+    expect(stepInErrors(t)).toEqual([{ kind: 'unfair-trial', against: 'claim' }]);
+    t.bench!.stepIns = [...Array(5)].map(() => cut('claim')).concat([cut('defence'), cut('defence'), cut('defence')]);
+    expect(stepInErrors(t)).toEqual([]);
+    // Staying out, or granting a recess the rules allow, goes on nobody's count.
+    t.bench!.stepIns = [{ kind: 'recess', choice: 'grant', right: true, against: null }, { kind: 'warn', choice: 'carry-on', right: true, against: null }];
+    expect(fairnessCount(t)).toEqual({ claim: 0, defence: 0 });
+  });
+
+  it('a perfect judge makes every call right; a career trial never pauses to step in', () => {
+    let moments = 0;
+    for (const c of cases.slice(0, 20)) {
+      const s = sitCase(c, 'calls', 'perfect');
+      moments += s.state.score!.stepIns;
+      expect(s.state.score!.stepInsRight, c.id).toBe(s.state.score!.stepIns);
+    }
+    expect(moments).toBeGreaterThan(40);
+    const c = load('d1-01-porch-light');
+    const t = playTrial(c, benchPrep(c, 'career'), 'career', 'average');
+    expect(t.state.log.some((e) => e.text === 'Move on, Counsel.')).toBe(false);
   });
 });

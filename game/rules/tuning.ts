@@ -288,6 +288,22 @@ export const TUNING = {
       compromise: 10,
       overreach: 0.35,
     },
+    /**
+     * Running the courtroom (docs/BENCH.md section 4). "Move on, Counsel" is
+     * right for a question that would move `trivial` points or fewer; the
+     * trial also pauses on every press and, so a pause never gives the answer
+     * away, on this share of other questions (`decoy`). Counsel who have had
+     * their recess ask for a second one this often (`secondRecess`). A side
+     * that asks `warnAfter` improper questions nobody objects to should be
+     * warned.
+     */
+    stepIn: { trivial: 1, decoy: 0.1, secondRecess: 0.5, warnAfter: 2 },
+    /**
+     * The fairness count: `many` step-ins against one side, and `gap` more
+     * than against the other, make "the judge's interventions made the trial
+     * unfair" a ground of appeal, however right each one was.
+     */
+    fairness: { many: 5, gap: 3 },
   },
 
   /** Record points = difficulty x this x the outcome's weight. */

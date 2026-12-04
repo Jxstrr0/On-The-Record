@@ -424,7 +424,7 @@ and every case can still be replayed for practice.
 ## Bench mode (being built)
 
 The player as judge (`game/rules/bench.ts`, plan `docs/BENCH.md`). Steps 1
-to 3 of the plan are in the engine, with no screens yet:
+to 4 of the plan are in the engine, with no screens yet:
 
 - **A sitting.** Any trial case (not the Court of Appeal hearings yet) can
   be sat from the bench. AI counsel take both tables: the case's own
@@ -451,6 +451,31 @@ to 3 of the plan are in the engine, with no screens yet:
   front of the player's bench; a career trial never offers them.
   The judge is silent, like the player as counsel: rulings are text only
   (speaker `bench`).
+- **Running the courtroom.** The trial also stops at moments the judge
+  can step in (prompt `step-in`, action `{ type: 'step-in', choice }`):
+  - **"Move on, Counsel."** Before every press, every question that would
+    move the board 1 point or less, and, so a pause gives nothing away, 10%
+    of other questions. Moving on is right for a question that moves
+    nothing, and for pressing a sympathetic witness once the cross has
+    already landed a point against them. The question is never asked and
+    costs nothing. Cutting off anything else is an error against the side
+    asking (on appeal the question is put back in).
+  - **Recesses.** On the bench counsel ask, and the judge grants or
+    refuses. A side gets one, for its own rattled witness; having had it,
+    counsel ask for a second half the time. Refusing one the rules allow
+    is an error against that side; granting a second is an error against
+    the other.
+  - **Warnings.** When a witness steps down after any improper question,
+    the judge may warn either side or carry on. A side that has asked 2
+    improper questions nobody objected to should be warned; once warned it
+    asks no more. Warning a side that hasn't is an error against it.
+  - **The fairness count.** Every step-in against a side (moving on,
+    refusing a recess, a warning, a second recess for the other side) goes
+    on its count. 5 or more against one side, and 3 more than against the
+    other, is a ground of its own, "the judge stepped in so often that the
+    trial was unfair", however right each one was: never only slight
+    (`TUNING.bench.stepIn`, `TUNING.bench.fairness`). A missed step-in
+    costs a point on the score but is no ground.
 - **Judge alone: the findings.** In a judge-alone trial the issues board
   stays hidden and the trial stops at the end (prompt `findings`). The
   judge reads the **bench book** (`book()`): everything in evidence, in the
@@ -522,8 +547,8 @@ to 3 of the plan are in the engine, with no screens yet:
   a harmless error noted (60%) or is overturned (0), times difficulty as in
   the career. Plus rulings right out of rulings made, objections and
   motions apiece, judge alone the findings the board bears out and the
-  reasons that rest on the evidence, and with a jury the needed
-  instructions given and the wrong ones given.
+  reasons that rest on the evidence, with a jury the needed instructions
+  given and the wrong ones given, and the moments to step in called right.
 - **Judge bots.** `node tools/bench.ts --runs 20` sits every case with four
   judges (right 100%, 95%, 75% and 50% of the time) and prints how their
   judgments fare and how many rulings each trial asks for.

@@ -354,7 +354,20 @@ Each step is its own pull request, merged on green:
    in 10 target for a careful judge; worth checking with real players once
    the charge screen exists (step 7), when the target can be met by the
    screen (say, the model charge as a starting point) or by the numbers.
-4. Running the courtroom and the fairness count.
+4. Running the courtroom and the fairness count. **Done (0.94.0.0)**, in
+   the engine (the `step-in` prompt in `game/rules/trial.ts`, the errors
+   and the fairness count in `game/rules/bench.ts`; the rules in
+   `docs/TRIAL-RULES.md`, "Bench mode"). What it found: AI counsel almost
+   never waste a question or badger a sympathetic witness on their own, so
+   the trial pauses on every press and on a few ordinary questions too,
+   and the skill is mostly knowing when to stay out. About 3.8 moments a
+   trial: 0.6 where moving on is right, 2.2 where it isn't, 0.7 chances to
+   warn counsel, 0.2 recesses. The fairness count is set so a judge who is
+   always right never trips it (5 step-ins against one side, 3 more than
+   the other); a random judge trips it about 1 trial in 100. Across every
+   trial a careful judge now stands 82% of the time and a random one 10%,
+   further under the targets (9 and 3 in 10); worth tuning with real
+   players once the screens exist.
 5. The bench career: courts, promotion, saves, the appointment after the
    ending.
 6. The Court of Appeal seat: the written appeals and appeals from other
