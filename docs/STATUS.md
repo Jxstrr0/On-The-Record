@@ -44,6 +44,12 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.78.1.0.** The accused is in the dock again on the
+  defence path: from stage 2 on, cases name the defence client "your client",
+  not "the accused", so the 3D court left the dock empty. A civil client now
+  sits beside their own counsel instead. The people builder reads each
+  Rocketbox avatar's own texture names, so the professions with unusual names
+  (the chef, the military uniforms) build too, ready for the witness pool.
 - **4 December 2026, 0.78.0.0.** Menus over 3D: the docket, intake, investigation, pretrial and career.
   Kelbo asked for less scrolling and more menus over the 3D rooms, and
   approved the mockups (`docs/MENUS.md`). The docket was about 15,000

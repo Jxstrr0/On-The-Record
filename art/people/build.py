@@ -150,33 +150,58 @@ def texture(path: Path, size: int, fmt: str, colour: bool = True) -> bpy.types.I
     return small
 
 
+def linked_images(mat: bpy.types.Material) -> dict[str, str]:
+    """The texture file names the FBX's own material uses, by job: "color"
+    (into Base Color), "alpha" (into Alpha) and "normal" (through a normal
+    map). Most avatars follow <material>_color.tga, but some don't
+    (f110_A_head uses f110_head_color_a.tga, military bodies add _acu)."""
+    found: dict[str, str] = {}
+    if not mat or not mat.node_tree:
+        return found
+    for node in mat.node_tree.nodes:
+        if node.type != "TEX_IMAGE" or not node.image:
+            continue
+        name = (node.image.filepath or node.image.name).replace("\\", "/").rsplit("/", 1)[-1]
+        for out in ("Color", "Alpha"):
+            for link in node.outputs[out].links:
+                if link.to_socket.name == "Base Color" and out == "Color":
+                    found["color"] = name
+                elif link.to_socket.name == "Alpha":
+                    found["alpha"] = name
+                elif link.to_node.type == "NORMAL_MAP":
+                    found["normal"] = name
+    return found
+
+
 def rebuild_materials(mesh: bpy.types.Object, tex_dir: str, size: int) -> None:
     """Replace the imported materials (their texture paths point at the
     original artist's D: drive) with clean ones the glTF exporter understands."""
     for i, old in enumerate(mesh.data.materials):
         prefix = old.name  # e.g. f014_body, f014_head, f014_opacity
+        files = linked_images(old)
         mat = bpy.data.materials.new(prefix)
         mat.use_nodes = True
         nt = mat.node_tree
         bsdf = nt.nodes["Principled BSDF"]
         bsdf.inputs["Roughness"].default_value = 0.6
-        if prefix.endswith("_opacity") or prefix.endswith("_glasses"):
-            # eyelashes, brows and hair cards: colour and coverage in one PNG.
-            # Glasses (frames and see-through lenses) work the same way, but
-            # their file is named <prefix>_opacity_color.
-            name = f"{prefix}_opacity" if prefix.endswith("_glasses") else prefix
-            img = texture(fetch(f"{tex_dir}/{name}_color.tga"), size, "PNG")
+        if "alpha" in files or prefix.endswith("_opacity") or prefix.endswith("_glasses"):
+            # eyelashes, brows, hair cards and glasses: colour and coverage in
+            # one PNG
+            colour = files.get("color") or f"{prefix}_color.tga"
+            img = texture(fetch(f"{tex_dir}/{colour}"), size, "PNG")
             node = nt.nodes.new("ShaderNodeTexImage")
             node.image = img
             nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
             nt.links.new(node.outputs["Alpha"], bsdf.inputs["Alpha"])
             mat["kind"] = "cutout"
         else:
-            img = texture(fetch(f"{tex_dir}/{prefix}_color.tga"), size, "JPEG")
+            colour = files.get("color") or f"{prefix}_color.tga"
+            img = texture(fetch(f"{tex_dir}/{colour}"), size, "JPEG")
             node = nt.nodes.new("ShaderNodeTexImage")
             node.image = img
             nt.links.new(node.outputs["Color"], bsdf.inputs["Base Color"])
-            nimg = texture(fetch(f"{tex_dir}/{prefix}_normal.tga"), size, "JPEG", colour=False)
+            normal = files.get("normal") or f"{prefix}_normal.tga"
+            nimg = texture(fetch(f"{tex_dir}/{normal}"), size, "JPEG", colour=False)
             nnode = nt.nodes.new("ShaderNodeTexImage")
             nnode.image = nimg
             nmap = nt.nodes.new("ShaderNodeNormalMap")
