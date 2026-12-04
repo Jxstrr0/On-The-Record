@@ -93,6 +93,10 @@ def community(name: str) -> Path:
                 tmp = local.with_name(f"{local.name}.{os.getpid()}.part")
                 tmp.write_bytes(r.read())
                 os.replace(tmp, local)
+    # a material that names a file differently from the upload ("alias")
+    for alias, real in COMMUNITY[name].get("alias", {}).items():
+        if not (folder / alias).exists():
+            (folder / alias).write_bytes((folder / real).read_bytes())
     return next(folder.glob("*.mhclo"))
 
 
@@ -190,7 +194,7 @@ def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, p
     proxies = dress(human, spec)
     morphs = add_face_shapes(human, proxies, build.BACKGROUND_KEEP if background else build.KEEP)
     for role, o in proxies.items():
-        if role.startswith("clothes:") and COMMUNITY.get(role[8:], {}).get("part") in ("top", "bottom", "suit"):
+        if role.startswith("clothes:") and COMMUNITY.get(role[8:], {}).get("part") in ("top", "bottom", "suit", "coat"):
             tuck(o, human, gap=0.004, below=True)
     materials(human, proxies, spec, tex)
     looks = pool_looks(spec, proxies) if pool else None
@@ -250,6 +254,11 @@ def dress(human: bpy.types.Object, spec: dict) -> dict[str, bpy.types.Object]:
     for top in tops:
         for bottom in bottoms:
             tuck(top, bottom)
+    # a coat (a lab coat, overalls) goes over everything else
+    coats = [o for r, o in out.items() if r.startswith("clothes:") and COMMUNITY.get(r[8:], {}).get("part") == "coat"]
+    for coat in coats:
+        for under in tops + bottoms:
+            tuck_under_coat(coat, under)
     # (the skin is tucked under every garment later, once it has its face
     # shapes: see add_face_shapes)
     eye_bones(human.parent, out["eyes"])
@@ -321,6 +330,29 @@ def tuck(top: bpy.types.Object, under: bpy.types.Object, gap: float = 0.008, bel
             kb.data[v.index].co += shift
         moved += 1
     kit.log(f"{under.name}: {moved} vertices tucked under {top.name}")
+
+
+def tuck_under_coat(coat: bpy.types.Object, under: bpy.types.Object, gap: float = 0.008, reach: float = 0.06) -> None:
+    """Keep a top's sleeves and collar inside a coat. tuck() follows the
+    garment underneath's own normals, which a loose sleeve's folds turn every
+    way; here each vertex goes by the coat instead: the nearest point of the
+    coat and that face's outward normal. A vertex outside the coat, or less
+    than `gap` inside it, is pulled in to `gap` beneath it."""
+    from mathutils.bvhtree import BVHTree
+
+    cw = [coat.matrix_world @ v.co for v in coat.data.vertices]
+    tree = BVHTree.FromPolygons(cw, [tuple(p.vertices) for p in coat.data.polygons])
+    inv = under.matrix_world.inverted()
+    moved = 0
+    for v in under.data.vertices:
+        p = under.matrix_world @ v.co
+        hit, normal, _, dist = tree.find_nearest(p, reach)
+        if hit is None:
+            continue
+        if (p - hit).dot(normal) > -gap:
+            v.co += inv.to_3x3() @ ((hit - normal * gap) - p)
+            moved += 1
+    kit.log(f"{under.name}: {moved} vertices kept inside {coat.name}")
 
 
 def eye_bones(rig: bpy.types.Object, eyes: bpy.types.Object) -> None:
@@ -602,8 +634,8 @@ def materials(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], spe
 
 def pool_looks(spec: dict, proxies: dict[str, bpy.types.Object]) -> dict:
     """For a pool body, which materials take a character's colours (person.ts
-    dressPerson): tops and bottoms from mh-assets.json "part" (a suit and
-    shoes keep their own), the hair, and the brows a shade darker than it;
+    dressPerson): tops and bottoms from mh-assets.json "part" (a suit, a
+    coat and shoes keep their own), the hair, and the brows a shade darker than it;
     with each one's average linear brightness, which the recolour keeps the
     folds and strands relative to. No mask is needed: each garment is its
     own material."""

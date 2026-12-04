@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Appeals heard in the Court of Appeal, with its four justices in 3D, counsel at the lectern and fresh evidence from the witness box (0.84.0.0). The stage 4 suite, the player's own firm on the top floor: the corner office over Carrow, the boardroom, four staff desks and reception with the firm's name on the wall (0.85.0.0). The staff the player has hired sit at their desks in 3D (0.86.0.0). Carpets that read as carpet, and the game's colours matching the art build (0.86.1.0). Each jury case seats its own twelve jurors from 39 lighter copies of the pool bodies, in their own colours, and everyone seated sits in their chair instead of perching on it (0.87.0.0). MakeHuman people and jurors build on GitHub like the rooms (0.88.1.0). People in court turn to each new speaker naturally and glance around (0.89.3.0) |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Appeals heard in the Court of Appeal, with its four justices in 3D, counsel at the lectern and fresh evidence from the witness box (0.84.0.0). The stage 4 suite, the player's own firm on the top floor: the corner office over Carrow, the boardroom, four staff desks and reception with the firm's name on the wall (0.85.0.0). The staff the player has hired sit at their desks in 3D (0.86.0.0). Carpets that read as carpet, and the game's colours matching the art build (0.86.1.0). Each jury case seats its own twelve jurors from 39 lighter copies of the pool bodies, in their own colours, and everyone seated sits in their chair instead of perching on it (0.87.0.0). MakeHuman people and jurors build on GitHub like the rooms (0.88.1.0). People in court turn to each new speaker naturally and glance around (0.89.3.0). 24 more faces in the pool, now 87 bodies, with jeans, skirts, lab coats and overalls (0.89.5.0) |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -44,6 +44,21 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.89.5.0.** 24 more faces in the witness pool, all
+  MakeHuman (CC0): 12 middle-aged women, 6 middle-aged men, 3 older women
+  and 3 older men, where faces repeated most (155 middle-aged women had
+  shared 9 bodies). Seven more free community garments came with them:
+  jeans, cargo pants, a long skirt, a tiered skirt, two lab coats and work
+  overalls. A new `coat` part goes over the top and trousers
+  (`tuck_under_coat` in `art/people/makehuman.py`, which keeps a shirt's
+  sleeves and collar inside by the coat's own surface). Lab coats are the
+  `doctor` uniform, and overalls a new `trades` uniform (mechanics,
+  electricians, plumbers, foremen and the like), never worn by the accused
+  or a client. Every witness, accused, client and jury was recast: 83 of
+  the 87 pool bodies are now in use (61 before), the busiest face plays 9
+  characters instead of 12, and still no body repeats in neighbouring
+  cases. Tried and dropped: a hooded cardigan (the hood stays up), a
+  zebra-print dress and a leather tee.
 - **4 December 2026, 0.89.4.1.** Save safety (studio security cycle). A
   case in progress inside a pasted code or a hand-edited phone is now checked
   before it's kept: the dice state, stage, days, found and followed lists,
