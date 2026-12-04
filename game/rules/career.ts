@@ -8,6 +8,7 @@
 
 import type { CaseResult, RunState } from './caserun.ts';
 import type { CourtNote } from './memory.ts';
+import type { BenchCareer, BenchEntry } from './benchcareer.ts';
 import type { FirmState } from './firm.ts';
 import { cyrb128 } from './rng.ts';
 
@@ -43,6 +44,8 @@ export interface Career {
   run: SavedRun | null;
   /** Stage 3 on: the files picked, the junior mentored (game/rules/firm.ts). */
   firm?: FirmState;
+  /** Bench mode, once the career is over: the judge's career (game/rules/benchcareer.ts). */
+  bench?: BenchCareer;
 }
 
 export const SAVE_PREFIX = 'OTR1:';
@@ -260,6 +263,56 @@ function tidyRun(x: unknown): SavedRun | null {
   return run;
 }
 
+const JUDGMENTS = new Set(['standing', 'harmless', 'overturned']);
+const SITTING_STAGES = new Set(['motions', 'trial', 'done']);
+const CHAIRS = new Set(['grinder', 'showman', 'technician']);
+
+function tidyBenchEntry(x: unknown): BenchEntry | null {
+  if (!isObj(x)) return null;
+  const caseId = text(x.caseId, 60);
+  const points = num(x.points, 0, 1000);
+  if (!caseId || !ID.test(caseId) || !JUDGMENTS.has(x.standing as string) || points === undefined) return null;
+  const f = isObj(x.fairness) ? x.fairness : {};
+  const rulings = Math.round(num(x.rulings, 0, 1000) ?? 0);
+  return {
+    caseId,
+    title: text(x.title) ?? '',
+    standing: x.standing as BenchEntry['standing'],
+    points,
+    rulings,
+    right: Math.min(rulings, Math.round(num(x.right, 0, 1000) ?? 0)),
+    fairness: { claim: Math.round(num(f.claim, 0, 1000) ?? 0), defence: Math.round(num(f.defence, 0, 1000) ?? 0) },
+  };
+}
+
+/** A sitting in progress is kept only when its state has the shape the bench reads straight away (as `runShapeOk` does for a case). */
+function tidySitting(x: unknown): BenchCareer['sitting'] {
+  if (!isObj(x) || !isObj(x.state)) return null;
+  const caseId = text(x.caseId, 60);
+  const seed = text(x.seed, 100);
+  const st = x.state;
+  if (!caseId || !ID.test(caseId) || seed === undefined || st.caseId !== caseId || st.seed !== seed) return null;
+  if (!SITTING_STAGES.has(st.stage as string) || !CHAIRS.has(st.chair as string)) return null;
+  if (!isObj(st.prep) || !strList(st.prep.found) || typeof st.prep.theory !== 'string') return null;
+  if (!objList(st.motions) || !objList(st.errors)) return null;
+  if (!(st.trial === null || (isObj(st.trial) && st.trial.caseId === caseId && isObj(st.trial.rng) && isObj(st.trial.proof) && strList(st.trial.record)))) return null;
+  if (st.stage !== 'motions' && st.trial === null) return null;
+  return { caseId, seed, state: st as unknown as NonNullable<BenchCareer['sitting']>['state'] };
+}
+
+function tidyBench(x: unknown): BenchCareer | undefined {
+  if (!isObj(x)) return undefined;
+  const record: BenchEntry[] = [];
+  const seen = new Set<string>();
+  for (const raw of Array.isArray(x.record) ? x.record.slice(0, MAX_RECORD) : []) {
+    const e = tidyBenchEntry(raw);
+    if (!e || seen.has(e.caseId)) continue;
+    seen.add(e.caseId);
+    record.push(e);
+  }
+  return { record, sitting: tidySitting(x.sitting), sat: Math.round(num(x.sat, 0, 1e9) ?? record.length) };
+}
+
 /** Rebuild a career read from storage or a save code. Returns null when it
  *  isn't a career this build can read at all. */
 export function tidyCareer(data: unknown): Career | null {
@@ -280,6 +333,8 @@ export function tidyCareer(data: unknown): Career | null {
   const career: Career = { v: 1, path: data.path, stage, record, run: tidyRun(data.run) };
   const firm = tidyFirm(data.firm);
   if (firm) career.firm = firm;
+  const bench = tidyBench(data.bench);
+  if (bench) career.bench = bench;
   return career;
 }
 

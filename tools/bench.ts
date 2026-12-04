@@ -4,7 +4,9 @@
 // Plain Node (Node 22 runs TypeScript directly). --each prints a line per case.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { benchable, sitCase, type JudgePolicy } from '../game/rules/bench.ts';
+import { benchable, judgeSitting, sitCase, type JudgePolicy } from '../game/rules/bench.ts';
+import { benchPlans, benchProgress, finishSitting, newBench, startSitting } from '../game/rules/benchcareer.ts';
+import { Catalog, type DocketManifest } from '../game/rules/catalog.ts';
 import { expand } from '../game/rules/shared.ts';
 import { TUNING } from '../game/rules/tuning.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
@@ -83,4 +85,32 @@ for (const policy of policies) {
     console.log(
       `           jury: stands ${pct(jury.standing, jury.n)}, overturned ${pct(jury.overturned, jury.n)}, charge without a slip ${pct(jury.clean, jury.n)}, needed instructions given ${pct(jury.given, jury.need)}, wrong ones per charge ${(jury.wrong / jury.n).toFixed(2)}`,
     );
+}
+
+// The bench career (docs/BENCH.md section 3): each judge sits the courts in
+// order, ten careers each, and how far it gets on time.
+if (!only) {
+  const files = readdirSync(DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(DIR, d.name, 'case.json')))
+    .map((d) => JSON.parse(readFileSync(join(DIR, d.name, 'case.json'), 'utf8')) as CaseFile | SharedCaseFile);
+  const catalog = new Catalog(files, JSON.parse(readFileSync(join(DIR, 'career', 'docket.json'), 'utf8')) as DocketManifest);
+  const plans = benchPlans(catalog);
+  const careers = Math.max(1, Math.min(10, RUNS));
+  console.log(`\nbench career (${careers} each): promoted out of Provincial Court on time / late, then out of King's Bench on time / late`);
+  for (const policy of policies) {
+    const n = { p1: 0, p1late: 0, p2: 0, p2late: 0 };
+    for (let k = 0; k < careers; k++) {
+      const bench = newBench();
+      bench.sat = k * 1000;
+      for (let guard = 0; guard < 200; guard++) {
+        const next = benchProgress(bench, plans).next;
+        if (!next) break;
+        finishSitting(bench, judgeSitting(startSitting(bench, catalog.get(next.id, 'defence')!), policy));
+      }
+      const p = benchProgress(bench, plans);
+      if (p.stage >= 2) (p.late.includes(1) ? n.p1late++ : n.p1++);
+      if (p.stage >= 3) (p.late.includes(2) ? n.p2late++ : n.p2++);
+    }
+    console.log(`${policy.padEnd(10)} ${n.p1} / ${n.p1late}    ${n.p2} / ${n.p2late}`);
+  }
 }
