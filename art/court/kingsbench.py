@@ -46,7 +46,7 @@ MATERIALS: dict[str, dict] = {
     "ash_dark": {"texture": "ash_veneer", "tile": 1.2, "tint": "#b39a7c", "roughness": 0.45},
     "plaster": {"texture": "plastered_wall_04", "tile": 3.0, "tint": "#f6f1e8", "roughness": 0.9},
     "stone": {"texture": "large_floor_tiles_02", "tile": 2.4, "tint": "#ebe6dd", "roughness": 0.5},
-    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#5b5566", "roughness": 0.95},
+    "carpet": {"texture": "dirty_carpet", "tile": 1.5, "tint": "#221f27", "even": True, "roughness": 0.95},
     "ceiling": {"color": "#ebe7de", "roughness": 0.9},
     "bronze": {"color": "#9a7444", "roughness": 0.4},
     "silver": {"color": "#d4d1c9", "roughness": 0.35},
