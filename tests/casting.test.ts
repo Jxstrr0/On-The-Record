@@ -6,11 +6,11 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { forChair, isShared } from '../game/rules/shared.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
-import { bodyFor, courtParties, type Casting } from '../game/casting.ts';
+import { bodyFor, courtParties, type Casting, type JurySeat } from '../game/casting.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const cast = read('art/people/cast.json') as {
-  people: { id: string; sex: 'f' | 'm'; background?: boolean; pool?: { age: string; tags?: string[] } }[];
+  people: { id: string; sex: 'f' | 'm'; background?: boolean; juror?: string; pool?: { age: string; tags?: string[] } }[];
 };
 const casting = (read('art/people/casting.json') as { characters: Casting }).characters;
 const gameCopy = read('public/proof/people/casting.json') as Casting;
@@ -20,7 +20,7 @@ const docket = read('cases/career/docket.json') as {
 };
 
 const pool = new Map(cast.people.filter((p) => p.pool).map((p) => [p.id, p]));
-const own = new Set(cast.people.filter((p) => !p.pool && !p.background).map((p) => p.id));
+const own = new Set(cast.people.filter((p) => !p.pool && !p.background && !p.juror).map((p) => p.id));
 const people = new Set(cast.people.map((p) => p.id));
 const caseIds = [
   ...new Set([
@@ -98,5 +98,48 @@ describe('casting', () => {
     for (const [id, e] of Object.entries(casting))
       for (const k of ['top', 'bottom', 'hair'] as const)
         if (e[k] !== undefined) expect(e[k], `${id} ${k}`).toMatch(/^#[0-9a-f]{6}$/);
+  });
+});
+
+describe('juries', () => {
+  const juries = (read('art/people/juries.json') as { cases: Record<string, JurySeat[]> }).cases;
+  const jurors = new Map(cast.people.filter((p) => p.juror).map((p) => [p.id, p]));
+  const juryCases = cases.filter(({ files }) => files.some((c) => c.verdictBy === 'jury'));
+
+  it('copies everyday adult pool bodies for the jurors', () => {
+    for (const [id, j] of jurors) {
+      const body = pool.get(j.juror!);
+      expect(body, `${id} copies a pool body`).toBeDefined();
+      expect(body!.sex, id).toBe(j.sex);
+      expect(body!.pool!.age, id).not.toBe('child');
+      expect(body!.pool!.tags ?? [], `${id} wears no uniform`).toEqual([]);
+    }
+  });
+
+  it('seats twelve different jurors, five to seven of them women, in every jury case', () => {
+    expect(juryCases.length).toBeGreaterThan(0);
+    for (const { id } of juryCases) {
+      const seats = juries[id] ?? [];
+      expect(seats, id).toHaveLength(12);
+      expect(new Set(seats.map((s) => s.body)).size, id).toBe(12);
+      for (const s of seats) expect(jurors.has(s.body), `${id}: ${s.body} is a juror`).toBe(true);
+      const women = seats.filter((s) => jurors.get(s.body)?.sex === 'f').length;
+      expect(women, id).toBeGreaterThanOrEqual(5);
+      expect(women, id).toBeLessThanOrEqual(7);
+    }
+  });
+
+  it('never seats a juror on a body a witness or the accused plays in the same case', () => {
+    for (const { id, files } of juryCases) {
+      const bodies = new Set(files.flatMap((c) => courtParties(c)).map((pid) => casting[pid]?.body));
+      for (const s of juries[id] ?? []) expect(bodies.has(jurors.get(s.body)?.juror), `${id}: ${s.body}`).toBe(false);
+    }
+  });
+
+  it('dresses each juror in real colours and ships the game the same juries', () => {
+    for (const [id, seats] of Object.entries(juries))
+      for (const s of seats)
+        for (const k of ['top', 'bottom', 'hair'] as const) if (s[k] !== undefined) expect(s[k], `${id} ${s.body} ${k}`).toMatch(/^#[0-9a-f]{6}$/);
+    expect(read('public/proof/people/juries.json')).toEqual(juries);
   });
 });

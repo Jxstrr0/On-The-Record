@@ -174,14 +174,21 @@ ROBE_RIG = {
 }
 
 
-def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, pool: dict | None = None) -> None:
+def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, pool: dict | None = None,
+                 background: bool = False) -> None:
+    """background: a juror (build.py's background people): smaller textures,
+    blinks and a few reaction shapes, the seated clip only. The face is drawn
+    from `pid`, so a juror copied from a pool body has a face of its own."""
     kit.reset()
+    if background:
+        tex = min(tex, build.BACKGROUND_TEX)
+    clips = [c for c in build.CLIPS if c[0] in build.BACKGROUND_CLIPS] if background else build.CLIPS
     for a in list(bpy.data.actions):
         bpy.data.actions.remove(a)
     human = make_body(pid, spec)
     rig = human.parent
     proxies = dress(human, spec)
-    morphs = add_face_shapes(human, proxies)
+    morphs = add_face_shapes(human, proxies, build.BACKGROUND_KEEP if background else build.KEEP)
     for role, o in proxies.items():
         if role.startswith("clothes:") and COMMUNITY.get(role[8:], {}).get("part") in ("top", "bottom", "suit"):
             tuck(o, human, gap=0.004, below=True)
@@ -191,11 +198,11 @@ def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, p
     mesh = join(human, proxies, pid)
     rig.name = pid
     gown = build.add_robe(rig, mesh, pid, ROBE_RIG) if robe else None
-    add_clips(rig, sex)
+    add_clips(rig, sex, clips)
     if DEBUG_BLEND:
         bpy.ops.wm.save_as_mainfile(filepath=DEBUG_BLEND)
-    kit.log(f"{pid}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in build.CLIPS]}")
-    export(pid, rig, mesh, morphs, spec, gown, looks)
+    kit.log(f"{pid}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in clips]}")
+    export(pid, rig, mesh, morphs, spec, gown, looks, clips, background)
 
 
 def make_body(pid: str, spec: dict) -> bpy.types.Object:
@@ -343,13 +350,13 @@ def eye_bones(rig: bpy.types.Object, eyes: bpy.types.Object) -> None:
         g.add(ids, 1.0, "REPLACE")
 
 
-def add_face_shapes(human: bpy.types.Object, proxies: dict[str, bpy.types.Object]) -> list[str]:
+def add_face_shapes(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], keep: list[str]) -> list[str]:
     """Load MakeHuman's visemes and ARKit face units, keep the ones the game
     drives under the game's names, and give the brows, lashes and hair the
     same shapes by refitting them to the face in each one."""
     FaceService.load_targets(human, load_microsoft_visemes=False, load_meta_visemes=True, load_arkit_faceunits=True)
     keys = human.data.shape_keys.key_blocks
-    wanted = {mh_shape_name(n): n for n in build.KEEP}
+    wanted = {mh_shape_name(n): n for n in keep}
     missing = [n for n in wanted if n not in keys]
     if missing:
         raise SystemExit(f"MakeHuman lacks face shapes: {missing}")
@@ -698,9 +705,9 @@ for _t in ("l", "r"):
         AIM.update({f"{_f}_01_{_t}": f"{_f}_02_{_t}", f"{_f}_02_{_t}": f"{_f}_03_{_t}"})
 
 
-def add_clips(rig: bpy.types.Object, sex: str) -> None:
+def add_clips(rig: bpy.types.Object, sex: str, clips: list) -> None:
     ad = rig.animation_data or rig.animation_data_create()
-    for name, file, first, last in build.CLIPS:
+    for name, file, first, last in clips:
         file = file.format(s=sex)
         before = set(bpy.data.objects)
         actions_before = set(bpy.data.actions)
@@ -812,7 +819,8 @@ def retarget(source: bpy.types.Object, target: bpy.types.Object, name: str, firs
 
 
 def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list[str], spec: dict,
-           robe: bpy.types.Object | None = None, looks: dict | None = None) -> None:
+           robe: bpy.types.Object | None = None, looks: dict | None = None, clips: list = build.CLIPS,
+           background: bool = False) -> None:
     for o in bpy.context.scene.objects:
         o.select_set(o in (rig, mesh, robe))
     bpy.context.scene.render.fps = 30
@@ -847,10 +855,11 @@ def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list
         "source": "MakeHuman (CC0), built by art/people/makehuman.py",
         "glb": f"{pid}.glb",
         "morphs": morphs,
-        "clips": [c[0] for c in build.CLIPS],
+        "clips": [c[0] for c in clips],
         "bones": {"head": "head", "neck": "neck_01", "leftEye": "eye_l", "rightEye": "eye_r", "spine": "spine_03"},
         **({"robe": robe.name} if robe else {}),
         **({"looks": looks} if looks else {}),
+        **({"background": True} if background else {}),
     }
     (OUT / f"{pid}.json").write_text(json.dumps(manifest, indent=2) + "\n")
     kit.log("done")
@@ -860,6 +869,7 @@ def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
     p = argparse.ArgumentParser()
     p.add_argument("--all", action="store_true", help="build everyone with a makehuman entry in cast.json")
+    p.add_argument("--jurors", action="store_true", help="build only the jurors copied from MakeHuman pool bodies")
     p.add_argument("--id", help="a cast.json id")
     p.add_argument("--spec", help="a makehuman spec as JSON, for trying one out (with --id and --sex)")
     p.add_argument("--sex", choices=["f", "m"])
@@ -872,10 +882,12 @@ def main() -> None:
     args = parse_args()
     global DEBUG_BLEND
     DEBUG_BLEND = args.blend
-    people = {p["id"]: p for p in build.cast() if "makehuman" in p}
-    if args.all:
+    people = {p["id"]: p for p in build.cast() if "makehuman" in p}  # jurors come filled in from their pool body
+    if args.all or args.jurors:
         for p in people.values():
-            build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"))
+            if args.jurors and "juror" not in p:
+                continue
+            build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"), bool(p.get("background")))
         return
     if args.spec:
         build_person(args.id, json.loads(args.spec), args.sex or "m", args.tex)
@@ -883,7 +895,7 @@ def main() -> None:
     p = people.get(args.id)
     if not p:
         raise SystemExit(f"{args.id} has no makehuman entry in cast.json")
-    build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"))
+    build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"), bool(p.get("background")))
 
 
 if __name__ == "__main__":

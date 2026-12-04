@@ -25,6 +25,18 @@ export interface CastingEntry {
 
 export type Casting = Record<string, CastingEntry>;
 
+/** One seat in a jury box: a juror ("juror" entries in cast.json, lighter
+ *  copies of pool bodies) in their own colours (art/people/juries.json). */
+export interface JurySeat {
+  body: string;
+  top?: string;
+  bottom?: string;
+  hair?: string;
+}
+
+/** Each jury case's twelve, in seat order (juror1 to juror12), by case id. */
+export type Juries = Record<string, JurySeat[]>;
+
 /** The accused (criminal) or the player's client (civil) who sits in court:
  *  named "the accused" on the Crown path, "your client" on the defence path,
  *  "the defendant" in some civil files. */

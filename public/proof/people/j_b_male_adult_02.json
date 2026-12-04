@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "j_b_male_adult_02",
+  "source": "Microsoft Rocketbox Male_Adult_02 (MIT)",
+  "glb": "j_b_male_adult_02.glb",
+  "morphs": [
+    "AK_01_BrowDownLeft",
+    "AK_02_BrowDownRight",
+    "AK_03_BrowInnerUp",
+    "AK_09_EyeBlinkLeft",
+    "AK_10_EyeBlinkRight",
+    "AK_30_MouthFrownLeft",
+    "AK_31_MouthFrownRight",
+    "AK_44_MouthSmileLeft",
+    "AK_45_MouthSmileRight"
+  ],
+  "clips": [
+    "sit"
+  ],
+  "looks": {
+    "mask": "j_b_male_adult_02_looks.png",
+    "materials": {
+      "body": "m003_body",
+      "head": "m003_head",
+      "hair": "m003_opacity"
+    },
+    "lum": {
+      "top": 0.2859,
+      "bottom": 0.0159,
+      "hair": 0.0125,
+      "backHair": 0.0278,
+      "hairCards": 0.0115
+    }
+  },
+  "background": true,
+  "bones": {
+    "head": "Bip01 Head",
+    "neck": "Bip01 Neck",
+    "leftEye": "Bip01 LEye",
+    "rightEye": "Bip01 REye"
+  }
+}

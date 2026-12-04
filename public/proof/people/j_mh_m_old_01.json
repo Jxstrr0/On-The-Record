@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "j_mh_m_old_01",
+  "source": "MakeHuman (CC0), built by art/people/makehuman.py",
+  "glb": "j_mh_m_old_01.glb",
+  "morphs": [
+    "AK_01_BrowDownLeft",
+    "AK_02_BrowDownRight",
+    "AK_03_BrowInnerUp",
+    "AK_09_EyeBlinkLeft",
+    "AK_10_EyeBlinkRight",
+    "AK_30_MouthFrownLeft",
+    "AK_31_MouthFrownRight",
+    "AK_44_MouthSmileLeft",
+    "AK_45_MouthSmileRight"
+  ],
+  "clips": [
+    "sit"
+  ],
+  "bones": {
+    "head": "head",
+    "neck": "neck_01",
+    "leftEye": "eye_l",
+    "rightEye": "eye_r",
+    "spine": "spine_03"
+  },
+  "looks": {
+    "parts": {
+      "top": [
+        "sweater"
+      ],
+      "bottom": [
+        "wool_pants"
+      ],
+      "hair": [
+        "hair"
+      ],
+      "brows": [
+        "eyebrows"
+      ]
+    },
+    "lum": {
+      "top": 0.054,
+      "bottom": 0.0434,
+      "hair": 0.3245,
+      "brows": 0.2413
+    }
+  },
+  "background": true
+}

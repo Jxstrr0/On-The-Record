@@ -14,8 +14,8 @@ import { copyFile, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, KHRTextureBasisu } from '@gltf-transform/extensions';
-import { dedup, meshopt, prune, quantize, sparse } from '@gltf-transform/functions';
-import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+import { dedup, meshopt, prune, quantize, simplify, sparse, weld } from '@gltf-transform/functions';
+import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { encodeToKTX2 } from 'ktx2-encoder';
 import jpeg from 'jpeg-js';
 import { PNG } from 'pngjs';
@@ -129,11 +129,21 @@ async function packRoom(name) {
   return [`court/${name}.glb`, `court/${name}_lightmap.ktx2`];
 }
 
+/** A juror (a background person) seen from across the room needs no more
+ *  than about this many vertices; a MakeHuman body has three times as many. */
+const BACKGROUND_VERTICES = 12000;
+
 async function packPerson(id) {
   const doc = await io.read(path.join(RAW, 'people', `${id}.glb`));
+  const raw = JSON.parse(await readFile(path.join(RAW, 'people', `${id}.json`), 'utf8'));
+  const vertices = doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives()).reduce((n, p) => n + p.getAttribute('POSITION').getCount(), 0);
+  const lighter = raw.background && vertices > BACKGROUND_VERTICES
+    ? [weld(), simplify({ simplifier: MeshoptSimplifier, ratio: BACKGROUND_VERTICES / vertices, error: 0.004 })]
+    : [];
   await doc.transform(
     dedup(),
     prune({ keepExtras: true }),
+    ...lighter,
     // Face shapes move only the face: store just the vertices that move.
     sparse({ ratio: 1 / 3 }),
     quantize(),
@@ -142,7 +152,7 @@ async function packPerson(id) {
   await io.write(path.join(OUT, 'people', `${id}.glb`), doc);
   await copyFile(path.join(RAW, 'people', `${id}.json`), path.join(OUT, 'people', `${id}.json`));
   // A pool body's clothes and hair mask (art/people/looks.py), as it is.
-  const looks = JSON.parse(await readFile(path.join(RAW, 'people', `${id}.json`), 'utf8')).looks;
+  const looks = raw.looks;
   if (!looks?.mask) return [`people/${id}.glb`]; // MakeHuman pool bodies need no mask
   await copyFile(path.join(RAW, 'people', looks.mask), path.join(OUT, 'people', looks.mask));
   return [`people/${id}.glb`, `people/${looks.mask}`];
