@@ -5,12 +5,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { allowedLabel, appealGrounds, decideAppeal, isCrown, type AppealGround } from '../game/rules/appeal.ts';
-import { playTrial } from '../game/rules/bots.ts';
+import { botAction, playTrial } from '../game/rules/bots.ts';
 import { addToRecord, newCareer, tidyCareer, type Career, type RecordEntry } from '../game/rules/career.ts';
 import { CaseRun, dealLabel } from '../game/rules/caserun.ts';
 import { debrief } from '../game/rules/debrief.ts';
 import { entryName } from '../game/rules/docket.ts';
 import { progress, standing, type StagePlan } from '../game/rules/promotion.ts';
+import { Rng } from '../game/rules/rng.ts';
 import { expand } from '../game/rules/shared.ts';
 import { REASON } from '../game/rules/stock.ts';
 import { Trial } from '../game/rules/trial.ts';
@@ -309,5 +310,51 @@ describe('lines that assumed things that didn’t happen (finding 31)', () => {
   it('only lets the defence attack the knife search once the knife is in evidence', () => {
     const cross = c.witnesses.flatMap((w) => w.cross);
     for (const id of ['rey-x-drain', 'bri-x-plan']) expect(cross.find((x) => x.id === id)?.requires).toContain('exhibit:knife-ex');
+  });
+});
+
+describe('the night clerk is hard but fair (follow-up to round 2)', () => {
+  // Kelbo, 4 December 2026: "a touch" easier, still the make-or-break.
+  // Careful prep and play should usually win; leaning on the statement taken
+  // before the caution, or skipping the investigation, should usually lose.
+  const c = load('c1-06-night-clerk');
+  const winRate = (leads: string[], policy: 'expert' | 'average', runs = 100): number => {
+    let wins = 0;
+    for (let i = 0; i < runs; i++) {
+      const seed = `r2-clerk-${i}`;
+      const run = new CaseRun(c, seed);
+      run.begin();
+      for (const id of leads) run.follow(id);
+      if (run.state.stage === 'investigation') run.endInvestigation();
+      const theories = run.availableTheories();
+      run.chooseTheory(theories[theories.length - 1]!.id);
+      const motion = run.motions().find((m) => m.requires.every((r) => run.state.found.includes(r)));
+      run.bringMotion(motion?.id ?? null);
+      run.declineOffer();
+      const t = run.startTrial();
+      const rng = new Rng(`${seed}::bot`);
+      for (let j = 0; j < 2000 && t.prompt !== 'done'; j++) {
+        t.act(botAction(t, policy, rng));
+        run.update();
+      }
+      if (run.state.result?.outcome === 'win') wins++;
+    }
+    return wins / runs;
+  };
+
+  it('usually wins on a clean file: the lineup and the phone, or the lineup and the jacket', () => {
+    expect(winRate(['clerk', 'cctv', 'lineup', 'phone'], 'average')).toBeGreaterThan(0.9);
+    expect(winRate(['clerk', 'cctv', 'arrest-report', 'lineup'], 'expert')).toBeGreaterThan(0.75);
+    expect(winRate(['clerk', 'cctv', 'arrest-report', 'lineup'], 'average')).toBeGreaterThan(0.5);
+  });
+
+  it('usually loses when the case leans on "I tossed it"', () => {
+    const trap = ['clerk', 'cctv', 'arrest-report', 'reyes-car', 'lineup'];
+    expect(winRate(trap, 'expert')).toBeLessThan(0.35);
+    expect(winRate(['clerk', 'arrest-report', 'reyes-car', 'phone'], 'expert')).toBeLessThan(0.2);
+  });
+
+  it('loses without an investigation', () => {
+    expect(winRate([], 'expert')).toBe(0);
   });
 });
