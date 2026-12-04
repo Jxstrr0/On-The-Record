@@ -44,6 +44,28 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.88.0.0.** Playtest round 1 fixes (defence path,
+  findings in Kelbo's report). New **Pin** move: when you hold an
+  impeachment but the Crown never asked the question it needs, ask it
+  yourself on cross (1 action), then impeach. Player only: opposing counsel
+  impeaches only what your witness actually said, which keeps the Crown path
+  balanced. Exhibits speak through the witness on the stand (Thibodeau now
+  describes his own phone video; new lines for Natarajan and Bly in d1-02,
+  validator rule added). Opposing counsel asks its questions in story order
+  (`TUNING.storyOrder` 0.6; out-of-order directs fell from 56% to 19%); that
+  moved one case, so s4-01a's `gave` start went from 85 to 83 (expert 87%,
+  average 63%). The log now says when a cross is skipped for lack of
+  actions, when a side has no witnesses, and when a question is covered by
+  an answer; notes start with a capital and never double quotes. Closing
+  arguments you couldn't have proved are hidden, and unbacked motions say
+  so. Phone fit: the moves panel scrolls with its button pinned, the camera
+  aims at the gap above the panels, the docket's "Open the file" sticks, and
+  the duplicate Log button is gone. Also: "New" leads, a confirm before
+  leaving investigation early, "Career loaded" after a load, "All lines"
+  remembered, the board's help explains every term, and d1-05's recall line
+  reads properly. The five design calls (closings, silent client,
+  objections, phone rotation, a "what you missed" page) are with Kelbo.
+
 - **4 December 2026, 0.87.0.0.** Jurors from the pool. The same twelve
   jurors used to sit in every jury trial. Now 39 jurors (18 women, 21 men)
   are lighter copies of the everyday pool bodies (`"juror"` entries in

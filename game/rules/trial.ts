@@ -127,6 +127,8 @@ export type Action =
   | { type: 'call'; witness: string }
   | { type: 'ask'; id: string }
   | { type: 'cross'; id: string }
+  /** Cross: ask the other side's witness a direct question they were never asked, so an impeachment can follow. */
+  | { type: 'pin'; id: string }
   | { type: 'exhibit'; id: string }
   | { type: 'object'; ground: Ground }
   | { type: 'allow' }
@@ -147,6 +149,8 @@ export interface Choice {
 }
 
 const other = (p: Party): Party => (p === 'claim' ? 'defence' : 'claim');
+/** A label already in quotes ('"Tell the cook I'll be waiting"') loses them before it's quoted again. */
+const unquote = (s: string): string => (/^["“'‘].*["”'’]$/.test(s) ? s.slice(1, -1) : s);
 const clamp = (n: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, n));
 
 export class Trial {
@@ -261,6 +265,29 @@ export class Trial {
     return needs.every((n) => known.has(n));
   }
 
+  /**
+   * Could this side ever have put a closing argument's needs on the record,
+   * with what it found? Each need is on the record already, or comes from a
+   * question, exhibit or impeachment whose own requirements the side met.
+   * The closing list hides arguments that fail this, so it never gives away
+   * a fact the player didn't find (playtest round 1: "Her glasses were off"
+   * offered to a player who never visited Mrs. Becker).
+   */
+  earnable(party: Party, needs: Requires | undefined): boolean {
+    const known = this.knows(party);
+    return (needs ?? []).every((n) => {
+      if (this.state.record.includes(n)) return true;
+      const [kind, ref] = n.split(':') as [string, string];
+      if (kind === 'exhibit') return this.meets(this.c.evidence.find((e) => e.id === ref)?.requires, party);
+      if (kind === 'broken') return true;
+      for (const w of this.c.witnesses) {
+        const item = kind === 'said' ? (w.direct.find((d) => d.id === ref) ?? w.cross.find((x) => x.id === ref)) : w.cross.find((x) => x.id === ref);
+        if (item) return (item.requires ?? []).every((r) => known.has(r)) && (w.calledBy !== party || (w.requires ?? []).every((r) => known.has(r)));
+      }
+      return true;
+    });
+  }
+
   /** The question from the bench waiting for the player, if any. */
   get question(): PanelQuestion | null {
     const id = this.state.question?.id;
@@ -342,6 +369,30 @@ export class Trial {
     );
   }
 
+  /**
+   * Testimony the player can pin a witness to before impeaching it: the
+   * player holds an impeachment that needs the witness to have said
+   * something, and the side that called them never asked it (playtest round
+   * 1: the Crown never asked Mrs. Becker what he was wearing, so the 911 call
+   * was no use). "Commit, then confront": the player asks it themselves on
+   * cross, for 1 action, the witness says it (it goes on the record and helps
+   * their side), and the impeachment opens. Only the player pins: opposing
+   * counsel impeaches only what the player's own witness actually said.
+   */
+  pinnable(witnessId: string, party: Party): Testimony[] {
+    const w = this.witness(witnessId);
+    if (party !== this.player || w.calledBy === party || this.state.exam !== 'cross') return [];
+    const s = this.ws(witnessId);
+    const out: Testimony[] = [];
+    for (const x of w.cross) {
+      if (x.kind !== 'impeach' || !x.after || this.state.record.includes(x.after)) continue;
+      if (s.used.includes(x.id) || (x.group && s.closedGroups.includes(x.group)) || this.excluded(x.excludedBy) || !this.meets(x.requires, party)) continue;
+      const t = w.direct.find((d) => `said:${d.id}` === x.after);
+      if (t && !s.used.includes(t.id) && !this.excluded(t.excludedBy) && !out.includes(t)) out.push(t);
+    }
+    return out;
+  }
+
   availableExhibits(party: Party): Evidence[] {
     const stand = this.state.stand;
     if (!stand) return [];
@@ -404,6 +455,7 @@ export class Trial {
           }
         } else {
           for (const x of this.availableCross(stand, p)) out.push({ action: { type: 'cross', id: x.id }, label: x.topic, cost: TUNING.cost[x.kind], tag: x.kind });
+          if (TUNING.cost.question <= s.ap[p]) for (const t of this.pinnable(stand, p)) out.push({ action: { type: 'pin', id: t.id }, label: t.topic, cost: TUNING.cost.question, tag: 'pin' });
         }
         for (const e of this.availableExhibits(p)) out.push({ action: { type: 'exhibit', id: e.id }, label: `Enter ${e.name}`, cost: TUNING.cost.exhibit, tag: 'exhibit' });
         if (this.canRecess(p)) out.push({ action: { type: 'recess' }, label: 'Ask for a recess', cost: TUNING.cost.recess, tag: 'recess' });
@@ -474,6 +526,13 @@ export class Trial {
         const x = this.availableCross(s.stand as string, p).find((y) => y.id === action.id);
         if (!x) throw new Error('That line is not available');
         this.askBegin(p, 'cross', x.id);
+        break;
+      }
+      case 'pin': {
+        if (prompt !== 'cross') throw new Error('Not in cross-examination');
+        const t = this.pinnable(s.stand as string, p).find((x) => x.id === action.id);
+        if (!t || s.ap[p] < TUNING.cost.question) throw new Error('Nothing to pin the witness to');
+        this.pinDown(p, s.stand as string, t);
         break;
       }
       case 'exhibit': {
@@ -613,6 +672,11 @@ export class Trial {
     const budget = { claim: this.budget(TUNING.ap.caseBase, n, 'claim', 'case'), defence: this.budget(TUNING.ap.caseBase, n, 'defence', 'case') };
     this.emit({ kind: 'phase', text: label, budget });
     for (const party of ['claim', 'defence'] as Party[]) s.ap[party] = budget[party].total;
+    // A side with nobody to call: say so before the trial moves on.
+    if (n === 0) {
+      const found = this.panel ? 'no fresh evidence was admitted' : caller === this.player ? 'none were found in investigation' : 'it calls no evidence';
+      this.emit({ kind: 'note', text: caller === this.player ? `You have no witnesses to call: ${found}.` : `${this.partyName(caller)} has no witnesses to call: ${found}.` });
+    }
   }
 
   partyName(party: Party): string {
@@ -668,6 +732,11 @@ export class Trial {
       s.exam = 'cross';
       const crosser = this.examiner as Party;
       if (s.rested[crosser] || s.ap[crosser] < TUNING.cost.question) {
+        // Say why there's no cross, so it never just vanishes (playtest round 1).
+        if (!s.rested[crosser] && s.stand) {
+          const who = this.name(s.stand);
+          this.emit({ kind: 'note', text: crosser === this.player ? `No actions left: you can't cross-examine ${who}.` : `${this.partyName(crosser)} has no actions left to cross-examine ${who}.` });
+        }
         s.stand = null;
         s.exam = null;
       }
@@ -779,6 +848,7 @@ export class Trial {
   private answerTestimony(asker: Party, stand: string, t: Testimony): void {
     const ws = this.ws(stand);
     for (const id of t.lines.slice(1)) this.line(id);
+    if (asker === this.player) this.noteCovered(stand, t.id, t.group, this.availableTestimony(stand, asker));
     ws.used.push(t.id);
     ws.heard.push(t.id);
     if (t.group) ws.closedGroups.push(t.group);
@@ -791,6 +861,7 @@ export class Trial {
   private answerCross(asker: Party, stand: string, x: CrossLine): void {
     const w = this.witness(stand);
     const ws = this.ws(stand);
+    if (asker === this.player) this.noteCovered(stand, x.id, x.group, this.availableCross(stand, asker));
     ws.used.push(x.id);
     if (x.group) ws.closedGroups.push(x.group);
     if (x.kind === 'question') {
@@ -848,6 +919,40 @@ export class Trial {
     if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);
   }
 
+  /**
+   * An answer that closes its group takes the other questions on the same
+   * ground off the list: say which, so they don't just vanish.
+   */
+  private noteCovered(stand: string, id: string, group: string | undefined, open: { id: string; topic: string; group?: string }[]): void {
+    if (!group) return;
+    const gone = open.filter((o) => o.id !== id && o.group === group);
+    for (const o of gone) this.emit({ kind: 'note', text: `"${unquote(o.topic)}" is covered: same ground as that answer.` });
+  }
+
+  /**
+   * Pin a witness to testimony their own side never asked for (see
+   * `pinnable`): they say it now, under cross-examination, and it counts as
+   * if they had said it in direct (it goes on the record and moves the board
+   * for the side that called them), so the impeachment can take it back.
+   */
+  private pinDown(asker: Party, stand: string, t: Testimony): void {
+    const ws = this.ws(stand);
+    const caller = other(asker);
+    this.state.ap[asker] -= TUNING.cost.question;
+    ws.spent[asker] = (ws.spent[asker] ?? 0) + TUNING.cost.question;
+    // The cross-examiner asks the question the other side never did (in their own voice).
+    const q = t.lines[0] ? this.lines.get(t.lines[0]) : undefined;
+    if (q) this.say(this.speakerFor(asker), q.text);
+    for (const id of t.lines.slice(1)) this.line(id);
+    if (!ws.used.includes(t.id)) ws.used.push(t.id);
+    if (!ws.heard.includes(t.id)) ws.heard.push(t.id);
+    if (t.group && !ws.closedGroups.includes(t.group)) ws.closedGroups.push(t.group);
+    this.addRecord(`said:${t.id}`);
+    this.applyEffects(t.effects, caller, ws.credibility / 100);
+    this.emit({ kind: 'note', text: `"${unquote(t.topic)}" is now on the record from ${this.name(stand)}: you can impeach it.` });
+    this.juryEvent({ kind: 'question', by: asker, wasted: false });
+  }
+
   private breakWitness(asker: Party, stand: string): void {
     const w = this.witness(stand);
     const ws = this.ws(stand);
@@ -870,7 +975,14 @@ export class Trial {
     }
     s.entered.push(e.id);
     this.addRecord(`exhibit:${e.id}`);
-    if (e.lines?.length) for (const id of e.lines) this.line(id);
+    // An exhibit that can go in through more than one witness has a line for
+    // each: only the witness on the stand speaks (counsel's lines always play).
+    const witnesses = new Set(this.c.witnesses.map((w) => w.id));
+    const lines = (e.lines ?? []).filter((id) => {
+      const who = this.lines.get(id)?.speaker;
+      return !who || !witnesses.has(who) || who === s.stand;
+    });
+    if (lines.length) for (const id of lines) this.line(id);
     else this.say(this.speakerFor(party), `I'd like to enter ${e.name} as an exhibit.`);
     this.emit({ kind: 'note', text: `${e.name} is entered as an exhibit.` });
     this.applyEffects(e.effects, party, 1);
@@ -899,7 +1011,7 @@ export class Trial {
         const bonus = themeIssues.has(pt.issue) ? TUNING.themeBonus : 1;
         this.applyEffects({ [pt.issue]: pt.delta * bonus }, null, 1);
       } else {
-        this.emit({ kind: 'note', text: `"${pt.label}" isn't ${this.panel ? 'supported by the record' : 'on the record'}. It backfires.` });
+        this.emit({ kind: 'note', text: `"${unquote(pt.label)}" isn't ${this.panel ? 'supported by the record' : 'on the record'}. It backfires.` });
         this.applyEffects({ [pt.issue]: -pt.delta * TUNING.unprovenBackfire }, null, 1);
         this.bumpPatience(party, -this.penalty(TUNING.patience.unprovenPoint), 'a point that isn\'t on the record');
       }
@@ -1070,6 +1182,8 @@ export class Trial {
   }
 
   private emit(e: TrialEvent): void {
+    // Notes are built from names like "the exit still": start them with a capital.
+    if (e.kind === 'note' && e.text) e.text = e.text[0]!.toUpperCase() + e.text.slice(1);
     this.state.log.push(e);
   }
 }

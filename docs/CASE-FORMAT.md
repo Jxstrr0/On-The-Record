@@ -65,6 +65,8 @@ which may only list record ids (`said:`, `exhibit:`, `impeached:`,
 | `memento` | what the case leaves in the office: `id`, `name`, `description` |
 | `jury` | King's Bench criminal trials with `"verdictBy": "jury"`: the blocs (see "Jury" below) |
 
+An exhibit's witness lines play only from the witness on the stand. If any witness speaks for an exhibit, every witness in its `through` list needs a line of their own, and each speaking witness must be in `through` (the validator checks both).
+
 ## Leads
 
 `id`, `label`, `kind` (`interview`, `records`, `scene`, `expert`), `days`,

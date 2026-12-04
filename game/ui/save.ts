@@ -62,3 +62,9 @@ export function clearRun(): void {
   career.run = null;
   saveCareer(career);
 }
+
+/** What the game says after a career loads: "Career loaded: Defence, 3 finished cases." */
+export function loadedWords(career: Career): string {
+  const n = career.record.length;
+  return `Career loaded: ${career.path === 'crown' ? 'Crown' : 'Defence'}, ${n === 0 ? 'no finished cases yet' : `${n} finished case${n === 1 ? '' : 's'}`}.`;
+}

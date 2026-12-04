@@ -57,7 +57,8 @@ change is logged with why (`kind: 'tally'`), so the trial screen can show
 | Question | 1 | Direct: elicit testimony. Cross: a line of questioning. Moves an issue a little, scaled by the witness's credibility. A question that moves nothing wastes the court's time (−2 patience). |
 | Press | 2 | Push a weak point. Lands 60% of the time on a calm witness, up to 95% on a rattled one. Lands: a big swing and composure damage; a sympathetic witness costs −6 patience (bullying). Fails: the witness holds firm, a quarter of the effect swings back, −2 patience. |
 | Enter exhibit | 1 | Put evidence on the record. The right witness must be on the stand. |
-| Impeach | 2 | Confront the witness with a prior statement or an exhibit found in investigation. Only after they've said the thing it contradicts. Big swing, credibility drops, and part of everything they said earlier is taken back. |
+| Impeach | 2 | Confront the witness with a prior statement or an exhibit found in investigation. Only after they've said the thing it contradicts, in their own testimony. Big swing, credibility drops, and part of everything they said earlier is taken back. |
+| Pin | 1 | Cross only, player only. When you hold an impeachment but the other side never asked the question it needs, ask it yourself: the witness gives the answer they'd have given on direct, it goes on the record, and the impeachment opens (playtest round 1, finding 3). Shown with a "Pin" tag. |
 | Object | 1 | Before the answer: pick the ground (hearsay, relevance, leading, speculation). Right ground: sustained, the answer is struck (+1 patience). Wrong ground or a proper question: overruled, −5 patience. |
 | Recess | 3 | Once per trial, while your own witness is on the stand: +40 composure. |
 | Rest | 0 | End your part of the phase early. Each unused AP banks +2 patience. |
@@ -67,7 +68,19 @@ contradiction the writer gave them. **Credibility** scales how much their
 answers move the board.
 
 A struck improper question is used up, but a proper version of it (same
-group) can still be asked. That's the risk of leading your own witness: a
+group) can still be asked. When an answer covers the same ground as another
+question in its group, that question goes, and the log says so ("... is
+covered: same ground as that answer.").
+
+An exhibit's lines play only from the witness on the stand: each witness in
+its `through` list speaks for it in their own words, and counsel's lines
+play either way.
+
+**Nothing vanishes without a word.** The log says when a side has no
+actions left to cross-examine, and when a side has no witnesses to call. A
+closing argument shows only if the player could have proved it (everything
+it needs is on the record or comes from something they found), and a motion
+the player's notes don't back yet says so before they bring it. That's the risk of leading your own witness: a
 bigger effect if it gets through, a wasted AP if it doesn't.
 
 ## Playing the Crown
@@ -130,6 +143,11 @@ issue most (or, for the defence, the issue closest to falling), keeps an AP
 or two back for objections, never closes on a point it didn't
 prove, and calls a recess to protect a shaken witness who is hiding
 something.
+
+It asks its own witness's questions in story order: among the questions
+worth nearly as much as its best one (at least `storyOrder`, 0.6, of it), it
+asks the one that comes first in the file. Opposing counsel never pins: it
+impeaches only what your witness actually said.
 
 ## Bots
 

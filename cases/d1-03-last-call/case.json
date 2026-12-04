@@ -1117,7 +1117,8 @@
       ],
       "lines": [
         "d1-03.exhibit.player.03",
-        "d1-03.exhibit.abernathy.01"
+        "d1-03.exhibit.abernathy.01",
+        "d1-03.exhibit.thibodeau.01"
       ]
     }
   ],
@@ -1952,6 +1953,11 @@
       "id": "d1-03.exhibit.abernathy.01",
       "speaker": "abernathy",
       "text": "That's my truck's light on the left. And that's him going first."
+    },
+    {
+      "id": "d1-03.exhibit.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "That's me coming out the back. And that's him, already moving. I hadn't even let go of the door."
     },
     {
       "id": "d1-03.closing.player.01",
