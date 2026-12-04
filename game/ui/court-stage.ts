@@ -1,10 +1,12 @@
-// The 3D courtroom above the trial's text: works out who sits where from
-// the case file, then follows the trial log, playing each new line in turn
-// (camera cut, lip-sync, voice when recorded) with a caption.
+// The courtroom behind the trial's menus: works out who sits where from the
+// case file, then follows the trial log, playing each new event in turn
+// (camera cut, lip-sync, voice when recorded). The trial screen shows each
+// one in its subtitle box as it plays (onShow), and its choices once
+// everything has played (onIdle).
 //
-// The text log stays the record of everything said; the 3D view is only a
-// show of it. If WebGL or the 3D files aren't there, or the player turns
-// the view off, the trial plays as text exactly as before.
+// The log stays the record of everything said; the 3D room is only a show
+// of it. With 3D off, or no WebGL or files, the same events step through
+// the subtitle box as text, one tap at a time, over a plain backdrop.
 
 import type { Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile } from '../rules/types.ts';
@@ -100,6 +102,25 @@ export function courtSeats(c: CaseFile, people: Set<string>, look: string): Seat
   return seats.filter((s) => people.has(s.person));
 }
 
+export interface StageEvents {
+  /** An event starts playing: show it in the subtitle box. */
+  onShow: (e: TrialEvent) => void;
+  /** Nothing left to play: the player's move can show. */
+  onIdle: () => void;
+  /** How far to lift the speaker up the screen (tall screens, under the panels). */
+  lift: () => number;
+}
+
+/** The kinds of log events that play in the subtitle box (the rest are in the log). */
+function plays(e: TrialEvent): boolean {
+  return e.kind === 'line' || e.kind === 'verdict' || e.kind === 'phase' || e.kind === 'ruling' || e.kind === 'note' || (e.kind === 'jury' && !!e.cue);
+}
+
+/** Time to read a line of text that isn't spoken (with the 3D room on). */
+function readingMs(text: string): number {
+  return Math.min(6000, 1200 + text.length * 35);
+}
+
 export class CourtStage {
   readonly el: HTMLElement;
   private c: CaseFile;
@@ -109,43 +130,42 @@ export class CourtStage {
   private seen = 0;
   private queue: TrialEvent[] = [];
   private playing = false;
-  private caption: HTMLElement;
-  private who: HTMLElement;
-  private toggle: HTMLButtonElement;
+  /** Bumped on every step, so a timer from a skipped line does nothing. */
+  private step = 0;
   private trial: Trial | null = null;
-  private names: Map<string, string>;
+  private events: StageEvents;
+  /** A phone turned on its side changes how high the speaker should sit. */
+  private onResize = (): void => this.refit();
 
-  constructor(c: CaseFile, names: Map<string, string>) {
+  constructor(c: CaseFile, events: StageEvents) {
     this.c = c;
-    this.names = names;
-    this.who = el('span', { class: 'stage__who' });
-    // empty (and hidden) until the first line plays
-    this.caption = el('p', { class: 'stage__caption', 'aria-hidden': 'true' });
-    this.toggle = el('button', { class: 'stage__toggle chip', type: 'button' }, '');
-    this.toggle.addEventListener('click', () => this.setOn(!this.on));
-    this.el = el('section', { class: 'stage', 'aria-label': 'Courtroom' }, this.caption, this.toggle);
-    this.paint();
-    if (this.on) void this.open();
+    this.events = events;
+    // The subtitle box carries the words; the room is decoration for screen readers.
+    this.el = el('div', { class: 'stage stage--set', 'aria-hidden': 'true' }, el('div', { class: 'stage__scrim' }));
+    if (this.live) void this.open();
+    window.addEventListener('resize', this.onResize);
   }
 
-  private get on(): boolean {
-    return stored(VIEW_KEY) !== 'off';
+  /** 3D on in Settings (the same switch as the office and home screen). */
+  private get live(): boolean {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    return stored(VIEW_KEY) !== 'off' && !conn?.saveData;
   }
 
-  private setOn(on: boolean): void {
-    store(VIEW_KEY, on ? 'on' : 'off');
-    if (on) void this.open();
-    else {
-      this.view?.dispose();
-      this.view = null;
-    }
-    this.paint();
+  /** True while lines are still playing (the choices wait). */
+  get busy(): boolean {
+    return this.playing;
   }
 
-  private paint(): void {
-    this.el.classList.toggle('stage--off', !this.on);
-    this.toggle.textContent = this.on ? 'Text only' : 'Show the courtroom';
-    this.toggle.setAttribute('aria-pressed', this.on ? 'false' : 'true');
+  /** True when the room is showing (lines move on by themselves). */
+  get shown(): boolean {
+    return !!this.view;
+  }
+
+  /** Start following a trial from this log entry (earlier ones are history). */
+  begin(t: Trial, from: number): void {
+    this.trial = t;
+    this.seen = Math.max(0, Math.min(from, t.state.log.length));
   }
 
   private async open(): Promise<void> {
@@ -171,23 +191,20 @@ export class CourtStage {
           defence: c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player,
         },
       });
-      if (this.closed || !this.on) {
+      if (this.closed) {
         view.dispose();
         return;
       }
       this.view = view;
       this.el.prepend(view.el);
+      view.setLift(this.events.lift());
       // ?debug3d lets the screenshot tests drive the camera by hand.
       if (new URLSearchParams(location.search).has('debug3d')) Object.assign(window, { otrCourt: view });
       view.preload();
-      if (this.trial) {
-        view.setStand(this.trial.state.stand);
-        // Start fresh from here: the log above already holds the past.
-        this.queue = [];
-        this.seen = this.trial.state.log.length;
-      }
+      if (this.trial) view.setStand(this.trial.state.stand);
+      requestAnimationFrame(() => this.el.classList.add('stage--ready'));
     } catch {
-      // No WebGL or no files: stay with the text.
+      // No WebGL or no files: the trial goes on as text over the plain backdrop.
       this.el.classList.add('stage--failed');
     } finally {
       this.opening = false;
@@ -195,60 +212,100 @@ export class CourtStage {
     }
   }
 
-  /** Called after every move: queue the new lines and play them in order. */
+  /** Turn the room on or off from the trial (the same switch as Settings). */
+  setLive(on: boolean): void {
+    store(VIEW_KEY, on ? 'on' : 'off');
+    if (on) {
+      this.el.classList.remove('stage--failed');
+      void this.open();
+      return;
+    }
+    this.view?.dispose();
+    this.view = null;
+    this.el.classList.remove('stage--ready');
+    // A line that was waiting on the room's voice now waits for a tap.
+    this.step++;
+  }
+
+  /** The screen was resized (a phone turned): re-aim the lift. */
+  refit(): void {
+    this.view?.setLift(this.events.lift());
+  }
+
+  /** Called after every move: queue the new events and play them in order. */
   follow(t: Trial): void {
     this.trial = t;
     const log = t.state.log;
     if (this.seen > log.length) this.seen = 0;
-    const fresh = log.slice(this.seen);
+    const fresh = log.slice(this.seen).filter(plays);
     this.seen = log.length;
-    if (!this.view) return;
-    this.view.setStand(t.state.stand);
-    // A new move skips anything still waiting from the last one.
-    this.queue = fresh.filter((e) => e.kind === 'line' || e.kind === 'verdict' || e.kind === 'phase' || (e.kind === 'jury' && !!e.cue));
+    this.view?.setStand(t.state.stand);
+    this.queue.push(...fresh);
     if (!this.playing) this.next();
   }
 
+  /** Move on to the next event now (the player tapped the subtitle box). */
+  skip(): void {
+    if (!this.playing) return;
+    this.view?.hush();
+    this.next();
+  }
+
+  /** Skip everything still waiting: show the last thing said, then the choices. */
+  skipAll(): void {
+    if (!this.playing) return;
+    this.view?.hush();
+    const said = [...this.queue].reverse().find((e) => e.kind === 'line' || e.kind === 'verdict' || e.kind === 'ruling');
+    this.queue = [];
+    if (said) this.events.onShow(said);
+    this.next();
+  }
+
   private next(): void {
-    const view = this.view;
+    const step = ++this.step;
     const e = this.queue.shift();
-    if (!view || !e) {
+    if (!e) {
       this.playing = false;
+      this.events.onIdle();
       return;
     }
     this.playing = true;
-    if (e.kind === 'jury' && e.cue) {
-      // The jury box: the bloc (or everyone) reacts, with the log's words as the caption.
-      const blocs = jurySeats(this.c);
-      const ids = e.bloc === 'all' || !e.bloc ? [...blocs.values()].flat() : (blocs.get(e.bloc) ?? []);
-      view.react(ids, e.cue);
-      this.show('', e.text);
-      window.setTimeout(() => this.next(), 2200);
-      return;
-    }
+    this.events.onShow(e);
+    const view = this.view;
+    // With 3D off, the player taps to move on (skip()), like turning a page.
+    if (!view) return;
+    const after = (ms: number) => window.setTimeout(() => step === this.step && this.next(), ms);
     if (e.kind === 'phase') {
       view.cut('wide');
-      this.show('', e.text);
-      window.setTimeout(() => this.next(), 1400);
+      after(1400);
       return;
     }
-    const speaker = e.speaker ?? '';
-    this.show(this.names.get(speaker) ?? speaker, e.text);
+    if (e.kind === 'jury') {
+      // The jury box: the bloc (or everyone) reacts.
+      const blocs = jurySeats(this.c);
+      const ids = e.bloc === 'all' || !e.bloc ? [...blocs.values()].flat() : (blocs.get(e.bloc) ?? []);
+      if (e.cue) view.react(ids, e.cue);
+      after(2200);
+      return;
+    }
+    if (e.kind === 'ruling' || e.kind === 'note' || !e.speaker) {
+      after(readingMs(e.text));
+      return;
+    }
+    const speaker = e.speaker;
     const cross = this.trial?.state.exam === 'cross';
     const voice = e.lineId ? voiceKey(e.lineId, speaker, this.c.counsel.player, preset()) : undefined;
     const done = view.speak(speaker, e.text, { ...(voice ? { voice } : {}), ...(e.emotion ? { emotion: e.emotion } : {}), cross });
-    // Let each line breathe a moment before the next one.
-    void done.then(() => window.setTimeout(() => this.next(), 350));
-  }
-
-  private show(who: string, text: string): void {
-    this.who.textContent = who ? `${who}: ` : '';
-    this.caption.replaceChildren(this.who, text);
+    // Let each line breathe a moment before the next one; never hang on a
+    // voice that doesn't finish.
+    void Promise.race([done, new Promise((r) => window.setTimeout(r, 20000))]).then(() => after(350));
   }
 
   close(): void {
     this.closed = true;
+    window.removeEventListener('resize', this.onResize);
     this.queue = [];
+    this.step++;
     this.view?.dispose();
     this.view = null;
     this.el.remove();
