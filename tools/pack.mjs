@@ -143,7 +143,7 @@ async function packPerson(id) {
   await copyFile(path.join(RAW, 'people', `${id}.json`), path.join(OUT, 'people', `${id}.json`));
   // A pool body's clothes and hair mask (art/people/looks.py), as it is.
   const looks = JSON.parse(await readFile(path.join(RAW, 'people', `${id}.json`), 'utf8')).looks;
-  if (!looks) return [`people/${id}.glb`];
+  if (!looks?.mask) return [`people/${id}.glb`]; // MakeHuman pool bodies need no mask
   await copyFile(path.join(RAW, 'people', looks.mask), path.join(OUT, 'people', looks.mask));
   return [`people/${id}.glb`, `people/${looks.mask}`];
 }

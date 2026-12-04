@@ -112,8 +112,14 @@ The body motion is the Rocketbox clips above, moved onto MakeHuman's skeleton.
 | Women's Loafers (`loafers_f`), community clothes item 1741 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1741) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
 | Ankle Boots Male (`boots_m`), community clothes item 1743 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1743) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
 | Ankle Boots Female (`boots_f`), community clothes item 1738 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1738) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
-| Flats (`flats`), community clothes item 1117 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1117) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Blunt Bob (`bob_blunt`), community hair item 1669 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1669) | CC0 | Fitted by MPFB, recoloured per person, textures shrunk to 512 px WebP |
+| Inverted Bob (`bob_inverted`), community hair item 1673 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1673) | CC0 | Fitted by MPFB, recoloured per person, textures shrunk to 512 px WebP |
+| Curled Under Bob (`bob_curled`), community hair item 1677 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1677) | CC0 | Fitted by MPFB, recoloured per person, textures shrunk to 512 px WebP |
+| mhair02 (`mhair02`), community hair item 2892 | culturalibre | https://www.makehumancommunity.org (asset repository, node 2892) | CC0 | Fitted by MPFB, recoloured per person, textures shrunk to 512 px WebP |
+| fhair01 (`fhair01`), community hair item 2893 | culturalibre | https://www.makehumancommunity.org (asset repository, node 2893) | CC0 | Fitted by MPFB, recoloured per person, textures shrunk to 512 px WebP |
+| Brown hair with bun and red velvet tie (`bun`), community hair item 2477 | RehmanPolanski | https://www.makehumancommunity.org (asset repository, node 2477) | CC0 | Fitted by MPFB, recoloured per person, textures shrunk to 512 px WebP |
 | New face preview (`mh_preview`, the 3D test page only) | Longlight Interactive, from the MakeHuman assets above | made in the build script | Original | A test person, not in any case yet |
+| The MakeHuman witness pool (`mh_f_old_01` to `mh_m_young_02` in `art/people/cast.json`, 24 people): shared by witnesses, accused and civil clients like the Rocketbox pool | Longlight Interactive, from the MakeHuman assets above | made in the build script | Original | Each a face of their own; tops, trousers and hair take each character's colours |
 
 The arms of Northmark on the courtroom wall are invented for the game and
 built in code (`art/court/corner.py`). The Provincial Court room

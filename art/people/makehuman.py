@@ -41,6 +41,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -60,6 +61,7 @@ import build  # noqa: E402  (fetch, import_fbx, CLIPS, KEEP, cast)
 
 MPFB = "bl_ext.user_default.mpfb"
 addon_utils.enable(MPFB, default_set=True)
+from bl_ext.user_default.mpfb.entities.clothes.mhclo import Mhclo  # noqa: E402
 from bl_ext.user_default.mpfb.services.clothesservice import ClothesService  # noqa: E402
 from bl_ext.user_default.mpfb.services.faceservice import FaceService  # noqa: E402
 from bl_ext.user_default.mpfb.services.humanservice import HumanService  # noqa: E402
@@ -87,7 +89,9 @@ def community(name: str) -> Path:
         if not local.exists():
             kit.log(f"downloading {name}: {local.name}")
             with urllib.request.urlopen(urllib.parse.quote(url, safe=":/"), timeout=120) as r:
-                local.write_bytes(r.read())
+                tmp = local.with_name(f"{local.name}.{os.getpid()}.part")
+                tmp.write_bytes(r.read())
+                os.replace(tmp, local)
     return next(folder.glob("*.mhclo"))
 
 
@@ -149,7 +153,7 @@ def face_targets(seed: str, strength: float) -> list[tuple[str, float]]:
     return picks
 
 
-def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False) -> None:
+def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False, pool: dict | None = None) -> None:
     kit.reset()
     for a in list(bpy.data.actions):
         bpy.data.actions.remove(a)
@@ -157,7 +161,11 @@ def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False) -
     rig = human.parent
     proxies = dress(human, spec)
     morphs = add_face_shapes(human, proxies)
+    for role, o in proxies.items():
+        if role.startswith("clothes:") and COMMUNITY.get(role[8:], {}).get("part") in ("top", "bottom", "suit"):
+            tuck(o, human, gap=0.004, below=True)
     materials(human, proxies, spec, tex)
+    looks = pool_looks(spec, proxies) if pool else None
     cut_hidden(human)
     mesh = join(human, proxies, pid)
     rig.name = pid
@@ -165,7 +173,7 @@ def build_person(pid: str, spec: dict, sex: str, tex: int, robe: bool = False) -
     if DEBUG_BLEND:
         bpy.ops.wm.save_as_mainfile(filepath=DEBUG_BLEND)
     kit.log(f"{pid}: {len(mesh.data.vertices)} vertices, {len(morphs)} face shapes, clips {[c[0] for c in build.CLIPS]}")
-    export(pid, rig, mesh, morphs, spec, robe)
+    export(pid, rig, mesh, morphs, spec, robe, looks)
 
 
 def make_body(pid: str, spec: dict) -> bpy.types.Object:
@@ -197,7 +205,8 @@ def dress(human: bpy.types.Object, spec: dict) -> dict[str, bpy.types.Object]:
         ("tongue", "tongue/tongue01/tongue01.mhclo", "Tongue"),
     ]
     if spec.get("hair"):
-        items.append(("hair", f"hair/{spec['hair']}/{spec['hair']}.mhclo", "Hair"))
+        h = spec["hair"]
+        items.append(("hair", f"community:{h}" if h in COMMUNITY else f"hair/{h}/{h}.mhclo", "Hair"))
     for c in spec.get("clothes", []):
         path = f"community:{c}" if c in COMMUNITY else f"clothes/{c}/{c}.mhclo"
         items.append((f"clothes:{c}", path, "Clothes"))
@@ -207,6 +216,13 @@ def dress(human: bpy.types.Object, spec: dict) -> dict[str, bpy.types.Object]:
         new = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
         out[role] = new[0]
         out[role]["mh_asset"] = path
+    tops = [o for r, o in out.items() if r.startswith("clothes:") and COMMUNITY.get(r[8:], {}).get("part") == "top"]
+    bottoms = [o for r, o in out.items() if r.startswith("clothes:") and COMMUNITY.get(r[8:], {}).get("part") == "bottom"]
+    for top in tops:
+        for bottom in bottoms:
+            tuck(top, bottom)
+    # (the skin is tucked under every garment later, once it has its face
+    # shapes: see add_face_shapes)
     eye_bones(human.parent, out["eyes"])
     drop_cornea(out["eyes"], data(f"eyes/materials/{spec.get('eyes', 'brown')}_eye.png"))
     return out
@@ -234,6 +250,48 @@ def drop_cornea(eyes: bpy.types.Object, texture: Path) -> None:
     bm.to_mesh(me)
     bm.free()
     kit.log(f"eyes: {len(clear)} cornea faces removed")
+
+
+def tuck(top: bpy.types.Object, under: bpy.types.Object, gap: float = 0.008, below: bool = False) -> None:
+    """Keep what's under a garment under it. MakeHuman fits each garment to
+    the body on its own, so a trouser waistband can stand out through a
+    sweater's hem, or the skin through a close-fitting top. Any vertex of
+    `under` with the garment's surface just inside it, or closer outside it
+    than `gap`, is pulled in to `gap` beneath that surface. Shape keys (the
+    body's face shapes) move with it. below=True also works under the
+    garment's lowest edge (for skin; trousers stop at the hem)."""
+    from mathutils.bvhtree import BVHTree
+
+    tw = [top.matrix_world @ v.co for v in top.data.vertices]
+    tree = BVHTree.FromPolygons(tw, [tuple(p.vertices) for p in top.data.polygons])
+    hem = min(p.z for p in tw)
+    centre = sum(tw, Vector()) / len(tw)
+    inv = under.matrix_world.inverted()
+    nm = under.matrix_world.to_3x3().inverted().transposed()
+    keys = under.data.shape_keys.key_blocks if under.data.shape_keys else []
+    moved = 0
+    for v in under.data.vertices:
+        p = under.matrix_world @ v.co
+        if not below and p.z < hem - 0.01:
+            continue
+        n = (nm @ v.normal).normalized()
+        if not below:
+            # a waistband's inside faces point in: aim them out from the
+            # body's middle like the rest
+            out = Vector((p.x - centre.x, p.y - centre.y, 0))
+            if n.dot(out) < 0:
+                n = -n
+        hit = tree.ray_cast(p + n * 0.001, -n, 0.05)
+        if hit[0] is None:
+            hit = tree.ray_cast(p, n, gap)
+        if hit[0] is None:
+            continue
+        shift = inv.to_3x3() @ ((hit[0] - n * gap) - p)
+        v.co += shift
+        for kb in keys:
+            kb.data[v.index].co += shift
+        moved += 1
+    kit.log(f"{under.name}: {moved} vertices tucked under {top.name}")
 
 
 def eye_bones(rig: bpy.types.Object, eyes: bpy.types.Object) -> None:
@@ -284,10 +342,18 @@ def add_face_shapes(human: bpy.types.Object, proxies: dict[str, bpy.types.Object
     followers = [proxies[r] for r in ("eyebrows", "eyelashes", "teeth", "tongue", "hair") if r in proxies]
     rest = {o.name: [v.co.copy() for v in o.data.vertices] for o in followers}
     shapes: dict[str, dict[str, list[Vector]]] = {o.name: {} for o in followers}
+    # MPFB finds an asset's fitting file by name only among its own assets;
+    # hand it each one's file so community hair refits too.
+    fitting = {}
+    for o in followers:
+        m = Mhclo()
+        m.load(str(data(o["mh_asset"])))
+        m.clothes = o
+        fitting[o.name] = m
     for name in morphs:
         keys[name].value = 1.0
         for o in followers:
-            ClothesService.fit_clothes_to_human(o, human)
+            ClothesService.fit_clothes_to_human(o, human, mhclo=fitting[o.name])
             shapes[o.name][name] = [v.co.copy() for v in o.data.vertices]
         keys[name].value = 0.0
     for o in followers:
@@ -340,7 +406,12 @@ def _image(path: Path, size: int, tint: tuple[float, float, float] | None = None
     tag = hashlib.sha1(f"{path}{size}{tint}{ao}{alpha_gain}{extra}".encode()).hexdigest()[:8]
     out = TEX / f"{path.stem}_{size}_{tag}.{'png' if has_alpha else 'jpg'}"
     out.parent.mkdir(parents=True, exist_ok=True)
-    im.save(out, quality=90) if not has_alpha else im.save(out)
+    if not out.exists():
+        # written under a temporary name first: several builds can run at
+        # once and must never read each other's half-written files
+        tmp = out.with_name(f"{out.stem}.{os.getpid()}.tmp{out.suffix}")
+        im.save(tmp, quality=90) if not has_alpha else im.save(tmp)
+        os.replace(tmp, out)
     img = bpy.data.images.load(str(out))
     img.colorspace_settings.name = "sRGB"
     return img
@@ -495,6 +566,37 @@ def materials(human: bpy.types.Object, proxies: dict[str, bpy.types.Object], spe
             mat = _material(role.split(":")[1], diffuse, "cloth", normal)
         obj.data.materials.clear()
         obj.data.materials.append(mat)
+
+
+def pool_looks(spec: dict, proxies: dict[str, bpy.types.Object]) -> dict:
+    """For a pool body, which materials take a character's colours (person.ts
+    dressPerson): tops and bottoms from mh-assets.json "part" (a suit and
+    shoes keep their own), the hair, and the brows a shade darker than it;
+    with each one's average linear brightness, which the recolour keeps the
+    folds and strands relative to. No mask is needed: each garment is its
+    own material."""
+    parts: dict[str, list[str]] = {}
+    for c in spec.get("clothes", []):
+        part = COMMUNITY.get(c, {}).get("part")
+        if part in ("top", "bottom"):
+            parts.setdefault(part, []).append(c)
+    if "hair" in proxies:
+        parts["hair"] = ["hair"]
+        parts["brows"] = ["eyebrows"]
+    lum = {}
+    for part, names in parts.items():
+        values = []
+        for o in proxies.values():
+            for m in o.data.materials:
+                if m and m.name in names:
+                    img = next(n.image for n in m.node_tree.nodes if n.type == "TEX_IMAGE" and n.image)
+                    a = np.asarray(Image.open(bpy.path.abspath(img.filepath)).convert("RGBA")).astype(np.float32) / 255
+                    rgb = a[a[..., 3] > 0.5, :3]
+                    lin = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+                    values.append(float((lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()))
+        if values:
+            lum[part] = round(sum(values) / len(values), 4)
+    return {"parts": {k: v for k, v in parts.items() if k in lum}, "lum": lum}
 
 
 def cut_hidden(human: bpy.types.Object) -> None:
@@ -684,7 +786,8 @@ def retarget(source: bpy.types.Object, target: bpy.types.Object, name: str, firs
     return action
 
 
-def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list[str], spec: dict, robe: bool) -> None:
+def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list[str], spec: dict, robe: bool,
+           looks: dict | None = None) -> None:
     for o in bpy.context.scene.objects:
         o.select_set(o in (rig, mesh))
     bpy.context.scene.render.fps = 30
@@ -721,6 +824,7 @@ def export(pid: str, rig: bpy.types.Object, mesh: bpy.types.Object, morphs: list
         "morphs": morphs,
         "clips": [c[0] for c in build.CLIPS],
         "bones": {"head": "head", "neck": "neck_01", "leftEye": "eye_l", "rightEye": "eye_r", "spine": "spine_03"},
+        **({"looks": looks} if looks else {}),
     }
     (OUT / f"{pid}.json").write_text(json.dumps(manifest, indent=2) + "\n")
     kit.log("done")
@@ -745,7 +849,7 @@ def main() -> None:
     people = {p["id"]: p for p in build.cast() if "makehuman" in p}
     if args.all:
         for p in people.values():
-            build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")))
+            build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"))
         return
     if args.spec:
         build_person(args.id, json.loads(args.spec), args.sex or "m", args.tex)
@@ -753,7 +857,7 @@ def main() -> None:
     p = people.get(args.id)
     if not p:
         raise SystemExit(f"{args.id} has no makehuman entry in cast.json")
-    build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")))
+    build_person(p["id"], p["makehuman"], p["sex"], args.tex, bool(p.get("robe")), p.get("pool"))
 
 
 if __name__ == "__main__":
