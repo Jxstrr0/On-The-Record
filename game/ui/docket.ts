@@ -21,6 +21,7 @@ import type { Progress, Review, Section } from '../rules/promotion.ts';
 import type { CaseFile } from '../rules/types.ts';
 import { el } from './dom.ts';
 import { setScene } from './scene.ts';
+import { takeButton } from '../voice/player.ts';
 
 export interface DocketOptions {
   /** This career's path. */
@@ -421,7 +422,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
           el('p', { class: 'kicker' }, 'A junior to mentor'),
           el('h2', { class: 'folder__title' }, j.name),
           el('p', { class: 'folder__note' }, j.role),
-          el('p', { class: 'folder__quote' }, `“${opts.juniorLine(j.lines[0] ?? '')}”`),
+          el('p', { class: 'folder__quote' }, `“${opts.juniorLine(j.lines[0] ?? '')}” `, takeButton(j.lines[0] ?? '')),
           el('p', { class: 'folder__sub' }, j.pitch),
           el(
             'div',
@@ -496,7 +497,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
               el('p', { class: 'kicker' }, 'Room for one more'),
               el('h2', { class: 'folder__title' }, s.name),
               el('p', { class: 'folder__note' }, role),
-              el('p', { class: 'folder__quote' }, `“${f.staffLine(s.lines[0] ?? '')}”`),
+              el('p', { class: 'folder__quote' }, `“${f.staffLine(s.lines[0] ?? '')}” `, takeButton(s.lines[0] ?? '')),
               el('p', { class: 'folder__sub' }, s.pitch + same),
               el(
                 'div',

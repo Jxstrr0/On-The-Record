@@ -4,6 +4,7 @@
 //   [{ "key": "d1-01.cross.becker.01", "voice": "Nana Margaret", "model": "eleven_v4", "duration": 3.1,
 //      "words": [{ "word": "Not", "start": 0, "end": 0.2 }, ...] }, ...]
 // (the connector returns word start/end times with each finished take).
+// A key can also be one of the career, bench and office extras (game/voice/extras.ts).
 //
 // For each line it checks the key is a real voiced line, drops audio tags
 // such as [worried] from the words, checks the words spell the line's text,
@@ -15,6 +16,7 @@ import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } fr
 import { expand } from '../game/rules/shared.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
 import { voiceTexts } from '../game/voice/lines.ts';
+import { extraLines } from '../game/voice/extras.ts';
 import { baseKeyOf } from '../game/voice/plan.ts';
 
 interface Word {
@@ -50,6 +52,8 @@ const cases = readdirSync('cases', { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(`cases/${d.name}/case.json`))
   .flatMap((d) => expand(JSON.parse(readFileSync(`cases/${d.name}/case.json`, 'utf8')) as CaseFile | SharedCaseFile));
 const texts = voiceTexts(cases);
+// The career, bench and office extras (game/voice/extras.ts) live outside the cases.
+for (const l of extraLines(cases)) if (!texts.has(l.key)) texts.set(l.key, { text: l.text, speaker: l.speaker });
 const results = JSON.parse(readFileSync(file, 'utf8')) as Result[];
 const timingsPath = 'public/voice/timings.json';
 const timings = JSON.parse(readFileSync(timingsPath, 'utf8')) as { about: string; lines: Record<string, unknown> };

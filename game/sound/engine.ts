@@ -287,6 +287,11 @@ export function setLoops(ids: LoopId[]): void {
   applyLoops();
 }
 
+/** The room tones asked for now (the office chatter only talks over an office's). */
+export function loopsNow(): readonly LoopId[] {
+  return wantLoops;
+}
+
 function applyLoops(): void {
   if (!mode) return;
   const want = new Set(busLevel('sfx') > 0 ? wantLoops : []);

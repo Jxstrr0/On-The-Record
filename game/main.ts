@@ -20,18 +20,24 @@ import { clearSlot, loadCareer, loadRun, loadSlot, saveCareer, started, useSlot 
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
+import { setChatterPeople } from './sound/chatter.ts';
 import { renderOffice } from './ui/office-screen.ts';
 import { setScene } from './ui/scene.ts';
 import { benchOpen, benchPlans, benchProgress, benchTally, courtOf, COURTS, finishReview, finishSitting, newBench, resumeSitting, REVIEW_PREFIX, reviewDocket, startReview, startSitting } from './rules/benchcareer.ts';
 import { renderChambers, type BenchBrief } from './ui/chambers.ts';
 import { BenchScreen } from './ui/bench-screen.ts';
 import { renderReview } from './ui/review-screen.ts';
-import { playMoment, type MomentStep } from './ui/moment.ts';
+import { playMoment, type MomentLine, type MomentStep } from './ui/moment.ts';
 import type { Frame } from './render/office.ts';
 import { stageMusic, type MusicId } from './sound/mix.ts';
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
+// Who can be overheard in the office besides the colleagues: the junior and the stage 4 staff.
+setChatterPeople(() => {
+  const career = loadCareer();
+  return { junior: mentorOf(career, FIRM)?.id ?? null, staff: staffIds(career) };
+});
 
 /**
  * The installed app on a phone stays upright (playtest round 1, finding 10).
@@ -62,7 +68,7 @@ const SCENES = stages as StageScenes;
 const stageTitle = (path: CareerPath) => (stage: number): string => SCENES.titles[path]?.[String(stage)] ?? `Stage ${stage}`;
 const reviewScene = (path: CareerPath) => (r: Review, after?: 'late' | 'cleared') => {
   const ids = SCENES.reviews[path]?.[String(r.stage)]?.[after ?? (r.promoted ? 'promoted' : 'passed-over')] ?? [];
-  return ids.flatMap((id) => SCENES.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
+  return ids.flatMap((id) => SCENES.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text, voice: l.id })));
 };
 const ENDINGS = endings as EndingScenes;
 
@@ -76,7 +82,7 @@ function endingView(career: ReturnType<typeof loadCareer>, prog: Progress): Endi
   // The epilogue names the firm when it has a name ("{firm} takes the whole top floor").
   const name = firmName(career);
   const epilogue = tier.epilogue.replace(/(^|\. )\{firm\}/g, (_m, lead: string) => `${lead}${name ?? 'Your firm'}`).replaceAll('{firm}', name ?? 'your firm');
-  const lines = endingLines(ENDINGS, e, career.path).flatMap((id) => ENDINGS.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
+  const lines = endingLines(ENDINGS, e, career.path).flatMap((id) => ENDINGS.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text, voice: l.id })));
   return { title: tier.title, tier: e.tier, capped: e.capped, epilogue, lines };
 }
 
@@ -333,7 +339,7 @@ function momentFor(stage: number): { label: string; steps: MomentStep[] } | null
   const scene = reviewScene(path);
   const kicker = `Stage ${stage} review`;
   const score = `${r.points} of ${r.max} points (${r.threshold} needed). Make-or-break: ${r.makeOrBreak.title}, ${OUTCOME_WORDS[r.result.outcome]}.`;
-  const talk = (lines: { speaker: string; text: string }[]): MomentStep => ({ kind: 'talk', kicker, lines, scene: office(stage, 'wide'), music: stageMusic(stage) });
+  const talk = (lines: MomentLine[]): MomentStep => ({ kind: 'talk', kicker, lines, scene: office(stage, 'wide'), music: stageMusic(stage) });
 
   if (!r.promoted && !late && !cleared) {
     // Passed over: the scene, and what comes next.

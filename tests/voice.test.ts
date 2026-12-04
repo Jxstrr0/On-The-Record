@@ -9,6 +9,7 @@ import { expand } from '../game/rules/shared.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
 import { caseVoiceLines, lineIdOf, PLAYER_PRESETS, voiceKey, voiceTexts } from '../game/voice/lines.ts';
 import { baseKeyOf, planCase, takeKeys, takesFor } from '../game/voice/plan.ts';
+import { extraLines } from '../game/voice/extras.ts';
 
 const DIR = new URL('../cases/', import.meta.url).pathname;
 // Every case folder in cases/, and in each pack of extra files in packs/<pack>/.
@@ -51,6 +52,8 @@ describe('voice lines', () => {
       lines: Record<string, { text: string; words: { word: string; start: number; end: number }[] }>;
     };
     const texts = voiceTexts(cases);
+    // The career, bench and office extras live outside the cases.
+    for (const l of extraLines(cases)) if (!texts.has(l.key)) texts.set(l.key, { text: l.text, speaker: l.speaker });
     for (const [key, line] of Object.entries(timings.lines)) {
       expect(texts.get(baseKeyOf(key))?.text, key).toBe(line.text);
       expect(line.words.map((w) => w.word).join(' ')).toBe(line.text);

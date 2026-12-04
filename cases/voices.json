@@ -3404,6 +3404,41 @@
       "status": "cast",
       "voice": "Emma - Professional Commercial Voice",
       "voice_id": "9HBoEQ8LqyvVZFYDodnr"
+    },
+    "clerk.provincial": {
+      "name": "Provincial Court clerk",
+      "direction": "The Provincial Court's clerk: calls the court to order. Brisk, clear, a little bored; has said it ten thousand times.",
+      "status": "cast",
+      "voice": "Eryn - Professional IVR Voicemail On Hold",
+      "voice_id": "mzQCmfsyI83WHJxXgieu"
+    },
+    "clerk.kingsbench": {
+      "name": "King's Bench clerk",
+      "direction": "The Court of King's Bench's clerk: a deep, formal voice that fills the old stone courtroom. Unhurried.",
+      "status": "cast",
+      "voice": "Austin - A Formal, Clear, American Voice Great For Narratives",
+      "voice_id": "TZl0VZDEkMLBwlPLAKD9"
+    },
+    "clerk.appeal": {
+      "name": "Court of Appeal registrar",
+      "direction": "The Court of Appeal's registrar: crisp, exact, quiet authority.",
+      "status": "cast",
+      "voice": "David Castlemore - Newsreader and Educator",
+      "voice_id": "XjLkpWUlnhS8i7gGz3lZ"
+    },
+    "bench.crown": {
+      "name": "Crown counsel (bench)",
+      "direction": "In bench mode, counsel at the table the player sat at as a Crown (or for a plaintiff). Calm, professional, warm authority.",
+      "status": "cast",
+      "voice": "Jennifer - Calm & Professional",
+      "voice_id": "ktKyGIhgZlWuw9Scb5cF"
+    },
+    "bench.defence": {
+      "name": "Defence counsel (bench)",
+      "direction": "In bench mode, counsel at the table the player sat at for the defence (or a defendant). Confident, measured, persuasive.",
+      "status": "cast",
+      "voice": "Joseph - The Persuasive Closer",
+      "voice_id": "9d9E1kyVmmlSL5jJnkHu"
     }
   }
 }

@@ -19,6 +19,8 @@ import { CourtStage } from './court-stage.ts';
 import { backdrop, STANDING_WORD } from './chambers.ts';
 import { gapLift, trialGap } from './play.ts';
 import { setScene } from './scene.ts';
+import { playInTurn, playTake } from '../voice/player.ts';
+import { ASK_TEXT, appealKey, appealResult, askKey, benchSide, voteKeys } from '../voice/extras.ts';
 
 export interface BenchScreenOptions {
   sitting: BenchSitting;
@@ -66,6 +68,10 @@ export class BenchScreen {
   private drawer: 'book' | 'log' | null = null;
   /** The verdict phase's page is open (findings, charge or vote), and what's ticked so far. */
   private deciding = false;
+  /** The result has been read out (it reads once, however often the page draws). */
+  private resultSaid = false;
+  /** The step-in moment counsel last asked aloud (so a redraw doesn't ask again). */
+  private asked: string | null = null;
   private draft: Draft = {};
   private charge = new Set<InstructionId>();
   /** The trial's verdict is playing in court before the result page. */
@@ -419,6 +425,7 @@ export class BenchScreen {
         } else if (step.kind === 'recess') {
           head = 'A recess?';
           note = [`${counselName(c, step.party, this.panel)} asks for a short recess for the witness. Each side gets one when a witness is rattled.`];
+          this.askAloud(t, step.party, step.allowed ? 'recess' : 'recess2');
         } else if (step.kind === 'warn') {
           head = 'The witness steps down';
           note = ['Warn counsel who keep asking improper questions that nobody objects to. Warning a side that hasn’t can be appealed.'];
@@ -606,6 +613,16 @@ export class BenchScreen {
     return submit;
   }
 
+  /** Counsel ask for the moment out loud, in their own voice (the player's old table: the bench counsel's). */
+  private askAloud(t: Trial, party: Party, ask: keyof typeof ASK_TEXT): void {
+    const id = `${t.state.log.length}:${ask}`;
+    if (this.asked === id) return;
+    this.asked = id;
+    const c = this.c;
+    const speaker = party === c.playerParty ? c.counsel.player : c.counsel.opponent;
+    playTake(askKey(speaker, ask, party === c.playerParty ? benchSide(c.playerParty) : undefined));
+  }
+
   // ---- The result ------------------------------------------------------------------
 
   private renderResult(): void {
@@ -629,6 +646,13 @@ export class BenchScreen {
         el('p', { class: 'chambers__sub' }, `${sc.points} points`),
       ),
     );
+    if (!this.resultSaid) {
+      this.resultSaid = true;
+      // Read out: the other justices' votes in the player's own court, or the
+      // appeal court's answer on the player's judgment.
+      if (this.panel && v?.panel) playInTurn(voteKeys(v.panel.votes, c.judge.id, v.panel.dissent ?? null));
+      else if (appeal) playTake(appealKey(appealResult(appeal)));
+    }
     if (this.panel) {
       const votes = v?.panel?.votes ?? {};
       parts.push(
