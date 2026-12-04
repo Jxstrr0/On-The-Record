@@ -44,6 +44,15 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.89.4.1.** Save safety (studio security cycle). A
+  case in progress inside a pasted code or a hand-edited phone is now checked
+  before it's kept: the dice state, stage, days, found and followed lists,
+  notes, theory, motion, offer, trial and result must be the right kind of
+  value (`runShapeOk` in `game/rules/career.ts`), or that case is dropped and
+  the finished cases stay. Before, a broken one made Continue stop silently
+  on an error. A code over 5 million characters is refused without being
+  read (`MAX_CODE`). Tests in `tests/save-safety.test.ts`, including a real
+  case kept at every stage.
 - **4 December 2026, 0.89.4.0.** Voice: 498 more key-moment files (59,798
   credits, `eleven_v4`, no overage): the rest of the Crown's stage 3 cases
   (`c3-03a` to `c3-10b`). Audio on the asset host under

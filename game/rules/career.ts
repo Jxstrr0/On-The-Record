@@ -46,6 +46,8 @@ export interface Career {
 }
 
 export const SAVE_PREFIX = 'OTR1:';
+/** The longest pasted code read at all, in characters. */
+export const MAX_CODE = 5_000_000;
 
 export function newCareer(path: CareerPath = 'defence'): Career {
   return { v: 1, path, stage: 1, record: [], run: null };
@@ -130,6 +132,8 @@ export type DecodeResult = { ok: true; career: Career } | { ok: false; reason: s
 /** Read a save code. Spaces and line breaks (from copying out of a chat or
  *  an email) are ignored. */
 export function decodeSave(code: string): DecodeResult {
+  // A long career's code is well under a megabyte; anything this size is not a save.
+  if (code.length > MAX_CODE) return { ok: false, reason: 'That code is far too big to be an On the Record save.' };
   const clean = code.replace(/\s+/g, '');
   if (!clean.startsWith(SAVE_PREFIX)) return { ok: false, reason: 'That isn’t an On the Record save code (it should start with OTR1:).' };
   const rest = clean.slice(SAVE_PREFIX.length);
@@ -221,12 +225,36 @@ function tidyFirm(x: unknown): FirmState | undefined {
   return firm;
 }
 
+const STAGES = new Set(['intake', 'investigation', 'pretrial', 'trial', 'done']);
+const OFFERS = new Set(['none', 'open', 'declined', 'accepted']);
+const MAX_LIST = 500;
+const isNum = (x: unknown): boolean => typeof x === 'number' && Number.isFinite(x);
+const strList = (x: unknown): boolean => Array.isArray(x) && x.length <= MAX_LIST && x.every((v) => typeof v === 'string');
+const objList = (x: unknown): boolean => Array.isArray(x) && x.length <= MAX_LIST && x.every(isObj);
+const strOrNull = (x: unknown): boolean => x === null || typeof x === 'string';
+
+/** The parts of a case in progress the screens read straight away have the
+ *  right kind of value. A broken one (from a hand-made code) is dropped, so
+ *  Continue can't stop on an error; the finished cases are kept. */
+function runShapeOk(s: Record<string, unknown>): boolean {
+  const r = s.rng;
+  if (!isObj(r) || !isNum(r.a) || !isNum(r.b) || !isNum(r.c) || !isNum(r.d)) return false;
+  if (!STAGES.has(s.stage as string) || !isNum(s.daysLeft)) return false;
+  if (!strList(s.found) || !strList(s.followed) || !strList(s.granted)) return false;
+  if (!objList(s.notes) || !(s.notes as Record<string, unknown>[]).every((n) => typeof n.text === 'string')) return false;
+  if (!strOrNull(s.theory) || !strOrNull(s.motion) || typeof s.motionRuled !== 'boolean') return false;
+  if (!OFFERS.has(s.offer as string) || !objList(s.errors)) return false;
+  if (!(s.trial === null || isObj(s.trial)) || !(s.result === null || isObj(s.result))) return false;
+  return true;
+}
+
 /** A case in progress is only kept when it names a case and has a state to resume. */
 function tidyRun(x: unknown): SavedRun | null {
   if (!isObj(x) || !isObj(x.state)) return null;
   const caseId = text(x.caseId, 60);
   const seed = text(x.seed, 100);
   if (!caseId || !ID.test(caseId) || seed === undefined || x.state.caseId !== caseId) return null;
+  if (!runShapeOk(x.state)) return null;
   const run: SavedRun = { caseId, seed, state: x.state as unknown as RunState };
   if (x.counted === true) run.counted = true;
   return run;
