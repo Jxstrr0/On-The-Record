@@ -989,6 +989,19 @@
       ]
     },
     {
+      "id": "p-come-down",
+      "party": "defence",
+      "label": "It had already come down once",
+      "issue": "force",
+      "delta": -3,
+      "needs": [
+        "said:wie-walt"
+      ],
+      "lines": [
+        "d3-09a.closing.player.05"
+      ]
+    },
+    {
       "id": "c-twice",
       "party": "claim",
       "label": "Twice",
@@ -1623,6 +1636,11 @@
       "id": "d3-09a.closing.player.04",
       "speaker": "player",
       "text": "If he let go and he was wrong, there was nobody behind him."
+    },
+    {
+      "id": "d3-09a.closing.player.05",
+      "speaker": "player",
+      "text": "He saw the extinguisher over Walt's bed, and it had already come down once. He didn't weigh it. He went. The law doesn't ask a man to measure force to the ounce in a second like that."
     },
     {
       "id": "d3-09a.closing.duquette.01",

@@ -44,6 +44,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.89.1.0.** The client's own story (Kelbo's fifth pick
+  from the playtest). Staying silent still costs the accused nothing, but 22
+  defence files that had no argument resting on the client's testimony now
+  have one, written from what the client says on the stand (d1-01's "A
+  temper, not a plan", for example). Win rates for the bots didn't move; the
+  one that did, s4-05a, has its new argument at −2 instead of −3. A test
+  keeps every future defence file the same way.
+
 - **4 December 2026, 0.89.0.0.** Four of the playtest's design calls, as
   Kelbo chose them. Closing arguments say "On the record" or "Not yet" with
   what's missing, at closing and in the On the record drawer. The judge gives
@@ -51,9 +59,8 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   wrong objection costs 3 patience in stage 1 instead of 5 (the bots' win
   rates on all 16 stage 1 files didn't move). A "What you missed" page
   follows a loss (a button after a win). A phone held sideways shows "Turn
-  your phone upright", and the installed app locks upright on phones. Still
-  to come: arguments that only land if your client testifies, in the cases
-  that have none (Kelbo's fifth pick).
+  your phone upright", and the installed app locks upright on phones. The fifth
+  pick, the client's own story, followed in 0.89.1.0.
 
 - **4 December 2026, 0.88.1.0.** MakeHuman people build on GitHub. Build 3D
   gains two jobs: `makehuman` (every MakeHuman person: the staff, the

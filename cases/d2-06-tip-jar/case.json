@@ -1128,6 +1128,19 @@
       ]
     },
     {
+      "id": "d-4471",
+      "party": "defence",
+      "label": "Never heard of account 4471",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:had-never"
+      ],
+      "lines": [
+        "d2-06.closing.player.07"
+      ]
+    },
+    {
       "id": "k-name",
       "party": "claim",
       "label": "Her name",
@@ -1759,6 +1772,11 @@
       "id": "d2-06.closing.player.06",
       "speaker": "player",
       "text": "The man at the ATM wore a manager's fleece."
+    },
+    {
+      "id": "d2-06.closing.player.07",
+      "speaker": "player",
+      "text": "She has banked at the same place since high school. She sat in that box and told you she'd never heard of account 4471 until the police said the number."
     },
     {
       "id": "d2-06.closing.achterberg.01",

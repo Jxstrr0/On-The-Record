@@ -1021,6 +1021,19 @@
       ]
     },
     {
+      "id": "d-no-car",
+      "party": "defence",
+      "label": "No car, never up the bluff",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:sea-never"
+      ],
+      "lines": [
+        "d2-07.closing.player.07"
+      ]
+    },
+    {
       "id": "k-he-said",
       "party": "claim",
       "label": "He said so",
@@ -1609,6 +1622,11 @@
       "id": "d2-07.closing.player.06",
       "speaker": "player",
       "text": "Nobody ever showed the only eyewitness a face."
+    },
+    {
+      "id": "d2-07.closing.player.07",
+      "speaker": "player",
+      "text": "Danny doesn't have a car. He's never been up the bluff in his life. The Crown needs him at Heights Pharmacy, and it never showed you how he got there."
     },
     {
       "id": "d2-07.closing.crake.01",

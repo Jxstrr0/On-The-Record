@@ -1206,6 +1206,19 @@
       ]
     },
     {
+      "id": "c-four-months",
+      "party": "defence",
+      "label": "Four months in",
+      "issue": "wilful",
+      "delta": -3,
+      "needs": [
+        "said:re-taught"
+      ],
+      "lines": [
+        "s4-08b.closing.player.08"
+      ]
+    },
+    {
       "id": "k-heard",
       "party": "claim",
       "label": "She heard it",
@@ -2061,6 +2074,11 @@
       "id": "s4-08b.closing.player.07",
       "speaker": "player",
       "text": "When Jordan Reyes heard a sergeant say \"we'll write it up so it reads right\", he told the Review Office, and they wrote down \"credible\". That's the man the Crown asks you to find set out to deceive a court."
+    },
+    {
+      "id": "s4-08b.closing.player.08",
+      "speaker": "player",
+      "text": "He was four months in, marked down for writing too much, and he wrote it the way page fourteen taught him. He wanted to do it right. That is a rookie following the binder, not a liar."
     },
     {
       "id": "s4-08b.closing.achterberg.01",
