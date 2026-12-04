@@ -11,7 +11,7 @@
 import type { Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile } from '../rules/types.ts';
 import { el } from './dom.ts';
-import { partyInCourt, type Casting } from '../casting.ts';
+import { partyInCourt, type Casting, type Juries, type JurySeat } from '../casting.ts';
 import type { Look } from '../render/person.ts';
 import { voiceKey } from '../voice/lines.ts';
 import { preset } from '../voice/player.ts';
@@ -90,7 +90,7 @@ export function benchSeats(c: CaseFile): { castId: string; mark: string }[] {
  *  counsel), the clerk and sheriff, and every
  *  witness waiting to be called. Only people with a 3D model are seated;
  *  the rest are heard, not seen. */
-export function courtSeats(c: CaseFile, people: Set<string>, look: string, casting: Casting = {}): Seat[] {
+export function courtSeats(c: CaseFile, people: Set<string>, look: string, casting: Casting = {}, jury: JurySeat[] = []): Seat[] {
   const person = (id: string) => (id === 'player' ? look : id);
   // A witness, accused or client without their own person borrows a pool
   // body, dressed in their own colours (art/people/casting.json).
@@ -115,11 +115,13 @@ export function courtSeats(c: CaseFile, people: Set<string>, look: string, casti
   for (const w of c.witnesses) {
     if (!seats.some((s) => s.castId === w.id)) seats.push(cast(w.id, 'witness'));
   }
-  // the twelve in the jury box (juror01 to juror12 in cast.json)
+  // the twelve in the jury box, as art/people/juries.json seats them for
+  // this case (without an entry the box stays empty)
   for (const ids of jurySeats(c).values()) {
     for (const id of ids) {
       const n = Number(id.slice('_juror'.length));
-      seats.push({ castId: id, person: `juror${String(n).padStart(2, '0')}`, mark: `juror${n}` });
+      const j = jury[n - 1];
+      if (j) seats.push({ castId: id, person: j.body, mark: `juror${n}`, look: { top: j.top, bottom: j.bottom, hair: j.hair } });
     }
   }
   return seats.filter((s) => people.has(s.person));
@@ -201,7 +203,7 @@ export class CourtStage {
     this.el.classList.add('stage--loading');
     try {
       const base = import.meta.env.BASE_URL;
-      const [{ CourtView }, cast, casting] = await Promise.all([
+      const [{ CourtView }, cast, casting, juries] = await Promise.all([
         import('../render/court.ts'),
         fetch(`${base}proof/people/cast.json`).then((r) => r.json() as Promise<{ people: { id: string }[] }>),
         // who plays each witness from the shared pool; without it they just
@@ -209,6 +211,10 @@ export class CourtStage {
         fetch(`${base}proof/people/casting.json`)
           .then((r) => r.json() as Promise<Casting>)
           .catch(() => ({}) as Casting),
+        // who sits on each jury; without it the jury box is empty
+        fetch(`${base}proof/people/juries.json`)
+          .then((r) => r.json() as Promise<Juries>)
+          .catch(() => ({}) as Juries),
       ]);
       const people = new Set(cast.people.map((p) => p.id));
       const c = this.c;
@@ -216,7 +222,7 @@ export class CourtStage {
         base,
         room: courtRoom(c),
         robed: robedCourt(courtRoom(c)),
-        seats: courtSeats(c, people, stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a', casting),
+        seats: courtSeats(c, people, stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a', casting, juries[c.id] ?? []),
         judge: c.judge.id,
         counsel: {
           crown: c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent,

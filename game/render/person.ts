@@ -44,6 +44,11 @@ export interface Look {
   hair?: string;
 }
 
+/** How high a seated person's hip joint is above the floor, at most. */
+const SEATED_HIPS = 0.62;
+/** How far in front of the chair's centre a seated person's toes may reach. */
+const FEET_REACH = 0.42;
+
 const VISEME_MORPHS: Record<VisemeKey, string> = {
   sil: 'AA_VI_00_Sil', PP: 'AA_VI_01_PP', FF: 'AA_VI_02_FF', TH: 'AA_VI_03_TH', DD: 'AA_VI_04_DD',
   kk: 'AA_VI_05_KK', CH: 'AA_VI_06_CH', SS: 'AA_VI_07_SS', nn: 'AA_VI_08_nn', RR: 'AA_VI_09_RR',
@@ -175,6 +180,54 @@ export class Person {
     this.body.lookAt(face[0], feet[1], face[2]);
     this.seated = seated && 'sit' in this.actions;
     this.fadeTo(this.seated ? 'sit' : 'listen', 0);
+    if (this.seated) {
+      // pose them once (a still view shows them seated), then fit the chair
+      this.update(0.01);
+      this.settleInChair(feet, face);
+    }
+  }
+
+  /**
+   * The seated clip was made for one body; on a taller or shorter one the
+   * hips end up in front of the chair and the feet off the floor. Lower the
+   * person until their feet rest on the floor, then slide them back until
+   * their hips are over the chair (a seated mark is the chair's centre, at
+   * floor height).
+   */
+  private settleInChair(mark: THREE.Vector3Tuple, face: THREE.Vector3Tuple): void {
+    this.body.updateMatrixWorld(true);
+    let pelvis: THREE.Object3D | null = null;
+    let lowest = Infinity;
+    const toes: THREE.Object3D[] = [];
+    const at = new THREE.Vector3();
+    this.body.traverse((o) => {
+      if (!(o as THREE.Bone).isBone) return;
+      if (/^(pelvis|Bip01[ _]Pelvis)$/i.test(o.name)) pelvis = o;
+      if (/foot|ball|toe/i.test(o.name)) lowest = Math.min(lowest, o.getWorldPosition(at).y);
+      if (/ball|toe/i.test(o.name)) toes.push(o);
+    });
+    // an ankle sits about 8 cm off the floor
+    const floor = mark[1];
+    if (Number.isFinite(lowest) && lowest > floor + 0.09) this.body.position.y -= lowest - floor - 0.08;
+    if (pelvis) {
+      this.body.updateMatrixWorld(true);
+      const hips = (pelvis as THREE.Object3D).getWorldPosition(at);
+      this.body.position.x += mark[0] - hips.x;
+      this.body.position.z += mark[2] - hips.z;
+      // Rocketbox's clip sits as if on a high stool (hips 82 cm up): on an
+      // ordinary chair (seat about 48 cm) that looks half standing. Bring
+      // the hips down to the seat; the feet go a little through the floor,
+      // where a desk, a jury box front or the row in front hides them.
+      if (hips.y > floor + SEATED_HIPS) this.body.position.y -= hips.y - floor - SEATED_HIPS;
+      // Some bodies sit with their feet far out (MakeHuman's legs on the
+      // Rocketbox clip): sit them further back in the chair, so their toes
+      // stay out of the desk or the jury box front.
+      this.body.updateMatrixWorld(true);
+      const ahead = new THREE.Vector3(face[0] - mark[0], 0, face[2] - mark[2]).normalize();
+      let reach = 0;
+      for (const toe of toes) reach = Math.max(reach, toe.getWorldPosition(at).sub(new THREE.Vector3(...mark)).dot(ahead));
+      if (reach > FEET_REACH) this.body.position.addScaledVector(ahead, FEET_REACH - reach);
+    }
   }
 
   /** Put the gown on or take it off (King's Bench and the Court of Appeal

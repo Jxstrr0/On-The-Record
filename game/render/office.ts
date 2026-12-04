@@ -317,10 +317,8 @@ export class OfficeView {
               return;
             }
             const m = marks[id]!;
+            // seated people are posed and fitted to their chair (Person.place)
             p.place(m.feet, m.face, m.seated);
-            // pose them once, so a still view (behind the menus) shows them seated
-            p.update(0.01);
-            if (m.seated) settleInChair(p.body, m);
             this.staff.set(id, p);
             this.scene.add(p.body);
             this.dirty = true;
@@ -450,31 +448,6 @@ export class OfficeView {
     });
     this.renderer.dispose();
     this.el.remove();
-  }
-}
-
-/**
- * The seated clip was made for one body; on a taller or shorter one the hips
- * end up in front of the chair and the feet off the floor. Lower the person
- * until their feet rest on the floor, then slide them back until their hips
- * are over the chair (the mark is the chair's centre).
- */
-function settleInChair(body: THREE.Object3D, mark: Mark): void {
-  body.updateMatrixWorld(true);
-  let pelvis: THREE.Object3D | null = null;
-  let lowest = Infinity;
-  const at = new THREE.Vector3();
-  body.traverse((o) => {
-    if (!(o as THREE.Bone).isBone) return;
-    if (/^(pelvis|Bip01 Pelvis)$/i.test(o.name)) pelvis = o;
-    if (/foot|ball|toe/i.test(o.name)) lowest = Math.min(lowest, o.getWorldPosition(at).y);
-  });
-  // an ankle sits about 8 cm off the floor
-  if (Number.isFinite(lowest) && lowest > 0.09) body.position.y -= lowest - 0.08;
-  if (pelvis) {
-    const hips = (pelvis as THREE.Object3D).getWorldPosition(at);
-    body.position.x += mark.feet[0] - hips.x;
-    body.position.z += mark.feet[2] - hips.z;
   }
 }
 

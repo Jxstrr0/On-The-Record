@@ -5,6 +5,15 @@
 //   node tools/casting.ts --recast   cast everyone again from scratch
 // Plain Node (Node 22 runs TypeScript directly).
 //
+// It also seats each jury: twelve jurors per jury case, from the "juror"
+// entries in cast.json (lighter copies of the everyday pool bodies), each in
+// their own colours. Writes art/people/juries.json and the game's copy,
+// public/proof/people/juries.json. Jury rules (tests/casting.test.ts):
+// - twelve per case, five to seven of them women, seated mixed;
+// - no juror copies a body a witness or the accused plays in that case;
+// - the next jury case on any path seats as few of the same jurors as it can,
+//   then every juror is used about as often as the others.
+//
 // Reads every case in cases/career/docket.json (in the order a career plays
 // them), the pool bodies in art/people/cast.json and art/people/casting.json
 // (the hand-checked sex of each character, plus the casting so far). Writes
@@ -30,14 +39,14 @@ interface PoolBody {
   sex: 'f' | 'm';
   age: Age;
   tags: string[];
-  /** the same avatar sits in the jury box */
-  juror: boolean;
 }
 interface CastPerson {
   id: string;
   avatar: string;
   sex: 'f' | 'm';
   background?: boolean;
+  /** a juror: the pool body it's a lighter copy of */
+  juror?: string;
   pool?: { age: Age; tags?: string[] };
 }
 
@@ -46,10 +55,9 @@ const CHECK = args.has('--check');
 const RECAST = args.has('--recast');
 
 const castFile = JSON.parse(readFileSync('art/people/cast.json', 'utf8')) as { people: CastPerson[] };
-const jurorAvatars = new Set(castFile.people.filter((p) => p.background).map((p) => p.avatar));
 const POOL: PoolBody[] = castFile.people
   .filter((p) => p.pool)
-  .map((p) => ({ id: p.id, sex: p.sex, age: p.pool!.age, tags: p.pool!.tags ?? [], juror: jurorAvatars.has(p.avatar) }));
+  .map((p) => ({ id: p.id, sex: p.sex, age: p.pool!.age, tags: p.pool!.tags ?? [] }));
 // Bodies whose hair can change colour (the built manifest has a hair
 // average; fair hair on fair skin, bald heads and hats can't): an older
 // character goes grey, so they prefer these.
@@ -63,7 +71,7 @@ const greyable = new Set(
     }
   }).map((b) => b.id),
 );
-const OWN = new Set(castFile.people.filter((p) => !p.pool && !p.background).map((p) => p.id));
+const OWN = new Set(castFile.people.filter((p) => !p.pool && !p.background && !p.juror).map((p) => p.id));
 
 const castingPath = 'art/people/casting.json';
 const castingFile = JSON.parse(readFileSync(castingPath, 'utf8')) as { about: string; characters: Casting };
@@ -220,9 +228,6 @@ function cost(b: PoolBody, ch: Character, jobs: string[]): number {
       if (other && other !== ch.id) c += 100;
     }
   }
-  // the same avatar sits in the jury box: only when nobody else fits (the
-  // juror and the witness wear different colours)
-  if (b.juror) for (const id of ch.cases) if (jury.has(id)) c += 60;
   c += 12 * Math.abs(AGES.indexOf(b.age) - AGES.indexOf(bracket(ch.age)));
   const uniformJob = jobs.find((t) => UNIFORMS.has(t));
   if (uniformJob && !b.tags.includes(uniformJob)) c += 30;
@@ -304,6 +309,109 @@ for (const ch of todo) {
   out[ch.id] = dress(ch, b);
 }
 
+// ---- the jury box ------------------------------------------------------------
+
+interface Juror {
+  id: string;
+  sex: 'f' | 'm';
+  /** the pool body it copies */
+  source: string;
+  age: Age;
+}
+const poolById = new Map(POOL.map((b) => [b.id, b]));
+const JURORS: Juror[] = castFile.people
+  .filter((p) => p.juror && poolById.has(p.juror))
+  .map((p) => ({ id: p.id, sex: p.sex, source: p.juror!, age: poolById.get(p.juror!)!.age }));
+const jurorById = new Map(JURORS.map((j) => [j.id, j]));
+const juriesPath = 'art/people/juries.json';
+const juriesFile = JSON.parse(readFileSync(juriesPath, 'utf8')) as { about: string; cases: Record<string, JurySeat[]> };
+interface JurySeat {
+  body: string;
+  top: string;
+  bottom: string;
+  hair: string;
+}
+/** Jury cases next to each jury case: the jury trials just before and after
+ *  it on any path (other cases in between don't count: only juries meet). */
+const juryNext = new Map<string, Set<string>>();
+for (const groups of sequences) {
+  const juryGroups = groups.map((g) => g.filter((id) => jury.has(id))).filter((g) => g.length);
+  juryGroups.forEach((g, i) => {
+    for (const id of g) {
+      const n = juryNext.get(id) ?? new Set<string>();
+      for (const j of [i - 1, i + 1]) for (const other of juryGroups[j] ?? []) n.add(other);
+      juryNext.set(id, n);
+    }
+  });
+}
+const juries: Record<string, JurySeat[]> = {};
+const jurorCount = new Map<string, number>();
+/** Pool bodies a witness or the accused plays in this case. */
+const bodiesIn = (caseId: string) => new Set(used.get(caseId)?.keys() ?? []);
+function juryOk(caseId: string, seats: JurySeat[]): boolean {
+  if (seats.length !== 12 || new Set(seats.map((s) => s.body)).size !== 12) return false;
+  const taken = bodiesIn(caseId);
+  const women = seats.filter((s) => jurorById.get(s.body)?.sex === 'f').length;
+  return seats.every((s) => jurorById.has(s.body) && !taken.has(jurorById.get(s.body)!.source)) && women >= 5 && women <= 7;
+}
+function seatJury(caseId: string): JurySeat[] | null {
+  const taken = bodiesIn(caseId);
+  const near = new Set([...(juryNext.get(caseId) ?? [])].flatMap((n) => (juries[n] ?? []).map((s) => s.body)));
+  const women = 5 + (hash(`${caseId}:women`) % 3); // five, six or seven
+  const cost = (j: Juror) => (near.has(j.id) ? 100 : 0) + 4 * (jurorCount.get(j.id) ?? 0) + (hash(`${caseId}:${j.id}`) % 4);
+  const pickSex = (sex: 'f' | 'm', n: number) => {
+    const options = JURORS.filter((j) => j.sex === sex && !taken.has(j.source)).sort((a, b) => cost(a) - cost(b));
+    // a jury of all one age looks staged: take the cheapest, then make sure
+    // at least one older juror sits if any fits
+    const chosen = options.slice(0, n);
+    if (!chosen.some((j) => j.age === 'old')) {
+      const old = options.find((j) => j.age === 'old' && !chosen.includes(j));
+      if (old && chosen.length) chosen[chosen.length - 1] = old;
+    }
+    return chosen;
+  };
+  const f = pickSex('f', women);
+  const m = pickSex('m', 12 - women);
+  if (f.length + m.length < 12) return null;
+  // seated mixed: interleave, then shuffle a little by the case
+  const box: Juror[] = [];
+  while (f.length || m.length) {
+    if (f.length) box.push(f.shift()!);
+    if (m.length) box.push(m.shift()!);
+  }
+  box.sort((a, b) => (hash(`${caseId}:seat:${a.id}`) % 5) - (hash(`${caseId}:seat:${b.id}`) % 5));
+  return box.map((j, i) => ({
+    body: j.id,
+    top: pick(TOPS, `${caseId}:juror${i}:top`),
+    bottom: pick(BOTTOMS, `${caseId}:juror${i}:bottom`),
+    hair: j.age === 'old' ? pick(GREY, `${caseId}:juror${i}:hair`) : pick(HAIR, `${caseId}:juror${i}:hair`),
+  }));
+}
+const unseated: string[] = [];
+const juryCases = order.filter((id) => jury.has(id));
+// keep the juries already seated, then seat the rest in docket order
+for (const id of juryCases) {
+  const prev = juriesFile.cases[id];
+  if (prev && !RECAST && juryOk(id, prev)) {
+    juries[id] = prev;
+    for (const s of prev) jurorCount.set(s.body, (jurorCount.get(s.body) ?? 0) + 1);
+  }
+}
+for (const id of juryCases) {
+  if (juries[id]) continue;
+  const seats = seatJury(id);
+  if (!seats) {
+    unseated.push(id);
+    continue;
+  }
+  juries[id] = seats;
+  for (const s of seats) jurorCount.set(s.body, (jurorCount.get(s.body) ?? 0) + 1);
+}
+let juryRepeats = 0;
+for (const id of juryCases)
+  for (const n of juryNext.get(id) ?? [])
+    if (id < n) juryRepeats += (juries[id] ?? []).filter((s) => (juries[n] ?? []).some((t) => t.body === s.body)).length;
+
 // ---- report ------------------------------------------------------------------
 
 let nextTo = 0;
@@ -322,7 +430,9 @@ console.log(`same body in neighbouring cases: ${nextTo}`);
 for (const b of POOL) console.log(`  ${b.id.padEnd(24)} ${count.get(b.id) ?? 0}`);
 if (missingSex.length) console.log(`no sex set in ${castingPath} (add "sex": "f" or "m"): ${missingSex.join(', ')}`);
 if (uncast.length) console.log(`nobody in the pool fits: ${uncast.join(', ')}`);
-if (CHECK) process.exit(missingSex.length || uncast.length ? 1 : 0);
+console.log(`${Object.keys(juries).length} juries seated from ${JURORS.length} jurors; the same juror in the next jury case: ${juryRepeats}`);
+if (unseated.length) console.log(`not enough jurors for: ${unseated.join(', ')}`);
+if (CHECK) process.exit(missingSex.length || uncast.length || unseated.length ? 1 : 0);
 
 // Characters no longer in any case keep their entry, so a cut scene can come
 // back; anyone who couldn't be cast keeps their sex for next time.
@@ -333,3 +443,10 @@ const lines = Object.entries(result.characters).map(([id, e]) => `  ${JSON.strin
 const json = `{\n "about": ${JSON.stringify(result.about)},\n "characters": {\n${lines.join(',\n')}\n }\n}\n`;
 writeFileSync(castingPath, json);
 writeFileSync('public/proof/people/casting.json', `${JSON.stringify(result.characters)}\n`);
+
+// one case a line
+const juryLines = Object.entries(juries)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([id, seats]) => `  ${JSON.stringify(id)}: ${JSON.stringify(seats)}`);
+writeFileSync(juriesPath, `{\n "about": ${JSON.stringify(juriesFile.about)},\n "cases": {\n${juryLines.join(',\n')}\n }\n}\n`);
+writeFileSync('public/proof/people/juries.json', `${JSON.stringify(Object.fromEntries(Object.entries(juries).sort(([a], [b]) => a.localeCompare(b))))}\n`);

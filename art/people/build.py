@@ -138,6 +138,7 @@ def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
     p = argparse.ArgumentParser()
     p.add_argument("--all", action="store_true", help="build everyone in cast.json")
+    p.add_argument("--jurors", action="store_true", help="build only the jurors (entries with \"juror\")")
     p.add_argument("--id", default="haddad", help="a cast.json id (or a new id with --avatar)")
     p.add_argument("--avatar", help="group/name, e.g. Professions/Business_Male_01 (default: from cast.json)")
     p.add_argument("--sex", choices=["f", "m"], help="clip set (default: from cast.json)")
@@ -146,7 +147,19 @@ def parse_args() -> argparse.Namespace:
 
 
 def cast() -> list[dict]:
-    return json.loads(CAST.read_text())["people"]
+    """Every cast.json entry, with each juror filled in from the pool body it
+    copies: a `"juror": "<pool id>"` entry is a lighter copy of that body for
+    the jury box (background build, same clothes mask or parts), so it takes
+    the body's avatar or makehuman spec, sex and pool details."""
+    people = json.loads(CAST.read_text())["people"]
+    by_id = {p["id"]: p for p in people}
+    out = []
+    for p in people:
+        if "juror" in p:
+            src = by_id[p["juror"]]
+            p = {**{k: src[k] for k in ("avatar", "makehuman", "sex", "pool") if k in src}, **p, "background": True}
+        out.append(p)
+    return out
 
 
 def texture(path: Path, size: int, fmt: str, colour: bool = True) -> bpy.types.Image:
@@ -509,8 +522,10 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     # MakeHuman people are built by makehuman.py
     people = {p["id"]: p for p in cast() if "makehuman" not in p}
-    if args.all:
+    if args.all or args.jurors:
         for p in people.values():
+            if args.jurors and "juror" not in p:
+                continue
             build_person(p["id"], p["avatar"], p["sex"], args.tex, bool(p.get("background")), bool(p.get("robe")), p.get("pool"))
         return
     entry = people.get(args.id, {})
@@ -591,6 +606,7 @@ def build_person(
         "clips": [c[0] for c in clips],
         **({"robe": f"{pid}_robe"} if robe else {}),
         **({"looks": looks} if looks else {}),
+        **({"background": True} if background else {}),
         "bones": {"head": "Bip01 Head", "neck": "Bip01 Neck", "leftEye": "Bip01 LEye", "rightEye": "Bip01 REye"},
     }
     (OUT / f"{pid}.json").write_text(json.dumps(manifest, indent=2) + "\n")

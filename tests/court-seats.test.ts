@@ -76,16 +76,26 @@ describe('courtSeats', () => {
     const blocs = jurySeats(c);
     expect([...blocs.values()].flat()).toHaveLength(12);
     expect(blocs.get(c.jury!.blocs[0]!.id)).toEqual(['_juror1', '_juror2', '_juror3']);
-    const people = new Set([...everyone(c), ...Array.from({ length: 12 }, (_, i) => `juror${String(i + 1).padStart(2, '0')}`)]);
-    const jurors = courtSeats(c, people, 'player_a').filter((s) => s.mark.startsWith('juror'));
+    const jury = Array.from({ length: 12 }, (_, i) => ({ body: `j_${i + 1}`, top: '#2f3e5c', bottom: '#2b3442', hair: '#4a3424' }));
+    const people = new Set([...everyone(c), ...jury.map((j) => j.body)]);
+    const jurors = courtSeats(c, people, 'player_a', {}, jury).filter((s) => s.mark.startsWith('juror'));
     expect(jurors).toHaveLength(12);
-    expect(jurors[11]).toEqual({ castId: '_juror12', person: 'juror12', mark: 'juror12' });
+    expect(jurors[11]).toEqual({ castId: '_juror12', person: 'j_12', mark: 'juror12', look: { top: '#2f3e5c', bottom: '#2b3442', hair: '#4a3424' } });
+    // no jury seated for the case: an empty box
+    expect(courtSeats(c, people, 'player_a').filter((s) => s.mark.startsWith('juror'))).toEqual([]);
   });
 
-  it('seats every juror in a 3D person the cast has built', async () => {
-    const cast = (await import('../art/people/cast.json')).default as { people: { id: string }[] };
-    const ids = new Set(cast.people.map((p) => p.id));
-    for (let i = 1; i <= 12; i++) expect(ids.has(`juror${String(i).padStart(2, '0')}`)).toBe(true);
+  it('seats every jury case with jurors the cast has built', async () => {
+    const cast = (await import('../art/people/cast.json')).default as { people: { id: string; juror?: string }[] };
+    const jurors = new Set(cast.people.filter((p) => p.juror).map((p) => p.id));
+    const juries = JSON.parse(readFileSync('public/proof/people/juries.json', 'utf8')) as Record<string, { body: string }[]>;
+    const c = d304 as unknown as CaseFile;
+    expect(juries[c.id]).toHaveLength(12);
+    for (const [id, seats] of Object.entries(juries)) for (const s of seats) expect(jurors.has(s.body), `${id}: ${s.body}`).toBe(true);
+    for (const id of jurors) {
+      expect(existsSync(`public/proof/people/${id}.glb`), `${id}.glb`).toBe(true);
+      expect(existsSync(`public/proof/people/${id}.json`), `${id}.json`).toBe(true);
+    }
   });
 
   it('hears an appeal in the Court of Appeal, the presiding justice in the middle of the panel', () => {
