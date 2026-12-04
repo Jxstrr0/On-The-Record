@@ -85,10 +85,10 @@ address (CORS):
   iPhones ignore volume levels on audio elements, so there the sliders only
   mute or unmute, and a room tone may have a tiny gap where it loops.
 
-On 4 December 2026 the asset bucket shared only with `longlight.games`, so
-the game used the second way until the game's own address is added to the
-bucket's CORS list (Kelbo's call). The page policy
-(`scripts/page-policy.mjs`) already lets the game fetch from
-`/ontherecord/sound/` for the first way.
+The asset bucket's CORS list includes `https://ontherecord.longlight.games`
+(added 4 December 2026, Kelbo's yes), so the live game plays the first way.
+A copy served from anywhere else (a preview, `npm run dev` on another port)
+falls back to the second. The page policy (`scripts/page-policy.mjs`) lets
+the game fetch from `/ontherecord/sound/` for the first way.
 
 A hidden tab goes quiet and picks up where it was.
