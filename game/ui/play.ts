@@ -51,7 +51,7 @@ export class PlayScreen {
   private memory: Memory | undefined;
 
   /** The career's chair and stage: which office the case's set uses. */
-  private seat: { path: CareerPath; stage: number; firm?: string | null };
+  private seat: { path: CareerPath; stage: number; firm?: string | null; staff?: string[] };
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
@@ -64,7 +64,7 @@ export class PlayScreen {
   /** The intake scene's line showing, so a redraw keeps the place. */
   private intakeAt = 0;
 
-  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null }) {
+  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[] }) {
     this.root = root;
     this.onQuit = onQuit;
     this.memory = memory;
