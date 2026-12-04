@@ -83,10 +83,19 @@ async function toKTX2(doc) {
   }
 }
 
-/** Props that sit in a room (chairs, papers): lit live by the game. */
+/** Props that sit in a room (chairs, papers): lit live by the game.
+ *  Positions stay full floats. A room's props are joined into one mesh that
+ *  spans the whole room, so 14-bit positions would snap every point to a
+ *  half-millimetre grid: a notepad's sheets then sink into each other and
+ *  into the table and flicker as a black-and-white smear (December 2026). */
 async function packProps(name) {
   const doc = await io.read(path.join(RAW, 'court', `${name}.glb`));
-  await doc.transform(dedup(), prune({ keepExtras: true }), quantize(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
+  await doc.transform(
+    dedup(),
+    prune({ keepExtras: true }),
+    quantize({ pattern: /^(?!POSITION$)/ }),
+    meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
+  );
   await toKTX2(doc);
   await io.write(path.join(OUT, 'court', `${name}.glb`), doc);
   return [`court/${name}.glb`];

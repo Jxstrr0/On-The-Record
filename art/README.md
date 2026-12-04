@@ -81,5 +81,16 @@ darker there than in Cycles. Dark photo textures (the carpets) use
 plain grey copy averaging one half, and the tint alone sets the colour (the
 surface averages half the tint).
 
+Props (chairs, papers, pens, plants, mementos) are lit live too, so they
+are exported with normals (`kit.export_glb(..., normals=True)`) and packed
+with full-precision positions: each room's props are one mesh the size of
+the room, and the usual 14-bit positions would snap them to a half-millimetre
+grid. Anything thin that lies on a surface must sit just clear of it, never
+in it: two surfaces at the same height flicker through each other, and the
+baked-dark patch under a sheet shows through as black flecks.
+`provincial.load_props()` raises Poly Haven's paper sheets 1 to 2 mm and
+lays the pens flat on the table (the asset floats them in a stack over a
+sunken pencil cup).
+
 Every texture, model and animation used must be in `CREDITS.md` the day it
 arrives.

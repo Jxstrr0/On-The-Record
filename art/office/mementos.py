@@ -549,7 +549,7 @@ def main() -> None:
     kit.log(f"{len(objs)} mementos, {sum(len(o.data.polygons) for o in objs)} faces")
     if "--no-preview" not in sys.argv:
         preview(objs)
-    kit.export_glb(OUT_GAME / "mementos_props.glb", objs)
+    kit.export_glb(OUT_GAME / "mementos_props.glb", objs, normals=True)
     kit.log("done")
 
 

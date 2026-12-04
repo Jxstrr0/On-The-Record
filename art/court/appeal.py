@@ -425,10 +425,7 @@ def build_extras() -> bpy.types.Object:
 
 
 def build_props() -> list[bpy.types.Object]:
-    src = {}
-    for key, (asset, keep) in provincial.PROPS.items():
-        src[key] = kit.import_model(kit.polyhaven_model(asset))
-        provincial.decimate(src[key], keep)
+    src = provincial.load_props()
     place = provincial.place
     placed: list[bpy.types.Object] = []
     for x in (2.0, 3.3, -2.0, -3.3):
@@ -555,7 +552,7 @@ def main() -> None:
         scale = kit.bake_lightmap(room, [extras], q["size"], q["margin"], OUT_GAME, NAME)
     room.data.uv_layers.active = room.data.uv_layers["uv0"]
     kit.export_glb(OUT_GAME / f"{NAME}.glb", [room, extras])
-    kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props)
+    kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props, normals=True)
     write_manifest(args.quality, not args.no_bake, q, scale)
 
     if not args.no_previews:

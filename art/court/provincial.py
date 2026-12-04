@@ -389,11 +389,66 @@ def place(objs: list[bpy.types.Object], at: tuple[float, float, float], turn_deg
     return out
 
 
-def build_props() -> list[bpy.types.Object]:
+# Poly Haven's loose sheets are flat planes at height 0. Laid straight on a
+# table they share its surface, and the two fight over every pixel: the
+# baked-dark table under a sheet shows through it as black flecks, a noisy
+# black-and-white smear from across the room. Raised this far (template
+# metres, before place() scales them; 1 to 2 mm in the room) they sit just
+# clear of it.
+PAPER_LIFT = 0.003
+
+# The writing things laid on a counsel table: piece of stationery_supplies,
+# where its middle goes (template metres, along the pen and across it).
+# The asset itself floats its pens in a stack over a pencil cup sunk to its
+# rim, which reads as clutter hovering over the table.
+DESK_SET = {
+    "pen_blue": (-0.07, -0.03),
+    "pen_fancy": (-0.06, -0.055),
+    "pencil_new_a": (-0.07, -0.08),
+    "eraser": (0.06, -0.06),
+}
+
+
+def lay_out(objs: list[bpy.types.Object], layout: dict[str, tuple[float, float]]) -> list[bpy.types.Object]:
+    """Keep the pieces named in `layout` (by the end of their name), each
+    lying on z = 0 with its middle at the given spot; drop the rest."""
+    kept = []
+    for o in objs:
+        spot = next((xy for key, xy in layout.items() if o.name.endswith(key)), None)
+        if spot is None:
+            bpy.data.objects.remove(o)
+            continue
+        vs = [v.co for v in o.data.vertices]
+        lo = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs)))
+        hi = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
+        mid = (lo + hi) / 2
+        o.data.transform(Matrix.Translation((spot[0] - mid.x, spot[1] - mid.y, -lo.z)))
+        kept.append(o)
+    return kept
+
+
+def rest(objs: list[bpy.types.Object], lift: float = 0.0) -> None:
+    """Move a prop's meshes together so its lowest point is at z = lift."""
+    low = min(v.co.z for o in objs for v in o.data.vertices)
+    for o in objs:
+        o.data.transform(Matrix.Translation((0, 0, lift - low)))
+
+
+def load_props() -> dict[str, list[bpy.types.Object]]:
+    """Import the props once, as templates for place(), each sitting on z = 0.
+    Shared with the King's Bench and the Court of Appeal."""
     src = {}
     for key, (asset, keep) in PROPS.items():
         src[key] = kit.import_model(kit.polyhaven_model(asset))
         decimate(src[key], keep)
+    src["pens"] = lay_out(src["pens"], DESK_SET)
+    rest(src["notepads"], PAPER_LIFT)
+    rest(src["binder"])
+    return src
+
+
+def build_props() -> list[bpy.types.Object]:
+    src = load_props()
     # The chair model faces -y; centre it on its footprint.
     placed: list[bpy.types.Object] = []
     # counsel chairs (behind the tables, facing the bench: turn 180)
@@ -534,7 +589,7 @@ def main() -> None:
 
     room.data.uv_layers.active = room.data.uv_layers["uv0"]
     kit.export_glb(OUT_GAME / f"{NAME}.glb", [room, extras])
-    kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props)
+    kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props, normals=True)
 
     write_manifest(args.quality, not args.no_bake, q, scale)
 
