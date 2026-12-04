@@ -84,7 +84,7 @@ SLOT_LO, SLOT_HI = 1.1, 4.8  # tall slot windows down the right (+x) wall
 # The bench: three facets, the middle one straight, the two wings turned
 # toward the room, on a dais a little lower than King's Bench's.
 DAIS = 0.7
-BENCH_TOP = DAIS + 0.85
+BENCH_TOP = DAIS + 1.0  # a seated justice shows from the chest up over it
 FRONT_Y = 2.8  # the middle facet's front
 MID = 1.2  # half the middle facet's width
 WING = 2.6  # each wing's length
@@ -131,7 +131,8 @@ HEAD = DAIS + 1.35  # a seated justice's eyes
 CAMERAS = [
     _cam("wide", (4.4, -8.1, 3.3), (-0.6, 2.9, 1.4), 50),
     # Close shots are framed for the phone's courtroom strip (about 6:5).
-    _cam("panel", (0.0, 0.7, 1.85), (0.0, 4.2, HEAD - 0.1), 40, (960, 800)),
+    # from behind the lectern, over counsel's head: all three justices
+    _cam("panel", (0.0, -1.6, 2.15), (0.0, 4.2, HEAD - 0.15), 36, (960, 800)),
     _cam("judge", (0.25, 1.0, 1.95), (0.0, 4.25, HEAD), 24, (960, 800)),
     _cam("judge2", (-0.55, 1.0, 1.95), (-1.75, 4.18, HEAD), 24, (960, 800)),
     _cam("judge3", (0.55, 1.0, 1.95), (1.75, 4.18, HEAD), 24, (960, 800)),
