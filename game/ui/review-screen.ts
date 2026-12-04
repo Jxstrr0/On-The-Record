@@ -114,6 +114,7 @@ export function renderReview(root: HTMLElement, opts: ReviewScreenOptions): void
       el('p', { class: 'board__intro' }, v.score.result ? (v.score.standing === 'standing' ? 'Your vote got the result right, on every ground.' : 'The right result, but you misjudged a ground on the way.') : 'Your vote went against what the record shows.'),
       el('h3', { class: 'drawer__h' }, 'How much each error mattered'),
       el('ul', { class: 'bench-list' }, ...r.grounds().map((g) => el('li', {}, el('b', {}, g.title), el('span', { class: 'bench-list__why' }, STRENGTH_WORD[g.strength])))),
+      ...(r.cumulative ? [el('p', { class: 'board__intro' }, r.strength === 'decisive' ? 'Taken together, the errors were decisive: they could have changed the result.' : 'Taken together, the errors were material: they mattered, but may not have changed the result.')] : []),
     );
     const done = el('button', { class: 'btn btn--primary', type: 'button' }, 'Back to chambers');
     done.addEventListener('click', opts.onQuit);

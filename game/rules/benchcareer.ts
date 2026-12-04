@@ -8,8 +8,9 @@
 //   between them appeals from other judges' trials (game/rules/review.ts),
 //   all step 6.
 //
-// Promotion uses the career's own rules (game/rules/promotion.ts): half the
-// points on offer, and the court's last case upheld. A judge passed over
+// Promotion uses the career's own rules (game/rules/promotion.ts), with the
+// bench's own bar (TUNING.bench.promotionShare of the
+// points on offer), and the court's last case upheld. A judge passed over
 // sits that court's second-chance files, then moves up late. A case counts
 // the first time it's sat; after that it's practice. The bench career lives
 // in the lawyer's career save as `bench` (tidied in game/rules/career.ts).
@@ -19,6 +20,7 @@ import type { Catalog } from './catalog.ts';
 import type { Career, RecordEntry } from './career.ts';
 import { progress, type Progress, type StageCase, type StagePlan } from './promotion.ts';
 import { Review, reviewable, type Target } from './review.ts';
+import { TUNING } from './tuning.ts';
 import type { CaseFile, Party } from './types.ts';
 
 /** One case the judge sat, the first time: how the judgment fared, and the bench record's two numbers. */
@@ -183,7 +185,7 @@ function asCareer(bench: BenchCareer): Career {
 
 /** The bench career's courts, with what's open, done and locked, and the reviews between. `stage` is the court reached. */
 export function benchProgress(bench: BenchCareer, plans: StagePlan[]): Progress {
-  return progress(asCareer(bench), plans);
+  return progress(asCareer(bench), plans, TUNING.bench.promotionShare);
 }
 
 /** The court a case is sat in, by number. */

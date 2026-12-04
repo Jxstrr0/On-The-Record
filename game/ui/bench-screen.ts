@@ -6,12 +6,12 @@
 // game/rules/bench.ts; this file only shows them and passes the player's
 // calls on.
 
-import { AGREED, BURDEN, pendingRuling, type BenchSitting, type Finding, type BookPage } from '../rules/bench.ts';
+import { AGREED, BURDEN, asksReason, pendingRuling, type BenchSitting, type Finding, type BookPage } from '../rules/bench.ts';
 import { WRONG, type InstructionId } from '../rules/charge.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
 import { threshold } from '../rules/verdict.ts';
-import { BENCH_SPEAKER, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
+import { BENCH_SPEAKER, rightRulingReason, rulingReasonText, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Party } from '../rules/types.ts';
 import type { Strength } from '../rules/appeal.ts';
 import { el } from './dom.ts';
@@ -75,8 +75,12 @@ export class BenchScreen {
   private asked: string | null = null;
   private draft: Draft = {};
   private charge = new Set<InstructionId>();
+  /** The charge page has opened (it starts from the model charge, once). */
+  private chargeStarted = false;
   /** The trial's verdict is playing in court before the result page. */
   private holdTrial = false;
+  /** Sustained or overruled, picked; the reason comes next (cases that ask for one: `asksReason`). */
+  private ruleCall: boolean | null = null;
   private finished = false;
 
   constructor(root: HTMLElement, opts: BenchScreenOptions) {
@@ -387,6 +391,7 @@ export class BenchScreen {
   }
 
   private act(choice: Choice): void {
+    this.ruleCall = null;
     this.s.trial.act(choice.action);
     this.s.update();
     if (this.s.state.stage !== 'trial') this.holdTrial = true;
@@ -416,12 +421,30 @@ export class BenchScreen {
         const w = t.state.stand ? this.name(t.state.stand) : 'the witness';
         const item = this.questionTopic(t, p.item);
         const objector = counselName(c, p.asker === 'claim' ? 'defence' : 'claim', this.panel);
+        const help = el('span', { class: 'moves__help' }, `${GROUND_LABEL[g]}: ${GROUND_HELP[g]}`);
+        const sustain = this.ruleCall;
+        if (sustain !== null) {
+          // Step two: the reason for the call (docs/BENCH.md section 3).
+          head = `${sustain ? 'Sustained' : 'Overruled'}: your reason`;
+          note = ['Say why. A right call for the wrong reason still stands, but costs a little on the score.', help];
+          const back = this.button('‹ Change the call', () => {
+            this.ruleCall = null;
+            this.render();
+          }, 'btn btn--quiet');
+          buttons = [...t.rulingReasons(sustain).map((r) => this.button(r.text, () => this.act({ action: { type: 'rule', sustain, reason: r.id }, label: r.text, cost: 0 }), 'move move--call')), back];
+          break;
+        }
         head = `Objection: ${GROUND_LABEL[g]}`;
-        note = [
-          `${counselName(c, p.asker, this.panel)} asks ${w} about ${item.toLowerCase()} (${t.state.exam === 'cross' ? 'cross-examination' : 'direct examination'}). ${objector} objects.`,
-          el('span', { class: 'moves__help' }, `${GROUND_LABEL[g]}: ${GROUND_HELP[g]}`),
-        ];
-        buttons = calls(t.choices());
+        note = [`${counselName(c, p.asker, this.panel)} asks ${w} about ${item.toLowerCase()} (${t.state.exam === 'cross' ? 'cross-examination' : 'direct examination'}). ${objector} objects.`, help];
+        // From the middle of the career the judge gives the reason too; before that the ground gives it.
+        buttons = asksReason(c)
+          ? t.choices().map((ch) =>
+              this.button(ch.label, () => {
+                this.ruleCall = ch.action.type === 'rule' && ch.action.sustain;
+                this.render();
+              }, 'move move--call'),
+            )
+          : calls(t.choices());
         break;
       }
       case 'step-in': {
@@ -587,6 +610,11 @@ export class BenchScreen {
   /** A jury trial: tick the instructions this trial needs. */
   private chargeForm(body: HTMLElement): HTMLElement {
     const list = this.s.instructions();
+    // A judge starts from the model jury instructions: what every charge says.
+    if (!this.chargeStarted) {
+      this.chargeStarted = true;
+      for (const id of this.s.modelCharge()) this.charge.add(id);
+    }
     const submit = this.button('Charge the jury', () => {
       this.s.charge([...this.charge]);
       this.deciding = false;
@@ -597,7 +625,7 @@ export class BenchScreen {
     const draw = (): void => {
       submit.textContent = `Charge the jury (${this.charge.size} ${this.charge.size === 1 ? 'instruction' : 'instructions'})`;
       body.replaceChildren(
-        el('p', { class: 'board__intro' }, 'Give every instruction this trial needs, and none that misstate the law. A missing or wrong instruction can change the verdict, and be appealed.'),
+        el('p', { class: 'board__intro' }, 'The model charge is ticked to start: what every jury hears. Add what this trial needs, and nothing that misstates the law. A missing or wrong instruction can change the verdict, and be appealed.'),
         this.bookToggle(),
         ...list.map((ins) => {
           const on = this.charge.has(ins.id);
@@ -704,10 +732,15 @@ export class BenchScreen {
               {},
               el('b', {}, `${r.right ? 'Right' : 'Wrong'} · ${GROUND_LABEL[r.ground]} · ${this.questionTopic(t, r.item)}`),
               el('span', { class: 'bench-list__why' }, `You ${r.sustained ? 'sustained' : 'overruled'} it. ${r.right ? '' : `It should have been ${r.sustained ? 'overruled' : 'sustained'}.`}`),
+              ...(r.reason ? [el('span', { class: 'bench-list__why' }, `Your reason: “${rulingReasonText(r.reason) ?? ''}”${r.right && !r.reasonRight ? ` The right reason: “${rulingReasonText(rightRulingReason(r.kind, r.ground, r.sustained)) ?? ''}”` : ''}`)] : []),
             ),
           ),
         ),
       );
+    }
+    if (sc.rulingReasons) {
+      const off = sc.rulingReasons - sc.rulingReasonsRight;
+      parts.push(el('p', { class: 'board__intro' }, `Reasons: ${sc.rulingReasonsRight} of your ${sc.rulingReasons} right calls had the right one${off ? `; each wrong one took ${Math.round(TUNING.bench.wrongReason * 100)}% off the points` : ''}.`));
     }
     if (sc.stepIns) parts.push(el('p', { class: 'board__intro' }, `Stepping in: ${sc.stepInsRight} of ${sc.stepIns} calls right. Against the ${this.sideWord('claim').replace(/^the /, '')}: ${sc.fairness.claim}; against the ${this.sideWord('defence').replace(/^the /, '')}: ${sc.fairness.defence}.`));
     if (sc.charge) {

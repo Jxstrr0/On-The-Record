@@ -502,7 +502,7 @@
           "effects": {
             "threat": 6
           },
-          "objection": "opinion",
+          "objection": "relevance",
           "bench": true
         }
       ],
@@ -735,7 +735,7 @@
           "effects": {
             "threat": 6
           },
-          "objection": "opinion",
+          "objection": "speculation",
           "bench": true
         }
       ],

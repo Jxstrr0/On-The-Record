@@ -78,20 +78,20 @@ export interface Progress {
 
 /** A stage's points so far against its bar (playtest round 2, finding 26:
  *  the docket shows "80 of 150 points, 75 needed"). Null until the stage is all written. */
-export function standing(career: Career, plan: StagePlan): Standing | null {
+export function standing(career: Career, plan: StagePlan, share: number = TUNING.promotion.share): Standing | null {
   if (plan.cases.length < plan.planned || plan.cases.length === 0) return null;
   const done = new Map(career.record.map((e) => [e.caseId, e]));
   const points = plan.cases.reduce((sum, c) => sum + (done.get(c.id)?.points ?? 0), 0);
   const max = plan.cases.reduce((sum, c) => sum + c.difficulty * TUNING.pointsPerDifficulty, 0);
-  return { points, max, threshold: Math.ceil(max * TUNING.promotion.share) };
+  return { points, max, threshold: Math.ceil(max * share) };
 }
 
 /** The end-of-stage review, once every case in the stage is on the record. */
-export function reviewStage(career: Career, plan: StagePlan): Review | null {
+export function reviewStage(career: Career, plan: StagePlan, share: number = TUNING.promotion.share): Review | null {
   if (plan.cases.length < plan.planned || plan.cases.length === 0) return null;
   const done = new Map(career.record.map((e) => [e.caseId, e]));
   if (!plan.cases.every((c) => done.has(c.id))) return null;
-  const { points, max, threshold } = standing(career, plan) as Standing;
+  const { points, max, threshold } = standing(career, plan, share) as Standing;
   const makeOrBreak = plan.cases[plan.cases.length - 1] as StageCase;
   const result = done.get(makeOrBreak.id) as RecordEntry;
   const short = points < threshold;
@@ -99,8 +99,8 @@ export function reviewStage(career: Career, plan: StagePlan): Review | null {
   return { stage: plan.stage, points, max, threshold, makeOrBreak, result, promoted: !short && !lostMakeOrBreak, short, lostMakeOrBreak };
 }
 
-/** Every stage of a path, with what's open, done and locked, and the reviews between. */
-export function progress(career: Career, plans: StagePlan[]): Progress {
+/** Every stage of a path, with what's open, done and locked, and the reviews between. `share`: of the points on offer, needed to move up (the bench sets its own). */
+export function progress(career: Career, plans: StagePlan[], share: number = TUNING.promotion.share): Progress {
   const sections: Section[] = [];
   const late: number[] = [];
   const cleared: number[] = [];
@@ -108,11 +108,11 @@ export function progress(career: Career, plans: StagePlan[]): Progress {
   let stage = plans[0]?.stage ?? 1;
   for (const plan of plans) {
     const lock = (entries: DocketEntry[]): DocketEntry[] => (open ? entries : entries.map((e) => (e.status === 'open' ? { ...e, status: 'locked' } : e)));
-    const stand = standing(career, plan);
+    const stand = standing(career, plan, share);
     sections.push({ kind: 'stage', stage: plan.stage, entries: lock(docket(career, plan.cases)), planned: plan.planned, open, ...(stand ? { standing: stand } : {}), ...(plan.final ? { final: true } : {}) });
     if (!open) continue;
     stage = plan.stage;
-    const review = reviewStage(career, plan);
+    const review = reviewStage(career, plan, share);
     if (!review) {
       open = false; // the stage isn't over (or isn't written yet)
       continue;

@@ -38,7 +38,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Player experience suggestions 1, 3, 5 | Done (0.99.1.0): from stage 2 the objection stop folds into the line (Next or Object); stage reviews and the ending play as scenes; each chair keeps its own career |
 | Player experience suggestion 4 (buttons that say what they do) | Done (0.99.4.0): opening themes name the issues they strengthen, each issue shows its plain question (on the issue strip through the openings, always on the Board), a press says its odds in words and warns on a sympathetic witness, and everyone's role shows under their name on their first line, on "Call" buttons and in a Who's who list (case board File tab, the Board) |
 | Player looks (how you look in court) | Done (0.99.6.0): twelve looks (two Rocketbox, ten MakeHuman) with hair colour, skin tone and beard on top; the look follows the player to the counsel table, the bench and every scene. `game/looks.ts` |
-| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), step 8 part two chambers, the room (0.99.5.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
+| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), step 8 part two chambers, the room (0.99.5.0), finished with the reason for each ruling and tuning (0.99.8.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
 
@@ -48,6 +48,23 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.99.8.0.** Bench mode finished (Kelbo's call: finish
+  it before the writing pass). From case difficulty 3, each ruling takes
+  two taps: Sustained or Overruled, then the reason, from three (the
+  right one, one that misreads the law, one from another ground). The
+  judge says it in court; a right call for the wrong reason still stands
+  but takes 5% off the points, and the result page shows each reason and
+  the right one. Tuning: the balance tool now sits each case on its own
+  seeds, as the game does (a careful judge was really at 74%, not 82%);
+  with the model charge as the charge screen's starting point, the
+  curative proviso, judge-alone reasons showing what the judge relied on,
+  and losing sides skipping most appeals on slight grounds alone, a
+  careful judge's judgments stand 88% of the time and a random judge's
+  32% (targets 9 and 3 in 10). The bench's promotion bar is now 70% of the
+  points, so a guessing judge no longer moves up on time. Appeals from
+  other judges whose errors only add up together are scored at the
+  strength of the whole. `docs/BENCH.md` section 13.
 
 - **4 December 2026, 0.99.7.0.** Stage 1 file pairs (Kelbo: alternate
   cases so replays stay fresh). Slots 2 to 5 of stage 1 now offer two files

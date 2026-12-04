@@ -46,7 +46,7 @@ for (const policy of policies) {
   for (const c of cases) {
     const per = { standing: 0, harmless: 0, overturned: 0, rulings: 0 };
     for (let i = 0; i < RUNS; i++) {
-      const s = sitCase(c, `bench-${i}`, policy);
+      const s = sitCase(c, `bench:${c.id}:${i}`, policy);
       const sc = s.state.score!;
       tally[sc.standing]++;
       per[sc.standing]++;
@@ -139,9 +139,9 @@ if (!only) {
   }
 
   const careers = Math.max(1, Math.min(10, RUNS));
-  console.log(`\nbench career (${careers} each): promoted out of Provincial Court on time / late, then out of King's Bench on time / late, then Court of Appeal votes with the right result`);
+  console.log(`\nbench career (${careers} each): promoted out of Provincial Court at review / after the second-chance files / late, then the same out of King's Bench, then Court of Appeal votes with the right result`);
   for (const policy of policies) {
-    const n = { p1: 0, p1late: 0, p2: 0, p2late: 0, appeals: 0, right: 0 };
+    const n = { p1: 0, p1cleared: 0, p1late: 0, p2: 0, p2cleared: 0, p2late: 0, appeals: 0, right: 0 };
     for (let k = 0; k < careers; k++) {
       const bench = newBench();
       bench.sat = k * 1000;
@@ -157,14 +157,14 @@ if (!only) {
         finishSitting(bench, judgeSitting(startSitting(bench, catalog.get(next.id, 'defence')!), policy));
       }
       const p = benchProgress(bench, plans);
-      if (p.stage >= 2) (p.late.includes(1) ? n.p1late++ : n.p1++);
-      if (p.stage >= 3) (p.late.includes(2) ? n.p2late++ : n.p2++);
+      if (p.stage >= 2) (p.late.includes(1) ? n.p1late++ : p.cleared.includes(1) ? n.p1cleared++ : n.p1++);
+      if (p.stage >= 3) (p.late.includes(2) ? n.p2late++ : p.cleared.includes(2) ? n.p2cleared++ : n.p2++);
       for (const e of bench.record) {
         if (!plans[2]?.cases.some((c) => c.id === e.caseId)) continue;
         n.appeals++;
         if (e.standing !== 'overturned') n.right++;
       }
     }
-    console.log(`${policy.padEnd(10)} ${n.p1} / ${n.p1late}    ${n.p2} / ${n.p2late}    ${n.right} of ${n.appeals}`);
+    console.log(`${policy.padEnd(10)} ${n.p1} / ${n.p1cleared} / ${n.p1late}    ${n.p2} / ${n.p2cleared} / ${n.p2late}    ${n.right} of ${n.appeals}`);
   }
 }

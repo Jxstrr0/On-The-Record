@@ -4,13 +4,14 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AGREED, BURDEN, BenchSitting, backed, benchable, benchPrep, chargeErrors, fairnessCount, pendingRuling, sitCase, stepInErrors, type Finding } from '../game/rules/bench.ts';
-import { accusedTestified, chargeJury, instructions, needed, WRONG, type InstructionId } from '../game/rules/charge.ts';
+import { AGREED, BURDEN, BenchSitting, asksReason, backed, benchable, benchPrep, chargeErrors, fairnessCount, hearAppeal, pendingRuling, sitCase, stepInErrors, type Finding } from '../game/rules/bench.ts';
+import { accusedTestified, chargeJury, instructions, modelCharge, needed, WRONG, type InstructionId } from '../game/rules/charge.ts';
 import { juryVerdict } from '../game/rules/jury.ts';
 import { playTrial } from '../game/rules/bots.ts';
 import { expand } from '../game/rules/shared.ts';
 import { validateCase } from '../game/rules/validate.ts';
-import { BENCH_SPEAKER, type StepChoice, type Trial } from '../game/rules/trial.ts';
+import { BENCH_SPEAKER, rightRulingReason, rulingReasonText, type StepChoice, type Trial } from '../game/rules/trial.ts';
+import { MISREAD, REASON } from '../game/rules/stock.ts';
 import { TUNING } from '../game/rules/tuning.ts';
 import { threshold } from '../game/rules/verdict.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
@@ -200,13 +201,16 @@ describe('bench mode', () => {
     for (const m of s.unruled()) s.ruleMotion(m.id, whole.state.motions.find((x) => x.id === m.id)?.granted ?? false);
     s.startTrial();
     // Replay the whole sitting's calls in order: its rulings and its step-ins.
-    const calls = (whole.state.trial?.bench?.rulings ?? []).map((r) => r.sustained);
+    const calls = whole.state.trial?.bench?.rulings ?? [];
     const steps = (whole.state.trial?.bench?.stepIns ?? []).map((x) => x.choice);
     let i = 0;
     let j = 0;
     const next = (x: BenchSitting): boolean => {
       const p = x.trial.prompt;
-      if (p === 'ruling') x.trial.act({ type: 'rule', sustain: calls[i++] as boolean });
+      if (p === 'ruling') {
+        const r = calls[i++]!;
+        x.trial.act({ type: 'rule', sustain: r.sustained, ...(r.reason ? { reason: r.reason } : {}) });
+      }
       else if (p === 'step-in') x.trial.act({ type: 'step-in', choice: steps[j++] as StepChoice });
       else return false;
       x.update();
@@ -220,6 +224,143 @@ describe('bench mode', () => {
     go.update();
     expect(go.state.trial?.verdict).toEqual(whole.state.trial?.verdict);
     expect(go.state.score).toEqual(whole.state.score);
+  });
+
+  it('counsel leave out grounds that changed nothing, and seldom appeal on a slight ground alone', () => {
+    let skipped = 0;
+    let filed = 0;
+    for (const c of cases) {
+      for (let i = 0; i < 4; i++) {
+        const s = sitCase(c, `file-${i}`, 'average');
+        const t = s.state.trial;
+        if (!t?.verdict || c.verdictBy === 'panel') continue;
+        const own = s.state.appeal;
+        const always = hearAppeal(c, t, s.errors(), s.state.prep, s.state.findings ?? undefined, true);
+        for (const g of always?.grounds ?? []) expect(g.strength, c.id).not.toBe('none');
+        if (own) {
+          // Filed: the same appeal as one that had to be heard.
+          expect(own, c.id).toEqual(always);
+          filed++;
+        } else if (always) {
+          // Not filed: only ever a slight appeal.
+          expect(always.strength, c.id).toBe('slight');
+          skipped++;
+        }
+      }
+    }
+    expect(filed).toBeGreaterThan(50);
+    // About TUNING.bench.appealSlight of the slight ones go ahead.
+    expect(skipped).toBeGreaterThan(20);
+  });
+
+  describe('the reason for each ruling', () => {
+    it('offers three reasons for either call: the right one, one that misreads the law, one from elsewhere', () => {
+      let found = 0;
+      for (const c of cases) {
+        const s = toFirstRuling(c, 10);
+        if (!s) continue;
+        const t = s.trial;
+        const p = t.state.pending!;
+        for (const sustain of [true, false]) {
+          const offered = t.rulingReasons(sustain);
+          expect(offered, c.id).toHaveLength(3);
+          expect(new Set(offered.map((r) => r.id)).size).toBe(3);
+          // The same list every time it's asked for while the objection waits.
+          expect(t.rulingReasons(sustain)).toEqual(offered);
+          const ids = offered.map((r) => r.id);
+          expect(ids, c.id).toContain(rightRulingReason(p.kind, p.ground!, sustain));
+          if (sustain || p.ground !== 'leading' || p.kind !== 'cross') expect(ids.some((id) => id.startsWith('misread:'))).toBe(true);
+          for (const r of offered) expect(r.text).toBe(rulingReasonText(r.id));
+        }
+        expect(() => t.act({ type: 'rule', sustain: true, reason: 'cross' === rightRulingReason(p.kind, p.ground!, false) ? 'nonsense' : 'cross' })).toThrow('not on offer');
+        if (++found >= 10) break;
+      }
+      expect(found).toBeGreaterThan(5);
+    });
+
+    it('the judge says the reason picked, and the ruling keeps it', () => {
+      const s = [...cases].map((c) => toFirstRuling(c, 10)).find((x) => !!x)!;
+      const t = s.trial;
+      const p = pendingRuling(t)!;
+      const pick = t.rulingReasons(p.right).find((r) => r.id.startsWith('misread:'))!;
+      t.act({ type: 'rule', sustain: p.right, reason: pick.id });
+      const said = t.state.log.filter((e) => e.kind === 'line' && e.speaker === BENCH_SPEAKER).map((e) => e.text);
+      expect(said).toContain(pick.text);
+      expect(t.state.bench?.rulings[0]).toMatchObject({ right: true, reason: pick.id, reasonRight: false });
+    });
+
+    it('words every reason id, and refuses ones that are not', () => {
+      expect(rulingReasonText('cross')).toBe(REASON.leadingOnCross);
+      expect(rulingReasonText('sustained:hearsay')).toBe(REASON.sustained.hearsay);
+      expect(rulingReasonText('wrong:relevance')).toBe(REASON.wrongGround.relevance);
+      expect(rulingReasonText('misread:overrule:leading')).toBe(MISREAD.overrule.leading);
+      for (const bad of ['', 'sustained', 'sustained:gossip', 'misread:hearsay', 'cross:leading', 'wrong:hearsay:x']) expect(rulingReasonText(bad)).toBeNull();
+      // Leading is allowed on cross: that's the reason to overrule, not that the question isn't leading.
+      expect(rightRulingReason('cross', 'leading', false)).toBe('cross');
+      expect(rightRulingReason('testimony', 'leading', false)).toBe('wrong:leading');
+      expect(rightRulingReason('cross', 'hearsay', true)).toBe('sustained:hearsay');
+    });
+
+    it('a right ruling for the wrong reason still stands, but costs a little on the score', () => {
+      const c = cases.filter(asksReason).find((x) => x.verdictBy === 'judge' && !!toFirstRuling(x, 10))!;
+      const sit = (reasons: 'right' | 'wrong' | 'none'): BenchSitting => {
+        const s = toFirstRuling(c, 10)!;
+        for (;;) {
+          stepRight(s);
+          if (s.trial.prompt !== 'ruling') break;
+          const p = pendingRuling(s.trial)!;
+          const pend = s.trial.state.pending!;
+          const right = rightRulingReason(pend.kind, pend.ground!, p.right);
+          const reason = reasons === 'none' ? undefined : reasons === 'right' ? right : s.trial.rulingReasons(p.right).find((r) => r.id !== right)!.id;
+          s.trial.act({ type: 'rule', sustain: p.right, ...(reason ? { reason } : {}) });
+          s.update();
+        }
+        s.find(soundFindings(s));
+        return s;
+      };
+      const good = sit('right').state.score!;
+      const bad = sit('wrong').state.score!;
+      const none = sit('none').state.score!;
+      expect(good.standing).toBe(bad.standing);
+      expect(good.right).toBe(good.rulings);
+      expect(good).toMatchObject({ rulingReasons: good.rulings, rulingReasonsRight: good.rulings });
+      expect(bad).toMatchObject({ rulingReasons: good.rulings, rulingReasonsRight: 0 });
+      expect(bad.points).toBe(Math.round(good.points * Math.max(0, 1 - TUNING.bench.wrongReason * good.rulings)));
+      // Filled in from the ground: no reasons counted, nothing off.
+      expect(none).toMatchObject({ rulingReasons: 0, rulingReasonsRight: 0, points: good.points });
+    });
+
+    it("the player's own wrong call is never \"noted for the record\": that would give it away", () => {
+      let found = 0;
+      for (const c of cases) {
+        const s = toFirstRuling(c, 10);
+        if (!s) continue;
+        const p = pendingRuling(s.trial)!;
+        if (!p.right) continue;
+        s.trial.act({ type: 'rule', sustain: false });
+        expect(s.trial.state.log.some((e) => e.text === REASON.judgeErrs), c.id).toBe(false);
+        if (++found >= 5) break;
+      }
+      expect(found).toBeGreaterThan(0);
+    });
+
+    it('judge bots pick reasons only where the case asks for them, the right one with their policy\'s chance', () => {
+      const asks = cases.filter(asksReason);
+      expect(asks.length).toBeGreaterThan(0);
+      expect(cases.some((c) => !asksReason(c))).toBe(true);
+      let given = 0;
+      let right = 0;
+      for (const c of cases) {
+        for (const r of sitCase(c, 'why', 'careful').state.trial?.bench?.rulings ?? []) {
+          if (!asksReason(c)) expect(r.reason).toBeUndefined();
+          else if (r.right) {
+            given++;
+            if (r.reasonRight) right++;
+          }
+        }
+      }
+      expect(right / given).toBeGreaterThan(0.85);
+    });
   });
 
   it('leaves career trials alone: no bench state, and the judge keeps their voice', () => {
@@ -470,6 +611,20 @@ describe('the jury charge (bench mode step 3)', () => {
     expect(t.prompt, c.id).toBe('charge');
     return s;
   }
+
+  it('the charge starts from the model charge: what every jury needs, whatever the trial', () => {
+    for (const c of juries) {
+      const s = toCharge(c, 'model');
+      const model = s.modelCharge();
+      expect(model).toEqual(modelCharge(c));
+      expect(model.slice(0, 2), c.id).toEqual(['burden', 'elements']);
+      expect(model.includes('lesser'), c.id).toBe(!!c.lesser);
+      const need = needed(c, s.trial.state);
+      for (const id of model) expect(need.has(id), `${c.id} ${id}`).toBe(true);
+      // The rest of what the trial needs is the judge's to add.
+      expect(need.size, c.id).toBeGreaterThan(model.length);
+    }
+  });
 
   it('offers every instruction and the three wrong ones, in a seeded order; the lesser offence only when there is one', () => {
     expect(juries.length).toBeGreaterThan(15);

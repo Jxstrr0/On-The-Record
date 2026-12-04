@@ -248,6 +248,16 @@ export const TUNING = {
     frivolous: 0.12,
     /** and both tables test a new judge with improper questions at least this readily (a style's riskTaste). */
     riskTaste: 0.6,
+    /** The side that lost files an appeal on slight grounds alone this often (counsel advise against most of them; decisive and material ones are always filed). */
+    appealSlight: 0.1,
+    /** An evidence error is material only if, put right, an issue it moved would sit within this many points of the bar; further out, the evidence was overwhelming and the error slight (the curative proviso). */
+    overwhelming: 10,
+    /** Of a court's points on offer, the share a judge needs to move up on time (a judgment that stands is the norm, so the bar sits above the lawyer's half). */
+    promotionShare: 0.7,
+    /** From this case difficulty the judge picks the reason for each ruling; in easier cases the ground fills it in (docs/BENCH.md section 3). */
+    reasonsFrom: 3,
+    /** A right ruling with the wrong reason still stands, but takes this share off the sitting's points (each). */
+    wrongReason: 0.05,
     /** The judge bots (tools/bench.ts): the chance each rules right. */
     bots: { perfect: 1, careful: 0.95, average: 0.75, random: 0.5 },
     /** A judgment's share of the points: no appeal (or nothing to appeal), upheld with a harmless error noted, overturned. */
