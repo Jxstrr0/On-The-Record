@@ -25,7 +25,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
-| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0); stage 2 has both (sc2-01 and sc2-02, 0.79.0.0); stage 3's pair is next |
+| Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0); stage 2 has both (sc2-01 and sc2-02, 0.79.0.0); stage 3 has both (sc3-01 and sc3-02, King's Bench juries, 0.80.0.0) |
 | Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
 | Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
@@ -43,6 +43,28 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.80.0.0.** Stage 3's second-chance files, so a
+  player passed over at the end of stage 3 now plays two shared files
+  before the late promotion, as in stages 1 and 2. Both are King's Bench
+  jury trials at difficulty 4, from either chair. *R. v. Vandergrift*
+  (`sc3-01-the-fuel-tank`, Fairweather; Duquette or Marr): a farmer east of
+  Greyhorn catches a fuel thief at 3 a.m., ties his wrists with baler
+  twine and holds him face down for ninety minutes while the only police
+  car in the district drives seventy kilometres. The arrest was lawful;
+  the jury decides whether he went past it, and whether the shotgun ever
+  touched the thief's head. *R. v. Gorecki* (`sc3-02-the-leaver-job`, Rao;
+  Achterberg or Haldane): a fired IT manager logs back in at 1:47 a.m. to
+  get his daughter's photos, and at 2:00 a cleanup job he wrote wipes the
+  company's jobs, dispatch and payroll. His own account owned the shared
+  folders, he took out the safety check in January and joked about it,
+  and the new IT firm saved his script and filled its archive drive that
+  Friday evening. Each file has a lesser verdict (confinement only; the
+  login only). Balance (bots, 300 runs, planned expert): Vandergrift 72%
+  defence and 79% Crown; Gorecki 84% defence and 79% Crown; with no
+  preparation the defence never wins outright and the Crown almost never gets a
+  full conviction. Eight new characters cast from free library voices (no
+  credits spent). New places: Kesteven Mechanical, Northgate Managed IT.
 
 - **4 December 2026, 0.79.0.0.** Stage 2's second-chance files, so a
   player passed over at the end of stage 2 now gets two shared files

@@ -1,0 +1,2195 @@
+{
+  "id": "sc3-01-the-fuel-tank",
+  "title": "R. v. Vandergrift",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "path": "shared",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "cast": [
+    {
+      "id": "fairweather",
+      "name": "Justice Colm Fairweather",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "arlen",
+      "name": "Arlen Vandergrift",
+      "role": "the accused, 49, grain farmer east of Greyhorn"
+    },
+    {
+      "id": "elaine",
+      "name": "Elaine Vandergrift",
+      "role": "Arlen's wife, 47, a school bus driver"
+    },
+    {
+      "id": "lukas",
+      "name": "Lukas Fedoruk",
+      "role": "the complainant, 24, caught taking diesel from the Vandergrifts' tank"
+    },
+    {
+      "id": "odegaard",
+      "name": "Constable Myrna Odegaard",
+      "role": "Northmark Provincial Police, Greyhorn detachment"
+    }
+  ],
+  "judge": {
+    "id": "fairweather",
+    "patience": 65,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "issues": [
+    {
+      "id": "confined",
+      "name": "He held him",
+      "question": "Did Arlen Vandergrift hold Lukas Fedoruk against his will?",
+      "start": 92
+    },
+    {
+      "id": "beyond",
+      "name": "Past a lawful arrest",
+      "question": "Did he go past a lawful citizen's arrest: more force, or longer tied, than he needed?",
+      "start": 58
+    },
+    {
+      "id": "pointed",
+      "name": "The shotgun",
+      "question": "Did he point the shotgun at Lukas?",
+      "start": 61
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "confined",
+      "beyond"
+    ],
+    "label": "Guilty of unlawful confinement; not guilty of pointing a firearm"
+  },
+  "witnesses": [
+    {
+      "id": "lukas",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 58,
+      "direct": [
+        {
+          "id": "lk-there",
+          "topic": "Why he was there",
+          "effects": {
+            "confined": 3
+          },
+          "lines": [
+            "sc3-01.direct.claim.01",
+            "sc3-01.direct.lukas.01"
+          ]
+        },
+        {
+          "id": "lk-gun",
+          "topic": "The muzzle",
+          "effects": {
+            "pointed": 6
+          },
+          "lines": [
+            "sc3-01.direct.claim.02",
+            "sc3-01.direct.lukas.02"
+          ]
+        },
+        {
+          "id": "lk-ground",
+          "topic": "Ninety minutes",
+          "effects": {
+            "beyond": 5
+          },
+          "lines": [
+            "sc3-01.direct.claim.03",
+            "sc3-01.direct.lukas.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "lk-x-record",
+          "kind": "impeach",
+          "topic": "Two convictions",
+          "effects": {
+            "pointed": -5
+          },
+          "credibility": 42,
+          "requires": [
+            "ev:record"
+          ],
+          "after": "said:lk-gun",
+          "lines": [
+            "sc3-01.cross.defence.01",
+            "sc3-01.cross.lukas.01"
+          ]
+        },
+        {
+          "id": "lk-x-dark",
+          "kind": "question",
+          "topic": "Face down",
+          "effects": {
+            "pointed": -4
+          },
+          "lines": [
+            "sc3-01.cross.defence.02",
+            "sc3-01.cross.lukas.02"
+          ]
+        },
+        {
+          "id": "lk-x-friend",
+          "kind": "question",
+          "topic": "The driver",
+          "effects": {
+            "beyond": -4
+          },
+          "lines": [
+            "sc3-01.cross.defence.03",
+            "sc3-01.cross.lukas.03"
+          ]
+        },
+        {
+          "id": "lk-x-press",
+          "kind": "press",
+          "topic": "Get off me",
+          "effects": {
+            "pointed": -5
+          },
+          "composure": 40,
+          "lines": [
+            "sc3-01.cross.defence.04",
+            "sc3-01.cross.lukas.04"
+          ],
+          "holdLines": [
+            "sc3-01.cross.lukas.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odegaard",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 72,
+      "direct": [
+        {
+          "id": "od-found",
+          "topic": "What she found",
+          "effects": {
+            "beyond": 5,
+            "confined": 3
+          },
+          "lines": [
+            "sc3-01.direct.claim.04",
+            "sc3-01.direct.odegaard.01"
+          ]
+        },
+        {
+          "id": "od-wrists",
+          "topic": "His wrists",
+          "effects": {
+            "beyond": 4
+          },
+          "requires": [
+            "ev:photos"
+          ],
+          "lines": [
+            "sc3-01.direct.claim.05",
+            "sc3-01.direct.odegaard.02"
+          ]
+        },
+        {
+          "id": "od-shells",
+          "topic": "Two shells",
+          "effects": {
+            "pointed": 4
+          },
+          "requires": [
+            "ev:shells"
+          ],
+          "excludedBy": "exclude-shells",
+          "lines": [
+            "sc3-01.direct.claim.06",
+            "sc3-01.direct.odegaard.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "od-x-time",
+          "kind": "question",
+          "topic": "Eighty-nine minutes",
+          "effects": {
+            "beyond": -5
+          },
+          "requires": [
+            "ev:dispatch-log"
+          ],
+          "lines": [
+            "sc3-01.cross.defence.05",
+            "sc3-01.cross.odegaard.01"
+          ]
+        },
+        {
+          "id": "od-x-reports",
+          "kind": "question",
+          "topic": "Two reports in September",
+          "effects": {
+            "beyond": -4
+          },
+          "requires": [
+            "ev:reports"
+          ],
+          "excludedBy": "exclude-reports",
+          "lines": [
+            "sc3-01.cross.defence.06",
+            "sc3-01.cross.odegaard.02"
+          ]
+        },
+        {
+          "id": "od-x-porch",
+          "kind": "impeach",
+          "topic": "The porch",
+          "effects": {
+            "pointed": -4
+          },
+          "credibility": 55,
+          "requires": [
+            "fact:coat-search"
+          ],
+          "after": "said:od-found",
+          "lines": [
+            "sc3-01.cross.defence.07",
+            "sc3-01.cross.odegaard.03"
+          ]
+        },
+        {
+          "id": "od-x-press",
+          "kind": "press",
+          "topic": "What should he have done?",
+          "effects": {
+            "beyond": -5
+          },
+          "composure": 70,
+          "requires": [
+            "ev:dispatch-log"
+          ],
+          "lines": [
+            "sc3-01.cross.defence.08",
+            "sc3-01.cross.odegaard.04"
+          ],
+          "holdLines": [
+            "sc3-01.cross.odegaard.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elaine",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 68,
+      "direct": [
+        {
+          "id": "el-open",
+          "topic": "Broken open",
+          "effects": {
+            "pointed": -5
+          },
+          "requires": [
+            "fact:elaine-saw"
+          ],
+          "lines": [
+            "sc3-01.direct.defence.01",
+            "sc3-01.direct.elaine.01"
+          ]
+        },
+        {
+          "id": "el-blanket",
+          "topic": "The blanket",
+          "effects": {
+            "beyond": -4
+          },
+          "lines": [
+            "sc3-01.direct.defence.02",
+            "sc3-01.direct.elaine.02"
+          ]
+        },
+        {
+          "id": "el-afraid",
+          "topic": "The car on the road",
+          "effects": {
+            "beyond": -4
+          },
+          "lines": [
+            "sc3-01.direct.defence.03",
+            "sc3-01.direct.elaine.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "el-x-first",
+          "kind": "question",
+          "topic": "The first seven minutes",
+          "effects": {
+            "pointed": 5
+          },
+          "lines": [
+            "sc3-01.cross.claim.01",
+            "sc3-01.cross.elaine.01"
+          ]
+        },
+        {
+          "id": "el-x-sit",
+          "kind": "question",
+          "topic": "He asked to sit up",
+          "effects": {
+            "beyond": 5
+          },
+          "requires": [
+            "fact:asked-to-sit"
+          ],
+          "lines": [
+            "sc3-01.cross.claim.02",
+            "sc3-01.cross.elaine.02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arlen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ar-third",
+          "topic": "The third time",
+          "effects": {
+            "beyond": -4
+          },
+          "requires": [
+            "ev:reports"
+          ],
+          "excludedBy": "exclude-reports",
+          "lines": [
+            "sc3-01.direct.defence.04",
+            "sc3-01.direct.arlen.01"
+          ]
+        },
+        {
+          "id": "ar-never",
+          "topic": "Never pointed",
+          "effects": {
+            "pointed": -6
+          },
+          "lines": [
+            "sc3-01.direct.defence.05",
+            "sc3-01.direct.arlen.02"
+          ]
+        },
+        {
+          "id": "ar-call",
+          "topic": "Just send somebody",
+          "effects": {
+            "beyond": -5
+          },
+          "requires": [
+            "ev:call-one"
+          ],
+          "lines": [
+            "sc3-01.direct.defence.06",
+            "sc3-01.direct.arlen.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ar-x-patience",
+          "kind": "impeach",
+          "topic": "\"Before I lose my patience\"",
+          "effects": {
+            "beyond": 5,
+            "pointed": 2
+          },
+          "credibility": 45,
+          "requires": [
+            "ev:call-two"
+          ],
+          "after": "said:ar-call",
+          "lines": [
+            "sc3-01.cross.claim.03",
+            "sc3-01.cross.arlen.01"
+          ]
+        },
+        {
+          "id": "ar-x-sit",
+          "kind": "question",
+          "topic": "Ninety minutes face down",
+          "effects": {
+            "beyond": 5
+          },
+          "lines": [
+            "sc3-01.cross.claim.04",
+            "sc3-01.cross.arlen.02"
+          ]
+        },
+        {
+          "id": "ar-x-words",
+          "kind": "question",
+          "topic": "\"Get it off my head\"",
+          "effects": {
+            "pointed": 4
+          },
+          "requires": [
+            "ev:enhanced-audio"
+          ],
+          "lines": [
+            "sc3-01.cross.claim.05",
+            "sc3-01.cross.arlen.03"
+          ]
+        },
+        {
+          "id": "ar-x-press",
+          "kind": "press",
+          "topic": "You wanted him scared",
+          "effects": {
+            "pointed": 4
+          },
+          "composure": 40,
+          "lines": [
+            "sc3-01.cross.claim.06",
+            "sc3-01.cross.arlen.04"
+          ],
+          "holdLines": [
+            "sc3-01.cross.arlen.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "sc3-01.broken.arlen.01"
+        ],
+        "effects": {
+          "pointed": 9
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "photos-ex",
+      "name": "photos of his wrists and hands",
+      "description": "Cst. Odegaard's photos at the Greyhorn hospital, 5:40 a.m.: deep grooves from baler twine around both wrists, the skin broken on the left; white patches of frostnip on four fingers.",
+      "side": "claim",
+      "through": [
+        "odegaard",
+        "lukas"
+      ],
+      "effects": {
+        "beyond": 4
+      },
+      "requires": [
+        "ev:photos"
+      ],
+      "lines": [
+        "sc3-01.exhibit.claim.01"
+      ]
+    },
+    {
+      "id": "call-two-ex",
+      "name": "the second 911 call",
+      "description": "3:40 a.m., Arlen: \"It's been half an hour. You'd better get here before I lose my patience with this guy.\"",
+      "side": "claim",
+      "through": [
+        "odegaard",
+        "arlen",
+        "elaine"
+      ],
+      "effects": {
+        "beyond": 4
+      },
+      "requires": [
+        "ev:call-two"
+      ],
+      "lines": [
+        "sc3-01.exhibit.claim.02"
+      ]
+    },
+    {
+      "id": "shells-ex",
+      "name": "two shotgun shells",
+      "description": "Two twelve-gauge shells from the right pocket of the chore coat in the porch.",
+      "side": "claim",
+      "through": [
+        "odegaard",
+        "arlen"
+      ],
+      "effects": {
+        "pointed": 3
+      },
+      "requires": [
+        "ev:shells"
+      ],
+      "excludedBy": "exclude-shells",
+      "lines": [
+        "sc3-01.exhibit.claim.03"
+      ]
+    },
+    {
+      "id": "audio-ex",
+      "name": "the enhanced recording",
+      "description": "The provincial lab's enhancement of the 3:08 a.m. call. Behind Arlen's voice, a shout the analyst transcribes as \"get it off my head\", with \"it\" marked uncertain.",
+      "side": "claim",
+      "through": [
+        "odegaard",
+        "arlen"
+      ],
+      "effects": {
+        "pointed": 4
+      },
+      "requires": [
+        "ev:enhanced-audio"
+      ],
+      "lines": [
+        "sc3-01.exhibit.claim.04"
+      ]
+    },
+    {
+      "id": "call-one-ex",
+      "name": "the first 911 call",
+      "description": "3:08 a.m., Arlen: \"I've got him down, he's tied, the gun's open. Just send somebody.\" Dispatcher: \"Keep yourself safe, sir, they're on the way.\"",
+      "side": "defence",
+      "through": [
+        "arlen",
+        "elaine",
+        "odegaard"
+      ],
+      "effects": {
+        "beyond": -4,
+        "pointed": -2
+      },
+      "requires": [
+        "ev:call-one"
+      ],
+      "lines": [
+        "sc3-01.exhibit.defence.01"
+      ]
+    },
+    {
+      "id": "log-ex",
+      "name": "the dispatch log",
+      "description": "One car on shift for the detachment area, at a rollover seventy kilometres west. Assigned 3:11 a.m.; on scene 4:37 a.m.",
+      "side": "defence",
+      "through": [
+        "odegaard",
+        "elaine"
+      ],
+      "effects": {
+        "beyond": -3
+      },
+      "requires": [
+        "ev:dispatch-log"
+      ],
+      "lines": [
+        "sc3-01.exhibit.defence.02"
+      ]
+    },
+    {
+      "id": "reports-ex",
+      "name": "the September theft reports",
+      "description": "Two reports of diesel stolen from the Vandergrifts' bulk tank, September 9 and 27, about $1,400 in all. Both taken by phone; no one attended; no suspect.",
+      "side": "defence",
+      "through": [
+        "arlen",
+        "odegaard"
+      ],
+      "effects": {
+        "beyond": -3
+      },
+      "requires": [
+        "ev:reports"
+      ],
+      "excludedBy": "exclude-reports",
+      "lines": [
+        "sc3-01.exhibit.defence.03"
+      ]
+    },
+    {
+      "id": "record-ex",
+      "name": "the complainant's record",
+      "description": "Lukas Fedoruk: two convictions for theft under $5,000 (fuel), 2023; lied to police about where the fuel came from both times.",
+      "side": "defence",
+      "through": [
+        "lukas"
+      ],
+      "effects": {
+        "pointed": -3
+      },
+      "requires": [
+        "ev:record"
+      ],
+      "lines": [
+        "sc3-01.exhibit.defence.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-ninety",
+      "party": "claim",
+      "label": "Ninety minutes in the frost",
+      "issue": "beyond",
+      "delta": 6,
+      "needs": [
+        "said:od-found"
+      ],
+      "lines": [
+        "sc3-01.closing.claim.01"
+      ]
+    },
+    {
+      "id": "k-patience",
+      "party": "claim",
+      "label": "\"Before I lose my patience\"",
+      "issue": "beyond",
+      "delta": 5,
+      "needs": [
+        "exhibit:call-two-ex"
+      ],
+      "lines": [
+        "sc3-01.closing.claim.02"
+      ]
+    },
+    {
+      "id": "k-head",
+      "party": "claim",
+      "label": "Get it off my head",
+      "issue": "pointed",
+      "delta": 6,
+      "needs": [
+        "said:lk-gun"
+      ],
+      "lines": [
+        "sc3-01.closing.claim.03"
+      ]
+    },
+    {
+      "id": "k-wrists",
+      "party": "claim",
+      "label": "The twine",
+      "issue": "beyond",
+      "delta": 4,
+      "needs": [
+        "exhibit:photos-ex"
+      ],
+      "lines": [
+        "sc3-01.closing.claim.04"
+      ]
+    },
+    {
+      "id": "d-alone",
+      "party": "defence",
+      "label": "Alone at three a.m.",
+      "issue": "beyond",
+      "delta": -6,
+      "needs": [
+        "said:od-x-time"
+      ],
+      "lines": [
+        "sc3-01.closing.defence.01"
+      ]
+    },
+    {
+      "id": "d-open",
+      "party": "defence",
+      "label": "Broken open",
+      "issue": "pointed",
+      "delta": -6,
+      "needs": [
+        "said:el-open"
+      ],
+      "lines": [
+        "sc3-01.closing.defence.02"
+      ]
+    },
+    {
+      "id": "d-blanket",
+      "party": "defence",
+      "label": "A blanket and a coffee",
+      "issue": "beyond",
+      "delta": -4,
+      "needs": [
+        "said:el-blanket"
+      ],
+      "lines": [
+        "sc3-01.closing.defence.03"
+      ]
+    },
+    {
+      "id": "d-send",
+      "party": "defence",
+      "label": "Just send somebody",
+      "issue": "beyond",
+      "delta": -5,
+      "needs": [
+        "said:ar-call"
+      ],
+      "lines": [
+        "sc3-01.closing.defence.04"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "farms",
+        "label": "the four from farms past Greyhorn",
+        "size": 4,
+        "lean": -3,
+        "attention": 60,
+        "listens": [
+          "beyond"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "Every one of them has had something taken off a yard. None of them has ever had the police come fast."
+      },
+      {
+        "id": "city",
+        "label": "the three from Carrow apartments",
+        "size": 3,
+        "lean": 2,
+        "attention": 60,
+        "listens": [
+          "pointed",
+          "beyond"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "To them, the man with the shotgun and the twine is the dangerous one in that yard."
+      },
+      {
+        "id": "parents",
+        "label": "the three with grown sons",
+        "size": 3,
+        "lean": 0,
+        "attention": 65,
+        "listens": [
+          "pointed"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "They keep picturing their own boy face down in the frost, even a boy who was stealing."
+      },
+      {
+        "id": "young",
+        "label": "the two youngest",
+        "size": 2,
+        "lean": 1,
+        "attention": 45,
+        "listens": [
+          "confined"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They've never been out past the city limits at three in the morning."
+      }
+    ]
+  },
+  "chairs": {
+    "defence": {
+      "playerParty": "defence",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "partner, Ostrander Bell LLP"
+        },
+        {
+          "id": "amadi",
+          "name": "Celeste Amadi",
+          "role": "partner, Ostrander Bell LLP",
+          "recurring": true
+        },
+        {
+          "id": "duquette",
+          "name": "Rafael Duquette",
+          "role": "Crown, Court of King's Bench",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "duquette"
+      },
+      "intake": {
+        "charge": "Unlawful confinement and pointing a firearm (a fuel thief held for police)",
+        "summary": "At 3:02 one October morning the yard light came on at Arlen Vandergrift's farm east of Greyhorn. Diesel had been stolen from his bulk tank twice in September. He took his shotgun out and found Lukas Fedoruk, 24, at the tank with a jerry can and a hose; the driver who brought him fled. Arlen put him face down and tied his wrists with baler twine. He called police on his cellphone at 3:08. The only car on shift was seventy kilometres away and arrived at 4:37. Lukas says the shotgun was pressed to the back of his head. Arlen, 49, is charged with unlawful confinement and pointing a firearm. A conviction for confinement carries a mandatory ten-year firearms ban.",
+        "client": "arlen",
+        "prepDays": 5,
+        "lines": [
+          "sc3-01.intake.amadi.01",
+          "sc3-01.intake.amadi.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc3-01.outcome.fairweather.01",
+          "sc3-01.outcome.arlen.01",
+          "sc3-01.outcome.amadi.01"
+        ],
+        "partial": [
+          "sc3-01.outcome.fairweather.02",
+          "sc3-01.outcome.arlen.02",
+          "sc3-01.outcome.amadi.02"
+        ],
+        "hung": [
+          "sc3-01.outcome.fairweather.03",
+          "sc3-01.outcome.amadi.03"
+        ],
+        "loss": [
+          "sc3-01.outcome.fairweather.04",
+          "sc3-01.outcome.arlen.03",
+          "sc3-01.outcome.amadi.04"
+        ]
+      },
+      "opponent": {
+        "id": "duquette",
+        "style": "showman",
+        "knows": [
+          "ev:photos",
+          "ev:call-two",
+          "ev:shells",
+          "ev:enhanced-audio",
+          "fact:asked-to-sit"
+        ],
+        "themes": [
+          {
+            "id": "face-down",
+            "label": "Face down in the frost",
+            "issues": [
+              "beyond"
+            ],
+            "lines": [
+              "sc3-01.opening.duquette.01"
+            ]
+          },
+          {
+            "id": "the-barrel",
+            "label": "The barrel",
+            "issues": [
+              "pointed"
+            ],
+            "lines": [
+              "sc3-01.opening.duquette.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {},
+      "investigation": {
+        "start": [
+          "ev:photos",
+          "ev:call-two",
+          "ev:shells",
+          "ev:record"
+        ],
+        "leads": [
+          {
+            "id": "meet-arlen",
+            "label": "Meet Arlen Vandergrift",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Proud, angry, and frightened about his guns.",
+            "summary": "Arlen kept both September theft reports; nobody ever came out. He says he unloaded the shotgun and broke it open before he went near Lukas. His wife came out a few minutes after him. At the scene, with him locked in the cruiser, the constable went into the porch and through his coat.",
+            "reveals": [
+              "ev:reports",
+              "fact:mentions-elaine",
+              "fact:porch"
+            ],
+            "lines": [
+              "sc3-01.lead.arlen.01"
+            ]
+          },
+          {
+            "id": "elaine",
+            "label": "Talk to Elaine Vandergrift",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "She was outside for most of it.",
+            "requires": [
+              "fact:mentions-elaine"
+            ],
+            "summary": "Elaine came out at about ten past three. From then on the shotgun was broken open over Arlen's arm. She brought Lukas a blanket and a coffee at four, and saw a truck idling with no lights on the road for ten minutes. She didn't see the first minutes.",
+            "reveals": [
+              "fact:elaine-saw"
+            ],
+            "lines": [
+              "sc3-01.lead.elaine.01"
+            ]
+          },
+          {
+            "id": "dispatch",
+            "label": "Get the 911 calls and dispatch log",
+            "kind": "records",
+            "days": 2,
+            "teaser": "What did police tell them, and when?",
+            "summary": "The first call at 3:08: \"I've got him down, he's tied, the gun's open, just send somebody.\" The dispatcher: \"Keep yourself safe, sir, they're on the way.\" The only car on shift was at a rollover seventy kilometres west and arrived at 4:37.",
+            "reveals": [
+              "ev:call-one",
+              "ev:dispatch-log"
+            ],
+            "lines": [
+              "sc3-01.lead.player.01"
+            ]
+          },
+          {
+            "id": "notes",
+            "label": "Read Cst. Odegaard's notes",
+            "kind": "records",
+            "days": 1,
+            "teaser": "How did she find the shells?",
+            "requires": [
+              "fact:porch"
+            ],
+            "summary": "Odegaard put Arlen in her cruiser at 4:41, walked into the farmhouse porch without a warrant or consent, and took two shells from the pocket of a coat on a hook. Her note: \"Searched porch for further ammunition.\"",
+            "reveals": [
+              "fact:coat-search"
+            ],
+            "lines": [
+              "sc3-01.lead.player.02"
+            ]
+          },
+          {
+            "id": "neighbours",
+            "label": "Ask the neighbours about the thefts",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Has anyone else lost fuel?",
+            "summary": "Half the district has lost fuel this fall. Everyone has a theory about who. Nobody can put Lukas Fedoruk at any of it.",
+            "reveals": [],
+            "deadEnd": true,
+            "lines": [
+              "sc3-01.lead.player.03"
+            ]
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-shells",
+          "label": "Keep out the shells from his porch",
+          "argument": "With Mr. Vandergrift already in the cruiser and the gun seized, the constable entered his home's porch without a warrant or consent and searched his coat. The porch is part of the home. The shells should be excluded.",
+          "requires": [
+            "fact:coat-search"
+          ],
+          "grantedLines": [
+            "sc3-01.motion.fairweather.01"
+          ],
+          "deniedLines": [
+            "sc3-01.motion.fairweather.02"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Plead to confinement",
+        "terms": "Arlen pleads guilty to unlawful confinement; the Crown withdraws the pointing count and joins in asking for a conditional discharge. The ten-year firearms ban still follows.",
+        "pressure": {
+          "ids": [
+            "ev:call-one",
+            "fact:coat-search",
+            "fact:elaine-saw"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc3-01.offer.duquette.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "the-law-let-him",
+          "label": "The law let him",
+          "summary": "An owner may arrest a thief caught on his property and hold him for police with reasonable force. Arlen did exactly that and called police twice. The police took ninety minutes.",
+          "themes": [
+            {
+              "id": "caught",
+              "label": "Caught in the act",
+              "issues": [
+                "beyond"
+              ],
+              "lines": [
+                "sc3-01.opening.defence.01"
+              ]
+            },
+            {
+              "id": "ninety",
+              "label": "Ninety minutes, alone",
+              "issues": [
+                "beyond"
+              ],
+              "lines": [
+                "sc3-01.opening.defence.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "never-pointed",
+          "label": "Broken open",
+          "requires": [
+            "fact:elaine-saw"
+          ],
+          "shift": {
+            "pointed": -3
+          },
+          "summary": "Arlen unloaded the shotgun and broke it open before he went near Lukas, and Elaine saw it that way the whole time. Lukas, face down in the dark, felt a knee, not a barrel.",
+          "themes": [
+            {
+              "id": "over-his-arm",
+              "label": "Over his arm",
+              "issues": [
+                "pointed"
+              ],
+              "lines": [
+                "sc3-01.opening.defence.03"
+              ]
+            },
+            {
+              "id": "a-knee",
+              "label": "A knee, not a barrel",
+              "issues": [
+                "pointed",
+                "beyond"
+              ],
+              "lines": [
+                "sc3-01.opening.defence.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:fairweather:bully"
+          ],
+          "lines": [
+            "sc3-01.recall.fairweather.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:fairweather:respect"
+          ],
+          "unless": [
+            "memory:fairweather:bully"
+          ],
+          "lines": [
+            "sc3-01.recall.fairweather.02"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:fairweather:wary"
+          ],
+          "unless": [
+            "memory:fairweather:bully"
+          ],
+          "lines": [
+            "sc3-01.recall.fairweather.03"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:duquette:beaten"
+          ],
+          "lines": [
+            "sc3-01.recall.duquette.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:duquette:lost"
+          ],
+          "unless": [
+            "memory:duquette:beaten"
+          ],
+          "lines": [
+            "sc3-01.recall.duquette.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "baler-twine",
+        "name": "A roll of baler twine",
+        "description": "A new roll of orange baler twine with a tag tied on: \"For bales. Only bales now. Thank you. A.V.\""
+      }
+    },
+    "crown": {
+      "playerParty": "claim",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "Senior Crown, Northmark Prosecution Service"
+        },
+        {
+          "id": "crake",
+          "name": "Fiona Crake",
+          "role": "Crown prosecutor, down the hall",
+          "recurring": true
+        },
+        {
+          "id": "marr",
+          "name": "Gideon Marr",
+          "role": "defence counsel, a big downtown firm",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "marr"
+      },
+      "intake": {
+        "charge": "Unlawful confinement and pointing a firearm (a fuel thief held for police)",
+        "summary": "At 3:02 one October morning the yard light came on at Arlen Vandergrift's farm east of Greyhorn. Diesel had been stolen from his bulk tank twice in September. He took his shotgun out and found Lukas Fedoruk, 24, at the tank with a jerry can and a hose; the driver who brought him fled. Arlen put him face down and tied his wrists with baler twine. He called police on his cellphone at 3:08. The only car on shift was seventy kilometres away and arrived at 4:37. Lukas says the shotgun was pressed to the back of his head. Arlen, 49, is charged with unlawful confinement and pointing a firearm. A conviction for confinement carries a mandatory ten-year firearms ban.",
+        "client": "lukas",
+        "prepDays": 5,
+        "lines": [
+          "sc3-01.intake.crake.01",
+          "sc3-01.intake.crake.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc3-01.outcome.fairweather.05",
+          "sc3-01.outcome.lukas.01",
+          "sc3-01.outcome.crake.01"
+        ],
+        "partial": [
+          "sc3-01.outcome.fairweather.06",
+          "sc3-01.outcome.crake.02"
+        ],
+        "hung": [
+          "sc3-01.outcome.fairweather.07",
+          "sc3-01.outcome.crake.03"
+        ],
+        "loss": [
+          "sc3-01.outcome.fairweather.08",
+          "sc3-01.outcome.arlen.04",
+          "sc3-01.outcome.crake.04"
+        ],
+        "withdrawn": [
+          "sc3-01.outcome.fairweather.09",
+          "sc3-01.outcome.crake.05"
+        ]
+      },
+      "opponent": {
+        "id": "marr",
+        "style": "technician",
+        "knows": [
+          "ev:call-one",
+          "ev:dispatch-log",
+          "ev:reports",
+          "ev:record",
+          "fact:elaine-saw",
+          "fact:coat-search"
+        ],
+        "themes": [
+          {
+            "id": "the-law",
+            "label": "The law let him",
+            "issues": [
+              "beyond"
+            ],
+            "lines": [
+              "sc3-01.opening.marr.01"
+            ]
+          },
+          {
+            "id": "eighty-nine",
+            "label": "Eighty-nine minutes",
+            "issues": [
+              "beyond"
+            ],
+            "lines": [
+              "sc3-01.opening.marr.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {
+        "beyond": 76,
+        "pointed": 76
+      },
+      "investigation": {
+        "start": [
+          "ev:photos",
+          "ev:call-two"
+        ],
+        "leads": [
+          {
+            "id": "lukas",
+            "label": "Meet Lukas Fedoruk",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "A thief, and frightened.",
+            "summary": "Lukas has pleaded guilty to the theft. He says the barrel was on the back of his head before he was tied, with the words \"nobody's going to miss you out here.\" He asked to sit up, more than once, and was told no. He won't name the driver. He has two old convictions for stealing fuel, which have to go to the defence.",
+            "reveals": [
+              "fact:asked-to-sit"
+            ],
+            "disclose": {
+              "ids": [
+                "ev:record"
+              ],
+              "note": "Lukas Fedoruk has two 2023 convictions for theft under $5,000 (fuel), and lied to police about the fuel's source both times."
+            },
+            "lines": [
+              "sc3-01.lead.lukas.01"
+            ]
+          },
+          {
+            "id": "notes",
+            "label": "Read Cst. Odegaard's file",
+            "kind": "records",
+            "days": 1,
+            "teaser": "The scene, the shells, the response.",
+            "summary": "Odegaard found two shells in a coat in the porch, taken without a warrant after Arlen was in the cruiser; Marr will go after that. The September thefts were taken by phone and never tied to anyone. The only car on shift was at a rollover; it arrived at 4:37.",
+            "reveals": [
+              "ev:shells",
+              "fact:no-link"
+            ],
+            "disclose": {
+              "ids": [
+                "ev:dispatch-log"
+              ],
+              "note": "The dispatch log: one car on shift for the detachment area, assigned at 3:11 a.m., on scene at 4:37 a.m."
+            },
+            "lines": [
+              "sc3-01.lead.player.04"
+            ]
+          },
+          {
+            "id": "audio",
+            "label": "Send the first call for enhancement",
+            "kind": "records",
+            "days": 2,
+            "teaser": "What is Lukas shouting in the background?",
+            "summary": "The provincial lab cleans up the 3:08 call. Behind Arlen's \"the gun's open\", a shout the analyst transcribes as \"get it off my head\", with \"it\" marked uncertain. The rest of the call goes to the defence too.",
+            "reveals": [
+              "ev:enhanced-audio"
+            ],
+            "disclose": {
+              "ids": [
+                "ev:call-one"
+              ],
+              "note": "The full 3:08 a.m. 911 call, including the accused saying \"the gun's open, just send somebody\"."
+            },
+            "lines": [
+              "sc3-01.lead.player.05"
+            ]
+          },
+          {
+            "id": "elaine",
+            "label": "Read Elaine Vandergrift's statement",
+            "kind": "records",
+            "days": 1,
+            "teaser": "What did the wife see?",
+            "summary": "Elaine told police the gun was broken open over Arlen's arm \"the whole time\" she was outside, and that she brought a blanket at four. Her own times put her outside at about 3:10. She didn't see the first minutes.",
+            "reveals": [
+              "fact:first-minutes"
+            ],
+            "lines": [
+              "sc3-01.lead.player.06"
+            ]
+          },
+          {
+            "id": "canvass",
+            "label": "Canvass the neighbours",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Who saw the truck?",
+            "summary": "Half the district has lost fuel this fall. Nobody saw the truck that night, and nobody will say a word against Arlen.",
+            "reveals": [],
+            "deadEnd": true,
+            "lines": [
+              "sc3-01.lead.player.07"
+            ]
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-reports",
+          "label": "Keep out the September thefts",
+          "argument": "The two September thefts were never tied to Mr. Fedoruk or anyone else. Putting them before the jury invites it to punish him for crimes no one has proved he committed, and to try the police instead of the accused.",
+          "requires": [
+            "fact:no-link"
+          ],
+          "grantedLines": [
+            "sc3-01.motion.fairweather.03"
+          ],
+          "deniedLines": [
+            "sc3-01.motion.fairweather.04"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Accept a plea to confinement",
+        "terms": "Arlen pleads guilty to unlawful confinement; the pointing count is withdrawn and both sides ask for a conditional discharge. The ten-year firearms ban still follows.",
+        "pressure": {
+          "ids": [
+            "ev:enhanced-audio",
+            "fact:first-minutes",
+            "ev:shells"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc3-01.offer.marr.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "after-the-arrest",
+          "label": "After the arrest",
+          "summary": "The citizen's arrest was lawful. What came after wasn't: twine to the skin, face down in the frost for ninety minutes, no sitting up, and a barrel before any of it.",
+          "themes": [
+            {
+              "id": "frost",
+              "label": "Face down in the frost",
+              "issues": [
+                "beyond"
+              ],
+              "lines": [
+                "sc3-01.opening.claim.01"
+              ]
+            },
+            {
+              "id": "no-sitting",
+              "label": "Not even sitting up",
+              "issues": [
+                "beyond"
+              ],
+              "lines": [
+                "sc3-01.opening.claim.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "the-first-minutes",
+          "label": "The first seven minutes",
+          "requires": [
+            "ev:enhanced-audio"
+          ],
+          "shift": {
+            "pointed": 3
+          },
+          "summary": "No one but Lukas saw the first seven minutes. The 911 recording catches him shouting \"get it off my head\". The gun was broken open later, after it had done its work.",
+          "themes": [
+            {
+              "id": "before-elaine",
+              "label": "Before Elaine came out",
+              "issues": [
+                "pointed"
+              ],
+              "lines": [
+                "sc3-01.opening.claim.03"
+              ]
+            },
+            {
+              "id": "on-the-tape",
+              "label": "On the tape",
+              "issues": [
+                "pointed"
+              ],
+              "lines": [
+                "sc3-01.opening.claim.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:fairweather:bully"
+          ],
+          "lines": [
+            "sc3-01.recall.fairweather.04"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:fairweather:respect"
+          ],
+          "unless": [
+            "memory:fairweather:bully"
+          ],
+          "lines": [
+            "sc3-01.recall.fairweather.05"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:fairweather:wary"
+          ],
+          "unless": [
+            "memory:fairweather:bully"
+          ],
+          "lines": [
+            "sc3-01.recall.fairweather.06"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:marr:beaten"
+          ],
+          "lines": [
+            "sc3-01.recall.marr.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:marr:lost"
+          ],
+          "unless": [
+            "memory:marr:beaten"
+          ],
+          "lines": [
+            "sc3-01.recall.marr.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "dispatch-log",
+        "name": "A dispatch log",
+        "description": "A printout of that night's dispatch log, 3:08 to 4:37 circled in red. Cst. Odegaard's note clipped to it: \"Sent to the minister with my request for a second car. Thank you for not making me the villain.\""
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "sc3-01.direct.claim.01",
+      "speaker": "claim",
+      "text": "Mr. Fedoruk, why were you in the Vandergrifts' yard at three in the morning?"
+    },
+    {
+      "id": "sc3-01.direct.lukas.01",
+      "speaker": "lukas",
+      "text": "Stealing diesel. I'm not going to pretend. I've pleaded guilty to it. I had a jerry can and a hose at his bulk tank, and the guy who drove me took off the second the yard light came on."
+    },
+    {
+      "id": "sc3-01.direct.claim.02",
+      "speaker": "claim",
+      "text": "What happened when Mr. Vandergrift came out?"
+    },
+    {
+      "id": "sc3-01.direct.lukas.02",
+      "speaker": "lukas",
+      "text": "He told me to get down, so I got down. Then I felt the end of the barrel on the back of my head, cold. He said: nobody's going to miss you out here. I thought I was dead. I really did.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-01.direct.claim.03",
+      "speaker": "claim",
+      "text": "How long were you on the ground?"
+    },
+    {
+      "id": "sc3-01.direct.lukas.03",
+      "speaker": "lukas",
+      "text": "Till the police came. An hour and a half, face down in the frost, hands tied behind me with baler twine. I asked to sit up. He said no. I couldn't feel my fingers by the end."
+    },
+    {
+      "id": "sc3-01.cross.defence.01",
+      "speaker": "defence",
+      "text": "You have two convictions for stealing fuel, from 2023. You've lied to police before about exactly this."
+    },
+    {
+      "id": "sc3-01.cross.lukas.01",
+      "speaker": "lukas",
+      "text": "I lied about where I got the diesel, yeah. I'm not lying about a gun on my head."
+    },
+    {
+      "id": "sc3-01.cross.defence.02",
+      "speaker": "defence",
+      "text": "You were face down, in the dark. You never saw a gun on your head. You felt something cold and round."
+    },
+    {
+      "id": "sc3-01.cross.lukas.02",
+      "speaker": "lukas",
+      "text": "I felt it. I didn't see it. What else is cold and round and in his hands?"
+    },
+    {
+      "id": "sc3-01.cross.defence.03",
+      "speaker": "defence",
+      "text": "The man who drove you was still out there in the dark, and you won't tell us who he is."
+    },
+    {
+      "id": "sc3-01.cross.lukas.03",
+      "speaker": "lukas",
+      "text": "He's long gone. And no, I'm not saying his name. I'm not that stupid."
+    },
+    {
+      "id": "sc3-01.cross.defence.04",
+      "speaker": "defence",
+      "text": "What you shouted was get off me, because he had a knee in your back while he tied you. Not a gun. A knee."
+    },
+    {
+      "id": "sc3-01.cross.lukas.04",
+      "speaker": "lukas",
+      "text": "It was a knee. All right? When I was yelling, it was his knee. The gun was before that. I think it was before that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-01.cross.lukas.05",
+      "speaker": "lukas",
+      "text": "It was the gun. I know what I felt, Counsel. I still feel it some nights.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-01.direct.claim.04",
+      "speaker": "claim",
+      "text": "What did you find when you arrived at 4:37 a.m.?"
+    },
+    {
+      "id": "sc3-01.direct.odegaard.01",
+      "speaker": "odegaard",
+      "text": "Mr. Fedoruk face down on the frozen gravel by the fuel tank, wrists tied behind his back with orange baler twine, shaking hard. Mr. Vandergrift standing over him with a shotgun, broken open over his arm. It was minus nine."
+    },
+    {
+      "id": "sc3-01.direct.claim.05",
+      "speaker": "claim",
+      "text": "What injuries did you see?"
+    },
+    {
+      "id": "sc3-01.direct.odegaard.02",
+      "speaker": "odegaard",
+      "text": "Deep red grooves around both wrists where the twine had cut in, the skin broken on the left. White patches on four fingers. The emergency doctor in Greyhorn called it frostnip."
+    },
+    {
+      "id": "sc3-01.direct.claim.06",
+      "speaker": "claim",
+      "text": "What did you find in Mr. Vandergrift's coat?"
+    },
+    {
+      "id": "sc3-01.direct.odegaard.03",
+      "speaker": "odegaard",
+      "text": "Two twelve-gauge shells in the right pocket of his chore coat, hanging in the porch. The gun was empty when I took it."
+    },
+    {
+      "id": "sc3-01.cross.defence.05",
+      "speaker": "defence",
+      "text": "The first call came in at 3:08. You arrived at 4:37. Eighty-nine minutes. Where were you?"
+    },
+    {
+      "id": "sc3-01.cross.odegaard.01",
+      "speaker": "odegaard",
+      "text": "At a rollover on a grid road, seventy kilometres west. I was the only car on that night for the whole detachment area. I came as fast as I could."
+    },
+    {
+      "id": "sc3-01.cross.defence.06",
+      "speaker": "defence",
+      "text": "Mr. Vandergrift reported diesel stolen from that tank twice in September. Did anyone from your detachment ever come out?"
+    },
+    {
+      "id": "sc3-01.cross.odegaard.02",
+      "speaker": "odegaard",
+      "text": "No. Both were taken over the phone. We didn't have the people. I'm not proud of it."
+    },
+    {
+      "id": "sc3-01.cross.defence.07",
+      "speaker": "defence",
+      "text": "With Mr. Vandergrift locked in your cruiser, you walked into his porch, without a warrant and without asking, and went through the pockets of a coat on a hook."
+    },
+    {
+      "id": "sc3-01.cross.odegaard.03",
+      "speaker": "odegaard",
+      "text": "I was securing the scene. The gun had come from that porch. I didn't ask, no. I didn't think of the porch as the house."
+    },
+    {
+      "id": "sc3-01.cross.defence.08",
+      "speaker": "defence",
+      "text": "One car, seventy kilometres away, minus nine, a stranger at his tank in the dark. You tell this jury what he should have done with him for ninety minutes."
+    },
+    {
+      "id": "sc3-01.cross.odegaard.04",
+      "speaker": "odegaard",
+      "text": "Honestly? I don't know. I'd have wanted him held. I just wouldn't have wanted to be the one holding him, out there on my own.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-01.cross.odegaard.05",
+      "speaker": "odegaard",
+      "text": "Let him sit up. Put him in the truck with the heater running. Loosen the twine once he'd stopped fighting. There were choices, Counsel.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-01.direct.defence.01",
+      "speaker": "defence",
+      "text": "Mrs. Vandergrift, what did you see when you went outside?"
+    },
+    {
+      "id": "sc3-01.direct.elaine.01",
+      "speaker": "elaine",
+      "text": "Arlen standing back from the boy with the shotgun broken open over his arm, the way he carries it when he's walking the fence. It stayed like that the whole time I was out there."
+    },
+    {
+      "id": "sc3-01.direct.defence.02",
+      "speaker": "defence",
+      "text": "What did you do while you waited for the police?"
+    },
+    {
+      "id": "sc3-01.direct.elaine.02",
+      "speaker": "elaine",
+      "text": "At about four I brought out the blanket off our couch and put it over him, and a coffee, though he couldn't drink it with his hands tied. I kept telling him they were coming. I didn't know when."
+    },
+    {
+      "id": "sc3-01.direct.defence.03",
+      "speaker": "defence",
+      "text": "Were you afraid?"
+    },
+    {
+      "id": "sc3-01.direct.elaine.03",
+      "speaker": "elaine",
+      "text": "There was a truck with no lights idling on the road past our approach for a good ten minutes after. The one that drove him. I didn't know if it was coming back. Neither did Arlen."
+    },
+    {
+      "id": "sc3-01.cross.claim.01",
+      "speaker": "claim",
+      "text": "You came outside at about ten past three. Arlen went out just after three. You didn't see the first seven minutes."
+    },
+    {
+      "id": "sc3-01.cross.elaine.01",
+      "speaker": "elaine",
+      "text": "I was finding my boots and a flashlight. No. I didn't see the first minutes."
+    },
+    {
+      "id": "sc3-01.cross.claim.02",
+      "speaker": "claim",
+      "text": "Lukas asked to sit up. You heard him. Your husband said no."
+    },
+    {
+      "id": "sc3-01.cross.elaine.02",
+      "speaker": "elaine",
+      "text": "He did ask. Arlen said not till the police came. He didn't want him getting up and running. I wish I'd said something.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-01.direct.defence.04",
+      "speaker": "defence",
+      "text": "Why did you go out at all, Mr. Vandergrift?"
+    },
+    {
+      "id": "sc3-01.direct.arlen.01",
+      "speaker": "arlen",
+      "text": "Third time since harvest. Fourteen hundred dollars of diesel gone in September, two reports, nobody ever came. When the dog started up and the yard light came on I thought, this time I'm going to see who it is."
+    },
+    {
+      "id": "sc3-01.direct.defence.05",
+      "speaker": "defence",
+      "text": "Did you point the shotgun at him?"
+    },
+    {
+      "id": "sc3-01.direct.arlen.02",
+      "speaker": "arlen",
+      "text": "No. I carried it out loaded, I'll own that. I told him to get down and he did. Then I unloaded it, put the shells in my pocket and broke it over my arm before I went near him. I've hunted forty years. You don't put a gun on a man's head."
+    },
+    {
+      "id": "sc3-01.direct.defence.06",
+      "speaker": "defence",
+      "text": "What did you tell the police on the first call?"
+    },
+    {
+      "id": "sc3-01.direct.arlen.03",
+      "speaker": "arlen",
+      "text": "That I had him down and tied and the gun was open, and please just send somebody. The dispatcher said keep yourself safe, they were on their way. Nobody told me how long on their way was."
+    },
+    {
+      "id": "sc3-01.cross.claim.03",
+      "speaker": "claim",
+      "text": "At 3:40 you called back and said: you'd better get here before I lose my patience with this guy. What were you going to do when you lost it?"
+    },
+    {
+      "id": "sc3-01.cross.arlen.01",
+      "speaker": "arlen",
+      "text": "Nothing. I was cold and I was angry and I wanted them there. It's a thing people say."
+    },
+    {
+      "id": "sc3-01.cross.claim.04",
+      "speaker": "claim",
+      "text": "He was tied. He was unarmed. His ride had gone. You kept him face down on frozen gravel for ninety minutes and wouldn't let him sit up."
+    },
+    {
+      "id": "sc3-01.cross.arlen.02",
+      "speaker": "arlen",
+      "text": "I didn't know his ride was gone. I didn't know what was in his pockets. Sitting up is how you get up. I wasn't going to wrestle him twice."
+    },
+    {
+      "id": "sc3-01.cross.claim.05",
+      "speaker": "claim",
+      "text": "On the enhanced recording of the first call, behind your voice, Lukas shouts: get it off my head. Not get off me. Get it off my head."
+    },
+    {
+      "id": "sc3-01.cross.arlen.03",
+      "speaker": "arlen",
+      "text": "I heard that recording. I hear get off me. I had my knee on his back. That's what he was yelling about."
+    },
+    {
+      "id": "sc3-01.cross.claim.06",
+      "speaker": "claim",
+      "text": "Three thefts, no police, and finally you had one of them. You wanted him to be afraid of you. So you put the barrel where he'd feel it."
+    },
+    {
+      "id": "sc3-01.cross.arlen.04",
+      "speaker": "arlen",
+      "text": "I wanted it to stop! I've got a wife in that house! You don't know what it's like out there at three in the morning!",
+      "emotion": "angry"
+    },
+    {
+      "id": "sc3-01.cross.arlen.05",
+      "speaker": "arlen",
+      "text": "I wanted the police, Counsel. I called them twice. I'd have given anything for them to come in ten minutes.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-01.broken.arlen.01",
+      "speaker": "arlen",
+      "text": "I put it on him. All right? For a second, before I unloaded it. I wanted him to know what it feels like when somebody comes onto your place in the dark. Then I was ashamed, and I broke it open.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-01.exhibit.claim.01",
+      "speaker": "claim",
+      "text": "Constable Odegaard's photographs of Mr. Fedoruk's wrists and hands."
+    },
+    {
+      "id": "sc3-01.exhibit.claim.02",
+      "speaker": "claim",
+      "text": "The recording of the second 911 call, at 3:40 a.m."
+    },
+    {
+      "id": "sc3-01.exhibit.claim.03",
+      "speaker": "claim",
+      "text": "The two shotgun shells seized from the accused's coat."
+    },
+    {
+      "id": "sc3-01.exhibit.claim.04",
+      "speaker": "claim",
+      "text": "The laboratory's enhanced recording of the first call."
+    },
+    {
+      "id": "sc3-01.exhibit.defence.01",
+      "speaker": "defence",
+      "text": "The recording of the first 911 call, at 3:08 a.m."
+    },
+    {
+      "id": "sc3-01.exhibit.defence.02",
+      "speaker": "defence",
+      "text": "The police dispatch log for that night."
+    },
+    {
+      "id": "sc3-01.exhibit.defence.03",
+      "speaker": "defence",
+      "text": "The two police reports from September."
+    },
+    {
+      "id": "sc3-01.exhibit.defence.04",
+      "speaker": "defence",
+      "text": "Mr. Fedoruk's criminal record."
+    },
+    {
+      "id": "sc3-01.closing.claim.01",
+      "speaker": "claim",
+      "text": "A citizen may arrest a thief and hold him for police. He may not leave him tied, face down on frozen gravel, for ninety minutes and refuse to let him sit up."
+    },
+    {
+      "id": "sc3-01.closing.claim.02",
+      "speaker": "claim",
+      "text": "You heard his own voice at 3:40: before I lose my patience. That isn't a man holding a thief for police. That's a man punishing one."
+    },
+    {
+      "id": "sc3-01.closing.claim.03",
+      "speaker": "claim",
+      "text": "Lukas Fedoruk is a thief. He's also the only person who was there in those first minutes, and he told you what was pressed against his head."
+    },
+    {
+      "id": "sc3-01.closing.claim.04",
+      "speaker": "claim",
+      "text": "Look again at those wrists. Reasonable force doesn't cut to the skin."
+    },
+    {
+      "id": "sc3-01.closing.defence.01",
+      "speaker": "defence",
+      "text": "One police car for the whole district, seventy kilometres away. The law let Arlen arrest a man caught stealing from him and hold him for police. It didn't send the police."
+    },
+    {
+      "id": "sc3-01.closing.defence.02",
+      "speaker": "defence",
+      "text": "Every person who could see that gun saw it broken open over his arm. The only one who says otherwise was face down in the dark."
+    },
+    {
+      "id": "sc3-01.closing.defence.03",
+      "speaker": "defence",
+      "text": "The Vandergrifts brought the man who was stealing from them a blanket and a coffee. Ask yourselves if that's cruelty."
+    },
+    {
+      "id": "sc3-01.closing.defence.04",
+      "speaker": "defence",
+      "text": "Just send somebody. That's what he said at 3:08. He did what the law asked of him, and then he waited, longer than anyone should have to."
+    },
+    {
+      "id": "sc3-01.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "The partnership table passed you over. This file is the second look. Juries love a farmer and hate a gun, so you'll need both halves of that."
+    },
+    {
+      "id": "sc3-01.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "The law is on his side as far as it goes: an owner can arrest someone caught stealing from him and hold him for police, with reasonable force. Your job is to show the jury he stayed inside those lines, and that the gun never left his arm."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Members of the jury, I thank you. Mr. Vandergrift, you're free to go home."
+    },
+    {
+      "id": "sc3-01.outcome.arlen.01",
+      "speaker": "arlen",
+      "text": "I'm going to put a lock on that tank and a camera on the yard, and I'm never going out there with a gun again. Thank you."
+    },
+    {
+      "id": "sc3-01.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Not guilty on both, at King's Bench, with a shotgun in the story. The table will hear about that."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.02",
+      "speaker": "fairweather",
+      "text": "On the jury's verdict, Mr. Vandergrift, a suspended sentence and a year's probation. The law requires that you not possess firearms for ten years."
+    },
+    {
+      "id": "sc3-01.outcome.arlen.02",
+      "speaker": "arlen",
+      "text": "Forty years of hunting, and I'm selling my guns to my brother-in-law. Well. I'm still going home."
+    },
+    {
+      "id": "sc3-01.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Not the pointing, and that was the count that could have jailed him. It's a real result."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.03",
+      "speaker": "fairweather",
+      "text": "The jury cannot agree. I declare a mistrial. The Crown will tell us whether it means to try Mr. Vandergrift again."
+    },
+    {
+      "id": "sc3-01.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Twelve people couldn't decide. That's the case in a sentence. Duquette may let it go."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Guilty on both counts. Mr. Vandergrift, ninety days, to be served on weekends, and probation. You may not possess firearms for ten years."
+    },
+    {
+      "id": "sc3-01.outcome.arlen.03",
+      "speaker": "arlen",
+      "text": "Weekends in jail for catching a thief. I'll do them. Thank you for standing up there with me."
+    },
+    {
+      "id": "sc3-01.outcome.amadi.04",
+      "speaker": "amadi",
+      "text": "The jury heard the shotgun and stopped listening. It happens. The table will see you fought it."
+    },
+    {
+      "id": "sc3-01.opening.duquette.01",
+      "speaker": "duquette",
+      "text": "Members of the jury, for ninety minutes a young man lay face down on frozen gravel with his hands tied behind him in baler twine, and asked to sit up, and was told no."
+    },
+    {
+      "id": "sc3-01.opening.duquette.02",
+      "speaker": "duquette",
+      "text": "And before that, he felt the barrel of a shotgun on the back of his head, and heard: nobody's going to miss you out here."
+    },
+    {
+      "id": "sc3-01.lead.arlen.01",
+      "speaker": "arlen",
+      "text": "I've never been in a courtroom in my life. Now I'm the criminal and he's the victim. Explain that to me."
+    },
+    {
+      "id": "sc3-01.lead.elaine.01",
+      "speaker": "elaine",
+      "text": "I keep thinking about that boy's mother. And then I think about that truck sitting on our road."
+    },
+    {
+      "id": "sc3-01.lead.player.01",
+      "speaker": "player",
+      "text": "Eighty-nine minutes, and the dispatcher told him to keep himself safe. Nobody told him to let the man go."
+    },
+    {
+      "id": "sc3-01.lead.player.02",
+      "speaker": "player",
+      "text": "A porch is part of the home. Those shells should never reach the jury."
+    },
+    {
+      "id": "sc3-01.lead.player.03",
+      "speaker": "player",
+      "text": "A lot of anger out here, and none of it is evidence."
+    },
+    {
+      "id": "sc3-01.motion.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Granted. A farmhouse porch is still the house, Mr. Duquette. The shells stay out.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-01.motion.fairweather.02",
+      "speaker": "fairweather",
+      "text": "Denied. The search was close to the scene and close in time. The jury will hear it."
+    },
+    {
+      "id": "sc3-01.offer.duquette.01",
+      "speaker": "duquette",
+      "text": "Plead to the confinement, I drop the gun count and we ask for a discharge together. No jail, and no conviction once he finishes probation. He loses the guns for ten years either way; that part isn't mine to give."
+    },
+    {
+      "id": "sc3-01.opening.defence.01",
+      "speaker": "defence",
+      "text": "Members of the jury, Lukas Fedoruk was caught at three in the morning stealing diesel from Arlen Vandergrift's tank, for the third time that fall."
+    },
+    {
+      "id": "sc3-01.opening.defence.02",
+      "speaker": "defence",
+      "text": "Arlen did what the law allows: he held him and called police. Then he waited ninety minutes for the only car in the district."
+    },
+    {
+      "id": "sc3-01.opening.defence.03",
+      "speaker": "defence",
+      "text": "Elaine Vandergrift will tell you the shotgun hung broken open over her husband's arm the whole time she was outside."
+    },
+    {
+      "id": "sc3-01.opening.defence.04",
+      "speaker": "defence",
+      "text": "Lukas Fedoruk was face down in the dark with a knee in his back. What he felt was a farmer tying his hands, not a gun."
+    },
+    {
+      "id": "sc3-01.recall.fairweather.01",
+      "speaker": "fairweather",
+      "text": "Counsel, I remember how you handled a witness in this courtroom. Juries remember too. Gently, please.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-01.recall.fairweather.02",
+      "speaker": "fairweather",
+      "text": "Counsel. Good to see you again, whatever brings you. You were careful in front of me last time. Carry on."
+    },
+    {
+      "id": "sc3-01.recall.fairweather.03",
+      "speaker": "fairweather",
+      "text": "Counsel. I'll hear you, and so will they. Keep it plain."
+    },
+    {
+      "id": "sc3-01.recall.duquette.01",
+      "speaker": "duquette",
+      "text": "Counsel. You took one off me before. I've told the jury nothing about it, of course. I'll just win this one."
+    },
+    {
+      "id": "sc3-01.recall.duquette.02",
+      "speaker": "duquette",
+      "text": "Counsel. A second look after the table said no. I'd hate for you to have to explain two in a row."
+    },
+    {
+      "id": "sc3-01.intake.crake.01",
+      "speaker": "crake",
+      "text": "Vance passed you over, so you get the file nobody wanted: a farmer, a thief and a shotgun, in front of a jury that'll have farmers on it."
+    },
+    {
+      "id": "sc3-01.intake.crake.02",
+      "speaker": "crake",
+      "text": "Don't try the citizen's arrest. He was allowed to make it. Try what came after: the force, the ninety minutes, and the barrel. And disclose everything that helps him the day you find it, because Marr will find it anyway."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.05",
+      "speaker": "fairweather",
+      "text": "Guilty on both counts. Mr. Vandergrift, ninety days, to be served on weekends, and probation. You may not possess firearms for ten years."
+    },
+    {
+      "id": "sc3-01.outcome.lukas.01",
+      "speaker": "lukas",
+      "text": "I stole his diesel. I'll pay for that. But nobody gets to put a gun on my head for it."
+    },
+    {
+      "id": "sc3-01.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You tried what he did after the arrest, not the arrest. That's why it held. Vance will notice."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.06",
+      "speaker": "fairweather",
+      "text": "On the jury's verdict, Mr. Vandergrift, a suspended sentence and a year's probation. The law requires that you not possess firearms for ten years."
+    },
+    {
+      "id": "sc3-01.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Confinement, not the gun. The jury believed the ninety minutes and doubted the first seven. Fair enough."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.07",
+      "speaker": "fairweather",
+      "text": "The jury cannot agree. I declare a mistrial. The Crown will let us know whether it means to try Mr. Vandergrift again."
+    },
+    {
+      "id": "sc3-01.outcome.crake.03",
+      "speaker": "crake",
+      "text": "A hung jury in farm country on this file isn't a disgrace. Now decide whether a second jury would see it differently."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.08",
+      "speaker": "fairweather",
+      "text": "Members of the jury, I thank you. Mr. Vandergrift, you're free to go home."
+    },
+    {
+      "id": "sc3-01.outcome.arlen.04",
+      "speaker": "arlen",
+      "text": "Thank you. I'm never going out there with a gun again. That's a promise."
+    },
+    {
+      "id": "sc3-01.outcome.crake.04",
+      "speaker": "crake",
+      "text": "The dispatch log beat you, not Marr. Ninety minutes made everything he did look reasonable. Next time, show them what reasonable would have looked like."
+    },
+    {
+      "id": "sc3-01.outcome.fairweather.09",
+      "speaker": "fairweather",
+      "text": "The charges are withdrawn."
+    },
+    {
+      "id": "sc3-01.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Withdrawn. With that dispatch log, I understand it. Vance will want to hear you say why."
+    },
+    {
+      "id": "sc3-01.opening.marr.01",
+      "speaker": "marr",
+      "text": "Members of the jury, the law allows an owner to arrest a man caught stealing from him and hold him for police. That is what Arlen Vandergrift did."
+    },
+    {
+      "id": "sc3-01.opening.marr.02",
+      "speaker": "marr",
+      "text": "He called at 3:08. The police arrived at 4:37. Every minute of that wait is on the dispatch log, not on my client."
+    },
+    {
+      "id": "sc3-01.lead.lukas.01",
+      "speaker": "lukas",
+      "text": "I know what I did. I'm not asking anybody to like me. I'm asking them to believe me about the gun."
+    },
+    {
+      "id": "sc3-01.lead.player.04",
+      "speaker": "player",
+      "text": "Two thefts nobody investigated, and one car for the whole district. The jury will be angry at someone. It mustn't be us."
+    },
+    {
+      "id": "sc3-01.lead.player.05",
+      "speaker": "player",
+      "text": "Get it off my head. Not get off me. If the jury hears it that way, the first seven minutes are ours."
+    },
+    {
+      "id": "sc3-01.lead.player.06",
+      "speaker": "player",
+      "text": "The whole time she was outside. She came out at ten past three. Lukas says the barrel was before that."
+    },
+    {
+      "id": "sc3-01.lead.player.07",
+      "speaker": "player",
+      "text": "A whole district on his side, and nobody saw a thing."
+    },
+    {
+      "id": "sc3-01.motion.fairweather.03",
+      "speaker": "fairweather",
+      "text": "Granted. Nobody connects Mr. Fedoruk to September, Mr. Marr. The jury won't be invited to."
+    },
+    {
+      "id": "sc3-01.motion.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Denied. They go to why Mr. Vandergrift did what he did. I'll tell the jury they're not proof against Mr. Fedoruk."
+    },
+    {
+      "id": "sc3-01.offer.marr.01",
+      "speaker": "marr",
+      "text": "He'll plead to the confinement if you drop the gun count and join in a discharge. He loses his guns for ten years. That's a real price for a farmer, and it saves you a jury box with farmers in it."
+    },
+    {
+      "id": "sc3-01.opening.claim.01",
+      "speaker": "claim",
+      "text": "Members of the jury, the Crown accepts that Arlen Vandergrift could arrest a man stealing his diesel. This trial is about what he did next."
+    },
+    {
+      "id": "sc3-01.opening.claim.02",
+      "speaker": "claim",
+      "text": "Tied with twine to the skin, face down on frozen gravel for ninety minutes, and not allowed to sit up."
+    },
+    {
+      "id": "sc3-01.opening.claim.03",
+      "speaker": "claim",
+      "text": "Elaine Vandergrift came outside at ten past three. What happened before that, only two men know."
+    },
+    {
+      "id": "sc3-01.opening.claim.04",
+      "speaker": "claim",
+      "text": "And one of them can be heard on the 911 call, shouting: get it off my head."
+    },
+    {
+      "id": "sc3-01.recall.fairweather.04",
+      "speaker": "fairweather",
+      "text": "Counsel, I remember how you handled a witness in this courtroom. Mrs. Vandergrift is not on trial. Gently, please.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-01.recall.fairweather.05",
+      "speaker": "fairweather",
+      "text": "Counsel. Good to see you again, whatever brings you. You were careful in front of me last time. Carry on."
+    },
+    {
+      "id": "sc3-01.recall.fairweather.06",
+      "speaker": "fairweather",
+      "text": "Counsel. I'll hear you, and so will they. Keep it plain."
+    },
+    {
+      "id": "sc3-01.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. We've met before; you won. I've read your closing twice since. Shall we?"
+    },
+    {
+      "id": "sc3-01.recall.marr.02",
+      "speaker": "marr",
+      "text": "Counsel. Passed over, I hear. Bad luck. Juries out here can smell it."
+    }
+  ]
+}

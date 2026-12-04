@@ -1,0 +1,2368 @@
+{
+  "id": "sc3-02-the-leaver-job",
+  "title": "R. v. Gorecki",
+  "kind": "criminal",
+  "court": "kings-bench",
+  "path": "shared",
+  "stage": 3,
+  "difficulty": 4,
+  "verdictBy": "jury",
+  "cast": [
+    {
+      "id": "rao",
+      "name": "Justice Sunita Rao",
+      "role": "Court of King's Bench justice",
+      "recurring": true
+    },
+    {
+      "id": "devin",
+      "name": "Devin Gorecki",
+      "role": "the accused, 34, fired that afternoon as IT manager at Kesteven Mechanical"
+    },
+    {
+      "id": "verna",
+      "name": "Verna Kesteven",
+      "role": "owner of Kesteven Mechanical, 61, a heating and plumbing contractor in Ironbridge"
+    },
+    {
+      "id": "oskar",
+      "name": "Oskar Bjornson",
+      "role": "technician, Northgate Managed IT, 27"
+    },
+    {
+      "id": "mirza",
+      "name": "Detective Constable Farah Mirza",
+      "role": "Carrow Police Service, digital forensics"
+    }
+  ],
+  "judge": {
+    "id": "rao",
+    "patience": 60,
+    "strictness": 0.5,
+    "errorRate": 0.05
+  },
+  "issues": [
+    {
+      "id": "access",
+      "name": "The 1:47 login",
+      "question": "Did he log in to the company's server after he was fired with no honest belief that he had the right to?",
+      "start": 77
+    },
+    {
+      "id": "caused",
+      "name": "His job did it",
+      "question": "Did his script, as he left it, wipe the company's files, and not the changes made after he was gone?",
+      "start": 68
+    },
+    {
+      "id": "meant",
+      "name": "He meant it",
+      "question": "Did he mean it to happen, or know it probably would and leave it set anyway?",
+      "start": 70
+    }
+  ],
+  "lesser": {
+    "issues": [
+      "access"
+    ],
+    "label": "Guilty of unauthorized use of a computer; not guilty of mischief to data"
+  },
+  "witnesses": [
+    {
+      "id": "verna",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "vk-fired",
+          "topic": "Four o'clock Friday",
+          "effects": {
+            "access": 4
+          },
+          "lines": [
+            "sc3-02.direct.claim.01",
+            "sc3-02.direct.verna.01"
+          ]
+        },
+        {
+          "id": "vk-monday",
+          "topic": "Monday morning",
+          "effects": {
+            "caused": 3
+          },
+          "lines": [
+            "sc3-02.direct.claim.02",
+            "sc3-02.direct.verna.02"
+          ]
+        },
+        {
+          "id": "vk-emails",
+          "topic": "The error emails",
+          "effects": {
+            "meant": 3
+          },
+          "lines": [
+            "sc3-02.direct.claim.03",
+            "sc3-02.direct.verna.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "vk-x-memo",
+          "kind": "question",
+          "topic": "Your own memo",
+          "effects": {
+            "access": -5
+          },
+          "requires": [
+            "ev:photos-memo"
+          ],
+          "lines": [
+            "sc3-02.cross.defence.01",
+            "sc3-02.cross.verna.01"
+          ]
+        },
+        {
+          "id": "vk-x-emails",
+          "kind": "impeach",
+          "topic": "\"Make it stop\"",
+          "effects": {
+            "meant": -5
+          },
+          "credibility": 50,
+          "requires": [
+            "ev:complaint-emails"
+          ],
+          "after": "said:vk-emails",
+          "lines": [
+            "sc3-02.cross.defence.02",
+            "sc3-02.cross.verna.02"
+          ]
+        },
+        {
+          "id": "vk-x-northgate",
+          "kind": "question",
+          "topic": "Cheaper",
+          "effects": {
+            "caused": -2
+          },
+          "requires": [
+            "ev:contract"
+          ],
+          "excludedBy": "exclude-contract",
+          "lines": [
+            "sc3-02.cross.defence.03",
+            "sc3-02.cross.verna.03"
+          ]
+        },
+        {
+          "id": "vk-x-press",
+          "kind": "press",
+          "topic": "A box at four on a Friday",
+          "effects": {
+            "access": -4
+          },
+          "composure": 55,
+          "lines": [
+            "sc3-02.cross.defence.04",
+            "sc3-02.cross.verna.04"
+          ],
+          "holdLines": [
+            "sc3-02.cross.verna.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mirza",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 74,
+      "direct": [
+        {
+          "id": "mz-vpn",
+          "topic": "1:47 a.m.",
+          "effects": {
+            "access": 5
+          },
+          "requires": [
+            "ev:vpn-log"
+          ],
+          "lines": [
+            "sc3-02.direct.claim.04",
+            "sc3-02.direct.mirza.01"
+          ]
+        },
+        {
+          "id": "mz-script",
+          "topic": "The leaver job",
+          "effects": {
+            "caused": 5,
+            "meant": 2
+          },
+          "requires": [
+            "ev:script"
+          ],
+          "lines": [
+            "sc3-02.direct.claim.05",
+            "sc3-02.direct.mirza.02"
+          ]
+        },
+        {
+          "id": "mz-check",
+          "topic": "January 14",
+          "effects": {
+            "meant": 4
+          },
+          "requires": [
+            "ev:script"
+          ],
+          "lines": [
+            "sc3-02.direct.claim.06",
+            "sc3-02.direct.mirza.03"
+          ]
+        },
+        {
+          "id": "mz-folder",
+          "topic": "Eight minutes before",
+          "effects": {
+            "meant": 4,
+            "access": 2
+          },
+          "requires": [
+            "ev:folder-log"
+          ],
+          "lines": [
+            "sc3-02.direct.claim.07",
+            "sc3-02.direct.mirza.04"
+          ]
+        },
+        {
+          "id": "mz-thursday",
+          "topic": "The Thursday copy",
+          "effects": {
+            "caused": 5
+          },
+          "requires": [
+            "ev:thursday-copy"
+          ],
+          "lines": [
+            "sc3-02.direct.claim.08",
+            "sc3-02.direct.mirza.05"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "mz-x-641",
+          "kind": "question",
+          "topic": "6:41 p.m.",
+          "effects": {
+            "caused": -5
+          },
+          "requires": [
+            "ev:support-log"
+          ],
+          "lines": [
+            "sc3-02.cross.defence.05",
+            "sc3-02.cross.mirza.01"
+          ]
+        },
+        {
+          "id": "mz-x-drive",
+          "kind": "question",
+          "topic": "Who filled the drive",
+          "effects": {
+            "caused": -3
+          },
+          "requires": [
+            "fact:drive-full"
+          ],
+          "lines": [
+            "sc3-02.cross.defence.06",
+            "sc3-02.cross.mirza.02"
+          ]
+        },
+        {
+          "id": "mz-x-photos",
+          "kind": "question",
+          "topic": "Eleven gigabytes",
+          "effects": {
+            "access": -4
+          },
+          "lines": [
+            "sc3-02.cross.defence.07",
+            "sc3-02.cross.mirza.03"
+          ]
+        },
+        {
+          "id": "mz-x-press",
+          "kind": "press",
+          "topic": "A minute in a folder",
+          "effects": {
+            "meant": -5
+          },
+          "composure": 70,
+          "requires": [
+            "ev:folder-log"
+          ],
+          "lines": [
+            "sc3-02.cross.defence.08",
+            "sc3-02.cross.mirza.04"
+          ],
+          "holdLines": [
+            "sc3-02.cross.mirza.05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oskar",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 62,
+      "direct": [
+        {
+          "id": "ob-session",
+          "topic": "The handover",
+          "effects": {
+            "caused": -3
+          },
+          "requires": [
+            "ev:support-log"
+          ],
+          "lines": [
+            "sc3-02.direct.defence.01",
+            "sc3-02.direct.oskar.01"
+          ]
+        },
+        {
+          "id": "ob-space",
+          "topic": "Three hundred gigabytes",
+          "effects": {
+            "caused": -5
+          },
+          "requires": [
+            "fact:drive-full"
+          ],
+          "lines": [
+            "sc3-02.direct.defence.02",
+            "sc3-02.direct.oskar.02"
+          ]
+        },
+        {
+          "id": "ob-binder",
+          "topic": "His binder",
+          "effects": {
+            "meant": -4
+          },
+          "requires": [
+            "fact:binder"
+          ],
+          "lines": [
+            "sc3-02.direct.defence.03",
+            "sc3-02.direct.oskar.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "ob-x-save",
+          "kind": "question",
+          "topic": "Notepad",
+          "effects": {
+            "caused": 3
+          },
+          "lines": [
+            "sc3-02.cross.claim.01",
+            "sc3-02.cross.oskar.01"
+          ]
+        },
+        {
+          "id": "ob-x-knew",
+          "kind": "question",
+          "topic": "Since August",
+          "effects": {
+            "meant": 5
+          },
+          "requires": [
+            "fact:binder"
+          ],
+          "lines": [
+            "sc3-02.cross.claim.02",
+            "sc3-02.cross.oskar.02"
+          ]
+        },
+        {
+          "id": "ob-x-press",
+          "kind": "press",
+          "topic": "Gone by Monday",
+          "effects": {
+            "caused": 5
+          },
+          "composure": 50,
+          "lines": [
+            "sc3-02.cross.claim.03",
+            "sc3-02.cross.oskar.03"
+          ],
+          "holdLines": [
+            "sc3-02.cross.oskar.04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devin",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 58,
+      "direct": [
+        {
+          "id": "dg-why",
+          "topic": "Why he wrote it",
+          "effects": {
+            "meant": -4
+          },
+          "lines": [
+            "sc3-02.direct.defence.04",
+            "sc3-02.direct.devin.01"
+          ]
+        },
+        {
+          "id": "dg-check",
+          "topic": "Too noisy",
+          "effects": {
+            "meant": -5
+          },
+          "lines": [
+            "sc3-02.direct.defence.05",
+            "sc3-02.direct.devin.02"
+          ]
+        },
+        {
+          "id": "dg-photos",
+          "topic": "Four years of photos",
+          "effects": {
+            "access": -5
+          },
+          "lines": [
+            "sc3-02.direct.defence.06",
+            "sc3-02.direct.devin.03"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "dg-x-text",
+          "kind": "impeach",
+          "topic": "\"A bad night\"",
+          "effects": {
+            "meant": 6
+          },
+          "credibility": 45,
+          "requires": [
+            "ev:texts"
+          ],
+          "excludedBy": "exclude-texts",
+          "after": "said:dg-check",
+          "lines": [
+            "sc3-02.cross.claim.04",
+            "sc3-02.cross.devin.01"
+          ]
+        },
+        {
+          "id": "dg-x-folder",
+          "kind": "question",
+          "topic": "1:52",
+          "effects": {
+            "meant": 4,
+            "access": 2
+          },
+          "requires": [
+            "ev:folder-log"
+          ],
+          "lines": [
+            "sc3-02.cross.claim.05",
+            "sc3-02.cross.devin.02"
+          ]
+        },
+        {
+          "id": "dg-x-binder",
+          "kind": "question",
+          "topic": "Since August",
+          "effects": {
+            "meant": 4
+          },
+          "requires": [
+            "fact:binder"
+          ],
+          "lines": [
+            "sc3-02.cross.claim.06",
+            "sc3-02.cross.devin.03"
+          ]
+        },
+        {
+          "id": "dg-x-press",
+          "kind": "press",
+          "topic": "Seven months",
+          "effects": {
+            "meant": 5
+          },
+          "composure": 45,
+          "lines": [
+            "sc3-02.cross.claim.07",
+            "sc3-02.cross.devin.04"
+          ],
+          "holdLines": [
+            "sc3-02.cross.devin.05"
+          ]
+        }
+      ],
+      "broken": {
+        "lines": [
+          "sc3-02.broken.devin.01"
+        ],
+        "effects": {
+          "meant": 9
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "script-ex",
+      "name": "the leaver-archive script",
+      "description": "The scheduled job and its change notes. January 14, in the accused's hand: \"Removed copy check before delete. Too noisy.\"",
+      "side": "claim",
+      "through": [
+        "mirza",
+        "devin",
+        "oskar"
+      ],
+      "effects": {
+        "meant": 3,
+        "caused": 2
+      },
+      "requires": [
+        "ev:script"
+      ],
+      "lines": [
+        "sc3-02.exhibit.claim.01"
+      ]
+    },
+    {
+      "id": "vpn-ex",
+      "name": "the firewall log",
+      "description": "The accused's remote access account: connected 1:47 a.m. Saturday from his home internet, disconnected 2:06 a.m.; eleven gigabytes copied from his personal folder.",
+      "side": "claim",
+      "through": [
+        "mirza",
+        "devin"
+      ],
+      "effects": {
+        "access": 4
+      },
+      "requires": [
+        "ev:vpn-log"
+      ],
+      "lines": [
+        "sc3-02.exhibit.claim.02"
+      ]
+    },
+    {
+      "id": "folder-ex",
+      "name": "the server folder log",
+      "description": "1:52 a.m.: the accused's session opens the folder holding the scheduled jobs; closes it at 1:53. No file in it opened or changed.",
+      "side": "claim",
+      "through": [
+        "mirza",
+        "devin"
+      ],
+      "effects": {
+        "meant": 3
+      },
+      "requires": [
+        "ev:folder-log"
+      ],
+      "lines": [
+        "sc3-02.exhibit.claim.03"
+      ]
+    },
+    {
+      "id": "texts-ex",
+      "name": "the texts to Bao Tallis",
+      "description": "January 14, 11:12 p.m.: \"if they ever walk me out the door, that server's going to have a bad night and nobody there will know why\" with a laughing face. Bao Tallis: \"lol remind me never to fire you\".",
+      "side": "claim",
+      "through": [
+        "mirza",
+        "devin"
+      ],
+      "effects": {
+        "meant": 4
+      },
+      "requires": [
+        "ev:texts"
+      ],
+      "excludedBy": "exclude-texts",
+      "lines": [
+        "sc3-02.exhibit.claim.04"
+      ]
+    },
+    {
+      "id": "thursday-ex",
+      "name": "the Thursday backup copy",
+      "description": "The leaver-archive script from Northgate's offsite backup, Thursday night, March 5. Identical to the script that ran.",
+      "side": "claim",
+      "through": [
+        "mirza",
+        "oskar"
+      ],
+      "effects": {
+        "caused": 4
+      },
+      "requires": [
+        "ev:thursday-copy"
+      ],
+      "lines": [
+        "sc3-02.exhibit.claim.05"
+      ]
+    },
+    {
+      "id": "damage-ex",
+      "name": "the restoration bill",
+      "description": "Northgate's restoration invoice and the payroll company's late fees: $46,200. Two days of jobs never recovered.",
+      "side": "claim",
+      "through": [
+        "verna"
+      ],
+      "effects": {
+        "caused": 2
+      },
+      "requires": [
+        "ev:damage"
+      ],
+      "lines": [
+        "sc3-02.exhibit.claim.06"
+      ]
+    },
+    {
+      "id": "support-ex",
+      "name": "Northgate's support log",
+      "description": "Remote session, Friday 6:38 to 7:05 p.m., technician O. Bjornson. 6:41: leaver-archive opened in Notepad, saved. 6:50: 300 GB moved to the archive drive.",
+      "side": "defence",
+      "through": [
+        "oskar",
+        "mirza"
+      ],
+      "effects": {
+        "caused": -3
+      },
+      "requires": [
+        "ev:support-log"
+      ],
+      "lines": [
+        "sc3-02.exhibit.defence.01"
+      ]
+    },
+    {
+      "id": "emails-ex",
+      "name": "Verna's emails",
+      "description": "January 12, Verna Kesteven to the accused: \"Every morning, the same error. Make it stop. I don't care how.\"",
+      "side": "defence",
+      "through": [
+        "verna",
+        "devin"
+      ],
+      "effects": {
+        "meant": -4
+      },
+      "requires": [
+        "ev:complaint-emails"
+      ],
+      "lines": [
+        "sc3-02.exhibit.defence.02"
+      ]
+    },
+    {
+      "id": "memo-ex",
+      "name": "the staff memo",
+      "description": "Verna Kesteven to all staff, two years ago: \"The S: drive is backed up every night. Keep your family photos there, not on your phones.\"",
+      "side": "defence",
+      "through": [
+        "verna",
+        "devin"
+      ],
+      "effects": {
+        "access": -4
+      },
+      "requires": [
+        "ev:photos-memo"
+      ],
+      "lines": [
+        "sc3-02.exhibit.defence.03"
+      ]
+    },
+    {
+      "id": "contract-ex",
+      "name": "the Northgate contract",
+      "description": "Kesteven Mechanical and Northgate Managed IT, signed February 20: $3,100 a month, starting March 9.",
+      "side": "defence",
+      "through": [
+        "verna"
+      ],
+      "effects": {
+        "caused": -2
+      },
+      "requires": [
+        "ev:contract"
+      ],
+      "excludedBy": "exclude-contract",
+      "lines": [
+        "sc3-02.exhibit.defence.04"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-night",
+      "party": "claim",
+      "label": "A bad night",
+      "issue": "meant",
+      "delta": 6,
+      "needs": [
+        "exhibit:texts-ex"
+      ],
+      "lines": [
+        "sc3-02.closing.claim.01"
+      ]
+    },
+    {
+      "id": "k-152",
+      "party": "claim",
+      "label": "Eight minutes before",
+      "issue": "meant",
+      "delta": 5,
+      "needs": [
+        "said:mz-folder"
+      ],
+      "lines": [
+        "sc3-02.closing.claim.02"
+      ]
+    },
+    {
+      "id": "k-identical",
+      "party": "claim",
+      "label": "Line for line",
+      "issue": "caused",
+      "delta": 5,
+      "needs": [
+        "exhibit:thursday-ex"
+      ],
+      "lines": [
+        "sc3-02.closing.claim.03"
+      ]
+    },
+    {
+      "id": "k-wait",
+      "party": "claim",
+      "label": "Next week",
+      "issue": "access",
+      "delta": 5,
+      "needs": [
+        "said:vk-fired"
+      ],
+      "lines": [
+        "sc3-02.closing.claim.04"
+      ]
+    },
+    {
+      "id": "d-641",
+      "party": "defence",
+      "label": "6:41 and 6:50",
+      "issue": "caused",
+      "delta": -6,
+      "needs": [
+        "said:mz-x-641"
+      ],
+      "lines": [
+        "sc3-02.closing.defence.01"
+      ]
+    },
+    {
+      "id": "d-room",
+      "party": "defence",
+      "label": "The drive with room on it",
+      "issue": "caused",
+      "delta": -4,
+      "needs": [
+        "said:ob-space"
+      ],
+      "lines": [
+        "sc3-02.closing.defence.02"
+      ]
+    },
+    {
+      "id": "d-stop",
+      "party": "defence",
+      "label": "\"Make it stop\"",
+      "issue": "meant",
+      "delta": -5,
+      "needs": [
+        "exhibit:emails-ex"
+      ],
+      "lines": [
+        "sc3-02.closing.defence.03"
+      ]
+    },
+    {
+      "id": "d-photos",
+      "party": "defence",
+      "label": "Four years of photos",
+      "issue": "access",
+      "delta": -6,
+      "needs": [
+        "said:dg-photos"
+      ],
+      "lines": [
+        "sc3-02.closing.defence.04"
+      ]
+    }
+  ],
+  "jury": {
+    "blocs": [
+      {
+        "id": "office",
+        "label": "the four who work in offices",
+        "size": 4,
+        "lean": 1,
+        "attention": 60,
+        "listens": [
+          "caused"
+        ],
+        "traits": [
+          "practical"
+        ],
+        "description": "Every one of them has lost a morning to a computer change nobody explained."
+      },
+      {
+        "id": "owners",
+        "label": "the three who run their own businesses",
+        "size": 3,
+        "lean": 3,
+        "attention": 60,
+        "listens": [
+          "meant"
+        ],
+        "traits": [
+          "sceptical"
+        ],
+        "description": "They're picturing their own payroll gone on a Monday morning."
+      },
+      {
+        "id": "parents",
+        "label": "the three parents of young children",
+        "size": 3,
+        "lean": -1,
+        "attention": 65,
+        "listens": [
+          "access"
+        ],
+        "traits": [
+          "soft"
+        ],
+        "description": "Four years of a little girl's photos. Most of them would have logged in too."
+      },
+      {
+        "id": "young",
+        "label": "the two in their twenties",
+        "size": 2,
+        "lean": -2,
+        "attention": 45,
+        "listens": [
+          "caused",
+          "meant"
+        ],
+        "traits": [
+          "restless"
+        ],
+        "description": "They've watched a hundred updates break things by accident."
+      }
+    ]
+  },
+  "chairs": {
+    "defence": {
+      "playerParty": "defence",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "partner, Ostrander Bell LLP"
+        },
+        {
+          "id": "amadi",
+          "name": "Celeste Amadi",
+          "role": "partner, Ostrander Bell LLP",
+          "recurring": true
+        },
+        {
+          "id": "achterberg",
+          "name": "Desmond Achterberg",
+          "role": "Senior Crown",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "achterberg"
+      },
+      "intake": {
+        "charge": "Mischief to computer data and unauthorized use of a computer (a fired IT manager)",
+        "summary": "At four o'clock on a Friday in March, Kesteven Mechanical let its IT manager of six years, Devin Gorecki, go. Their new outside IT firm shut off his computer account but missed his remote login. At 1:47 a.m. he logged in from home and copied eleven gigabytes of his daughter's photos. At 2:00 a.m. a cleanup job he had written months before ran, treated the company's shared folders as his, and deleted them: jobs, dispatch and payroll. Sixty people were paid late. Devin, 34, is charged with mischief to computer data and unauthorized use of a computer.",
+        "client": "devin",
+        "prepDays": 5,
+        "lines": [
+          "sc3-02.intake.amadi.01",
+          "sc3-02.intake.amadi.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc3-02.outcome.rao.01",
+          "sc3-02.outcome.devin.01",
+          "sc3-02.outcome.amadi.01"
+        ],
+        "partial": [
+          "sc3-02.outcome.rao.02",
+          "sc3-02.outcome.devin.02",
+          "sc3-02.outcome.amadi.02"
+        ],
+        "hung": [
+          "sc3-02.outcome.rao.03",
+          "sc3-02.outcome.amadi.03"
+        ],
+        "loss": [
+          "sc3-02.outcome.rao.04",
+          "sc3-02.outcome.devin.03",
+          "sc3-02.outcome.amadi.04"
+        ]
+      },
+      "opponent": {
+        "id": "achterberg",
+        "style": "technician",
+        "knows": [
+          "ev:script",
+          "ev:vpn-log",
+          "ev:folder-log",
+          "ev:texts",
+          "ev:thursday-copy",
+          "ev:damage",
+          "fact:binder"
+        ],
+        "themes": [
+          {
+            "id": "fired-at-four",
+            "label": "Fired at four, back at two",
+            "issues": [
+              "access",
+              "meant"
+            ],
+            "lines": [
+              "sc3-02.opening.achterberg.01"
+            ]
+          },
+          {
+            "id": "his-job",
+            "label": "His job, his account",
+            "issues": [
+              "caused",
+              "meant"
+            ],
+            "lines": [
+              "sc3-02.opening.achterberg.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {},
+      "investigation": {
+        "start": [
+          "ev:script",
+          "ev:vpn-log",
+          "ev:folder-log",
+          "ev:texts"
+        ],
+        "leads": [
+          {
+            "id": "meet-devin",
+            "label": "Meet Devin Gorecki",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Angry, frightened, and sure it was Northgate.",
+            "summary": "Devin kept Verna's January emails about the error messages. He says Northgate had signed to replace him weeks before he was let go, and that a former co-worker told him a Northgate technician was in the server on Friday evening. The texts were taken from his phone under a warrant.",
+            "reveals": [
+              "ev:complaint-emails",
+              "ev:contract",
+              "fact:handover",
+              "fact:warrant"
+            ],
+            "lines": [
+              "sc3-02.lead.devin.01"
+            ]
+          },
+          {
+            "id": "northgate",
+            "label": "Subpoena Northgate's support logs",
+            "kind": "records",
+            "days": 2,
+            "teaser": "Who was in the server after he left?",
+            "requires": [
+              "fact:handover"
+            ],
+            "summary": "Oskar Bjornson connected at 6:38 p.m. Friday. At 6:41 he opened leaver-archive in Notepad and saved it. At 6:50 he moved 300 GB onto the archive drive. He logged off at 7:05.",
+            "reveals": [
+              "ev:support-log"
+            ],
+            "lines": [
+              "sc3-02.lead.player.01"
+            ]
+          },
+          {
+            "id": "storage",
+            "label": "Get the server's storage records",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Why did the copy fail?",
+            "requires": [
+              "fact:handover"
+            ],
+            "summary": "At 6:49 p.m. the archive drive had about 410 GB free, enough for the shared folders (about 260 GB). From 6:50 it had 110 GB. At 2:00 a.m. the copy failed for lack of space.",
+            "reveals": [
+              "fact:drive-full"
+            ],
+            "lines": [
+              "sc3-02.lead.player.02"
+            ]
+          },
+          {
+            "id": "warrant",
+            "label": "Read the phone warrant",
+            "kind": "records",
+            "days": 1,
+            "teaser": "What were police allowed to take?",
+            "requires": [
+              "fact:warrant"
+            ],
+            "summary": "The warrant let police search Devin's phone for messages about the Kesteven server from March 1 to March 9. The January 14 texts are seven weeks outside it. The examiner's note: \"Found during review.\"",
+            "reveals": [
+              "fact:warrant-dates"
+            ],
+            "lines": [
+              "sc3-02.lead.player.03"
+            ]
+          },
+          {
+            "id": "staff",
+            "label": "Talk to Kesteven's office staff",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "What were they told about the server?",
+            "summary": "A dispatcher still has Verna's memo from two years ago: keep your family photos on the S drive, it's backed up every night. Half the office did. Devin also kept a binder of every job in the server room.",
+            "reveals": [
+              "ev:photos-memo",
+              "fact:binder"
+            ],
+            "lines": [
+              "sc3-02.lead.player.04"
+            ]
+          },
+          {
+            "id": "forums",
+            "label": "Search Devin's posts online",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Did he ever boast about it?",
+            "summary": "Ten years of answers on IT help forums, patient and polite. Nothing about Kesteven, nothing about revenge, nothing a jury would care about.",
+            "reveals": [],
+            "deadEnd": true,
+            "lines": [
+              "sc3-02.lead.player.05"
+            ]
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-texts",
+          "label": "Keep out the January texts",
+          "argument": "The warrant authorized a search of Mr. Gorecki's phone for messages about the server from March 1 to March 9. The January 14 texts lie seven weeks outside it. Police read them anyway. They were found by an unreasonable search and should be excluded.",
+          "requires": [
+            "fact:warrant-dates"
+          ],
+          "grantedLines": [
+            "sc3-02.motion.rao.01"
+          ],
+          "deniedLines": [
+            "sc3-02.motion.rao.02"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Plead to the login",
+        "terms": "Devin pleads guilty to unauthorized use of a computer; the Crown withdraws the mischief count and asks for a suspended sentence and probation.",
+        "pressure": {
+          "ids": [
+            "ev:support-log",
+            "fact:drive-full",
+            "fact:warrant-dates"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc3-02.offer.achterberg.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "friday-night",
+          "label": "Northgate's Friday night",
+          "summary": "Devin wrote a cleanup job his boss asked for. It went wrong because Northgate saved over it at 6:41 and filled the drive it copied to at 6:50. Until then, it would have moved the files, not destroyed them.",
+          "themes": [
+            {
+              "id": "she-asked",
+              "label": "She asked for it",
+              "issues": [
+                "meant"
+              ],
+              "lines": [
+                "sc3-02.opening.defence.01"
+              ]
+            },
+            {
+              "id": "six-fifty",
+              "label": "6:50 p.m.",
+              "issues": [
+                "caused"
+              ],
+              "lines": [
+                "sc3-02.opening.defence.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "just-the-photos",
+          "label": "Just the photos",
+          "requires": [
+            "ev:photos-memo"
+          ],
+          "shift": {
+            "access": -3
+          },
+          "summary": "His boss told staff to keep their family photos on the server. Fired, unable to sleep, he went and got his daughter's. Nothing else.",
+          "themes": [
+            {
+              "id": "her-memo",
+              "label": "Her memo",
+              "issues": [
+                "access"
+              ],
+              "lines": [
+                "sc3-02.opening.defence.03"
+              ]
+            },
+            {
+              "id": "his-daughter",
+              "label": "His daughter",
+              "issues": [
+                "access",
+                "meant"
+              ],
+              "lines": [
+                "sc3-02.opening.defence.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:rao:bully"
+          ],
+          "lines": [
+            "sc3-02.recall.rao.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:rao:respect"
+          ],
+          "unless": [
+            "memory:rao:bully"
+          ],
+          "lines": [
+            "sc3-02.recall.rao.02"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:rao:wary"
+          ],
+          "unless": [
+            "memory:rao:bully"
+          ],
+          "lines": [
+            "sc3-02.recall.rao.03"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:achterberg:beaten"
+          ],
+          "lines": [
+            "sc3-02.recall.achterberg.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:achterberg:lost"
+          ],
+          "unless": [
+            "memory:achterberg:beaten"
+          ],
+          "lines": [
+            "sc3-02.recall.achterberg.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "photo-stick",
+        "name": "A USB stick",
+        "description": "A small USB stick with a printed label: \"Four years of photos, and one more since. Thank you. D.G.\""
+      }
+    },
+    "crown": {
+      "playerParty": "claim",
+      "cast": [
+        {
+          "id": "player",
+          "name": "You",
+          "role": "Senior Crown, Northmark Prosecution Service"
+        },
+        {
+          "id": "crake",
+          "name": "Fiona Crake",
+          "role": "Crown prosecutor, down the hall",
+          "recurring": true
+        },
+        {
+          "id": "haldane",
+          "name": "Ines Haldane",
+          "role": "defence counsel, private practice",
+          "recurring": true
+        }
+      ],
+      "counsel": {
+        "player": "player",
+        "opponent": "haldane"
+      },
+      "intake": {
+        "charge": "Mischief to computer data and unauthorized use of a computer (a fired IT manager)",
+        "summary": "At four o'clock on a Friday in March, Kesteven Mechanical let its IT manager of six years, Devin Gorecki, go. Their new outside IT firm shut off his computer account but missed his remote login. At 1:47 a.m. he logged in from home and copied eleven gigabytes of his daughter's photos. At 2:00 a.m. a cleanup job he had written months before ran, treated the company's shared folders as his, and deleted them: jobs, dispatch and payroll. Sixty people were paid late. Devin, 34, is charged with mischief to computer data and unauthorized use of a computer.",
+        "client": "verna",
+        "prepDays": 5,
+        "lines": [
+          "sc3-02.intake.crake.01",
+          "sc3-02.intake.crake.02"
+        ]
+      },
+      "outcomes": {
+        "win": [
+          "sc3-02.outcome.rao.05",
+          "sc3-02.outcome.verna.01",
+          "sc3-02.outcome.crake.01"
+        ],
+        "partial": [
+          "sc3-02.outcome.rao.06",
+          "sc3-02.outcome.crake.02"
+        ],
+        "hung": [
+          "sc3-02.outcome.rao.07",
+          "sc3-02.outcome.crake.03"
+        ],
+        "loss": [
+          "sc3-02.outcome.rao.08",
+          "sc3-02.outcome.verna.02",
+          "sc3-02.outcome.crake.04"
+        ],
+        "withdrawn": [
+          "sc3-02.outcome.rao.09",
+          "sc3-02.outcome.crake.05"
+        ]
+      },
+      "opponent": {
+        "id": "haldane",
+        "style": "showman",
+        "knows": [
+          "ev:folder-log",
+          "ev:support-log",
+          "fact:drive-full",
+          "ev:photos-memo",
+          "ev:complaint-emails",
+          "ev:contract",
+          "fact:warrant-dates",
+          "fact:binder"
+        ],
+        "themes": [
+          {
+            "id": "photos",
+            "label": "His daughter's photos",
+            "issues": [
+              "access"
+            ],
+            "lines": [
+              "sc3-02.opening.haldane.01"
+            ]
+          },
+          {
+            "id": "northgate",
+            "label": "Northgate's watch",
+            "issues": [
+              "caused"
+            ],
+            "lines": [
+              "sc3-02.opening.haldane.02"
+            ]
+          }
+        ]
+      },
+      "issueStart": {
+        "access": 93,
+        "caused": 89
+      },
+      "investigation": {
+        "start": [
+          "ev:vpn-log",
+          "ev:script"
+        ],
+        "leads": [
+          {
+            "id": "verna",
+            "label": "Meet Verna Kesteven",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "Furious, and ashamed of how she let him go.",
+            "summary": "Verna has Northgate's restoration bill and the payroll late fees, $46,200. She signed with Northgate in February. She admits writing a memo two years ago telling staff to keep family photos on the server; that memo has to go to the defence. The Northgate contract has nothing to do with what happened that night.",
+            "reveals": [
+              "ev:damage",
+              "fact:contract-terms"
+            ],
+            "disclose": {
+              "ids": [
+                "ev:photos-memo"
+              ],
+              "note": "Verna Kesteven's memo to staff: \"The S: drive is backed up every night. Keep your family photos there, not on your phones.\""
+            },
+            "lines": [
+              "sc3-02.lead.verna.01"
+            ]
+          },
+          {
+            "id": "session",
+            "label": "Have Mirza go through his session",
+            "kind": "records",
+            "days": 1,
+            "teaser": "What did he do in those nineteen minutes?",
+            "summary": "Besides the photos, the accused opened one other place: the folder holding the scheduled jobs, at 1:52 a.m., for about a minute. No file in it was opened or changed.",
+            "reveals": [
+              "ev:folder-log"
+            ],
+            "lines": [
+              "sc3-02.lead.player.06"
+            ]
+          },
+          {
+            "id": "offsite",
+            "label": "Get Northgate's offsite backup",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Did anyone change the script after he left?",
+            "summary": "Northgate's offsite copy from Thursday night holds the script as it was before he was let go: identical to the one that ran. Northgate's support log comes with it: their technician was in the server Friday evening, saved the script at 6:41, and moved 300 GB to the archive drive at 6:50. All of it goes to the defence.",
+            "reveals": [
+              "ev:thursday-copy"
+            ],
+            "disclose": {
+              "ids": [
+                "ev:support-log"
+              ],
+              "note": "Northgate's remote support log, Friday 6:38 to 7:05 p.m.: the script opened and saved at 6:41; 300 GB moved to the archive drive at 6:50."
+            },
+            "lines": [
+              "sc3-02.lead.player.07"
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Review what came off his phone",
+            "kind": "records",
+            "days": 2,
+            "teaser": "Did he say anything about the job?",
+            "summary": "The phone examiner flagged two texts from January 14, the night of the change: \"if they ever walk me out the door, that server's going to have a bad night and nobody there will know why.\" The warrant covered March 1 to 9; the examiner's note says \"found during review\". Haldane will go after that.",
+            "reveals": [
+              "ev:texts"
+            ],
+            "lines": [
+              "sc3-02.lead.player.08"
+            ]
+          },
+          {
+            "id": "server-room",
+            "label": "Search the server room",
+            "kind": "records",
+            "days": 1,
+            "teaser": "Did he leave notes?",
+            "summary": "A binder of every scheduled job, in his writing. For leaver-archive, dated last August: \"Shared folders are under my account. Move them to admin before this job ever runs on me.\" Nobody did.",
+            "reveals": [
+              "fact:binder"
+            ],
+            "lines": [
+              "sc3-02.lead.player.09"
+            ]
+          },
+          {
+            "id": "bao",
+            "label": "Try to interview Bao Tallis",
+            "kind": "interview",
+            "days": 1,
+            "teaser": "The friend who got the text.",
+            "summary": "Bao Tallis won't talk without a subpoena, and says only that Devin \"jokes like that about everything\". Nothing you can use.",
+            "reveals": [],
+            "deadEnd": true,
+            "lines": [
+              "sc3-02.lead.player.10"
+            ]
+          }
+        ]
+      },
+      "motions": [
+        {
+          "id": "exclude-contract",
+          "label": "Keep out the Northgate contract",
+          "argument": "What Kesteven Mechanical pays Northgate, and when it signed, has nothing to do with whether the accused's script deleted the files or whether he meant it to. Its only purpose is to put Mrs. Kesteven's business decisions on trial.",
+          "requires": [
+            "fact:contract-terms"
+          ],
+          "grantedLines": [
+            "sc3-02.motion.rao.03"
+          ],
+          "deniedLines": [
+            "sc3-02.motion.rao.04"
+          ]
+        }
+      ],
+      "offer": {
+        "label": "Accept a plea to the login",
+        "terms": "Devin pleads guilty to unauthorized use of a computer; the mischief count is withdrawn and both sides ask for a suspended sentence and probation.",
+        "pressure": {
+          "ids": [
+            "ev:thursday-copy",
+            "ev:folder-log",
+            "fact:binder"
+          ],
+          "needed": 2
+        },
+        "lines": [
+          "sc3-02.offer.haldane.01"
+        ]
+      },
+      "theories": [
+        {
+          "id": "what-he-left",
+          "label": "What he left behind",
+          "summary": "He built the job, keyed it to his own account, wrote down the danger in August, took out the check in January and joked about it. When they let him go, it did exactly what he'd left it to do.",
+          "themes": [
+            {
+              "id": "his-own-account",
+              "label": "His own account",
+              "issues": [
+                "caused"
+              ],
+              "lines": [
+                "sc3-02.opening.claim.01"
+              ]
+            },
+            {
+              "id": "the-check",
+              "label": "The check he took out",
+              "issues": [
+                "meant"
+              ],
+              "lines": [
+                "sc3-02.opening.claim.02"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eight-minutes",
+          "label": "Eight minutes before",
+          "requires": [
+            "ev:folder-log"
+          ],
+          "shift": {
+            "meant": 3
+          },
+          "summary": "He was fired, logged back in, and at 1:52 went to look at the job. Eight minutes before it ran. He didn't stop it.",
+          "themes": [
+            {
+              "id": "back-at-two",
+              "label": "Back at two",
+              "issues": [
+                "access"
+              ],
+              "lines": [
+                "sc3-02.opening.claim.03"
+              ]
+            },
+            {
+              "id": "the-folder",
+              "label": "The folder at 1:52",
+              "issues": [
+                "meant"
+              ],
+              "lines": [
+                "sc3-02.opening.claim.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "recall": [
+        {
+          "at": "trial",
+          "requires": [
+            "memory:rao:bully"
+          ],
+          "lines": [
+            "sc3-02.recall.rao.04"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:rao:respect"
+          ],
+          "unless": [
+            "memory:rao:bully"
+          ],
+          "lines": [
+            "sc3-02.recall.rao.05"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:rao:wary"
+          ],
+          "unless": [
+            "memory:rao:bully"
+          ],
+          "lines": [
+            "sc3-02.recall.rao.06"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:haldane:beaten"
+          ],
+          "lines": [
+            "sc3-02.recall.haldane.01"
+          ]
+        },
+        {
+          "at": "trial",
+          "requires": [
+            "memory:haldane:lost"
+          ],
+          "unless": [
+            "memory:haldane:beaten"
+          ],
+          "lines": [
+            "sc3-02.recall.haldane.02"
+          ]
+        }
+      ],
+      "memento": {
+        "id": "payroll-stub",
+        "name": "A pay stub",
+        "description": "A Kesteven Mechanical pay stub, paid on time, with a sticky note from Verna: \"Every one since. Thank you.\""
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "sc3-02.direct.claim.01",
+      "speaker": "claim",
+      "text": "Mrs. Kesteven, what happened at four o'clock on Friday, March 6?"
+    },
+    {
+      "id": "sc3-02.direct.verna.01",
+      "speaker": "verna",
+      "text": "I let Devin go. I told him it was a business decision and I was sorry. He asked about his things. I said we'd sort out his personal things the next week. Oskar shut off his computer account at twenty past four."
+    },
+    {
+      "id": "sc3-02.direct.claim.02",
+      "speaker": "claim",
+      "text": "What did Monday morning look like?"
+    },
+    {
+      "id": "sc3-02.direct.verna.02",
+      "speaker": "verna",
+      "text": "Nothing opened. Jobs, dispatch, payroll, all gone. Twenty trucks sat in the yard because nobody knew where to send them. Sixty people got paid four days late. My father started that company. I'd never missed a payroll.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-02.direct.claim.03",
+      "speaker": "claim",
+      "text": "Did you ever ask him to take a safety check out of anything?"
+    },
+    {
+      "id": "sc3-02.direct.verna.03",
+      "speaker": "verna",
+      "text": "I asked him to stop the error emails that came to me at two in the morning. I don't know what a safety check is. I'd never have said take one out."
+    },
+    {
+      "id": "sc3-02.cross.defence.01",
+      "speaker": "defence",
+      "text": "Your own memo to staff: the S drive is backed up every night, keep your family photos there, not on your phones."
+    },
+    {
+      "id": "sc3-02.cross.verna.01",
+      "speaker": "verna",
+      "text": "I wrote that. Phones were getting lost on job sites. I was trying to be helpful."
+    },
+    {
+      "id": "sc3-02.cross.defence.02",
+      "speaker": "defence",
+      "text": "January 12, to Devin: every morning, the same error. Make it stop. I don't care how. Your words."
+    },
+    {
+      "id": "sc3-02.cross.verna.02",
+      "speaker": "verna",
+      "text": "I was tired of being woken up. I meant fix it. I didn't mean break something else."
+    },
+    {
+      "id": "sc3-02.cross.defence.03",
+      "speaker": "defence",
+      "text": "You'd signed with Northgate two weeks before you let him go, for less than half his salary. And it was their technician in your server that Friday night, not Devin."
+    },
+    {
+      "id": "sc3-02.cross.verna.03",
+      "speaker": "verna",
+      "text": "It was a business decision. I had sixty people to pay. I trusted Northgate to look after things."
+    },
+    {
+      "id": "sc3-02.cross.defence.04",
+      "speaker": "defence",
+      "text": "Six years. He built every system you have. You walked him out with a box at four on a Friday, and you never once told him to stay off the server. You told him you'd sort out his personal things."
+    },
+    {
+      "id": "sc3-02.cross.verna.04",
+      "speaker": "verna",
+      "text": "No. I never told him to stay off it. I didn't think of it. I didn't want a scene in front of the office. I should have sat down with him first. I know that now.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-02.cross.verna.05",
+      "speaker": "verna",
+      "text": "I told him we'd sort it out the next week, Counsel. A grown man knows what that means.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-02.direct.claim.04",
+      "speaker": "claim",
+      "text": "What does the firewall log show early Saturday morning?"
+    },
+    {
+      "id": "sc3-02.direct.mirza.01",
+      "speaker": "mirza",
+      "text": "At 1:47 a.m. his remote access account connected from his home internet. Northgate had shut off his computer account but missed that one. Over nineteen minutes he copied eleven gigabytes from his own folder on the server."
+    },
+    {
+      "id": "sc3-02.direct.claim.05",
+      "speaker": "claim",
+      "text": "What happened at two o'clock?"
+    },
+    {
+      "id": "sc3-02.direct.mirza.02",
+      "speaker": "mirza",
+      "text": "A scheduled job he wrote, called leaver-archive, ran as it did every night. It finds any shut-off account, copies that person's folders to the archive drive, then deletes them. He'd set up the company's shared folders under his own account. So when his account was shut off, the job treated jobs, dispatch and payroll as his."
+    },
+    {
+      "id": "sc3-02.direct.claim.06",
+      "speaker": "claim",
+      "text": "Was there anything to stop the delete if the copy failed?"
+    },
+    {
+      "id": "sc3-02.direct.mirza.03",
+      "speaker": "mirza",
+      "text": "There was, until January 14. His own change notes say: removed the check, too noisy. After that the job deleted whether the copy worked or not. That night the archive drive was full, the copy failed, and the delete went ahead. One point four million files."
+    },
+    {
+      "id": "sc3-02.direct.claim.07",
+      "speaker": "claim",
+      "text": "Did he go anywhere else while he was connected?"
+    },
+    {
+      "id": "sc3-02.direct.mirza.04",
+      "speaker": "mirza",
+      "text": "At 1:52 he opened the server folder that holds the scheduled jobs, the one with leaver-archive in it, and stayed in it for about a minute. Eight minutes before it ran."
+    },
+    {
+      "id": "sc3-02.direct.claim.08",
+      "speaker": "claim",
+      "text": "Could anyone have changed the script after he left?"
+    },
+    {
+      "id": "sc3-02.direct.mirza.05",
+      "speaker": "mirza",
+      "text": "I compared it with the copy in Northgate's offsite backup from Thursday night, before he was let go. They're identical, line for line. Whatever happened to that file on Friday evening, the script that ran was the script he wrote."
+    },
+    {
+      "id": "sc3-02.cross.defence.05",
+      "speaker": "defence",
+      "text": "The script file was last saved at 6:41 that Friday evening. Devin had been gone for two and a half hours. Who was in the server at 6:41?"
+    },
+    {
+      "id": "sc3-02.cross.mirza.01",
+      "speaker": "mirza",
+      "text": "A Northgate technician, through their remote support tool. Mr. Bjornson."
+    },
+    {
+      "id": "sc3-02.cross.defence.06",
+      "speaker": "defence",
+      "text": "You said the copy failed because the archive drive was full. At 6:50 that evening, three hundred gigabytes of old job-site photos were moved onto it. Not by Devin."
+    },
+    {
+      "id": "sc3-02.cross.mirza.02",
+      "speaker": "mirza",
+      "text": "That's right. Before 6:50 there was room for the shared folders. After it, there wasn't."
+    },
+    {
+      "id": "sc3-02.cross.defence.07",
+      "speaker": "defence",
+      "text": "The eleven gigabytes he copied. What were they?"
+    },
+    {
+      "id": "sc3-02.cross.mirza.03",
+      "speaker": "mirza",
+      "text": "Photos and videos. Almost all of a little girl, from a baby up to about four. Nothing from the company."
+    },
+    {
+      "id": "sc3-02.cross.defence.08",
+      "speaker": "defence",
+      "text": "A minute in a folder at 1:52. You can't tell this jury he read the script, changed it, or even opened it. You can tell them he looked at a list of file names."
+    },
+    {
+      "id": "sc3-02.cross.mirza.04",
+      "speaker": "mirza",
+      "text": "That's fair. The log shows the folder was opened. It doesn't show any file in it being opened or changed. I can't say what he was thinking."
+    },
+    {
+      "id": "sc3-02.cross.mirza.05",
+      "speaker": "mirza",
+      "text": "I can tell them what the script did at two o'clock, Counsel. Exactly what it was written to do.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-02.direct.defence.01",
+      "speaker": "defence",
+      "text": "Mr. Bjornson, what were you doing in the Kesteven server that Friday evening?"
+    },
+    {
+      "id": "sc3-02.direct.oskar.01",
+      "speaker": "oskar",
+      "text": "Starting the handover. Nobody gave me notes; he was already gone. I opened his scheduled jobs one at a time to work out what they did. Leaver-archive was one. I read it in Notepad."
+    },
+    {
+      "id": "sc3-02.direct.defence.02",
+      "speaker": "defence",
+      "text": "Did you change anything?"
+    },
+    {
+      "id": "sc3-02.direct.oskar.02",
+      "speaker": "oskar",
+      "text": "The main drive was ninety-six per cent full, so I moved three hundred gigs of old job photos onto the archive drive to free space. I didn't know his job copied to that drive. Nobody told me. It was just the drive with room on it."
+    },
+    {
+      "id": "sc3-02.direct.defence.03",
+      "speaker": "defence",
+      "text": "Did he leave any documentation?"
+    },
+    {
+      "id": "sc3-02.direct.oskar.03",
+      "speaker": "oskar",
+      "text": "Actually, yes. A binder in the server room, every job written up. For leaver-archive he'd written: the shared folders are under my account; move them to the admin account before this job ever runs on me. Dated last August. Nobody had done it."
+    },
+    {
+      "id": "sc3-02.cross.claim.01",
+      "speaker": "claim",
+      "text": "You didn't change a single word of that script."
+    },
+    {
+      "id": "sc3-02.cross.oskar.01",
+      "speaker": "oskar",
+      "text": "Not on purpose. I opened it to read it. I might have hit save. I do that without thinking."
+    },
+    {
+      "id": "sc3-02.cross.claim.02",
+      "speaker": "claim",
+      "text": "So in August he wrote down that this job would take the company's folders if his account was ever shut off. And in January he took out the only thing that would have stopped it deleting them."
+    },
+    {
+      "id": "sc3-02.cross.oskar.02",
+      "speaker": "oskar",
+      "text": "That's what the binder says. And what the change notes say. Yes."
+    },
+    {
+      "id": "sc3-02.cross.claim.03",
+      "speaker": "claim",
+      "text": "Full drive or empty drive, the moment his account was shut off, that job was going to take jobs, dispatch and payroll off the server everyone worked from. Wasn't it?"
+    },
+    {
+      "id": "sc3-02.cross.oskar.03",
+      "speaker": "oskar",
+      "text": "Yes. Room or no room, by Monday those folders were gone from where anybody could find them. All I did was make sure there was nowhere for them to go.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-02.cross.oskar.04",
+      "speaker": "oskar",
+      "text": "I'm not saying who did what. I'm saying nobody told me anything, and I'm the one sitting up here.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-02.direct.defence.04",
+      "speaker": "defence",
+      "text": "Mr. Gorecki, why did you write leaver-archive?"
+    },
+    {
+      "id": "sc3-02.direct.devin.01",
+      "speaker": "devin",
+      "text": "Verna asked me to. Last summer an estimator left and his folder sat there for a year with client drawings in it. She wanted people's folders cleaned up when they left, without anyone having to remember."
+    },
+    {
+      "id": "sc3-02.direct.defence.05",
+      "speaker": "defence",
+      "text": "Why did you take out the check in January?"
+    },
+    {
+      "id": "sc3-02.direct.devin.02",
+      "speaker": "devin",
+      "text": "The archive drive was nearly full, so the copy kept failing, and every failure emailed Verna at two in the morning. She wanted it to stop. I took the check out so it would fail quietly, and I meant to move the shared folders over to the admin account that week. I didn't get to it."
+    },
+    {
+      "id": "sc3-02.direct.defence.06",
+      "speaker": "defence",
+      "text": "Why did you log in at 1:47 in the morning?"
+    },
+    {
+      "id": "sc3-02.direct.devin.03",
+      "speaker": "devin",
+      "text": "My daughter's photos. Four years of them were in my folder, because Verna told everybody the server was safer than our phones. I couldn't sleep. The remote login still worked, so I took the photos and I logged off. I didn't touch anything of theirs."
+    },
+    {
+      "id": "sc3-02.cross.claim.04",
+      "speaker": "claim",
+      "text": "January 14, the night you took out the check, you texted your friend Bao Tallis: if they ever walk me out the door, that server's going to have a bad night and nobody there will know why."
+    },
+    {
+      "id": "sc3-02.cross.devin.01",
+      "speaker": "devin",
+      "text": "Because nobody there knew how anything worked! I meant things would break without me. Not that I'd built a bomb. It was a joke about being the only one who knew."
+    },
+    {
+      "id": "sc3-02.cross.claim.05",
+      "speaker": "claim",
+      "text": "At 1:52 you opened the folder with your script in it. Eight minutes before it ran. You knew your account had been shut off at twenty past four."
+    },
+    {
+      "id": "sc3-02.cross.devin.02",
+      "speaker": "devin",
+      "text": "I looked at my jobs out of habit, to see if they'd turned anything off yet. I wasn't thinking about my account. I was thinking about getting the photos and getting out."
+    },
+    {
+      "id": "sc3-02.cross.claim.06",
+      "speaker": "claim",
+      "text": "In August you wrote it down yourself: move the shared folders before this job ever runs on me. Then you left it for seven months."
+    },
+    {
+      "id": "sc3-02.cross.devin.03",
+      "speaker": "devin",
+      "text": "I had a list as long as my arm and nobody to help. It was on the list."
+    },
+    {
+      "id": "sc3-02.cross.claim.07",
+      "speaker": "claim",
+      "text": "You knew in August what it would do. In January you took out the check. You knew it would take everything if they ever let you go without asking you first. You just didn't care."
+    },
+    {
+      "id": "sc3-02.cross.devin.04",
+      "speaker": "devin",
+      "text": "Maybe I didn't care enough. All right? I knew it was set up wrong. I knew it since August. I kept saying I'd fix it next week.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-02.cross.devin.05",
+      "speaker": "devin",
+      "text": "I cared about that place for six years, Counsel. I was the one who got called at midnight when anything broke.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-02.broken.devin.01",
+      "speaker": "devin",
+      "text": "In January, when I took the check out, I knew. If they ever walked me out without asking me first, it would take the lot. I told myself I'd fix it. And part of me liked knowing it was there.",
+      "emotion": "upset"
+    },
+    {
+      "id": "sc3-02.exhibit.claim.01",
+      "speaker": "claim",
+      "text": "The leaver-archive script, with its change notes."
+    },
+    {
+      "id": "sc3-02.exhibit.claim.02",
+      "speaker": "claim",
+      "text": "The firewall's remote access log for that night."
+    },
+    {
+      "id": "sc3-02.exhibit.claim.03",
+      "speaker": "claim",
+      "text": "The server's folder log, 1:52 a.m."
+    },
+    {
+      "id": "sc3-02.exhibit.claim.04",
+      "speaker": "claim",
+      "text": "Two text messages from the accused's phone, January 14."
+    },
+    {
+      "id": "sc3-02.exhibit.claim.05",
+      "speaker": "claim",
+      "text": "The copy of the script from Thursday night's offsite backup."
+    },
+    {
+      "id": "sc3-02.exhibit.claim.06",
+      "speaker": "claim",
+      "text": "The restoration invoice and the payroll late fees."
+    },
+    {
+      "id": "sc3-02.exhibit.defence.01",
+      "speaker": "defence",
+      "text": "Northgate Managed IT's remote support log for Friday evening."
+    },
+    {
+      "id": "sc3-02.exhibit.defence.02",
+      "speaker": "defence",
+      "text": "Mrs. Kesteven's emails to the accused in January."
+    },
+    {
+      "id": "sc3-02.exhibit.defence.03",
+      "speaker": "defence",
+      "text": "Mrs. Kesteven's memo to staff about personal photos."
+    },
+    {
+      "id": "sc3-02.exhibit.defence.04",
+      "speaker": "defence",
+      "text": "The contract with Northgate Managed IT."
+    },
+    {
+      "id": "sc3-02.closing.claim.01",
+      "speaker": "claim",
+      "text": "On the night he took out the safety check, he told a friend what would happen if they ever walked him out. They walked him out. It happened."
+    },
+    {
+      "id": "sc3-02.closing.claim.02",
+      "speaker": "claim",
+      "text": "At 1:52 he went and looked at it. Eight minutes before it ran. Ask yourselves what he was checking on."
+    },
+    {
+      "id": "sc3-02.closing.claim.03",
+      "speaker": "claim",
+      "text": "Whatever Northgate opened on Friday night, the script that ran on Saturday was the script he wrote, line for line."
+    },
+    {
+      "id": "sc3-02.closing.claim.04",
+      "speaker": "claim",
+      "text": "He was told his things would be sorted out next week. He didn't wait ten hours."
+    },
+    {
+      "id": "sc3-02.closing.defence.01",
+      "speaker": "defence",
+      "text": "At 6:41 Northgate saved that script. At 6:50 Northgate filled the drive it copied to. Until 6:50, that job would have moved the files, not destroyed them."
+    },
+    {
+      "id": "sc3-02.closing.defence.02",
+      "speaker": "defence",
+      "text": "Mr. Bjornson told you himself: it was just the drive with room on it. That's how a company loses its files. Not a bomb. A handover nobody planned."
+    },
+    {
+      "id": "sc3-02.closing.defence.03",
+      "speaker": "defence",
+      "text": "Make it stop, I don't care how. He made it stop. That's carelessness, and he's paid for it with his job. It isn't a crime."
+    },
+    {
+      "id": "sc3-02.closing.defence.04",
+      "speaker": "defence",
+      "text": "His boss told him to keep his family photos on that server. At two in the morning, fired, he went and got them. Eleven gigabytes of his daughter, and not one file of theirs."
+    },
+    {
+      "id": "sc3-02.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Your second file. A jury, a server and a man who got fired at four and logged back in at two. Achterberg will make it sound like a heist."
+    },
+    {
+      "id": "sc3-02.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Two counts, two different fights. The login is only a crime if he had no honest belief he was allowed. The wipe is mischief only if his job caused it and he meant it, or knew it would probably happen and left it set anyway. Find out who touched that server after he left."
+    },
+    {
+      "id": "sc3-02.outcome.rao.01",
+      "speaker": "rao",
+      "text": "Members of the jury, thank you. Mr. Gorecki, you're free to go."
+    },
+    {
+      "id": "sc3-02.outcome.devin.01",
+      "speaker": "devin",
+      "text": "I'm going to get every one of those photos printed. And I'm never writing a script for anyone without a second pair of eyes again."
+    },
+    {
+      "id": "sc3-02.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Not guilty on both, with a text like that in the file. The table will hear about it."
+    },
+    {
+      "id": "sc3-02.outcome.rao.02",
+      "speaker": "rao",
+      "text": "On the jury's verdict, Mr. Gorecki, a suspended sentence and a year's probation, and you'll have no contact with Kesteven Mechanical's systems."
+    },
+    {
+      "id": "sc3-02.outcome.devin.02",
+      "speaker": "devin",
+      "text": "Guilty of copying my own kid's photos. Fine. I can live with that one."
+    },
+    {
+      "id": "sc3-02.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "The jury put the wipe on Northgate's Friday night and the login on him. That's a fair reading, and a good result."
+    },
+    {
+      "id": "sc3-02.outcome.rao.03",
+      "speaker": "rao",
+      "text": "The jury cannot agree. I declare a mistrial. Mr. Achterberg, the Crown will tell us whether it intends to proceed again."
+    },
+    {
+      "id": "sc3-02.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "Twelve people, and half of them have broken something at work by accident. Achterberg may not try it twice."
+    },
+    {
+      "id": "sc3-02.outcome.rao.04",
+      "speaker": "rao",
+      "text": "Guilty on both counts. Mr. Gorecki, an eight-month conditional sentence, served at home, and restitution of $46,200 to Kesteven Mechanical."
+    },
+    {
+      "id": "sc3-02.outcome.devin.03",
+      "speaker": "devin",
+      "text": "Six years I kept that place running. Thank you for trying."
+    },
+    {
+      "id": "sc3-02.outcome.amadi.04",
+      "speaker": "amadi",
+      "text": "The binder hurt more than the text. He wrote the danger down himself and left it there. The table will see you fought it."
+    },
+    {
+      "id": "sc3-02.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Members of the jury, Devin Gorecki was let go at four o'clock on a Friday. At 1:47 the next morning he was back inside his old employer's server."
+    },
+    {
+      "id": "sc3-02.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Thirteen minutes later, a job he wrote, keyed to his own account, deleted the company's files. He had taken out the one check that would have stopped it."
+    },
+    {
+      "id": "sc3-02.lead.devin.01",
+      "speaker": "devin",
+      "text": "I wrote that job because she asked me to. Now it's a bomb. Six years, and that's what I am to them."
+    },
+    {
+      "id": "sc3-02.lead.player.01",
+      "speaker": "player",
+      "text": "6:41, saved. 6:50, three hundred gigabytes onto the archive drive. Devin was at home by then."
+    },
+    {
+      "id": "sc3-02.lead.player.02",
+      "speaker": "player",
+      "text": "Before 6:50, the job would have moved the files. After 6:50, it destroyed them."
+    },
+    {
+      "id": "sc3-02.lead.player.03",
+      "speaker": "player",
+      "text": "March 1 to 9. The text is from January. They went looking where the judge didn't let them."
+    },
+    {
+      "id": "sc3-02.lead.player.04",
+      "speaker": "player",
+      "text": "Keep your family photos on the server. Her words. Then he came for his."
+    },
+    {
+      "id": "sc3-02.lead.player.05",
+      "speaker": "player",
+      "text": "Ten years of helping strangers fix their servers. Nice to know. Useless in court."
+    },
+    {
+      "id": "sc3-02.motion.rao.01",
+      "speaker": "rao",
+      "text": "Granted. The warrant said March, Mr. Achterberg. The officer read January. The texts are out.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-02.motion.rao.02",
+      "speaker": "rao",
+      "text": "Denied. The examiner came across them in good faith while reviewing what the warrant allowed. They're admissible."
+    },
+    {
+      "id": "sc3-02.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "He pleads to the login, I withdraw the mischief. Suspended sentence, probation, no jail. He did log in after he was fired. Nobody disputes that part."
+    },
+    {
+      "id": "sc3-02.opening.defence.01",
+      "speaker": "defence",
+      "text": "Members of the jury, Devin Gorecki wrote that cleanup job because his boss asked him to, and took out its error emails because she told him to make them stop."
+    },
+    {
+      "id": "sc3-02.opening.defence.02",
+      "speaker": "defence",
+      "text": "Two and a half hours after he left, someone else filled the drive that job copied to. That's when a cleanup became a disaster."
+    },
+    {
+      "id": "sc3-02.opening.defence.03",
+      "speaker": "defence",
+      "text": "Verna Kesteven told her staff to keep their family photos on that server, because it was safer than their phones."
+    },
+    {
+      "id": "sc3-02.opening.defence.04",
+      "speaker": "defence",
+      "text": "At 1:47 a.m. Devin went and got four years of his daughter's photos. Every file he touched was hers."
+    },
+    {
+      "id": "sc3-02.recall.rao.01",
+      "speaker": "rao",
+      "text": "Counsel, I remember how you treated a witness in my courtroom. Not again. Keep your questions short and civil.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-02.recall.rao.02",
+      "speaker": "rao",
+      "text": "Counsel. You kept your exhibits in order last time. I'd like that again."
+    },
+    {
+      "id": "sc3-02.recall.rao.03",
+      "speaker": "rao",
+      "text": "Counsel. Short questions, clean exhibits, and we'll all get along."
+    },
+    {
+      "id": "sc3-02.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. You beat me once. I've read the transcript. I won't make the same mistakes."
+    },
+    {
+      "id": "sc3-02.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Counsel. Passed over, I hear. A second look in front of me. Unfortunate timing."
+    },
+    {
+      "id": "sc3-02.intake.crake.01",
+      "speaker": "crake",
+      "text": "Your second of two. Haldane will tell the jury it was a sad man getting his daughter's photos and a computer that did the rest."
+    },
+    {
+      "id": "sc3-02.intake.crake.02",
+      "speaker": "crake",
+      "text": "So prove the script, not the man. What it did, who could have changed it, and what he knew when he took out the check. And whatever Northgate did that Friday night, the defence gets it the day you do."
+    },
+    {
+      "id": "sc3-02.outcome.rao.05",
+      "speaker": "rao",
+      "text": "Guilty on both counts. Mr. Gorecki, an eight-month conditional sentence, served at home, and restitution of $46,200 to Kesteven Mechanical."
+    },
+    {
+      "id": "sc3-02.outcome.verna.01",
+      "speaker": "verna",
+      "text": "I'm not glad. I trusted him for six years. But sixty people got paid late because of what he left behind, and somebody had to say so."
+    },
+    {
+      "id": "sc3-02.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You made a jury understand a script. That's harder than any confession. Vance will notice."
+    },
+    {
+      "id": "sc3-02.outcome.rao.06",
+      "speaker": "rao",
+      "text": "On the jury's verdict, Mr. Gorecki, a suspended sentence and a year's probation, and you'll have no contact with Kesteven Mechanical's systems."
+    },
+    {
+      "id": "sc3-02.outcome.crake.02",
+      "speaker": "crake",
+      "text": "The login, not the wipe. They thought Northgate's Friday night was doubt enough. It's a defensible result."
+    },
+    {
+      "id": "sc3-02.outcome.rao.07",
+      "speaker": "rao",
+      "text": "The jury cannot agree. I declare a mistrial. The Crown will let us know whether it intends to proceed again."
+    },
+    {
+      "id": "sc3-02.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Hung on a computer case. Half that jury has broken something at work by accident. Think hard before you try it again."
+    },
+    {
+      "id": "sc3-02.outcome.rao.08",
+      "speaker": "rao",
+      "text": "Members of the jury, thank you. Mr. Gorecki, you're free to go."
+    },
+    {
+      "id": "sc3-02.outcome.verna.02",
+      "speaker": "verna",
+      "text": "So nobody did it. Sixty people paid late, and nobody did it."
+    },
+    {
+      "id": "sc3-02.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Northgate's 6:50 beat you. Once the drive was full on somebody else's watch, every doubt went his way."
+    },
+    {
+      "id": "sc3-02.outcome.rao.09",
+      "speaker": "rao",
+      "text": "The charges are withdrawn."
+    },
+    {
+      "id": "sc3-02.outcome.crake.05",
+      "speaker": "crake",
+      "text": "Withdrawn. With Northgate's log in the file, I can see why. Vance will want to hear you explain it."
+    },
+    {
+      "id": "sc3-02.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Members of the jury, at 1:47 in the morning a father who had just lost his job went to get four years of photographs of his little girl. His boss had told him that was where to keep them."
+    },
+    {
+      "id": "sc3-02.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "And while he was home, the company that replaced him went into that server, opened his script and filled the drive it depended on."
+    },
+    {
+      "id": "sc3-02.lead.verna.01",
+      "speaker": "verna",
+      "text": "I didn't handle it well. I know that. That doesn't make what he did all right."
+    },
+    {
+      "id": "sc3-02.lead.player.06",
+      "speaker": "player",
+      "text": "1:52. Eight minutes before it ran, he went and looked at it."
+    },
+    {
+      "id": "sc3-02.lead.player.07",
+      "speaker": "player",
+      "text": "Line for line the same. Whatever their technician did, he didn't rewrite it. But that 6:50 move is going to hurt."
+    },
+    {
+      "id": "sc3-02.lead.player.08",
+      "speaker": "player",
+      "text": "A bad night, and nobody will know why. Seven weeks outside the warrant. I'd better be ready to defend how we found it."
+    },
+    {
+      "id": "sc3-02.lead.player.09",
+      "speaker": "player",
+      "text": "He wrote it down in August. He knew exactly what it would do."
+    },
+    {
+      "id": "sc3-02.lead.player.10",
+      "speaker": "player",
+      "text": "A friend who'll say it was a joke. Better not to call him at all."
+    },
+    {
+      "id": "sc3-02.motion.rao.03",
+      "speaker": "rao",
+      "text": "Granted. What she pays her IT firm isn't the question, Ms. Haldane. What happened in the server is."
+    },
+    {
+      "id": "sc3-02.motion.rao.04",
+      "speaker": "rao",
+      "text": "Denied. It goes to who was looking after that server and why. The jury can hear it."
+    },
+    {
+      "id": "sc3-02.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "He'll plead to the login, which he's never denied. You drop the mischief. Probation, no jail. Otherwise you're explaining scheduled jobs to twelve people with Northgate's log on the screen."
+    },
+    {
+      "id": "sc3-02.opening.claim.01",
+      "speaker": "claim",
+      "text": "Members of the jury, the job that deleted Kesteven Mechanical's files was written by the accused, keyed to his own account, and it ran exactly as he wrote it."
+    },
+    {
+      "id": "sc3-02.opening.claim.02",
+      "speaker": "claim",
+      "text": "There was one thing that would have stopped it. In January, he took it out."
+    },
+    {
+      "id": "sc3-02.opening.claim.03",
+      "speaker": "claim",
+      "text": "He was told his things would be sorted out the next week. Ten hours later he was back inside the server."
+    },
+    {
+      "id": "sc3-02.opening.claim.04",
+      "speaker": "claim",
+      "text": "And of everywhere on that server he could have gone, he went to look at the job, eight minutes before it ran."
+    },
+    {
+      "id": "sc3-02.recall.rao.04",
+      "speaker": "rao",
+      "text": "Counsel, I remember how you treated a witness in my courtroom. Not again. Mrs. Kesteven has had a hard enough year.",
+      "emotion": "stern"
+    },
+    {
+      "id": "sc3-02.recall.rao.05",
+      "speaker": "rao",
+      "text": "Counsel. You kept your exhibits in order last time. I'd like that again."
+    },
+    {
+      "id": "sc3-02.recall.rao.06",
+      "speaker": "rao",
+      "text": "Counsel. Short questions, clean exhibits, and we'll all get along."
+    },
+    {
+      "id": "sc3-02.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "Counsel. You won last time. I've had a long while to think about how."
+    },
+    {
+      "id": "sc3-02.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Counsel. Passed over, they say. Juries can tell when the Crown needs a win."
+    }
+  ]
+}

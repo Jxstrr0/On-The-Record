@@ -46,6 +46,8 @@ scenes in `career/stages.json`, the career's endings in `career/endings.json`. E
 | `sc1-02-coat-room` | Second chance, 1 (either chair) | R. v. Kuzyk | Assault causing bodily harm (a shove at a curling club) |
 | `sc2-01-the-auger` | Second chance, 2 (either chair) | R. v. Aasen | Theft under $5,000 (a grain auger) |
 | `sc2-02-the-balcony` | Second chance, 2 (either chair) | R. v. Boychuk | Causing unnecessary suffering to an animal (a dog left on a balcony) |
+| `sc3-01-the-fuel-tank` | Second chance, 3 (either chair) | R. v. Vandergrift | Unlawful confinement and pointing a firearm (a fuel thief held for police) |
+| `sc3-02-the-leaver-job` | Second chance, 3 (either chair) | R. v. Gorecki | Mischief to computer data and unauthorized use of a computer (a fired IT manager) |
 | `s4-01a-the-antifreeze` | Shared, 4 (defence chair, both paths) | R. v. Arneson | First-degree murder (ethylene glycol poisoning; jury) |
 | `s4-01b-the-waiting-room` | Shared, 4 (plaintiff, both paths) | Sabourin v. Westbank General | Medical negligence (a missed stroke) |
 | `s4-02a-the-lining` | Shared, 4 (defence chair, both paths) | R. v. Quillan | Importing cocaine (four kilos in a suitcase lining; jury) |
