@@ -1398,7 +1398,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .strip__item { display: grid; gap: 0.25rem; min-width: 0; }
 .strip__top { display: flex; justify-content: space-between; gap: 0.3rem; font-size: 0.78rem; }
 .strip__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.strip__val { font-variant-numeric: tabular-nums; color: var(--set-muted); }
+.strip__val { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--set-muted); }
 .issue--proved .strip__val { color: var(--ll-lilac); font-weight: 700; }
 .meter--strip { height: 5px; border-radius: 3px; overflow: visible; }
 .meter--strip .meter__fill { border-radius: 3px; }

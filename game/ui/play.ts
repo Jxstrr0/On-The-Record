@@ -1,6 +1,7 @@
-// The text prototype: plays a whole case on the phone with no graphics.
-// Intake, investigation, pretrial, trial, verdict. The 3D office and
-// courtroom replace the backdrop later; the rules underneath stay the same.
+// One case from intake to verdict: intake, investigation, pretrial and the
+// trial as glass panels over the 3D office and courtroom (docs/MENUS.md),
+// the result as its own page for now. With 3D off the same panels sit on a
+// plain backdrop. The rules underneath (game/rules/caserun.ts) are the same.
 
 import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
@@ -549,7 +550,7 @@ export class PlayScreen {
             'div',
             { class: 'offer-card' },
             el('p', { class: 'kicker' }, appeal ? 'Your application' : 'Your motion'),
-            el('h2', { class: 'offer-card__title' }, m ? m.label : 'No motion brought'),
+            el('h2', { class: 'offer-card__title' }, m ? m.label : appeal ? 'No application brought' : 'No motion brought'),
             m ? el('p', { class: `ruling ruling--${s.granted.includes(m.id) ? 'granted' : 'denied'}` }, s.granted.includes(m.id) ? 'Granted' : 'Denied') : null,
             lines?.length
               ? this.button('Hear the ruling again', () => {

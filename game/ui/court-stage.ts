@@ -211,6 +211,12 @@ export class CourtStage {
       if (new URLSearchParams(location.search).has('debug3d')) Object.assign(window, { otrCourt: view });
       view.preload();
       if (this.trial) view.setStand(this.trial.state.stand);
+      // A line shown before the room arrived was waiting for a tap: now the
+      // room plays on by itself, so move on after a beat.
+      if (this.playing) {
+        const step = this.step;
+        window.setTimeout(() => step === this.step && this.next(), 1200);
+      }
       requestAnimationFrame(() => this.el.classList.add('stage--ready'));
     } catch {
       // No WebGL or no files: the trial goes on as text over the plain backdrop.
