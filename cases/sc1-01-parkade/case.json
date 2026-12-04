@@ -259,6 +259,20 @@
           "requires": [
             "fact:her-car"
           ]
+        },
+        {
+          "id": "vas-bench-tom",
+          "kind": "question",
+          "topic": "What Mr. Ashworth told her",
+          "lines": [
+            "sc1-01.bench.defence.02",
+            "sc1-01.bench.vass.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -423,6 +437,19 @@
           "effects": {
             "identity": -2
           }
+        },
+        {
+          "id": "ash-bench-near",
+          "topic": "That she never went near the truck",
+          "lines": [
+            "sc1-01.bench.defence.01",
+            "sc1-01.bench.ashworth.02"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -465,6 +492,21 @@
           "holdLines": [
             "sc1-01.cross.ashworth.04"
           ]
+        },
+        {
+          "id": "ash-bench-talk",
+          "kind": "question",
+          "topic": "What the building says about her and the truck",
+          "lines": [
+            "sc1-01.bench.claim.01",
+            "sc1-01.bench.ashworth.01"
+          ],
+          "effects": {
+            "identity": 5,
+            "wilful": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1356,6 +1398,36 @@
       "id": "sc1-01.recall.feist.02",
       "speaker": "feist",
       "text": "Crown. A second chance. I'll be gentle with your complainant, and very thorough."
+    },
+    {
+      "id": "sc1-01.bench.claim.01",
+      "speaker": "claim",
+      "text": "What have the other residents told you about Ms. Ruud and that truck?"
+    },
+    {
+      "id": "sc1-01.bench.ashworth.01",
+      "speaker": "ashworth",
+      "text": "That she'd been muttering about it for weeks. People talk, in a building like ours."
+    },
+    {
+      "id": "sc1-01.bench.defence.01",
+      "speaker": "defence",
+      "text": "Ms. Ruud never went anywhere near Mr. Dufresne's truck while you were down there, did she?"
+    },
+    {
+      "id": "sc1-01.bench.ashworth.02",
+      "speaker": "ashworth",
+      "text": "Never. She was at her own car, at the far end."
+    },
+    {
+      "id": "sc1-01.bench.defence.02",
+      "speaker": "defence",
+      "text": "What did Mr. Ashworth tell you about that night?"
+    },
+    {
+      "id": "sc1-01.bench.vass.01",
+      "speaker": "vass",
+      "text": "That he saw Denise at her own car, on her knees, looking for her glasses."
     }
   ],
   "chairs": {

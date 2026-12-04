@@ -631,6 +631,20 @@
           "holdLines": [
             "d1-06.cross.lachance.05"
           ]
+        },
+        {
+          "id": "the-bench-decided",
+          "kind": "question",
+          "topic": "Why the detective brought only one photo",
+          "lines": [
+            "d1-06.bench.player.01",
+            "d1-06.bench.lachance.01"
+          ],
+          "effects": {
+            "teller": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -682,6 +696,19 @@
             "d1-06.direct.crake.09",
             "d1-06.direct.purcell.03"
           ]
+        },
+        {
+          "id": "pur-bench-call",
+          "topic": "What the teller told her on the phone",
+          "lines": [
+            "d1-06.bench.crake.01",
+            "d1-06.bench.purcell.01"
+          ],
+          "effects": {
+            "teller": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -1969,6 +1996,26 @@
       "id": "d1-06.recall.crake.02",
       "speaker": "crake",
       "text": "We're even, or near enough. Let's settle it."
+    },
+    {
+      "id": "d1-06.bench.crake.01",
+      "speaker": "crake",
+      "text": "What did Ms. Lachance tell you when you first called her?"
+    },
+    {
+      "id": "d1-06.bench.purcell.01",
+      "speaker": "purcell",
+      "text": "That she'd know him anywhere. The same young fella, all three times."
+    },
+    {
+      "id": "d1-06.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think the detective brought you only one photograph?"
+    },
+    {
+      "id": "d1-06.bench.lachance.01",
+      "speaker": "lachance",
+      "text": "I suppose she'd already made up her mind it was him."
     }
   ],
   "recall": [

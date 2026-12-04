@@ -529,6 +529,20 @@
           "requires": [
             "ev:policy"
           ]
+        },
+        {
+          "id": "had-bench-drivers",
+          "topic": "What the other drivers said about his driving",
+          "lines": [
+            "c2-08.bench.player.01",
+            "c2-08.bench.haddad.01"
+          ],
+          "effects": {
+            "driving": 5,
+            "departure": 3
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -574,6 +588,20 @@
           "holdLines": [
             "c2-08.cross.haddad.04"
           ]
+        },
+        {
+          "id": "had-bench-chased",
+          "kind": "question",
+          "topic": "What other drivers told her about the messages",
+          "lines": [
+            "c2-08.bench.feist.01",
+            "c2-08.bench.haddad.02"
+          ],
+          "effects": {
+            "departure": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -759,6 +787,23 @@
           "holdLines": [
             "c2-08.cross.tkachuk.03"
           ]
+        },
+        {
+          "id": "tka-bench-map",
+          "kind": "question",
+          "topic": "What he was looking at in his lap",
+          "lines": [
+            "c2-08.bench.feist.02",
+            "c2-08.bench.tkachuk.01"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "objection": "speculation",
+          "requires": [
+            "said:tka-face"
+          ],
+          "bench": true
         }
       ]
     },
@@ -1060,6 +1105,20 @@
           "requires": [
             "ev:policy"
           ]
+        },
+        {
+          "id": "dup-bench-looking",
+          "kind": "question",
+          "topic": "What Ryan was looking at",
+          "lines": [
+            "c2-08.bench.player.02",
+            "c2-08.bench.dupuis.01"
+          ],
+          "effects": {
+            "departure": 6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -2085,6 +2144,46 @@
       "id": "c2-08.recall.feist.03",
       "speaker": "feist",
       "text": "You've taken my offers before. This one's a careless driving. Think about it before you say no."
+    },
+    {
+      "id": "c2-08.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other drivers say about the way Mr. Delorme drove?"
+    },
+    {
+      "id": "c2-08.bench.haddad.01",
+      "speaker": "haddad",
+      "text": "That he was the one always flying through the Flats. Half the radio knew his car."
+    },
+    {
+      "id": "c2-08.bench.player.02",
+      "speaker": "player",
+      "text": "When Ryan went through that light, what was he looking at?"
+    },
+    {
+      "id": "c2-08.bench.dupuis.01",
+      "speaker": "dupuis",
+      "text": "His phone, probably. That's what we're all looking at, those nights."
+    },
+    {
+      "id": "c2-08.bench.feist.01",
+      "speaker": "feist",
+      "text": "What have your other drivers told you about those running-late messages?"
+    },
+    {
+      "id": "c2-08.bench.haddad.02",
+      "speaker": "haddad",
+      "text": "That they feel chased. More than one has said it to me, almost word for word."
+    },
+    {
+      "id": "c2-08.bench.feist.02",
+      "speaker": "feist",
+      "text": "What do you think he was looking at, down there? The map, maybe?"
+    },
+    {
+      "id": "c2-08.bench.tkachuk.01",
+      "speaker": "tkachuk",
+      "text": "Could've been the map, I suppose. All I saw was the light on his face."
     }
   ],
   "recall": [

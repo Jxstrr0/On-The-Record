@@ -568,6 +568,20 @@
           "effects": {
             "taking": 4
           }
+        },
+        {
+          "id": "kas-bench-why",
+          "topic": "Why Calloway was in the med room so often",
+          "lines": [
+            "d2-10.bench.achterberg.01",
+            "d2-10.bench.kask.01"
+          ],
+          "effects": {
+            "taking": 5,
+            "hands": 2
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -702,6 +716,20 @@
           "holdLines": [
             "d2-10.cross.pryce.04"
           ]
+        },
+        {
+          "id": "pry-bench-hands",
+          "kind": "question",
+          "topic": "Whose hands were on the vials",
+          "lines": [
+            "d2-10.bench.player.01",
+            "d2-10.bench.pryce.01"
+          ],
+          "effects": {
+            "hands": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -751,6 +779,19 @@
           "requires": [
             "ev:ehr"
           ]
+        },
+        {
+          "id": "cal-bench-never",
+          "topic": "That she never took a vial for herself",
+          "lines": [
+            "d2-10.bench.player.02",
+            "d2-10.bench.calloway.01"
+          ],
+          "effects": {
+            "taking": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -864,6 +905,20 @@
           "effects": {
             "hands": 3
           }
+        },
+        {
+          "id": "fai-bench-nights",
+          "kind": "question",
+          "topic": "What the night nurses said about Rachel",
+          "lines": [
+            "d2-10.bench.achterberg.02",
+            "d2-10.bench.fairbairn.01"
+          ],
+          "effects": {
+            "taking": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1741,6 +1796,46 @@
       "id": "d2-10.recall.achterberg.04",
       "speaker": "achterberg",
       "text": "You took my offer last time. Mr. Ostrander will be watching whether you take this one."
+    },
+    {
+      "id": "d2-10.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Why do you think Ms. Calloway was in the med room so often?"
+    },
+    {
+      "id": "d2-10.bench.kask.01",
+      "speaker": "kask",
+      "text": "Because the vials were in there. I can't think of another reason."
+    },
+    {
+      "id": "d2-10.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What were the other nurses on nights saying about Rachel last winter?"
+    },
+    {
+      "id": "d2-10.bench.fairbairn.01",
+      "speaker": "fairbairn",
+      "text": "Some of them said she seemed off. Tired, snappy. Everyone was, though."
+    },
+    {
+      "id": "d2-10.bench.player.01",
+      "speaker": "player",
+      "text": "Whose hands do you think were really on those vials, Mr. Pryce?"
+    },
+    {
+      "id": "d2-10.bench.pryce.01",
+      "speaker": "pryce",
+      "text": "Could've been anyone in that pod. Half of us used her session at some point."
+    },
+    {
+      "id": "d2-10.bench.player.02",
+      "speaker": "player",
+      "text": "You never once took a vial for yourself, did you?"
+    },
+    {
+      "id": "d2-10.bench.calloway.01",
+      "speaker": "calloway",
+      "text": "Never."
     }
   ],
   "recall": [

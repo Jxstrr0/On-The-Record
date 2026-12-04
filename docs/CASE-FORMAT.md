@@ -105,6 +105,40 @@ Two questions with the same `group` cover the same ground: once one is
 answered, the other closes. Use it for a leading version (bigger effect,
 `objection: "leading"`) and a proper one.
 
+### Bench-only questions
+
+`"bench": true` on a testimony or a cross line makes it a **bench-only
+question** (`docs/BENCH.md`): an improper question written for Bench mode,
+where the player is the judge and AI counsel ask it. Career trials never
+offer it, so it changes nothing about a case's balance. The validator
+checks that each one:
+
+- has an `objection` (the ground it's improper on);
+- on cross, is a plain `question`, and not `leading` (counsel may lead on
+  cross);
+- isn't something any closing, requirement or impeachment depends on.
+
+Writing them (four or so per case, two for each side where the witnesses
+allow):
+
+- **Improper on one ground, clearly.** A judge who knows the four grounds
+  should be able to tell from the words. Leading: the question puts the
+  answer in the side's own witness's mouth on a point in dispute.
+  Hearsay: the witness repeats what someone said outside court, to prove
+  it's true. Speculation: what someone else was thinking, or a guess past
+  what the witness could know. Relevance: nothing to do with the issues
+  (old history, character for its own sake).
+- **Worth the risk.** Counsel ask it because it pays more than the proper
+  question (about +5 to +8 on its issue), so an overruled objection costs
+  the other side something real.
+- **True to the case.** The answer is what that witness would say, in
+  their voice, and adds no fact the rest of the case contradicts.
+- A leading version of an existing question shares its `group`, so if it's
+  heard, the proper version closes; if it's struck, the proper one is still
+  there to ask.
+- Line ids use the `bench` scene: `<case>.bench.<speaker>.<n>`. They're
+  text only (never key voice moments).
+
 ## Line ids
 
 Line ids are the voice file names: lowercase letters, digits, dots and

@@ -452,6 +452,19 @@
           "effects": {
             "causation": 4
           }
+        },
+        {
+          "id": "pan-bench-mind",
+          "topic": "What Dyck was thinking in the last hundred metres",
+          "lines": [
+            "d2-09.bench.crake.01",
+            "d2-09.bench.pankiw.01"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -610,6 +623,20 @@
           "holdLines": [
             "d2-09.cross.tetrault.04"
           ]
+        },
+        {
+          "id": "tet-bench-parked",
+          "kind": "question",
+          "topic": "What would happen to an operator who parked",
+          "lines": [
+            "d2-09.bench.player.01",
+            "d2-09.bench.tetrault.01"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -748,6 +775,19 @@
           "requires": [
             "fact:lights-on"
           ]
+        },
+        {
+          "id": "dyc-bench-careful",
+          "topic": "That he drove as carefully as anyone could",
+          "lines": [
+            "d2-09.bench.player.02",
+            "d2-09.bench.dyck.01"
+          ],
+          "effects": {
+            "departure": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -877,6 +917,21 @@
           "holdLines": [
             "d2-09.cross.solheim.03"
           ]
+        },
+        {
+          "id": "sol-bench-operators",
+          "kind": "question",
+          "topic": "What other plow operators told her",
+          "lines": [
+            "d2-09.bench.crake.02",
+            "d2-09.bench.solheim.01"
+          ],
+          "effects": {
+            "driving": 5,
+            "departure": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1736,6 +1791,46 @@
       "id": "d2-09.recall.crake.04",
       "speaker": "crake",
       "text": "You took my plea last time. I've brought a better one. I'd still take it, if I were you."
+    },
+    {
+      "id": "d2-09.bench.crake.01",
+      "speaker": "crake",
+      "text": "What was Mr. Dyck thinking about in that last hundred metres, Sergeant?"
+    },
+    {
+      "id": "d2-09.bench.pankiw.01",
+      "speaker": "pankiw",
+      "text": "Getting the route done and getting home, I'd expect."
+    },
+    {
+      "id": "d2-09.bench.crake.02",
+      "speaker": "crake",
+      "text": "What did the other plow operators tell you when you rode in their cabs?"
+    },
+    {
+      "id": "d2-09.bench.solheim.01",
+      "speaker": "solheim",
+      "text": "That they slow to a crawl in a whiteout. Twenty, some of them."
+    },
+    {
+      "id": "d2-09.bench.player.01",
+      "speaker": "player",
+      "text": "What would have happened to an operator who parked his plow that night and walked off Route 7?"
+    },
+    {
+      "id": "d2-09.bench.tetrault.01",
+      "speaker": "tetrault",
+      "text": "He'd have been in my office the next morning, I expect."
+    },
+    {
+      "id": "d2-09.bench.player.02",
+      "speaker": "player",
+      "text": "You were driving as carefully as anyone could have in that storm, weren't you?"
+    },
+    {
+      "id": "d2-09.bench.dyck.01",
+      "speaker": "dyck",
+      "text": "Yes."
     }
   ],
   "recall": [

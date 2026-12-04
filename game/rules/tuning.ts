@@ -242,8 +242,12 @@ export const TUNING = {
     bringWeak: 0.5,
     /** and one it holds none of with this chance. */
     bringBare: 0.15,
-    /** In front of the player's bench, counsel object to a proper question at least this often (an objection the judge should overrule). */
-    frivolous: 0.08,
+    /** In front of the player's bench, counsel object to an improper question at least this often, */
+    objectRate: 0.8,
+    /** and to a proper question at least this often (an objection the judge should overrule). */
+    frivolous: 0.12,
+    /** and both tables test a new judge with improper questions at least this readily (a style's riskTaste). */
+    riskTaste: 0.6,
     /** The judge bots (tools/bench.ts): the chance each rules right. */
     bots: { perfect: 1, careful: 0.95, average: 0.75, random: 0.5 },
     /** A judgment's share of the points: no appeal (or nothing to appeal), upheld with a harmless error noted, overturned. */

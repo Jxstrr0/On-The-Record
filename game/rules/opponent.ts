@@ -23,10 +23,17 @@ export type OpponentMove =
 function style(t: Trial, me: Party = t.opponent): StyleTuning {
   if (t.state.bench) {
     // Bench mode: the chair the player sits in during a career has its own
-    // counsel and style, and both tables object more readily in front of a
-    // new judge (TUNING.bench.frivolous), so the bench has rulings to make.
+    // counsel and style, and both tables object, and risk improper
+    // questions, more readily in front of a new judge (TUNING.bench), so the
+    // bench has rulings to make.
     const st = TUNING.styles[me === t.player ? t.state.bench.chair : t.c.opponent.style];
-    return { ...st, frivolous: Math.max(st.frivolous, TUNING.bench.frivolous) };
+    const b = TUNING.bench;
+    return {
+      ...st,
+      objectRate: Math.max(st.objectRate, b.objectRate),
+      frivolous: Math.max(st.frivolous, b.frivolous),
+      riskTaste: Math.max(st.riskTaste, b.riskTaste),
+    };
   }
   const base = TUNING.styles[t.c.opponent.style];
   // A rival the player has beaten before has studied them: sharper objections.

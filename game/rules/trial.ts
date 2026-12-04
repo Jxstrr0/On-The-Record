@@ -398,6 +398,7 @@ export class Trial {
     const s = this.ws(witnessId);
     return w.direct.filter(
       (t) =>
+        (!t.bench || this.bench) && // bench-only questions: only in front of the player's bench
         !s.used.includes(t.id) &&
         !(t.group && s.closedGroups.includes(t.group)) &&
         !this.excluded(t.excludedBy) &&
@@ -410,6 +411,7 @@ export class Trial {
     const s = this.ws(witnessId);
     return w.cross.filter(
       (x) =>
+        (!x.bench || this.bench) &&
         !s.used.includes(x.id) &&
         !(x.group && s.closedGroups.includes(x.group)) &&
         !this.excluded(x.excludedBy) &&
@@ -438,7 +440,7 @@ export class Trial {
       if (x.kind !== 'impeach' || !x.after || this.state.record.includes(x.after)) continue;
       if (s.used.includes(x.id) || (x.group && s.closedGroups.includes(x.group)) || this.excluded(x.excludedBy) || !this.meets(x.requires, party)) continue;
       const t = w.direct.find((d) => `said:${d.id}` === x.after);
-      if (t && !s.used.includes(t.id) && !this.excluded(t.excludedBy) && !out.includes(t)) out.push(t);
+      if (t && !t.bench && !s.used.includes(t.id) && !this.excluded(t.excludedBy) && !out.includes(t)) out.push(t);
     }
     return out;
   }

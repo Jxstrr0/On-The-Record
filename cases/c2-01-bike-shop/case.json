@@ -805,6 +805,21 @@
           "holdLines": [
             "c2-01.cross.oyelaran.03"
           ]
+        },
+        {
+          "id": "oye-bench-guess",
+          "kind": "question",
+          "topic": "How many bars have a chip like that",
+          "lines": [
+            "c2-01.bench.feist.01",
+            "c2-01.bench.oyelaran.01"
+          ],
+          "effects": {
+            "entry": -3,
+            "who": -3
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -850,6 +865,19 @@
           },
           "objection": "hearsay",
           "excludedBy": "exclude-gossip"
+        },
+        {
+          "id": "mai-bench-never",
+          "topic": "That he never left the flat",
+          "lines": [
+            "c2-01.bench.feist.02",
+            "c2-01.bench.mailloux.02"
+          ],
+          "effects": {
+            "who": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -914,6 +942,20 @@
           "holdLines": [
             "c2-01.cross.mailloux.05"
           ]
+        },
+        {
+          "id": "mai-bench-why",
+          "kind": "question",
+          "topic": "Why Dallas told police he doesn't ride",
+          "lines": [
+            "c2-01.bench.player.01",
+            "c2-01.bench.mailloux.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -1845,6 +1887,36 @@
       "speaker": "pruden",
       "text": "Twice. You and that Reyes. You know other people steal bikes, right?",
       "emotion": "angry"
+    },
+    {
+      "id": "c2-01.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Dallas told the police he doesn't even ride anymore?"
+    },
+    {
+      "id": "c2-01.bench.mailloux.01",
+      "speaker": "mailloux",
+      "text": "I don't know. He panics around police. Maybe he didn't want them going through his things."
+    },
+    {
+      "id": "c2-01.bench.feist.01",
+      "speaker": "feist",
+      "text": "How many pry bars in Carrow have a chip just like that one, would you guess?"
+    },
+    {
+      "id": "c2-01.bench.oyelaran.01",
+      "speaker": "oyelaran",
+      "text": "Plenty, I'd guess. Tools get chipped. That's what tools do."
+    },
+    {
+      "id": "c2-01.bench.feist.02",
+      "speaker": "feist",
+      "text": "Dallas didn't leave the flat at any point that night, did he?"
+    },
+    {
+      "id": "c2-01.bench.mailloux.02",
+      "speaker": "mailloux",
+      "text": "No. He didn't leave."
     }
   ],
   "recall": [

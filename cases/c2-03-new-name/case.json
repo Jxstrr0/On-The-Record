@@ -622,6 +622,20 @@
           "holdLines": [
             "c2-03.cross.fyfe.04"
           ]
+        },
+        {
+          "id": "fyf-bench-chances",
+          "kind": "question",
+          "topic": "BSR's chances with a few good jobs",
+          "lines": [
+            "c2-03.bench.marr.02",
+            "c2-03.bench.fyfe.01"
+          ],
+          "effects": {
+            "intent": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -687,6 +701,20 @@
           "holdLines": [
             "c2-03.cross.sutter.03"
           ]
+        },
+        {
+          "id": "sut-bench-office",
+          "kind": "question",
+          "topic": "What BSR said when it cancelled",
+          "lines": [
+            "c2-03.bench.marr.01",
+            "c2-03.bench.sutter.01"
+          ],
+          "effects": {
+            "intent": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -852,6 +880,20 @@
           "holdLines": [
             "c2-03.cross.ormsby.04"
           ]
+        },
+        {
+          "id": "orm-bench-calls",
+          "kind": "question",
+          "topic": "What the customers said when they phoned",
+          "lines": [
+            "c2-03.bench.player.02",
+            "c2-03.bench.ormsby.01"
+          ],
+          "effects": {
+            "deceit": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -917,6 +959,20 @@
           "effects": {
             "intent": 3
           }
+        },
+        {
+          "id": "lun-bench-why",
+          "kind": "question",
+          "topic": "Why her deck got built",
+          "lines": [
+            "c2-03.bench.player.01",
+            "c2-03.bench.lund.01"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1835,6 +1891,46 @@
       "id": "c2-03.recall.marr.03",
       "speaker": "marr",
       "text": "You took my restitution offer last time. Restitution is still on the menu. It's always on my menu."
+    },
+    {
+      "id": "c2-03.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you suppose he built your deck and never touched Mrs. Varga's bathroom?"
+    },
+    {
+      "id": "c2-03.bench.lund.01",
+      "speaker": "lund",
+      "text": "I couldn't say. Maybe he needed one happy customer to point to."
+    },
+    {
+      "id": "c2-03.bench.marr.01",
+      "speaker": "marr",
+      "text": "When BSR cancelled the order, what did Mr. Sandvik's office tell you?"
+    },
+    {
+      "id": "c2-03.bench.sutter.01",
+      "speaker": "sutter",
+      "text": "That a customer had pulled out, and they'd reorder once the job was back on."
+    },
+    {
+      "id": "c2-03.bench.player.02",
+      "speaker": "player",
+      "text": "When the customers phoned the office about their start dates, what did they tell you?"
+    },
+    {
+      "id": "c2-03.bench.ormsby.01",
+      "speaker": "ormsby",
+      "text": "That they'd been promised Monday. Every one of them said Monday."
+    },
+    {
+      "id": "c2-03.bench.marr.02",
+      "speaker": "marr",
+      "text": "What would BSR's chances have been, with a few good jobs under its belt?"
+    },
+    {
+      "id": "c2-03.bench.fyfe.01",
+      "speaker": "fyfe",
+      "text": "Better than nothing, I suppose. Some come back from worse."
     }
   ],
   "recall": [
