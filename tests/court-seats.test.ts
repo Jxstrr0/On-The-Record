@@ -5,6 +5,8 @@ import type { CaseFile } from '../game/rules/types.ts';
 import d1 from '../cases/d1-01-porch-light/case.json';
 import c1 from '../cases/c1-01-bike-rack/case.json';
 import d304 from '../cases/d3-04a-back-lane/case.json';
+import d301b from '../cases/d3-01b-the-will/case.json';
+import d306b from '../cases/d3-06b-the-review/case.json';
 
 const everyone = (c: CaseFile) => new Set([...c.cast.map((m) => m.id), 'player_a', 'player_b', 'clerk', 'sheriff']);
 
@@ -25,6 +27,22 @@ describe('courtSeats', () => {
     const seats = courtSeats(c, everyone(c), 'player_b');
     expect(seats.find((s) => s.castId === 'player')).toEqual({ castId: 'player', person: 'player_b', mark: 'crown' });
     expect(seats.find((s) => s.castId === c.counsel.opponent)?.mark).toBe('defence');
+  });
+
+  it('puts a defence client in the dock, even when the case calls them "your client"', () => {
+    const c = d304 as unknown as CaseFile;
+    const seats = courtSeats(c, everyone(c), 'player_a');
+    expect(seats.find((s) => s.castId === 'achebe')?.mark).toBe('accused');
+    expect(seats.filter((s) => s.mark === 'accused')).toHaveLength(1);
+  });
+
+  it("seats a civil client beside their own counsel, not in the dock", () => {
+    const claim = d301b as unknown as CaseFile;
+    expect(courtSeats(claim, everyone(claim), 'player_a').find((s) => s.castId === 'annelise')?.mark).toBe('crown2');
+    const defence = d306b as unknown as CaseFile;
+    const seats = courtSeats(defence, everyone(defence), 'player_a');
+    expect(seats.find((s) => s.castId === 'bellweather')?.mark).toBe('defence2');
+    expect(seats.some((s) => s.mark === 'accused')).toBe(false);
   });
 
   it('leaves out anyone without a 3D model', () => {
