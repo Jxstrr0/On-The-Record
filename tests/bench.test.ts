@@ -4,7 +4,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AGREED, BURDEN, BenchSitting, backed, benchable, benchPrep, pendingRuling, sitCase, type Finding } from '../game/rules/bench.ts';
+import { AGREED, BURDEN, BenchSitting, backed, benchable, benchPrep, chargeErrors, pendingRuling, sitCase, type Finding } from '../game/rules/bench.ts';
+import { accusedTestified, chargeJury, instructions, needed, WRONG, type InstructionId } from '../game/rules/charge.ts';
+import { juryVerdict } from '../game/rules/jury.ts';
 import { playTrial } from '../game/rules/bots.ts';
 import { expand } from '../game/rules/shared.ts';
 import { validateCase } from '../game/rules/validate.ts';
@@ -182,6 +184,7 @@ describe('bench mode', () => {
       go.trial.act({ type: 'rule', sustain: calls[i++] as boolean });
       go.update();
     }
+    if (go.trial.prompt === 'charge') go.charge(whole.state.charge ?? []);
     go.update();
     expect(go.state.trial?.verdict).toEqual(whole.state.trial?.verdict);
     expect(go.state.score).toEqual(whole.state.score);
@@ -199,7 +202,7 @@ describe('bench mode', () => {
     const bar = (c: CaseFile): number => threshold(c);
     const { close } = TUNING.bench.findings;
 
-    it('a judge-alone trial waits for the findings; a jury decides on its own', () => {
+    it('a judge-alone trial waits for the findings; a jury waits for its charge', () => {
       expect(alone.length).toBeGreaterThan(40);
       for (const c of alone.slice(0, 12)) {
         const s = toFindings(c, 'wait');
@@ -212,6 +215,9 @@ describe('bench mode', () => {
       for (const m of j.unruled()) j.ruleMotion(m.id, backed(m));
       const t = j.startTrial();
       while (t.prompt === 'ruling') t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
+      expect(t.prompt).toBe('charge');
+      expect(() => j.find([])).toThrow();
+      j.charge([...needed(jury, t.state)]);
       expect(t.prompt).toBe('done');
       expect(t.state.verdict).toBeTruthy();
     });
@@ -417,5 +423,180 @@ describe('bench mode', () => {
       expect(errors).toContain('counsel may lead on cross');
       expect(errors).toContain(`needs "said:${x.id}"`);
     });
+  });
+});
+
+describe('the jury charge (bench mode step 3)', () => {
+  const juries = cases.filter((c) => c.verdictBy === 'jury' && c.kind === 'criminal');
+
+  /** Sit a jury case to its charge, ruling right on everything. */
+  function toCharge(c: CaseFile, seed: string): BenchSitting {
+    const s = new BenchSitting(c, seed);
+    for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
+    const t = s.startTrial();
+    while (t.prompt === 'ruling') {
+      t.act({ type: 'rule', sustain: pendingRuling(t)!.right });
+      s.update();
+    }
+    expect(t.prompt, c.id).toBe('charge');
+    return s;
+  }
+
+  it('offers every instruction and the three wrong ones, in a seeded order; the lesser offence only when there is one', () => {
+    expect(juries.length).toBeGreaterThan(15);
+    for (const c of juries) {
+      const ids = instructions(c, 'x').map((i) => i.id);
+      for (const id of ['burden', 'elements', 'not-evidence', 'prior', 'silence', 'account', ...WRONG]) expect(ids, c.id).toContain(id);
+      expect(ids.includes('lesser'), c.id).toBe(!!c.lesser);
+      expect(instructions(c, 'x').map((i) => i.id)).toEqual(ids);
+      expect(instructions(c, 'x').find((i) => i.id === 'elements')!.text).toContain(c.issues[0]!.question);
+    }
+    const c = juries[0]!;
+    const orders = new Set(['a', 'b', 'c', 'd', 'e'].map((seed) => instructions(c, seed).map((i) => i.id).join()));
+    expect(orders.size).toBeGreaterThan(1);
+  });
+
+  it('a trial needs the burden, the elements, and what its record calls for', () => {
+    let testified = 0;
+    let silent = 0;
+    for (const c of juries.slice(0, 12)) {
+      const s = toCharge(c, 'need');
+      const t = s.trial.state;
+      const need = needed(c, t);
+      expect(need.has('burden') && need.has('elements'), c.id).toBe(true);
+      expect(need.has('lesser'), c.id).toBe(!!c.lesser);
+      expect(need.has('prior'), c.id).toBe(t.record.some((r) => r.startsWith('impeached:')));
+      expect(need.has('not-evidence'), c.id).toBe((t.bench?.points ?? []).some((p) => !p.proved));
+      const spoke = accusedTestified(c, t);
+      expect(need.has('account'), c.id).toBe(spoke);
+      expect(need.has('silence'), c.id).toBe(!spoke);
+      if (spoke) testified++;
+      else silent++;
+    }
+    expect(testified).toBeGreaterThan(0);
+    expect(silent + testified).toBe(12);
+  });
+
+  it('a proper charge changes nothing: the jury decides as it would with counsel in every chair', () => {
+    for (const c of juries) {
+      const s = toCharge(c, 'proper');
+      const t = s.trial.state;
+      const before = juryVerdict(c, t.jury!, threshold(c));
+      s.charge([...needed(c, t)]);
+      expect(s.state.errors.filter((e) => e.kind.startsWith('charge')), c.id).toEqual([]);
+      expect(t.verdict!.jury!.votes, c.id).toEqual(before.votes);
+      expect(s.state.score!.chargeGiven, c.id).toBe(s.state.score!.charge);
+      expect(s.state.score!.chargeWrong, c.id).toBe(0);
+    }
+  });
+
+  it('each gap and each wrong instruction is an error; surplus is not', () => {
+    const c = juries.find((x) => x.lesser)!;
+    const s = toCharge(c, 'gaps');
+    const t = s.trial.state;
+    const need = [...needed(c, t)];
+    const surplus = (['silence', 'account', 'prior', 'not-evidence'] as InstructionId[]).filter((id) => !need.includes(id));
+    const errs = chargeErrors(c, t, [...need.filter((id) => id !== 'burden' && id !== 'lesser'), 'wrong-prefer', ...surplus]);
+    expect(errs.map((e) => `${e.kind}:${e.instruction}`).sort()).toEqual(['charge-missing:burden', 'charge-missing:lesser', 'charge-wrong:wrong-prefer'].sort());
+    expect(errs.find((e) => e.instruction === 'burden')!.against).toBe('defence');
+    expect(errs.find((e) => e.instruction === 'wrong-prefer')!.against).toBe('defence');
+  });
+
+  it('a gap moves the jury the way the law says it would', () => {
+    const c = juries.find((x) => x.lesser)!;
+    const s = toCharge(c, 'moves');
+    const t = s.trial.state;
+    const need = [...needed(c, t)];
+    const proper = chargeJury(c, t, t.jury!, need);
+    expect(proper.vote).toEqual({ barDrop: 0, noLesser: false });
+    expect(proper.jury).toEqual(t.jury);
+    const k = TUNING.bench.charge;
+    expect(chargeJury(c, t, t.jury!, need.filter((x) => x !== 'burden')).vote.barDrop).toBe(k.noBurden);
+    expect(chargeJury(c, t, t.jury!, [...need, 'wrong-likely']).vote.barDrop).toBe(k.likely);
+    expect(chargeJury(c, t, t.jury!, need.filter((x) => x !== 'lesser')).vote.noLesser).toBe(true);
+    const leans = (j: typeof t.jury): number[] => Object.values(j!).map((b) => b.lean);
+    const noElements = chargeJury(c, t, t.jury!, need.filter((x) => x !== 'elements')).jury;
+    leans(noElements).forEach((l, i) => expect(l).toBeGreaterThanOrEqual(leans(t.jury)[i]!));
+    const wrongSilence = chargeJury(c, t, t.jury!, [...need, 'wrong-silence']).jury;
+    leans(wrongSilence).forEach((l, i) => expect(l).toBeGreaterThanOrEqual(leans(t.jury)[i]!));
+    // The charge works on a copy: the jury as it heard the trial is untouched.
+    expect(t.jury).toEqual(proper.jury);
+  });
+
+  it('with no lesser offence left to it, no bloc votes for one', () => {
+    let lesser = 0;
+    for (const c of juries.filter((x) => x.lesser)) {
+      for (const seed of ['l1', 'l2', 'l3']) {
+        const s = toCharge(c, seed);
+        const t = s.trial.state;
+        if (Object.values(juryVerdict(c, t.jury!, threshold(c)).votes).includes('lesser')) lesser++;
+        s.charge([...needed(c, t)].filter((x) => x !== 'lesser'));
+        expect(Object.values(t.verdict!.jury!.votes), c.id).not.toContain('lesser');
+      }
+    }
+    expect(lesser).toBeGreaterThan(0);
+  });
+
+  it('counsel sometimes overreach in front of the bench, and the charge must answer it', () => {
+    let over = 0;
+    let sittings = 0;
+    for (const c of juries) {
+      for (const seed of ['o1', 'o2', 'o3']) {
+        const s = toCharge(c, seed);
+        sittings++;
+        if ((s.trial.state.bench?.points ?? []).some((p) => !p.proved)) over++;
+      }
+    }
+    // About a third of sittings have a side overreach (TUNING.bench.charge.overreach, per side).
+    expect(over / sittings).toBeGreaterThan(0.2);
+    expect(over / sittings).toBeLessThan(0.8);
+  });
+
+  it('turns the charge into grounds of appeal, a misdirection on reasonable doubt never only slight', () => {
+    let grounds = 0;
+    for (const c of juries) {
+      for (const seed of ['g1', 'g2']) {
+        const s = toCharge(c, seed);
+        s.charge([...needed(c, s.trial.state)].filter((x) => x !== 'burden').concat('wrong-likely'));
+        const a = s.state.appeal;
+        if (!a || a.appellant !== 'defence') continue;
+        const errs = s.errors();
+        for (const g of a.grounds) {
+          const e = errs[g.error]!;
+          if (e.kind === 'charge-missing' || e.kind === 'charge-wrong') {
+            grounds++;
+            expect(['material', 'decisive'], c.id).toContain(g.strength);
+            expect(g.title).toMatch(/charge to the jury left out|jury was wrongly told/);
+          }
+        }
+      }
+    }
+    expect(grounds).toBeGreaterThan(5);
+  });
+
+  it('checks the charge it is given', () => {
+    const c = juries[0]!;
+    const s = toCharge(c, 'check');
+    expect(() => s.charge(['burden', 'burden'])).toThrow('once');
+    expect(() => s.charge(['made-up' as InstructionId])).toThrow('on offer');
+    if (!c.lesser) expect(() => s.charge(['lesser'])).toThrow('on offer');
+    s.charge(['burden', 'elements']);
+    expect(() => s.charge(['burden'])).toThrow('No jury to charge');
+  });
+
+  it('judge bots: a careful judge charges nearly every jury right, a random one rarely', () => {
+    const tally = (policy: 'careful' | 'random'): number => {
+      let right = 0;
+      let n = 0;
+      for (const c of juries) {
+        const s = sitCase(c, 'bots', policy);
+        const sc = s.state.score!;
+        n++;
+        if (sc.chargeGiven === sc.charge && sc.chargeWrong === 0) right++;
+      }
+      return right / n;
+    };
+    expect(tally('careful')).toBeGreaterThan(0.6);
+    expect(tally('random')).toBeLessThan(0.2);
   });
 });

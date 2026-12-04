@@ -424,7 +424,7 @@ and every case can still be replayed for practice.
 ## Bench mode (being built)
 
 The player as judge (`game/rules/bench.ts`, plan `docs/BENCH.md`). Steps 1
-and 2 of the plan are in the engine, with no screens yet:
+to 3 of the plan are in the engine, with no screens yet:
 
 - **A sitting.** Any trial case (not the Court of Appeal hearings yet) can
   be sat from the bench. AI counsel take both tables: the case's own
@@ -471,7 +471,47 @@ and 2 of the plan are in the engine, with no screens yet:
   out (with any evidence errors undone). If that changes the result, the
   ground is decisive when the board sits 15 or more points from the bar,
   material when closer; a finding the evidence still supports makes a bad
-  reason slight. A jury trial skips the findings: the jury decides.
+  reason slight. A jury trial skips the findings: the judge charges the jury.
+- **A jury: the charge.** In a criminal jury trial the trial stops after
+  the closings (prompt `charge`). The judge builds the charge (`charge`)
+  from the list `instructions()` offers in a seeded order
+  (`game/rules/charge.ts`): the burden of proof, what the Crown must prove
+  (each issue's question), the lesser offence (only when the case has one),
+  what counsel say is not evidence, an earlier statement that differs from
+  the testimony, the accused's right not to testify, the accused's
+  evidence, and three that sound right but are wrong ("if it is likely,
+  you may convict", "why the accused didn't explain", "which story you
+  prefer"). The trial needs the burden and the elements always, the lesser
+  offence when there is one, "not evidence" when counsel made a closing
+  point the record didn't bear out, the earlier-statement limit when a
+  witness was impeached, and the instruction on silence or on the
+  accused's evidence, depending on whether the accused testified. In front
+  of the bench each side overreaches in closing 35% of the time: it adds
+  one point it can't support, which backfires as usual. Instructions the
+  trial didn't need are harmless surplus. The jury heard the trial as
+  always; the charge decides what each bloc makes of it, on a copy
+  (`TUNING.bench.charge`):
+  - no burden of proof: the bar drops 8; "if it is likely": 12 more;
+  - no elements: every bloc leans 4 toward the Crown; no word on silence
+    when the accused didn't testify: 3; "why didn't the accused explain": 5;
+  - no instruction on the accused's evidence: the blocs lose 30% of what
+    they took from it; "which story you prefer": 45%;
+  - no earlier-statement limit: each impeachment counts again at half, as
+    proof of what happened;
+  - no "not evidence": a point counsel couldn't support sways the blocs
+    instead of backfiring;
+  - no lesser offence: a bloc that would have found it convicts when every
+    issue is within 10 of the bar, and acquits otherwise.
+
+  A proper charge changes nothing. Each needed instruction left out, and
+  each wrong one given, is an error against the side that would have done
+  better with it put right (if neither, most gaps lean against the
+  accused, "not evidence" against the side that didn't overreach, the
+  earlier-statement limit against the side whose witness was impeached).
+  On appeal the jury decides again with the error put right: decisive if
+  the result changes, material if any bloc's vote moves toward the
+  appellant, slight otherwise. A misdirection on reasonable doubt (no
+  burden, or "if it is likely") is never only slight.
 - **The appeal.** The losing side appeals on the judge's errors against it,
   strongest first. Each is weighed as in a career appeal: undo it (take the
   answer back out, or put the kept-out answer back in), decide again, and
@@ -481,8 +521,9 @@ and 2 of the plan are in the engine, with no screens yet:
 - **The score.** The judgment stands (no appeal: full points), stands with
   a harmless error noted (60%) or is overturned (0), times difficulty as in
   the career. Plus rulings right out of rulings made, objections and
-  motions apiece, and judge alone the findings the board bears out and the
-  reasons that rest on the evidence.
+  motions apiece, judge alone the findings the board bears out and the
+  reasons that rest on the evidence, and with a jury the needed
+  instructions given and the wrong ones given.
 - **Judge bots.** `node tools/bench.ts --runs 20` sits every case with four
   judges (right 100%, 95%, 75% and 50% of the time) and prints how their
   judgments fare and how many rulings each trial asks for.

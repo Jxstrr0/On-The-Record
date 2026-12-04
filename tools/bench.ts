@@ -33,6 +33,8 @@ for (const policy of policies) {
   const tally = { standing: 0, harmless: 0, overturned: 0, rulings: 0, motions: 0, n: 0 };
   // Judge-alone trials on their own: how the findings and reasons fared.
   const alone = { n: 0, standing: 0, findings: 0, findingsRight: 0, reasons: 0, reasonsSound: 0 };
+  // Jury trials on their own: how the charge fared.
+  const jury = { n: 0, standing: 0, overturned: 0, clean: 0, need: 0, given: 0, wrong: 0 };
   for (const c of cases) {
     const per = { standing: 0, harmless: 0, overturned: 0, rulings: 0 };
     for (let i = 0; i < RUNS; i++) {
@@ -52,6 +54,15 @@ for (const policy of policies) {
         alone.reasons += sc.reasons;
         alone.reasonsSound += sc.reasonsSound;
       }
+      if (sc.charge) {
+        jury.n++;
+        if (sc.standing === 'standing') jury.standing++;
+        if (sc.standing === 'overturned') jury.overturned++;
+        if (sc.chargeGiven === sc.charge && !sc.chargeWrong) jury.clean++;
+        jury.need += sc.charge;
+        jury.given += sc.chargeGiven;
+        jury.wrong += sc.chargeWrong;
+      }
     }
     if (each) console.log(`  ${policy.padEnd(8)} ${c.id.padEnd(28)} stands ${pct(per.standing, RUNS)} overturned ${pct(per.overturned, RUNS)} rulings ${(per.rulings / RUNS).toFixed(1)}`);
   }
@@ -62,5 +73,9 @@ for (const policy of policies) {
   if (alone.n)
     console.log(
       `           judge alone: stands ${pct(alone.standing, alone.n)}, findings borne out ${pct(alone.findingsRight, alone.findings)}, reasons on the evidence ${pct(alone.reasonsSound, alone.reasons)}`,
+    );
+  if (jury.n)
+    console.log(
+      `           jury: stands ${pct(jury.standing, jury.n)}, overturned ${pct(jury.overturned, jury.n)}, charge without a slip ${pct(jury.clean, jury.n)}, needed instructions given ${pct(jury.given, jury.need)}, wrong ones per charge ${(jury.wrong / jury.n).toFixed(2)}`,
     );
 }

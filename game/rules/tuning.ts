@@ -260,6 +260,34 @@ export const TUNING = {
      * finding rests on 1 to `maxReasons` reasons.
      */
     findings: { close: 5, unreasonable: 15, maxReasons: 2 },
+    /**
+     * The jury charge (docs/BENCH.md section 5, game/rules/charge.ts). What a
+     * gap or a wrong instruction does to the jury: points off the bar with no
+     * burden of proof (`noBurden`) or "if it is likely, convict" (`likely`);
+     * lean toward the Crown with no elements (`elements`), no word on the
+     * accused's silence (`silence`) or the wrong one (`silenceWrong`); the
+     * share of the accused's evidence lost with no instruction on it
+     * (`account`) or "which story you prefer" (`preferWrong`); the share of an
+     * impeachment taken as proof with no limit on it (`prior`); how far an
+     * unproved closing point sways a jury told nothing (`sway`, on top of
+     * undoing its backfire). With no lesser offence left to them, a bloc that
+     * would have found the lesser convicts when every issue is within
+     * `compromise` of the bar, and acquits otherwise. In bench closings each
+     * side makes one point the record doesn't bear out with `overreach`.
+     */
+    charge: {
+      noBurden: 8,
+      likely: 12,
+      elements: 4,
+      silence: 3,
+      silenceWrong: 5,
+      account: 0.3,
+      preferWrong: 0.45,
+      prior: 0.5,
+      sway: 0.5,
+      compromise: 10,
+      overreach: 0.35,
+    },
   },
 
   /** Record points = difficulty x this x the outcome's weight. */

@@ -8,10 +8,11 @@
 
 import { chooseOpponentAction, chooseOpponentThemes, opponentAnswer, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
 import { hasPanel, seatPanel } from './panel.ts';
-import { Rng, type RngState } from './rng.ts';
+import { Rng, stream, type RngState } from './rng.ts';
 import { GROUNDS, REASON, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, verdictFromFindings, type Verdict } from './verdict.ts';
+import { chargeJury, type InstructionId, type PointMade } from './charge.ts';
 import { cueText, hasJury, hear, initJury, react, type JuryCue, type JuryEvent, type JuryState } from './jury.ts';
 import type { CaseFile, CounselStyle, CrossLine, Effects, Emotion, Evidence, Ground, Motion, PanelAnswer, PanelQuestion, Party, Prep, Requires, Testimony, Theme, Witness } from './types.ts';
 
@@ -134,6 +135,10 @@ export interface BenchState {
   chair: CounselStyle;
   /** Every objection the judge ruled on, in order. */
   rulings: BenchRuling[];
+  /** Every closing point counsel made, and whether the record bore it out (for the jury charge). */
+  points?: PointMade[];
+  /** The instructions the judge gave the jury (game/rules/charge.ts). */
+  charge?: InstructionId[];
 }
 
 export interface BenchRuling {
@@ -174,7 +179,7 @@ export type Action =
   /** Bench mode: the judge rules on the objection in front of them. */
   | { type: 'rule'; sustain: boolean };
 
-export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'findings' | 'done';
+export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'findings' | 'charge' | 'done';
 
 export interface Choice {
   action: Action;
@@ -491,8 +496,10 @@ export class Trial {
     if (s.verdict) return 'done';
     if (s.bench) {
       if (s.pending?.ground) return 'ruling';
-      // A judge-alone trial from the bench: the evidence is in and the player decides.
-      return s.phase === 'verdict' ? 'findings' : 'done';
+      // The evidence is in: from the bench, the player decides a judge-alone
+      // trial, or charges the jury, which then decides.
+      if (s.phase !== 'verdict') return 'done';
+      return this.chargesJury ? 'charge' : 'findings';
     }
     if (s.pending) return 'objection';
     if (s.question) return 'question';
@@ -557,6 +564,7 @@ export class Trial {
         break;
       }
       case 'findings': // made on the sitting (game/rules/bench.ts), not as a trial action
+      case 'charge': // likewise
       case 'done':
         break;
     }
@@ -697,7 +705,7 @@ export class Trial {
         for (const party of order) {
           if (s.closed[party]) continue;
           if (this.isYou(party)) return this.sync();
-          this.close(party, opponentClosing(this, party));
+          this.close(party, this.benchOverreach(party, opponentClosing(this, party)));
           progressed = true;
           break;
         }
@@ -1128,6 +1136,7 @@ export class Trial {
       if (pt.lines?.length) for (const lid of pt.lines) this.line(lid);
       else this.say(this.speakerFor(party), pt.label);
       const proved = this.supported(party, pt.needs);
+      s.bench?.points?.push({ party, id: pt.id, proved });
       this.juryEvent({ kind: 'closing', by: party, issue: pt.issue, proved });
       if (proved) {
         const bonus = themeIssues.has(pt.issue) ? TUNING.themeBonus : 1;
@@ -1190,11 +1199,49 @@ export class Trial {
   private finishTrial(): void {
     const s = this.state;
     s.phase = 'verdict';
-    // From the bench, a judge-alone trial waits for the player's findings
-    // (game/rules/bench.ts); a jury still decides on its own.
-    if (s.bench && this.c.verdictBy === 'judge') return;
+    // From the bench, a judge-alone trial waits for the player's findings and
+    // a jury for the player's charge (game/rules/bench.ts). Anything else
+    // decides on its own.
+    if (s.bench && (this.c.verdictBy === 'judge' || this.chargesJury)) return;
     s.verdict = decideVerdict(this.c, s.proof, s.jury);
     this.announce();
+  }
+
+  /** A criminal jury from the bench: the player charges it before it decides. */
+  private get chargesJury(): boolean {
+    return !!this.state.bench && !!this.state.jury && hasJury(this.c) && !this.panel && this.c.kind === 'criminal';
+  }
+
+  /**
+   * In front of the player's bench, counsel sometimes push a closing point
+   * the record doesn't bear out: it backfires as usual, and the judge should
+   * tell a jury that what counsel say is not evidence (game/rules/charge.ts).
+   */
+  private benchOverreach(party: Party, ids: string[]): string[] {
+    const s = this.state;
+    if (!s.bench || this.panel) return ids;
+    s.bench.points ??= [];
+    const rng = stream(s.seed, `bench-overreach:${party}`);
+    if (!rng.chance(TUNING.bench.charge.overreach)) return ids;
+    const pool = this.c.closing.filter((pt) => pt.party === party && !ids.includes(pt.id) && !this.supported(party, pt.needs));
+    return pool.length ? [...ids, rng.pick(pool).id] : ids;
+  }
+
+  /**
+   * Bench mode, a jury trial: the player's charge. The jury heard the trial
+   * as always; the charge decides what each bloc makes of it
+   * (game/rules/charge.ts), and then the jury decides. The sitting checks the
+   * charge and keeps the errors (game/rules/bench.ts).
+   */
+  charge(given: readonly InstructionId[]): Verdict {
+    if (this.prompt !== 'charge') throw new Error('No jury to charge now');
+    const s = this.state;
+    const bench = s.bench as BenchState;
+    bench.charge = [...new Set(given)];
+    const charged = chargeJury(this.c, s, s.jury as JuryState, bench.charge);
+    s.verdict = decideVerdict(this.c, s.proof, charged.jury, charged.vote);
+    this.announce();
+    return s.verdict;
   }
 
   /**
