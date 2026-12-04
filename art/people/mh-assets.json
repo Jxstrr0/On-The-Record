@@ -1,5 +1,5 @@
 {
-  "_note": "Clothes and hair from the MakeHuman community asset repository (makehumancommunity.org), every one CC0, used by art/people/makehuman.py: a cast.json makehuman entry's \"clothes\" and \"hair\" can name these as well as MPFB's own. Downloaded once into the git-ignored cache. \"part\" says what a pool body's colours do to it: a top or bottom takes the character's colour, a suit, a coat and shoes keep their own (a coat, such as a lab coat or overalls, is worn over the top and bottom); \"hair\" items are hair styles. Add one by its node id (nid) from the repository's assets.json; keep only CC0 ones, and add a line to CREDITS.md. \"alias\" gives a downloaded file a second name, for a material that asks for a file under another name than the one uploaded.",
+  "_note": "Clothes and hair from the MakeHuman community asset repository (makehumancommunity.org), every one CC0, used by art/people/makehuman.py: a cast.json makehuman entry's \"clothes\" and \"hair\" can name these as well as MPFB's own. Downloaded once into the git-ignored cache. \"part\" says what a pool body's colours do to it: a top or bottom takes the character's colour, a suit, a coat and shoes keep their own (a coat, such as a lab coat or overalls, is worn over the top and bottom); \"hair\" items are hair styles. Add one by its node id (nid) from the repository's assets.json; CC0 first, CC BY only with its credit line, and add a line to CREDITS.md. \"alias\" gives a downloaded file a second name, for a material that asks for a file under another name than the one uploaded.",
   "assets": {
     "suit_tie": {
       "nid": 1265,
@@ -416,6 +416,72 @@
         "http://files.makehumancommunity.org/sites/default/files/clothes/1968/1134220730/ShadesTex-PINK.png"
       ],
       "part": "bottom"
+    },
+    "beard": {
+      "nid": 3658,
+      "title": "Beard",
+      "author": "WojackOWL",
+      "licence": "CC BY",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/321516561/Beard_Short.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/1598481587/Beard_Short.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/2017659256/Beard_Short.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/1785864276/BHL_FacialHair_Test_BaseColor_Alpha.png"
+      ],
+      "part": "beard"
+    },
+    "goatee": {
+      "nid": 3656,
+      "title": "Goatee",
+      "author": "WojackOWL",
+      "licence": "CC BY",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/1093366682/Goatee.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/506480573/Goatee.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/1255926031/Goatee.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/781251483/BHL_FacialHair_Test_BaseColor_Alpha.png"
+      ],
+      "part": "beard"
+    },
+    "fade": {
+      "nid": 3662,
+      "title": "Low Taper Fade",
+      "author": "WojackOWL",
+      "licence": "CC BY",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/637327043/Low_Fade.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/707505309/Low_Fade.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/150356027/Low_Fade.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/703291410/BHL_AfroHairB_Test_BaseColor_Alpha.png"
+      ],
+      "part": "hair"
+    },
+    "afro_ponytail": {
+      "nid": 3639,
+      "title": "Afro Hair - Ponytail",
+      "author": "WojackOWL",
+      "licence": "CC BY",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/721073561/AfroPonytail.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/1986959198/AfroPonytail.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/164633265/BlenderHairCards_Afro_Normal.png",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/1537051405/AfroPonytail.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/8124/156301799/BlenderHairCards_Afro_BaseColor.png"
+      ],
+      "part": "hair"
+    },
+    "glasses": {
+      "nid": 928,
+      "title": "Optical Glasses",
+      "author": "kwnet_at",
+      "licence": "CC0",
+      "files": [
+        "http://files.makehumancommunity.org/sites/default/files/clothes/2539/1832730329/m_opticals01.obj",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/2539/1245081544/m_opticals01.mhmat",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/2539/605384774/m_opticals01.mhclo",
+        "http://files.makehumancommunity.org/sites/default/files/clothes/2539/137696250/m_opticals01.png"
+      ],
+      "part": "glasses"
     }
   }
 }

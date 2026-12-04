@@ -151,11 +151,13 @@ async function packPerson(id) {
   );
   await io.write(path.join(OUT, 'people', `${id}.glb`), doc);
   await copyFile(path.join(RAW, 'people', `${id}.json`), path.join(OUT, 'people', `${id}.json`));
-  // A pool body's clothes and hair mask (art/people/looks.py), as it is.
-  const looks = raw.looks;
-  if (!looks?.mask) return [`people/${id}.glb`]; // MakeHuman pool bodies need no mask
-  await copyFile(path.join(RAW, 'people', looks.mask), path.join(OUT, 'people', looks.mask));
-  return [`people/${id}.glb`, `people/${looks.mask}`];
+  // A pool body's clothes and hair mask (art/people/looks.py), or a player
+  // look's scalp and beard mask (makehuman.py player_looks), as it is.
+  // MakeHuman pool bodies need no mask.
+  const extra = raw.looks?.mask ?? raw.looks?.player?.scalp;
+  if (!extra) return [`people/${id}.glb`];
+  await copyFile(path.join(RAW, 'people', extra), path.join(OUT, 'people', extra));
+  return [`people/${id}.glb`, `people/${extra}`];
 }
 
 const only = new Set(process.argv.slice(2));

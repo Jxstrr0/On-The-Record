@@ -33,17 +33,36 @@ export interface LooksManifest {
   materials?: { body: string; head: string; hair?: string };
   /** A MakeHuman pool body (art/people/makehuman.py): every garment is its
    *  own material, so each region is a list of whole materials, no mask */
-  parts?: { top?: string[]; bottom?: string[]; hair?: string[]; brows?: string[] };
+  parts?: { top?: string[]; bottom?: string[]; hair?: string[]; brows?: string[]; beard?: string[] };
   /** each region's average linear brightness in the original texture; a
    *  region that's missing can't change colour */
-  lum: { top?: number; collar?: number; bottom?: number; hair?: number; backHair?: number; hairCards?: number; brows?: number };
+  lum: { top?: number; collar?: number; bottom?: number; hair?: number; backHair?: number; hairCards?: number; brows?: number; beard?: number };
+  /** A player look (makehuman.py player_looks): the player can change its
+   *  hair colour and skin tone and take its beard off (dressPlayer). */
+  player?: PlayerLooks;
 }
 
-/** A character's clothes and hair, as #rrggbb (art/people/casting.json). */
+export interface PlayerLooks {
+  /** <id>_scalp.png over the skin texture: red where hair covers the skin,
+   *  green where the beard does; the game paints those in their colour */
+  scalp: string;
+  /** the skin texture's average colour, linear RGB, bare skin only */
+  skin: [number, number, number];
+  /** the hair and beard colours it was built with */
+  hair: string;
+  beard?: string;
+  /** it has a beard, but goes without one unless the player turns it on */
+  beardOff?: boolean;
+}
+
+/** A character's clothes and hair, as #rrggbb (art/people/casting.json).
+ *  A player look also takes a skin tone and whether the beard shows. */
 export interface Look {
   top?: string;
   bottom?: string;
   hair?: string;
+  skin?: string;
+  beard?: boolean;
 }
 
 /** How high a seated person's hip joint is above the floor, at most. */
@@ -191,7 +210,9 @@ export class Person {
   }
 
   /** Load a person. A pool body (one with a looks mask) can be dressed as a
-   *  particular character: their top, bottom and hair colours. */
+   *  particular character: their top, bottom and hair colours. A player
+   *  look is always dressed (its scalp is painted in the game), in the
+   *  player's own hair colour, skin tone and beard if given. */
   static async load(loader: GLTFLoader, dir: string, id: string, look?: Look): Promise<Person> {
     const manifest = (await fetch(`${dir}people/${id}.json`).then((r) => {
       if (!r.ok) throw new Error(`No 3D person "${id}"`);
@@ -199,7 +220,7 @@ export class Person {
     })) as PersonManifest;
     const gltf = await loader.loadAsync(`${dir}people/${manifest.glb}`);
     const person = new Person(id, gltf, manifest);
-    if (look && manifest.looks) person.mask = await dressPerson(person.body, dir, manifest.looks, look);
+    if (manifest.looks && (look || manifest.looks.player)) person.mask = await dressPerson(person.body, dir, manifest.looks, look ?? {});
     return person;
   }
 
@@ -544,6 +565,8 @@ export class Person {
  *  there was nothing to change or the mask didn't load (they keep the
  *  body's own clothes, which is fine). */
 export async function dressPerson(root: THREE.Object3D, dir: string, looks: LooksManifest, look: Look): Promise<THREE.Texture | null> {
+  // a player look is always dressed: the game paints its scalp
+  if (looks.player) return dressPlayer(root, dir, looks, looks.player, look);
   if (!look.top && !look.bottom && !look.hair) return null;
   if (looks.parts) {
     dressParts(root, looks.parts, looks.lum, look);
@@ -582,6 +605,8 @@ float lookShade(vec3 c, float avg, float k) {
 }
 `;
 const CLOTH_K = '0.85';
+/** Skin keeps nearly all its light and shade when moved to another tone. */
+const SKIN_K = '0.9';
 const HAIR_K = '0.8';
 /** Hair reads lighter on the model than its swatch (the cards catch the
  *  light), so it's painted a little darker. */
@@ -676,6 +701,100 @@ function dressWhole(m: THREE.MeshStandardMaterial, avg: number, hex: string, k: 
   };
   m.customProgramCacheKey = () => `look-whole-${k}`;
   m.needsUpdate = true;
+}
+
+/** A player look (makehuman.py player_looks): the skin moved to the chosen
+ *  tone, the skin under the hair and beard painted their colour (the
+ *  strands are cut off sharply, so bare skin between them would show), the
+ *  hair, brows and beard recoloured, and the beard shown or hidden. Returns
+ *  the scalp mask, for dispose(). Without the mask the skin is left as it
+ *  is (the hair still shows; only its gaps look thinner). */
+async function dressPlayer(root: THREE.Object3D, dir: string, looks: LooksManifest, player: PlayerLooks, look: Look): Promise<THREE.Texture | null> {
+  const hair = look.hair ?? player.hair;
+  // the beard follows a new hair colour; otherwise its own
+  const beardHex = look.hair ?? player.beard ?? player.hair;
+  const beardOn = !!looks.parts?.beard && (look.beard ?? !player.beardOff);
+  if (look.hair && looks.parts) {
+    const p = looks.parts;
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const m = mesh.material as THREE.MeshStandardMaterial;
+      if (p.hair?.includes(m.name) && looks.lum.hair) dressWhole(m, looks.lum.hair, hair, HAIR_K, HAIR_GAIN);
+      else if (p.brows?.includes(m.name) && looks.lum.brows) dressWhole(m, looks.lum.brows, hair, HAIR_K, HAIR_GAIN * 0.85);
+      else if (p.beard?.includes(m.name) && looks.lum.beard) dressWhole(m, looks.lum.beard, beardHex, HAIR_K, HAIR_GAIN);
+    });
+  }
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh && looks.parts?.beard?.includes((mesh.material as THREE.Material).name)) mesh.visible = beardOn;
+  });
+  const scalp = await new THREE.TextureLoader().loadAsync(`${dir}people/${player.scalp}`).catch(() => null);
+  const skinTone = look.skin ? new THREE.Color(look.skin) : null;
+  if (!scalp && !skinTone) return null;
+  if (scalp) {
+    scalp.flipY = false; // the same UV layout as the glTF's own textures
+    scalp.colorSpace = THREE.NoColorSpace;
+    scalp.generateMipmaps = false;
+    scalp.minFilter = THREE.LinearFilter;
+  }
+  // painted as the build would (makehuman.py: 0.75 of the colour, in sRGB)
+  const paint = (hex: string) => {
+    const srgb = new THREE.Color(hex).getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace);
+    return new THREE.Color().setRGB(srgb.r * 0.75, srgb.g * 0.75, srgb.b * 0.75, THREE.SRGBColorSpace);
+  };
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const m = mesh.material as THREE.MeshStandardMaterial;
+    if (m.name !== 'skin' || m.userData.dressed) return;
+    m.userData.dressed = true;
+    const uniforms = {
+      lookScalp: { value: scalp },
+      lookScalpOn: { value: new THREE.Vector2(scalp ? 1 : 0, scalp && beardOn ? 1 : 0) },
+      lookHair: { value: paint(hair) },
+      lookBeard: { value: paint(beardHex) },
+      lookSkin: { value: skinTone ?? new THREE.Color() },
+      lookSkinAvg: { value: new THREE.Vector3(...player.skin) },
+      lookSkinOn: { value: skinTone ? 1 : 0 },
+    };
+    m.userData.look = uniforms;
+    m.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+uniform sampler2D lookScalp;
+uniform vec2 lookScalpOn;
+uniform vec3 lookHair, lookBeard, lookSkin, lookSkinAvg;
+uniform float lookSkinOn;
+${SHADE}`,
+        )
+        .replace(
+          '#include <map_fragment>',
+          `#include <map_fragment>
+{
+  vec3 c = diffuseColor.rgb;
+  if (lookSkinOn > 0.5) {
+    // the new tone at the skin's own light and dark, keeping some of its
+    // hue changes (lips, cheeks, knuckles) relative to its average
+    float la = max(dot(lookSkinAvg, vec3(${LUMA})), 1e-4);
+    float lc = max(dot(c, vec3(${LUMA})), 1e-5);
+    vec3 hue = clamp((c / lc) / (lookSkinAvg / la), 0.6, 1.6);
+    c = lookSkin * lookShade(c, la, ${SKIN_K}) * mix(vec3(1.0), hue, 0.6);
+  }
+  vec2 s = texture2D(lookScalp, clamp(vMapUv, 0.0, 1.0)).rg * lookScalpOn;
+  c = mix(c, lookHair, s.r);
+  c = mix(c, lookBeard, s.g);
+  diffuseColor.rgb = c;
+}`,
+        );
+    };
+    m.customProgramCacheKey = () => 'look-player';
+    m.needsUpdate = true;
+  });
+  return scalp;
 }
 
 export type Reaction = 'lean-in' | 'restless' | 'notes' | 'frown' | 'nod';

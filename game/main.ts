@@ -505,6 +505,9 @@ function sit(id: string, fresh: boolean): void {
 // ?proof=1 opens the 3D pipeline test instead (loaded only when asked for).
 if (app && new URLSearchParams(location.search).has('proof')) {
   void import('./render/proof.ts').then((m) => m.startProof(app));
+} else if (app && new URLSearchParams(location.search).has('lookshot')) {
+  // the look picker's 3D view alone, for its pictures (tools/look-shots.cjs)
+  void import('./render/look-preview.ts').then((m) => m.startLookShot(app));
 } else {
   home();
 }

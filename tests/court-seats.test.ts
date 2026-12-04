@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { benchSeats, courtRoom, courtSeats, jurySeats, robedCourt } from '../game/ui/court-stage.ts';
+import { PLAYER_LOOKS } from '../game/looks.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import type { CaseFile } from '../game/rules/types.ts';
 import type { Casting } from '../game/casting.ts';
@@ -202,6 +203,20 @@ describe('courtSeats', () => {
       const opponent = c.counsel.opponent;
       expect(robed.has(opponent), `${dir} counsel ${opponent}`).toBe(true);
     }
-    expect(robed.has('player_a') && robed.has('player_b')).toBe(true);
+    for (const l of PLAYER_LOOKS) expect(robed.has(l.id), `player look ${l.id}`).toBe(true);
+  });
+
+  it("puts the player's own hair, skin and beard on their own look, at the table or on the bench", () => {
+    const c = d1 as unknown as CaseFile;
+    const mine = { hair: '#c4a46e', skin: '#66412c', beard: false };
+    const people = new Set([...everyone(c), 'player_c']);
+    const atTable = courtSeats(c, people, 'player_c', {}, [], [], undefined, mine);
+    expect(atTable.find((s) => s.castId === 'player')).toEqual({ castId: 'player', person: 'player_c', mark: 'defence', look: mine });
+    // on the bench: the judge's seat wears it; the counsel in the player's chair wears an original look as it comes
+    const bench = courtSeats(c, people, 'player_b', {}, [], [], 'player_c', mine);
+    expect(bench.find((s) => s.mark === 'judge')).toMatchObject({ person: 'player_c', look: mine });
+    expect(bench.find((s) => s.castId === 'player')?.look).toBeUndefined();
+    // nothing changed: no look at all, so the body comes as built
+    expect(courtSeats(c, people, 'player_c').find((s) => s.castId === 'player')?.look).toBeUndefined();
   });
 });
