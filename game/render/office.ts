@@ -45,6 +45,12 @@ type Cam = RoomCamera & { aspect?: number };
 /** The stage 4 shots that look at the staff's desks. */
 const STAFF_SHOTS = new Set(['staff', 'reception', 'door']);
 
+/** The shot that looks at the firm's name on the reception wall, and how
+ *  far it may back away (metres) so the whole sign fits a narrow phone
+ *  screen: it backs into the open floor, which is clear for about 2 m. */
+const SIGN_SHOT = 'reception';
+const SIGN_BACK_MAX = 1.8;
+
 const OUTCOME_TEXT = { win: 'WON', partial: 'PARTIAL', loss: 'LOST' } as const;
 
 export class OfficeView {
@@ -140,9 +146,8 @@ export class OfficeView {
     this.from.pos.copy(this.camera.position);
     this.from.target.copy(this.target);
     this.from.fov = this.camera.fov;
-    this.to.pos.set(...c.position);
-    this.to.target.set(...c.target);
     this.to.fov = this.fovFor(c);
+    this.placeFor(c);
     this.glide = cut || this.reduced ? 1 : 0;
     if (this.glide === 1) this.apply(1);
     // walking over to the staff: they look up
@@ -389,6 +394,30 @@ export class OfficeView {
     return THREE.MathUtils.radToDeg(this.lift > 0 ? 2 * Math.atan(Math.tan(fov / 2) * (1 + this.lift)) : fov);
   }
 
+  /**
+   * Where the camera stands for a shot: where the manifest puts it, except
+   * that the reception shot steps straight back (keeping its aim) when the
+   * screen is too narrow to show the whole sign, so a long firm name isn't
+   * cut off at the sides on a phone. Call after `to.fov` is set.
+   */
+  private placeFor(c: Cam): void {
+    this.to.pos.set(...c.position);
+    this.to.target.set(...c.target);
+    const spec = this.manifest.sign;
+    if (c.name !== SIGN_SHOT || !spec) return;
+    const w = this.el.clientWidth || 1;
+    const h = this.el.clientHeight || 1;
+    // half the visible width, per metre away (the lift makes the virtual
+    // screen taller than what's shown; `to.fov` spans that taller screen)
+    const across = Math.tan(THREE.MathUtils.degToRad(this.to.fov) / 2) * (w / (h * (1 + this.lift)));
+    const dir = this.to.target.clone().sub(this.to.pos).normalize();
+    const away = new THREE.Vector3(...spec.centre).sub(this.to.pos).dot(dir);
+    // the sign's half width plus a little room either side
+    const need = (spec.width / 2) * 1.05;
+    const back = Math.min(SIGN_BACK_MAX, Math.max(0, need / across - away));
+    this.to.pos.addScaledVector(dir, -back);
+  }
+
   private fit(): void {
     const w = this.el.clientWidth || 1;
     const h = this.el.clientHeight || 1;
@@ -402,6 +431,7 @@ export class OfficeView {
     this.dirty = true;
     if (this.shot) {
       this.to.fov = this.fovFor(this.shot);
+      this.placeFor(this.shot);
       if (this.glide >= 1) this.apply(1);
     }
     this.camera.updateProjectionMatrix();
@@ -465,7 +495,8 @@ export class OfficeView {
 }
 
 /** The firm's name as raised bronze letters: the name as large as fits on
- *  one line, a rule, and "Barristers & Solicitors" in small capitals. */
+ *  one line (or two, for a long name), a rule, and "Barristers & Solicitors"
+ *  in small capitals. */
 function signMaterial(name: string, aspect: number): THREE.MeshStandardMaterial {
   const w = 2048;
   const h = Math.round(w / aspect);
@@ -476,20 +507,39 @@ function signMaterial(name: string, aspect: number): THREE.MeshStandardMaterial 
   if (g) {
     g.textAlign = 'center';
     g.textBaseline = 'alphabetic';
-    let size = Math.round(h * 0.52);
     const font = (px: number) => `600 ${px}px "Space Grotesk", system-ui, sans-serif`;
-    g.font = font(size);
-    // shrink a long name to fit the wall
-    while (size > 40 && g.measureText(name).width > w * 0.94) {
-      size -= 4;
+    // the biggest size (from `start`, at most) at which every line fits the wall
+    const fit = (lines: string[], start: number): number => {
+      let size = start;
       g.font = font(size);
+      while (size > 40 && Math.max(...lines.map((l) => g.measureText(l).width)) > w * 0.94) {
+        size -= 4;
+        g.font = font(size);
+      }
+      return size;
+    };
+    let lines = [name];
+    let size = fit(lines, Math.round(h * 0.52));
+    // a long name that would end up small reads better on two lines: break
+    // at the space nearest the middle
+    const two = Math.round(h * 0.3);
+    const spaces = [...name.matchAll(/ /g)].map((m) => m.index);
+    if (size < two && spaces.length) {
+      const at = spaces.reduce((a, b) => (Math.abs(b - name.length / 2) < Math.abs(a - name.length / 2) ? b : a));
+      const split = [name.slice(0, at), name.slice(at + 1)];
+      const size2 = fit(split, two);
+      if (size2 > size) [lines, size] = [split, size2];
     }
+    g.font = font(size);
     const base = h * 0.6;
-    // a dark edge under the letters reads as depth on the stone
-    g.fillStyle = 'rgba(40, 28, 16, 0.55)';
-    g.fillText(name, w / 2 + 4, base + 5);
-    g.fillStyle = '#8a6a43';
-    g.fillText(name, w / 2, base);
+    lines.forEach((line, i) => {
+      const y = base - (lines.length - 1 - i) * size * 1.05;
+      // a dark edge under the letters reads as depth on the stone
+      g.fillStyle = 'rgba(40, 28, 16, 0.55)';
+      g.fillText(line, w / 2 + 4, y + 5);
+      g.fillStyle = '#8a6a43';
+      g.fillText(line, w / 2, y);
+    });
     g.fillRect(w * 0.38, h * 0.71, w * 0.24, Math.max(3, h * 0.012));
     g.font = `500 ${Math.round(h * 0.12)}px "Space Grotesk", system-ui, sans-serif`;
     if ('letterSpacing' in g) (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${Math.round(h * 0.03)}px`;
