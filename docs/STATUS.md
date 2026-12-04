@@ -56,6 +56,24 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   lids), and eyes the clip holds still no longer spin when they look at
   someone.
 
+- **4 December 2026, 0.83.0.0.** The trial's numbers made clear (Kelbo
+  found AP and points confusing: they seemed to jump at random, in separate
+  tallies). AP is now **actions**: a row of dots under your move, filled for
+  what's left in this part of the trial, with each move's cost on its button
+  ("1 action"). When a part starts (each side's case, then closing) the
+  subtitle says how many fresh actions it brings and why ("3, plus 2 for
+  each of 2 witnesses, plus 1 for the judge's patience") and that left-overs
+  don't carry over. The issue meters and the patience pill now move in step
+  with the line that moved them, not all at once when you tap, with a
+  "+6" beside the number and chips under the line ("▲ Identity +8 · bad for
+  you", "Patience −7 · objection overruled"). The Board drawer has "How the
+  numbers work" for actions, issues, patience and record points. Closing
+  "points" are now "arguments". The verdict shows what the case paid
+  (Record points: Win 10 · Partial 4 · Loss 0, yours ticked), and the offer
+  says its record points against a win. The rules log a `budget` on each
+  phase and a `tally` entry for every patience change; nothing else in the
+  rules changed.
+
 - **4 December 2026, 0.82.0.0.** Menus over 3D: the verdict, the last
   screen in the plan. After a trial the courtroom stays behind the result
   with the camera held on the judge; after a deal or a withdrawn charge it's
