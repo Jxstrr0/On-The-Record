@@ -424,7 +424,7 @@ and every case can still be replayed for practice.
 ## Bench mode (being built)
 
 The player as judge (`game/rules/bench.ts`, plan `docs/BENCH.md`). Steps 1
-to 4 of the plan are in the engine, with no screens yet:
+to 5 of the plan are in the engine, with no screens yet:
 
 - **A sitting.** Any trial case (not the Court of Appeal hearings yet) can
   be sat from the bench. AI counsel take both tables: the case's own
@@ -549,6 +549,20 @@ to 4 of the plan are in the engine, with no screens yet:
   motions apiece, judge alone the findings the board bears out and the
   reasons that rest on the evidence, with a jury the needed instructions
   given and the wrong ones given, and the moments to step in called right.
+- **The bench career** (`game/rules/benchcareer.ts`). It opens once the
+  lawyer's career is over, whatever its ending, and starts in Provincial
+  Court: all 32 stage 1 and 2 cases from both paths, the two paths taking
+  turns, ending on the Crown path's stage 2 make-or-break. Then the Court
+  of King's Bench: every stage 3 and 4 trial (both files of each pair).
+  Then the Court of Appeal (its cases come in step 6). Promotion follows
+  the career's rules: half the points on offer, and the court's last case
+  upheld (standing, or upheld with a harmless error). Passed over, the
+  judge sits that court's second-chance files (stages 1 and 2, or 3), then
+  moves up late; never fired. A case counts the first time it's sat; later
+  sittings are practice. The bench record keeps each judgment's standing
+  and points, rulings right and the fairness count. It's saved in the
+  career as `bench` (record, the sitting in progress, sittings started),
+  tidied field by field like the rest of the save.
 - **Judge bots.** `node tools/bench.ts --runs 20` sits every case with four
   judges (right 100%, 95%, 75% and 50% of the time) and prints how their
   judgments fare and how many rulings each trial asks for.

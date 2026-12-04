@@ -369,7 +369,15 @@ Each step is its own pull request, merged on green:
    further under the targets (9 and 3 in 10); worth tuning with real
    players once the screens exist.
 5. The bench career: courts, promotion, saves, the appointment after the
-   ending.
+   ending. **Done (0.95.0.0)**, in the engine (`game/rules/benchcareer.ts`,
+   saved as `bench` in the career and tidied in `tidyCareer`; the rules in
+   `docs/TRIAL-RULES.md`, "Bench mode"). Provincial Court is the 32 stage 1
+   and 2 cases, the two paths taking turns; King's Bench is the 51 stage 3
+   and 4 trials; second-chance files are the same ones the career uses. The
+   appointment scene itself is writing (step 9); the engine only says when
+   the bench opens. With the judge bots, ten careers each: a careful judge
+   leaves Provincial Court on time 10 times in 10 and King's Bench 9; an
+   average judge 8 and 3; a random judge 2 and none, and moves up late.
 6. The Court of Appeal seat: the written appeals and appeals from other
    judges.
 7. Screens on the menus-over-3D layout (`docs/MENUS.md`): chambers, the bench

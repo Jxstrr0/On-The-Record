@@ -942,11 +942,19 @@ export type JudgePolicy = keyof typeof TUNING.bench.bots;
 
 /** Sit a whole case with a judge bot that makes the right call with its policy's chance. */
 export function sitCase(c: CaseFile, seed: string, policy: JudgePolicy, chair?: CounselStyle): BenchSitting {
-  const sitting = new BenchSitting(c, seed, undefined, chair ? { chair } : {});
+  return judgeSitting(new BenchSitting(c, seed, undefined, chair ? { chair } : {}), policy);
+}
+
+/** A judge bot sits a sitting to the end, from wherever it stands. */
+export function judgeSitting(sitting: BenchSitting, policy: JudgePolicy): BenchSitting {
+  const seed = sitting.state.seed;
   const rng = new Rng(`${seed}::judge::${policy}`);
   const call = (right: boolean): boolean => (rng.chance(TUNING.bench.bots[policy]) ? right : !right);
-  for (const m of sitting.unruled()) sitting.ruleMotion(m.id, call(backed(m)));
-  const t = sitting.startTrial();
+  if (sitting.state.stage === 'motions') {
+    for (const m of sitting.unruled()) sitting.ruleMotion(m.id, call(backed(m)));
+    sitting.startTrial();
+  }
+  const t = sitting.trial;
   for (let guard = 0; guard < 500 && t.prompt !== 'done'; guard++) {
     if (t.prompt === 'findings') {
       sitting.find(botFindings(sitting, rng, policy));
