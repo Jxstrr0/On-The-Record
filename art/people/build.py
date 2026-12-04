@@ -32,6 +32,9 @@ from mathutils import Matrix, Quaternion, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
 import kit  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from looks import make_looks  # noqa: E402
+
 ROOT = kit.ART.parent
 # Raw exports; tools/pack.mjs compresses them into public/proof/people/.
 OUT = kit.ART / "out" / "tmp" / "raw" / "people"
@@ -480,17 +483,19 @@ def main() -> None:
     people = {p["id"]: p for p in cast()}
     if args.all:
         for p in people.values():
-            build_person(p["id"], p["avatar"], p["sex"], args.tex, bool(p.get("background")), bool(p.get("robe")))
+            build_person(p["id"], p["avatar"], p["sex"], args.tex, bool(p.get("background")), bool(p.get("robe")), p.get("pool"))
         return
     entry = people.get(args.id, {})
     avatar = args.avatar or entry.get("avatar")
     sex = args.sex or entry.get("sex")
     if not avatar or not sex:
         raise SystemExit(f"{args.id} isn't in cast.json: pass --avatar and --sex")
-    build_person(args.id, avatar, sex, args.tex, bool(entry.get("background")), bool(entry.get("robe")))
+    build_person(args.id, avatar, sex, args.tex, bool(entry.get("background")), bool(entry.get("robe")), entry.get("pool"))
 
 
-def build_person(pid: str, avatar_path: str, sex: str, tex: int, background: bool = False, robe: bool = False) -> None:
+def build_person(
+    pid: str, avatar_path: str, sex: str, tex: int, background: bool = False, robe: bool = False, pool: dict | None = None
+) -> None:
     kit.reset()
     for a in list(bpy.data.actions):
         bpy.data.actions.remove(a)
@@ -511,6 +516,9 @@ def build_person(pid: str, avatar_path: str, sex: str, tex: int, background: boo
 
     clips = [c for c in CLIPS if c[0] in BACKGROUND_CLIPS] if background else CLIPS
     rebuild_materials(mesh, f"{base}/Textures", min(tex, BACKGROUND_TEX) if background else tex)
+    # A pool body plays many witnesses, each in their own clothes and hair
+    # colour: write the mask that says where those are (looks.py).
+    looks = make_looks(mesh, OUT / f"{pid}_looks.png", hair_too=not pool.get("hat")) if pool else None
     morphs = trim_shape_keys(mesh, BACKGROUND_KEEP if background else KEEP)
     if robe:
         add_robe(arm, mesh, pid)
@@ -554,6 +562,7 @@ def build_person(pid: str, avatar_path: str, sex: str, tex: int, background: boo
         "morphs": morphs,
         "clips": [c[0] for c in clips],
         **({"robe": f"{pid}_robe"} if robe else {}),
+        **({"looks": looks} if looks else {}),
         "bones": {"head": "Bip01 Head", "neck": "Bip01 Neck", "leftEye": "Bip01 LEye", "rightEye": "Bip01 REye"},
     }
     (OUT / f"{pid}.json").write_text(json.dumps(manifest, indent=2) + "\n")
