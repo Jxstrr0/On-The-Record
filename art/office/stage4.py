@@ -182,9 +182,10 @@ TABLE_X = (-8.0, -4.8)
 TABLE_Y = (0.35, 1.65)
 
 # The staff: four desks in a row facing the office (+y), each person south
-# of their desk. Order: Orla Ishikawa, Obi Abara, Zofia Brandao, Lucien Halasz.
+# of their desk, named by their ids in cases/career/firm.json: Orla Ishikawa,
+# Obi Abara, Zofia Brandao, Lucien Halasz.
 STAFF_ROW_Y = (-5.05, -4.35)
-STAFF = [("orla", -1.55), ("obi", -3.3), ("zofia", -5.05), ("lucien", -6.8)]
+STAFF = [("ishikawa", -1.55), ("abara", -3.3), ("brandao", -5.05), ("halasz", -6.8)]
 STAFF_W = 1.45
 STAFF_SEAT_Y = STAFF_ROW_Y[0] - 0.45
 
@@ -516,16 +517,16 @@ def build_staff(b: kit.Builder) -> None:
         b.box("steel", (x - 0.12, x + 0.12), (y1 - 0.22, y1 - 0.08), (DESK_TOP, DESK_TOP + 0.01))
         b.box("black", (x - 0.22, x + 0.22), (y0 + 0.12, y0 + 0.28), (DESK_TOP, DESK_TOP + 0.015))
         office_chair(b, x, STAFF_SEAT_Y, 180)
-        if name == "orla":
+        if name == "ishikawa":
             # the criminal associate: transcripts and a binder
             stage1.banker_box(b, x + 0.5, y0 + 0.3, DESK_TOP, -8)
             slab(b, "spine_b", 0.3, 0.24, 0.05, turned(x - 0.45, y0 + 0.3, DESK_TOP, 8))
-        elif name == "obi":
+        elif name == "abara":
             # corporate and injury: stacks of red-tabbed agreements
             for k in range(3):
                 slab(b, "manila", 0.23, 0.31, 0.03, turned(x - 0.5, y0 + 0.32, DESK_TOP + k * 0.03, k * 4))
             b.cylinder("stone", (x + 0.55, y0 + 0.2, DESK_TOP), 0.04, 0.1, 12)
-        elif name == "zofia":
+        elif name == "brandao":
             # the investigator: a camera bag and a city map
             slab(b, "leather", 0.36, 0.2, 0.22, turned(x + 0.45, y0 + 0.3, DESK_TOP, 15))
             slab(b, "card_ivory", 0.6, 0.42, 0.003, turned(x - 0.35, y0 + 0.32, DESK_TOP, -5))
