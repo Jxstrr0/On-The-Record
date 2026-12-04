@@ -34,7 +34,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded (0.89.4.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the Crown's twenty stage 3 cases (`c3-01a` to `c3-10b`), 1,804 files on the asset host. Next in play order: the defence's stage 3 cases (`d3-*`), the stage 3 second chances, then stage 4. ElevenLabs' Creator plan caps generations per day (about 1,000), so recording goes on a day at a time. Plan and how-to: `docs/VOICE.md` |
-| Bench mode (build stage 8: the player as judge) | Planned (4 December 2026): `docs/BENCH.md`. Waiting on Kelbo's choices: the bench career, running the courtroom, the issues board in judge-alone trials |
+| Bench mode (build stage 8: the player as judge) | Planned (4 December 2026): `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book |
 
 ## Environment (checked 3 December 2026)
 
