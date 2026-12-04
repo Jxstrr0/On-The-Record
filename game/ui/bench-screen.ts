@@ -15,6 +15,7 @@ import { BENCH_SPEAKER, type Choice, type Trial, type TrialEvent } from '../rule
 import type { CaseFile, Ground, Party } from '../rules/types.ts';
 import type { Strength } from '../rules/appeal.ts';
 import { el } from './dom.ts';
+import { roleOf } from './roles.ts';
 import { CourtStage } from './court-stage.ts';
 import { backdrop, STANDING_WORD } from './chambers.ts';
 import { gapLift, trialGap } from './play.ts';
@@ -371,8 +372,14 @@ export class BenchScreen {
     text.addEventListener('click', () => this.stage?.skip());
     const next = this.button('Next ›', () => this.stage?.skip(), 'say__next');
     const skip = this.button(this.s.trial.state.verdict ? 'Skip to the verdict' : 'Skip to my call', () => this.stage?.skipAll(), 'say__tool');
+    // Who they are, under the name, on each person's first line (game/ui/roles.ts).
+    const log = this.s.trial.state.log;
+    const at = log.indexOf(e);
+    const first = e.kind === 'line' && !me && at >= 0 && !log.slice(0, at).some((x) => x.kind === 'line' && x.speaker === e.speaker);
+    const role = first ? roleOf(this.c, e.speaker ?? '') : '';
     node.replaceChildren(
       el('span', { class: `say__name${me ? ' say__name--me' : ''}` }, plate),
+      role ? el('p', { class: 'say__role' }, role) : '',
       text,
       busy ? el('div', { class: 'say__bar' }, skip, el('span', { class: 'say__actions' }, next)) : '',
     );

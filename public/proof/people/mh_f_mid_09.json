@@ -35,7 +35,16 @@
     "AK_36_MouthPressLeft",
     "AK_37_MouthPressRight",
     "AK_44_MouthSmileLeft",
-    "AK_45_MouthSmileRight"
+    "AK_45_MouthSmileRight",
+    "ID_01_NoseSize",
+    "ID_02_NoseProfile",
+    "ID_03_Lips",
+    "ID_04_Jaw",
+    "ID_05_Chin",
+    "ID_06_Cheeks",
+    "ID_07_Brows",
+    "ID_08_Midface",
+    "ID_09_FaceShape"
   ],
   "clips": [
     "idle",
@@ -71,5 +80,54 @@
       "hair": 0.0075,
       "brows": 0.0063
     }
-  }
+  },
+  "identity": [
+    "ID_01_NoseSize",
+    "ID_02_NoseProfile",
+    "ID_03_Lips",
+    "ID_04_Jaw",
+    "ID_05_Chin",
+    "ID_06_Cheeks",
+    "ID_07_Brows",
+    "ID_08_Midface",
+    "ID_09_FaceShape"
+  ],
+  "identityRange": [
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -0.4,
+      1.0
+    ],
+    [
+      -0.5,
+      1.0
+    ],
+    [
+      -0.5,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ],
+    [
+      -1.0,
+      1.0
+    ]
+  ]
 }

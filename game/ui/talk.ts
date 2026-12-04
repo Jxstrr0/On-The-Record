@@ -18,6 +18,9 @@ export interface TalkLine {
   text: string;
   /** Line id, for the voice. */
   lineId?: string;
+  /** Who they are ("Provincial Court judge"), shown under the name on their
+   *  first line of the scene (game/ui/roles.ts). */
+  role?: string;
 }
 
 export interface TalkOptions {
@@ -37,6 +40,7 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
   let all = settings.allLines;
 
   const plate = el('span', { class: 'say__name' });
+  const role = el('p', { class: 'say__role' });
   const text = el('p', { class: 'say__text', 'aria-live': 'polite' });
   const voice = el('span', { class: 'say__voice' });
   const count = el('span', { class: 'say__count' });
@@ -48,6 +52,7 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
     'section',
     { class: 'say glass', 'aria-label': 'Conversation' },
     plate,
+    role,
     text,
     list,
     el('div', { class: 'say__bar' }, voice, toggle, count, actions),
@@ -60,11 +65,14 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
     toggle.textContent = all ? 'One at a time' : 'All lines';
     if (all) {
       plate.textContent = '';
+      role.textContent = '';
       text.textContent = '';
       voice.replaceChildren();
       count.textContent = '';
       list.replaceChildren(
-        ...lines.map((l) => el('li', {}, el('b', {}, `${l.speaker}: `), l.text, voiceButton(l.lineId, l.who, opts.playerId))),
+        ...lines.map((l) =>
+          el('li', {}, el('b', {}, `${l.speaker}: `), l.role ? el('span', { class: 'say__all-role' }, `(${l.role}) `) : '', l.text, voiceButton(l.lineId, l.who, opts.playerId)),
+        ),
       );
       actions.replaceChildren(opts.done);
       return;
@@ -73,6 +81,7 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
     const l = lines[at];
     plate.textContent = l?.speaker ?? '';
     plate.classList.toggle('say__name--me', l?.who === opts.playerId);
+    role.textContent = l?.role ?? '';
     text.textContent = l?.text ?? '';
     const v = l ? voiceButton(l.lineId, l.who, opts.playerId) : null;
     voice.replaceChildren(...(v ? [v] : []));
