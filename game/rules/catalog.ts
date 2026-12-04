@@ -14,6 +14,7 @@
 import type { Career, CareerPath } from './career.ts';
 import type { DocketCase, SlotInfo } from './docket.ts';
 import { colleagueResult, firmMemory, passed, picked, type FirmData, type Slot } from './firm.ts';
+import { TUNING } from './tuning.ts';
 import { areaOf, delegatedResult, delegateFor, firmHealth, pendingPhase, practiceIds, staffPerks, type Area, type Health } from './practice.ts';
 import type { Outcome } from './verdict.ts';
 import type { StageCase, StagePlan } from './promotion.ts';
@@ -174,6 +175,7 @@ export class Catalog {
       planned: s.planned,
       cases: s.cases.map((e, i) => (typeof e === 'string' ? brief(this.need(e, path)) : this.slotCase(career, { id: `${s.stage}-${i + 1}`, options: e }))),
       secondChance: (this.docket.secondChance[String(s.stage)] ?? []).map((id) => brief(this.need(id, path))),
+      ...(s.stage === TUNING.ending.finalStage ? { final: true } : {}),
     }));
   }
 

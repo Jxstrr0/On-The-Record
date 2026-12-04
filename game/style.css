@@ -812,3 +812,7 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .slot__passed { margin: 0.1rem 0 0; font-size: 0.85rem; }
 .firm__health { overflow: visible; }
 .firm__health .meter__fill { border-radius: 5px; background: var(--accent-2); }
+/* The firm's name: a label over a text box and a button, wrapping on a phone. */
+.firm__name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.firm__name label { flex-basis: 100%; font-weight: 600; }
+.firm__name input { flex: 1 1 12rem; min-width: 0; font: inherit; padding: 0.5rem 0.6rem; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; }

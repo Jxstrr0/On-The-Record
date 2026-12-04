@@ -6,7 +6,7 @@ validator on every case here. The play order of each path, the stage 3 file
 pairs and the second-chance files are in `career/docket.json`; adding a case
 never needs a code change (the game loads every `cases/*/case.json`). The
 firm's juniors and colleagues are in `career/firm.json`, the stage review
-scenes in `career/stages.json`. Extra packs of files go in `packs/`.
+scenes in `career/stages.json`, the career's endings in `career/endings.json`. Extra packs of files go in `packs/`.
 
 | Case | Path, stage | Title | Charge |
 | --- | --- | --- | --- |

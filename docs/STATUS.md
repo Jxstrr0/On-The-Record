@@ -43,6 +43,20 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.77.0.0.** The career's ending. Stage 4 is now the
+  last stage: once its make-or-break is on the record there's no promotion,
+  just the ending (`game/rules/ending.ts`, `cases/career/endings.json`).
+  Three endings, one for each title the firm reached (Managing partner,
+  Named partner, Founder) from firm health, capped by late promotions (one
+  late and the top is out of reach, two and the founder stays a founder),
+  each with a paragraph about the firm and a scene with the old mentor
+  (Amadi or Vance), then the slot 8 client's last word, won or lost. The
+  founder can now name the firm on the "Your firm" card; the name heads the
+  card and appears in the ending, and voiced lines never say it. No hire is
+  offered after the last file. These follow the options recommended to
+  Kelbo, waiting on his pick. The 18 ending lines aren't in the voice plan
+  yet, like the stage review scenes.
+
 - **4 December 2026, 0.76.0.0.** Stage 4, slot 8, the career's
   make-or-break, and the last pair of stage 4 files. *R. v. Penhallow*
   (`s4-08a-the-corner`): eight years ago Darnell Penhallow, then 23, was

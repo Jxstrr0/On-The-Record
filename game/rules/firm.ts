@@ -59,6 +59,8 @@ export interface FirmState {
   focus?: 'criminal' | 'corporate' | 'injury';
   /** Stage 4: slot id -> the staff member hired after it ("" for nobody). */
   hires?: Record<string, string>;
+  /** Stage 4: the name the founder gave the firm (game/rules/practice.ts nameFirm). */
+  name?: string;
 }
 
 /** One stage slot that offers two files. */
