@@ -150,6 +150,9 @@
     { "id": "b_male_child_01", "name": "Pool body Male Child 01", "role": "witness pool", "avatar": "Children/Male_Child_01", "sex": "m", "pool": {"age": "child"},
       "line": "I saw what I saw, and I told the officer the same thing that night." },
     { "id": "b_male_child_02", "name": "Pool body Male Child 02", "role": "witness pool", "avatar": "Children/Male_Child_02", "sex": "m", "pool": {"age": "child"},
-      "line": "I saw what I saw, and I told the officer the same thing that night." }
+      "line": "I saw what I saw, and I told the officer the same thing that night." },
+    { "id": "mh_preview", "name": "New face (MakeHuman preview)", "role": "face test", "sex": "m",
+      "makehuman": {"gender": 1, "age": 0.55, "race": {"african": 0.05, "asian": 0.05, "caucasian": 0.9}, "skin": "middleage_caucasian_male", "eyes": "brown", "hair": "short02", "hairColour": "#3a2a1f", "clothes": ["suit_tie", "loafers_m"]},
+      "line": "I was at the counter when he came in, and I remember the time because the till had just rolled over." }
   ]
 }

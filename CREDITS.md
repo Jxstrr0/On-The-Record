@@ -86,6 +86,35 @@ cast of this game instead of MakeHuman). Fetched at build time from a pinned com
 | King's Bench gowns, collars and tabs (Venn, Rao, Fairweather, Duquette, Crake, Achterberg, Strand, Marr, Feist, Haldane and both player looks) | Longlight Interactive | `art/people/build.py` `add_robe` | Original | Cut from each avatar's own clothes and skinned to the same bones; uses the avatar's normal map for the creases |
 | Animations f_idle_breathe_01, f_gestic_talk_neutral_01, f_gestic_listen_neutral_01, f_sit_chair_breathe_01 and the male takes m_idle_breathe_01, m_gestic_talk_neutral_01, m_gestic_listen_neutral_01, m_sit_chair_breathe_01 | Microsoft (Rocketbox Studios) | https://github.com/microsoft/Microsoft-Rocketbox | MIT | Retargeted to each avatar's rest pose; talk, listen and sit trimmed to 10 seconds; 15 samples a second |
 
+New faces (MakeHuman, CC0; Kelbo chose them on 4 December 2026 for more
+people with faces of their own, kept free). Built by `art/people/makehuman.py`
+with MPFB 2.0.18 (MakeHuman's Blender add-on, GPL 3, a build tool only: none
+of its code is in the game), installed by `art/people/setup_makehuman.py`.
+The body motion is the Rocketbox clips above, moved onto MakeHuman's skeleton.
+
+| Asset | Author | Link | Licence | Changes |
+| --- | --- | --- | --- | --- |
+| MakeHuman base mesh, body and face sliders, skins, eyes, hair, eyebrows, eyelashes, teeth, tongue and system clothes (system assets pack) | The MakeHuman team (Data Collection AB) | https://static.makehumancommunity.org/assets/assetpacks/index.html | CC0 | Each person's face drawn from a seed; hidden skin under clothes cut away; eye corneas removed; hair recoloured and the scalp under it painted to match; brows and lashes thickened for the game's alpha cut-off; textures shrunk to 1k WebP |
+| Visemes 02 and face units 01 packs | The MakeHuman team (Data Collection AB) | https://static.makehumancommunity.org/mpfb/docs/lipsync.html | CC0 | Kept the 15 visemes and 17 face shapes the game drives, renamed to the Rocketbox names; refitted onto the brows, lashes, teeth and hair |
+| Men's Suit Tie and Jacket (`suit_tie`), community clothes item 1265 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1265) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Men's Suit 3 (`suit_m3`), community clothes item 1733 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1733) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Mens' Double-breasted Suit (`suit_double`), community clothes item 1740 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1740) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Female Suit (`suit_skirt`), community clothes item 1324 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1324) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Female Suit 2 (`suit_f2`), community clothes item 1739 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1739) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Double-breasted Female Suit (`suit_double_f`), community clothes item 1742 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1742) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Fisherman Sweater (`sweater`), community clothes item 1187 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1187) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Wool Pants (`wool_pants`), community clothes item 1194 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1194) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| T-shirt Basic Tucked (`tee_tucked`), community clothes item 1203 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1203) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Turtle Neck (`turtleneck`), community clothes item 1104 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1104) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Shift Dress (`shift_dress`), community clothes item 1724 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1724) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Male Polo Shirt (`polo`), community clothes item 2909 | namuhekam | https://www.makehumancommunity.org (asset repository, node 2909) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Men's Loafers (`loafers_m`), community clothes item 1732 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1732) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Women's Loafers (`loafers_f`), community clothes item 1741 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1741) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Ankle Boots Male (`boots_m`), community clothes item 1743 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1743) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Ankle Boots Female (`boots_f`), community clothes item 1738 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1738) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| Flats (`flats`), community clothes item 1117 | MargaretToigo | https://www.makehumancommunity.org (asset repository, node 1117) | CC0 | Fitted to each person by MPFB; textures shrunk to 1k WebP, normal maps kept |
+| New face preview (`mh_preview`, the 3D test page only) | Longlight Interactive, from the MakeHuman assets above | made in the build script | Original | A test person, not in any case yet |
+
 The arms of Northmark on the courtroom wall are invented for the game and
 built in code (`art/court/corner.py`). The Provincial Court room
 (`art/court/provincial.py`), the Court of King's Bench room

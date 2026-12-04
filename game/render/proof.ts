@@ -22,7 +22,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { el } from '../ui/dom.ts';
 import { visemeTrack, type VisemeKey, type WordTiming } from './visemes.ts';
-import { dressPerson, type Look, type LooksManifest } from './person.ts';
+import { aimed, dressPerson, faceMeshes, follow, fromClip, type Follower, type Look, type LooksManifest } from './person.ts';
 
 interface CornerManifest {
   lightmapScale: number;
@@ -207,6 +207,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
   // Everything below that depends on who is on the stand; setPerson swaps it.
   let body = new THREE.Group() as THREE.Object3D;
   let face: THREE.Mesh | null = null;
+  let followers: Follower[] = [];
   let bones: { head: THREE.Object3D | null; leftEye: THREE.Object3D | null; rightEye: THREE.Object3D | null } = { head: null, leftEye: null, rightEye: null };
   let mixer = new THREE.AnimationMixer(body);
   let actions: Record<string, THREE.AnimationAction> = {};
@@ -256,12 +257,12 @@ export async function startProof(root: HTMLElement): Promise<void> {
     lookMask?.dispose();
     lookMask = dressAs && dressAs.id === id && person.looks ? await dressPerson(body, dir, person.looks, dressAs.look) : null;
     dressAs = null;
-    face = null;
+    const shaped: THREE.Mesh[] = [];
     body.traverse((o) => {
       const mesh = o as THREE.SkinnedMesh;
       if (!mesh.isMesh) return;
       mesh.frustumCulled = false;
-      if (mesh.morphTargetDictionary && Object.keys(mesh.morphTargetDictionary).length) face = mesh;
+      if (mesh.morphTargetDictionary && Object.keys(mesh.morphTargetDictionary).length) shaped.push(mesh);
       const m = mesh.material as THREE.MeshStandardMaterial;
       const kind = (m.userData as { kind?: string }).kind;
       if (kind === 'cutout') {
@@ -279,6 +280,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
       } else m.roughness = kind === 'skin' ? 0.55 : 0.75;
       m.metalness = 0;
     });
+    ({ face, followers } = faceMeshes(shaped));
     bones = {
       head: body.getObjectByName(boneNode(person.bones.head)) ?? null,
       leftEye: body.getObjectByName(boneNode(person.bones.leftEye)) ?? null,
@@ -408,6 +410,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
    *  facing and the camera, limited so it never cranks round. */
   function aim(bone: THREE.Object3D | null, share: number, limit: number): void {
     if (!bone) return;
+    fromClip(bone);
     bone.getWorldPosition(headWorld);
     look.copy(camera.position).sub(headWorld).normalize();
     forward.set(0, 0, 1).applyQuaternion(body.quaternion);
@@ -418,6 +421,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
     bone.getWorldQuaternion(qTmp);
     bone.parent?.getWorldQuaternion(qParent);
     bone.quaternion.copy(qParent.invert().multiply(qDelta).multiply(qTmp));
+    aimed(bone);
   }
 
   const timer = new THREE.Timer();
@@ -470,6 +474,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
       }
       if (blinkL >= 0) inf[blinkL] = blink;
       if (blinkR >= 0) inf[blinkR] = blink;
+      follow(inf, followers);
     }
 
     // Look at whoever is asking (the camera): mostly eyes, some head.
