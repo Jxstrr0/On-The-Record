@@ -46,11 +46,15 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | Key moments for `d2-03`, `d2-04`, `d2-05` (0.43.1.0) | 76 | 6,358 |
 | Briefings for `d2-06` and `d2-07`, the last of the month's credits (0.43.1.0) | 6 | 773 |
 | Key moments for the rest of stage 2, both stage 2 second-chance files and the first four stage 3 cases (`c3-01a` to `c3-02b`) (0.89.2.0) | 580 | 53,744 |
+| Key moments for the rest of the Crown's stage 3 cases (`c3-03a` to `c3-10b`) (0.89.4.0) | 498 | 59,798 |
 
 Recording is going on in play order with December's credits (4 December
-2026): stage 3 and its second-chance files next, then stage 4, until about
-2,000 credits are left. Every speaker is already cast. Solberg (`c2-04`) was
-recast to Julie Schneck because her first voice left the ElevenLabs library.
+2026): the defence's stage 3 cases (`d3-*`), the stage 3 second-chance files,
+then stage 4, until about 2,000 credits are left. ElevenLabs' Creator plan
+also caps how many lines can be generated in a day (about 1,000; Pro and up
+have no cap), so a big run takes a few days. Every speaker is already cast.
+Solberg (`c2-04`) was recast to Julie Schneck because her first voice left
+the ElevenLabs library.
 
 ## Recording more
 
