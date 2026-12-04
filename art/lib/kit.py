@@ -565,7 +565,11 @@ def render_previews(cameras: list[dict], samples: int, out: Path, prefix: str) -
         log(f"rendered {spec['name']} in {time.time() - t0:.0f}s")
 
 
-def export_glb(path: Path, objects: list[bpy.types.Object]) -> None:
+def export_glb(path: Path, objects: list[bpy.types.Object], normals: bool = False) -> None:
+    """Write objects to a glb. A baked room is unlit in the game, so it needs
+    no normals; anything the game lights live (props, mementos) does: without
+    them three.js falls back to flat shading worked out per pixel, which
+    turns thin paper and decimated chairs into a faceted, speckled mess."""
     for o in bpy.context.scene.objects:
         o.select_set(o in objects)
     bpy.ops.export_scene.gltf(
@@ -574,7 +578,7 @@ def export_glb(path: Path, objects: list[bpy.types.Object]) -> None:
         use_selection=True,
         export_extras=True,
         export_texcoords=True,
-        export_normals=False,
+        export_normals=normals,
         export_materials="EXPORT",
         export_image_format="JPEG",
         export_image_quality=82,

@@ -22,6 +22,11 @@ export interface PersonManifest {
   robe?: string;
   /** A pool body's clothes and hair mask (art/people/looks.py). */
   looks?: LooksManifest;
+  /** A MakeHuman pool body's identity shapes (art/people/makehuman.py
+   *  IDENTITY): face shapes mixed per character so each has their own face. */
+  identity?: string[];
+  /** How far each identity shape may go: [low, high], low below 0. */
+  identityRange?: [number, number][];
   bones: { head: string; neck: string; leftEye: string; rightEye: string; spine?: string };
 }
 
@@ -44,6 +49,48 @@ export interface Look {
   top?: string;
   bottom?: string;
   hair?: string;
+  /** Who the body is playing (their cast id): seeds the mix of the body's
+   *  identity shapes, so the same character always has the same face and
+   *  everyone else on that body has another (`identityWeights`). */
+  face?: string;
+}
+
+/**
+ * A character's own face on a shared pool body: a weight from -1 to 1 for
+ * each of the body's identity shapes, drawn from their cast id. Most land
+ * near the middle and a few go further, as faces do. The same id always
+ * gives the same face.
+ */
+export function identityWeights(seed: string, count: number): number[] {
+  // FNV-1a for the seed, then mulberry32 for the draws: small and fixed, so a
+  // face never changes between builds. (The rules engine has its own streams;
+  // this is only how a face looks.)
+  let h = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 0x01000193);
+  let a = h >>> 0;
+  const next = (): number => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const out: number[] = [];
+  for (let i = 0; i < count; i++) {
+    // the sum of two draws leans to the middle (a triangle from -1 to 1)
+    out.push(Math.round((next() + next() - 1) * 1000) / 1000);
+  }
+  return out;
+}
+
+/** A character's weights for a body's identity shapes: each draw from -1 to 1
+ *  (`identityWeights`) stretched to that shape's range, so a draw of -1 on a
+ *  shape whose range is [-0.5, 1] gives -0.5. */
+export function identityMix(seed: string, ranges: ([number, number] | undefined)[]): number[] {
+  return identityWeights(seed, ranges.length).map((x, i) => {
+    const [lo, hi] = ranges[i] ?? [-1, 1];
+    return x < 0 ? -x * lo : x * hi;
+  });
 }
 
 /** How high a seated person's hip joint is above the floor, at most. */
@@ -82,6 +129,8 @@ export class Person {
    *  where its shapes sit in the face's list. They copy the face's weights. */
   private followers: Follower[] = [];
   private morph = new Map<string, number>();
+  /** This character's identity shapes: [morph index, weight] (`identityWeights`). */
+  private identity: [number, number][] = [];
   private bones: { head: THREE.Object3D | null; leftEye: THREE.Object3D | null; rightEye: THREE.Object3D | null };
   private mixer: THREE.AnimationMixer;
   private actions: Record<string, THREE.AnimationAction> = {};
@@ -200,7 +249,23 @@ export class Person {
     const gltf = await loader.loadAsync(`${dir}people/${manifest.glb}`);
     const person = new Person(id, gltf, manifest);
     if (look && manifest.looks) person.mask = await dressPerson(person.body, dir, manifest.looks, look);
+    if (look?.face && manifest.identity?.length) person.setFace(look.face, manifest.identity, manifest.identityRange);
     return person;
+  }
+
+  /** Give a pool body this character's own face: their mix of its identity shapes. */
+  setFace(seed: string, names: string[], ranges: [number, number][] = []): void {
+    const weights = identityMix(seed, names.map((_, i) => ranges[i]));
+    this.identity = names.flatMap((n, i) => {
+      const at = this.morph.get(n);
+      return at === undefined ? [] : [[at, weights[i] ?? 0] as [number, number]];
+    });
+    // a still view (no update yet) shows the face too
+    const inf = this.face?.morphTargetInfluences;
+    if (inf) {
+      for (const [at, w] of this.identity) inf[at] = w;
+      follow(inf, this.followers);
+    }
   }
 
   /** Stand (or sit) at a spot, facing a point (three.js coordinates).
@@ -340,6 +405,8 @@ export class Person {
     const inf = this.face?.morphTargetInfluences;
     if (inf) {
       inf.fill(0);
+      // Who they are first: their own face on a shared body (setFace).
+      for (const [at, w] of this.identity) inf[at] = w;
       // Expression, eased in and out so faces don't snap between lines.
       const k = 1 - Math.exp(-dt * 4);
       const names = new Set([...Object.keys(this.shown), ...Object.keys(this.expression)]);

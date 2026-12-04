@@ -116,7 +116,8 @@ export function courtSeats(
   const cast = (castId: string, mark: string): Seat => {
     const pool = casting[castId];
     if (people.has(castId) || !pool) return { castId, person: castId, mark };
-    return { castId, person: pool.body, mark, look: { top: pool.top, bottom: pool.bottom, hair: pool.hair } };
+    // `face`: a MakeHuman pool body mixes its identity shapes for this character
+    return { castId, person: pool.body, mark, look: { top: pool.top, bottom: pool.bottom, hair: pool.hair, face: castId } };
   };
   const crown = c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent;
   const defence = c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player;

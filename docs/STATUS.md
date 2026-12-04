@@ -36,7 +36,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Voice (key moments, silent player) | Recorded in full (0.90.8.0): case 1 in full, the shared courtroom library (3 takes a line), and the key moments of every case and second-chance file in stages 2 to 4, 3,019 files on the asset host. Extras (0.99.2.0): the stage reviews and endings, hiring lines, court clerks, bench counsel, asks, the appeal court and the justices' votes, office chatter and all 257 witness calls, 718 more files; the courtroom crowd and office talk sounds (0.99.2.1). The player stays silent; their voices are cast for later. Plan and how-to: `docs/VOICE.md` |
 | Sound and music | Done (0.99.1.0): room tones, 25 effects and 19 pieces of music from ElevenLabs, with Sound effects and Music sliders. How it works: `docs/SOUND.md` |
 | Player experience suggestions 1, 3, 5 | Done (0.99.1.0): from stage 2 the objection stop folds into the line (Next or Object); stage reviews and the ending play as scenes; each chair keeps its own career |
-| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
+| Player experience suggestion 4 (buttons that say what they do) | Done (0.99.4.0): opening themes name the issues they strengthen, each issue shows its plain question (on the issue strip through the openings, always on the Board), a press says its odds in words and warns on a sympathetic witness, and everyone's role shows under their name on their first line, on "Call" buttons and in a Who's who list (case board File tab, the Board) |
+| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), step 8 part two chambers, the room (0.99.5.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
 
@@ -47,6 +48,48 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.99.5.0.** Bench mode, step 8 part two: chambers,
+  the room. The chambers screen now sits over the judge's own chambers for
+  the court they sit in: a small beige room at the courthouse for the
+  Provincial Court (`chambers1`, from office2c's shell), a corner office
+  high in the courthouse tower for King's Bench (`chambers2`, office3c's)
+  and the same corner in walnut and limestone for the Court of Appeal
+  (`chambers3`). A bookcase of bound judgments takes the record wall's
+  place, and the game shelves a volume for each judgment in its court's
+  binding. The gown hangs on a valet stand in the robed courts. The
+  arms of Northmark are on the wall, and the mementos from the lawyer's
+  career have their own shelf. Built by `stage2.py --chambers` and
+  `stage3.py --chambers [--appeal]` (`art/office/chambers.py`), full bake.
+  The rebake also fixes the arms over the Senior Crown's sofa (office3c),
+  which were drawn inside out and showed black.
+
+- **4 December 2026, 0.99.4.0.** Buttons that say what they do, everyone's
+  role, and witnesses with faces of their own (player experience suggestion
+  4, plus the MakeHuman faces Kelbo chose for later). Opening themes show
+  "Strengthens: Identity"; issues show their plain question through the
+  openings and on the Board, with the themes picked; a press shows its odds
+  ("Good chance to land (about 8 in 10)") and "sympathetic: the judge won't
+  like it" where that applies; each person's role shows under their name on
+  their first line of a scene or trial (Bench mode too), on "Call" buttons,
+  and in a Who's who of the people met so far. No rule changes
+  (`pressChance` now lives in one place). Each of the 48 MakeHuman pool
+  bodies has nine identity face shapes (nose, lips, jaw, chin, cheeks, brows,
+  where the features sit, face shape), mixed per character from their cast
+  id, so everyone who shares a body has their own face; `art/people/faces.py`
+  draws the review sheet. Casting now prefers those bodies: 320 of the 424
+  witnesses, accused and clients are on one (was 250), and every everyday
+  Rocketbox woman's face plays just one character.
+
+- **4 December 2026, 0.99.3.0.** Clean desk things in the three courtrooms.
+  The papers on the counsel tables (seen from the home screen) showed as a
+  flickering black-and-white smear: Poly Haven's loose sheets are flat
+  planes laid exactly in the table's surface, so the dark baked patch under
+  each sheet showed through it. They now sit 1 to 2 mm clear. The pen set
+  floated in a stack over a pencil cup sunk to its rim; the pens, a pencil
+  and an eraser now lie on the table. Props are exported with normals
+  (smooth chairs instead of faceted ones) and packed with full-precision
+  positions. Provincial, King's Bench and Court of Appeal rebaked so the
+  old pen shadows are gone; home screen stills re-rendered.
 - **4 December 2026, 0.99.2.1.** The rest of the extras: the last 25 witness
   calls are recorded (every call on the bench is now spoken), and the 15
   crowd and office talk sounds are on the asset host (cue sheet, credits and

@@ -22,7 +22,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { el } from '../ui/dom.ts';
 import { visemeTrack, type VisemeKey, type WordTiming } from './visemes.ts';
-import { aimed, dressPerson, faceMeshes, follow, fromClip, type Follower, type Look, type LooksManifest } from './person.ts';
+import { aimed, dressPerson, faceMeshes, follow, fromClip, identityMix, type Follower, type Look, type LooksManifest } from './person.ts';
 
 interface CornerManifest {
   lightmapScale: number;
@@ -45,6 +45,8 @@ interface PersonManifest {
   clips: string[];
   bones: { head: string; neck: string; leftEye: string; rightEye: string };
   looks?: LooksManifest;
+  identity?: string[];
+  identityRange?: [number, number][];
 }
 
 // Lines from case 1 (Amira Haddad, the night dispatcher, on the stand).
@@ -149,7 +151,7 @@ export async function startProof(root: HTMLElement): Promise<void> {
       .then((r) => r.json())
       .catch(() => ({}))) as Record<string, Look & { body: string }>;
     const c = casting[as];
-    if (c) dressAs = { id: c.body, look: c };
+    if (c) dressAs = { id: c.body, look: { ...c, face: as } };
   }
   const asked = dressAs?.id ?? new URLSearchParams(location.search).get('who');
   const firstId = cast.some((c) => c.id === asked) ? (asked as string) : (cast.find((c) => c.id === 'haddad') ?? cast[0])?.id;
@@ -258,6 +260,8 @@ export async function startProof(root: HTMLElement): Promise<void> {
     // else from the list brings in the body as it comes)
     lookMask?.dispose();
     lookMask = dressAs && dressAs.id === id && person.looks ? await dressPerson(body, dir, person.looks, dressAs.look) : null;
+    // whose face a pool body wears: the ?as= character, or any ?face=<seed>
+    const faceSeed = (dressAs && dressAs.id === id ? dressAs.look.face : null) ?? new URLSearchParams(location.search).get('face');
     dressAs = null;
     const shaped: THREE.Mesh[] = [];
     body.traverse((o) => {
@@ -283,6 +287,17 @@ export async function startProof(root: HTMLElement): Promise<void> {
       m.metalness = 0;
     });
     ({ face, followers } = faceMeshes(shaped));
+    // a MakeHuman pool body: this character's own mix of its identity shapes
+    if (faceSeed && person.identity?.length && face?.morphTargetInfluences) {
+      const dict = (face.morphTargetDictionary ?? {}) as Record<string, number>;
+      const ranges = person.identityRange ?? [];
+      const weights = identityMix(faceSeed, person.identity.map((_, i) => ranges[i]));
+      person.identity.forEach((n, i) => {
+        const at = dict[n];
+        if (at !== undefined) face!.morphTargetInfluences![at] = weights[i] ?? 0;
+      });
+      follow(face.morphTargetInfluences, followers);
+    }
     bones = {
       head: body.getObjectByName(boneNode(person.bones.head)) ?? null,
       leftEye: body.getObjectByName(boneNode(person.bones.leftEye)) ?? null,
