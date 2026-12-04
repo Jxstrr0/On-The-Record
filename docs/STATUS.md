@@ -32,6 +32,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: all 8 slots written (0.76.0.0); in slot 8 the passed client goes to outside counsel (a conflict of interest), not an associate. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is still to build (it borrows the Provincial Court for now) |
 | Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
+| Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Next: trial and verdict. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded (0.43.1.0): case 1 in full, plus the shared courtroom library (3 takes a line) and the key moments of 18 more cases (plus the briefings of `d2-06` and `d2-07`), 726 files on the asset host. Left: the rest of `c2-03` to `c2-10`, `d2-06` to `d2-10` and the second-chance files `sc1-01` and `sc1-02`, 405 files, about 36,500 credits, waiting for next month's credits; all cast. Plan and how-to: `docs/VOICE.md` |
 
 ## Environment (checked 3 December 2026)
@@ -42,6 +43,28 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.78.0.0.** Menus over 3D: the docket, intake, investigation, pretrial and career.
+  Kelbo asked for less scrolling and more menus over the 3D rooms, and
+  approved the mockups (`docs/MENUS.md`). The docket was about 15,000
+  pixels tall on a phone; now it's one screen: a case folder over your
+  desk in the office, with a tab for each stage (plus Firm and Extras),
+  the front page showing whatever needs you now (the case in progress,
+  the next file, two files to choose from, a junior or hire to pick, a
+  stage review), and file tabs stamped Won, Partial or Lost. Choices
+  show as short cards that open in full before you commit. One office
+  stays loaded behind the menus (`game/ui/scene.ts`) and draws only
+  when its camera moves. 3D off: the same folder on a plain backdrop.
+  The "See the 3D courtroom test" link left the docket; `?proof=1`
+  still opens it. Intake plays the client's lines as subtitles over the
+  desk (`game/ui/talk.ts`); the investigation is the case board with
+  Leads, Notes and File tabs, each lead playing as a scene that pins its
+  note; pretrial sits over the laptop with Offer, Theory and Motion tabs;
+  the career screen frames every verdict on the record wall, with Record,
+  People, Look and Saves tabs. On PCs the room slides left of the panels.
+  The set uses each stage's own office (`officeRoom` in
+  `game/ui/office-screen.ts`). Stage 4's docket also gets the firm's name
+  and the career's ending (from 0.77.0.0) on the folder.
 
 - **3 December 2026, 0.77.1.0.** The 3D rooms for stages 2 and 3. Stage 2
   gets its own office ("office2", `art/office/stage2.py`): a small glass-fronted
