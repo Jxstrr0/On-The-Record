@@ -148,6 +148,9 @@ export interface StageEvents {
   onIdle: () => void;
   /** How far to lift the speaker up the screen (tall screens, under the panels). */
   lift: () => number;
+  /** Where the panels leave the room showing (screen pixels), so each shot
+   *  keeps its speaker in view (render/framing.ts). */
+  gap?: () => { top: number; bottom: number } | null;
 }
 
 /** The kinds of log events that play in the subtitle box (the rest are in the log). */
@@ -252,6 +255,7 @@ export class CourtStage {
       this.view = view;
       this.el.prepend(view.el);
       view.setLift(this.events.lift());
+      if (this.events.gap) view.setGap(this.events.gap);
       // ?debug3d lets the screenshot tests drive the camera by hand.
       if (new URLSearchParams(location.search).has('debug3d')) Object.assign(window, { otrCourt: view });
       view.preload();

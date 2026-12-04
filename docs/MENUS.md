@@ -56,7 +56,12 @@ project files (`ontherecord/menus/`).
   the list scrolls inside `.moves__scroll` with a "More below ↓" hint, and
   the confirm button (Make the opening, Close) sits pinned in `.moves__foot`.
   The camera aims the speaker at the gap the panels leave (`gapLift` in
-  `game/ui/play.ts`), so larger text never hides a face. The docket's
+  `game/ui/play.ts`), so larger text never hides a face. On each cut it
+  also frames the shot's people inside that gap (`trialGap` measures it
+  between the top panels and the highest bottom panel; `game/render/framing.ts`
+  turns the camera a little, widens the lens or steps aside so the speaker
+  is whole, no face is half off the screen and no nearer head blocks the
+  witness), and eases to a new framing when the panels change. The docket's
   "Open the file" sticks to the bottom of the front page.
 - Leads a scene just opened carry a "New" tag and sort first on the board
   (the tab reads "Leads · new"). Leaving investigation with days and leads
