@@ -141,7 +141,11 @@ async function packPerson(id) {
   );
   await io.write(path.join(OUT, 'people', `${id}.glb`), doc);
   await copyFile(path.join(RAW, 'people', `${id}.json`), path.join(OUT, 'people', `${id}.json`));
-  return [`people/${id}.glb`];
+  // A pool body's clothes and hair mask (art/people/looks.py), as it is.
+  const looks = JSON.parse(await readFile(path.join(RAW, 'people', `${id}.json`), 'utf8')).looks;
+  if (!looks) return [`people/${id}.glb`];
+  await copyFile(path.join(RAW, 'people', looks.mask), path.join(OUT, 'people', looks.mask));
+  return [`people/${id}.glb`, `people/${looks.mask}`];
 }
 
 const only = new Set(process.argv.slice(2));

@@ -1,0 +1,57 @@
+// Who in a case needs a 3D body from the shared pool, and how a casting
+// entry dresses that body. Pure: no DOM, no three.js, so the casting tool
+// (tools/casting.ts), the tests and the court all use the same rules.
+//
+// The recurring cast (judges, counsel, colleagues) have their own people in
+// art/people/cast.json. Everyone else who appears in court (witnesses, the
+// accused, a civil client) borrows a body from the pool ("pool" entries in
+// cast.json) through art/people/casting.json, with their own clothes and
+// hair colours so a body reads as a different person in each case.
+import type { CaseFile } from './rules/types.ts';
+
+/** One character's casting: their body from the pool and how it's dressed.
+ *  Colours are #rrggbb; a missing colour keeps the body's own. */
+export interface CastingEntry {
+  sex: 'f' | 'm';
+  /** age if the case gives one, else a rough bracket's middle */
+  age?: number;
+  body: string;
+  /** shirt, jacket or top */
+  top?: string;
+  /** trousers, skirt or jeans */
+  bottom?: string;
+  hair?: string;
+}
+
+export type Casting = Record<string, CastingEntry>;
+
+/** The accused (criminal) or the player's client (civil) who sits in court:
+ *  named "the accused" on the Crown path, "your client" on the defence path,
+ *  "the defendant" in some civil files. */
+export function partyInCourt(c: CaseFile, taken: (id: string) => boolean = () => false): { id: string; civil: boolean } | null {
+  const free = (m: { id: string }) => !taken(m.id);
+  if (c.kind === 'civil') {
+    const client = c.cast.find((m) => /\byour client\b|^the defendant\b/i.test(m.role) && free(m));
+    return client ? { id: client.id, civil: true } : null;
+  }
+  const accused = c.cast.find((m) => /\baccused\b/i.test(m.role) && free(m)) ?? c.cast.find((m) => /^your client\b/i.test(m.role) && free(m));
+  return accused ? { id: accused.id, civil: false } : null;
+}
+
+/** Everyone in a case who appears in court and isn't counsel or the bench:
+ *  each witness, plus the accused or client. */
+export function courtParties(c: CaseFile): string[] {
+  const bench = new Set([c.judge.id, c.counsel.player, c.counsel.opponent, 'player']);
+  const ids = c.witnesses.map((w) => w.id).filter((id) => !bench.has(id));
+  const party = partyInCourt(c, (id) => bench.has(id));
+  if (party && !ids.includes(party.id)) ids.push(party.id);
+  return ids;
+}
+
+/** The body a character is played by: their own person if they have one,
+ *  else their pool body, else nobody (null). */
+export function bodyFor(id: string, people: Set<string>, casting: Casting): string | null {
+  if (people.has(id)) return id;
+  const body = casting[id]?.body;
+  return body && people.has(body) ? body : null;
+}

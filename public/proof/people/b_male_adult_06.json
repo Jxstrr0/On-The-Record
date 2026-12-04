@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "b_male_adult_06",
+  "source": "Microsoft Rocketbox Male_Adult_06 (MIT)",
+  "glb": "b_male_adult_06.glb",
+  "morphs": [
+    "AA_VI_00_Sil",
+    "AA_VI_01_PP",
+    "AA_VI_02_FF",
+    "AA_VI_03_TH",
+    "AA_VI_04_DD",
+    "AA_VI_05_KK",
+    "AA_VI_06_CH",
+    "AA_VI_07_SS",
+    "AA_VI_08_nn",
+    "AA_VI_09_RR",
+    "AA_VI_10_aa",
+    "AA_VI_11_E",
+    "AA_VI_12_I",
+    "AA_VI_13_O",
+    "AA_VI_14_U",
+    "AK_01_BrowDownLeft",
+    "AK_02_BrowDownRight",
+    "AK_03_BrowInnerUp",
+    "AK_04_BrowOuterUpLeft",
+    "AK_05_BrowOuterUpRight",
+    "AK_09_EyeBlinkLeft",
+    "AK_10_EyeBlinkRight",
+    "AK_19_EyeSquintLeft",
+    "AK_20_EyeSquintRight",
+    "AK_21_EyeWideLeft",
+    "AK_22_EyeWideRight",
+    "AK_30_MouthFrownLeft",
+    "AK_31_MouthFrownRight",
+    "AK_36_MouthPressLeft",
+    "AK_37_MouthPressRight",
+    "AK_44_MouthSmileLeft",
+    "AK_45_MouthSmileRight"
+  ],
+  "clips": [
+    "idle",
+    "talk",
+    "listen",
+    "sit"
+  ],
+  "looks": {
+    "mask": "b_male_adult_06_looks.png",
+    "materials": {
+      "body": "m011_body",
+      "head": "m011_head",
+      "hair": "m011_opacity"
+    },
+    "lum": {
+      "top": 0.0956,
+      "collar": 0.0189,
+      "bottom": 0.0247,
+      "hair": 0.0292,
+      "backHair": 0.0021,
+      "hairCards": 0.0256
+    }
+  },
+  "bones": {
+    "head": "Bip01 Head",
+    "neck": "Bip01 Neck",
+    "leftEye": "Bip01 LEye",
+    "rightEye": "Bip01 REye"
+  }
+}
