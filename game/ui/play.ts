@@ -1360,13 +1360,14 @@ export class PlayScreen {
     const appeal = this.c.court === 'appeal';
     const verdict = s.trial?.verdict;
 
-    // The courtroom stays behind a trial's result, held on the judge.
+    // The courtroom stays behind a trial's result, held on the judge (the
+    // whole panel for an appeal's decision).
     let backdrop: HTMLElement | null = null;
     if (r.via === 'trial' && s.trial) {
       if (!this.stage) {
         this.stage = new CourtStage(this.c, { onShow: () => {}, onIdle: () => {}, lift: () => (window.innerHeight > window.innerWidth * 1.1 ? 0.45 : 0) });
       }
-      this.stage.hold('judge', this.run.trial);
+      this.stage.hold(appeal ? 'panel' : 'judge', this.run.trial);
       backdrop = this.stage.el;
     }
 

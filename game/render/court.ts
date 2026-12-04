@@ -61,6 +61,9 @@ export class CourtView {
   private loaders: ReturnType<typeof makeLoaders>;
   private timings = new Map<string, WordTiming[]>();
   private stand: string | null = null;
+  /** Counsel standing at the lectern (a room with a "lectern" mark: the
+   *  Court of Appeal); everyone else at the bar sits at their table. */
+  private atLectern: string | null = null;
   private speaker: string | null = null;
   private timer = new THREE.Timer();
   private resize: ResizeObserver;
@@ -183,7 +186,8 @@ export class CourtView {
     void this.bring(castId).then((p) => {
       if (!p || this.stand !== castId) return;
       const box = this.marks.witness;
-      if (box) p.place(box.feet, box.face, false);
+      // a witness box is stood in; the Court of Appeal's witness table is sat at
+      if (box) p.place(box.feet, box.face, box.seated);
       this.scene.add(p.body);
     });
   }
@@ -194,6 +198,7 @@ export class CourtView {
   speak(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean } = {}): Promise<void> {
     for (const p of this.people.values()) p.stop();
     this.speaker = castId;
+    this.toLectern(castId);
     this.cut(this.shotFor(castId, opts.cross ?? false));
     const person = this.people.get(castId);
     // Library lines (objections, rulings) have up to three takes: pick one.
@@ -217,10 +222,28 @@ export class CourtView {
    *  over their shoulder at the witness during cross. */
   private shotFor(castId: string, cross: boolean): string {
     if (castId === this.opts.judge) return 'judge';
+    // the other justices of a panel each have their own close shot
+    const mark = this.seats.get(castId)?.mark ?? '';
+    if (/^judge\d+$/.test(mark) && this.cams.has(mark)) return mark;
     if (castId === this.stand) return 'witness';
     const side = castId === this.opts.counsel.crown ? 'crown' : castId === this.opts.counsel.defence ? 'defence' : null;
+    if (side && this.marks.lectern) return this.stand && cross ? 'lectern_cross' : 'lectern';
     if (side) return this.stand && cross ? `${side}_cross` : side;
     return 'bench_wide';
+  }
+
+  /** In a room with a lectern, counsel who speak step up to it, and whoever
+   *  was there goes back to their seat (the camera cut hides the move). */
+  private toLectern(castId: string): void {
+    const lectern = this.marks.lectern;
+    const { crown, defence } = this.opts.counsel;
+    if (!lectern || (castId !== crown && castId !== defence) || castId === this.atLectern) return;
+    const prev = this.atLectern ? this.people.get(this.atLectern) : undefined;
+    const home = this.atLectern ? this.marks[this.seats.get(this.atLectern)?.mark ?? ''] : undefined;
+    if (prev && home) prev.place(home.feet, home.face, home.seated);
+    const p = this.people.get(castId);
+    if (p) p.place(lectern.feet, lectern.face, false);
+    this.atLectern = p ? castId : null;
   }
 
   /** Everyone stops talking (the player skipped ahead). */
