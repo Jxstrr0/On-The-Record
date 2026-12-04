@@ -30,7 +30,7 @@ import { CaseRun } from './caserun.ts';
 import { hearing } from './jury.ts';
 import { Rng, stream } from './rng.ts';
 import { TUNING } from './tuning.ts';
-import { Trial, type BenchRuling, type TrialError, type TrialState } from './trial.ts';
+import { Trial, type BenchRuling, type StepChoice, type StepIn, type TrialError, type TrialState } from './trial.ts';
 import type { CaseFile, CounselStyle, Effects, Motion, Party, Prep } from './types.ts';
 import { decideVerdict, threshold, verdictFromFindings, type Verdict } from './verdict.ts';
 
@@ -71,7 +71,22 @@ export interface ChargeError {
   against: Party;
 }
 
-export type BenchError = TrialError | MotionError | FindingError | ChargeError;
+/**
+ * Running the courtroom went wrong (docs/BENCH.md section 4): a line of
+ * questions cut off that was going somewhere, a recess refused that the
+ * rules allow or granted that they don't, counsel warned without cause, or
+ * so many step-ins against one side that the trial looks unfair.
+ */
+export interface StepInError {
+  kind: 'cut-off' | 'recess-refused' | 'recess-granted' | 'warned-without-cause' | 'unfair-trial';
+  /** Cut off: the question. */
+  item?: string;
+  witness?: string;
+  /** The side the error hurt. */
+  against: Party;
+}
+
+export type BenchError = TrialError | MotionError | FindingError | ChargeError | StepInError;
 
 /** The judge's finding on one issue, and the reasons for it (ids from `reasonOptions`). */
 export interface Finding {
@@ -166,6 +181,10 @@ export interface BenchScore {
   charge: number;
   chargeGiven: number;
   chargeWrong: number;
+  /** Running the courtroom: moments the judge could step in, how many were the right call, and the step-ins made against each side. */
+  stepIns: number;
+  stepInsRight: number;
+  fairness: Record<Party, number>;
 }
 
 export interface SittingState {
@@ -413,9 +432,10 @@ export class BenchSitting {
     this.update();
   }
 
-  /** Every error the judge made, motions first. */
+  /** Every error the judge made: motions, findings or the charge, then the trial's objections, then stepping in. */
   errors(): BenchError[] {
-    return [...this.state.errors, ...(this.state.trial?.errors ?? [])];
+    const t = this.state.trial;
+    return [...this.state.errors, ...(t?.errors ?? []), ...(t ? stepInErrors(t) : [])];
   }
 
   rulings(): BenchRuling[] {
@@ -628,6 +648,58 @@ export function chargeErrors(c: CaseFile, trial: TrialState, given: readonly Ins
   });
 }
 
+// -----------------------------------------------------------------------------
+// Running the courtroom
+
+/** Step-ins the judge made against each side. */
+export function fairnessCount(trial: TrialState): Record<Party, number> {
+  const n = { claim: 0, defence: 0 };
+  for (const x of trial.bench?.stepIns ?? []) if (x.against) n[x.against]++;
+  return n;
+}
+
+/**
+ * The errors in running the courtroom: each wrong step-in, against the side
+ * it hurt (a missed one is a lost point on the score, not a ground), and,
+ * once the trial is over, the fairness count: `many` step-ins against one
+ * side and `gap` more than against the other is a ground of its own,
+ * however right each step-in was, as an appeal court asks whether the judge
+ * entered the arena.
+ */
+export function stepInErrors(trial: TrialState): StepInError[] {
+  const out: StepInError[] = [];
+  const kind = (x: StepIn): StepInError['kind'] =>
+    x.kind === 'move-on' ? 'cut-off' : x.kind === 'warn' ? 'warned-without-cause' : x.choice === 'refuse' ? 'recess-refused' : 'recess-granted';
+  for (const x of trial.bench?.stepIns ?? []) {
+    if (x.right || !x.against) continue;
+    out.push({ kind: kind(x), against: x.against, ...(x.item ? { item: x.item } : {}), ...(x.witness ? { witness: x.witness } : {}) });
+  }
+  if (trial.verdict) {
+    const n = fairnessCount(trial);
+    const { many, gap } = TUNING.bench.fairness;
+    for (const p of ['claim', 'defence'] as Party[]) if (n[p] >= many && n[p] - n[other(p)] >= gap) out.push({ kind: 'unfair-trial', against: p });
+  }
+  return out;
+}
+
+/** The words for a step-in error's ground of appeal. */
+function stepInTitle(c: CaseFile, e: StepInError): string {
+  const who = counselFor(c, e.against);
+  const name = e.witness ? castName(c, e.witness) : 'the witness';
+  switch (e.kind) {
+    case 'cut-off':
+      return `The judge cut off ${who} before ${itemEffects(c, e.item ?? '')?.label ?? 'a line of questions'}, which was going somewhere`;
+    case 'recess-refused':
+      return `The judge refused ${who} the recess the rules allow for ${name}`;
+    case 'recess-granted':
+      return `The judge gave ${name} a second recess the rules don't allow`;
+    case 'warned-without-cause':
+      return `The judge warned ${who} in front of the court without cause`;
+    case 'unfair-trial':
+      return `The judge stepped in against ${who} so often that the trial was unfair`;
+  }
+}
+
 /** The words for a charge error's ground of appeal. */
 function chargeTitle(c: CaseFile, e: ChargeError): string {
   const ins = instructions(c, '').find((i) => i.id === e.instruction);
@@ -655,6 +727,13 @@ function changes(c: CaseFile, trial: TrialState, e: BenchError, prep: Prep): { e
       break;
     case 'motion-granted-without-basis':
       for (const id of keptOut(c, e.motion, prep)) add(id, 1);
+      break;
+    case 'cut-off':
+      if (e.item) add(e.item, 1); // the question would have been asked
+      break;
+    case 'unfair-trial':
+      // Without the judge in the arena, every line cut off against that side would have been asked.
+      for (const x of trial.bench?.stepIns ?? []) if (x.kind === 'move-on' && x.against === e.against && x.item) add(x.item, 1);
       break;
   }
   return out;
@@ -740,17 +819,21 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
     again = decideVerdict(c, proof, jury);
   }
   if (rank(appellant, again) > rank(appellant, trial.verdict)) return moves.length || far ? 'decisive' : 'material';
-  if (biggest >= TUNING.appeal.material || flipped) return 'material';
+  // A trial that looks unfair is never only slight.
+  if (biggest >= TUNING.appeal.material || flipped || errs.some((e) => e.kind === 'unfair-trial')) return 'material';
   // An evidence error that changed nothing (say, a motion over evidence that never came in) is no ground at all.
-  return moves.length || errs.some(isFindingError) ? 'slight' : 'none';
+  return moves.length || errs.some(isFindingError) || errs.some(isStepInError) ? 'slight' : 'none';
 }
 
 const isMotionError = (e: BenchError): e is MotionError => e.kind === 'motion-granted-without-basis' || e.kind === 'motion-denied-with-basis';
 const isFindingError = (e: BenchError): e is FindingError => e.kind === 'unreasonable-finding' || e.kind === 'reason-not-evidence';
 const isChargeError = (e: BenchError): e is ChargeError => e.kind === 'charge-missing' || e.kind === 'charge-wrong';
+const STEP_KINDS: readonly string[] = ['cut-off', 'recess-refused', 'recess-granted', 'warned-without-cause', 'unfair-trial'];
+const isStepInError = (e: BenchError): e is StepInError => STEP_KINDS.includes(e.kind);
 
 function title(c: CaseFile, e: BenchError, trial: TrialState): string {
   if (isChargeError(e)) return chargeTitle(c, e);
+  if (isStepInError(e)) return stepInTitle(c, e);
   if (isFindingError(e)) {
     const name = (c.issues.find((i) => i.id === e.issue)?.name ?? e.issue).toLowerCase();
     if (e.kind === 'unreasonable-finding') return `The finding on ${name} can't be supported by the evidence`;
@@ -846,6 +929,9 @@ export function score(c: CaseFile, s: SittingState): BenchScore {
     charge: need.length,
     chargeGiven: need.filter((id) => given.has(id)).length,
     chargeWrong: WRONG.filter((id) => given.has(id)).length,
+    stepIns: s.trial?.bench?.stepIns?.length ?? 0,
+    stepInsRight: (s.trial?.bench?.stepIns ?? []).filter((x) => x.right).length,
+    fairness: s.trial ? fairnessCount(s.trial) : { claim: 0, defence: 0 },
   };
 }
 
@@ -868,6 +954,11 @@ export function sitCase(c: CaseFile, seed: string, policy: JudgePolicy, chair?: 
     }
     if (t.prompt === 'charge') {
       sitting.charge(botCharge(sitting, rng, policy));
+      continue;
+    }
+    if (t.prompt === 'step-in') {
+      t.act({ type: 'step-in', choice: botStep(t, rng, call) });
+      sitting.update();
       continue;
     }
     const p = pendingRuling(t);
@@ -917,4 +1008,15 @@ function botCharge(sitting: BenchSitting, rng: Rng, policy: JudgePolicy): Instru
     .instructions()
     .map((i) => i.id)
     .filter((id) => rng.chance(need.has(id) ? p : WRONG.includes(id) ? 1 - p : 0.5));
+}
+
+/** A judge bot's call on a moment to step in: the right one with its policy's chance. */
+function botStep(t: Trial, rng: Rng, call: (right: boolean) => boolean): StepChoice {
+  const step = t.state.bench?.step;
+  if (!step) throw new Error('No moment to step in');
+  if (step.kind === 'move-on') return call(step.should) ? 'move-on' : 'let-go';
+  if (step.kind === 'recess') return call(step.allowed) ? 'grant' : 'refuse';
+  const warn = (p: Party): StepChoice => (p === 'claim' ? 'warn-claim' : 'warn-defence');
+  if (step.qualify.length) return call(true) ? warn(step.qualify[0] as Party) : 'carry-on';
+  return call(true) ? 'carry-on' : warn(rng.pick(['claim', 'defence'] as Party[]));
 }

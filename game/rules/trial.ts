@@ -139,6 +139,44 @@ export interface BenchState {
   points?: PointMade[];
   /** The instructions the judge gave the jury (game/rules/charge.ts). */
   charge?: InstructionId[];
+  /** Running the courtroom (docs/BENCH.md section 4): every moment the judge could step in, and what they did. */
+  stepIns?: StepIn[];
+  /** A moment waiting for the judge: step in or not. */
+  step?: PendingStep | null;
+  /** Improper questions each side asked that nobody objected to, since the judge last warned it. */
+  unobjected?: Record<Party, number>;
+  /** Improper questions asked (objected to or not) since the judge last had the chance to warn counsel. */
+  improperSince?: number;
+  /** Sides the judge has warned: they ask no more improper questions. */
+  warned?: Party[];
+}
+
+/**
+ * A moment the judge (the player) can step in, waiting for the call. The
+ * right call is kept here for the judge bots and the score; the screens
+ * never show it.
+ */
+export type PendingStep =
+  /** Counsel is about to ask this. "Move on, Counsel" is right when `should`. */
+  | { kind: 'move-on'; asker: Party; exam: 'testimony' | 'cross'; id: string; should: boolean }
+  /** `party` asks for a recess for its witness; the rules allow it when `allowed`. */
+  | { kind: 'recess'; party: Party; allowed: boolean }
+  /** A witness has stepped down: the judge may warn counsel. `qualify`: the sides it would be right to warn. */
+  | { kind: 'warn'; qualify: Party[] };
+
+export type StepChoice = 'move-on' | 'let-go' | 'grant' | 'refuse' | 'warn-claim' | 'warn-defence' | 'carry-on';
+
+/** One moment the judge could step in, once decided. */
+export interface StepIn {
+  kind: PendingStep['kind'];
+  choice: StepChoice;
+  /** Was it the right call? */
+  right: boolean;
+  /** The side the judge stepped in against (null when the judge stayed out, or granted a recess the rules allow). */
+  against: Party | null;
+  /** Move on: the question cut off, and the witness. Recess: the witness. */
+  item?: string;
+  witness?: string;
 }
 
 export interface BenchRuling {
@@ -177,9 +215,10 @@ export type Action =
   | { type: 'close'; ids: string[] }
   | { type: 'answer'; id: string }
   /** Bench mode: the judge rules on the objection in front of them. */
-  | { type: 'rule'; sustain: boolean };
+  | { type: 'rule'; sustain: boolean }
+  | { type: 'step-in'; choice: StepChoice };
 
-export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'findings' | 'charge' | 'done';
+export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'step-in' | 'findings' | 'charge' | 'done';
 
 export interface Choice {
   action: Action;
@@ -496,6 +535,7 @@ export class Trial {
     if (s.verdict) return 'done';
     if (s.bench) {
       if (s.pending?.ground) return 'ruling';
+      if (s.bench.step) return 'step-in';
       // The evidence is in: from the bench, the player decides a judge-alone
       // trial, or charges the jury, which then decides.
       if (s.phase !== 'verdict') return 'done';
@@ -563,6 +603,22 @@ export class Trial {
         out.push({ action: { type: 'rule', sustain: false }, label: 'Overruled', cost: 0, tag: 'overrule' });
         break;
       }
+      case 'step-in': {
+        const step = s.bench?.step;
+        const choice = (c: StepChoice, label: string): void => void out.push({ action: { type: 'step-in', choice: c }, label, cost: 0, tag: c });
+        if (step?.kind === 'move-on') {
+          choice('move-on', '"Move on, Counsel."');
+          choice('let-go', 'Let it go');
+        } else if (step?.kind === 'recess') {
+          choice('grant', 'Grant the recess');
+          choice('refuse', 'Refuse it');
+        } else if (step?.kind === 'warn') {
+          choice('carry-on', 'Carry on');
+          choice('warn-claim', `Warn ${this.partyName('claim')}`);
+          choice('warn-defence', `Warn ${this.partyName('defence')}`);
+        }
+        break;
+      }
       case 'findings': // made on the sitting (game/rules/bench.ts), not as a trial action
       case 'charge': // likewise
       case 'done':
@@ -583,14 +639,19 @@ export class Trial {
     const s = this.state;
     const p = this.player;
     const prompt = this.prompt;
-    // On the bench the player only rules; counsel play themselves.
-    if (s.bench && action.type !== 'rule') throw new Error('On the bench the judge only rules');
+    // On the bench the player only rules and steps in; counsel play themselves.
+    if (s.bench && action.type !== 'rule' && action.type !== 'step-in') throw new Error('On the bench the judge only rules and steps in');
     switch (action.type) {
       case 'rule': {
         const pending = s.pending;
         if (!s.bench || prompt !== 'ruling' || !pending?.ground) throw new Error('No objection to rule on');
         s.pending = null;
         this.askResolve(pending, pending.ground, action.sustain);
+        break;
+      }
+      case 'step-in': {
+        if (!s.bench?.step || prompt !== 'step-in') throw new Error('No moment to step in');
+        this.stepIn(action.choice);
         break;
       }
       case 'themes': {
@@ -691,7 +752,7 @@ export class Trial {
   private run(): void {
     const s = this.state;
     for (let guard = 0; guard < 10000; guard++) {
-      if (s.verdict || s.pending || s.question) return this.sync();
+      if (s.verdict || s.pending || s.question || s.bench?.step) return this.sync();
       if (s.phase === 'opening') {
         if (s.themes[this.player].length === 0) return this.sync();
         this.startCasePhase('claim-case');
@@ -835,10 +896,143 @@ export class Trial {
         s.stand = null;
         s.exam = null;
       }
+      this.offerWarning();
       return;
     }
     s.stand = null;
     s.exam = null;
+    this.offerWarning();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Bench mode: running the courtroom (docs/BENCH.md section 4)
+
+  /** What a move would do to the board, without doing it (as applyEffects counts it). */
+  private wouldMove(effects: Effects, cause: Party, scale: number): number {
+    const s = this.state;
+    const themeIssues = new Set(this.themesFor(cause).flatMap((t) => t.issues));
+    let total = 0;
+    for (const [issue, raw] of Object.entries(effects)) {
+      if (!(issue in s.proof)) continue;
+      let d = raw * scale;
+      if ((cause === 'claim' ? d > 0 : d < 0) && themeIssues.has(issue)) d *= TUNING.themeBonus;
+      const before = s.proof[issue] as number;
+      total += Math.abs(clamp(Math.round((before + d) * 10) / 10, 0, 100) - before);
+    }
+    return total;
+  }
+
+  /**
+   * Is this question a moment for "Move on, Counsel"? Null if not; otherwise
+   * whether stepping in is right. Every press is a moment, and so is a
+   * question that would move nothing; a few other questions are too, so a
+   * pause never gives the answer away. Moving on is right for a question
+   * that moves nothing, and for pressing a sympathetic witness once the
+   * cross has already landed a point against them; anything else was going
+   * somewhere.
+   */
+  private moveOnMoment(asker: Party, kind: 'testimony' | 'cross', id: string): boolean | null {
+    const s = this.state;
+    const stand = s.stand as string;
+    const w = this.witness(stand);
+    const ws = this.ws(stand);
+    const k = TUNING.bench.stepIn;
+    if (kind === 'cross') {
+      const x = this.findCross(stand, id);
+      if (x.kind === 'press') {
+        const landed = w.cross.some((y) => y.id !== id && (s.record.includes(`said:${y.id}`) || s.record.includes(`impeached:${y.id}`)));
+        return !!w.sympathetic && landed;
+      }
+      const scale = x.kind === 'question' ? ws.credibility / 100 : 1;
+      if (this.wouldMove(x.effects, asker, scale) <= k.trivial) return true;
+    } else if (this.wouldMove(this.findTestimony(stand, id).effects, asker, ws.credibility / 100) <= k.trivial) {
+      return true;
+    }
+    return stream(s.seed, `bench-step:${asker}:${id}`).chance(k.decoy) ? false : null;
+  }
+
+  /** On the bench, counsel ask for a recess for a rattled witness, and sometimes for a second one. */
+  private askForRecess(owner: Party): void {
+    const s = this.state;
+    const bench = s.bench as BenchState;
+    const stand = s.stand;
+    if (!stand || !opponentRecesses(this)) return;
+    if (this.canRecess(owner)) {
+      bench.step = { kind: 'recess', party: owner, allowed: true };
+      return;
+    }
+    const own = this.witness(stand).calledBy === owner && !this.ws(stand).broken;
+    if (own && s.recessUsed[owner] && stream(s.seed, `bench-recess:${owner}:${stand}`).chance(TUNING.bench.stepIn.secondRecess)) {
+      bench.step = { kind: 'recess', party: owner, allowed: false };
+    }
+  }
+
+  /** A witness has stepped down: if any improper question came up since the last chance, the judge may warn counsel. */
+  private offerWarning(): void {
+    const bench = this.state.bench;
+    if (!bench || this.panel || !(bench.improperSince ?? 0)) return;
+    bench.improperSince = 0;
+    const u = bench.unobjected ?? { claim: 0, defence: 0 };
+    const qualify = (['claim', 'defence'] as Party[]).filter((p) => u[p] >= TUNING.bench.stepIn.warnAfter);
+    bench.step = { kind: 'warn', qualify };
+  }
+
+  /** The judge's call on a moment to step in. */
+  private stepIn(choice: StepChoice): void {
+    const s = this.state;
+    const bench = s.bench as BenchState;
+    const step = bench.step as PendingStep;
+    const log = (bench.stepIns ??= []);
+    bench.step = null;
+    if (step.kind === 'move-on') {
+      if (choice !== 'move-on' && choice !== 'let-go') throw new Error('Move on, or let it go');
+      const stand = s.stand as string;
+      if (choice === 'let-go') {
+        log.push({ kind: 'move-on', choice, right: !step.should, against: null, item: step.id, witness: stand });
+        this.askBegin(step.asker, step.exam, step.id, true);
+        return;
+      }
+      log.push({ kind: 'move-on', choice, right: step.should, against: step.asker, item: step.id, witness: stand });
+      this.judgeSay('Move on, Counsel.');
+      // The question is never asked: it's gone from counsel's list, and costs nothing.
+      const ws = this.ws(stand);
+      ws.used.push(step.id);
+      const group = step.exam === 'testimony' ? this.findTestimony(stand, step.id).group : this.findCross(stand, step.id).group;
+      if (group) ws.closedGroups.push(group);
+      return;
+    }
+    if (step.kind === 'recess') {
+      if (choice !== 'grant' && choice !== 'refuse') throw new Error('Grant the recess, or refuse it');
+      const stand = s.stand as string;
+      if (choice === 'refuse') {
+        log.push({ kind: 'recess', choice, right: !step.allowed, against: step.party, witness: stand });
+        this.judgeSay("No. We'll carry on.");
+        return;
+      }
+      log.push({ kind: 'recess', choice, right: step.allowed, against: step.allowed ? null : other(step.party), witness: stand });
+      if (step.allowed) {
+        this.recess(step.party);
+        return;
+      }
+      // A second recess the rules don't allow: the witness steadies anyway.
+      const ws = this.ws(stand);
+      s.ap[step.party] = Math.max(0, s.ap[step.party] - TUNING.cost.recess);
+      ws.composure = Math.min(this.witness(stand).composure, ws.composure + TUNING.recessComposure);
+      this.judgeSay(STOCK.recess);
+      this.juryEvent({ kind: 'recess', by: step.party });
+      this.emit({ kind: 'note', text: `${this.name(stand)} steadies (composure ${Math.round(ws.composure)}).` });
+      return;
+    }
+    if (choice === 'carry-on') {
+      log.push({ kind: 'warn', choice, right: step.qualify.length === 0, against: null });
+      return;
+    }
+    if (choice !== 'warn-claim' && choice !== 'warn-defence') throw new Error('Carry on, or warn one side');
+    const party: Party = choice === 'warn-claim' ? 'claim' : 'defence';
+    log.push({ kind: 'warn', choice, right: step.qualify.includes(party), against: party });
+    (bench.warned ??= []).includes(party) || bench.warned.push(party);
+    (bench.unobjected ??= { claim: 0, defence: 0 })[party] = 0;
+    this.judgeSay(`${this.partyName(party)}, keep your questions proper. I won't say it again.`);
   }
 
   private rest(party: Party): void {
@@ -867,9 +1061,17 @@ export class Trial {
     this.emit({ kind: 'note', text: `${this.name(stand)} steadies (composure ${Math.round(ws.composure)}).` });
   }
 
-  private askBegin(asker: Party, kind: 'testimony' | 'cross', id: string): void {
+  private askBegin(asker: Party, kind: 'testimony' | 'cross', id: string, cleared = false): void {
     const s = this.state;
     const stand = s.stand as string;
+    // On the bench, the judge may cut a question off before it's asked.
+    if (s.bench && !this.panel && !cleared) {
+      const should = this.moveOnMoment(asker, kind, id);
+      if (should !== null) {
+        s.bench.step = { kind: 'move-on', asker, exam: kind, id, should };
+        return;
+      }
+    }
     const item = kind === 'testimony' ? this.findTestimony(stand, id) : this.findCross(stand, id);
     const cost = kind === 'testimony' ? TUNING.cost.question : TUNING.cost[(item as CrossLine).kind];
     s.ap[asker] -= cost;
@@ -966,12 +1168,22 @@ export class Trial {
         }
       }
     }
+    // On the bench: improper questions nobody objected to, for the judge's warnings.
+    if (s.bench && item.objection) {
+      s.bench.improperSince = (s.bench.improperSince ?? 0) + 1;
+      if (!ground) {
+        const u = (s.bench.unobjected ??= { claim: 0, defence: 0 });
+        u[pending.asker]++;
+      }
+    }
     if (pending.kind === 'testimony') this.answerTestimony(pending.asker, stand, item as Testimony);
     else this.answerCross(pending.asker, stand, item as CrossLine);
-    // The side whose witness was just crossed may call a recess (on the bench, either side).
+    // The side whose witness was just crossed may call a recess (on the bench,
+    // either side, and the judge grants or refuses it).
     if (pending.kind === 'cross' && (pending.asker === this.player || s.bench) && !s.verdict) {
       const owner = other(pending.asker);
-      if (this.canRecess(owner) && opponentRecesses(this)) this.recess(owner);
+      if (s.bench && !this.panel) this.askForRecess(owner);
+      else if (this.canRecess(owner) && opponentRecesses(this)) this.recess(owner);
     }
   }
 

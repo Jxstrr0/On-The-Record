@@ -108,7 +108,9 @@ export function chooseOpponentAction(t: Trial, rng: Rng, me: Party = t.opponent)
   const share = Math.ceil((s.ap[me] + spent - reserve) / (1 + remaining));
   const budget = Math.min(s.ap[me] - reserve, share - spent);
   const options: { move: OpponentMove; value: number }[] = [];
-  const objectionRisk = (g: Ground | undefined): number => (g ? 0.5 + 0.5 * st.riskTaste : 1);
+  // A side the judge has warned (Bench mode) asks no more improper questions.
+  const warned = !!t.state.bench?.warned?.includes(me);
+  const objectionRisk = (g: Ground | undefined): number => (g ? (warned ? 0 : 0.5 + 0.5 * st.riskTaste) : 1);
 
   if (s.exam === 'direct') {
     for (const q of t.availableTestimony(stand, me)) {

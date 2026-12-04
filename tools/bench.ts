@@ -35,6 +35,8 @@ for (const policy of policies) {
   const alone = { n: 0, standing: 0, findings: 0, findingsRight: 0, reasons: 0, reasonsSound: 0 };
   // Jury trials on their own: how the charge fared.
   const jury = { n: 0, standing: 0, overturned: 0, clean: 0, need: 0, given: 0, wrong: 0 };
+  // Running the courtroom: moments to step in, and the right calls.
+  const steps = { moments: 0, right: 0 };
   for (const c of cases) {
     const per = { standing: 0, harmless: 0, overturned: 0, rulings: 0 };
     for (let i = 0; i < RUNS; i++) {
@@ -54,6 +56,8 @@ for (const policy of policies) {
         alone.reasons += sc.reasons;
         alone.reasonsSound += sc.reasonsSound;
       }
+      steps.moments += sc.stepIns;
+      steps.right += sc.stepInsRight;
       if (sc.charge) {
         jury.n++;
         if (sc.standing === 'standing') jury.standing++;
@@ -74,6 +78,7 @@ for (const policy of policies) {
     console.log(
       `           judge alone: stands ${pct(alone.standing, alone.n)}, findings borne out ${pct(alone.findingsRight, alone.findings)}, reasons on the evidence ${pct(alone.reasonsSound, alone.reasons)}`,
     );
+  console.log(`           courtroom: ${(steps.moments / tally.n).toFixed(1)} moments to step in a trial, ${pct(steps.right, steps.moments)} called right`);
   if (jury.n)
     console.log(
       `           jury: stands ${pct(jury.standing, jury.n)}, overturned ${pct(jury.overturned, jury.n)}, charge without a slip ${pct(jury.clean, jury.n)}, needed instructions given ${pct(jury.given, jury.need)}, wrong ones per charge ${(jury.wrong / jury.n).toFixed(2)}`,
