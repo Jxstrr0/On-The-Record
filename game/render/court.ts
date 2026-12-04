@@ -38,6 +38,13 @@ export interface CourtOptions {
   /** The case's judge and the two counsel (cast ids). */
   judge: string;
   counsel: { crown: string; defence: string };
+  /**
+   * Bench mode (docs/BENCH.md section 8): the player is the judge. The
+   * bench's lines and the player's calls are seen from the judge's chair
+   * (the "chair" cameras), and the player's own person, in the judge's seat,
+   * is hidden while the camera is in their eyes.
+   */
+  bench?: boolean;
 }
 
 type Cam = RoomCamera & { aspect?: number };
@@ -47,6 +54,8 @@ const isJuror = (s: Seat): boolean => s.mark.startsWith('juror');
 const isSpectator = (s: Seat): boolean => s.mark.startsWith('gallery');
 /** The marks whose people are robed in a robed court: the bench and the bar. */
 const ROBED_MARK = /^(judge|crown|defence)\d*$/;
+/** The bench view's cameras (art/court/*.py): from the judge's chair, out at the well, the witness box or the jury. */
+const isChair = (shot: string): boolean => shot === 'chair' || shot.startsWith('chair_');
 
 export class CourtView {
   readonly el: HTMLElement;
@@ -156,6 +165,7 @@ export class CourtView {
         const mark = this.marks[seat.mark];
         if (mark) person.place(mark.feet, mark.face, mark.seated);
         person.setRobe(!!this.opts.robed && ROBED_MARK.test(seat.mark));
+        if (this.opts.bench && castId === this.opts.judge && this.shot && isChair(this.shot.name)) person.body.visible = false;
         this.people.set(castId, person);
         // Witnesses wait outside until called.
         if (seat.mark !== 'witness' || this.stand === castId) this.scene.add(person.body);
@@ -234,6 +244,7 @@ export class CourtView {
   speak(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean } = {}): Promise<void> {
     for (const p of this.people.values()) p.stop();
     this.speaker = castId;
+    if (castId === this.opts.counsel.crown || castId === this.opts.counsel.defence) this.lastCounsel = castId;
     this.toLectern(castId);
     const shot = this.shotFor(castId, opts.cross ?? false);
     // a speaker with no camera of their own is the wide shot's subject
@@ -259,7 +270,7 @@ export class CourtView {
   /** The camera for a speaker. Counsel are seen face-on during direct and
    *  over their shoulder at the witness during cross. */
   private shotFor(castId: string, cross: boolean): string {
-    if (castId === this.opts.judge) return 'judge';
+    if (castId === this.opts.judge) return this.opts.bench ? this.chairShot() : 'judge';
     // the other justices of a panel each have their own close shot
     const mark = this.seats.get(castId)?.mark ?? '';
     if (/^judge\d+$/.test(mark) && this.cams.has(mark)) return mark;
@@ -268,6 +279,21 @@ export class CourtView {
     if (side && this.marks.lectern) return this.stand && cross ? 'lectern_cross' : 'lectern';
     if (side) return this.stand && cross ? `${side}_cross` : side;
     return 'bench_wide';
+  }
+
+  /** Bench mode: the view from the judge's chair. Turned to the witness box
+   *  while someone is on the stand, otherwise out over the counsel tables
+   *  (a room without the bench view keeps the judge's own shot). */
+  private chairShot(): string {
+    if (this.stand && this.cams.has('chair_witness')) return 'chair_witness';
+    return this.cams.has('chair') ? 'chair' : 'judge';
+  }
+
+  /** Bench mode: it's the player's call. Look out from the chair: at the
+   *  jury for the charge, otherwise as for the bench's own lines. */
+  toChair(at?: 'jury'): void {
+    if (!this.opts.bench) return;
+    this.cut(at === 'jury' && this.cams.has('chair_jury') ? 'chair_jury' : this.chairShot());
   }
 
   /** In a room with a lectern, counsel who speak step up to it, and whoever
@@ -312,6 +338,9 @@ export class CourtView {
     const c = this.cams.get(name) ?? this.cams.get('wide');
     if (!c) return;
     this.shot = c;
+    // the camera is in the player's eyes: hide their own body from it
+    const me = this.opts.bench ? this.people.get(this.opts.judge) : undefined;
+    if (me) me.body.visible = !isChair(c.name);
     this.subjects = subjects ?? this.subjectsFor(c.name);
     this.fit(true);
   }
@@ -328,6 +357,15 @@ export class CourtView {
     if (shot === 'crown' || shot === 'defence') return [this.opts.counsel[shot]];
     if (shot === 'lectern') return this.atLectern ? [this.atLectern] : [];
     if (shot === 'dock') return at('accused');
+    // from the chair: whoever is at the lectern, or counsel who last spoke
+    // (a judge looks at who's talking; on a narrow phone both tables don't
+    // fit), or both counsel tables before either has
+    if (shot === 'chair') {
+      if (this.atLectern) return [this.atLectern];
+      const { crown, defence } = this.opts.counsel;
+      return this.lastCounsel ? [this.lastCounsel] : [crown, defence];
+    }
+    if (shot === 'chair_witness') return this.stand ? [this.stand] : [];
     return [];
   }
 
@@ -369,7 +407,7 @@ export class CourtView {
   private frame(snap: boolean, was: { q: THREE.Quaternion; at: THREE.Vector3; fov: number }): void {
     const heads = new Map<string, THREE.Vector3>();
     for (const [id, p] of this.people) {
-      if (!p.body.parent) continue;
+      if (!p.body.parent || !p.body.visible) continue;
       p.body.updateMatrixWorld(true);
       heads.set(id, p.headPosition(new THREE.Vector3()));
     }
@@ -473,7 +511,7 @@ export class CourtView {
     return [...this.seats.values()].filter(isJuror).map((s) => s.castId);
   }
 
-  /** The counsel who last spoke, as the witness's questioner. */
+  /** The counsel who last spoke: the witness's questioner, and who the bench view from the chair keeps in the picture. */
   private lastCounsel: string | null = null;
   private questioner(): string | null {
     if (this.speaker === this.opts.counsel.crown || this.speaker === this.opts.counsel.defence) this.lastCounsel = this.speaker;

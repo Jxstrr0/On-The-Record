@@ -24,6 +24,35 @@ describe('courtSeats', () => {
     for (const w of c.witnesses) expect(at(w.id)?.mark).toBe(w.id === 'dupuis' ? 'accused' : 'witness');
   });
 
+  it("puts the player's own look in the judge's seat on the bench (Bench mode)", () => {
+    const c = d1 as unknown as CaseFile;
+    // the player's look is player_a: they sit as judge, and the chair's counsel wears the other look
+    const seats = courtSeats(c, everyone(c), 'player_b', {}, [], [], 'player_a');
+    expect(seats.find((s) => s.castId === c.judge.id)).toEqual({ castId: c.judge.id, person: 'player_a', mark: 'judge' });
+    expect(seats.find((s) => s.castId === 'player')?.person).toBe('player_b');
+    // a Court of Appeal panel: only the presiding seat is the player's
+    const p = s406a as unknown as CaseFile;
+    const bench = courtSeats(p, everyone(p), 'player_b', {}, [], [], 'player_a').filter((s) => /^judge\d*$/.test(s.mark));
+    expect(bench.filter((s) => s.person === 'player_a').map((s) => s.mark)).toEqual(['judge']);
+  });
+
+  it("has the bench view in every courtroom: out from the judge's chair, and to the jury where there is one", () => {
+    for (const room of ['provincial', 'kingsbench', 'appeal']) {
+      const m = JSON.parse(readFileSync(`public/proof/court/${room}.json`, 'utf8')) as { cameras: { name: string; position: number[] }[]; marks: Record<string, { feet: number[] }> };
+      const cams = new Map(m.cameras.map((c) => [c.name, c]));
+      const judge = m.marks.judge!.feet;
+      for (const name of ['chair', 'chair_witness', ...(m.marks.juror1 ? ['chair_jury'] : [])]) {
+        const cam = cams.get(name);
+        expect(cam, `${room} ${name}`).toBeDefined();
+        // in the judge's eyes: within half a metre of the seat, at a seated head's height above it
+        const [x, y, z] = cam!.position as [number, number, number];
+        expect(Math.hypot(x - judge[0]!, z - judge[2]!), `${room} ${name}`).toBeLessThan(0.5);
+        expect(y - judge[1]!, `${room} ${name}`).toBeGreaterThan(1.1);
+        expect(y - judge[1]!, `${room} ${name}`).toBeLessThan(1.6);
+      }
+    }
+  });
+
   it('puts a Crown-path player at the Crown table', () => {
     const c = c1 as unknown as CaseFile;
     const seats = courtSeats(c, everyone(c), 'player_b');
