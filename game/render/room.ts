@@ -53,8 +53,9 @@ export function roomMaterial(src: THREE.MeshStandardMaterial, lightmap: THREE.Te
     case 'glass':
       return new THREE.MeshStandardMaterial({ color, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.15, depthWrite: false });
     case 'unlit':
-      // light fittings, and the view out of a window
-      return new THREE.MeshBasicMaterial({ color, map: src.map, toneMapped: false });
+      // light fittings, and the view out of a window. Both sides draw: the
+      // corner office's curved view is seen from inside its curve.
+      return new THREE.MeshBasicMaterial({ color, map: src.map, toneMapped: false, side: THREE.DoubleSide });
     default:
       return new THREE.MeshBasicMaterial({
         name: src.name,

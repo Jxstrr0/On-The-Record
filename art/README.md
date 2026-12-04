@@ -27,7 +27,10 @@ phone's GPU). That cut the test from 4.4 MB to 2.1 MB.
 
 Actions → **Build 3D** → Run workflow, on any branch except `main`. It runs
 Blender 5.3.0 (checked against Blender's published checksum), packs, and
-commits the new files to that branch. Pushes made by the workflow don't
+commits the new files to that branch. Each room you name (or every room,
+with `all`) bakes on its own runner at the same time, so a full-quality
+rebuild takes about as long as the slowest room (one to two hours). If one
+room fails, the others are still committed and that room's job shows red. Pushes made by the workflow don't
 start the pull request's checks by themselves; the next push does.
 
 ## What's here
@@ -37,11 +40,15 @@ start the pull request's checks by themselves; the next push does.
 | `lib/kit.py` | Shared helpers: box-built geometry, materials, Poly Haven fetch, lightmap unwrap, Cycles bake, denoise, previews, glTF export |
 | `court/corner.py` | The pipeline-proof courtroom corner: glb, lightmap and manifest, plus Cycles previews in `out/court/` |
 | `court/provincial.py` | The Provincial Court, the stage 1 courtroom: bench on a dais, witness box, counsel tables, the bar, gallery, plus Poly Haven chairs and desk things (`provincial_props.glb`, lit live so they keep their own detail). The manifest holds the people's marks (where each one stands or sits) and the camera shots. `--manifest-only` rewrites just marks and cameras |
+| `court/kingsbench.py` | The Court of King's Bench, stages 3 and 4: a raised bench under a glass lantern with the arms on a tall panel, the clerk below, the witness box on the right, a twelve-seat jury box in two tiers on the left facing it, two counsel tables, a glass-sided dock and five gallery rows. Marks for everyone including `juror1` to `juror12`; cameras add `jury` and `dock`. Same flags as `provincial.py` |
 | `office/mementos.py` | A small model of each case's memento (by its `memento.id`) for the office shelves, plus a wrapped parcel for any case that has no model yet. Preview in `out/office/mementos-all.jpg` |
 | `office/desk.py` | The things on the player's desk in the office: case file, laptop (keys, trackpad, a glowing screen), desk phone (handset, coiled cord, keypad), mug, pen and sticky notes. Lit live, in `office1_props.glb` with the plant. `python3 art/office/desk.py` renders a quick look in `out/tmp/` |
 | `office/stage1.py` | The stage 1 office ("office1"): the player's desk (its things come from `desk.py`), the case board, the cork record wall, a shelf, the door and a window onto the city. The manifest lists the tappable objects, their camera shots and where the record wall hangs. `--manifest-only` rewrites just those. `--crown` builds the Crown path's version, "office1c": the same room dressed as the Crown's office at the courthouse |
+| `office/stage2.py` | The stage 2 office ("office2"): the player's own small office, a glass front onto the open floor with its own door, one narrow window, a walnut desk (the same desk things, moved), two client chairs, a bookcase with the mementos on its upper shelves, the record wall on a linen panel and a wall-mounted glass case board. `--crown` builds "office2c": the same room in government beige with the arms of Northmark and a name plate by the door. Same flags as `stage1.py` |
+| `office/stage3.py` | The stage 3 corner office ("office3"): floor-to-ceiling glass on two sides with the city below, a partner's walnut desk with a credenza behind it, a round meeting table with a case board on a stand, a sofa under a big print, a wall of shelves for the mementos, the record wall facing the desk, and through the glass by the door, the junior's desk. `--crown` builds "office3c", the Senior Crown's office: beige and ash, the arms of Northmark over the sofa, a name plate by the door. Same flags as `stage1.py` |
+| `office/skyline.py` | The view from the corner office: Carrow from the 28th floor on a December afternoon (towers along the frozen Sallow River, the Ninth Street bridge, Westbank, the Flats, the prairie), all made in the script and rendered once as a 240 degree panorama into the cache; `stage3.py` hangs it outside the glass on a curved screen. `--size`, `--samples`, `--out` |
 | `people/build.py` | Talking characters from Rocketbox avatars: a glb plus a manifest of face shapes and clips each. `--all` builds everyone in `people/cast.json`, `--id <id>` one person |
-| `people/cast.json` | The 3D cast: who uses which Rocketbox avatar, which clip set (f or m), and a line to try in the 3D test |
+| `people/cast.json` | The 3D cast: who uses which Rocketbox avatar, which clip set (f or m), and a line to try in the 3D test. `"background": true` (the twelve jurors) builds a lighter person: blinks and reaction shapes only, the seated clip, 512 px textures. `"robe": true` adds a King's Bench gown, white collar and tabs as a second mesh (`<id>_robe`) on the same bones; the game shows it only in a robed court (`robedCourt` in `game/ui/court-stage.ts`) for the judge and counsel |
 | `../tools/pack.mjs` | Compresses the raw exports into `public/proof/` |
 
 ## How the light works

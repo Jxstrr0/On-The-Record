@@ -127,7 +127,7 @@ player leaves the Crown (stage 4 opens on their own defence firm).
 
 Two shared files for a player passed over at the end of stage 2, played from
 their own chair as in stage 1 (`docs/CASE-FORMAT.md`, "Shared files").
-Provincial Court, judge alone, difficulty 3. Written in 0.78.0.0:
+Provincial Court, judge alone, difficulty 3. Written in 0.79.0.0:
 
 | File | Judge | Rivals (defence chair / Crown chair) | Story |
 | --- | --- | --- | --- |

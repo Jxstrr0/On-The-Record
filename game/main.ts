@@ -11,7 +11,7 @@ import { TUNING } from './rules/tuning.ts';
 import { CATALOG, FIRM } from './cases.ts';
 import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
 import { AREAS, canChooseFocus, chooseFocus, FIRM_NAME_MAX, firmName, focusOf, hire, hired, hireable, nameFirm } from './rules/practice.ts';
-import type { EndingView, FirmView } from './ui/docket.ts';
+import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
 import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
@@ -21,6 +21,7 @@ import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
 import { renderOffice } from './ui/office-screen.ts';
+import { setScene } from './ui/scene.ts';
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
@@ -69,6 +70,7 @@ function savedCase(path: CareerPath): { caseId: string; title: string } | null {
 /** The home screen: title, live courtroom, and the menu. */
 function home(): void {
   if (!app) return;
+  setScene(null);
   const career = loadCareer();
   const t = tally(career);
   const prog = progress(career, CATALOG.plans(career));
@@ -121,6 +123,10 @@ function docket(): void {
     stageTitle: stageTitle(career.path),
     reviewScene: reviewScene(career.path),
     saved: savedCase(career.path),
+    brief: (id) => {
+      const c = ALL.find((x) => x.id === id);
+      return c ? briefOf(c) : null;
+    },
     onPlay: play,
     onDesk: desk,
     // Stage 3 on: pick one of two files; the colleague takes the other.
@@ -186,7 +192,7 @@ function play(caseId: string, fresh: boolean): void {
   const ALL = all(career.path);
   const c = ALL.find((x) => x.id === caseId);
   // What the judge, the rival and the firm remember from this career's earlier cases.
-  if (app && c) new PlayScreen(app, c, docket, fresh, memory(career, c, ALL));
+  if (app && c) new PlayScreen(app, c, docket, fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, CATALOG.plans(career)).stage });
 }
 
 /** A seed for the colleagues' results: made once per career, when the first file is picked. */
@@ -197,6 +203,7 @@ function newSeed(): string {
 /** The 3D office: the career's home (docs/HANDOFF.md section 6). */
 function desk(): void {
   if (!app) return;
+  setScene(null);
   const career = loadCareer();
   const prog = progress(career, CATALOG.plans(career));
   const ALL = all(career.path);

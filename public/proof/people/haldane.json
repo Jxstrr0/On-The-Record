@@ -1,7 +1,7 @@
 {
   "version": 1,
   "id": "haldane",
-  "source": "Microsoft Rocketbox Female_Adult_13 (MIT)",
+  "source": "Microsoft Rocketbox Business_Female_02 (MIT)",
   "glb": "haldane.glb",
   "morphs": [
     "AA_VI_00_Sil",
@@ -43,6 +43,7 @@
     "listen",
     "sit"
   ],
+  "robe": "haldane_robe",
   "bones": {
     "head": "Bip01 Head",
     "neck": "Bip01 Neck",

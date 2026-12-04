@@ -1,0 +1,101 @@
+// Subtitles: a scene's lines one at a time in a box over the 3D room, like
+// a visual novel, instead of a long log. A nameplate with who's speaking,
+// the line, its recorded voice (when there is one), and Next. "All lines"
+// opens the whole scene as a list in the same box, for anyone who'd rather
+// read it at once (and for screen readers, which also hear each new line).
+//
+// Used by the case screens on the set (game/ui/play.ts).
+
+import { el } from './dom.ts';
+import { voiceButton } from '../voice/player.ts';
+
+export interface TalkLine {
+  /** Display name ("You" for the player). */
+  speaker: string;
+  /** Cast id, for the voice. */
+  who: string;
+  text: string;
+  /** Line id, for the voice. */
+  lineId?: string;
+}
+
+export interface TalkOptions {
+  /** The player's cast id (their own lines are silent). */
+  playerId: string;
+  /** Shown in place of Next on the last line (and after "All lines"). */
+  done: HTMLElement;
+  /** Start on this line (to come back to the same place after a redraw). */
+  start?: number;
+  /** Called with the line now showing, so a redraw can come back to it. */
+  onLine?: (index: number) => void;
+}
+
+export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
+  let at = Math.min(Math.max(0, opts.start ?? 0), Math.max(0, lines.length - 1));
+  let all = false;
+
+  const plate = el('span', { class: 'say__name' });
+  const text = el('p', { class: 'say__text', 'aria-live': 'polite' });
+  const voice = el('span', { class: 'say__voice' });
+  const count = el('span', { class: 'say__count' });
+  const list = el('ol', { class: 'say__all' });
+  const next = el('button', { class: 'say__next', type: 'button' }, 'Next ›');
+  const toggle = el('button', { class: 'say__tool', type: 'button', 'aria-pressed': 'false' }, 'All lines');
+  const actions = el('div', { class: 'say__actions' });
+  const box = el(
+    'section',
+    { class: 'say glass', 'aria-label': 'Conversation' },
+    plate,
+    text,
+    list,
+    el('div', { class: 'say__bar' }, voice, toggle, count, actions),
+  );
+
+  const draw = () => {
+    const last = at >= lines.length - 1;
+    box.classList.toggle('say--all', all);
+    toggle.setAttribute('aria-pressed', all ? 'true' : 'false');
+    toggle.textContent = all ? 'One at a time' : 'All lines';
+    if (all) {
+      plate.textContent = '';
+      text.textContent = '';
+      voice.replaceChildren();
+      count.textContent = '';
+      list.replaceChildren(
+        ...lines.map((l) => el('li', {}, el('b', {}, `${l.speaker}: `), l.text, voiceButton(l.lineId, l.who, opts.playerId))),
+      );
+      actions.replaceChildren(opts.done);
+      return;
+    }
+    list.replaceChildren();
+    const l = lines[at];
+    plate.textContent = l?.speaker ?? '';
+    plate.classList.toggle('say__name--me', l?.who === opts.playerId);
+    text.textContent = l?.text ?? '';
+    const v = l ? voiceButton(l.lineId, l.who, opts.playerId) : null;
+    voice.replaceChildren(...(v ? [v] : []));
+    count.textContent = lines.length > 1 ? `${at + 1} / ${lines.length}` : '';
+    actions.replaceChildren(last ? opts.done : next);
+    opts.onLine?.(at);
+  };
+
+  const advance = () => {
+    if (at < lines.length - 1) {
+      at++;
+      draw();
+      // Keep the keyboard on Next (it was replaced when the last line came up).
+      if (document.activeElement === document.body || !box.contains(document.activeElement)) return;
+      (at < lines.length - 1 ? next : opts.done).focus();
+    }
+  };
+  next.addEventListener('click', advance);
+  // Tapping the line itself moves on too, like turning a page.
+  text.addEventListener('click', advance);
+  toggle.addEventListener('click', () => {
+    all = !all;
+    draw();
+  });
+  if (lines.length === 0) box.hidden = true;
+  draw();
+  return box;
+}

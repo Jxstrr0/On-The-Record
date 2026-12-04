@@ -15,6 +15,9 @@ import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/
 import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
 import { voiceButton } from '../voice/player.ts';
+import { setScene } from './scene.ts';
+import { subtitles, type TalkLine } from './talk.ts';
+import type { CareerPath } from '../rules/career.ts';
 
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
@@ -40,10 +43,25 @@ export class PlayScreen {
   /** What the judge and rival remember, for a fresh start (a saved run keeps its own). */
   private memory: Memory | undefined;
 
-  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory) {
+  /** The career's chair and stage: which office the case's set uses. */
+  private seat: { path: CareerPath; stage: number };
+  /** The case board: the tab showing and the lead picked to read. */
+  private boardTab: 'leads' | 'notes' | 'file' = 'leads';
+  private pickedLead: string | null = null;
+  /** A scene playing over the board (a lead just followed, or a note read again). */
+  private scene: { lines: string[]; note?: { text: string; disclosed?: string }; then: 'board' | 'pretrial' | 'stay'; at: number; label?: string } | null = null;
+  /** Pretrial: the tab showing, the motion picked to read, and whether the offer's scene has played. */
+  private pretrialTab: 'offer' | 'theory' | 'motion' = 'theory';
+  private pickedMotion: string | null = null;
+  private offerHeard = false;
+  /** The intake scene's line showing, so a redraw keeps the place. */
+  private intakeAt = 0;
+
+  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number }) {
     this.root = root;
     this.onQuit = onQuit;
     this.memory = memory;
+    this.seat = seat ?? { path: c.path === 'crown' ? 'crown' : 'defence', stage: c.stage };
     const saved = fresh ? null : loadRun(c.id);
     const seed = saved?.seed ?? `${c.id}-${Date.now().toString(36)}`;
     this.run = new CaseRun(c, seed, saved?.state, memory);
@@ -117,7 +135,14 @@ export class PlayScreen {
       this.stage = null;
     }
     const stage = this.run.state.stage;
-    if (stage === 'intake') this.renderIntake();
+    // Intake and the case board sit on the set, in the office; the rest are
+    // still pages of their own (they move onto the set next, docs/MENUS.md).
+    const onSet = stage === 'intake' || stage === 'investigation' || stage === 'pretrial' || !!this.scene;
+    const shot = stage === 'intake' ? 'desk' : stage === 'pretrial' ? (this.scene?.then === 'pretrial' ? 'board' : 'laptop') : 'board';
+    if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17, wideFocus: 0.32 });
+    else setScene(null);
+    if (this.scene) this.renderScene();
+    else if (stage === 'intake') this.renderIntake();
     else if (stage === 'investigation') this.renderInvestigation();
     else if (stage === 'pretrial') this.renderPretrial();
     else if (stage === 'trial') this.renderTrial();
@@ -125,217 +150,513 @@ export class PlayScreen {
     this.save();
   }
 
+  // ---- On the set: shared pieces -------------------------------------------------
+
+  /** The case's steps, for the bar along the top. */
+  private steps(now: number): HTMLElement {
+    const names = this.c.court === 'appeal' ? ['File', 'Record', 'Factum', 'Hearing', 'Decision'] : ['Intake', 'Investigate', 'Pretrial', 'Trial', 'Verdict'];
+    return el(
+      'ol',
+      { class: 'steps', 'aria-label': `Step ${now + 1} of ${names.length}: ${names[now]}` },
+      ...names.map((n, i) => el('li', { class: i < now ? 'steps__done' : i === now ? 'steps__now' : '', 'aria-hidden': 'true' }, n)),
+    );
+  }
+
+  /** The top bar on the set: back to the docket, the case, the step, and a pill. */
+  private hud(step: string, pill: Node | string | null): HTMLElement {
+    const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back to your docket' }, '‹');
+    back.addEventListener('click', () => {
+      this.stage?.close();
+      this.stage = null;
+      this.onQuit();
+    });
+    return el(
+      'header',
+      { class: 'hud glass' },
+      back,
+      el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, this.c.title), el('span', { class: 'hud__sub' }, step)),
+      pill ? el('span', { class: 'hud__pill' }, pill) : null,
+    );
+  }
+
+  private talkLines(ids: string[] | undefined): TalkLine[] {
+    return (ids ?? []).map((id) => {
+      const { speaker, text, who } = this.lineText(id);
+      return { speaker, text, who, lineId: id };
+    });
+  }
+
+  /** Prep days as diamonds, for the pill. */
+  private daysPill(): HTMLElement {
+    const s = this.run.state;
+    const total = this.c.intake.prepDays;
+    return el(
+      'span',
+      { class: 'days-pill', 'aria-label': `${s.daysLeft} of ${total} prep days left` },
+      el('span', { class: 'days-pill__dots', 'aria-hidden': 'true' }, ...Array.from({ length: total }, (_, i) => el('i', { class: i < s.daysLeft ? 'on' : '' }))),
+      `${s.daysLeft} ${s.daysLeft === 1 ? 'day' : 'days'} left`,
+    );
+  }
+
+  /** The case file's front page: the charge, the story, who's who. */
+  private fileCard(full: boolean): HTMLElement {
+    const c = this.c;
+    return el(
+      'section',
+      { class: `casefile${full ? ' casefile--full' : ''}`, 'aria-label': 'Case file' },
+      el('p', { class: 'kicker' }, 'Case file'),
+      el('h2', { class: 'casefile__charge' }, c.intake.charge),
+      el('p', { class: 'casefile__summary' }, c.intake.summary),
+      el(
+        'dl',
+        { class: 'casefile__facts' },
+        el('dt', {}, c.playerParty === 'claim' && c.kind === 'criminal' ? 'Accused' : 'Client'),
+        el('dd', {}, this.name(c.intake.client)),
+        el('dt', {}, 'Judge'),
+        el('dd', {}, this.name(c.judge.id)),
+        el('dt', {}, this.otherSide()),
+        el('dd', {}, this.name(c.counsel.opponent)),
+        el('dt', {}, 'Prep'),
+        el('dd', {}, `${c.intake.prepDays} days · difficulty ${c.difficulty} of 5`),
+      ),
+    );
+  }
+
   // ---- Intake ----------------------------------------------------------------
 
   private renderIntake(): void {
-    const c = this.c;
+    const lines = this.talkLines([...(this.c.intake.lines ?? []), ...this.run.recallLines('intake')]);
+    const go = this.button('Open the case board ›', () => {
+      this.intakeAt = 0;
+      this.run.begin();
+      this.render();
+    }, 'btn btn--primary say__done');
+    const file = el('div', { class: 'glass set__panel play__file' }, this.fileCard(true));
     const page = el(
       'div',
-      { class: 'screen' },
-      this.header('Intake'),
-      el(
-        'main',
-        { class: 'body' },
-        el(
-          'section',
-          { class: 'card file' },
-          el('p', { class: 'kicker' }, 'Case file'),
-          el('h2', {}, c.intake.charge),
-          el('p', {}, c.intake.summary),
-          el(
-            'dl',
-            { class: 'facts' },
-            el('dt', {}, c.playerParty === 'claim' && c.kind === 'criminal' ? 'Accused' : 'Client'),
-            el('dd', {}, this.name(c.intake.client)),
-            el('dt', {}, 'Judge'),
-            el('dd', {}, this.name(c.judge.id)),
-            el('dt', {}, this.otherSide()),
-            el('dd', {}, this.name(c.counsel.opponent)),
-            el('dt', {}, 'Difficulty'),
-            el('dd', {}, `${c.difficulty} of 5`),
-            el('dt', {}, 'Prep'),
-            el('dd', {}, `${c.intake.prepDays} days`),
-          ),
-        ),
-        this.dialogue([...(c.intake.lines ?? []), ...this.run.recallLines('intake')]),
-        this.button('Open the case board', () => {
-          this.run.begin();
-          this.render();
-        }, 'btn btn--primary'),
-      ),
+      { class: 'screen screen--set play play--intake' },
+      this.hud('Intake', `Difficulty ${this.c.difficulty} of 5`),
+      this.steps(0),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      file,
+      lines.length
+        ? subtitles(lines, { playerId: this.c.counsel.player, done: go, start: this.intakeAt, onLine: (i) => (this.intakeAt = i) })
+        : el('div', { class: 'say glass' }, go),
     );
     this.root.replaceChildren(page);
-    this.wireBack(page);
-    window.scrollTo(0, 0);
   }
 
-  // ---- Investigation -----------------------------------------------------------
+  // ---- Investigation: the case board -------------------------------------------
 
   private renderInvestigation(): void {
     const s = this.run.state;
-    const days = el(
-      'p',
-      { class: 'days', 'aria-label': `${s.daysLeft} of ${this.c.intake.prepDays} prep days left` },
-      ...Array.from({ length: this.c.intake.prepDays }, (_, i) => el('span', { class: i < s.daysLeft ? 'day day--left' : 'day day--used' }, i < s.daysLeft ? '◆' : '◇')),
-      el('span', { class: 'days__text' }, `${s.daysLeft} prep ${s.daysLeft === 1 ? 'day' : 'days'} left`),
-    );
-    const leads = this.run.availableLeads().map((l) =>
-      el(
-        'article',
-        { class: 'card lead' },
-        el('p', { class: 'kicker' }, `${KIND_LABEL[l.kind]} · ${l.days} ${l.days === 1 ? 'day' : 'days'}`),
-        el('h3', {}, l.label),
-        el('p', {}, l.teaser),
-        this.button('Follow this lead', () => {
-          this.run.follow(l.id);
-          this.render();
+    const appeal = this.c.court === 'appeal';
+    const leads = this.run.availableLeads();
+    const tooDear = this.run.unaffordableLeads();
+    if (this.pickedLead && !leads.some((l) => l.id === this.pickedLead)) this.pickedLead = null;
+
+    const tab = (id: 'leads' | 'notes' | 'file', label: string, n?: number) => {
+      const on = this.boardTab === id;
+      const b = el('button', { class: `tabs__tab${on ? ' tabs__tab--on' : ''}`, type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false' }, label, n !== undefined ? el('span', { class: 'tabs__n' }, String(n)) : null);
+      b.addEventListener('click', () => {
+        this.boardTab = id;
+        this.pickedLead = null;
+        this.render();
+      });
+      return b;
+    };
+
+    let content: HTMLElement;
+    if (this.boardTab === 'leads') {
+      const cards = [
+        ...leads.map((l) => {
+          const on = this.pickedLead === l.id;
+          const b = el(
+            'button',
+            { class: `lead-card${on ? ' lead-card--on' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false' },
+            el('span', { class: 'lead-card__kind' }, `${KIND_LABEL[l.kind]} · ${l.days} ${l.days === 1 ? 'day' : 'days'}`),
+            el('span', { class: 'lead-card__title' }, l.label),
+            el('span', { class: 'lead-card__teaser' }, l.teaser),
+          );
+          b.addEventListener('click', () => {
+            this.pickedLead = on ? null : l.id;
+            this.render();
+          });
+          return b;
         }),
-      ),
-    );
-    const tooDear = this.run.unaffordableLeads().map((l) =>
-      el('li', { class: 'muted' }, `${l.label} (${l.days} days: not enough time left)`),
-    );
-    const notes = s.notes
-      .slice()
-      .reverse()
-      .map((n) =>
-        el(
-          'article',
-          { class: 'card note' },
-          this.dialogue(n.lines),
-          el('p', { class: 'note__summary' }, n.text),
-          n.disclosed ? el('p', { class: 'note__disclosed' }, el('b', {}, 'Disclosed to the defence: '), n.disclosed) : null,
+        ...tooDear.map((l) =>
+          el(
+            'div',
+            { class: 'lead-card lead-card--dear' },
+            el('span', { class: 'lead-card__kind' }, `${KIND_LABEL[l.kind]} · ${l.days} days`),
+            el('span', { class: 'lead-card__title' }, l.label),
+            el('span', { class: 'lead-card__teaser' }, 'Not enough time left.'),
+          ),
         ),
-      );
+      ];
+      content = cards.length ? el('div', { class: 'lead-grid' }, ...cards) : el('p', { class: 'board__empty' }, 'Nothing left you can chase in time.');
+    } else if (this.boardTab === 'notes') {
+      content = s.notes.length
+        ? el(
+            'div',
+            { class: 'note-list' },
+            ...s.notes
+              .slice()
+              .reverse()
+              .map((n) => {
+                const b = el(
+                  'button',
+                  { class: 'note-card', type: 'button', disabled: !n.lines?.length },
+                  el('span', { class: 'note-card__text' }, n.text),
+                  n.disclosed ? el('span', { class: 'note-card__disclosed' }, el('b', {}, 'Disclosed to the defence: '), n.disclosed) : null,
+                  n.lines?.length ? el('span', { class: 'note-card__more' }, 'Hear it again ›') : null,
+                );
+                b.addEventListener('click', () => {
+                  this.scene = { lines: n.lines ?? [], then: 'board', at: 0 };
+                  this.render();
+                });
+                return b;
+              }),
+          )
+        : el('p', { class: 'board__empty' }, 'No notes yet. Follow a lead and what you learn is pinned here.');
+    } else {
+      content = el('div', { class: 'note-list' }, this.fileCard(true));
+    }
+
+    const intro = appeal
+      ? 'Read the trial record and chase what it missed. Every lead costs prep days, and there are more leads than days.'
+      : this.c.playerParty === 'claim' && this.c.kind === 'criminal'
+        ? 'Every lead costs prep days. The Crown must disclose what it finds: anything that could help the defence goes to them too.'
+        : 'Every lead costs prep days. There are more leads than days.';
+
+    const board = el(
+      'section',
+      { class: 'glass set__panel board-panel', 'aria-label': appeal ? 'The record' : 'Case board' },
+      el('div', { class: 'tabs', role: 'tablist' }, tab('leads', 'Leads', leads.length), tab('notes', 'Notes', s.notes.length), tab('file', 'File')),
+      el('p', { class: 'board__intro' }, intro),
+      el('div', { class: 'board__content' }, content),
+    );
+
+    // Under the board: the lead picked, ready to follow, or the way on.
+    const picked = leads.find((l) => l.id === this.pickedLead);
+    const sheet = picked
+      ? el(
+          'section',
+          { class: 'glass sheet', 'aria-live': 'polite' },
+          el('p', { class: 'kicker' }, `${KIND_LABEL[picked.kind]} · ${picked.days} ${picked.days === 1 ? 'day' : 'days'}`),
+          el('h2', { class: 'sheet__title' }, picked.label),
+          el('p', { class: 'sheet__text' }, picked.teaser),
+          el(
+            'div',
+            { class: 'sheet__row' },
+            this.button('Follow this lead', () => {
+              const lead = this.run.follow(picked.id);
+              this.pickedLead = null;
+              this.boardTab = 'leads';
+              const note = s.notes[s.notes.length - 1];
+              this.scene = {
+                lines: lead.lines ?? [],
+                note: note ? { text: note.text, ...(note.disclosed ? { disclosed: note.disclosed } : {}) } : { text: lead.summary },
+                then: this.run.state.stage === 'investigation' ? 'board' : 'pretrial',
+                at: 0,
+              };
+              this.render();
+            }, 'btn btn--primary'),
+            this.button('Not now', () => {
+              this.pickedLead = null;
+              this.render();
+            }, 'btn btn--quiet'),
+          ),
+        )
+      : el(
+          'div',
+          { class: 'sheet sheet--bare' },
+          this.button(appeal ? 'Done reading: write the factum ›' : 'Done investigating: go to pretrial ›', () => {
+            this.run.endInvestigation();
+            this.render();
+          }, 'btn btn--set'),
+        );
+
     const page = el(
       'div',
-      { class: 'screen' },
-      this.header(this.c.court === 'appeal' ? 'The record' : 'Investigation'),
-      el(
-        'main',
-        { class: 'body' },
-        days,
-        el('p', { class: 'muted' }, this.c.court === 'appeal' ? 'Read the trial record and chase what it missed. Every lead costs prep days, and there are more leads than days.' : 'Every lead costs prep days. There are more leads than days.'),
-        this.c.playerParty === 'claim' && this.c.kind === 'criminal'
-          ? el('p', { class: 'muted' }, 'The Crown must disclose what it finds. Anything that could help the defence goes to them too.')
-          : null,
-        el('h2', { class: 'section' }, 'Leads'),
-        ...(leads.length ? leads : [el('p', { class: 'muted' }, 'Nothing left you can chase in time.')]),
-        tooDear.length ? el('ul', { class: 'plain' }, ...tooDear) : null,
-        this.button(this.c.court === 'appeal' ? 'Done reading: write the factum' : 'Done investigating: go to pretrial', () => {
-          this.run.endInvestigation();
-          this.render();
-        }, 'btn btn--primary'),
-        notes.length ? el('h2', { class: 'section' }, 'Case notes') : null,
-        ...notes,
-      ),
+      { class: 'screen screen--set play play--board' },
+      this.hud(appeal ? 'The record' : 'Investigation', this.daysPill()),
+      this.steps(1),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      board,
+      sheet,
     );
     this.root.replaceChildren(page);
-    this.wireBack(page);
   }
 
-  // ---- Pretrial ------------------------------------------------------------------
+  /** A lead's scene (or a note heard again), then what was learned, over the board. */
+  private renderScene(): void {
+    const sc = this.scene!;
+    const appeal = this.c.court === 'appeal';
+    const done = () => {
+      this.scene = null;
+      this.render();
+    };
+    const label = sc.label ?? (sc.then === 'pretrial' ? (appeal ? 'Write the factum ›' : 'Go to pretrial ›') : 'Back to the board');
+    const inPretrial = this.run.state.stage === 'pretrial' && sc.then === 'stay';
+    const finish = this.button(label, done, 'btn btn--primary say__done');
+    const learned = sc.note
+      ? el(
+          'section',
+          { class: 'glass set__panel learned', 'aria-live': 'polite' },
+          el('p', { class: 'kicker' }, 'Pinned to your notes'),
+          el('p', { class: 'learned__text' }, sc.note.text),
+          sc.note.disclosed ? el('p', { class: 'learned__disclosed' }, el('b', {}, 'Disclosed to the defence: '), sc.note.disclosed) : null,
+          sc.then === 'pretrial' ? el('p', { class: 'learned__end' }, this.run.state.daysLeft <= 0 ? 'That was your last prep day.' : 'Nothing else you can chase in time.') : null,
+        )
+      : null;
+    const lines = this.talkLines(sc.lines);
+    // The note shows once the scene is over (or at once when there's no scene).
+    if (learned && lines.length > 1 && sc.at < lines.length - 1) learned.hidden = true;
+    const talk = lines.length
+      ? subtitles(lines, {
+          playerId: this.c.counsel.player,
+          done: finish,
+          start: sc.at,
+          onLine: (i) => {
+            sc.at = i;
+            if (learned && i >= lines.length - 1) learned.hidden = false;
+          },
+        })
+      : el('div', { class: 'say glass' }, finish);
+    const page = el(
+      'div',
+      { class: 'screen screen--set play play--board' },
+      inPretrial ? this.hud(appeal ? 'The factum' : 'Pretrial', null) : this.hud(appeal ? 'The record' : 'Investigation', this.daysPill()),
+      this.steps(inPretrial ? 2 : 1),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      learned,
+      talk,
+    );
+    this.root.replaceChildren(page);
+  }
+
+  // ---- Pretrial: the offer, your theory, one motion ----------------------------------
 
   private renderPretrial(): void {
     const s = this.run.state;
-    const offer = this.c.offer;
-    const theories = this.run.availableTheories().map((t) =>
-      el(
-        'label',
-        { class: `card choice${s.theory === t.id ? ' choice--on' : ''}` },
-        el('input', { type: 'radio', name: 'theory', value: t.id, checked: s.theory === t.id }),
-        el('span', {}, el('b', {}, t.label), el('br', {}), t.summary),
-      ),
-    );
-    const motions = s.motionRuled
-      ? [el('p', { class: 'card' }, s.motion ? `${this.c.motions.find((m) => m.id === s.motion)?.label}: ${s.granted.includes(s.motion) ? 'granted' : 'denied'}.` : 'No motion brought.'), this.dialogue(this.motionLines())]
-      : [
-          ...this.run.motions().map((m) =>
-            el(
-              'article',
-              { class: 'card' },
-              el('h3', {}, m.label),
-              el('p', {}, m.argument),
-              this.button('Bring this motion', () => {
-                this.run.bringMotion(m.id);
-                this.render();
-              }),
-            ),
-          ),
-          this.button('No motion', () => {
-            this.run.bringMotion(null);
-            this.render();
-          }, 'btn btn--quiet'),
-        ];
-    const offerCard =
-      offer && s.offer === 'open'
-        ? el(
-            'article',
-            { class: 'card offer' },
-            el('p', { class: 'kicker' }, this.c.kind === 'civil' ? 'The other side offers to settle' : this.c.playerParty === 'defence' ? 'The Crown makes an offer' : 'The defence offers a plea'),
-            el('h3', {}, offer.label),
-            el('p', {}, offer.terms),
-            this.dialogue(offer.lines),
-            el('p', { class: 'muted' }, `Taking it counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
-            el(
-              'div',
-              { class: 'row' },
-              this.button('Take the deal', () => {
-                this.run.acceptOffer();
-                this.render();
-              }),
-              this.button('Turn it down', () => {
-                this.run.declineOffer();
-                this.render();
-              }, 'btn btn--quiet'),
-            ),
-          )
-        : null;
+    const c = this.c;
+    const appeal = c.court === 'appeal';
+    const offer = c.offer;
+    const offerOpen = !!offer && s.offer === 'open';
+    // An offer on the table is read out first, like a call to your desk.
+    if (offerOpen && !this.offerHeard && offer.lines?.length) {
+      this.offerHeard = true;
+      this.pretrialTab = 'offer';
+      this.scene = { lines: offer.lines, then: 'stay', at: 0, label: 'Read the offer ›' };
+      this.render();
+      return;
+    }
+    if (this.pretrialTab === 'offer' && !offerOpen) this.pretrialTab = 'theory';
+    if (offerOpen && !this.offerHeard) {
+      this.offerHeard = true;
+      this.pretrialTab = 'offer';
+    }
     const ready = !!s.theory && s.motionRuled && s.offer !== 'open';
-    // The Crown may withdraw a charge it can't prove: an honourable partial result.
-    const withdraw = this.run.canWithdraw()
-      ? el(
-          'section',
-          { class: 'card stack' },
-          el('h2', { class: 'section' }, 'Or withdraw the charge'),
-          el('p', { class: 'muted' }, `If the case won't stand up, the Crown can withdraw it before trial. It counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
-          this.button('Withdraw the charge', () => {
-            if (!window.confirm('Withdraw the charge? The case ends here as a partial result.')) return;
+
+    const tab = (id: 'offer' | 'theory' | 'motion', label: string, done: boolean) => {
+      const on = this.pretrialTab === id;
+      const b = el(
+        'button',
+        { class: `tabs__tab${on ? ' tabs__tab--on' : ''}`, type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false' },
+        label,
+        el('span', { class: `tabs__mark${done ? ' tabs__mark--done' : ''}`, 'aria-label': done ? 'done' : 'to do' }, done ? '✓' : '•'),
+      );
+      b.addEventListener('click', () => {
+        this.pretrialTab = id;
+        this.pickedMotion = null;
+        this.render();
+      });
+      return b;
+    };
+
+    let content: HTMLElement;
+    let sheet: HTMLElement | null = null;
+    if (this.pretrialTab === 'offer' && offer) {
+      content = el(
+        'div',
+        { class: 'note-list' },
+        el(
+          'div',
+          { class: 'offer-card' },
+          el('p', { class: 'kicker' }, c.kind === 'civil' ? 'The other side offers to settle' : c.playerParty === 'defence' ? 'The Crown makes an offer' : 'The defence offers a plea'),
+          el('h2', { class: 'offer-card__title' }, offer.label),
+          el('p', { class: 'offer-card__terms' }, offer.terms),
+          el('p', { class: 'offer-card__note' }, `Taking it counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
+          offer.lines?.length
+            ? this.button('Hear it again', () => {
+                this.scene = { lines: offer.lines ?? [], then: 'stay', at: 0, label: 'Back to the offer' };
+                this.render();
+              }, 'folder__link offer-card__again')
+            : null,
+        ),
+      );
+      sheet = el(
+        'div',
+        { class: 'glass sheet' },
+        el(
+          'div',
+          { class: 'sheet__row' },
+          this.button('Take the deal', () => {
+            if (!window.confirm(`Take the deal? ${offer.label}. The case ends here as a partial result.`)) return;
+            this.run.acceptOffer();
+            this.render();
+          }, 'btn btn--primary'),
+          this.button('Turn it down', () => {
+            this.run.declineOffer();
+            this.pretrialTab = 'theory';
+            this.render();
+          }, 'btn btn--set'),
+        ),
+      );
+    } else if (this.pretrialTab === 'theory') {
+      content = el(
+        'div',
+        { class: 'note-list', role: 'radiogroup', 'aria-label': appeal ? 'Your lead argument' : 'Theory of the case' },
+        ...this.run.availableTheories().map((t) => {
+          const on = s.theory === t.id;
+          const b = el(
+            'button',
+            { class: `pick-card${on ? ' pick-card--on' : ''}`, type: 'button', role: 'radio', 'aria-checked': on ? 'true' : 'false' },
+            el('span', { class: 'pick-card__dot', 'aria-hidden': 'true' }),
+            el('span', { class: 'pick-card__body' }, el('span', { class: 'pick-card__title' }, t.label), el('span', { class: 'pick-card__text' }, t.summary)),
+          );
+          b.addEventListener('click', () => {
+            this.run.chooseTheory(t.id);
+            this.render();
+          });
+          return b;
+        }),
+      );
+    } else {
+      // One motion (on appeal, one application).
+      if (s.motionRuled) {
+        const m = c.motions.find((x) => x.id === s.motion);
+        const lines = this.motionLines();
+        content = el(
+          'div',
+          { class: 'note-list' },
+          el(
+            'div',
+            { class: 'offer-card' },
+            el('p', { class: 'kicker' }, appeal ? 'Your application' : 'Your motion'),
+            el('h2', { class: 'offer-card__title' }, m ? m.label : 'No motion brought'),
+            m ? el('p', { class: `ruling ruling--${s.granted.includes(m.id) ? 'granted' : 'denied'}` }, s.granted.includes(m.id) ? 'Granted' : 'Denied') : null,
+            lines?.length
+              ? this.button('Hear the ruling again', () => {
+                  this.scene = { lines, then: 'stay', at: 0, label: 'Back to pretrial' };
+                  this.render();
+                }, 'folder__link offer-card__again')
+              : null,
+          ),
+        );
+      } else {
+        const motions = this.run.motions();
+        if (this.pickedMotion && !motions.some((m) => m.id === this.pickedMotion)) this.pickedMotion = null;
+        content = el(
+          'div',
+          { class: 'note-list' },
+          el('p', { class: 'board__intro' }, appeal ? 'You can bring one application before the hearing, or none.' : 'You can bring one motion before trial, or none. The judge rules on it at once.'),
+          ...motions.map((m) => {
+            const on = this.pickedMotion === m.id;
+            const b = el(
+              'button',
+              { class: `lead-card${on ? ' lead-card--on' : ''}`, type: 'button', 'aria-pressed': on ? 'true' : 'false' },
+              el('span', { class: 'lead-card__title' }, m.label),
+              el('span', { class: 'lead-card__teaser' }, m.argument),
+            );
+            b.addEventListener('click', () => {
+              this.pickedMotion = on ? null : m.id;
+              this.render();
+            });
+            return b;
+          }),
+        );
+        const picked = motions.find((m) => m.id === this.pickedMotion);
+        sheet = picked
+          ? el(
+              'section',
+              { class: 'glass sheet', 'aria-live': 'polite' },
+              el('p', { class: 'kicker' }, appeal ? 'Application' : 'Motion'),
+              el('h2', { class: 'sheet__title' }, picked.label),
+              el('p', { class: 'sheet__text' }, picked.argument),
+              el(
+                'div',
+                { class: 'sheet__row' },
+                this.button(appeal ? 'Bring this application' : 'Bring this motion', () => {
+                  this.run.bringMotion(picked.id);
+                  this.pickedMotion = null;
+                  const lines = this.motionLines();
+                  if (lines?.length) this.scene = { lines, then: 'stay', at: 0, label: 'Back to pretrial' };
+                  this.render();
+                }, 'btn btn--primary'),
+                this.button('Not now', () => {
+                  this.pickedMotion = null;
+                  this.render();
+                }, 'btn btn--quiet'),
+              ),
+            )
+          : el(
+              'div',
+              { class: 'sheet sheet--bare' },
+              this.button(appeal ? 'No application' : 'No motion', () => {
+                this.run.bringMotion(null);
+                this.render();
+              }, 'btn btn--set'),
+            );
+      }
+    }
+
+    // The way to court, once everything's settled; until then, what's left.
+    if (!sheet) {
+      const missing = [
+        s.offer === 'open' ? 'answer the offer' : null,
+        !s.theory ? (appeal ? 'pick a lead argument' : 'pick a theory') : null,
+        !s.motionRuled ? (appeal ? 'decide on an application' : 'decide on a motion') : null,
+      ].filter(Boolean);
+      const go = this.button(appeal ? 'Go to the Court of Appeal ›' : 'Go to court ›', () => {
+        if (!ready) return;
+        this.run.startTrial();
+        this.drawn = 0;
+        this.render();
+      }, 'btn btn--primary', { disabled: !ready });
+      const withdraw = this.run.canWithdraw()
+        ? this.button('Withdraw the charge instead', () => {
+            if (!window.confirm(`Withdraw the charge? The case ends here as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`)) return;
             this.run.withdraw();
             this.render();
-          }, 'btn btn--quiet'),
-        )
-      : null;
+          }, 'folder__link sheet__withdraw')
+        : null;
+      sheet = el('div', { class: 'glass sheet' }, missing.length ? el('p', { class: 'sheet__text' }, `Before court: ${missing.join(', ')}.`) : null, go, withdraw);
+    }
+
+    const panel = el(
+      'section',
+      { class: 'glass set__panel board-panel', 'aria-label': appeal ? 'The factum' : 'Pretrial' },
+      el(
+        'div',
+        { class: 'tabs', role: 'tablist' },
+        offerOpen ? tab('offer', 'Offer', false) : null,
+        tab('theory', appeal ? 'Argument' : 'Theory', !!s.theory),
+        tab('motion', appeal ? 'Application' : 'Motion', s.motionRuled),
+      ),
+      el('div', { class: 'board__content' }, content),
+    );
     const page = el(
       'div',
-      { class: 'screen' },
-      this.header(this.c.court === 'appeal' ? 'The factum' : 'Pretrial'),
-      el(
-        'main',
-        { class: 'body' },
-        offerCard,
-        el('h2', { class: 'section' }, this.c.court === 'appeal' ? 'Your lead argument' : 'Theory of the case'),
-        el('p', { class: 'muted' }, 'Your theory decides which themes you can open with.'),
-        el('div', { class: 'stack', role: 'radiogroup' }, ...theories),
-        el('h2', { class: 'section' }, this.c.court === 'appeal' ? 'One application' : 'One motion'),
-        ...motions,
-        this.button(ready ? (this.c.court === 'appeal' ? 'Go to the Court of Appeal' : 'Go to court') : s.offer === 'open' ? 'Answer the offer first' : this.c.court === 'appeal' ? 'Pick a lead argument and decide on an application' : 'Pick a theory and decide on a motion', () => {
-          if (!ready) return;
-          this.run.startTrial();
-          this.drawn = 0;
-          this.render();
-        }, 'btn btn--primary', { disabled: !ready }),
-        withdraw,
-      ),
-    );
-    page.querySelectorAll<HTMLInputElement>('input[name="theory"]').forEach((input) =>
-      input.addEventListener('change', () => {
-        this.run.chooseTheory(input.value);
-        this.render();
-      }),
+      { class: 'screen screen--set play play--board' },
+      this.hud(appeal ? 'The factum' : 'Pretrial', null),
+      this.steps(2),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      panel,
+      sheet,
     );
     this.root.replaceChildren(page);
-    this.wireBack(page);
   }
 
   private motionLines(): string[] | undefined {
@@ -724,7 +1045,7 @@ export class PlayScreen {
         el('section', { class: 'card' }, el('p', { class: 'kicker' }, 'For the office'), el('h3', {}, this.c.memento.name), el('p', {}, this.c.memento.description)),
         this.button('Play the case again', () => {
           clearRun();
-          const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory);
+          const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, this.seat);
           void fresh;
         }, 'btn btn--primary'),
         this.button('Back to your docket', () => this.onQuit(), 'btn btn--quiet'),

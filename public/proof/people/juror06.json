@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "juror06",
+  "source": "Microsoft Rocketbox Male_Adult_04 (MIT)",
+  "glb": "juror06.glb",
+  "morphs": [
+    "AK_01_BrowDownLeft",
+    "AK_02_BrowDownRight",
+    "AK_03_BrowInnerUp",
+    "AK_09_EyeBlinkLeft",
+    "AK_10_EyeBlinkRight",
+    "AK_30_MouthFrownLeft",
+    "AK_31_MouthFrownRight",
+    "AK_44_MouthSmileLeft",
+    "AK_45_MouthSmileRight"
+  ],
+  "clips": [
+    "sit"
+  ],
+  "bones": {
+    "head": "Bip01 Head",
+    "neck": "Bip01 Neck",
+    "leftEye": "Bip01 LEye",
+    "rightEye": "Bip01 REye"
+  }
+}

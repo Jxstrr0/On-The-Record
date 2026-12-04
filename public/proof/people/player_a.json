@@ -43,6 +43,7 @@
     "listen",
     "sit"
   ],
+  "robe": "player_a_robe",
   "bones": {
     "head": "Bip01 Head",
     "neck": "Bip01 Neck",

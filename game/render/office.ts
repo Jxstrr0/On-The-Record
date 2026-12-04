@@ -64,6 +64,13 @@ export class OfficeView {
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private pointer = new THREE.Vector2();
   private ray = new THREE.Raycaster();
+  /** Draw only when something changes (behind the menus the room is still). */
+  private idle = false;
+  private dirty = true;
+  /** How far the shot's subject is lifted on tall screens (0 = as designed). */
+  private lift = 0;
+  /** How far the shot's subject is moved left on wide screens, clear of a panel on the right. */
+  private shift = 0;
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, manifest: OfficeManifest) {
     this.el = el;
@@ -78,7 +85,12 @@ export class OfficeView {
     canvas.addEventListener('click', (e) => this.tap(e));
   }
 
-  static async open(base: string, room = 'office1'): Promise<OfficeView> {
+  /**
+   * Open a room. `idle` draws a frame only while the camera glides or the
+   * view resizes (the set behind the menus, game/ui/scene.ts); `interactive:
+   * false` ignores taps on the room.
+   */
+  static async open(base: string, room = 'office1', opts: { idle?: boolean; interactive?: boolean } = {}): Promise<OfficeView> {
     const canvas = document.createElement('canvas');
     canvas.className = 'office__canvas';
     const el = document.createElement('div');
@@ -90,6 +102,8 @@ export class OfficeView {
       return r.json();
     })) as OfficeManifest;
     const view = new OfficeView(el, canvas, manifest);
+    view.idle = !!opts.idle;
+    if (opts.interactive === false) canvas.style.pointerEvents = 'none';
     const loaders = makeLoaders(view.renderer, base);
     view.loaders = loaders;
     view.dir = dir;
@@ -114,6 +128,19 @@ export class OfficeView {
     this.to.fov = this.fovFor(c);
     this.glide = cut || this.reduced ? 1 : 0;
     if (this.glide === 1) this.apply(1);
+  }
+
+  /**
+   * Lift the shot's subject up the screen by a share of its height (0 to
+   * 0.6), for tall screens where menus cover the bottom, and/or move it left
+   * by a share of the width (0 to 0.6), for wide screens with a panel on the
+   * right. Uses a view offset, so the camera's position and framing in the
+   * manifest don't change.
+   */
+  setLift(s: number, shift = 0): void {
+    this.lift = Math.min(0.6, Math.max(0, s));
+    this.shift = Math.min(0.6, Math.max(0, shift));
+    this.fit();
   }
 
   /** Pick an object by name, as if tapped (for the buttons under the view). */
@@ -165,9 +192,10 @@ export class OfficeView {
     const gapX = (rec.width - cols * fw) / (cols + 1);
     const rows = Math.max(1, Math.ceil(frames.length / cols));
     const gapY = Math.max(0.08, (rec.height - rows * fh) / (rows + 1));
-    // The wall faces +x in three.js: frames lie in the z-y plane.
+    // Frames lie flat on the wall, facing out along its normal.
     const normal = new THREE.Vector3(...rec.normal);
-    const across = new THREE.Vector3(0, 0, 1).cross(normal).lengthSq() > 0.5 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(1, 0, 0);
+    // Left to right as you face the wall, whichever wall it is.
+    const across = new THREE.Vector3(0, 1, 0).cross(normal).normalize();
     const o = new THREE.Vector3(...rec.origin);
     frames.forEach((f, i) => {
       const col = i % cols;
@@ -183,6 +211,7 @@ export class OfficeView {
       mesh.rotateZ(((i * 37) % 5 - 2) * 0.004);
       this.frames.add(mesh);
     });
+    this.dirty = true;
   }
 
   /** Put a memento on the shelves for each id, in order. A memento with no
@@ -217,6 +246,7 @@ export class OfficeView {
       });
       this.shelf.add(holder);
     });
+    this.dirty = true;
   }
 
   private frameMaterials(f: Frame): THREE.Material[] {
@@ -263,14 +293,23 @@ export class OfficeView {
     const v = THREE.MathUtils.degToRad(c.fov);
     const hDesigned = 2 * Math.atan(Math.tan(v / 2) * designed);
     const need = 2 * Math.atan(Math.tan((hDesigned * 0.8) / 2) / aspect);
-    return THREE.MathUtils.radToDeg(Math.min(Math.max(v, need), THREE.MathUtils.degToRad(80)));
+    const fov = Math.min(Math.max(v, need), THREE.MathUtils.degToRad(80));
+    // With a lift the field of view spans the taller virtual screen: widen it
+    // so the visible part keeps the same scale.
+    return THREE.MathUtils.radToDeg(this.lift > 0 ? 2 * Math.atan(Math.tan(fov / 2) * (1 + this.lift)) : fov);
   }
 
   private fit(): void {
     const w = this.el.clientWidth || 1;
     const h = this.el.clientHeight || 1;
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / h;
+    this.camera.aspect = (w * (1 + this.shift)) / (h * (1 + this.lift));
+    // A bigger virtual screen with the top (lift) or left (shift) part cut
+    // off: the subject (the centre of the virtual screen) rides up by half
+    // the extra height, or left by half the extra width.
+    if (this.lift > 0 || this.shift > 0) this.camera.setViewOffset(w * (1 + this.shift), h * (1 + this.lift), w * this.shift, h * this.lift, w, h);
+    else this.camera.clearViewOffset();
+    this.dirty = true;
     if (this.shot) {
       this.to.fov = this.fovFor(this.shot);
       if (this.glide >= 1) this.apply(1);
@@ -286,6 +325,7 @@ export class OfficeView {
     this.camera.fov = this.from.fov + (this.to.fov - this.from.fov) * e;
     this.camera.lookAt(this.target);
     this.camera.updateProjectionMatrix();
+    this.dirty = true;
   }
 
   private start(): void {
@@ -296,7 +336,10 @@ export class OfficeView {
       if (this.glide < 1) {
         this.glide = Math.min(1, this.glide + dt / 0.8);
         this.apply(this.glide);
+        this.dirty = true;
       }
+      if (this.idle && !this.dirty) return;
+      this.dirty = false;
       this.renderer.render(this.scene, this.camera);
     });
   }
