@@ -590,6 +590,20 @@
           "effects": {
             "who": -1
           }
+        },
+        {
+          "id": "dub-bench-cans",
+          "kind": "question",
+          "topic": "What the crew said about signing out diesel cans",
+          "lines": [
+            "c3-07a.bench.haldane.02",
+            "c3-07a.bench.dube.02"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -673,6 +687,20 @@
           "holdLines": [
             "c3-07a.cross.lou.04"
           ]
+        },
+        {
+          "id": "lou-bench-frightened",
+          "kind": "question",
+          "topic": "How frightened Emmett was after the garage",
+          "lines": [
+            "c3-07a.bench.haldane.01",
+            "c3-07a.bench.lou.01"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -722,6 +750,20 @@
           "requires": [
             "ev:badge"
           ]
+        },
+        {
+          "id": "ost-bench-where",
+          "kind": "question",
+          "topic": "Where Emmett was between one and three",
+          "lines": [
+            "c3-07a.bench.player.01",
+            "c3-07a.bench.ostrom.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1755,6 +1797,36 @@
       "speaker": "crake",
       "text": "Haldane made it about the garage. You needed it to be about the culvert and the gate.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-07a.bench.player.01",
+      "speaker": "player",
+      "text": "Where do you think Emmett was between one and three that night?"
+    },
+    {
+      "id": "c3-07a.bench.ostrom.01",
+      "speaker": "ostrom",
+      "text": "I couldn't say. Not on panel 9 after I went by, maybe."
+    },
+    {
+      "id": "c3-07a.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "How frightened do you think Emmett was, after that night in the garage?"
+    },
+    {
+      "id": "c3-07a.bench.lou.01",
+      "speaker": "lou",
+      "text": "Frightened enough, I'd guess. That's what the garage is for."
+    },
+    {
+      "id": "c3-07a.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What did the other workers tell you about how those diesel cans get signed out?"
+    },
+    {
+      "id": "c3-07a.bench.dube.02",
+      "speaker": "dube",
+      "text": "That half the night crew grabs one for home and writes whatever initials come to mind."
     }
   ]
 }

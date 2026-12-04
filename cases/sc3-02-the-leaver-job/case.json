@@ -107,6 +107,19 @@
             "sc3-02.direct.claim.03",
             "sc3-02.direct.verna.03"
           ]
+        },
+        {
+          "id": "vk-bench-drivers",
+          "topic": "What staff said Devin told them",
+          "lines": [
+            "sc3-02.bench.claim.02",
+            "sc3-02.bench.verna.01"
+          ],
+          "effects": {
+            "meant": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -173,6 +186,20 @@
           "holdLines": [
             "sc3-02.cross.verna.05"
           ]
+        },
+        {
+          "id": "vk-bench-hurt",
+          "kind": "question",
+          "topic": "Whether Devin would hurt the company on purpose",
+          "lines": [
+            "sc3-02.bench.defence.01",
+            "sc3-02.bench.verna.02"
+          ],
+          "effects": {
+            "meant": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -317,6 +344,20 @@
           "holdLines": [
             "sc3-02.cross.mirza.05"
           ]
+        },
+        {
+          "id": "mz-bench-save",
+          "kind": "question",
+          "topic": "What Northgate's techs said about saving the file",
+          "lines": [
+            "sc3-02.bench.defence.02",
+            "sc3-02.bench.mirza.01"
+          ],
+          "effects": {
+            "caused": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -413,6 +454,20 @@
           "holdLines": [
             "sc3-02.cross.oskar.04"
           ]
+        },
+        {
+          "id": "ob-bench-techs",
+          "kind": "question",
+          "topic": "What other Northgate techs said about the setup",
+          "lines": [
+            "sc3-02.bench.claim.01",
+            "sc3-02.bench.oskar.01"
+          ],
+          "effects": {
+            "meant": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -2363,6 +2418,46 @@
       "id": "sc3-02.recall.haldane.02",
       "speaker": "haldane",
       "text": "Counsel. Passed over, they say. Juries can tell when the Crown needs a win."
+    },
+    {
+      "id": "sc3-02.bench.claim.01",
+      "speaker": "claim",
+      "text": "What did the other Northgate technicians say about Mr. Gorecki's setup?"
+    },
+    {
+      "id": "sc3-02.bench.oskar.01",
+      "speaker": "oskar",
+      "text": "That it was a trap waiting for whoever came after him."
+    },
+    {
+      "id": "sc3-02.bench.claim.02",
+      "speaker": "claim",
+      "text": "What did the other staff say about Devin after he was let go?"
+    },
+    {
+      "id": "sc3-02.bench.verna.01",
+      "speaker": "verna",
+      "text": "That he'd told them we'd be sorry we got rid of him. Two of the drivers said so."
+    },
+    {
+      "id": "sc3-02.bench.defence.01",
+      "speaker": "defence",
+      "text": "Do you think Devin would ever hurt your company on purpose?"
+    },
+    {
+      "id": "sc3-02.bench.verna.02",
+      "speaker": "verna",
+      "text": "I didn't think so. Not the Devin I knew."
+    },
+    {
+      "id": "sc3-02.bench.defence.02",
+      "speaker": "defence",
+      "text": "What did Northgate's technicians tell you about who saved that file?"
+    },
+    {
+      "id": "sc3-02.bench.mirza.01",
+      "speaker": "mirza",
+      "text": "One said Oskar saves everything he opens. Out of habit."
     }
   ]
 }

@@ -518,6 +518,19 @@
           "requires": [
             "ev:newsletters"
           ]
+        },
+        {
+          "id": "sob-bench-casino",
+          "topic": "What other members said about the casino",
+          "lines": [
+            "c3-09b.bench.player.02",
+            "c3-09b.bench.sobczak.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -594,6 +607,20 @@
           "effects": {
             "knew": -2
           }
+        },
+        {
+          "id": "har-bench-husband",
+          "kind": "question",
+          "topic": "What her husband said about Bertram",
+          "lines": [
+            "c3-09b.bench.haldane.02",
+            "c3-09b.bench.hartle.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -654,6 +681,20 @@
           "effects": {
             "knew": -2
           }
+        },
+        {
+          "id": "pru-bench-junior",
+          "kind": "question",
+          "topic": "How much a junior bookkeeper understands",
+          "lines": [
+            "c3-09b.bench.haldane.01",
+            "c3-09b.bench.pruett.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -899,6 +940,20 @@
           "requires": [
             "ev:tracing"
           ]
+        },
+        {
+          "id": "dun-bench-why",
+          "kind": "question",
+          "topic": "Why Ellery never mentioned the club",
+          "lines": [
+            "c3-09b.bench.player.01",
+            "c3-09b.bench.dunsmore.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1994,6 +2049,46 @@
       "speaker": "crake",
       "text": "Haldane made it two men and a bad year for rates. You needed it to be one man and his own words.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-09b.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Mr. Ellery never mentioned the club to you?"
+    },
+    {
+      "id": "c3-09b.bench.dunsmore.01",
+      "speaker": "dunsmore",
+      "text": "So I wouldn't ask where the rest of the money was, I'd imagine."
+    },
+    {
+      "id": "c3-09b.bench.player.02",
+      "speaker": "player",
+      "text": "What did other members tell you about Mr. Ellery and the casino?"
+    },
+    {
+      "id": "c3-09b.bench.sobczak.01",
+      "speaker": "sobczak",
+      "text": "That he was at the Sallow River every Friday, at the high-limit tables."
+    },
+    {
+      "id": "c3-09b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "How much of an audit letter would a junior bookkeeper understand, do you suppose?"
+    },
+    {
+      "id": "c3-09b.bench.pruett.01",
+      "speaker": "pruett",
+      "text": "Not much, maybe. They type what they're given."
+    },
+    {
+      "id": "c3-09b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What did your husband tell you about Bertram's part in the club?"
+    },
+    {
+      "id": "c3-09b.bench.hartle.01",
+      "speaker": "hartle",
+      "text": "That Bertram was the one who really ran it. Clive was the numbers boy."
     }
   ]
 }

@@ -491,6 +491,20 @@
           "effects": {
             "speed": 4
           }
+        },
+        {
+          "id": "nyg-bench-drivers",
+          "topic": "What the other two drivers said",
+          "lines": [
+            "c3-03b.bench.player.01",
+            "c3-03b.bench.nygaard.01"
+          ],
+          "effects": {
+            "speed": 4,
+            "marked": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -608,6 +622,21 @@
             "cause": -1,
             "marked": 1
           }
+        },
+        {
+          "id": "mbe-bench-her",
+          "kind": "question",
+          "topic": "Why Mrs. Burkhart was going so fast",
+          "lines": [
+            "c3-03b.bench.haldane.01",
+            "c3-03b.bench.mbeki.01"
+          ],
+          "effects": {
+            "cause": -4,
+            "marked": -1
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -672,6 +701,20 @@
           "holdLines": [
             "c3-03b.cross.mackie.03"
           ]
+        },
+        {
+          "id": "mac-bench-crew",
+          "kind": "question",
+          "topic": "What the crew said about Gord's driving",
+          "lines": [
+            "c3-03b.bench.haldane.02",
+            "c3-03b.bench.mackie.02"
+          ],
+          "effects": {
+            "marked": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -1723,6 +1766,36 @@
       "speaker": "crake",
       "text": "Haldane made it two drivers in a cloud. You needed to show it was one tired man who'd been told to stop.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-03b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the drivers of the pickup and the car say to you afterwards?"
+    },
+    {
+      "id": "c3-03b.bench.nygaard.01",
+      "speaker": "nygaard",
+      "text": "Both of them said they couldn't see their own hood in that dust."
+    },
+    {
+      "id": "c3-03b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "Why was Mrs. Burkhart going that fast into the dust, do you think, Corporal?"
+    },
+    {
+      "id": "c3-03b.bench.mbeki.01",
+      "speaker": "mbeki",
+      "text": "Hurrying home, I'd guess. Everyone hurries out there."
+    },
+    {
+      "id": "c3-03b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What did the rest of the crew say about Gord's driving that harvest?"
+    },
+    {
+      "id": "c3-03b.bench.mackie.02",
+      "speaker": "mackie",
+      "text": "That he was the safest of all of us. Everybody said so."
     }
   ]
 }

@@ -672,6 +672,20 @@
           "requires": [
             "fact:dempsey"
           ]
+        },
+        {
+          "id": "sef-bench-truck",
+          "kind": "question",
+          "topic": "What Dempsey's neighbours said",
+          "lines": [
+            "d3-04b.bench.player.01",
+            "d3-04b.bench.sefton.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -836,6 +850,20 @@
           "effects": {
             "set": 2
           }
+        },
+        {
+          "id": "kir-bench-circuit",
+          "kind": "question",
+          "topic": "Who opened the circuit",
+          "lines": [
+            "d3-04b.bench.crake.02",
+            "d3-04b.bench.kirby.01"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -896,6 +924,20 @@
           "effects": {
             "identity": 2
           }
+        },
+        {
+          "id": "fer-bench-street",
+          "kind": "question",
+          "topic": "What the street said about Henry selling",
+          "lines": [
+            "d3-04b.bench.crake.01",
+            "d3-04b.bench.ferland.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1852,6 +1894,36 @@
       "speaker": "amadi",
       "text": "The jury looked at the floor photos and stopped listening. Next time, the lab map goes up first, and it stays up.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-04b.bench.crake.01",
+      "speaker": "crake",
+      "text": "What did the other neighbours say about Henry and that house?"
+    },
+    {
+      "id": "d3-04b.bench.ferland.01",
+      "speaker": "ferland",
+      "text": "That he wanted to sell and couldn't. Everyone on the street knew."
+    },
+    {
+      "id": "d3-04b.bench.crake.02",
+      "speaker": "crake",
+      "text": "Who do you think opened that circuit, the day of the fire?"
+    },
+    {
+      "id": "d3-04b.bench.kirby.01",
+      "speaker": "kirby",
+      "text": "Whoever was working down there that day, I'd assume."
+    },
+    {
+      "id": "d3-04b.bench.player.01",
+      "speaker": "player",
+      "text": "What did Mr. Dempsey's neighbours tell you about that night?"
+    },
+    {
+      "id": "d3-04b.bench.sefton.01",
+      "speaker": "sefton",
+      "text": "That his truck was gone till four. I didn't follow it up."
     }
   ]
 }

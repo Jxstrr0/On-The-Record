@@ -455,6 +455,19 @@
           "effects": {
             "unlawful": 5
           }
+        },
+        {
+          "id": "teo-bench-customers",
+          "topic": "What the customers inside said",
+          "lines": [
+            "c3-07b.bench.player.02",
+            "c3-07b.bench.teodora.01"
+          ],
+          "effects": {
+            "unlawful": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -530,6 +543,20 @@
           "effects": {
             "unlawful": -1
           }
+        },
+        {
+          "id": "jay-bench-swing",
+          "kind": "question",
+          "topic": "Whether Pinder was turning to swing",
+          "lines": [
+            "c3-07b.bench.feist.01",
+            "c3-07b.bench.jaycee.01"
+          ],
+          "effects": {
+            "unlawful": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -696,6 +723,20 @@
             "fact:hallway"
           ],
           "after": "said:dor-home"
+        },
+        {
+          "id": "dor-bench-told",
+          "kind": "question",
+          "topic": "What Lyndon told her about how it started",
+          "lines": [
+            "c3-07b.bench.feist.02",
+            "c3-07b.bench.dorrie.01"
+          ],
+          "effects": {
+            "unlawful": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -745,6 +786,20 @@
           "effects": {
             "unlawful": 3
           }
+        },
+        {
+          "id": "mar-bench-why",
+          "kind": "question",
+          "topic": "Why Tiago got out of the car",
+          "lines": [
+            "c3-07b.bench.player.01",
+            "c3-07b.bench.marisol.01"
+          ],
+          "effects": {
+            "unlawful": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1723,6 +1778,46 @@
       "speaker": "crake",
       "text": "Feist made it a fight between two men. You needed it to be one second, and one man walking away.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-07b.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Tiago got out of the car?"
+    },
+    {
+      "id": "c3-07b.bench.marisol.01",
+      "speaker": "marisol",
+      "text": "He was angry. I've never seen him that angry."
+    },
+    {
+      "id": "c3-07b.bench.player.02",
+      "speaker": "player",
+      "text": "What did the customers inside say when they saw it?"
+    },
+    {
+      "id": "c3-07b.bench.teodora.01",
+      "speaker": "teodora",
+      "text": "One of them said the young fella hit him from behind, like a coward."
+    },
+    {
+      "id": "c3-07b.bench.feist.01",
+      "speaker": "feist",
+      "text": "Was Mr. Pinder turning to swing, do you think, when Tiago hit him?"
+    },
+    {
+      "id": "c3-07b.bench.jaycee.01",
+      "speaker": "jaycee",
+      "text": "Could have been. It happened so fast."
+    },
+    {
+      "id": "c3-07b.bench.feist.02",
+      "speaker": "feist",
+      "text": "What did Lyndon tell you about how the fight started?"
+    },
+    {
+      "id": "c3-07b.bench.dorrie.01",
+      "speaker": "dorrie",
+      "text": "That he'd lost his temper first and grabbed the kid's collar. He was embarrassed."
     }
   ]
 }

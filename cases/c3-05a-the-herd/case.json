@@ -524,6 +524,20 @@
           "holdLines": [
             "c3-05a.cross.hovland.03"
           ]
+        },
+        {
+          "id": "hov-bench-gus",
+          "kind": "question",
+          "topic": "What Gus told her about Dalton and the hay",
+          "lines": [
+            "c3-05a.bench.marr.01",
+            "c3-05a.bench.hovland.01"
+          ],
+          "effects": {
+            "right": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -574,6 +588,20 @@
           "effects": {
             "right": 2
           }
+        },
+        {
+          "id": "ost-bench-rebrand",
+          "kind": "question",
+          "topic": "How many ranchers rebrand traded calves",
+          "lines": [
+            "c3-05a.bench.marr.02",
+            "c3-05a.bench.ostapovich.01"
+          ],
+          "effects": {
+            "right": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -612,6 +640,19 @@
           "requires": [
             "ev:tags"
           ]
+        },
+        {
+          "id": "hol-bench-neighbours",
+          "topic": "What the neighbours said about Ingram's trailer",
+          "lines": [
+            "c3-05a.bench.player.02",
+            "c3-05a.bench.holtby.01"
+          ],
+          "effects": {
+            "took": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -728,6 +769,20 @@
             "right": 3,
             "took": 2
           }
+        },
+        {
+          "id": "bap-bench-tags",
+          "kind": "question",
+          "topic": "Why Dalton would cut the tags out",
+          "lines": [
+            "c3-05a.bench.player.01",
+            "c3-05a.bench.baptiste.01"
+          ],
+          "effects": {
+            "right": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1753,6 +1808,46 @@
       "speaker": "crake",
       "text": "Marr made it about a dead man's word. You needed it to be about a live man's conduct.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-05a.bench.player.01",
+      "speaker": "player",
+      "text": "Why would Dalton cut the tags out, do you suppose, if the calves were his?"
+    },
+    {
+      "id": "c3-05a.bench.baptiste.01",
+      "speaker": "baptiste",
+      "text": "I can't think of a good reason. I wish I could."
+    },
+    {
+      "id": "c3-05a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the neighbours tell you about Mr. Ingram's trailer that week?"
+    },
+    {
+      "id": "c3-05a.bench.holtby.01",
+      "speaker": "holtby",
+      "text": "That they saw it heading north on the grid road at three in the morning, lights off."
+    },
+    {
+      "id": "c3-05a.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did Gus tell you about Dalton and the hay, back in the spring?"
+    },
+    {
+      "id": "c3-05a.bench.hovland.01",
+      "speaker": "hovland",
+      "text": "That Dalton would be looked after in the fall. That's all he said."
+    },
+    {
+      "id": "c3-05a.bench.marr.02",
+      "speaker": "marr",
+      "text": "How many ranchers do you think rebrand calves they've taken in trade?"
+    },
+    {
+      "id": "c3-05a.bench.ostapovich.01",
+      "speaker": "ostapovich",
+      "text": "More than you'd think. It's the only way to sell them."
     }
   ]
 }

@@ -534,6 +534,20 @@
             "warning": 5,
             "hazard": 3
           }
+        },
+        {
+          "id": "tre-bench-forklift",
+          "topic": "What the warehouse staff said afterwards",
+          "lines": [
+            "d3-02b.bench.player.02",
+            "d3-02b.bench.tremblay.01"
+          ],
+          "effects": {
+            "hazard": 4,
+            "warning": 3
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -565,6 +579,20 @@
           "holdLines": [
             "d3-02b.cross.tremblay.03"
           ]
+        },
+        {
+          "id": "tre-bench-wes-now",
+          "kind": "question",
+          "topic": "What Wes would say now about working untied",
+          "lines": [
+            "d3-02b.bench.strand.01",
+            "d3-02b.bench.tremblay.02"
+          ],
+          "effects": {
+            "fault": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -614,6 +642,20 @@
           "effects": {
             "hazard": -2
           }
+        },
+        {
+          "id": "meh-bench-techs",
+          "kind": "question",
+          "topic": "What the other technicians said about the roof",
+          "lines": [
+            "d3-02b.bench.strand.02",
+            "d3-02b.bench.mehta.01"
+          ],
+          "effects": {
+            "fault": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -794,6 +836,20 @@
           "requires": [
             "fact:no-anchors"
           ]
+        },
+        {
+          "id": "esp-bench-roofers",
+          "kind": "question",
+          "topic": "What roofers say about coated skylights",
+          "lines": [
+            "d3-02b.bench.player.01",
+            "d3-02b.bench.esposito.01"
+          ],
+          "effects": {
+            "hazard": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1573,6 +1629,46 @@
       "speaker": "ostrander",
       "text": "Strand's letter will be here by Monday. I'll read it so you don't have to.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-02b.bench.player.01",
+      "speaker": "player",
+      "text": "What have other roofers told you about coated-over skylights?"
+    },
+    {
+      "id": "d3-02b.bench.esposito.01",
+      "speaker": "esposito",
+      "text": "That they're the ones that kill people. Every roofer's heard a story."
+    },
+    {
+      "id": "d3-02b.bench.player.02",
+      "speaker": "player",
+      "text": "What did the warehouse staff say about the skylights, after?"
+    },
+    {
+      "id": "d3-02b.bench.tremblay.01",
+      "speaker": "tremblay",
+      "text": "One of the forklift guys said they'd been meaning to paint lines round them for a year."
+    },
+    {
+      "id": "d3-02b.bench.strand.01",
+      "speaker": "strand",
+      "text": "What do you think Wes would say now about working that roof untied?"
+    },
+    {
+      "id": "d3-02b.bench.tremblay.02",
+      "speaker": "tremblay",
+      "text": "That he should have brought the line. He'd say it himself."
+    },
+    {
+      "id": "d3-02b.bench.strand.02",
+      "speaker": "strand",
+      "text": "What did the other technicians tell you about walking that roof?"
+    },
+    {
+      "id": "d3-02b.bench.mehta.01",
+      "speaker": "mehta",
+      "text": "Stay on the walkway pads or you're an idiot. Everybody said it."
     }
   ]
 }

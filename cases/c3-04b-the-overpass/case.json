@@ -559,6 +559,20 @@
           "holdLines": [
             "c3-04b.cross.rasko.03"
           ]
+        },
+        {
+          "id": "ras-bench-callie",
+          "kind": "question",
+          "topic": "What Callie said on the drive home",
+          "lines": [
+            "c3-04b.bench.haldane.01",
+            "c3-04b.bench.rasko.01"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -594,6 +608,19 @@
             "who": 6,
             "reckless": 1
           }
+        },
+        {
+          "id": "del-bench-why",
+          "topic": "Why Mason wanted the video deleted",
+          "lines": [
+            "c3-04b.bench.player.02",
+            "c3-04b.bench.delisle.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -659,6 +686,19 @@
           "requires": [
             "ev:jacket"
           ]
+        },
+        {
+          "id": "vic-bench-boys",
+          "topic": "What the other two told him at the scene",
+          "lines": [
+            "c3-04b.bench.player.01",
+            "c3-04b.bench.vickery.01"
+          ],
+          "effects": {
+            "who": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -673,6 +713,20 @@
           "effects": {
             "who": -2
           }
+        },
+        {
+          "id": "vic-bench-grit",
+          "kind": "question",
+          "topic": "How the grit got on his sleeves",
+          "lines": [
+            "c3-04b.bench.haldane.02",
+            "c3-04b.bench.vickery.02"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1691,6 +1745,46 @@
       "speaker": "crake",
       "text": "Haldane made it a fight over whose hand. You needed them to stop caring whose hand.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-04b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other two young people tell you at the scene?"
+    },
+    {
+      "id": "c3-04b.bench.vickery.01",
+      "speaker": "vickery",
+      "text": "Both of them said it was Mason who dropped it."
+    },
+    {
+      "id": "c3-04b.bench.player.02",
+      "speaker": "player",
+      "text": "Why did Mason want that video deleted?"
+    },
+    {
+      "id": "c3-04b.bench.delisle.01",
+      "speaker": "delisle",
+      "text": "Because it showed him. Why else?"
+    },
+    {
+      "id": "c3-04b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "On the drive home, what did Callie tell you about who dropped it?"
+    },
+    {
+      "id": "c3-04b.bench.rasko.01",
+      "speaker": "rasko",
+      "text": "That she thought it was me. She was crying."
+    },
+    {
+      "id": "c3-04b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "How do you think that grit got on his sleeves, Constable?"
+    },
+    {
+      "id": "c3-04b.bench.vickery.02",
+      "speaker": "vickery",
+      "text": "From sitting on the rock pile, maybe. I can't rule it out."
     }
   ]
 }

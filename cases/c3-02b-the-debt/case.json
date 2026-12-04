@@ -574,6 +574,19 @@
             "words": 3,
             "purpose": 1
           }
+        },
+        {
+          "id": "nat-bench-gill",
+          "topic": "What the neighbours said about the truck",
+          "lines": [
+            "c3-02b.bench.player.02",
+            "c3-02b.bench.nate.01"
+          ],
+          "effects": {
+            "words": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -654,6 +667,20 @@
           "holdLines": [
             "c3-02b.cross.teagan.03"
           ]
+        },
+        {
+          "id": "tea-bench-crew",
+          "kind": "question",
+          "topic": "What the crew says about his temper",
+          "lines": [
+            "c3-02b.bench.feist.02",
+            "c3-02b.bench.teagan.01"
+          ],
+          "effects": {
+            "words": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -702,6 +729,20 @@
           "effects": {
             "excuse": -3
           }
+        },
+        {
+          "id": "arb-bench-feel",
+          "kind": "question",
+          "topic": "How a contractor would feel, unpaid over a hairline crack",
+          "lines": [
+            "c3-02b.bench.feist.01",
+            "c3-02b.bench.arbuckle.01"
+          ],
+          "effects": {
+            "excuse": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -818,6 +859,21 @@
           "holdLines": [
             "c3-02b.cross.iwasiw.03"
           ]
+        },
+        {
+          "id": "iwa-bench-hoping",
+          "kind": "question",
+          "topic": "What Merle hoped the messages would do",
+          "lines": [
+            "c3-02b.bench.player.01",
+            "c3-02b.bench.iwasiw.01"
+          ],
+          "effects": {
+            "purpose": 5,
+            "words": 2
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -850,6 +906,19 @@
           "effects": {
             "words": -4
           }
+        },
+        {
+          "id": "mob-bench-never",
+          "topic": "That he never meant to hurt the family",
+          "lines": [
+            "c3-02b.bench.feist.03",
+            "c3-02b.bench.moberly.01"
+          ],
+          "effects": {
+            "words": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -1834,6 +1903,56 @@
       "speaker": "crake",
       "text": "Feist made it a contract case. Next time, own the debt and the crude texts on both sides before she can, and put the parking spot in front of everything.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-02b.bench.player.01",
+      "speaker": "player",
+      "text": "What was Merle hoping those messages would do to the Vandersteens?"
+    },
+    {
+      "id": "c3-02b.bench.iwasiw.01",
+      "speaker": "iwasiw",
+      "text": "Scare them into paying, I suppose. That's Merle."
+    },
+    {
+      "id": "c3-02b.bench.player.02",
+      "speaker": "player",
+      "text": "What did your neighbours tell you about the truck across the street?"
+    },
+    {
+      "id": "c3-02b.bench.nate.01",
+      "speaker": "nate",
+      "text": "Mrs. Gill next door said it sat there an hour one night, just watching our house."
+    },
+    {
+      "id": "c3-02b.bench.feist.01",
+      "speaker": "feist",
+      "text": "How do you think a contractor feels, eighteen thousand out of pocket over a hairline crack?"
+    },
+    {
+      "id": "c3-02b.bench.arbuckle.01",
+      "speaker": "arbuckle",
+      "text": "Furious, I'd think. I would be."
+    },
+    {
+      "id": "c3-02b.bench.feist.02",
+      "speaker": "feist",
+      "text": "What does the rest of the crew say about Mr. Moberly's temper?"
+    },
+    {
+      "id": "c3-02b.bench.teagan.01",
+      "speaker": "teagan",
+      "text": "That he's all noise. Yells at you, then buys the coffee."
+    },
+    {
+      "id": "c3-02b.bench.feist.03",
+      "speaker": "feist",
+      "text": "You never once meant to hurt anyone in that family, did you?"
+    },
+    {
+      "id": "c3-02b.bench.moberly.01",
+      "speaker": "moberly",
+      "text": "Never."
     }
   ]
 }

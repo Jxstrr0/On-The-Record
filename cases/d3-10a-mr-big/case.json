@@ -487,6 +487,20 @@
           "effects": {
             "killed": -1
           }
+        },
+        {
+          "id": "lin-bench-friend",
+          "kind": "question",
+          "topic": "Where Corey went that night",
+          "lines": [
+            "d3-10a.bench.player.01",
+            "d3-10a.bench.lindqvist.01"
+          ],
+          "effects": {
+            "killed": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -575,6 +589,20 @@
           "holdLines": [
             "d3-10a.cross.lou.04"
           ]
+        },
+        {
+          "id": "lou-bench-bat",
+          "kind": "question",
+          "topic": "What the other operators said about the bat scenario",
+          "lines": [
+            "d3-10a.bench.player.03",
+            "d3-10a.bench.lou.01"
+          ],
+          "effects": {
+            "killed": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -721,6 +749,20 @@
           "effects": {
             "killed": -1
           }
+        },
+        {
+          "id": "ben-bench-girders",
+          "kind": "question",
+          "topic": "What the river team said about the girders",
+          "lines": [
+            "d3-10a.bench.player.02",
+            "d3-10a.bench.benedek.01"
+          ],
+          "effects": {
+            "unlawful": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -769,6 +811,20 @@
           "effects": {
             "killed": 2
           }
+        },
+        {
+          "id": "gag-bench-cleaned",
+          "kind": "question",
+          "topic": "Whether a cleaned kitchen could fool luminol",
+          "lines": [
+            "d3-10a.bench.duquette.01",
+            "d3-10a.bench.gagnon.01"
+          ],
+          "effects": {
+            "killed": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -837,6 +893,20 @@
           "holdLines": [
             "d3-10a.cross.faraday.03"
           ]
+        },
+        {
+          "id": "far-bench-thump",
+          "kind": "question",
+          "topic": "What the downstairs neighbour heard",
+          "lines": [
+            "d3-10a.bench.duquette.02",
+            "d3-10a.bench.faraday.01"
+          ],
+          "effects": {
+            "killed": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -1793,6 +1863,56 @@
       "id": "d3-10a.outcome.ostrander.04",
       "speaker": "ostrander",
       "text": "The vote's at four. I'll tell them you lost the right file the right way. I'm not sure that's enough."
+    },
+    {
+      "id": "d3-10a.bench.duquette.01",
+      "speaker": "duquette",
+      "text": "Could someone have cleaned that kitchen in a way you'd miss, do you think?"
+    },
+    {
+      "id": "d3-10a.bench.gagnon.01",
+      "speaker": "gagnon",
+      "text": "With a new floor, maybe. I don't know what's been replaced since."
+    },
+    {
+      "id": "d3-10a.bench.duquette.02",
+      "speaker": "duquette",
+      "text": "What did the woman downstairs say she heard that night?"
+    },
+    {
+      "id": "d3-10a.bench.faraday.01",
+      "speaker": "faraday",
+      "text": "That she heard a thump around one. I slept through it."
+    },
+    {
+      "id": "d3-10a.bench.player.01",
+      "speaker": "player",
+      "text": "Who do you think Corey went to stay with that night?"
+    },
+    {
+      "id": "d3-10a.bench.lindqvist.01",
+      "speaker": "lindqvist",
+      "text": "One of his friends from work, maybe. Some of them lived out by the rail bridge."
+    },
+    {
+      "id": "d3-10a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the river recovery team tell you about the girders under that bridge?"
+    },
+    {
+      "id": "d3-10a.bench.benedek.01",
+      "speaker": "benedek",
+      "text": "That bodies strike them on the way down. They see it every spring."
+    },
+    {
+      "id": "d3-10a.bench.player.03",
+      "speaker": "player",
+      "text": "What did your fellow operators say about the scenario on the 23rd?"
+    },
+    {
+      "id": "d3-10a.bench.lou.01",
+      "speaker": "lou",
+      "text": "One of them said putting a bat in it was a mistake. That was afterwards."
     }
   ]
 }

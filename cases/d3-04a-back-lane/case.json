@@ -592,6 +592,20 @@
           "requires": [
             "fact:mott-statement"
           ]
+        },
+        {
+          "id": "mot-bench-lesson",
+          "kind": "question",
+          "topic": "What people in the bar said Brody planned",
+          "lines": [
+            "d3-04a.bench.player.01",
+            "d3-04a.bench.mott.01"
+          ],
+          "effects": {
+            "threat": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -787,6 +801,19 @@
           "effects": {
             "threat": -2
           }
+        },
+        {
+          "id": "vig-bench-shiny",
+          "topic": "What the neighbour across the lane saw",
+          "lines": [
+            "d3-04a.bench.player.02",
+            "d3-04a.bench.vigneault.02"
+          ],
+          "effects": {
+            "threat": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -850,6 +877,20 @@
           "effects": {
             "threat": 4
           }
+        },
+        {
+          "id": "hol-bench-bar",
+          "kind": "question",
+          "topic": "What the bar staff said about Tobi",
+          "lines": [
+            "d3-04a.bench.duquette.02",
+            "d3-04a.bench.holm.01"
+          ],
+          "effects": {
+            "threat": 4
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1748,6 +1789,36 @@
       "speaker": "amadi",
       "text": "The jury watched that video four times. Next time, make them watch ours five.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-04a.bench.duquette.02",
+      "speaker": "duquette",
+      "text": "What did the bar staff tell you about Mr. Achebe?"
+    },
+    {
+      "id": "d3-04a.bench.holm.01",
+      "speaker": "holm",
+      "text": "That he'd been mouthing off at the bar all night."
+    },
+    {
+      "id": "d3-04a.bench.player.01",
+      "speaker": "player",
+      "text": "What were people in the bar saying Brody meant to do?"
+    },
+    {
+      "id": "d3-04a.bench.mott.01",
+      "speaker": "mott",
+      "text": "Someone said Brody wanted to teach the guy a lesson. I didn't hear that myself."
+    },
+    {
+      "id": "d3-04a.bench.player.02",
+      "speaker": "player",
+      "text": "What did your neighbour across the lane say he saw?"
+    },
+    {
+      "id": "d3-04a.bench.vigneault.02",
+      "speaker": "vigneault",
+      "text": "That the big one had something shiny in his hand."
     }
   ]
 }

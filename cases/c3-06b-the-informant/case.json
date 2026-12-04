@@ -585,6 +585,20 @@
           "effects": {
             "sold": -2
           }
+        },
+        {
+          "id": "hask-bench-said",
+          "kind": "question",
+          "topic": "What Corbett would say to get his charge stayed",
+          "lines": [
+            "c3-06b.bench.feist.01",
+            "c3-06b.bench.hask.01"
+          ],
+          "effects": {
+            "sold": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -636,6 +650,20 @@
           "effects": {
             "sold": -2
           }
+        },
+        {
+          "id": "fer-bench-customers",
+          "kind": "question",
+          "topic": "What shop customers told her that week",
+          "lines": [
+            "c3-06b.bench.feist.02",
+            "c3-06b.bench.ferris.02"
+          ],
+          "effects": {
+            "sold": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -704,6 +732,20 @@
           "requires": [
             "ev:car"
           ]
+        },
+        {
+          "id": "jer-bench-who",
+          "kind": "question",
+          "topic": "Who put the bags in his socket set",
+          "lines": [
+            "c3-06b.bench.player.01",
+            "c3-06b.bench.jerome.01"
+          ],
+          "effects": {
+            "stash": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1703,6 +1745,36 @@
       "speaker": "crake",
       "text": "He walked because the jury didn't trust the case you built on Corbett. The ledger was never optional. Don't let Hask tell you otherwise.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-06b.bench.player.01",
+      "speaker": "player",
+      "text": "Who do you think put those bags in your socket set?"
+    },
+    {
+      "id": "c3-06b.bench.jerome.01",
+      "speaker": "jerome",
+      "text": "I don't know. Renny's the only other one with a key."
+    },
+    {
+      "id": "c3-06b.bench.feist.01",
+      "speaker": "feist",
+      "text": "What do you think Corbett would have said to get his charge stayed, Sergeant?"
+    },
+    {
+      "id": "c3-06b.bench.hask.01",
+      "speaker": "hask",
+      "text": "Whatever he thought I wanted to hear, I suppose. That's the risk with agents."
+    },
+    {
+      "id": "c3-06b.bench.feist.02",
+      "speaker": "feist",
+      "text": "What did the customers in the shop that week tell you?"
+    },
+    {
+      "id": "c3-06b.bench.ferris.02",
+      "speaker": "ferris",
+      "text": "One said Renny had been chasing Corbett for money he owed. Loudly."
     }
   ]
 }

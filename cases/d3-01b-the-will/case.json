@@ -498,6 +498,20 @@
           "holdLines": [
             "d3-01b.cross.annelise.04"
           ]
+        },
+        {
+          "id": "ann-bench-mother",
+          "kind": "question",
+          "topic": "What her mother would say of Dolores",
+          "lines": [
+            "d3-01b.bench.marr.01",
+            "d3-01b.bench.annelise.01"
+          ],
+          "effects": {
+            "influence": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -868,6 +882,20 @@
           "requires": [
             "fact:phone-apron"
           ]
+        },
+        {
+          "id": "rio-bench-why-stop",
+          "kind": "question",
+          "topic": "Why Elsa stopped coming to bridge",
+          "lines": [
+            "d3-01b.bench.player.01",
+            "d3-01b.bench.rioux.01"
+          ],
+          "effects": {
+            "influence": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1736,6 +1764,26 @@
       "speaker": "ostrander",
       "text": "Marr will send a costs letter by Friday. I'll answer it myself.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-01b.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Elsa stopped coming to bridge?"
+    },
+    {
+      "id": "d3-01b.bench.rioux.01",
+      "speaker": "rioux",
+      "text": "Dee stopped bringing her. I always thought Dee liked her better at home."
+    },
+    {
+      "id": "d3-01b.bench.marr.01",
+      "speaker": "marr",
+      "text": "What do you think your mother would say about Ms. Fontaine, if she could?"
+    },
+    {
+      "id": "d3-01b.bench.annelise.01",
+      "speaker": "annelise",
+      "text": "That she was kind to her. She'd say that. She was always fair."
     }
   ]
 }

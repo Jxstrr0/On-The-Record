@@ -565,6 +565,20 @@
           "effects": {
             "force": -2
           }
+        },
+        {
+          "id": "fen-bench-again",
+          "kind": "question",
+          "topic": "What Terrence would have done if let up",
+          "lines": [
+            "d3-09a.bench.player.01",
+            "d3-09a.bench.fenwick.01"
+          ],
+          "effects": {
+            "force": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -689,6 +703,20 @@
           "effects": {
             "force": -2
           }
+        },
+        {
+          "id": "ben-bench-warned",
+          "kind": "question",
+          "topic": "What Terrence's doctors said about his heart",
+          "lines": [
+            "d3-09a.bench.player.02",
+            "d3-09a.bench.benedek.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -749,6 +777,20 @@
           "effects": {
             "force": 1
           }
+        },
+        {
+          "id": "vuk-bench-long",
+          "kind": "question",
+          "topic": "How long the hold went on after he stopped moving",
+          "lines": [
+            "d3-09a.bench.duquette.01",
+            "d3-09a.bench.vukovic.01"
+          ],
+          "effects": {
+            "force": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -827,6 +869,20 @@
           "holdLines": [
             "d3-09a.cross.wiebe.03"
           ]
+        },
+        {
+          "id": "wie-bench-others",
+          "kind": "question",
+          "topic": "What other night workers said about prone holds",
+          "lines": [
+            "d3-09a.bench.duquette.02",
+            "d3-09a.bench.wiebe.01"
+          ],
+          "effects": {
+            "force": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -1721,6 +1777,46 @@
       "speaker": "amadi",
       "text": "The jury heard \"not moving\" twice and stopped listening. Appeal on the jury charge: the history with Terrence was the whole self-defence case, and it barely made the instructions.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-09a.bench.duquette.01",
+      "speaker": "duquette",
+      "text": "How long do you think Mr. Wiebe held him after he stopped moving?"
+    },
+    {
+      "id": "d3-09a.bench.vukovic.01",
+      "speaker": "vukovic",
+      "text": "From the 911 call, two minutes or more. Too long."
+    },
+    {
+      "id": "d3-09a.bench.duquette.02",
+      "speaker": "duquette",
+      "text": "What did the other night workers tell you about prone holds, after the new policy?"
+    },
+    {
+      "id": "d3-09a.bench.wiebe.01",
+      "speaker": "wiebe",
+      "text": "That they'd stopped doing them. Everybody but me, I suppose."
+    },
+    {
+      "id": "d3-09a.bench.player.01",
+      "speaker": "player",
+      "text": "What do you think Terrence would have done if Curtis had let him up?"
+    },
+    {
+      "id": "d3-09a.bench.fenwick.01",
+      "speaker": "fenwick",
+      "text": "Come for me again. I've no doubt of it."
+    },
+    {
+      "id": "d3-09a.bench.player.02",
+      "speaker": "player",
+      "text": "What did Mr. Kolba's own doctors tell you about his heart?"
+    },
+    {
+      "id": "d3-09a.bench.benedek.01",
+      "speaker": "benedek",
+      "text": "That they'd warned him in the fall it couldn't take much more meth."
     }
   ]
 }

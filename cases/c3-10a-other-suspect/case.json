@@ -503,6 +503,19 @@
           "requires": [
             "ev:argument"
           ]
+        },
+        {
+          "id": "ves-bench-who",
+          "topic": "Who else would want to hurt Thaddeus",
+          "lines": [
+            "c3-10a.bench.player.02",
+            "c3-10a.bench.vesey.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "cross": [
@@ -702,6 +715,20 @@
           "effects": {
             "who": -2
           }
+        },
+        {
+          "id": "cor-bench-officers",
+          "kind": "question",
+          "topic": "What the seizing officers told her",
+          "lines": [
+            "c3-10a.bench.haldane.02",
+            "c3-10a.bench.corliss.01"
+          ],
+          "effects": {
+            "who": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -846,6 +873,20 @@
           "effects": {
             "who": -1
           }
+        },
+        {
+          "id": "pur-bench-loan",
+          "kind": "question",
+          "topic": "Why Saul needed fifteen thousand dollars",
+          "lines": [
+            "c3-10a.bench.haldane.01",
+            "c3-10a.bench.purcell.01"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -907,6 +948,20 @@
           "requires": [
             "ev:boot"
           ]
+        },
+        {
+          "id": "thi-bench-roomers",
+          "kind": "question",
+          "topic": "What the other roomers said about Gerrit",
+          "lines": [
+            "c3-10a.bench.player.01",
+            "c3-10a.bench.thibault.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -2024,6 +2079,46 @@
       "id": "c3-10a.outcome.crake.04",
       "speaker": "crake",
       "text": "You disclosed it. You were right to. Sometimes the right thing costs the case, and you do it anyway. That's the whole job."
+    },
+    {
+      "id": "c3-10a.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other roomers tell you about Gerrit that night?"
+    },
+    {
+      "id": "c3-10a.bench.thibault.01",
+      "speaker": "thibault",
+      "text": "That he'd been banging on the office door earlier, shouting about his deposit."
+    },
+    {
+      "id": "c3-10a.bench.player.02",
+      "speaker": "player",
+      "text": "Who else would have wanted to hurt Thaddeus?"
+    },
+    {
+      "id": "c3-10a.bench.vesey.01",
+      "speaker": "vesey",
+      "text": "Nobody. Only Gerrit. Everyone else paid their rent."
+    },
+    {
+      "id": "c3-10a.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "Why do you think Saul suddenly needed fifteen thousand dollars that March?"
+    },
+    {
+      "id": "c3-10a.bench.purcell.01",
+      "speaker": "purcell",
+      "text": "Money trouble of some kind. People don't borrow at those rates for fun."
+    },
+    {
+      "id": "c3-10a.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What did the officers who seized the boots tell you about them?"
+    },
+    {
+      "id": "c3-10a.bench.corliss.01",
+      "speaker": "corliss",
+      "text": "That Mr. Quist told them he'd stepped in the blood when he found the body."
     }
   ]
 }
