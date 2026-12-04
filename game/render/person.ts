@@ -108,6 +108,10 @@ export class Person {
   /** A short pause before following a new target, different every time,
    *  so a room of people never turns in step. */
   private gazeHold = 0;
+  /** How far the head turns towards what the eyes look at: a share of the
+   *  angle, up to a limit (radians). Someone at a desk looks down at their
+   *  work with more of the head than a juror glances. */
+  headTurn = { share: 0.5, limit: 0.45 };
   /** How quickly this person's head turns (some are brisker than others). */
   private headRate = 2.5 + Math.random() * 2.5;
   /** The eyes' small flicks around the face they're looking at. */
@@ -368,7 +372,7 @@ export class Person {
     if (this.gazeWeight > 0) {
       const w = this.gazeWeight;
       this.body.updateMatrixWorld(true);
-      this.aim(this.bones.head, this.headGaze, 0.5 * w, 0.45);
+      this.aim(this.bones.head, this.headGaze, this.headTurn.share * w, this.headTurn.limit);
       this.bones.head?.updateMatrixWorld(true);
       this.aim(this.bones.leftEye, this.eyeGaze, w, 0.3);
       this.aim(this.bones.rightEye, this.eyeGaze, w, 0.3);

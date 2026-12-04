@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { Person } from './person.ts';
+import { StaffLife } from './staff-life.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 
 export interface OfficeObject {
@@ -41,6 +42,9 @@ export interface Frame {
 
 type Cam = RoomCamera & { aspect?: number };
 
+/** The stage 4 shots that look at the staff's desks. */
+const STAFF_SHOTS = new Set(['staff', 'reception', 'door']);
+
 const OUTCOME_TEXT = { win: 'WON', partial: 'PARTIAL', loss: 'LOST' } as const;
 
 export class OfficeView {
@@ -64,6 +68,8 @@ export class OfficeView {
   private shelf = new THREE.Group();
   private sign: THREE.Mesh | null = null;
   private staff = new Map<string, Person>();
+  /** What each of the staff is doing at their desk (staff-life.ts). */
+  private lives = new Map<string, StaffLife>();
   private staffWanted = new Set<string>();
   private base = '';
   private signText = '';
@@ -139,6 +145,8 @@ export class OfficeView {
     this.to.fov = this.fovFor(c);
     this.glide = cut || this.reduced ? 1 : 0;
     if (this.glide === 1) this.apply(1);
+    // walking over to the staff: they look up
+    if (STAFF_SHOTS.has(name)) for (const life of this.lives.values()) life.notice();
   }
 
   /**
@@ -301,6 +309,7 @@ export class OfficeView {
       if (this.staffWanted.has(id)) continue;
       p.dispose();
       this.staff.delete(id);
+      this.lives.delete(id);
       this.dirty = true;
     }
     const loader = this.loaders?.loader;
@@ -320,6 +329,7 @@ export class OfficeView {
             // seated people are posed and fitted to their chair (Person.place)
             p.place(m.feet, m.face, m.seated);
             this.staff.set(id, p);
+            this.lives.set(id, new StaffLife(p, m, () => [...this.staff.values()]));
             this.scene.add(p.body);
             this.dirty = true;
           } catch {
@@ -421,6 +431,8 @@ export class OfficeView {
       // The staff breathe and blink, except behind the menus, where the
       // room only draws when something changes.
       if (!this.idle && this.staff.size) {
+        const watched = STAFF_SHOTS.has(this.shot?.name ?? '');
+        for (const life of this.lives.values()) life.update(dt, this.camera.position, watched);
         for (const p of this.staff.values()) p.update(dt);
         this.dirty = true;
       }
@@ -435,6 +447,7 @@ export class OfficeView {
     this.renderer.setAnimationLoop(null);
     for (const p of this.staff.values()) p.dispose();
     this.staff.clear();
+    this.lives.clear();
     this.resize.disconnect();
     this.scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
