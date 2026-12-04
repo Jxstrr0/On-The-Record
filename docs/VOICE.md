@@ -48,7 +48,7 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | Key moments for the rest of stage 2, both stage 2 second-chance files and the first four stage 3 cases (`c3-01a` to `c3-02b`) (0.89.2.0) | 580 | 53,744 |
 | Key moments for the rest of the Crown's stage 3 cases (`c3-03a` to `c3-10b`) (0.89.4.0) | 498 | 59,798 |
 | The rest: the defence's stage 3 cases, the stage 3 second-chance files, stage 4 and the stage 4 second-chance files (0.90.8.0) | 1,215 | about 119,700 |
-| Career, bench and office extras (see below) | 693 | about 41,200 |
+| Career, bench and office extras (see below) | 718 | about 41,800 |
 
 Every key moment, bark and library take is now recorded (0.90.8.0): 3,019
 files. The last 1,147 went through the regular ElevenLabs API instead of
@@ -86,11 +86,12 @@ King's Bench, David Castlemore for the Court of Appeal) and the two bench
 counsel (Jennifer for the Crown or plaintiff, Joseph for the defence or
 defendant).
 
-Recorded on 4 December 2026: 693 files. The reviews, endings and hiring
+Recorded on 4 December 2026: 718 files. The reviews, endings and hiring
 lines went through Flows (125 takes, about 16,200 credits) until Flows hit
 its daily limit, and the rest went through the Voice recorder (562 files,
-25,000 characters). 25 of the 257 calls were left out to stay under the cap;
-a call that isn't recorded shows as text, as before.
+25,000 characters). The last 25 of the 257 calls followed once the crowd
+sounds were done and the cap still had room (a second Voice recorder run,
+585 characters), so every call is spoken.
 
 How the game plays them:
 
