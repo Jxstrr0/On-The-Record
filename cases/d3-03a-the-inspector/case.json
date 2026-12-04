@@ -579,6 +579,20 @@
           "effects": {
             "influence": -3
           }
+        },
+        {
+          "id": "kas-bench-clean",
+          "kind": "question",
+          "topic": "What inspectors said about Gaudet's work",
+          "lines": [
+            "d3-03a.bench.player.01",
+            "d3-03a.bench.kasper.01"
+          ],
+          "effects": {
+            "influence": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -647,6 +661,20 @@
           "requires": [
             "fact:tobin-read"
           ]
+        },
+        {
+          "id": "tob-bench-cheat",
+          "kind": "question",
+          "topic": "Whether a cheat asks to be reassigned",
+          "lines": [
+            "d3-03a.bench.player.02",
+            "d3-03a.bench.tobin.01"
+          ],
+          "effects": {
+            "purpose": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -733,6 +761,20 @@
           "holdLines": [
             "d3-03a.cross.duchene.04"
           ]
+        },
+        {
+          "id": "duc-bench-joke",
+          "kind": "question",
+          "topic": "What other inspectors called him",
+          "lines": [
+            "d3-03a.bench.achterberg.02",
+            "d3-03a.bench.duchene.01"
+          ],
+          "effects": {
+            "influence": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -802,6 +844,20 @@
           "effects": {
             "influence": 2
           }
+        },
+        {
+          "id": "ulr-bench-why",
+          "kind": "question",
+          "topic": "Why Gaudet files passed first time",
+          "lines": [
+            "d3-03a.bench.achterberg.01",
+            "d3-03a.bench.ulrich.01"
+          ],
+          "effects": {
+            "influence": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1592,6 +1648,46 @@
       "speaker": "amadi",
       "text": "The email was the case. Next time, make Tobin explain it before Achterberg can explain it for him.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-03a.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Why do you think Gaudet's houses passed so often on the first visit?"
+    },
+    {
+      "id": "d3-03a.bench.ulrich.01",
+      "speaker": "ulrich",
+      "text": "Good builders pass. So do kind inspectors. I couldn't tell you which."
+    },
+    {
+      "id": "d3-03a.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did the other inspectors say about you and Mr. Gaudet?"
+    },
+    {
+      "id": "d3-03a.bench.duchene.01",
+      "speaker": "duchene",
+      "text": "That I was Rennie's inspector. They said it as a joke."
+    },
+    {
+      "id": "d3-03a.bench.player.01",
+      "speaker": "player",
+      "text": "What did the inspectors you interviewed tell you about Gaudet's work?"
+    },
+    {
+      "id": "d3-03a.bench.kasper.01",
+      "speaker": "kasper",
+      "text": "That his houses were some of the cleanest in the city. A few said so."
+    },
+    {
+      "id": "d3-03a.bench.player.02",
+      "speaker": "player",
+      "text": "Would a man who meant to cheat ask to have the files taken off him, do you think?"
+    },
+    {
+      "id": "d3-03a.bench.tobin.01",
+      "speaker": "tobin",
+      "text": "Maybe not. I don't know what was in his head."
     }
   ]
 }

@@ -473,6 +473,20 @@
           "requires": [
             "fact:pool-table"
           ]
+        },
+        {
+          "id": "thi-bench-car",
+          "kind": "question",
+          "topic": "Who was in the car on the far side",
+          "lines": [
+            "d3-07a.bench.player.01",
+            "d3-07a.bench.thiessen.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -505,6 +519,20 @@
           "effects": {
             "identity": 3
           }
+        },
+        {
+          "id": "ode-bench-regulars",
+          "topic": "What the regulars said about the debt",
+          "lines": [
+            "d3-07a.bench.duquette.02",
+            "d3-07a.bench.odell.01"
+          ],
+          "effects": {
+            "intent": 3,
+            "identity": 3
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -599,6 +627,20 @@
             "intent": -5,
             "unlawful": 2
           }
+        },
+        {
+          "id": "ben-bench-front",
+          "kind": "question",
+          "topic": "What the paramedics said about how Wes lay",
+          "lines": [
+            "d3-07a.bench.player.02",
+            "d3-07a.bench.benedek.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -850,6 +892,20 @@
           "effects": {
             "identity": 1
           }
+        },
+        {
+          "id": "kau-bench-range",
+          "kind": "question",
+          "topic": "What other inmates said about Tran",
+          "lines": [
+            "d3-07a.bench.duquette.01",
+            "d3-07a.bench.kaur.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -1927,6 +1983,46 @@
       "speaker": "amadi",
       "text": "The jury believed a man who'd done it twice before. Write the appeal around the warning, and around Hask's cell move. This isn't over.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-07a.bench.duquette.01",
+      "speaker": "duquette",
+      "text": "What did the other inmates on the range say about Mr. Tran?"
+    },
+    {
+      "id": "d3-07a.bench.kaur.01",
+      "speaker": "kaur",
+      "text": "That he talked about the stabbing. A couple of them said so."
+    },
+    {
+      "id": "d3-07a.bench.duquette.02",
+      "speaker": "duquette",
+      "text": "What were the other regulars saying about Danh and Wes?"
+    },
+    {
+      "id": "d3-07a.bench.odell.01",
+      "speaker": "odell",
+      "text": "That Danh had been after that money since spring, and getting hotter about it."
+    },
+    {
+      "id": "d3-07a.bench.player.01",
+      "speaker": "player",
+      "text": "Who do you think was in that car on the far side of the lot?"
+    },
+    {
+      "id": "d3-07a.bench.thiessen.01",
+      "speaker": "thiessen",
+      "text": "Whoever did it, maybe. Who else leaves that fast?"
+    },
+    {
+      "id": "d3-07a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the paramedics tell you about how Mr. Kalinowski was lying when they arrived?"
+    },
+    {
+      "id": "d3-07a.bench.benedek.01",
+      "speaker": "benedek",
+      "text": "Face down, they said, as if he'd been running away."
     }
   ]
 }

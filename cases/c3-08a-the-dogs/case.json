@@ -472,6 +472,20 @@
           "effects": {
             "disregard": 2
           }
+        },
+        {
+          "id": "sio-bench-parents",
+          "topic": "What other parents said about the dogs",
+          "lines": [
+            "c3-08a.bench.player.02",
+            "c3-08a.bench.siobhan.01"
+          ],
+          "effects": {
+            "disregard": 4,
+            "dogs": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -541,6 +555,20 @@
             "fact:creek-dogs"
           ],
           "after": "said:las-shovel"
+        },
+        {
+          "id": "las-bench-strays",
+          "kind": "question",
+          "topic": "What neighbours said about the creek dogs",
+          "lines": [
+            "c3-08a.bench.marr.01",
+            "c3-08a.bench.lasko.01"
+          ],
+          "effects": {
+            "dogs": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -590,6 +618,20 @@
           "effects": {
             "disregard": 1
           }
+        },
+        {
+          "id": "cou-bench-jogger",
+          "kind": "question",
+          "topic": "Whether the dogs would have hurt the jogger",
+          "lines": [
+            "c3-08a.bench.marr.02",
+            "c3-08a.bench.coutu.01"
+          ],
+          "effects": {
+            "disregard": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -769,6 +811,20 @@
             "ev:ncube"
           ],
           "after": "said:ash-gentle"
+        },
+        {
+          "id": "ash-bench-why",
+          "kind": "question",
+          "topic": "Why Moreland didn't mention the bite",
+          "lines": [
+            "c3-08a.bench.player.01",
+            "c3-08a.bench.ashgrove.01"
+          ],
+          "effects": {
+            "disregard": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1717,6 +1773,46 @@
       "speaker": "crake",
       "text": "Marr turned it into a bad latch. You needed it to be a man who'd been told, three times.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-08a.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Mr. Moreland didn't tell you about the meter reader's bite?"
+    },
+    {
+      "id": "c3-08a.bench.ashgrove.01",
+      "speaker": "ashgrove",
+      "text": "I'd guess he didn't want it in my report."
+    },
+    {
+      "id": "c3-08a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the other parents on the lane say about those dogs?"
+    },
+    {
+      "id": "c3-08a.bench.siobhan.01",
+      "speaker": "siobhan",
+      "text": "That they'd chased half the kids on bikes this summer."
+    },
+    {
+      "id": "c3-08a.bench.marr.01",
+      "speaker": "marr",
+      "text": "What have your neighbours said about the dogs down by the creek?"
+    },
+    {
+      "id": "c3-08a.bench.lasko.01",
+      "speaker": "lasko",
+      "text": "That there's a pair of big strays down there that go after anything that moves."
+    },
+    {
+      "id": "c3-08a.bench.marr.02",
+      "speaker": "marr",
+      "text": "If the jogger hadn't climbed onto that car, would those dogs have hurt him, do you think?"
+    },
+    {
+      "id": "c3-08a.bench.coutu.01",
+      "speaker": "coutu",
+      "text": "Maybe not. Lots of dogs charge and then stop."
     }
   ]
 }

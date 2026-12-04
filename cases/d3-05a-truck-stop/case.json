@@ -552,6 +552,20 @@
           "requires": [
             "fact:tall"
           ]
+        },
+        {
+          "id": "lec-bench-familiar",
+          "kind": "question",
+          "topic": "Whether a regular gets picked for being familiar",
+          "lines": [
+            "d3-05a.bench.player.01",
+            "d3-05a.bench.leclair.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -633,6 +647,20 @@
           "requires": [
             "fact:dunphy"
           ]
+        },
+        {
+          "id": "str-bench-dispatch",
+          "kind": "question",
+          "topic": "What the tow dispatcher said",
+          "lines": [
+            "d3-05a.bench.player.02",
+            "d3-05a.bench.strachan.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -779,6 +807,20 @@
           "effects": {
             "identity": 1
           }
+        },
+        {
+          "id": "dem-bench-lab",
+          "kind": "question",
+          "topic": "What his colleagues thought of the correction",
+          "lines": [
+            "d3-05a.bench.achterberg.02",
+            "d3-05a.bench.demir.01"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -827,6 +869,20 @@
           "effects": {
             "identity": 2
           }
+        },
+        {
+          "id": "syn-bench-safe",
+          "kind": "question",
+          "topic": "Why the robber skipped the safe",
+          "lines": [
+            "d3-05a.bench.achterberg.01",
+            "d3-05a.bench.synnott.01"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1701,6 +1757,46 @@
       "speaker": "amadi",
       "text": "The jury believed a clean lineup. Next time, give them a reason it couldn't be clean: a face she knew, and a door frame.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-05a.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Why do you think the robber didn't ask for the safe?"
+    },
+    {
+      "id": "d3-05a.bench.synnott.01",
+      "speaker": "synnott",
+      "text": "Maybe he knew it was on a time lock. Staff know. Regulars too, some of them."
+    },
+    {
+      "id": "d3-05a.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did the other analysts in your lab say about your tilt correction?"
+    },
+    {
+      "id": "d3-05a.bench.demir.01",
+      "speaker": "demir",
+      "text": "One thought I'd overcorrected. We disagreed."
+    },
+    {
+      "id": "d3-05a.bench.player.01",
+      "speaker": "player",
+      "text": "How likely is it, do you think, that she picked a regular just because his face was familiar?"
+    },
+    {
+      "id": "d3-05a.bench.leclair.01",
+      "speaker": "leclair",
+      "text": "It happens. A familiar face can push its way into a memory."
+    },
+    {
+      "id": "d3-05a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the tow dispatcher tell you about Mr. Mercer that night?"
+    },
+    {
+      "id": "d3-05a.bench.strachan.01",
+      "speaker": "strachan",
+      "text": "That he sounded half asleep when she called at 3:30."
     }
   ]
 }

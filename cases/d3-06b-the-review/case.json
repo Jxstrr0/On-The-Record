@@ -570,6 +570,20 @@
           "holdLines": [
             "d3-06b.cross.thibodeau.03"
           ]
+        },
+        {
+          "id": "thi-bench-dev",
+          "kind": "question",
+          "topic": "What the other cook said about the fry",
+          "lines": [
+            "d3-06b.bench.player.01",
+            "d3-06b.bench.thibodeau.01"
+          ],
+          "effects": {
+            "false": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -681,6 +695,19 @@
           "requires": [
             "fact:quit-before"
           ]
+        },
+        {
+          "id": "bel-bench-letters",
+          "topic": "What readers wrote to her afterwards",
+          "lines": [
+            "d3-06b.bench.player.02",
+            "d3-06b.bench.bellweather.01"
+          ],
+          "effects": {
+            "false": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -768,6 +795,20 @@
           "effects": {
             "false": 2
           }
+        },
+        {
+          "id": "nan-bench-notes",
+          "kind": "question",
+          "topic": "What the staff said about Iris's visits",
+          "lines": [
+            "d3-06b.bench.strand.01",
+            "d3-06b.bench.nand.01"
+          ],
+          "effects": {
+            "comment": 4
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -816,6 +857,20 @@
           "effects": {
             "damages": -1
           }
+        },
+        {
+          "id": "mar-bench-owners",
+          "kind": "question",
+          "topic": "What other owners said about the column",
+          "lines": [
+            "d3-06b.bench.strand.02",
+            "d3-06b.bench.marchetti.01"
+          ],
+          "effects": {
+            "damages": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1614,6 +1669,46 @@
       "speaker": "amadi",
       "text": "Strand made it about a grudge and a fry, and we let her. Next time, start with the inspector and the street.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-06b.bench.strand.01",
+      "speaker": "strand",
+      "text": "What did the kitchen staff tell you about Ms. Bellweather?"
+    },
+    {
+      "id": "d3-06b.bench.nand.01",
+      "speaker": "nand",
+      "text": "One of the cooks said she'd been in twice that month, taking notes."
+    },
+    {
+      "id": "d3-06b.bench.strand.02",
+      "speaker": "strand",
+      "text": "What did the other owners on Old Market tell you about the column?"
+    },
+    {
+      "id": "d3-06b.bench.marchetti.01",
+      "speaker": "marchetti",
+      "text": "A couple said it was all anyone talked about that fall."
+    },
+    {
+      "id": "d3-06b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other cooks say about where that fry landed?"
+    },
+    {
+      "id": "d3-06b.bench.thibodeau.01",
+      "speaker": "thibodeau",
+      "text": "Dev said it hit the mat first. He'd tell you so."
+    },
+    {
+      "id": "d3-06b.bench.player.02",
+      "speaker": "player",
+      "text": "What did other diners tell you about the Ballast Room's late kitchen?"
+    },
+    {
+      "id": "d3-06b.bench.bellweather.01",
+      "speaker": "bellweather",
+      "text": "Three people wrote to me after the column. They'd seen worse."
     }
   ]
 }

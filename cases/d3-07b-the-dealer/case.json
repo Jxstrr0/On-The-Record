@@ -456,6 +456,20 @@
           "requires": [
             "fact:new-stuff"
           ]
+        },
+        {
+          "id": "ban-bench-online",
+          "kind": "question",
+          "topic": "Whether Noah took the online pills",
+          "lines": [
+            "d3-07b.bench.player.01",
+            "d3-07b.bench.banerjee.01"
+          ],
+          "effects": {
+            "cause": -6
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -555,6 +569,20 @@
           "holdLines": [
             "d3-07b.cross.mahoney.04"
           ]
+        },
+        {
+          "id": "mah-bench-housemates",
+          "kind": "question",
+          "topic": "What the housemates said about the envelope",
+          "lines": [
+            "d3-07b.bench.player.02",
+            "d3-07b.bench.mahoney.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -705,6 +733,20 @@
           "effects": {
             "cause": 1
           }
+        },
+        {
+          "id": "ach-bench-lab",
+          "kind": "question",
+          "topic": "What the lab's analysts said about the level",
+          "lines": [
+            "d3-07b.bench.crake.01",
+            "d3-07b.bench.achari.01"
+          ],
+          "effects": {
+            "cause": 4
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -770,6 +812,21 @@
           "holdLines": [
             "d3-07b.cross.boyko.03"
           ]
+        },
+        {
+          "id": "boy-bench-harder",
+          "kind": "question",
+          "topic": "What other customers said about the pills",
+          "lines": [
+            "d3-07b.bench.crake.02",
+            "d3-07b.bench.boyko.01"
+          ],
+          "effects": {
+            "danger": 4,
+            "cause": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -1621,6 +1678,46 @@
       "speaker": "amadi",
       "text": "The jury punished the dealer and skipped the science. Appeal on causation, and on the envelope nobody tested.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-07b.bench.crake.01",
+      "speaker": "crake",
+      "text": "What did the provincial lab's analysts tell you about the fentanyl level?"
+    },
+    {
+      "id": "d3-07b.bench.achari.01",
+      "speaker": "achari",
+      "text": "One of them read it higher than I did. We talked it through."
+    },
+    {
+      "id": "d3-07b.bench.crake.02",
+      "speaker": "crake",
+      "text": "What did your other customers tell you about those pills?"
+    },
+    {
+      "id": "d3-07b.bench.boyko.01",
+      "speaker": "boyko",
+      "text": "That the 80s were hitting harder than usual that month."
+    },
+    {
+      "id": "d3-07b.bench.player.01",
+      "speaker": "player",
+      "text": "Do you think Noah took the online stuff that night?"
+    },
+    {
+      "id": "d3-07b.bench.banerjee.01",
+      "speaker": "banerjee",
+      "text": "I think so. He said he was going to."
+    },
+    {
+      "id": "d3-07b.bench.player.02",
+      "speaker": "player",
+      "text": "What did Noah's housemates tell you about the padded envelope?"
+    },
+    {
+      "id": "d3-07b.bench.mahoney.01",
+      "speaker": "mahoney",
+      "text": "That it came from a website and he'd been waiting on it all week."
     }
   ]
 }

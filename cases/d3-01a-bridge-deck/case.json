@@ -758,6 +758,20 @@
             "causation": -4
           },
           "objection": "speculation"
+        },
+        {
+          "id": "tho-bench-halloran",
+          "kind": "question",
+          "topic": "What other inspectors said about Halloran",
+          "lines": [
+            "d3-01a.bench.player.01",
+            "d3-01a.bench.thorvaldson.01"
+          ],
+          "effects": {
+            "duty": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -922,6 +936,19 @@
           "effects": {
             "departure": -2
           }
+        },
+        {
+          "id": "fio-bench-crew",
+          "topic": "What the crew said about the rail",
+          "lines": [
+            "d3-01a.bench.player.02",
+            "d3-01a.bench.fiorillo.02"
+          ],
+          "effects": {
+            "duty": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -948,6 +975,20 @@
           "effects": {
             "departure": 4
           }
+        },
+        {
+          "id": "fio-bench-whose",
+          "kind": "question",
+          "topic": "Whose job it was to stop the pour",
+          "lines": [
+            "d3-01a.bench.achterberg.02",
+            "d3-01a.bench.fiorillo.01"
+          ],
+          "effects": {
+            "duty": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1918,6 +1959,36 @@
       "id": "d3-01a.outcome.amadi.03",
       "speaker": "amadi",
       "text": "The superintendent is still on the job, and the foreman has a record. There's an appeal in there somewhere. Find it."
+    },
+    {
+      "id": "d3-01a.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Whose job do you think it was to stop that pour?"
+    },
+    {
+      "id": "d3-01a.bench.fiorillo.01",
+      "speaker": "fiorillo",
+      "text": "The foreman's, I suppose. It's his deck."
+    },
+    {
+      "id": "d3-01a.bench.player.01",
+      "speaker": "player",
+      "text": "What have the other inspectors told you about Mr. Halloran's sites?"
+    },
+    {
+      "id": "d3-01a.bench.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "That he pulls safety gear whenever a pour runs late. He's known for it."
+    },
+    {
+      "id": "d3-01a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the crew tell you about who took the rail off?"
+    },
+    {
+      "id": "d3-01a.bench.fiorillo.02",
+      "speaker": "fiorillo",
+      "text": "That Halloran's people took it down. Not Laszlo's."
     }
   ]
 }

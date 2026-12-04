@@ -460,6 +460,20 @@
           "requires": [
             "ev:lights"
           ]
+        },
+        {
+          "id": "kow-bench-lights",
+          "kind": "question",
+          "topic": "Whether Ezra had his lights on",
+          "lines": [
+            "d3-05b.bench.player.01",
+            "d3-05b.bench.kowal.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -535,6 +549,20 @@
           "effects": {
             "alcohol": -4
           }
+        },
+        {
+          "id": "hol-bench-switch",
+          "kind": "question",
+          "topic": "What the tow driver said about the lights",
+          "lines": [
+            "d3-05b.bench.player.02",
+            "d3-05b.bench.holtby.01"
+          ],
+          "effects": {
+            "cause": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -804,6 +832,20 @@
           "effects": {
             "cause": 1
           }
+        },
+        {
+          "id": "ive-bench-lag",
+          "kind": "question",
+          "topic": "What other reconstructionists said about the module",
+          "lines": [
+            "d3-05b.bench.duquette.01",
+            "d3-05b.bench.ivey.01"
+          ],
+          "effects": {
+            "cause": 4
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -852,6 +894,20 @@
           "effects": {
             "alcohol": 2
           }
+        },
+        {
+          "id": "rou-bench-lot",
+          "kind": "question",
+          "topic": "What guests said about the parking lot",
+          "lines": [
+            "d3-05b.bench.duquette.02",
+            "d3-05b.bench.roux.01"
+          ],
+          "effects": {
+            "alcohol": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1748,6 +1804,46 @@
       "speaker": "amadi",
       "text": "The jury heard \"best man\" and \"breath readings\" and stopped at the field approach. Next time, put the switch in their hands first.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-05b.bench.duquette.01",
+      "speaker": "duquette",
+      "text": "What have other reconstructionists told you about reading these modules?"
+    },
+    {
+      "id": "d3-05b.bench.ivey.01",
+      "speaker": "ivey",
+      "text": "One said the brake timestamp can lag. I don't agree with him."
+    },
+    {
+      "id": "d3-05b.bench.duquette.02",
+      "speaker": "duquette",
+      "text": "What did the other guests tell you about Mr. Gendron's drinking?"
+    },
+    {
+      "id": "d3-05b.bench.roux.01",
+      "speaker": "roux",
+      "text": "A couple said he'd been sharing a bottle out in the parking lot."
+    },
+    {
+      "id": "d3-05b.bench.player.01",
+      "speaker": "player",
+      "text": "Do you think Ezra had his lights on when he pulled out that night?"
+    },
+    {
+      "id": "d3-05b.bench.kowal.01",
+      "speaker": "kowal",
+      "text": "He always did. I... I don't know. Not that night."
+    },
+    {
+      "id": "d3-05b.bench.player.02",
+      "speaker": "player",
+      "text": "What did the tow driver tell you about the Kowal car's lights?"
+    },
+    {
+      "id": "d3-05b.bench.holtby.01",
+      "speaker": "holtby",
+      "text": "That the switch was off when he hooked it up."
     }
   ]
 }

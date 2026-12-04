@@ -510,6 +510,20 @@
           "holdLines": [
             "c3-01b.cross.haines.05"
           ]
+        },
+        {
+          "id": "hai-bench-staff",
+          "kind": "question",
+          "topic": "What Co-op staff said about the arrangement",
+          "lines": [
+            "c3-01b.bench.marr.01",
+            "c3-01b.bench.haines.01"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -545,6 +559,20 @@
             "dishonest": 5,
             "knew": 4
           }
+        },
+        {
+          "id": "hal-bench-members",
+          "topic": "What the members said after the audit",
+          "lines": [
+            "c3-01b.bench.player.02",
+            "c3-01b.bench.halberg.01"
+          ],
+          "effects": {
+            "knew": 4,
+            "dishonest": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -575,6 +603,21 @@
           "holdLines": [
             "c3-01b.cross.halberg.03"
           ]
+        },
+        {
+          "id": "hal-bench-goodyear",
+          "kind": "question",
+          "topic": "What the board would have done in a good year",
+          "lines": [
+            "c3-01b.bench.marr.02",
+            "c3-01b.bench.halberg.02"
+          ],
+          "effects": {
+            "knew": -3,
+            "dishonest": -3
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -641,6 +684,20 @@
           "effects": {
             "knew": 2
           }
+        },
+        {
+          "id": "sop-bench-knew",
+          "kind": "question",
+          "topic": "Whether Rosalie knew the board said no",
+          "lines": [
+            "c3-01b.bench.player.01",
+            "c3-01b.bench.sopko.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1509,6 +1566,46 @@
       "speaker": "crake",
       "text": "A dead man's word beat a live woman's tax return. Next time, start your cross with the fence posts.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-01b.bench.player.01",
+      "speaker": "player",
+      "text": "Rosalie knew the board had said no, didn't she? What do you think?"
+    },
+    {
+      "id": "c3-01b.bench.sopko.01",
+      "speaker": "sopko",
+      "text": "She must have. She took the minutes."
+    },
+    {
+      "id": "c3-01b.bench.player.02",
+      "speaker": "player",
+      "text": "What were the other members saying once the audit came out?"
+    },
+    {
+      "id": "c3-01b.bench.halberg.01",
+      "speaker": "halberg",
+      "text": "That she'd been living better than any bookkeeper for years. New truck, Mexico every winter."
+    },
+    {
+      "id": "c3-01b.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did the Co-op staff tell you about Cliff and Rosalie's arrangement?"
+    },
+    {
+      "id": "c3-01b.bench.haines.01",
+      "speaker": "haines",
+      "text": "Several of them said Cliff told everyone she was owed, and that he'd sort it."
+    },
+    {
+      "id": "c3-01b.bench.marr.02",
+      "speaker": "marr",
+      "text": "If Cliff had asked again in a good year, what would the board have done?"
+    },
+    {
+      "id": "c3-01b.bench.halberg.02",
+      "speaker": "halberg",
+      "text": "Found the money for her, likely. We all knew what she did for us."
     }
   ]
 }

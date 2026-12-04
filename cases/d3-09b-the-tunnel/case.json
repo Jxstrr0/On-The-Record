@@ -557,6 +557,20 @@
           "holdLines": [
             "d3-09b.cross.shaw.04"
           ]
+        },
+        {
+          "id": "sha-bench-crew",
+          "kind": "question",
+          "topic": "What the arrested crew said about the driver",
+          "lines": [
+            "d3-09b.bench.player.01",
+            "d3-09b.bench.shaw.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -629,6 +643,20 @@
           "requires": [
             "ev:lease"
           ]
+        },
+        {
+          "id": "ren-bench-movers",
+          "kind": "question",
+          "topic": "Whether a mover would think a 4 a.m. job odd",
+          "lines": [
+            "d3-09b.bench.player.02",
+            "d3-09b.bench.rennert.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -677,6 +705,20 @@
           "effects": {
             "knew": 3
           }
+        },
+        {
+          "id": "hol-bench-why",
+          "kind": "question",
+          "topic": "Why a client pays two thousand for twenty minutes",
+          "lines": [
+            "d3-09b.bench.achterberg.01",
+            "d3-09b.bench.holowka.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -738,6 +780,20 @@
           "effects": {
             "knew": 2
           }
+        },
+        {
+          "id": "mul-bench-rick",
+          "kind": "question",
+          "topic": "What Rick said about the driver afterwards",
+          "lines": [
+            "d3-09b.bench.achterberg.02",
+            "d3-09b.bench.mulvaney.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -1659,6 +1715,46 @@
       "speaker": "amadi",
       "text": "The jury heard \"two thousand in cash\" and never let go of it. Appeal on the circumstantial evidence charge: the day book was a reasonable explanation and the charge barely said so.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-09b.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Why do you think a client would pay two thousand dollars for twenty minutes?"
+    },
+    {
+      "id": "d3-09b.bench.holowka.01",
+      "speaker": "holowka",
+      "text": "To keep the driver quiet, I'd guess. Or keep him coming back."
+    },
+    {
+      "id": "d3-09b.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did Rick say about the driver after the job?"
+    },
+    {
+      "id": "d3-09b.bench.mulvaney.01",
+      "speaker": "mulvaney",
+      "text": "That the driver knew enough to take the money and not ask."
+    },
+    {
+      "id": "d3-09b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the crew members you arrested say about the driver?"
+    },
+    {
+      "id": "d3-09b.bench.shaw.01",
+      "speaker": "shaw",
+      "text": "One said the driver never left the cab."
+    },
+    {
+      "id": "d3-09b.bench.player.02",
+      "speaker": "player",
+      "text": "Would a mover hired for four in the morning think anything of it, do you suppose?"
+    },
+    {
+      "id": "d3-09b.bench.rennert.01",
+      "speaker": "rennert",
+      "text": "Probably not. Half my tenants move out at night."
     }
   ]
 }

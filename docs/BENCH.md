@@ -318,7 +318,12 @@ Each step is its own pull request, merged on green:
      of them to be sustained. A lesson for the later stages: counsel with
      only a few action points spend them on their strongest proper
      questions, so a bench-only question works best on cross, where the
-     asking side's other choices are weak. Stages 3 and 4 next.
+     asking side's other choices are weak.
+   - **Stage 3: done (0.90.6.0).** 158 questions across all 42 stage 3
+     cases and both shared files. About 4.4 rulings a trial, 48% of them
+     to be sustained. Where one side is comfortably ahead it hardly
+     crosses at all, so in those cases (the fuel tank file) the questions
+     go in that side's own direct instead. Stage 4 next.
 2. Judge-alone verdicts with reasons, and the bench book.
 3. The jury charge.
 4. Running the courtroom and the fairness count.

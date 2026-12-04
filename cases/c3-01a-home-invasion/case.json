@@ -664,6 +664,20 @@
           "effects": {
             "coins": -3
           }
+        },
+        {
+          "id": "bre-bench-told",
+          "kind": "question",
+          "topic": "What Prokop told him about the coins",
+          "lines": [
+            "c3-01a.bench.feist.02",
+            "c3-01a.bench.breck.01"
+          ],
+          "effects": {
+            "coins": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -728,6 +742,20 @@
           "holdLines": [
             "c3-01a.cross.kenzie.03"
           ]
+        },
+        {
+          "id": "ken-bench-thinking",
+          "kind": "question",
+          "topic": "What Dylan was thinking, showing the coins",
+          "lines": [
+            "c3-01a.bench.feist.01",
+            "c3-01a.bench.kenzie.01"
+          ],
+          "effects": {
+            "coins": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -759,6 +787,20 @@
           "effects": {
             "identity": -1
           }
+        },
+        {
+          "id": "bri-bench-friends",
+          "topic": "What Prokop's friends told her",
+          "lines": [
+            "c3-01a.bench.player.02",
+            "c3-01a.bench.brightwater.01"
+          ],
+          "effects": {
+            "identity": 6,
+            "coins": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -826,6 +868,20 @@
           "holdLines": [
             "c3-01a.cross.shaylene.03"
           ]
+        },
+        {
+          "id": "sha-bench-phone",
+          "kind": "question",
+          "topic": "Where Dylan's phone was at one in the morning",
+          "lines": [
+            "c3-01a.bench.player.01",
+            "c3-01a.bench.shaylene.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -1820,6 +1876,46 @@
       "speaker": "crake",
       "text": "Six foot one beat you. Next time, deal with the worst line in the police report before the defence reads it out.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-01a.bench.player.01",
+      "speaker": "player",
+      "text": "Where do you think Dylan's phone was at one in the morning?"
+    },
+    {
+      "id": "c3-01a.bench.shaylene.01",
+      "speaker": "shaylene",
+      "text": "With him, I'd guess. It's always in his hand."
+    },
+    {
+      "id": "c3-01a.bench.player.02",
+      "speaker": "player",
+      "text": "What did Mr. Prokop's friends tell you about him?"
+    },
+    {
+      "id": "c3-01a.bench.brightwater.01",
+      "speaker": "brightwater",
+      "text": "Two of them said he'd been bragging about a big score out in Ironbridge."
+    },
+    {
+      "id": "c3-01a.bench.feist.01",
+      "speaker": "feist",
+      "text": "What do you think Dylan was thinking, showing those coins round a party?"
+    },
+    {
+      "id": "c3-01a.bench.kenzie.01",
+      "speaker": "kenzie",
+      "text": "That they were his to show, I guess. He wasn't hiding them."
+    },
+    {
+      "id": "c3-01a.bench.feist.02",
+      "speaker": "feist",
+      "text": "What did Mr. Prokop tell you about where he got those coins?"
+    },
+    {
+      "id": "c3-01a.bench.breck.01",
+      "speaker": "breck",
+      "text": "That he'd bought them off a fella at a party, cheap."
     }
   ]
 }

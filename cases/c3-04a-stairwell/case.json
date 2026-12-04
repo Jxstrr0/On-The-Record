@@ -575,6 +575,20 @@
             "fact:neighbour-said"
           ],
           "after": "said:hol-words"
+        },
+        {
+          "id": "hol-bench-heard",
+          "kind": "question",
+          "topic": "What Fennell had heard on the landing",
+          "lines": [
+            "c3-04a.bench.feist.01",
+            "c3-04a.bench.holm.01"
+          ],
+          "effects": {
+            "word": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -714,6 +728,19 @@
           "effects": {
             "who": 8
           }
+        },
+        {
+          "id": "kin-bench-tenants",
+          "topic": "What the tenants said about Dobrev and Fennell",
+          "lines": [
+            "c3-04a.bench.player.02",
+            "c3-04a.bench.kinney.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -729,6 +756,21 @@
             "who": -3,
             "word": -1
           }
+        },
+        {
+          "id": "kin-bench-complaints",
+          "kind": "question",
+          "topic": "What the tenants said about Fennell",
+          "lines": [
+            "c3-04a.bench.feist.02",
+            "c3-04a.bench.kinney.02"
+          ],
+          "effects": {
+            "word": -3,
+            "who": -2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -777,6 +819,20 @@
           "effects": {
             "word": 4
           }
+        },
+        {
+          "id": "lum-bench-why",
+          "kind": "question",
+          "topic": "Why 5B was the first thing in her head",
+          "lines": [
+            "c3-04a.bench.player.01",
+            "c3-04a.bench.lumsden.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1854,6 +1910,46 @@
       "speaker": "crake",
       "text": "Feist made it a story about a landing and a nosy neighbour. You needed the jury to hear \"the bar\" until they were sick of it.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-04a.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think 'that one from 5B' was the first thing in your head?"
+    },
+    {
+      "id": "c3-04a.bench.lumsden.01",
+      "speaker": "lumsden",
+      "text": "Because of the notice. And because he'd had it in for Gareth for months."
+    },
+    {
+      "id": "c3-04a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the other tenants tell you about Mr. Dobrev and Mr. Fennell?"
+    },
+    {
+      "id": "c3-04a.bench.kinney.01",
+      "speaker": "kinney",
+      "text": "That Dobrev had been banging on 4C's door at night, all winter."
+    },
+    {
+      "id": "c3-04a.bench.feist.01",
+      "speaker": "feist",
+      "text": "What do you think Mr. Fennell had already heard on that landing before you got to him?"
+    },
+    {
+      "id": "c3-04a.bench.holm.01",
+      "speaker": "holm",
+      "text": "Whatever the neighbour was saying, I suppose. She wasn't quiet about it."
+    },
+    {
+      "id": "c3-04a.bench.feist.02",
+      "speaker": "feist",
+      "text": "What did the other tenants say about Mr. Fennell?"
+    },
+    {
+      "id": "c3-04a.bench.kinney.02",
+      "speaker": "kinney",
+      "text": "That he'd complained about every one of them, one time or another."
     }
   ]
 }

@@ -449,6 +449,20 @@
           "requires": [
             "ev:footage"
           ]
+        },
+        {
+          "id": "abb-bench-see",
+          "kind": "question",
+          "topic": "Whether anyone in a boat could have seen Josie",
+          "lines": [
+            "d3-08a.bench.player.01",
+            "d3-08a.bench.whitcombe.01"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -681,6 +695,20 @@
           "requires": [
             "ev:track"
           ]
+        },
+        {
+          "id": "mof-bench-glare",
+          "kind": "question",
+          "topic": "What other boaters said about the sun",
+          "lines": [
+            "d3-08a.bench.player.02",
+            "d3-08a.bench.moffat.01"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -741,6 +769,20 @@
           "effects": {
             "departure": 3
           }
+        },
+        {
+          "id": "lia-bench-long",
+          "kind": "question",
+          "topic": "How long Leif was looking back",
+          "lines": [
+            "d3-08a.bench.achterberg.01",
+            "d3-08a.bench.liang.01"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -819,6 +861,20 @@
           "holdLines": [
             "d3-08a.cross.ahlquist.03"
           ]
+        },
+        {
+          "id": "ahl-bench-guides",
+          "kind": "question",
+          "topic": "What other guides say about Sandbar Bay",
+          "lines": [
+            "d3-08a.bench.achterberg.02",
+            "d3-08a.bench.ahlquist.01"
+          ],
+          "effects": {
+            "manner": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -1643,6 +1699,46 @@
       "speaker": "amadi",
       "text": "The jury heard a cottager and a grieving sister and stopped counting. Appeal on the momentary-lapse rule; the frames are the frames.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-08a.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "How long do you think Mr. Ahlquist was looking back?"
+    },
+    {
+      "id": "d3-08a.bench.liang.01",
+      "speaker": "liang",
+      "text": "Longer than a glance, judging by the track. Three seconds, maybe more."
+    },
+    {
+      "id": "d3-08a.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What do the other guides say about running through Sandbar Bay at speed?"
+    },
+    {
+      "id": "d3-08a.bench.ahlquist.01",
+      "speaker": "ahlquist",
+      "text": "Some of them won't. They go round by the point."
+    },
+    {
+      "id": "d3-08a.bench.player.01",
+      "speaker": "player",
+      "text": "Could anyone in a boat have seen Josie in that sun, do you think?"
+    },
+    {
+      "id": "d3-08a.bench.whitcombe.01",
+      "speaker": "whitcombe",
+      "text": "I don't know. I could barely see her myself."
+    },
+    {
+      "id": "d3-08a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the other boaters tell you about the sun on the bay that evening?"
+    },
+    {
+      "id": "d3-08a.bench.moffat.01",
+      "speaker": "moffat",
+      "text": "That it was blinding. Two of them said they couldn't see the raft."
     }
   ]
 }

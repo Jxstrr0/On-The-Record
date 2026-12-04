@@ -541,6 +541,20 @@
           "effects": {
             "intent": -2
           }
+        },
+        {
+          "id": "mof-bench-afraid",
+          "kind": "question",
+          "topic": "What Galloway was afraid of",
+          "lines": [
+            "c3-08b.bench.haldane.02",
+            "c3-08b.bench.moffat.01"
+          ],
+          "effects": {
+            "harm": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -643,6 +657,20 @@
             "fact:may-file"
           ],
           "after": "said:tes-closed"
+        },
+        {
+          "id": "tes-bench-teacher",
+          "kind": "question",
+          "topic": "What Poppy's teacher said about her in June",
+          "lines": [
+            "c3-08b.bench.haldane.01",
+            "c3-08b.bench.tessaro.01"
+          ],
+          "effects": {
+            "harm": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -742,6 +770,20 @@
           "requires": [
             "ev:texts"
           ]
+        },
+        {
+          "id": "bry-bench-long",
+          "kind": "question",
+          "topic": "How long Everett meant to keep Poppy",
+          "lines": [
+            "c3-08b.bench.player.01",
+            "c3-08b.bench.bryn.01"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1757,6 +1799,36 @@
       "speaker": "crake",
       "text": "Haldane made it about the bruise in May. You needed it to be about the workbooks, the searches and the phone that went off.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-08b.bench.player.01",
+      "speaker": "player",
+      "text": "How long was Everett planning to keep Poppy up there, do you think?"
+    },
+    {
+      "id": "c3-08b.bench.bryn.01",
+      "speaker": "bryn",
+      "text": "For good, maybe. He kept talking about the school up there."
+    },
+    {
+      "id": "c3-08b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "What did Poppy's teacher tell you about how she was in June?"
+    },
+    {
+      "id": "c3-08b.bench.tessaro.01",
+      "speaker": "tessaro",
+      "text": "That she seemed jumpy and quiet, and flinched at loud voices."
+    },
+    {
+      "id": "c3-08b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What do you think Mr. Galloway was so afraid of, Constable?"
+    },
+    {
+      "id": "c3-08b.bench.moffat.01",
+      "speaker": "moffat",
+      "text": "That nobody would listen about the boyfriend. He as good as said so."
     }
   ]
 }

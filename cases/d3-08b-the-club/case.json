@@ -458,6 +458,20 @@
           "requires": [
             "fact:newsletters"
           ]
+        },
+        {
+          "id": "sob-bench-eight",
+          "kind": "question",
+          "topic": "Whether she'd have invested without the newsletter",
+          "lines": [
+            "d3-08b.bench.player.01",
+            "d3-08b.bench.sobczak.01"
+          ],
+          "effects": {
+            "relied": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -591,6 +605,20 @@
           "requires": [
             "ev:receiver"
           ]
+        },
+        {
+          "id": "ras-bench-members",
+          "kind": "question",
+          "topic": "What members said about who sold them",
+          "lines": [
+            "d3-08b.bench.player.02",
+            "d3-08b.bench.raskin.01"
+          ],
+          "effects": {
+            "relied": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -639,6 +667,20 @@
           "effects": {
             "knew": 3
           }
+        },
+        {
+          "id": "lav-bench-why",
+          "kind": "question",
+          "topic": "Why Bertram never compared the letters",
+          "lines": [
+            "d3-08b.bench.marr.01",
+            "d3-08b.bench.lavigne.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -721,6 +763,20 @@
           "holdLines": [
             "d3-08b.cross.wexford.03"
           ]
+        },
+        {
+          "id": "wex-bench-directors",
+          "kind": "question",
+          "topic": "What other directors said about the auditor",
+          "lines": [
+            "d3-08b.bench.marr.02",
+            "d3-08b.bench.wexford.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -1440,6 +1496,46 @@
       "speaker": "amadi",
       "text": "The finder's fees did it. A man paid to bring in his friends doesn't get to be just another victim. Hugh will want to know why. Tell him.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-08b.bench.marr.01",
+      "speaker": "marr",
+      "text": "Why do you think Mr. Wexford never put the five letters side by side?"
+    },
+    {
+      "id": "d3-08b.bench.lavigne.01",
+      "speaker": "lavigne",
+      "text": "He didn't want to see it, maybe. Or it never crossed his mind."
+    },
+    {
+      "id": "d3-08b.bench.marr.02",
+      "speaker": "marr",
+      "text": "What did the other directors say about Clive's auditor?"
+    },
+    {
+      "id": "d3-08b.bench.wexford.01",
+      "speaker": "wexford",
+      "text": "One of them said once he'd never met the man. None of us had."
+    },
+    {
+      "id": "d3-08b.bench.player.01",
+      "speaker": "player",
+      "text": "Would you have invested without the newsletter's 8%, do you think?"
+    },
+    {
+      "id": "d3-08b.bench.sobczak.01",
+      "speaker": "sobczak",
+      "text": "Probably not. It was the eight percent, really."
+    },
+    {
+      "id": "d3-08b.bench.player.02",
+      "speaker": "player",
+      "text": "What did the members tell you about who sold them on the club?"
+    },
+    {
+      "id": "d3-08b.bench.raskin.01",
+      "speaker": "raskin",
+      "text": "Most of them said Clive. His seminars."
     }
   ]
 }

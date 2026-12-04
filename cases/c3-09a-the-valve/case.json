@@ -491,6 +491,20 @@
           "effects": {
             "who": 4
           }
+        },
+        {
+          "id": "rau-bench-crew",
+          "topic": "What the operators said about Silas after the layoff",
+          "lines": [
+            "c3-09a.bench.player.02",
+            "c3-09a.bench.rautio.01"
+          ],
+          "effects": {
+            "wilful": 3,
+            "who": 3
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -621,6 +635,20 @@
           "effects": {
             "who": -2
           }
+        },
+        {
+          "id": "dhi-bench-neighbours",
+          "kind": "question",
+          "topic": "What Corvan's neighbours told him",
+          "lines": [
+            "c3-09a.bench.feist.02",
+            "c3-09a.bench.dhillon.01"
+          ],
+          "effects": {
+            "who": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -686,6 +714,20 @@
           "effects": {
             "who": -2
           }
+        },
+        {
+          "id": "kus-bench-watched",
+          "kind": "question",
+          "topic": "Whether someone who'd watched could do it",
+          "lines": [
+            "c3-09a.bench.feist.01",
+            "c3-09a.bench.kusch.01"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -779,6 +821,20 @@
           "requires": [
             "ev:gate"
           ]
+        },
+        {
+          "id": "tan-bench-where",
+          "kind": "question",
+          "topic": "Where Silas was while she slept",
+          "lines": [
+            "c3-09a.bench.player.01",
+            "c3-09a.bench.tanis.01"
+          ],
+          "effects": {
+            "who": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1786,6 +1842,46 @@
       "speaker": "crake",
       "text": "Feist made it a company that left every door open. You needed it to be the one man who had the key.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-09a.bench.player.01",
+      "speaker": "player",
+      "text": "Where do you think Silas was at two in the morning, while you slept?"
+    },
+    {
+      "id": "c3-09a.bench.tanis.01",
+      "speaker": "tanis",
+      "text": "In bed, I'd hope. I can't swear to it. I take something to sleep."
+    },
+    {
+      "id": "c3-09a.bench.player.02",
+      "speaker": "player",
+      "text": "What were the other operators saying about Silas after the layoff?"
+    },
+    {
+      "id": "c3-09a.bench.rautio.01",
+      "speaker": "rautio",
+      "text": "That he'd been talking about making them sorry. That they'd find out what he was worth."
+    },
+    {
+      "id": "c3-09a.bench.feist.01",
+      "speaker": "feist",
+      "text": "Could someone who'd only watched Silas work that valve have done it, do you think?"
+    },
+    {
+      "id": "c3-09a.bench.kusch.01",
+      "speaker": "kusch",
+      "text": "Possibly. Anyone who'd watched it done, with a key."
+    },
+    {
+      "id": "c3-09a.bench.feist.02",
+      "speaker": "feist",
+      "text": "What did Mr. Corvan's neighbours tell you about that night?"
+    },
+    {
+      "id": "c3-09a.bench.dhillon.01",
+      "speaker": "dhillon",
+      "text": "That his truck was parked in the street when they let the dog out, around two."
     }
   ]
 }

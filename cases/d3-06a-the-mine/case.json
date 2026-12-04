@@ -462,6 +462,20 @@
           "holdLines": [
             "d3-06a.cross.kosik.04"
           ]
+        },
+        {
+          "id": "kos-bench-silvio",
+          "kind": "question",
+          "topic": "Whether Silvio would have sent them in knowing",
+          "lines": [
+            "d3-06a.bench.player.01",
+            "d3-06a.bench.kosik.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -621,6 +635,20 @@
           "requires": [
             "ev:handover"
           ]
+        },
+        {
+          "id": "cor-bench-forgot",
+          "kind": "question",
+          "topic": "What the day manager said about the flag",
+          "lines": [
+            "d3-06a.bench.player.02",
+            "d3-06a.bench.corwin.01"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -771,6 +799,20 @@
           "effects": {
             "cause": 1
           }
+        },
+        {
+          "id": "asa-bench-engineers",
+          "kind": "question",
+          "topic": "What the mine's engineers told him",
+          "lines": [
+            "d3-06a.bench.achterberg.02",
+            "d3-06a.bench.asante.01"
+          ],
+          "effects": {
+            "departure": 4
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -819,6 +861,20 @@
           "effects": {
             "cause": -2
           }
+        },
+        {
+          "id": "lap-bench-talking",
+          "kind": "question",
+          "topic": "What the crew said about 14-7 that week",
+          "lines": [
+            "d3-06a.bench.achterberg.01",
+            "d3-06a.bench.lapointe.01"
+          ],
+          "effects": {
+            "departure": 4
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     }
@@ -1680,6 +1736,46 @@
       "speaker": "amadi",
       "text": "The jury needed someone to answer for Kristof, and the company wasn't in the room. Next time, make the company sit in the room.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-06a.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What was the crew saying about the roof in 14-7 that week?"
+    },
+    {
+      "id": "d3-06a.bench.lapointe.01",
+      "speaker": "lapointe",
+      "text": "That it was talking. Everybody said 14-7 was talking."
+    },
+    {
+      "id": "d3-06a.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did the mine's own engineers tell you about 14-7?"
+    },
+    {
+      "id": "d3-06a.bench.asante.01",
+      "speaker": "asante",
+      "text": "That they'd wanted it shut since the weekend."
+    },
+    {
+      "id": "d3-06a.bench.player.01",
+      "speaker": "player",
+      "text": "Do you think Silvio would have sent you in if he'd known about the flag?"
+    },
+    {
+      "id": "d3-06a.bench.kosik.01",
+      "speaker": "kosik",
+      "text": "No. Not Silvio. He'd have gone in first himself."
+    },
+    {
+      "id": "d3-06a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the day shift manager tell you about passing on the flag?"
+    },
+    {
+      "id": "d3-06a.bench.corwin.01",
+      "speaker": "corwin",
+      "text": "That he meant to tell Silvio and forgot. He said it twice."
     }
   ]
 }

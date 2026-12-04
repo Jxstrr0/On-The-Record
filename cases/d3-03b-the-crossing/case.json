@@ -447,6 +447,19 @@
           "requires": [
             "fact:phone-back"
           ]
+        },
+        {
+          "id": "ngo-bench-farmers",
+          "topic": "What the farmers said about the night horn",
+          "lines": [
+            "d3-03b.bench.player.01",
+            "d3-03b.bench.ngozi.01"
+          ],
+          "effects": {
+            "horn": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -548,6 +561,20 @@
           "effects": {
             "crossing": -2
           }
+        },
+        {
+          "id": "rem-bench-slowed",
+          "kind": "question",
+          "topic": "Whether Chidi slowed for the crossing",
+          "lines": [
+            "d3-03b.bench.marr.01",
+            "d3-03b.bench.rempel.01"
+          ],
+          "effects": {
+            "driver": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -609,6 +636,20 @@
           "effects": {
             "crossing": -1
           }
+        },
+        {
+          "id": "wol-bench-kozak",
+          "kind": "question",
+          "topic": "What the farmer said about drivers there",
+          "lines": [
+            "d3-03b.bench.marr.02",
+            "d3-03b.bench.wollaston.01"
+          ],
+          "effects": {
+            "driver": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -776,6 +817,20 @@
           "requires": [
             "ev:crossing-review"
           ]
+        },
+        {
+          "id": "isf-bench-bins",
+          "kind": "question",
+          "topic": "Why Northline never had the bins moved",
+          "lines": [
+            "d3-03b.bench.player.02",
+            "d3-03b.bench.isfeld.01"
+          ],
+          "effects": {
+            "crossing": 4
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1545,6 +1600,46 @@
       "speaker": "amadi",
       "text": "Marr will offer to waive costs, for the children. Take it. Then appeal the horn finding.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-03b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the farmers out there tell you about the trains' horns?"
+    },
+    {
+      "id": "d3-03b.bench.ngozi.01",
+      "speaker": "ngozi",
+      "text": "That the night trains hardly ever blow for that crossing. They told me at the funeral."
+    },
+    {
+      "id": "d3-03b.bench.player.02",
+      "speaker": "player",
+      "text": "Why do you think Northline never had those bins moved back?"
+    },
+    {
+      "id": "d3-03b.bench.isfeld.01",
+      "speaker": "isfeld",
+      "text": "Cost, I'd imagine. The bins belong to the farmer."
+    },
+    {
+      "id": "d3-03b.bench.marr.01",
+      "speaker": "marr",
+      "text": "Do you think Mr. Okeke slowed down for that crossing?"
+    },
+    {
+      "id": "d3-03b.bench.rempel.01",
+      "speaker": "rempel",
+      "text": "I couldn't tell you. Most people round here don't."
+    },
+    {
+      "id": "d3-03b.bench.marr.02",
+      "speaker": "marr",
+      "text": "What did Mr. Kozak tell you about the cars at that crossing?"
+    },
+    {
+      "id": "d3-03b.bench.wollaston.01",
+      "speaker": "wollaston",
+      "text": "That half of them go straight through without looking."
     }
   ]
 }

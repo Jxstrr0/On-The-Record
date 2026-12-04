@@ -486,6 +486,19 @@
             "knew": 5,
             "departure": 3
           }
+        },
+        {
+          "id": "gis-bench-families",
+          "topic": "What other families said about nights",
+          "lines": [
+            "c3-06a.bench.player.02",
+            "c3-06a.bench.gisele.01"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -732,6 +745,20 @@
           "effects": {
             "knew": -1
           }
+        },
+        {
+          "id": "sato-bench-inspectors",
+          "kind": "question",
+          "topic": "What other inspectors said about chimes",
+          "lines": [
+            "c3-06a.bench.marr.01",
+            "c3-06a.bench.sato.01"
+          ],
+          "effects": {
+            "departure": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -780,6 +807,20 @@
           "effects": {
             "cause": -2
           }
+        },
+        {
+          "id": "ben-bench-outside",
+          "kind": "question",
+          "topic": "How long Ernest was out before anyone could reach him",
+          "lines": [
+            "c3-06a.bench.marr.02",
+            "c3-06a.bench.benedek.01"
+          ],
+          "effects": {
+            "cause": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -838,6 +879,20 @@
             "knew": 3,
             "departure": 4
           }
+        },
+        {
+          "id": "wen-bench-why",
+          "kind": "question",
+          "topic": "Why Ashcroft turned the alarm down",
+          "lines": [
+            "c3-06a.bench.player.01",
+            "c3-06a.bench.wendt.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -870,6 +925,19 @@
           "effects": {
             "departure": -6
           }
+        },
+        {
+          "id": "ash-bench-never",
+          "topic": "That he never imagined anyone walking out unheard",
+          "lines": [
+            "c3-06a.bench.marr.03",
+            "c3-06a.bench.ashcroft.01"
+          ],
+          "effects": {
+            "knew": -6
+          },
+          "objection": "leading",
+          "bench": true
         }
       ],
       "cross": [
@@ -1943,6 +2011,56 @@
       "speaker": "crake",
       "text": "Marr made it about the province's rules. You needed it to be about one man's warnings.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-06a.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Mr. Ashcroft turned that alarm down?"
+    },
+    {
+      "id": "c3-06a.bench.wendt.01",
+      "speaker": "wendt",
+      "text": "To keep the neighbours quiet, I'd assume. Not for the residents."
+    },
+    {
+      "id": "c3-06a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the other families tell you about the night staff at Willowbend?"
+    },
+    {
+      "id": "c3-06a.bench.gisele.01",
+      "speaker": "gisele",
+      "text": "That you could ring for an hour at night and nobody would come."
+    },
+    {
+      "id": "c3-06a.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did the other inspectors tell you about station chimes in care homes?"
+    },
+    {
+      "id": "c3-06a.bench.sato.01",
+      "speaker": "sato",
+      "text": "That half the homes in Northmark use them, and nobody had flagged it before."
+    },
+    {
+      "id": "c3-06a.bench.marr.02",
+      "speaker": "marr",
+      "text": "How long do you think Ernest had been outside before anyone could have reached him?"
+    },
+    {
+      "id": "c3-06a.bench.benedek.01",
+      "speaker": "benedek",
+      "text": "Possibly more than an hour already. I can't say."
+    },
+    {
+      "id": "c3-06a.bench.marr.03",
+      "speaker": "marr",
+      "text": "You never imagined a resident could walk out of Birch unheard, did you?"
+    },
+    {
+      "id": "c3-06a.bench.ashcroft.01",
+      "speaker": "ashcroft",
+      "text": "Never."
     }
   ]
 }

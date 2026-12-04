@@ -589,6 +589,20 @@
           "effects": {
             "dishonest": -2
           }
+        },
+        {
+          "id": "kos-bench-others",
+          "kind": "question",
+          "topic": "How many clinics bill phone follow-ups this way",
+          "lines": [
+            "c3-03a.bench.marr.01",
+            "c3-03a.bench.kostecki.01"
+          ],
+          "effects": {
+            "dishonest": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -660,6 +674,20 @@
           "holdLines": [
             "c3-03a.cross.unger.03"
           ]
+        },
+        {
+          "id": "ung-bench-password",
+          "kind": "question",
+          "topic": "What the desk staff said about the password",
+          "lines": [
+            "c3-03a.bench.marr.02",
+            "c3-03a.bench.unger.01"
+          ],
+          "effects": {
+            "who": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -763,6 +791,19 @@
           "requires": [
             "ev:money"
           ]
+        },
+        {
+          "id": "hau-bench-staff",
+          "topic": "What former staff told her about Somers",
+          "lines": [
+            "c3-03a.bench.player.02",
+            "c3-03a.bench.haugland.01"
+          ],
+          "effects": {
+            "dishonest": 6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "cross": [
@@ -828,6 +869,20 @@
           "holdLines": [
             "c3-03a.cross.dorrance.03"
           ]
+        },
+        {
+          "id": "dor-bench-billed",
+          "kind": "question",
+          "topic": "What the clinic billed for his calls",
+          "lines": [
+            "c3-03a.bench.player.01",
+            "c3-03a.bench.dorrance.01"
+          ],
+          "effects": {
+            "dishonest": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1840,6 +1895,46 @@
       "speaker": "crake",
       "text": "Marr turned it into a fight about a sticky note and a plan booklet. Next time, put the woman in the hospital bed in front of the judge before he gets the chance.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-03a.bench.player.01",
+      "speaker": "player",
+      "text": "What do you think the clinic billed Borealis for those Thursday calls?"
+    },
+    {
+      "id": "c3-03a.bench.dorrance.01",
+      "speaker": "dorrance",
+      "text": "A full visit, probably. Everyone says that's how clinics get by."
+    },
+    {
+      "id": "c3-03a.bench.player.02",
+      "speaker": "player",
+      "text": "What did the clinic's former staff tell you about Ms. Somers?"
+    },
+    {
+      "id": "c3-03a.bench.haugland.01",
+      "speaker": "haugland",
+      "text": "That she called the plan visits her retirement fund."
+    },
+    {
+      "id": "c3-03a.bench.marr.01",
+      "speaker": "marr",
+      "text": "How many clinics in Carrow bill phone follow-ups the same way, would you guess?"
+    },
+    {
+      "id": "c3-03a.bench.kostecki.01",
+      "speaker": "kostecki",
+      "text": "A fair few, I'd guess. It's a grey area for most of them."
+    },
+    {
+      "id": "c3-03a.bench.marr.02",
+      "speaker": "marr",
+      "text": "What did the other front-desk staff say about that password on the monitor?"
+    },
+    {
+      "id": "c3-03a.bench.unger.01",
+      "speaker": "unger",
+      "text": "That everybody used it. The cleaner logged in once to check the weather."
     }
   ]
 }

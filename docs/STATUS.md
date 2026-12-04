@@ -34,7 +34,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded (0.89.4.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the Crown's twenty stage 3 cases (`c3-01a` to `c3-10b`), 1,804 files on the asset host. Next in play order: the defence's stage 3 cases (`d3-*`), the stage 3 second chances, then stage 4. ElevenLabs' Creator plan caps generations per day (about 1,000), so recording goes on a day at a time. Plan and how-to: `docs/VOICE.md` |
-| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for stages 1 and 2 (0.90.2.0, 0.90.3.0): `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
+| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for stages 1 to 3 (0.90.2.0, 0.90.3.0, 0.90.6.0): `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
 
@@ -44,6 +44,15 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.90.6.0.** Bench mode: bench-only questions for
+  stage 3. 158 improper questions (hearsay, speculation, leading) written
+  across all 42 stage 3 cases and both shared files, so a judge gets about
+  4.4 rulings a trial instead of about 2, and about half should be
+  sustained. Each line was measured with the judge bots, and lines counsel
+  never got round to asking were cut or moved. Career trials never see
+  them. Across the whole game a careful judge's judgments now stand 92% of
+  the time, a random judge's 36%.
 
 - **4 December 2026, 0.90.5.0.** The firm's name on the stage 4
   reception wall no longer gets cut off at the sides on a phone. The

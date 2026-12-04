@@ -515,6 +515,20 @@
           "effects": {
             "sled": -1
           }
+        },
+        {
+          "id": "theo-bench-skiers",
+          "kind": "question",
+          "topic": "What the other skiers said about the sleds",
+          "lines": [
+            "c3-05b.bench.haldane.02",
+            "c3-05b.bench.theo.01"
+          ],
+          "effects": {
+            "sled": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -622,6 +636,20 @@
           "effects": {
             "before": 2
           }
+        },
+        {
+          "id": "odell-bench-white",
+          "kind": "question",
+          "topic": "What had Mazur so white",
+          "lines": [
+            "c3-05b.bench.haldane.01",
+            "c3-05b.bench.odell.01"
+          ],
+          "effects": {
+            "impaired": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -841,6 +869,20 @@
           "effects": {
             "impaired": 4
           }
+        },
+        {
+          "id": "lav-bench-who",
+          "kind": "question",
+          "topic": "Who rides at ninety-six beside the ski track",
+          "lines": [
+            "c3-05b.bench.player.01",
+            "c3-05b.bench.lavoie.01"
+          ],
+          "effects": {
+            "impaired": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1962,6 +2004,36 @@
       "speaker": "crake",
       "text": "Haldane made it about one drink with a receipt. You needed it to be about everything he drank without one.",
       "emotion": "stern"
+    },
+    {
+      "id": "c3-05b.bench.player.01",
+      "speaker": "player",
+      "text": "Who do you think rides at ninety-six beside the ski track at night?"
+    },
+    {
+      "id": "c3-05b.bench.lavoie.01",
+      "speaker": "lavoie",
+      "text": "Somebody who's had a few, I'd guess. Nobody sober does that."
+    },
+    {
+      "id": "c3-05b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "What do you think had him so white, coming in the door?"
+    },
+    {
+      "id": "c3-05b.bench.odell.01",
+      "speaker": "odell",
+      "text": "Fright, maybe. A man who thinks he's hit a deer goes white."
+    },
+    {
+      "id": "c3-05b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "What did the other skiers at the landing tell you about the sleds that night?"
+    },
+    {
+      "id": "c3-05b.bench.theo.01",
+      "speaker": "theo",
+      "text": "That two or three had been tearing up and down with blue lights all evening."
     }
   ]
 }

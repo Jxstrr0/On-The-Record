@@ -535,6 +535,20 @@
           "holdLines": [
             "d3-10b.cross.halloran.04"
           ]
+        },
+        {
+          "id": "hal-bench-shut",
+          "kind": "question",
+          "topic": "Whether Talbot would have postponed an unsafe hoist",
+          "lines": [
+            "d3-10b.bench.player.02",
+            "d3-10b.bench.halloran.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -600,6 +614,20 @@
             "ev:fatigue"
           ],
           "after": "said:tho-root"
+        },
+        {
+          "id": "tho-bench-industry",
+          "kind": "question",
+          "topic": "What the hoist trade says about who controls inspections",
+          "lines": [
+            "d3-10b.bench.player.01",
+            "d3-10b.bench.thorvaldson.01"
+          ],
+          "effects": {
+            "control": -6
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -666,6 +694,20 @@
           "holdLines": [
             "d3-10b.cross.sadowski.03"
           ]
+        },
+        {
+          "id": "sad-bench-launch",
+          "kind": "question",
+          "topic": "Why Halloran wanted the inspection moved",
+          "lines": [
+            "d3-10b.bench.marr.02",
+            "d3-10b.bench.sadowski.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ],
       "broken": {
@@ -735,6 +777,21 @@
           "effects": {
             "cause": 2
           }
+        },
+        {
+          "id": "kas-bench-dye",
+          "kind": "question",
+          "topic": "What Talbot's inspectors said about dye tests",
+          "lines": [
+            "d3-10b.bench.marr.01",
+            "d3-10b.bench.kasprzak.01"
+          ],
+          "effects": {
+            "knew": 5,
+            "control": 2
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -1670,6 +1727,46 @@
       "speaker": "amadi",
       "text": "You fought it straight, with a bad email and a worse launch banner. Appeal on control; the contract was clear. But I'm not sure we should.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-10b.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did Talbot's own inspectors tell you about the visual checks?"
+    },
+    {
+      "id": "d3-10b.bench.kasprzak.01",
+      "speaker": "kasprzak",
+      "text": "That they'd asked to dye-test the tie-ins sooner, and the site said no."
+    },
+    {
+      "id": "d3-10b.bench.marr.02",
+      "speaker": "marr",
+      "text": "Why do you think Mr. Halloran wanted that inspection moved so badly?"
+    },
+    {
+      "id": "d3-10b.bench.sadowski.01",
+      "speaker": "sadowski",
+      "text": "The launch. That week the launch mattered more than anything."
+    },
+    {
+      "id": "d3-10b.bench.player.01",
+      "speaker": "player",
+      "text": "What have people in the hoist trade told you about who controls tie-in inspections?"
+    },
+    {
+      "id": "d3-10b.bench.thorvaldson.01",
+      "speaker": "thorvaldson",
+      "text": "That it's always the hoist company. Owners don't touch it."
+    },
+    {
+      "id": "d3-10b.bench.player.02",
+      "speaker": "player",
+      "text": "Would Talbot have let you postpone if the hoist were unsafe, do you think?"
+    },
+    {
+      "id": "d3-10b.bench.halloran.01",
+      "speaker": "halloran",
+      "text": "No. Morley'd have shut it down himself. He's done it before."
     }
   ]
 }

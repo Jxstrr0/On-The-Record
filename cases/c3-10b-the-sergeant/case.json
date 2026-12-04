@@ -659,6 +659,20 @@
           "effects": {
             "changed": -1
           }
+        },
+        {
+          "id": "hav-bench-officers",
+          "kind": "question",
+          "topic": "What officers say about typing statements",
+          "lines": [
+            "c3-10b.bench.marr.02",
+            "c3-10b.bench.haverty.01"
+          ],
+          "effects": {
+            "changed": -5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ]
     },
@@ -720,6 +734,20 @@
           "effects": {
             "meant": -2
           }
+        },
+        {
+          "id": "rey-bench-tidy",
+          "kind": "question",
+          "topic": "What the sergeant meant by 'reads right'",
+          "lines": [
+            "c3-10b.bench.marr.01",
+            "c3-10b.bench.reyes.01"
+          ],
+          "effects": {
+            "meant": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -838,6 +866,21 @@
           "requires": [
             "ev:typed"
           ]
+        },
+        {
+          "id": "str-bench-why",
+          "kind": "question",
+          "topic": "Why Merriman changed the words at 4:52",
+          "lines": [
+            "c3-10b.bench.player.01",
+            "c3-10b.bench.stroud.01"
+          ],
+          "effects": {
+            "changed": 3,
+            "meant": 3
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -1906,6 +1949,36 @@
       "id": "c3-10b.outcome.crake.03",
       "speaker": "crake",
       "text": "Rafi Ottaway's mother was in the second row. Go and talk to her before she leaves the building."
+    },
+    {
+      "id": "c3-10b.bench.player.01",
+      "speaker": "player",
+      "text": "Why do you think Sergeant Merriman changed 'no lights, no siren' at 4:52?"
+    },
+    {
+      "id": "c3-10b.bench.stroud.01",
+      "speaker": "stroud",
+      "text": "I wouldn't like to guess. It doesn't look like a typing slip."
+    },
+    {
+      "id": "c3-10b.bench.marr.01",
+      "speaker": "marr",
+      "text": "What did the sergeant really mean by 'write it up so it reads right'?"
+    },
+    {
+      "id": "c3-10b.bench.reyes.01",
+      "speaker": "reyes",
+      "text": "Tidy it up, maybe. Some sergeants just mean the spelling."
+    },
+    {
+      "id": "c3-10b.bench.marr.02",
+      "speaker": "marr",
+      "text": "What have other officers told you about how statements get typed up at Carrow police?"
+    },
+    {
+      "id": "c3-10b.bench.haverty.01",
+      "speaker": "haverty",
+      "text": "That everyone tidies them. Words get changed all the time."
     }
   ]
 }

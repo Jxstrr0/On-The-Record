@@ -495,6 +495,20 @@
           "effects": {
             "knowledge": -2
           }
+        },
+        {
+          "id": "vic-bench-speed",
+          "kind": "question",
+          "topic": "Whether a man who knew would drive 128",
+          "lines": [
+            "d3-02a.bench.player.01",
+            "d3-02a.bench.vickery.01"
+          ],
+          "effects": {
+            "knowledge": -5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     },
@@ -670,6 +684,20 @@
           "holdLines": [
             "d3-02a.cross.nyberg.04"
           ]
+        },
+        {
+          "id": "nyb-bench-shop",
+          "kind": "question",
+          "topic": "What his coworkers said about Kody's drives",
+          "lines": [
+            "d3-02a.bench.duquette.02",
+            "d3-02a.bench.nyberg.01"
+          ],
+          "effects": {
+            "knowledge": 5
+          },
+          "objection": "hearsay",
+          "bench": true
         }
       ],
       "broken": {
@@ -755,6 +783,20 @@
           "holdLines": [
             "d3-02a.cross.morin.03"
           ]
+        },
+        {
+          "id": "mor-bench-why",
+          "kind": "question",
+          "topic": "Why Kody picked Anders",
+          "lines": [
+            "d3-02a.bench.duquette.01",
+            "d3-02a.bench.morin.01"
+          ],
+          "effects": {
+            "knowledge": 5
+          },
+          "objection": "speculation",
+          "bench": true
         }
       ]
     }
@@ -1506,6 +1548,36 @@
       "speaker": "amadi",
       "text": "Duquette will tell this one at every Crown dinner for a year. Read the bodycam ruling twice. There's an appeal in it.",
       "emotion": "stern"
+    },
+    {
+      "id": "d3-02a.bench.duquette.01",
+      "speaker": "duquette",
+      "text": "Why do you think Kody picked Anders, of everyone he knew?"
+    },
+    {
+      "id": "d3-02a.bench.morin.01",
+      "speaker": "morin",
+      "text": "Because Anders owed him, maybe. Or because Anders knew better than to ask."
+    },
+    {
+      "id": "d3-02a.bench.duquette.02",
+      "speaker": "duquette",
+      "text": "What did the guys at your shop say about Kody's Sunday drives?"
+    },
+    {
+      "id": "d3-02a.bench.nyberg.01",
+      "speaker": "nyberg",
+      "text": "That everybody knew they weren't about couches."
+    },
+    {
+      "id": "d3-02a.bench.player.01",
+      "speaker": "player",
+      "text": "Would a man who knew there was fentanyl in his trunk drive 128, do you think?"
+    },
+    {
+      "id": "d3-02a.bench.vickery.01",
+      "speaker": "vickery",
+      "text": "Probably not. The ones carrying usually drive like grandmothers."
     }
   ]
 }
