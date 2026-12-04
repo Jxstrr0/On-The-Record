@@ -47,6 +47,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.99.3.0.** Clean desk things in the three courtrooms.
+  The papers on the counsel tables (seen from the home screen) showed as a
+  flickering black-and-white smear: Poly Haven's loose sheets are flat
+  planes laid exactly in the table's surface, so the dark baked patch under
+  each sheet showed through it. They now sit 1 to 2 mm clear. The pen set
+  floated in a stack over a pencil cup sunk to its rim; the pens, a pencil
+  and an eraser now lie on the table. Props are exported with normals
+  (smooth chairs instead of faceted ones) and packed with full-precision
+  positions. Provincial, King's Bench and Court of Appeal rebaked so the
+  old pen shadows are gone; home screen stills re-rendered.
 - **4 December 2026, 0.99.2.1.** The rest of the extras: the last 25 witness
   calls are recorded (every call on the bench is now spoken), and the 15
   crowd and office talk sounds are on the asset host (cue sheet, credits and

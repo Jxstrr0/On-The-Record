@@ -569,7 +569,7 @@ def main() -> None:
     room.data.uv_layers.active = room.data.uv_layers["uv0"]
     kit.export_glb(OUT_GAME / f"{NAME}.glb", [room, extras])
     if not CROWN:
-        kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props)
+        kit.export_glb(OUT_GAME / f"{NAME}_props.glb", props, normals=True)
     write_manifest(args.quality, not args.no_bake, q, scale)
 
     if not args.no_previews:
