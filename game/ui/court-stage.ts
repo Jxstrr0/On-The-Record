@@ -73,7 +73,8 @@ export function jurySeats(c: CaseFile): Map<string, string[]> {
 
 /** Who sits where for a case: the judge on the bench, each side's counsel
  *  at their table (the Crown or claimant on the right, nearest the witness
- *  box), the accused beside the defence, the clerk and sheriff, and every
+ *  box), the accused beside the defence (a civil client beside their own
+ *  counsel), the clerk and sheriff, and every
  *  witness waiting to be called. Only people with a 3D model are seated;
  *  the rest are heard, not seen. */
 export function courtSeats(c: CaseFile, people: Set<string>, look: string): Seat[] {
@@ -87,8 +88,16 @@ export function courtSeats(c: CaseFile, people: Set<string>, look: string): Seat
     { castId: '_clerk', person: 'clerk', mark: 'clerk' },
     { castId: '_sheriff', person: 'sheriff', mark: 'sheriff' },
   ];
-  const accused = c.cast.find((m) => /\baccused\b/i.test(m.role) && !seats.some((s) => s.castId === m.id));
-  if (accused) seats.push({ castId: accused.id, person: accused.id, mark: 'accused' });
+  const free = (m: { id: string }) => !seats.some((s) => s.castId === m.id);
+  if (c.kind === 'civil') {
+    // a civil client sits beside their counsel, at the second chair
+    const client = c.cast.find((m) => /\byour client\b|^the defendant\b/i.test(m.role) && free(m));
+    if (client) seats.push({ castId: client.id, person: client.id, mark: c.playerParty === 'claim' ? 'crown2' : 'defence2' });
+  } else {
+    // the accused: named so on the Crown path, "your client" on the defence path
+    const accused = c.cast.find((m) => /\baccused\b/i.test(m.role) && free(m)) ?? c.cast.find((m) => /^your client\b/i.test(m.role) && free(m));
+    if (accused) seats.push({ castId: accused.id, person: accused.id, mark: 'accused' });
+  }
   for (const w of c.witnesses) {
     if (!seats.some((s) => s.castId === w.id)) seats.push({ castId: w.id, person: w.id, mark: 'witness' });
   }
