@@ -22,7 +22,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Home screen, settings, credits, app icon | Done (0.45.0.0): live courtroom backdrop, Continue / new career / load / settings / credits / case packs, installable with its own icon |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06) |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06). File pairs in slots 2 to 5 (1.0 prep, 4 December 2026): 4 more per path (d1-02b to d1-05b, c1-02b to c1-05b); the file the player passes goes to an early colleague (Ruiz or Achterberg). Stage 2 pairs next |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0); stage 2 has both (sc2-01 and sc2-02, 0.79.0.0); stage 3 has both (sc3-01 and sc3-02, King's Bench juries, 0.80.0.0) |
@@ -176,7 +176,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 - **4 December 2026, 0.95.0.0.** Bench mode, step 5: the judge's career,
   in the engine. Once a lawyer's career is over, the bench opens in
-  Provincial Court (the 32 stage 1 and 2 cases from both paths), then the
+  Provincial Court (the 40 stage 1 and 2 cases from both paths), then the
   Court of King's Bench (the 51 stage 3 and 4 trials), then the Court of
   Appeal (its cases come in step 6). Promotion uses the career's rules: half
   the points on offer and the court's last case upheld on appeal, or the

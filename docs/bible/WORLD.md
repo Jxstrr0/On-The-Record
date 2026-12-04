@@ -160,6 +160,15 @@ Provincial Police, which has a marine unit on the lake.
 | **Northmark Animal Protection** | The province's animal protection officers, with an after-hours line; they can take an animal in distress to the emergency animal hospital in Westbank. | sc2-02 |
 | **Kesteven Mechanical** | Heating and plumbing contractor in Ironbridge, founded by Verna Kesteven's father; about sixty staff and twenty service trucks. Its jobs, dispatch and payroll all live on one file server in the office (sc3-02). | sc3-02 |
 | **Northgate Managed IT** | Outside IT support for small Carrow businesses; works through a remote support tool that logs every session, and keeps an offsite backup copy of each client's server every night. Took over Kesteven Mechanical's IT for $3,100 a month (sc3-02). | sc3-02 |
+| **Swapline** | Buy-and-sell app with a records officer (Abena Mensah) who answers police requests. Banned a snowblower seller in January for fourteen stolen machines (d1-02b); suspends accounts for threats (c1-03b). | d1-02b, c1-03b |
+| **Riverbend Foods** | Grocery store on Gault Street with an icy lot and a lot camera nobody asked for (d1-03b). | d1-03b |
+| **Lessard Wedding Photography** | Corinne Lessard's studio; $4,800 packages, a second shooter, overtime by the hour. | d1-04b |
+| **Sallow Valley Animal Rescue** | Shelter that adopts out rescue dogs on a written contract in one adopter's name. | d1-05b |
+| **Gault Street Animal Clinic** | Vet clinic; keeps every owner named on a pet's file. | d1-05b |
+| **Sabre Towing** | Private lot towing in Calder Heights strip malls; $280 to release a car on the spot, $340 from the impound lot. | c1-04b |
+| **Dunlop Outfitters** | Outdoor store; sells bear spray at the counter and writes notes on receipts. | c1-04b |
+| **The Halyards** | Northmark band that sold out the Ironbridge rink in two minutes. | c1-03b |
+| **Sandbar General** | The store at Sandbar Bay, Duckwater; stocks one work boot, which half the lake wears. | c1-05b |
 | **Corbel Resources** | Oil company; head office at Corbel House, downtown Carrow; a produced-water line (the salty water that comes up with oil) runs up the slope from Merrin's well. The firm's biggest corporate client in stage 4; Gideon Marr's group did its work for six years before that (s4-07b). | s4-07b |
 
 ## The justice system (simplified on purpose)
