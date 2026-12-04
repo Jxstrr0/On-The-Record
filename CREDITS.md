@@ -154,6 +154,8 @@ The audio lives in `Jxstrr0/longlight-assets` under
 | Room tones and weather (10 loops) | ElevenLabs Sound Effects v3, generated for Longlight Interactive | ElevenLabs terms, paid plan (commercial use) | Made seamless and levelled to -30 LUFS |
 | Sound effects (25: gavel, doors, stamp, jury, rulings, applause and more) | ElevenLabs Sound Effects v3, generated for Longlight Interactive | ElevenLabs terms, paid plan (commercial use) | Trimmed, levelled to -20 LUFS, mono |
 | Music (19 pieces: the theme, four stage themes, three trial beds, stings, three endings, credits, the bench) | ElevenLabs Music v2.5, generated for Longlight Interactive | ElevenLabs terms, paid plan (indie games allowed) | Instrumental; levelled to -18 LUFS with a 2 s fade out |
+| Courtroom crowd (10 reactions and 2 gallery loops: hush, stir, whispers, gasp, sob, outburst, filing out, verdict relief, shock and split) | ElevenLabs Sound Effects v3, generated for Longlight Interactive, 4 December 2026 (career, bench and office extras; Kelbo's cap 45,000 credits) | ElevenLabs terms, paid plan (commercial use) | Shots levelled to -20 LUFS mono, loops seamless at -30 LUFS |
+| Office talk (3 loops: voices through the wall, behind glass, staff in the next room) | ElevenLabs Sound Effects v3, generated for Longlight Interactive, 4 December 2026 (same extras) | ElevenLabs terms, paid plan (commercial use) | Seamless, levelled to -30 LUFS |
 
 ## Voice
 

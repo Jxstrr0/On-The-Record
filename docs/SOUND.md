@@ -9,6 +9,12 @@ Everything the game plays besides the voices (player experience suggestion
   of 63,000 credits; 24,779 were used). Sound Effects v3 for the room tones
   and effects, Music v2.5 (instrumental) for the music. Credited in
   `CREDITS.md`, "Sound and music".
+- **The crowd and office talk** (15 cues, the `shot.gallery.*`,
+  `shot.verdict.*`, `room.gallery.full`, `room.gallery.tense` and
+  `room.*.talk` entries in the cue sheet) came later the same day, with the
+  career, bench and office voice extras (Kelbo's cap for that work: 45,000
+  credits, `docs/VOICE.md`). Same model, same levelling. The breakdown gasp
+  stays `shot.gasp`; a separate big gasp was dropped.
 - **The cue sheet** is `art/sound/cues.json`: one entry per cue with its
   kind (`loop`, `shot`, `music`), length, what it's for, the prompt it was
   made from, and `pick`, the take the game uses. Every music prompt shares
