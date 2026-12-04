@@ -4,8 +4,8 @@
 //
 // - Provincial Court: every stage 1 and 2 case from both paths, judge alone.
 // - Court of King's Bench: every stage 3 and 4 trial (jury and judge alone).
-// - Court of Appeal: the written appeals and appeals from other judges
-//   (step 6; until then the court can be reached but has no cases).
+// - Court of Appeal: the written appeals, with the player presiding (step 6;
+//   appeals from other judges come next).
 //
 // Promotion uses the career's own rules (game/rules/promotion.ts): half the
 // points on offer, and the court's last case upheld. A judge passed over
@@ -61,8 +61,8 @@ export function benchOpen(lawyer: Progress): boolean {
  * The courts' dockets, in play order. Each stage's cases from the two paths
  * take turns (defence, Crown); a slot's two files are both on the docket.
  * Shared files are sat as the defence path's copy (on the bench, the chair
- * doesn't matter: AI counsel take both tables). Cases that can't be sat from
- * the bench (the Court of Appeal hearings) wait for step 6.
+ * doesn't matter: AI counsel take both tables). The Court of Appeal hearings
+ * aren't trials: they're the last court's docket.
  */
 export function benchPlans(catalog: Catalog): StagePlan[] {
   const seen = new Set<string>();
@@ -78,16 +78,20 @@ export function benchPlans(catalog: Catalog): StagePlan[] {
     for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i++) for (const l of lists) if (l[i]) out.push(l[i] as string);
     return out;
   };
+  const trial = (id: string): boolean => catalog.get(id, 'defence')?.verdictBy !== 'panel';
   const court = (n: number, stages: number[]): StagePlan => {
-    const cases = stages.flatMap(stageIds).map(brief).filter((x): x is StageCase => !!x);
+    const cases = stages.flatMap(stageIds).filter(trial).map(brief).filter((x): x is StageCase => !!x);
     const second = stages.flatMap((s) => catalog.docket.secondChance[String(s)] ?? []).map(brief).filter((x): x is StageCase => !!x);
     return { stage: n, planned: cases.length, cases, secondChance: second };
   };
-  // The Court of Appeal: one seat on a panel of three (step 6). Planned at
-  // the written appeals' count, so until its cases exist the court can be
-  // reached but not finished.
-  const appeals = [...new Set(Object.values(catalog.docket.paths).flatMap((ss) => ss.flatMap((s) => s.cases.flatMap((e) => (typeof e === 'string' ? [e] : e)))))].filter((id) => catalog.get(id, 'defence')?.verdictBy === 'panel');
-  return [court(1, [1, 2]), court(2, [3, 4]), { stage: 3, planned: appeals.length, cases: [], secondChance: [], final: true }];
+  // The Court of Appeal: the player presides over the written appeals, in
+  // docket order. The last is the court's make-or-break; when it's done, the
+  // bench career is over.
+  const appeals = stageIds(4)
+    .filter((id) => !trial(id))
+    .map(brief)
+    .filter((x): x is StageCase => !!x);
+  return [court(1, [1, 2]), court(2, [3, 4]), { stage: 3, planned: appeals.length, cases: appeals, secondChance: [], final: true }];
 }
 
 /** The bench record in the shape the promotion rules read: an upheld judgment is a win, an overturned one a loss. */

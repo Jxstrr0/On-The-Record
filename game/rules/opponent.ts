@@ -195,8 +195,7 @@ export function opponentClosing(t: Trial, me: Party = t.opponent): string[] {
 }
 
 /** Opposing counsel answers a question from the bench: the best answer it can support. */
-export function opponentAnswer(t: Trial, q: PanelQuestion): PanelAnswer {
-  const me = t.opponent;
+export function opponentAnswer(t: Trial, q: PanelQuestion, me: Party = t.opponent): PanelAnswer {
   const held = q.answers.filter((a) => t.supported(me, a.needs));
   const pool = held.length ? held : q.answers;
   const score = (a: PanelAnswer): number => weightedValue(t, me, a.effects) + (a.sway ?? 0);

@@ -37,6 +37,8 @@ for (const policy of policies) {
   const alone = { n: 0, standing: 0, findings: 0, findingsRight: 0, reasons: 0, reasonsSound: 0 };
   // Jury trials on their own: how the charge fared.
   const jury = { n: 0, standing: 0, overturned: 0, clean: 0, need: 0, given: 0, wrong: 0 };
+  // The Court of Appeal seat: the written appeals the player presides over.
+  const seat = { n: 0, standing: 0, overturned: 0, grounds: 0, groundsRight: 0, dissents: 0 };
   // Running the courtroom: moments to step in, and the right calls.
   const steps = { moments: 0, right: 0 };
   for (const c of cases) {
@@ -50,7 +52,14 @@ for (const policy of policies) {
       per.rulings += sc.rulings;
       tally.motions += sc.motions;
       tally.n++;
-      if (sc.findings) {
+      if (c.verdictBy === 'panel') {
+        seat.n++;
+        if (sc.standing === 'standing') seat.standing++;
+        if (sc.standing === 'overturned') seat.overturned++;
+        seat.grounds += sc.findings;
+        seat.groundsRight += sc.findingsRight;
+        if (s.trial?.state.verdict?.panel?.dissent === c.judge.id) seat.dissents++;
+      } else if (sc.findings) {
         alone.n++;
         if (sc.standing === 'standing') alone.standing++;
         alone.findings += sc.findings;
@@ -80,6 +89,10 @@ for (const policy of policies) {
     console.log(
       `           judge alone: stands ${pct(alone.standing, alone.n)}, findings borne out ${pct(alone.findingsRight, alone.findings)}, reasons on the evidence ${pct(alone.reasonsSound, alone.reasons)}`,
     );
+  if (seat.n)
+    console.log(
+      `           court of appeal: right result ${pct(seat.n - seat.overturned, seat.n)}, every ground right ${pct(seat.standing, seat.n)}, grounds voted right ${pct(seat.groundsRight, seat.grounds)}, outvoted ${pct(seat.dissents, seat.n)}`,
+    );
   console.log(`           courtroom: ${(steps.moments / tally.n).toFixed(1)} moments to step in a trial, ${pct(steps.right, steps.moments)} called right`);
   if (jury.n)
     console.log(
@@ -96,9 +109,9 @@ if (!only) {
   const catalog = new Catalog(files, JSON.parse(readFileSync(join(DIR, 'career', 'docket.json'), 'utf8')) as DocketManifest);
   const plans = benchPlans(catalog);
   const careers = Math.max(1, Math.min(10, RUNS));
-  console.log(`\nbench career (${careers} each): promoted out of Provincial Court on time / late, then out of King's Bench on time / late`);
+  console.log(`\nbench career (${careers} each): promoted out of Provincial Court on time / late, then out of King's Bench on time / late, then appeals sat with the right result`);
   for (const policy of policies) {
-    const n = { p1: 0, p1late: 0, p2: 0, p2late: 0 };
+    const n = { p1: 0, p1late: 0, p2: 0, p2late: 0, appeals: 0, right: 0 };
     for (let k = 0; k < careers; k++) {
       const bench = newBench();
       bench.sat = k * 1000;
@@ -110,7 +123,12 @@ if (!only) {
       const p = benchProgress(bench, plans);
       if (p.stage >= 2) (p.late.includes(1) ? n.p1late++ : n.p1++);
       if (p.stage >= 3) (p.late.includes(2) ? n.p2late++ : n.p2++);
+      for (const e of bench.record) {
+        if (!plans[2]?.cases.some((c) => c.id === e.caseId)) continue;
+        n.appeals++;
+        if (e.standing !== 'overturned') n.right++;
+      }
     }
-    console.log(`${policy.padEnd(10)} ${n.p1} / ${n.p1late}    ${n.p2} / ${n.p2late}`);
+    console.log(`${policy.padEnd(10)} ${n.p1} / ${n.p1late}    ${n.p2} / ${n.p2late}    ${n.right} of ${n.appeals}`);
   }
 }

@@ -6,7 +6,7 @@
 // is three justices, and a majority decides (game/rules/panel.ts).
 
 import { hasJury, juryVerdict, type ChargeVote, type JuryState, type Vote } from './jury.ts';
-import { hasPanel, panelDecision, panelLabel, type PanelVote } from './panel.ts';
+import { hasPanel, panelDecision, panelLabel, type PanelDecision, type PanelVote } from './panel.ts';
 import { TUNING } from './tuning.ts';
 import type { CaseFile, Party } from './types.ts';
 
@@ -35,18 +35,7 @@ export function threshold(c: CaseFile): number {
 /** `charge`: how the judge's charge changes a jury's vote (Bench mode only). */
 export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?: JuryState, charge?: ChargeVote): Verdict {
   const bar = threshold(c);
-  if (jury && hasPanel(c)) {
-    const d = panelDecision(c, jury, bar);
-    const outcome = outcomeFor(c.playerParty, d.result);
-    return {
-      proved: d.proved,
-      result: d.result,
-      outcome,
-      label: panelLabel(c, d),
-      points: recordPoints(c.difficulty, outcome),
-      panel: { votes: d.votes, grounds: d.grounds, remedy: d.remedy, dissent: d.dissent },
-    };
-  }
+  if (jury && hasPanel(c)) return verdictFromPanel(c, panelDecision(c, jury, bar));
   if (jury && hasJury(c) && c.kind === 'criminal') {
     const j = juryVerdict(c, jury, bar, charge);
     const label = j.hung
@@ -62,6 +51,19 @@ export function decideVerdict(c: CaseFile, proof: Record<string, number>, jury?:
   const proved: Record<string, boolean> = {};
   for (const issue of c.issues) proved[issue.id] = (proof[issue.id] ?? 0) >= bar;
   return verdictFromFindings(c, proved);
+}
+
+/** The Court of Appeal's decision as a verdict. */
+export function verdictFromPanel(c: CaseFile, d: PanelDecision): Verdict {
+  const outcome = outcomeFor(c.playerParty, d.result);
+  return {
+    proved: d.proved,
+    result: d.result,
+    outcome,
+    label: panelLabel(c, d),
+    points: recordPoints(c.difficulty, outcome),
+    panel: { votes: d.votes, grounds: d.grounds, remedy: d.remedy, dissent: d.dissent },
+  };
 }
 
 /**

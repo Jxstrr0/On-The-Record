@@ -424,10 +424,11 @@ and every case can still be replayed for practice.
 ## Bench mode (being built)
 
 The player as judge (`game/rules/bench.ts`, plan `docs/BENCH.md`). Steps 1
-to 5 of the plan are in the engine, with no screens yet:
+to 5 of the plan, and the first part of step 6, are in the engine, with no
+screens yet:
 
-- **A sitting.** Any trial case (not the Court of Appeal hearings yet) can
-  be sat from the bench. AI counsel take both tables: the case's own
+- **A sitting.** Any case can be sat from the bench: every trial, and the
+  five written appeals, where the player presides (below). AI counsel take both tables: the case's own
   opposing counsel, and in the player's usual chair a counsel with a seeded
   style (grinder, showman or technician) and a seeded preparation. Most
   sittings that chair follows the useful leads; the rest it follows them at
@@ -554,7 +555,8 @@ to 5 of the plan are in the engine, with no screens yet:
   Court: all 32 stage 1 and 2 cases from both paths, the two paths taking
   turns, ending on the Crown path's stage 2 make-or-break. Then the Court
   of King's Bench: every stage 3 and 4 trial (both files of each pair).
-  Then the Court of Appeal (its cases come in step 6). Promotion follows
+  Then the Court of Appeal: the five written appeals in docket order, the
+  last its make-or-break; after it, the bench career is over. Promotion follows
   the career's rules: half the points on offer, and the court's last case
   upheld (standing, or upheld with a harmless error). Passed over, the
   judge sits that court's second-chance files (stages 1 and 2, or 3), then
@@ -563,6 +565,23 @@ to 5 of the plan are in the engine, with no screens yet:
   and points, rulings right and the fairness count. It's saved in the
   career as `bench` (record, the sitting in progress, sittings started),
   tidied field by field like the rest of the save.
+- **The Court of Appeal seat.** In a written appeal the player is the
+  presiding justice and sits with the case's other two justices, who hear
+  the hearing as before. When the presiding justice's turn to question
+  counsel comes, the player puts the question or passes; a question put is
+  answered and can move the grounds, a question passed never is. Questions
+  aren't calls with a right answer, so they stay off the step-in score.
+  At the end the player votes on each ground, accepting it or not, with a
+  reason from the hearing for each (the bench book's points, plus the
+  submissions counsel made out on that ground). Accepting any ground is a
+  vote to allow. The player's vote is one of three: with the other two
+  split, it decides; outvoted, it's the dissent, read out. Nobody reviews
+  the Court of Appeal, so the vote itself is scored. The right result is
+  allowing if the strongest ground reached the bar on the hearing, and
+  dismissing if it didn't; a ground within a few points of the bar can go
+  either way. The right result with every ground and reason sound stands;
+  the right result with a slip on the way is a harmless error; the wrong
+  result is overturned (no points).
 - **Judge bots.** `node tools/bench.ts --runs 20` sits every case with four
   judges (right 100%, 95%, 75% and 50% of the time) and prints how their
   judgments fare and how many rulings each trial asks for.

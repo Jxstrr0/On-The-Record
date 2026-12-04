@@ -7,11 +7,11 @@
 // `choices()` lists what the player can do right now.
 
 import { chooseOpponentAction, chooseOpponentThemes, opponentAnswer, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
-import { hasPanel, seatPanel } from './panel.ts';
+import { hasPanel, panelDecision, seatPanel } from './panel.ts';
 import { Rng, stream, type RngState } from './rng.ts';
 import { GROUNDS, REASON, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
-import { decideVerdict, verdictFromFindings, type Verdict } from './verdict.ts';
+import { decideVerdict, verdictFromFindings, verdictFromPanel, type Verdict } from './verdict.ts';
 import { chargeJury, type InstructionId, type PointMade } from './charge.ts';
 import { cueText, hasJury, hear, initJury, react, type JuryCue, type JuryEvent, type JuryState } from './jury.ts';
 import type { CaseFile, CounselStyle, CrossLine, Effects, Emotion, Evidence, Ground, Motion, PanelAnswer, PanelQuestion, Party, Prep, Requires, Testimony, Theme, Witness } from './types.ts';
@@ -162,9 +162,11 @@ export type PendingStep =
   /** `party` asks for a recess for its witness; the rules allow it when `allowed`. */
   | { kind: 'recess'; party: Party; allowed: boolean }
   /** A witness has stepped down: the judge may warn counsel. `qualify`: the sides it would be right to warn. */
-  | { kind: 'warn'; qualify: Party[] };
+  | { kind: 'warn'; qualify: Party[] }
+  /** Court of Appeal, presiding: the question the player's seat may put to `party` after its submission, and the submissions still to make. */
+  | { kind: 'ask'; id: string; party: Party; queue: string[] };
 
-export type StepChoice = 'move-on' | 'let-go' | 'grant' | 'refuse' | 'warn-claim' | 'warn-defence' | 'carry-on';
+export type StepChoice = 'move-on' | 'let-go' | 'grant' | 'refuse' | 'warn-claim' | 'warn-defence' | 'carry-on' | 'ask' | 'pass';
 
 /** One moment the judge could step in, once decided. */
 export interface StepIn {
@@ -218,7 +220,7 @@ export type Action =
   | { type: 'rule'; sustain: boolean }
   | { type: 'step-in'; choice: StepChoice };
 
-export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'step-in' | 'findings' | 'charge' | 'done';
+export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'step-in' | 'findings' | 'charge' | 'vote' | 'done';
 
 export interface Choice {
   action: Action;
@@ -296,7 +298,7 @@ export class Trial {
       log: [],
       verdict: null,
       conduct: { start: patience[this.player], bullied: 0, overruled: 0 },
-      ...(bench ? { bench: { chair: bench.chair, rulings: [] } } : {}),
+      ...(bench ? { bench: { chair: bench.chair, rulings: [], points: [] } } : {}),
     };
     // King's Bench juries: each bloc starts from the opening board.
     if (hasJury(c) || hasPanel(c)) this.state.jury = initJury(c, proof, prep.perks?.includes('jury-reader') && !hasPanel(c) ? TUNING.jury.readerAttention : 0);
@@ -539,6 +541,8 @@ export class Trial {
       // The evidence is in: from the bench, the player decides a judge-alone
       // trial, or charges the jury, which then decides.
       if (s.phase !== 'verdict') return 'done';
+      // At the Court of Appeal the player presides, and votes with the panel.
+      if (this.panel) return 'vote';
       return this.chargesJury ? 'charge' : 'findings';
     }
     if (s.pending) return 'objection';
@@ -612,6 +616,9 @@ export class Trial {
         } else if (step?.kind === 'recess') {
           choice('grant', 'Grant the recess');
           choice('refuse', 'Refuse it');
+        } else if (step?.kind === 'ask') {
+          choice('ask', 'Put the question');
+          choice('pass', 'Let counsel go on');
         } else if (step?.kind === 'warn') {
           choice('carry-on', 'Carry on');
           choice('warn-claim', `Warn ${this.partyName('claim')}`);
@@ -621,6 +628,7 @@ export class Trial {
       }
       case 'findings': // made on the sitting (game/rules/bench.ts), not as a trial action
       case 'charge': // likewise
+      case 'vote': // likewise
       case 'done':
         break;
     }
@@ -1023,6 +1031,18 @@ export class Trial {
       this.emit({ kind: 'note', text: `${this.name(stand)} steadies (composure ${Math.round(ws.composure)}).` });
       return;
     }
+    if (step.kind === 'ask') {
+      if (choice !== 'ask' && choice !== 'pass') throw new Error('Put the question, or let counsel go on');
+      // Not a call with a right answer: a question shows how well counsel's point holds up.
+      log.push({ kind: 'ask', choice, right: true, against: null, item: step.id });
+      const q = this.c.panel?.questions.find((x) => x.id === step.id);
+      if (choice === 'ask' && q) {
+        for (const lid of q.lines) this.line(lid);
+        this.answer(step.party, q, opponentAnswer(this, q, step.party));
+      }
+      this.close(step.party, step.queue);
+      return;
+    }
     if (choice === 'carry-on') {
       log.push({ kind: 'warn', choice, right: step.qualify.length === 0, against: null });
       return;
@@ -1361,12 +1381,17 @@ export class Trial {
       const q = this.questionAfter(pt.id);
       if (!q) continue;
       (s.asked ??= []).push(q.id);
+      // Presiding from the bench, the player's own questions are theirs to put.
+      if (s.bench && q.justice === this.c.judge.id) {
+        s.bench.step = { kind: 'ask', id: q.id, party, queue: [...queue] };
+        return;
+      }
       for (const lid of q.lines) this.line(lid);
-      if (party === this.player) {
+      if (this.isYou(party)) {
         s.question = { id: q.id, queue };
         return;
       }
-      this.answer(party, q, opponentAnswer(this, q));
+      this.answer(party, q, opponentAnswer(this, q, party));
     }
     s.closed[party] = true;
   }
@@ -1414,9 +1439,25 @@ export class Trial {
     // From the bench, a judge-alone trial waits for the player's findings and
     // a jury for the player's charge (game/rules/bench.ts). Anything else
     // decides on its own.
-    if (s.bench && (this.c.verdictBy === 'judge' || this.chargesJury)) return;
+    if (s.bench && (this.c.verdictBy === 'judge' || this.chargesJury || this.panel)) return;
     s.verdict = decideVerdict(this.c, s.proof, s.jury);
     this.announce();
+  }
+
+  /**
+   * Bench mode, the Court of Appeal: the player presides, and votes on each
+   * ground (accepted or not) alongside the other two justices, who vote as
+   * they heard the hearing. A majority decides (game/rules/panel.ts).
+   */
+  vote(accepts: Record<string, boolean>): Verdict {
+    if (this.prompt !== 'vote') throw new Error('No vote to cast now');
+    const missing = this.c.issues.filter((i) => typeof accepts[i.id] !== 'boolean');
+    if (missing.length) throw new Error(`Vote on every ground (${missing.map((i) => i.id).join(', ')})`);
+    const s = this.state;
+    const seat = { justice: this.c.judge.id, accepts: Object.fromEntries(this.c.issues.map((i) => [i.id, accepts[i.id] as boolean])) };
+    s.verdict = verdictFromPanel(this.c, panelDecision(this.c, s.jury as JuryState, TUNING.panel.bar, seat));
+    this.announce();
+    return s.verdict;
   }
 
   /** A criminal jury from the bench: the player charges it before it decides. */
