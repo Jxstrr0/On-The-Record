@@ -165,10 +165,8 @@ function play(caseId: string, fresh: boolean): void {
   const career = loadCareer();
   const ALL = all(career.path);
   const c = ALL.find((x) => x.id === caseId);
-  // The case screens are still pages of their own (they move onto the set next).
-  setScene(null);
   // What the judge, the rival and the firm remember from this career's earlier cases.
-  if (app && c) new PlayScreen(app, c, docket, fresh, memory(career, c, ALL));
+  if (app && c) new PlayScreen(app, c, docket, fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, CATALOG.plans(career)).stage });
 }
 
 /** A seed for the colleagues' results: made once per career, when the first file is picked. */
