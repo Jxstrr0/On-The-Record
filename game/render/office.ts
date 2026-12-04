@@ -165,9 +165,10 @@ export class OfficeView {
     const gapX = (rec.width - cols * fw) / (cols + 1);
     const rows = Math.max(1, Math.ceil(frames.length / cols));
     const gapY = Math.max(0.08, (rec.height - rows * fh) / (rows + 1));
-    // The wall faces +x in three.js: frames lie in the z-y plane.
+    // Frames lie flat on the wall, facing out along its normal.
     const normal = new THREE.Vector3(...rec.normal);
-    const across = new THREE.Vector3(0, 0, 1).cross(normal).lengthSq() > 0.5 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(1, 0, 0);
+    // Left to right as you face the wall, whichever wall it is.
+    const across = new THREE.Vector3(0, 1, 0).cross(normal).normalize();
     const o = new THREE.Vector3(...rec.origin);
     frames.forEach((f, i) => {
       const col = i % cols;

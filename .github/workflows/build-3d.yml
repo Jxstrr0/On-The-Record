@@ -7,22 +7,23 @@ name: Build 3D
 # (not main) and a quality → Run. The new files land on that branch, so
 # they arrive on main through its pull request like any other change.
 #
-# Two jobs, the same split as Lombard's bake: "build" runs Blender and the
-# npm packages with a read-only token and keeps no token in git, then hands
-# its files on as a run artifact. "commit" holds the write token but runs no
+# Each room bakes on its own runner at the same time ("build", one job per
+# room), so a full rebuild takes as long as the slowest room, not the sum.
+# The same split as Lombard's bake: the build jobs run Blender and the npm
+# packages with a read-only token and keep no token in git, then hand their
+# new files on as run artifacts. "commit" holds the write token but runs no
 # package code: it only downloads those files and commits them.
 on:
   workflow_dispatch:
     inputs:
       quality:
-        description: 'preview = quicker bake, about 40 minutes for all three rooms; full = the final bake, up to about four hours'
+        description: 'preview = quicker bake, about 15 to 40 minutes a room; full = the final bake, about one to two hours a room (the rooms run side by side)'
         type: choice
         options: [preview, full]
         default: preview
       rooms:
-        description: 'which to rebuild: all, or just the offices (both stage 1 offices, their props and the mementos)'
-        type: choice
-        options: [all, offices]
+        description: 'what to rebuild: all, or names with spaces between: corner provincial kingsbench office1 office1c office2 office2c office3 office3c mementos cast (the Crown offices use their defence office''s props, so build that office too the first time)'
+        type: string
         default: all
 
 permissions:
@@ -40,11 +41,36 @@ env:
   BLENDER_SHA256: dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05
 
 jobs:
-  build:
+  # Turns the "rooms" input into the list of build jobs. The input is only
+  # ever read from the environment and checked against the known names.
+  plan:
     if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rooms: ${{ steps.list.outputs.rooms }}
+    steps:
+      - id: list
+        env:
+          ROOMS: ${{ inputs.rooms }}
+        run: |
+          all="corner provincial kingsbench office1 office1c office2 office2c office3 office3c mementos cast"
+          if [ "$ROOMS" = "all" ]; then want="$all"; else want="$ROOMS"; fi
+          for r in $want; do
+            case " $all " in *" $r "*) ;; *) echo "::error::unknown room: $r"; exit 1 ;; esac
+          done
+          echo "rooms=$(printf '%s\n' $want | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
     # Standard runner only: larger runners are always billed.
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        room: ${{ fromJSON(needs.plan.outputs.rooms) }}
+    name: build (${{ matrix.room }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -85,43 +111,54 @@ jobs:
       - name: npm ci
         run: npm ci --ignore-scripts
 
-      - name: Courtroom corner (${{ inputs.quality }})
-        if: inputs.rooms == 'all'
-        run: ~/blender/blender --background --factory-startup --python art/court/corner.py -- --quality ${{ inputs.quality }}
+      - name: Build ${{ matrix.room }} (${{ inputs.quality }})
+        env:
+          ROOM: ${{ matrix.room }}
+          QUALITY: ${{ inputs.quality }}
+        run: |
+          case "$ROOM" in
+            corner) set -- art/court/corner.py --quality "$QUALITY" ;;
+            provincial) set -- art/court/provincial.py --quality "$QUALITY" ;;
+            kingsbench) set -- art/court/kingsbench.py --quality "$QUALITY" ;;
+            office1) set -- art/office/stage1.py --quality "$QUALITY" ;;
+            office1c) set -- art/office/stage1.py --crown --quality "$QUALITY" ;;
+            office2) set -- art/office/stage2.py --quality "$QUALITY" ;;
+            office2c) set -- art/office/stage2.py --crown --quality "$QUALITY" ;;
+            office3) set -- art/office/stage3.py --quality "$QUALITY" ;;
+            office3c) set -- art/office/stage3.py --crown --quality "$QUALITY" ;;
+            mementos) set -- art/office/mementos.py ;;
+            cast) set -- art/people/build.py --all ;;
+          esac
+          script="$1"; shift
+          ~/blender/blender --background --factory-startup --python "$script" -- "$@"
 
-      - name: Provincial Court (${{ inputs.quality }})
-        if: inputs.rooms == 'all'
-        run: ~/blender/blender --background --factory-startup --python art/court/provincial.py -- --quality ${{ inputs.quality }}
-
-      - name: Stage 1 office (${{ inputs.quality }})
-        run: ~/blender/blender --background --factory-startup --python art/office/stage1.py -- --quality ${{ inputs.quality }}
-
-      - name: Stage 1 Crown office (${{ inputs.quality }})
-        run: ~/blender/blender --background --factory-startup --python art/office/stage1.py -- --crown --quality ${{ inputs.quality }}
-
-      - name: Office mementos
-        run: ~/blender/blender --background --factory-startup --python art/office/mementos.py
-
-      - name: The cast (art/people/cast.json)
-        if: inputs.rooms == 'all'
-        run: ~/blender/blender --background --factory-startup --python art/people/build.py -- --all
-
+      # Only what this job built goes on (everything in the art/out/tmp/raw
+      # folder is this job's), so the jobs never overwrite each other.
       - name: Pack (meshopt + KTX2)
         run: node tools/pack.mjs
+
+      - name: Collect the new files
+        run: |
+          mkdir -p ~/built
+          git ls-files -mo --exclude-standard -- public/proof art/out/court art/out/office | while read -r f; do
+            mkdir -p ~/built/"$(dirname "$f")"
+            cp "$f" ~/built/"$f"
+          done
+          find ~/built -type f | sort
 
       - name: Upload the build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: build-3d
-          path: |
-            art/out/court/
-            art/out/office/
-            public/proof/
+          name: build-3d-${{ matrix.room }}
+          path: ~/built/
+          if-no-files-found: warn
           retention-days: 14
 
   commit:
     # No npm, no Blender, no package code: only git and the runner's gh.
     needs: build
+    # Commit what did build even if one room failed (its job shows red).
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -129,14 +166,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Fetch the files from the first job
+      - name: Fetch the files from the build jobs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           dl=$(mktemp -d)
-          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n build-3d -D "$dl"
-          test -d "$dl/public/proof/court"
-          test -d "$dl/art/out/court"
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'build-3d-*' -D "$dl" || true
+          find "$dl" -type f | sort
           echo "BUILD_DL=$dl" >> "$GITHUB_ENV"
 
       - name: Commit to ${{ github.ref_name }}
@@ -148,12 +184,14 @@ jobs:
           for i in 1 2 3 4; do
             git fetch -q origin "$GITHUB_REF_NAME"
             git reset -q --hard FETCH_HEAD
-            # Only the two places the build writes come across.
-            rm -rf public/proof/court public/proof/people
-            cp -r "$BUILD_DL/public/proof/court" "$BUILD_DL/public/proof/people" public/proof/
-            cp "$BUILD_DL"/art/out/court/*.jpg art/out/court/
-            mkdir -p art/out/office
-            cp "$BUILD_DL"/art/out/office/*.jpg art/out/office/
+            # Each build job's files, laid over the branch. Only the places
+            # the build writes come across.
+            for d in "$BUILD_DL"/*/; do
+              [ -d "$d" ] || continue
+              for top in public/proof art/out/court art/out/office; do
+                if [ -d "$d$top" ]; then mkdir -p "$top"; cp -r "$d$top"/. "$top"/; fi
+              done
+            done
             git add -A public/proof art/out/court art/out/office
             if git diff --cached --quiet; then
               echo "nothing changed"

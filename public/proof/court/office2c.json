@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "quality": "full",
+  "baked": true,
+  "lightmapSize": 2048,
+  "lightmapScale": 2.25,
+  "samples": 512,
+  "blender": "5.3.0",
+  "files": {
+    "glb": "office2c.glb",
+    "props": "office2_props.glb",
+    "lightmap": "office2c_lightmap.ktx2"
+  },
+  "cameras": [
+    {
+      "name": "wide",
+      "position": [
+        0.75,
+        1.68,
+        1.95
+      ],
+      "target": [
+        -0.95,
+        0.9,
+        -1.3
+      ],
+      "fov": 58,
+      "aspect": 1.7778
+    },
+    {
+      "name": "desk",
+      "position": [
+        0.3,
+        1.42,
+        -1.95
+      ],
+      "target": [
+        0.32,
+        0.74,
+        -1.12
+      ],
+      "fov": 46,
+      "aspect": 0.9
+    },
+    {
+      "name": "laptop",
+      "position": [
+        -0.25,
+        1.17,
+        -1.77
+      ],
+      "target": [
+        -0.25,
+        0.86,
+        -1.07
+      ],
+      "fov": 40,
+      "aspect": 0.9
+    },
+    {
+      "name": "phone",
+      "position": [
+        0.52,
+        1.08,
+        -1.45
+      ],
+      "target": [
+        0.76,
+        0.76,
+        -0.92
+      ],
+      "fov": 36,
+      "aspect": 0.9
+    },
+    {
+      "name": "board",
+      "position": [
+        0.4,
+        1.5,
+        0.6
+      ],
+      "target": [
+        1.05,
+        1.4,
+        -2.1
+      ],
+      "fov": 48,
+      "aspect": 0.9
+    },
+    {
+      "name": "record",
+      "position": [
+        0.3,
+        1.6,
+        -0.15
+      ],
+      "target": [
+        -1.9,
+        1.55,
+        -0.15
+      ],
+      "fov": 56,
+      "aspect": 0.9
+    },
+    {
+      "name": "shelf",
+      "position": [
+        -0.3,
+        1.55,
+        -0.2
+      ],
+      "target": [
+        1.9,
+        1.4,
+        -0.2
+      ],
+      "fov": 54,
+      "aspect": 0.9
+    },
+    {
+      "name": "window",
+      "position": [
+        0.2,
+        1.55,
+        -0.3
+      ],
+      "target": [
+        -1.3,
+        2.5,
+        -12
+      ],
+      "fov": 50,
+      "aspect": 0.9
+    },
+    {
+      "name": "door",
+      "position": [
+        0.6,
+        1.6,
+        -1.2
+      ],
+      "target": [
+        -1.1,
+        1.2,
+        2.1
+      ],
+      "fov": 52,
+      "aspect": 0.9
+    }
+  ],
+  "objects": [
+    {
+      "name": "casefile",
+      "label": "Case file",
+      "at": [
+        0.35,
+        0.77,
+        -1.13
+      ],
+      "radius": 0.22,
+      "camera": "desk",
+      "action": "case"
+    },
+    {
+      "name": "laptop",
+      "label": "Laptop",
+      "at": [
+        -0.25,
+        0.86,
+        -1.05
+      ],
+      "radius": 0.25,
+      "camera": "laptop",
+      "action": "records"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "at": [
+        0.75,
+        0.79,
+        -0.95
+      ],
+      "radius": 0.15,
+      "camera": "phone",
+      "action": "phone"
+    },
+    {
+      "name": "board",
+      "label": "Case board",
+      "at": [
+        1.05,
+        1.42,
+        -2.1
+      ],
+      "radius": 0.6,
+      "camera": "board",
+      "action": "board"
+    },
+    {
+      "name": "record",
+      "label": "Record wall",
+      "at": [
+        -1.9,
+        1.6,
+        -0.15
+      ],
+      "radius": 1.1,
+      "camera": "record",
+      "action": "record"
+    },
+    {
+      "name": "shelf",
+      "label": "Bookcase",
+      "at": [
+        1.7,
+        1.35,
+        -0.2
+      ],
+      "radius": 0.85,
+      "camera": "shelf",
+      "action": "shelf"
+    },
+    {
+      "name": "door",
+      "label": "Door",
+      "at": [
+        -1.1,
+        1.1,
+        2.1
+      ],
+      "radius": 0.6,
+      "camera": "door",
+      "action": "court"
+    }
+  ],
+  "record": {
+    "origin": [
+      -1.855,
+      0.95,
+      -0.15
+    ],
+    "normal": [
+      1,
+      0,
+      0
+    ],
+    "width": 2.6,
+    "height": 1.3
+  },
+  "mementos": {
+    "file": "mementos_props.glb",
+    "slots": [
+      {
+        "at": [
+          1.74,
+          1.865,
+          -0.78
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.865,
+          -0.49
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.865,
+          -0.2
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.865,
+          0.09
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.865,
+          0.38
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.515,
+          -0.78
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.515,
+          -0.49
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.515,
+          -0.2
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.515,
+          0.09
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.515,
+          0.38
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.165,
+          -0.78
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.165,
+          -0.49
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.165,
+          -0.2
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.165,
+          0.09
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          1.165,
+          0.38
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          0.815,
+          -0.78
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          0.815,
+          -0.49
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          0.815,
+          -0.2
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          0.815,
+          0.09
+        ],
+        "turn": -90
+      },
+      {
+        "at": [
+          1.74,
+          0.815,
+          0.38
+        ],
+        "turn": -90
+      }
+    ]
+  }
+}

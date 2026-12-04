@@ -296,7 +296,10 @@ def notes_and_pen(b: kit.Builder, top: float) -> None:
     tube(b, "chrome", [pm @ Vector((-0.06, 0.0, 0.006)), pm @ Vector((-0.02, 0.0, 0.006))], 0.0012, 4)
 
 
-def build(desk_top: float, name: str = "desk_props") -> bpy.types.Object:
+def build(desk_top: float, name: str = "desk_props", place_at: Matrix | None = None) -> bpy.types.Object:
+    """Everything above, as one object. The layout is the stage 1 desk's
+    (the player at -y facing +y, the desk's centre at x -0.2, y 0.375);
+    `place_at` moves the lot to another desk (see stage2.py)."""
     b = kit.Builder(MATERIALS)
     case_file(b, desk_top)
     laptop(b, desk_top)
@@ -304,6 +307,8 @@ def build(desk_top: float, name: str = "desk_props") -> bpy.types.Object:
     mug(b, desk_top)
     notes_and_pen(b, desk_top)
     ob = b.finish(name)
+    if place_at is not None:
+        ob.data.transform(place_at)
     for mat in ob.data.materials:
         mat["kind"] = "dynamic"
         if mat.name.split(".")[0] in GLOW:

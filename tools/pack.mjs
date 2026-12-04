@@ -62,6 +62,10 @@ async function toKTX2(doc) {
     for (const t of [m.getNormalTexture(), m.getMetallicRoughnessTexture(), m.getOcclusionTexture()]) if (t) data.add(t);
   }
   for (const tex of textures) {
+    // KTX2 stores pictures in 4x4 blocks; a size that isn't a multiple of
+    // four can't go to the GPU and draws black on phones.
+    const size = tex.getSize();
+    if (size && (size[0] % 4 || size[1] % 4)) throw new Error(`${tex.getName()}: ${size[0]}x${size[1]} isn't a multiple of 4; make the picture a multiple-of-four size`);
     const colour = !data.has(tex);
     const ktx2 = await quiet(() =>
       encodeToKTX2(new Uint8Array(tex.getImage()), {
