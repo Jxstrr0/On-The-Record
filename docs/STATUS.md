@@ -34,7 +34,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
 | Voice (key moments, silent player) | Recorded (0.89.4.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the Crown's twenty stage 3 cases (`c3-01a` to `c3-10b`), 1,804 files on the asset host. Next in play order: the defence's stage 3 cases (`d3-*`), the stage 3 second chances, then stage 4. ElevenLabs' Creator plan caps generations per day (about 1,000), so recording goes on a day at a time. Plan and how-to: `docs/VOICE.md` |
-| Bench mode (build stage 8: the player as judge) | Planned (4 December 2026): `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book |
+| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0): `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book |
 
 ## Environment (checked 3 December 2026)
 
@@ -45,6 +45,20 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.90.0.0.** Bench mode, step 1: the player as judge,
+  in the engine (no screens yet). `game/rules/bench.ts` sits any trial case
+  from the bench: AI counsel at both tables (the player's usual chair gets
+  a seeded style and preparation), each side may bring a motion, and the
+  trial stops only for the judge's rulings (`Trial` with the `bench`
+  option; `{ type: 'rule', sustain }`). Wrong calls are errors (two new
+  kinds, `bad-objection-sustained` and the motion errors), the losing side
+  appeals them, and the judgment stands, stands with a harmless error, or
+  is overturned. `node tools/bench.ts` sits every case with four judge
+  bots. Rules in `docs/TRIAL-RULES.md` "Bench mode". Finding: the cases
+  hold under one improper question each, so a judge rules on about 1.6
+  objections a trial; how to give the bench more is a question for Kelbo.
+  Career trials play exactly as before (the opposing counsel code now takes
+  the side it plays, defaulting to the opponent).
 - **4 December 2026, 0.89.8.0.** People in the public gallery. Each
   courtroom's gallery benches now have a seat mark on every place
   (`kit.gallery_marks`; King's Bench 64, Provincial 36, Appeal 42), and

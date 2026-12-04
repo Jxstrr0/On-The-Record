@@ -15,7 +15,19 @@ export type OpponentMove =
   | { type: 'exhibit'; id: string }
   | { type: 'finish' };
 
-function style(t: Trial): StyleTuning {
+/**
+ * Every function here plays opposing counsel by default. In Bench mode
+ * (docs/BENCH.md) the player is the judge and the same code plays both
+ * tables: `me` names the side it plays for.
+ */
+function style(t: Trial, me: Party = t.opponent): StyleTuning {
+  if (t.state.bench) {
+    // Bench mode: the chair the player sits in during a career has its own
+    // counsel and style, and both tables object more readily in front of a
+    // new judge (TUNING.bench.frivolous), so the bench has rulings to make.
+    const st = TUNING.styles[me === t.player ? t.state.bench.chair : t.c.opponent.style];
+    return { ...st, frivolous: Math.max(st.frivolous, TUNING.bench.frivolous) };
+  }
   const base = TUNING.styles[t.c.opponent.style];
   // A rival the player has beaten before has studied them: sharper objections.
   const n = t.prep.memory?.rivalWins ?? 0;
@@ -62,23 +74,22 @@ export function weightedValue(t: Trial, party: Party, effects: Effects, scale = 
   return v;
 }
 
-export function chooseOpponentThemes(t: Trial, rng: Rng): string[] {
-  const pool = [...t.c.opponent.themes];
+export function chooseOpponentThemes(t: Trial, rng: Rng, me: Party = t.opponent): string[] {
+  const pool = [...(me === t.opponent ? t.c.opponent.themes : t.theory.themes)];
   // Prefer themes on the issues the opponent most needs to move.
   const need = (issues: string[]): number =>
     issues.reduce((sum, id) => {
       const p = t.state?.proof?.[id] ?? t.c.issues.find((i) => i.id === id)?.start ?? 50;
-      return sum + (t.opponent === 'claim' ? 100 - p : p);
+      return sum + (me === 'claim' ? 100 - p : p);
     }, 0);
   pool.sort((a, b) => need(b.issues) - need(a.issues) + (rng.next() - 0.5) * 10);
   return pool.slice(0, Math.min(2, pool.length)).map((x) => x.id);
 }
 
 /** Opposing counsel's next move while it examines the witness on the stand. */
-export function chooseOpponentAction(t: Trial, rng: Rng): OpponentMove {
+export function chooseOpponentAction(t: Trial, rng: Rng, me: Party = t.opponent): OpponentMove {
   const s = t.state;
-  const me = t.opponent;
-  const st = style(t);
+  const st = style(t, me);
   const stand = s.stand as string;
   const ws = t.ws(stand);
   const w = t.witness(stand);
@@ -147,8 +158,8 @@ export function chooseOpponentAction(t: Trial, rng: Rng): OpponentMove {
 }
 
 /** Does opposing counsel object to the player's question, and on what ground? */
-export function opponentObjects(t: Trial, improper: Ground | undefined, rng: Rng): Ground | null {
-  const st = style(t);
+export function opponentObjects(t: Trial, improper: Ground | undefined, rng: Rng, me: Party = t.opponent): Ground | null {
+  const st = style(t, me);
   if (improper) {
     if (!rng.chance(st.objectRate)) return null;
     if (rng.chance(st.accuracy)) return improper;
@@ -166,8 +177,7 @@ export function opponentRecesses(t: Trial): boolean {
 }
 
 /** Opposing counsel's closing: the strongest points it actually proved. */
-export function opponentClosing(t: Trial): string[] {
-  const me = t.opponent;
+export function opponentClosing(t: Trial, me: Party = t.opponent): string[] {
   return t.c.closing
     .filter((p) => p.party === me && t.supported(me, p.needs))
     .sort((a, b) => weightedValue(t, me, { [b.issue]: b.delta }) - weightedValue(t, me, { [a.issue]: a.delta }))

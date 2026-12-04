@@ -13,7 +13,7 @@ import { GROUNDS, REASON, STOCK, STOCK_KEY, stockId } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import { decideVerdict, type Verdict } from './verdict.ts';
 import { cueText, hasJury, hear, initJury, react, type JuryCue, type JuryEvent, type JuryState } from './jury.ts';
-import type { CaseFile, CrossLine, Effects, Emotion, Evidence, Ground, PanelAnswer, PanelQuestion, Party, Prep, Requires, Testimony, Theme, Witness } from './types.ts';
+import type { CaseFile, CounselStyle, CrossLine, Effects, Emotion, Evidence, Ground, PanelAnswer, PanelQuestion, Party, Prep, Requires, Testimony, Theme, Witness } from './types.ts';
 
 export type Phase = 'opening' | 'claim-case' | 'defence-case' | 'closing' | 'verdict';
 
@@ -36,10 +36,19 @@ export interface Pending {
   asker: Party;
   kind: 'testimony' | 'cross';
   id: string;
+  /** Bench mode: counsel have objected on this ground, and the judge (the player) must rule. */
+  ground?: Ground;
 }
 
+/**
+ * A judge's mistake at trial, for the appeal. In a career trial only the
+ * first kind happens (the judge's `errorRate`). In Bench mode the player is
+ * the judge and can make either.
+ */
 export interface TrialError {
-  kind: 'good-objection-overruled';
+  /** good-objection-overruled: a proper objection was overruled, so the answer came in.
+   *  bad-objection-sustained: an objection with no basis was sustained, so a proper answer was kept out. */
+  kind: 'good-objection-overruled' | 'bad-objection-sustained';
   /** The side the error hurt. */
   against: Party;
   ground: Ground;
@@ -112,6 +121,31 @@ export interface TrialState {
   question?: { id: string; queue: string[] } | null;
   /** Court of Appeal: questions already asked. */
   asked?: string[];
+  /** Bench mode: the player is the judge (docs/BENCH.md). */
+  bench?: BenchState;
+}
+
+/**
+ * Bench mode (docs/BENCH.md): the player is the judge and AI counsel sit at
+ * both tables. `chair` is the style of the counsel in the chair the player
+ * sits in during a career.
+ */
+export interface BenchState {
+  chair: CounselStyle;
+  /** Every objection the judge ruled on, in order. */
+  rulings: BenchRuling[];
+}
+
+export interface BenchRuling {
+  /** The side that asked the question objected to. */
+  asker: Party;
+  kind: 'testimony' | 'cross';
+  item: string;
+  witness: string;
+  ground: Ground;
+  sustained: boolean;
+  /** Was it the right call? */
+  right: boolean;
 }
 
 /** The player's conduct in this trial. */
@@ -136,9 +170,11 @@ export type Action =
   | { type: 'finish' }
   | { type: 'rest' }
   | { type: 'close'; ids: string[] }
-  | { type: 'answer'; id: string };
+  | { type: 'answer'; id: string }
+  /** Bench mode: the judge rules on the objection in front of them. */
+  | { type: 'rule'; sustain: boolean };
 
-export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'done';
+export type Prompt = 'themes' | 'call' | 'direct' | 'cross' | 'objection' | 'closing' | 'question' | 'ruling' | 'done';
 
 export interface Choice {
   action: Action;
@@ -149,6 +185,8 @@ export interface Choice {
 }
 
 const other = (p: Party): Party => (p === 'claim' ? 'defence' : 'claim');
+/** The speaker id for the player on the bench (docs/BENCH.md). */
+export const BENCH_SPEAKER = 'bench';
 /** A label already in quotes ('"Tell the cook I'll be waiting"') loses them before it's quoted again. */
 const unquote = (s: string): string => (/^["“'‘].*["”'’]$/.test(s) ? s.slice(1, -1) : s);
 const clamp = (n: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, n));
@@ -162,7 +200,12 @@ export class Trial {
   private rng: Rng;
   private lines: Map<string, CaseFile['lines'][number]>;
 
-  constructor(c: CaseFile, prep: Prep, seed: string, saved?: TrialState) {
+  /**
+   * `bench` seats the player on the bench instead (docs/BENCH.md): AI counsel
+   * play both tables, `prep` is the preparation of the counsel in the player's
+   * usual chair, and the trial stops only for the judge's rulings.
+   */
+  constructor(c: CaseFile, prep: Prep, seed: string, saved?: TrialState, bench?: { chair: CounselStyle }) {
     // The Court of Appeal's justices sit like a jury of three blocs of one.
     c = seatPanel(c);
     this.c = c;
@@ -209,13 +252,20 @@ export class Trial {
       log: [],
       verdict: null,
       conduct: { start: patience[this.player], bullied: 0, overruled: 0 },
+      ...(bench ? { bench: { chair: bench.chair, rulings: [] } } : {}),
     };
     // King's Bench juries: each bloc starts from the opening board.
     if (hasJury(c) || hasPanel(c)) this.state.jury = initJury(c, proof, prep.perks?.includes('jury-reader') && !hasPanel(c) ? TUNING.jury.readerAttention : 0);
     this.emit({ kind: 'phase', text: 'Openings' });
-    // Remembered scenes: the judge or a rival recalls an earlier case.
-    for (const r of c.recall ?? []) if (r.at === 'trial' && this.recalls(r)) for (const id of r.lines) this.line(id);
+    // Remembered scenes: the judge or a rival recalls an earlier case. (Not
+    // from the bench: they are written about the player as counsel.)
+    if (!bench) for (const r of c.recall ?? []) if (r.at === 'trial' && this.recalls(r)) for (const id of r.lines) this.line(id);
     this.state.themes[this.opponent] = chooseOpponentThemes(this, this.rng);
+    if (bench) {
+      // Both tables open on their own: the player hears the openings from the bench.
+      this.state.themes[this.player] = chooseOpponentThemes(this, this.rng, this.player);
+      this.openings();
+    }
     this.run();
   }
 
@@ -418,10 +468,26 @@ export class Trial {
     );
   }
 
+  /** Bench mode: the player is the judge. */
+  get bench(): boolean {
+    return !!this.state.bench;
+  }
+
+  /** Is this side the player, as counsel? Never on the bench, where the player is the judge. */
+  private isYou(party: Party): boolean {
+    return !this.state.bench && party === this.player;
+  }
+
+  /** Who speaks for the court: the case's judge, or the player on the bench (silent, so text only). */
+  get judgeSpeaker(): string {
+    return this.state.bench ? BENCH_SPEAKER : this.c.judge.id;
+  }
+
   /** What the player has to decide now. */
   get prompt(): Prompt {
     const s = this.state;
     if (s.verdict) return 'done';
+    if (s.bench) return s.pending?.ground ? 'ruling' : 'done';
     if (s.pending) return 'objection';
     if (s.question) return 'question';
     if (s.phase === 'opening') return 'themes';
@@ -479,6 +545,11 @@ export class Trial {
         for (const a of this.question?.answers ?? []) out.push({ action: { type: 'answer', id: a.id }, label: a.label, cost: 0, tag: 'answer' });
         break;
       }
+      case 'ruling': {
+        out.push({ action: { type: 'rule', sustain: true }, label: 'Sustained', cost: 0, tag: 'sustain' });
+        out.push({ action: { type: 'rule', sustain: false }, label: 'Overruled', cost: 0, tag: 'overrule' });
+        break;
+      }
       case 'done':
         break;
     }
@@ -497,7 +568,16 @@ export class Trial {
     const s = this.state;
     const p = this.player;
     const prompt = this.prompt;
+    // On the bench the player only rules; counsel play themselves.
+    if (s.bench && action.type !== 'rule') throw new Error('On the bench the judge only rules');
     switch (action.type) {
+      case 'rule': {
+        const pending = s.pending;
+        if (!s.bench || prompt !== 'ruling' || !pending?.ground) throw new Error('No objection to rule on');
+        s.pending = null;
+        this.askResolve(pending, pending.ground, action.sustain);
+        break;
+      }
       case 'themes': {
         if (prompt !== 'themes') throw new Error('Not choosing themes now');
         const ids = [...new Set(action.ids)];
@@ -609,8 +689,8 @@ export class Trial {
         const order: Party[] = this.panel ? ['claim', 'defence'] : ['defence', 'claim'];
         for (const party of order) {
           if (s.closed[party]) continue;
-          if (party === this.player) return this.sync();
-          this.close(party, opponentClosing(this));
+          if (this.isYou(party)) return this.sync();
+          this.close(party, opponentClosing(this, party));
           progressed = true;
           break;
         }
@@ -625,7 +705,7 @@ export class Trial {
           this.startCasePhase(s.phase === 'claim-case' ? 'defence-case' : 'closing');
           continue;
         }
-        if (caller === this.player) return this.sync();
+        if (this.isYou(caller)) return this.sync();
         const next = this.callable(caller)[0] as Witness;
         this.call(caller, next.id);
         continue;
@@ -635,8 +715,8 @@ export class Trial {
         this.finishExam();
         continue;
       }
-      if (examiner === this.player) return this.sync();
-      const move = chooseOpponentAction(this, this.rng);
+      if (this.isYou(examiner)) return this.sync();
+      const move = chooseOpponentAction(this, this.rng, examiner);
       if (move.type === 'finish') {
         this.say(this.speakerFor(examiner), STOCK.noFurther, stockId(this.speakerFor(examiner), 'noFurther'));
         this.finishExam();
@@ -674,8 +754,8 @@ export class Trial {
     for (const party of ['claim', 'defence'] as Party[]) s.ap[party] = budget[party].total;
     // A side with nobody to call: say so before the trial moves on.
     if (n === 0) {
-      const found = this.panel ? 'no fresh evidence was admitted' : caller === this.player ? 'none were found in investigation' : 'it calls no evidence';
-      this.emit({ kind: 'note', text: caller === this.player ? `You have no witnesses to call: ${found}.` : `${this.partyName(caller)} has no witnesses to call: ${found}.` });
+      const found = this.panel ? 'no fresh evidence was admitted' : this.isYou(caller) ? 'none were found in investigation' : 'it calls no evidence';
+      this.emit({ kind: 'note', text: this.isYou(caller) ? `You have no witnesses to call: ${found}.` : `${this.partyName(caller)} has no witnesses to call: ${found}.` });
     }
   }
 
@@ -735,7 +815,7 @@ export class Trial {
         // Say why there's no cross, so it never just vanishes (playtest round 1).
         if (!s.rested[crosser] && s.stand) {
           const who = this.name(s.stand);
-          this.emit({ kind: 'note', text: crosser === this.player ? `No actions left: you can't cross-examine ${who}.` : `${this.partyName(crosser)} has no actions left to cross-examine ${who}.` });
+          this.emit({ kind: 'note', text: this.isYou(crosser) ? `No actions left: you can't cross-examine ${who}.` : `${this.partyName(crosser)} has no actions left to cross-examine ${who}.` });
         }
         s.stand = null;
         s.exam = null;
@@ -754,7 +834,8 @@ export class Trial {
     s.ap[party] = 0;
     s.rested[party] = true;
     this.say(this.speakerFor(party), STOCK.rested(this.partyName(party)), stockId(this.speakerFor(party), STOCK_KEY.rest(this.partyName(party))));
-    this.emit({ kind: 'note', text: `${party === this.player ? 'You rest' : 'Opposing counsel rests'}${banked ? ` (+${banked} patience)` : ''}.` });
+    const who = this.isYou(party) ? 'You rest' : this.state.bench ? `${this.partyName(party)} rests` : 'Opposing counsel rests';
+    this.emit({ kind: 'note', text: `${who}${banked ? ` (+${banked} patience)` : ''}.` });
     // A side that rests mid-examination ends it.
     if (s.stand && this.examiner === party) this.finishExam();
   }
@@ -766,7 +847,7 @@ export class Trial {
     s.recessUsed[party] = true;
     const ws = this.ws(stand);
     ws.composure = Math.min(this.witness(stand).composure, ws.composure + TUNING.recessComposure);
-    this.say(this.c.judge.id, STOCK.recess, stockId(this.c.judge.id, 'recess'));
+    this.judgeSay(STOCK.recess, 'recess');
     this.juryEvent({ kind: 'recess', by: party });
     this.emit({ kind: 'note', text: `${this.name(stand)} steadies (composure ${Math.round(ws.composure)}).` });
   }
@@ -783,7 +864,7 @@ export class Trial {
     if (question) this.line(question);
     const objector = other(asker);
     const pending: Pending = { asker, kind, id };
-    if (objector === this.player) {
+    if (this.isYou(objector)) {
       if (s.ap[objector] >= TUNING.cost.object || this.canRecess(objector)) {
         s.pending = pending;
         return;
@@ -791,7 +872,12 @@ export class Trial {
       this.askResolve(pending, null);
       return;
     }
-    const ground = s.ap[objector] >= TUNING.cost.object ? opponentObjects(this, item.objection, this.rng) : null;
+    const ground = s.ap[objector] >= TUNING.cost.object ? opponentObjects(this, item.objection, this.rng, objector) : null;
+    // On the bench, counsel's objection waits for the player's ruling.
+    if (ground && s.bench) {
+      s.pending = { ...pending, ground };
+      return;
+    }
     this.askResolve(pending, ground);
   }
 
@@ -807,7 +893,12 @@ export class Trial {
     return x;
   }
 
-  private askResolve(pending: Pending, ground: Ground | null): void {
+  /**
+   * Settle a question: rule on the objection to it, if any, then the answer.
+   * `ruling` is the player's call from the bench (true: sustained); in a
+   * career trial the judge rules, and sometimes gets it wrong.
+   */
+  private askResolve(pending: Pending, ground: Ground | null, ruling?: boolean): void {
     const s = this.state;
     const stand = s.stand as string;
     const item = pending.kind === 'testimony' ? this.findTestimony(stand, pending.id) : this.findCross(stand, pending.id);
@@ -818,17 +909,24 @@ export class Trial {
       const speaker = this.speakerFor(objector);
       this.say(speaker, STOCK.object(ground), stockId(speaker, `object.${ground}`));
       const right = item.objection === ground;
-      const judgeErrs = right && this.rng.chance(this.c.judge.errorRate);
-      if (right && !judgeErrs) {
-        this.say(this.c.judge.id, STOCK.sustained, stockId(this.c.judge.id, 'sustained'), 'stern');
-        this.say(this.c.judge.id, REASON.sustained[ground]);
+      // A career judge sometimes overrules a good objection (an appealable
+      // error). On the bench the player's own ruling stands, right or wrong.
+      const bench = s.bench && ruling !== undefined ? s.bench : null;
+      const judgeErrs = bench ? right && !ruling : right && this.rng.chance(this.c.judge.errorRate);
+      const sustain = bench ? (ruling as boolean) : right && !judgeErrs;
+      if (bench) bench.rulings.push({ asker: pending.asker, kind: pending.kind, item: item.id, witness: stand, ground, sustained: sustain, right: sustain === right });
+      if (sustain) {
+        this.judgeSay(STOCK.sustained, 'sustained', 'stern');
+        this.judgeSay(REASON.sustained[ground]);
         this.bumpPatience(objector, TUNING.patience.goodObjection, 'objection sustained');
         ws.used.push(item.id); // struck: it can't be asked again, but a proper version can
         this.emit({ kind: 'ruling', text: 'Sustained' });
+        // The judge kept out a proper question: an error against the side that asked it.
+        if (!right) s.errors.push({ kind: 'bad-objection-sustained', against: pending.asker, ground, item: item.id, witness: stand });
         return;
       }
-      this.say(this.c.judge.id, STOCK.overruled, stockId(this.c.judge.id, 'overruled'));
-      this.say(this.c.judge.id, this.overruleReason(pending.kind, ground, item.objection, judgeErrs));
+      this.judgeSay(STOCK.overruled, 'overruled');
+      this.judgeSay(this.overruleReason(pending.kind, ground, item.objection, judgeErrs));
       this.emit({ kind: 'ruling', text: 'Overruled' });
       if (judgeErrs) {
         s.errors.push({ kind: 'good-objection-overruled', against: objector, ground, item: item.id, witness: stand });
@@ -842,9 +940,9 @@ export class Trial {
     }
     if (pending.kind === 'testimony') this.answerTestimony(pending.asker, stand, item as Testimony);
     else this.answerCross(pending.asker, stand, item as CrossLine);
-    // The side whose witness was just crossed may call a recess.
-    if (pending.kind === 'cross' && pending.asker === this.player && !s.verdict) {
-      const owner = this.opponent;
+    // The side whose witness was just crossed may call a recess (on the bench, either side).
+    if (pending.kind === 'cross' && (pending.asker === this.player || s.bench) && !s.verdict) {
+      const owner = other(pending.asker);
       if (this.canRecess(owner) && opponentRecesses(this)) this.recess(owner);
     }
   }
@@ -1074,7 +1172,7 @@ export class Trial {
     s.phase = 'verdict';
     s.verdict = decideVerdict(this.c, s.proof, s.jury);
     this.emit({ kind: 'phase', text: this.panel ? 'Decision' : 'Verdict' });
-    this.emit({ kind: 'verdict', text: s.verdict.label, speaker: this.c.judge.id });
+    this.emit({ kind: 'verdict', text: s.verdict.label, speaker: this.judgeSpeaker });
     // A split court: the dissenting justice gives their reasons.
     const dissent = s.verdict.panel?.dissent;
     const reasons = dissent ? this.c.panel?.justices.find((j) => j.id === dissent)?.dissent : undefined;
@@ -1175,7 +1273,7 @@ export class Trial {
     // A judge who has run out of patience cuts counsel off for the phase.
     if (s.patience[party] <= 0 && before > 0) {
       s.ap[party] = 0;
-      this.say(this.c.judge.id, STOCK.cutOff, stockId(this.c.judge.id, 'cutOff'), 'angry');
+      this.judgeSay(STOCK.cutOff, 'cutOff', 'angry');
     }
   }
 
@@ -1187,6 +1285,15 @@ export class Trial {
     const l = this.lines.get(id);
     if (!l) throw new Error(`Missing script line "${id}"`);
     this.emit({ kind: 'line', text: l.text, speaker: l.speaker, lineId: l.id, ...(l.emotion ? { emotion: l.emotion } : {}) });
+  }
+
+  /**
+   * The court speaks. A career judge's stock lines carry their voice file
+   * (`key`); on the bench the player is the judge and silent, so text only.
+   */
+  private judgeSay(text: string, key?: string, emotion?: Emotion): void {
+    if (this.state.bench) this.say(BENCH_SPEAKER, text, undefined, emotion);
+    else this.say(this.c.judge.id, text, key ? stockId(this.c.judge.id, key) : undefined, emotion);
   }
 
   private say(speaker: string, text: string, lineId?: string, emotion?: Emotion): void {

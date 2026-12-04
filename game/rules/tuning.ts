@@ -232,6 +232,24 @@ export const TUNING = {
     share: 0.5,
   },
 
+  /** Bench mode: the player as judge (game/rules/bench.ts, docs/BENCH.md). */
+  bench: {
+    /** How the counsel in the player's usual chair prepared: the share of sittings with a planned prep (the rest follow leads at random). */
+    plannedPrep: 0.6,
+    /** Pretrial motions. Each side brings at most one: a motion it has a basis for with this chance, */
+    bringBacked: 0.9,
+    /** one it holds only part of the basis for with this chance, */
+    bringWeak: 0.5,
+    /** and one it holds none of with this chance. */
+    bringBare: 0.15,
+    /** In front of the player's bench, counsel object to a proper question at least this often (an objection the judge should overrule). */
+    frivolous: 0.08,
+    /** The judge bots (tools/bench.ts): the chance each rules right. */
+    bots: { perfect: 1, careful: 0.95, average: 0.75, random: 0.5 },
+    /** A judgment's share of the points: no appeal (or nothing to appeal), upheld with a harmless error noted, overturned. */
+    score: { standing: 1, harmless: 0.6, overturned: 0 },
+  },
+
   /** Record points = difficulty x this x the outcome's weight. */
   pointsPerDifficulty: 10,
   outcomeWeight: {
