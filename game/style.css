@@ -1372,7 +1372,7 @@ html.has-set #app { position: relative; z-index: 1; }
   display: flex;
   flex-direction: column;
 }
-.trial > :not(.stage) { position: relative; z-index: 1; }
+.trial > :not(.stage):not(.drawer) { position: relative; z-index: 1; }
 .stage--set {
   position: fixed;
   inset: 0;
@@ -1417,14 +1417,15 @@ html.has-set #app { position: relative; z-index: 1; }
 .say--phase .say__text { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ll-lilac); min-height: 0; }
 .say--note .say__text, .say--jury .say__text { font-style: italic; color: var(--set-muted); }
 .say--ruling .say__text, .say--verdict .say__text { font-weight: 700; }
-.moves { flex: none; display: grid; gap: 0.45rem; padding: 0.55rem; max-height: 46svh; overflow-y: auto; overscroll-behavior: contain; }
+.moves { flex: none; display: grid; gap: 0.45rem; padding: 0.55rem; max-height: 46svh; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 .moves[hidden] { display: none; }
 .moves__head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.1rem 0.25rem 0; font-size: 0.86rem; }
 .moves__prompt { font-weight: 600; }
 .moves__ap { flex: none; color: var(--set-muted); font-variant-numeric: tabular-nums; }
 .moves__note { margin: -0.2rem 0 0; padding: 0 0.25rem; font-size: 0.8rem; color: var(--set-muted); }
 .moves__list { display: grid; gap: 0.4rem; }
-.moves__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.moves__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.moves__grid .move { padding-inline: 0.65rem; }
 .move {
   display: flex;
   align-items: center;

@@ -1077,7 +1077,7 @@ export class PlayScreen {
         head = 'Object before the answer?';
         note = 'A wrong ground costs patience.';
         const grounds = choices.filter((c) => c.action.type === 'object');
-        if (grounds.length) parts.push(el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move('Object', GROUND_LABEL[c.tag as Ground], `${c.cost} AP`, () => this.act(c.action)))));
+        if (grounds.length) parts.push(el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move(null, GROUND_LABEL[c.tag as Ground], `${c.cost} AP`, () => this.act(c.action), undefined, `Object: ${GROUND_LABEL[c.tag as Ground]}, ${c.cost} AP`))));
         for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceMove(c));
         break;
       }
@@ -1142,11 +1142,11 @@ export class PlayScreen {
   }
 
   /** One move button: a tag chip (Press, Impeach...), the label, the cost. `on` makes it a toggle. */
-  private move(tag: string | null, label: string, cost: string, onClick: () => void, on?: boolean): HTMLButtonElement {
+  private move(tag: string | null, label: string, cost: string, onClick: () => void, on?: boolean, aria?: string): HTMLButtonElement {
     const toggle = on !== undefined;
     const b = el(
       'button',
-      { class: `move${on ? ' move--on' : ''}${toggle ? ' move--pick' : ''}`, type: 'button', ...(toggle ? { 'aria-pressed': on ? 'true' : 'false' } : {}) },
+      { class: `move${on ? ' move--on' : ''}${toggle ? ' move--pick' : ''}`, type: 'button', ...(toggle ? { 'aria-pressed': on ? 'true' : 'false' } : {}), ...(aria ? { 'aria-label': aria } : {}) },
       toggle ? el('span', { class: 'move__check', 'aria-hidden': 'true' }, on ? (tag ?? '✓') : '') : null,
       tag && !toggle ? el('span', { class: `move__tag move__tag--${tag.toLowerCase()}` }, tag) : null,
       el('span', { class: 'move__label' }, label),
