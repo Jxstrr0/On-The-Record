@@ -22,7 +22,7 @@ on:
         options: [preview, full]
         default: preview
       rooms:
-        description: 'what to rebuild: all, or names with spaces between: corner provincial kingsbench appeal office1 office1c office2 office2c office3 office3c office4 mementos cast (the Crown offices use their defence office''s props, so build that office too the first time)'
+        description: 'what to rebuild: all, or names with spaces between: corner provincial kingsbench appeal office1 office1c office2 office2c office3 office3c office4 mementos cast makehuman jurors (cast = the Rocketbox people, makehuman = the MakeHuman people, jurors = every juror; the Crown offices use their defence office''s props, so build that office too the first time)'
         type: string
         default: all
 
@@ -54,7 +54,7 @@ jobs:
         env:
           ROOMS: ${{ inputs.rooms }}
         run: |
-          all="corner provincial kingsbench appeal office1 office1c office2 office2c office3 office3c office4 mementos cast"
+          all="corner provincial kingsbench appeal office1 office1c office2 office2c office3 office3c office4 mementos cast makehuman jurors"
           if [ "$ROOMS" = "all" ]; then want="$all"; else want="$ROOMS"; fi
           for r in $want; do
             case " $all " in *" $r "*) ;; *) echo "::error::unknown room: $r"; exit 1 ;; esac
@@ -111,12 +111,28 @@ jobs:
       - name: npm ci
         run: npm ci --ignore-scripts
 
+      # MakeHuman people need MPFB (MakeHuman's add-on, a build tool only) and
+      # the CC0 asset packs, each pinned and checked by setup_makehuman.py,
+      # plus Pillow inside Blender's own Python.
+      - name: MakeHuman setup
+        if: matrix.room == 'makehuman' || matrix.room == 'jurors'
+        run: |
+          py=$(ls -d ~/blender/"$BLENDER_SERIES"/python/bin/python3.* | head -n 1)
+          "$py" -m ensurepip --upgrade
+          "$py" -m pip install --no-input 'pillow==13.0.0'
+          ~/blender/blender --background --python art/people/setup_makehuman.py
+
       - name: Build ${{ matrix.room }} (${{ inputs.quality }})
         env:
           ROOM: ${{ matrix.room }}
           QUALITY: ${{ inputs.quality }}
         run: |
+          blender() { ~/blender/blender --background --factory-startup --python "$@"; }
           case "$ROOM" in
+            # MakeHuman needs the add-on setup_makehuman.py installed, so no
+            # --factory-startup for it
+            makehuman) ~/blender/blender --background --python art/people/makehuman.py -- --all; exit ;;
+            jurors) blender art/people/build.py -- --jurors && ~/blender/blender --background --python art/people/makehuman.py -- --jurors; exit ;;
             corner) set -- art/court/corner.py --quality "$QUALITY" ;;
             provincial) set -- art/court/provincial.py --quality "$QUALITY" ;;
             kingsbench) set -- art/court/kingsbench.py --quality "$QUALITY" ;;
