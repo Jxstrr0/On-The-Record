@@ -47,14 +47,19 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | Briefings for `d2-06` and `d2-07`, the last of the month's credits (0.43.1.0) | 6 | 773 |
 | Key moments for the rest of stage 2, both stage 2 second-chance files and the first four stage 3 cases (`c3-01a` to `c3-02b`) (0.89.2.0) | 580 | 53,744 |
 | Key moments for the rest of the Crown's stage 3 cases (`c3-03a` to `c3-10b`) (0.89.4.0) | 498 | 59,798 |
+| The rest: the defence's stage 3 cases, the stage 3 second-chance files, stage 4 and the stage 4 second-chance files (0.90.8.0) | 1,215 | about 119,700 |
 
-Recording is going on in play order with December's credits (4 December
-2026): the defence's stage 3 cases (`d3-*`), the stage 3 second-chance files,
-then stage 4, until about 2,000 credits are left. ElevenLabs' Creator plan
-also caps how many lines can be generated in a day (about 1,000; Pro and up
-have no cap), so a big run takes a few days. Every speaker is already cast.
+Every key moment, bark and library take is now recorded (0.90.8.0): 3,019
+files. The last 1,147 went through the regular ElevenLabs API instead of
+Flows, because the Creator plan caps Flows at about 1,000 generations a day.
+`Jxstrr0/longlight-assets` has a by-hand **Voice recorder** workflow
+(`voice-tts.yml`) that reads a `voice-jobs/<name>.json` file and returns
+the mp3s with word timings, with the same voices, `eleven_v4` and mp3
+settings; its key is the `OTR_VOICE_API` secret with its own credit limit.
 Solberg (`c2-04`) was recast to Julie Schneck because her first voice left
-the ElevenLabs library.
+the ElevenLabs library. Ben Liang (`d3-08a`) was recast to Exodus for the same
+reason, and Justice Ivanova (stage 4) to Aurora, because her first voice id
+in the cast list was cut short and never worked.
 
 ## Recording more
 

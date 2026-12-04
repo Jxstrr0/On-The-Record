@@ -33,7 +33,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
-| Voice (key moments, silent player) | Recorded (0.89.4.0): case 1 in full, the shared courtroom library (3 takes a line), the key moments of every stage 2 case and both stage 2 second-chance files, and the Crown's twenty stage 3 cases (`c3-01a` to `c3-10b`), 1,804 files on the asset host. Next in play order: the defence's stage 3 cases (`d3-*`), the stage 3 second chances, then stage 4. ElevenLabs' Creator plan caps generations per day (about 1,000), so recording goes on a day at a time. Plan and how-to: `docs/VOICE.md` |
+| Voice (key moments, silent player) | Recorded in full (0.90.8.0): case 1 in full, the shared courtroom library (3 takes a line), and the key moments of every case and second-chance file in stages 2 to 4, 3,019 files on the asset host. The player stays silent; their voices are cast for later. Plan and how-to: `docs/VOICE.md` |
 | Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0): `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
 
 ## Environment (checked 3 December 2026)
@@ -45,6 +45,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.90.8.0.** Voice: the last 1,215 key-moment files
+  (about 119,700 credits, `eleven_v4`, no overage): the defence's stage 3
+  cases (`d3-*`), the stage 3 second-chance files, stage 4 and its
+  second-chance files. Every key moment in the game is now voiced (3,019
+  files, timings in `public/voice/timings.json`, a credit line each). Most
+  went through the regular ElevenLabs API with a new by-hand Voice recorder
+  workflow in `longlight-assets`, since Flows has a daily cap; same voices,
+  model and mp3 settings, and the word timings match. Ben Liang recast to
+  Exodus (old voice gone from the library) and Justice Ivanova to Aurora
+  (her voice id was broken).
 - **4 December 2026, 0.90.7.0.** Bench mode: bench-only questions for
   stage 4, the last stage. 35 improper questions across 9 of the 10
   stage 4 trials, about 4 rulings a trial, about half to be sustained.
