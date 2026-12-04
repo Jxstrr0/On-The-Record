@@ -5,7 +5,8 @@ from intake to verdict in the province of Northmark. Every verdict goes on
 your record, and your record is your career: junior lawyer, to your own
 firm, to the bench.
 
-**In development.** Nothing is released until 1.0.
+**In development**, and listed on https://longlight.games/ since
+4 December 2026, ahead of 1.0.
 
 ## For Kelbo: editing guide
 
