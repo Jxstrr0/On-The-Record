@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { courtRoom, courtSeats, jurySeats, robedCourt } from '../game/ui/court-stage.ts';
 import { readdirSync } from 'node:fs';
 import type { CaseFile } from '../game/rules/types.ts';
+import type { Casting } from '../game/casting.ts';
 import d1 from '../cases/d1-01-porch-light/case.json';
 import c1 from '../cases/c1-01-bike-rack/case.json';
 import d304 from '../cases/d3-04a-back-lane/case.json';
@@ -43,6 +44,22 @@ describe('courtSeats', () => {
     const seats = courtSeats(defence, everyone(defence), 'player_a');
     expect(seats.find((s) => s.castId === 'bellweather')?.mark).toBe('defence2');
     expect(seats.some((s) => s.mark === 'accused')).toBe(false);
+  });
+
+  it('seats witnesses and the accused in their pool bodies, dressed as themselves', async () => {
+    const c = d304 as unknown as CaseFile;
+    const cast = (await import('../art/people/cast.json')).default as { people: { id: string }[] };
+    const casting = (await import('../public/proof/people/casting.json')).default as unknown as Casting;
+    const people = new Set(cast.people.map((p) => p.id));
+    const seats = courtSeats(c, people, 'player_a', casting);
+    const achebe = seats.find((s) => s.castId === 'achebe');
+    expect(achebe?.mark).toBe('accused');
+    expect(achebe?.person).toBe(casting.achebe!.body);
+    expect(achebe?.look?.top).toBe(casting.achebe!.top);
+    // everyone in the case who takes the stand is in the room
+    for (const w of c.witnesses) expect(seats.some((s) => s.castId === w.id), w.id).toBe(true);
+    // the recurring cast keep their own people
+    expect(seats.find((s) => s.castId === c.judge.id)?.look).toBeUndefined();
   });
 
   it('leaves out anyone without a 3D model', () => {
