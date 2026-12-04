@@ -66,6 +66,11 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   when changing screens; three.js warned of piled-up loaders). Night clerk:
   no "Exactly what Tomasz described" before meeting him, and Marr only
   attacks the knife search once the knife is in evidence.
+- **4 December 2026.** Listed on longlight.games (Kelbo), ahead of 1.0,
+  as the studio's spotlight game: the `noindex` tag is gone from the page,
+  `robots.txt` lets search engines in, and the site's Longlight Passport now
+  reads the stamp through `public/passport-stamp.html`. No version change:
+  nothing in the game changed.
 - **4 December 2026, 0.90.8.0.** Voice: the last 1,215 key-moment files
   (about 119,700 credits, `eleven_v4`, no overage): the defence's stage 3
   cases (`d3-*`), the stage 3 second-chance files, stage 4 and its

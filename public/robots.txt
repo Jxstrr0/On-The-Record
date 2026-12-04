@@ -1,4 +1,4 @@
-# On the Record is unreleased: nothing public until 1.0.
-# Please don't index the work-in-progress builds.
+# On the Record is listed on longlight.games (Kelbo, 4 December 2026),
+# so search engines are welcome.
 User-agent: *
-Disallow: /
+Allow: /
