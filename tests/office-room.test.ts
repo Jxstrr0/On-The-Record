@@ -9,7 +9,12 @@ describe('officeRoom', () => {
     expect(officeRoom('defence', 2)).toBe('office2');
     expect(officeRoom('crown', 2)).toBe('office2c');
     expect(officeRoom('defence', 3)).toBe('office3');
-    expect(officeRoom('crown', 4)).toBe('office3c');
+    expect(officeRoom('crown', 3)).toBe('office3c');
+  });
+
+  it("puts both paths in their own firm's suite in stage 4", () => {
+    expect(officeRoom('defence', 4)).toBe('office4');
+    expect(officeRoom('crown', 4)).toBe('office4');
   });
 
   it('only ever names a room that is built and packed', () => {

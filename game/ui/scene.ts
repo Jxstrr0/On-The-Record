@@ -42,6 +42,9 @@ export interface SceneRequest {
   /** The record wall's frames and the shelf's mementos (only screens that show them need to pass them). */
   record?: Frame[];
   mementos?: string[];
+  /** The firm's name for the reception wall (stage 4). Remembered, so a
+   *  screen that doesn't know it still shows the last one passed. */
+  firm?: string | null;
 }
 
 
@@ -50,6 +53,7 @@ let view: OfficeView | null = null;
 let viewRoom = '';
 let loading: Promise<void> | null = null;
 let wanted: SceneRequest | null = null;
+let firm = '';
 
 /** The 3D set is skipped when 3D scenes are off or the connection asks to save data. */
 function wantsLive(): boolean {
@@ -81,6 +85,8 @@ function lift(req: SceneRequest): [number, number] {
 let dressed = '';
 
 function dress(req: SceneRequest): void {
+  if (req.firm !== undefined) firm = req.firm ?? '';
+  view?.setSign(firm);
   if (!view || (!req.record && !req.mementos)) return;
   const key = JSON.stringify([req.record ?? null, req.mementos ?? null]);
   if (key === dressed) return;

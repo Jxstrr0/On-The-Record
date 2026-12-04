@@ -23,6 +23,8 @@ interface OfficeManifest extends RoomManifest {
   record: { origin: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
   /** Places on the shelves for mementos, filled in order (art/office/mementos.py). */
   mementos?: { file: string; slots: { at: THREE.Vector3Tuple; turn: number }[] };
+  /** Where the firm's name goes on the reception wall (the stage 4 suite only). */
+  sign?: { centre: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
 }
 
 /** One framed result on the record wall. */
@@ -57,6 +59,8 @@ export class OfficeView {
   private disposed = false;
   private frames = new THREE.Group();
   private shelf = new THREE.Group();
+  private sign: THREE.Mesh | null = null;
+  private signText = '';
   private models: Promise<THREE.Object3D | null> | null = null;
   private loaders: ReturnType<typeof makeLoaders> | null = null;
   private dir = '';
@@ -249,6 +253,35 @@ export class OfficeView {
     this.dirty = true;
   }
 
+  /**
+   * Write the firm's name on the reception wall, in bronze letters with
+   * "Barristers & Solicitors" under it. Does nothing in a room with no sign;
+   * an empty name (not chosen yet) leaves the wall bare.
+   */
+  setSign(name: string): void {
+    const spec = this.manifest.sign;
+    const text = name.trim();
+    if (!spec || text === this.signText) return;
+    this.signText = text;
+    if (this.sign) {
+      this.sign.geometry.dispose();
+      const m = this.sign.material as THREE.MeshStandardMaterial;
+      m.map?.dispose();
+      m.dispose();
+      this.scene.remove(this.sign);
+      this.sign = null;
+    }
+    if (text) {
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(spec.width, spec.height), signMaterial(text, spec.width / spec.height));
+      const normal = new THREE.Vector3(...spec.normal);
+      mesh.position.set(...spec.centre).addScaledVector(normal, 0.004);
+      mesh.lookAt(mesh.position.clone().add(normal));
+      this.sign = mesh;
+      this.scene.add(mesh);
+    }
+    this.dirty = true;
+  }
+
   private frameMaterials(f: Frame): THREE.Material[] {
     const w = 512;
     const h = 390;
@@ -361,6 +394,43 @@ export class OfficeView {
     this.renderer.dispose();
     this.el.remove();
   }
+}
+
+/** The firm's name as raised bronze letters: the name as large as fits on
+ *  one line, a rule, and "Barristers & Solicitors" in small capitals. */
+function signMaterial(name: string, aspect: number): THREE.MeshStandardMaterial {
+  const w = 2048;
+  const h = Math.round(w / aspect);
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const g = c.getContext('2d');
+  if (g) {
+    g.textAlign = 'center';
+    g.textBaseline = 'alphabetic';
+    let size = Math.round(h * 0.52);
+    const font = (px: number) => `600 ${px}px "Space Grotesk", system-ui, sans-serif`;
+    g.font = font(size);
+    // shrink a long name to fit the wall
+    while (size > 40 && g.measureText(name).width > w * 0.94) {
+      size -= 4;
+      g.font = font(size);
+    }
+    const base = h * 0.6;
+    // a dark edge under the letters reads as depth on the stone
+    g.fillStyle = 'rgba(40, 28, 16, 0.55)';
+    g.fillText(name, w / 2 + 4, base + 5);
+    g.fillStyle = '#8a6a43';
+    g.fillText(name, w / 2, base);
+    g.fillRect(w * 0.38, h * 0.71, w * 0.24, Math.max(3, h * 0.012));
+    g.font = `500 ${Math.round(h * 0.12)}px "Space Grotesk", system-ui, sans-serif`;
+    if ('letterSpacing' in g) (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${Math.round(h * 0.03)}px`;
+    g.fillText('BARRISTERS & SOLICITORS', w / 2, h * 0.9);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.05, roughness: 0.35, metalness: 0.5 });
 }
 
 /** Centred text, wrapped to a width, at most three lines. */

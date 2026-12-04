@@ -22,7 +22,7 @@ on:
         options: [preview, full]
         default: preview
       rooms:
-        description: 'what to rebuild: all, or names with spaces between: corner provincial kingsbench appeal office1 office1c office2 office2c office3 office3c mementos cast (the Crown offices use their defence office''s props, so build that office too the first time)'
+        description: 'what to rebuild: all, or names with spaces between: corner provincial kingsbench appeal office1 office1c office2 office2c office3 office3c office4 mementos cast (the Crown offices use their defence office''s props, so build that office too the first time)'
         type: string
         default: all
 
@@ -54,7 +54,7 @@ jobs:
         env:
           ROOMS: ${{ inputs.rooms }}
         run: |
-          all="corner provincial kingsbench appeal office1 office1c office2 office2c office3 office3c mementos cast"
+          all="corner provincial kingsbench appeal office1 office1c office2 office2c office3 office3c office4 mementos cast"
           if [ "$ROOMS" = "all" ]; then want="$all"; else want="$ROOMS"; fi
           for r in $want; do
             case " $all " in *" $r "*) ;; *) echo "::error::unknown room: $r"; exit 1 ;; esac
@@ -127,6 +127,7 @@ jobs:
             office2c) set -- art/office/stage2.py --crown --quality "$QUALITY" ;;
             office3) set -- art/office/stage3.py --quality "$QUALITY" ;;
             office3c) set -- art/office/stage3.py --crown --quality "$QUALITY" ;;
+            office4) set -- art/office/stage4.py --quality "$QUALITY" ;;
             mementos) set -- art/office/mementos.py ;;
             cast) set -- art/people/build.py --all ;;
           esac
