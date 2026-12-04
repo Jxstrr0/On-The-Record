@@ -99,5 +99,5 @@ On both paths, Hask's habits have been planted since stage 1. His record so far:
 ## Open (ask Kelbo, a few at a time)
 
 1. ~~Stage 4's shape~~: 8 slots of two clients (Kelbo, 3 December 2026).
-2. Endings: how many, and what decides them (firm health, record, late promotions).
-3. Whether the player names the firm, and whether that name appears on the 3D suite's reception wall.
+2. Endings: built (0.77.0.0) as three, by firm title, with late promotions capping it and the slot 8 client speaking last (`game/rules/ending.ts`, `cases/career/endings.json`, rules in `docs/TRIAL-RULES.md` "The ending"). This is the option recommended to Kelbo on 4 December 2026, waiting on his pick; the other options were four endings by the slot 8 choice, or one ending with a long epilogue.
+3. Firm name: built (0.77.0.0) as a name the player types, shown on the docket and in the ending, never voiced (recommended to Kelbo on 4 December 2026, waiting on his pick). The 3D suite's reception wall can show it once the stage 4 suite is built.

@@ -211,6 +211,14 @@ export const TUNING = {
     maxPrepDays: 2,
   },
 
+  /** Endings (game/rules/ending.ts). */
+  ending: {
+    /** The career's last stage: when it's over, the career ends. */
+    finalStage: 4,
+    /** The highest title each number of late promotions still allows (0 late, 1 late, 2 or more). */
+    capByLate: ['managing', 'named', 'founder'] as const,
+  },
+
   /** Promotion (game/rules/promotion.ts): the share of a stage's possible points needed to move up. */
   promotion: {
     share: 0.5,

@@ -1,0 +1,165 @@
+{
+  "about": "Scenes for the career's ending (game/rules/ending.ts): one for each title the founder's firm reaches at the end of stage 4, by path; a line when late promotions held the ending down; and the slot 8 client's last word, won or lost. {firm} in an epilogue is the firm's name. Line ids are voice file names.",
+  "tiers": {
+    "managing": {
+      "title": "Managing partner",
+      "epilogue": "A year after the last verdict, {firm} takes the whole top floor. The associates you hired argue in the Court of Appeal without you in the room, and win. The record wall in reception has run out of space twice, and nobody will let you take anything down.",
+      "scene": {
+        "defence": [
+          "ending.managing.amadi.01",
+          "ending.managing.amadi.02"
+        ],
+        "crown": [
+          "ending.managing.vance.01",
+          "ending.managing.vance.02"
+        ]
+      }
+    },
+    "named": {
+      "title": "Named partner",
+      "epilogue": "{firm} has grown into the floor below the top. Your name is on the letterhead beside a partner you made, the associates win most of the files you hand them, and on Fridays you still read every transcript yourself.",
+      "scene": {
+        "defence": [
+          "ending.named.amadi.01",
+          "ending.named.amadi.02"
+        ],
+        "crown": [
+          "ending.named.vance.01",
+          "ending.named.vance.02"
+        ]
+      }
+    },
+    "founder": {
+      "title": "Founder",
+      "epilogue": "{firm} is still small: a few rooms, a front desk, files stacked against the window. It pays its rent and its people. The big clients go downtown, and the ones nobody else will take come to you.",
+      "scene": {
+        "defence": [
+          "ending.founder.amadi.01",
+          "ending.founder.amadi.02"
+        ],
+        "crown": [
+          "ending.founder.vance.01",
+          "ending.founder.vance.02"
+        ]
+      }
+    }
+  },
+  "capped": {
+    "defence": [
+      "ending.capped.amadi.01"
+    ],
+    "crown": [
+      "ending.capped.vance.01"
+    ]
+  },
+  "codas": {
+    "s4-08a-the-corner": {
+      "won": [
+        "ending.coda.darnell.01"
+      ],
+      "lost": [
+        "ending.coda.darnell.02"
+      ]
+    },
+    "s4-08b-the-notes": {
+      "won": [
+        "ending.coda.reyes.01"
+      ],
+      "lost": [
+        "ending.coda.reyes.02"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "id": "ending.managing.amadi.01",
+      "speaker": "Celeste Amadi",
+      "text": "I told you to call me first. You didn't, and you were right not to. Managing partner of your own shop. Hugh framed the announcement. Don't tell him I told you."
+    },
+    {
+      "id": "ending.managing.amadi.02",
+      "speaker": "Celeste Amadi",
+      "text": "Here's the last thing I'll teach you. The files that matter now are the ones you give away. Give them to people who'll fight the way you did."
+    },
+    {
+      "id": "ending.managing.vance.01",
+      "speaker": "Margot Vance",
+      "text": "I keep a list of the Crowns who left and came back to beat us. You're at the top of it. Managing partner. Congratulations, and I mean it, mostly."
+    },
+    {
+      "id": "ending.managing.vance.02",
+      "speaker": "Margot Vance",
+      "text": "You disclosed what hurt you when you worked for me. Make sure the people who work for you do the same, even when nobody can make them."
+    },
+    {
+      "id": "ending.named.amadi.01",
+      "speaker": "Celeste Amadi",
+      "text": "Named partner. A real one, with your name on the letterhead and the bills to match. It took me twenty years to get mine. Don't let anyone tell you that's slow."
+    },
+    {
+      "id": "ending.named.amadi.02",
+      "speaker": "Celeste Amadi",
+      "text": "The top floor's still up there. Keep taking the files that scare you, and you'll get to it."
+    },
+    {
+      "id": "ending.named.vance.01",
+      "speaker": "Margot Vance",
+      "text": "Named partner. I saw it in the bar journal and read it twice. My juniors still check their disclosure lists before bed because of you."
+    },
+    {
+      "id": "ending.named.vance.02",
+      "speaker": "Margot Vance",
+      "text": "There's more in you than this, and you know it. Take the hard files. Somebody has to."
+    },
+    {
+      "id": "ending.founder.amadi.01",
+      "speaker": "Celeste Amadi",
+      "text": "A small firm with a good name isn't a consolation prize. Half the lawyers I admire in this city never got bigger than four rooms."
+    },
+    {
+      "id": "ending.founder.amadi.02",
+      "speaker": "Celeste Amadi",
+      "text": "Hugh would tell you it's about the size of the letterhead. Hugh is wrong about a lot of things."
+    },
+    {
+      "id": "ending.founder.vance.01",
+      "speaker": "Margot Vance",
+      "text": "Still a small firm. The defence bar is full of people who never built anything at all."
+    },
+    {
+      "id": "ending.founder.vance.02",
+      "speaker": "Margot Vance",
+      "text": "If you ever want the Crown back, come and see me. I won't hold my breath, and I won't take the offer off the table."
+    },
+    {
+      "id": "ending.capped.amadi.01",
+      "speaker": "Celeste Amadi",
+      "text": "Clients still ask about the years you came up late. They read the same résumés the table did. It isn't fair. It's how this city works."
+    },
+    {
+      "id": "ending.capped.vance.01",
+      "speaker": "Margot Vance",
+      "text": "The firms downtown still ask about the years you were passed over. I tell them what I saw. It doesn't always help."
+    },
+    {
+      "id": "ending.coda.darnell.01",
+      "speaker": "Darnell Penhallow",
+      "text": "I walked the whole length of Tannery Street last week. Nobody looked at me twice. That was all I ever wanted."
+    },
+    {
+      "id": "ending.coda.darnell.02",
+      "speaker": "Darnell Penhallow",
+      "text": "Crake sent the cap to the police, like she said. Maybe one day a court says his name instead of mine. I'm learning to wait."
+    },
+    {
+      "id": "ending.coda.reyes.01",
+      "speaker": "Jordan Reyes",
+      "text": "I wrote to Darnell Penhallow. He wrote back one line: \"Write it all down next time.\" I do. Every word."
+    },
+    {
+      "id": "ending.coda.reyes.02",
+      "speaker": "Jordan Reyes",
+      "text": "I don't wear the uniform anymore. Some nights I read page fourteen and wonder who I'd have been if nobody had handed it to me."
+    }
+  ]
+}

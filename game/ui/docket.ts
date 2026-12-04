@@ -1,7 +1,7 @@
 // The docket: every case on this career's path, stage by stage, with the
 // review at the end of each stage, the second-chance files, stage 3's
-// file choices and junior, stage 4's own firm (focus, hires, firm health),
-// and pack files. Opened from the home screen's
+// file choices and junior, stage 4's own firm (name, focus, hires, firm
+// health), the career's ending once stage 4 is over, and pack files. Opened from the home screen's
 // Continue (game/ui/home.ts), and where a case returns to.
 import type { CareerPath } from '../rules/career.ts';
 import { isChoice, type DocketEntry } from '../rules/docket.ts';
@@ -40,14 +40,33 @@ export interface DocketOptions {
   onChooseMentor: (juniorId: string) => void;
   /** Stage 4: the founder's own firm; null before it opens. */
   firm: FirmView | null;
+  /** The career's ending, once the last stage is over (game/rules/ending.ts); null before. */
+  ending: EndingView | null;
   /** Extra files from packs (DLC). */
   packs: PackSection[];
   /** Back to the home screen. */
   onHome: () => void;
 }
 
+/** The career's ending, as the docket shows it. */
+export interface EndingView {
+  /** The title the career ends on: "Managing partner". */
+  title: string;
+  tier: 'founder' | 'named' | 'managing';
+  /** Late promotions held the ending below what firm health earned. */
+  capped: boolean;
+  /** A paragraph of what became of the firm (not voiced). */
+  epilogue: string;
+  lines: { speaker: string; text: string }[];
+}
+
 /** Stage 4: the founder's own firm, as the docket shows it (game/rules/practice.ts). */
 export interface FirmView {
+  /** The name the founder gave the firm, once given. */
+  name: string | null;
+  /** Longest name allowed, in characters. */
+  nameMax: number;
+  onName: (name: string) => void;
   health: Health;
   /** Firm health needed for the next title, if there is one. */
   nextTitle: { title: string; at: number } | null;
@@ -168,6 +187,27 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         ...sec.entries.map((c) => caseButton(c, '')),
       );
     }
+    if (sec.kind === 'ending') {
+      // The career is over: the title it ends on, what became of the firm, and the last words.
+      const r = sec.review;
+      const e = opts.ending;
+      if (!e) return null;
+      return el(
+        'section',
+        { class: `card result result--${e.tier === 'managing' ? 'win' : e.tier === 'named' ? 'partial' : 'loss'}`, 'aria-labelledby': 'ending-h' },
+        el('p', { class: 'kicker' }, 'The end of your career'),
+        el('h3', { id: 'ending-h' }, e.title),
+        el(
+          'p',
+          { class: 'muted' },
+          `Stage ${r.stage}: ${r.points} of ${r.max} points. Make-or-break: ${r.makeOrBreak.title}, ${OUTCOME_WORD[r.result.outcome]}.`,
+          e.capped ? ' Firm health earned more, but the years you were promoted late held it back.' : '',
+        ),
+        el('p', {}, e.epilogue),
+        el('div', { class: 'talk' }, ...e.lines.map((l) => el('p', { class: 'talk__line' }, el('b', {}, `${l.speaker}: `), l.text))),
+        el('p', { class: 'muted' }, 'Your record stays as it is. You can replay any case for practice, or start a new career from the home screen.'),
+      );
+    }
     const r = sec.review;
     const late = !r.promoted && opts.progress.late.includes(r.stage);
     const why = r.promoted
@@ -216,10 +256,11 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     ? el(
         'section',
         { class: 'stack', 'aria-labelledby': 'firm-h' },
-        el('h2', { class: 'title__docket', id: 'firm-h' }, 'Your firm'),
+        el('h2', { class: 'title__docket', id: 'firm-h' }, firm.name ?? 'Your firm'),
         el(
           'div',
           { class: 'card stack' },
+          firmNameForm(firm),
           el('p', {}, el('b', {}, firm.health.title), ` · firm health ${firm.health.value} of 100`),
           // The bar marks the health the next title needs.
           el(
@@ -264,7 +305,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
                 const b = el(
                   'button',
                   { class: 'card choice', type: 'button' },
-                  el('span', {}, el('b', {}, s.name), ` · ${STAFF_KIND[s.kind]}, ${s.role}`, el('br', {}), `“${firm.staffLine(s.lines[0] ?? '')}”`, el('br', {}), el('span', { class: 'muted' }, s.pitch + same)),
+                  el('span', {}, el('b', {}, s.name), ` · ${s.role.charAt(0).toUpperCase()}${s.role.slice(1)}`, el('br', {}), `“${firm.staffLine(s.lines[0] ?? '')}”`, el('br', {}), el('span', { class: 'muted' }, s.pitch + same)),
                 );
                 b.addEventListener('click', () => {
                   if (window.confirm(`Hire ${s.name}?`)) firm.onHire(firm.hiring!.slotId, s.id);
@@ -346,4 +387,22 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       ),
     ),
   );
+}
+
+/** Name the firm (or rename it). The name shows on the docket and in the ending; voiced lines say "the firm". */
+function firmNameForm(firm: FirmView): HTMLElement {
+  const input = el('input', { id: 'firm-name', type: 'text', maxlength: String(firm.nameMax), autocomplete: 'off', placeholder: 'e.g. Carrow Street Defence' }) as HTMLInputElement;
+  input.value = firm.name ?? '';
+  const form = el(
+    'form',
+    { class: 'firm__name' },
+    el('label', { for: 'firm-name' }, firm.name ? 'Firm name' : 'Name your firm'),
+    input,
+    el('button', { class: 'btn', type: 'submit' }, firm.name ? 'Rename' : 'Save name'),
+  );
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (input.value.trim()) firm.onName(input.value);
+  });
+  return form;
 }
