@@ -49,6 +49,22 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **4 December 2026, 0.99.7.0.** Stage 1 file pairs (Kelbo: alternate
+  cases so replays stay fresh). Slots 2 to 5 of stage 1 now offer two files
+  on each path, like stage 3; the tutorial and the make-or-break stay fixed.
+  Eight new cases: Bhullar (a snowblower off Swapline), Fediuk (a note on
+  the wrong windshield), Lessard v. Beaulac (a photographer who missed the
+  vows) and Redekop (a dog taken back over a fence) for the defence; Varden
+  (voids on a bar till), Strathy (concert tickets sold twice), Kovacs (bear
+  spray on a tow driver) and Hiebert (a lake cottage break-in) for the
+  Crown. Each has bench-only questions and bot win rates close to its
+  partner's. The file the player passes goes to Ruiz or Achterberg, rolled
+  once from the firm seed. Intake scenes and later callbacks that named one
+  file now have a line for its partner (`intake.variants`, `past:<case>`).
+  Old saves keep the files they played. 39 new speakers cast, text only for
+  now; their voice lines come with stage 2's. The bench career now has 40
+  Provincial Court cases.
+
 - **4 December 2026, 0.99.6.0.** More ways to look like yourself (Kelbo:
   neither of the two looks fit him). Ten new player looks from MakeHuman,
   with a real spread of build, height, skin, hair, age and presentation:
@@ -196,7 +212,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 - **4 December 2026, 0.95.0.0.** Bench mode, step 5: the judge's career,
   in the engine. Once a lawyer's career is over, the bench opens in
-  Provincial Court (the 40 stage 1 and 2 cases from both paths), then the
+  Provincial Court (the 32 stage 1 and 2 cases from both paths), then the
   Court of King's Bench (the 51 stage 3 and 4 trials), then the Court of
   Appeal (its cases come in step 6). Promotion uses the career's rules: half
   the points on offer and the court's last case upheld on appeal, or the
