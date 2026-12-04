@@ -154,6 +154,8 @@ The audio lives in `Jxstrr0/longlight-assets` under
 | Room tones and weather (10 loops) | ElevenLabs Sound Effects v3, generated for Longlight Interactive | ElevenLabs terms, paid plan (commercial use) | Made seamless and levelled to -30 LUFS |
 | Sound effects (25: gavel, doors, stamp, jury, rulings, applause and more) | ElevenLabs Sound Effects v3, generated for Longlight Interactive | ElevenLabs terms, paid plan (commercial use) | Trimmed, levelled to -20 LUFS, mono |
 | Music (19 pieces: the theme, four stage themes, three trial beds, stings, three endings, credits, the bench) | ElevenLabs Music v2.5, generated for Longlight Interactive | ElevenLabs terms, paid plan (indie games allowed) | Instrumental; levelled to -18 LUFS with a 2 s fade out |
+| Courtroom crowd (10 reactions and 2 gallery loops: hush, stir, whispers, gasp, sob, outburst, filing out, verdict relief, shock and split) | ElevenLabs Sound Effects v3, generated for Longlight Interactive, 4 December 2026 (career, bench and office extras; Kelbo's cap 45,000 credits) | ElevenLabs terms, paid plan (commercial use) | Shots levelled to -20 LUFS mono, loops seamless at -30 LUFS |
+| Office talk (3 loops: voices through the wall, behind glass, staff in the next room) | ElevenLabs Sound Effects v3, generated for Longlight Interactive, 4 December 2026 (same extras) | ElevenLabs terms, paid plan (commercial use) | Seamless, levelled to -30 LUFS |
 
 ## Voice
 
@@ -3478,6 +3480,31 @@ word timings are here, in `public/voice/timings.json`.
 | bench.defence.rest.defendant (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
 | bench.defence.rest.defendant.t2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
 | bench.defence.rest.defendant.t3 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.calla (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.hennessey (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.kirby (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.lakhani (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.mercredi (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.quaile (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.raman (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.crown.call.sorley (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.arlen (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.ashworth (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.devin (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.dmitri (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.elaine (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.gretchen (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kovach (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kris (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.kuzyk (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.lowry (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.natarajan (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.oakes (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.oskar (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.reyes (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.rutger (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.ruud (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
+| bench.defence.call.shayla (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 4 December 2026 | |
 | career.c1.crake.01 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
 | career.c1.crake.01.t2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 4 December 2026 | |
 | career.c1.crake.01.t3 (crake) | ElevenLabs voice "Claire - E-Learning & Corporate Training", eleven_v4 | 4 December 2026 | |

@@ -227,6 +227,17 @@
         { "word": "Brisebois.", "start": 0.96, "end": 1.92 }
       ]
     },
+    "bench.crown.call.calla": {
+      "voice": "Jennifer - Calm & Professional",
+      "text": "I call Calla Kittredge.",
+      "duration": 1.91,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.24 },
+        { "word": "call", "start": 0.36, "end": 0.48 },
+        { "word": "Calla", "start": 0.64, "end": 0.96 },
+        { "word": "Kittredge.", "start": 1.04, "end": 1.92 }
+      ]
+    },
     "bench.crown.call.corbett": {
       "voice": "Jennifer - Calm & Professional",
       "text": "I call Dwayne Corbett.",
@@ -656,6 +667,18 @@
         { "word": "Haverty.", "start": 0.96, "end": 1.76 }
       ]
     },
+    "bench.crown.call.hennessey": {
+      "voice": "Jennifer - Calm & Professional",
+      "text": "I call Dr. Noreen Hennessey.",
+      "duration": 2.22,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Dr.", "start": 0.48, "end": 0.8 },
+        { "word": "Noreen", "start": 0.88, "end": 1.28 },
+        { "word": "Hennessey.", "start": 1.36, "end": 2.24 }
+      ]
+    },
     "bench.crown.call.holm": {
       "voice": "Jennifer - Calm & Professional",
       "text": "I call Seamus Holm.",
@@ -745,6 +768,18 @@
         { "word": "Kinney.", "start": 0.96, "end": 1.68 }
       ]
     },
+    "bench.crown.call.kirby": {
+      "voice": "Jennifer - Calm & Professional",
+      "text": "I call Dr. Rhiannon Kirby.",
+      "duration": 2.22,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Dr.", "start": 0.48, "end": 0.8 },
+        { "word": "Rhiannon", "start": 0.88, "end": 1.36 },
+        { "word": "Kirby.", "start": 1.44, "end": 2.24 }
+      ]
+    },
     "bench.crown.call.kostecki": {
       "voice": "Jennifer - Calm & Professional",
       "text": "I call Danica Kostecki.",
@@ -799,6 +834,17 @@
         { "word": "call", "start": 0.24, "end": 0.48 },
         { "word": "Pearl", "start": 0.56, "end": 0.88 },
         { "word": "Lacroix.", "start": 0.92, "end": 1.84 }
+      ]
+    },
+    "bench.crown.call.lakhani": {
+      "voice": "Jennifer - Calm & Professional",
+      "text": "I call Ravinder Lakhani.",
+      "duration": 1.91,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Ravinder", "start": 0.48, "end": 0.96 },
+        { "word": "Lakhani.", "start": 1, "end": 1.92 }
       ]
     },
     "bench.crown.call.lasko": {
@@ -913,6 +959,17 @@
         { "word": "call", "start": 0.24, "end": 0.48 },
         { "word": "Arjun", "start": 0.64, "end": 1.04 },
         { "word": "Mehta.", "start": 1.12, "end": 1.84 }
+      ]
+    },
+    "bench.crown.call.mercredi": {
+      "voice": "Jennifer - Calm & Professional",
+      "text": "I call Esther Mercredi.",
+      "duration": 1.91,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.32, "end": 0.48 },
+        { "word": "Esther", "start": 0.56, "end": 0.96 },
+        { "word": "Mercredi.", "start": 1.04, "end": 1.92 }
       ]
     },
     "bench.crown.call.meunier": {
@@ -1175,6 +1232,17 @@
         { "word": "Purcell.", "start": 2.08, "end": 2.96 }
       ]
     },
+    "bench.crown.call.quaile": {
+      "voice": "Jennifer - Calm & Professional",
+      "text": "I call Tierney Quaile.",
+      "duration": 1.75,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.24, "end": 0.48 },
+        { "word": "Tierney", "start": 0.56, "end": 0.96 },
+        { "word": "Quaile.", "start": 1.04, "end": 1.76 }
+      ]
+    },
     "bench.crown.call.quintero": {
       "voice": "Jennifer - Calm & Professional",
       "text": "I call Marisol Quintero.",
@@ -1196,6 +1264,18 @@
         { "word": "Dr.", "start": 0.48, "end": 0.8 },
         { "word": "Farida", "start": 0.88, "end": 1.36 },
         { "word": "Rahimi.", "start": 1.44, "end": 2.32 }
+      ]
+    },
+    "bench.crown.call.raman": {
+      "voice": "Jennifer - Calm & Professional",
+      "text": "I call Dr. Kavita Raman.",
+      "duration": 2.22,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Dr.", "start": 0.48, "end": 0.8 },
+        { "word": "Kavita", "start": 0.88, "end": 1.36 },
+        { "word": "Raman.", "start": 1.44, "end": 2.24 }
       ]
     },
     "bench.crown.call.ramsaran": {
@@ -1409,6 +1489,18 @@
         { "word": "Lieutenant", "start": 0.48, "end": 0.96 },
         { "word": "Margit", "start": 1.04, "end": 1.44 },
         { "word": "Sorensen.", "start": 1.52, "end": 2.48 }
+      ]
+    },
+    "bench.crown.call.sorley": {
+      "voice": "Jennifer - Calm & Professional",
+      "text": "I call Dr. Lisette Sorley.",
+      "duration": 2.22,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Dr.", "start": 0.48, "end": 0.8 },
+        { "word": "Lisette", "start": 0.88, "end": 1.36 },
+        { "word": "Sorley.", "start": 1.44, "end": 2.24 }
       ]
     },
     "bench.crown.call.sutter": {
@@ -2200,6 +2292,17 @@
         { "word": "Arcuri.", "start": 1.04, "end": 2 }
       ]
     },
+    "bench.defence.call.arlen": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Arlen Vandergrift.",
+      "duration": 2.07,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Arlen", "start": 0.56, "end": 0.96 },
+        { "word": "Vandergrift.", "start": 1.04, "end": 2.08 }
+      ]
+    },
     "bench.defence.call.asante": {
       "voice": "Joseph - The Persuasive Closer",
       "text": "I call Prof. Edwin Asante.",
@@ -2210,6 +2313,17 @@
         { "word": "Prof.", "start": 0.4, "end": 0.88 },
         { "word": "Edwin", "start": 1.04, "end": 1.36 },
         { "word": "Asante.", "start": 1.48, "end": 2.32 }
+      ]
+    },
+    "bench.defence.call.ashworth": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Tom Ashworth.",
+      "duration": 1.91,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.24 },
+        { "word": "call", "start": 0.36, "end": 0.48 },
+        { "word": "Tom", "start": 0.64, "end": 0.88 },
+        { "word": "Ashworth.", "start": 1.04, "end": 1.92 }
       ]
     },
     "bench.defence.call.bello": {
@@ -2302,6 +2416,28 @@
         { "word": "Demir.", "start": 1, "end": 1.76 }
       ]
     },
+    "bench.defence.call.devin": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Devin Gorecki.",
+      "duration": 1.75,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Devin", "start": 0.56, "end": 0.8 },
+        { "word": "Gorecki.", "start": 0.88, "end": 1.76 }
+      ]
+    },
+    "bench.defence.call.dmitri": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Dmitri Boychuk.",
+      "duration": 1.91,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Dmitri", "start": 0.48, "end": 0.96 },
+        { "word": "Boychuk.", "start": 1.04, "end": 1.92 }
+      ]
+    },
     "bench.defence.call.duchene": {
       "voice": "Joseph - The Persuasive Closer",
       "text": "I call Marc Duchene.",
@@ -2333,6 +2469,17 @@
         { "word": "call", "start": 0.28, "end": 0.4 },
         { "word": "Marvin", "start": 0.48, "end": 0.8 },
         { "word": "Dyck.", "start": 0.88, "end": 1.68 }
+      ]
+    },
+    "bench.defence.call.elaine": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Elaine Vandergrift.",
+      "duration": 1.99,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Elaine", "start": 0.48, "end": 0.96 },
+        { "word": "Vandergrift.", "start": 1.04, "end": 2 }
       ]
     },
     "bench.defence.call.fairbairn": {
@@ -2400,6 +2547,17 @@
         { "word": "call", "start": 0.32, "end": 0.48 },
         { "word": "Étienne", "start": 0.56, "end": 1.04 },
         { "word": "Gendron.", "start": 1.08, "end": 1.92 }
+      ]
+    },
+    "bench.defence.call.gretchen": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Gretchen Aasen.",
+      "duration": 1.75,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Gretchen", "start": 0.48, "end": 0.96 },
+        { "word": "Aasen.", "start": 1.04, "end": 1.76 }
       ]
     },
     "bench.defence.call.haddad": {
@@ -2536,6 +2694,40 @@
         { "word": "Kostash.", "start": 0.96, "end": 2 }
       ]
     },
+    "bench.defence.call.kovach": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Dr. Imre Kovach.",
+      "duration": 2.3,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Dr.", "start": 0.48, "end": 0.8 },
+        { "word": "Imre", "start": 0.96, "end": 1.28 },
+        { "word": "Kovach.", "start": 1.36, "end": 2.32 }
+      ]
+    },
+    "bench.defence.call.kris": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Kristoffer Aasen.",
+      "duration": 1.91,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Kristoffer", "start": 0.48, "end": 1.04 },
+        { "word": "Aasen.", "start": 1.12, "end": 1.92 }
+      ]
+    },
+    "bench.defence.call.kuzyk": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Walter Kuzyk.",
+      "duration": 1.75,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Walter", "start": 0.56, "end": 0.88 },
+        { "word": "Kuzyk.", "start": 0.96, "end": 1.76 }
+      ]
+    },
     "bench.defence.call.kyla": {
       "voice": "Joseph - The Persuasive Closer",
       "text": "I call Kyla Bouchard.",
@@ -2601,6 +2793,17 @@
         { "word": "call", "start": 0.28, "end": 0.4 },
         { "word": "Paulette", "start": 0.48, "end": 0.88 },
         { "word": "Lindgren.", "start": 0.96, "end": 1.76 }
+      ]
+    },
+    "bench.defence.call.lowry": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Thea Lowry.",
+      "duration": 1.75,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Thea", "start": 0.56, "end": 0.8 },
+        { "word": "Lowry.", "start": 0.88, "end": 1.68 }
       ]
     },
     "bench.defence.call.lusk": {
@@ -2724,6 +2927,18 @@
         { "word": "Nand.", "start": 0.96, "end": 1.76 }
       ]
     },
+    "bench.defence.call.natarajan": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Constable Meera Natarajan.",
+      "duration": 2.54,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Constable", "start": 0.48, "end": 1.04 },
+        { "word": "Meera", "start": 1.2, "end": 1.52 },
+        { "word": "Natarajan.", "start": 1.6, "end": 2.56 }
+      ]
+    },
     "bench.defence.call.nyambura": {
       "voice": "Joseph - The Persuasive Closer",
       "text": "I call Priscilla Nyambura.",
@@ -2758,6 +2973,17 @@
         { "word": "Nyquist.", "start": 1.44, "end": 2.4 }
       ]
     },
+    "bench.defence.call.oakes": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Trish Oakes.",
+      "duration": 1.67,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Trish", "start": 0.48, "end": 0.8 },
+        { "word": "Oakes.", "start": 0.88, "end": 1.68 }
+      ]
+    },
     "bench.defence.call.oduro": {
       "voice": "Joseph - The Persuasive Closer",
       "text": "I call Dr. Verity Oduro.",
@@ -2779,6 +3005,17 @@
         { "word": "call", "start": 0.28, "end": 0.4 },
         { "word": "Opal", "start": 0.56, "end": 0.88 },
         { "word": "Ellwood.", "start": 0.96, "end": 1.84 }
+      ]
+    },
+    "bench.defence.call.oskar": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Oskar Bjornson.",
+      "duration": 1.91,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.32, "end": 0.48 },
+        { "word": "Oskar", "start": 0.64, "end": 0.96 },
+        { "word": "Bjornson.", "start": 1.04, "end": 1.92 }
       ]
     },
     "bench.defence.call.pahl": {
@@ -2825,6 +3062,18 @@
         { "word": "Rasmussen.", "start": 0.96, "end": 2 }
       ]
     },
+    "bench.defence.call.reyes": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Constable Jordan Reyes.",
+      "duration": 2.38,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Constable", "start": 0.48, "end": 1.04 },
+        { "word": "Jordan", "start": 1.12, "end": 1.44 },
+        { "word": "Reyes.", "start": 1.52, "end": 2.4 }
+      ]
+    },
     "bench.defence.call.rhonda": {
       "voice": "Joseph - The Persuasive Closer",
       "text": "I call Rhonda Seaborn.",
@@ -2859,6 +3108,28 @@
         { "word": "Roux.", "start": 0.96, "end": 1.6 }
       ]
     },
+    "bench.defence.call.rutger": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Rutger Gunnarson.",
+      "duration": 1.83,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Rutger", "start": 0.56, "end": 0.88 },
+        { "word": "Gunnarson.", "start": 0.96, "end": 1.84 }
+      ]
+    },
+    "bench.defence.call.ruud": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Denise Ruud.",
+      "duration": 1.75,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.08 },
+        { "word": "call", "start": 0.16, "end": 0.4 },
+        { "word": "Denise", "start": 0.48, "end": 0.88 },
+        { "word": "Ruud.", "start": 0.96, "end": 1.68 }
+      ]
+    },
     "bench.defence.call.sadowski": {
       "voice": "Joseph - The Persuasive Closer",
       "text": "I call Morley Sadowski.",
@@ -2890,6 +3161,17 @@
         { "word": "call", "start": 0.28, "end": 0.4 },
         { "word": "Danny", "start": 0.48, "end": 0.72 },
         { "word": "Seaborn.", "start": 0.88, "end": 1.76 }
+      ]
+    },
+    "bench.defence.call.shayla": {
+      "voice": "Joseph - The Persuasive Closer",
+      "text": "I call Shayla Wilcox.",
+      "duration": 1.91,
+      "words": [
+        { "word": "I", "start": 0, "end": 0.16 },
+        { "word": "call", "start": 0.28, "end": 0.4 },
+        { "word": "Shayla", "start": 0.56, "end": 0.88 },
+        { "word": "Wilcox.", "start": 0.96, "end": 1.92 }
       ]
     },
     "bench.defence.call.solheim": {
