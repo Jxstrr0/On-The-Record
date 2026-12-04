@@ -806,16 +806,21 @@ export class PlayScreen {
         const d = moved.proof[i.id];
         // The change shows beside the number while the line that caused it plays.
         const delta = d ? el('span', { class: `delta ${helps(t, d) ? 'delta--good' : 'delta--bad'}`, 'aria-hidden': 'true' }, signed(d)) : '';
+        // Name, meter, number, change: one row each on a phone, a small card
+        // each on a PC (style.css, "the issue strip"). The change has its own
+        // slot, so it never sits on top of a name or a number.
         return el(
           'div',
           { class: `strip__item issue${proved ? ' issue--proved' : ' issue--doubt'}${d ? ' strip__item--moved' : ''}` },
-          el('span', { class: 'strip__top' }, el('span', { class: 'strip__name' }, i.name), el('span', { class: 'strip__val' }, delta, proved ? `${shown} ✓` : String(shown))),
+          el('span', { class: 'strip__name', title: i.name }, i.name),
           el(
             'span',
             { class: 'meter meter--strip', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(shown), 'aria-label': `${i.name}: ${shown} of the ${bar} needed, ${long}` },
             el('span', { class: 'meter__fill', style: `width:${p}%` }),
             el('span', { class: 'meter__bar', style: `left:${bar}%` }),
           ),
+          el('span', { class: 'strip__val' }, proved ? `${shown} ✓` : String(shown)),
+          el('span', { class: 'strip__delta' }, delta),
         );
       }),
     );
