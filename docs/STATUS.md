@@ -15,7 +15,7 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0; the courtroom uses them next). Next: seat them in court, new faces from MakeHuman (Kelbo, 4 December), the Court of Appeal room, the stage 4 office |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). Next: new faces from MakeHuman (Kelbo, 4 December), the Court of Appeal room, the stage 4 office |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -43,6 +43,12 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.81.1.0.** The courtroom seats the shared-pool
+  people: every witness takes the stand and the accused sits in the dock
+  (or a civil client at counsel's table) in their own pool body and
+  colours, in both the Provincial Court and King's Bench. `courtSeats`
+  reads `people/casting.json`; the recurring cast keep their own people.
 
 - **4 December 2026, 0.81.0.0.** Menus over 3D: the trial. The courtroom
   fills the screen; each line plays as a subtitle with a nameplate while the

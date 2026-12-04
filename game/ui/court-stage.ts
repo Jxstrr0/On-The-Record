@@ -11,6 +11,8 @@
 import type { Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile } from '../rules/types.ts';
 import { el } from './dom.ts';
+import { partyInCourt, type Casting } from '../casting.ts';
+import type { Look } from '../render/person.ts';
 import { voiceKey } from '../voice/lines.ts';
 import { preset } from '../voice/player.ts';
 
@@ -20,6 +22,8 @@ export interface Seat {
   castId: string;
   person: string;
   mark: string;
+  /** a pool body's clothes and hair for this character (game/casting.ts) */
+  look?: Look;
 }
 
 /** localStorage key for the 3D view switch ("off" to hide it); the same
@@ -77,8 +81,15 @@ export function jurySeats(c: CaseFile): Map<string, string[]> {
  *  counsel), the clerk and sheriff, and every
  *  witness waiting to be called. Only people with a 3D model are seated;
  *  the rest are heard, not seen. */
-export function courtSeats(c: CaseFile, people: Set<string>, look: string): Seat[] {
+export function courtSeats(c: CaseFile, people: Set<string>, look: string, casting: Casting = {}): Seat[] {
   const person = (id: string) => (id === 'player' ? look : id);
+  // A witness, accused or client without their own person borrows a pool
+  // body, dressed in their own colours (art/people/casting.json).
+  const cast = (castId: string, mark: string): Seat => {
+    const pool = casting[castId];
+    if (people.has(castId) || !pool) return { castId, person: castId, mark };
+    return { castId, person: pool.body, mark, look: { top: pool.top, bottom: pool.bottom, hair: pool.hair } };
+  };
   const crown = c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent;
   const defence = c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player;
   const seats: Seat[] = [
@@ -88,18 +99,12 @@ export function courtSeats(c: CaseFile, people: Set<string>, look: string): Seat
     { castId: '_clerk', person: 'clerk', mark: 'clerk' },
     { castId: '_sheriff', person: 'sheriff', mark: 'sheriff' },
   ];
-  const free = (m: { id: string }) => !seats.some((s) => s.castId === m.id);
-  if (c.kind === 'civil') {
-    // a civil client sits beside their counsel, at the second chair
-    const client = c.cast.find((m) => /\byour client\b|^the defendant\b/i.test(m.role) && free(m));
-    if (client) seats.push({ castId: client.id, person: client.id, mark: c.playerParty === 'claim' ? 'crown2' : 'defence2' });
-  } else {
-    // the accused: named so on the Crown path, "your client" on the defence path
-    const accused = c.cast.find((m) => /\baccused\b/i.test(m.role) && free(m)) ?? c.cast.find((m) => /^your client\b/i.test(m.role) && free(m));
-    if (accused) seats.push({ castId: accused.id, person: accused.id, mark: 'accused' });
-  }
+  // the accused in the dock, or a civil client beside their counsel at the
+  // second chair (who counts: partyInCourt)
+  const party = partyInCourt(c, (id) => seats.some((s) => s.castId === id));
+  if (party) seats.push(cast(party.id, party.civil ? (c.playerParty === 'claim' ? 'crown2' : 'defence2') : 'accused'));
   for (const w of c.witnesses) {
-    if (!seats.some((s) => s.castId === w.id)) seats.push({ castId: w.id, person: w.id, mark: 'witness' });
+    if (!seats.some((s) => s.castId === w.id)) seats.push(cast(w.id, 'witness'));
   }
   // the twelve in the jury box (juror01 to juror12 in cast.json)
   for (const ids of jurySeats(c).values()) {
@@ -183,9 +188,14 @@ export class CourtStage {
     this.el.classList.add('stage--loading');
     try {
       const base = import.meta.env.BASE_URL;
-      const [{ CourtView }, cast] = await Promise.all([
+      const [{ CourtView }, cast, casting] = await Promise.all([
         import('../render/court.ts'),
         fetch(`${base}proof/people/cast.json`).then((r) => r.json() as Promise<{ people: { id: string }[] }>),
+        // who plays each witness from the shared pool; without it they just
+        // aren't shown
+        fetch(`${base}proof/people/casting.json`)
+          .then((r) => r.json() as Promise<Casting>)
+          .catch(() => ({}) as Casting),
       ]);
       const people = new Set(cast.people.map((p) => p.id));
       const c = this.c;
@@ -193,7 +203,7 @@ export class CourtStage {
         base,
         room: courtRoom(c),
         robed: robedCourt(courtRoom(c)),
-        seats: courtSeats(c, people, stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a'),
+        seats: courtSeats(c, people, stored(LOOK_KEY) === 'player_b' ? 'player_b' : 'player_a', casting),
         judge: c.judge.id,
         counsel: {
           crown: c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent,

@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { VOICE_HOST } from '../voice/lines.ts';
 import { voiceVolume } from '../settings.ts';
 import type { Emotion } from '../rules/types.ts';
-import { Person, type Reaction } from './person.ts';
+import { Person, type Look, type Reaction } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { visemeTrack, type WordTiming } from './visemes.ts';
 
@@ -24,6 +24,8 @@ export interface Seat {
   castId: string;
   person: string;
   mark: string;
+  /** a pool body's clothes and hair for this character */
+  look?: Look;
 }
 
 export interface CourtOptions {
@@ -127,7 +129,7 @@ export class CourtView {
     if (have) return have;
     const seat = this.seats.get(castId);
     if (!seat) return Promise.resolve(null);
-    const p = Person.load(this.loaders.loader, `${this.opts.base}proof/`, seat.person)
+    const p = Person.load(this.loaders.loader, `${this.opts.base}proof/`, seat.person, seat.look)
       .then((person) => {
         if (this.disposed) {
           person.dispose();
