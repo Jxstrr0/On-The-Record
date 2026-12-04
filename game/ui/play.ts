@@ -6,7 +6,7 @@
 import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
-import { outcomeScene, threshold } from '../rules/verdict.ts';
+import { outcomeScene, recordPoints, threshold } from '../rules/verdict.ts';
 import { attentionWord, leanWord } from '../rules/jury.ts';
 import type { Action, Choice, Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
@@ -16,6 +16,7 @@ import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/
 import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
 import { voiceButton } from '../voice/player.ts';
+import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, type Moved } from './scores.ts';
 import { setScene } from './scene.ts';
 import { subtitles, type TalkLine } from './talk.ts';
 import type { CareerPath } from '../rules/career.ts';
@@ -35,6 +36,10 @@ export class PlayScreen {
   private picks = new Set<string>();
   /** The trial: the event in the subtitle box, the drawer open, and whether the verdict is still playing in court. */
   private shown: TrialEvent | null = null;
+  /** Log entries the player has seen play (the scores on screen stand there),
+   *  and where the event showing now started revealing (its changes since). */
+  private revealed = 0;
+  private freshFrom = 0;
   private drawer: 'record' | 'board' | 'log' | null = null;
   private holdTrial = false;
   /** Set when this playthrough put the case on the career record. */
@@ -487,7 +492,7 @@ export class PlayScreen {
           el('p', { class: 'kicker' }, c.kind === 'civil' ? 'The other side offers to settle' : c.playerParty === 'defence' ? 'The Crown makes an offer' : 'The defence offers a plea'),
           el('h2', { class: 'offer-card__title' }, offer.label),
           el('p', { class: 'offer-card__terms' }, offer.terms),
-          el('p', { class: 'offer-card__note' }, `Taking it counts as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`),
+          el('p', { class: 'offer-card__note' }, `Taking it counts as a partial result: ${recordPoints(c.difficulty, 'partial')} record points, against ${recordPoints(c.difficulty, 'win')} for a win at trial or 0 for a loss.`),
           offer.lines?.length
             ? this.button('Hear it again', () => {
                 this.scene = { lines: offer.lines ?? [], then: 'stay', at: 0, label: 'Back to the offer' };
@@ -627,7 +632,7 @@ export class PlayScreen {
       }, 'btn btn--primary', { disabled: !ready });
       const withdraw = this.run.canWithdraw()
         ? this.button('Withdraw the charge instead', () => {
-            if (!window.confirm(`Withdraw the charge? The case ends here as a partial result (${Math.round(TUNING.outcomeWeight.partial * 100)}% of the points).`)) return;
+            if (!window.confirm(`Withdraw the charge? The case ends here as a partial result: ${recordPoints(this.c.difficulty, 'partial')} record points, against ${recordPoints(this.c.difficulty, 'win')} for a win at trial.`)) return;
             this.run.withdraw();
             this.render();
           }, 'folder__link sheet__withdraw')
@@ -691,10 +696,7 @@ export class PlayScreen {
     if (!this.trialUi || !this.trialUi.page.isConnected) this.buildTrial(t);
     const ui = this.trialUi!;
     ui.sub.textContent = this.trialStep(t);
-    const patience = Math.round(t.state.patience[t.player]);
-    ui.pill.textContent = `Patience ${patience}`;
-    ui.pill.setAttribute('aria-label', `${t.panel ? "The bench's" : "The judge's"} patience with you: ${patience}`);
-    this.drawStrip(ui.strip, t);
+    this.drawScores(t);
     this.drawTools(ui.tools, t);
     this.stage?.follow(t);
     this.drawMoves(t);
@@ -710,6 +712,8 @@ export class PlayScreen {
     let from = 0;
     if (started) for (let i = log.length - 1; i >= 0; i--) if (log[i]?.kind === 'line') { from = i; break; }
     stage.begin(t, from);
+    this.revealed = from;
+    this.freshFrom = from;
     this.shown = null;
     this.drawer = null;
     const hud = this.hud('', '');
@@ -736,13 +740,22 @@ export class PlayScreen {
   private courtStage(): CourtStage {
     this.stage?.close();
     this.stage = new CourtStage(this.c, {
-      onShow: (e) => {
+      onShow: (e, upTo) => {
         this.shown = e;
+        this.freshFrom = this.revealed;
+        this.revealed = upTo;
+        this.drawScores(this.run.trial);
         this.drawSay();
       },
       onIdle: () => {
+        // Anything left after the last line (rare) shows with it.
+        const t = this.run.trial;
+        if (this.revealed < t.state.log.length) {
+          this.revealed = t.state.log.length;
+          this.drawScores(t);
+        }
         this.drawSay();
-        this.drawMoves(this.run.trial);
+        this.drawMoves(t);
       },
       // On a phone the panels cover the bottom: the speaker sits higher.
       lift: () => (window.innerHeight > window.innerWidth * 1.1 ? 0.5 : 0),
@@ -759,20 +772,44 @@ export class PlayScreen {
     return phase;
   }
 
-  /** The issues as a slim strip: name, how far it's proved, and the line it must reach. */
-  private drawStrip(node: HTMLElement, t: Trial): void {
+  /** What moved while the event on screen played (its proof and the player's patience). */
+  private fresh(t: Trial): Moved {
+    return movedIn(t, this.freshFrom, this.revealed);
+  }
+
+  /** The issue strip and the patience pill, as they stood at the line that's showing. */
+  private drawScores(t: Trial): void {
+    const ui = this.trialUi;
+    if (!ui) return;
+    const moved = this.fresh(t);
+    const patience = Math.round(patienceAt(t, t.player, this.revealed));
+    const change = moved.patience.reduce((sum, m) => sum + m.delta, 0);
+    const who = t.panel ? "The bench's" : "The judge's";
+    ui.pill.replaceChildren(
+      `Patience ${patience}`,
+      change ? el('span', { class: `delta ${change > 0 ? 'delta--good' : 'delta--bad'}`, 'aria-hidden': 'true' }, signed(change)) : '',
+    );
+    ui.pill.setAttribute('aria-label', `${who} patience with you: ${patience}${change ? ` (${signed(change)})` : ''}`);
+    this.drawStrip(ui.strip, t, proofAt(t, this.revealed), moved);
+  }
+
+  /** The issues as a slim strip: name, how far it's proved, the line it must reach, and what just moved it. */
+  private drawStrip(node: HTMLElement, t: Trial, proof: Record<string, number>, moved: Moved): void {
     const bar = threshold(this.c);
     const appeal = !!t.panel;
     node.replaceChildren(
       ...this.c.issues.map((i) => {
-        const p = t.state.proof[i.id] ?? 0;
+        const p = proof[i.id] ?? 0;
         const proved = p >= bar;
         const shown = Math.floor(p);
         const long = appeal ? (proved ? 'made out' : 'not made out') : proved ? 'proved' : 'reasonable doubt';
+        const d = moved.proof[i.id];
+        // The change shows beside the number while the line that caused it plays.
+        const delta = d ? el('span', { class: `delta ${helps(t, d) ? 'delta--good' : 'delta--bad'}`, 'aria-hidden': 'true' }, signed(d)) : '';
         return el(
           'div',
-          { class: `strip__item issue${proved ? ' issue--proved' : ' issue--doubt'}` },
-          el('span', { class: 'strip__top' }, el('span', { class: 'strip__name' }, i.name), el('span', { class: 'strip__val' }, proved ? `${shown} ✓` : String(shown))),
+          { class: `strip__item issue${proved ? ' issue--proved' : ' issue--doubt'}${d ? ' strip__item--moved' : ''}` },
+          el('span', { class: 'strip__top' }, el('span', { class: 'strip__name' }, i.name), el('span', { class: 'strip__val' }, delta, proved ? `${shown} ✓` : String(shown))),
           el(
             'span',
             { class: 'meter meter--strip', role: 'meter', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(shown), 'aria-label': `${i.name}: ${shown} of the ${bar} needed, ${long}` },
@@ -856,6 +893,10 @@ export class PlayScreen {
     const plate =
       e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'ruling' ? (t => (t.panel ? 'The court' : this.name(this.c.judge.id)))(this.run.trial) : e.kind === 'jury' ? 'The jury' : '';
     const text = el('p', { class: 'say__text', 'aria-live': 'polite' }, e.text);
+    // A new part of the trial: how many actions it brings, and why.
+    const t = this.run.trial;
+    const budget = e.kind === 'phase' ? e.budget?.[t.player] : undefined;
+    const fresh = budget ? el('p', { class: 'say__budget' }, budgetWords(budget, e.text === 'Closing arguments' || e.text === 'Submissions', !!t.panel)) : '';
     const next = el('button', { class: 'say__next', type: 'button' }, 'Next ›');
     const skip = el('button', { class: 'say__tool', type: 'button' }, 'Skip to my move');
     next.addEventListener('click', () => this.stage?.skip());
@@ -868,10 +909,33 @@ export class PlayScreen {
     node.replaceChildren(
       el('span', { class: `say__name${me ? ' say__name--me' : ''}` }, plate),
       text,
+      fresh,
+      this.scoreChips(t),
       el('div', { class: 'say__bar' }, voice ?? '', log, busy ? skip : '', el('span', { class: 'say__actions' }, busy ? next : '')),
     );
     // Keep the keyboard on Next while lines play.
     if (busy && node.contains(document.activeElement)) next.focus();
+  }
+
+  /**
+   * What the line on screen just changed, as chips under it: "Identity +6 ·
+   * good for you", "Patience −5 · objection overruled". The arrow says which
+   * way the meter went, the words say whether that helps you, so colour is
+   * never the only sign.
+   */
+  private scoreChips(t: Trial): HTMLElement | '' {
+    const moved = this.fresh(t);
+    const chips: HTMLElement[] = [];
+    for (const i of this.c.issues) {
+      const d = moved.proof[i.id];
+      if (!d) continue;
+      const good = helps(t, d);
+      chips.push(el('span', { class: `score ${good ? 'score--good' : 'score--bad'}` }, el('b', {}, `${d > 0 ? '▲' : '▼'} ${i.name} ${signed(d)}`), good ? ' · good for you' : ' · bad for you'));
+    }
+    for (const m of moved.patience) {
+      chips.push(el('span', { class: `score ${m.delta > 0 ? 'score--good' : 'score--bad'}` }, el('b', {}, `Patience ${signed(m.delta)}`), ` · ${m.why}`));
+    }
+    return chips.length ? el('div', { class: 'say__chips', role: 'status' }, ...chips) : '';
   }
 
   private drawBoard(node: HTMLElement, t: Trial): void {
@@ -916,11 +980,49 @@ export class PlayScreen {
       el(
         'p',
         { class: 'board__stats' },
-        el('span', {}, `Your AP ${Math.max(0, s.ap[me])}`),
-        el('span', {}, `Their AP ${Math.max(0, s.ap[t.opponent])}`),
+        el('span', {}, `Your actions ${Math.max(0, s.ap[me])}`),
+        el('span', {}, `Theirs ${Math.max(0, s.ap[t.opponent])}`),
         el('span', {}, `${appeal ? "The bench's" : "Judge's"} patience ${Math.round(s.patience[me])}`),
       ),
       el('p', { class: 'board__goal' }, goal),
+      this.howScoresWork(t),
+    );
+  }
+
+  /** The four numbers in plain words: what each is, what moves it, how they add up. */
+  private howScoresWork(t: Trial): HTMLElement {
+    const bar = threshold(this.c);
+    const appeal = !!t.panel;
+    const judge = appeal ? 'the bench' : 'the judge';
+    const claim = appeal ? 'the appellant' : this.c.kind === 'criminal' ? 'the Crown' : 'the plaintiff';
+    const want = t.player === 'claim' ? `you want them at ${bar} or more` : `you want them kept under ${bar}`;
+    const step = TUNING.ap.patienceStep;
+    const d = this.c.difficulty;
+    const item = (name: string, text: string) => el('div', { class: 'how__item' }, el('dt', {}, name), el('dd', {}, text));
+    return el(
+      'section',
+      { class: 'how', 'aria-label': 'How the numbers work' },
+      el('h3', { class: 'how__title' }, 'How the numbers work'),
+      el(
+        'dl',
+        { class: 'how__list' },
+        item(
+          'Actions',
+          `Every move costs actions; the cost is on its button. Each part of the trial (each side's case, then closing) starts with a fresh set for each side: a base amount, more for every witness in that part, and 1 more or less for each ${step} points ${judge}'s patience is above or below 50. Left-over actions don't carry into the next part; resting early turns them into patience.`,
+        ),
+        item(
+          appeal ? 'Grounds' : 'Issues',
+          `Each meter shows how far ${claim} has made out that ${appeal ? 'ground' : 'issue'}, from 0 to 100, and the mark is the ${bar} it must reach: ${want}. Answers, exhibits, objections and closing arguments move them, and each change shows under the line that caused it.`,
+        ),
+        item(
+          'Patience',
+          `How ${judge} feels about you, from 0 to 100. Sustained objections and resting early raise it; overruled objections, questions that go nowhere, bullying a witness and points that aren't on the record lower it. It changes how many actions you get at the start of each part.`,
+        ),
+        item(
+          'Record points',
+          `Only the result earns them: ${recordPoints(d, 'win')} for a win on this case, ${recordPoints(d, 'partial')} for a partial result (a deal counts as one), 0 for a loss. They add up across each stage of your career, and half a stage's possible points, plus a win in its make-or-break case, earns the promotion.`,
+        ),
+      ),
     );
   }
 
@@ -1073,7 +1175,7 @@ export class PlayScreen {
         head = 'Object before the answer?';
         note = 'A wrong ground costs patience.';
         const grounds = choices.filter((c) => c.action.type === 'object');
-        if (grounds.length) parts.push(el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move(null, GROUND_LABEL[c.tag as Ground], `${c.cost} AP`, () => this.act(c.action), undefined, `Object: ${GROUND_LABEL[c.tag as Ground]}, ${c.cost} AP`))));
+        if (grounds.length) parts.push(el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move(null, GROUND_LABEL[c.tag as Ground], cost(c.cost), () => this.act(c.action), undefined, `Object: ${GROUND_LABEL[c.tag as Ground]}, ${cost(c.cost)}`))));
         for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceMove(c));
         break;
       }
@@ -1095,7 +1197,8 @@ export class PlayScreen {
         break;
       }
       case 'closing': {
-        head = t.panel ? `Submissions: up to ${ap} points, in order` : `Closing: pick up to ${ap} points`;
+        // "Arguments", not "points": record points are something else.
+        head = t.panel ? `Submissions: up to ${ap}, in order (1 action each)` : `Closing: pick up to ${plural(ap, 'argument', 'arguments')} (1 action each)`;
         note = t.panel ? 'A justice may stop you with a question. Only what the record supports lands.' : "Only what's on the record lands; the rest backfires.";
         for (const c of choices) {
           const id = (c.action as { ids: string[] }).ids[0] as string;
@@ -1109,7 +1212,7 @@ export class PlayScreen {
             }, on),
           );
         }
-        parts.push(this.button(t.panel ? 'Make your submissions' : `Close (${this.picks.size} point${this.picks.size === 1 ? '' : 's'})`, () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary'));
+        parts.push(this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary'));
         break;
       }
       case 'done':
@@ -1123,10 +1226,36 @@ export class PlayScreen {
         break;
     }
     node.replaceChildren(
-      el('div', { class: 'moves__head' }, el('span', { class: 'moves__prompt' }, head), prompt !== 'done' ? el('span', { class: 'moves__ap' }, `Your AP ${ap}`) : ''),
+      el('div', { class: 'moves__head' }, el('span', { class: 'moves__prompt' }, head), prompt !== 'done' && prompt !== 'themes' ? this.actionsMeter(t) : ''),
       note ? el('p', { class: 'moves__note' }, note) : '',
       el('div', { class: 'moves__list' }, ...parts.filter((p): p is HTMLElement => !!p)),
     );
+  }
+
+  /** The player's actions this part, as dots: filled ones are left, hollow ones spent. Tap for how they work. */
+  private lastActions: { phase: number; left: number } | null = null;
+
+  private actionsMeter(t: Trial): HTMLElement {
+    const left = Math.max(0, t.state.ap[t.player]);
+    const total = Math.max(left, budgetNow(t)?.total ?? left);
+    // Spent since the last move in this part: those dots fade out.
+    const phase = t.state.log.reduce((n, e, i) => (e.kind === 'phase' ? i : n), -1);
+    const before = this.lastActions && this.lastActions.phase === phase ? this.lastActions.left : left;
+    this.lastActions = { phase, left };
+    const dots = el(
+      'span',
+      { class: 'actions__dots', 'aria-hidden': 'true' },
+      ...Array.from({ length: Math.min(total, 16) }, (_, i) => el('i', { class: i < left ? 'on' : i < before ? 'spent' : '' })),
+    );
+    const b = el(
+      'button',
+      { class: 'actions', type: 'button', 'aria-label': `Actions: ${left} of ${total} left for this part of the trial. How actions work` },
+      el('span', { class: 'actions__label' }, 'Actions'),
+      dots,
+      el('span', { class: 'actions__count' }, `${left} left`),
+    );
+    b.addEventListener('click', () => this.openDrawer('board'));
+    return b;
   }
 
   /** A witness's composure and credibility, for the moves' note. */
@@ -1160,7 +1289,7 @@ export class PlayScreen {
       return b;
     }
     const tag = c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
-    return this.move(tag, c.label, c.cost ? `${c.cost} AP` : '', () => this.act(c.action));
+    return this.move(tag, c.label, c.cost ? cost(c.cost) : '', () => this.act(c.action));
   }
 
   private recordList(t: Trial): HTMLElement {
@@ -1188,11 +1317,32 @@ export class PlayScreen {
   /** The result page showing (0 the verdict, 1 how it landed, 2 what they said). */
   private resultPage = 0;
 
+  /**
+   * What this case could have been worth, with the one you got marked:
+   * "Win 20 · Partial 8 · Loss 0". Record points are the only score that
+   * lasts past the courtroom, so the result says where they come from.
+   */
+  private pointsScale(outcome: 'win' | 'partial' | 'loss', via: string, points: number): HTMLElement {
+    const d = this.c.difficulty;
+    const appealWin = via === 'appeal';
+    const steps: [string, number, boolean][] = [
+      [appealWin ? 'Appeal win' : 'Win', recordPoints(d, appealWin ? 'appealWin' : 'win'), outcome === 'win'],
+      ['Partial', recordPoints(d, 'partial'), outcome === 'partial'],
+      ['Loss', 0, outcome === 'loss'],
+    ];
+    const got = steps.find((x) => x[2]);
+    return el(
+      'p',
+      { class: 'points-scale', 'aria-label': `${got?.[0] ?? ''}: ${points} record points. This case paid ${steps.map(([n, p]) => `${n.toLowerCase()} ${p}`).join(', ')}.` },
+      el('span', { class: 'points-scale__label', 'aria-hidden': 'true' }, 'Record points'),
+      ...steps.map(([name, pts, on]) => el('span', { class: `points-scale__step${on ? ' points-scale__step--got' : ''}`, 'aria-hidden': 'true' }, `${name} ${pts}`, on ? ' ✓' : '')),
+    );
+  }
+
   private renderResult(): void {
     const s = this.run.state;
     const r = s.result;
     if (!r) return;
-    const outcomeLabel = { win: 'Win', partial: 'Partial', loss: 'Loss' }[r.outcome];
     // The first finish of a case goes on the career record; replays are practice.
     const career = loadCareer();
     if (!onRecord(career, this.c.id)) {
@@ -1218,13 +1368,13 @@ export class PlayScreen {
     // ---- page 1: the verdict ----
     const kicker =
       r.via === 'deal' ? 'The deal' : r.via !== 'trial' ? 'Withdrawn' : appeal ? `Court of Appeal · ${this.name(this.c.judge.id)} presiding` : verdict?.jury ? 'Verdict · the jury' : `Verdict · ${this.name(this.c.judge.id)}`;
-    const recordNote = this.counted ? 'Added to your record.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
+    const recordNote = this.counted ? 'Added to your record. Stage totals decide promotions.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
     const first = el(
       'div',
       { class: 'verdict__page verdict__page--0' },
       el('p', { class: 'kicker' }, kicker),
       el('p', { class: `stamp stamp--${r.outcome}${r.label.length > 22 ? ' stamp--long' : ''}` }, r.label.replace(/[.!]$/, '')),
-      el('p', { class: 'verdict__outcome' }, `${outcomeLabel} · ${r.points} record points`),
+      this.pointsScale(r.outcome, r.via, r.points),
       el('p', { class: 'verdict__note' }, recordNote),
       this.appealCard(),
     );
@@ -1461,4 +1611,9 @@ export class PlayScreen {
     this.wireBack(page);
     window.scrollTo(0, 0);
   }
+}
+
+/** A move's cost on its button: "1 action", "3 actions". */
+function cost(n: number): string {
+  return plural(n, 'action', 'actions');
 }

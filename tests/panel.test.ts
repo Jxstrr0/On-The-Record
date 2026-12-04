@@ -128,7 +128,9 @@ describe('the Court of Appeal', () => {
     const at = log.findIndex((e) => e.text.includes("doesn't bear that answer out"));
     expect(at).toBeGreaterThan(0);
     expect(log[at + 1]).toMatchObject({ kind: 'proof', effects: { identification: -2 } });
-    expect(log[at + 2]).toMatchObject({ kind: 'jury', bloc: 'j2', cue: 'frown', text: 'Justice Two frowns at the appellant.' });
+    // The patience it cost is logged next, then the bench reacts.
+    expect(log[at + 2]).toMatchObject({ kind: 'tally', party: 'claim', text: "an answer the record doesn't bear out" });
+    expect(log[at + 3]).toMatchObject({ kind: 'jury', bloc: 'j2', cue: 'frown', text: 'Justice Two frowns at the appellant.' });
   });
 
   it('hears fresh evidence only once the application is granted', () => {

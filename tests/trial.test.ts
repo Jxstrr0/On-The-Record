@@ -31,6 +31,23 @@ describe('trial flow', () => {
     expect(a.state.verdict).toEqual(b.state.verdict);
   });
 
+  it("says each part's actions, and how they were worked out", () => {
+    const t = start();
+    const phase = t.state.log.find((e) => e.kind === 'phase' && e.budget);
+    const b = phase?.budget?.defence;
+    expect(b).toBeDefined();
+    expect(b?.total).toBe(t.state.ap.defence);
+    expect(b?.total).toBe((b?.base ?? 0) + (b?.perWitness ?? 0) * (b?.witnesses ?? 0) + (b?.patience ?? 0) + (b?.junior ?? 0));
+  });
+
+  it('logs every patience change, so the log adds up to the patience', () => {
+    const t = playTrial(MINI, FULL_PREP, 'tally', 'average');
+    for (const party of ['claim', 'defence'] as const) {
+      const moved = t.state.log.filter((e) => e.kind === 'tally' && e.party === party).reduce((sum, e) => sum + (e.patience ?? 0), 0);
+      expect(Math.round((t.state.patience[party] - moved) * 10) / 10).toBe(Math.round(new Trial(MINI, FULL_PREP, 'tally').state.patience[party] * 10) / 10);
+    }
+  });
+
   it('can be saved and resumed mid-trial', () => {
     const t = start();
     const saved = JSON.parse(JSON.stringify(t.state));
@@ -93,6 +110,10 @@ describe('objections', () => {
     expect(t.state.log.some((e) => e.kind === 'ruling' && e.text === 'Overruled')).toBe(true);
     expect(t.state.record).toContain('said:eye-heard');
     expect(t.state.patience.defence).toBeLessThan(patience);
+    // ...and logs why, so the screen can say so under the ruling.
+    const tally = t.state.log.find((e) => e.kind === 'tally');
+    expect(tally).toMatchObject({ party: 'defence', text: 'objection overruled' });
+    expect(tally?.patience).toBe(t.state.patience.defence - patience);
   });
 
   it('overrules an objection to a proper question', () => {

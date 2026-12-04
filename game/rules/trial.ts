@@ -47,8 +47,23 @@ export interface TrialError {
   witness: string;
 }
 
+/** How a side's actions for one part of the trial were worked out (shown when the part starts). */
+export interface ApBudget {
+  /** The starting amount (or the case's own number for this part). */
+  base: number;
+  /** Witnesses in this part, and the actions each one adds. */
+  witnesses: number;
+  perWitness: number;
+  /** Added or taken away by the judge's patience with this side. */
+  patience: number;
+  /** A mentored junior in the second chair. */
+  junior: number;
+  total: number;
+}
+
 export interface TrialEvent {
-  kind: 'line' | 'ruling' | 'proof' | 'phase' | 'note' | 'verdict' | 'jury';
+  /** `tally`: a side's patience moved (`patience`, with why in `text`). */
+  kind: 'line' | 'ruling' | 'proof' | 'phase' | 'note' | 'verdict' | 'jury' | 'tally';
   text: string;
   /** Jury reactions: the bloc ("all" for the whole jury), what they do, and toward which side. */
   bloc?: string;
@@ -58,6 +73,11 @@ export interface TrialEvent {
   lineId?: string;
   emotion?: Emotion;
   effects?: Effects;
+  /** `tally`: whose patience moved, and by how much. */
+  party?: Party;
+  patience?: number;
+  /** `phase`: each side's actions for this part, and how they were worked out. */
+  budget?: Record<Party, ApBudget>;
 }
 
 export interface TrialState {
@@ -582,17 +602,17 @@ export class Trial {
     s.exam = null;
     s.rested = { claim: false, defence: false };
     if (phase === 'closing') {
-      this.emit({ kind: 'phase', text: this.panel ? 'Submissions' : 'Closing arguments' });
-      for (const party of ['claim', 'defence'] as Party[]) s.ap[party] = this.budget(TUNING.ap.closing, party, 'closing');
+      const budget = { claim: this.budget(TUNING.ap.closing, 0, 'claim', 'closing'), defence: this.budget(TUNING.ap.closing, 0, 'defence', 'closing') };
+      this.emit({ kind: 'phase', text: this.panel ? 'Submissions' : 'Closing arguments', budget });
+      for (const party of ['claim', 'defence'] as Party[]) s.ap[party] = budget[party].total;
       return;
     }
     const caller: Party = phase === 'claim-case' ? 'claim' : 'defence';
     const n = this.callable(caller).length;
     const label = this.caseLabel(caller);
-    this.emit({ kind: 'phase', text: label });
-    for (const party of ['claim', 'defence'] as Party[]) {
-      s.ap[party] = this.budget(TUNING.ap.caseBase + TUNING.ap.perWitness * n, party, 'case');
-    }
+    const budget = { claim: this.budget(TUNING.ap.caseBase, n, 'claim', 'case'), defence: this.budget(TUNING.ap.caseBase, n, 'defence', 'case') };
+    this.emit({ kind: 'phase', text: label, budget });
+    for (const party of ['claim', 'defence'] as Party[]) s.ap[party] = budget[party].total;
   }
 
   partyName(party: Party): string {
@@ -607,13 +627,17 @@ export class Trial {
     return this.c.kind === 'criminal' ? "The defence's case" : "The defendant's case";
   }
 
-  private budget(base: number, party: Party, phase: 'case' | 'closing'): number {
+  /** A side's actions for one part: the base, plus each witness, plus or minus the judge's patience. */
+  private budget(base: number, witnesses: number, party: Party, phase: 'case' | 'closing'): ApBudget {
+    // A case can set its own number for a part (witnesses then add nothing).
     const override = this.c.ap?.[phase];
+    const perWitness = override === undefined && phase === 'case' ? TUNING.ap.perWitness : 0;
     const b = override ?? base;
     const mod = Math.trunc((this.state.patience[party] - 50) / TUNING.ap.patienceStep);
     // A mentored junior in the second chair: one more AP in each witness phase.
     const junior = phase === 'case' && party === this.player && this.prep.perks?.includes('second-chair') ? 1 : 0;
-    return Math.max(phase === 'closing' ? 1 : 2, b + mod + junior);
+    const total = Math.max(phase === 'closing' ? 1 : 2, b + perWitness * witnesses + mod + junior);
+    return { base: b, witnesses: perWitness ? witnesses : 0, perWitness, patience: mod, junior, total };
   }
 
   private openings(): void {
@@ -656,7 +680,7 @@ export class Trial {
   private rest(party: Party): void {
     const s = this.state;
     const banked = Math.max(0, s.ap[party]) * TUNING.patience.restPerAP;
-    this.bumpPatience(party, banked);
+    this.bumpPatience(party, banked, `rested with ${Math.max(0, s.ap[party])} ${Math.max(0, s.ap[party]) === 1 ? 'action' : 'actions'} to spare`);
     this.juryEvent({ kind: 'rest', by: party, banked: Math.max(0, s.ap[party]) });
     s.ap[party] = 0;
     s.rested[party] = true;
@@ -728,7 +752,7 @@ export class Trial {
       const judgeErrs = right && this.rng.chance(this.c.judge.errorRate);
       if (right && !judgeErrs) {
         this.say(this.c.judge.id, STOCK.sustained, stockId(this.c.judge.id, 'sustained'), 'stern');
-        this.bumpPatience(objector, TUNING.patience.goodObjection);
+        this.bumpPatience(objector, TUNING.patience.goodObjection, 'objection sustained');
         ws.used.push(item.id); // struck: it can't be asked again, but a proper version can
         this.emit({ kind: 'ruling', text: 'Sustained' });
         return;
@@ -738,7 +762,7 @@ export class Trial {
       if (judgeErrs) {
         s.errors.push({ kind: 'good-objection-overruled', against: objector, ground, item: item.id, witness: stand });
       } else {
-        this.bumpPatience(objector, -this.penalty(TUNING.patience.wrongObjection));
+        this.bumpPatience(objector, -this.penalty(TUNING.patience.wrongObjection), 'objection overruled');
         if (objector === this.player && s.conduct) s.conduct.overruled++;
         this.juryEvent({ kind: 'overruled', by: objector });
       }
@@ -785,7 +809,7 @@ export class Trial {
         this.applyEffects(x.effects, asker, 1);
         ws.composure = Math.max(0, ws.composure - (x.composure ?? 25));
         if (w.sympathetic) {
-          this.bumpPatience(asker, -this.penalty(TUNING.patience.bullying));
+          this.bumpPatience(asker, -this.penalty(TUNING.patience.bullying), 'pressing a sympathetic witness');
           if (asker === this.player && this.state.conduct) this.state.conduct.bullied++;
           this.emit({ kind: 'note', text: `The judge frowns: ${this.name(stand)} is a sympathetic witness.` });
         }
@@ -798,7 +822,7 @@ export class Trial {
         const back: Effects = {};
         for (const [k, v] of Object.entries(x.effects)) back[k] = -v * TUNING.press.backlash;
         this.applyEffects(back, null, 1);
-        this.bumpPatience(asker, -this.penalty(TUNING.patience.failedPress));
+        this.bumpPatience(asker, -this.penalty(TUNING.patience.failedPress), 'the witness held firm');
         ws.composure = Math.max(0, ws.composure - Math.round((x.composure ?? 25) / 3));
         this.juryEvent({ kind: 'press', by: asker, landed: false, bullying: false });
       }
@@ -877,7 +901,7 @@ export class Trial {
       } else {
         this.emit({ kind: 'note', text: `"${pt.label}" isn't ${this.panel ? 'supported by the record' : 'on the record'}. It backfires.` });
         this.applyEffects({ [pt.issue]: -pt.delta * TUNING.unprovenBackfire }, null, 1);
-        this.bumpPatience(party, -this.penalty(TUNING.patience.unprovenPoint));
+        this.bumpPatience(party, -this.penalty(TUNING.patience.unprovenPoint), 'a point that isn\'t on the record');
       }
       const q = this.questionAfter(pt.id);
       if (!q) continue;
@@ -914,7 +938,7 @@ export class Trial {
       const back: Effects = {};
       for (const [k, v] of Object.entries(a.effects)) back[k] = -v * TUNING.panel.answerBackfire;
       this.applyEffects(back, null, 1);
-      this.bumpPatience(party, -this.penalty(TUNING.patience.unprovenPoint));
+      this.bumpPatience(party, -this.penalty(TUNING.patience.unprovenPoint), 'an answer the record doesn\'t bear out');
       sway = -TUNING.panel.unsupportedSway;
     }
     const js = this.state.jury?.[q.justice];
@@ -1010,17 +1034,20 @@ export class Trial {
   }
 
   private wasted(party: Party): void {
-    this.bumpPatience(party, -this.penalty(TUNING.patience.wastedQuestion));
+    this.bumpPatience(party, -this.penalty(TUNING.patience.wastedQuestion), 'a question that moved nothing');
   }
 
   private penalty(base: number): number {
     return Math.round(base * (1 + (TUNING.patience.strictScale - 1) * this.c.judge.strictness));
   }
 
-  private bumpPatience(party: Party, delta: number): void {
+  private bumpPatience(party: Party, delta: number, why: string): void {
     const s = this.state;
     const before = s.patience[party];
     s.patience[party] = clamp(before + delta, 0, TUNING.patience.max);
+    // Logged so the interface can show what moved it, and when.
+    const moved = s.patience[party] - before;
+    if (moved !== 0) this.emit({ kind: 'tally', text: why, party, patience: moved });
     // A judge who has run out of patience cuts counsel off for the phase.
     if (s.patience[party] <= 0 && before > 0) {
       s.ap[party] = 0;
