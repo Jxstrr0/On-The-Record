@@ -7,6 +7,28 @@ tracks each judge's and rival's standing per save (judge and rival memory,
 0.16.0.0, docs/TRIAL-RULES.md "Memory"), and `recall` scenes in a case play
 when the career remembers something.
 
+## Dates and the calendar
+
+The cases never print the year the player is in, but the dates inside them
+pin the career down, so keep new dates inside this frame (continuity pass,
+5 December 2026):
+
+- **Stage 1 is the first year** (no earlier than 2025: c1-04b names a 2025
+  complaint). **Each stage is about a year later**: Kieran Bly is 17 in
+  d1-02 and 18 in d2-04, Pruden 26 then 27, Sandvik 51 then 52, Pruitt 31
+  then 32, and stage 2 calls stage 1 "last year". Vance has watched the
+  player "for three years" at the end of Crown stage 3 (c3-10b).
+- So stage 2 is around 2026 (d2-04b's poplar fell in June 2025 and comes to
+  trial after), stage 3 around 2027 (d3-07a's cell move is July 2026;
+  d3-10a's death October 2024), and stage 4 later still (s4-04b's founder
+  died "in April of last year").
+- The Tannery Street robbery (s4-08a) is eight years before stage 4: Reyes
+  was four months out of field training, a few years before the "four years
+  in" constable of stage 1.
+- Write "last year", "two years ago" or a month rather than a year where you
+  can; a year printed in a stage 1 or 2 file shouldn't be later than 2025,
+  and a past event in stage 4 can't be dated later than its "last year".
+
 | Character | Role | First case | What they know | Standing with the player |
 | --- | --- | --- | --- | --- |
 | Celeste Amadi | Senior associate, articling principal (defence path) | d1-01 | Gave the player the Dupuis file to see if they'd dig, then the Pelletier file (d1-02) the Thibodeau file (d1-03) the first civil file, Fairbairn (d1-04), Arcand (d1-05), and Brandvold (d1-06), the file before the articling review. Hugh Ostrander reads the transcript. Stage 2: hands over the Lusk file (d2-01), "I'm down the hall, not over your shoulder." Stage 3 review: "Before you sign anything, ask yourself whose name you want on the door. If it's yours, call me first." | Neutral, watching. "That'll do" after a win; an appeal talk after a loss. |
@@ -226,15 +248,16 @@ partner.
 
 | Character | Role | First case | What they know | Standing with the player |
 | --- | --- | --- | --- | --- |
-| Ravi Bhullar | Client, 31, shift lead at a parcel depot | d1-02b | Bought a red snowblower for $450 cash from "Kyle" in a doughnut shop lot; listed it on Swapline in March. Gail Vandermeer knew it by her late husband's chute guard. Leaves a bag of shear pins (memento). | Grateful, careful with money. |
+| Ravi Bhullar | Client, 31, shift lead at a parcel depot | d1-02b | Bought a red snowblower for $450 cash from "Kyle" in the Daybreak Donuts lot; listed it on Swapline in March. The seller is never identified. It is the same lot where Kyle Ostby hands out cheques (d2-01): left open on purpose, so no later case should name him or rule Kyle Ostby out. Gail Vandermeer knew it by her late husband's chute guard. Leaves a bag of shear pins (memento). | Grateful, careful with money. |
 | Gail Vandermeer | Complainant, 66, retired school secretary, Calder Heights | d1-02b | The snowblower was taken from her garage in December. Wants it back more than a conviction. | Kind. If bullied, the judge remembers. |
 | Wanda Hrynchuk | Ravi's neighbour, 79 | d1-02b | Watched him clear the walk all winter. | Sharp, on Ravi's side. |
-| Arlo Petrenko | Small engine mechanic, Ironbridge | d1-02b | Twenty-two years of small engine repair; prices a used snowblower: $450 is low but real when a seller is moving. | Plain-spoken. |
+| Arlo Brezden | Small engine mechanic, Ironbridge | d1-02b | Twenty-two years of small engine repair; prices a used snowblower: $450 is low but real when a seller is moving. | Plain-spoken. |
 | Abena Mensah | Records officer, Swapline | d1-02b | Pulls listing and message records on a production order. | Neutral; useful for any later Swapline case. |
 | Lorraine Fediuk | Client, 71, retired piano teacher | d1-03b | Backed into Dustin Moar's pickup in the Riverbend Foods lot and says she left a note under the wiper. Leaves her glovebox notepad (memento). | Proper, mortified. |
 | Dustin Moar | Truck owner, 38, electrician | d1-03b | Found a $2,800 dent and no note. | Annoyed, fair. |
 | Hal Brickman | Shopper, 67 | d1-03b | Wrote down her plate. | Certain, softens on cross. |
 | Cecile Martel | Night nurse; owns the other black pickup | d1-03b | Found a note under her own wiper the next morning: a name, a number and "so sorry". Kept it. | Tired, honest. |
+| Jayden Ruel | Cart attendant, Riverbend Foods, 17 | d1-03b | Works evenings; knows both black pickups by their owners ("Mr. Electrician and the nurse lady"), and that Cecile Martel shops at 5:30 before her night shift. | Cheerful, helpful. |
 | Jolene Beaulac | Client, 29, dental hygienist, the bride | d1-04b | Refused to pay a photographer who arrived after the vows. Leaves a framed print of the vows from a phone video (memento). | Grateful if the claim fails. |
 | Corinne Lessard | Plaintiff, Lessard Wedding Photography | d1-04b | Arrived at 3:25 for a 3:00 ceremony; sues for $3,600. | Hostile, proud of her work. |
 | Tyson Bray | Ms. Lessard's assistant, 19 | d1-04b | Second shooter; there at 2:30 and filmed from the back. Heard the "bride said no rush" call. | Nervous, honest. |
@@ -532,6 +555,7 @@ line for its partner.
 | Declan Bachand | Owner, the Gantry | c1-02b | Found the voids from his short cash counts; his last bar went under in 2019. | Defensive about his books. |
 | Aimee Trudel | Bartender, the Gantry | c1-02b | Says she saw Brynn put a cash twenty in her apron; Brynn took her Saturdays. | Bitter. |
 | Ray Dubois | Friday regular at the Gantry, 64 | c1-02b | Tips Brynn twenty dollars cash every Friday, like half the Friday crowd. | Friendly, talkative. |
+| Jace Fournier | Bartender, the Gantry | c1-02b | Used Brynn's login twice because he forgot his own code (his birthday); both voids were a spilled pitcher he remade and wrote in the shift book. The other twenty-nine aren't his. | Sheepish, honest. |
 | Grady Strathy | Accused, 28, warehouse picker | c1-03b | Sold six already-scanned Halyards tickets on Swapline for $1,140; says he was cheated too. | Smooth. |
 | Shauna Mapplebeck | Complainant, 23, dental assistant | c1-03b | Turned away at the Ironbridge rink gate. | Angry, then embarrassed. |
 | Iris Tennant | Box office manager, Ironbridge rink | c1-03b | Has the scan logs. | Precise. |
@@ -573,7 +597,7 @@ complaint (c2-05b). Judges, rivals and offers:
 | Agatha Nakamura | Owner of the car, 71, a retired piano teacher | c2-02b | Says: "It roared like a tractor. My downstairs neighbour crawled under it in his housecoat and said there was a hole where something used to be. Certainly not. I don't even let my nephew change the wipers." | The player's witness; holds up if treated fairly. |
 | Brigid Dziedzic | A night-shift nurse who lives across the lot | c2-02b | Says: "A high whine under a car across the lot, about forty seconds. I've heard it before on the news. You know it when you hear it. A grey pickup with a ladder rack and little amber lights across the top of the cab." | The player's witness; holds up if treated fairly. |
 | Rocco Jankowski | Scale clerk at Kessock Metals | c2-02b | Says: "One Toyota converter, at eight-twenty, six hundred and ten dollars. I scanned his licence and took two pictures, like the rules say. Both pipe ends were sawn, fresh, still bright." | The player's witness; holds up if treated fairly. |
-| Lana Fehr | Tool mark examiner, Northmark Forensic Laboratory | c2-02b | Says: "The front cut is a physical match. The saw's stop-start marks and a small burr run straight across the join. Two pieces of metal don't line up like that by chance. Etching goes deeper than grinding sometimes." | The player's witness; steady. |
+| Lana Hnatiuk | Tool mark examiner, Northmark Forensic Laboratory | c2-02b | Says: "The front cut is a physical match. The saw's stop-start marks and a small burr run straight across the join. Two pieces of metal don't line up like that by chance. Etching goes deeper than grinding sometimes." | The player's witness; steady. |
 | Cyril Zayac | A customer of the accused, 68 | c2-02b | Says: "October, before the snow. I've got the receipt. Not February, no. He unbolted it. I held the light. He was pleased with himself, said mine came out clean as a whistle when most are rusted solid. No saw." | The player's witness; holds up if treated fairly. |
 | Shaelyn Lajeunesse | The accused's partner | c2-02b | Says: "Beside me. I'd have known. He snores like a leaf blower. Five-thirty. He turned off the alarm, same as always." | Called by the other side; holds up if treated fairly. |
 | Brodie Eberle | The accused, 23, an apprentice electrician | c2-03b | Says: "He was chirping my hat for ten minutes, then he shoved me with both hands. I nearly went through the screen door. I hit him once. Went down to see if he was okay. He was trying to get up and grabbing at my legs. I pulled away." | Called by the other side; holds up if treated fairly. |
