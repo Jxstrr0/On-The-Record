@@ -21,6 +21,7 @@ import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { el } from '../ui/dom.ts';
+import { voiceFile } from '../voice/lines.ts';
 import { visemeTrack, type VisemeKey, type WordTiming } from './visemes.ts';
 import { aimed, dressPerson, faceMeshes, follow, fromClip, identityMix, type Follower, type Look, type LooksManifest } from './person.ts';
 
@@ -135,11 +136,12 @@ export async function startProof(root: HTMLElement): Promise<void> {
   // Recorded lines' word timings, matched by their text. Optional: without
   // the file every line just uses guessed timing.
   const timed = new Map<string, { id: string; words: WordTiming[] }>();
+  // id here is the file name (voiceFile): a line recorded again has a new one.
   try {
     const t = (await fetch(`${base}voice/timings.json`).then((r) => r.json())) as {
-      lines: Record<string, { text: string; words: WordTiming[] }>;
+      lines: Record<string, { text: string; words: WordTiming[]; rev?: number }>;
     };
-    for (const [id, line] of Object.entries(t.lines)) timed.set(line.text, { id, words: line.words });
+    for (const [key, line] of Object.entries(t.lines)) timed.set(line.text, { id: voiceFile(key, line.rev), words: line.words });
   } catch {
     // No timings: fine.
   }

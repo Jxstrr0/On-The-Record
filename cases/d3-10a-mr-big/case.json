@@ -10,7 +10,7 @@
   "verdictBy": "jury",
   "intake": {
     "charge": "Second-degree murder",
-    "summary": "In October 2024, Corey Lindqvist, 26, left the Ironbridge apartment he shared with Garrett Faraday and never came back. In April his body came out of the river below the rail bridge, with a fracture at the back of his skull. Garrett and Corey had argued that night over $1,400 in rent. Nobody was charged for a year. Then Detective Sergeant Hask's Major Crimes unit ran an undercover operation: for five months, officers posing as a criminal organization befriended Garrett, paid him $9,800 for driving jobs, and brought him to meet the boss, \"Lou\". In a hotel suite, Lou told Garrett the organization could make the murder go away if he told the truth. Garrett said he'd hit Corey with a bat in the kitchen and put him in the river off the rail bridge. Garrett says he made it up because they were the only friends he had.",
+    "summary": "In October 2024, Corey Ekdahl, 26, left the Ironbridge apartment he shared with Garrett Faraday and never came back. In April his body came out of the river below the rail bridge, with a fracture at the back of his skull. Garrett and Corey had argued that night over $1,400 in rent. Nobody was charged for a year. Then Detective Sergeant Hask's Major Crimes unit ran an undercover operation: for five months, officers posing as a criminal organization befriended Garrett, paid him $9,800 for driving jobs, and brought him to meet the boss, \"Lou\". In a hotel suite, Lou told Garrett the organization could make the murder go away if he told the truth. Garrett said he'd hit Corey with a bat in the kitchen and put him in the river off the rail bridge. Garrett says he made it up because they were the only friends he had.",
     "client": "faraday",
     "prepDays": 7,
     "lines": [
@@ -89,8 +89,8 @@
     },
     {
       "id": "lindqvist",
-      "name": "Dawn Lindqvist",
-      "role": "Corey Lindqvist's mother"
+      "name": "Dawn Ekdahl",
+      "role": "Corey Ekdahl's mother"
     },
     {
       "id": "lou",
@@ -1222,7 +1222,7 @@
         "traits": [
           "soft"
         ],
-        "description": "They're thinking about Dawn Lindqvist setting a place at Sunday supper."
+        "description": "They're thinking about Dawn Ekdahl setting a place at Sunday supper."
       },
       {
         "id": "workers",
@@ -1334,12 +1334,12 @@
     {
       "id": "d3-10a.opening.duquette.01",
       "speaker": "duquette",
-      "text": "Members of the jury, you will watch the accused tell you, in his own words, how he killed Corey Lindqvist."
+      "text": "Members of the jury, you will watch the accused tell you, in his own words, how he killed Corey Ekdahl."
     },
     {
       "id": "d3-10a.opening.duquette.02",
       "speaker": "duquette",
-      "text": "Fourteen hundred dollars in rent. That's what Corey Lindqvist's life was worth to him."
+      "text": "Fourteen hundred dollars in rent. That's what Corey Ekdahl's life was worth to him."
     },
     {
       "id": "d3-10a.opening.duquette.03",
@@ -1435,7 +1435,7 @@
     {
       "id": "d3-10a.direct.duquette.01",
       "speaker": "duquette",
-      "text": "Mrs. Lindqvist, when did you last speak to Corey?"
+      "text": "Mrs. Ekdahl, when did you last speak to Corey?"
     },
     {
       "id": "d3-10a.direct.lindqvist.01",
@@ -1457,7 +1457,7 @@
     {
       "id": "d3-10a.cross.player.01",
       "speaker": "player",
-      "text": "Mrs. Lindqvist, I'm so sorry. Did Corey ever tell you Garrett had hurt him, or anyone?"
+      "text": "Mrs. Ekdahl, I'm so sorry. Did Corey ever tell you Garrett had hurt him, or anyone?"
     },
     {
       "id": "d3-10a.cross.lindqvist.01",
@@ -1482,7 +1482,7 @@
     {
       "id": "d3-10a.direct.lou.01",
       "speaker": "lou",
-      "text": "That he hit Corey Lindqvist with a bat in the kitchen during a fight about rent, and put him in the river off the rail bridge that night."
+      "text": "That he hit Corey Ekdahl with a bat in the kitchen during a fight about rent, and put him in the river off the rail bridge that night."
     },
     {
       "id": "d3-10a.direct.duquette.04",
@@ -1604,7 +1604,7 @@
     {
       "id": "d3-10a.direct.duquette.07",
       "speaker": "duquette",
-      "text": "Dr. Benedek, what killed Corey Lindqvist?"
+      "text": "Dr. Benedek, what killed Corey Ekdahl?"
     },
     {
       "id": "d3-10a.direct.benedek.01",

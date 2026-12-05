@@ -84,7 +84,7 @@
     },
     {
       "id": "ferris",
-      "name": "Det. Cst. Lise Ferris",
+      "name": "Det. Cst. Lise Theriault",
       "role": "Carrow Police Service, surveillance"
     },
     {
@@ -217,7 +217,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "Corbett wore a recorder both times.",
-        "summary": "March 4, 4:13 p.m.: Corbett: \"Same as before?\" A man's voice: \"Fourteen. Count it in the back.\" Rustling, a door, forty seconds of muffled noise. March 11, 4:15 p.m.: the same voice: \"Same as last week. Fourteen. Don't come Thursdays, my cousin's here Thursdays.\" Det. Cst. Ferris, who spoke with Pratt for an hour at his arrest, knows the voice.",
+        "summary": "March 4, 4:13 p.m.: Corbett: \"Same as before?\" A man's voice: \"Fourteen. Count it in the back.\" Rustling, a door, forty seconds of muffled noise. March 11, 4:15 p.m.: the same voice: \"Same as last week. Fourteen. Don't come Thursdays, my cousin's here Thursdays.\" Det. Cst. Theriault, who spoke with Pratt for an hour at his arrest, knows the voice.",
         "reveals": [
           "ev:wire"
         ],
@@ -230,8 +230,8 @@
         "label": "Talk to the surveillance officer",
         "kind": "interview",
         "days": 1,
-        "teaser": "Det. Cst. Ferris watched the door.",
-        "summary": "Det. Cst. Lise Ferris watched the shop from a van across Quarter Street both days. March 4: Corbett in at 4:12, out at 4:19. March 11: in at 4:14, out at 4:22. Nobody else went in or out either time. Pratt was the only one behind the counter. She can't see past the counter into the back room.",
+        "teaser": "Det. Cst. Theriault watched the door.",
+        "summary": "Det. Cst. Lise Theriault watched the shop from a van across Quarter Street both days. March 4: Corbett in at 4:12, out at 4:19. March 11: in at 4:14, out at 4:22. Nobody else went in or out either time. Pratt was the only one behind the counter. She can't see past the counter into the back room.",
         "reveals": [
           "ev:surveil"
         ],
@@ -1285,7 +1285,7 @@
     {
       "id": "c3-06b.lead.player.02",
       "speaker": "player",
-      "text": "\"Fourteen. Count it in the back.\" And Ferris knows the voice from his arrest."
+      "text": "\"Fourteen. Count it in the back.\" And Theriault knows the voice from his arrest."
     },
     {
       "id": "c3-06b.lead.ferris.01",

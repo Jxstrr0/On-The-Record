@@ -10,7 +10,7 @@
   "verdictBy": "jury",
   "intake": {
     "charge": "Theft over $5,000",
-    "summary": "Some time between October 8 and 11, forty-one weaned calves disappeared from Barb Hovland's north quarter, thirty kilometres north of Greyhorn. On October 10, forty-one calves went through the Kestrel Auction Mart, 240 kilometres west, consigned by her neighbour Dalton Ingram. The brand inspector at the sale didn't like the fresh brands or the empty tag holes in their ears, and held the $92,300 in proceeds. Ingram, 49, admits they were Hovland calves. He says Barb's husband Gus, who died in May, promised him that fall's calves for two winters of unpaid hay, so they were his to take. Twelve jurors will decide.",
+    "summary": "Some time between October 8 and 11, forty-one weaned calves disappeared from Barb Hovland's north quarter, thirty kilometres north of Greyhorn. On October 10, forty-one calves went through the Sedgewell Auction Mart, 240 kilometres west, consigned by her neighbour Dalton Ingram. The brand inspector at the sale didn't like the fresh brands or the empty tag holes in their ears, and held the $92,300 in proceeds. Ingram, 49, admits they were Hovland calves. He says Barb's husband Gus, who died in May, promised him that fall's calves for two winters of unpaid hay, so they were his to take. Twelve jurors will decide.",
     "client": "hovland",
     "prepDays": 7,
     "lines": [
@@ -175,7 +175,7 @@
     {
       "id": "theirs",
       "name": "Hovland calves",
-      "question": "Were the forty-one calves sold at Kestrel Barb Hovland's?",
+      "question": "Were the forty-one calves sold at Sedgewell Barb Hovland's?",
       "start": 58
     },
     {
@@ -216,8 +216,8 @@
         "label": "Talk to the brand inspector",
         "kind": "interview",
         "days": 1,
-        "teaser": "Ruben Ostapovich held the money at Kestrel.",
-        "summary": "Ruben Ostapovich inspected the load at Kestrel. Every calf carried a fresh Bar DI brand on the right hip, a week old at most, and an older healed Lazy H on the left hip that the manifest didn't mention. Both ears had fresh, clean holes where registry tags had been cut out. Ingram's manifest said \"raised by consignor\". Ostapovich held the proceeds and phoned the Greyhorn detachment.",
+        "teaser": "Ruben Ostapovich held the money at Sedgewell.",
+        "summary": "Ruben Ostapovich inspected the load at Sedgewell. Every calf carried a fresh Bar DI brand on the right hip, a week old at most, and an older healed Lazy H on the left hip that the manifest didn't mention. Both ears had fresh, clean holes where registry tags had been cut out. Ingram's manifest said \"raised by consignor\". Ostapovich held the proceeds and phoned the Greyhorn detachment.",
         "reveals": [
           "ev:inspection"
         ],
@@ -231,7 +231,7 @@
         "kind": "records",
         "days": 2,
         "teaser": "Hair samples from the held calves and Barb's cows.",
-        "summary": "The livestock genetics lab compared hair samples from the forty-one calves held at Kestrel with Barb's forty-four cows. Thirty-nine calves match a Hovland cow as dam; two samples failed. The report is signed by the lab's analyst, and notice was served to the defence in time to use it without calling her.",
+        "summary": "The livestock genetics lab compared hair samples from the forty-one calves held at Sedgewell with Barb's forty-four cows. Thirty-nine calves match a Hovland cow as dam; two samples failed. The report is signed by the lab's analyst, and notice was served to the defence in time to use it without calling her.",
         "reveals": [
           "ev:dna"
         ],
@@ -245,7 +245,7 @@
         "kind": "interview",
         "days": 1,
         "teaser": "Who hauled forty-one calves 240 kilometres?",
-        "summary": "Denny Meunier hauled them in his liner. Ingram booked him for a 3:30 a.m. pickup at \"the Hovland corrals\" and wanted to be at Kestrel for the morning sale. Denny asked why the rush, and why Hovland's yard. Ingram said, \"They're mine now. Gus and me had a deal for the hay.\" Denny thought it was strange to load at night but it was none of his business.",
+        "summary": "Denny Meunier hauled them in his liner. Ingram booked him for a 3:30 a.m. pickup at \"the Hovland corrals\" and wanted to be at Sedgewell for the morning sale. Denny asked why the rush, and why Hovland's yard. Ingram said, \"They're mine now. Gus and me had a deal for the hay.\" Denny thought it was strange to load at night but it was none of his business.",
         "reveals": [
           "ev:meunier"
         ],
@@ -334,7 +334,7 @@
   ],
   "offer": {
     "label": "Take a plea with a conditional sentence",
-    "terms": "Ingram pleads guilty to theft over $5,000. A joint submission: a conditional sentence of two years less a day served in the community, and the $92,300 held at Kestrel released to Barb Hovland. His hay claim goes to civil court.",
+    "terms": "Ingram pleads guilty to theft over $5,000. A joint submission: a conditional sentence of two years less a day served in the community, and the $92,300 held at Sedgewell released to Barb Hovland. His hay claim goes to civil court.",
     "pressure": {
       "ids": [
         "ev:dashcam",
@@ -914,7 +914,7 @@
   "evidence": [
     {
       "id": "sale-ex",
-      "name": "The Kestrel sale manifest",
+      "name": "The Sedgewell sale manifest",
       "description": "Consignor: D. Ingram. 41 head, weaned calves, brand Bar DI right hip. \"Raised by consignor.\" Proceeds $92,300, held by inspector, October 10.",
       "side": "claim",
       "through": [
@@ -976,7 +976,7 @@
     {
       "id": "dna-ex",
       "name": "The parentage DNA report",
-      "description": "41 calves held at Kestrel compared with 44 Hovland cows: 39 calves matched to a Hovland dam; 2 samples failed; 0 excluded.",
+      "description": "41 calves held at Sedgewell compared with 44 Hovland cows: 39 calves matched to a Hovland dam; 2 samples failed; 0 excluded.",
       "side": "claim",
       "through": [
         "ostapovich",
@@ -1206,7 +1206,7 @@
         "traits": [
           "practical"
         ],
-        "description": "A grain farmer, a rancher's wife and a man who's sold calves at Kestrel himself. They know what a handshake deal is worth, and what a fresh brand looks like."
+        "description": "A grain farmer, a rancher's wife and a man who's sold calves at Sedgewell himself. They know what a handshake deal is worth, and what a fresh brand looks like."
       },
       {
         "id": "retirees",
@@ -1475,7 +1475,7 @@
     {
       "id": "c3-05a.direct.player.04",
       "speaker": "player",
-      "text": "Mr. Ostapovich, what did you see at Kestrel?"
+      "text": "Mr. Ostapovich, what did you see at Sedgewell?"
     },
     {
       "id": "c3-05a.direct.ostapovich.01",
@@ -1540,7 +1540,7 @@
     {
       "id": "c3-05a.direct.meunier.01",
       "speaker": "meunier",
-      "text": "The Hovland corrals, 3:30 in the morning, to make the Kestrel sale. He worked the gate himself with a headlamp."
+      "text": "The Hovland corrals, 3:30 in the morning, to make the Sedgewell sale. He worked the gate himself with a headlamp."
     },
     {
       "id": "c3-05a.cross.marr.05",
@@ -1641,7 +1641,7 @@
     {
       "id": "c3-05a.direct.ingram.02",
       "speaker": "ingram",
-      "text": "To make the Kestrel sale. Kestrel pays better than Greyhorn. Everybody knows that."
+      "text": "To make the Sedgewell sale. Sedgewell pays better than Greyhorn. Everybody knows that."
     },
     {
       "id": "c3-05a.cross.player.03",
@@ -1745,7 +1745,7 @@
     {
       "id": "c3-05a.outcome.fairweather.01",
       "speaker": "fairweather",
-      "text": "Members of the jury, on the charge of theft over five thousand dollars, how do you find the accused? Guilty. Thank you. Mr. Ingram, I'll order a pre-sentence report. The proceeds held at Kestrel will be released to Mrs. Hovland."
+      "text": "Members of the jury, on the charge of theft over five thousand dollars, how do you find the accused? Guilty. Thank you. Mr. Ingram, I'll order a pre-sentence report. The proceeds held at Sedgewell will be released to Mrs. Hovland."
     },
     {
       "id": "c3-05a.outcome.hovland.01",
@@ -1761,7 +1761,7 @@
     {
       "id": "c3-05a.outcome.fairweather.02",
       "speaker": "fairweather",
-      "text": "On Mr. Ingram's plea, guilty of theft over five thousand dollars. I accept the joint submission: a conditional sentence of two years less a day, on the terms filed. The proceeds held at Kestrel are released to Mrs. Hovland."
+      "text": "On Mr. Ingram's plea, guilty of theft over five thousand dollars. I accept the joint submission: a conditional sentence of two years less a day, on the terms filed. The proceeds held at Sedgewell are released to Mrs. Hovland."
     },
     {
       "id": "c3-05a.outcome.hovland.02",

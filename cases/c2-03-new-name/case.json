@@ -1306,12 +1306,12 @@
     {
       "id": "c2-03.outcome.okafor.03",
       "speaker": "okafor",
-      "text": "Mr. Sandvik is a poor businessman for the second time. I'm not satisfied he meant to deceive anyone when he took the money. Not guilty."
+      "text": "Mr. Sandvik may be a poor businessman. I'm not satisfied he meant to deceive anyone when he took the money. Not guilty."
     },
     {
       "id": "c2-03.outcome.quintero.02",
       "speaker": "quintero",
-      "text": "So I can sue him. Like Mrs. Varga could have. Great.",
+      "text": "So I can sue him. For money he says he doesn't have. Great.",
       "emotion": "upset"
     },
     {
@@ -1327,7 +1327,7 @@
     {
       "id": "c2-03.outcome.crake.04",
       "speaker": "crake",
-      "text": "Twice now he's walked out of that room. Make sure the next file is the one that holds."
+      "text": "He walked out of that room. Make sure the next file is the one that holds."
     },
     {
       "id": "c2-03.opening.marr.01",

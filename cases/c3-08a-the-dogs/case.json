@@ -10,7 +10,7 @@
   "verdictBy": "jury",
   "intake": {
     "charge": "Criminal negligence causing bodily harm",
-    "summary": "At 3:53 on a Tuesday afternoon in October, Mila Kowalchuk, 9, was riding her bike home from school along Juniper Lane, where Calder Heights gives way to acreages along the creek, when two big brindle mastiff crosses came at her and pulled her off it. A neighbour beat them off with a snow shovel. Mila has forty-one stitches in her right arm and her cheek, a torn tendon, and two more surgeries ahead. The dogs, Moose and Kodiak, belong to Garrick Moreland, 51, who runs a landscaping yard on the lane. In June animal control warned him in writing. In August one of his dogs bit a meter reader. In September a neighbour taped a note to his gate about the latch. Moreland says his dogs were in the yard all afternoon, and that two other dogs have been running loose by the creek all fall.",
+    "summary": "At 3:53 on a Tuesday afternoon in October, Mila Wasylyk, 9, was riding her bike home from school along Juniper Lane, where Calder Heights gives way to acreages along the creek, when two big brindle mastiff crosses came at her and pulled her off it. A neighbour beat them off with a snow shovel. Mila has forty-one stitches in her right arm and her cheek, a torn tendon, and two more surgeries ahead. The dogs, Moose and Kodiak, belong to Garrick Moreland, 51, who runs a landscaping yard on the lane. In June animal control warned him in writing. In August one of his dogs bit a meter reader. In September a neighbour taped a note to his gate about the latch. Moreland says his dogs were in the yard all afternoon, and that two other dogs have been running loose by the creek all fall.",
     "client": "siobhan",
     "prepDays": 7,
     "lines": [
@@ -73,8 +73,8 @@
     },
     {
       "id": "siobhan",
-      "name": "Siobhan Kowalchuk",
-      "role": "Mila Kowalchuk's mother"
+      "name": "Siobhan Wasylyk",
+      "role": "Mila Wasylyk's mother"
     },
     {
       "id": "lasko",
@@ -104,7 +104,7 @@
     },
     {
       "id": "ashgrove",
-      "name": "Neville Ashgrove",
+      "name": "Neville Pemberton",
       "role": "dog behaviour consultant, for the defence"
     },
     {
@@ -1377,7 +1377,7 @@
     {
       "id": "c3-08a.direct.player.01",
       "speaker": "player",
-      "text": "Mrs. Kowalchuk, how did Mila get home from school?"
+      "text": "Mrs. Wasylyk, how did Mila get home from school?"
     },
     {
       "id": "c3-08a.direct.siobhan.01",
@@ -1399,7 +1399,7 @@
     {
       "id": "c3-08a.cross.marr.01",
       "speaker": "marr",
-      "text": "Mrs. Kowalchuk, you never once complained to Mr. Moreland, or to the City, about his dogs."
+      "text": "Mrs. Wasylyk, you never once complained to Mr. Moreland, or to the City, about his dogs."
     },
     {
       "id": "c3-08a.cross.siobhan.01",
@@ -1560,7 +1560,7 @@
     {
       "id": "c3-08a.direct.marr.01",
       "speaker": "marr",
-      "text": "Mr. Ashgrove, you assessed both dogs. What did you find?"
+      "text": "Mr. Pemberton, you assessed both dogs. What did you find?"
     },
     {
       "id": "c3-08a.direct.ashgrove.01",
@@ -1570,7 +1570,7 @@
     {
       "id": "c3-08a.cross.player.01",
       "speaker": "player",
-      "text": "Mr. Ashgrove, you met these dogs in a city kennel, two weeks after they were seized. You never saw them at that gate, with children going by."
+      "text": "Mr. Pemberton, you met these dogs in a city kennel, two weeks after they were seized. You never saw them at that gate, with children going by."
     },
     {
       "id": "c3-08a.cross.ashgrove.01",

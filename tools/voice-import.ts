@@ -10,12 +10,14 @@
 // such as [worried] from the words, checks the words spell the line's text,
 // and writes the entry into public/voice/timings.json. With --audio and
 // --assets it also copies <audio dir>/<key>.mp3 into the asset repo's
-// files/ontherecord/voice/, ready for a pull request there. It prints a
+// files/ontherecord/voice/, ready for a pull request there. A key that is
+// already timed is a re-recording: it gets `rev` and a new file name
+// (`<key>.r2.mp3`, voiceFile in game/voice/lines.ts). It prints a
 // CREDITS.md row per line. Nothing here spends credits.
 import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { expand } from '../game/rules/shared.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
-import { voiceTexts } from '../game/voice/lines.ts';
+import { voiceFile, voiceTexts } from '../game/voice/lines.ts';
 import { extraLines } from '../game/voice/extras.ts';
 import { baseKeyOf } from '../game/voice/plan.ts';
 
@@ -87,9 +89,13 @@ for (const r of results) {
     continue;
   }
   words.forEach((w, i) => (w.word = tokens[i] ?? w.word));
-  timings.lines[r.key] = { voice: r.voice, text: line.text, duration: Math.round(r.duration * 100) / 100, words };
-  if (audio && assets) copyFileSync(`${audio}/${r.key}.mp3`, `${assets}/files/ontherecord/voice/${r.key}.mp3`);
-  console.log(`| ${r.key} (${line.speaker}) | ElevenLabs voice "${r.voice}"${r.model ? `, ${r.model}` : ''} | ${today}${r.credits ? `, ${r.credits} credits` : ''} | |`);
+  // A line recorded again (its key is already timed) gets the next revision,
+  // and its file a new name, so browsers holding the old take fetch the new one.
+  const before = timings.lines[r.key] as { rev?: number } | undefined;
+  const rev = before ? (before.rev ?? 1) + 1 : undefined;
+  timings.lines[r.key] = { voice: r.voice, text: line.text, duration: Math.round(r.duration * 100) / 100, words, ...(rev ? { rev } : {}) };
+  if (audio && assets) copyFileSync(`${audio}/${r.key}.mp3`, `${assets}/files/ontherecord/voice/${voiceFile(r.key, rev)}.mp3`);
+  console.log(`| ${voiceFile(r.key, rev)} (${line.speaker}) | ElevenLabs voice "${r.voice}"${r.model ? `, ${r.model}` : ''} | ${today}${r.credits ? `, ${r.credits} credits` : ''} | |`);
 }
 
 // Keep the file in a stable order so diffs stay small.

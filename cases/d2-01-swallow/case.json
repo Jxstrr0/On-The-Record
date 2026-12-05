@@ -84,7 +84,7 @@
     },
     {
       "id": "halvorsen",
-      "name": "Mitch Halvorsen",
+      "name": "Mitch Lofgren",
       "role": "roofer, fired from Ostby Roofing in July"
     }
   ],
@@ -200,7 +200,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "Was he really owed anything?",
-        "summary": "The payroll register shows three crew members let go on July 18, Corey and Mitch Halvorsen among them, with their last three weeks marked \"hold\". Never paid. Corey's held wages: $2,120. The two cheques add up to $2,120.",
+        "summary": "The payroll register shows three crew members let go on July 18, Corey and Mitch Lofgren among them, with their last three weeks marked \"hold\". Never paid. Corey's held wages: $2,120. The two cheques add up to $2,120.",
         "requires": [
           "fact:owed"
         ],
@@ -229,7 +229,7 @@
       },
       {
         "id": "halvorsen",
-        "label": "Find Mitch Halvorsen",
+        "label": "Find Mitch Lofgren",
         "kind": "interview",
         "days": 1,
         "teaser": "Fired the same day as Corey.",
@@ -1136,8 +1136,8 @@
     },
     {
       "id": "mitch-cheque",
-      "name": "Mitch Halvorsen's uncashed cheque",
-      "description": "An Ostby Roofing cheque for $760 to Mitch Halvorsen, signed \"B. Ostby\" in the same hand. Never cashed.",
+      "name": "Mitch Lofgren's uncashed cheque",
+      "description": "An Ostby Roofing cheque for $760 to Mitch Lofgren, signed \"B. Ostby\" in the same hand. Never cashed.",
       "side": "defence",
       "through": [
         "halvorsen"
@@ -2000,7 +2000,7 @@
     {
       "id": "d2-01.exhibit.player.03",
       "speaker": "player",
-      "text": "Mr. Halvorsen's cheque. Same book, same signature, never cashed."
+      "text": "Mr. Lofgren's cheque. Same book, same signature, never cashed."
     },
     {
       "id": "d2-01.exhibit.player.04",

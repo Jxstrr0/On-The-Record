@@ -41,7 +41,8 @@ function caseCards(): Plugin {
 /**
  * The voice list, split for the game's download (game/voice/timings.ts).
  * public/voice/timings.json (about 5 MB) stays the source the voice tools
- * write; the build adds voice/recorded.json (just the recorded keys) and
+ * write; the build adds voice/recorded.json (the recorded keys, and the
+ * revision of any line recorded again) and
  * voice/words/<group>.json (one group's word timings: the part of the key
  * before the first dot, such as a case id or "stock").
  */
@@ -52,15 +53,18 @@ function voiceSplit(): Plugin {
     generateBundle() {
       const file = join(ROOT, 'public/voice/timings.json');
       if (!existsSync(file)) return;
-      const t = JSON.parse(readFileSync(file, 'utf8')) as { lines: Record<string, { words: unknown }> };
+      const t = JSON.parse(readFileSync(file, 'utf8')) as { lines: Record<string, { words: unknown; rev?: number }> };
+      // Lines recorded more than once are served under a new file name (voiceFile).
+      const revs: Record<string, number> = {};
       const groups = new Map<string, Record<string, unknown>>();
       for (const [key, line] of Object.entries(t.lines)) {
         const g = key.split('.')[0] ?? key;
         if (!/^[A-Za-z0-9_-]+$/.test(g)) throw new Error(`Voice key "${key}" makes an unsafe file name`);
         if (!groups.has(g)) groups.set(g, {});
         groups.get(g)![key] = line.words;
+        if (line.rev) revs[key] = line.rev;
       }
-      this.emitFile({ type: 'asset', fileName: 'voice/recorded.json', source: JSON.stringify(Object.keys(t.lines)) });
+      this.emitFile({ type: 'asset', fileName: 'voice/recorded.json', source: JSON.stringify({ keys: Object.keys(t.lines), revs }) });
       for (const [g, words] of groups) this.emitFile({ type: 'asset', fileName: `voice/words/${g}.json`, source: JSON.stringify(words) });
     },
   };
