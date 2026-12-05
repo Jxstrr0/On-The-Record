@@ -32,7 +32,7 @@ delivery apps are part of every case.
 
 ### Towns
 
-**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; Highway 6 from Carrow, which leaves the city under the Coulee Road overpass, riprap on its ramps, c3-04b; the Linden Grain elevator; gravel grid roads with unsigned corners, such as Range Road 219 at Township Road 352, eleven kilometres west, c3-03b),
+**Pellam** (potash mine), **Greyhorn** (grain and the regional hospital; about three hours from Carrow by Highway 6 (d3-01b), with Junction 16 on the way; Highway 6 from Carrow which leaves the city under the Coulee Road overpass, riprap on its ramps, c3-04b; the Linden Grain elevator; gravel grid roads with unsigned corners, such as Range Road 219 at Township Road 352, eleven kilometres west, c3-03b),
 **Duckwater** (lake cottages, summer; Sandbar Bay is the busiest bay on Duckwater Lake, paddleboards and a swim raft on August evenings, no speed limit outside the 10 km/h shoreline strip since council voted one down in 2024; fishing guides run the middle at 30 to 40 km/h). Rural policing is the Northmark
 Provincial Police, which has a marine unit on the lake.
 **Pellam** also has a volunteer fire department (the hall on the next block from Main Street; Dale Hamelin's picture on the wall by the trucks) and the Pellam Hotel, whose front patio faces Main Street (s4-07a). **Merrin** (about 1,400 people, in the oil country southwest of Carrow, two hours' drive; Merrin School; one drinking-water well, Well No. 2, shut for benzene, and the village on trucked water since; the old village landfill, closed twenty years, four hundred metres up the slope; s4-07b).
@@ -61,7 +61,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Bridgehead Cash** | Cheque casher in Westbank; cashes anything with matching ID, phones nobody. | d2-01 |
 | **Daybreak Donuts** | Coffee and doughnut shop on Gault Street; the parking lot where Kyle Ostby hands out cheques. The drive-through line backs onto Gault on Saturday mornings; concrete wheel stops along the lot edge, a roof camera over the lane (no sound), loyalty cards with twelve stamps for a free dozen (c3-07b). | d2-01 |
 | **Westbank Cycle Works** | Bike shop in Westbank; the owner hides trackers in his best bikes. | c2-01 |
-| **Quarter Street Lofts** | Sixty-unit building in the Flats; one parkade, a fob log at its door. | c2-01 |
+| **Quarter Street Lofts** | Sixty-unit condo building on Quarter Street in the Flats with an underground parkade: a fob log at its door, a camera on the parkade door, numbered stalls (12 by the door, 41 at the far end), and a strata council that fines residents. | c2-01, sc1-01 |
 | **Northfrost Refrigeration** | Commercial refrigeration repair; Marguerite Lacasse. | d2-02 |
 | **Doorstep Circulars** | Flyer delivery company; carriers wear yellow vests and log every drop in an app. | d2-03 |
 | **Bluffside Watch** | Calder Heights neighbourhood group chat; Bianca Teske is its administrator. | d2-03 |
@@ -79,7 +79,6 @@ Provincial Police, which has a marine unit on the lake.
 | **City of Carrow Roads** | The city's snow plows: a twelve-hour rule for operators, night route supervisors, and a controller in each plow that logs speed, blade and wing every second; no dash cameras. | d2-09 |
 | **Northrider** | Ride app; drivers paid by deposit, no cash; logs when a driver is on or off. | c2-09 |
 | **Westbank General emergency department** | Locked medication cabinets in three pods (A, B, C), opened by badge and four-digit PIN; badges left in the readers on bad nights; waste co-signed by a second nurse; a paper return-bin log at the pharmacy. Triage by a five-level scale (1 most urgent); a written triage policy calls for a stroke screen (balance and eyes) for dizziness with double vision, trouble walking or neck pain. The electronic chart logs every keystroke, late entries included; the triage note is filed apart from the physician's summary. Often over capacity at night. | d2-10, s4-01a, s4-01b |
-| **Quarter Street Lofts** | Condo building on Quarter Street with an underground parkade: fob log, a camera on the parkade door, numbered stalls (12 by the door, 41 at the far end), and a strata council that fines residents. | sc1-01 |
 | **Carrow Granite Club** | Six-sheet curling club with a bar and a camera on the coat room door; a fall bonspiel; a discipline book kept by the manager; a coat room bench at knee height right inside the door. | sc1-02 |
 | **Corrigan Civil** | Bridge and road contractor; the Ninth Street bridge rehab. Pleaded guilty to failing to maintain fall protection and paid $180,000 (d3-01a). | d3-01a |
 | **Corrigan Developments** | Condominium developer run by Vivian Corrigan; sister company to her uncle's Corrigan Civil. Building the Meridian; Ostrander Bell's biggest client. | d3-10b |
@@ -95,7 +94,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Borealis Group Benefits** | Group health benefits insurer; runs the Carrow Transit workers' plan. Pays claims by direct deposit; its system checks that a claim is filled in, not that the patient was there. Plan booklet doesn't define "treatment". | c3-03a |
 | **Linden Grain** | The grain elevator at Greyhorn; every load weighed in and out on a scale ticket with time and gross weight; open late at harvest. | c3-03b |
 | **The Harbison** | Six-storey walk-up on Ferry Street in the Flats, across from Ferry Street Market (whose outside camera covers its side door and lot); front and back stairwells, no elevator; both lobby cameras dead since spring; managed by Ross Kinney. | c3-04a |
-| **Kestrel Auction Mart** | Livestock auction in Kestrel, a ranch town about 240 kilometres west of Greyhorn; a provincial brand inspector checks every load at the ring and can hold the proceeds. | c3-05a |
+| **Kestrel Auction Mart** | Livestock auction in Kestrel, a ranch town about 240 kilometres west of Greyhorn, five hours' drive from Carrow (sc2-02); a provincial brand inspector checks every load at the ring and can hold the proceeds. | c3-05a |
 | **Northmark Livestock Inspection** | The province's brand inspectors; every calf carries a registry ear tag from birth, and brands are on file. | c3-05a |
 | **The Ferry Street Tavern** | Old bar at the top of the Ferry Street landing in the Flats, its door facing the river path; pool table, a till that logs every drink, Gil Odell behind the bar for thirty years. | d3-07a, c3-05b, d2-09b |
 | **The Railhead** | A newer tavern by the Ironbridge rail yards: a pool table with steel-edged tables beside it, a till that logs every round, a ceiling camera over the table (exhibit 14 in R. v. Fontenot). Jolene Nadeau tends bar. | s4-06a |
