@@ -50,6 +50,20 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **5 December 2026, 0.99.12.0.** A Feedback form inside the game (1.0
+  prep; Kelbo's pick: an in-game form that emails him). "Feedback" on the
+  home menu, a third button on the docket's dock, and "Feedback on this
+  case" under the verdict open the same form over the screen: what it's
+  about (something's wrong, an idea, something I liked), the note, an
+  optional name and email, and a box, ticked to start with, to include
+  where the player is (the screen, the career's chair, stage and record,
+  the build, screen size, main settings and browser), with exactly what
+  goes shown under "What's sent with it". It posts to Longlight's
+  contact-form Worker, which now takes the game's address too and labels
+  those emails "On the Record feedback" (Kelbo.Website PR 449, deployed;
+  the Turnstile check lists the game's address). The page policy allows
+  Turnstile's script and frame and the Worker, nothing else new.
+
 - **5 December 2026, 0.99.11.0.** Faster loading on phones (1.0 prep). The
   game's first download carried every case's full script (about 1.3 MB
   compressed, 5 MB to unpack), so a phone on a slow connection waited about

@@ -20,6 +20,7 @@ import type { Area, Health, Staff } from '../rules/practice.ts';
 import type { Progress, Review, Section } from '../rules/promotion.ts';
 import type { CaseMeta } from '../rules/meta.ts';
 import { el } from './dom.ts';
+import { openFeedback } from './feedback.ts';
 import { setScene } from './scene.ts';
 import { takeButton } from '../voice/player.ts';
 
@@ -759,6 +760,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
           setScene(null);
           opts.onCareer();
         }),
+        dockButton('✉', 'Feedback', () => openFeedback(`Your docket · ${docketSub(opts.path, opts.stageTitle(opts.progress.stage))}`)),
       ),
     ),
   );
