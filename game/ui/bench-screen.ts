@@ -6,7 +6,9 @@
 // game/rules/bench.ts; this file only shows them and passes the player's
 // calls on.
 
-import { AGREED, BURDEN, asksReason, pendingRuling, type BenchSitting, type Finding, type BookPage } from '../rules/bench.ts';
+import { AGREED, BURDEN, asksReason, pendingRuling, type BenchSitting, type Finding, type BookPage, type Submission } from '../rules/bench.ts';
+import benchScenes from '../../cases/career/bench-scenes.json';
+import { COURTS } from '../rules/benchcareer.ts';
 import { WRONG, type InstructionId } from '../rules/charge.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
@@ -49,6 +51,18 @@ const STRENGTH_WORD: Record<Strength, string> = {
   slight: 'Slight: it barely mattered',
   none: 'No real error',
 };
+
+/** A line from the bench's scenes (cases/career/bench-scenes.json): who says it, and what. */
+function sceneLine(id: string | undefined): { speaker: string; text: string } | null {
+  const l = id ? (benchScenes.lines as { id: string; speaker: string; text: string }[]).find((x) => x.id === id) : undefined;
+  return l ? { speaker: l.speaker, text: l.text } : null;
+}
+
+/** A quoted line, with who said it (the result page's word from the appeal court or the player's own court). */
+function quote(line: { speaker: string; text: string } | null, lead: string): HTMLElement | null {
+  if (!line) return null;
+  return el('figure', { class: 'bench-quote' }, el('blockquote', {}, `“${line.text}”`), el('figcaption', {}, `${line.speaker}${lead}`));
+}
 
 /** Counsel's name for a side, as the bench calls them. */
 export function counselName(c: CaseFile, party: Party, panel = false): string {
@@ -162,7 +176,7 @@ export class BenchScreen {
         el('dt', {}, counselName(c, c.playerParty === 'claim' ? 'defence' : 'claim')),
         el('dd', {}, name(c.counsel.opponent)),
         el('dt', {}, counselName(c, c.playerParty)),
-        el('dd', {}, `Counsel from the other path (${this.s.state.chair})`),
+        el('dd', {}, `Counsel in your old chair (a ${this.s.state.chair})`),
         el('dt', {}, 'Decided by'),
         el('dd', {}, c.verdictBy === 'jury' ? 'A jury, on your charge' : c.verdictBy === 'panel' ? 'The court of three, you presiding' : 'You, judge alone'),
         el('dt', {}, 'Difficulty'),
@@ -607,14 +621,25 @@ export class BenchScreen {
     return box;
   }
 
-  /** A jury trial: tick the instructions this trial needs. */
+  /**
+   * A jury trial: tick the instructions this trial needs, hear counsel on the
+   * draft at the pre-charge conference, then charge the jury.
+   */
   private chargeForm(body: HTMLElement): HTMLElement {
     const list = this.s.instructions();
-    // A judge starts from the model jury instructions: what every charge says.
+    // A judge starts from the model jury instructions: what every charge says
+    // (or, once counsel have seen a draft, from that draft).
     if (!this.chargeStarted) {
       this.chargeStarted = true;
-      for (const id of this.s.modelCharge()) this.charge.add(id);
+      for (const id of this.s.state.conference?.draft ?? this.s.modelCharge()) this.charge.add(id);
     }
+    const foot = el('div', { class: 'bench-charge__foot' });
+    const hear = this.button('Hear counsel on the draft ›', () => {
+      this.s.conference([...this.charge]);
+      this.opts.onSave(this.s);
+      draw();
+      body.scrollTop = 0;
+    }, 'btn btn--primary');
     const submit = this.button('Charge the jury', () => {
       this.s.charge([...this.charge]);
       this.deciding = false;
@@ -622,10 +647,15 @@ export class BenchScreen {
       this.ui = null;
       this.render();
     }, 'btn btn--primary');
+    const label = (id: InstructionId): string => list.find((i) => i.id === id)?.label ?? id;
     const draw = (): void => {
+      const held = this.s.state.conference;
       submit.textContent = `Charge the jury (${this.charge.size} ${this.charge.size === 1 ? 'instruction' : 'instructions'})`;
+      foot.replaceChildren(held ? submit : hear);
       body.replaceChildren(
-        el('p', { class: 'board__intro' }, 'The model charge is ticked to start: what every jury hears. Add what this trial needs, and nothing that misstates the law. A missing or wrong instruction can change the verdict, and be appealed.'),
+        held
+          ? this.submissions(held.submissions, label)
+          : el('p', { class: 'board__intro' }, 'The model charge is ticked to start: what every jury hears. Add what this trial needs, and nothing that misstates the law. Counsel see your draft before the jury does. A missing or wrong instruction can change the verdict, and be appealed.'),
         this.bookToggle(),
         ...list.map((ins) => {
           const on = this.charge.has(ins.id);
@@ -645,7 +675,32 @@ export class BenchScreen {
       );
     };
     draw();
-    return submit;
+    return foot;
+  }
+
+  /** What counsel said about the draft. Counsel are usually right, not always: the charge is the judge's. */
+  private submissions(subs: Submission[], label: (id: InstructionId) => string): HTMLElement {
+    const c = this.c;
+    return el(
+      'section',
+      { class: 'bench-conference', 'aria-label': 'Counsel on your draft' },
+      el('h3', { class: 'chambers__h' }, 'Counsel on your draft'),
+      subs.length
+        ? el(
+            'ul',
+            { class: 'bench-list' },
+            ...subs.map((x) =>
+              el(
+                'li',
+                {},
+                el('b', {}, `${counselName(c, x.party)}: ${x.ask === 'add' ? 'add' : 'take out'} “${label(x.instruction)}”`),
+                el('span', { class: 'bench-list__why' }, x.text),
+              ),
+            ),
+          )
+        : el('p', { class: 'board__intro' }, 'Neither side has anything to say about the draft.'),
+      el('p', { class: 'board__intro' }, 'Counsel argue for their own side, and they aren’t always right about the law. Change what you think should change, then charge the jury.'),
+    );
   }
 
   /** Counsel ask for the moment out loud, in their own voice (the player's old table: the bench counsel's). */
@@ -700,9 +755,17 @@ export class BenchScreen {
         el('h3', { class: 'drawer__h' }, `${this.sideWord(appeal.appellant).replace(/^the /, 'The ')} appealed`),
         el('ul', { class: 'bench-list' }, ...appeal.grounds.map((g) => el('li', {}, el('b', {}, g.title), el('span', { class: 'bench-list__why' }, STRENGTH_WORD[g.strength])))),
         el('p', { class: 'bench-result__reasons' }, appeal.reasons),
+        // The justice who wrote for the court, on the lead ground.
+        ...[quote(sceneLine((benchScenes.appeal as Record<string, string>)[errors[appeal.grounds[0]?.error ?? -1]?.kind ?? '']), ', for the court')].filter((x): x is HTMLElement => !!x),
       );
     } else {
       parts.push(el('p', { class: 'board__intro' }, v?.jury?.hung ? 'The jury could not agree: a mistrial, and nothing to appeal.' : 'Neither side found an error worth appealing. The judgment stands.'));
+    }
+    // Overturned: a word from the player's own court (at the Court of Appeal, the Chief Justice).
+    if (sc.standing === 'overturned') {
+      const court = this.panel ? 3 : Math.max(1, COURTS.findIndex((x) => x.name === this.opts.court) + 1);
+      const word = quote(sceneLine((benchScenes.overturned as Record<string, string>)[String(court)]), ', afterwards');
+      if (word) parts.push(word);
     }
     // The board, revealed with the appeal: how close each issue was.
     parts.push(
@@ -745,10 +808,24 @@ export class BenchScreen {
     if (sc.stepIns) parts.push(el('p', { class: 'board__intro' }, `Stepping in: ${sc.stepInsRight} of ${sc.stepIns} calls right. Against the ${this.sideWord('claim').replace(/^the /, '')}: ${sc.fairness.claim}; against the ${this.sideWord('defence').replace(/^the /, '')}: ${sc.fairness.defence}.`));
     if (sc.charge) {
       const wrong = (st.charge ?? []).filter((id) => WRONG.includes(id)).length;
-      parts.push(el('p', { class: 'board__intro' }, `The charge: ${sc.chargeGiven} of the ${sc.charge} instructions this trial needed${wrong ? `, and ${wrong} that misstate the law` : ''}.`));
+      parts.push(el('p', { class: 'board__intro' }, `The charge: ${sc.chargeGiven} of the ${sc.charge} instructions this trial needed${wrong ? `, and ${wrong} that ${wrong === 1 ? 'misstates' : 'misstate'} the law` : ''}.`));
     }
     if (sc.findings) parts.push(el('p', { class: 'board__intro' }, `${this.panel ? 'Votes' : 'Findings'} the record bears out: ${sc.findingsRight} of ${sc.findings}. Reasons that rest on the evidence: ${sc.reasonsSound} of ${sc.reasons}.`));
-    if (errors.length && !appeal && !this.panel) parts.push(el('p', { class: 'board__intro' }, `There ${errors.length === 1 ? 'was 1 error' : `were ${errors.length} errors`}, but none against the side that lost.`));
+    if (errors.length && !appeal && !this.panel && !v?.jury?.hung) {
+      // No appeal: either nothing went against the side that lost, or what did was too slight to be worth one.
+      const lost: Party[] = v?.result === 'partial' ? ['claim', 'defence'] : v?.result === 'claim' ? ['defence'] : ['claim'];
+      const against = errors.filter((e) => lost.includes(e.against)).length;
+      const n = (k: number): string => (k === 1 ? '1 error' : `${k} errors`);
+      parts.push(
+        el(
+          'p',
+          { class: 'board__intro' },
+          against
+            ? `There ${against === 1 ? 'was' : 'were'} ${n(against)} against the side that lost, but too slight to be worth an appeal${errors.length > against ? `, and ${n(errors.length - against)} against the side that won` : ''}.`
+            : `There ${errors.length === 1 ? 'was 1 error' : `were ${errors.length} errors`}, but none against the side that lost.`,
+        ),
+      );
+    }
 
     const done = this.button('Back to chambers', () => this.quit(), 'btn btn--primary');
     this.root.replaceChildren(

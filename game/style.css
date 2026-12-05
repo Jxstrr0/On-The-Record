@@ -1963,6 +1963,14 @@ html.has-set #app { position: relative; z-index: 1; }
 .bench-stamp--overturned { color: #c9ccd1; }
 .bench-list { display: grid; gap: 0.3rem; margin: 0.2rem 0 0; padding-left: 1.1rem; font-size: 0.86rem; }
 .bench-list__why { display: block; color: var(--set-muted); font-size: 0.82rem; }
+/* A word from a justice or a chief judge on the result page. */
+.bench-quote { margin: 0.6rem 0 0; padding: 0.5rem 0.7rem; border-left: 3px solid var(--ll-lilac); background: rgb(36 35 31 / 0.6); border-radius: 0 10px 10px 0; }
+.bench-quote blockquote { margin: 0; font-size: 0.9rem; font-style: italic; }
+.bench-quote figcaption { margin-top: 0.3rem; font-size: 0.78rem; color: var(--set-muted); }
+/* The pre-charge conference: what counsel said about the draft. */
+.bench-conference { padding: 0.6rem 0.7rem; border: 1px solid var(--glass-edge); border-radius: 12px; background: rgb(36 35 31 / 0.9); }
+.bench-conference .chambers__h { margin-top: 0; }
+.bench-charge__foot { display: contents; }
 
 /* Each chair's own career on the path cards (player experience suggestion 5). */
 .path-card__saved { font-size: 0.85rem; font-weight: 600; margin-top: 0.3rem; color: var(--ll-ivory); }

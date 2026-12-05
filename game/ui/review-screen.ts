@@ -8,7 +8,6 @@ import type { Strength } from '../rules/appeal.ts';
 import { JUSTICES, PLAYER, type Review } from '../rules/review.ts';
 import { el } from './dom.ts';
 import { backdrop, STANDING_WORD } from './chambers.ts';
-import { counselName } from './bench-screen.ts';
 import { setScene } from './scene.ts';
 import { playInTurn } from '../voice/player.ts';
 import { voteKeys } from '../voice/extras.ts';
@@ -51,7 +50,7 @@ export function renderReview(root: HTMLElement, opts: ReviewScreenOptions): void
       el('p', { class: 'kicker' }, `Court of Appeal · from ${judge}’s trial`),
       el('h2', { class: 'casefile__charge' }, c.intake.charge),
       el('p', { class: 'casefile__summary' }, c.intake.summary),
-      el('p', { class: 'casefile__summary' }, el('b', {}, `At trial: ${below?.label ?? ''}`), ` ${counselName(c, r.appellant)} appeals. With you: ${r.panel.map(justice).join(' and ')}.`),
+      el('p', { class: 'casefile__summary' }, el('b', {}, `At trial: ${below?.label ?? ''}`), ` ${r.appellant === 'claim' ? (c.kind === 'criminal' ? 'The Crown' : 'The plaintiff') : c.kind === 'criminal' ? 'The accused' : 'The defendant'} appeals. With you: ${r.panel.map(justice).join(' and ')}.`),
       el('h3', { class: 'drawer__h' }, 'The record: how far each issue was proved'),
       el('ul', { class: 'bench-list' }, ...r.record().map((i) => el('li', {}, el('b', {}, `${i.name}: ${i.proof} of the ${i.bar} needed`), el('span', { class: 'bench-list__why' }, i.proof >= i.bar ? `Proved by ${i.proof - i.bar}` : `Short by ${i.bar - i.proof}`)))),
     );

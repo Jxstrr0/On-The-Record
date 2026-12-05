@@ -113,7 +113,7 @@ export function instructions(c: CaseFile, seed: string): Instruction[] {
       label: 'The presumption of innocence and proof beyond a reasonable doubt',
       text: 'The accused is presumed innocent. The Crown must prove every element of the offence beyond a reasonable doubt. The accused does not have to prove anything.',
     },
-    { id: 'elements', label: 'What the Crown must prove', text: `To convict, you must be sure of each of these. ${what}` },
+    { id: 'elements', label: 'What the Crown must prove', text: `To convict, you must find each of these proved beyond a reasonable doubt. ${what}` },
     ...(c.lesser
       ? [
           {

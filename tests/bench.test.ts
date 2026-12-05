@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AGREED, BURDEN, BenchSitting, asksReason, backed, benchable, benchPrep, chargeErrors, fairnessCount, hearAppeal, pendingRuling, sitCase, stepInErrors, type Finding } from '../game/rules/bench.ts';
+import { AGREED, BURDEN, BenchSitting, asksReason, backed, benchable, benchPrep, chargeErrors, fairnessCount, hearAppeal, pendingRuling, precharge, sitCase, soundSubmission, stepInErrors, type Finding } from '../game/rules/bench.ts';
 import { accusedTestified, chargeJury, instructions, modelCharge, needed, WRONG, type InstructionId } from '../game/rules/charge.ts';
 import { juryVerdict } from '../game/rules/jury.ts';
 import { playTrial } from '../game/rules/bots.ts';
@@ -220,7 +220,11 @@ describe('bench mode', () => {
     while (!copy && next(s)) copy = new BenchSitting(c, 'saved', JSON.parse(JSON.stringify(s.state)));
     const go = copy ?? s;
     while (next(go));
-    if (go.trial.prompt === 'charge') go.charge(whole.state.charge ?? []);
+    if (go.trial.prompt === 'charge') {
+      // the same draft before counsel, then the same charge
+      if (whole.state.conference) go.conference(whole.state.conference.draft);
+      go.charge(whole.state.charge ?? []);
+    }
     go.update();
     expect(go.state.trial?.verdict).toEqual(whole.state.trial?.verdict);
     expect(go.state.score).toEqual(whole.state.score);
@@ -768,20 +772,120 @@ describe('the jury charge (bench mode step 3)', () => {
     expect(() => s.charge(['burden'])).toThrow('No jury to charge');
   });
 
-  it('judge bots: a careful judge charges nearly every jury right, a random one rarely', () => {
+  it('judge bots, after hearing counsel: a careful judge charges nearly every jury right, a random one rarely', () => {
     const tally = (policy: 'careful' | 'random'): number => {
       let right = 0;
       let n = 0;
       for (const c of juries) {
-        const s = sitCase(c, 'bots', policy);
+        // a sitting's own seed, as in the game (a shared one would share every roll)
+        const s = sitCase(c, `bots:${c.id}`, policy);
         const sc = s.state.score!;
         n++;
         if (sc.chargeGiven === sc.charge && sc.chargeWrong === 0) right++;
       }
       return right / n;
     };
-    expect(tally('careful')).toBeGreaterThan(0.6);
+    expect(tally('careful')).toBeGreaterThan(0.7);
     expect(tally('random')).toBeLessThan(0.2);
+  });
+});
+
+describe('the pre-charge conference (bench mode, finishing)', () => {
+  const juries = cases.filter((c) => c.verdictBy === 'jury' && c.kind === 'criminal');
+  function toCharge(c: CaseFile, seed: string): BenchSitting {
+    const s = new BenchSitting(c, seed);
+    for (const m of s.unruled()) s.ruleMotion(m.id, backed(m));
+    s.startTrial();
+    settle(s);
+    return s;
+  }
+
+  it('counsel ask for what a draft leaves out and object to what misstates the law, most of the time', () => {
+    let asked = 0;
+    let missing = 0;
+    let objected = 0;
+    let wrong = 0;
+    for (const c of juries) {
+      for (const seed of ['p1', 'p2', 'p3']) {
+        const s = toCharge(c, `${c.id}:${seed}`);
+        const need = needed(c, s.trial.state);
+        // A draft with only the burden, and every wrong instruction.
+        const draft: InstructionId[] = ['burden', ...WRONG];
+        const subs = precharge(c, s.trial.state, draft, s.state.seed);
+        for (const id of need) if (!draft.includes(id)) {
+          missing++;
+          if (subs.some((x) => x.ask === 'add' && x.instruction === id)) asked++;
+        }
+        for (const id of WRONG) {
+          wrong++;
+          const o = subs.find((x) => x.ask === 'remove' && x.instruction === id);
+          if (o) {
+            objected++;
+            expect(o.party).toBe('defence');
+          }
+        }
+        // every submission has words, and the Crown speaks first
+        for (const x of subs) expect(x.text.length, c.id).toBeGreaterThan(20);
+        expect(subs.map((x) => x.party).join(' ')).toMatch(/^(claim ?)*(defence ?)*$/);
+      }
+    }
+    expect(asked / missing).toBeGreaterThan(TUNING.bench.precharge.askMissing - 0.1);
+    expect(objected / wrong).toBeGreaterThan(TUNING.bench.precharge.objectWrong - 0.1);
+  });
+
+  it('counsel are sometimes wrong: now and then a side asks for what suits it, not what the law needs', () => {
+    let unsound = 0;
+    let n = 0;
+    for (const c of juries) {
+      for (const seed of ['m1', 'm2', 'm3', 'm4']) {
+        const s = toCharge(c, `${c.id}:${seed}`);
+        const draft = [...needed(c, s.trial.state)];
+        const subs = precharge(c, s.trial.state, draft, s.state.seed);
+        n++;
+        // a proper draft draws no sound request, only a misguided one
+        for (const x of subs) expect(soundSubmission(c, s.trial.state, x), `${c.id} ${x.instruction}`).toBe(false);
+        if (subs.length) unsound++;
+      }
+    }
+    expect(unsound / n).toBeGreaterThan(0.15);
+    expect(unsound / n).toBeLessThan(0.55);
+  });
+
+  it('is held once, on a draft from the list, before the charge; the same draft hears the same submissions', () => {
+    const c = juries[0]!;
+    const s = toCharge(c, 'once');
+    expect(() => s.conference(['made-up' as InstructionId])).toThrow('on offer');
+    const first = s.conference(['burden']);
+    expect(s.state.conference?.draft).toEqual(['burden']);
+    expect(s.conference(['burden', 'elements'])).toEqual(first);
+    expect(precharge(c, s.trial.state, ['burden'], s.state.seed)).toEqual(first);
+  });
+
+  it('an error counsel raised and the judge let stand is never only slight', () => {
+    let raised = 0;
+    for (const c of juries) {
+      for (const seed of ['r1', 'r2']) {
+        const s = toCharge(c, `${c.id}:${seed}`);
+        const draft = [...needed(c, s.trial.state)].concat('wrong-silence', 'wrong-prefer');
+        const subs = s.conference(draft);
+        s.charge(draft);
+        const errs = s.errors();
+        for (const e of errs) {
+          if (e.kind !== 'charge-wrong') continue;
+          const said = subs.some((x) => x.ask === 'remove' && x.instruction === e.instruction && x.party === e.against);
+          expect(!!e.raised, c.id).toBe(said);
+        }
+        const a = s.state.appeal;
+        for (const g of a?.grounds ?? []) {
+          const e = errs[g.error]!;
+          if (e.kind === 'charge-wrong' && e.raised) {
+            raised++;
+            expect(['material', 'decisive'], c.id).toContain(g.strength);
+          }
+        }
+      }
+    }
+    expect(raised).toBeGreaterThan(3);
   });
 });
 

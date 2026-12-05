@@ -847,3 +847,18 @@ firm's own staff are hired after each verdict (`cases/career/firm.json`
 | Desmond Achterberg | Crown, King's Bench | s4-08b | Prosecutes Reyes; offers a plea, resignation and an 18-month conditional sentence. Win: sends page fourteen to the Chief. Loss: "The law asked about the constable. It never asked about the sergeant." | |
 | Justice Harold Venn / Chief Justice Margaret Strathearn | Presiding: R. v. Reyes (jury) / Penhallow's appeal (with Kalsi and Ivanova) | s4-08a, s4-08b | | |
 | Gideon Marr / Legal Aid Northmark's appeal office | Outside counsel for the slot 8 client the player passes (Reyes, for the police association / Penhallow) | s4-08a, s4-08b | The firm can't act for both, so the passed file goes to them, not an associate. | |
+
+## Bench mode (after the career)
+
+Text only, `cases/career/bench-scenes.json` (docs/BENCH.md section 15).
+Nobody says the player's name.
+
+| Character | Role | Cases | What they know / did | Stance |
+| --- | --- | --- | --- | --- |
+| Chief Judge Claudette Pellerin | Chief Judge, Provincial Court of Northmark | appointment, Provincial review, overturned | Swears the player in ("faithfully and impartially, without fear or favour, according to the law"); called Margot Vance for a reference on the Crown path. Reviews the Provincial record: King's Bench "asked for you by name", or two more files she reads herself. | Protective of her court; hates losing the good ones. |
+| Celeste Amadi | The defence path's old mentor | appointment | Hears the player is to be a judge; Hugh "saw it coming". Last lesson: "You don't get to want anyone to win now. Only to get it right." | Proud, won't say so. |
+| Margot Vance | The Crown path's old chief | appointment | Gave Pellerin the reference: the player disclosed what hurt them. Her prosecutors will appear before the player: "Don't do them any favours." | Approving, mostly. |
+| Justice Harold Venn | Court of King's Bench | King's Bench welcome and review, overturned | Welcomes the player to King's Bench (the robe on the stand in chambers, juries now). Recommends them to Strathearn: "your charges read like the law and sound like English", or two more files he reads himself. | Exact; warms slowly. |
+| Chief Justice Margaret Strathearn | Court of Appeal | Court of Appeal welcome, end of term, overturned, appeal lines | Welcomes the player: "we disagree politely"; a dissent is for saying a colleague is wrong in writing. Ends the term: "The court sits again in September." Writes for the court on findings and reasons. | Courteous, brisk. |
+| Justices Ivanova, Holmgren and Kalsi | Court of Appeal | appeal lines | Write for the court on the player's judgments: Ivanova on evidence rulings and motions, Holmgren on the jury charge ("I have read the charge as the jury heard it"), Kalsi on running the courtroom. | As at stage 4. |
+

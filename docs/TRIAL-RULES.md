@@ -548,6 +548,18 @@ to 6 of the plan are in the engine, with no screens yet:
   - no lesser offence: a bloc that would have found it convicts when every
     issue is within 10 of the bar, and acquits otherwise.
 
+  **The pre-charge conference.** Before the jury hears it, counsel see the
+  draft (`conference`, held once; `precharge` in `game/rules/bench.ts`),
+  as a judge confers with counsel before charging in a real trial. The
+  side a missing instruction helps asks for it 60% of the time; the
+  defence objects to a wrong one in the draft 85% of the time; and 35% of
+  the time one side asks for something that suits it instead of the law
+  (to take out an instruction the trial needs, or for the Crown to add
+  "which story you prefer" or "why the accused didn't explain")
+  (`TUNING.bench.precharge`). The judge then charges with whatever they
+  decide. An error the side it hurt raised at the conference, and the
+  judge let stand, is never only slight on appeal: the judge was told.
+
   A proper charge changes nothing. Each needed instruction left out, and
   each wrong one given, is an error against the side that would have done
   better with it put right (if neither, most gaps lean against the
