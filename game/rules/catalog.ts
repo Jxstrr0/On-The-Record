@@ -10,6 +10,10 @@
 //   own cases as extra files: they open at a stage, sit outside the stage
 //   reviews, and need no change to the main career. That's how a DLC case
 //   pack drops in.
+// - The catalogue keeps a card per case (game/rules/meta.ts), not the whole
+//   file: the game hands it the cards and loads a full case only when it is
+//   opened. Tools and tests can hand it full files instead; then `file()`
+//   gives a full case back too.
 
 import type { Career, CareerPath } from './career.ts';
 import type { DocketCase, SlotInfo } from './docket.ts';
@@ -19,6 +23,7 @@ import { areaOf, delegatedResult, delegateFor, firmHealth, pendingPhase, practic
 import type { Outcome } from './verdict.ts';
 import type { StageCase, StagePlan } from './promotion.ts';
 import { forChair, isShared } from './shared.ts';
+import { isMeta, metaFor, metaOf, type AnyMeta, type CaseMeta } from './meta.ts';
 import type { CaseFile, Memory, SharedCaseFile } from './types.ts';
 
 export type SlotEntry = string | [string, string];
@@ -61,41 +66,53 @@ export interface PassedFile {
 }
 
 export class Catalog {
+  private cards = new Map<string, AnyMeta>();
+  /** Full files, when the catalogue was handed them (tools and tests). */
   private files = new Map<string, AnyFile>();
   readonly docket: DocketManifest;
   readonly packs: PackManifest[];
   readonly firm: FirmData | undefined;
 
-  constructor(files: AnyFile[], docket: DocketManifest, packs: PackManifest[] = [], firm?: FirmData) {
+  constructor(files: (AnyFile | AnyMeta)[], docket: DocketManifest, packs: PackManifest[] = [], firm?: FirmData) {
     this.docket = docket;
     this.packs = packs;
     this.firm = firm;
     for (const f of files) {
-      if (this.files.has(f.id)) throw new Error(`Two case files share the id "${f.id}"`);
-      this.files.set(f.id, f);
+      if (this.cards.has(f.id)) throw new Error(`Two case files share the id "${f.id}"`);
+      if (isMeta(f)) this.cards.set(f.id, f);
+      else {
+        this.cards.set(f.id, metaOf(f));
+        this.files.set(f.id, f);
+      }
     }
   }
 
-  /** The case a career on this path plays (a shared file from its own chair). */
-  get(id: string, path: CareerPath): CaseFile | undefined {
+  /** The card of the case a career on this path plays (a shared file from its own chair). */
+  get(id: string, path: CareerPath): CaseMeta | undefined {
+    const m = this.cards.get(id);
+    return m ? metaFor(m, path) : undefined;
+  }
+
+  /** The full case a career on this path plays, if the catalogue was handed full files (tools and tests). */
+  file(id: string, path: CareerPath): CaseFile | undefined {
     const f = this.files.get(id);
     if (!f) return undefined;
     return isShared(f) ? forChair(f, path) : f;
   }
 
-  private need(id: string, path: CareerPath): CaseFile {
+  private need(id: string, path: CareerPath): CaseMeta {
     const c = this.get(id, path);
     if (!c) throw new Error(`docket.json names "${id}", which has no case file`);
     return c;
   }
 
   /** Every case a career on this path can open: its stages, both files of each slot, its second-chance files and packs. */
-  all(path: CareerPath): CaseFile[] {
+  all(path: CareerPath): CaseMeta[] {
     const ids = new Set<string>();
     for (const p of ['defence', 'crown'] as CareerPath[]) for (const s of this.docket.paths[p] ?? []) for (const e of s.cases) for (const id of typeof e === 'string' ? [e] : e) ids.add(id);
     for (const list of Object.values(this.docket.secondChance)) for (const id of list) ids.add(id);
     for (const pack of this.packs) for (const id of pack.cases) ids.add(id);
-    return [...ids].map((id) => this.get(id, path)).filter((c): c is CaseFile => !!c);
+    return [...ids].map((id) => this.get(id, path)).filter((c): c is CaseMeta => !!c);
   }
 
   /** The slots of a stage that offer two files. */
@@ -172,7 +189,7 @@ export class Catalog {
   /** Each stage of this career's path, with picked slots resolved, for game/rules/promotion.ts. */
   plans(career: Career): StagePlan[] {
     const path = career.path;
-    const brief = (c: CaseFile): StageCase => ({ id: c.id, title: c.title, difficulty: c.difficulty });
+    const brief = (c: CaseMeta): StageCase => ({ id: c.id, title: c.title, difficulty: c.difficulty });
     return (this.docket.paths[path] ?? []).map((s) => ({
       stage: s.stage,
       planned: s.planned,
@@ -204,12 +221,12 @@ export class Catalog {
     return this.packs.map((pack) => ({
       pack,
       open: stage >= pack.opensAt,
-      cases: pack.cases.map((id) => this.get(id, career.path)).filter((c): c is CaseFile => !!c && (c.path === career.path || c.path === 'shared')).map((c) => ({ id: c.id, title: c.title })),
+      cases: pack.cases.map((id) => this.get(id, career.path)).filter((c): c is CaseMeta => !!c && (c.path === career.path || c.path === 'shared')).map((c) => ({ id: c.id, title: c.title })),
     }));
   }
 
   /** The firm's part of a case's memory: the mentor's perk and ids, the colleagues' results. */
-  firmMemory(career: Career, c: CaseFile): Pick<Memory, 'ids' | 'perks'> {
+  firmMemory(career: Career, c: Pick<CaseMeta, 'id' | 'stage' | 'kind' | 'area'>): Pick<Memory, 'ids' | 'perks'> {
     if (!this.firm) return { ids: [], perks: [] };
     const base = firmMemory(career, c.stage, this.firm, this.passedFiles(career));
     const practice = this.firm.practice;

@@ -81,6 +81,25 @@ html, body {
   color: var(--muted);
 }
 
+/* Opening a case file (game/ui/opening.ts): a small card over the screen
+   while the file downloads, or when it didn't. */
+.opening {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0.9rem 1rem;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.35);
+}
+.opening__text { margin: 0; }
+.opening__actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

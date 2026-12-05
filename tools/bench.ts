@@ -117,7 +117,7 @@ if (!only) {
   const hit: Record<string, number> = {};
   for (const slot of docket) {
     for (let i = 0; i < RUNS; i++) {
-      const r = new Review(catalog.get(slot.caseId, 'defence')!, `bench-review-${i}`, slot.target);
+      const r = new Review(catalog.file(slot.caseId, 'defence')!, `bench-review-${i}`, slot.target);
       const kind = r.strength === 'none' ? 'slight' : r.strength;
       hit[kind === slot.target ? 'as planned' : 'other'] = (hit[kind === slot.target ? 'as planned' : 'other'] ?? 0) + 1;
     }
@@ -127,7 +127,7 @@ if (!only) {
     const t = { n: 0, right: 0, clean: 0, outvoted: 0 };
     for (const slot of docket) {
       for (let i = 0; i < RUNS; i++) {
-        const r = new Review(catalog.get(slot.caseId, 'defence')!, `bench-review-${i}`, slot.target);
+        const r = new Review(catalog.file(slot.caseId, 'defence')!, `bench-review-${i}`, slot.target);
         const v = r.vote(botVote(r, new Rng(`${r.seed}::vote::${policy}`), TUNING.bench.bots[policy]));
         t.n++;
         if (v.score.result) t.right++;
@@ -154,7 +154,7 @@ if (!only) {
           finishReview(bench, r);
           continue;
         }
-        finishSitting(bench, judgeSitting(startSitting(bench, catalog.get(next.id, 'defence')!), policy));
+        finishSitting(bench, judgeSitting(startSitting(bench, catalog.file(next.id, 'defence')!), policy));
       }
       const p = benchProgress(bench, plans);
       if (p.stage >= 2) (p.late.includes(1) ? n.p1late++ : p.cleared.includes(1) ? n.p1cleared++ : n.p1++);

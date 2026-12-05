@@ -1,6 +1,7 @@
 // Plays recorded voice lines in the text game. Which lines are recorded is
-// listed in public/voice/timings.json (one entry per audio file); the audio
-// itself comes from the studio's asset host. A line without a recording just
+// listed in public/voice/timings.json (one entry per audio file; the game
+// reads a short list made from it, game/voice/timings.ts); the audio itself
+// comes from the studio's asset host. A line without a recording just
 // shows no play button, so the game works the same with or without voice.
 
 import { el } from '../ui/dom.ts';
@@ -8,21 +9,11 @@ import { VOICE_HOST, voiceKey, type PlayerPreset } from './lines.ts';
 import { LIBRARY_TAKES, takeKeys } from './plan.ts';
 import { voiceVolume } from '../settings.ts';
 import { watchVoice } from '../sound/engine.ts';
+import { isRecorded } from './timings.ts';
 
-const recorded = new Set<string>();
+export { loadRecorded } from './timings.ts';
+
 let current: HTMLAudioElement | null = null;
-
-/** Fetch the list of recorded lines once. Safe to call more than once. */
-let loading: Promise<void> | null = null;
-export function loadRecorded(): Promise<void> {
-  loading ??= fetch(`${import.meta.env.BASE_URL}voice/timings.json`)
-    .then((r) => r.json() as Promise<{ lines: Record<string, unknown> }>)
-    .then((t) => Object.keys(t.lines).forEach((k) => recorded.add(k)))
-    .catch(() => {
-      // No list: no play buttons. Fine.
-    });
-  return loading;
-}
 
 /** The player's voice: preset 1 until the character screen lets them choose. */
 export function preset(): PlayerPreset {
@@ -77,7 +68,7 @@ export function stopVoice(): void {
 /** The recorded takes of a voice file key (the key, then .t2 and .t3); empty with voices off. */
 export function recordedTakes(key: string): string[] {
   if (voiceVolume() === 0) return [];
-  return takeKeys(key, LIBRARY_TAKES).filter((k) => recorded.has(k));
+  return takeKeys(key, LIBRARY_TAKES).filter((k) => isRecorded(k));
 }
 
 /** Play one recorded take of a key, picked at random; false (and nothing plays) when none is recorded. */
@@ -95,7 +86,7 @@ export function voiceButton(lineId: string | undefined, speaker: string, playerI
   const key = voiceKey(lineId, speaker, playerId, preset());
   // Library lines (objections, rulings) have up to three takes; play any one
   // that's recorded, so a line heard every trial doesn't sound canned.
-  const takes = takeKeys(key, LIBRARY_TAKES).filter((k) => recorded.has(k));
+  const takes = takeKeys(key, LIBRARY_TAKES).filter((k) => isRecorded(k));
   if (takes.length === 0) return null;
   const b = el('button', { class: 'voice-btn', type: 'button', 'aria-label': 'Play this line' }, '▶');
   b.addEventListener('click', () => playVoice(takes[Math.floor(Math.random() * takes.length)]!));

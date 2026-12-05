@@ -13,7 +13,8 @@ import { playVoice, stopVoice } from '../voice/player.ts';
 import type { Emotion } from '../rules/types.ts';
 import { Person, type Look, type Reaction } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
-import { visemeTrack, type WordTiming } from './visemes.ts';
+import { visemeTrack } from './visemes.ts';
+import { isRecorded, loadGroup, loadWords, wordsOf, wordsReady } from '../voice/timings.ts';
 import { frameShot, screenWindow, type ScreenGap } from './framing.ts';
 
 /** Recorded lines live on the studio's asset host, named by line ID
@@ -46,6 +47,8 @@ export interface CourtOptions {
    * is hidden while the camera is in their eyes.
    */
   bench?: boolean;
+  /** Groups of voice keys to fetch word timings for up front, besides the courtroom library (the case id). */
+  voiceGroups?: string[];
 }
 
 type Cam = RoomCamera & { aspect?: number };
@@ -72,7 +75,6 @@ export class CourtView {
   private seats: Map<string, Seat>;
   private opts: CourtOptions;
   private loaders: ReturnType<typeof makeLoaders>;
-  private timings = new Map<string, WordTiming[]>();
   private stand: string | null = null;
   /** Counsel standing at the lectern (a room with a "lectern" mark: the
    *  Court of Appeal); everyone else at the bar sits at their table. */
@@ -140,15 +142,9 @@ export class CourtView {
     return view;
   }
 
+  /** The word timings of the courtroom library (every trial uses it) and of this case's own lines. */
   private async loadTimings(): Promise<void> {
-    try {
-      const t = (await fetch(`${this.opts.base}voice/timings.json`).then((r) => r.json())) as {
-        lines: Record<string, { words: WordTiming[] }>;
-      };
-      for (const [id, line] of Object.entries(t.lines)) this.timings.set(id, line.words);
-    } catch {
-      // No recorded lines: every line uses guessed timing.
-    }
+    await Promise.all(['stock', ...(this.opts.voiceGroups ?? [])].map(loadGroup));
   }
 
   /** Load someone's 3D person (once) and put them at their mark. */
@@ -243,6 +239,15 @@ export class CourtView {
    *  Resolves when they've finished (sound and mouth). */
   /** `voice` is the recording's file key (see voiceKey in voice/lines.ts). */
   speak(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean } = {}): Promise<void> {
+    // A line whose word timings haven't been fetched yet (each case's are
+    // their own small file, game/voice/timings.ts): fetch them, then speak.
+    const keys = opts.voice ? [opts.voice, `${opts.voice}.t2`, `${opts.voice}.t3`] : [];
+    if (!keys.every(wordsReady)) return loadWords(keys).then(() => this.speakNow(castId, text, opts, keys));
+    return this.speakNow(castId, text, opts, keys);
+  }
+
+  /** speak, once the line's word timings are here (or couldn't be fetched: then the mouth guesses). */
+  private speakNow(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean }, keys: string[]): Promise<void> {
     for (const p of this.people.values()) p.stop();
     this.speaker = castId;
     if (castId === this.opts.counsel.crown || castId === this.opts.counsel.defence) this.lastCounsel = castId;
@@ -252,9 +257,9 @@ export class CourtView {
     this.cut(shot, shot === 'bench_wide' ? [castId] : undefined);
     const person = this.people.get(castId);
     // Library lines (objections, rulings) have up to three takes: pick one.
-    const takes = opts.voice ? [opts.voice, `${opts.voice}.t2`, `${opts.voice}.t3`].filter((k) => this.timings.has(k)) : [];
+    const takes = keys.filter((k) => isRecorded(k) && wordsOf(k));
     const voice = takes[Math.floor(Math.random() * takes.length)];
-    const words = voice ? this.timings.get(voice) : undefined;
+    const words = voice ? wordsOf(voice) : undefined;
     if (!person || !person.body.parent) {
       // Heard, not seen (a clerk, counsel off camera): the recording plays
       // with no mouth to follow it; without one, give the caption time to be read.

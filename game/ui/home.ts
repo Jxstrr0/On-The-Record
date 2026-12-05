@@ -85,11 +85,13 @@ let backdropLoading = false;
 /** Said once on the next home screen ("Career loaded: ..."), then cleared. */
 let flash = '';
 
-/** The live 3D backdrop is skipped on Save-Data connections and when 3D
- *  scenes are off; the still picture stays. */
+/** The live 3D backdrop (about 5 MB) is skipped on Save-Data and slow
+ *  (3G or worse) connections, and when 3D scenes are off; the still picture
+ *  stays. Browsers that don't say how fast they are get the live room. */
 function wantsLive(): boolean {
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return settings.view3d && !conn?.saveData;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const slow = conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g' || conn?.effectiveType === '3g';
+  return settings.view3d && !conn?.saveData && !slow;
 }
 
 function stopBackdrop(): void {

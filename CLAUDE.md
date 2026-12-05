@@ -60,6 +60,11 @@ own read of the diff is the real check.
   no `Math.random`. Every roll comes from a named seeded stream
   (`game/rules/rng.ts`). `tests/rules-purity.test.ts` enforces it. Tuning
   numbers live in data tables, not inline.
+- **Case cards:** the menus, career screens, firm and bench see every case
+  through its card (`game/rules/meta.ts`), built from the case files at
+  build time; the full file loads only when a case is opened
+  (`loadCase`, `game/cases.ts`). A screen that needs a new fact about
+  every case adds it to the card, never an eager import of case files.
 - **Versions:** four numbers in `VERSION` (`Major.Minor.Patch.Build`).
   `package.json` keeps a three-number version players never see. Changing
   `VERSION` on `main` publishes a GitHub Release (`release.yml`).
